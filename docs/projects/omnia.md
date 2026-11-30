@@ -6,7 +6,7 @@ OMNIA V9 policy-evidence-execution admission kernel, Cedar policy, V7 state and 
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**160 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**166 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -103,7 +103,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/v7-gap-ledger.mjs`](../../scripts/v7-gap-ledger.mjs) — Recomputes the V7 gap ledger from source; each gap owns a check, including stranded uncommitted work, expired deployment evidence, unguarded effect directives · **Use:** decide which V7 gaps are open at this head
 - [`scripts/with-real-postgres.mjs`](../../scripts/with-real-postgres.mjs) — Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping · **Use:** collect real-Postgres evidence in any environment _(npm: `test:postgres-real:embedded`, `test:mutation-war:full`)_
 
-## Config, data, artifacts and services (33)
+## Config, data, artifacts and services (39)
 
 - [`artifacts/omnia-v9/canary-latency.json`](../../artifacts/omnia-v9/canary-latency.json) — Measured latency of the full authoritative canary path: Postgres authority resolution, Cedar evaluation, reservation transaction, null-sink execution and receipt persistence. · **Use:** Latency evidence for the OMNIA V9 canary.
 - [`artifacts/omnia-v9/closure-report.json`](../../artifacts/omnia-v9/closure-report.json) — OMNIA V9 closure report: tested SHA, versions, real-Postgres suites, concurrency race results and gate ordering proof. · **Use:** Evidence that the V9 closure gate passed on a given commit.
@@ -127,6 +127,12 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`artifacts/v7/mission-dag.json`](../../artifacts/v7/mission-dag.json) — Mission DAG of V7 gaps as nodes/edges (V9 reconstruction, no cleared payment, no model provider configured). · **Use:** order remaining V7 missions by dependency
 - [`artifacts/v7/proof-obligations.json`](../../artifacts/v7/proof-obligations.json) — Large table of proof obligations derived from the constitution with counts of outstanding code-dischargeable items. · **Use:** know which constitutional obligations code can still discharge
 - [`artifacts/v7/resource-allocation.json`](../../artifacts/v7/resource-allocation.json) — V7 resource allocation: allocated vs waiting work with basis and explanation why not expected-value ranked. · **Use:** allocate effort across V7 missions
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn) _(matched by name only)_
 - [`config/omnia-v9/constitution-sources.json`](../../config/omnia-v9/constitution-sources.json) — OMNIA V9 constitution source set (Knowledge Graph, Decision Engine, Learning Engine, Core Data Model) with precedence rules. · **Use:** inputs compiled into OMNIA V9 policy
 - [`config/omnia-v9/policy-projection.json`](../../config/omnia-v9/policy-projection.json) — OMNIA V9 policy projection: rules, resolver facts and Cedar runtime contract. · **Use:** project constitution into Cedar admission policy
 - [`migrations/005_omnia_v9_proof_store.sql`](../../migrations/005_omnia_v9_proof_store.sql) — Migration creating OMNIA V9 content-addressed object and revocation tables · **Use:** proof store for OMNIA V9 kernel

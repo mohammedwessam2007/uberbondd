@@ -6,7 +6,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**105 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**202 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,6 +15,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [.cursor](#-cursor) — 1
 - [actors](#actors) — 5
 - [apps](#apps) — 7
+- [chess](#chess) — 97
 - [data](#data) — 9
 - [deploy](#deploy) — 6
 - [historical-archive](#historical-archive) — 3
@@ -60,6 +61,111 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
 - [`apps/phoenix-mcp/test/native-fixtures.mjs`](../../apps/phoenix-mcp/test/native-fixtures.mjs) — Fixture inputs for the fifteen PHOENIX native atoms used by MCP tests. · **Use:** test data for native atom invocation
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
+
+## chess
+
+**Continuity, memory and handoffs**
+
+- [`chess/final-boss/HANDOFF.md`](../../chess/final-boss/HANDOFF.md) — HANDOFF — CHIMERA "Final Boss" (for the next Claude agent) _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`chess/final-boss/.gitignore`](../../chess/final-boss/.gitignore)
+- [`chess/final-boss/README.md`](../../chess/final-boss/README.md) — CHIMERA — Final Boss ♟️
+- [`chess/final-boss/RESULTS.md`](../../chess/final-boss/RESULTS.md) — CHIMERA — every version and its results
+- [`chess/final-boss/engine/chimera.py`](../../chess/final-boss/engine/chimera.py)
+- [`chess/final-boss/engine/chimera_original.py`](../../chess/final-boss/engine/chimera_original.py)
+- [`chess/final-boss/history/README.md`](../../chess/final-boss/history/README.md) — Development history
+- [`chess/final-boss/history/p1_profile.py`](../../chess/final-boss/history/p1_profile.py)
+- [`chess/final-boss/history/p1_shims.py`](../../chess/final-boss/history/p1_shims.py)
+- [`chess/final-boss/history/p2_blind.py`](../../chess/final-boss/history/p2_blind.py)
+- [`chess/final-boss/history/p2_methods.py`](../../chess/final-boss/history/p2_methods.py)
+- [`chess/final-boss/history/p2_tail.py`](../../chess/final-boss/history/p2_tail.py)
+- [`chess/final-boss/history/p2_winpct.py`](../../chess/final-boss/history/p2_winpct.py)
+- [`chess/final-boss/history/p3_decide.py`](../../chess/final-boss/history/p3_decide.py)
+- [`chess/final-boss/history/p3_gov.py`](../../chess/final-boss/history/p3_gov.py)
+- [`chess/final-boss/history/patch1.py`](../../chess/final-boss/history/patch1.py)
+- [`chess/final-boss/history/patch10.py`](../../chess/final-boss/history/patch10.py)
+- [`chess/final-boss/history/patch12.py`](../../chess/final-boss/history/patch12.py)
+- [`chess/final-boss/history/patch2.py`](../../chess/final-boss/history/patch2.py)
+- [`chess/final-boss/history/patch3.py`](../../chess/final-boss/history/patch3.py)
+- [`chess/final-boss/history/patch5.py`](../../chess/final-boss/history/patch5.py)
+- [`chess/final-boss/history/patch6.py`](../../chess/final-boss/history/patch6.py)
+- [`chess/final-boss/history/patch7.py`](../../chess/final-boss/history/patch7.py)
+- [`chess/final-boss/history/patch8.py`](../../chess/final-boss/history/patch8.py)
+- [`chess/final-boss/history/patch9.py`](../../chess/final-boss/history/patch9.py)
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400.log`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400.log)
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400.pgn`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400.pgn)
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400_clips.pgn`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400_clips.pgn)
+- [`chess/final-boss/results/v0-original/maia_orig.log`](../../chess/final-boss/results/v0-original/maia_orig.log)
+- [`chess/final-boss/results/v0-original/maia_orig.pgn`](../../chess/final-boss/results/v0-original/maia_orig.pgn)
+- [`chess/final-boss/results/v0-original/maia_orig_clips.pgn`](../../chess/final-boss/results/v0-original/maia_orig_clips.pgn)
+- [`chess/final-boss/results/v0-original/orig.log`](../../chess/final-boss/results/v0-original/orig.log)
+- [`chess/final-boss/results/v0-original/orig.pgn`](../../chess/final-boss/results/v0-original/orig.pgn)
+- [`chess/final-boss/results/v0-original/orig_clips.pgn`](../../chess/final-boss/results/v0-original/orig_clips.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new.log`](../../chess/final-boss/results/v1-refactor-trojan/maia_new.log)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_new.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_new_clips.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600.log`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600.log)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600_clips.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/new.log`](../../chess/final-boss/results/v1-refactor-trojan/new.log)
+- [`chess/final-boss/results/v1-refactor-trojan/new.pgn`](../../chess/final-boss/results/v1-refactor-trojan/new.pgn)
+- [`chess/final-boss/results/v1-refactor-trojan/new_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/new_clips.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.log)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400_clips.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.log)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600_clips.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.log)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400_clips.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.log)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.pgn)
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600_clips.pgn)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.log`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.log)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.pgn)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400_clips.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400_clips.pgn)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.log`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.log)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.pgn)
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600_clips.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600_clips.pgn)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400.log`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400.log)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400.pgn)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400_clips.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400_clips.pgn)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600.log`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600.log)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600.pgn)
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600_clips.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600_clips.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.log)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot_clips.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.log)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max_clips.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.log)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.pgn)
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid_clips.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.log)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot_clips.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.log)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max_clips.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.log)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid_clips.pgn)
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/position_gain_sweep.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/position_gain_sweep.log)
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn) _(matched by name only)_
+- [`chess/final-boss/tools/bench_calls.py`](../../chess/final-boss/tools/bench_calls.py)
+- [`chess/final-boss/tools/diag_violence.py`](../../chess/final-boss/tools/diag_violence.py)
+- [`chess/final-boss/tools/gain_sweep.py`](../../chess/final-boss/tools/gain_sweep.py)
+- [`chess/final-boss/tools/report.py`](../../chess/final-boss/tools/report.py)
+- [`chess/final-boss/tools/run_match.py`](../../chess/final-boss/tools/run_match.py)
 
 ## data
 

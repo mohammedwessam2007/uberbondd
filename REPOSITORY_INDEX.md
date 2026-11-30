@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**4982 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**5079 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -34,7 +34,7 @@
 | [.claude/](docs/index/CLAUDE.md) | 43 | Claude Code project instructions, skills, agents and settings. |
 | [services/](docs/index/SERVICES.md) | 23 | Separately deployed small services (UberWarm callbacks, Neon functions). |
 | [migrations/](docs/index/MIGRATIONS.md) | 23 | SQL schema migrations. |
-| [Other top-level directories](docs/index/OTHER.md) | 105 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
+| [Other top-level directories](docs/index/OTHER.md) | 202 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
 
 ## 3. Browse by subject
 
@@ -44,7 +44,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 |---|---:|---|
 | [North Star and life systems](docs/index/DOMAINS.md#north-star-and-life-systems) | 166 | Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models. |
 | [UberMind doctrine and library](docs/index/DOMAINS.md#ubermind-doctrine-and-library) | 67 | UberMind constitutions V4-V10, the Omega46-52 resident cards, the founder 52-concept sources and the grand library archives. |
-| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 381 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
+| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 382 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
 | [History and forensics](docs/index/DOMAINS.md#history-and-forensics) | 280 | Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineage, archived ZIPs and legacy root documents. |
 | [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 274 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
 | [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 380 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
@@ -59,7 +59,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 128 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
 | [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 509 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
 | [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 107 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 90 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 186 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

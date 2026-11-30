@@ -1,0 +1,245 @@
+Model for blitz games already downloaded.
+Model for blitz games loaded to cpu.
+human model loaded: True
+Model for rapid games already downloaded.
+Model for rapid games loaded to cpu.
+    CHIMERA  accuracy=84.6% (plain-average 92.3%)  brilliant=0  great=0  best=17  excellent=6  good=2  inaccuracy=3  mistake=2  blunder=0
+    opponent accuracy=98.2% (plain-average 98.7%)  brilliant=0  great=0  best=25  excellent=4  good=1  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★★★ QUEEN SACRIFICE: Qxd7+ (ply 10)
+    CLIP ★★★ SACRIFICE: Be8+ (ply 30)
+    CLIP ★★★★★ PROMOTE AND SACRIFICE THE NEW QUEEN: g8=Q+ (ply 36)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Na3 (ply 50)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Nb5 (ply 58)
+game 1 chimera=white result=0-1 plies=60
+    ply 10: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 30: CLIP ★★★ SACRIFICE
+    ply 36: CLIP ★★★★★ PROMOTE AND SACRIFICE THE NEW QUEEN
+    ply 50: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 58: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=80.9% (plain-average 91.3%)  brilliant=0  great=0  best=12  excellent=3  good=1  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=99.6% (plain-average 99.7%)  brilliant=0  great=0  best=21  excellent=0  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e5 (ply 9)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bxc3+ (ply 13)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nf6 (ply 15)
+    CLIP ★★★ SACRIFICE: Ne4 (ply 17)
+    CLIP ★★★ SACRIFICE: a5 (ply 19)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Ra7 (ply 21)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Rh6 (ply 23)
+    CLIP ★★★ SACRIFICE: Rd6 (ply 25)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Ba6 (ply 27)
+game 2 chimera=black result=1-0 plies=41
+    ply 9: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 13: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 15: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 17: CLIP ★★★ SACRIFICE
+    ply 19: CLIP ★★★ SACRIFICE
+    ply 21: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 23: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 25: CLIP ★★★ SACRIFICE
+    ply 27: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=78.4% (plain-average 91.3%)  brilliant=0  great=0  best=14  excellent=7  good=1  inaccuracy=1  mistake=3  blunder=0
+    opponent accuracy=97.0% (plain-average 98.3%)  brilliant=0  great=1  best=20  excellent=3  good=2  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e4 (ply 6)
+    CLIP ★★★ SACRIFICE: f6 (ply 16)
+    CLIP ★★★ SACRIFICE: fxe7 (ply 18)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Nf3 (ply 22)
+    CLIP ★★★ SACRIFICE: Ne5 (ply 24)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: d4 (ply 26)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Bg5 (ply 28)
+    CLIP ★★★ SACRIFICE: Bc6 (ply 30)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Bxb7+ (ply 32)
+    CLIP ★★★ SACRIFICE: Nc6 (ply 34)
+    CLIP ★★★ INTERFERENCE: d5 (ply 38)
+    CLIP ★★★ SACRIFICE: Nd2 (ply 50)
+game 3 chimera=white result=0-1 plies=52
+    ply 6: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 16: CLIP ★★★ SACRIFICE
+    ply 18: CLIP ★★★ SACRIFICE
+    ply 22: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 24: CLIP ★★★ SACRIFICE
+    ply 26: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 28: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 30: CLIP ★★★ SACRIFICE
+    ply 32: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 34: CLIP ★★★ SACRIFICE
+    ply 38: CLIP ★★★ INTERFERENCE
+    ply 50: CLIP ★★★ SACRIFICE
+    CHIMERA  accuracy=82.5% (plain-average 93.3%)  brilliant=0  great=0  best=19  excellent=2  good=2  inaccuracy=1  mistake=2  blunder=0
+    opponent accuracy=99.3% (plain-average 99.7%)  brilliant=0  great=0  best=26  excellent=1  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e5 (ply 7)
+    CLIP ★★★ SACRIFICE: b5 (ply 11)
+    CLIP ★★★ SACRIFICE: Bxc3+ (ply 13)
+    CLIP ★★★ SACRIFICE: Nf6 (ply 21)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Kxf6 (ply 29)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: a6 (ply 31)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Ra7 (ply 35)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Rxd6 (ply 39)
+    CLIP ★★★ SACRIFICE: Rc7 (ply 41)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: a5 (ply 43)
+game 4 chimera=black result=1-0 plies=53
+    ply 7: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 11: CLIP ★★★ SACRIFICE
+    ply 13: CLIP ★★★ SACRIFICE
+    ply 21: CLIP ★★★ SACRIFICE
+    ply 29: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 31: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 35: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 39: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 41: CLIP ★★★ SACRIFICE
+    ply 43: CLIP ★★★★ PIECES HANGING EVERYWHERE
+FIRST FIVE: +0 =0 -5  CHIMERA accuracy 82.2%  opponent accuracy 98.6%
+    CHIMERA  accuracy=84.7% (plain-average 93.2%)  brilliant=0  great=0  best=20  excellent=4  good=3  inaccuracy=3  mistake=1  blunder=0
+    opponent accuracy=99.0% (plain-average 99.4%)  brilliant=0  great=0  best=29  excellent=2  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e4 (ply 12)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: hxg7 (ply 16)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bb5 (ply 18)
+    CLIP ★★★ SACRIFICE: exd5 (ply 20)
+    CLIP ★★★ SACRIFICE: c4 (ply 22)
+    CLIP ★★★ CLEARANCE SACRIFICE: c5 (ply 28)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nxf3 (ply 30)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Ba3 (ply 32)
+    CLIP ★★★ SACRIFICE: Ba6 (ply 34)
+    CLIP ★★★ INTERFERENCE: d4 (ply 38)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Nd2 (ply 40)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Re1+ (ply 44)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: a5 (ply 48)
+game 5 chimera=white result=0-1 plies=62
+    ply 12: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 16: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 18: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 20: CLIP ★★★ SACRIFICE
+    ply 22: CLIP ★★★ SACRIFICE
+    ply 28: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 30: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 32: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 34: CLIP ★★★ SACRIFICE
+    ply 38: CLIP ★★★ INTERFERENCE
+    ply 40: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 44: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 48: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    CHIMERA  accuracy=77.7% (plain-average 89.4%)  brilliant=0  great=0  best=10  excellent=0  good=3  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=98.7% (plain-average 99.2%)  brilliant=0  great=0  best=17  excellent=1  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ SACRIFICE: b5 (ply 11)
+    CLIP ★★★ INTERFERENCE: exd3 (ply 15)
+    CLIP ★★★★★ QUEEN SACRIFICE: Qe8 (ply 17)
+    CLIP ★★★ SACRIFICE: Ng4 (ply 23)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: d6 (ply 25)
+    CLIP ★★★ SACRIFICE: Bg4 (ply 27)
+game 6 chimera=black result=1-0 plies=35
+    ply 11: CLIP ★★★ SACRIFICE
+    ply 15: CLIP ★★★ INTERFERENCE
+    ply 17: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 23: CLIP ★★★ SACRIFICE
+    ply 25: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 27: CLIP ★★★ SACRIFICE
+    CHIMERA  accuracy=87.8% (plain-average 96.2%)  brilliant=0  great=0  best=44  excellent=4  good=2  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=99.1% (plain-average 99.6%)  brilliant=0  great=1  best=50  excellent=2  good=1  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★★★ QUEEN SACRIFICE: Qxg4 (ply 8)
+    CLIP ★★★ SACRIFICE: b4 (ply 12)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: e6 (ply 16)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: exf7+ (ply 18)
+    CLIP ★★★ SACRIFICE: h5 (ply 28)
+    CLIP ★★★ CLEARANCE SACRIFICE: Nf3 (ply 32)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: e6 (ply 36)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: d3 (ply 40)
+    CLIP ★★★★★ PROMOTE AND SACRIFICE THE NEW QUEEN: e8=Q+ (ply 56)
+game 7 chimera=white result=0-1 plies=108
+    ply 8: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 12: CLIP ★★★ SACRIFICE
+    ply 16: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 18: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 28: CLIP ★★★ SACRIFICE
+    ply 32: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 36: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 40: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 56: CLIP ★★★★★ PROMOTE AND SACRIFICE THE NEW QUEEN
+    CHIMERA  accuracy=79.9% (plain-average 90.6%)  brilliant=0  great=0  best=10  excellent=4  good=1  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=99.1% (plain-average 99.3%)  brilliant=0  great=0  best=17  excellent=3  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e5 (ply 9)
+    CLIP ★★★ SACRIFICE: Bxc3+ (ply 13)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Rh7 (ply 19)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: e2 (ply 21)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: d5 (ply 23)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bg4 (ply 25)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: h4 (ply 27)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: b4 (ply 29)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Ke7 (ply 31)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nd7 (ply 33)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nb8 (ply 35)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: h3 (ply 37)
+game 8 chimera=black result=1-0 plies=39
+    ply 9: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 13: CLIP ★★★ SACRIFICE
+    ply 19: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 21: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 23: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 25: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 27: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 29: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 31: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 33: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 35: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 37: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    CHIMERA  accuracy=68.5% (plain-average 72.6%)  brilliant=0  great=0  best=0  excellent=1  good=1  inaccuracy=3  mistake=2  blunder=0
+    opponent accuracy=99.5% (plain-average 99.5%)  brilliant=0  great=0  best=7  excellent=0  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ SACRIFICE: Bxd7+ (ply 10)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: h5 (ply 12)
+game 9 chimera=white result=0-1 plies=14
+    ply 10: CLIP ★★★ SACRIFICE
+    ply 12: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=74.5% (plain-average 87.6%)  brilliant=0  great=0  best=5  excellent=3  good=2  inaccuracy=1  mistake=2  blunder=0
+    opponent accuracy=99.4% (plain-average 99.4%)  brilliant=0  great=0  best=14  excellent=0  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★ CLEARANCE SACRIFICE: e5 (ply 9)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bxc3+ (ply 13)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nf6 (ply 15)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: h4 (ply 17)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: h3 (ply 19)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: exd4 (ply 23)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: d3 (ply 25)
+game 10 chimera=black result=1-0 plies=27
+    ply 9: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 13: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 15: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 17: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 19: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 23: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 25: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=74.8% (plain-average 88.0%)  brilliant=0  great=0  best=9  excellent=1  good=1  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=99.2% (plain-average 99.4%)  brilliant=0  great=1  best=14  excellent=0  good=0  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★★★ QUEEN SACRIFICE: Qxg4 (ply 8)
+    CLIP ★★★ SACRIFICE: b4 (ply 12)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bxc6+ (ply 14)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: fxe5 (ply 16)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: d4 (ply 18)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Kd2 (ply 20)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: e6 (ply 22)
+game 11 chimera=white result=0-1 plies=30
+    ply 8: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 12: CLIP ★★★ SACRIFICE
+    ply 14: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 16: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 18: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 20: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 22: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    CHIMERA  accuracy=70.3% (plain-average 76.6%)  brilliant=0  great=0  best=1  excellent=1  good=1  inaccuracy=4  mistake=1  blunder=0
+    opponent accuracy=95.8% (plain-average 97.3%)  brilliant=0  great=0  best=7  excellent=0  good=2  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Rh6 (ply 9)
+    CLIP ★★★ SACRIFICE: Be3 (ply 13)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: b4 (ply 15)
+game 12 chimera=black result=1-0 plies=17
+    ply 9: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 13: CLIP ★★★ SACRIFICE
+    ply 15: CLIP ★★★★ PIECES HANGING EVERYWHERE
+results {'loss': 12}
+sacrifices per game [4, 9, 11, 8, 12, 5, 6, 9, 2, 7, 5, 3]
+openings (book moves played) {}
+clips 95 (6 five-star) -> results/maia_bloodbath2400_clips.pgn
+score 0.000 vs Maia-2 2400
+total CHIMERA  accuracy=78.7%   brilliant=0  great=0  best=161  excellent=36  good=20  inaccuracy=26  mistake=23  blunder=0
+total opponent accuracy=98.7%   brilliant=0  great=3  best=247  excellent=16  good=6  inaccuracy=0  mistake=0  blunder=0
+artist moves 0% of CHIMERA's moves; distinct motifs 60
+pgn results/maia_bloodbath2400.pgn
+move sources {'bloodbath': 266}
+motif families per game (target): {'tal_sacrifice': '6.8 (5.5)', 'panic_trap': '0.0 (4.5)', 'pin_battery': '1.6 (5.1)', 'underpromotion': '0.2 (2.4)'}
+family weight multipliers: {'pin_battery': 2.5, 'underpromotion': 2.5, 'tal_sacrifice': 0.5, 'panic_trap': 2.5}
+motifs {'complexity': 266, 'intuition': 197, 'initiative': 180, 'net_control': 168, 'mobility': 140, 'king_safety_asym': 139, 'follow_through': 136, 'loose_pieces': 134, 'heresy': 111, 'sacrifice': 81, 'engine_tell': 69, 'king_ring': 57, 'flank_space': 47, 'escape_cut': 41, 'optical_illusion': 40, 'pawn_storm': 39, 'sac_chain': 38, 'gambit_offer': 36, 'coordination': 29, 'ghost_chain': 29, 'desperado': 28, 'quiet_shock': 27, 'delayed_castle': 24, 'iqp_activity': 24, 'legal_collapse': 22, 'perpetual_hunt': 22, 'heavy_restrict': 19, 'passed_pawn': 17, 'shuffle': 16, 'discovered': 14, 'clearance_sac': 14, 'slow_squeeze': 13, 'colour_complex': 13, 'pawn_break': 13, 'bishop_pair': 13, 'development': 13, 'inverted_centre': 11, 'tension_hold': 10, 'doubled_opener': 10, 'fork': 10, 'punish_passive': 10, 'king_hunt': 8, 'zwischenzug': 8, 'overload': 6, 'minority_attack': 6, 'piece_retention': 6, 'interference': 6, 'counter_preempt': 5, 'queen_sac': 4, 'rook_lift': 3, 'cross_fire': 3, 'imbalance': 2, 'back_rank': 2, 'conveyor': 2, 'pin': 2, 'skewer': 2, 'open_file_rook': 2, 'alekhine_gun': 1, 'undermine': 1, 'exchange_sac': 1}

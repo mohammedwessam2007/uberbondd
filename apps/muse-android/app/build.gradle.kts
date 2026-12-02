@@ -43,7 +43,14 @@ android {
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
-tasks.withType<Test>().configureEach { systemProperty("museLive", project.findProperty("museLive") ?: "false") }
+tasks.withType<Test>().configureEach {
+    systemProperty("museLive", project.findProperty("museLive") ?: "false")
+    systemProperty("museBench", project.findProperty("museBench") ?: "false")
+    systemProperty("museBenchModel", project.findProperty("museBenchModel") ?: "mistralai/mistral-nemo")
+    systemProperty("museBenchChaos", project.findProperty("museBenchChaos") ?: "0.6")
+    systemProperty("museBenchTag", project.findProperty("museBenchTag") ?: "")
+    testLogging { showStandardStreams = project.hasProperty("museBench") }
+}
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 

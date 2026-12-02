@@ -64,3 +64,13 @@ Checkpointed as each lane lands so a usage cut loses nothing.
 - Winnr evidence: human-phenotype canary 2/3 Gmail inbox; 2 of 3 pilot mailboxes usable, 1 quarantined. 4 UK Companies-House-verified agency candidates.
 - Egypt sender legal status (PDPL 151/2020, EDM licensing) unresolved; a lawyer quote of $1,200 is recorded.
 - RISKS: personal Gmail addresses hard-coded in 4 files; blind tunnel token in WebSocket subprotocol; Oct 4 Intelo send UNKNOWN_0_OR_1.
+
+## Slice 1 (Jul 14 – Aug 22)
+- Catalog ranked offers with Upwork signals: paid-media revenue assurance ($99/$250/$600), AI-automation reliability ($150/$350/$3,000), conversational-funnel audit ($75/$150/$99 mo); each with 7-day experiment + kill conditions. No code yet for the GA4/GTM/pixel audit itself → small build next to the defect engine.
+- Evidence-first lead-qualification library (lead-generation 635, evidence reconciliation 391, planner, qualification, gate; 87 tests pass without pg) → library/API (E); model verdict can never promote a prospect.
+- 57-program AI/compute credit directory `src/ai-access-opportunity-registry.mjs` (1,633 lines, 22/22) → dataset/newsletter (F) and cuts own compute cost; data dated 21 Aug (stale).
+- Creator price anchors (CREATOR_CLAIM): voice receptionist $2,500/mo, missed-call text-back $500, review mgmt $750, estimate follow-up $700…
+- OMNIA V9 exactly-once external-effect engine (~1,000 lines + Gmail/Postal adapters 15/15) → publishable library (E), effort 15+ days.
+- RISK (lead should re-check): `classifyInboundEvent("Not interested, please remove me from your list")` without List-Unsubscribe header → unknown/low → missed opt-out = compliance risk in `inbound-feedback-kernel.mjs`.
+- DEAD: service-sku-compiler, delivery-acceptance-truth, 08-17 spine (deleted), capital allocator, agent-model-router (caller numbers).
+- LEAD-VERIFIED: `classifyInboundEvent({text:"Not interested, please remove me from your list"})` returns `{"category":"unknown","confidence":"low"}` → plain-language opt-outs are missed. Must fix before any send.

@@ -36,3 +36,11 @@ Checkpointed as each lands. Claims carry the scout's URLs; UNVERIFIED where the 
 - Paddle: Egypt appears in a sales-country table; payout to Egypt UNVERIFIED.
 - PayPal/Payoneer/Wise/Upwork Egypt status UNVERIFIED on official pages; repo records Contra support (6 Oct) confirming Egyptian SWIFT payout.
 - FX: export-proceeds rules (Ministerial Decision 235/2013) may require receipt via an Egyptian bank; whether it covers services is UNVERIFIED → ask a bank/lawyer.
+
+## Scout 7: Egypt/Gulf local buyers (resumed after limit)
+- Local rails are NOT the easy exit: Paymob/Kashier list 2.75% + EGP 3 per card (startupik 2026 guide) but sole-proprietor onboarding is UNVERIFIED; Fawry is cash/bill-pay; InstaPay is person-to-person (no merchant route for individuals found); Moyasar (KSA) requires a Saudi commercial registration/freelance licence + Saudi bank; Wise reportedly cannot hold/send EGP; Payoneer available in Egypt per a competitor blog (UNVERIFIED on its own site).
+- Demand anchors (USD, no local EGP/SAR prices found): Arabic/WhatsApp AI chat apps for Shopify at $4.99–$79.68/mo (Shatr $10, Zellio $19, Trabot $35, Zipchat $49, Karam $79.68); Fiverr WhatsApp-chatbot gigs $50–200.
+- Arabic competitors funded: Faheemly, Comniq, Wittify (Riyadh, 25 dialects), DXwand (Cairo), Arabic.AI, OpenCX ($7M, Jan 2026).
+- Mandatory-demand hooks: Egypt PDPL executive-regs one-year grace period ended about 31 Oct/1 Nov 2026 (cms.law, kennedyslaw); KSA ZATCA Wave 25 deadline 1 Feb 2027 (EY); UAE e-invoicing pilot Jul 2026, large firms live 1 Jan 2027 (Gulf News, KPMG).
+- Scout's ranking: (1) done-for-you Arabic WhatsApp/web lead agent for Gulf-facing Shopify/Zid stores and clinics, $300–500 setup + $99–149/mo; (2) PDPL consent audit for Egyptian SMEs using AI chatbots, $150–300 (demand UNVERIFIED); (3) e-invoice integration needs an accredited-provider partner.
+- Failure risk (the scout's and ours): payment receipt — no confirmed lawful inbound rail for an Egypt-resident individual. Confirm with an Egyptian accountant before selling.

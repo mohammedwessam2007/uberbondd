@@ -14,3 +14,25 @@ Checkpointed as each lands. Claims carry the scout's URLs; UNVERIFIED where the 
 - Agentic commerce is early: Visa Intelligent Commerce Connect pilot (Apr 2026) reported "hundreds" of controlled agent transactions; OpenAI Instant Checkout (Sep 2025) reportedly shifting to merchant SDK (single vendor blog, UNVERIFIED).
 - Niche angle that survives: local home services — "can an AI agent book your HVAC visit?" Telnyx survey (n=107) 60.8% prefer AI voice booking over web form (vendor survey). Fix list must target ServiceTitan/Housecall Pro.
 - Verdict: do not sell agent readiness alone; bundle it into the local lead-capture defect monitor as an extra finding class. Price idea $149–299 one-time, $39–79/mo monitor.
+
+## Scout 1: verified lead-path defect market
+- Form-only monitors are cheap: MoniForm $10–30/mo, FormPulse $12 ($49 agency), Form Cowboy $9–29, FormReceipt $10, DidMyFormSend €2/form. Call tracking/AI receptionists: CallRail from $50–150/mo, Smith.ai $95–800, AnswerBot $129, NextPhone $199, Podium $250–999+.
+- No vendor found combining tap-to-call number matching + form delivery + LocalBusiness schema in one monitor (UNVERIFIED gap = the differentiator).
+- Apify audit actors $3–35 per 1,000; 100,000+ actors → discovery is hard; generic crawl reports are commodity.
+- Failure-rate evidence is weak (one vendor claim: tap-to-call failed on 33% of sites; method unknown) → publish our own measured sample (e.g. 500 sites, checked twice) as proof AND marketing.
+- Price idea: $19–29/site/mo monitor; agency white-label $12–18/site/mo (agency resells $35–60).
+
+## Scout 2: lawful-email compliance API + claim linter
+- Direct competitors exist: Apify "Cold Email Compliance Check" ($30 per 1,000 checks, PECR/UK GDPR/CAN-SPAM/CASL), Apify "Cold Email Law Checker", Precleared MCP (free tier).
+- Enforcement is real: ICO fines Jan 2026 (Allay Claims £120k, ZMLUK £105k), May 2026 (KRA £300k); FTC Operation AI Comply continuing; EU AI Act Art. 50 transparency in force 2 Aug 2026; Gmail bulk-sender enforcement (one-click unsubscribe, SPF/DKIM/DMARC).
+- AI SDRs (11x, Artisan, AiSDR $250–2,500/mo) — no evidence they gate claims/routes (UNVERIFIED).
+- Risk: it's a feature, AI SDR vendors can bundle it; legal-adjacent liability. Price idea $0.02–0.04/check, $29/$99/$299 tiers.
+- Note: this scout made one accidental remote-session call that was denied and created nothing.
+
+## Scout 3: Egypt payout rails (official pages where verified)
+- VERIFIED: Lemon Squeezy is "no longer accepting new sign-ups and will shut down on March 31, 2027" (docs.lemonsqueezy.com supported-countries) → the repo's Lite checkout/webhook path on Lemon Squeezy is a dead end.
+- VERIFIED: Apify pays via PayPal/Wise ($20 min) or other ($100 min), 20% commission, KYC; Egypt not named.
+- Stripe Global Payouts lists Egypt as a recipient country (platform-sent only).
+- Paddle: Egypt appears in a sales-country table; payout to Egypt UNVERIFIED.
+- PayPal/Payoneer/Wise/Upwork Egypt status UNVERIFIED on official pages; repo records Contra support (6 Oct) confirming Egyptian SWIFT payout.
+- FX: export-proceeds rules (Ministerial Decision 235/2013) may require receipt via an Egyptian bank; whether it covers services is UNVERIFIED → ask a bank/lawyer.

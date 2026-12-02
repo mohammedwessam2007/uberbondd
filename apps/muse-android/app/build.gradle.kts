@@ -16,8 +16,8 @@ android {
         applicationId = "com.uberbond.muse"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {
@@ -43,6 +43,8 @@ android {
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
+tasks.withType<Test>().configureEach { systemProperty("museLive", project.findProperty("museLive") ?: "false") }
+
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
@@ -56,4 +58,5 @@ dependencies {
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
 }

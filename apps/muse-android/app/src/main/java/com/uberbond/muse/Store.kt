@@ -7,6 +7,8 @@ import java.io.File
 
 data class SavedIdea(val id: Long, val time: Long, val mode: String, val topic: String, val text: String)
 
+enum class WebMode { OFF, AUTO, ALWAYS }
+
 data class Settings(
     val modelUri: String = "",
     val modelPath: String = "",
@@ -25,7 +27,16 @@ data class Settings(
     val customDomains: String = "",
     val secureScreen: Boolean = true,
     val biometricLock: Boolean = false,
+    val webMode: WebMode = WebMode.AUTO,
+    val askBeforeSearch: Boolean = false,
+    val braveKey: String = "",
+    val searxUrl: String = "",
+    val useWikipedia: Boolean = true,
+    val useNews: Boolean = true,
+    val useHackerNews: Boolean = true,
 ) {
+    fun webConfig() = WebConfig(braveKey.trim(), searxUrl.trim(), useWikipedia, useNews, useHackerNews)
+
     fun sampling(): Sampling = if (!advanced) Sampling.fromChaos(chaos) else
         Sampling(temperature, minP, topP, xtcProbability, 0.1f, repeatPenalty, presencePenalty)
 }
@@ -55,6 +66,13 @@ class Store(private val ctx: Context) {
             customDomains = prefs.getString("customDomains", d.customDomains)!!,
             secureScreen = prefs.getBoolean("secureScreen", d.secureScreen),
             biometricLock = prefs.getBoolean("biometricLock", d.biometricLock),
+            webMode = runCatching { WebMode.valueOf(prefs.getString("webMode", d.webMode.name)!!) }.getOrDefault(d.webMode),
+            askBeforeSearch = prefs.getBoolean("askBeforeSearch", d.askBeforeSearch),
+            braveKey = prefs.getString("braveKey", d.braveKey)!!,
+            searxUrl = prefs.getString("searxUrl", d.searxUrl)!!,
+            useWikipedia = prefs.getBoolean("useWikipedia", d.useWikipedia),
+            useNews = prefs.getBoolean("useNews", d.useNews),
+            useHackerNews = prefs.getBoolean("useHackerNews", d.useHackerNews),
         )
     }
 
@@ -67,6 +85,9 @@ class Store(private val ctx: Context) {
             .putFloat("xtc", s.xtcProbability).putFloat("repeat", s.repeatPenalty).putFloat("presence", s.presencePenalty)
             .putString("persona", s.persona).putString("customDomains", s.customDomains)
             .putBoolean("secureScreen", s.secureScreen).putBoolean("biometricLock", s.biometricLock)
+            .putString("webMode", s.webMode.name).putBoolean("askBeforeSearch", s.askBeforeSearch)
+            .putString("braveKey", s.braveKey).putString("searxUrl", s.searxUrl)
+            .putBoolean("useWikipedia", s.useWikipedia).putBoolean("useNews", s.useNews).putBoolean("useHackerNews", s.useHackerNews)
             .apply()
     }
 

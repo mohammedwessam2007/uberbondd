@@ -120,11 +120,25 @@ private fun MuseScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     LaunchedEffect(vm.feed.size, vm.feed.lastOrNull()?.text?.length) {
         if (vm.feed.isNotEmpty()) list.scrollToItem(vm.feed.size - 1)
     }
+    vm.pendingQuery?.let { q ->
+        var edited by remember(q) { mutableStateOf(q) }
+        AlertDialog(onDismissRequest = { vm.answerQuery(null) },
+            title = { Text("Search the web for this?") },
+            text = { Column {
+                Text("Only this text leaves your phone.", style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(edited, { edited = it }, Modifier.fillMaxWidth())
+            } },
+            confirmButton = { Button(onClick = { vm.answerQuery(edited) }) { Text("Search") } },
+            dismissButton = { TextButton(onClick = { vm.answerQuery(null) }) { Text("Skip") } })
+    }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (vm.modelName.isEmpty()) "No model" else vm.modelName, style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.weight(1f), maxLines = 1)
-            Text(if (vm.generating) vm.speed else vm.status, style = MaterialTheme.typography.labelSmall)
+            Text(if (vm.generating) vm.speed.ifEmpty { vm.status } else vm.status, style = MaterialTheme.typography.labelSmall)
+            AssistChip(onClick = vm::cycleWebMode, modifier = Modifier.padding(start = 8.dp),
+                leadingIcon = { Icon(if (vm.settings.webMode == WebMode.OFF) Icons.Filled.CloudOff else Icons.Filled.Public, null, Modifier.size(18.dp)) },
+                label = { Text("Web: " + vm.settings.webMode.name.lowercase().replaceFirstChar { it.uppercase() }) })
             IconButton(onClick = vm::clearFeed) { Icon(Icons.Filled.DeleteSweep, "Clear") }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
@@ -166,6 +180,22 @@ private fun MuseScreen(vm: MuseViewModel, openSettings: () -> Unit) {
 
 @Composable
 private fun FeedCard(item: FeedItem, vm: MuseViewModel, ctx: Context, onMutate: (String) -> Unit) {
+    if (item.kind == Kind.NOTE) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Public, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.tertiary)
+                Text(" " + item.text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+            }
+            item.sources.forEachIndexed { i, r ->
+                TextButton(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.url))) },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)) {
+                    Text("[${i + 1}] ${r.title.take(80)} · ${r.source}${if (r.date.isNotBlank()) " · " + r.date else ""}",
+                        style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                }
+            }
+        }
+        return
+    }
     val user = item.kind == Kind.USER
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = if (user) Alignment.End else Alignment.Start) {
         if (!user) Text(item.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -286,8 +316,23 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         Text("Your own collision domains (one per line, mixed with ${Prompts.DOMAINS.size} built-in)", style = MaterialTheme.typography.labelLarge)
         OutlinedTextField(s.customDomains, { vm.update(s.copy(customDomains = it)) }, Modifier.fillMaxWidth().heightIn(min = 100.dp))
 
+        Section("Web (fresh information)")
+        Text("The AI runs on this phone. When it needs current facts it writes a search query; only that query and plain page requests leave the phone. Your ideas, vault and conversation never do.",
+            style = MaterialTheme.typography.bodySmall)
+        Choice("Web access", WebMode.entries.toList(), s.webMode) { vm.update(s.copy(webMode = it)) }
+        Text("Auto: the model decides when it needs to search. Always: search for every message.", style = MaterialTheme.typography.bodySmall)
+        Toggle("Ask me before each search (edit the query)", s.askBeforeSearch) { vm.update(s.copy(askBeforeSearch = it)) }
+        Toggle("Wikipedia", s.useWikipedia) { vm.update(s.copy(useWikipedia = it)) }
+        Toggle("World news (GDELT, last 3 months)", s.useNews) { vm.update(s.copy(useNews = it)) }
+        Toggle("Tech news (Hacker News)", s.useHackerNews) { vm.update(s.copy(useHackerNews = it)) }
+        Text("Optional full-web search:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+        OutlinedTextField(s.braveKey, { vm.update(s.copy(braveKey = it)) }, Modifier.fillMaxWidth(),
+            label = { Text("Brave Search API key (free monthly credit)") }, singleLine = true)
+        OutlinedTextField(s.searxUrl, { vm.update(s.copy(searxUrl = it)) }, Modifier.fillMaxWidth(),
+            label = { Text("Your SearXNG URL (JSON enabled)") }, singleLine = true)
+
         Section("Privacy")
-        Text("This app has no internet permission: Android blocks it from sending anything. Ideas are stored only in its private storage and excluded from cloud backup.",
+        Text("The only network code is web search (above). Ideas, vault and settings stay in the app's private storage and are excluded from cloud backup.",
             style = MaterialTheme.typography.bodySmall)
         Toggle("Hide from screenshots and recent-apps preview", s.secureScreen) { vm.update(s.copy(secureScreen = it)); applySecure(it) }
         Toggle("Require fingerprint / PIN to open", s.biometricLock) { vm.update(s.copy(biometricLock = it)) }

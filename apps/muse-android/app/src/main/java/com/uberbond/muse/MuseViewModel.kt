@@ -9,16 +9,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.LocalDate
 
 enum class Kind { USER, MUSE, NOTE }
 
 data class FeedItem(
     val id: Long, val kind: Kind, val mode: Mode, val label: String, val text: String,
-    val topic: String = "", val done: Boolean = true,
+    val topic: String = "", val done: Boolean = true, val sources: List<WebResult> = emptyList(),
 )
 
 class MuseViewModel(app: Application) : AndroidViewModel(app) {
@@ -32,6 +34,16 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
     var modelBusy by mutableStateOf(false); private set
     var status by mutableStateOf(""); private set
     var speed by mutableStateOf(""); private set
+    /** Non-null while the user is asked to approve/edit a search query. */
+    var pendingQuery by mutableStateOf<String?>(null); private set
+    private var queryAnswer: CompletableDeferred<String?>? = null
+
+    fun answerQuery(q: String?) { pendingQuery = null; queryAnswer?.complete(q?.trim()?.ifBlank { null }) }
+
+    fun cycleWebMode() {
+        val next = WebMode.entries[(settings.webMode.ordinal + 1) % WebMode.entries.size]
+        update(settings.copy(webMode = next))
+    }
 
     @Volatile private var cancel = false
     private var nextId = System.currentTimeMillis()
@@ -105,7 +117,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- generation ----------
 
-    fun stop() { cancel = true }
+    fun stop() { cancel = true; if (pendingQuery != null) answerQuery(null) }
 
     fun send(input: String) {
         val text = input.trim()
@@ -115,10 +127,15 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
         val history = if (m == Mode.CHAT) feed.filter { it.mode == Mode.CHAT && it.kind != Kind.NOTE }
             .map { Turn(if (it.kind == Kind.USER) "user" else "assistant", it.text) } else emptyList()
         feed += FeedItem(nextId++, Kind.USER, m, m.title, text, topic = text)
-        val steps = Prompts.build(m, text, settings.persona, settings.customDomains, history)
+        var steps = Prompts.build(m, text, settings.persona, settings.customDomains, history)
         generating = true
         cancel = false
         viewModelScope.launch {
+            val web = if (settings.webMode == WebMode.OFF) null else webResearch(text)
+            if (web != null && web.sources.isNotEmpty()) steps = steps.map { st ->
+                if (st.label == "Synthesis") st else st.copy(turns = st.turns.dropLast(1) +
+                    st.turns.last().copy(content = WebSearch.augment(st.turns.last().content, web, LocalDate.now())))
+            }
             val notes = mutableListOf<Pair<String, String>>()
             for (raw in steps) {
                 if (cancel) break
@@ -128,6 +145,32 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
             }
             generating = false
         }
+    }
+
+    /** Lets the on-phone model decide whether to search, then fetches and reads results. */
+    private suspend fun webResearch(text: String): WebContext? {
+        val decide = StringBuilder()
+        status = "Thinking about searching…"
+        NativeEngine.generate(WebSearch.decisionPrompt(text, LocalDate.now()),
+            Sampling(0.2f, 0.05f, 1f, 0f, 0.1f, 1.0f, 0f), 256) { decide.append(it); !cancel }
+        var query = WebSearch.parseDecision(decide.toString())
+        if (query == null && settings.webMode == WebMode.ALWAYS) query = text.take(150)
+        if (query == null || cancel) { status = "Ready"; return null }
+        if (settings.askBeforeSearch) {
+            val answer = CompletableDeferred<String?>()
+            queryAnswer = answer
+            pendingQuery = query
+            query = answer.await() ?: run { status = "Ready"; return null }
+        }
+        val id = nextId++
+        feed += FeedItem(id, Kind.NOTE, mode, "Web", "Searching: $query", done = false)
+        status = "Searching the web…"
+        val ctx = withContext(Dispatchers.IO) { runCatching { WebSearch.gather(query, settings.webConfig()) }.getOrNull() }
+        val found = ctx?.sources.orEmpty()
+        replace(id) { it.copy(text = if (found.isEmpty()) "Searched: $query (no results or offline, answering from memory)"
+            else "Searched: $query · read ${found.size} sources", done = true, sources = found) }
+        status = "Ready"
+        return ctx
     }
 
     private suspend fun runStep(step: Step, m: Mode, topic: String): String {

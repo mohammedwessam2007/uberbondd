@@ -1,0 +1,50 @@
+# Money sweep ledger (wave 1: Sonnet archaeologists over day reports)
+Checkpointed as each lane lands so a usage cut loses nothing.
+
+## Slice 7 (Sep 18–27)
+- NEW GEM: recipient eligibility compiler `src/uberoutbound-recipient-eligibility.mjs` (427 lines, 14/14 tests, jurisdiction rules US/GB/CA/AU/DE/CH/SA/EG with regulator URLs) → rail E "can I email this person?" API/MCP. Readiness 60.
+- NEW GEM: consent-bridge cards/letters + lawful channel router (`consent-bridge-letter.mjs`, `evidence-beacon.mjs`, `lawful-channel-router.mjs`) → the $0, no-cold-email first-touch path (prospect types a code). Readiness 55.
+- Market data (dated 26–27 Sep): Cold Mail Server ~$2.50/seat, EmailPal $69/50 mailboxes, Maildoso $2.50, OutInfra/Mailpool/Google AUPs forbid unsolicited bulk (`docs/OUTREACH_PROVIDER_REALITY_2026-09-27.md`).
+- RISK: Egypt-based sender → every cold recipient HOLD under the eligibility rules (PDPL Arts 17–18); 28 GoDaddy lookalike domains = 0/30 MX/SPF/DKIM; founder name hard-coded in mail-cell bootstrap; reply-taxonomy bug ("Yes, send me more details" → objection).
+- DEAD: UberMail/AgentMail clone (in-memory only), UberWatt, 890 "realization closure" (self-attested).
+
+## Slice 8 (Sep 28 – Oct 1)
+- Priced 4-offer ladder is wired into the live send pipeline (`uberreply-four-offer-genome.mjs` 730 lines + `uberreply-prework-artifact.mjs`; 29/29 tests). Only offer 1 has a fulfillment engine (the defect engine). Offers 2 (AI agent release gate $3–4k) and 4 (GCC Arabic booking parity) are unbuilt → sell as concierge pilots first.
+- Winnr stack (adapter, encrypted credential import, procurement gate, webhooks `api/webhooks/winnr.mjs`): 41/41 tests, wired. Winnr facts recorded: Startup $69/mo for 50 mailboxes, warming $0.60/mailbox, Egypt cards accepted, no KYC.
+- Spend-capped OpenAI-compatible gateway `/api/typingmind/infinite-opus/v1/chat/completions` (routes in server.mjs, 44/44 tests) → internal cost saver; possible "budget-capped LLM gateway" product (crowded market).
+- Deferred-compute planner (219 lines, 6/6, 0 importers) → small npm/MCP "LLM batch/flex cost planner".
+- RISKS: `scripts/infinite-opus-crown-autofinish.mjs:345` falls back to a literal approval string `'owner-approved-usd20-runtime'` when no paid authorization object is passed; `server.mjs` ~1291/1314 has an env-triggered paid startup path and trigger endpoint with no test. One 1 Oct Opus charge unreconciled ($0.01347 recorded). Never use the circular "33,333x" in buyer-facing claims.
+- DEAD: Crown/APEX/scoreboard cognition modules (self-scored), decision-franchise "million benchmark".
+
+## Slice 3 (Sep 2–5)
+- NEW GEM: ServiceTitan-ecosystem agency prospect list `artifacts/world-brain-field-mission-2026-09-01/` — 12 ranked US home-service marketing agencies (first five: Kickcharge, Lemon Seed, Hook, Footbridge, Titan Wizards) + 9 rejected competitors with sources, plus a compliance decision file (SPF/DKIM/DMARC, footer, suppression, CAN-SPAM, Gmail/Yahoo 0.3% complaint ceiling).
+- Only real buyer-signal log: 3 emails on 4 Sep (Lemon Seed, Moovsoon, Driive) from a Gmail account → 0 replies, $0 (`artifacts/commercial/first-money-partner-canary-2026-09-04.json`).
+- Free-ESP registry: 16 providers, 14 PROHIBIT cold B2B.
+- Proposal acceptance engine (278 lines, tests pass) → small "AI-slop email linter" utility (E).
+- DEAD: Gamechanger mesh (0 signals, substring scoring), open-model universe, frontier/GENESIS layers, mutation war (repo-specific).
+
+## Slice 4 (Sep 6–9)
+- PayPal first-cash spine is BUILT end to end: order → capture → webhook signature verified via PayPal API → enqueue paid-sprint fulfillment (`paypal-payment-truth-core.mjs` 1122 lines; 7/7, 6/6, 6/6, 9/9, 2/2 tests). Needs PayPal live credentials/KYC; Egypt merchant receiving NOT_PROVEN; `vercel.json` has no route for `api/webhooks/paypal.mjs` (portable-server mounts it).
+- Portable backend (Docker Compose: Postgres, web, worker, PayPal routes) — never run.
+- Durable scheduler occurrence cursor (7/7) → enables recurring monitors (rail D).
+- HIDDEN, BRANCH-ONLY: marketplace inbound research (Upwork Project Catalog + Contra) in commit 1256872b0 `artifacts/cash-first/inbound-marketplace-route-research-2026-09-07.json` — absent at HEAD. Idea: list the sprint on marketplaces instead of cold email.
+- RISK: self-maintainer can auto-merge to the repo; branch-only artifacts lost if branches pruned.
+- DEAD: Ultimate Graph, Deep Atlas, Wessam, C11–C26 tribunals, PCE organs (no consumers).
+
+## Slice 10 (Oct 17 – Nov 15)
+- FALSIFIER for the defect engine (from `inquiry-path-coherence-field-2026-10-21.json`): 2/8 random calibration sites had assertable defects, BUT the 5 agency candidates and their named clients showed NONE; the receipt itself says no defect-based first touch is supported for the top candidate. Market: audited prospect data sells at $7/1,000 on Apify (2 users); audit SaaS €99/mo, $49–79/mo, $5/site. → Do not sell "audit data"; sell verified loss + fix/monitor to the business, and measure yield at scale first.
+- Wealth Atlas: 225 DIRECT+buildable-now ideas, 196 with a stated price ($19–$2,000). `realityCatalogue` = 48 lawful mechanisms with crowding/capital/solo-feasibility and dated sources.
+- Money-entry rails for Egypt (`src/money-entry-rails.mjs`): Stripe UNSUPPORTED, crypto LEGALLY_BLOCKED, Apify/PayPal/Upwork PLAUSIBLE, Payoneer/Paddle UNVERIFIED. Apify: 20% fee, PayPal/Wise $20 min, KYC.
+- Single Audit radar (5/5 tests): real public-data engine; tournament p50 $0/mo; next step = hand-resolved 15-entity list + CPA willingness probe.
+- uberwarm-callback sidecar (signed webhook → suppression, RFC 8058 unsubscribe) + send gate/one-shot ledger (69/69, 5/5).
+- BobWork: 12 of 20 mailboxes enrolled in free warmup; readiness snapshot 0/53 eligible to send.
+- RISKS: `artifacts/receipts/uberwarm-bobwork-12-enrolled-2026-10-21.json` has the account email + 12 mailbox addresses + a Railway deployment ID in a PUBLIC repo; NEU205 docs reference private exam/book ZIPs (copyright); `src/uberwarm-ingress-fence.mjs:95` staleness check can never fire.
+- DEAD: crypto carry (17 experiments rejected), selling audit leads on price, breakage-arbitrage actors, novation radar, Stripe/crypto rails.
+
+## Slice 6 (Sep 14–17)
+- NEW GEM: native lead-list stack (`uberbond-native-lead-ops.mjs` 413 lines on `lead-generation.mjs`, `discovery.mjs` OSM Overpass, robots/SSRF-safe auditor; 6/6 tests, server routes `/api/leadgen/*`) → free lawful "local-business list with website evidence" (A/B). No vendor integration (subject line "Apollo-style" overstates).
+- Self-serve ladder `src/revenue-offers.mjs` + `/api/public/checkout`, `/offer-interest`, `/webhooks/lemonsqueezy` wired; checkout URL configuration UNVERIFIED.
+- Constitution compiler (rule prose → directives → untested-rule finder) → generic "agent-policy coverage doctor" (E), needs parametrizing.
+- Capacity governor + dated cold-infra vendor facts (Icemail $29–30/domain, DigitalOcean blocks SMTP ports) → planner/lead-magnet content.
+- RISKS: UberSocket extension drives chatgpt.com tabs (likely OpenAI ToS violation — do not ship); mail foundry plans 100 founder-persona mailboxes per root (farm risk); GoDaddy adapter can lose receipts/duplicate records; two unreconciled offer catalogs; price drift ($450/$900 canaries vs $1,500/$3,000 in code).
+- DEAD: V9 carrier (unrecoverable), Nullstar/Omega, Lawspace/wormholes, UBER/OS Gen-0, synthetic 2,000-recipient supply.

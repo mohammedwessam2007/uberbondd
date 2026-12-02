@@ -50,3 +50,14 @@ Reader's recommendation: ideas 1+2 combined; idea 5 has the clearest edge.
 
 ## Cross-shard pattern (lead's synthesis so far)
 Readers independently converged on the same three engines: (1) signed **evidence/receipt** of what an agent or business actually did (#306, #464–466, #653, #161–162); (2) **Arabic/Gulf-specific audit** where English-first vendors are weak (#626, #145, #58); (3) **regulatory-change recompiler** with 2026–27 hard deadlines (UAE e-invoicing 1 Jan 2027, ZATCA wave 25 1 Feb 2027, EU AI Act Art. 50 since 2 Aug 2026, Egypt PDPL grace period ended ~31 Oct 2026).
+
+## Shards 713–890 (178 read; about 160 unbuildable, about 18 plausible of which 8 strong; src modules confirmed by filename only)
+1. **#790/#791/#795 Monoculture Detector / Sovereignty Compiler → "LLM Dependency Audit"**: lists hard-coded model IDs and provider calls in a client repo/workflow, flags retirement and price risk, proposes tested fallbacks. Market: an arXiv study (2609.31288) reports hard-coded model IDs in 94% of migrating apps and 82% of migrations only after shutdown (retirement dates conflict across sources). Code: economic-route-dependency, native-runtime-substitutes, openrouter-market-catalog, agent-model-router. Test: scan 20 public GitHub agent repos, email each maintainer a 1-page finding; kill <3 of 20 reply or none would pay $300. Edge: nobody sells a dependency audit WITH tested substitutes.
+2. **#802/#803 Adversarial Civilization → Gulf/Egyptian Arabic red-team for customer-facing agents** (dialect jailbreaks, code-switching, refund/booking abuse); generic red-team engagements start about $8–16K (vendor pages); cheaper dialect tier looks open (unverified); Arabic evaluation vendors exist (Bayanat Labs; Stanford HELM Arabic).
+3. **#799/#804 Failure-to-Capability Compiler → monthly "agent failure → regression test" subscription** that gates each model upgrade.
+4. **#855/#856 Success/Progress Falsifier → attribution audit of agencies' "AI-driven ROI" claims** (real lift vs seasonality/luck).
+5. **#834 Epoch Detector** → weekly Arabic-first "what new primitive changes what SMEs can automate" brief, $20–50/mo.
+6. **#827 Legacy Translator** → turn scanned Arabic contracts, Excel macros, WhatsApp-run processes into agent-callable workflows (fixed-fee conversion for Egyptian SMEs/accounting firms).
+7. **#811/#812 Assumption Removal** → $99 "offer teardown".
+8. **#741/#744 Dream Decompiler / Myth-to-Mechanism** → Arabic voice-note-to-spec intake as the sales front-end for the other offers.
+Crossovers: (A) "Agent Reliability Retainer" = dependency audit + Arabic red-team + failure regression, ~$500–2,000/mo (guess); (B) Arabic Opportunity Desk (#834+#744+#741); (C) "Prove It" agency pack (#855+#811+#827).

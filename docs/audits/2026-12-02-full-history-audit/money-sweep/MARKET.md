@@ -44,3 +44,14 @@ Checkpointed as each lands. Claims carry the scout's URLs; UNVERIFIED where the 
 - Mandatory-demand hooks: Egypt PDPL executive-regs one-year grace period ended about 31 Oct/1 Nov 2026 (cms.law, kennedyslaw); KSA ZATCA Wave 25 deadline 1 Feb 2027 (EY); UAE e-invoicing pilot Jul 2026, large firms live 1 Jan 2027 (Gulf News, KPMG).
 - Scout's ranking: (1) done-for-you Arabic WhatsApp/web lead agent for Gulf-facing Shopify/Zid stores and clinics, $300–500 setup + $99–149/mo; (2) PDPL consent audit for Egyptian SMEs using AI chatbots, $150–300 (demand UNVERIFIED); (3) e-invoice integration needs an accredited-provider partner.
 - Failure risk (the scout's and ours): payment receipt — no confirmed lawful inbound rail for an Egypt-resident individual. Confirm with an Egyptian accountant before selling.
+
+## Scout 6: what solo founders earn with AI agents (Q4 2026)
+- No dated Oct–Dec 2026 leaderboard found; figures are self-reported/directional.
+- Productized AI services: Starter Story lists Intellitonic $90K/mo and Chat Agency AI $10K/mo (started Jan 2026); top channels word of mouth 75%, SEO 73%.
+- AI micro-tools via social virality: BoltAI $5K MRR; a solopreneur $15K/mo after going viral on X (single-source).
+- Apify pay-per-event: 20% commission, nothing charged if the actor earns nothing, platform usage deducted from PPE payouts (underpriced actors can go negative); about 25,787 actors and ~480K 30-day users (third-party snapshot); one developer's actor earned about $200 in 30 days. Apify rental model reportedly retired 1 Oct 2026 (unverified).
+- MCP paid tools: Feb 2026 analysis (by sellers of monetization infrastructure) says median revenue $0, under 5% earn anything → hype risk.
+- Upwork: AI-related GSV +22% YoY (~$330M annualized, Q2 2026); contracts under $500 declined most.
+- Fails: thin AI wrappers (Olympia $7.4K → $1.9K MRR; 38% churn from inconsistent output), Relay (AI Zapier alternative) shut down Aug 2026, ClimateAi shut down Aug 2026 (customers lacked a standing budget). "90% of wrappers close" headlines have no traceable method.
+- Scout's best 3 for an Egypt-based solo founder: (1) narrow productized AI service for Arabic/English SMBs sold async with a fixed-price audit, (2) Apify PPE actor for Arabic/MENA data, (3) niche AI micro-tool via a merchant of record only after payout is proven.
+- Payout rails: Payoneer most consistently cited for Egyptians (~4–4.5% combined, vendor blog); PayPal conflicting; Stripe Egypt UNVERIFIED; Paddle/Polar Egypt eligibility not found.

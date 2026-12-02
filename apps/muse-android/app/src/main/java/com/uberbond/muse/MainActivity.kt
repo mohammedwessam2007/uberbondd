@@ -1,0 +1,316 @@
+package com.uberbond.muse
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
+import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
+import androidx.biometric.BiometricPrompt
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
+import java.text.DateFormat
+import java.util.Date
+
+class MainActivity : FragmentActivity() {
+    private val vm: MuseViewModel by viewModels()
+    private var unlocked by mutableStateOf(false)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        applySecure(vm.settings.secureScreen)
+        unlocked = !vm.settings.biometricLock
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme()) {
+                Surface(Modifier.fillMaxSize()) {
+                    if (unlocked) MuseApp(vm, ::applySecure) else Locked { authenticate() }
+                }
+            }
+        }
+        if (!unlocked) authenticate()
+    }
+
+    fun applySecure(on: Boolean) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    private fun authenticate() {
+        val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this),
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) { unlocked = true }
+            })
+        prompt.authenticate(
+            BiometricPrompt.PromptInfo.Builder().setTitle("Unlock Muse")
+                .setAllowedAuthenticators(BIOMETRIC_STRONG or DEVICE_CREDENTIAL).build()
+        )
+    }
+}
+
+@Composable
+private fun Locked(onUnlock: () -> Unit) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(Icons.Filled.Lock, null, Modifier.size(48.dp))
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = onUnlock) { Text("Unlock") }
+    }
+}
+
+private enum class Tab(val title: String) { MUSE("Muse"), VAULT("Vault"), SETTINGS("Settings") }
+
+@Composable
+fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
+    var tab by rememberSaveable { mutableStateOf(Tab.MUSE) }
+    Scaffold(bottomBar = {
+        NavigationBar {
+            Tab.entries.forEach { t ->
+                NavigationBarItem(selected = tab == t, onClick = { tab = t }, label = { Text(t.title) }, icon = {
+                    Icon(when (t) { Tab.MUSE -> Icons.Filled.AutoAwesome; Tab.VAULT -> Icons.Filled.Star; Tab.SETTINGS -> Icons.Filled.Tune }, null)
+                })
+            }
+        }
+    }) { pad ->
+        Box(Modifier.padding(pad).fillMaxSize()) {
+            when (tab) {
+                Tab.MUSE -> MuseScreen(vm) { tab = Tab.SETTINGS }
+                Tab.VAULT -> VaultScreen(vm)
+                Tab.SETTINGS -> SettingsScreen(vm, applySecure)
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ Muse
+
+@Composable
+private fun MuseScreen(vm: MuseViewModel, openSettings: () -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var input by rememberSaveable { mutableStateOf("") }
+    val list = rememberLazyListState()
+    LaunchedEffect(vm.feed.size, vm.feed.lastOrNull()?.text?.length) {
+        if (vm.feed.isNotEmpty()) list.scrollToItem(vm.feed.size - 1)
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(if (vm.modelName.isEmpty()) "No model" else vm.modelName, style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.weight(1f), maxLines = 1)
+            Text(if (vm.generating) vm.speed else vm.status, style = MaterialTheme.typography.labelSmall)
+            IconButton(onClick = vm::clearFeed) { Icon(Icons.Filled.DeleteSweep, "Clear") }
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            Mode.entries.forEach { m ->
+                FilterChip(selected = vm.mode == m, onClick = { vm.mode = m }, label = { Text(m.title) },
+                    modifier = Modifier.padding(horizontal = 4.dp))
+            }
+        }
+        if (!vm.settings.advanced) Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Chaos", style = MaterialTheme.typography.labelMedium)
+            Slider(value = vm.settings.chaos, onValueChange = { vm.update(vm.settings.copy(chaos = it)) },
+                modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
+            Text("${(vm.settings.chaos * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+        }
+        if (vm.modelName.isEmpty() && !vm.modelBusy) {
+            Card(Modifier.padding(16.dp).fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("Your private muse needs a brain", fontWeight = FontWeight.Bold)
+                    Text("Download a .gguf model once in your browser, then pick it in Settings. After that, everything runs on this phone. This app has no internet permission.")
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = openSettings) { Text("Open Settings") }
+                }
+            }
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(12.dp)) {
+            items(vm.feed, key = { it.id }) { item -> FeedCard(item, vm, ctx) { input = it; vm.mode = Mode.MUTATE } }
+        }
+        Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(value = input, onValueChange = { input = it }, modifier = Modifier.weight(1f),
+                placeholder = { Text(vm.mode.hint) }, maxLines = 5)
+            Spacer(Modifier.width(8.dp))
+            if (vm.generating) FilledIconButton(onClick = vm::stop) { Icon(Icons.Filled.Stop, "Stop") }
+            else FilledIconButton(onClick = { vm.send(input); input = "" }, enabled = input.isNotBlank() && vm.modelName.isNotEmpty()) {
+                Icon(Icons.Filled.Send, "Send")
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeedCard(item: FeedItem, vm: MuseViewModel, ctx: Context, onMutate: (String) -> Unit) {
+    val user = item.kind == Kind.USER
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = if (user) Alignment.End else Alignment.Start) {
+        if (!user) Text(item.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Box(Modifier.background(
+            if (user) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+            RoundedCornerShape(14.dp)).padding(12.dp)) {
+            SelectionContainer { Text(rich(item.text.ifEmpty { "…" })) }
+        }
+        if (!user && item.done && item.text.isNotBlank()) Row {
+            IconButton(onClick = { vm.save(item) }) { Icon(Icons.Filled.StarBorder, "Save to vault") }
+            IconButton(onClick = { copy(ctx, item.text) }) { Icon(Icons.Filled.ContentCopy, "Copy") }
+            IconButton(onClick = { onMutate(item.text.take(600)) }) { Icon(Icons.Filled.Transform, "Mutate this") }
+        }
+    }
+}
+
+/** Renders **bold** spans; everything else stays plain text. */
+fun rich(s: String): AnnotatedString = buildAnnotatedString {
+    var i = 0
+    while (i < s.length) {
+        val start = s.indexOf("**", i)
+        val end = if (start >= 0) s.indexOf("**", start + 2) else -1
+        if (start < 0 || end < 0) { append(s.substring(i)); break }
+        append(s.substring(i, start))
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(s.substring(start + 2, end)) }
+        i = end + 2
+    }
+}
+
+private fun copy(ctx: Context, text: String) {
+    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Muse", text))
+}
+
+// ------------------------------------------------------------------ Vault
+
+@Composable
+private fun VaultScreen(vm: MuseViewModel) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Vault · ${vm.vault.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            TextButton(onClick = {
+                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, vm.vaultAsText()), "Export ideas"))
+            }, enabled = vm.vault.isNotEmpty()) { Text("Export") }
+        }
+        if (vm.vault.isEmpty()) Text("Tap ☆ under any idea to keep it here. Stored only on this phone.", Modifier.padding(16.dp))
+        LazyColumn(contentPadding = PaddingValues(12.dp)) {
+            items(vm.vault, key = { it.id }) { idea ->
+                Card(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text("${idea.mode} · ${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(idea.time))}",
+                            style = MaterialTheme.typography.labelSmall)
+                        if (idea.topic.isNotBlank()) Text(idea.topic, fontWeight = FontWeight.Bold, maxLines = 2)
+                        SelectionContainer { Text(rich(idea.text)) }
+                        Row {
+                            IconButton(onClick = { copy(ctx, idea.text) }) { Icon(Icons.Filled.ContentCopy, "Copy") }
+                            IconButton(onClick = { vm.delete(idea) }) { Icon(Icons.Filled.Delete, "Delete") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------ Settings
+
+private val MODEL_GUIDE = listOf(
+    Triple("Mistral Nemo 12B Instruct", "Wild, loose and rarely refuses. Pick the Q4_K_M file (~7.5 GB).", "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF"),
+    Triple("Gemma 4 12B", "Strongest creative-writing scores in its size, more filtered. Q4_K_M (~7 GB).", "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF"),
+    Triple("Qwen3 8B", "Faster, good at structured brainstorming. Q4_K_M (~5 GB).", "https://huggingface.co/Qwen/Qwen3-8B-GGUF"),
+)
+
+@Composable
+private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val s = vm.settings
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Section("Brain")
+        Text(if (vm.modelName.isEmpty()) "No model loaded" else vm.modelName, fontWeight = FontWeight.Bold)
+        Text(vm.status, style = MaterialTheme.typography.bodySmall)
+        Row {
+            Button(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !vm.modelBusy) { Text("Pick .gguf file") }
+            Spacer(Modifier.width(8.dp))
+            OutlinedButton(onClick = vm::reloadModel, enabled = !vm.modelBusy && (s.modelUri.isNotEmpty() || s.modelPath.isNotEmpty())) { Text("Reload") }
+        }
+        if (s.modelUri.isNotEmpty() && s.modelPath.isEmpty() && vm.modelName.isEmpty())
+            TextButton(onClick = vm::copyModelIntoApp, enabled = !vm.modelBusy) { Text("Loading fails? Copy model into the app") }
+        Text("Get a model (opens your browser, the only time the internet is used):", style = MaterialTheme.typography.bodySmall)
+        MODEL_GUIDE.forEach { (name, why, url) ->
+            Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) { Text(name, fontWeight = FontWeight.Bold); Text(why, style = MaterialTheme.typography.bodySmall) }
+                    IconButton(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }) { Icon(Icons.Filled.OpenInBrowser, "Open") }
+                }
+            }
+        }
+        Choice("Context (memory per answer)", listOf(2048, 4096, 8192), s.contextSize) { vm.update(s.copy(contextSize = it)) }
+        Choice("CPU threads", listOf(4, 6, 8), s.threads) { vm.update(s.copy(threads = it)) }
+        Text("Context and threads apply after Reload.", style = MaterialTheme.typography.bodySmall)
+        Choice("Max answer length (tokens)", listOf(600, 1200, 2400), s.maxTokens) { vm.update(s.copy(maxTokens = it)) }
+
+        Section("Creativity")
+        Toggle("Advanced sampling (instead of the Chaos dial)", s.advanced) { vm.update(s.copy(advanced = it)) }
+        if (s.advanced) {
+            Dial("Temperature", s.temperature, 0.2f, 2.0f) { vm.update(s.copy(temperature = it)) }
+            Dial("Min-p floor", s.minP, 0f, 0.3f) { vm.update(s.copy(minP = it)) }
+            Dial("Top-p", s.topP, 0.5f, 1f) { vm.update(s.copy(topP = it)) }
+            Dial("XTC (skip the obvious word)", s.xtcProbability, 0f, 0.8f) { vm.update(s.copy(xtcProbability = it)) }
+            Dial("Repeat penalty", s.repeatPenalty, 1f, 1.5f) { vm.update(s.copy(repeatPenalty = it)) }
+            Dial("Presence penalty (new ideas)", s.presencePenalty, 0f, 1.5f) { vm.update(s.copy(presencePenalty = it)) }
+        }
+        Text("Persona", style = MaterialTheme.typography.labelLarge)
+        OutlinedTextField(s.persona, { vm.update(s.copy(persona = it)) }, Modifier.fillMaxWidth().heightIn(min = 160.dp))
+        TextButton(onClick = { vm.update(s.copy(persona = Prompts.DEFAULT_PERSONA)) }) { Text("Reset persona") }
+        Text("Your own collision domains (one per line, mixed with ${Prompts.DOMAINS.size} built-in)", style = MaterialTheme.typography.labelLarge)
+        OutlinedTextField(s.customDomains, { vm.update(s.copy(customDomains = it)) }, Modifier.fillMaxWidth().heightIn(min = 100.dp))
+
+        Section("Privacy")
+        Text("This app has no internet permission: Android blocks it from sending anything. Ideas are stored only in its private storage and excluded from cloud backup.",
+            style = MaterialTheme.typography.bodySmall)
+        Toggle("Hide from screenshots and recent-apps preview", s.secureScreen) { vm.update(s.copy(secureScreen = it)); applySecure(it) }
+        Toggle("Require fingerprint / PIN to open", s.biometricLock) { vm.update(s.copy(biometricLock = it)) }
+        Spacer(Modifier.height(40.dp))
+    }
+}
+
+@Composable private fun Section(t: String) {
+    Spacer(Modifier.height(16.dp)); Text(t, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary); Spacer(Modifier.height(8.dp))
+}
+
+@Composable private fun Toggle(label: String, value: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f)); Switch(value, onChange)
+    }
+}
+
+@Composable private fun Dial(label: String, value: Float, min: Float, max: Float, onChange: (Float) -> Unit) {
+    Text("$label: ${"%.2f".format(value)}", style = MaterialTheme.typography.bodySmall)
+    Slider(value, onChange, valueRange = min..max)
+}
+
+@Composable private fun <T> Choice(label: String, options: List<T>, value: T, onPick: (T) -> Unit) {
+    Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+    Row { options.forEach { o -> FilterChip(selected = o == value, onClick = { onPick(o) }, label = { Text(o.toString()) }, modifier = Modifier.padding(end = 6.dp)) } }
+}

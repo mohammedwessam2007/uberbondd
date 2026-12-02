@@ -132,6 +132,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
         cancel = false
         viewModelScope.launch {
             val web = if (settings.webMode == WebMode.OFF) null else webResearch(text)
+            if (m == Mode.EVOLVE) { runEvolve(text, web); generating = false; return@launch }
             if (web != null && web.sources.isNotEmpty()) steps = steps.map { st ->
                 if (st.label == "Synthesis") st else st.copy(turns = st.turns.dropLast(1) +
                     st.turns.last().copy(content = WebSearch.augment(st.turns.last().content, web, LocalDate.now())))
@@ -145,6 +146,25 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
             }
             generating = false
         }
+    }
+
+    private suspend fun runEvolve(topic: String, web: WebContext?) {
+        val noteId = nextId++
+        feed += FeedItem(noteId, Kind.NOTE, Mode.EVOLVE, "Evolve", "Starting evolution…", done = false)
+        val cfg = settings.evolveConfig()
+        val llm: Llm = { turns, sampling, max ->
+            val sb = StringBuilder()
+            NativeEngine.generate(turns, sampling, max) { sb.append(it); !cancel }
+            sb.toString()
+        }
+        val evidence = web?.takeIf { it.sources.isNotEmpty() }?.let { WebSearch.augment("", it, LocalDate.now()).trim() } ?: ""
+        val r = Evolve.run(topic, settings.persona.ifBlank { Prompts.DEFAULT_PERSONA }, settings.sampling(), cfg, llm,
+            settings.customDomains, evidence, cancelled = { cancel }) { msg ->
+            viewModelScope.launch(Dispatchers.Main) { replace(noteId) { it.copy(text = msg) }; status = msg.substringBefore(" ·") }
+        }
+        replace(noteId) { it.copy(text = "Evolution ${if (cancel) "stopped" else "done"} · ${r.archiveSize} ideas explored", done = true) }
+        feed += FeedItem(nextId++, Kind.MUSE, Mode.EVOLVE, "Evolve: champion", Evolve.report(topic, r, cfg), topic)
+        status = "Ready"
     }
 
     /** Lets the on-phone model decide whether to search, then fetches and reads results. */

@@ -34,7 +34,10 @@ data class Settings(
     val useWikipedia: Boolean = true,
     val useNews: Boolean = true,
     val useHackerNews: Boolean = true,
+    val evolveGenerations: Int = 4,
+    val evolvePopulation: Int = 8,
 ) {
+    fun evolveConfig() = EvolveConfig(evolveGenerations, evolvePopulation, elites = 4)
     fun webConfig() = WebConfig(braveKey.trim(), searxUrl.trim(), useWikipedia, useNews, useHackerNews)
 
     fun sampling(): Sampling = if (!advanced) Sampling.fromChaos(chaos) else
@@ -73,6 +76,8 @@ class Store(private val ctx: Context) {
             useWikipedia = prefs.getBoolean("useWikipedia", d.useWikipedia),
             useNews = prefs.getBoolean("useNews", d.useNews),
             useHackerNews = prefs.getBoolean("useHackerNews", d.useHackerNews),
+            evolveGenerations = prefs.getInt("evolveGenerations", d.evolveGenerations),
+            evolvePopulation = prefs.getInt("evolvePopulation", d.evolvePopulation),
         )
     }
 
@@ -88,6 +93,7 @@ class Store(private val ctx: Context) {
             .putString("webMode", s.webMode.name).putBoolean("askBeforeSearch", s.askBeforeSearch)
             .putString("braveKey", s.braveKey).putString("searxUrl", s.searxUrl)
             .putBoolean("useWikipedia", s.useWikipedia).putBoolean("useNews", s.useNews).putBoolean("useHackerNews", s.useHackerNews)
+            .putInt("evolveGenerations", s.evolveGenerations).putInt("evolvePopulation", s.evolvePopulation)
             .apply()
     }
 

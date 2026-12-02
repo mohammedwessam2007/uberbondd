@@ -8,7 +8,7 @@ class PromptsTest {
     private val persona = Prompts.DEFAULT_PERSONA
 
     @Test fun everyModeProducesSystemPlusUser() {
-        Mode.entries.forEach { m ->
+        Mode.entries.filter { it != Mode.EVOLVE }.forEach { m ->
             val steps = Prompts.build(m, "  a city with no cars  ", persona)
             assertTrue(m.name, steps.isNotEmpty())
             steps.forEach { s ->

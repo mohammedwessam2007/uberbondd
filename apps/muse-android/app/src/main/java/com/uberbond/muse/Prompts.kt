@@ -9,6 +9,7 @@ data class Turn(val role: String, val content: String)
 data class Step(val label: String, val turns: List<Turn>)
 
 enum class Mode(val title: String, val hint: String) {
+    EVOLVE("Evolve", "A topic to evolve ideas for over several generations (takes minutes)"),
     STORM("Storm", "A topic, problem or vague itch"),
     COLLIDE("Collide", "A topic to smash two distant worlds into"),
     INVERT("Invert", "A topic whose hidden assumptions you want flipped"),
@@ -163,6 +164,7 @@ Synthesize 5 hybrid ideas, each combining contributions from at least two member
 Finish with "★ Most surprising:" and one line why.""")))
             }
 
+            Mode.EVOLVE -> emptyList() // run by Evolve.kt, not as fixed steps
             Mode.CHAT -> listOf(Step("Chat", listOf(sys) + chatHistory.takeLast(10) + Turn("user", x)))
         }
     }

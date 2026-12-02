@@ -53,6 +53,11 @@ class MainActivity : FragmentActivity() {
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 Surface(Modifier.fillMaxSize()) {
+                    LaunchedEffect(vm.generating) {
+                        // long Evolve runs: keep the screen on so Android doesn't suspend the work
+                        if (vm.generating) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
                     if (unlocked) MuseApp(vm, ::applySecure) else Locked { authenticate() }
                 }
             }
@@ -298,6 +303,8 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         Choice("Context (memory per answer)", listOf(2048, 4096, 8192), s.contextSize) { vm.update(s.copy(contextSize = it)) }
         Choice("CPU threads", listOf(4, 6, 8), s.threads) { vm.update(s.copy(threads = it)) }
         Text("Context and threads apply after Reload.", style = MaterialTheme.typography.bodySmall)
+        Choice("Evolve generations", listOf(2, 4, 8), s.evolveGenerations) { vm.update(s.copy(evolveGenerations = it)) }
+        Choice("Evolve ideas per generation", listOf(6, 8, 12), s.evolvePopulation) { vm.update(s.copy(evolvePopulation = it)) }
         Choice("Max answer length (tokens)", listOf(600, 1200, 2400), s.maxTokens) { vm.update(s.copy(maxTokens = it)) }
 
         Section("Creativity")

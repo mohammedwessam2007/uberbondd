@@ -27,7 +27,7 @@ class EvolveBench {
             .put("temperature", s.temperature.toDouble()).put("min_p", s.minP.toDouble()).put("top_p", s.topP.toDouble())
             .put("presence_penalty", s.presencePenalty.toDouble()).put("repetition_penalty", s.repeatPenalty.toDouble())
             .put("max_tokens", max)
-            .put("reasoning", JSONObject().put("enabled", false))            // the phone engine disables thinking too
+            .apply { if (model.contains("qwen3")) put("reasoning", JSONObject().put("enabled", false)) } // phone disables thinking too
             .put("provider", JSONObject().put("require_parameters", true)) // honour min_p like llama.cpp on the phone
         repeat(4) { attempt ->
             try {

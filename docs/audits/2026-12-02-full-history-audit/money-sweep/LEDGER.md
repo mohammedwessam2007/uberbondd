@@ -48,3 +48,19 @@ Checkpointed as each lane lands so a usage cut loses nothing.
 - Capacity governor + dated cold-infra vendor facts (Icemail $29–30/domain, DigitalOcean blocks SMTP ports) → planner/lead-magnet content.
 - RISKS: UberSocket extension drives chatgpt.com tabs (likely OpenAI ToS violation — do not ship); mail foundry plans 100 founder-persona mailboxes per root (farm risk); GoDaddy adapter can lose receipts/duplicate records; two unreconciled offer catalogs; price drift ($450/$900 canaries vs $1,500/$3,000 in code).
 - DEAD: V9 carrier (unrecoverable), Nullstar/Omega, Lawspace/wormholes, UBER/OS Gen-0, synthetic 2,000-recipient supply.
+
+## Slice 5 (Sep 10–13)
+- REAL BUYER SIGNALS: `src/commercial-opportunity-catalog.mjs` (439 entries; only 3 carry `observedBuyerSignals`): 5 Upwork requests observed 18 Aug — TikTok Ads audit $600, Google Ads/GA4/GTM tracking audit $250, process automation $3,000, automation pilot $350, ManyChat audit $150. Tracking/funnel audits cluster at $150–600.
+- NEW RAIL F idea: "Agent-readiness audit" (can an AI agent discover/auth/operate your site) — `src/agent-native-commerce.mjs` (108 lines, 7/7) + one rule in `audit-rules.mjs`. No buyer evidence.
+- Security-header verifier (`owned-target-security-verifier.mjs`, refuses non-owned targets) → possible add-on finding class, needs authorization model first.
+- SECURITY (LEAD-VERIFIED by reading code): `api/founder-center.mjs` has NO inbound auth; `sameOrigin()` returns true when the Origin header is absent (line 92), so a plain curl POST can run `chat` (spends AI Gateway credit) and `keep-working` (creates GitHub relay tasks with GITHUB_TOKEN). Routed in `vercel.json`. Deployment state UNVERIFIED. Also `providerCalls:0` reported on a path that calls a provider.
+- PII: PayPal.me handle committed in several prompt/artifact files.
+- DEAD: commercial-execution-path-materializer (offer chosen by hash), revenue-method-exchange, wealth simulator, Contabo actuator (no caller), UberStatic.
+
+## Slice 9 (Oct 2–8)
+- GEM (strongest legal asset): lawful-route eligibility engine — `global-green-lane-router.mjs` (553) + `global-policy-evidence.mjs` + `uberoutbound-recipient-eligibility.mjs` + Companies House adapter etc., ~3,500 lines, 17 rules across US/GB/CA/AU/DE/CH/SA/AE/EG/SG/EU citing FTC/ICO/CRTC/ACMA; all test files pass (14+58+23+14+13+11+9+10+13); served at `/api/outreach/green-lane/status`, `/api/prospect-preflight`. Product: "is this contact lawful to email?" API/MCP (framed as compliance tooling, not legal advice).
+- GEM: Proof Factory + 6 adversarial message critics (`proof-factory.mjs`, `prospect-message-tournament.mjs`, 30/30) → "AI cold-email claim linter" MCP in ~3 days.
+- PAYMENT RAIL: Contra — support confirmed 6 Oct invoices/projects/payment links work and Egyptian SWIFT payout is supported; collection-readiness state machine 9/9; two reusable contract schedules (Powerhouse draft = $2,500 fixed escrow). Owner login never done.
+- Winnr evidence: human-phenotype canary 2/3 Gmail inbox; 2 of 3 pilot mailboxes usable, 1 quarantined. 4 UK Companies-House-verified agency candidates.
+- Egypt sender legal status (PDPL 151/2020, EDM licensing) unresolved; a lawyer quote of $1,200 is recorded.
+- RISKS: personal Gmail addresses hard-coded in 4 files; blind tunnel token in WebSocket subprotocol; Oct 4 Intelo send UNKNOWN_0_OR_1.

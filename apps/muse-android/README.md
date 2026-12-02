@@ -15,18 +15,33 @@ In Auto mode the on-phone model first decides (one line, `SEARCH: …` or `NO_SE
 ## Brain
 Any GGUF chat model that llama.cpp (pinned at `ee46715`) supports. Pick the file with the system file picker; it is memory-mapped in place, with a "copy into app" fallback. Suggested: Mistral Nemo 12B Instruct Q4_K_M, Gemma 4 12B Q4_K_M, Qwen3 8B Q4_K_M.
 
-## Creativity engine (`Prompts.kt`, `Evolve.kt`)
-- **Evolve** (quality-diversity search, all on the phone):
-  1. Seed with Verbalized Sampling: the model must list only ideas a typical AI would propose with p < 0.05 (Zhang et al., ICML 2026, report 1.6-2.1x more creative diversity).
-  2. A harsh low-temperature judge scores Originality / Value / Coherence; incoherent ideas are dropped.
-  3. An archive culls near-duplicates.
-  4. Diverse elites breed: mostly local mutations, plus a few far crossovers through a random distant domain.
-  5. After N generations, a final ranking picks a champion, which is developed in depth.
-  It takes minutes and keeps the screen on while it runs. The scores come from the model judging its own ideas, so treat them as a sorting aid, not proof of quality.
+## Creativity engine (`engine.cpp`, `Antislop.kt`, `Evolve.kt`, `Prompts.kt`)
+Muse 2 stacks everything that makes open models creative instead of relying on one model:
+
+**1. Brain.** The recommended brain is Gemma 4 12B Heretic: the strongest creative-writing model in the 12B class, with refusals removed by abliteration (Heretic). An optional **critic** model from a different family (Qwen 3.5 9B) judges Evolve's ideas, so the brain never grades its own homework. Only one model is in RAM at a time; Evolve swaps them.
+
+**2. Sampler stack in the native engine.** It applies, in order: penalties, then **DRY** (kills repeated phrasing), then **top-nσ** (keeps very hot sampling coherent), then min-p, then **XTC** (skips the most predictable token), then temperature. All of it is driven by the Chaos dial.
+
+**3. Anti-slop backtracking** (Paech et al., Antislop, arXiv 2510.15061). Banned phrases are never emitted: when the model starts one, the engine rewinds the KV cache to where the phrase began, bans that token there and resamples. There are two lists:
+- **Prose slop**: tapestry, delve, game-changer, and similar.
+- **Idea tropes**: blockchain, AR, nanobots, quantum, space mirrors, and similar.
+
+The trope list comes straight from our bench, where 12B models drifted into exactly those clichés. Terms that appear in your own topic are allowed, and you can add your own.
+
+**4. Evolve v2** (quality-diversity search):
+  0. Mine real, little-known mechanisms from 3 random distant fields as raw material (at low temperature, so the facts stay accurate).
+  1. Seed with Verbalized Sampling (only ideas a typical AI would give with p < 0.05) plus grounding rules: a real mechanism, buildable today, no sci-fi, no generic "an app that…".
+  2. The critic scores Originality / Value / Coherence, with harsh rules (seen before → originality at most 4; sci-fi → coherence at most 3).
+  3. Near-duplicates are culled, and diverse elites are selected.
+  4. Breeding uses 14 mechanism-level operators (who pays vs who gets paid, waste streams, laws as engines, no screen…) plus far crossovers through a named real mechanism.
+  5. **Web prior-art check**: each finalist's content is searched, and the critic says EXISTS / PARTIAL / NEW. Ideas that already exist drop to the back. No frontier chatbot checks its own ideas against the live web.
+  6. The champion is developed in depth.
+
+Scores are model judgements, a sorting aid rather than proof.
 - **Storm**: names the 3 obvious ideas, skips them, then gives 12 ordered from bold to insane.
 - **Collide**: two random distant domains out of 130+ built in, plus any you add; fuses deep mechanisms from both.
 - **Invert**: flips 6 hidden assumptions.
-- **Mutate**: 12 operators (×1000, opposite customer, no electricity, merge with an organism…).
+- **Mutate**: 12 playful operators (×1000, opposite customer, no electricity, merge with an organism…).
 - **Council**: five specialists answer in sequence, then a synthesis builds hybrids.
 - **Chat**: open conversation.
 - **Chaos dial**: raises temperature, loosens min-p, and turns up XTC (which excludes the most predictable next word) and the presence penalty. Advanced mode exposes every knob.

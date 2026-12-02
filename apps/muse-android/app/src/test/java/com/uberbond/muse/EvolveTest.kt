@@ -56,7 +56,8 @@ Here are ideas:
         val llm: Llm = { turns, sampling, _ ->
             val u = turns.last().content
             when {
-                u.contains("Sample from the TAILS") -> { calls += "seed"; (1..4).joinToString("\n") { "$it. **Seed$it** — ${uniq()} ${uniq()} ${uniq()} ${uniq()} ${uniq()}" } }
+                u.contains("collect raw material") -> { calls += "mine"; assertTrue(sampling.temperature <= 0.7f); "- [x] a real fact" }
+                u.contains("Sample from the TAILS") -> { assertTrue(u.contains("a real fact")); assertTrue(u.contains("Name it.")); calls += "seed"; (1..4).joinToString("\n") { "$it. **Seed$it** — ${uniq()} ${uniq()} ${uniq()} ${uniq()} ${uniq()}" } }
                 u.contains("Breed") -> { calls += "breed"; (1..4).joinToString("\n") { seq++; "$it. **Child$seq** — ${uniq()} ${uniq()} ${uniq()} ${uniq()} ${uniq()}" } }
                 u.contains("Score every idea") -> { calls += "judge"; assertEquals(Evolve.JUDGE_SAMPLING, sampling)
                     val n = Regex("""^\d+\.""", RegexOption.MULTILINE).findAll(u).count()
@@ -69,7 +70,7 @@ Here are ideas:
         val progress = mutableListOf<String>()
         val r = Evolve.run("topic", "persona", Sampling.fromChaos(0.6f), EvolveConfig(generations = 2, population = 4, elites = 2), llm,
             rnd = Random(1), progress = { progress += it })
-        assertEquals(listOf("seed", "judge", "breed", "judge", "breed", "judge", "rank", "develop"), calls)
+        assertEquals(listOf("mine", "seed", "judge", "breed", "judge", "breed", "judge", "rank", "develop"), calls)
         assertEquals(12, r.archiveSize)
         assertNotNull(r.champion)
         assertEquals("Deep dive text", r.development)
@@ -85,8 +86,8 @@ Here are ideas:
             if (turns.last().content.contains("Score every idea")) "1: O=8 V=8 C=8\n2: O=7 V=7 C=7"
             else "1. **Alpha** — a sufficiently long first mechanism here\n2. **Beta** — another unrelated long mechanism there"
         }
-        val r = Evolve.run("t", "p", Sampling.fromChaos(0.5f), EvolveConfig(5, 2, 2), llm, cancelled = { n >= 2 })
-        assertEquals(2, n)
+        val r = Evolve.run("t", "p", Sampling.fromChaos(0.5f), EvolveConfig(5, 2, 2), llm, cancelled = { n >= 3 })
+        assertEquals(3, n) // mine, seed, judge
         assertEquals("", r.development)
     }
 
@@ -94,5 +95,43 @@ Here are ideas:
         val r = Evolve.run("t", "p", Sampling.fromChaos(0.5f), EvolveConfig(), { _, _, _ -> "I can't help with lists." })
         assertNull(r.champion)
         assertTrue(Evolve.report("t", r, EvolveConfig()).startsWith("Evolution produced no parseable ideas"))
+    }
+
+    @Test fun criticJudgesAndPriorArtDemotesExistingIdeas() = runBlocking {
+        val gen = mutableListOf<String>(); val judged = mutableListOf<String>(); val queries = mutableListOf<String>()
+        val llm: Llm = { t, _, _ ->
+            val u = t.last().content; gen += u.take(20)
+            when {
+                u.contains("collect raw material") -> "- [x] fact"
+                u.contains("Develop it") -> "dev"
+                else -> "1. **Alpha** — mycelium couriers carry parcels between rooftops slowly\n2. **Beta** — tax receipts become lottery tickets for street vendors"
+            }
+        }
+        val critic: Llm = { t, _, _ ->
+            val u = t.last().content; judged += u.take(20)
+            when {
+                u.contains("Score every idea") -> "1: O=9 V=9 C=9\n2: O=6 V=6 C=6"
+                u.contains("already exist") -> if (u.contains("Alpha")) "EXISTS - Mycelium Couriers Inc." else "NEW - nothing close"
+                u.contains("Rank these") -> "1, 2"
+                else -> error("generator prompt sent to critic: $u")
+            }
+        }
+        val r = Evolve.run("t", "p", Sampling.fromChaos(0.5f), EvolveConfig(1, 2, 2), llm, judgeLlm = critic,
+            priorArt = { q -> queries += q; "[1] some result" })
+        assertTrue(gen.none { it.contains("Score") })
+        assertEquals("Beta", r.champion!!.name)          // Alpha scored higher but already exists
+        assertTrue(r.ranked.last().prior.startsWith("EXISTS"))
+        assertTrue(queries.all { !it.contains("Alpha") && it.split(' ').size <= 8 })
+        assertTrue(Evolve.report("t", r, EvolveConfig(1, 2, 2)).contains("Prior-art check: NEW"))
+    }
+
+    @Test fun antislopListsLiftTermsFromTheTopic() {
+        val bans = Antislop.forTopic("An AR startup for Cairo", prose = true, tropes = true, extra = "synergy\nfoo bar")
+        assertTrue("tapestry" in bans && "blockchain" in bans && "foo bar" in bans)
+        assertFalse("ar app" in bans)
+        assertTrue("quantum" in bans)
+        assertTrue(Antislop.forTopic("x", prose = false, tropes = false, extra = "").isEmpty())
+        val s = Sampling.fromChaos(0.9f)
+        assertEquals(11, s.toArray().size); assertEquals(1.5f, s.topNSigma); assertEquals(0.8f, s.dryMultiplier)
     }
 }

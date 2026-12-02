@@ -22,8 +22,12 @@ object NativeEngine {
 
     private external fun nativeLoad(path: String, nctx: Int, threads: Int): String
     private external fun nativeDescribe(): String
+    private external fun nativeBacktracks(): Int
+
+    /** How many times anti-slop backtracking fired during the last generation. */
+    suspend fun lastBacktracks(): Int = withContext(engineThread) { nativeBacktracks() }
     private external fun nativeGenerate(
-        roles: Array<String>, contents: Array<String>, params: FloatArray,
+        roles: Array<String>, contents: Array<String>, params: FloatArray, banned: Array<String>,
         maxTokens: Int, seed: Int, callback: TextCallback,
     ): String
 
@@ -64,7 +68,7 @@ object NativeEngine {
         nativeGenerate(
             turns.map { it.role }.toTypedArray(),
             turns.map { it.content }.toTypedArray(),
-            sampling.toArray(), maxTokens, -1,
+            sampling.toArray(), sampling.banned.toTypedArray(), maxTokens, -1,
         ) { bytes -> onText(String(bytes, Charsets.UTF_8)) }
     }
 }

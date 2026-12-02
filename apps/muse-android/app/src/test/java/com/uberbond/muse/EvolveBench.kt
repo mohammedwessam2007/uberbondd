@@ -53,12 +53,17 @@ class EvolveBench {
         val cfg = EvolveConfig(4, 8, 4)
         val chaos = (System.getProperty("museBenchChaos") ?: "0.6").toFloat()
         val tag = System.getProperty("museBenchTag") ?: ""
+        val critic = System.getProperty("museBenchCritic").orEmpty().ifBlank { model }
+        val bans = System.getProperty("museBenchBans") == "true"
         topics.mapIndexed { i, topic ->
             async(Dispatchers.IO) {
                 val llm: Llm = { t, s, m -> call(model, t, s, m) }
-                val r = Evolve.run(topic, Prompts.DEFAULT_PERSONA, Sampling.fromChaos(chaos), cfg, llm, rnd = Random(i + 7),
-                    progress = { println("[$i] $it") })
-                val j = JSONObject().put("topic", topic).put("model", model).put("archive", r.archiveSize).put("culled", r.culled)
+                val judge: Llm = { t, s, m -> call(critic, t, s, m) }
+                // OpenRouter cannot backtrack, so banned phrases are not enforced here; the phone engine does that.
+                val sampling = Sampling.fromChaos(chaos).let { if (bans) it.copy(banned = Antislop.forTopic(topic, true, true, "")) else it }
+                val r = Evolve.run(topic, Prompts.DEFAULT_PERSONA, sampling, cfg, llm, rnd = Random(i + 7),
+                    progress = { println("[$i] $it") }, judgeLlm = judge)
+                val j = JSONObject().put("topic", topic).put("model", model).put("critic", critic).put("archive", r.archiveSize).put("culled", r.culled)
                     .put("finalists", JSONArray(r.ranked.map { JSONObject().put("name", it.name).put("text", it.text)
                         .put("o", it.o).put("v", it.v).put("c", it.c).put("gen", it.gen).put("origin", it.origin) }))
                     .put("development", r.development)

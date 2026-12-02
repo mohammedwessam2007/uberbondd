@@ -49,6 +49,7 @@ tasks.withType<Test>().configureEach {
     systemProperty("museBenchModel", project.findProperty("museBenchModel") ?: "mistralai/mistral-nemo")
     systemProperty("museBenchChaos", project.findProperty("museBenchChaos") ?: "0.6")
     systemProperty("museBenchTag", project.findProperty("museBenchTag") ?: "")
+    systemProperty("museBenchCritic", project.findProperty("museBenchCritic") ?: "")
     testLogging { showStandardStreams = project.hasProperty("museBench") }
 }
 

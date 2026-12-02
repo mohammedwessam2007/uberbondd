@@ -36,12 +36,19 @@ data class Settings(
     val useHackerNews: Boolean = true,
     val evolveGenerations: Int = 4,
     val evolvePopulation: Int = 8,
+    val antiSlopProse: Boolean = true,
+    val antiSlopTropes: Boolean = true,
+    val extraBans: String = "",
+    /** Optional second model (different family) used as the judge in Evolve, to avoid self-preference. */
+    val criticUri: String = "",
+    val priorArtCheck: Boolean = true,
 ) {
+    fun bans(topic: String) = Antislop.forTopic(topic, antiSlopProse, antiSlopTropes, extraBans)
     fun evolveConfig() = EvolveConfig(evolveGenerations, evolvePopulation, elites = 4)
     fun webConfig() = WebConfig(braveKey.trim(), searxUrl.trim(), useWikipedia, useNews, useHackerNews)
 
     fun sampling(): Sampling = if (!advanced) Sampling.fromChaos(chaos) else
-        Sampling(temperature, minP, topP, xtcProbability, 0.1f, repeatPenalty, presencePenalty)
+        Sampling(temperature, minP, topP, xtcProbability, 0.1f, repeatPenalty, presencePenalty, dryMultiplier = 0.8f)
 }
 
 /** Everything lives in the app's private storage. Nothing is synced or backed up. */
@@ -78,6 +85,11 @@ class Store(private val ctx: Context) {
             useHackerNews = prefs.getBoolean("useHackerNews", d.useHackerNews),
             evolveGenerations = prefs.getInt("evolveGenerations", d.evolveGenerations),
             evolvePopulation = prefs.getInt("evolvePopulation", d.evolvePopulation),
+            antiSlopProse = prefs.getBoolean("antiSlopProse", d.antiSlopProse),
+            antiSlopTropes = prefs.getBoolean("antiSlopTropes", d.antiSlopTropes),
+            extraBans = prefs.getString("extraBans", d.extraBans)!!,
+            criticUri = prefs.getString("criticUri", d.criticUri)!!,
+            priorArtCheck = prefs.getBoolean("priorArtCheck", d.priorArtCheck),
         )
     }
 
@@ -94,6 +106,8 @@ class Store(private val ctx: Context) {
             .putString("braveKey", s.braveKey).putString("searxUrl", s.searxUrl)
             .putBoolean("useWikipedia", s.useWikipedia).putBoolean("useNews", s.useNews).putBoolean("useHackerNews", s.useHackerNews)
             .putInt("evolveGenerations", s.evolveGenerations).putInt("evolvePopulation", s.evolvePopulation)
+            .putBoolean("antiSlopProse", s.antiSlopProse).putBoolean("antiSlopTropes", s.antiSlopTropes)
+            .putString("extraBans", s.extraBans).putString("criticUri", s.criticUri).putBoolean("priorArtCheck", s.priorArtCheck)
             .apply()
     }
 

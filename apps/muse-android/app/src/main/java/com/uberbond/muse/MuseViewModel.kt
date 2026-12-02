@@ -46,6 +46,8 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     @Volatile private var cancel = false
+    /** Which model file is currently in the engine (main or critic). */
+    private var loadedKey = ""
     private var nextId = System.currentTimeMillis()
 
     init {
@@ -55,6 +57,13 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
     fun update(s: Settings) { settings = s; store.saveSettings(s) }
 
     // ---------- model ----------
+
+    fun pickCritic(uri: Uri?) {
+        if (uri != null) try {
+            getApplication<Application>().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        } catch (_: SecurityException) { }
+        update(settings.copy(criticUri = uri?.toString() ?: ""))
+    }
 
     fun pickModel(uri: Uri) {
         try {
@@ -74,6 +83,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
             val err = if (s.modelPath.isNotEmpty()) NativeEngine.loadPath(s.modelPath, s.contextSize, s.threads)
             else NativeEngine.loadUri(getApplication(), Uri.parse(s.modelUri), s.contextSize, s.threads)
             modelName = if (err.isEmpty()) NativeEngine.describe() else ""
+            loadedKey = if (err.isEmpty()) s.modelPath.ifEmpty { s.modelUri } else ""
             status = if (err.isEmpty()) "Ready" else err
             modelBusy = false
         }
@@ -152,16 +162,36 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
         val noteId = nextId++
         feed += FeedItem(noteId, Kind.NOTE, Mode.EVOLVE, "Evolve", "Starting evolution…", done = false)
         val cfg = settings.evolveConfig()
-        val llm: Llm = { turns, sampling, max ->
+        val mainKey = settings.modelPath.ifEmpty { settings.modelUri }
+        val criticKey = settings.criticUri
+        suspend fun use(key: String) {
+            if (key.isEmpty() || key == loadedKey) return
+            status = "Switching model…"
+            val err = if (key.startsWith("/")) NativeEngine.loadPath(key, settings.contextSize, settings.threads)
+                      else NativeEngine.loadUri(getApplication(), Uri.parse(key), settings.contextSize, settings.threads)
+            loadedKey = if (err.isEmpty()) key else ""
+        }
+        fun gen(key: String): Llm = { turns, sampling, max ->
+            use(key)
             val sb = StringBuilder()
             NativeEngine.generate(turns, sampling, max) { sb.append(it); !cancel }
             sb.toString()
         }
+        val llm = gen(mainKey)
+        val judge = if (criticKey.isNotEmpty()) gen(criticKey) else llm
         val evidence = web?.takeIf { it.sources.isNotEmpty() }?.let { WebSearch.augment("", it, LocalDate.now()).trim() } ?: ""
-        val r = Evolve.run(topic, settings.persona.ifBlank { Prompts.DEFAULT_PERSONA }, settings.sampling(), cfg, llm,
-            settings.customDomains, evidence, cancelled = { cancel }) { msg ->
+        val cfgWeb = settings.webConfig()
+        val prior: (suspend (String) -> String)? = if (settings.webMode != WebMode.OFF && settings.priorArtCheck) { q ->
+            withContext(Dispatchers.IO) {
+                runCatching { WebSearch.gather(q, cfgWeb) }.getOrNull()?.takeIf { it.sources.isNotEmpty() }
+                    ?.text?.take(2500) ?: ""
+            }
+        } else null
+        val r = Evolve.run(topic, settings.persona.ifBlank { Prompts.DEFAULT_PERSONA }, settings.sampling().copy(banned = settings.bans(topic)),
+            cfg, llm, settings.customDomains, evidence, cancelled = { cancel }, judgeLlm = judge, priorArt = prior, progress = { msg ->
             viewModelScope.launch(Dispatchers.Main) { replace(noteId) { it.copy(text = msg) }; status = msg.substringBefore(" ·") }
-        }
+        })
+        use(mainKey)
         replace(noteId) { it.copy(text = "Evolution ${if (cancel) "stopped" else "done"} · ${r.archiveSize} ideas explored", done = true) }
         feed += FeedItem(nextId++, Kind.MUSE, Mode.EVOLVE, "Evolve: champion", Evolve.report(topic, r, cfg), topic)
         status = "Ready"
@@ -199,7 +229,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
         val sb = StringBuilder()
         var chunks = 0
         val t0 = System.nanoTime()
-        val err = NativeEngine.generate(step.turns, settings.sampling(), settings.maxTokens) { piece ->
+        val err = NativeEngine.generate(step.turns, settings.sampling().copy(banned = settings.bans(topic)), settings.maxTokens) { piece ->
             sb.append(piece)
             chunks++
             val snapshot = sb.toString()

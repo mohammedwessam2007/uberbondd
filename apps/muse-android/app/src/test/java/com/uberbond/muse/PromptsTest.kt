@@ -54,7 +54,7 @@ class PromptsTest {
         val lo = Sampling.fromChaos(0f); val hi = Sampling.fromChaos(1f); val over = Sampling.fromChaos(5f)
         assertTrue(hi.temperature > lo.temperature && hi.minP < lo.minP && hi.xtcProbability > lo.xtcProbability)
         assertEquals(hi, over)
-        assertEquals(7, lo.toArray().size)
+        assertEquals(11, lo.toArray().size)
     }
 
     @Test fun mutateListsEveryOperator() {

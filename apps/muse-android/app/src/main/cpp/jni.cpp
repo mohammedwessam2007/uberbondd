@@ -28,7 +28,7 @@ Java_com_uberbond_muse_NativeEngine_nativeDescribe(JNIEnv * env, jobject) {
 
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_uberbond_muse_NativeEngine_nativeGenerate(JNIEnv * env, jobject, jobjectArray roles, jobjectArray contents,
-                                                   jfloatArray params, jint maxTokens, jint seed, jobject callback) {
+                                                   jfloatArray params, jobjectArray banned, jint maxTokens, jint seed, jobject callback) {
     std::lock_guard<std::mutex> lk(g_mu);
     std::vector<MuseMessage> msgs;
     jsize n = env->GetArrayLength(roles);
@@ -42,8 +42,16 @@ Java_com_uberbond_muse_NativeEngine_nativeGenerate(JNIEnv * env, jobject, jobjec
     MuseSampling s;
     s.temperature = p[0]; s.min_p = p[1]; s.top_p = p[2]; s.xtc_probability = p[3];
     s.xtc_threshold = p[4]; s.repeat_penalty = p[5]; s.presence_penalty = p[6];
+    if (env->GetArrayLength(params) >= 11) {
+        s.dry_multiplier = p[7]; s.dry_base = p[8]; s.dry_allowed_length = (int) p[9]; s.top_n_sigma = p[10];
+    }
     env->ReleaseFloatArrayElements(params, p, JNI_ABORT);
     s.max_tokens = maxTokens;
+    for (jsize i = 0, nb = banned ? env->GetArrayLength(banned) : 0; i < nb; ++i) {
+        auto b = (jstring) env->GetObjectArrayElement(banned, i);
+        s.banned.push_back(str(env, b));
+        env->DeleteLocalRef(b);
+    }
     s.seed = seed < 0 ? 0xFFFFFFFF : (unsigned) seed;
 
     jclass cls = env->GetObjectClass(callback);
@@ -57,4 +65,10 @@ Java_com_uberbond_muse_NativeEngine_nativeGenerate(JNIEnv * env, jobject, jobjec
         return keep == JNI_TRUE;
     });
     return env->NewStringUTF(err.c_str());
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_uberbond_muse_NativeEngine_nativeBacktracks(JNIEnv *, jobject) {
+    std::lock_guard<std::mutex> lk(g_mu);
+    return g_engine.last_backtracks();
 }

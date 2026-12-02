@@ -27,8 +27,15 @@ data class Sampling(
     val xtcThreshold: Float,
     val repeatPenalty: Float,
     val presencePenalty: Float,
+    val dryMultiplier: Float = 0f,
+    val dryBase: Float = 1.75f,
+    val dryAllowedLength: Int = 2,
+    val topNSigma: Float = 0f,
+    /** Phrases that must never be generated (anti-slop backtracking in the native sampler). */
+    val banned: List<String> = emptyList(),
 ) {
-    fun toArray() = floatArrayOf(temperature, minP, topP, xtcProbability, xtcThreshold, repeatPenalty, presencePenalty)
+    fun toArray() = floatArrayOf(temperature, minP, topP, xtcProbability, xtcThreshold, repeatPenalty, presencePenalty,
+        dryMultiplier, dryBase, dryAllowedLength.toFloat(), topNSigma)
 
     companion object {
         /**
@@ -46,6 +53,8 @@ data class Sampling(
                 xtcThreshold = 0.1f,
                 repeatPenalty = 1.05f,
                 presencePenalty = 0.2f + 0.4f * c,
+                dryMultiplier = 0.8f,                       // DRY: stops loops of repeated phrasing
+                topNSigma = if (c > 0.75f) 1.5f else 0f,    // top-nσ keeps the hottest settings coherent
             )
         }
     }

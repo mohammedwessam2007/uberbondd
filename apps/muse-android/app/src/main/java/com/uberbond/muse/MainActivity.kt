@@ -270,9 +270,9 @@ private fun VaultScreen(vm: MuseViewModel) {
 // ------------------------------------------------------------------ Settings
 
 private val MODEL_GUIDE = listOf(
-    Triple("Mistral Nemo 12B Instruct", "Wild, loose and rarely refuses. Pick the Q4_K_M file (~7.5 GB).", "https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF"),
-    Triple("Gemma 4 12B", "Strongest creative-writing scores in its size, more filtered. Q4_K_M (~7 GB).", "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF"),
-    Triple("Qwen3 8B", "Faster, good at structured brainstorming. Q4_K_M (~5 GB).", "https://huggingface.co/Qwen/Qwen3-8B-GGUF"),
+    Triple("Brain: Gemma 4 12B Heretic", "Best creative-writing scores at this size, with refusals removed (abliterated). Q4_K_M, ~7.4 GB.", "https://huggingface.co/igorls/gemma-4-12B-it-heretic-GGUF"),
+    Triple("Critic: Qwen 3.5 9B", "A different model family to judge Evolve's ideas, so the brain doesn't grade its own homework. Q4_K_M, ~5.5 GB.", "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"),
+    Triple("Wild alternative: Mistral Nemo 12B Heretic", "Looser, stranger voice, refusals removed. Q4_K_M, ~7.5 GB.", "https://huggingface.co/mradermacher/mistral-nemo-it-2407-heretic-i1-GGUF"),
 )
 
 @Composable
@@ -280,6 +280,7 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val s = vm.settings
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }
+    val criticPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickCritic) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Section("Brain")
         Text(if (vm.modelName.isEmpty()) "No model loaded" else vm.modelName, fontWeight = FontWeight.Bold)
@@ -300,6 +301,15 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
                 }
             }
         }
+        Text("Critic model for Evolve (optional, different family)", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+        Text(if (s.criticUri.isEmpty()) "None: the brain judges its own ideas" else Uri.parse(s.criticUri).lastPathSegment ?: s.criticUri,
+            style = MaterialTheme.typography.bodySmall)
+        Row {
+            OutlinedButton(onClick = { criticPicker.launch(arrayOf("*/*")) }, enabled = !vm.generating) { Text("Pick critic .gguf") }
+            if (s.criticUri.isNotEmpty()) TextButton(onClick = { vm.pickCritic(null) }) { Text("Remove") }
+        }
+        Text("Evolve swaps models between brainstorming and judging (a few seconds per swap). Only one model is in memory at a time.",
+            style = MaterialTheme.typography.bodySmall)
         Choice("Context (memory per answer)", listOf(2048, 4096, 8192), s.contextSize) { vm.update(s.copy(contextSize = it)) }
         Choice("CPU threads", listOf(4, 6, 8), s.threads) { vm.update(s.copy(threads = it)) }
         Text("Context and threads apply after Reload.", style = MaterialTheme.typography.bodySmall)
@@ -317,6 +327,12 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
             Dial("Repeat penalty", s.repeatPenalty, 1f, 1.5f) { vm.update(s.copy(repeatPenalty = it)) }
             Dial("Presence penalty (new ideas)", s.presencePenalty, 0f, 1.5f) { vm.update(s.copy(presencePenalty = it)) }
         }
+        Toggle("Anti-slop: ban AI clichés (tapestry, delve, game-changer…)", s.antiSlopProse) { vm.update(s.copy(antiSlopProse = it)) }
+        Toggle("Anti-trope: ban lazy idea crutches (blockchain, AR, nanobots, quantum…)", s.antiSlopTropes) { vm.update(s.copy(antiSlopTropes = it)) }
+        Text("Banned words are never generated: the engine backtracks and rewrites. Words that appear in your own topic are allowed.",
+            style = MaterialTheme.typography.bodySmall)
+        OutlinedTextField(s.extraBans, { vm.update(s.copy(extraBans = it)) }, Modifier.fillMaxWidth().heightIn(min = 80.dp),
+            label = { Text("Your own banned words/phrases (one per line)") })
         Text("Persona", style = MaterialTheme.typography.labelLarge)
         OutlinedTextField(s.persona, { vm.update(s.copy(persona = it)) }, Modifier.fillMaxWidth().heightIn(min = 160.dp))
         TextButton(onClick = { vm.update(s.copy(persona = Prompts.DEFAULT_PERSONA)) }) { Text("Reset persona") }
@@ -329,6 +345,7 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         Choice("Web access", WebMode.entries.toList(), s.webMode) { vm.update(s.copy(webMode = it)) }
         Text("Auto: the model decides when it needs to search. Always: search for every message.", style = MaterialTheme.typography.bodySmall)
         Toggle("Ask me before each search (edit the query)", s.askBeforeSearch) { vm.update(s.copy(askBeforeSearch = it)) }
+        Toggle("Evolve: check finalists against the web (prior art)", s.priorArtCheck) { vm.update(s.copy(priorArtCheck = it)) }
         Toggle("Wikipedia", s.useWikipedia) { vm.update(s.copy(useWikipedia = it)) }
         Toggle("World news (GDELT, last 3 months)", s.useNews) { vm.update(s.copy(useNews = it)) }
         Toggle("Tech news (Hacker News)", s.useHackerNews) { vm.update(s.copy(useHackerNews = it)) }

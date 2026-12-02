@@ -22,6 +22,7 @@ struct MuseSampling {
     // started, bans that token there and resamples (Paech et al., "Antislop", 2025). Case-insensitive,
     // matched on word boundaries. Covers both prose slop and overused idea tropes.
     std::vector<std::string> banned;
+    bool  no_think = true;           // skip the reasoning phase of thinking models
     int   max_tokens = 1024;
     unsigned int seed = 0xFFFFFFFF; // random
 };

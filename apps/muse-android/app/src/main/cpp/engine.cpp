@@ -97,6 +97,10 @@ std::string MuseEngine::generate(const std::vector<MuseMessage> & msgs, const Mu
     }
     if (len < 0) return "This model's chat template is not supported";
     std::string prompt(fmt.data(), len);
+    // Thinking models (Qwen3/3.5 style templates) would spend the whole token budget reasoning.
+    // Pre-filling an empty think block is how their templates switch thinking off.
+    if (s.no_think && tmpl && std::strstr(tmpl, "<think>") && prompt.find("<think>", prompt.size() > 64 ? prompt.size() - 64 : 0) == std::string::npos)
+        prompt += "<think>\n\n</think>\n\n";
 
     int n = -llama_tokenize(vocab, prompt.c_str(), prompt.size(), nullptr, 0, true, true);
     std::vector<llama_token> toks(n);

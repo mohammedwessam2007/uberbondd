@@ -184,7 +184,7 @@ Develop it: the core insight in one line; how it actually works; why nobody has 
 
     fun applyScores(ideas: List<Idea>, out: String): List<Idea> {
         val scores = HashMap<Int, Triple<Int, Int, Int>>()
-        out.lines().forEach { l ->
+        out.replace(Regex("(?s)<think>.*?(</think>|$)"), "").lines().forEach { l ->
             SCORE_LINE.find(l)?.let { m ->
                 fun g(i: Int) = m.groupValues[i].toInt().coerceIn(1, 10)
                 scores[m.groupValues[1].toInt() - 1] = Triple(g(2), g(3), g(4))

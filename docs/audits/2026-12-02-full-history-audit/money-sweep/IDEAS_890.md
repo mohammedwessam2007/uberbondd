@@ -35,3 +35,18 @@ Market reality: MCP security scanning is saturated with free tools (mcpscan, mcp
 8. **#296/#298 Human Capability Periodic Table + New Profession Generator** → "AI workforce plan" mapper for small Gulf/Egyptian businesses; fixed fee; 10 free plans as test.
 Crossovers: (A) Proof-and-Audit Pack (#306+#348+#194) extends the existing release-gate offer; (B) Revived-Idea Studio (#218+#219+#298); (C) Verified Learner (#272+#281+#306).
 Market: eval platforms run $19–249/mo per tool and agency eval sets $2k–5k (vendor blogs; unverified); no dedicated "release gate" service pricing found.
+
+## Shards 535–712 (178 read; about 28 plausible, about 150 unbuildable; bodies are one-sentence abstractions → products are inferences; src modules checked by filename only)
+1. **#0575 Possibility Memory → "why-we-rejected-it" memory for agent teams**: log of failed experiments/rejected approaches/missing dependencies that agents query before repeating dead ends; small MCP server + weekly "resurrection digest"; $29–99/mo. Code (by name): commercial-memory, economic-reliability-preparation-memory, capability-genome-money-atlas. Test: publish a free MCP server from your own rejected-idea log; kill <25 installs and 0 paid-intent in 14 days. Market: MCP directories free/cheap; no negative-knowledge competitor found (search limits).
+2. **#0653 Self-Falsifying System → "agent claim auditor"**: attacks each claim in an agency's weekly report with a counter-search; signed pass/fail evidence sheet; $150–500 (guess). Code: agent-sandbox-verifier, apex-sealed-tournament, evidence-beacon. Test: audit 5 public AI-agency case studies, email the sheet; kill <2 of 20 reply. Market: generic eval platforms are crowded ($20–250/mo per vendor blogs) → wedge is the signed evidence sheet, not scoring.
+3. **#0605/#0606 Frontier Recursion** → weekly bilingual "Gulf-AI frontier brief", $19–49/mo.
+4. **#0640 Emergence Debugger** → multi-agent failure localizer from swarm traces; crowded/noisy.
+5. **#0626 Concept Horizon Breaker + #0627 Unthinkable Detector → "Arabic-gap detector"**: finds where English-centric agent prompts/tools fail in Gulf/Egyptian Arabic. CLEAREST FOUNDER EDGE (your dialect). Academic benchmarks exist (Arabic prompts with English tools, DialectalArabicMMLU, Jais 3); no commercial Gulf agent-audit service found (unverified opening). Test: 3 public Arabic chatbots (third-party testing → approval), email gap lists; kill 0 pilots from 15 emails.
+6. **#0585 Possibility Arbitrage** → paid "service gap" memos ($99–199) from two regulation/tooling sources.
+7. **#0587 Possibility Liquidity** → "idea → 7-day experiment" compiler, $5–15 per run.
+8. **#0654 Self-Repairing System** → fault-and-evidence watchdog for cold-email/agent pipelines (deliverability, bounce, DNS, payment-truth).
+Crossovers: (A) dormant-idea bank with automatic falsifier ("now viable" alerts); (B) bilingual concept-bridge audit for Gulf compliance/onboarding (#0626+#0633+#0635); (C) agent-swarm black box (#0640+#0654+#0651).
+Reader's recommendation: ideas 1+2 combined; idea 5 has the clearest edge.
+
+## Cross-shard pattern (lead's synthesis so far)
+Readers independently converged on the same three engines: (1) signed **evidence/receipt** of what an agent or business actually did (#306, #464–466, #653, #161–162); (2) **Arabic/Gulf-specific audit** where English-first vendors are weak (#626, #145, #58); (3) **regulatory-change recompiler** with 2026–27 hard deadlines (UAE e-invoicing 1 Jan 2027, ZATCA wave 25 1 Feb 2027, EU AI Act Art. 50 since 2 Aug 2026, Egypt PDPL grace period ended ~31 Oct 2026).

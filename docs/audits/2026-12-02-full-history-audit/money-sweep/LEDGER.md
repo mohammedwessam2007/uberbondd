@@ -74,3 +74,11 @@ Checkpointed as each lane lands so a usage cut loses nothing.
 - RISK (lead should re-check): `classifyInboundEvent("Not interested, please remove me from your list")` without List-Unsubscribe header → unknown/low → missed opt-out = compliance risk in `inbound-feedback-kernel.mjs`.
 - DEAD: service-sku-compiler, delivery-acceptance-truth, 08-17 spine (deleted), capital allocator, agent-model-router (caller numbers).
 - LEAD-VERIFIED: `classifyInboundEvent({text:"Not interested, please remove me from your list"})` returns `{"category":"unknown","confidence":"low"}` → plain-language opt-outs are missed. Must fix before any send.
+
+## Slice 2 (Aug 23 – Sep 1)
+- $450 "White-label Lead-Path Revenue Leak Evidence Sprint" is a complete offer package (`artifacts/offer-factory-research-packet.json`: 5-day SLA, 180 founder-min ceiling, acceptance criteria, kill conditions; fallback "AI Agent Acceptance Evidence Sprint" $900) + fulfilment kernel (`lead-path-sprint-fulfillment.mjs`, `service-fulfillment.mjs` 419 lines; tests 6/6, 9/9).
+- Ranked partner list `artifacts/partner-canary-public-evidence-20260829.json`: 10 agencies; owner-review qualified Leadhub (10 named clients), BxB Media, Lemon Seed (9), Hibu, 1SEO. Only Lemon Seed was emailed (4 Sep) → Leadhub/BxB/Hibu/1SEO never contacted.
+- Research assets: `docs/KILIMANJARO_COMMERCIAL_EVIDENCE_CLOSURE_2026-08-28.md` (490 lines, 30 sources, 13-vertical scorecard: HVAC/plumbing/electrical 95/100; Egypt payment-route analysis). Competitor prices: HighLevel $97–497, Instantly $47–358, Smith.ai $150–500, Retell $0.07–0.31/min, AgencyAnalytics $20/client. Lemon Squeezy lists Egypt bank payouts (5% + $0.50, 13-day hold); Stripe not available for Egypt.
+- Free-email registry (16 providers): none permits cold B2B.
+- RISKS: `capability-genome.test.mjs` test 10 red since 31 Aug; only PayPal sandbox verifier wired for reconciliation; enrichment spend caps unwired.
+- DEAD: generic CRM/dashboard/"10 automations" bundle (commodity), free-tier cold email, SMS to Egypt, Capability Genome as revenue.

@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1145 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1146 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 2
+- [Core and uncategorised](#core-and-uncategorised) — 3
 
 ## North Star and life systems
 
@@ -70,8 +70,8 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`north-star-initiative-dispatch.mjs`](../../src/north-star-initiative-dispatch.mjs) — Compiles North Star initiative occurrences, seeds initiative cycles into agent mesh and observes dispatch. · **Use:** Dispatch North Star initiatives as agent missions _(tested; imported by 1)_
 - [`north-star-initiative-runtime.mjs`](../../src/north-star-initiative-runtime.mjs) — Compiles North Star initiative cycles with context projection, frontier operator and relay, plus execution receipts. · **Use:** Run initiative cycles toward North Star organs _(tested; imported by 1)_
 - [`src/overnight/journey/epistemic.mjs`](../../src/overnight/journey/epistemic.mjs) — Normalizes typed statements with epistemic relations needing evidence references and checks publishability; confidence cannot upgrade a relation. · **Use:** Keep inference separate from observation _(imported by 4)_
-- [`personal-civilization-capture.mjs`](../../src/personal-civilization-capture.mjs) — Captures raw founder utterances as typed Will Events with consent flags; promotion to goal requires the founder's own commitment wording · **Use:** front door for private life thoughts without turning them into tasks _(tested; imported by 1)_
-- [`personal-civilization-core.mjs`](../../src/personal-civilization-core.mjs) — Private life-record core: append, derive living model, export and delete with derived-closure deletion and refusal of repository destinations · **Use:** hold founder life data with provable export and deletion _(tested; imported by 5)_
+- [`personal-civilization-capture.mjs`](../../src/personal-civilization-capture.mjs) — Captures raw founder utterances as typed Will Events with consent flags; promotion to goal requires the founder's own commitment wording · **Use:** front door for private life thoughts without turning them into tasks _(tested; imported by 2)_
+- [`personal-civilization-core.mjs`](../../src/personal-civilization-core.mjs) — Private life-record core: append, derive living model, export and delete with derived-closure deletion and refusal of repository destinations · **Use:** hold founder life data with provable export and deletion _(tested; imported by 6)_
 - [`personal-civilization-decision-loop.mjs`](../../src/personal-civilization-decision-loop.mjs) — Composes Sovereign Decision Packets from forecast ledger, forecast stack and life dimensions; refuses winners at value boundaries; closes loop with outcomes · **Use:** present founder decisions with options, forecasts, regret and outcome scoring _(tested; imported by 2)_
 - [`personal-civilization-job-handler.mjs`](../../src/personal-civilization-job-handler.mjs) — Small job handler that runs the personal civilization kernel as a scheduled job · **Use:** invoke personal civilization kernel from the job scheduler _(imported by 1)_
 - [`personal-civilization-kernel.mjs`](../../src/personal-civilization-kernel.mjs) — Builders for every Personal Civilization organ: sovereign self, world model, counterfactual universe, capability genome, osteogenesis, experiences, life knowledge graph, council · **Use:** compute the full set of life-system organ outputs _(imported by 1)_
@@ -1223,3 +1223,4 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 - [`adaptive-source-ceiling-governor.mjs`](../../src/adaptive-source-ceiling-governor.mjs) — Parses rate-limit headers and builds per-source ceiling policies and next actions for an always-on public-source sensorium · **Use:** pace public source polling within provider limits _(tested; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
+- [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(tested; imported by 1)_

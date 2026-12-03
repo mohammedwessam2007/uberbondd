@@ -6,13 +6,13 @@ Browser assets: command center, admin and constellation UI.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**36 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**37 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 10
 - [Outreach and distribution](#outreach-and-distribution) — 2
-- [Founder operations and command center](#founder-operations-and-command-center) — 24
+- [Founder operations and command center](#founder-operations-and-command-center) — 25
 
 ## Continuity, memory and handoffs
 
@@ -58,3 +58,4 @@ Browser assets: command center, admin and constellation UI.
 - [`site.js`](../../public/site.js) — Public site form script: consent checkboxes are the consent; a printed consent-bridge code typed or from URL only attributes the request. · **Use:** capture inbound audit requests with consent and letter attribution
 - [`storefront.html`](../../public/storefront.html) — Public storefront page marketing the UberBond Opportunity Audit of websites for positioning, conversion, trust, mobile and global-market issues. · **Use:** public landing page for the website audit offer
 - [`styles.css`](../../public/styles.css) — Main public site stylesheet (gold/blue dark theme) for storefront, report and nav components. · **Use:** styling for public storefront and report pages
+- [`thought-ocean.html`](../../public/thought-ocean.html) — Thought Ocean _(matched by name only)_

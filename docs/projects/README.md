@@ -144,7 +144,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Command center and founder console](command-center.md) | 130 | Command center UI and service worker, founder center/ops view, admin pages, operator escalation and health snapshot, Renaissance page. |
+| [Command center and founder console](command-center.md) | 131 | Command center UI and service worker, founder center/ops view, admin pages, operator escalation and health snapshot, Renaissance page. |
 | [Kilimanjaro and founder absence](kilimanjaro.md) | 69 | Founder-absence autonomous organism: Kilimanjaro scorecards and evidence, absence readiness and blocker doctor, founder outcome missions. |
 | [Global green lane and free routing](green-lane.md) | 90 | Global green-lane router and discovery, route economics and tournament, free runtime mesh, free mission clock, UberZero substitution, UberGrant. |
 
@@ -170,7 +170,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 - **3435** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
 - **1232** tests by the modules they import.
-- **67** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
+- **68** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
 
-43 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
+46 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
 

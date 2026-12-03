@@ -6,7 +6,7 @@ Command center UI and service worker, founder center/ops view, admin pages, oper
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**130 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**131 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -78,7 +78,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/vercel-command-center-visual-cortex-build.mjs`](../../scripts/vercel-command-center-visual-cortex-build.mjs) — Build sequence regenerating feature genome, atom atlas, synaptic map, deep atlas and ultimate graph, then syntax checks UI graph files · **Use:** build the command center visual graph for Vercel
 - [`scripts/visual-qa.mjs`](../../scripts/visual-qa.mjs) — Playwright Chromium script rendering storefront pages at several viewport sizes into previews directory · **Use:** visual QA screenshots of public UI _(npm: `visual`)_
 
-## Config, data, artifacts and services (51)
+## Config, data, artifacts and services (52)
 
 - [`.github/workflows/uberbond-autonomy-wake.yml`](../../.github/workflows/uberbond-autonomy-wake.yml) — Dispatch workflow that checks a pause label on issue #604 then runs a finite completion pulse. · **Use:** wake autonomy loop unless founder paused it
 - [`.github/workflows/uberbond-command-center-control.yml`](../../.github/workflows/uberbond-command-center-control.yml) — Workflow reacting to owner comments on issue #604 to execute command-center control commands. · **Use:** founder control of autonomy via issue comments
@@ -122,6 +122,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`public/ops.js`](../../public/ops.js) — Client script for Founder Ops page: polls API with an in-memory token and tones fields READY/NO/warn by status strings. · **Use:** render live readiness states in the founder ops page
 - [`public/owner-session.js`](../../public/owner-session.js) — Persistent owner session client: after one bearer-authenticated API call the server issues an HttpOnly cookie; token never stored in browser. · **Use:** keep founder logged in across page loads without storing the admin token
 - [`public/prospect-preflight-ui.js`](../../public/prospect-preflight-ui.js) — Browser controls for read-only prospect inspection, runtime inspection and frozen-prospect execution by exact digest; preserves 409 NOT_SENT receipts, never shows full postal address. · **Use:** operator inspects and dispatches one frozen prospect from the admin UI
+- [`public/thought-ocean.html`](../../public/thought-ocean.html) — Thought Ocean _(matched by name only)_
 - [`public/uberbond-connected-safe.html`](../../public/uberbond-connected-safe.html) — Self-contained read-only Connected Command Center page with inline styles showing connected system status. · **Use:** safe read-only founder command view
 - [`public/uberbond-connected.html`](../../public/uberbond-connected.html) — Redirect stub sending the legacy connected view to the read-only safe command center page. · **Use:** keep old links working after command center move
 - [`public/uberbond-graph.css`](../../public/uberbond-graph.css) — Styles for the graph console: search box, lens controls, and canvas overlay of the UberBond graph view. · **Use:** style the interactive brain/graph visualization

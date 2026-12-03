@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1409 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1410 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 33
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 144
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 29
+- [Core and uncategorised](#core-and-uncategorised) — 30
 
 ## North Star and life systems
 
@@ -1482,6 +1482,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`sovereignty-self-modification.test.mjs`](../../tests/sovereignty-self-modification.test.mjs) — Tests agent-code-change-contract (A system may not widen its own authority.)
 - [`subscription-clearing-truth.test.mjs`](../../tests/subscription-clearing-truth.test.mjs) — Tests store, revenue, payments (4 tests — e.g. "a subscription created in a state that has not paid is not cleared revenue")
 - [`superseded-fulfillment-invariants.test.mjs`](../../tests/superseded-fulfillment-invariants.test.mjs) — Tests service-sku, service-fulfillment (Two ServiceSKU compilers and two acceptance state machines arrived within a)
+- [`thought-ocean.test.mjs`](../../tests/thought-ocean.test.mjs) — 9 tests — e.g. "ChatGPT parser follows the visible thread and keeps only founder words"
 - [`tp03-conflict-safe-execution-graph.test.mjs`](../../tests/tp03-conflict-safe-execution-graph.test.mjs) — Tests execution-leaf-graph, canonical-execution-leaf-materializer, execution-leaf-graph-receipt-digest (6 tests — e.g. "conflictless width is proven exactly with a concrete witness")
 - [`ultimate-graph-api.test.mjs`](../../tests/ultimate-graph-api.test.mjs) — Tests Ultimate Graph API owner auth, overview compression, search, bounded neighborhood and anti-amputation summary. · **Use:** Guard repository graph API
 - [`volume-quota.test.mjs`](../../tests/volume-quota.test.mjs) — Tests store, deliverability-guard, send-safety (12 tests — e.g. "outboundVolumeWindow buckets are UTC-derived and timezone-independent")

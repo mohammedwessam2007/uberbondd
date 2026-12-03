@@ -14,7 +14,7 @@ Sovereign Cognitive Continuum, Personal Civilization Engine and their life organ
 
 **166 files** — [root 1](ROOT.md) · [src 66](SRC.md) · [tests 69](TESTS.md) · [scripts 9](SCRIPTS.md) · [docs 11](DOCS.md) · [artifacts 8](ARTIFACTS.md) · [config 2](CONFIG.md)
 
-Most-imported modules: [`forecast-stack`](../../src/forecast-stack.mjs) (5), [`personal-civilization-core`](../../src/personal-civilization-core.mjs) (5), [`epistemic`](../../src/overnight/journey/epistemic.mjs) (4), [`reality-calibration-ledger`](../../src/reality-calibration-ledger.mjs) (4), [`life-decision-dimensions`](../../src/life-decision-dimensions.mjs) (3), [`life-knowledge-graph`](../../src/life-knowledge-graph.mjs) (3), [`life-possibility-engine`](../../src/life-possibility-engine.mjs) (3), [`unknown-unknown-mining`](../../src/unknown-unknown-mining.mjs) (3)
+Most-imported modules: [`personal-civilization-core`](../../src/personal-civilization-core.mjs) (6), [`forecast-stack`](../../src/forecast-stack.mjs) (5), [`epistemic`](../../src/overnight/journey/epistemic.mjs) (4), [`reality-calibration-ledger`](../../src/reality-calibration-ledger.mjs) (4), [`life-decision-dimensions`](../../src/life-decision-dimensions.mjs) (3), [`life-knowledge-graph`](../../src/life-knowledge-graph.mjs) (3), [`life-possibility-engine`](../../src/life-possibility-engine.mjs) (3), [`unknown-unknown-mining`](../../src/unknown-unknown-mining.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -334,7 +334,7 @@ Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:ap
 
 Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health.
 
-**107 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 14](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 24](PUBLIC.md) · [other 1](OTHER.md)
+**108 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 14](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 25](PUBLIC.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`command-center-client-policy`](../../src/command-center-client-policy.mjs) (2), [`command-center-ui-evolution`](../../src/command-center-ui-evolution.mjs) (2), [`founder-absence-blocker-doctor`](../../src/founder-absence-blocker-doctor.mjs) (2), [`founder-absence-readiness`](../../src/founder-absence-readiness.mjs) (2), [`founder-command-center`](../../src/founder-command-center.mjs) (2), [`founder-ops-runtime-probe`](../../src/founder-ops-runtime-probe.mjs) (2), [`operator-escalation-transport`](../../src/operator-escalation-transport.mjs) (2), [`operator-escalation`](../../src/operator-escalation.mjs) (2)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**134 files** — [root 7](ROOT.md) · [src 2](SRC.md) · [tests 29](TESTS.md) · [scripts 4](SCRIPTS.md) · [docs 49](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
+**137 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 49](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
 
-Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2)
+Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (1)
 
 Key documents (canon first, then newest):
 

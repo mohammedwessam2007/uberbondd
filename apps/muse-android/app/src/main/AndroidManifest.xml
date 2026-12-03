@@ -3,6 +3,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Full computer access (default, his own phone, sideloaded): read/write all shared storage for the agent's file tools and shell. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <!-- Run commands in Termux (real Linux: bash, python, node, git) when he installs it and allows it. -->
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+    <queries><package android:name="com.termux" /></queries>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <application
         android:label="Muse"
@@ -23,5 +28,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <receiver android:name=".TermuxResultReceiver" android:exported="false" />
     </application>
 </manifest>

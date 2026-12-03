@@ -283,6 +283,8 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }
     val criticPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickCritic) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Section("Computer access")
+        AccessSettings(vm)
         Section("Brain (cloud, pay-as-you-go)")
         Text("Your key stays in this app's private storage and is sent only to the API address below.", style = MaterialTheme.typography.bodySmall)
         OutlinedTextField(s.cloudKey, { vm.update(s.copy(cloudKey = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,

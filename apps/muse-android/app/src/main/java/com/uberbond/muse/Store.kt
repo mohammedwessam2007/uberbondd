@@ -61,6 +61,8 @@ data class Settings(
     val mcpBuiltins: Boolean = true,
     /** Extra remote MCP server URLs, one per line ("name https://..."). */
     val mcpUrls: String = "",
+    /** Full computer access: files anywhere on the phone + shell (phone sh, Termux). On by default. */
+    val fullAccess: Boolean = true,
 ) {
     fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
         roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
@@ -130,6 +132,7 @@ class Store(private val ctx: Context) {
             paidWebSearch = prefs.getBoolean("paidWebSearch", d.paidWebSearch),
             mcpBuiltins = prefs.getBoolean("mcpBuiltins", d.mcpBuiltins),
             mcpUrls = prefs.getString("mcpUrls", d.mcpUrls)!!,
+            fullAccess = prefs.getBoolean("fullAccess", d.fullAccess),
         )
     }
 
@@ -154,7 +157,7 @@ class Store(private val ctx: Context) {
             .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
             .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
             .putString("marginaliaKey", s.marginaliaKey).putBoolean("paidWebSearch", s.paidWebSearch)
-            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls)
+            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls).putBoolean("fullAccess", s.fullAccess)
             .apply()
     }
 

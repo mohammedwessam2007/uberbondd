@@ -49,7 +49,7 @@ private val TOOL_ICON: Map<String, ImageVector> = mapOf(
     "edit_file" to Icons.Filled.Edit, "search_files" to Icons.Filled.FindInPage, "delete_file" to Icons.Filled.Delete,
     "view_image" to Icons.Filled.Image, "run_code" to Icons.Filled.Terminal,
     "skill" to Icons.Filled.Extension, "find_skill" to Icons.Filled.Extension, "read_skill_file" to Icons.Filled.Description,
-    "task" to Icons.Filled.Groups, "todo_write" to Icons.Filled.Checklist, "exit_plan_mode" to Icons.Filled.Map,
+    "task" to Icons.Filled.Groups, "todo_write" to Icons.Filled.Checklist, "exit_plan_mode" to Icons.Filled.Map, "bash" to Icons.Filled.Terminal,
 )
 
 private fun toolIcon(t: String?) = TOOL_ICON[t] ?: if (t?.startsWith("mcp__") == true) Icons.Filled.Cable else null
@@ -61,7 +61,7 @@ private val TOOL_VERB = mapOf(
     "brainstorm" to "Brainstormed", "save_note" to "Saved note", "read_notes" to "Checked notes", "list_files" to "Listed", "read_file" to "Read",
     "write_file" to "Wrote", "edit_file" to "Edited", "search_files" to "Searched files", "delete_file" to "Deleted", "view_image" to "Looked at",
     "run_code" to "Ran code", "skill" to "Used skill", "find_skill" to "Found skills for", "read_skill_file" to "Read",
-    "task" to "Subagent", "todo_write" to "Todos", "exit_plan_mode" to "Plan ready",
+    "task" to "Subagent", "todo_write" to "Todos", "exit_plan_mode" to "Plan ready", "bash" to "Ran",
 )
 
 private val TOOL_ING = mapOf(
@@ -69,7 +69,7 @@ private val TOOL_ING = mapOf(
     "brainstorm" to "Brainstorming", "save_note" to "Saving note", "read_notes" to "Checking notes", "list_files" to "Listing", "read_file" to "Reading",
     "write_file" to "Writing", "edit_file" to "Editing", "search_files" to "Searching files", "delete_file" to "Deleting", "view_image" to "Looking at",
     "run_code" to "Running code", "skill" to "Loading skill", "find_skill" to "Finding skills for", "read_skill_file" to "Reading",
-    "task" to "Subagent working:", "todo_write" to "Todos", "exit_plan_mode" to "Writing plan",
+    "task" to "Subagent working:", "todo_write" to "Todos", "exit_plan_mode" to "Writing plan", "bash" to "Running",
 )
 
 /** What the chat list shows: a message, or a folded group of consecutive tool steps (like the Claude app). */
@@ -162,6 +162,7 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
             }
         }
 
+        AccessBanner(vm)
         // ---- plan approval (Plan mode) and the live checklist (todo_write), like Claude Code
         a.pendingPlan?.let { if (!a.running) PlanCard(onApprove = a::approvePlan, onRevise = a::rejectPlan) }
         if (a.todos.isNotEmpty()) TodoPanel(a.todos)

@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
@@ -138,5 +140,17 @@ class ScreenshotTest {
         show(vm); compose.waitForIdle()
         compose.onNode(hasSetTextAction()).performTextInput("/"); compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/8-slash.png")
+    }
+
+    @Test fun computerAccess() {
+        val vm = vm()
+        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize()) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                AccessBanner(vm)
+                androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { AccessSettings(vm) }
+            }
+        } } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/9-access.png")
     }
 }

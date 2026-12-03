@@ -16,8 +16,8 @@ android {
         applicationId = "com.uberbond.muse"
         minSdk = 31
         targetSdk = 36
-        versionCode = 9
-        versionName = "5.0"
+        versionCode = 10
+        versionName = "5.1"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {

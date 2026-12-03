@@ -51,7 +51,30 @@ class AgentSession(
     private val saveSettings: (Settings) -> Unit,
 ) {
     private val dir = app.filesDir
-    val workspace = Workspace(File(dir, "workspace"))
+    private val privateRoot = File(dir, "workspace")
+    /** With full access the workspace is a normal folder he can open in any file manager (and Termux can reach). */
+    val sharedRoot = File(Workspace.SHARED_ROOT, "Muse")
+    private var wsCache: Workspace? = null
+    val allFilesGranted get() = runCatching { android.os.Environment.isExternalStorageManager() }.getOrDefault(false)
+    val fullAccessActive get() = settings().fullAccess && allFilesGranted
+    val workspace: Workspace get() {
+        val full = fullAccessActive
+        wsCache?.let { if (it.fullAccess == full) return it }
+        val root = if (full) sharedRoot.also { migrate(it) } else privateRoot
+        return Workspace(root, full).also { wsCache = it }
+    }
+
+    /** First switch to the shared folder: bring the private workspace along. */
+    private fun migrate(to: File) {
+        if (to.exists() && to.list()?.isNotEmpty() == true) return
+        runCatching { if (privateRoot.isDirectory) privateRoot.copyRecursively(to, overwrite = false) else to.mkdirs() }
+    }
+
+    private fun shells(ws: Workspace): Map<String, Shell> {
+        if (!settings().fullAccess) return emptyMap()
+        val local = LocalShell(env = mapOf("HOME" to ws.root.path, "TMPDIR" to app.cacheDir.path))
+        return if (TermuxShell.ready(app)) mapOf("termux" to TermuxShell(app), "phone" to local) else mapOf("phone" to local)
+    }
     private val chatsDir = File(dir, "chats").apply { mkdirs() }
 
     val rows = mutableStateListOf<AgentRow>()
@@ -242,6 +265,7 @@ class AgentSession(
                 val research = withContext(Dispatchers.IO) { Research(http, client, s.researchConfig(), budget, index) }   // index loads from disk
                 val mcpHub = if (m == ChatMode.CHAT) null else mcpHub(s, http)
                 val memory = withContext(Dispatchers.IO) { readMemory() }
+                val ws = withContext(Dispatchers.IO) { workspace }
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
                     onEvent = { e ->
                         if (gen != myGen) return@Agent
@@ -251,8 +275,8 @@ class AgentSession(
                     maxSteps = when (m) { ChatMode.CHAT -> 6; ChatMode.PLAN -> 20; ChatMode.AGENT -> 40 },
                     toolset = when (m) { ChatMode.CHAT -> Agent.CHAT_TOOLS; ChatMode.PLAN -> Agent.PLAN_TOOLS; ChatMode.AGENT -> Agent.FULL_TOOLS },
                     systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
-                    workspace = workspace, runner = runner, imageLoader = AndroidTools::imageDataUrl,
-                    plugins = plugins, mcp = mcpHub, memory = memory)
+                    workspace = ws, runner = runner, imageLoader = AndroidTools::imageDataUrl,
+                    plugins = plugins, mcp = mcpHub, memory = memory, shells = if (m == ChatMode.AGENT) shells(ws) else emptyMap())
                 val result = agent.run(history, msg, images)
                 withContext(Dispatchers.Main) {
                     recordSpend(budget.spent)

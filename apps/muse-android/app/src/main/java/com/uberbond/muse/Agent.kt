@@ -93,6 +93,8 @@ class Agent(
     /** MUSE.md: his standing instructions, loaded into every run like CLAUDE.md. */
     private val memory: String = "",
     private val depth: Int = 0,
+    /** Shells the agent may use: "phone" (Android's sh) and/or "termux" (real Linux). Empty = no shell. */
+    private val shells: Map<String, Shell> = emptyMap(),
 ) {
     companion object {
         /** Above this many characters of conversation, old tool outputs are shrunk (Claude-Code-style compaction). */
@@ -120,7 +122,7 @@ class Agent(
         /** Claude Code extras. */
         val PLUGIN_TOOLS = setOf("skill", "find_skill", "read_skill_file")
         val CLAUDE_CODE_TOOLS = setOf("task", "todo_write")
-        val FULL_TOOLS = AGENT_TOOLS + PLUGIN_TOOLS + CLAUDE_CODE_TOOLS
+        val FULL_TOOLS = AGENT_TOOLS + PLUGIN_TOOLS + CLAUDE_CODE_TOOLS + "bash"
         /** Plan mode: look, research and think, but change nothing; finish with exit_plan_mode. */
         val PLAN_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "read_notes", "list_files", "read_file",
             "search_files", "view_image", "task", "todo_write", "exit_plan_mode") + PLUGIN_TOOLS
@@ -204,6 +206,9 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "todo_write" to ToolSpec("todo_write", "Create and update your task checklist (shown to him live). Use it for any task with 3+ steps: send the FULL list each time; exactly one item in_progress while working; mark items completed as soon as they are done.",
                 schema("todos" to JSONObject().put("type", "array").put("items", schema("content" to str("imperative task description"),
                     "status" to JSONObject().put("type", "string").put("enum", JSONArray(listOf("pending", "in_progress", "completed"))), required = listOf("content", "status"))), required = listOf("todos"))),
+            "bash" to ToolSpec("bash", "Run a shell command on his phone and get exit code + output. Chain with && and pipes. 'termux' is real Linux (bash, pkg install, python, node, git, curl, ffmpeg); 'phone' is Android's sh (toybox: ls cp mv rm grep sed find tar sha256sum…).",
+                schema("command" to str("shell command"), "env" to str("termux or phone (default: termux when available)"),
+                    "cwd" to str("working folder (default: the workspace)"), "timeout_s" to int("seconds, default 120, max 600"), required = listOf("command"))),
             "exit_plan_mode" to ToolSpec("exit_plan_mode", "Present your finished plan for approval (plan mode only). Nothing is executed until he approves.",
                 schema("plan" to str("the plan, in markdown, numbered steps"), required = listOf("plan"))),
             "run_code" to ToolSpec("run_code", "Run JavaScript in an offline sandbox. Returns console output and the value of the last expression. 20 s limit.",
@@ -226,7 +231,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
 
     private fun toolSpecs(): List<ToolSpec> {
         val hasSkills = plugins?.skills()?.isNotEmpty() == true
-        val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
+        val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) && (it != "bash" || shells.isNotEmpty()) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
         val m = if (depth < 2 && mcp != null) mcp.specs() else emptyList()
         return base + m
     }
@@ -243,6 +248,14 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             // emulates SessionStart hooks that inject a plugin's bootstrap skill (e.g. superpowers' using-superpowers)
             if (depth == 0) skills.filter { it.name.startsWith("using-") }.take(2).forEach { append("\n").append(plugins!!.skillBody(it).take(8000)).append('\n') }
         }
+        if (workspace?.fullAccess == true && "write_file" in toolset) append("""
+
+# Full phone access (he turned it on: act autonomously, no need to ask permission)
+- Workspace: ${workspace.root.path}. Relative paths go there; absolute paths reach the whole phone: ${Workspace.SHARED_ROOT}/Download, Documents, DCIM, Pictures, Music, Movies… (~/ = ${Workspace.SHARED_ROOT}).
+- Deleting outside the workspace moves things to .trash (recoverable). Still never destroy his data unless he asked.""")
+        if (shells.isNotEmpty() && "bash" in toolset) append("\n- Shells available for bash: ${shells.keys.joinToString()}." +
+            (if ("termux" in shells) " Termux is real Linux: install what you need with `pkg install -y python nodejs git` etc., and run skill scripts (.py/.sh) by copying them into the workspace first." else "") +
+            " Prefer bash for bulk file work, data processing and checking your own work.")
         if (planMode) append(PLAN_PROMPT)
     }
 
@@ -315,6 +328,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "task" -> "${a.optString("agent").ifBlank { "general-purpose" }}: ${a.optString("description").ifBlank { a.optString("prompt").take(70) }}"
             "todo_write" -> a.optJSONArray("todos")?.let { arr -> "${(0 until arr.length()).count { arr.optJSONObject(it)?.optString("status") == "completed" }}/${arr.length()} done" }.orEmpty()
             "exit_plan_mode" -> "Plan ready"
+            "bash" -> a.optString("command").lineSequence().firstOrNull().orEmpty().take(90)
             else -> if (c.name.startsWith("mcp__")) c.name.substringAfterLast("__") + " " + (a.keys().asSequence().firstOrNull()?.let { a.opt(it).toString() }?.take(70) ?: "")
                 else a.optString("query").take(80)
         }
@@ -356,6 +370,14 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                     onEvent(AgentEvent.Todos(items))
                     "Todo list updated (${items.count { it.done }}/${items.size} done). Keep working through it."
                 }
+                "bash" -> {
+                    val env = a.optString("env").lowercase().ifBlank { if ("termux" in shells) "termux" else "phone" }
+                    val sh = shells[env] ?: shells.values.firstOrNull()
+                    if (sh == null) "No shell available." else {
+                        val cwd = a.optString("cwd").takeIf { it.isNotBlank() }?.let { runCatching { ws().resolve(it) }.getOrNull() } ?: workspace?.root ?: File("/")
+                        sh.run(a.optString("command"), cwd, a.optInt("timeout_s", 120).coerceIn(1, 600) * 1000L)
+                    }
+                }
                 "exit_plan_mode" -> { submittedPlan = a.optString("plan"); "Plan sent to him for approval. Stop now." }
                 else -> if (mcp != null && c.name.startsWith("mcp__")) mcp.call(c.name, a).also {
                     if (it.isNotBlank()) sources = listOf(WebResult(c.name.removePrefix("mcp__").replace("__", " · "), "", "", "", "mcp"))
@@ -381,7 +403,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             }
         }, cancelled, maxSteps = 16, name = label, toolset = (if (planMode) PLAN_TOOLS else FULL_TOOLS) - SUBAGENT_EXCLUDE,
             systemPrompt = sys, today = today, workspace = workspace, runner = runner, imageLoader = imageLoader, plugins = plugins, mcp = mcp,
-            memory = memory, depth = depth + 1)
+            memory = memory, depth = depth + 1, shells = if (planMode) emptyMap() else shells)
         sub.run(emptyList(), prompt)
         return "[$label]\n" + answer.ifBlank { "(no result)" }
     }

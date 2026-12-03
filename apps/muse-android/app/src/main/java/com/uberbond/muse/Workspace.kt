@@ -8,16 +8,23 @@ import java.util.zip.ZipInputStream
  * The agent's private folder on the phone: uploads land here, and the agent can list, read, write,
  * edit and search files in it, the way Claude Code works in a project. Paths can never leave the root.
  */
-class Workspace(val root: File) {
+class Workspace(val root: File, val fullAccess: Boolean = false) {
     init { root.mkdirs() }
 
+    private fun inside(f: File) = f.path == root.canonicalPath || f.path.startsWith(root.canonicalPath + File.separator)
+
+    /** Relative paths live in the workspace. With [fullAccess], absolute paths (and ~/) reach the whole phone. */
     fun resolve(path: String): File {
-        val f = File(root, path.trim().trimStart('/').ifEmpty { "." }).canonicalFile
-        require(f.path == root.canonicalPath || f.path.startsWith(root.canonicalPath + File.separator)) { "Path is outside the workspace: $path" }
+        val p = path.trim()
+        if (fullAccess && (p.startsWith("/") || p.startsWith("~/"))) {
+            return (if (p.startsWith("~/")) File(SHARED_ROOT, p.removePrefix("~/")) else File(p)).canonicalFile
+        }
+        val f = File(root, p.trimStart('/').ifEmpty { "." }).canonicalFile
+        require(inside(f)) { "Path is outside the workspace: $path" + if (!fullAccess) " (full phone access is off in Settings)" else "" }
         return f
     }
 
-    fun rel(f: File) = f.canonicalFile.relativeTo(root.canonicalFile).path.ifEmpty { "." }
+    fun rel(f: File): String { val c = f.canonicalFile; return if (inside(c)) c.relativeTo(root.canonicalFile).path.ifEmpty { "." } else c.path }
 
     fun list(path: String = "."): String {
         val d = resolve(path); if (!d.exists()) return "No such folder: $path"
@@ -55,9 +62,16 @@ class Workspace(val root: File) {
         }
     }
 
+    /** Inside the workspace: deleted. Anywhere else on the phone: moved to .trash in the workspace, so a bad call is recoverable. */
     fun delete(path: String): String {
         val f = resolve(path); if (f == root.canonicalFile) return "Refusing to delete the workspace root"
-        return if (f.deleteRecursively()) "Deleted ${rel(f)}" else "No such file: $path"
+        if (!f.exists()) return "No such file: $path"
+        if (inside(f)) return if (f.deleteRecursively()) "Deleted ${rel(f)}" else "Could not delete ${rel(f)}"
+        if (f.path.count { it == '/' } < 4) return "Refusing to delete a top-level folder: ${f.path}"
+        val bin = File(root, ".trash/${System.currentTimeMillis()}").apply { mkdirs() }
+        val dest = File(bin, f.name)
+        val moved = f.renameTo(dest) || (runCatching { f.copyRecursively(dest, overwrite = true) }.getOrDefault(false) && f.deleteRecursively())
+        return if (moved) "Moved ${f.path} to ${rel(dest)} (recoverable)" else "Could not delete ${f.path} (no permission?)"
     }
 
     /** grep: regex over text files; returns path:line: text. */
@@ -74,6 +88,8 @@ class Workspace(val root: File) {
     }
 
     companion object {
+        /** The phone's shared storage (Download, Documents, DCIM, Pictures, …). */
+        const val SHARED_ROOT = "/storage/emulated/0"
         val IMAGE = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif")
         private val TEXT = setOf("txt", "md", "csv", "tsv", "json", "jsonl", "xml", "html", "htm", "yaml", "yml", "toml", "ini", "log",
             "kt", "kts", "java", "py", "js", "ts", "tsx", "jsx", "c", "h", "cpp", "hpp", "cs", "go", "rs", "rb", "php", "swift", "sh", "sql",

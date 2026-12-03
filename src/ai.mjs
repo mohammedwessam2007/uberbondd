@@ -37,6 +37,12 @@ export async function classifyReply(cfg, text) {
   const deterministic = classifyUberReply(text);
   if (deterministic.confidence >= 0.8 || cfg.provider === 'rules') return deterministic;
   const prompt = `Classify this reply to a B2B outreach email. Return JSON only: {"label":"positive|neutral|negative|optout|automatic|out_of_office|wrong_person|referral|objection","confidence":0-1,"reason":""}. Do not infer intent beyond the reply text.\n\n${String(text).slice(0,10000)}`;
-  const raw = cfg.provider === 'anthropic' ? await anthropic(cfg,prompt) : await openai(cfg,prompt);
+  let raw;
+  try { raw = cfg.provider === 'anthropic' ? await anthropic(cfg,prompt) : await openai(cfg,prompt); }
+  catch (error) {
+    // A reply must always be recorded and routed; if no model is authorized or
+    // reachable, keep the deterministic result (low-confidence -> owner review).
+    return { ...deterministic, reason: `${deterministic.reason}; AI classification unavailable (${String(error?.message || 'error').slice(0,120)})`, source: 'deterministic-fallback' };
+  }
   return normalizeAiReplyClassification(extractJson(raw) || {label:'neutral',confidence:.3,reason:'Invalid AI result'});
 }

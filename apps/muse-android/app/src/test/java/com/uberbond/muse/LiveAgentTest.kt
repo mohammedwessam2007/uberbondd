@@ -25,7 +25,7 @@ class LiveAgentTest {
                     is AgentEvent.Failed -> println("FAILED: ${e.error}")
                     is AgentEvent.Delta -> print(e.text)
                     is AgentEvent.Thinking -> println("[${s / 1000}s] (thinking)")
-                    is AgentEvent.Spend -> {}
+                    else -> {}
                 }
             })
         agent.run(emptyList(), q)

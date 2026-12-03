@@ -31,6 +31,15 @@ sealed interface AgentEvent {
     data class Spend(val usd: Double) : AgentEvent
     data class Final(val text: String) : AgentEvent
     data class Failed(val error: String) : AgentEvent
+    /** The agent's task checklist changed (TodoWrite). */
+    data class Todos(val items: List<Todo>) : AgentEvent
+    /** Plan mode: the agent proposes this plan and waits for approval. */
+    data class Plan(val text: String) : AgentEvent
+}
+
+data class Todo(val content: String, val status: String) {
+    val done get() = status == "completed"
+    val active get() = status == "in_progress"
 }
 
 interface Notes {
@@ -77,6 +86,13 @@ class Agent(
     private val runner: CodeRunner? = null,
     /** Turns an image file into a data: URL for vision models (Android downscales it). */
     private val imageLoader: (File) -> String? = ::rawImageDataUrl,
+    /** Installed Claude Code plugins: skills, subagents, commands. */
+    private val plugins: PluginStore? = null,
+    /** Remote MCP servers (Context7, DeepWiki, your own). */
+    private val mcp: McpHub? = null,
+    /** MUSE.md: his standing instructions, loaded into every run like CLAUDE.md. */
+    private val memory: String = "",
+    private val depth: Int = 0,
 ) {
     companion object {
         /** Above this many characters of conversation, old tool outputs are shrunk (Claude-Code-style compaction). */
@@ -100,7 +116,23 @@ class Agent(
         /** Agent mode: everything. */
         val AGENT_TOOLS = ALL_TOOLS + FILE_TOOLS
         /** Chat mode: quick conversation that can still look things up and read your files. */
-        val CHAT_TOOLS = setOf("web_search", "read_page", "list_files", "read_file", "search_files", "view_image")
+        val CHAT_TOOLS = setOf("web_search", "read_page", "list_files", "read_file", "search_files", "view_image", "skill", "find_skill")
+        /** Claude Code extras. */
+        val PLUGIN_TOOLS = setOf("skill", "find_skill", "read_skill_file")
+        val CLAUDE_CODE_TOOLS = setOf("task", "todo_write")
+        val FULL_TOOLS = AGENT_TOOLS + PLUGIN_TOOLS + CLAUDE_CODE_TOOLS
+        /** Plan mode: look, research and think, but change nothing; finish with exit_plan_mode. */
+        val PLAN_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "read_notes", "list_files", "read_file",
+            "search_files", "view_image", "task", "todo_write", "exit_plan_mode") + PLUGIN_TOOLS
+        private val SUBAGENT_EXCLUDE = setOf("task", "todo_write", "exit_plan_mode")
+
+        const val PLAN_PROMPT = """
+PLAN MODE is on: do not change anything (no writing, editing or deleting files, no saving notes). Investigate with read-only tools, then call exit_plan_mode with a concrete, numbered plan in markdown. He approves it before anything is executed."""
+
+        const val SUBAGENT = """You are a subagent working for Muse, the main agent. Complete the delegated task fully and autonomously with your tools.
+The main agent only sees your final message, so make it a complete, self-contained report: what you found or did, file paths, citations [n](url), and anything unresolved."""
+
+        const val GENERAL = """You are a general-purpose agent: research, read, analyze, write and build whatever the task needs, using your tools. Be thorough and concrete."""
 
         fun rawImageDataUrl(f: File): String? {
             val mime = when (f.extension.lowercase()) { "png" -> "image/png"; "webp" -> "image/webp"; "gif" -> "image/gif"; else -> "image/jpeg" }
@@ -164,18 +196,64 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                 schema("pattern" to str("regular expression"), "path" to str("folder or file, default ."), required = listOf("pattern"))),
             "delete_file" to ToolSpec("delete_file", "Delete a file or folder in the workspace.", schema("path" to str("path"), required = listOf("path"))),
             "view_image" to ToolSpec("view_image", "Look at an image file from the workspace (it is shown to you right after).", schema("path" to str("image path"), required = listOf("path"))),
+            "skill" to ToolSpec("skill", "Load an installed skill (a Claude Code plugin playbook) by name and follow its instructions.",
+                schema("name" to str("skill name, e.g. brainstorming or plugin:skill"), "args" to str("optional: what you will use it for"), required = listOf("name"))),
+            "find_skill" to ToolSpec("find_skill", "Search installed skills and subagents by topic.", schema("query" to str("what you need help with"), required = listOf("query"))),
+            "read_skill_file" to ToolSpec("read_skill_file", "Read a supporting file that a skill refers to (templates, references, examples).",
+                schema("skill" to str("skill name"), "path" to str("file path inside the skill folder"), required = listOf("skill", "path"))),
+            "todo_write" to ToolSpec("todo_write", "Create and update your task checklist (shown to him live). Use it for any task with 3+ steps: send the FULL list each time; exactly one item in_progress while working; mark items completed as soon as they are done.",
+                schema("todos" to JSONObject().put("type", "array").put("items", schema("content" to str("imperative task description"),
+                    "status" to JSONObject().put("type", "string").put("enum", JSONArray(listOf("pending", "in_progress", "completed"))), required = listOf("content", "status"))), required = listOf("todos"))),
+            "exit_plan_mode" to ToolSpec("exit_plan_mode", "Present your finished plan for approval (plan mode only). Nothing is executed until he approves.",
+                schema("plan" to str("the plan, in markdown, numbered steps"), required = listOf("plan"))),
             "run_code" to ToolSpec("run_code", "Run JavaScript in an offline sandbox. Returns console output and the value of the last expression. 20 s limit.",
                 schema("code" to str("JavaScript source"), required = listOf("code"))),
         )
+    }
+
+    private val planMode get() = "exit_plan_mode" in toolset
+    @Volatile private var submittedPlan: String? = null
+
+    private fun taskSpec(): ToolSpec? {
+        val agents = plugins?.agents().orEmpty()
+        val list = agents.take(60).joinToString("\n") { "- ${it.name}: ${it.description.take(110)}" }
+        return ToolSpec("task", "Delegate a self-contained task to a subagent that runs with its own tools and context and returns a report. " +
+            "Run several in parallel for independent work. agent: \"general-purpose\"" + if (agents.isEmpty()) "." else ", or one of:\n$list" +
+            if (agents.size > 60) "\n(${agents.size - 60} more; find_skill lists them)" else "",
+            schema("agent" to str("subagent name, default general-purpose"), "description" to str("3-5 word label"), "prompt" to str("complete task with all context the subagent needs"),
+                required = listOf("prompt")))
+    }
+
+    private fun toolSpecs(): List<ToolSpec> {
+        val hasSkills = plugins?.skills()?.isNotEmpty() == true
+        val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
+        val m = if (depth < 2 && mcp != null) mcp.specs() else emptyList()
+        return base + m
+    }
+
+    /** CLAUDE.md-style context: memory file, skill index, plugin bootstrap skills. */
+    private fun extraContext(): String = buildString {
+        if (memory.isNotBlank()) append("\n\n# MUSE.md (his standing instructions; follow them)\n").append(memory.take(12_000))
+        val skills = plugins?.skills().orEmpty()
+        if (skills.isNotEmpty() && toolset.any { it in PLUGIN_TOOLS }) {
+            append("\n\n# Skills (installed Claude Code plugins)\nBefore starting work, check whether a skill applies; if it does, call skill(name) FIRST and follow it exactly. ")
+            append("Skill scripts (.py/.sh) cannot run on this phone: follow their instructions by hand, or port the logic to JavaScript with run_code.\n")
+            skills.take(80).forEach { append("- ").append(it.name).append(": ").append(it.description.replace('\n', ' ').take(150)).append('\n') }
+            if (skills.size > 80) append("(${skills.size - 80} more skills: use find_skill to search them)\n")
+            // emulates SessionStart hooks that inject a plugin's bootstrap skill (e.g. superpowers' using-superpowers)
+            if (depth == 0) skills.filter { it.name.startsWith("using-") }.take(2).forEach { append("\n").append(plugins!!.skillBody(it).take(8000)).append('\n') }
+        }
+        if (planMode) append(PLAN_PROMPT)
     }
 
     private fun emit(e: AgentEvent) { onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
 
     /** Runs one user turn. Returns the full updated conversation (without the system message). */
     suspend fun run(history: List<ChatMsg>, user: String, images: List<String> = emptyList()): List<ChatMsg> = withContext(Dispatchers.IO) {
-        val sys = ChatMsg("system", "$systemPrompt\nToday is $today.")
+        if (depth == 0) mcp?.connectAll()
+        val sys = ChatMsg("system", "$systemPrompt${extraContext()}\nToday is $today.")
         val convo = (history + ChatMsg("user", user, images = images)).toMutableList()
-        val tools = toolset.mapNotNull { SPECS[it] }
+        val tools = toolSpecs()
         // only the top-level brain streams to the screen; parallel researchers report through their tool rows
         val stream = name == "Muse"
         val delta: ((String) -> Unit)? = if (stream) { t -> onEvent(AgentEvent.Delta(name, t)) } else null
@@ -204,6 +282,10 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             results.forEach { (c, out) -> convo += ChatMsg("tool", out.take(TOOL_OUTPUT_CAP), toolCallId = c.id) }
             val seen = synchronized(pendingImages) { pendingImages.toList().also { pendingImages.clear() } }
             if (seen.isNotEmpty()) convo += ChatMsg("user", "[Images you asked to view: ${seen.joinToString { it.first }}]", images = seen.map { it.second })
+            submittedPlan?.let { plan ->
+                convo += ChatMsg("assistant", "Here is my plan:\n\n$plan")
+                emit(AgentEvent.Plan(plan)); emit(AgentEvent.Final("Here is my plan:\n\n$plan")); return@withContext convo
+            }
         }
         finish("Step limit reached.")
     }
@@ -227,7 +309,14 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "list_files", "read_file", "write_file", "edit_file", "delete_file", "view_image" -> a.optString("path").ifBlank { "." }
             "search_files" -> "/${a.optString("pattern")}/ in ${a.optString("path").ifBlank { "." }}"
             "run_code" -> a.optString("code").lineSequence().firstOrNull { it.isNotBlank() }.orEmpty().take(80)
-            else -> a.optString("query").take(80)
+            "skill" -> a.optString("name")
+            "find_skill" -> a.optString("query")
+            "read_skill_file" -> "${a.optString("skill")}/${a.optString("path")}"
+            "task" -> "${a.optString("agent").ifBlank { "general-purpose" }}: ${a.optString("description").ifBlank { a.optString("prompt").take(70) }}"
+            "todo_write" -> a.optJSONArray("todos")?.let { arr -> "${(0 until arr.length()).count { arr.optJSONObject(it)?.optString("status") == "completed" }}/${arr.length()} done" }.orEmpty()
+            "exit_plan_mode" -> "Plan ready"
+            else -> if (c.name.startsWith("mcp__")) c.name.substringAfterLast("__") + " " + (a.keys().asSequence().firstOrNull()?.let { a.opt(it).toString() }?.take(70) ?: "")
+                else a.optString("query").take(80)
         }
         emit(AgentEvent.ToolStart(name, c.id, c.name, summary))
         var sources = emptyList<WebResult>()
@@ -256,11 +345,45 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                         ?: "Could not decode image ${a.optString("path")}"
                 }
                 "run_code" -> runner?.run(a.optString("code"), 20_000) ?: "Code sandbox is not available."
-                else -> "Unknown tool ${c.name}"
+                "skill" -> plugins?.findSkill(a.optString("name"))?.let { plugins.skillBody(it) }
+                    ?: "No skill named ${a.optString("name")}. " + (plugins?.search(a.optString("name"), 5)?.joinToString("; ") { it.first }?.let { "Closest: $it" } ?: "")
+                "find_skill" -> plugins?.search(a.optString("query"))?.joinToString("\n") { (n, d) -> "- $n: $d" }?.ifBlank { null } ?: "No matching skills."
+                "read_skill_file" -> plugins?.findSkill(a.optString("skill"))?.let { plugins.skillFile(it, a.optString("path")) } ?: "No skill named ${a.optString("skill")}"
+                "task" -> subagent(a.optString("agent"), a.optString("prompt"))
+                "todo_write" -> {
+                    val arr = a.optJSONArray("todos") ?: JSONArray()
+                    val items = (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.map { Todo(it.optString("content"), it.optString("status", "pending")) }
+                    onEvent(AgentEvent.Todos(items))
+                    "Todo list updated (${items.count { it.done }}/${items.size} done). Keep working through it."
+                }
+                "exit_plan_mode" -> { submittedPlan = a.optString("plan"); "Plan sent to him for approval. Stop now." }
+                else -> if (mcp != null && c.name.startsWith("mcp__")) mcp.call(c.name, a).also {
+                    if (it.isNotBlank()) sources = listOf(WebResult(c.name.removePrefix("mcp__").replace("__", " · "), "", "", "", "mcp"))
+                } else "Unknown tool ${c.name}"
             }
         }.getOrElse { "Tool failed: ${it.message}" }
         emit(AgentEvent.ToolDone(name, c.id, c.name, summary, out.take(1500), sources))
         return out
+    }
+
+    private suspend fun subagent(agentName: String, prompt: String): String {
+        if (depth >= 2) return "Subagents cannot start further subagents."
+        val def = plugins?.findAgent(agentName).takeIf { agentName.isNotBlank() && agentName != "general-purpose" }
+        if (agentName.isNotBlank() && agentName != "general-purpose" && def == null) return "No subagent named $agentName. Use general-purpose or one listed in the task tool."
+        val label = "agent:" + (def?.name ?: "general")
+        val sys = (def?.let { plugins!!.agentPrompt(it) } ?: GENERAL) + "\n\n" + SUBAGENT
+        var answer = ""
+        val sub = Agent(client, research, roles, budget, notes, { e ->
+            when (e) {
+                is AgentEvent.Final -> answer = e.text
+                is AgentEvent.Delta, is AgentEvent.Thinking, is AgentEvent.Todos, is AgentEvent.Plan -> {}
+                else -> onEvent(e)
+            }
+        }, cancelled, maxSteps = 16, name = label, toolset = (if (planMode) PLAN_TOOLS else FULL_TOOLS) - SUBAGENT_EXCLUDE,
+            systemPrompt = sys, today = today, workspace = workspace, runner = runner, imageLoader = imageLoader, plugins = plugins, mcp = mcp,
+            memory = memory, depth = depth + 1)
+        sub.run(emptyList(), prompt)
+        return "[$label]\n" + answer.ifBlank { "(no result)" }
     }
 
     private suspend fun deepResearch(question: String, angles: List<String>): String = coroutineScope {

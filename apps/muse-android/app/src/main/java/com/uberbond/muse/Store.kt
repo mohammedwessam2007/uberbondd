@@ -57,6 +57,10 @@ data class Settings(
     val roleSwarm: String = AgentRoles().swarm.joinToString(", "),
     val marginaliaKey: String = "",
     val paidWebSearch: Boolean = false,
+    /** Free keyless MCP servers (Context7 docs, DeepWiki). */
+    val mcpBuiltins: Boolean = true,
+    /** Extra remote MCP server URLs, one per line ("name https://..."). */
+    val mcpUrls: String = "",
 ) {
     fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
         roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
@@ -124,6 +128,8 @@ class Store(private val ctx: Context) {
             roleSwarm = prefs.getString("roleSwarm", d.roleSwarm)!!,
             marginaliaKey = prefs.getString("marginaliaKey", d.marginaliaKey)!!,
             paidWebSearch = prefs.getBoolean("paidWebSearch", d.paidWebSearch),
+            mcpBuiltins = prefs.getBoolean("mcpBuiltins", d.mcpBuiltins),
+            mcpUrls = prefs.getString("mcpUrls", d.mcpUrls)!!,
         )
     }
 
@@ -148,6 +154,7 @@ class Store(private val ctx: Context) {
             .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
             .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
             .putString("marginaliaKey", s.marginaliaKey).putBoolean("paidWebSearch", s.paidWebSearch)
+            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls)
             .apply()
     }
 

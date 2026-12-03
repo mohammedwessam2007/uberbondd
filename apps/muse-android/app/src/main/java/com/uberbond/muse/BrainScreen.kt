@@ -48,20 +48,28 @@ private val TOOL_ICON: Map<String, ImageVector> = mapOf(
     "list_files" to Icons.Filled.FolderOpen, "read_file" to Icons.Filled.Description, "write_file" to Icons.AutoMirrored.Filled.NoteAdd,
     "edit_file" to Icons.Filled.Edit, "search_files" to Icons.Filled.FindInPage, "delete_file" to Icons.Filled.Delete,
     "view_image" to Icons.Filled.Image, "run_code" to Icons.Filled.Terminal,
+    "skill" to Icons.Filled.Extension, "find_skill" to Icons.Filled.Extension, "read_skill_file" to Icons.Filled.Description,
+    "task" to Icons.Filled.Groups, "todo_write" to Icons.Filled.Checklist, "exit_plan_mode" to Icons.Filled.Map,
 )
+
+private fun toolIcon(t: String?) = TOOL_ICON[t] ?: if (t?.startsWith("mcp__") == true) Icons.Filled.Cable else null
+private fun toolVerb(t: String?) = TOOL_VERB[t] ?: if (t?.startsWith("mcp__") == true) "MCP ${t.removePrefix("mcp__").substringBefore("__")}:" else null
+private fun toolIng(t: String?) = TOOL_ING[t] ?: toolVerb(t)
 
 private val TOOL_VERB = mapOf(
     "web_search" to "Searched", "read_page" to "Read", "crawl" to "Crawled", "deep_research" to "Deep research", "ask_specialist" to "Asked",
     "brainstorm" to "Brainstormed", "save_note" to "Saved note", "read_notes" to "Checked notes", "list_files" to "Listed", "read_file" to "Read",
     "write_file" to "Wrote", "edit_file" to "Edited", "search_files" to "Searched files", "delete_file" to "Deleted", "view_image" to "Looked at",
-    "run_code" to "Ran code",
+    "run_code" to "Ran code", "skill" to "Used skill", "find_skill" to "Found skills for", "read_skill_file" to "Read",
+    "task" to "Subagent", "todo_write" to "Todos", "exit_plan_mode" to "Plan ready",
 )
 
 private val TOOL_ING = mapOf(
     "web_search" to "Searching", "read_page" to "Reading", "crawl" to "Crawling", "deep_research" to "Running", "ask_specialist" to "Asking",
     "brainstorm" to "Brainstorming", "save_note" to "Saving note", "read_notes" to "Checking notes", "list_files" to "Listing", "read_file" to "Reading",
     "write_file" to "Writing", "edit_file" to "Editing", "search_files" to "Searching files", "delete_file" to "Deleting", "view_image" to "Looking at",
-    "run_code" to "Running code",
+    "run_code" to "Running code", "skill" to "Loading skill", "find_skill" to "Finding skills for", "read_skill_file" to "Reading",
+    "task" to "Subagent working:", "todo_write" to "Todos", "exit_plan_mode" to "Writing plan",
 )
 
 /** What the chat list shows: a message, or a folded group of consecutive tool steps (like the Claude app). */
@@ -98,6 +106,7 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> a.attach(uris) }
     if (showChats) ChatsDialog(vm) { showChats = false }
     if (showFiles) FilesDialog(vm) { showFiles = false }
+    if (a.showPlugins) PluginsScreen(vm) { a.showPlugins = false }
 
     val items = remember(a.rows.toList()) { groupRows(a.rows) }
     val list = rememberLazyListState()
@@ -116,9 +125,10 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
                 ChatMode.entries.forEachIndexed { i, m ->
                     SegmentedButton(selected = a.mode == m, onClick = { a.mode = m }, enabled = !a.running,
                         shape = SegmentedButtonDefaults.itemShape(i, ChatMode.entries.size),
-                        icon = { Icon(if (m == ChatMode.CHAT) Icons.Filled.ChatBubbleOutline else Icons.Filled.SmartToy, null, Modifier.size(16.dp)) }) { Text(m.title) }
+                        icon = {}) { Text(m.title, maxLines = 1) }
                 }
             }
+            IconButton(onClick = { a.showPlugins = true }) { Icon(Icons.Filled.Extension, "Plugins") }
             IconButton(onClick = { showFiles = true }) { Icon(Icons.Filled.FolderOpen, "Workspace files") }
             IconButton(onClick = { a.newChat(); input = "" }, enabled = !a.running) { Icon(Icons.Filled.EditNote, "New chat") }
         }
@@ -152,6 +162,10 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
             }
         }
 
+        // ---- plan approval (Plan mode) and the live checklist (todo_write), like Claude Code
+        a.pendingPlan?.let { if (!a.running) PlanCard(onApprove = a::approvePlan, onRevise = a::rejectPlan) }
+        if (a.todos.isNotEmpty()) TodoPanel(a.todos)
+
         // ---- composer
         Surface(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh, tonalElevation = 2.dp) {
@@ -164,8 +178,10 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
                     }
                     if (a.uploading) CircularProgressIndicator(Modifier.size(20.dp).align(Alignment.CenterVertically), strokeWidth = 2.dp)
                 }
+                val suggestions = remember(input, a.pluginsVersion) { a.slashSuggestions(input) }
+                if (suggestions.isNotEmpty()) SlashMenu(suggestions) { input = "/${it.name} " }
                 TextField(input, { input = it }, Modifier.fillMaxWidth().heightIn(min = 48.dp, max = 180.dp),
-                    placeholder = { Text(if (a.mode == ChatMode.CHAT) "Message Muse" else "Ask Muse to research, build or brainstorm") },
+                    placeholder = { Text(when (a.mode) { ChatMode.CHAT -> "Message Muse"; ChatMode.PLAN -> "Describe the task; Muse plans first"; ChatMode.AGENT -> "Ask Muse anything · / for commands" }) },
                     colors = TextFieldDefaults.colors(focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent, unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent))
@@ -181,6 +197,65 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun PlanCard(onApprove: () -> Unit, onRevise: () -> Unit) {
+    Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Map, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+            Text("Plan ready. Run it?", Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+            TextButton(onClick = onRevise) { Text("Keep planning", color = MaterialTheme.colorScheme.onSecondaryContainer) }
+            Button(onClick = onApprove) { Text("Approve") }
+        }
+    }
+}
+
+@Composable
+private fun TodoPanel(todos: List<Todo>) {
+    var open by rememberSaveable { mutableStateOf(true) }
+    val done = todos.count { it.done }
+    Surface(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp), shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.clickable { open = !open }.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.Checklist, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                Text("Tasks $done/${todos.size}" + (todos.firstOrNull { it.active }?.let { " · ${it.content}" } ?: ""), Modifier.weight(1f).padding(start = 8.dp),
+                    style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (open) "Hide tasks" else "Show tasks", Modifier.size(18.dp))
+            }
+            if (open) Column(Modifier.heightIn(max = 160.dp).verticalScroll(rememberScrollState()).padding(top = 4.dp)) {
+                todos.forEach { t ->
+                    Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        when {
+                            t.done -> Icon(Icons.Filled.CheckCircle, "done", Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            t.active -> CircularProgressIndicator(Modifier.size(14.dp).padding(1.dp), strokeWidth = 2.dp)
+                            else -> Icon(Icons.Filled.RadioButtonUnchecked, "pending", Modifier.size(16.dp), tint = MaterialTheme.colorScheme.outline)
+                        }
+                        Text(t.content, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall,
+                            color = if (t.done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            textDecoration = if (t.done) androidx.compose.ui.text.style.TextDecoration.LineThrough else null,
+                            fontWeight = if (t.active) FontWeight.SemiBold else FontWeight.Normal)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SlashMenu(items: List<AgentSession.SlashItem>, pick: (AgentSession.SlashItem) -> Unit) {
+    Column(Modifier.fillMaxWidth().heightIn(max = 240.dp).verticalScroll(rememberScrollState()).padding(horizontal = 4.dp, vertical = 2.dp)) {
+        items.forEach { c ->
+            Row(Modifier.fillMaxWidth().clickable { pick(c) }.padding(horizontal = 10.dp, vertical = 7.dp)) {
+                Text("/${c.name}", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                if (c.hint.isNotEmpty()) Text(" ${c.hint}", fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                Text("  ${c.description}", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
+        }
+    }
+    HorizontalDivider(Modifier.padding(horizontal = 8.dp))
 }
 
 private fun costLine(task: Double, month: Double, cap: Float, running: Boolean) =
@@ -257,13 +332,13 @@ private fun StepsGroup(steps: List<AgentRow>, live: Boolean) {
     var open by rememberSaveable(steps.first().id) { mutableStateOf(false) }
     val tools = steps.filter { it.tool.isNotEmpty() }
     val current = steps.lastOrNull { it.running } ?: steps.last()
-    val title = if (live) ((if (current.running) TOOL_ING[current.tool] else TOOL_VERB[current.tool]) ?: "Working") + " " + current.text.take(60)
-    else "Used ${tools.size} tool${if (tools.size == 1) "" else "s"} · ${tools.sumOf { it.sources.size }} sources"
+    val title = if (live) ((if (current.running) toolIng(current.tool) else toolVerb(current.tool)) ?: "Working") + " " + current.text.take(60)
+    else "Used ${tools.size} tool${if (tools.size == 1) "" else "s"}" + tools.sumOf { it.sources.size }.let { n -> if (n == 0) "" else " · $n source${if (n == 1) "" else "s"}" }
     Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column {
             Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (live) CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
-                else Icon(TOOL_ICON[tools.lastOrNull()?.tool] ?: Icons.Filled.Build, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                else Icon(toolIcon(tools.lastOrNull()?.tool) ?: Icons.Filled.Build, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(10.dp))
                 Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (open) "Hide steps" else "Show steps", Modifier.size(18.dp))
@@ -278,10 +353,10 @@ private fun StepLine(r: AgentRow) {
     var open by remember { mutableStateOf(false) }
     Column(Modifier.padding(vertical = 3.dp)) {
         Row(verticalAlignment = Alignment.Top, modifier = Modifier.clickable(enabled = r.sources.isNotEmpty()) { open = !open }) {
-            Icon(if (r.tool.isEmpty()) Icons.Filled.ChatBubbleOutline else TOOL_ICON[r.tool] ?: Icons.Filled.Build, null, Modifier.size(15.dp).padding(top = 2.dp))
+            Icon(if (r.tool.isEmpty()) Icons.Filled.ChatBubbleOutline else toolIcon(r.tool) ?: Icons.Filled.Build, null, Modifier.size(15.dp).padding(top = 2.dp))
             Spacer(Modifier.width(8.dp))
             val who = if (r.agent.isNotEmpty() && r.agent != "Muse") "${r.agent} · " else ""
-            Text(who + (TOOL_VERB[r.tool]?.let { "$it " } ?: "") + r.text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = if (open) 12 else 2)
+            Text(who + (toolVerb(r.tool)?.let { "$it " } ?: "") + r.text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = if (open) 12 else 2)
             if (r.running) CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp)
             else if (r.sources.isNotEmpty()) Text("${r.sources.size}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         }

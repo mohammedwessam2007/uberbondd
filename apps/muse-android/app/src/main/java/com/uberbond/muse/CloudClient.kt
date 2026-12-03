@@ -21,7 +21,12 @@ interface Http {
         for (l in r.second.lineSequence()) if (!onLine(l)) break
         return r.first to ""
     }
+    /** POST returning response headers too (MCP needs Mcp-Session-Id). Fakes fall back to [post]. */
+    fun postWithHeaders(url: String, headers: Map<String, String>, body: String, timeoutMs: Int = 60_000): HttpReply? =
+        post(url, headers, body, timeoutMs)?.let { HttpReply(it.first, it.second, emptyMap()) }
 }
+
+data class HttpReply(val code: Int, val body: String, val headers: Map<String, String>)
 
 object RealHttp : Http {
     const val UA = "Mozilla/5.0 (Linux; Android 16) MuseApp/3.0 (private research app)"
@@ -50,6 +55,17 @@ object RealHttp : Http {
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
         c.outputStream.use { it.write(body.toByteArray()) }
         c.responseCode to read(c, 8_000_000)
+    } catch (e: Exception) { null }
+
+    override fun postWithHeaders(url: String, headers: Map<String, String>, body: String, timeoutMs: Int): HttpReply? = try {
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 20_000; c.readTimeout = timeoutMs
+        c.setRequestProperty("User-Agent", UA); c.setRequestProperty("Content-Type", "application/json")
+        headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+        c.outputStream.use { it.write(body.toByteArray()) }
+        val code = c.responseCode
+        val h = c.headerFields.filterKeys { it != null }.mapKeys { it.key.lowercase() }.mapValues { it.value.firstOrNull().orEmpty() }
+        HttpReply(code, if (code == 202 || code == 204) "" else read(c, 4_000_000), h)
     } catch (e: Exception) { null }
 
     override fun postStream(url: String, headers: Map<String, String>, body: String, onLine: (String) -> Boolean): Pair<Int, String>? = try {

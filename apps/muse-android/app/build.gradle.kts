@@ -16,8 +16,8 @@ android {
         applicationId = "com.uberbond.muse"
         minSdk = 31
         targetSdk = 36
-        versionCode = 8
-        versionName = "4.1"
+        versionCode = 9
+        versionName = "5.0"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {
@@ -59,6 +59,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("museVeniceCap", project.findProperty("museVeniceCap") ?: "0.06")
     systemProperty("roborazzi.test.record", "true")
     systemProperty("museShots", project.findProperty("museShots") ?: "false")
+    systemProperty("musePlugins", project.findProperty("musePlugins") ?: "")
+    systemProperty("museMcp", project.findProperty("museMcp") ?: "false")
     testLogging { showStandardStreams = project.hasProperty("museBench") || project.hasProperty("museVenice") }
 }
 

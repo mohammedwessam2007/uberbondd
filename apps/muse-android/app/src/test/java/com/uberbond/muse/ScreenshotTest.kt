@@ -9,6 +9,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -96,5 +98,45 @@ class ScreenshotTest {
         vm.agent.preview(listOf(AgentRow(1, Kind.USER, "yo what's up")), runningIn = false, errorIn = "HTTP 402: Insufficient balance")
         show(vm); compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/5-chat-error.png")
+    }
+
+    private fun installFixtures(vm: MuseViewModel) {
+        val d = java.nio.file.Files.createTempDirectory("fx").toFile()
+        fun put(p: String, t: String) = java.io.File(d, p).apply { parentFile.mkdirs(); writeText(t) }
+        put(".claude-plugin/plugin.json", """{"name":"superpowers"}""")
+        listOf("brainstorming" to "Turn rough ideas into designs", "writing-plans" to "Write a step-by-step plan", "systematic-debugging" to "Find root causes before fixing",
+            "test-driven-development" to "Write the failing test first").forEach { (n, desc) -> put("skills/$n/SKILL.md", "---\nname: $n\ndescription: $desc\n---\nbody") }
+        put("commands/brainstorm.md", "---\ndescription: Start a brainstorming session\n---\nBrainstorm \$ARGUMENTS")
+        put("agents/code-reviewer.md", "---\nname: code-reviewer\ndescription: Reviews code\n---\nYou review.")
+        put("hooks/hooks.json", "{}")
+        vm.agent.plugins.installDir("obra/superpowers", "github", d)
+    }
+
+    @Test fun pluginsScreen() {
+        val vm = vm(); installFixtures(vm)
+        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize()) { PluginsContent(vm) {} } } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/6-plugins.png")
+    }
+
+    @Test fun agentWithTodosAndPlan() {
+        val vm = vm(); vm.agent.mode = ChatMode.PLAN
+        vm.agent.preview(listOf(AgentRow(1, Kind.USER, "Build me a landing page for my clinic"),
+            AgentRow(2, Kind.NOTE, "brainstorming", "skill", "Muse"),
+            AgentRow(3, Kind.NOTE, "query-docs /tailwindlabs/tailwindcss", "mcp__context7__query-docs", "Muse"),
+            AgentRow(4, Kind.NOTE, "code-reviewer: check layout", "task", "Muse"),
+            AgentRow(5, Kind.MUSE, "Here is my plan:\n\n1. Read your notes in `uploads/`\n2. Draft copy with the **brainstorming** skill\n3. Build `site/index.html` with Tailwind\n4. Review with the code-reviewer subagent")),
+            runningIn = false, spent = 0.004,
+            todosIn = listOf(Todo("Read uploads", "completed"), Todo("Draft copy", "in_progress"), Todo("Build index.html", "pending"), Todo("Review", "pending")),
+            plan = "1. Read\n2. Draft")
+        show(vm); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/7-plan-todos.png")
+    }
+
+    @Test fun slashMenu() {
+        val vm = vm(); installFixtures(vm)
+        show(vm); compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).performTextInput("/"); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/8-slash.png")
     }
 }

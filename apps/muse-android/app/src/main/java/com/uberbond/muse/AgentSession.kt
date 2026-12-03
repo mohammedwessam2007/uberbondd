@@ -17,7 +17,7 @@ import org.json.JSONObject
 import java.io.File
 import java.time.YearMonth
 
-enum class ChatMode(val title: String) { CHAT("Chat"), AGENT("Agent") }
+enum class ChatMode(val title: String) { CHAT("Chat"), PLAN("Plan"), AGENT("Agent") }
 
 /** One row in the Brain tab: the user's message, a tool step, or the agent's answer. */
 data class AgentRow(
@@ -62,6 +62,18 @@ class AgentSession(
     var taskSpent by mutableStateOf(0.0); private set
     var error by mutableStateOf(""); private set
     var uploading by mutableStateOf(false); private set
+    /** Installed Claude Code plugins (skills, commands, subagents, MCP servers). */
+    val plugins = PluginStore(File(dir, "plugins"))
+    /** The agent's live checklist (todo_write). */
+    val todos = mutableStateListOf<Todo>()
+    /** Plan mode: a plan waiting for approval. */
+    var pendingPlan by mutableStateOf<String?>(null); private set
+    var installing by mutableStateOf(""); private set
+    var pluginMsg by mutableStateOf("")
+    var pluginsVersion by mutableStateOf(0); private set
+    var showPlugins by mutableStateOf(false)
+    private var hub: McpHub? = null
+    private var hubKey = ""
     /** Bumped whenever workspace files change, so the file browser refreshes. */
     var filesVersion by mutableStateOf(0); private set
 
@@ -129,14 +141,16 @@ class AgentSession(
     val canRetry get() = !running && lastTurn != null
 
     /** For screenshot tests only: show a conversation in a given state without calling any API. */
-    internal fun preview(rowsIn: List<AgentRow>, runningIn: Boolean, errorIn: String = "", spent: Double = 0.0) {
+    internal fun preview(rowsIn: List<AgentRow>, runningIn: Boolean, errorIn: String = "", spent: Double = 0.0,
+                         todosIn: List<Todo> = emptyList(), plan: String? = null) {
         rows.clear(); rows.addAll(rowsIn); running = runningIn; error = errorIn; taskSpent = spent
+        todos.clear(); todos.addAll(todosIn); pendingPlan = plan; pluginsVersion++
         lastTurn = Turn(rowsIn.lastOrNull { it.kind == Kind.USER }?.text.orEmpty(), emptyList(), emptyList(), mode)
     }
 
     fun newChat() {
         if (running) return
-        lastTurn = null
+        lastTurn = null; todos.clear(); pendingPlan = null
         rows.clear(); history = emptyList(); taskSpent = 0.0; error = ""; attachments.clear(); chatId = System.currentTimeMillis()
     }
 
@@ -195,8 +209,15 @@ class AgentSession(
     }
 
     fun send(text: String): Boolean {
-        val s = settings()
         if (running || (text.isBlank() && attachments.isEmpty())) return false
+        var prompt = text.trim()
+        if (prompt.startsWith("/")) {
+            when (val r = slash(prompt)) {
+                null -> return true
+                else -> prompt = r
+            }
+        }
+        val s = settings()
         if (s.cloudKey.isBlank()) { error = "Add your API key in Settings → Brain (cloud) first."; return false }
         val left = s.monthlyCap - s.spentThisMonth(month)
         if (left <= 0.005f) { error = "Monthly cap of \$%.2f reached. Raise it in Settings.".format(java.util.Locale.ROOT, s.monthlyCap); return false }
@@ -204,29 +225,34 @@ class AgentSession(
         val myGen = ++gen
         val atts = attachments.toList(); attachments.clear()
         val shown = text.trim().ifEmpty { "(see attached)" }
+        prompt = prompt.ifEmpty { shown }
+        pendingPlan = null
         lastTurn = Turn(shown, atts, history, mode)
         rows.add(AgentRow(nextId++, Kind.USER, shown, attachments = atts.map { it.name }))
         val m = mode
         val budget = Budget(minOf(if (m == ChatMode.CHAT) minOf(s.taskBudget, 0.10f) else s.taskBudget, left).toDouble())
         scope.launch {
             try {
-                val (msg, images) = withContext(Dispatchers.IO) { packAttachments(shown, atts) }
+                val (msg, images) = withContext(Dispatchers.IO) { packAttachments(prompt, atts) }
                 val http = RealHttp
                 if (prices.isEmpty() && s.cloudBaseUrl.contains("venice.ai")) prices = withContext(Dispatchers.IO) {
                     http.get(s.cloudBaseUrl.trimEnd('/') + "/models")?.second?.let(CloudClient::parseVenicePrices).orEmpty()
                 }
                 val client = CloudClient(s.cloudBaseUrl, s.cloudKey, http, prices)
                 val research = withContext(Dispatchers.IO) { Research(http, client, s.researchConfig(), budget, index) }   // index loads from disk
+                val mcpHub = if (m == ChatMode.CHAT) null else mcpHub(s, http)
+                val memory = withContext(Dispatchers.IO) { readMemory() }
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
                     onEvent = { e ->
                         if (gen != myGen) return@Agent
                         if (e is AgentEvent.Delta) appendStream(e.text) else scope.launch(Dispatchers.Main) { if (gen == myGen) onEvent(e) }
                     },
                     cancelled = { cancel || gen != myGen },
-                    maxSteps = if (m == ChatMode.CHAT) 6 else 30,
-                    toolset = if (m == ChatMode.CHAT) Agent.CHAT_TOOLS else Agent.AGENT_TOOLS,
+                    maxSteps = when (m) { ChatMode.CHAT -> 6; ChatMode.PLAN -> 20; ChatMode.AGENT -> 40 },
+                    toolset = when (m) { ChatMode.CHAT -> Agent.CHAT_TOOLS; ChatMode.PLAN -> Agent.PLAN_TOOLS; ChatMode.AGENT -> Agent.FULL_TOOLS },
                     systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
-                    workspace = workspace, runner = runner, imageLoader = AndroidTools::imageDataUrl)
+                    workspace = workspace, runner = runner, imageLoader = AndroidTools::imageDataUrl,
+                    plugins = plugins, mcp = mcpHub, memory = memory)
                 val result = agent.run(history, msg, images)
                 withContext(Dispatchers.Main) {
                     recordSpend(budget.spent)
@@ -300,7 +326,148 @@ class AgentSession(
                 streamingId = -1
             }
             is AgentEvent.Failed -> { flushStream(); dropEmptyStream(); if (e.error != "Stopped") error = e.error }
+            is AgentEvent.Todos -> { todos.clear(); todos.addAll(e.items) }
+            is AgentEvent.Plan -> pendingPlan = e.text
         }
+    }
+
+    // ------------------------------------------------------------ plan mode
+
+    fun approvePlan() {
+        if (running || pendingPlan == null) return
+        pendingPlan = null; mode = ChatMode.AGENT
+        send("Plan approved. Execute it now, step by step, tracking progress with todo_write.")
+    }
+
+    fun rejectPlan() { pendingPlan = null; mode = ChatMode.PLAN }
+
+    // ------------------------------------------------------------ memory (MUSE.md, like CLAUDE.md)
+
+    private val memoryFile get() = workspace.resolve("MUSE.md")
+    private fun readMemory() = runCatching { memoryFile.takeIf { it.isFile }?.readText() }.getOrNull().orEmpty()
+
+    // ------------------------------------------------------------ MCP
+
+    private suspend fun mcpHub(s: Settings, http: Http): McpHub = withContext(Dispatchers.IO) {
+        val servers = (if (s.mcpBuiltins) PluginStore.BUILTIN_MCP else emptyList()) + plugins.mcpServers() + Mcp.parseUserServers(s.mcpUrls)
+        val key = servers.joinToString("|") { it.url }
+        hub?.takeIf { key == hubKey } ?: McpHub(http, servers).also { hub = it; hubKey = key }
+    }
+
+    // ------------------------------------------------------------ plugins
+
+    fun installPlugin(input: String) {
+        val id = PluginStore.repoId(input)
+        if (id == null) { pluginMsg = "Enter a GitHub repo, like obra/superpowers or a github.com link."; return }
+        if (installing.isNotEmpty()) return
+        installing = id; pluginMsg = ""
+        scope.launch(Dispatchers.IO) {
+            val msg = runCatching {
+                val c = java.net.URL("https://codeload.github.com/$id/zip/HEAD").openConnection() as java.net.HttpURLConnection
+                c.connectTimeout = 20_000; c.readTimeout = 90_000; c.instanceFollowRedirects = true
+                c.setRequestProperty("User-Agent", RealHttp.UA)
+                if (c.responseCode != 200) error(if (c.responseCode == 404) "repo not found (private or misspelled)" else "GitHub returned ${c.responseCode}")
+                val p = c.inputStream.buffered(256 * 1024).use { plugins.installZip(id, "https://github.com/$id", it) }
+                val agents = p.plugins.sumOf { it.agents.size }; val cmds = p.plugins.sumOf { it.commands.size }; val mcp = p.plugins.sumOf { it.mcp.size }
+                "Installed $id: ${p.skillCount} skills, $cmds commands, $agents agents" + (if (mcp > 0) ", $mcp MCP servers" else "") +
+                    (if (p.plugins.size > 1) " in ${p.plugins.size} plugins" else "") + "."
+            }.getOrElse { "Install failed: ${it.message}" }
+            withContext(Dispatchers.Main) { installing = ""; pluginMsg = msg; pluginsVersion++ }
+        }
+    }
+
+    fun removePack(id: String) { plugins.remove(id); pluginsVersion++ }
+    fun togglePlugin(id: String, name: String, on: Boolean) { plugins.setEnabled(id, name, on); pluginsVersion++ }
+
+    // ------------------------------------------------------------ slash commands
+
+    data class SlashItem(val name: String, val hint: String, val description: String)
+
+    val builtinCommands = listOf(
+        SlashItem("help", "", "What Muse can do"), SlashItem("plan", "[task]", "Plan mode: research and propose a plan before changing anything"),
+        SlashItem("agent", "[task]", "Agent mode: full tools"), SlashItem("chat", "[message]", "Chat mode: fast conversation"),
+        SlashItem("clear", "", "Start a new conversation"), SlashItem("compact", "", "Shrink old tool output to free context"),
+        SlashItem("plugins", "", "Install and manage plugins"), SlashItem("skills", "", "List installed skills"),
+        SlashItem("agents", "", "List subagents"), SlashItem("mcp", "", "MCP servers and their tools"),
+        SlashItem("memory", "", "Show MUSE.md, your standing instructions"), SlashItem("remember", "<text>", "Add a line to MUSE.md"),
+        SlashItem("init", "", "Have the agent write MUSE.md from your workspace"),
+        SlashItem("model", "[id]", "Show or change the brain model"), SlashItem("cost", "", "Spending so far"),
+    )
+
+    /** Commands matching what he is typing after "/": built-ins, plugin commands, then skills. */
+    fun slashSuggestions(input: String): List<SlashItem> {
+        if (!input.startsWith("/") || input.contains(' ') || input.contains('\n')) return emptyList()
+        val q = input.removePrefix("/").lowercase()
+        val all = builtinCommands + plugins.commands().map { SlashItem(it.name, it.argHint, it.description.ifBlank { "from ${it.plugin}" }) } +
+            plugins.skills().map { SlashItem(it.name, "", "skill · " + it.description) }
+        return all.distinctBy { it.name }.filter { it.name.lowercase().startsWith(q) }.take(30) +
+            all.distinctBy { it.name }.filter { !it.name.lowercase().startsWith(q) && q.length >= 2 && it.name.lowercase().contains(q) }.take(10)
+    }
+
+    private fun local(text: String) { rows.add(AgentRow(nextId++, Kind.MUSE, text)) }
+
+    /** Runs a slash command. Returns null when it was handled on the phone, or the prompt to send to the agent. */
+    private fun slash(input: String): String? {
+        val name = input.removePrefix("/").substringBefore(' ').substringBefore('\n').lowercase()
+        val args = input.removePrefix("/").drop(name.length).trim()
+        when (name) {
+            "help" -> local(buildString {
+                append("**Muse 5**: a Claude Code-style agent on pay-as-you-go models.\n\n")
+                append("**Modes**: Chat (fast), Plan (research, then a plan you approve), Agent (does the work).\n\n**Commands**\n")
+                builtinCommands.forEach { append("- `/${it.name}${if (it.hint.isNotEmpty()) " " + it.hint else ""}`: ${it.description}\n") }
+                val pc = plugins.commands(); if (pc.isNotEmpty()) append("\n**Plugin commands**: ").append(pc.take(40).joinToString(", ") { "`/${it.name}`" }).append('\n')
+                append("\n${plugins.skills().size} skills, ${plugins.agents().size} subagents installed. Type `/` for the full list.")
+            })
+            "clear", "new" -> newChat()
+            "chat", "agent", "plan" -> {
+                mode = ChatMode.valueOf(name.uppercase())
+                if (args.isNotEmpty()) return args
+            }
+            "plugins", "plugin" -> {
+                if (args.startsWith("install ")) installPlugin(args.removePrefix("install ").trim()) else showPlugins = true
+            }
+            "skills" -> local(plugins.skills().let { sk ->
+                if (sk.isEmpty()) "No skills yet. Open `/plugins` and install one." else "**${sk.size} skills**\n\n" +
+                    sk.take(150).joinToString("\n") { "- **${it.name}** (${it.plugin}): ${it.description.take(120)}" } + if (sk.size > 150) "\n- … ${sk.size - 150} more" else ""
+            })
+            "agents" -> local(plugins.agents().let { ag ->
+                "**Subagents**\n\n- **general-purpose**: built in\n" + ag.take(150).joinToString("\n") { "- **${it.name}** (${it.plugin}): ${it.description.take(120)}" }
+            })
+            "mcp" -> {
+                val s = settings()
+                local("Connecting to MCP servers…")
+                scope.launch {
+                    val h = mcpHub(s, RealHttp)
+                    val txt = withContext(Dispatchers.IO) { h.connectAll(); h.status() + "\n\n" + h.tools().joinToString("\n") { "- `${it.exposed}`: ${it.description.take(100)}" } }
+                    local("**MCP servers**\n\n" + txt.ifBlank { "None configured." })
+                }
+            }
+            "memory" -> local(readMemory().ifBlank { "MUSE.md is empty. Add standing instructions with `/remember …` or run `/init`." }.let { "**MUSE.md**\n\n$it" })
+            "remember" -> {
+                if (args.isEmpty()) { error = "Usage: /remember <what Muse should always know>"; return null }
+                val f = memoryFile; val old = readMemory()
+                f.writeText((if (old.isBlank()) "# MUSE.md\n\n" else old.trimEnd() + "\n") + "- $args\n"); filesVersion++
+                local("Saved to MUSE.md: $args")
+            }
+            "init" -> return "Explore my workspace (list_files, read the important files) and write MUSE.md at the workspace root: who I am and what I work on as far as the files show, key files and folders, conventions, and standing instructions for future sessions. Keep it under 80 lines. If MUSE.md exists, improve it instead of replacing what I wrote."
+            "compact" -> {
+                val before = history.sumOf { it.content.length }
+                history = Agent.compact(history, 20_000)
+                local("Compacted: ${before / 1000}k → ${history.sumOf { it.content.length } / 1000}k characters of context (old tool output trimmed).")
+            }
+            "model" -> {
+                if (args.isEmpty()) local("Brain model: `${settings().roleBrain}`. Change with `/model <venice-model-id>`.")
+                else { saveSettings(settings().copy(roleBrain = args)); local("Brain model set to `$args`.") }
+            }
+            "cost" -> local("This task: \$%.4f · This month: \$%.2f of \$%.2f cap.".format(java.util.Locale.ROOT, taskSpent, monthSpent, settings().monthlyCap))
+            else -> {
+                plugins.findCommand(name)?.let { return plugins.commandBody(it, args) }
+                plugins.findSkill(name)?.let { sk -> return "Use the skill \"${sk.name}\": call skill(\"${sk.name}\") first and follow it." + if (args.isNotEmpty()) "\n\nTask: $args" else "" }
+                error = "Unknown command /$name. Type / to see commands."
+            }
+        }
+        saveChat()
+        return null
     }
 
     // ------------------------------------------------------------ saved chats

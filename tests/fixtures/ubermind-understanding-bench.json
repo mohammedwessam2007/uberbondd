@@ -1,0 +1,1081 @@
+{
+ "about": "Situation-understanding benchmark. Questions avoid the router's literal trigger words on purpose. 'test' items were written and frozen before the meaning layer was tuned; tuning uses only 'dev'. Author-written, so this is a regression gauge, not an independent evaluation. 'test2' was written after the v2 lexicon was built and is never used for tuning; gold [] means a neutral question that should trigger no situation. 'test3' was written after all tuning finished and was scored once; it is the honest unseen measure.",
+ "items": [
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "صاحبي اللي فاتح معايا البيزنس بقى بيخبي عني الحسابات",
+   "gold": [
+    "Partner or cofounder conflict",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "المدير بتاعي بياخد شغلي وينسبه لنفسه قدام الكل",
+   "gold": [
+    "Leadership and team",
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "الزبون عايز يدفع نص السعر وبيهددني انه هيروح لحد تاني",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "في واحد فاتح محل جنبي وبيبيع نفس حاجتي بأرخص",
+   "gold": [
+    "Competition",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "مراتي بتقولي انت دايما بتكبر المواضيع ومفيش حاجة حصلت",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "عايز احط كل تحويشة عمري في البيتكوين",
+   "gold": [
+    "Investing and risk"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "حد عامل صفحة بيشتمني فيها وبيقول عليا حرامي",
+   "gold": [
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "جالي ايميل بيقولي ادخل الباسورد بتاعك عشان الحساب هيتقفل",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "مش عارف اكمل في الطب ولا اسيبه وافتح شركة",
+   "gold": [
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "eg",
+   "q": "الفلوس خلصت والمرتبات الشهر الجاي ومش لاقي حل",
+   "gold": [
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "msa",
+   "q": "أريد إقناع شركة كبرى بتجربة منتجي",
+   "gold": [
+    "Persuasion and influence"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "msa",
+   "q": "الطرف الآخر أخلّ بالاتفاق المكتوب بيننا ولم يسلّم البضاعة",
+   "gold": [
+    "Law and contracts"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "msa",
+   "q": "أشعر بأنني لا أستحق النجاح وأن الجميع سيكتشف أنني محتال",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "msa",
+   "q": "أبحث عن تمويل أولي لتطبيقي من صناديق رأس المال",
+   "gold": [
+    "Startup and fundraising"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "msa",
+   "q": "أين أسجّل شركتي لأدفع ضرائب أقل بشكل قانوني",
+   "gold": [
+    "Tax and structure"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "arabizi",
+   "q": "sharky 3ayez yakhod nesba akbar mn el sherka",
+   "gold": [
+    "Partner or cofounder conflict"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "arabizi",
+   "q": "ana 5ayef w mota2zem w msh 3aref anam",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "arabizi",
+   "q": "el modir byzla2ni 2odam el nas",
+   "gold": [
+    "Leadership and team",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "my business buddy quietly moved our joint funds into his own account",
+   "gold": [
+    "Partner or cofounder conflict",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "the guy across the street started offering the same thing for half what I ask",
+   "gold": [
+    "Competition",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "she keeps telling me I remember things wrong and it never happened",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "half my staff walked out yesterday and the rest are whispering",
+   "gold": [
+    "Leadership and team",
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "someone got into my email and is messaging my contacts",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "how do I get a big retailer to stock my sauce",
+   "gold": [
+    "Persuasion and influence",
+    "Negotiation"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "I can't stop checking his phone, I think he's seeing someone",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "thinking of putting my house up as collateral for a margin position",
+   "gold": [
+    "Investing and risk"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "a former employee is posting lies about us everywhere online",
+   "gold": [
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "should I move to Dubai or stay and build here",
+   "gold": [
+    "Long-term strategy",
+    "Tax and structure"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "I have a concept for a gadget nobody has made yet",
+   "gold": [
+    "Invention and creativity"
+   ]
+  },
+  {
+   "split": "test",
+   "lang": "en",
+   "q": "my dad won't speak to me since I dropped out",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "شريكي بيضحك عليا وعايز نسبة أكبر",
+   "gold": [
+    "Partner or cofounder conflict",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "مديري بيتجاهلني وحاسس إني مش محترم",
+   "gold": [
+    "Leadership and team",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "المورد رفع الأسعار فجأة وعايزني امضي النهارده",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "اخويا استلف مني فلوس ومش راضي يرجعها",
+   "gold": [
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "حد سرق الفكرة بتاعتي وعملها قبلي",
+   "gold": [
+    "Competition",
+    "Invention and creativity"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "عايز ادخل البورصة بس خايف اخسر",
+   "gold": [
+    "Investing and risk",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "الناس بتتكلم عليا وحشة في الشغل",
+   "gold": [
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "تليفوني اتهكر والصور بتاعتي اتسربت",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "مش عارف اختار بين شغلانتين",
+   "gold": [
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "eg",
+   "q": "الشركة هتقفل لو مجاش عميل الاسبوع ده",
+   "gold": [
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "msa",
+   "q": "كيف أقنع والدي بقبول قراري",
+   "gold": [
+    "Persuasion and influence",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "msa",
+   "q": "تلقيت إنذارا قضائيا من شركة منافسة",
+   "gold": [
+    "Law and contracts",
+    "Competition"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "msa",
+   "q": "أشعر بالغيرة الشديدة من نجاح صديقي",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "msa",
+   "q": "كيف أقيم شركتي الناشئة قبل جولة الاستثمار",
+   "gold": [
+    "Startup and fundraising"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "arabizi",
+   "q": "sa7by bey3'dar beya",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "arabizi",
+   "q": "el zebon msh 3ayez yedfa3",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "my cofounder wants a bigger cut",
+   "gold": [
+    "Partner or cofounder conflict"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "he ghosted me after I lent him money",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "my boss takes credit for my work",
+   "gold": [
+    "Leadership and team",
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "they say sign today or lose the discount",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "a bigger company cloned our app",
+   "gold": [
+    "Competition"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "I keep blowing up at my kids",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "the bank froze my account and payroll is Friday",
+   "gold": [
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "dev",
+   "lang": "en",
+   "q": "we got a cease and desist letter",
+   "gold": [
+    "Law and contracts"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "البنت اللي بحبها بتكلم واحد تاني من ورايا",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "الموظفين بقوا بيتأخروا ومحدش بيسمع كلامي",
+   "gold": [
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "التاجر عايزني أنزل في السعر عشان ياخد كمية كبيرة",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "فيه شركة كبيرة نزلت السوق وبتاخد عملائي",
+   "gold": [
+    "Competition"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "ابويا عايزني اشتغل معاه وانا عايز اعمل حاجة بتاعتي",
+   "gold": [
+    "People and relationships",
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "حد كلمني وقالي حول فلوس عشان ابنك في مشكلة",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "عملت غلطة كبيرة في الشغل ومكسوف اقول لحد",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "عندي فكرة تطبيق محدش عمله قبل كده",
+   "gold": [
+    "Invention and creativity",
+    "Startup and fundraising"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "الشركة اللي اتعاقدت معاها مسلمتش الشغل في معاده",
+   "gold": [
+    "Law and contracts"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "عايز أقنع المستثمر يدخل معايا",
+   "gold": [
+    "Startup and fundraising",
+    "Persuasion and influence"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "زميلي ينشر عني أكاذيب بين الموظفين",
+   "gold": [
+    "Reputation under attack",
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "هل أبيع أسهمي الآن بعد انهيار السوق",
+   "gold": [
+    "Investing and risk",
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "أشعر بالقلق الدائم ولا أستطيع التركيز",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "يرفض المورد إعادة المبلغ رغم العيب في المنتج",
+   "gold": [
+    "Law and contracts",
+    "Negotiation"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "كيف أختار بين عرضي عمل في بلدين مختلفين",
+   "gold": [
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "arabizi",
+   "q": "el 3amil 3ayez yerga3 el felos",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "arabizi",
+   "q": "ana za3lan gedan mn sa7bi",
+   "gold": [
+    "Emotion and manipulation",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "arabizi",
+   "q": "3ayez astathmer fel borsa",
+   "gold": [
+    "Investing and risk"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "arabizi",
+   "q": "el sherka hat2fel w msh 3aref a3mel eh",
+   "gold": [
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "my landlord says I owe three months and is threatening eviction",
+   "gold": [
+    "Law and contracts",
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "our biggest client went silent after we sent the quote",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "a guy on youtube is making videos calling my product a scam",
+   "gold": [
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "my teenage son lies to me constantly",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "the new hire keeps undermining me in meetings",
+   "gold": [
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "got a text from my bank asking me to confirm my card number",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "I want to talk the board into a riskier plan",
+   "gold": [
+    "Persuasion and influence",
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "should I take a salaried job or keep freelancing",
+   "gold": [
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "a competitor is hiring away my best engineers",
+   "gold": [
+    "Competition",
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "I feel like a fraud every time I present",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "thinking of setting up a holding company in Estonia",
+   "gold": [
+    "Tax and structure"
+   ]
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "what time is it in Tokyo",
+   "gold": []
+  },
+  {
+   "split": "test2",
+   "lang": "en",
+   "q": "recommend a good pasta recipe",
+   "gold": []
+  },
+  {
+   "split": "test2",
+   "lang": "eg",
+   "q": "الجو حلو النهارده",
+   "gold": []
+  },
+  {
+   "split": "test2",
+   "lang": "msa",
+   "q": "ما هي عاصمة اليابان",
+   "gold": []
+  },
+  {
+   "split": "test2",
+   "lang": "arabizi",
+   "q": "3amel eh ya basha",
+   "gold": []
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "جوزي بيصرف كل المرتب ومش بيقولي على حاجة",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "العميل بيطلب تعديلات كتير ومش عايز يزود الفلوس",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "واحد صاحبي فتح نفس البيزنس بتاعي بعد ما حكيتله عليه",
+   "gold": [
+    "Competition",
+    "Partner or cofounder conflict",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "اتفصلت من الشغل ومش عارف هصرف منين",
+   "gold": [
+    "Crisis and pressure",
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "حماتي بتتدخل في كل حاجة في حياتنا",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "عايز اكبر الشركة بس معنديش فلوس",
+   "gold": [
+    "Startup and fundraising",
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "في واحد بيبعتلي رسايل تهديد على الفيسبوك",
+   "gold": [
+    "Security threat",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "مش عارف ازاي اطلب زيادة من المدير",
+   "gold": [
+    "Negotiation",
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "حاسس اني فاشل ومش نافع في حاجة",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "عايز اعمل براند هدوم جديد",
+   "gold": [
+    "Invention and creativity",
+    "Startup and fundraising"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "اكتشفت أن المحاسب يختلس من أموال الشركة",
+   "gold": [
+    "Partner or cofounder conflict",
+    "Law and contracts",
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "كيف أتعامل مع موظف كثير الشكوى",
+   "gold": [
+    "Leadership and team"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "نشرت صحيفة مقالاً يتهم شركتي بالغش",
+   "gold": [
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "هل أقترض لشراء عقار للاستثمار",
+   "gold": [
+    "Investing and risk"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "زوجتي تقول إنني لا أهتم بها أبداً",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "arabizi",
+   "q": "el modir bta3y bey2ol 3alaya kalam we7esh",
+   "gold": [
+    "Leadership and team",
+    "Reputation under attack"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "arabizi",
+   "q": "3ayez a2na3 abuya eny asafer",
+   "gold": [
+    "Persuasion and influence",
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "arabizi",
+   "q": "mrati za3lana meny w msh bt kalemny",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "arabizi",
+   "q": "7ad sara2 el account bta3y",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "my co-owner wants to sell the company and I don't",
+   "gold": [
+    "Partner or cofounder conflict"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "the supplier tripled the price overnight",
+   "gold": [
+    "Negotiation",
+    "Pricing and value"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "I keep procrastinating and hate myself for it",
+   "gold": [
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "how do I pitch my tutoring service to schools",
+   "gold": [
+    "Persuasion and influence"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "my sister borrowed my car and crashed it, now she won't pay",
+   "gold": [
+    "People and relationships"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "we're down to two weeks of cash",
+   "gold": [
+    "Crisis and pressure"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "someone filed a trademark on our brand name",
+   "gold": [
+    "Law and contracts"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "my girlfriend reads my messages without asking",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "is it smart to quit to go full time on my shop",
+   "gold": [
+    "Long-term strategy"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "a rival bakery keeps leaving fake one-star reviews on us",
+   "gold": [
+    "Reputation under attack",
+    "Competition"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "my manager screams at the team when numbers are low",
+   "gold": [
+    "Leadership and team",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "which country should I incorporate in as a remote founder",
+   "gold": [
+    "Tax and structure"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "an angel offered money but wants 40 percent",
+   "gold": [
+    "Startup and fundraising",
+    "Negotiation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "I invented a new way to filter water cheaply",
+   "gold": [
+    "Invention and creativity"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "my best friend didn't invite me to his wedding",
+   "gold": [
+    "People and relationships",
+    "Emotion and manipulation"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "they leaked our customer database",
+   "gold": [
+    "Security threat"
+   ]
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "how many grams in a cup of flour",
+   "gold": []
+  },
+  {
+   "split": "test3",
+   "lang": "en",
+   "q": "translate good morning to French",
+   "gold": []
+  },
+  {
+   "split": "test3",
+   "lang": "eg",
+   "q": "ايه افضل فيلم السنة دي",
+   "gold": []
+  },
+  {
+   "split": "test3",
+   "lang": "msa",
+   "q": "كم يبلغ طول نهر النيل",
+   "gold": []
+  },
+  {
+   "split": "test3",
+   "lang": "arabizi",
+   "q": "sabah el 5eer ya gama3a",
+   "gold": []
+  }
+ ]
+}

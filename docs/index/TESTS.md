@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1414 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1415 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 215
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 216
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
@@ -527,6 +527,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-five-percent-compression-gate.test.mjs`](../../tests/ubermind-five-percent-compression-gate.test.mjs) — Tests ubermind-five-percent-compression-gate (12 tests — e.g. "W35 95% exact reuse with no overhead reaches 5% modeled, not measured")
 - [`ubermind-five-percent-native-preflight.test.mjs`](../../tests/ubermind-five-percent-native-preflight.test.mjs) — Tests ubermind-five-percent-compression-gate (7 tests — e.g. "W35 script executes existing verified source work, not new API tool")
 - [`ubermind-jev-pending-doctor.test.mjs`](../../tests/ubermind-jev-pending-doctor.test.mjs) — Tests ubermind-jev-pending-doctor (6 tests — e.g. "empty work cache reports zero verified unresolved calls with no provider effect")
+- [`ubermind-meaning.test.mjs`](../../tests/ubermind-meaning.test.mjs) — 5 tests — e.g. "Egyptian and MSA Arabic are understood as English concepts" _(matched by name only)_
 - [`ubermind-operational-work-scoreboard.test.mjs`](../../tests/ubermind-operational-work-scoreboard.test.mjs) — Tests infinite-opus-scoreboard (3 tests — e.g. "never self-promote caller-asserted financial models to an economic result")
 - [`ubermind-opus-quality-cost-floor.test.mjs`](../../tests/ubermind-opus-quality-cost-floor.test.mjs) — Tests ubermind-opus-quality-cost-floor (9 tests — e.g. "W23 same-model price floor includes cache-writing cost and preserves Opus identity")
 - [`ubermind-personal-library.test.mjs`](../../tests/ubermind-personal-library.test.mjs) — 2 tests — e.g. "htmlToText keeps paragraphs and decodes entities" _(matched by name only)_

@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1150 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1151 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 46
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 77
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 67
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 184
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 185
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 49
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 100
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 39
@@ -474,6 +474,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-five-hour-quality-budget.mjs`](../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots · **Use:** measure Pro usage savings experiment _(tested; no static importers)_
 - [`ubermind-five-percent-compression-gate.mjs`](../../src/ubermind-five-percent-compression-gate.mjs) — Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-bounded route planning · **Use:** check feasibility of 5% usage target _(tested; imported by 1)_
 - [`ubermind-jev-pending-doctor.mjs`](../../src/ubermind-jev-pending-doctor.mjs) — Read-only inspector of pending Jev claims and their settlement states without re-dispatch · **Use:** prevent duplicate paid Jev dispatches _(tested; imported by 1)_
+- [`ubermind-meaning.mjs`](../../src/ubermind-meaning.mjs) — UberMind meaning layer: match questions to lenses and passages by what they _(matched by name only; tested; imported by 1)_
 - [`ubermind-opus-quality-cost-floor.mjs`](../../src/ubermind-opus-quality-cost-floor.mjs) — Same-model Opus 5.5 tariff optimizer including cache write/read accounting · **Use:** compute minimum Opus cost for fixed token geometry _(tested; imported by 1)_
 - [`ubermind-personal-library.mjs`](../../src/ubermind-personal-library.mjs) — UberMind personal library: lets the owner add books they legally own _(matched by name only; tested; imported by 1)_
 - [`ubermind-pro-matched-cost-benchmark.mjs`](../../src/ubermind-pro-matched-cost-benchmark.mjs) — Read-only paired-workload comparator of Claude Pro weekly meter percentages for identical tasks · **Use:** compare Pro usage across methods _(tested; no static importers)_

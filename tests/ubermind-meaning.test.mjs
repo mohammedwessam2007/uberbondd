@@ -26,3 +26,20 @@ test('situations are detected from meaning, in either language', () => {
   assert.ok(names('مديري بيتجاهلني وحاسس إني مش محترم').includes('Leadership and team'));
   assert.equal(understandQuestion('hello').arabic, false);
 });
+
+test('Arabizi (Franco-Arabic) is read through consonant skeletons', async () => {
+  const { arabiziToConcepts, arabicSkeleton, arabiziSkeleton } = await import('../src/ubermind-meaning.mjs');
+  assert.equal(arabiziSkeleton('sharky'), arabicSkeleton('شريكي').replace(/$/, ''));
+  assert.match(arabiziToConcepts('sharky 3ayez nesba akbar'), /partner/);
+  assert.match(arabiziToConcepts('ana 5ayef'), /afraid|fear/);
+  assert.equal(arabiziToConcepts('the weather is nice'), '');
+});
+
+test('understanding benchmark: held-out sets stay above their measured floor', async () => {
+  const { runBench } = await import('../scripts/ubermind-bench.mjs');
+  const t3 = runBench({ split: 'test3' });
+  const base = runBench({ split: 'test3', wordsOnly: true });
+  assert.ok(t3.hit2 >= 70, `test3 top-2 ${t3.hit2}%`);
+  assert.ok(t3.hit2 >= base.hit2 + 30, `meaning layer must beat words-only by 30 points (${t3.hit2} vs ${base.hit2})`);
+  assert.ok(Number(t3.falseAlarms.split('/')[0]) <= 1, `false alarms ${t3.falseAlarms}`);
+});

@@ -28,7 +28,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [UberMind](ubermind.md) | 206 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
+| [UberMind](ubermind.md) | 207 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
 | [PHOENIX](phoenix.md) | 165 | Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector. |
 | [Brain, Total Brain and Master Memory](brain-memory.md) | 230 | Repository-native company memory: brain packet, Total Brain, Master Memory, cognitive graph and bus, synaptic map, feature genome, deep atlas. |
 | [Handoffs and checkpoints](handoffs-checkpoints.md) | 139 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
@@ -170,7 +170,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 - **3435** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
 - **1232** tests by the modules they import.
-- **76** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
+- **77** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
 
 46 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
 

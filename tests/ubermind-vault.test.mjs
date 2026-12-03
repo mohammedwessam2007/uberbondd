@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { EQ_LENSES } from '../src/ubermind-eq.mjs';
 import { parseAtlas, parseIdeas, parseGreene, parseEditions, parseResearch, locateFounderPassages, originalBlock, slice, retrieve, buildVault, validateVault, sha256 } from '../src/ubermind-vault.mjs';
 
 const atlas = ['# Atlas', '', '## 01 | Ω47 | machiavelli', '**Original founder heading:** • Niccolò Machiavelli (The Prince)', '**Operating method:** Map incentives.', '**Falsification test:** Does it fail?', '**Book text status:** FULL_TEXT_INCLUDED', '**Real-use rule:** Lawful only.', '', '## 02 | Ω47 | greene', '**Original founder heading:** • Robert Greene', '**Operating method:** Read power.', '**Falsification test:** Check.', '**Book text status:** FULL_TEXT_MISSING', '**Real-use rule:** Lawful only.', ''].join('\n');
@@ -76,8 +77,8 @@ test('brain data links every node by index and keeps 52 card hubs', { skip: !PAC
   const { model } = buildVault({ read, inventory: JSON.parse(read('SOURCE_INVENTORY.json').toString('utf8')), builtAt: '2026-12-03T00:00:00Z' });
   const brain = buildBrainData(model);
   assert.equal(brain.nodes.filter(n => n.k === 'card').length, 52);
-  assert.equal(brain.nodes.length, 52 + 890 + 81 + 6 + 11 + 45 + model.extensions.length);
-  assert.equal(brain.nodes.filter(n => n.k === 'eq').length, 45);
+  assert.equal(brain.nodes.length, 52 + 890 + 81 + 6 + 11 + EQ_LENSES.length + model.extensions.length);
+  assert.equal(brain.nodes.filter(n => n.k === 'eq').length, EQ_LENSES.length);
   assert.ok(brain.links.every(([a, b]) => a >= 0 && b >= 0 && a < brain.nodes.length && b < brain.nodes.length && a !== b));
   assert.ok(brain.tensions.every(t => t.a.concat(t.b).every(i => brain.nodes[i].k === 'card')));
 });

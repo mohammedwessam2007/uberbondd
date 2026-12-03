@@ -338,7 +338,7 @@ export function readExtensions(read) {
   return m;
 }
 
-export function buildVault({ read, inventory, builtAt }) {
+export function buildVault({ read, inventory, builtAt, personal = [] }) {
   const text = p => read(p).toString('utf8');
   const v7 = text(SOURCE.v7);
   const atlas = parseAtlas(text(SOURCE.atlas));
@@ -389,6 +389,16 @@ export function buildVault({ read, inventory, builtAt }) {
   for (const extra of ['SOURCE_INVENTORY.json', 'START_HERE.md', 'CLAUDE_MASTER_MISSION.md', 'UBERMIND_FULL_52_AND_BOOKS.md', SOURCE.proposed]) put(`13 Source Archive/${extra}`, read(extra));
   // Optional public-domain extension library (pack/extensions/MANIFEST.json)
   const extensions = readExtensions(read);
+  // Owner-supplied books (local only): extracted text archived with its hash.
+  const personalWorks = personal.map(w => ({ ...w, textSha256: sha256(w.text), lines: w.text.split('\n').length }));
+  for (const w of personalWorks) put(`13 Source Archive/${w.file}`, w.text);
+  if (personalWorks.length) put('05 Books and Editions/Personal library.md', [
+    '---', 'id: "personal-library"', 'type: "edition-index"', 'evidence_level: "PRIMARY_SOURCE"', 'rights: "PERSONAL_COPY_LOCAL_ONLY"', '---', '',
+    '# Personal library', '',
+    `${personalWorks.length} books supplied by the owner from their own copies. Extracted text is archived in \`13 Source Archive/personal/\`. **This vault now contains copyrighted text: keep it private; do not share, upload or publish it.**`, '',
+    '| Title | Author | From | Original SHA-256 |', '|---|---|---|---|',
+    ...personalWorks.map(w => `| ${w.title.replace(/\|/g, '/')} | ${w.author.replace(/\|/g, '/')} | ${w.source.replace(/\|/g, '/')} (${w.format}) | \`${w.sha256.slice(0, 16)}…\` |`), ''
+  ].join('\n'));
   if (extensions) {
     put('13 Source Archive/extensions/MANIFEST.json', read('extensions/MANIFEST.json'));
     for (const w of extensions.works) put(`13 Source Archive/${w.file}`, read(w.file));
@@ -635,8 +645,9 @@ export function buildVault({ read, inventory, builtAt }) {
   put('ROUTER.json', JSON.stringify({ version: UBERMIND_VAULT_VERSION, builtAt, counts, entries: routerEntries }));
 
   if (extensions) counts.extensions = extensions.works.length;
+  if (personalWorks.length) counts.personal = personalWorks.length;
   counts.eqLenses = EQ_LENSES.length;
-  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries, ideaRelations, extensions: extensions?.works || [] } };
+  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries, ideaRelations, extensions: extensions?.works || [], personal: personalWorks } };
 }
 
 // ---------------------------------------------------------------------------
@@ -689,6 +700,10 @@ export function validateVault({ model, files, inventory, readPack, readOut }) {
     if (okHash && Buffer.compare(out, pack) === 0) archiveOk += 1; else archiveBad.push(f.path);
   }
   check('archived sources match SOURCE_INVENTORY SHA-256 and bytes, byte-for-byte', archiveBad.length === 0, `${archiveOk}/${inventory.files.length}${archiveBad.length ? `; mismatched: ${archiveBad.join(', ')}` : ''}`);
+  if (model.personal?.length) {
+    const bad = model.personal.filter(w => sha256(readOut(`13 Source Archive/${w.file}`)) !== w.textSha256);
+    check('personal library text archived exactly', bad.length === 0, `${model.personal.length - bad.length}/${model.personal.length}`);
+  }
   if (model.extensions?.length) {
     const bad = model.extensions.filter(w => { const out = readOut(`13 Source Archive/${w.file}`); return sha256(out) !== w.sha256 || out.length !== w.bytes || !/START OF (THE|THIS) PROJECT GUTENBERG/i.test(out.toString('utf8')); });
     check('extension library archived byte-for-byte with Gutenberg markers', bad.length === 0, `${model.extensions.length - bad.length}/${model.extensions.length}${bad.length ? `; bad: ${bad.map(w => w.pg).join(', ')}` : ''}`);
@@ -788,6 +803,7 @@ export function buildBrainData(model, { read = null, passageChars = [160, 340], 
   for (const s of model.omega46Sources) add(`o${s.n}`, { id: `O46-${s.n}`, k: 'o46', r: R['Ω46'], title: s.title, sub: 'Ω46 primary source (reference only)', text: clip(s.rest, 400), trig: OMEGA46_TRIGGERS[s.n] || '', ref: `${SOURCE.research}:${s.line}` });
   for (const e of model.editions) add(`pg${e.pg}`, { id: `PG${e.pg}`, k: 'book', r: R[`W:PG${e.pg}`] ?? R.LIB, title: e.title, sub: `${e.author} · Gutenberg #${e.pg}${e.indexOnly ? ' · index only' : ''}`, text: `Full public-domain text preserved in the vault (05 Books and Editions/raw/PG${e.pg}.txt).`, ref: `${e.file}:${e.lineStart}-${e.lineEnd}` });
   for (const w of model.extensions || []) add(`pg${w.pg}`, { id: `PG${w.pg}`, k: 'book', r: R[`W:PG${w.pg}`] ?? R.LIB, title: w.title, sub: `${w.author} · Gutenberg #${w.pg} · extension`, text: `Full public-domain text preserved in the vault (13 Source Archive/${w.file}).`, ref: `${w.file}:${w.startLine}-${w.endLine}` });
+  for (const w of model.personal || []) add(w.id, { id: w.id, k: 'book', r: R[`W:${w.id}`] ?? R.LIB, title: w.title, sub: `${w.author} · personal copy (local only)`, text: `Owner-supplied ${w.format.toUpperCase()}; extracted text in 13 Source Archive/${w.file}.`, ref: `${w.file}:1-${w.lines}` });
   for (const e of EQ_LENSES) add(e.code, { id: e.code, k: 'eq', r: R.EQ, title: e.name, sub: `${e.source} · evidence ${e.evidence}${e.library ? ` · full text #${e.library}` : ' · reference only'}`, method: e.method, falsifier: e.falsifier, trig: e.triggers, use: e.use, evidence: e.evidence, source: e.source });
   // Passages: every work cut into short, quotable passages with exact line refs.
   const passageStart = nodes.length;
@@ -836,6 +852,7 @@ export function libraryWorks(model, read) {
     const text = read(e.file).toString('utf8');
     works.push({ id: `W:PG${e.pg}`, title: e.title, author: e.author, short: short(e.title), file: e.file, firstLine: e.gutenbergStartLine + 1, text: slice(text, e.gutenbergStartLine + 1, e.gutenbergEndLine - 1) });
   }
+  for (const w of model.personal || []) works.push({ id: `W:${w.id}`, title: w.title, author: w.author, short: short(w.title), file: w.file, firstLine: 1, text: w.text, extension: true });
   for (const w of model.extensions || []) {
     const text = read(w.file).toString('utf8');
     works.push({ id: `W:PG${w.pg}`, title: w.title, author: w.author, short: short(w.title), file: w.file, firstLine: w.startLine + 1, text: slice(text, w.startLine + 1, w.endLine - 1), extension: true });

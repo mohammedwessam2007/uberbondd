@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // UberMind vault CLI. Local only: no network, no model call.
 //
-//   node scripts/ubermind-vault.mjs build --pack /abs/unzipped/pack --out /abs/vault/dir
+//   node scripts/ubermind-vault.mjs build --pack /abs/unzipped/pack --out /abs/vault/dir [--library /abs/my-books]
+//     --library: a folder of books you own (EPUB, PDF, TXT, MD), indexed locally into your private vault
 //   node scripts/ubermind-vault.mjs ask --vault /abs/vault/dir "question"
 //
 // build: copies the pack byte-for-byte into "13 Source Archive", writes every
@@ -15,6 +16,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadPersonalLibrary } from '../src/ubermind-personal-library.mjs';
 import { buildVault, validateVault, retrieve, sha256, buildBrainData, UBERMIND_VAULT_VERSION } from '../src/ubermind-vault.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,7 +45,12 @@ if (existsSync(join(out, '13 Source Archive')) && !args.includes('--replace')) d
 const readPack = p => readFileSync(join(pack, p));
 const inventory = JSON.parse(readPack('SOURCE_INVENTORY.json').toString('utf8'));
 const builtAt = new Date().toISOString();
-const { files, model } = buildVault({ read: readPack, inventory, builtAt });
+const libraryDir = opt('library');
+if (libraryDir && !isAbsolute(libraryDir)) die('--library must be an absolute path');
+if (libraryDir && insideRepo(libraryDir)) die('refused: --library is inside the repository; keep your books out of git');
+const personal = libraryDir ? loadPersonalLibrary(libraryDir, { log: m => console.log(`library: ${m}`) }) : [];
+if (libraryDir) console.log(`library: ${personal.length} books read from ${libraryDir} (local only, never uploaded)`);
+const { files, model } = buildVault({ read: readPack, inventory, builtAt, personal });
 
 if (args.includes('--replace')) rmSync(out, { recursive: true, force: true });
 for (const [path, body] of files) { const p = join(out, path); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, body); }

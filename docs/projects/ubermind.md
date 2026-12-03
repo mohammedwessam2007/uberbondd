@@ -6,7 +6,7 @@ Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 c
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**206 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**207 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -156,7 +156,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/handoffs/UBERMIND_W9_READONLY_NATIVE_TRIAGE_2026-10-08.md`](../handoffs/UBERMIND_W9_READONLY_NATIVE_TRIAGE_2026-10-08.md) — 2026-10-08 · Handoff for wave 9: read-only pending-Jev triage no longer constructs the paid service, avoiding false JEV_SHADOW_NOT_READY startup failures. · **Use:** Records the least-authority fix for no-work Jev diagnostics. _(3 mentions)_
 - [`docs/WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md`](../WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md) — Founder-level meta North Star defining Wessam Singularity as falsifiable personal regime change above UberBond, with null hypothesis kept. · **Use:** top of founder hierarchy _(3 mentions)_
 
-## Source modules (27)
+## Source modules (28)
 
 - [`src/uber-socket-whole-brain-orchestrator.mjs`](../../src/uber-socket-whole-brain-orchestrator.mjs) — Whole-brain orchestrator for Uber Socket that delegates to the UberMind cognitive exchange · **Use:** route Uber Socket requests through UberMind cognition topology _(imported by 1)_
 - [`src/ubermind-33k-reality-gate.mjs`](../../src/ubermind-33k-reality-gate.mjs) — Admission precheck for claims of 33k reference capacity, refusing self-promotion and requiring independent audit · **Use:** block inflated Frontier-Max economics claims _(tested; imported by 1)_
@@ -167,6 +167,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`src/ubermind-cognitive-exchange.mjs`](../../src/ubermind-cognitive-exchange.mjs) — Chooses cognition topology depth from consequence, uncertainty, reversibility and importance and delegates supplier selection to frontier fabric · **Use:** decide how much cognition a mission gets _(tested; imported by 2)_
 - [`src/ubermind-cognitive-residual-economics.mjs`](../../src/ubermind-cognitive-residual-economics.mjs) — Planning model of fidelity portfolio keeping unproved work on Opus while assuming exact reuse · **Use:** estimate residual frontier cost _(tested; no static importers)_
 - [`src/ubermind-conditional-agent-optimizer.mjs`](../../src/ubermind-conditional-agent-optimizer.mjs) — Cost model with event-triggered optional specialists and worst-case all-triggered bound · **Use:** cheaper agent mesh via conditional specialists _(tested; imported by 1)_
+- [`src/ubermind-eq.mjs`](../../src/ubermind-eq.mjs) — UberMind emotional-intelligence layer: executable lenses for reading, _(matched by name only; imported by 1)_
 - [`src/ubermind-exact-source-work.mjs`](../../src/ubermind-exact-source-work.mjs) — Materializes and re-hashes exact JSON-pointer answers from currently read sources, append-only lineage, no duplicate inflation · **Use:** deterministic source-verification work accounting _(tested; imported by 3)_
 - [`src/ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 1)_
 - [`src/ubermind-five-hour-quality-budget.mjs`](../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots · **Use:** measure Pro usage savings experiment _(tested; no static importers)_

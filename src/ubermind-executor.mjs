@@ -36,19 +36,19 @@ export const SITUATIONS = Object.freeze([
   { name: 'Startup and fundraising', triggers: 'startup fundraise fundraising investor investors raise vc pitch valuation funding', cards: [14, 49, 4, 29], greene: ['G48-08', 'G48-16', 'G33-27'], o46: [5], eq: ['E27', 'E15', 'E31'] },
   { name: 'Invention and creativity', triggers: 'idea ideas invent invention creative new product innovate design build original', cards: [41, 42, 43, 44, 49], greene: ['G33-24', 'G33-18', 'G48-25'], o46: [5], eq: ['E16', 'E05'] },
   { name: 'People and relationships', triggers: 'friend friends family relationship love trust people social respect parents wife husband', cards: [5, 40, 1], greene: ['G48-43', 'G48-12', 'G48-10', 'G48-38', 'G48-18'], o46: [2], eq: ['E22', 'E42', 'E24', 'E19', 'E25'] },
-  { name: 'Tax and structure', triggers: 'tax taxes company structure entity holding offshore jurisdiction residency incorporate', cards: [13, 10, 12, 23, 24, 38], greene: ['G33-26'], o46: [], eq: ['E15'] },
+  { name: 'Tax and structure', triggers: 'tax taxes structure entity holding offshore jurisdiction residency incorporate', cards: [13, 10, 12, 23, 24, 38], greene: ['G33-26'], o46: [], eq: ['E15'] },
   { name: 'Emotion and manipulation', triggers: 'feel feeling emotion emotional upset overreact overreacting guilty angry anger sad anxious anxiety fear jealous guilt shame hurt manipulat gaslight toxic narcissist lying lie trust insult ignored', cards: [40, 5, 1], greene: ['G48-43', 'G48-12', 'G33-23'], o46: [2, 3], eq: ['E01', 'E10', 'E32', 'E17', 'E19'] }
 ]);
 
 const STOP = new Set('the and for with that this from your you are was were will into not but how what who why when can should its our their they them his her has have had been being all any each more most than then there these those about over under only also just like need want make does did doing one get got very much many some would could out own same such too use used way where which while'.split(' '));
-const SUFFIXES = [['ational', 'ate'], ['ization', 'ize'], ['fulness', 'ful'], ['iveness', 'ive'], ['ousness', 'ous'], ['ations', 'ate'], ['ation', 'ate'], ['ments', ''], ['ment', ''], ['ness', ''], ['ings', ''], ['ing', ''], ['ions', ''], ['ion', ''], ['ivities', 'iv'], ['ivity', 'iv'], ['ities', ''], ['ity', ''], ['atives', 'at'], ['ative', 'at'], ['ives', 'iv'], ['ive', 'iv'], ['ous', ''], ['als', ''], ['al', ''], ['ies', 'y'], ['ied', 'y'], ['edly', ''], ['ed', ''], ['ers', ''], ['er', ''], ['ly', ''], ['es', ''], ['s', '']];
+const SUFFIXES = [['ational', 'ate'], ['ization', 'ize'], ['fulness', 'ful'], ['iveness', 'ive'], ['ousness', 'ous'], ['ations', 'ate'], ['ation', 'ate'], ['ments', ''], ['ment', ''], ['ances', ''], ['ance', ''], ['ences', ''], ['ence', ''], ['ness', ''], ['ings', ''], ['ing', ''], ['ions', ''], ['ion', ''], ['ivities', 'iv'], ['ivity', 'iv'], ['ities', ''], ['ity', ''], ['atives', 'at'], ['ative', 'at'], ['ives', 'iv'], ['ive', 'iv'], ['ous', ''], ['als', ''], ['al', ''], ['ies', 'y'], ['ied', 'y'], ['edly', ''], ['ed', ''], ['ers', ''], ['er', ''], ['ly', ''], ['es', ''], ['s', '']];
 /** Small suffix stemmer shared by the executor, the hooks, the vault and the brain page: negotiate/negotiating/negotiation -> negotiat; overreacting stays apart from overreached. */
 export const stemWord = w => {
   if (w.length <= 3) return w;
   for (let pass = 0; pass < 2; pass += 1) {
     let hit = false;
     for (const [suf, rep] of SUFFIXES) {
-      if (!w.endsWith(suf) || w.length - suf.length + rep.length < (suf[0] === 'e' ? 4 : 3) || (suf === 's' && /(ss|us|is)$/.test(w))) continue;
+      if (!w.endsWith(suf) || w.length - suf.length + rep.length < (suf === 's' ? 3 : 4) || (suf === 's' && /(ss|us|is)$/.test(w))) continue;
       w = w.slice(0, w.length - suf.length) + rep; hit = true; break;
     }
     if (!hit) break;
@@ -81,8 +81,8 @@ export const PARTY_FIELDS = Object.freeze([['Emotions', /emotion/i], ['Needs/fea
  * lexical: {cards:[num], greene:[key], o46:[n], eq:[code], ideas:[{id,title,text}], passages:[{work, text, ref}]} from retrieval
  * tensions:[[title, [nums], [nums], basis]]
  */
-export function routeExecution({ question, cards, greene, o46 = [], eq = [], lexical = {}, tensions = [] }) {
-  const situations = detectSituations(question).slice(0, 3);
+export function routeExecution({ question, understood = '', cards, greene, o46 = [], eq = [], lexical = {}, tensions = [] }) {
+  const situations = detectSituations(`${question} ${understood}`).slice(0, 3);
   if (!situations.length) {
     const fallback = SITUATIONS.find(s => s.name === 'Long-term strategy');
     situations.push({ name: 'General (no specific situation detected)', hits: [], cards: fallback.cards, greene: fallback.greene, o46: [], eq: ['E01', 'E10', 'E15'] });
@@ -109,13 +109,14 @@ export function routeExecution({ question, cards, greene, o46 = [], eq = [], lex
   }
   const o46Ids = [...new Set([...situations.flatMap(s => s.o46), ...(lexical.o46 || [])])];
   return {
-    version: EXECUTOR_VERSION, question, situations,
+    version: EXECUTOR_VERSION, question, understood: understood || question, situations,
     primary: [...primaryCards, ...primaryGreene, ...primaryEq],
     counter: counter.slice(0, 2),
     o46: o46Ids.map(n => o46.find(x => x.n === n)).filter(Boolean),
     ideas: (lexical.ideas || []).slice(0, 3),
     passages: (lexical.passages || []).slice(0, 6),
-    sweep: [...cards.map(c => code(c.num)), ...greene.map(g => g.key), ...eq.map(e => e.code)]
+    sweep: [...cards.map(c => code(c.num)), ...greene.map(g => g.key), ...eq.map(e => e.code)],
+    catalog: [...cards.map(c => ({ code: code(c.num), title: c.title, method: c.method })), ...greene.map(g => ({ code: g.key, title: g.title })), ...eq.map(e => ({ code: e.code, title: e.name, method: e.method }))]
   };
 }
 
@@ -127,6 +128,11 @@ export function buildProtocol(route) {
   const L = [];
   L.push(`UBERMIND EXECUTION PROTOCOL (${route.version})`, `Question: "${route.question}"`, `Situation: ${route.situations.map(s => s.name).join(' + ')}`, '');
   L.push('You must answer through UberMind: every doctrine, book, philosopher and emotional-intelligence lens below is applied to THIS situation, not listed. Follow this contract exactly; an automatic auditor checks it.', '');
+  L.push('PART 0. UNDERSTANDING (before anything else). A heading "Understanding:" with three labelled lines:');
+  L.push('  Situation in my words: what is really going on, beneath the wording (the question may be in Arabic or English; understand it, answer in the user\'s preferred language).');
+  L.push('  Hidden concepts: the unstated forces at work (e.g. status threat, avoidance, loss aversion, coalition, sunk cost), comma separated.');
+  L.push('  Lens selection: the codes of up to 6 MORE lenses from the catalogue at the end that fit by meaning but were not routed, each with a short reason, or "none" with the reason. Every lens you select must then get a full block in Part 2, exactly like the routed ones.');
+  L.push('  Library search (Claude Code): run node scripts/ubermind-hook.mjs search "<your hidden concepts in English>" to pull exact passages by meaning; any passage it returns may be quoted.', '');
   L.push('PART 1. EMOTIONAL READ (do this first). A heading "Emotional read:" then one block per party involved (at least two, e.g. you and the other side), each starting "Party: <who>" with these labelled lines:');
   L.push('  Emotions: the likely emotions, the observed cues behind each, and your confidence (low/medium/high). Never state a feeling as fact without a cue.');
   L.push('  Needs/fears: what they need and fear underneath the stated position (autonomy, competence, belonging, safety, money, status).');
@@ -163,6 +169,11 @@ export function buildProtocol(route) {
   L.push('Letters: A applied, C challenged, R relevant but evidence missing, N not relevant, X only lawful/defensive analysis. Primary lenses may not be N.');
   for (let i = 0; i < route.sweep.length; i += 13) L.push(route.sweep.slice(i, i + 13).join(' '));
   L.push('', 'PART 6. DECISION: a heading "Decision:" with the concrete recommended move, the first step, the exact words to open with, what would change your mind, and the worst-case downside.');
+  if (route.catalog?.length) {
+    L.push('', 'LENS CATALOGUE (for Lens selection; codes already routed are marked *):');
+    const routed = new Set(route.primary.map(p => p.code));
+    for (const c of route.catalog) L.push(`${routed.has(c.code) ? '*' : ' '}${c.code} ${c.title}${c.method ? ` — ${c.method.split(/[;.]/)[0].slice(0, 110)}` : ''}`);
+  }
   L.push('', 'Quotation rule: double quotation marks are reserved for exact library quotations. Write suggested wording or paraphrase in italics or single quotes.');
   L.push('', 'Rules: stay lawful and honest; influence only with true claims; name manipulation used on the user, never design it against a real person; uncertainty stays visible; the founder decides.');
   return L.join('\n');
@@ -213,6 +224,23 @@ export function auditEmotionalRead(text) {
  * Audits an answer against its route. verifyQuote(text) -> boolean checks a
  * quotation against the library; without it quotes are reported unchecked.
  */
+/** Checks the "Understanding:" section and returns the lens codes the AI selected by meaning. */
+export function auditUnderstanding(text, route = {}) {
+  const at = text.search(/Understanding\s*:/i);
+  if (at < 0) return { ok: false, selected: [], why: 'no "Understanding:" section' };
+  const rest = text.slice(at); const end = rest.search(/\n\s*(?:#+\s*)?(?:Emotional read\s*:|PART\s*1)/i);
+  const sec = end > 0 ? rest.slice(0, end) : rest.slice(0, 2500);
+  const has = re => new RegExp(`^\\s*[-*]?\\s*(?:\\*\\*)?${re}[^\\n]*:`, 'im').test(sec);
+  const selLine = (sec.match(/Lens selection[^\n]*:([\s\S]*?)(?:\n\s*\n|$)/i) || [])[1] || '';
+  const selected = [...new Set([...selLine.matchAll(/\b(C\d{2}|G(?:48|33)-\d{2}|E\d{2})\b/g)].map(m => m[1]))];
+  const none = /\bnone\b/i.test(selLine) && selLine.split(/\s+/).length >= 4;
+  const missing = [['Situation in my words', 'Situation in my words'], ['Hidden concepts', 'Hidden concepts'], ['Lens selection', 'Lens selection']].filter(([, re]) => !has(re)).map(([f]) => f);
+  const words_ = sec.split(/\s+/).length;
+  const why = missing.length ? `missing ${missing.join(', ')}` : words_ < 30 ? 'too short to show understanding' : !selected.length && !none ? 'Lens selection lists no codes and no reasoned "none"' : null;
+  void route;
+  return { ok: !why, selected, why };
+}
+
 export function auditAnswer(answer, route, { verifyQuote = null } = {}) {
   const text = String(answer || '');
   const findings = [];
@@ -221,7 +249,13 @@ export function auditAnswer(answer, route, { verifyQuote = null } = {}) {
   marks.forEach((m, i) => { const body = text.slice(m.at, i + 1 < marks.length ? marks[i + 1].at : text.length); blocks.set(m.code, (blocks.get(m.code) || '') + body); });
   const sweep = new Map(); for (const m of text.matchAll(SWEEP)) sweep.set(m[1], m[2]);
 
-  const focus = focusTerms(route.question);
+  const und = auditUnderstanding(text, route);
+  if (!und.ok) findings.push(`understanding: ${und.why}`);
+  const catalog = new Map((route.catalog || []).map(c => [c.code, c]));
+  const routedCodes = new Set(route.primary.map(p => p.code));
+  const selected = und.selected.filter(c => catalog.has(c) && !routedCodes.has(c)).map(c => ({ ...catalog.get(c), why: ['selected by meaning'] }));
+  route = { ...route, primary: [...route.primary, ...selected] };
+  const focus = focusTerms(route.understood || route.question);
   const needFocus = Math.min(2, focus.length);
   const bodies = route.primary.map(p => (blocks.get(p.code) || '').replace(/^\[[^\]]+\][^\n]*?(APPLY|CHALLENGE|REJECT)\s*:?/, ''));
   const sh = bodies.map(shingles);
@@ -271,10 +305,10 @@ export function auditAnswer(answer, route, { verifyQuote = null } = {}) {
   const coverage = route.sweep.length ? (route.sweep.length - missingSweep.length) / route.sweep.length : 1;
   const counterOk = counter.every(c => c.ok);
   const quotesOk = !fabricated.length && verifiedN >= need;
-  const score = Math.round(100 * (0.4 * (applied / Math.max(1, primary.length)) + 0.2 * coverage + 0.1 * (counterOk ? 1 : 0) + 0.1 * (emotional.ok ? 1 : 0) + 0.1 * (decision ? 1 : 0) + 0.05 * (crossoverOk ? 1 : 0) + 0.05 * (quotesOk ? 1 : 0)));
-  const pass = applied === primary.length && coverage >= 0.95 && counterOk && emotional.ok && crossoverOk && decision && quotesOk;
+  const score = Math.round(100 * (0.35 * (applied / Math.max(1, primary.length)) + 0.2 * coverage + 0.1 * (counterOk ? 1 : 0) + 0.1 * (emotional.ok ? 1 : 0) + 0.05 * (und.ok ? 1 : 0) + 0.1 * (decision ? 1 : 0) + 0.05 * (crossoverOk ? 1 : 0) + 0.05 * (quotesOk ? 1 : 0)));
+  const pass = applied === primary.length && coverage >= 0.95 && counterOk && emotional.ok && und.ok && crossoverOk && decision && quotesOk;
   const letters = {}; for (const v of sweep.values()) letters[v] = (letters[v] || 0) + 1;
-  return { pass, score, primary, counter, emotional, ideas, sweep: { covered: route.sweep.length - missingSweep.length, total: route.sweep.length, letters, missing: missingSweep, codes: Object.fromEntries(sweep) }, decision, quotes: quoteResults, findings };
+  return { pass, score, understanding: { ...und, selected: selected.map(x => x.code) }, primary, counter, emotional, ideas, sweep: { covered: route.sweep.length - missingSweep.length, total: route.sweep.length, letters, missing: missingSweep, codes: Object.fromEntries(sweep) }, decision, quotes: quoteResults, findings };
 }
 
 /** Builds a quote verifier over library passages (whitespace/punctuation-insensitive). */

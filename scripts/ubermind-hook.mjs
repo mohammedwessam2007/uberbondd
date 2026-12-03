@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { routeExecution, buildProtocol, auditAnswer, quoteVerifier, repairInstruction, words } from '../src/ubermind-executor.mjs';
 import { retrieve } from '../src/ubermind-vault.mjs';
+import { understandQuestion } from '../src/ubermind-meaning.mjs';
 
 const HOME = join(homedir(), '.ubermind');
 const VAULT = process.env.UBERMIND_VAULT || join(HOME, 'vault');
@@ -87,20 +88,28 @@ function matchEq(lib, question) {
   return lib.eq.map(e => ({ code: e.code, s: words(`${e.trig} ${e.trig} ${e.name}`).filter(w => q.has(w)).length })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.code);
 }
 
+/** What the router hears: the question plus its Arabic and everyday-phrasing concepts. */
+export function hear(question) {
+  const u = understandQuestion(question);
+  return { ...u, all: u.text };
+}
+
 export function routeQuestion(question, lib = loadLibrary()) {
-  const r = retrieve(lib.router, question, { cards: 5, greene: 4, omega46: 2, ideas: 3 });
+  const heard = hear(question);
+  const r = retrieve(lib.router, heard.all, { cards: 5, greene: 4, omega46: 2, ideas: 3 });
   const lexical = {
     cards: r.cards.filter(c => c.score >= 0.08).map(c => Number(c.id.split('-').pop())),
     greene: r.greene.filter(g => g.score >= 0.08).map(g => g.id.replace('greene-', '').toUpperCase()),
     o46: r.omega46.filter(o => o.score >= 0.04).map(o => Number(o.id.split('-').pop())),
-    eq: matchEq(lib, question),
+    eq: matchEq(lib, heard.text),
     ideas: r.ideas.filter(i => i.score >= 0.1).map(i => { const n = lib.ideas.get(`FM${i.id.split('-').pop()}`); return n ? { id: n.id, title: n.title, text: n.text } : null; }).filter(Boolean),
     passages: []
   };
-  const route = routeExecution({ question, cards: lib.cards, greene: lib.greene, o46: lib.o46, eq: lib.eq, lexical, tensions: lib.tensions });
+  const route = routeExecution({ question, understood: heard.text, cards: lib.cards, greene: lib.greene, o46: lib.o46, eq: lib.eq, lexical, tensions: lib.tensions });
   const eqRouted = route.primary.filter(p => p.code.startsWith('E')).map(p => lib.eq.find(e => e.code === p.code)).filter(Boolean);
   const boostWorks = new Set(eqRouted.map(e => e.library && `W:PG${e.library}`).filter(Boolean));
-  route.passages = searchPassages(lib, question, 6, { expand: eqRouted.map(e => e.trig).join(' '), boostWorks });
+  route.passages = searchPassages(lib, heard.text, 6, { expand: eqRouted.map(e => e.trig).join(' '), boostWorks });
+  route.heard = { arabicConcepts: heard.arabicConcepts, impliedConcepts: heard.impliedConcepts };
   return route;
 }
 
@@ -123,6 +132,11 @@ if (isMain) {
   const [mode, ...rest] = process.argv.slice(2);
   if (mode === 'route') {
     console.log(buildProtocol(routeQuestion(rest.join(' '))));
+  } else if (mode === 'search') {
+    // meaning-guided passage search for the answering AI: pass your understood concepts in English
+    const lib = loadLibrary(); const heard = hear(rest.join(' '));
+    const found = searchPassages(lib, heard.text, 8);
+    console.log(found.length ? found.map(p => `- ${p.work}: "${p.text}" (${p.ref})`).join('\n') : 'No passage matched. Try other concept words.');
   } else if (mode === 'route-json') {
     console.log(JSON.stringify(routeQuestion(rest.join(' '))));
   } else if (mode === 'audit') {
@@ -151,7 +165,7 @@ if (isMain) {
     state.revisions += 1; writeFileSync(file, JSON.stringify(state));
     console.log(JSON.stringify({ decision: 'block', reason: repairInstruction(report) }));
   } else {
-    console.error('usage: ubermind-hook.mjs route "question" | route-json "question" | audit route.json answer.md | prompt | stop');
+    console.error('usage: ubermind-hook.mjs route "question" | search "concepts" | route-json "question" | audit route.json answer.md | prompt | stop');
     process.exit(1);
   }
 }

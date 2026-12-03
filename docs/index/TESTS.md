@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1413 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1414 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 214
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 215
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
@@ -520,8 +520,9 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-cognitive-exchange.test.mjs`](../../tests/ubermind-cognitive-exchange.test.mjs) — Tests ubermind-cognitive-exchange (6 tests — e.g. "UberMind refuses unbounded cognition stakes")
 - [`ubermind-cognitive-residual-economics.test.mjs`](../../tests/ubermind-cognitive-residual-economics.test.mjs) — Tests ubermind-cognitive-residual-economics (8 tests — e.g. "W24 50 percent assumed certified reuse + same Opus batch/cache + $0.20 proof = $1.56")
 - [`ubermind-conditional-agent-optimizer.test.mjs`](../../tests/ubermind-conditional-agent-optimizer.test.mjs) — Tests ubermind-conditional-agent-optimizer (13 tests — e.g. "W38 defaults count precise expected and worst-case scout/reviewer overhead")
+- [`ubermind-eval.test.mjs`](../../tests/ubermind-eval.test.mjs) — 2 tests — e.g. "statistics: Wilson interval, exact sign test, Brier calibration" _(matched by name only)_
 - [`ubermind-exact-source-work.test.mjs`](../../tests/ubermind-exact-source-work.test.mjs) — Tests ubermind-exact-source-work (7 tests — e.g. "resolves a bounded actual JSON-source workload with exact output receipts")
-- [`ubermind-executor.test.mjs`](../../tests/ubermind-executor.test.mjs) — 7 tests — e.g. "EQ lenses are well-formed, unique and honest about evidence and rights" _(matched by name only)_
+- [`ubermind-executor.test.mjs`](../../tests/ubermind-executor.test.mjs) — 8 tests — e.g. "EQ lenses are well-formed, unique and honest about evidence and rights" _(matched by name only)_
 - [`ubermind-five-hour-quality-budget.test.mjs`](../../tests/ubermind-five-hour-quality-budget.test.mjs) — Tests ubermind-five-hour-quality-budget (10 tests — e.g. "W33 100%-to-30% quality-matched receipts report 70% only as attested")
 - [`ubermind-five-percent-compression-gate.test.mjs`](../../tests/ubermind-five-percent-compression-gate.test.mjs) — Tests ubermind-five-percent-compression-gate (12 tests — e.g. "W35 95% exact reuse with no overhead reaches 5% modeled, not measured")
 - [`ubermind-five-percent-native-preflight.test.mjs`](../../tests/ubermind-five-percent-native-preflight.test.mjs) — Tests ubermind-five-percent-compression-gate (7 tests — e.g. "W35 script executes existing verified source work, not new API tool")

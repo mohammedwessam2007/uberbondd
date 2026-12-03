@@ -50,9 +50,11 @@ const party = (who, emo) => `Party: ${who}\nEmotions: ${emo} (cue: what was said
 const POOL = 'ledger vesting cliff dilution runway covenant roster pipeline launch audit board escrow milestone tranche option warrant buyback valuation ratchet bridge drag tag lockup clawback deadline sprint quota retention churn margin payroll hiring leverage coalition alliance tempo signal threat repair apology trust boundary candour silence pressure credit blame record memo witness timeline evidence ledgerbook spreadsheet calendar standup review'.split(' ');
 const uniq = (i, n) => Array.from({ length: n }, (_, k) => POOL[(i * 7 + k * 3) % POOL.length] + (k % 2 ? 's' : '')).join(' ');
 
-function goodAnswer({ drop = null, fakeQuote = false, oneParty = false, boiler = false, generic = false, noResult = false } = {}) {
-  const emo = ['Emotional read:', party('Me', 'anger and guilt'), oneParty ? '' : party('Cofounder', 'anxiety about status')].join('\n\n');
-  const blocks = route.primary.filter(x => x.code !== drop).map((x, i) => {
+const UNDERSTANDING = 'Understanding:\nSituation in my words: my cofounder is asking for more equity while our trust is already strained, so the request is partly about status and security, not only money.\nHidden concepts: status threat, loss aversion, fairness, dependence\nLens selection: none, the routed lenses already cover status, fairness and dependence for this equity request.';
+
+function goodAnswer({ drop = null, fakeQuote = false, oneParty = false, boiler = false, generic = false, noResult = false, understanding = UNDERSTANDING, extra = [] } = {}) {
+  const emo = [understanding, 'Emotional read:', party('Me', 'anger and guilt'), oneParty ? '' : party('Cofounder', 'anxiety about status')].join('\n\n');
+  const blocks = [...route.primary, ...extra].filter(x => x.code !== drop).map((x, i) => {
     const lens = `${x.title} ${x.method || ''}`;
     const body = boiler
       ? 'In this situation the lens says to model the equity request against the real contribution, check the documents and the timing, and decide with numbers rather than pressure, keeping the relationship intact.'
@@ -112,4 +114,18 @@ test('quotes pair in order: text between two separate quotations is not a quotat
   const { extractQuotes } = await import('../src/ubermind-executor.mjs');
   const t = 'He said "overreacting" to deflect, and as Seneca wrote, "Anger is a short madness, and the angry man should wait before he answers."';
   assert.deepEqual(extractQuotes(t), ['Anger is a short madness, and the angry man should wait before he answers.']);
+});
+
+test('understanding stage: required, and lenses selected by meaning must be fully applied', () => {
+  const v = quoteVerifier([passage, passage2]);
+  const none = auditAnswer(goodAnswer({ understanding: '' }), route, { verifyQuote: v });
+  assert.equal(none.pass, false); assert.ok(none.findings.some(f => f.startsWith('understanding')));
+  const pick = UNDERSTANDING.replace(/Lens selection:.*$/, 'Lens selection: E50 because pressure to conform shapes my response to the equity ask; C52 because ruin matters.');
+  const lazyPick = auditAnswer(goodAnswer({ understanding: pick }), route, { verifyQuote: v });
+  assert.equal(lazyPick.pass, false, 'selected lenses without blocks fail');
+  assert.ok(lazyPick.findings.some(f => f.startsWith('E50')) && lazyPick.findings.some(f => f.startsWith('C52')));
+  const extra = route.catalog.filter(c => c.code === 'E50' || c.code === 'C52');
+  const full = auditAnswer(goodAnswer({ understanding: pick, extra }), route, { verifyQuote: v });
+  assert.equal(full.pass, true, full.findings.join('; '));
+  assert.deepEqual(full.understanding.selected.sort(), ['C52', 'E50']);
 });

@@ -56,9 +56,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/memory/NO_EVAPORATION_LAW.txt`](../memory/NO_EVAPORATION_LAW.txt) — Short law: important work must be on main or in a durable PR/issue/checkpoint; chat-only progress is not project truth. · **Use:** One-line anti-loss rule for agents.
 - [`docs/memory/UBERBOND_CHECKPOINT_CURRENT.md`](../memory/UBERBOND_CHECKPOINT_CURRENT.md) — Current checkpoint pointer naming the Sept 4 18:55 closure checkpoint and noting Avengers and GENESIS are merged. · **Use:** Entry point to find the live closure checkpoint.
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (5)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(7 mentions)_
 - [`AGENTS.md`](../../AGENTS.md) — Session constitution: Wessam Singularity precedence, terminal North Star, 890 inheritance, PHOENIX, startup steps, no-amputation, truth and engineering laws. · **Use:** mandatory startup rules for every agent session _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md) — 2026-09-03 · 2026-09-03 — Night integration hardening, then a large GENESIS/Gamechanger declaration burst _(5 mentions)_
 - [`AI_START_HERE.md`](../../AI_START_HERE.md) — Universal AI entry point indexing V10 constitution, project context pages, repository index and historical hot pointers. · **Use:** first file any AI reads to locate context _(4 mentions)_
 - [`docs/FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md`](../FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md) — Founder directive that all 890 moonshot ideas stay addressable in every UberBond session, with recovery algorithm and crossover scan rules. · **Use:** Rule for retrieving the 890 corpus in missions. _(3 mentions)_
 

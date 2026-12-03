@@ -19,12 +19,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run life:doctor` · `npm run reasoning:doctor`
 
-## Documents that discuss this project without naming it in the filename (11)
+## Documents that discuss this project without naming it in the filename (12)
 
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(13 mentions)_
 - [`AGENTS.md`](../../AGENTS.md) — Session constitution: Wessam Singularity precedence, terminal North Star, 890 inheritance, PHOENIX, startup steps, no-amputation, truth and engineering laws. · **Use:** mandatory startup rules for every agent session _(6 mentions)_
 - [`docs/prompts/CLAUDE_CODE_SOVEREIGN_CONTINUUM_LIVE_MISSION_2026-09-07.md`](../prompts/CLAUDE_CODE_SOVEREIGN_CONTINUUM_LIVE_MISSION_2026-09-07.md) — 2026-09-07 · Master mission for Claude Code to execute the Sovereign Continuum live: startup reads, role, branches and continue until blocker. · **Use:** Mission prompt for implementing the terminal North Star work. _(6 mentions)_
 - [`docs/work/WORK_SESSION_BOOTSTRAP_2026-09-07.md`](../work/WORK_SESSION_BOOTSTRAP_2026-09-07.md) — 2026-09-07 · Work session bootstrap for sovereign continuum execution branch: identity, mandatory startup reads, truth classes · **Use:** start a GPT Work session without reducing UberBond's scope _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(5 mentions)_
 - [`docs/handoffs/CHATGPT_PROJECT_CONTINUITY_CURRENT.md`](../handoffs/CHATGPT_PROJECT_CONTINUITY_CURRENT.md) — Durable cross-chat continuity context for repo-aware ChatGPT, Claude and Codex sessions, observed 2026-09-10. · **Use:** Bring a new chat up to date on the project. _(4 mentions)_
 - [`CLAUDE.md`](../../CLAUDE.md) — Claude Code project memory with V5-V10 UberMind directives, imports of North Star canon, startup steps, capability, Wallbreaker and routing laws. · **Use:** auto-loaded Claude session instructions _(3 mentions)_
 - [`docs/handoffs/UBERBOND_WORMHOLE_CURRENT.md`](../handoffs/UBERBOND_WORMHOLE_CURRENT.md) — Fast-moving shared execution context for every repo-aware chat (Wormhole), observed 2026-09-12, with execution law. · **Use:** Continue the organism in a fresh chat. _(3 mentions)_

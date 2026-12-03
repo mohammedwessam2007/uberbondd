@@ -32,10 +32,12 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/UBERBOND_FINAL_BOSS_KILIMANJARO_REPORT_2026-08-22.md`](../UBERBOND_FINAL_BOSS_KILIMANJARO_REPORT_2026-08-22.md) — 2026-08-22 · Kilimanjaro closure verdict INTERNAL_ARCHITECTURE_COMPLETE_EXTERNAL_PROOF_DOMINATES; zero customers/revenue; no human paging gap. · **Use:** record of Kilimanjaro architecture closure
 - [`docs/KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md`](../KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md) — 2026-08-21 · Evidence-weighted readiness scorecard of main at 2026-08-21 using VERIFIED_LIVE/PASS_LOCAL/PARTIAL classes across cognitive and commercial areas. · **Use:** measure gap to founder-absence autonomous organism
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (4)
 
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(14 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(8 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md) — 2026-08-22 · 2026-08-22 — Hardening-heavy day: duplicated commercial scaffolding, a real receipt/idempotency spine, and about 50 commits of occurrence-key and test churn _(3 mentions)_
 
 ## Source modules (11)
 

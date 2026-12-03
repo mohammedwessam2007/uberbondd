@@ -30,9 +30,14 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 - [`docs/SOVEREIGN_INSTITUTIONAL_HARNESS.md`](../SOVEREIGN_INSTITUTIONAL_HARNESS.md) — Doc of harness module imposing roles, gated phases, test-first build, independent review, risk gate and rollback on model work. · **Use:** engineering discipline for model-built changes
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(48 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md) — 2026-09-06 · 2026-09-06 (sheet window 04:03 to 01:54 next day, local +03:00) — Overnight build marathon: safety gates, Ultimate Graph and a self-maintainer proposal pipeline, almost no customer work _(16 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md) — 2026-09-05 · 2026-09-05 — Self-maintainer and whole-brain scaffolding built in one day; mostly internal plumbing, with heavy churn in readiness/closure lanes _(14 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md) — 2026-09-07 · 2026-09-07 — Self-maintainer exact-source hardening, then a day of North Star canon and 24 "organ" commits _(11 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — UberBond repository timeline (main, 6,664 commits, 2026-07-14 → 2026-11-15) _(matched by name only)_ _(4 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(3 mentions)_
 
 ## Source modules (34)

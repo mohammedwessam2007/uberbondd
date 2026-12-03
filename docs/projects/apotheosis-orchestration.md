@@ -22,8 +22,10 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/prompts/GPT_WORK_ASTRA_10_MINUTE_UBERBOND_ORCHESTRATOR_2026-09-08.md`](../prompts/GPT_WORK_ASTRA_10_MINUTE_UBERBOND_ORCHESTRATOR_2026-09-08.md) — 2026-09-08 · Orchestrator entrypoint for ChatGPT Work: C11-C20 routing from exact truth to scoped verdicts, orchestration-only and no launch. · **Use:** Start page for the final-realization orchestration checkpoints.
 - [`docs/prompts/CLAUDE_CODE_UBERBOND_OMEGA_SINGULARITY_MISSION_2026-09-07.md`](../prompts/CLAUDE_CODE_UBERBOND_OMEGA_SINGULARITY_MISSION_2026-09-07.md) — 2026-09-07 · Omega Singularity mission prompt: no-drop compiler over all North Star artifacts, multi-lane aggressive execution, supersedes issue #436. · **Use:** Mission prompt directing implementation across the full concept inventory.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (3)
 
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · 2026-09-15 — Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(3 mentions)_
 - [`docs/UBERBOND_MASTER_MEMORY.md`](../UBERBOND_MASTER_MEMORY.md) — Human-readable long-horizon memory: final goal, product families, recurring ladder, named-program lineage, later Open Router and Infinite Opus addenda. · **Use:** anti-forgetting memory for new sessions _(3 mentions)_
 
 ## Source modules (5)

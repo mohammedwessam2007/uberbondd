@@ -58,12 +58,14 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 - [`artifacts/research/phoenix-ten-wave-intake/repositories.urls.txt`](../../artifacts/research/phoenix-ten-wave-intake/repositories.urls.txt) — Plain list of GitHub donor repository URLs referenced by PHOENIX waves (benchmarks, MCP, agent harnesses). · **Use:** source list for donor repository observation
 
-## Documents that discuss this project without naming it in the filename (14)
+## Documents that discuss this project without naming it in the filename (16)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(7 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(7 mentions)_
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(7 mentions)_
 - [`docs/WALLBREAKER_CANON.md`](../WALLBREAKER_CANON.md) — Wallbreaker canon: wall compile, strategy family tournament, failure classes, authority law, explicit Genome atom ID integration. · **Use:** governs stuck-mission problem solving _(6 mentions)_
 - [`CLAUDE.md`](../../CLAUDE.md) — Claude Code project memory with V5-V10 UberMind directives, imports of North Star canon, startup steps, capability, Wallbreaker and routing laws. · **Use:** auto-loaded Claude session instructions _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — 2026-08-30 · 2026-08-30 to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue _(4 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(4 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(4 mentions)_
 - [`.claude/skills/wallbreaker/SKILL.md`](../../.claude/skills/wallbreaker/SKILL.md) — Skill instructing how to compile a wall, generate mechanism tournaments and call src/wallbreaker.mjs with verified Genome atom IDs. · **Use:** unstick repeatedly failing missions _(3 mentions)_

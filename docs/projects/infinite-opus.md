@@ -115,12 +115,16 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`tests/fixtures/retired-startup-guards/owner-authorized-crown-resume-once.txt`](../../tests/fixtures/retired-startup-guards/owner-authorized-crown-resume-once.txt) — Frozen server.mjs excerpt of Infinite Opus routes and harden wrapper around the retired owner-authorized Crown resume guard. · **Use:** Fixture for retired Crown resume guard test
 - [`tests/fixtures/retired-startup-guards/r3-candidate-reconciliation.txt`](../../tests/fixtures/retired-startup-guards/r3-candidate-reconciliation.txt) — Frozen server.mjs excerpt of Infinite Opus capital asset and franchise routes for the retired R3 candidate reconciliation guard. · **Use:** Fixture for retired startup-guard test
 
-## Documents that discuss this project without naming it in the filename (4)
+## Documents that discuss this project without naming it in the filename (8)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(25 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md) — 2026-09-29 · 2026-09-29 — Frontier-cognition day: one OpenRouter/cognition stack built, then re-sealed and re-budgeted more than twenty times _(11 mentions)_
 - [`docs/UBERBOND_MASTER_MEMORY.md`](../UBERBOND_MASTER_MEMORY.md) — Human-readable long-horizon memory: final goal, product families, recurring ladder, named-program lineage, later Open Router and Infinite Opus addenda. · **Use:** anti-forgetting memory for new sessions _(9 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md) — 2026-09-30 · 2026-09-30 (window 03:00 2026-09-30 to 03:00 2026-10-01, Africa/Cairo +0300) — Infinite Opus / UberMind cognition-economics day: real perimeter and one tiny paid canary, plus a 33,333x "fro… _(8 mentions)_
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier. _(5 mentions)_
 - [`docs/receipts/UBERMIND_CROWN_MISSING_EDGES_2026-10-01.md`](../receipts/UBERMIND_CROWN_MISSING_EDGES_2026-10-01.md) — 2026-10-01 · Crown missing-edges receipt: replacement attempt failed on model identity drift; spend journaled · **Use:** records Crown replacement failure and costs _(5 mentions)_
 - [`docs/WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md`](../WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md) — Founder-level meta North Star defining Wessam Singularity as falsifiable personal regime change above UberBond, with null hypothesis kept. · **Use:** top of founder hierarchy _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md) — 2026-10-05 · 2026-10-05 to 2026-10-07 — two docs-only handoff days, then a heavy code week on Infinite Opus, JEV, Contra and PHOENIX _(3 mentions)_
 
 ## Source modules (49)
 

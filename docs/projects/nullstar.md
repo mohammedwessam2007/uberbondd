@@ -23,6 +23,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run nullstar:attribution` · `npm run nullstar:baselines-v2` · `npm run nullstar:branch-debt` · `npm run nullstar:completion-debt` · `npm run nullstar:failure-debt` · `npm run nullstar:final-report` · `npm run nullstar:ga1` · `npm run nullstar:generalization` · `npm run nullstar:generation` · `npm run nullstar:meta-improvement` · `npm run nullstar:probe-saturation` · `npm run nullstar:reconcile` · `npm run nullstar:transfer` · `npm run omega:baselines` · `npm run omega:bottleneck` · `npm run omega:denominator` · `npm run omega:final-report` · `npm run omega:g0` · `npm run omega:g1` · `npm run omega:g2` · `npm run omega:g3` · `npm run omega:g4` · `npm run omega:g5` · `npm run omega:g6` · `npm run omega:generalization` · `npm run omega:meta` · `npm run omega:reality` · `npm run omega:retire-suite` · `npm run omega:velocity`
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · 2026-09-14 — Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day _(6 mentions)_
+
 ## Source modules (31)
 
 - [`src/apex-sealed-tournament.mjs`](../../src/apex-sealed-tournament.mjs) — Sealed architecture trials with manifest commitment digests and NULLSTAR holdouts, evaluating architecture tournaments · **Use:** compare reasoning architectures on sealed corpora _(tested; imported by 4)_

@@ -22,9 +22,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run gamechanger:plan` · `npm run gamechanger:tick`
 
-## Documents that discuss this project without naming it in the filename (9)
+## Documents that discuss this project without naming it in the filename (11)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(14 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md) — 2026-09-03 · 2026-09-03 — Night integration hardening, then a large GENESIS/Gamechanger declaration burst _(5 mentions)_
 - [`docs/PERSONAL_CIVILIZATION_ENGINE_NORTH_STAR.md`](../PERSONAL_CIVILIZATION_ENGINE_NORTH_STAR.md) — Personal Civilization Engine North Star: life knowledge graph, ten life systems, conceptual donors and human sovereignty laws. · **Use:** contained life-system canon beneath terminal North Star _(4 mentions)_
 - [`docs/SOVEREIGN_COGNITIVE_CONTINUUM_NORTH_STAR.md`](../SOVEREIGN_COGNITIVE_CONTINUUM_NORTH_STAR.md) — Terminal North Star document defining UberBond as private Sovereign Cognitive Continuum around Mohamed's will, with 40 organs. · **Use:** terminal objective canon _(4 mentions)_
 - [`.claude/skills/uberbond-capability-assimilator/SKILL.md`](../../.claude/skills/uberbond-capability-assimilator/SKILL.md) — Skill with a decision sequence for choosing the smallest approved external skill/plugin/MCP/runtime after dedupe, without widening authority. · **Use:** govern adoption of external capabilities in a task _(3 mentions)_

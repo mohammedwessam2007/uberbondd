@@ -28,10 +28,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md`](../UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md) — 2026-09-29 · Chat-frontier backup of UberMind/APEX frontier quality compression objective, competitive map, model mix hypotheses and proof status. · **Use:** recover UberMind/APEX reasoning after chat loss
 - [`open router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md`](../../open%20router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md) — 2026-09-29 · Recovery snapshot of APEX + Jev reasoning hypercompiler doc · **Use:** preserve APEX architecture text
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (5)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(16 mentions)_
 - [`docs/ORCHESTRATION_CAPABILITY_CANON.md`](../ORCHESTRATION_CAPABILITY_CANON.md) — Canon treating orchestration as capability with pinned Fable Orchestrator, Metaswarm, Superpowers as MIT donors; planner/adjudicator split. · **Use:** rules for multi-agent orchestration mechanisms _(13 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md) — 2026-09-28 · 2026-09-28 (UTC day) — APEX "cognition" burst plus outreach V5 wiring; the product-facing part is small _(11 mentions)_
 - [`docs/JEV_NOETIC_AUTOCOMPILER_2026-09-19.md`](../JEV_NOETIC_AUTOCOMPILER_2026-09-19.md) — 2026-09-19 · Integration doc for TypeSafe Jev as default-off System-One semantic supplier: adapter, shadow judgement, compile-on-outcome and decompile-on-drift laws. · **Use:** design reference for Jev System-One adapter _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md) — 2026-09-29 · 2026-09-29 — Frontier-cognition day: one OpenRouter/cognition stack built, then re-sealed and re-budgeted more than twenty times _(4 mentions)_
 
 ## Source modules (9)
 

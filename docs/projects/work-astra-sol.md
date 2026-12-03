@@ -50,11 +50,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/prompts/GPT_5_6_SOL_COMPANY_BRAIN.md`](../prompts/GPT_5_6_SOL_COMPANY_BRAIN.md) — GPT-5.6 Sol Company Brain prompt: research, distribution strategy, economic reasoning and packets for the software lane. · **Use:** Prompt that activates the Sol research lane.
 - [`docs/prompts/README.md`](../prompts/README.md) — Index of executive lane prompts pointing to Sol brain, Claude factory, company charter and Trinity night shift. · **Use:** Directory page for which prompt activates which lane.
 
-## Documents that discuss this project without naming it in the filename (5)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(8 mentions)_
 - [`docs/UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md`](../UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md) — 2026-09-29 · Chat-frontier backup of UberMind/APEX frontier quality compression objective, competitive map, model mix hypotheses and proof status. · **Use:** recover UberMind/APEX reasoning after chat loss _(7 mentions)_
 - [`open router/20_OPUS_QUALITY_INSANE_VOLUME_FABRIC.md`](../../open%20router/20_OPUS_QUALITY_INSANE_VOLUME_FABRIC.md) — Opus-quality insane-volume fabric: allowed final states for important work, current candidate model market and roles · **Use:** keep Opus-level quality while scaling cheap volume _(4 mentions)_
 - [`docs/APEX_JEV_REASONING_HYPERCOMPILER_2026-09-29.md`](../APEX_JEV_REASONING_HYPERCOMPILER_2026-09-29.md) — 2026-09-29 · Fuses frontier fabric, council, Jev System-One and crystallization into a quality-first reasoning architecture, with no global-best claim. · **Use:** Architecture reference for APEX plus Jev reasoning tiers. _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md) — 2026-09-08 · 2026-09-08 — Governance-heavy day: hardened infra and real payment/ops plumbing, buried under canon checkpoints and zero-effect doctors _(3 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(3 mentions)_
 - [`open router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md`](../../open%20router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md) — 2026-09-29 · Recovery snapshot of APEX + Jev reasoning hypercompiler doc · **Use:** preserve APEX architecture text _(3 mentions)_
 

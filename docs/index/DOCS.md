@@ -6,12 +6,13 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**702 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**747 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [architecture](#architecture) — 58
 - [archive](#archive) — 3
+- [audits](#audits) — 45
 - [checkpoints](#checkpoints) — 3
 - [constitution](#constitution) — 4
 - [contracts](#contracts) — 2
@@ -107,6 +108,59 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json`](../archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json) — PUBLIC_SITE_LIVE__PRODUCTION_STALE_RELATIVE_TO_MAIN · uberbond-handoff-1.4.0 _(matched by name only)_
 - [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md`](../archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md) — UberBond — Current System State _(matched by name only)_
 - [`docs/archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json`](../archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json) — uberbond-bootstrap-1.1.0 _(matched by name only)_
+
+## audits
+
+**Continuity, memory and handoffs**
+
+- [`docs/audits/2026-12-02-full-history-audit/HANDOFF.md`](../audits/2026-12-02-full-history-audit/HANDOFF.md) — Handoff: full-history audit (2026-12-02) — Status: COMPLETE. Read-only audit of main @ cdec935 (6,664 commits, Jul 14 → Nov 15 2026). _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026)
+- [`docs/audits/2026-12-02-full-history-audit/HAIKU_DAY_AUDIT_INSTRUCTIONS.md`](../audits/2026-12-02-full-history-audit/HAIKU_DAY_AUDIT_INSTRUCTIONS.md) — Day audit instructions (read fully before starting)
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — UberBond repository timeline (main, 6,664 commits, 2026-07-14 → 2026-11-15) _(matched by name only)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md) — 2026-07-14 · 2026-07-14, 2026-07-15, 2026-07-17, 2026-08-17, 2026-08-18, 2026-08-19 — repo history audit: a base import, then a burst of economic-spine and relay work with heavy doc and receipt churn
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md) — 2026-08-20 · 2026-08-20 — One very large autonomy-and-relay day: real unattended relay proof, plus a lot of self-labelled "bounded/hostile" architecture with no customer behind it
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md) — 2026-08-21 · 2026-08-21 — Relay and verifier hardening day, plus an AI-access credit catalog and a Vercel preview transport
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md) — 2026-08-22 · 2026-08-22 — Hardening-heavy day: duplicated commercial scaffolding, a real receipt/idempotency spine, and about 50 commits of occurrence-key and test churn
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md) — 2026-08-23 · 2026-08-23 — Largest day in the sample: fail-closed truth kernels, payment/renewal proof, and a long run of canon and receipt commits
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md) — 2026-08-24 · 2026-08-24, 2026-08-25, 2026-08-28 — Sovereignty-boundary hardening on 08-24, zero commits on 08-25 (UTC), and a 08-28 burst of infrastructure, docs and marker-file churn
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md) — 2026-08-29 · 2026-08-29 — Hardening and governance day: real infra code, heavy canon/docs churn, one duplicated sync branch
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — 2026-08-30 · 2026-08-30 to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md) — 2026-09-02 · 2026-09-02 — Readiness-canon repairs, a payment-rail truth gate, and a large frontier/open-model wave that is mostly planning code
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md) — 2026-09-03 · 2026-09-03 — Night integration hardening, then a large GENESIS/Gamechanger declaration burst
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-04.md) — 2026-09-04 · 2026-09-04 — Governance and verification machinery dominates: Avengers guard, frontier admission membrane, GENESIS/Vercel gate churn, one real payment-safety fix
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md) — 2026-09-05 · 2026-09-05 — Self-maintainer and whole-brain scaffolding built in one day; mostly internal plumbing, with heavy churn in readiness/closure lanes
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md) — 2026-09-06 · 2026-09-06 (sheet window 04:03 to 01:54 next day, local +03:00) — Overnight build marathon: safety gates, Ultimate Graph and a self-maintainer proposal pipeline, almost no customer work
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md) — 2026-09-07 · 2026-09-07 — Self-maintainer exact-source hardening, then a day of North Star canon and 24 "organ" commits
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md) — 2026-09-08 · 2026-09-08 — Governance-heavy day: hardened infra and real payment/ops plumbing, buried under canon checkpoints and zero-effect doctors
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md) — 2026-09-09 · 2026-09-09 — Governance-heavy day: ~300 commits of C11–C21 "tribunal" hardening, a self-merging autonomy loop, and a few real safety fixes; almost no customer-facing work
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md) — 2026-09-10 · 2026-09-10 (UTC day; local times below are UTC+3) — sovereign self-governance, founder console and gating infrastructure, with almost no product output
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md) — 2026-09-11 · 2026-09-11 — Largest day in the window: 304 commits across ~20 themes; real runtime and safety work sits next to a large layer of self-scored "sovereign" taxonomy and evidence labels
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md) — 2026-09-12 · 2026-09-12 — Heavy machine day: real sovereign-infra and deploy-gate work mixed with a large volume of zero-effect planning organs, canon churn, and one contradictory "ASI achieved" label
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md) — 2026-09-13 · 2026-09-13 — Gates and internal machinery for a money/mission loop; zero customers, zero cleared payments, heavy self-referential churn
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · 2026-09-14 — Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · 2026-09-15 — Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md) — 2026-09-16 · 2026-09-16 — Uber closure organ batch, a branch-debt reconciliation session, and a CD012 archaeology closure; one real safety fix, several overstated commit messages
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md) — 2026-09-17 · 2026-09-17 — Constitution compiler, outreach canary wiring, a 146 MB V9 carrier that cannot close, and heavy receipt churn
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md) — 2026-09-18 · 2026-09-18 — Three parallel mail paths built in one day, plus a V7 self-measurement chain; one real safety fix
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-19.md) — 2026-09-19 · 2026-09-19 — Jev/UberLit Oracle activation lane and a 170-commit recovery archive dump
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-20.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-20.md) — 2026-09-20 · 2026-09-20 — A ~246-commit research-canon day: real 890-idea corpus recovery and a 28-domain outreach fleet inventory, wrapped in self-scored "moonshot realization" canaries
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md) — 2026-09-21 · 2026-09-21 to 2026-09-27 — UberWatt and GENESIS infra by day 21-22, then outreach fleet and consent gates 25-26, docs-only 27; 09-23 empty
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md) — 2026-09-28 · 2026-09-28 (UTC day) — APEX "cognition" burst plus outreach V5 wiring; the product-facing part is small
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md) — 2026-09-29 · 2026-09-29 — Frontier-cognition day: one OpenRouter/cognition stack built, then re-sealed and re-budgeted more than twenty times
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md) — 2026-09-30 · 2026-09-30 (window 03:00 2026-09-30 to 03:00 2026-10-01, Africa/Cairo +0300) — Infinite Opus / UberMind cognition-economics day: real perimeter and one tiny paid canary, plus a 33,333x "fro…
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md) — 2026-10-01 · 2026-10-01 — Overnight Crown paid-benchmark recovery plus Winnr email-provider integration; code is better than the product signal
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-02.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-02.md) — 2026-10-02 · 2026-10-02 to 2026-10-03 — Winnr live-canary hardening and the outreach/revenue-console build-out, heavy on receipts
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md) — 2026-10-04 · 2026-10-04 — Revenue Singularity build-out, Winnr IMAP/SMTP repair, and one unresolved live customer send
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md) — 2026-10-05 · 2026-10-05 to 2026-10-07 — two docs-only handoff days, then a heavy code week on Infinite Opus, JEV, Contra and PHOENIX
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md) — 2026-10-08 · 2026-10-08 to 2026-10-11 — Heavy UberMind/Jev cost-and-evidence machinery with many labelled "waves"; real but unmonetized progress, one paid canary, and a large docs/archive push
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md) — 2026-10-17 · 2026-10-17 — UberWarm2 send-safety and infra hardening, plus a large PHOENIX research intake with inflated counts
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md) — 2026-10-18 · 2026-10-18 — PHOENIX research intake, Winnr/UberWarm sender-safety gates, and Deep Atlas streaming repair; no live send or customer effect
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · 2026-10-19 to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md) — 2026-10-24 · 2026-10-24 — Canon and prompt-startup day: PHOENIX local operator plus a large Ω42–Ω52 "Opus doctrine" layer; little product progress
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md) — 2026-10-25 · 2026-10-25, 2026-11-04, 2026-11-14, 2026-11-15 — One real code day (repo index tool), the rest is docs, handoffs and self-scored checklists
 
 ## checkpoints
 

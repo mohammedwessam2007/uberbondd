@@ -19,13 +19,16 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run wallbreaker`
 
-## Documents that discuss this project without naming it in the filename (6)
+## Documents that discuss this project without naming it in the filename (9)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(11 mentions)_
 - [`docs/prompts/CLAUDE_OPUS_MAX_SOFTWARE_FACTORY.md`](../prompts/CLAUDE_OPUS_MAX_SOFTWARE_FACTORY.md) — Claude Code Opus Max software factory prompt: implementation, verification, merge, deployment lane rules and start-of-session law. · **Use:** Required reading for any software development mission per CLAUDE.md. _(8 mentions)_
 - [`docs/prompts/GPT_5_6_SOL_COMPANY_BRAIN.md`](../prompts/GPT_5_6_SOL_COMPANY_BRAIN.md) — GPT-5.6 Sol Company Brain prompt: research, distribution strategy, economic reasoning and packets for the software lane. · **Use:** Prompt that activates the Sol research lane. _(7 mentions)_
 - [`CLAUDE.md`](../../CLAUDE.md) — Claude Code project memory with V5-V10 UberMind directives, imports of North Star canon, startup steps, capability, Wallbreaker and routing laws. · **Use:** auto-loaded Claude session instructions _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — 2026-08-30 · 2026-08-30 to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue _(5 mentions)_
 - [`UBERBOND_NIGHT_WAR_FINAL.md`](../../UBERBOND_NIGHT_WAR_FINAL.md) — Night War final report dated 2026-09-25: zero effects, $0 revenue, closed software gaps for lawful first batch, print-card $0 path, founder-only remaining actions. · **Use:** evidence of first-cash readiness state and remaining founder actions _(5 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md) — 2026-09-06 · 2026-09-06 (sheet window 04:03 to 01:54 next day, local +03:00) — Overnight build marathon: safety gates, Ultimate Graph and a self-maintainer proposal pipeline, almost no customer work _(3 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(3 mentions)_
 
 ## Source modules (6)

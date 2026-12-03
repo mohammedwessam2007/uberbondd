@@ -49,12 +49,15 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 - [`docs/prompts/GPT_5_6_SOL_COMPANY_BRAIN.md`](../prompts/GPT_5_6_SOL_COMPANY_BRAIN.md) — GPT-5.6 Sol Company Brain prompt: research, distribution strategy, economic reasoning and packets for the software lane. · **Use:** Prompt that activates the Sol research lane.
 
-## Documents that discuss this project without naming it in the filename (6)
+## Documents that discuss this project without naming it in the filename (9)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(12 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(11 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(9 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — 2026-08-30 · 2026-08-30 to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue _(8 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(7 mentions)_
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md) — 2026-09-05 · 2026-09-05 — Self-maintainer and whole-brain scaffolding built in one day; mostly internal plumbing, with heavy churn in readiness/closure lanes _(3 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md`](../UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md) — Overlay recording recovered lineages such as Growth Graph and owner laws from the 2026-09-03 anti-amputation sweep. · **Use:** preserve recovered named systems _(3 mentions)_
 - [`UBERBOND_ORCHESTRATION_CHECKPOINTS.md`](../../UBERBOND_ORCHESTRATION_CHECKPOINTS.md) — Orchestration-only handoff dated 2026-09-12 preserving founder packets P00-P42, dependency corrections, evidence gates and continuation rules; unverified implementation. · **Use:** plan source for packetized implementation after canon startup _(3 mentions)_
 

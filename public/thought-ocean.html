@@ -1,0 +1,181 @@
+<title>Thought Ocean</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, private and a little awed
+   IDEA a living brain seen from inside a night sky: each thought a neuron, each theme a lobe
+   PICTURE full-screen 3D neural galaxy that grows through time and fires along links
+   COLOUR plum-black ground, near-white ink, rose accent for recurrence, one hue per theme
+   TYPE Inter Tight light display + Inter text
+   LAYOUT laptop: brain fills screen, title top-left, themes top-right, reader panel right, time bar bottom; phone: themes as a scroll row, reader as bottom sheet */
+:root{color-scheme:dark;--bg:#0a0914;--ink:#f2eefc;--dim:#a79fbf;--line:#2a2440;--panel:rgba(18,15,32,.86);--rose:#ff8fa3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#sky.drag{cursor:grabbing}
+.ui{position:fixed;z-index:2}
+#head{top:calc(env(safe-area-inset-top,0px) + 18px);left:max(3vw,16px,env(safe-area-inset-left,0px));max-width:min(440px,calc(100vw - 32px))}
+h1{font:300 clamp(32px,4.4vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 12px}
+#q{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+#q:focus{border-color:var(--rose)}
+#themes{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:280px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.chip{flex:0 0 auto;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;font:14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;min-height:44px}
+.chip:hover,.chip.on{border-color:currentColor}
+.chip .dot{width:12px;height:12px;border-radius:50%}
+.chip .n{color:var(--dim);font-variant-numeric:tabular-nums}
+.chip small{display:block;color:var(--rose);font-size:13px}
+#read{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 32px));max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;backdrop-filter:blur(10px)}
+#read h2{font:600 20px/1.2 "Inter Tight",sans-serif;margin:4px 0 10px}
+#read .meta{color:var(--dim);font-size:13px}
+#read .body{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+#read .kw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#read .kw span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--dim)}
+#read .nb{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:14px Inter,sans-serif;padding:10px 0;cursor:pointer}
+#read .nb:hover{color:var(--rose)}
+#read .x{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:44px;height:36px;cursor:pointer;font-size:18px}
+#time{left:max(3vw,16px,env(safe-area-inset-left,0px));right:max(3vw,16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#play{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--rose);border:0;border-radius:9px;padding:0 14px;height:40px;cursor:pointer;white-space:nowrap}
+#when{font:500 14px Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+#t{width:100%;accent-color:var(--rose);height:28px}
+#foot{left:max(3vw,16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 84px);color:var(--dim);font-size:13px;max-width:calc(100vw - 32px)}
+#foot button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:7px;font:13px Inter,sans-serif;padding:3px 8px;cursor:pointer;margin-left:6px}
+#foot code{color:var(--ink);overflow-wrap:anywhere}
+#empty{inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+#empty label{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:10px;background:var(--rose);color:var(--bg);font-weight:600;cursor:pointer}
+@media(max-width:700px){
+#themes{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);left:16px;right:16px;width:auto;flex-direction:row;overflow-x:auto;max-height:none}
+.chip{flex:0 0 auto;grid-template-columns:12px auto auto}
+.chip small{display:none}
+#read{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:16px;right:16px;width:auto;max-height:58%}
+#foot{display:none}
+#head .sub{font-size:14px}
+}
+</style>
+
+<canvas id="sky" aria-label="3D map of thoughts"></canvas>
+<div id="head" class="ui"><h1>Thought Ocean</h1><p class="sub" id="stats">Loading your brain map…</p><input id="q" type="search" placeholder="Search your thoughts" autocomplete="off"></div>
+<div id="themes" class="ui"></div>
+<aside id="read" class="ui" hidden></aside>
+<div id="foot" class="ui"></div>
+<div id="time" class="ui"><button id="play" type="button">Replay</button><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Show thoughts up to this date"><span id="when"></span></div>
+<div id="empty" class="ui" hidden><div><h1>Thought Ocean</h1><p class="sub">Open the <code>graph.json</code> made by <code>node scripts/thought-ocean.mjs</code>. It stays in this browser.</p><label>Open graph.json<input id="file" type="file" accept=".json,application/json" hidden></label></div></div>
+
+<script id="ocean-data" type="application/json">null</script>
+<script>
+{
+const HUES=['#ff8fa3','#7cc7ff','#ffd36e','#8ef0c0','#c49bff','#ff9e6b','#6ee7f0','#f5a3ff','#b8f06e','#a3b8ff','#ffb3c7','#9ad1ff'];
+const $=s=>document.querySelector(s);
+const sky=$('#sky'),ctx=sky.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let G=null,N=[],L=[],byId=new Map(),adj=new Map(),T0=0,T1=1,tNow=Infinity,query='',focusCluster=null,selected=null;
+let yaw=0.6,pitch=0.25,zoom=1,auto=!reduce,playing=false,W=0,H=0,dpr=1;
+const glows=new Map();
+function glow(color){if(glows.has(color))return glows.get(color);const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#ffffff');r.addColorStop(.18,color);r.addColorStop(.5,color+'55');r.addColorStop(1,color+'00');g.fillStyle=r;g.fillRect(0,0,64,64);glows.set(color,c);return c}
+function rand(seed){let s=seed%2147483647||1;return()=>(s=s*16807%2147483647)/2147483647}
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const fmt=ms=>new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+
+function load(data){
+  G=data;N=data.nodes.map(n=>({...n,ms:Date.parse(n.t)}));byId=new Map(N.map(n=>[n.id,n]));
+  L=data.links.filter(l=>byId.has(l.source)&&byId.has(l.target)).map(l=>({...l,a:byId.get(l.source),b:byId.get(l.target)}));
+  adj=new Map(N.map(n=>[n.id,[]]));for(const l of L){adj.get(l.a.id).push(l.b);adj.get(l.b.id).push(l.a)}
+  T0=Math.min(...N.map(n=>n.ms));T1=Math.max(...N.map(n=>n.ms));tNow=T1;
+  layout();renderThemes();renderFoot();
+  const rec=data.themes.filter(t=>t.recurring).length;
+  $('#stats').textContent=`${N.length} thoughts · ${data.themes.length} themes · ${rec} you keep returning to${data.demo?' · demo data, an invented person':''}`;
+  $('#empty').hidden=true;setTime(1000);
+}
+
+function layout(){
+  const themes=G.themes,k=themes.length,centers=new Map();
+  themes.forEach((th,i)=>{const y=1-2*(i+.5)/k,r=Math.sqrt(1-y*y),phi=i*2.399963;centers.set(th.id,{x:Math.cos(phi)*r*1.35,y:y*.95,z:Math.sin(phi)*r*1.05,size:th.size,color:HUES[i%HUES.length],theme:th})});
+  G.centers=centers;
+  for(const n of N){const c=centers.get(n.cluster)||{x:0,y:0,z:0,size:1,color:'#ffffff'};const r=rand(hash(n.id)),s=.12+.05*Math.sqrt(c.size);const g=()=>(r()+r()+r()-1.5)*1.15;n.x=c.x+g()*s;n.y=c.y+g()*s;n.z=c.z+g()*s;n.color=c.color}
+  for(let it=0;it<40;it++){for(const l of L){if(l.a.cluster!==l.b.cluster)continue;const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,dz=l.b.z-l.a.z,d=Math.hypot(dx,dy,dz)||1,f=(d-.12)*.04;l.a.x+=dx/d*f;l.a.y+=dy/d*f;l.a.z+=dz/d*f;l.b.x-=dx/d*f;l.b.y-=dy/d*f;l.b.z-=dz/d*f}}
+}
+
+function renderThemes(){
+  const box=$('#themes');
+  box.innerHTML=G.themes.map((t,i)=>`<button class="chip" type="button" data-c="${Number(t.id)}" style="color:${HUES[i%HUES.length]}"><span class="dot" style="background:${HUES[i%HUES.length]}"></span><span style="color:var(--ink)">${esc(t.label)}${t.recurring?`<small>↻ recurring · ${Number(t.conversations)} chats over ${Number(t.spanDays)} days</small>`:''}</span><span class="n">${Number(t.size)}</span></button>`).join('');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const c=Number(b.dataset.c);focusCluster=focusCluster===c?null:c;box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',Number(x.dataset.c)===focusCluster));auto=false});
+}
+function renderFoot(){
+  const f=$('#foot');if(!G.proof){f.textContent='';return}
+  f.innerHTML=`Proof root <code>${esc(G.proof.root.slice(0,16))}…</code> covers ${Number(G.proof.leafCount)} thoughts<button type="button" id="cp">Copy root</button>`;
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(G.proof.root);$('#cp').textContent='Copied'}catch{$('#cp').textContent='Copy blocked'}};
+}
+
+function setTime(v){tNow=T0+(T1-T0)*v/1000;$('#t').value=v;$('#when').textContent=fmt(tNow)}
+function visible(n){return n.ms<=tNow}
+function matches(n){if(!query)return true;return n.body.toLowerCase().includes(query)||n.keywords.some(k=>k.includes(query))}
+function lit(n){return (focusCluster===null||n.cluster===focusCluster)&&matches(n)}
+
+function project(p){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy,y=p.y*cp-z*sp;z=p.y*sp+z*cp;
+  const f=Math.min(W*.3,H*.42)*zoom,d=3.2,s=d/(d+z);return{x:W/2+x*f*s,y:H/2+y*f*s,s,z};
+}
+
+const pulses=[];
+function spawnPulse(){const live=L.filter(l=>visible(l.a)&&visible(l.b));if(!live.length)return;const l=live[Math.floor(Math.random()*live.length)];pulses.push({l,p:0,v:.006+Math.random()*.01,dir:Math.random()<.5})}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7);bg.addColorStop(0,'#16112a');bg.addColorStop(1,'#0a0914');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  if(!G)return;
+  for(const n of N)n.p=project(n);
+  ctx.globalCompositeOperation='lighter';
+  for(const l of L){if(!visible(l.a)||!visible(l.b))continue;const on=lit(l.a)&&lit(l.b),sel=selected&&(l.a===selected||l.b===selected);
+    ctx.strokeStyle=sel?'#ffffff':l.a.color;ctx.globalAlpha=sel?.7:on?(l.kind==='flow'?.10:.07+l.weight*.25):.015;ctx.lineWidth=sel?1.4:1;ctx.beginPath();ctx.moveTo(l.a.p.x,l.a.p.y);ctx.lineTo(l.b.p.x,l.b.p.y);ctx.stroke()}
+  ctx.globalAlpha=1;
+  const order=N.filter(visible).sort((a,b)=>b.p.z-a.p.z),born=(T1-T0)*.04;
+  for(const n of order){const on=lit(n),fresh=playing&&tNow-n.ms<born?1.8:1;const r=(5+Math.sqrt(n.degree)*2.2)*Math.min(1,Math.min(W,H)/760)*n.p.s*Math.sqrt(zoom)*fresh*(n===selected?1.8:1);
+    ctx.globalAlpha=on?Math.min(1,.55+n.p.s*.4):.08;ctx.drawImage(glow(n.color),n.p.x-r*2,n.p.y-r*2,r*4,r*4)}
+  for(const q of pulses){const a=q.dir?q.l.a:q.l.b,b=q.dir?q.l.b:q.l.a,x=a.p.x+(b.p.x-a.p.x)*q.p,y=a.p.y+(b.p.y-a.p.y)*q.p,r=7*a.p.s;ctx.globalAlpha=(1-Math.abs(q.p-.5)*2)*.9;ctx.drawImage(glow('#ffffff'),x-r,y-r,r*2,r*2)}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.font='500 13px Inter,sans-serif';ctx.textAlign='center';
+  for(const c of G.centers.values()){const th=c.theme;if(!th.recurring&&th.size<4)continue;if(focusCluster!==null&&th.id!==focusCluster)continue;const p=project(c);const rr=(40+Math.sqrt(th.size)*10)*Math.min(1,Math.min(W,H)/760)*p.s*zoom;
+    if(th.recurring){ctx.strokeStyle='#ff8fa3';ctx.globalAlpha=.45;ctx.setLineDash([3,6]);ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x,p.y,rr,rr*.42,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+    ctx.globalAlpha=.9;ctx.lineWidth=4;ctx.strokeStyle='#0a0914';ctx.strokeText(th.label,p.x,p.y-rr*.42-8);ctx.fillStyle=c.color;ctx.fillText(th.label,p.x,p.y-rr*.42-8)}
+}
+
+let last=performance.now();
+function frame(now){const dt=Math.min(50,now-last);last=now;
+  if(auto)yaw+=dt*.00008;
+  if(playing){const v=Math.min(1000,Number($('#t').value)+dt*.07);setTime(v);if(v>=1000){playing=false;$('#play').textContent='Replay'}}
+  if(!reduce){if(pulses.length<28&&Math.random()<.35)spawnPulse();for(const q of pulses)q.p+=q.v;for(let i=pulses.length-1;i>=0;i--)if(pulses[i].p>=1)pulses.splice(i,1)}
+  draw();requestAnimationFrame(frame)}
+
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;sky.width=W*dpr;sky.height=H*dpr}
+const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+
+function pick(x,y){let best=null,bd=22*22;for(const n of N){if(!visible(n)||!n.p)continue;const d=(n.p.x-x)**2+(n.p.y-y)**2;if(d<bd&&(lit(n)||!query)){bd=d;best=n}}return best}
+function openNode(n){selected=n;auto=false;const box=$('#read');const nb=adj.get(n.id)||[];const th=G.themes.find(t=>t.id===n.cluster);
+  box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="meta">${esc(fmt(n.ms))} · ${esc(n.source)}${th?` · ${esc(th.label)}`:''}</div><h2>${esc(n.title||'Thought')}</h2><p class="body">${esc(n.body)}</p><div class="kw">${n.keywords.map(k=>`<span>${esc(k)}</span>`).join('')}</div><div class="meta">Connected thoughts</div>${nb.slice(0,8).map(m=>`<button class="nb" type="button" data-id="${esc(m.id)}">${esc(fmt(m.ms))} · ${esc(m.body.slice(0,90))}${m.body.length>90?'…':''}</button>`).join('')||'<p class="meta">None yet</p>'}`;
+  box.hidden=false;$('#themes').style.visibility=innerWidth>700?'hidden':'visible';
+  box.querySelector('.x').onclick=()=>{box.hidden=true;selected=null;$('#themes').style.visibility='visible'};
+  box.querySelectorAll('.nb').forEach(b=>b.onclick=()=>openNode(byId.get(b.dataset.id)));
+}
+
+const ptrs=new Map();let moved=0,pinch0=0,zoom0=1;
+sky.addEventListener('pointerdown',e=>{sky.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;sky.classList.add('drag');if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);zoom0=zoom}});
+sky.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];zoom=Math.max(.5,Math.min(4,zoom0*Math.hypot(a.x-b.x,a.y-b.y)/(pinch0||1)));moved+=10;return}
+  moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*.006));auto=false});
+const up=e=>{ptrs.delete(e.pointerId);sky.classList.remove('drag');if(moved<6&&G&&e.type==='pointerup'){const n=pick(e.clientX,e.clientY);if(n)openNode(n)}};
+sky.addEventListener('pointerup',up);sky.addEventListener('pointercancel',up);
+sky.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(4,zoom*Math.exp(-e.deltaY*.0012)))},{passive:false});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase()});
+$('#t').addEventListener('input',e=>{playing=false;$('#play').textContent='Replay';setTime(Number(e.target.value))});
+$('#play').onclick=()=>{if(playing){playing=false;$('#play').textContent='Replay';return}if(Number($('#t').value)>=1000)setTime(0);playing=true;$('#play').textContent='Pause'};
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch{$('#stats').textContent='That file is not a Thought Ocean graph.'}});
+
+let embedded=null;try{embedded=JSON.parse($('#ocean-data').textContent)}catch{}
+if(embedded&&Array.isArray(embedded.nodes)&&embedded.nodes.length)load(embedded);else{$('#empty').hidden=false;$('#stats').textContent=''}
+requestAnimationFrame(frame);
+}
+</script>

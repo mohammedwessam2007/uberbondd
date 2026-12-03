@@ -24,9 +24,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run frontier-vm:doctor` · `npm run gamechanger:plan` · `npm run gamechanger:tick`
 
-## Documents that discuss this project without naming it in the filename (7)
+## Documents that discuss this project without naming it in the filename (9)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(12 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md) — 2026-09-02 · 2026-09-02 — Readiness-canon repairs, a payment-rail truth gate, and a large frontier/open-model wave that is mostly planning code _(5 mentions)_
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(5 mentions)_
 - [`docs/checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.md`](../checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.md) — 2026-09-30 · Human-readable version of the 2026-09-30 Infinite Opus checkpoint: why it exists and the verified frontier at that time. · **Use:** Read-first recovery pointer for Infinite Opus. _(4 mentions)_
 - [`docs/OPENROUTER_FULL_FRONTIER_VM_RESTORED_2026-09-30.md`](../OPENROUTER_FULL_FRONTIER_VM_RESTORED_2026-09-30.md) — 2026-09-30 · Correction that TypingMind workflow is a cockpit profile; restores full topology supercompiler->Jev->compute auction->synthesis->Crown->reality court. · **Use:** keep canonical UberMind execution topology above cockpit _(3 mentions)_

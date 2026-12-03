@@ -15,6 +15,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/UBERAGENT_V2.md`](../UBERAGENT_V2.md) — Spec of private Windows agent controlled via Supabase command table and Edge Function with hashed node token and allow-listed actions. · **Use:** operate founder's HP machine safely remotely
 - [`tools/uber-socket-extension/README.md`](../../tools/uber-socket-extension/README.md) — README for UberSocket Chrome extension bridging two user-armed ChatGPT tabs over an end-to-end encrypted Supabase Realtime channel; install and pairing steps. · **Use:** Install and pair the ChatGPT tab bridge
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(9 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · 2026-09-15 — Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations _(8 mentions)_
+
 ## Source modules (9)
 
 - [`src/uber-socket-app-peer-router.mjs`](../../src/uber-socket-app-peer-router.mjs) — Routes chat peer envelopes between apps over Uber Socket · **Use:** peer routing in Uber Socket _(tested; imported by 1)_

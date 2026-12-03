@@ -24,11 +24,14 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run uberdoso:dns-publish`
 
-## Documents that discuss this project without naming it in the filename (9)
+## Documents that discuss this project without naming it in the filename (12)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(10 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md) — 2026-09-18 · 2026-09-18 — Three parallel mail paths built in one day, plus a V7 self-measurement chain; one real safety fix _(7 mentions)_
 - [`docs/OUTREACH_SAAS_EXTINCTION_2026-09-26.md`](../OUTREACH_SAAS_EXTINCTION_2026-09-26.md) — 2026-09-26 · Ledger replacing outreach SaaS with owned modules (UberMaildoso, UberFleet, UberReply etc.) plus 2026-10-01 UberWarm2 supersession of warm-up procurement. · **Use:** track which outreach SaaS spend is replaced and remaining blockers _(5 mentions)_
 - [`docs/UBER_OUTREACH_ARSENAL_2026-09-25.md`](../UBER_OUTREACH_ARSENAL_2026-09-25.md) — 2026-09-25 · Inventory of 107 Uber* modules and ~100 outreach/lead modules layer by layer with PRs, replaced SaaS and state; 1,083 tests pass. · **Use:** full map of outreach machinery _(5 mentions)_
 - [`docs/AGENTMAIL_ADAPTER.md`](../AGENTMAIL_ADAPTER.md) — Describes the clean-room AgentMail provider adapter: inbox, message, thread, domain and webhook calls, idempotent provisioning and unknown-outcome handling. · **Use:** Reference for using AgentMail inboxes via UberBond. _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md) — 2026-09-13 · 2026-09-13 — Gates and internal machinery for a money/mission loop; zero customers, zero cleared payments, heavy self-referential churn _(3 mentions)_
 - [`docs/handoffs/LEADGEN_OUTREACH_FULL_RECOVERY_2026-10-09.md`](../handoffs/LEADGEN_OUTREACH_FULL_RECOVERY_2026-10-09.md) — 2026-10-09 · Full lead-generation and outreach recovery of 2026-10-09 with recovery anchors, verified main and dated runtime readback. · **Use:** Recover the whole outreach world at that date. _(3 mentions)_
 - [`docs/UBERINBOXES_CAPACITY_DECISION_2026-09-14.md`](../UBERINBOXES_CAPACITY_DECISION_2026-09-14.md) — 2026-09-14 · Dated decision comparing Icemail Azure/SMTP capacity per domain and conflicting prices; requires live quote before purchase. · **Use:** size mailbox fleet capacity _(3 mentions)_
 - [`tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt`](../../tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt) — Frozen excerpt of server.mjs Infinite Opus admin routes (capital campaigns, franchises, contexts) at the retired Crown inventory guard. · **Use:** Fixture for retired startup-guard regression test _(3 mentions)_

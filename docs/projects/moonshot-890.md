@@ -41,8 +41,9 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 - [`artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt`](../../artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt) — Immutable raw founder transcript containing the 890 moonshot ideas (Causal Compiler, New Constant Hunter, etc.) with fictional IQ markers. · **Use:** literal source of truth for the 890 founder ideas
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (4)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(7 mentions)_
 - [`AI_START_HERE.md`](../../AI_START_HERE.md) — Universal AI entry point indexing V10 constitution, project context pages, repository index and historical hot pointers. · **Use:** first file any AI reads to locate context _(6 mentions)_
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier. _(3 mentions)_
 - [`docs/INQUIRY_PATH_COHERENCE_ENGINE.md`](../INQUIRY_PATH_COHERENCE_ENGINE.md) — Doc of engine detecting home-service websites that contradict themselves on phone/contact channels, field-calibrated on public sites 2026-10-21, as prospect evidence. · **Use:** produce verified problem evidence for first-touch outreach artifacts _(3 mentions)_

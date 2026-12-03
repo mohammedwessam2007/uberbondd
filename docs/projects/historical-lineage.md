@@ -44,11 +44,14 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 - [`docs/prompts/UBERBOND_RAGNAROK_EXECUTION_PACKET.md`](../prompts/UBERBOND_RAGNAROK_EXECUTION_PACKET.md) — Ragnarok closure execution packet: dependency-ordered self-contained instructions with defects, tests and verification commands, partially executed. · **Use:** Resume packet for a cheaper model to finish Ragnarok closure work.
 
-## Documents that discuss this project without naming it in the filename (4)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(9 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(9 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md) — 2026-08-23 · 2026-08-23 — Largest day in the sample: fail-closed truth kernels, payment/renewal proof, and a long run of canon and receipt commits _(6 mentions)_
 - [`docs/memory/UBERBOND_CHECKPOINT_2026-08-30.md`](../memory/UBERBOND_CHECKPOINT_2026-08-30.md) — 2026-08-30 · Crash-safe 2026-08-30 checkpoint: final goal, company architecture (Sol brain, Claude factory), operating loop and status for resuming work. · **Use:** Historical checkpoint older than the Sept 4 closure ones. _(5 mentions)_
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — UberBond repository timeline (main, 6,664 commits, 2026-07-14 → 2026-11-15) _(matched by name only)_ _(3 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(3 mentions)_
 
 ## Source modules (1)

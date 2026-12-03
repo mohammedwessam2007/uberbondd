@@ -15,9 +15,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/SANDWICH_METHOD_CANON.md`](../SANDWICH_METHOD_CANON.md) — Protocol pairing exact current reality with a stronger descendant model; negative image filling drives one bounded enabling primitive per fold. · **Use:** iterative self-improvement planning
 - [`docs/TEMPORAL_FOUNDRY_CANON.md`](../TEMPORAL_FOUNDRY_CANON.md) — Canon for decomposing future-UberBond capabilities into functions, measuring present coverage and backcasting one enabling primitive. · **Use:** pull future capabilities into present
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (4)
 
 - [`docs/CONNECTOME_AUTOPOIESIS_CANON.md`](../CONNECTOME_AUTOPOIESIS_CANON.md) — Canon for the Connectome: typed bounded edges joining organs, with laws that new features must join it and no busywork bridges. · **Use:** Rule for integrating new capabilities into the organ graph. _(10 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md) — 2026-09-10 · 2026-09-10 (UTC day; local times below are UTC+3) — sovereign self-governance, founder console and gating infrastructure, with almost no product output _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(4 mentions)_
 - [`docs/TIMELINE_TOPOLOGY_ENGINE_CANON.md`](../TIMELINE_TOPOLOGY_ENGINE_CANON.md) — Canon for measuring dependency routes, critical path and causal floors, and testing alternate topologies that shorten paths. · **Use:** shorten roadmaps by deleting dependencies _(3 mentions)_
 
 ## Source modules (6)

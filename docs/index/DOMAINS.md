@@ -54,7 +54,7 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**381 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 140](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
+**382 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 141](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`context-schema-compatibility`](../../src/context-schema-compatibility.mjs) (2)
 
@@ -355,17 +355,20 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**90 files** — [root 7](ROOT.md) · [src 2](SRC.md) · [tests 29](TESTS.md) · [scripts 4](SCRIPTS.md) · [docs 5](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
+**134 files** — [root 7](ROOT.md) · [src 2](SRC.md) · [tests 29](TESTS.md) · [scripts 4](SCRIPTS.md) · [docs 49](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2)
 
 Key documents (canon first, then newest):
 
-- [`docs/MULTIDIMENSIONAL_VELOCITY_SINGULARITY_AUDIT_2026-09-15.md`](../MULTIDIMENSIONAL_VELOCITY_SINGULARITY_AUDIT_2026-09-15.md) — 2026-09-15 · Research audit defining velocity objective V and missing mechanisms so each mission shortens future work, listing existing acceleration machinery. · **Use:** plan compounding execution-speed improvements
-- [`docs/AUTOMATION_ACQUISITION_LOOP_2026-08-28.md`](../AUTOMATION_ACQUISITION_LOOP_2026-08-28.md) — 2026-08-28 · Loop for acquiring only missing automation capabilities from public repos, mapped to coverage, with dated GitHub observations and no authority grants. · **Use:** Rules and observations for capability acquisition.
-- [`docs/EXTERNAL_ASSET_REALITY.md`](../EXTERNAL_ASSET_REALITY.md) — Canonical statement of owner-supplied asset truth: owned outreach domains and the PayPal path being implemented, taking precedence over stale docs. · **Use:** Fix stale claims about domains and PayPal.
-- [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
-- [`README.md`](../../README.md) — Repository entrypoint with hot pointers to outreach autoload, private ASI status, project pages, repository index and terminal North Star. · **Use:** first orientation for humans and agents opening the repo
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md) — 2026-10-25 · 2026-10-25, 2026-11-04, 2026-11-14, 2026-11-15 — One real code day (repo index tool), the rest is docs, handoffs and self-scored checklists
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md) — 2026-10-24 · 2026-10-24 — Canon and prompt-startup day: PHOENIX local operator plus a large Ω42–Ω52 "Opus doctrine" layer; little product progress
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · 2026-10-19 to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md) — 2026-10-18 · 2026-10-18 — PHOENIX research intake, Winnr/UberWarm sender-safety gates, and Deep Atlas streaming repair; no live send or customer effect
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md) — 2026-10-17 · 2026-10-17 — UberWarm2 send-safety and infra hardening, plus a large PHOENIX research intake with inflated counts
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md) — 2026-10-08 · 2026-10-08 to 2026-10-11 — Heavy UberMind/Jev cost-and-evidence machinery with many labelled "waves"; real but unmonetized progress, one paid canary, and a large docs/archive push
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md) — 2026-10-05 · 2026-10-05 to 2026-10-07 — two docs-only handoff days, then a heavy code week on Infinite Opus, JEV, Contra and PHOENIX
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md) — 2026-10-04 · 2026-10-04 — Revenue Singularity build-out, Winnr IMAP/SMTP repair, and one unresolved live customer send
 
 Commands: `npm run oracle:record-free-evidence`
 

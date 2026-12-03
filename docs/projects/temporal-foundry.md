@@ -6,15 +6,16 @@ Temporal foundry, timeline topology engine and challenge, epoch branching.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**15 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**16 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
-## Read first (3)
+## Read first (4)
 
 - [`docs/SANDWICH_METHOD_CANON.md`](../SANDWICH_METHOD_CANON.md) — Protocol pairing exact current reality with a stronger descendant model; negative image filling drives one bounded enabling primitive per fold. · **Use:** iterative self-improvement planning
 - [`docs/TEMPORAL_FOUNDRY_CANON.md`](../TEMPORAL_FOUNDRY_CANON.md) — Canon for decomposing future-UberBond capabilities into functions, measuring present coverage and backcasting one enabling primitive. · **Use:** pull future capabilities into present
 - [`docs/TIMELINE_TOPOLOGY_ENGINE_CANON.md`](../TIMELINE_TOPOLOGY_ENGINE_CANON.md) — Canon for measuring dependency routes, critical path and causal floors, and testing alternate topologies that shorten paths. · **Use:** shorten roadmaps by deleting dependencies
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — UberBond repository timeline (main, 6,664 commits, 2026-07-14 → 2026-11-15) _(matched by name only)_
 
 ## Documents that discuss this project without naming it in the filename (3)
 

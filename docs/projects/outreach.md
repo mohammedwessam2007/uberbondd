@@ -112,8 +112,9 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`artifacts/outreach/global-runtime-closure-20261003/ico-source-extract.txt`](../../artifacts/outreach/global-runtime-closure-20261003/ico-source-extract.txt) — Scoped extract of UK ICO B2B marketing guidance: PECR consent not needed for corporate subscribers, opt-out and identity still required. · **Use:** legal source behind the UK corporate-subscriber green route
 - [`docs/handoffs/OUTREACH_COMMERCIAL_CURRENT.md`](../handoffs/OUTREACH_COMMERCIAL_CURRENT.md) — Current commercial outreach overlay for October 2026 with the Oct 4 terminal commercial frontier, retrieval pointers and execution rules. · **Use:** Read before any cold email, offer or campaign mission.
 
-## Documents that discuss this project without naming it in the filename (6)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(18 mentions)_
 - [`docs/constitution/decision-engine-v1.md`](../constitution/decision-engine-v1.md) — Very large UBERBOND decision framework v1.0.0 dated 2026-07-14, structurally validated with empirical calibration pending. · **Use:** Early formal decision framework for the company. _(15 mentions)_
 - [`docs/constitution/learning-engine-v1.md`](../constitution/learning-engine-v1.md) — Very large UBERBOND learning architecture v1.0.0 with normative MUST/SHOULD terms on how evidence becomes governed change; not code. · **Use:** Early formal learning policy for outcome learning. _(6 mentions)_
 - [`docs/KILIMANJARO_DISTRIBUTION_PORTFOLIO_2026-08-28.md`](../KILIMANJARO_DISTRIBUTION_PORTFOLIO_2026-08-28.md) — 2026-08-28 · Issue #77 red-team scoring distribution motions; selects five (cold email, marketplaces, partners, diagnostic, SEO/AEO), paid media off. · **Use:** choose initial distribution channel portfolio _(4 mentions)_

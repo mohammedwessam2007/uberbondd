@@ -18,6 +18,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/APEX_FQC_EXTERNAL_EVIDENCE_HANDOFF_2026-09-29.md`](../APEX_FQC_EXTERNAL_EVIDENCE_HANDOFF_2026-09-29.md) — 2026-09-29 · Secret-free handoff for an external custodian to supply sealed fresh-task manifests for the Frontier Quality Compression campaign; evidence not yet observed. · **Use:** Instructions for obtaining external evidence for the APEX FQC campaign.
 - [`docs/prompts/GPT_WORK_ASTRA_10_MINUTE_UBERBOND_ORCHESTRATOR_2026-09-08.md`](../prompts/GPT_WORK_ASTRA_10_MINUTE_UBERBOND_ORCHESTRATOR_2026-09-08.md) — 2026-09-08 · Orchestrator entrypoint for ChatGPT Work: C11-C20 routing from exact truth to scoped verdicts, orchestration-only and no launch. · **Use:** Start page for the final-realization orchestration checkpoints.
 
+## Documents that discuss this project without naming it in the filename (4)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(25 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md) — 2026-09-11 · 2026-09-11 — Largest day in the window: 304 commits across ~20 themes; real runtime and safety work sits next to a large layer of self-scored "sovereign" taxonomy and evidence labels _(11 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md) — 2026-09-09 · 2026-09-09 — Governance-heavy day: ~300 commits of C11–C21 "tribunal" hardening, a self-merging autonomy loop, and a few real safety fixes; almost no customer-facing work _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md) — 2026-09-12 · 2026-09-12 — Heavy machine day: real sovereign-infra and deploy-gate work mixed with a large volume of zero-effect planning organs, canon churn, and one contradictory "ASI achieved" label _(5 mentions)_
+
 ## Source modules (14)
 
 - [`src/benchmark-evidence-ledger.mjs`](../../src/benchmark-evidence-ledger.mjs) — Summarizes benchmark evidence using C21 evidence factory · **Use:** aggregate benchmark evidence for C21 _(tested; imported by 1)_

@@ -21,8 +21,10 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run moonshots:ontological-canary`
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (3)
 
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · 2026-09-15 — Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(6 mentions)_
 - [`docs/COGNITIVE_MATTER_CRYSTALLIZATION_2026-09-15.md`](../COGNITIVE_MATTER_CRYSTALLIZATION_2026-09-15.md) — 2026-09-15 · Speculative thesis that recurring verified reasoning compiles from frontier cognition down to deterministic and physical forms; not hardware or ASI proof. · **Use:** Research basis for the crystallization ladder. _(5 mentions)_
 
 ## Source modules (35)

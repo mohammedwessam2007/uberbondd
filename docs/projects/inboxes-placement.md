@@ -41,8 +41,9 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/UBERCLAYINBOX_PROVIDER_EVIDENCE_2026-09-26.md`](../UBERCLAYINBOX_PROVIDER_EVIDENCE_2026-09-26.md) — 2026-09-26 · Separates ClayInbox public price/capability claims (Workspace, Azure mailboxes, API/MCP) from what UberBond can integrate. · **Use:** evaluate ClayInbox as mailbox supplier
 - [`docs/UBERINBOXES_CAPACITY_DECISION_2026-09-14.md`](../UBERINBOXES_CAPACITY_DECISION_2026-09-14.md) — 2026-09-14 · Dated decision comparing Icemail Azure/SMTP capacity per domain and conflicting prices; requires live quote before purchase. · **Use:** size mailbox fleet capacity
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (2)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(3 mentions)_
 - [`docs/UBER_OUTREACH_ARSENAL_2026-09-25.md`](../UBER_OUTREACH_ARSENAL_2026-09-25.md) — 2026-09-25 · Inventory of 107 Uber* modules and ~100 outreach/lead modules layer by layer with PRs, replaced SaaS and state; 1,083 tests pass. · **Use:** full map of outreach machinery _(3 mentions)_
 
 ## Source modules (36)

@@ -15,6 +15,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md`](../WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md) — Founder-level meta North Star defining Wessam Singularity as falsifiable personal regime change above UberBond, with null hypothesis kept. · **Use:** top of founder hierarchy
 - [`NORTH_STAR.md`](../../NORTH_STAR.md) — Root North Star: Wessam Singularity overlay, Sovereign Cognitive Continuum definition, no-drop, option/forecast, sovereignty and ASI aspiration laws. · **Use:** terminal objective read before mission selection
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md) — 2026-09-29 · 2026-09-29 — Frontier-cognition day: one OpenRouter/cognition stack built, then re-sealed and re-budgeted more than twenty times _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(3 mentions)_
+
 ## Source modules (1)
 
 - [`src/wessam-continuity.mjs`](../../src/wessam-continuity.mjs) — Compiles portable Wessam cognitive state, recovery capsules and external task packets with secret filtering and privacy classes; verifies restored state; no self-granted authority. · **Use:** Carry founder continuity state across providers and devices _(tested; imported by 2)_

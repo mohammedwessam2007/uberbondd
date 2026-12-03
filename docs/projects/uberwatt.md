@@ -20,6 +20,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run moonshots:substrate-mesh`
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md) — 2026-09-21 · 2026-09-21 to 2026-09-27 — UberWatt and GENESIS infra by day 21-22, then outreach fleet and consent gates 25-26, docs-only 27; 09-23 empty _(5 mentions)_
+
 ## Source modules (3)
 
 - [`src/moonshot-substrate-mesh.mjs`](../../src/moonshot-substrate-mesh.mjs) — Compiles moonshot substrate mesh and execution waves. · **Use:** Route 890 ideas to execution substrates _(tested; imported by 2)_

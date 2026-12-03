@@ -46,10 +46,12 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`.claude/skills/agent-reach/references/web.md`](../../.claude/skills/agent-reach/references/web.md) — Agent Reach reference for public pages and RSS: prefer primary sources, keep URLs and freshness, no paywall bypass. · **Use:** rules for web/RSS evidence collection
 - [`.claude/skills/agent-reach/SKILL.md`](../../.claude/skills/agent-reach/SKILL.md) — Project skill wrapping upstream Agent Reach as a public read-only research router, gated by the external capability control plane; denies login/CAPTCHA bypass. · **Use:** lawful public web/social research for Prometheus world sensing
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (5)
 
 - [`docs/INSTANTLY_RECONCILIATION.md`](../INSTANTLY_RECONCILIATION.md) — Reconciliation answering whether historical Instantly-like outreach code existed: found in uploaded 2026-08-13 lead-intelligence zip, with sha256 and its passing test suite. · **Use:** provenance for lead/outreach code lineage and dedupe decisions _(8 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md) — 2026-07-14 · 2026-07-14, 2026-07-15, 2026-07-17, 2026-08-17, 2026-08-18, 2026-08-19 — repo history audit: a base import, then a burst of economic-spine and relay work with heavy doc and receipt churn _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(3 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(3 mentions)_
 
 ## Source modules (21)

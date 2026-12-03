@@ -32,8 +32,12 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/outreach/INSTANTLY_FULL_COMPARISON_AND_UPGRADE_PLAN_2026-08-12.md`](../outreach/INSTANTLY_FULL_COMPARISON_AND_UPGRADE_PLAN_2026-08-12.md) — 2026-08-12 · Aug 12 comparison of Instantly versus UberBond with scorecards and an upgrade plan. · **Use:** Shows where UberBond wins or loses against Instantly.
 - [`docs/outreach/INSTANTLY_PARITY_LEDGER_2026-08-12.md`](../outreach/INSTANTLY_PARITY_LEDGER_2026-08-12.md) — 2026-08-12 · Parity ledger mapping Instantly job features to UberBond coverage and boundaries. · **Use:** Checklist of implemented versus plan-only Instantly-equivalent features.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (5)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(11 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · 2026-09-14 — Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md) — 2026-09-16 · 2026-09-16 — Uber closure organ batch, a branch-debt reconciliation session, and a CD012 archaeology closure; one real safety fix, several overstated commit messages _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — UberBond repository timeline (main, 6,664 commits, 2026-07-14 → 2026-11-15) _(matched by name only)_ _(3 mentions)_
 - [`UBERBOND_NIGHT_WAR_FINAL.md`](../../UBERBOND_NIGHT_WAR_FINAL.md) — Night War final report dated 2026-09-25: zero effects, $0 revenue, closed software gaps for lawful first batch, print-card $0 path, founder-only remaining actions. · **Use:** evidence of first-cash readiness state and remaining founder actions _(3 mentions)_
 
 ## Source modules (33)

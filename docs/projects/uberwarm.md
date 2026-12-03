@@ -46,8 +46,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/UBERWARM2_CAPABILITY_DONOR_SYNTHESIS_2026-10-01.md`](../UBERWARM2_CAPABILITY_DONOR_SYNTHESIS_2026-10-01.md) — 2026-10-01 · Clean-room synthesis internalizing warm-up, placement and ramp mechanisms so only reputation-bearing transport is rented; donor rules. · **Use:** justify owning reputation control plane
 - [`docs/OUTREACH_SAAS_EXTINCTION_2026-09-26.md`](../OUTREACH_SAAS_EXTINCTION_2026-09-26.md) — 2026-09-26 · Ledger replacing outreach SaaS with owned modules (UberMaildoso, UberFleet, UberReply etc.) plus 2026-10-01 UberWarm2 supersession of warm-up procurement. · **Use:** track which outreach SaaS spend is replaced and remaining blockers
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(27 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md) — 2026-10-17 · 2026-10-17 — UberWarm2 send-safety and infra hardening, plus a large PHOENIX research intake with inflated counts _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md) — 2026-10-01 · 2026-10-01 — Overnight Crown paid-benchmark recovery plus Winnr email-provider integration; code is better than the product signal _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md) — 2026-10-18 · 2026-10-18 — PHOENIX research intake, Winnr/UberWarm sender-safety gates, and Deep Atlas streaming repair; no live send or customer effect _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · 2026-10-19 to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot _(5 mentions)_
 - [`00_OUTREACH_NOW.md`](../../00_OUTREACH_NOW.md) — Outreach autoload reconciled 2026-10-04 with 2026-10-08 overlay: sender readiness, $69 Winnr purchase gate, 890 first-cash plan pointer. · **Use:** resume outreach/first-cash frontier in a new chat _(3 mentions)_
 - [`docs/WINNR_PREPURCHASE_GATE_2026-10-01.md`](../WINNR_PREPURCHASE_GATE_2026-10-01.md) — 2026-10-01 · Pre-purchase gate for Winnr pre-warmed mailboxes reconciling support answers on use, KYC, API, Egypt, caps and $9 minimum; purchase authority none. · **Use:** decide Winnr purchase for first cash _(3 mentions)_
 

@@ -41,8 +41,10 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md`](../lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md) — 2026-08-13 · Design doc for Lead Intelligence V3: first-party intake, account-level visitor activity, typed local enrichment, owner action queue and outcome attribution, no provider calls. · **Use:** Spec for the local privacy-safe lead intelligence loop.
 - [`docs/lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md`](../lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md) — 2026-08-13 · Doc comparing market lead-ops patterns to UberBond's Lead Operations V2 control tower: targeting profiles, enrichment waterfalls, owner boundaries. · **Use:** Explains what V2 lead operations adopted from Apollo, Clay and others.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (3)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — UberBond — Full Day-by-Day Audit (Jul 14 → Nov 15, 2026) _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md) — 2026-09-17 · 2026-09-17 — Constitution compiler, outreach canary wiring, a 146 MB V9 carrier that cannot close, and heavy receipt churn _(4 mentions)_
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier. _(3 mentions)_
 
 ## Source modules (55)

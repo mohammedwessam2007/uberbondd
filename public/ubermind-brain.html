@@ -148,7 +148,8 @@ function bind(pr,L){for(const [name,b,size] of [['p',L.bp,3],['c',L.bc,4],['m',L
 
 // ---------- retrieval (same idea as the CLI: TF-IDF + triggers + spreading activation) ----------
 const STOP=new Set('the and for with that this from your you are was were will into not but how what who why when can should its our their they them his her has have had been being all any each more most than then there these those about over under only also just like need want make does did doing one get got very much many some would could let lets out off own same such too use used using way where which while yes'.split(' '));
-const stem=w=>w.length>6?w.slice(0,6):(w.replace(/(ing|ed|es|s)$/,'')||w);
+const STEMC=new Map(),stem0=typeof stemWord==='function'?stemWord:(w=>w.length>6?w.slice(0,6):(w.replace(/(ing|ed|es|s)$/,'')||w));
+const stem=w=>{let v=STEMC.get(w);if(v===undefined){v=stem0(w);STEMC.set(w,v)}return v};
 const toks=t=>String(t||'').toLowerCase().split(/[^a-z0-9À-ɏ]+/).filter(w=>w.length>2&&!STOP.has(w)).map(stem);
 let IX=[],ready=false;
 function vec(ts,IDF){const tf=new Map();for(const w of ts)tf.set(w,(tf.get(w)||0)+1);const v=new Map();let n=0;for(const [w,c] of tf){const i=IDF.get(w);if(!i)continue;const x=(1+Math.log(c))*i;v.set(w,x);n+=x*x}n=Math.sqrt(n)||1;for(const [w,x] of v)v.set(w,x/n);return v}
@@ -314,7 +315,7 @@ function packet(r){if(EXEC){lastRoute=routeFor(r);return buildProtocol(lastRoute
   L.push('End your answer with: Applied / Challenged / Rejected lenses.');return L.join('\n')}
 function auditPanel(r){lastRoute=routeFor(r);const box=$('#panel');
   box.innerHTML=`<button class="x" type="button" aria-label="Back">×</button><div class="meta">Execution audit</div><h2>Did the AI really apply UberMind?</h2>
-  <p class="meta">1. Copy the protocol and paste it into Claude or ChatGPT. 2. Paste its full answer here. The auditor checks the emotional read of every party, every lens and its falsifier, the counter-lenses, the founder-idea crossover, the full sweep of every doctrine and emotional lens, the decision, and every quotation against the library.</p>
+  <p class="meta">1. Copy the protocol and paste it into Claude or ChatGPT. 2. Paste its full answer here. The auditor checks the emotional read of every party (no copy-paste between parties), every lens and its falsifier result, that each lens uses your situation's specifics and its own method without repeating another lens's text, the counter-lenses, the founder-idea crossover, the full sweep of every doctrine and emotional lens, the decision, and every quotation against the library.</p>
   <textarea id="ans" rows="9" style="width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px Inter,sans-serif" placeholder="Paste the AI's answer"></textarea>
   <div class="acts" style="position:static"><button class="primary" type="button" id="run">Run audit</button><button type="button" id="cp2">Copy protocol</button></div><div id="rep"></div>`;
   box.querySelector('.x').onclick=()=>renderAnswer(r);

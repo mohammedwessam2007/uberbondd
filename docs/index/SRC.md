@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1149 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1150 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 46
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 77
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 67
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 183
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 184
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 49
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 100
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 39
@@ -470,11 +470,12 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-conditional-agent-optimizer.mjs`](../../src/ubermind-conditional-agent-optimizer.mjs) — Cost model with event-triggered optional specialists and worst-case all-triggered bound · **Use:** cheaper agent mesh via conditional specialists _(tested; imported by 1)_
 - [`ubermind-eq.mjs`](../../src/ubermind-eq.mjs) — UberMind emotional-intelligence layer: executable lenses for reading, _(matched by name only; imported by 1)_
 - [`ubermind-exact-source-work.mjs`](../../src/ubermind-exact-source-work.mjs) — Materializes and re-hashes exact JSON-pointer answers from currently read sources, append-only lineage, no duplicate inflation · **Use:** deterministic source-verification work accounting _(tested; imported by 3)_
-- [`ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 1)_
+- [`ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 2)_
 - [`ubermind-five-hour-quality-budget.mjs`](../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots · **Use:** measure Pro usage savings experiment _(tested; no static importers)_
 - [`ubermind-five-percent-compression-gate.mjs`](../../src/ubermind-five-percent-compression-gate.mjs) — Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-bounded route planning · **Use:** check feasibility of 5% usage target _(tested; imported by 1)_
 - [`ubermind-jev-pending-doctor.mjs`](../../src/ubermind-jev-pending-doctor.mjs) — Read-only inspector of pending Jev claims and their settlement states without re-dispatch · **Use:** prevent duplicate paid Jev dispatches _(tested; imported by 1)_
 - [`ubermind-opus-quality-cost-floor.mjs`](../../src/ubermind-opus-quality-cost-floor.mjs) — Same-model Opus 5.5 tariff optimizer including cache write/read accounting · **Use:** compute minimum Opus cost for fixed token geometry _(tested; imported by 1)_
+- [`ubermind-personal-library.mjs`](../../src/ubermind-personal-library.mjs) — UberMind personal library: lets the owner add books they legally own _(matched by name only; tested; imported by 1)_
 - [`ubermind-pro-matched-cost-benchmark.mjs`](../../src/ubermind-pro-matched-cost-benchmark.mjs) — Read-only paired-workload comparator of Claude Pro weekly meter percentages for identical tasks · **Use:** compare Pro usage across methods _(tested; no static importers)_
 - [`ubermind-pro20-economics.mjs`](../../src/ubermind-pro20-economics.mjs) — Read-only calculator separating Claude Pro subscription from API tariff arithmetic for alternative compositions; projected charges are not invoices and Pro quotas are not modeled as tokens. · **Use:** Cost scenarios for UberMind usage economics _(tested; no static importers)_
 - [`ubermind-public-issue-backlog.mjs`](../../src/ubermind-public-issue-backlog.mjs) — Compiles a work-candidate ledger from locally fetched public GitHub issue results; not customer demand or frontier holdout. · **Use:** Candidate real-work backlog for UberMind trials _(tested; imported by 1)_

@@ -12,7 +12,8 @@
 // reply and, if it fails, blocks the stop so the AI must revise (at most two
 // revisions per question). Vault: $UBERMIND_VAULT or ~/.ubermind/vault.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve as resolvePath } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { routeExecution, buildProtocol, auditAnswer, quoteVerifier, repairInstruction, words } from '../src/ubermind-executor.mjs';
 import { retrieve } from '../src/ubermind-vault.mjs';
@@ -32,7 +33,7 @@ function loadLibrary() {
   const num = i => Number(nodes[i].id.slice(1));
   const tensions = brain.tensions.map(t => [t.title, t.a.map(num), t.b.map(num), t.basis]);
   const passages = nodes.filter(n => n.k === 'passage');
-  const eq = nodes.filter(n => n.k === 'eq').map(n => ({ code: n.id, name: n.title, method: n.method, falsifier: n.falsifier, source: n.source, evidence: n.evidence, trig: n.trig }));
+  const eq = nodes.filter(n => n.k === 'eq').map(n => ({ code: n.id, name: n.title, method: n.method, falsifier: n.falsifier, source: n.source, evidence: n.evidence, trig: n.trig, library: (n.sub.match(/full text #(\d+)/) || [])[1] }));
   const ideas = new Map(nodes.filter(n => n.k === 'idea').map(n => [n.id, n]));
   return { brain, router, cards, greene, o46, eq, ideas, tensions, passages };
 }
@@ -41,29 +42,43 @@ function loadLibrary() {
 function passageIndex(lib) {
   const cache = join(HOME, 'passages.idx.json');
   const stamp = statSync(join(VAULT, 'brain.json')).mtimeMs;
-  if (existsSync(cache)) { const c = JSON.parse(readFileSync(cache, 'utf8')); if (c.stamp === stamp) return c; }
+  if (existsSync(cache)) { const c = JSON.parse(readFileSync(cache, 'utf8')); if (c.stamp === stamp) return { stamp, idf: Object.assign(Object.create(null), c.idf), post: Object.assign(Object.create(null), c.post) }; }
   const df = new Map(); const docs = lib.passages.map(p => words(p.text));
   for (const d of docs) for (const w of new Set(d)) df.set(w, (df.get(w) || 0) + 1);
-  const N = docs.length; const post = {};
+  const N = docs.length; const post = Object.create(null);
   docs.forEach((d, i) => {
     const tf = new Map(); for (const w of d) tf.set(w, (tf.get(w) || 0) + 1);
     let norm = 0; const v = [];
     for (const [w, c] of tf) { const f = df.get(w); if (f > N * 0.12) continue; const x = (1 + Math.log(c)) * (Math.log((N + 1) / (f + 1)) + 1); v.push([w, x]); norm += x * x; }
     norm = Math.sqrt(norm) || 1; for (const [w, x] of v) (post[w] ||= []).push(i, Number((x / norm).toFixed(4)));
   });
-  const idf = Object.fromEntries([...df].filter(([, f]) => f <= N * 0.12).map(([w, f]) => [w, Math.log((N + 1) / (f + 1)) + 1]));
+  const idf = Object.assign(Object.create(null), Object.fromEntries([...df].filter(([, f]) => f <= N * 0.12).map(([w, f]) => [w, Math.log((N + 1) / (f + 1)) + 1])));
   const out = { stamp, idf, post };
   mkdirSync(HOME, { recursive: true }); writeFileSync(cache, JSON.stringify(out));
   return out;
 }
 
-function searchPassages(lib, question, k = 5) {
+/**
+ * Passage search: the question's own words count double; the routed lenses'
+ * trigger words widen recall; passages from works that a routed lens is built
+ * on (its library edition) get a boost. Exact text is returned unchanged.
+ */
+function searchPassages(lib, question, k = 6, { expand = '', boostWorks = new Set() } = {}) {
   const ix = passageIndex(lib);
-  const q = words(question); const scores = new Map();
-  let qn = 0; const qv = new Map(); for (const w of q) if (ix.idf[w]) qv.set(w, (qv.get(w) || 0) + ix.idf[w]);
-  for (const x of qv.values()) qn += x * x; qn = Math.sqrt(qn) || 1;
+  const qv = new Map();
+  for (const w of words(question)) if (ix.idf[w]) qv.set(w, (qv.get(w) || 0) + 2 * ix.idf[w]);
+  for (const w of words(expand)) if (ix.idf[w]) qv.set(w, (qv.get(w) || 0) + 0.5 * ix.idf[w]);
+  let qn = 0; for (const x of qv.values()) qn += x * x; qn = Math.sqrt(qn) || 1;
+  const scores = new Map();
   for (const [w, x] of qv) { const p = ix.post[w]; if (p) for (let i = 0; i < p.length; i += 2) scores.set(p[i], (scores.get(p[i]) || 0) + (x / qn) * p[i + 1]); }
-  return [...scores].sort((a, b) => b[1] - a[1]).slice(0, k).filter(([, s]) => s > 0.1).map(([i]) => { const p = lib.passages[i]; return { work: `${p.title} (${p.sub.split(' · ')[0]})`, text: p.text, ref: p.ref }; });
+  for (const [i, s] of scores) if (boostWorks.has(lib.brain.regions[lib.passages[i].r]?.id)) scores.set(i, s * 1.35);
+  const out = []; const perWork = new Map();
+  for (const [i, s] of [...scores].sort((a, b) => b[1] - a[1])) {
+    if (s <= 0.1 || out.length >= k) break;
+    const p = lib.passages[i]; const n = perWork.get(p.r) || 0; if (n >= 2) continue; perWork.set(p.r, n + 1);
+    out.push({ work: `${p.title} (${p.sub.split(' · ')[0]})`, text: p.text, ref: p.ref });
+  }
+  return out;
 }
 
 /** Emotional-intelligence lenses whose triggers or name share words with the question. */
@@ -75,14 +90,18 @@ function matchEq(lib, question) {
 export function routeQuestion(question, lib = loadLibrary()) {
   const r = retrieve(lib.router, question, { cards: 5, greene: 4, omega46: 2, ideas: 3 });
   const lexical = {
-    cards: r.cards.filter(c => c.score >= 0.05).map(c => Number(c.id.split('-').pop())),
-    greene: r.greene.filter(g => g.score >= 0.05).map(g => g.id.replace('greene-', '').toUpperCase()),
+    cards: r.cards.filter(c => c.score >= 0.08).map(c => Number(c.id.split('-').pop())),
+    greene: r.greene.filter(g => g.score >= 0.08).map(g => g.id.replace('greene-', '').toUpperCase()),
     o46: r.omega46.filter(o => o.score >= 0.04).map(o => Number(o.id.split('-').pop())),
     eq: matchEq(lib, question),
     ideas: r.ideas.filter(i => i.score >= 0.1).map(i => { const n = lib.ideas.get(`FM${i.id.split('-').pop()}`); return n ? { id: n.id, title: n.title, text: n.text } : null; }).filter(Boolean),
-    passages: searchPassages(lib, question, 6)
+    passages: []
   };
-  return routeExecution({ question, cards: lib.cards, greene: lib.greene, o46: lib.o46, eq: lib.eq, lexical, tensions: lib.tensions });
+  const route = routeExecution({ question, cards: lib.cards, greene: lib.greene, o46: lib.o46, eq: lib.eq, lexical, tensions: lib.tensions });
+  const eqRouted = route.primary.filter(p => p.code.startsWith('E')).map(p => lib.eq.find(e => e.code === p.code)).filter(Boolean);
+  const boostWorks = new Set(eqRouted.map(e => e.library && `W:PG${e.library}`).filter(Boolean));
+  route.passages = searchPassages(lib, question, 6, { expand: eqRouted.map(e => e.trig).join(' '), boostWorks });
+  return route;
 }
 
 function auditWithLibrary(answer, route, lib = loadLibrary()) {
@@ -99,37 +118,40 @@ function lastAssistantText(transcriptPath) {
   return rows.slice(start).filter(r => r.type === 'assistant').flatMap(r => (Array.isArray(r.message?.content) ? r.message.content : [])).filter(c => c.type === 'text').map(c => c.text).join('\n');
 }
 
-const [mode, ...rest] = process.argv.slice(2);
-if (mode === 'route') {
-  console.log(buildProtocol(routeQuestion(rest.join(' '))));
-} else if (mode === 'route-json') {
-  console.log(JSON.stringify(routeQuestion(rest.join(' '))));
-} else if (mode === 'audit') {
-  const route = JSON.parse(readFileSync(rest[0], 'utf8'));
-  const report = auditWithLibrary(readFileSync(rest[1], 'utf8'), route);
-  console.log(JSON.stringify(report, null, 2));
-  process.exit(report.pass ? 0 : 1);
-} else if (mode === 'prompt') {
-  const input = readStdin();
-  const prompt = String(input.prompt || '');
-  const forced = /^\s*(um:|\/um\b)/i.test(prompt);
-  if (!existsSync(join(VAULT, 'brain.json')) || (!forced && !existsSync(join(HOME, 'ACTIVE')))) process.exit(0);
-  const question = prompt.replace(/^\s*(um:|\/um\b)\s*/i, '');
-  const route = routeQuestion(question);
-  mkdirSync(STATE, { recursive: true });
-  writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0 }));
-  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: buildProtocol(route) } }));
-} else if (mode === 'stop') {
-  const input = readStdin();
-  const file = stateFile(input.session_id);
-  if (!existsSync(file) || !input.transcript_path) process.exit(0);
-  const state = JSON.parse(readFileSync(file, 'utf8'));
-  const report = auditWithLibrary(lastAssistantText(input.transcript_path), state.route);
-  writeFileSync(file.replace(/\.json$/, '.audit.json'), JSON.stringify(report, null, 2));
-  if (report.pass || state.revisions >= MAX_REVISIONS) { rmSync(file, { force: true }); process.exit(0); }
-  state.revisions += 1; writeFileSync(file, JSON.stringify(state));
-  console.log(JSON.stringify({ decision: 'block', reason: repairInstruction(report) }));
-} else {
-  console.error('usage: ubermind-hook.mjs route "question" | route-json "question" | audit route.json answer.md | prompt | stop');
-  process.exit(1);
+const isMain = process.argv[1] && resolvePath(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const [mode, ...rest] = process.argv.slice(2);
+  if (mode === 'route') {
+    console.log(buildProtocol(routeQuestion(rest.join(' '))));
+  } else if (mode === 'route-json') {
+    console.log(JSON.stringify(routeQuestion(rest.join(' '))));
+  } else if (mode === 'audit') {
+    const route = JSON.parse(readFileSync(rest[0], 'utf8'));
+    const report = auditWithLibrary(readFileSync(rest[1], 'utf8'), route);
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.pass ? 0 : 1);
+  } else if (mode === 'prompt') {
+    const input = readStdin();
+    const prompt = String(input.prompt || '');
+    const forced = /^\s*(um:|\/um\b)/i.test(prompt);
+    if (!existsSync(join(VAULT, 'brain.json')) || (!forced && !existsSync(join(HOME, 'ACTIVE')))) process.exit(0);
+    const question = prompt.replace(/^\s*(um:|\/um\b)\s*/i, '');
+    const route = routeQuestion(question);
+    mkdirSync(STATE, { recursive: true });
+    writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0 }));
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: buildProtocol(route) } }));
+  } else if (mode === 'stop') {
+    const input = readStdin();
+    const file = stateFile(input.session_id);
+    if (!existsSync(file) || !input.transcript_path) process.exit(0);
+    const state = JSON.parse(readFileSync(file, 'utf8'));
+    const report = auditWithLibrary(lastAssistantText(input.transcript_path), state.route);
+    writeFileSync(file.replace(/\.json$/, '.audit.json'), JSON.stringify(report, null, 2));
+    if (report.pass || state.revisions >= MAX_REVISIONS) { rmSync(file, { force: true }); process.exit(0); }
+    state.revisions += 1; writeFileSync(file, JSON.stringify(state));
+    console.log(JSON.stringify({ decision: 'block', reason: repairInstruction(report) }));
+  } else {
+    console.error('usage: ubermind-hook.mjs route "question" | route-json "question" | audit route.json answer.md | prompt | stop');
+    process.exit(1);
+  }
 }

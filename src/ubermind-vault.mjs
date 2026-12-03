@@ -17,6 +17,7 @@
 import { createHash } from 'node:crypto';
 import { tokenize } from './thought-ocean.mjs';
 import { EQ_LENSES } from './ubermind-eq.mjs';
+import { stemWord } from './ubermind-executor.mjs';
 
 export const UBERMIND_VAULT_VERSION = 'uberbond.ubermind-vault.v1';
 export const OMEGA_GROUPS = Object.freeze({ 'Ω47': [1, 16], 'Ω49': [17, 26], 'Ω50': [27, 32], 'Ω51': [33, 40], 'Ω52': [41, 52] });
@@ -303,7 +304,7 @@ const researchName = r => `R ${safe(r.path.split('/').pop().replace(/\.md$/, '')
 // Derived lexical relations
 // ---------------------------------------------------------------------------
 
-const stem = w => (w.length > 6 ? w.slice(0, 6) : w.replace(/(ing|ed|es|s)$/, '') || w);
+const stem = stemWord;
 function tfidf(docs, { stems = false } = {}) {
   const toks = docs.map(d => (stems ? tokenize(d).map(stem) : tokenize(d)));
   const df = new Map();

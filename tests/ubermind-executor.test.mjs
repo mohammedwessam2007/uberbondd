@@ -45,11 +45,20 @@ test('protocol demands the emotional read, every lens, the crossover and the ful
   assert.ok(p.includes(passage) && p.includes('at least 2'));
 });
 
-const party = (who, extra = '') => `Party: ${who}\nEmotions: frustration (cue: repeated deadline misses), guilt about raising it; confidence medium.\nNeeds/fears: needs fairness and recognition; fears losing control of the company.\nFace/status: being seen as the weaker founder.\nManipulation check: none detected yet; watch for guilt-tripping.\nWords to use: 'It sounds like the deadlines feel unfair to you' and 'How would you like us to measure contribution?'\n${extra}Words to avoid: 'You always' or 'you are overreacting'.`;
+const party = (who, emo) => `Party: ${who}\nEmotions: ${emo} (cue: what was said in the last meeting); confidence medium.\nNeeds/fears: needs fairness and recognition for ${who === 'Me' ? 'shipping the product' : 'the sales pipeline'}; fears losing control.\nFace/status: being seen as the ${who === 'Me' ? 'difficult' : 'weaker'} founder by the team.\nManipulation check: ${who === 'Me' ? 'risk that I use guilt to win the point' : 'watch for urgency framing around the round'}.\nWords to use: '${who === 'Me' ? 'It seems the equity question feels urgent to you' : 'What would make this split feel fair to you?'}'\nWords to avoid: '${who === 'Me' ? 'You always' : 'You owe me'}'.`;
 
-function goodAnswer({ drop = null, fakeQuote = false, oneParty = false } = {}) {
-  const emo = ['Emotional read:', party('Me'), oneParty ? '' : party('Cofounder')].join('\n\n');
-  const blocks = route.primary.filter(x => x.code !== drop).map(x => `[${x.code}] APPLY: In this situation the lens says to model the equity request against the real contribution, check the documents and the timing, and decide with numbers rather than pressure, keeping the relationship intact where possible.\nFalsifier: checked against the facts; it holds unless runway is short.`);
+const POOL = 'ledger vesting cliff dilution runway covenant roster pipeline launch audit board escrow milestone tranche option warrant buyback valuation ratchet bridge drag tag lockup clawback deadline sprint quota retention churn margin payroll hiring leverage coalition alliance tempo signal threat repair apology trust boundary candour silence pressure credit blame record memo witness timeline evidence ledgerbook spreadsheet calendar standup review'.split(' ');
+const uniq = (i, n) => Array.from({ length: n }, (_, k) => POOL[(i * 7 + k * 3) % POOL.length] + (k % 2 ? 's' : '')).join(' ');
+
+function goodAnswer({ drop = null, fakeQuote = false, oneParty = false, boiler = false, generic = false, noResult = false } = {}) {
+  const emo = ['Emotional read:', party('Me', 'anger and guilt'), oneParty ? '' : party('Cofounder', 'anxiety about status')].join('\n\n');
+  const blocks = route.primary.filter(x => x.code !== drop).map((x, i) => {
+    const lens = `${x.title} ${x.method || ''}`;
+    const body = boiler
+      ? 'In this situation the lens says to model the equity request against the real contribution, check the documents and the timing, and decide with numbers rather than pressure, keeping the relationship intact.'
+      : `Using ${lens}, the ${generic ? 'general position' : "cofounder's equity demand"} looks different: ${uniq(i, 9)}. So step ${i + 1} is to ${uniq(i + 40, 7)} before ${generic ? 'anything else' : 'any equity change'}, because ${uniq(i + 80, 6)}.`;
+    return `[${x.code}] APPLY: ${body}\nFalsifier: ${noResult ? 'considered it.' : `it holds unless ${uniq(i + 120, 3)} changes.`}`;
+  });
   const counter = route.counter.map(c => `[${c.code}] COUNTER: Losing a cofounder early can be ruinous, so paying a modest premium may remove a catastrophic tail; this side wins if runway is short.`);
   const sweep = route.sweep.map(k => `${k}:${route.primary.some(p => p.code === k) ? 'A' : 'N'}`).join(' ');
   return [emo, ...blocks, ...counter, '[FM0042] NOT RELEVANT: the idea concerns a different domain from this dispute.', `As Smith wrote, "${passage}" and Seneca: "${passage2}"`, fakeQuote ? 'Greene says "never outshine the master and always conceal your intentions"' : '', 'Decision: offer a milestone-based top-up with fresh vesting.', sweep].join('\n\n');
@@ -84,4 +93,23 @@ test('skipping a lens, one-sided emotions, missing fields, fake or too few quote
   assert.match(repairInstruction(lazy), /audit FAILED/);
   const thin = auditAnswer(goodAnswer().replace(/Falsifier:[^\n]*/g, ''), route, { verifyQuote: v });
   assert.ok(thin.findings.some(f => f.includes('falsifier not run')));
+});
+
+test('quality gates: boilerplate, generic, resultless falsifiers and copied party reads fail', () => {
+  const v = quoteVerifier([passage, passage2]);
+  const boiler = auditAnswer(goodAnswer({ boiler: true }), route, { verifyQuote: v });
+  assert.equal(boiler.pass, false);
+  assert.ok(boiler.primary.every(p => p.boilerplate.length), 'every templated block is caught');
+  const generic = auditAnswer(goodAnswer({ generic: true }), route, { verifyQuote: v });
+  assert.ok(generic.findings.some(f => f.includes('generic')), generic.findings.join('; '));
+  const noResult = auditAnswer(goodAnswer({ noResult: true }), route, { verifyQuote: v });
+  assert.ok(noResult.findings.some(f => f.includes('no result stated')));
+  const twin = goodAnswer().replace(/Party: Cofounder[\s\S]*?Words to avoid[^\n]*/, party('Cofounder2', 'anger and guilt').replace('Cofounder2', 'Cofounder').replace(/the sales pipeline|weaker|watch for urgency framing around the round|What would make this split feel fair to you\?|You owe me/g, m => ({ 'the sales pipeline': 'shipping the product', weaker: 'difficult', 'watch for urgency framing around the round': 'risk that I use guilt to win the point', 'What would make this split feel fair to you?': 'It seems the equity question feels urgent to you', 'You owe me': 'You always' })[m]));
+  assert.equal(auditEmotionalRead(twin).ok, false);
+});
+
+test('quotes pair in order: text between two separate quotations is not a quotation', async () => {
+  const { extractQuotes } = await import('../src/ubermind-executor.mjs');
+  const t = 'He said "overreacting" to deflect, and as Seneca wrote, "Anger is a short madness, and the angry man should wait before he answers."';
+  assert.deepEqual(extractQuotes(t), ['Anger is a short madness, and the angry man should wait before he answers.']);
 });

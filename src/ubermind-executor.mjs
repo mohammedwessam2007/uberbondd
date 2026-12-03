@@ -41,7 +41,22 @@ export const SITUATIONS = Object.freeze([
 ]);
 
 const STOP = new Set('the and for with that this from your you are was were will into not but how what who why when can should its our their they them his her has have had been being all any each more most than then there these those about over under only also just like need want make does did doing one get got very much many some would could out own same such too use used way where which while'.split(' '));
-const stemWord = w => (w.length > 6 ? w.slice(0, 6) : w.replace(/(ing|ed|es|s)$/, '') || w);
+const SUFFIXES = [['ational', 'ate'], ['ization', 'ize'], ['fulness', 'ful'], ['iveness', 'ive'], ['ousness', 'ous'], ['ations', 'ate'], ['ation', 'ate'], ['ments', ''], ['ment', ''], ['ness', ''], ['ings', ''], ['ing', ''], ['ions', ''], ['ion', ''], ['ivities', 'iv'], ['ivity', 'iv'], ['ities', ''], ['ity', ''], ['atives', 'at'], ['ative', 'at'], ['ives', 'iv'], ['ive', 'iv'], ['ous', ''], ['als', ''], ['al', ''], ['ies', 'y'], ['ied', 'y'], ['edly', ''], ['ed', ''], ['ers', ''], ['er', ''], ['ly', ''], ['es', ''], ['s', '']];
+/** Small suffix stemmer shared by the executor, the hooks, the vault and the brain page: negotiate/negotiating/negotiation -> negotiat; overreacting stays apart from overreached. */
+export const stemWord = w => {
+  if (w.length <= 3) return w;
+  for (let pass = 0; pass < 2; pass += 1) {
+    let hit = false;
+    for (const [suf, rep] of SUFFIXES) {
+      if (!w.endsWith(suf) || w.length - suf.length + rep.length < (suf[0] === 'e' ? 4 : 3) || (suf === 's' && /(ss|us|is)$/.test(w))) continue;
+      w = w.slice(0, w.length - suf.length) + rep; hit = true; break;
+    }
+    if (!hit) break;
+  }
+  if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1);
+  if (w.length > 3 && /([b-df-hj-np-tv-z])\1$/.test(w) && !/(ll|ss|zz)$/.test(w)) w = w.slice(0, -1);
+  return w;
+};
 export const words = t => String(t || '').toLowerCase().split(/[^a-z0-9À-ɏ-]+/).filter(w => w.length > 2 && !STOP.has(w)).map(stemWord);
 
 /** Situations whose triggers appear in the question, strongest first. */
@@ -75,9 +90,10 @@ export function routeExecution({ question, cards, greene, o46 = [], eq = [], lex
   const why = new Map();
   const note = (k, reason) => { if (!why.has(k)) why.set(k, []); why.get(k).push(reason); };
   for (const s of situations) { for (const n of s.cards) note(code(n), s.name); for (const g of s.greene) note(g, s.name); for (const e of s.eq || []) note(e, s.name); }
-  (lexical.cards || []).forEach(n => note(code(n), 'word match'));
-  (lexical.greene || []).forEach(g => note(g, 'word match'));
-  (lexical.eq || []).forEach(e => note(e, 'word match'));
+  // word matches only add their strongest few: a lone shared word must not crowd out the situation's lenses
+  (lexical.cards || []).slice(0, 3).forEach(n => note(code(n), 'word match'));
+  (lexical.greene || []).slice(0, 2).forEach(g => note(g, 'word match'));
+  (lexical.eq || []).slice(0, 3).forEach(e => note(e, 'word match'));
   const byCode = new Map(cards.map(c => [code(c.num), c]));
   const byKey = new Map(greene.map(g => [g.key, g]));
   const byEq = new Map(eq.map(e => [e.code, e]));
@@ -120,7 +136,8 @@ export function buildProtocol(route) {
   L.push('  Words to avoid: phrasing that would trigger defensiveness, shame or escalation.', '');
   L.push('PART 2. PRIMARY LENSES: apply each in depth. One block per lens, starting with its tag:');
   L.push('  [CODE] APPLY | CHALLENGE | REJECT: what this lens concretely says to do in THIS situation (at least two sentences, specific to the facts).');
-  L.push('  Falsifier: run the lens\'s falsifier against this situation and say what it shows.', '');
+  L.push('  Falsifier: run the lens\'s falsifier against this situation and state the result in words: holds, fails, or unknown (and why).');
+  L.push(`  Quality rules the auditor enforces: each block must use this situation's specifics (${focusTerms(route.question).slice(0, 8).join(', ') || 'the facts given'}), must engage that lens's own method in its own terms, and must not repeat another block's wording. Template text fails.`, '');
   for (const p of route.primary) {
     L.push(`[${p.code}] ${p.title}${p.why?.length ? `  (routed by: ${p.why.join(', ')})` : ''}`);
     if (p.source) L.push(`  Source: ${p.source} · evidence ${p.evidence}`);
@@ -151,6 +168,25 @@ export function buildProtocol(route) {
   return L.join('\n');
 }
 
+const shingles = t => { const w = String(t).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); const out = new Set(); for (let i = 0; i + 2 < w.length; i += 1) out.add(`${w[i]} ${w[i + 1]} ${w[i + 2]}`); return out; };
+const jaccard = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const x of a) if (b.has(x)) n += 1; return n / (a.size + b.size - n); };
+const GENERIC = new Set(['want', 'need', 'more', 'get', 'whenever', 'point', 'always', 'never', 'keep', 'say', 'said', 'tell', 'think', 'know', 'now', 'still', 'really', 'thing', 'things', 'time', 'good', 'bad', 'help', 'feel', 'start', 'work'].map(stemWord));
+/** Situation-specific word stems from the question. */
+export const focusTerms = question => [...new Set(words(question))].filter(w => !GENERIC.has(w) && w.length > 2);
+const RESULT = /\b(holds?|held|fails?|failed|pass(?:es|ed)?|survives?|breaks?|shows?|showed|confirms?|refutes?|weakens?|strengthens?|unknown|unclear|depends|cannot|untested|met|not met|true|false|wrong|right)\b/i;
+/** Boilerplate threshold: two lens blocks sharing this share of word triples are copies. */
+export const BOILERPLATE_JACCARD = 0.45;
+
+/** Double-quoted spans of 40+ characters, pairing quote marks in order on each line (so text between two separate quotes is never read as a quote). */
+export function extractQuotes(text) {
+  const out = [];
+  for (const line of String(text).split('\n')) {
+    const marks = [...line.matchAll(/[“”"]/g)].map(m => m.index);
+    for (let i = 0; i + 1 < marks.length; i += 2) { const q = line.slice(marks[i] + 1, marks[i + 1]); if (q.length >= 40 && q.length <= 600) out.push(q); }
+  }
+  return out;
+}
+
 const norm = s => String(s).toLowerCase().replace(/[“”"‘’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Checks the "Emotional read:" section: parties and their labelled fields. */
@@ -166,9 +202,11 @@ export function auditEmotionalRead(text) {
     const missing = PARTY_FIELDS.filter(([, re]) => !new RegExp(`^\\s*[-*]?\\s*(?:\\*\\*)?(?:${re.source})[^\\n]*:`, 'im').test(c)).map(([f]) => f);
     return { name, missing, words: c.split(/\s+/).length };
   });
-  const complete = parties.filter(p => !p.missing.length && p.words >= 40);
+  const psh = chunks.map(c => shingles(c.replace(/^Party\s*:[^\n]*/i, '')));
+  parties.forEach((p, i) => { p.copy = psh.some((x, j) => j !== i && jaccard(psh[i], x) >= 0.6); });
+  const complete = parties.filter(p => !p.missing.length && p.words >= 40 && !p.copy);
   const ok = complete.length >= 2;
-  return { ok, parties, why: ok ? null : parties.length < 2 ? `only ${parties.length} party block(s)` : `incomplete party blocks: ${parties.filter(p => p.missing.length).map(p => `${p.name} missing ${p.missing.join(', ')}`).join('; ') || 'too short'}` };
+  return { ok, parties, why: ok ? null : parties.length < 2 ? `only ${parties.length} party block(s)` : `incomplete party blocks: ${parties.filter(p => p.missing.length || p.copy).map(p => (p.copy ? `${p.name} copies another party's read` : `${p.name} missing ${p.missing.join(', ')}`)).join('; ') || 'too short'}` };
 }
 
 /**
@@ -183,17 +221,32 @@ export function auditAnswer(answer, route, { verifyQuote = null } = {}) {
   marks.forEach((m, i) => { const body = text.slice(m.at, i + 1 < marks.length ? marks[i + 1].at : text.length); blocks.set(m.code, (blocks.get(m.code) || '') + body); });
   const sweep = new Map(); for (const m of text.matchAll(SWEEP)) sweep.set(m[1], m[2]);
 
-  const primary = route.primary.map(p => {
+  const focus = focusTerms(route.question);
+  const needFocus = Math.min(2, focus.length);
+  const bodies = route.primary.map(p => (blocks.get(p.code) || '').replace(/^\[[^\]]+\][^\n]*?(APPLY|CHALLENGE|REJECT)\s*:?/, ''));
+  const sh = bodies.map(shingles);
+  const copies = bodies.map((_, i) => route.primary.filter((q, j) => j !== i && bodies[i] && bodies[j] && jaccard(sh[i], sh[j]) >= BOILERPLATE_JACCARD).map(q => q.code));
+  const primary = route.primary.map((p, i) => {
     const b = blocks.get(p.code) || '';
     const verdict = (b.match(/\b(APPLY|CHALLENGE|REJECT)\b/) || [])[1] || null;
-    const body = b.replace(/^\[[^\]]+\][^\n]*?(APPLY|CHALLENGE|REJECT)\s*:?/, '');
+    const body = bodies[i];
     const wordsN = body.split(/\s+/).filter(Boolean).length;
-    const falsifier = /falsif/i.test(b);
-    const ok = Boolean(b) && Boolean(verdict) && wordsN >= 25 && falsifier;
-    const why = !b ? 'no block' : !verdict ? 'no APPLY/CHALLENGE/REJECT verdict' : wordsN < 25 ? `only ${wordsN} words of application` : !falsifier ? 'falsifier not run' : null;
+    const falsLine = (b.match(/falsif[^\n]*/i) || [''])[0];
+    const falsifier = Boolean(falsLine);
+    const falsifierResult = RESULT.test(falsLine);
+    const bw = new Set(words(body));
+    const specific = focus.filter(w => bw.has(w)).length;
+    const lensWords = [...new Set(words(`${p.title} ${p.method || ''}`))].filter(w => w.length > 3);
+    const grounded = lensWords.filter(w => bw.has(w)).length >= Math.min(p.method ? 2 : 1, lensWords.length);
+    const why = !b ? 'no block' : !verdict ? 'no APPLY/CHALLENGE/REJECT verdict' : wordsN < 25 ? `only ${wordsN} words of application`
+      : !falsifier ? 'falsifier not run' : !falsifierResult ? 'falsifier run but no result stated (holds / fails / unknown…)'
+      : copies[i].length ? `boilerplate: repeats the text of ${copies[i].join(', ')}`
+      : specific < needFocus ? `generic: uses ${specific} of the question's specifics (${focus.slice(0, 6).join(', ')})`
+      : !grounded ? 'does not engage this lens\'s own method' : null;
+    const ok = !why;
     if (!ok) findings.push(`${p.code} ${p.title}: ${why}`);
     if (sweep.get(p.code) === 'N') findings.push(`${p.code} is a primary lens but marked N in the sweep`);
-    return { code: p.code, title: p.title, ok, verdict, words: wordsN, falsifier, why };
+    return { code: p.code, title: p.title, ok, verdict, words: wordsN, falsifier, falsifierResult, specific, grounded, boilerplate: copies[i], why };
   });
   const counter = route.counter.map(c => { const b = blocks.get(c.code) || ''; const ok = /COUNTER/i.test(b) && b.split(/\s+/).length >= 20; if (!ok) findings.push(`${c.code} counter-lens not argued`); return { code: c.code, ok }; });
   const emotional = auditEmotionalRead(text);
@@ -206,7 +259,7 @@ export function auditAnswer(answer, route, { verifyQuote = null } = {}) {
   if (missingSweep.length) findings.push(`sweep missing ${missingSweep.length} of ${route.sweep.length}: ${missingSweep.slice(0, 12).join(' ')}${missingSweep.length > 12 ? ' …' : ''}`);
   const decision = /Decision\s*:/i.test(text);
   if (!decision) findings.push('no "Decision:" section');
-  const quotes = [...text.matchAll(/[“"]([^“”"\n]{40,600})[”"]/g)].map(m => m[1]);
+  const quotes = extractQuotes(text);
   const quoteResults = quotes.map(q => ({ quote: q, verified: verifyQuote ? Boolean(verifyQuote(q)) : null }));
   const fabricated = quoteResults.filter(q => q.verified === false);
   for (const q of fabricated) findings.push(`unverified quotation: "${q.quote.slice(0, 80)}${q.quote.length > 80 ? '…' : ''}"`);

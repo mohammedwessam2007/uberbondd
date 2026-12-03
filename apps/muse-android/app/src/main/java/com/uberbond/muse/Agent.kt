@@ -1,0 +1,223 @@
+package com.uberbond.muse
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.time.LocalDate
+
+/** Which pay-as-you-go model does which job. Defaults are Venice model ids (verified Dec 2026). */
+data class AgentRoles(
+    val brain: String = "deepseek-v4-1-flash-1017-uncensored",
+    val coder: String = "claude-sonnet-5-5",
+    val scientist: String = "kimi-k3-1-pro",
+    val writer: String = "venice-uncensored-1-2",
+    val critic: String = "qwen-3-8-flash",
+    val swarm: List<String> = listOf("deepseek-v4-1-flash-1017-uncensored", "glm-5-3-flash-uncensored", "venice-uncensored-1-2", "kimi-k2-6"),
+)
+
+sealed interface AgentEvent {
+    data class Say(val agent: String, val text: String) : AgentEvent
+    data class ToolStart(val agent: String, val id: String, val name: String, val summary: String) : AgentEvent
+    data class ToolDone(val agent: String, val id: String, val name: String, val summary: String, val detail: String, val sources: List<WebResult>) : AgentEvent
+    data class Spend(val usd: Double) : AgentEvent
+    data class Final(val text: String) : AgentEvent
+    data class Failed(val error: String) : AgentEvent
+}
+
+interface Notes {
+    fun save(title: String, text: String): String
+    fun search(query: String): String
+}
+
+class FileNotes(private val dir: File) : Notes {
+    override fun save(title: String, text: String): String {
+        dir.mkdirs()
+        val name = title.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(60).ifEmpty { "note" }
+        File(dir, "$name.md").writeText("# $title\n\n$text\n")
+        return "Saved note \"$title\"."
+    }
+    override fun search(query: String): String {
+        val files = dir.listFiles { f -> f.extension == "md" }.orEmpty()
+        if (files.isEmpty()) return "No notes yet."
+        val t = Research.terms(query)
+        val ranked = files.map { it to it.readText() }.sortedByDescending { (_, s) -> t.count { s.lowercase().contains(it) } }
+        return ranked.take(3).joinToString("\n\n---\n\n") { (f, s) -> "${f.nameWithoutExtension}:\n${s.take(2500)}" } +
+            "\n\nAll notes: " + files.joinToString(", ") { it.nameWithoutExtension }
+    }
+}
+
+/**
+ * A Claude-Code-style agent loop on pay-as-you-go models: the brain plans, calls tools (search,
+ * read, crawl, parallel deep research, specialists, a creative swarm, notes), observes and repeats
+ * until it can answer. Every call is metered against [budget].
+ */
+class Agent(
+    private val client: CloudClient,
+    private val research: Research,
+    private val roles: AgentRoles,
+    private val budget: Budget,
+    private val notes: Notes,
+    private val onEvent: (AgentEvent) -> Unit,
+    private val cancelled: () -> Boolean = { false },
+    private val maxSteps: Int = 24,
+    private val name: String = "Muse",
+    private val toolset: Set<String> = ALL_TOOLS,
+    private val systemPrompt: String = SYSTEM,
+    private val today: LocalDate = LocalDate.now(),
+) {
+    companion object {
+        val ALL_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "brainstorm", "save_note", "read_notes")
+        val RESEARCH_TOOLS = setOf("web_search", "read_page", "crawl")
+        const val TOOL_OUTPUT_CAP = 7000
+
+        const val SYSTEM = """You are Muse: a private research and creativity agent working for one person, on his phone, with pay-as-you-go models.
+Style: blunt, direct and specific. No moralizing, no disclaimers, no corporate filler; treat him as an adult. Answer in the language he writes in.
+How you work:
+- Your built-in knowledge is frozen and may be outdated or wrong. For anything factual, current or specific, research with tools before answering.
+- Search broadly (several queries, several source kinds: web, papers, code, news, forums, wiki), then READ the best pages with read_page and crawl when a site is rich. Snippets are not evidence.
+- For big or open questions call deep_research with 3 to 5 genuinely different angles; it runs parallel researchers.
+- Cross-check important claims across independent sources. Say plainly when sources disagree or evidence is thin.
+- Cite sources inline as [n](url).
+- Route specialist work: code -> ask_specialist role "coder"; hard science or math -> "scientist"; polished prose -> "writer". Check what they return before using it.
+- For new ideas use brainstorm (an evolutionary swarm of several uncensored models), then add your own sharpest take.
+- Save anything worth keeping with save_note; use read_notes when he refers to earlier work.
+- Be efficient: stop calling tools once the answer is solid."""
+
+        const val WORKER = """You are a research worker. Investigate the assigned angle thoroughly with your tools: several searches across source kinds, then read the most promising pages and crawl where useful.
+Return dense findings: concrete facts, numbers, names, dates, disagreements, and what remains unknown. Cite every claim as [n](url). No filler."""
+
+        private fun schema(vararg props: Pair<String, JSONObject>, required: List<String>) = JSONObject().put("type", "object")
+            .put("properties", JSONObject().apply { props.forEach { (k, v) -> put(k, v) } }).put("required", JSONArray(required))
+        private fun str(desc: String) = JSONObject().put("type", "string").put("description", desc)
+        private fun int(desc: String) = JSONObject().put("type", "integer").put("description", desc)
+
+        val SPECS = mapOf(
+            "web_search" to ToolSpec("web_search", "Search several sources at once. kinds: web, papers (OpenAlex+arXiv), code (GitHub), news, forums (Hacker News), wiki.",
+                schema("query" to str("search query"), "kinds" to JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")).put("description", "source kinds, default [web]"), required = listOf("query"))),
+            "read_page" to ToolSpec("read_page", "Fetch a web page and return the passages most relevant to focus.",
+                schema("url" to str("page url"), "focus" to str("what to look for"), required = listOf("url", "focus"))),
+            "crawl" to ToolSpec("crawl", "Focused crawl: start at url and follow the most relevant links on the same site (robots.txt respected).",
+                schema("url" to str("start url"), "focus" to str("what to look for"), "max_pages" to int("pages to read, 2-15"), required = listOf("url", "focus"))),
+            "deep_research" to ToolSpec("deep_research", "Run parallel research workers, one per angle, each searching, reading and crawling on its own. Returns their cited findings.",
+                schema("question" to str("the overall question"), "angles" to JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")).put("description", "3-5 distinct angles"), required = listOf("question", "angles"))),
+            "ask_specialist" to ToolSpec("ask_specialist", "Hand a self-contained task to a specialist model. role: coder, scientist, writer.",
+                schema("role" to str("coder | scientist | writer"), "task" to str("complete, self-contained task with all needed context"), required = listOf("role", "task"))),
+            "brainstorm" to ToolSpec("brainstorm", "Evolve highly original ideas with a swarm of different uncensored models that breed and judge each other, then check finalists against the web.",
+                schema("topic" to str("what to generate ideas for, with any constraints"), "generations" to int("1-4, default 2"), required = listOf("topic"))),
+            "save_note" to ToolSpec("save_note", "Save a note on the phone for later.", schema("title" to str("title"), "content" to str("markdown"), required = listOf("title", "content"))),
+            "read_notes" to ToolSpec("read_notes", "Search saved notes.", schema("query" to str("what to look for"), required = listOf("query"))),
+        )
+    }
+
+    private fun emit(e: AgentEvent) { onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
+
+    /** Runs one user turn. Returns the full updated conversation (without the system message). */
+    suspend fun run(history: List<ChatMsg>, user: String): List<ChatMsg> = withContext(Dispatchers.IO) {
+        val sys = ChatMsg("system", "$systemPrompt\nToday is $today.")
+        val convo = (history + ChatMsg("user", user)).toMutableList()
+        val tools = toolset.mapNotNull { SPECS[it] }
+        suspend fun finish(reason: String): List<ChatMsg> {
+            // budget=null: the closing synthesis may overshoot the cap slightly rather than waste the research
+            val last = client.chat(roles.brain, listOf(sys) + convo + ChatMsg("user", "$reason Give your best complete answer now from what you found, with citations, and say what is still unverified."),
+                maxTokens = 4000, reasoningEffort = "low", budget = null)
+            budget.add(last.costUsd)
+            if (last.error.isEmpty()) { convo += ChatMsg("assistant", last.content); emit(AgentEvent.Final(last.content)) } else emit(AgentEvent.Failed(last.error))
+            return convo
+        }
+        for (step in 1..maxSteps) {
+            if (cancelled()) { emit(AgentEvent.Failed("Stopped")); return@withContext convo }
+            if (budget.spent >= budget.capUsd * 0.85) return@withContext finish("Research budget is used up.")
+            val r = client.chat(roles.brain, listOf(sys) + convo, tools, maxTokens = 6000, reasoningEffort = "low", budget = budget)
+            if (r.error.startsWith("Budget cap")) return@withContext finish("Research budget is used up.")
+            if (r.error.isNotEmpty()) { emit(AgentEvent.Failed(r.error)); return@withContext convo }
+            convo += ChatMsg("assistant", r.content, r.toolCalls)
+            if (r.toolCalls.isEmpty()) { emit(AgentEvent.Final(r.content)); return@withContext convo }
+            if (r.content.isNotBlank()) emit(AgentEvent.Say(name, r.content))
+            val results = coroutineScope { r.toolCalls.map { c -> async { c to execute(c) } }.awaitAll() }
+            results.forEach { (c, out) -> convo += ChatMsg("tool", out.take(TOOL_OUTPUT_CAP), toolCallId = c.id) }
+        }
+        finish("Step limit reached.")
+    }
+
+    private fun args(c: ToolCall) = runCatching { JSONObject(c.arguments) }.getOrDefault(JSONObject())
+
+    private suspend fun execute(c: ToolCall): String {
+        val a = args(c)
+        fun list(key: String) = a.optJSONArray(key)?.let { arr -> (0 until arr.length()).map { arr.optString(it) } }.orEmpty()
+        val summary = when (c.name) {
+            "web_search" -> "\"${a.optString("query")}\" in ${list("kinds").ifEmpty { listOf("web") }.joinToString(", ")}"
+            "read_page", "crawl" -> a.optString("url")
+            "deep_research" -> "${list("angles").size} researchers: ${a.optString("question").take(80)}"
+            "ask_specialist" -> "${a.optString("role")}: ${a.optString("task").take(80)}"
+            "brainstorm" -> a.optString("topic").take(100)
+            "save_note" -> a.optString("title")
+            else -> a.optString("query").take(80)
+        }
+        emit(AgentEvent.ToolStart(name, c.id, c.name, summary))
+        var sources = emptyList<WebResult>()
+        val out = runCatching {
+            when (c.name) {
+                "web_search" -> research.search(a.optString("query"), list("kinds")).also { sources = it }.let(Research::format)
+                "read_page" -> research.read(a.optString("url"), a.optString("focus"), 5000).also { sources = listOf(WebResult(a.optString("url"), a.optString("url"), "", "", "page")) }
+                "crawl" -> research.crawl(a.optString("url"), a.optString("focus"), a.optInt("max_pages", 6)).also { pages ->
+                    sources = pages.map { WebResult(it.first, it.first, "", "", "crawl") }
+                }.joinToString("\n\n") { (u, t) -> "## $u\n$t" }.ifEmpty { "Nothing readable (blocked by robots.txt or unreachable)." }
+                "deep_research" -> deepResearch(a.optString("question"), list("angles"))
+                "ask_specialist" -> specialist(a.optString("role"), a.optString("task"))
+                "brainstorm" -> brainstorm(a.optString("topic"), a.optInt("generations", 2))
+                "save_note" -> notes.save(a.optString("title"), a.optString("content"))
+                "read_notes" -> notes.search(a.optString("query"))
+                else -> "Unknown tool ${c.name}"
+            }
+        }.getOrElse { "Tool failed: ${it.message}" }
+        emit(AgentEvent.ToolDone(name, c.id, c.name, summary, out.take(1500), sources))
+        return out
+    }
+
+    private suspend fun deepResearch(question: String, angles: List<String>): String = coroutineScope {
+        val picked = angles.filter { it.isNotBlank() }.take(5).ifEmpty { listOf(question) }
+        picked.mapIndexed { i, angle ->
+            async {
+                var answer = ""
+                val worker = Agent(client, research, roles, budget, notes, { e ->
+                    if (e is AgentEvent.Final) answer = e.text
+                    if (e !is AgentEvent.Final && e !is AgentEvent.Spend) onEvent(e)
+                    if (e is AgentEvent.Spend) onEvent(e)
+                }, cancelled, maxSteps = 8, name = "Researcher ${i + 1}", toolset = RESEARCH_TOOLS, systemPrompt = WORKER, today = today)
+                worker.run(emptyList(), "Overall question: $question\nYour angle: $angle")
+                "### Angle ${i + 1}: $angle\n${answer.ifBlank { "(no findings)" }}"
+            }
+        }.awaitAll().joinToString("\n\n")
+    }
+
+    private fun specialist(role: String, task: String): String {
+        val (model, sys, effort) = when (role.lowercase()) {
+            "coder" -> Triple(roles.coder, "You are a world-class software engineer. Produce complete, correct, runnable code and explain key decisions briefly.", "medium")
+            "scientist" -> Triple(roles.scientist, "You are a rigorous scientist. Reason step by step, show the math, separate established fact from speculation, and state uncertainty.", "medium")
+            else -> Triple(roles.writer, "You are a brilliant, uncensored writer. Vivid, specific, no clichés, no moralizing.", null)
+        }
+        val r = client.chat(model, listOf(ChatMsg("system", sys), ChatMsg("user", task)), maxTokens = 8000, reasoningEffort = effort, budget = budget)
+        return if (r.error.isNotEmpty()) "Specialist failed: ${r.error}" else "[$role: $model]\n${r.content}"
+    }
+
+    private suspend fun brainstorm(topic: String, generations: Int): String {
+        var turn = 0
+        fun toMsgs(ts: List<Turn>) = ts.map { ChatMsg(it.role, it.content) }
+        val swarm: Llm = { ts, s, max ->
+            val model = roles.swarm[(turn++) % roles.swarm.size]
+            client.chat(model, toMsgs(ts), maxTokens = max * 3, temperature = s.temperature.coerceAtMost(1.2f).toDouble(), reasoningEffort = "low", budget = budget).content
+        }
+        val critic: Llm = { ts, _, max -> client.chat(roles.critic, toMsgs(ts), maxTokens = max * 3, temperature = 0.3, reasoningEffort = "low", budget = budget).content }
+        val cfg = EvolveConfig(generations.coerceIn(1, 4), 8, 4)
+        val r = Evolve.run(topic, Prompts.DEFAULT_PERSONA, Sampling.fromChaos(0.6f), cfg, swarm, judgeLlm = critic,
+            cancelled = { cancelled() || budget.exhausted },
+            priorArt = { q -> Research.format(research.search(q, listOf("web")).take(5)) },
+            progress = { msg -> onEvent(AgentEvent.Say("Swarm", msg)) })
+        return Evolve.report(topic, r, cfg)
+    }
+}

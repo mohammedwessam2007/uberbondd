@@ -50,7 +50,9 @@ tasks.withType<Test>().configureEach {
     systemProperty("museBenchChaos", project.findProperty("museBenchChaos") ?: "0.6")
     systemProperty("museBenchTag", project.findProperty("museBenchTag") ?: "")
     systemProperty("museBenchCritic", project.findProperty("museBenchCritic") ?: "")
-    testLogging { showStandardStreams = project.hasProperty("museBench") }
+    systemProperty("museVenice", project.findProperty("museVenice") ?: "false")
+    systemProperty("museVeniceCap", project.findProperty("museVeniceCap") ?: "0.06")
+    testLogging { showStandardStreams = project.hasProperty("museBench") || project.hasProperty("museVenice") }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }

@@ -28,7 +28,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [UberMind](ubermind.md) | 203 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
+| [UberMind](ubermind.md) | 206 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
 | [PHOENIX](phoenix.md) | 165 | Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector. |
 | [Brain, Total Brain and Master Memory](brain-memory.md) | 230 | Repository-native company memory: brain packet, Total Brain, Master Memory, cognitive graph and bus, synaptic map, feature genome, deep atlas. |
 | [Handoffs and checkpoints](handoffs-checkpoints.md) | 139 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
@@ -66,7 +66,7 @@ When asked about a specific UberBond project, open its page here first and follo
 | [Infinite Opus and Frontier-Max](infinite-opus.md) | 333 | Intelligence-per-dollar program: Infinite Opus runtime, market, scoreboard, task compilers, TypingMind gateway, and the `open router/` canon folder. |
 | [Crown](crown.md) | 111 | Strongest-model seat: Crown admission, tournament, succession, sealed checkpoints, output surgery, capitalization audit. |
 | [Jev and UberLit](jev-uberlit.md) | 148 | Jev semantic control plane and its UberLit runtime: calibration vault, promotion foundry, governed service, noetic autocompiler, Oracle free-host activation. |
-| [OpenRouter and Open Model Universe](model-routing.md) | 215 | Model market and routing: OpenRouter adapters and auctions, open model registry/foundry, provider executors, model failover. |
+| [OpenRouter and Open Model Universe](model-routing.md) | 217 | Model market and routing: OpenRouter adapters and auctions, open model registry/foundry, provider executors, model failover. |
 | [Semantic closure and execution-leaf kernel](semantic-closure.md) | 128 | Semantic closure kernel, requirement tribunal, terminal convergence, canonical execution-leaf graph, residual and remaining-cut evidence. |
 | [Cognition ledger and economics](cognition-ledger.md) | 163 | Cognition ledger and transport guard, cognitive capital ledger and journal, unified cognition ledger, compute budgets, decision franchise, System One routing. |
 | [Reasoning architecture and evaluation](reasoning-lab.md) | 55 | Reasoning architecture lab, compound intelligence evaluation, cross-domain transfer, invariant cognition compiler, self-alienating challengers. |
@@ -81,7 +81,7 @@ When asked about a specific UberBond project, open its page here first and follo
 | [AI employees and Avengers](ai-employees.md) | 59 | AI employee charter, relay and role contracts; Avengers arsenal, squad planner and execution guard; ghost agent. |
 | [Night Shift, Nightfall and overnight lanes](night.md) | 125 | Overnight control, intent, journey and distribution; Nightfall handoffs; night frontier, verification, postal, payment-closure and integration lanes. |
 | [Self-maintainer, constitution and recursive governance](self-maintainer.md) | 185 | Self-upgrade under governance: self-maintainer runtime and trusted promotion, constitution compiler, recursive governance, mutation inventory, UberDNA software genome. |
-| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) | 85 | Claude Code project config and executors, ChatGPT project importer, MCP registration, claude.ai integration, Cursor/Codex/Gemini pointers. |
+| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) | 86 | Claude Code project config and executors, ChatGPT project importer, MCP registration, claude.ai integration, Cursor/Codex/Gemini pointers. |
 
 ### 7. Capabilities and skills
 
@@ -170,7 +170,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 - **3435** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
 - **1232** tests by the modules they import.
-- **72** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
+- **76** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
 
 46 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
 

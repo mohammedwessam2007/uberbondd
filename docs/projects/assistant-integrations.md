@@ -6,7 +6,7 @@ Claude Code project config and executors, ChatGPT project importer, MCP registra
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**85 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**86 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -86,8 +86,9 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/ubermind-claude-ai-skill-pack.mjs`](../../scripts/ubermind-claude-ai-skill-pack.mjs) — Validates and zips the ubermind-lean skill for claude.ai upload. · **Use:** Packages the skill.
 - [`scripts/ubermind-startup-context-audit.mjs`](../../scripts/ubermind-startup-context-audit.mjs) — Parses top-level @path imports in CLAUDE.md and reports their source byte sizes, explicitly not the tokenizer bill · **Use:** audit how much material Claude startup imports load
 
-## Config, data, artifacts and services (11)
+## Config, data, artifacts and services (12)
 
+- [`.claude/settings.json`](../../.claude/settings.json) _(matched by name only)_
 - [`.cursor/rules/uberbond-context.mdc`](../../.cursor/rules/uberbond-context.mdc) — Always-apply Cursor rule pointing to AI_START_HERE, AGENTS and context-universe script before work. · **Use:** bootstrap Cursor sessions into canonical context
 - [`.mcp.json`](../../.mcp.json) — MCP server registration file for the project's own MCP server. · **Use:** register UberBond MCP server for Claude Code
 - [`artifacts/phoenix-activation-verification/native-mcp-receipts.json`](../../artifacts/phoenix-activation-verification/native-mcp-receipts.json) — Receipts of native MCP tool calls through the Chat On Steroids gateway with classifications active zero-effect, registry-only or research-only. · **Use:** evidence of which PHOENIX MCP capabilities are callable

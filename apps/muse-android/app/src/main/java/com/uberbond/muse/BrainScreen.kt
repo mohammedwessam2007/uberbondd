@@ -5,6 +5,12 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,6 +41,9 @@ private val TOOL_ICON = mapOf(
     "web_search" to Icons.Filled.Search, "read_page" to Icons.Filled.Article, "crawl" to Icons.Filled.TravelExplore,
     "deep_research" to Icons.Filled.Hub, "ask_specialist" to Icons.Filled.Psychology, "brainstorm" to Icons.Filled.AutoAwesome,
     "save_note" to Icons.Filled.Bookmark, "read_notes" to Icons.Filled.Notes,
+    "list_files" to Icons.Filled.FolderOpen, "read_file" to Icons.Filled.Description, "write_file" to Icons.Filled.NoteAdd,
+    "edit_file" to Icons.Filled.Edit, "search_files" to Icons.Filled.FindInPage, "delete_file" to Icons.Filled.Delete,
+    "view_image" to Icons.Filled.Image, "run_code" to Icons.Filled.Terminal,
 )
 
 @Composable
@@ -45,26 +54,37 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     val list = rememberLazyListState()
     LaunchedEffect(a.rows.size) { if (a.rows.isNotEmpty()) list.animateScrollToItem(a.rows.size - 1) }
     val s = vm.settings
+    var showChats by remember { mutableStateOf(false) }
+    var showFiles by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> a.attach(uris) }
+    if (showChats) ChatsDialog(vm) { showChats = false }
+    if (showFiles) FilesDialog(vm) { showFiles = false }
 
     Column(Modifier.fillMaxSize()) {
-        // cost meter
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Brain · ${s.roleBrain}", style = MaterialTheme.typography.labelMedium, maxLines = 1)
-                Text("This task \$%.3f / \$%.2f · month \$%.2f / \$%.0f".format(a.taskSpent, s.taskBudget, a.monthSpent, s.monthlyCap),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
+                ChatMode.entries.forEachIndexed { i, m ->
+                    SegmentedButton(selected = a.mode == m, onClick = { a.mode = m }, enabled = !a.running,
+                        shape = SegmentedButtonDefaults.itemShape(i, ChatMode.entries.size)) { Text(m.title) }
+                }
             }
+            IconButton(onClick = { showChats = true }) { Icon(Icons.Filled.History, "Saved chats") }
+            IconButton(onClick = { showFiles = true }) { Icon(Icons.Filled.Folder, "Workspace files") }
             IconButton(onClick = a::newChat, enabled = !a.running) { Icon(Icons.Filled.AddComment, "New chat") }
         }
+        Text("${if (a.mode == ChatMode.CHAT) "Quick replies" else "Researches, reads and writes files, runs code"} · ${s.roleBrain} · " +
+            "task \$%.3f · month \$%.2f / \$%.0f".format(a.taskSpent, a.monthSpent, s.monthlyCap),
+            Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         if (a.running) LinearProgressIndicator(Modifier.fillMaxWidth())
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(12.dp)) {
             if (a.rows.isEmpty()) item {
                 Column(Modifier.padding(top = 32.dp)) {
-                    Text("Ask anything.", style = MaterialTheme.typography.headlineSmall)
-                    Text("The brain searches the web, papers, code and forums, reads and crawls sources, runs parallel researchers, " +
-                        "hands coding to a coder model and science to a scientist model, and brainstorms with a swarm of uncensored models. " +
-                        "Every answer is cited. You pay per use; caps are in Settings.",
+                    Text(if (a.mode == ChatMode.CHAT) "Talk to me." else "What should we work on?", style = MaterialTheme.typography.headlineSmall)
+                    Text(if (a.mode == ChatMode.CHAT) "Fast, uncensored conversation. It looks things up on the web and reads your files when needed."
+                        else "Agent mode works like Claude Code: it plans, searches the web, papers, code and forums for free, reads and crawls sources, " +
+                        "runs parallel researchers, reads any file you attach, writes and edits files in its workspace, runs JavaScript, " +
+                        "and brainstorms with a swarm of uncensored models. You only pay for model tokens.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (s.cloudKey.isBlank()) TextButton(onClick = openSettings) { Text("Add your API key →") }
                 }
@@ -73,7 +93,10 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
                 when (r.kind) {
                     Kind.USER -> Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.End) {
                         Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                            SelectionContainer { Text(r.text, Modifier.padding(12.dp)) }
+                            Column(Modifier.padding(12.dp)) {
+                                r.attachments.forEach { n -> Text("📎 $n", style = MaterialTheme.typography.labelSmall) }
+                                SelectionContainer { Text(r.text) }
+                            }
                         }
                     }
                     Kind.NOTE -> ToolRow(r)
@@ -85,12 +108,21 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
             }
         }
         if (a.error.isNotEmpty()) Text(a.error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(horizontal = 12.dp))
+        if (a.attachments.isNotEmpty() || a.uploading) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            a.attachments.forEach { att ->
+                InputChip(selected = false, onClick = { a.removeAttachment(att) }, label = { Text(att.name.take(28)) },
+                    leadingIcon = { Icon(if (att.image) Icons.Filled.Image else Icons.Filled.Description, null, Modifier.size(16.dp)) },
+                    trailingIcon = { Icon(Icons.Filled.Close, "Remove", Modifier.size(16.dp)) }, modifier = Modifier.padding(end = 6.dp))
+            }
+            if (a.uploading) CircularProgressIndicator(Modifier.size(20.dp).align(Alignment.CenterVertically), strokeWidth = 2.dp)
+        }
         Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
+            IconButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !a.running) { Icon(Icons.Filled.AttachFile, "Attach files") }
             OutlinedTextField(input, { input = it }, Modifier.weight(1f).heightIn(max = 160.dp),
-                placeholder = { Text("Research, code, brainstorm…") })
+                placeholder = { Text(if (a.mode == ChatMode.CHAT) "Message…" else "Research, build, analyse, brainstorm…") })
             Spacer(Modifier.width(6.dp))
             if (a.running) FilledIconButton(onClick = a::stop) { Icon(Icons.Filled.Stop, "Stop") }
-            else FilledIconButton(onClick = { a.send(input); if (a.error.isEmpty()) input = "" }, enabled = input.isNotBlank()) {
+            else FilledIconButton(onClick = { if (a.send(input)) input = "" }, enabled = input.isNotBlank() || a.attachments.isNotEmpty()) {
                 Icon(Icons.Filled.Send, "Send")
             }
         }
@@ -190,6 +222,75 @@ fun linked(s: String): AnnotatedString {
         }
         append(s.substring(at))
     }
+}
+
+@Composable
+private fun ChatsDialog(vm: MuseViewModel, close: () -> Unit) {
+    val a = vm.agent
+    AlertDialog(onDismissRequest = close, confirmButton = { TextButton(onClick = close) { Text("Close") } },
+        title = { Text("Saved chats") },
+        text = {
+            if (a.chats.isEmpty()) Text("No saved chats yet. Chats save automatically.")
+            else LazyColumn(Modifier.heightIn(max = 480.dp)) {
+                items(a.chats, key = { it.id }) { c ->
+                    Row(Modifier.fillMaxWidth().clickable { a.openChat(c.id); close() }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(if (c.mode == ChatMode.CHAT) Icons.Filled.ChatBubbleOutline else Icons.Filled.SmartToy, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(c.title.ifBlank { "(untitled)" }, maxLines = 2)
+                            Text(java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(c.time)),
+                                style = MaterialTheme.typography.labelSmall)
+                        }
+                        IconButton(onClick = { a.deleteChat(c.id) }) { Icon(Icons.Filled.DeleteOutline, "Delete") }
+                    }
+                }
+            }
+        })
+}
+
+@Composable
+private fun FilesDialog(vm: MuseViewModel, close: () -> Unit) {
+    val a = vm.agent
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var viewing by remember { mutableStateOf<java.io.File?>(null) }
+    var exporting by remember { mutableStateOf<java.io.File?>(null) }
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> a.attach(uris) }
+    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
+        val f = exporting; exporting = null
+        if (uri != null && f != null) runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { out -> f.inputStream().use { it.copyTo(out) } } }
+    }
+    val files = remember(a.filesVersion) {
+        a.workspace.root.walkTopDown().filter { it.isFile }.sortedByDescending { it.lastModified() }.take(300).toList()
+    }
+    viewing?.let { f ->
+        val text = remember(f) { runCatching { Workspace.extractText(f) }.getOrElse { "Could not read: ${it.message}" } }
+        AlertDialog(onDismissRequest = { viewing = null }, confirmButton = { TextButton(onClick = { viewing = null }) { Text("Back") } },
+            dismissButton = { TextButton(onClick = { exporting = f; exporter.launch(f.name) }) { Text("Save to phone") } },
+            title = { Text(a.workspace.rel(f), maxLines = 2) },
+            text = { SelectionContainer { Text(text.take(200_000), Modifier.verticalScroll(rememberScrollState()), fontFamily = FontFamily.Monospace, fontSize = 12.sp) } })
+        return
+    }
+    AlertDialog(onDismissRequest = close, confirmButton = { TextButton(onClick = close) { Text("Close") } },
+        dismissButton = { TextButton(onClick = { importer.launch(arrayOf("*/*")) }) { Text("Add files") } },
+        title = { Text("Workspace") },
+        text = {
+            Column {
+                Text("Your uploads and everything the agent creates. Tap a file to view or save it to your phone.", style = MaterialTheme.typography.bodySmall)
+                if (files.isEmpty()) Text("Empty.", Modifier.padding(top = 12.dp))
+                LazyColumn(Modifier.heightIn(max = 460.dp)) {
+                    items(files, key = { it.path }) { f ->
+                        Row(Modifier.fillMaxWidth().clickable { viewing = f }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(if (f.extension.lowercase() in Workspace.IMAGE) Icons.Filled.Image else Icons.Filled.Description, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(a.workspace.rel(f), maxLines = 2)
+                                Text(Workspace.human(f.length()), style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+            }
+        })
 }
 
 private fun copyText(ctx: Context, text: String) {

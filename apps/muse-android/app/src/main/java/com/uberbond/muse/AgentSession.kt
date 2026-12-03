@@ -1,5 +1,8 @@
 package com.uberbond.muse
 
+import android.app.Application
+import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -8,42 +11,133 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 import java.time.YearMonth
+
+enum class ChatMode(val title: String) { CHAT("Chat"), AGENT("Agent") }
 
 /** One row in the Brain tab: the user's message, a tool step, or the agent's answer. */
 data class AgentRow(
     val id: Long, val kind: Kind, val text: String,
     val tool: String = "", val agent: String = "", val running: Boolean = false,
     val sources: List<WebResult> = emptyList(), val callId: String = "",
-)
+    val attachments: List<String> = emptyList(),
+) {
+    fun toJson(): JSONObject = JSONObject().put("id", id).put("kind", kind.name).put("text", text).put("tool", tool).put("agent", agent)
+        .put("attachments", JSONArray(attachments))
+        .put("sources", JSONArray(sources.map { JSONObject().put("t", it.title).put("u", it.url).put("s", it.source) }))
+
+    companion object {
+        fun fromJson(o: JSONObject) = AgentRow(o.getLong("id"), Kind.valueOf(o.getString("kind")), o.optString("text"), o.optString("tool"), o.optString("agent"),
+            sources = o.optJSONArray("sources")?.let { a -> (0 until a.length()).map { a.getJSONObject(it).let { s -> WebResult(s.optString("t"), s.optString("u"), "", "", s.optString("s")) } } }.orEmpty(),
+            attachments = o.optJSONArray("attachments")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty())
+    }
+}
+
+data class Attachment(val name: String, val path: String, val size: Long, val image: Boolean)
+data class ChatSummary(val id: Long, val title: String, val time: Long, val mode: ChatMode)
 
 /**
- * UI state + lifecycle for the pay-as-you-go research agent. Owns the conversation history,
- * the per-task and monthly spend caps, and turns [AgentEvent]s into rows.
+ * UI state + lifecycle for the pay-as-you-go agent: Chat and Agent modes, file uploads into the
+ * workspace, saved conversations, and the per-task and monthly spend caps.
  */
 class AgentSession(
+    private val app: Application,
     private val scope: CoroutineScope,
-    private val dir: File,
     private val settings: () -> Settings,
     private val saveSettings: (Settings) -> Unit,
 ) {
+    private val dir = app.filesDir
+    val workspace = Workspace(File(dir, "workspace"))
+    private val chatsDir = File(dir, "chats").apply { mkdirs() }
+
     val rows = mutableStateListOf<AgentRow>()
+    val attachments = mutableStateListOf<Attachment>()
+    val chats = mutableStateListOf<ChatSummary>()
+    var mode by mutableStateOf(ChatMode.AGENT)
     var running by mutableStateOf(false); private set
     var taskSpent by mutableStateOf(0.0); private set
     var error by mutableStateOf(""); private set
+    var uploading by mutableStateOf(false); private set
+    /** Bumped whenever workspace files change, so the file browser refreshes. */
+    var filesVersion by mutableStateOf(0); private set
+
+    private var chatId = System.currentTimeMillis()
     private var history: List<ChatMsg> = emptyList()
     @Volatile private var cancel = false
     private var nextId = System.currentTimeMillis()
     private var prices: Map<String, Pair<Double, Double>> = emptyMap()
-    /** Every page the agent reads, searchable offline. Loaded lazily off the main thread. */
+    /** Every page the agent reads, searchable offline. */
     private val index by lazy { LocalIndex(File(dir, "agent-index.jsonl")) }
+    private val runner by lazy { AndroidTools.WebViewRunner(app) }
 
     private val month get() = YearMonth.now().toString()
     val monthSpent get() = settings().spentThisMonth(month).toDouble()
 
+    init {
+        scope.launch(Dispatchers.IO) {
+            AndroidTools.init(app)
+            val list = loadChatList()
+            withContext(Dispatchers.Main) { chats.addAll(list); list.firstOrNull()?.let { openChat(it.id) } }
+        }
+    }
+
     fun stop() { cancel = true }
-    fun newChat() { if (!running) { rows.clear(); history = emptyList(); taskSpent = 0.0; error = "" } }
+
+    fun newChat() {
+        if (running) return
+        rows.clear(); history = emptyList(); taskSpent = 0.0; error = ""; attachments.clear(); chatId = System.currentTimeMillis()
+    }
+
+    // ------------------------------------------------------------ uploads
+
+    fun attach(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        uploading = true
+        scope.launch(Dispatchers.IO) {
+            val added = uris.mapNotNull { uri -> runCatching { copyIn(uri) }.getOrNull() }
+            withContext(Dispatchers.Main) {
+                attachments.addAll(added); uploading = false; filesVersion++
+                if (added.size < uris.size) error = "Some files could not be read."
+            }
+        }
+    }
+
+    private fun copyIn(uri: Uri): Attachment {
+        val cr = app.contentResolver
+        var name = cr.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+            ?: uri.lastPathSegment?.substringAfterLast('/') ?: "file"
+        name = name.replace(Regex("[\\\\/:*?\"<>|]"), "_")
+        val up = workspace.resolve("uploads").apply { mkdirs() }
+        var f = File(up, name); var n = 2
+        while (f.exists()) { f = File(up, name.substringBeforeLast('.') + "-$n" + (if ('.' in name) "." + name.substringAfterLast('.') else "")); n++ }
+        cr.openInputStream(uri)!!.use { input -> f.outputStream().use { input.copyTo(it) } }
+        return Attachment(f.name, workspace.rel(f), f.length(), f.extension.lowercase() in Workspace.IMAGE)
+    }
+
+    fun removeAttachment(a: Attachment) { attachments.remove(a) }
+
+    /** Message text + image data for the attachments: small documents are inlined, big ones are left for read_file. */
+    private fun packAttachments(text: String, atts: List<Attachment>): Pair<String, List<String>> {
+        if (atts.isEmpty()) return text to emptyList()
+        val images = atts.filter { it.image }.mapNotNull { a -> AndroidTools.imageDataUrl(workspace.resolve(a.path)) }
+        val sb = StringBuilder(text).append("\n\n[Attached files, saved in the workspace]")
+        atts.forEach { a ->
+            sb.append("\n- ${a.path} (${Workspace.human(a.size)})${if (a.image) " (image, shown below)" else ""}")
+        }
+        var inlined = 0
+        atts.filter { !it.image }.forEach { a ->
+            val body = runCatching { Workspace.extractText(workspace.resolve(a.path)) }.getOrDefault("")
+            if (body.isNotBlank() && inlined + body.length <= 60_000) {
+                sb.append("\n\n===== ${a.path} =====\n").append(body); inlined += body.length
+            } else if (body.isNotBlank()) sb.append("\n(${a.path} is long: ${body.length} chars. Read it with read_file in pages.)")
+        }
+        return sb.toString() to images
+    }
+
+    // ------------------------------------------------------------ sending
 
     private fun recordSpend(usd: Double) {
         if (usd <= 0) return
@@ -51,37 +145,47 @@ class AgentSession(
         saveSettings(s.copy(monthSpent = s.spentThisMonth(m) + usd.toFloat(), spentMonth = m))
     }
 
-    fun send(text: String) {
+    fun send(text: String): Boolean {
         val s = settings()
-        if (running || text.isBlank()) return
-        if (s.cloudKey.isBlank()) { error = "Add your API key in Settings → Brain (cloud) first."; return }
+        if (running || (text.isBlank() && attachments.isEmpty())) return false
+        if (s.cloudKey.isBlank()) { error = "Add your API key in Settings → Brain (cloud) first."; return false }
         val left = s.monthlyCap - s.spentThisMonth(month)
-        if (left <= 0.005f) { error = "Monthly cap of \$%.2f reached. Raise it in Settings.".format(s.monthlyCap); return }
+        if (left <= 0.005f) { error = "Monthly cap of \$%.2f reached. Raise it in Settings.".format(s.monthlyCap); return false }
         error = ""; cancel = false; running = true; taskSpent = 0.0
-        rows.add(AgentRow(nextId++, Kind.USER, text.trim()))
-        val budget = Budget(minOf(s.taskBudget, left).toDouble())
+        val atts = attachments.toList(); attachments.clear()
+        val shown = text.trim().ifEmpty { "(see attached)" }
+        rows.add(AgentRow(nextId++, Kind.USER, shown, attachments = atts.map { it.name }))
+        val m = mode
+        val budget = Budget(minOf(if (m == ChatMode.CHAT) minOf(s.taskBudget, 0.10f) else s.taskBudget, left).toDouble())
         scope.launch {
             try {
+                val (msg, images) = withContext(Dispatchers.IO) { packAttachments(shown, atts) }
                 val http = RealHttp
-                val client0 = CloudClient(s.cloudBaseUrl, s.cloudKey, http)
-                if (prices.isEmpty() && client0.isVenice) prices = withContext(Dispatchers.IO) {
+                if (prices.isEmpty() && s.cloudBaseUrl.contains("venice.ai")) prices = withContext(Dispatchers.IO) {
                     http.get(s.cloudBaseUrl.trimEnd('/') + "/models")?.second?.let(CloudClient::parseVenicePrices).orEmpty()
                 }
                 val client = CloudClient(s.cloudBaseUrl, s.cloudKey, http, prices)
                 val research = Research(http, client, s.researchConfig(), budget, index)
-                var lastSpent = 0.0
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
                     onEvent = { e -> scope.launch(Dispatchers.Main) { onEvent(e) } },
-                    cancelled = { cancel })
-                history = agent.run(history, text.trim())
-                lastSpent = budget.spent
-                withContext(Dispatchers.Main) { taskSpent = lastSpent; recordSpend(lastSpent) }
+                    cancelled = { cancel },
+                    maxSteps = if (m == ChatMode.CHAT) 6 else 30,
+                    toolset = if (m == ChatMode.CHAT) Agent.CHAT_TOOLS else Agent.AGENT_TOOLS,
+                    systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
+                    workspace = workspace, runner = runner, imageLoader = AndroidTools::imageDataUrl)
+                history = agent.run(history, msg, images)
+                withContext(Dispatchers.Main) { taskSpent = budget.spent; recordSpend(budget.spent) }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) { error = e.message ?: e.toString(); recordSpend(budget.spent) }
             } finally {
-                withContext(Dispatchers.Main) { running = false; rows.replaceAll { if (it.running) it.copy(running = false) else it } }
+                withContext(Dispatchers.Main) {
+                    running = false; filesVersion++
+                    rows.replaceAll { if (it.running) it.copy(running = false) else it }
+                    saveChat()
+                }
             }
         }
+        return true
     }
 
     private fun onEvent(e: AgentEvent) {
@@ -92,6 +196,7 @@ class AgentSession(
                 val i = rows.indexOfLast { it.callId == e.agent + e.id }
                 val row = AgentRow(nextId++, Kind.NOTE, e.summary, e.name, e.agent, false, e.sources, e.agent + e.id)
                 if (i >= 0) rows[i] = row.copy(id = rows[i].id) else rows.add(row)
+                if (e.name in setOf("write_file", "edit_file", "delete_file")) filesVersion++
             }
             is AgentEvent.Spend -> taskSpent = e.usd
             is AgentEvent.Final -> rows.add(AgentRow(nextId++, Kind.MUSE, e.text))
@@ -99,6 +204,36 @@ class AgentSession(
         }
     }
 
-    /** Plain-text transcript of the last answer, for copy / vault / handoff. */
-    fun lastAnswer(): String = rows.lastOrNull { it.kind == Kind.MUSE }?.text.orEmpty()
+    // ------------------------------------------------------------ saved chats
+
+    private fun chatFile(id: Long) = File(chatsDir, "$id.json")
+
+    private fun saveChat() {
+        if (rows.isEmpty()) return
+        val title = rows.firstOrNull { it.kind == Kind.USER }?.text?.lineSequence()?.firstOrNull().orEmpty().take(70)
+        val o = JSONObject().put("id", chatId).put("title", title).put("time", System.currentTimeMillis()).put("mode", mode.name)
+            .put("rows", JSONArray(rows.map { it.toJson() })).put("history", JSONArray(history.map { it.toStore() }))
+        val id = chatId; val text = o.toString()
+        scope.launch(Dispatchers.IO) { runCatching { chatFile(id).writeText(text) } }
+        chats.removeAll { it.id == id }; chats.add(0, ChatSummary(id, title, System.currentTimeMillis(), mode))
+    }
+
+    private fun loadChatList(): List<ChatSummary> = chatsDir.listFiles { f -> f.extension == "json" }.orEmpty().mapNotNull { f ->
+        runCatching { val o = JSONObject(f.readText()); ChatSummary(o.getLong("id"), o.optString("title"), o.optLong("time"), ChatMode.valueOf(o.optString("mode", "AGENT"))) }.getOrNull()
+    }.sortedByDescending { it.time }
+
+    fun openChat(id: Long) {
+        if (running) return
+        val o = runCatching { JSONObject(chatFile(id).readText()) }.getOrNull() ?: return
+        rows.clear(); attachments.clear(); error = ""; taskSpent = 0.0
+        o.optJSONArray("rows")?.let { a -> for (i in 0 until a.length()) rows.add(AgentRow.fromJson(a.getJSONObject(i))) }
+        history = o.optJSONArray("history")?.let { a -> (0 until a.length()).map { chatMsgFromStore(a.getJSONObject(it)) } }.orEmpty()
+        chatId = id; mode = ChatMode.valueOf(o.optString("mode", "AGENT"))
+        nextId = maxOf(nextId, (rows.maxOfOrNull { it.id } ?: 0) + 1)
+    }
+
+    fun deleteChat(id: Long) {
+        chatFile(id).delete(); chats.removeAll { it.id == id }
+        if (id == chatId) newChat()
+    }
 }

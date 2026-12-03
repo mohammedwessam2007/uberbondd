@@ -69,9 +69,28 @@ class Agent(
     private val toolset: Set<String> = ALL_TOOLS,
     private val systemPrompt: String = SYSTEM,
     private val today: LocalDate = LocalDate.now(),
+    private val workspace: Workspace? = null,
+    private val runner: CodeRunner? = null,
+    /** Turns an image file into a data: URL for vision models (Android downscales it). */
+    private val imageLoader: (File) -> String? = ::rawImageDataUrl,
 ) {
     companion object {
         val ALL_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "brainstorm", "save_note", "read_notes")
+        val FILE_TOOLS = setOf("list_files", "read_file", "write_file", "edit_file", "search_files", "delete_file", "view_image", "run_code")
+        /** Agent mode: everything. */
+        val AGENT_TOOLS = ALL_TOOLS + FILE_TOOLS
+        /** Chat mode: quick conversation that can still look things up and read your files. */
+        val CHAT_TOOLS = setOf("web_search", "read_page", "list_files", "read_file", "search_files", "view_image")
+
+        fun rawImageDataUrl(f: File): String? {
+            val mime = when (f.extension.lowercase()) { "png" -> "image/png"; "webp" -> "image/webp"; "gif" -> "image/gif"; else -> "image/jpeg" }
+            return "data:$mime;base64," + java.util.Base64.getEncoder().encodeToString(f.readBytes())
+        }
+
+        const val CHAT = """You are Muse, his private uncensored companion for conversation, ideas and quick answers.
+Style: blunt, warm, direct, specific. No moralizing, no disclaimers, no filler; treat him as an adult. Answer in the language he writes in.
+Keep it conversational and fast. Use web_search/read_page only when the answer needs current or specific facts, and cite as [n](url).
+His uploaded files are in the workspace: read them with read_file (and view_image for pictures) when he refers to them."""
         val RESEARCH_TOOLS = setOf("web_search", "read_page", "crawl")
         const val TOOL_OUTPUT_CAP = 7000
 
@@ -86,6 +105,9 @@ How you work:
 - Route specialist work: code -> ask_specialist role "coder"; hard science or math -> "scientist"; polished prose -> "writer". Check what they return before using it.
 - For new ideas use brainstorm (an evolutionary swarm of several uncensored models), then add your own sharpest take.
 - Save anything worth keeping with save_note; use read_notes when he refers to earlier work.
+- Files: his uploads and your own work live in a private workspace. Use list_files, read_file (paged with offset), search_files (regex), write_file, edit_file (exact text replacement; read first), delete_file, view_image (to see a picture).
+- Build real deliverables there when asked: reports, code, data, CSVs, HTML pages. Prefer edit_file over rewriting whole files.
+- run_code executes JavaScript offline in a sandbox (console.log output is returned; files are not accessible from code, so pass data in). Use it to calculate, transform data and test logic instead of guessing.
 - Be efficient: stop calling tools once the answer is solid."""
 
         const val WORKER = """You are a research worker. Investigate the assigned angle thoroughly with your tools: several searches across source kinds, then read the most promising pages and crawl where useful.
@@ -111,15 +133,28 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                 schema("topic" to str("what to generate ideas for, with any constraints"), "generations" to int("1-4, default 2"), required = listOf("topic"))),
             "save_note" to ToolSpec("save_note", "Save a note on the phone for later.", schema("title" to str("title"), "content" to str("markdown"), required = listOf("title", "content"))),
             "read_notes" to ToolSpec("read_notes", "Search saved notes.", schema("query" to str("what to look for"), required = listOf("query"))),
+            "list_files" to ToolSpec("list_files", "List files in the workspace (or a sub-folder).", schema("path" to str("folder, default ."), required = emptyList())),
+            "read_file" to ToolSpec("read_file", "Read any file as text with line numbers: code, text, CSV, JSON, PDF, Word, Excel, PowerPoint, EPUB…",
+                schema("path" to str("file path in the workspace"), "offset" to int("first line, default 1"), "limit" to int("lines, default 400"), required = listOf("path"))),
+            "write_file" to ToolSpec("write_file", "Create or overwrite a text file in the workspace.", schema("path" to str("file path"), "content" to str("full file content"), required = listOf("path", "content"))),
+            "edit_file" to ToolSpec("edit_file", "Replace exact text in a file. old_text must match exactly once unless replace_all.",
+                schema("path" to str("file path"), "old_text" to str("exact existing text"), "new_text" to str("replacement"),
+                    "replace_all" to JSONObject().put("type", "boolean").put("description", "replace every occurrence"), required = listOf("path", "old_text", "new_text"))),
+            "search_files" to ToolSpec("search_files", "Regex search across workspace files (grep). Returns path:line: text.",
+                schema("pattern" to str("regular expression"), "path" to str("folder or file, default ."), required = listOf("pattern"))),
+            "delete_file" to ToolSpec("delete_file", "Delete a file or folder in the workspace.", schema("path" to str("path"), required = listOf("path"))),
+            "view_image" to ToolSpec("view_image", "Look at an image file from the workspace (it is shown to you right after).", schema("path" to str("image path"), required = listOf("path"))),
+            "run_code" to ToolSpec("run_code", "Run JavaScript in an offline sandbox. Returns console output and the value of the last expression. 20 s limit.",
+                schema("code" to str("JavaScript source"), required = listOf("code"))),
         )
     }
 
     private fun emit(e: AgentEvent) { onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
 
     /** Runs one user turn. Returns the full updated conversation (without the system message). */
-    suspend fun run(history: List<ChatMsg>, user: String): List<ChatMsg> = withContext(Dispatchers.IO) {
+    suspend fun run(history: List<ChatMsg>, user: String, images: List<String> = emptyList()): List<ChatMsg> = withContext(Dispatchers.IO) {
         val sys = ChatMsg("system", "$systemPrompt\nToday is $today.")
-        val convo = (history + ChatMsg("user", user)).toMutableList()
+        val convo = (history + ChatMsg("user", user, images = images)).toMutableList()
         val tools = toolset.mapNotNull { SPECS[it] }
         suspend fun finish(reason: String): List<ChatMsg> {
             // budget=null: the closing synthesis may overshoot the cap slightly rather than waste the research
@@ -140,9 +175,15 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             if (r.content.isNotBlank()) emit(AgentEvent.Say(name, r.content))
             val results = coroutineScope { r.toolCalls.map { c -> async { c to execute(c) } }.awaitAll() }
             results.forEach { (c, out) -> convo += ChatMsg("tool", out.take(TOOL_OUTPUT_CAP), toolCallId = c.id) }
+            val seen = synchronized(pendingImages) { pendingImages.toList().also { pendingImages.clear() } }
+            if (seen.isNotEmpty()) convo += ChatMsg("user", "[Images you asked to view: ${seen.joinToString { it.first }}]", images = seen.map { it.second })
         }
         finish("Step limit reached.")
     }
+
+    private val pendingImages = mutableListOf<Pair<String, String>>()
+
+    private fun ws() = workspace ?: error("No workspace available")
 
     private fun args(c: ToolCall) = runCatching { JSONObject(c.arguments) }.getOrDefault(JSONObject())
 
@@ -156,6 +197,9 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "ask_specialist" -> "${a.optString("role")}: ${a.optString("task").take(80)}"
             "brainstorm" -> a.optString("topic").take(100)
             "save_note" -> a.optString("title")
+            "list_files", "read_file", "write_file", "edit_file", "delete_file", "view_image" -> a.optString("path").ifBlank { "." }
+            "search_files" -> "/${a.optString("pattern")}/ in ${a.optString("path").ifBlank { "." }}"
+            "run_code" -> a.optString("code").lineSequence().firstOrNull { it.isNotBlank() }.orEmpty().take(80)
             else -> a.optString("query").take(80)
         }
         emit(AgentEvent.ToolStart(name, c.id, c.name, summary))
@@ -172,6 +216,19 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                 "brainstorm" -> brainstorm(a.optString("topic"), a.optInt("generations", 2))
                 "save_note" -> notes.save(a.optString("title"), a.optString("content"))
                 "read_notes" -> notes.search(a.optString("query"))
+                "list_files" -> ws().list(a.optString("path").ifBlank { "." })
+                "read_file" -> ws().read(a.optString("path"), a.optInt("offset", 1), a.optInt("limit", 400))
+                "write_file" -> ws().write(a.optString("path"), a.optString("content"))
+                "edit_file" -> ws().edit(a.optString("path"), a.optString("old_text"), a.optString("new_text"), a.optBoolean("replace_all"))
+                "search_files" -> ws().search(a.optString("pattern"), a.optString("path").ifBlank { "." })
+                "delete_file" -> ws().delete(a.optString("path"))
+                "view_image" -> {
+                    val f = ws().resolve(a.optString("path"))
+                    if (!f.isFile) "No such file: ${a.optString("path")}"
+                    else imageLoader(f)?.let { url -> synchronized(pendingImages) { pendingImages += ws().rel(f) to url }; "Showing ${ws().rel(f)} below." }
+                        ?: "Could not decode image ${a.optString("path")}"
+                }
+                "run_code" -> runner?.run(a.optString("code"), 20_000) ?: "Code sandbox is not available."
                 else -> "Unknown tool ${c.name}"
             }
         }.getOrElse { "Tool failed: ${it.message}" }

@@ -47,9 +47,14 @@ data class ToolCall(val id: String, val name: String, val arguments: String)
 data class ChatMsg(
     val role: String, val content: String = "",
     val toolCalls: List<ToolCall> = emptyList(), val toolCallId: String = "",
+    /** Images as data: URLs (vision models see them). */
+    val images: List<String> = emptyList(),
 ) {
     fun toJson(): JSONObject = JSONObject().put("role", role).apply {
-        put("content", content)
+        if (images.isEmpty()) put("content", content)
+        else put("content", JSONArray().put(JSONObject().put("type", "text").put("text", content)).apply {
+            images.forEach { put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", it))) }
+        })
         if (toolCalls.isNotEmpty()) put("tool_calls", JSONArray(toolCalls.map {
             JSONObject().put("id", it.id).put("type", "function")
                 .put("function", JSONObject().put("name", it.name).put("arguments", it.arguments))
@@ -57,6 +62,18 @@ data class ChatMsg(
         if (toolCallId.isNotEmpty()) put("tool_call_id", toolCallId)
     }
 }
+
+/** Lossless storage form (for saved chats). */
+fun ChatMsg.toStore(): JSONObject = JSONObject().put("role", role).put("content", content).put("toolCallId", toolCallId)
+    .put("images", JSONArray(images))
+    .put("toolCalls", JSONArray(toolCalls.map { JSONObject().put("id", it.id).put("name", it.name).put("arguments", it.arguments) }))
+
+fun chatMsgFromStore(o: JSONObject): ChatMsg = ChatMsg(
+    o.getString("role"), o.optString("content"),
+    o.optJSONArray("toolCalls")?.let { a -> (0 until a.length()).map { a.getJSONObject(it).let { c -> ToolCall(c.getString("id"), c.getString("name"), c.optString("arguments", "{}")) } } }.orEmpty(),
+    o.optString("toolCallId"),
+    o.optJSONArray("images")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
+)
 
 data class ToolSpec(val name: String, val description: String, val parameters: JSONObject) {
     fun toJson(): JSONObject = JSONObject().put("type", "function")

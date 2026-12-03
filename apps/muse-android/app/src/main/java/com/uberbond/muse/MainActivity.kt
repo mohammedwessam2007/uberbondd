@@ -383,7 +383,7 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
             label = { Text("Your SearXNG URL (JSON enabled)") }, singleLine = true)
 
         Section("Privacy")
-        Text("Network use: web search, and the Brain tab calls your chosen API with your key. Ideas, vault and settings stay in the app's private storage and are excluded from cloud backup.",
+        Text("Network use: web search, and the Brain tab calls your chosen API with your key. Ideas, vault, chats, workspace files and settings stay in the app's private storage and are excluded from cloud backup.",
             style = MaterialTheme.typography.bodySmall)
         Toggle("Hide from screenshots and recent-apps preview", s.secureScreen) { vm.update(s.copy(secureScreen = it)); applySecure(it) }
         Toggle("Require fingerprint / PIN to open", s.biometricLock) { vm.update(s.copy(biometricLock = it)) }

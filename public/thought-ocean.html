@@ -19,11 +19,14 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-se
 #lab{pointer-events:none}
 .ui{position:fixed;z-index:2}
 #head{top:calc(env(safe-area-inset-top,0px) + 18px);left:max(3vw,16px,env(safe-area-inset-left,0px));max-width:min(420px,calc(100vw - 32px))}
-h1{font:300 clamp(32px,4.4vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h1{font:300 clamp(24px,2.6vw,34px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
 .sub{color:var(--dim);margin:0 0 12px}
 #q{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 #q:focus{border-color:var(--rose)}
-#themes{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:280px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#tt{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));font:500 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;height:40px;cursor:pointer}
+#head .sub{font-size:13px}
+#q{max-width:300px}
+#themes{top:calc(env(safe-area-inset-top,0px) + 66px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:280px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .chip{flex:0 0 auto;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;text-align:left;font:14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;min-height:44px}
 .chip:hover,.chip.on{border-color:currentColor}
 .chip .dot{width:12px;height:12px;border-radius:50%}
@@ -38,7 +41,7 @@ h1{font:300 clamp(32px,4.4vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-sp
 #read .nb{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:14px Inter,sans-serif;padding:10px 0;cursor:pointer}
 #read .nb:hover{color:var(--rose)}
 #read .x{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:44px;height:36px;cursor:pointer;font-size:18px}
-#time{left:max(3vw,16px,env(safe-area-inset-left,0px));right:max(3vw,16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#time{left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 #play{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--rose);border:0;border-radius:9px;padding:0 14px;height:40px;cursor:pointer;white-space:nowrap}
 #when{font:500 14px Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
 #t{width:100%;accent-color:var(--rose);height:28px}
@@ -60,7 +63,8 @@ h1{font:300 clamp(32px,4.4vw,52px)/1.02 "Inter Tight",Inter,sans-serif;letter-sp
 <canvas id="gl" aria-label="3D nervous system of thoughts"></canvas>
 <canvas id="lab"></canvas>
 <div id="head" class="ui"><h1>Thought Ocean</h1><p class="sub" id="stats">Growing neurons…</p><input id="q" type="search" placeholder="Search your thoughts" autocomplete="off"></div>
-<div id="themes" class="ui"></div>
+<button id="tt" class="ui" type="button">Themes</button>
+<div id="themes" class="ui" hidden></div>
 <aside id="read" class="ui" hidden></aside>
 <div id="foot" class="ui"></div>
 <div id="time" class="ui"><button id="play" type="button">Replay</button><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Show thoughts up to this date"><span id="when"></span></div>
@@ -90,27 +94,27 @@ function cortexPoint(){
     let X=x*(.66+temporal),Y=y*(y<0?.46:.6),Z=z*.86;const d=fold*(.93+rnd()*.07);
     X*=d;Y*=d;Z*=d;X=Math.sign(X||1)*(.035+Math.abs(X));return [X,Y+.08,Z];}
 }
-const NC=PHONE?14000:24000;
+const NC=PHONE?60000:130000;
 for(let i=0;i<NC;i++){const p=cortexPoint();P.push({x:p[0],y:p[1],z:p[2],k:0})}
 const cortexEnd=P.length;
-for(let i=0;i<(PHONE?2000:4000);i++){const p=cortexPoint(),s=.25+rnd()*.6;P.push({x:p[0]*s,y:p[1]*s+.02,z:p[2]*s,k:1})}
-for(let i=0;i<(PHONE?3000:5000);i++){let x=gauss(),y=gauss(),z=gauss();const l=Math.hypot(x,y,z)||1;const r=.9+rnd()*.1+.05*Math.sin(60*y/l);P.push({x:x/l*.4*r,y:-.36+y/l*.17*r,z:-.52+z/l*.26*r,k:2})}
-for(let i=0;i<1500;i++){const t=rnd(),a=rnd()*6.283,r=(.085-.03*t)*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:-.18-t*.78,z:-.18-t*.16+Math.sin(a)*r,k:3})}
+for(let i=0;i<(PHONE?9000:20000);i++){const p=cortexPoint(),s=.25+rnd()*.6;P.push({x:p[0]*s,y:p[1]*s+.02,z:p[2]*s,k:1})}
+for(let i=0;i<(PHONE?12000:26000);i++){let x=gauss(),y=gauss(),z=gauss();const l=Math.hypot(x,y,z)||1;const r=.9+rnd()*.1+.05*Math.sin(60*y/l);P.push({x:x/l*.4*r,y:-.36+y/l*.17*r,z:-.52+z/l*.26*r,k:2})}
+for(let i=0;i<(PHONE?4000:8000);i++){const t=rnd(),a=rnd()*6.283,r=(.085-.03*t)*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:-.18-t*.78,z:-.18-t*.16+Math.sin(a)*r,k:3})}
 const cordTop=-.96,cordBot=-3.4;
-for(let i=0;i<1600;i++){const t=rnd(),a=rnd()*6.283,r=.035*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:cordTop+(cordBot-cordTop)*t,z:-.34-.1*Math.sin(t*3)+Math.sin(a)*r,k:4})}
+for(let i=0;i<(PHONE?4000:9000);i++){const t=rnd(),a=rnd()*6.283,r=.035*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:cordTop+(cordBot-cordTop)*t,z:-.34-.1*Math.sin(t*3)+Math.sin(a)*r,k:4})}
 const NERVE=[];
 function nerve(x,y,z,dx,dy,dz,len,depth){const steps=Math.floor(len*60);let px=x,py=y,pz=z;
   for(let s=0;s<steps;s++){dx+=(rnd()-.5)*.25;dy+=(rnd()-.5)*.15-.02;dz+=(rnd()-.5)*.25;const l=Math.hypot(dx,dy,dz);dx/=l;dy/=l;dz/=l;
     const nx=px+dx*.016,ny=py+dy*.016,nz=pz+dz*.016;NERVE.push([px,py,pz,nx,ny,nz,depth]);px=nx;py=ny;pz=nz;
-    if(s%7===0)P.push({x:px,y:py,z:pz,k:5});
+    if(s%3===0)P.push({x:px,y:py,z:pz,k:5});
     if(depth<3&&rnd()<.05)nerve(px,py,pz,dx+(rnd()-.5),dy,dz+(rnd()-.5),len*.55,depth+1)}}
 for(let y=cordTop-.08;y>cordBot;y-=PHONE?.18:.12)for(const side of[-1,1])nerve(side*.03,y,-.36,side,-.15,(rnd()-.5)*.6,.5+rnd()*.6,0);
 for(const side of[-1,1])for(let i=0;i<4;i++)nerve(side*.05,-.3-i*.1,-.1,side*.8,-.4,.6,.35,1);
 
 // dendrites: link each brain neuron to its nearest neighbours via a grid
-const DEN=[];{const cell=.05,grid=new Map(),key=(a,b,c)=>a+','+b+','+c;
+const DEN=[];{const cell=.035,grid=new Map(),key=(a,b,c)=>a+','+b+','+c;
   P.forEach((p,i)=>{if(p.k>3)return;const k=key(Math.floor(p.x/cell),Math.floor(p.y/cell),Math.floor(p.z/cell));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)});
-  P.forEach((p,i)=>{if(p.k>3||rnd()>.75)return;const cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),cz=Math.floor(p.z/cell);const best=[];
+  P.forEach((p,i)=>{if(p.k>3||rnd()>(PHONE?.35:.3))return;const cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),cz=Math.floor(p.z/cell);const best=[];
     for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)for(const j of grid.get(key(cx+a,cy+b,cz+c))||[]){if(j<=i)continue;const d=(P[j].x-p.x)**2+(P[j].y-p.y)**2+(P[j].z-p.z)**2;if(d<cell*cell)best.push([d,j])}
     best.sort((u,v)=>u[0]-v[0]);for(const [,j] of best.slice(0,2))DEN.push(i,j)})}
 
@@ -145,21 +149,21 @@ function load(data){
     members.forEach((n,q)=>{const j=near[Math.min(near.length-1,q*step)]?.[1]??best;used.add(j);n.x=P[j].x*1.01;n.y=P[j].y*1.01;n.z=P[j].z*1.01;n.color=HUES[i%HUES.length]})});
   for(const n of N)if(n.x===undefined){n.x=0;n.y=0;n.z=0;n.color='#ffffff'}
   neurons=layer(P.length+N.length);
-  P.forEach((p,i)=>{neurons.p.set([p.x,p.y,p.z],i*3);let col=[.62,.74,1],a=p.k===1?.10:p.k===5?.2:.16;const size=p.k===1?2.2:1.6;
+  P.forEach((p,i)=>{neurons.p.set([p.x,p.y,p.z],i*3);let col=[.55,.7,1],a=p.k===1?.075:p.k===5?.18:.11;const size=p.k===1?2:1.35;
     for(const tc of themeCenter.values()){const d=(p.x-tc.x)**2+(p.y-tc.y)**2+(p.z-tc.z)**2;if(d<.05){const w=(1-d/.05)*.75,h=rgb(tc.color);col=col.map((v,q)=>v*(1-w)+h[q]*w);a+=w*.12}}
     neurons.c.set([...col,a],i*4);neurons.m.set([size,0,rnd()],i*3)});
-  N.forEach((n,q)=>{const i=P.length+q;n.slot=i;neurons.p.set([n.x,n.y,n.z],i*3);neurons.c.set([...rgb(n.color),1],i*4);neurons.m.set([7+Math.sqrt(n.degree)*2.2,nt(n.ms),rnd()],i*3)});
+  N.forEach((n,q)=>{const i=P.length+q;n.slot=i;neurons.p.set([n.x,n.y,n.z],i*3);neurons.c.set([...rgb(n.color),1],i*4);neurons.m.set([9+Math.sqrt(n.degree)*2.6,nt(n.ms),rnd()],i*3)});
   upload(neurons);
   dens=layer(DEN.length+NERVE.length*2);let o=0;
-  for(let q=0;q<DEN.length;q++){const p=P[DEN[q]];dens.p.set([p.x,p.y,p.z],o*3);dens.c.set([.5,.62,1,.07],o*4);o++}
+  for(let q=0;q<DEN.length;q++){const p=P[DEN[q]];dens.p.set([p.x,p.y,p.z],o*3);dens.c.set([.5,.64,1,.055],o*4);o++}
   for(const s of NERVE){for(const e of[0,3]){dens.p.set([s[e],s[e+1],s[e+2]],o*3);dens.c.set([.55,.68,1,.22-s[6]*.05],o*4);o++}}
   upload(dens);
   const SEG=18;tractPaths=[];tracts=layer(links.length*SEG*2);o=0;
-  for(const l of links){const a=byId.get(l.source),b=byId.get(l.target),born=Math.max(nt(a.ms),nt(b.ms));const same=a.cluster===b.cluster;const pull=same?.82:.25;
+  for(const l of links){const a=byId.get(l.source),b=byId.get(l.target),born=Math.max(nt(a.ms),nt(b.ms));const same=a.cluster===b.cluster;const pull=same?1.12:.3;
     const mx=(a.x+b.x)/2*pull,my=(a.y+b.y)/2*pull+(same?0:.05),mz=(a.z+b.z)/2*pull;const pts=[];
     for(let s=0;s<=SEG;s++){const t=s/SEG,u=1-t;pts.push([u*u*a.x+2*u*t*mx+t*t*b.x,u*u*a.y+2*u*t*my+t*t*b.y,u*u*a.z+2*u*t*mz+t*t*b.z])}
     const ca=rgb(a.color),cb=rgb(b.color);
-    for(let s=0;s<SEG;s++)for(const e of[0,1]){const t=(s+e)/SEG;tracts.p.set(pts[s+e],o*3);tracts.c.set([ca[0]*(1-t)+cb[0]*t,ca[1]*(1-t)+cb[1]*t,ca[2]*(1-t)+cb[2]*t,same?.32:.18],o*4);tracts.m.set([0,born,0],o*3);o++}
+    for(let s=0;s<SEG;s++)for(const e of[0,1]){const t=(s+e)/SEG;tracts.p.set(pts[s+e],o*3);tracts.c.set([ca[0]*(1-t)+cb[0]*t,ca[1]*(1-t)+cb[1]*t,ca[2]*(1-t)+cb[2]*t,same?.22:.12],o*4);tracts.m.set([0,born,0],o*3);o++}
     tractPaths.push({pts,born})}
   upload(tracts);
   pulses=layer(PHONE?160:320);pulses.state=new Array(pulses.n).fill(null);upload(pulses);
@@ -168,7 +172,7 @@ function load(data){
   $('#stats').textContent=`${P.length.toLocaleString()} neurons · ${N.length} thoughts lit · ${data.themes.length} themes · ${rec} recurring${data.demo?' · demo data, an invented person':''}`;
   $('#empty').hidden=true;setTime(1000);
 }
-function applyFilter(){if(!neurons)return;for(const n of N){const on=(focus===null||n.cluster===focus)&&(!query||n.body.toLowerCase().includes(query)||n.keywords.some(k=>k.includes(query)));neurons.c[n.slot*4+3]=n===selected||on?1:.07;neurons.m[n.slot*3]=(7+Math.sqrt(n.degree)*2.2)*(n===selected?2.2:1)}
+function applyFilter(){if(!neurons)return;for(const n of N){const on=(focus===null||n.cluster===focus)&&(!query||n.body.toLowerCase().includes(query)||n.keywords.some(k=>k.includes(query)));neurons.c[n.slot*4+3]=n===selected||on?1:.07;neurons.m[n.slot*3]=(9+Math.sqrt(n.degree)*2.6)*(n===selected?2.2:1)}
   gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bc);gl.bufferSubData(gl.ARRAY_BUFFER,0,neurons.c);gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bm);gl.bufferSubData(gl.ARRAY_BUFFER,0,neurons.m)}
 
 function renderThemes(){const box=$('#themes');
@@ -180,7 +184,7 @@ function renderFoot(){const f=$('#foot');if(!G.proof){f.textContent='';return}
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(G.proof.root);$('#cp').textContent='Copied'}catch{$('#cp').textContent='Copy blocked'}}}
 
 // ---------- camera ----------
-const ASP0=innerWidth/innerHeight,DIST0=Math.max(2.5,Math.min(6,.85/(Math.min(1,ASP0)/2.2)+.4)),LIFT=ASP0<1?.06:-.08;
+const ASP0=innerWidth/innerHeight,DIST0=Math.max(1.55,Math.min(4.2,.62/(Math.min(1,ASP0)/2.2)+.1)),LIFT=ASP0<1?.02:-.02;
 let yaw=-.9,pitch=.18,dist=DIST0,auto=!reduce,playing=false,yawTarget=null,pitchTarget=null,W=1,H=1,dpr=1,mvp=new Float32Array(16);
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
@@ -233,6 +237,7 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
 const up=e=>{ptrs.delete(e.pointerId);if(moved<6&&G&&e.type==='pointerup'){const n=pick(e.clientX,e.clientY);if(n)openNode(n)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.9,Math.min(9,dist*Math.exp(e.deltaY*.0012)))},{passive:false});
+$('#tt').onclick=()=>{const t=$('#themes');t.hidden=!t.hidden;$('#tt').textContent=t.hidden?'Themes':'Close'};
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();applyFilter()});
 $('#t').addEventListener('input',e=>{playing=false;$('#play').textContent='Replay';setTime(Number(e.target.value))});
 $('#play').onclick=()=>{if(playing){playing=false;$('#play').textContent='Replay';return}if(Number($('#t').value)>=1000)setTime(0);playing=true;$('#play').textContent='Pause'};

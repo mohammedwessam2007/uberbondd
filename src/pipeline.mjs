@@ -25,6 +25,7 @@ import { selectFleetMailbox, dispatchSmtpFleetAccount } from './uberfleet.mjs';
 import { evaluateOutreachPersonalization } from './ubertruth-outreach.mjs';
 import { pollImapForwardingAccount } from './uberimap.mjs';
 import { verifiedDefectAuditItems } from './verified-defect-evidence.mjs';
+import { buildContraPaymentStep } from './contra-payment-step.mjs';
 import { probeInquiryPath } from './inquiry-path-probe.mjs';
 
 export class Pipeline {
@@ -1051,6 +1052,8 @@ export class Pipeline {
           offerId: prospect.offerDecision.offer.offerId,
           replyState
         });
+        const paymentStep = buildContraPaymentStep({ prospect, decision: asyncCloseDecision });
+        if (paymentStep) asyncCloseDecision = { ...asyncCloseDecision, paymentStep };
       }
       try {
         await this.store.add('replies', {

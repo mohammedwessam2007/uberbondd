@@ -12,9 +12,9 @@ crawl/audit → UberReply offer genome + prework artifact → UberTruth copy gua
 Baseline tests: pipeline-deliverability-guard 18/18, v9-admission 6/6, smtp-fleet 2/2, domain-mailbox-gate 3/3, revenue-singularity core 19/19, evidence bridge 8/8, lead-signal bridge 6/6.
 
 ## Next (in order, each with tests, dry-run only)
-1. Evidence: feed the verified-defect engine (inquiry-path-probe + self-verifying-findings) into the pipeline as the issue/evidence source instead of the generic audit, behind a flag; keep re-probe-before-claim.
-2. Sender: route sends through the UberWinnr adapter (3 healthy mailboxes as of Oct 4; re-verify) with the existing caps; fake transport in tests.
-3. Money: Contra invoice/project link step after a positive reply (contra-collection-readiness exists); UberEconomics snapshot per stage.
+1. DONE (commit 89616d8): Evidence: feed the verified-defect engine (inquiry-path-probe + self-verifying-findings) into the pipeline as the issue/evidence source instead of the generic audit, behind a flag; keep re-probe-before-claim.
+2. DONE (already wired, verified): Winnr credential import builds encrypted smtp-relay accounts that UberFleet sends through (src/uberwinnr-credential-import.mjs → uberfleet; winnr-runtime-bootstrap + server-core). Activation = host config (outbound.provider=smtp-relay, useEffectAdapter=true, imported creds) + owner approval. Original note: route sends through the UberWinnr adapter (3 healthy mailboxes as of Oct 4; re-verify) with the existing caps; fake transport in tests.
+3. PARTLY DONE: after YES/PRICE the pipeline attaches a ready-to-paste Contra project (src/contra-payment-step.mjs, owner creates it in the Contra app; no API, no payment authority). Remaining: UberEconomics per-stage snapshot. Original note: Contra invoice/project link step after a positive reply (contra-collection-readiness exists); UberEconomics snapshot per stage.
 4. End-to-end dry-run harness: fake prospect → evidence → eligibility → draft → gated (not sent) → simulated reply → suppression or invoice; one test proving the whole chain.
 5. Phone cockpit: extend the existing PWA (public/command-center.* + webmanifest + service worker) with a Money Queue: approve drafts, see replies, see cost per reply; installable on Android from the browser.
 6. Only then: owner-approved capped sending (start ~10/day).

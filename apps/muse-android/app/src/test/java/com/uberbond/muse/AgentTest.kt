@@ -185,4 +185,43 @@ class AgentTest {
         assertTrue(events.any { it is AgentEvent.Final })
         assertTrue(http.posts.last().optJSONArray("tools") == null)
     }
+
+    @Test fun freeWebSearchUsesDuckDuckGoAndMarginaliaNotVenice() {
+        val http = FakeHttp(mapOf(
+            "https://html.duckduckgo.com/html/" to res("ddg.html"),
+            "https://api2.marginalia-search.com/" to """{"results":[{"title":"Indie Mars blog","url":"https://mars.example/t3","description":"notes"}]}""",
+        )) { error("web search must not call the paid API") }
+        val cloud = CloudClient("https://api.venice.ai/api/v1", "k", http)
+        val r = Research(http, cloud, ResearchConfig(), Budget(1.0)).search("Tianwen-3 launch", listOf("web"))
+        assertEquals(setOf("https://en.wikipedia.org/wiki/Tianwen-3", "https://spacenews.com/tianwen-3/", "https://mars.example/t3"), r.map { it.url }.toSet())
+        assertTrue(r.first { "wikipedia" in it.url }.snippet.contains("2028"))
+        assertTrue(http.posts.isEmpty())
+        assertTrue(http.gets.any { it.contains("marginalia") })
+    }
+
+    @Test fun duckDuckGoBotCheckYieldsNothing() {
+        assertTrue(Research.parseDdg("<div class=\"anomaly-modal\">Unfortunately, bots use DuckDuckGo too.</div>").isEmpty())
+        assertEquals(2, Research.parseDdg(res("ddg.html")).size)   // ad link dropped
+    }
+
+    @Test fun paidWebSearchOnlyWhenSwitchedOn() {
+        val http = FakeHttp(emptyMap()) { JSONObject(res("venice_search.json")) }
+        val cloud = CloudClient("https://api.venice.ai/api/v1", "k", http)
+        Research(http, cloud, ResearchConfig(paidWebSearch = true), Budget(1.0)).search("x", listOf("web"))
+        assertEquals(1, http.posts.size)
+    }
+
+    @Test fun localIndexLearnsEveryPageReadAndSearchesOffline() {
+        val f = File(Files.createTempDirectory("idx").toFile(), "i.jsonl")
+        val body = "<title>Mycelium study</title><p>" + "Mycelium packaging degrades in about 45 days in home compost. ".repeat(8) + "</p>"
+        val http = FakeHttp(mapOf("https://a.example/" to body, "https://b.example/" to "<p>" + "Unrelated cooking notes about bread and ovens. ".repeat(8) + "</p>"))
+        val idx = LocalIndex(f)
+        val r = Research(http, null, ResearchConfig(), null, idx)
+        r.read("https://a.example/m", "mycelium"); r.read("https://b.example/c", "bread")
+        val again = LocalIndex(f)   // survives restart
+        assertEquals(2, again.size)
+        val hits = Research(FakeHttp(emptyMap()), null, ResearchConfig(), null, again).search("mycelium compost", listOf("local"))
+        assertEquals("https://a.example/m", hits.first().url)
+        assertEquals("Mycelium study", hits.first().title)
+    }
 }

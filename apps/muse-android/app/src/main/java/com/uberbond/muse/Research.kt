@@ -14,7 +14,9 @@ import java.util.concurrent.TimeUnit
  * search API's snippets.
  *
  * Sources:
- *  web     Venice web search (about $0.01 per query, 10 results with snippets)
+ *  web     free: DuckDuckGo's no-JavaScript HTML page + Marginalia (independent web index),
+ *          fetched from the phone itself. Venice web search (~$0.01/query) only if you switch it on.
+ *  local   Muse's own index: every page it has ever read, kept on the phone and searchable offline
  *  papers  OpenAlex (250M+ scholarly works) and arXiv, free
  *  code    GitHub repositories, free
  *  news    GDELT, free (1 request / 5 s)
@@ -26,6 +28,8 @@ import java.util.concurrent.TimeUnit
 data class ResearchConfig(
     val braveKey: String = "", val searxUrl: String = "", val marginaliaKey: String = "",
     val webSearchModel: String = "z-ai-glm-5-3-flash",
+    /** Also use Venice's paid web search (about $0.01 per query). Off: web search is free. */
+    val paidWebSearch: Boolean = false,
 )
 
 class Research(
@@ -33,9 +37,10 @@ class Research(
     private val cloud: CloudClient? = null,
     private val cfg: ResearchConfig = ResearchConfig(),
     private val budget: Budget? = null,
+    private val index: LocalIndex? = null,
 ) {
     companion object {
-        val KINDS = listOf("web", "papers", "code", "news", "forums", "wiki")
+        val KINDS = listOf("web", "papers", "code", "news", "forums", "wiki", "local")
         private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
         // ------------------------------------------------------------ parsers (pure)
@@ -72,6 +77,22 @@ class Research(
                     r.optString("pushed_at").take(10), "GitHub")
             }
         }.getOrDefault(emptyList())
+
+        /**
+         * Results from html.duckduckgo.com (the no-JavaScript page; its robots.txt allows all paths).
+         * If DuckDuckGo shows a bot check instead, this returns nothing: Muse never tries to get past it.
+         */
+        fun parseDdg(html: String): List<WebResult> {
+            if (html.contains("anomaly-modal") || html.contains("challenge-form")) return emptyList()
+            val snippets = Regex("""(?is)class="result__snippet"[^>]*>(.*?)</a>""").findAll(html).map { WebSearch.htmlToText(it.groupValues[1]) }.toList()
+            return Regex("""(?is)<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>""").findAll(html).mapIndexedNotNull { i, m ->
+                var href = m.groupValues[1].replace("&amp;", "&")
+                Regex("[?&]uddg=([^&]+)").find(href)?.let { href = java.net.URLDecoder.decode(it.groupValues[1], "UTF-8") }
+                if (href.startsWith("//")) href = "https:$href"
+                if (!href.startsWith("http") || "duckduckgo.com/y.js" in href) null   // skip ads
+                else WebResult(WebSearch.htmlToText(m.groupValues[2]), href, snippets.getOrElse(i) { "" }, "", "Web")
+            }.toList()
+        }
 
         fun parseMarginalia(json: String): List<WebResult> = runCatching {
             val arr = JSONObject(json).getJSONArray("results")
@@ -141,10 +162,11 @@ class Research(
         val q = query.trim().take(250); val k = kinds.ifEmpty { listOf("web") }.toSet()
         val jobs = buildList<() -> List<WebResult>> {
             if ("web" in k) {
-                add { webSearch(q) }
+                add { http.get("https://html.duckduckgo.com/html/?q=${enc(q)}")?.takeIf { it.first in 200..299 }?.second?.let(::parseDdg).orEmpty() }
+                add { getJson("https://api2.marginalia-search.com/search?count=8&query=${enc(q)}", mapOf("API-Key" to cfg.marginaliaKey.ifBlank { "public" }))?.let(::parseMarginalia).orEmpty() }
+                if (cfg.paidWebSearch) add { webSearch(q) }
                 if (cfg.braveKey.isNotBlank()) add { getJson("https://api.search.brave.com/res/v1/web/search?count=8&q=${enc(q)}", mapOf("X-Subscription-Token" to cfg.braveKey, "Accept" to "application/json"))?.let(WebSearch::parseBrave).orEmpty() }
                 if (cfg.searxUrl.isNotBlank()) add { getJson(cfg.searxUrl.trimEnd('/') + "/search?format=json&q=${enc(q)}")?.let(WebSearch::parseSearx).orEmpty() }
-                if (cfg.marginaliaKey.isNotBlank()) add { getJson("https://api2.marginalia-search.com/search?count=8&query=${enc(q)}", mapOf("API-Key" to cfg.marginaliaKey))?.let(::parseMarginalia).orEmpty() }
             }
             if ("papers" in k) {
                 add { getJson("https://api.openalex.org/works?per-page=6&search=${enc(q)}&select=id,title,publication_year,doi,cited_by_count,abstract_inverted_index")?.let(::parseOpenAlex).orEmpty() }
@@ -154,6 +176,7 @@ class Research(
             if ("news" in k) add { WebSearch.news(q) }
             if ("forums" in k) add { WebSearch.hackerNews(q) }
             if ("wiki" in k) add { WebSearch.wikipedia(q) }
+            if ("local" in k && index != null) add { index.search(q) }
         }
         val pool = Executors.newFixedThreadPool(jobs.size.coerceIn(1, 8))
         return try {
@@ -182,6 +205,7 @@ class Research(
         val (code, html) = http.get(url, maxBytes = 3_000_000, timeoutMs = 10_000) ?: return null
         if (code !in 200..299) return null
         val text = if (html.trimStart().startsWith("<")) WebSearch.htmlToText(html) else html
+        index?.add(url, Regex("(?is)<title[^>]*>(.*?)</title>").find(html)?.groupValues?.get(1)?.let(WebSearch::htmlToText).orEmpty(), text)
         return WebSearch.selectPassages(text, focus, budgetChars).ifBlank { null }?.let { it to html }
     }
 
@@ -210,5 +234,58 @@ class Research(
             }
         }
         return out
+    }
+}
+
+/**
+ * Muse's own search index: every page the agent reads is kept (text only, capped) in the app's
+ * private storage and becomes searchable offline with kind "local". It grows with use.
+ */
+class LocalIndex(private val file: java.io.File, private val maxDocs: Int = 3000) {
+    private data class Doc(val url: String, val title: String, val text: String, val time: Long)
+    private val docs = LinkedHashMap<String, Doc>()
+
+    private var lines = 0
+
+    init {
+        runCatching { file.forEachLine { l -> runCatching { val o = JSONObject(l); lines++
+            docs.remove(o.getString("u")); docs[o.getString("u")] = Doc(o.getString("u"), o.optString("t"), o.optString("x"), o.optLong("m")) } } }
+        while (docs.size > maxDocs) docs.remove(docs.keys.first())
+        if (lines > docs.size * 2 + 50) rewrite()
+    }
+
+    private fun json(d: Doc) = JSONObject().put("u", d.url).put("t", d.title).put("x", d.text).put("m", d.time).toString()
+
+    private fun rewrite() = runCatching {
+        file.parentFile?.mkdirs(); file.writeText(docs.values.joinToString("") { json(it) + "\n" }); lines = docs.size
+    }
+
+    val size get() = synchronized(this) { docs.size }
+
+    fun add(url: String, title: String, text: String): Unit = synchronized(this) {
+        if (text.length < 200) return
+        docs.remove(url); docs[url] = Doc(url, title.ifBlank { url }, text.take(12_000), System.currentTimeMillis())
+        while (docs.size > maxDocs) docs.remove(docs.keys.first())
+        // append-only; compact when old versions pile up
+        if (lines > docs.size * 2 + 50) rewrite()
+        else runCatching { file.parentFile?.mkdirs(); file.appendText(json(docs[url]!!) + "\n"); lines++ }
+    }
+
+    /** BM25-style ranking over titles and text. */
+    fun search(query: String, k: Int = 6): List<WebResult> = synchronized(this) {
+        val terms = Research.terms(query); if (terms.isEmpty() || docs.isEmpty()) return emptyList()
+        val n = docs.size.toDouble()
+        val lowered = docs.values.map { it to (it.title + " " + it.text).lowercase() }
+        val df = terms.associateWith { t -> lowered.count { it.second.contains(t) }.toDouble() }
+        lowered.map { (d, txt) ->
+            val len = txt.length / 6.0
+            val score = terms.sumOf { t ->
+                val tf = Regex(Regex.escape(t)).findAll(txt).count().toDouble(); if (tf == 0.0) 0.0
+                else Math.log(1 + (n - df[t]!! + 0.5) / (df[t]!! + 0.5)) * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * len / 800))
+            }
+            d to score
+        }.filter { it.second > 0 }.sortedByDescending { it.second }.take(k).map { (d, _) ->
+            WebResult(d.title, d.url, WebSearch.selectPassages(d.text, query, 600), "", "Saved page")
+        }
     }
 }

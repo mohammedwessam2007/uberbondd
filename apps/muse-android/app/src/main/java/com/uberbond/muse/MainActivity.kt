@@ -303,6 +303,9 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         RoleField("Brainstorm swarm (comma separated)", s.roleSwarm) { vm.update(s.copy(roleSwarm = it)) }
         TextButton(onClick = { val d = Settings(); vm.update(s.copy(roleBrain = d.roleBrain, roleCoder = d.roleCoder, roleScientist = d.roleScientist,
             roleWriter = d.roleWriter, roleCritic = d.roleCritic, roleSwarm = d.roleSwarm)) }) { Text("Reset models to defaults") }
+        Text("Internet search is free: DuckDuckGo, Marginalia, papers (OpenAlex, arXiv), GitHub, Hacker News, news and Wikipedia, all fetched by your phone. Every page read is kept in Muse's own offline index. You only pay for model tokens.",
+            style = MaterialTheme.typography.bodySmall)
+        Toggle("Also use Venice's paid web search (~\$0.01/search)", s.paidWebSearch) { vm.update(s.copy(paidWebSearch = it)) }
         OutlinedTextField(s.marginaliaKey, { vm.update(s.copy(marginaliaKey = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,
             label = { Text("Marginalia key (optional, free: indie/small web)") })
 

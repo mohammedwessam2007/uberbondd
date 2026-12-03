@@ -36,6 +36,8 @@ class AgentSession(
     @Volatile private var cancel = false
     private var nextId = System.currentTimeMillis()
     private var prices: Map<String, Pair<Double, Double>> = emptyMap()
+    /** Every page the agent reads, searchable offline. Loaded lazily off the main thread. */
+    private val index by lazy { LocalIndex(File(dir, "agent-index.jsonl")) }
 
     private val month get() = YearMonth.now().toString()
     val monthSpent get() = settings().spentThisMonth(month).toDouble()
@@ -66,7 +68,7 @@ class AgentSession(
                     http.get(s.cloudBaseUrl.trimEnd('/') + "/models")?.second?.let(CloudClient::parseVenicePrices).orEmpty()
                 }
                 val client = CloudClient(s.cloudBaseUrl, s.cloudKey, http, prices)
-                val research = Research(http, client, s.researchConfig(), budget)
+                val research = Research(http, client, s.researchConfig(), budget, index)
                 var lastSpent = 0.0
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
                     onEvent = { e -> scope.launch(Dispatchers.Main) { onEvent(e) } },

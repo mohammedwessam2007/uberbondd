@@ -79,7 +79,7 @@ class Agent(
 Style: blunt, direct and specific. No moralizing, no disclaimers, no corporate filler; treat him as an adult. Answer in the language he writes in.
 How you work:
 - Your built-in knowledge is frozen and may be outdated or wrong. For anything factual, current or specific, research with tools before answering.
-- Search broadly (several queries, several source kinds: web, papers, code, news, forums, wiki), then READ the best pages with read_page and crawl when a site is rich. Snippets are not evidence.
+- Search broadly (several queries, several source kinds: web, papers, code, news, forums, wiki, local), then READ the best pages with read_page and crawl when a site is rich. Snippets are not evidence.
 - For big or open questions call deep_research with 3 to 5 genuinely different angles; it runs parallel researchers.
 - Cross-check important claims across independent sources. Say plainly when sources disagree or evidence is thin.
 - Cite sources inline as [n](url).
@@ -97,7 +97,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         private fun int(desc: String) = JSONObject().put("type", "integer").put("description", desc)
 
         val SPECS = mapOf(
-            "web_search" to ToolSpec("web_search", "Search several sources at once. kinds: web, papers (OpenAlex+arXiv), code (GitHub), news, forums (Hacker News), wiki.",
+            "web_search" to ToolSpec("web_search", "Search several sources at once. kinds: web, papers (OpenAlex+arXiv), code (GitHub), news, forums (Hacker News), wiki, local (pages you already read, offline).",
                 schema("query" to str("search query"), "kinds" to JSONObject().put("type", "array").put("items", JSONObject().put("type", "string")).put("description", "source kinds, default [web]"), required = listOf("query"))),
             "read_page" to ToolSpec("read_page", "Fetch a web page and return the passages most relevant to focus.",
                 schema("url" to str("page url"), "focus" to str("what to look for"), required = listOf("url", "focus"))),

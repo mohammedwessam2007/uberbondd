@@ -56,10 +56,11 @@ data class Settings(
     val roleCritic: String = AgentRoles().critic,
     val roleSwarm: String = AgentRoles().swarm.joinToString(", "),
     val marginaliaKey: String = "",
+    val paidWebSearch: Boolean = false,
 ) {
     fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
         roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
-    fun researchConfig() = ResearchConfig(braveKey.trim(), searxUrl.trim(), marginaliaKey.trim())
+    fun researchConfig() = ResearchConfig(braveKey.trim(), searxUrl.trim(), marginaliaKey.trim(), paidWebSearch = paidWebSearch)
     /** Spend so far in the current calendar month (resets when the month changes). */
     fun spentThisMonth(month: String) = if (spentMonth == month) monthSpent else 0f
     fun bans(topic: String) = Antislop.forTopic(topic, antiSlopProse, antiSlopTropes, extraBans)
@@ -122,6 +123,7 @@ class Store(private val ctx: Context) {
             roleCritic = prefs.getString("roleCritic", d.roleCritic)!!,
             roleSwarm = prefs.getString("roleSwarm", d.roleSwarm)!!,
             marginaliaKey = prefs.getString("marginaliaKey", d.marginaliaKey)!!,
+            paidWebSearch = prefs.getBoolean("paidWebSearch", d.paidWebSearch),
         )
     }
 
@@ -145,7 +147,7 @@ class Store(private val ctx: Context) {
             .putFloat("monthSpent", s.monthSpent).putString("spentMonth", s.spentMonth)
             .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
             .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
-            .putString("marginaliaKey", s.marginaliaKey)
+            .putString("marginaliaKey", s.marginaliaKey).putBoolean("paidWebSearch", s.paidWebSearch)
             .apply()
     }
 

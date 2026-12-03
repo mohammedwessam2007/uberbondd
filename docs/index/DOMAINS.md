@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**758 files** — [root 3](ROOT.md) · [src 181](SRC.md) · [tests 212](TESTS.md) · [scripts 75](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
+**761 files** — [root 3](ROOT.md) · [src 182](SRC.md) · [tests 213](TESTS.md) · [scripts 76](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7), [`cognition-ledger`](../../src/cognition-ledger.mjs) (6)
 
@@ -155,7 +155,7 @@ Commands: `npm run absolute:quality:doctor` · `npm run apex:fqc:custodian-reque
 
 World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner.
 
-**201 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 43](CLAUDE.md) · [other 16](OTHER.md)
+**202 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 44](CLAUDE.md) · [other 16](OTHER.md)
 
 Most-imported modules: [`uberskills-core`](../../src/uberskills-core.mjs) (26), [`capability-genome-runtime`](../../src/capability-genome-runtime.mjs) (7), [`wallbreaker`](../../src/wallbreaker.mjs) (7), [`capability-genome-admission`](../../src/capability-genome-admission.mjs) (6), [`capability-genome-schema`](../../src/capability-genome-schema.mjs) (6), [`neural-exocortex-genome`](../../src/neural-exocortex-genome.mjs) (6), [`capability-graph`](../../src/capability-graph.mjs) (5), [`avengers-arsenal`](../../src/avengers-arsenal.mjs) (4)
 

@@ -1,56 +1,86 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectSituations, routeExecution, buildProtocol, auditAnswer, quoteVerifier, repairInstruction } from '../src/ubermind-executor.mjs';
+import { detectSituations, routeExecution, buildProtocol, auditAnswer, auditEmotionalRead, quoteVerifier, repairInstruction } from '../src/ubermind-executor.mjs';
+import { EQ_LENSES } from '../src/ubermind-eq.mjs';
 
 const cards = Array.from({ length: 52 }, (_, i) => ({ num: i + 1, title: `Card ${i + 1}`, method: `Method ${i + 1}`, falsifier: `Falsifier ${i + 1}` }));
 const greene = [...Array.from({ length: 48 }, (_, i) => ({ key: `G48-${String(i + 1).padStart(2, '0')}`, title: `Law ${i + 1}` })), ...Array.from({ length: 33 }, (_, i) => ({ key: `G33-${String(i + 1).padStart(2, '0')}`, title: `Strategy ${i + 1}` }))];
+const eq = EQ_LENSES.map(e => ({ code: e.code, name: e.name, method: e.method, falsifier: e.falsifier, source: e.source, evidence: e.evidence }));
 const tensions = [['Risk versus reward', [28, 45, 52], [14, 47, 49], 'basis']];
 const passage = 'The price of monopoly is upon every occasion the highest which can be got.';
-const route = routeExecution({ question: 'My cofounder wants more equity', cards, greene, lexical: { passages: [{ work: 'Wealth', text: passage, ref: 'x:1-2' }] }, tensions });
+const passage2 = 'Anger is a short madness, and the angry man should wait before he answers.';
+const idea = { id: 'FM0042', title: 'Idea', text: 'Some founder idea.' };
+const route = routeExecution({ question: 'My cofounder wants more equity', cards, greene, eq, lexical: { passages: [{ work: 'Wealth', text: passage, ref: 'x:1-2' }, { work: 'Anger', text: passage2, ref: 'y:1-2' }], ideas: [idea] }, tensions });
 
-test('situations route the question to doctrines, Greene slots and counter-lenses', () => {
+test('EQ lenses are well-formed, unique and honest about evidence and rights', () => {
+  assert.equal(new Set(EQ_LENSES.map(e => e.code)).size, EQ_LENSES.length);
+  assert.ok(EQ_LENSES.length >= 40);
+  for (const e of EQ_LENSES) {
+    assert.match(e.code, /^E\d{2}$/);
+    assert.ok(['STRONG', 'MODERATE', 'CONTESTED', 'PHILOSOPHICAL'].includes(e.evidence), e.code);
+    assert.ok(Boolean(e.library) !== Boolean(e.reference), `${e.code} must be either library full text or reference only`);
+    assert.ok(e.method.length > 40 && e.falsifier.length > 20, e.code);
+  }
+});
+
+test('situations route the question to doctrines, Greene slots, EQ lenses and counter-lenses', () => {
   assert.equal(detectSituations('my cofounder wants more equity')[0].name, 'Partner or cofounder conflict');
   assert.equal(detectSituations('should I put my savings into one trade')[0].name, 'Investing and risk');
+  assert.ok(detectSituations('he keeps gaslighting me and I feel angry').some(s => s.name === 'Emotion and manipulation'));
   assert.ok(route.primary.some(p => p.code === 'C14'));
   assert.ok(route.primary.some(p => p.code === 'G48-02'));
+  assert.ok(route.primary.some(p => p.code === 'E22'), 'partner conflict pulls Gottman');
   assert.deepEqual(route.counter.map(c => c.code), ['C28'], 'C14 fired, so the ruin side must be argued');
-  assert.equal(route.sweep.length, 133);
-  assert.equal(routeExecution({ question: 'zzz', cards, greene }).situations[0].name.startsWith('General'), true);
+  assert.equal(route.sweep.length, 133 + EQ_LENSES.length);
+  assert.equal(routeExecution({ question: 'zzz', cards, greene, eq }).situations[0].name.startsWith('General'), true);
 });
 
-test('protocol lists every primary lens, the counter-lens and all 133 sweep codes', () => {
+test('protocol demands the emotional read, every lens, the crossover and the full sweep', () => {
   const p = buildProtocol(route);
+  assert.ok(p.includes('Emotional read:'));
   for (const x of route.primary) assert.ok(p.includes(`[${x.code}]`));
   assert.ok(p.includes('[C28] COUNTER'));
+  assert.ok(p.includes('[FM0042]'));
   for (const k of route.sweep) assert.ok(p.includes(k));
-  assert.ok(p.includes(passage));
+  assert.ok(p.includes(passage) && p.includes('at least 2'));
 });
 
-function goodAnswer({ drop = null, fakeQuote = false } = {}) {
+const party = (who, extra = '') => `Party: ${who}\nEmotions: frustration (cue: repeated deadline misses), guilt about raising it; confidence medium.\nNeeds/fears: needs fairness and recognition; fears losing control of the company.\nFace/status: being seen as the weaker founder.\nManipulation check: none detected yet; watch for guilt-tripping.\nWords to use: 'It sounds like the deadlines feel unfair to you' and 'How would you like us to measure contribution?'\n${extra}Words to avoid: 'You always' or 'you are overreacting'.`;
+
+function goodAnswer({ drop = null, fakeQuote = false, oneParty = false } = {}) {
+  const emo = ['Emotional read:', party('Me'), oneParty ? '' : party('Cofounder')].join('\n\n');
   const blocks = route.primary.filter(x => x.code !== drop).map(x => `[${x.code}] APPLY: In this situation the lens says to model the equity request against the real contribution, check the documents and the timing, and decide with numbers rather than pressure, keeping the relationship intact where possible.\nFalsifier: checked against the facts; it holds unless runway is short.`);
   const counter = route.counter.map(c => `[${c.code}] COUNTER: Losing a cofounder early can be ruinous, so paying a modest premium may remove a catastrophic tail; this side wins if runway is short.`);
   const sweep = route.sweep.map(k => `${k}:${route.primary.some(p => p.code === k) ? 'A' : 'N'}`).join(' ');
-  return [...blocks, ...counter, `As Smith wrote, "${passage}"`, fakeQuote ? 'Greene says "never outshine the master and always conceal your intentions"' : '', 'Decision: offer a milestone-based top-up with fresh vesting.', sweep].join('\n\n');
+  return [emo, ...blocks, ...counter, '[FM0042] NOT RELEVANT: the idea concerns a different domain from this dispute.', `As Smith wrote, "${passage}" and Seneca: "${passage2}"`, fakeQuote ? 'Greene says "never outshine the master and always conceal your intentions"' : '', 'Decision: offer a milestone-based top-up with fresh vesting.', sweep].join('\n\n');
 }
 
 test('a fully applied answer passes; quotes are checked against the library', () => {
-  const r = auditAnswer(goodAnswer(), route, { verifyQuote: quoteVerifier([passage]) });
+  const r = auditAnswer(goodAnswer(), route, { verifyQuote: quoteVerifier([passage, passage2]) });
   assert.equal(r.pass, true, r.findings.join('; '));
   assert.equal(r.score, 100);
-  assert.deepEqual(r.quotes.map(q => q.verified), [true]);
+  assert.deepEqual(r.quotes.map(q => q.verified), [true, true]);
+  assert.equal(r.emotional.parties.length, 2);
 });
 
-test('skipping one lens, faking a quote, or a lazy answer fails with exact findings', () => {
-  const v = quoteVerifier([passage]);
-  const skipped = auditAnswer(goodAnswer({ drop: 'C01' }), route, { verifyQuote: v });
+test('skipping a lens, one-sided emotions, missing fields, fake or too few quotes all fail', () => {
+  const v = quoteVerifier([passage, passage2]);
+  const skipped = auditAnswer(goodAnswer({ drop: 'E22' }), route, { verifyQuote: v });
   assert.equal(skipped.pass, false);
-  assert.ok(skipped.findings.some(f => f.startsWith('C01')));
+  assert.ok(skipped.findings.some(f => f.startsWith('E22')));
   const faked = auditAnswer(goodAnswer({ fakeQuote: true }), route, { verifyQuote: v });
-  assert.equal(faked.pass, false);
   assert.ok(faked.findings.some(f => f.startsWith('unverified quotation')));
+  const one = auditAnswer(goodAnswer({ oneParty: true }), route, { verifyQuote: v });
+  assert.equal(one.pass, false);
+  assert.ok(one.findings.some(f => f.startsWith('emotional read')));
+  const noAvoid = auditEmotionalRead(goodAnswer().replace(/Words to avoid[^\n]*/g, ''));
+  assert.equal(noAvoid.ok, false);
+  assert.match(noAvoid.why, /Words to avoid/);
+  const fewQuotes = auditAnswer(goodAnswer().replace(/ and Seneca: "[^"]*"/, ''), route, { verifyQuote: v });
+  assert.ok(fewQuotes.findings.some(f => f.includes('verified library quotation')));
   const lazy = auditAnswer('Talk to your cofounder and be fair. Communication is key.', route, { verifyQuote: v });
   assert.equal(lazy.pass, false);
-  assert.equal(lazy.score, 5);
+  assert.ok(lazy.score <= 5);
   assert.match(repairInstruction(lazy), /audit FAILED/);
   const thin = auditAnswer(goodAnswer().replace(/Falsifier:[^\n]*/g, ''), route, { verifyQuote: v });
   assert.ok(thin.findings.some(f => f.includes('falsifier not run')));

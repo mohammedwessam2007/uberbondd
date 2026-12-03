@@ -76,7 +76,8 @@ test('brain data links every node by index and keeps 52 card hubs', { skip: !PAC
   const { model } = buildVault({ read, inventory: JSON.parse(read('SOURCE_INVENTORY.json').toString('utf8')), builtAt: '2026-12-03T00:00:00Z' });
   const brain = buildBrainData(model);
   assert.equal(brain.nodes.filter(n => n.k === 'card').length, 52);
-  assert.equal(brain.nodes.length, 52 + 890 + 81 + 6 + 11);
+  assert.equal(brain.nodes.length, 52 + 890 + 81 + 6 + 11 + 45 + model.extensions.length);
+  assert.equal(brain.nodes.filter(n => n.k === 'eq').length, 45);
   assert.ok(brain.links.every(([a, b]) => a >= 0 && b >= 0 && a < brain.nodes.length && b < brain.nodes.length && a !== b));
   assert.ok(brain.tensions.every(t => t.a.concat(t.b).every(i => brain.nodes[i].k === 'card')));
 });

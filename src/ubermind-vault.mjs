@@ -16,6 +16,7 @@
 // module never decides where output goes; the CLI refuses repository paths.
 import { createHash } from 'node:crypto';
 import { tokenize } from './thought-ocean.mjs';
+import { EQ_LENSES } from './ubermind-eq.mjs';
 
 export const UBERMIND_VAULT_VERSION = 'uberbond.ubermind-vault.v1';
 export const OMEGA_GROUPS = Object.freeze({ 'Ω47': [1, 16], 'Ω49': [17, 26], 'Ω50': [27, 32], 'Ω51': [33, 40], 'Ω52': [41, 52] });
@@ -328,6 +329,15 @@ const topTerms = (v, k) => [...v.entries()].sort((a, b) => b[1] - a[1] || a[0].l
  * Returns { files: Map<path, string|Buffer>, model } where model carries the
  * parsed records for validation and the retrieval index.
  */
+/** Reads pack/extensions/MANIFEST.json when the pack carries the extension library. */
+export function readExtensions(read) {
+  let raw;
+  try { raw = read('extensions/MANIFEST.json'); } catch { return null; }
+  const m = JSON.parse(raw.toString('utf8'));
+  if (!Array.isArray(m.works) || !m.works.every(w => Number.isInteger(w.pg) && /^extensions\/pg\d+\.txt$/.test(w.file) && /^[0-9a-f]{64}$/.test(w.sha256))) throw new Error('extensions/MANIFEST.json is malformed');
+  return m;
+}
+
 export function buildVault({ read, inventory, builtAt }) {
   const text = p => read(p).toString('utf8');
   const v7 = text(SOURCE.v7);
@@ -377,6 +387,20 @@ export function buildVault({ read, inventory, builtAt }) {
   // 13 Source Archive: byte-for-byte copies
   for (const f of inventory.files) put(`13 Source Archive/${f.path}`, read(f.path));
   for (const extra of ['SOURCE_INVENTORY.json', 'START_HERE.md', 'CLAUDE_MASTER_MISSION.md', 'UBERMIND_FULL_52_AND_BOOKS.md', SOURCE.proposed]) put(`13 Source Archive/${extra}`, read(extra));
+  // Optional public-domain extension library (pack/extensions/MANIFEST.json)
+  const extensions = readExtensions(read);
+  if (extensions) {
+    put('13 Source Archive/extensions/MANIFEST.json', read('extensions/MANIFEST.json'));
+    for (const w of extensions.works) put(`13 Source Archive/${w.file}`, read(w.file));
+    put('05 Books and Editions/Extension library.md', [
+      '---', 'id: "extension-library"', 'type: "edition-index"', 'evidence_level: "PRIMARY_SOURCE"', '---', '',
+      '# Extension library', '',
+      `${extensions.works.length} public-domain works added to the original pack for emotion, influence, self-mastery and power. Each is archived byte-for-byte in \`13 Source Archive/extensions/\` with its Project Gutenberg licence notice; hashes are in its MANIFEST.json and re-checked in the [[Validation report]].`, '',
+      '| Gutenberg # | Title | Author | SHA-256 |', '|---|---|---|---|',
+      ...extensions.works.map(w => `| ${w.pg} | ${w.title.replace(/\|/g, '/')} | ${w.author} | \`${w.sha256.slice(0, 16)}…\` |`), '',
+      'Rights: public domain in the USA per Project Gutenberg. Check local law before redistributing outside the USA.', ''
+    ].join('\n'));
+  }
 
   // 03 Doctrine Cards
   for (const c of cards) {
@@ -610,7 +634,9 @@ export function buildVault({ read, inventory, builtAt }) {
   ];
   put('ROUTER.json', JSON.stringify({ version: UBERMIND_VAULT_VERSION, builtAt, counts, entries: routerEntries }));
 
-  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries, ideaRelations } };
+  if (extensions) counts.extensions = extensions.works.length;
+  counts.eqLenses = EQ_LENSES.length;
+  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries, ideaRelations, extensions: extensions?.works || [] } };
 }
 
 // ---------------------------------------------------------------------------
@@ -663,6 +689,10 @@ export function validateVault({ model, files, inventory, readPack, readOut }) {
     if (okHash && Buffer.compare(out, pack) === 0) archiveOk += 1; else archiveBad.push(f.path);
   }
   check('archived sources match SOURCE_INVENTORY SHA-256 and bytes, byte-for-byte', archiveBad.length === 0, `${archiveOk}/${inventory.files.length}${archiveBad.length ? `; mismatched: ${archiveBad.join(', ')}` : ''}`);
+  if (model.extensions?.length) {
+    const bad = model.extensions.filter(w => { const out = readOut(`13 Source Archive/${w.file}`); return sha256(out) !== w.sha256 || out.length !== w.bytes || !/START OF (THE|THIS) PROJECT GUTENBERG/i.test(out.toString('utf8')); });
+    check('extension library archived byte-for-byte with Gutenberg markers', bad.length === 0, `${model.extensions.length - bad.length}/${model.extensions.length}${bad.length ? `; bad: ${bad.map(w => w.pg).join(', ')}` : ''}`);
+  }
   const recordedV7 = model.manifest.originalSourceFiles?.['UBERMIND_V7_SINGLE_PROJECT_SOURCE_890_PLUS_52.txt']?.sha256;
   const actualV7 = sha256(readPack(SOURCE.v7));
   checks.push({ name: 'V8 manifest\'s dated V7 hash vs the V7 file in this pack (informational)', ok: null, detail: recordedV7 === actualV7 ? 'matches' : `differs: manifest records ${recordedV7?.slice(0, 12)}…, pack file is ${actualV7.slice(0, 12)}…. The manifest describes an earlier V7 snapshot; the pack's inventory hash is authoritative here.` });
@@ -734,7 +764,7 @@ export const BRAIN_REGIONS = Object.freeze([
   { id: 'Ω47', label: 'Power, law & money' }, { id: 'Ω49', label: 'Conflict & control' },
   { id: 'Ω50', label: 'Systems & risk' }, { id: 'Ω51', label: 'Security & resilience' },
   { id: 'Ω52', label: 'Invention & markets' }, { id: 'Ω46', label: 'Human intelligence' },
-  { id: 'G', label: 'Greene router' }, { id: 'LIB', label: 'Library' }, { id: 'FM', label: 'Founder universe' }
+  { id: 'G', label: 'Greene router' }, { id: 'EQ', label: 'Emotional intelligence' }, { id: 'LIB', label: 'Library' }, { id: 'FM', label: 'Founder universe' }
 ]);
 
 /**
@@ -742,7 +772,7 @@ export const BRAIN_REGIONS = Object.freeze([
  * source and edition; links are the vault's typed relations. Each node keeps
  * the text the viewer retrieves on and quotes, so the page needs no network.
  */
-export function buildBrainData(model, { read = null, passageChars = [160, 340] } = {}) {
+export function buildBrainData(model, { read = null, passageChars = [160, 340], extensionChars = [380, 760] } = {}) {
   const works = read ? libraryWorks(model, read) : [];
   const regions = [...BRAIN_REGIONS, ...works.map(w => ({ id: w.id, label: w.title, kind: 'work' }))];
   const R = Object.fromEntries(regions.map((r, i) => [r.id, i]));
@@ -757,10 +787,12 @@ export function buildBrainData(model, { read = null, passageChars = [160, 340] }
   for (const g of model.greene) add(g.key, { id: g.key, k: 'greene', r: R.G, title: g.title, sub: g.book, text: clip(g.text.split('\n').slice(1).join(' ').replace(/\*\*/g, ''), 500), ref: `${SOURCE.greene}:${g.lineStart}-${g.lineEnd}` });
   for (const s of model.omega46Sources) add(`o${s.n}`, { id: `O46-${s.n}`, k: 'o46', r: R['Ω46'], title: s.title, sub: 'Ω46 primary source (reference only)', text: clip(s.rest, 400), trig: OMEGA46_TRIGGERS[s.n] || '', ref: `${SOURCE.research}:${s.line}` });
   for (const e of model.editions) add(`pg${e.pg}`, { id: `PG${e.pg}`, k: 'book', r: R[`W:PG${e.pg}`] ?? R.LIB, title: e.title, sub: `${e.author} · Gutenberg #${e.pg}${e.indexOnly ? ' · index only' : ''}`, text: `Full public-domain text preserved in the vault (05 Books and Editions/raw/PG${e.pg}.txt).`, ref: `${e.file}:${e.lineStart}-${e.lineEnd}` });
+  for (const w of model.extensions || []) add(`pg${w.pg}`, { id: `PG${w.pg}`, k: 'book', r: R[`W:PG${w.pg}`] ?? R.LIB, title: w.title, sub: `${w.author} · Gutenberg #${w.pg} · extension`, text: `Full public-domain text preserved in the vault (13 Source Archive/${w.file}).`, ref: `${w.file}:${w.startLine}-${w.endLine}` });
+  for (const e of EQ_LENSES) add(e.code, { id: e.code, k: 'eq', r: R.EQ, title: e.name, sub: `${e.source} · evidence ${e.evidence}${e.library ? ` · full text #${e.library}` : ' · reference only'}`, method: e.method, falsifier: e.falsifier, trig: e.triggers, use: e.use, evidence: e.evidence, source: e.source });
   // Passages: every work cut into short, quotable passages with exact line refs.
   const passageStart = nodes.length;
   for (const w of works) {
-    const chunks = chunkPassages(w.text, w.firstLine, passageChars);
+    const chunks = chunkPassages(w.text, w.firstLine, w.extension ? extensionChars : passageChars);
     chunks.forEach((c, k) => add(`${w.id}#${k}`, { id: `${w.short}·${k + 1}`, k: 'passage', r: R[w.id], title: w.title, sub: `${w.author} · passage ${k + 1} of ${chunks.length}`, text: c.text, ref: `${w.file}:${c.lineStart}-${c.lineEnd}`, seq: k ? nodes.length - 1 : -1 }));
   }
   const link = (a, b, w, t) => { if (index.has(a) && index.has(b)) links.push([index.get(a), index.get(b), Number(w.toFixed(3)), t]); };
@@ -775,7 +807,7 @@ export function buildBrainData(model, { read = null, passageChars = [160, 340] }
   for (const [, [a, b]] of Object.entries(OMEGA_GROUPS)) for (let x = a; x < b; x += 1) link(`c${x}`, `c${x + 1}`, 0.3, 'part-of');
   // passage -> doctrine wiring: lexical similarity, strongest few thousand only
   if (nodes.length > passageStart) {
-    const cardIdx = nodes.map((n, i) => (n.k === 'card' ? i : -1)).filter(i => i >= 0);
+    const cardIdx = nodes.map((n, i) => (n.k === 'card' || n.k === 'eq' ? i : -1)).filter(i => i >= 0);
     const docs = [...cardIdx.map(i => [nodes[i].title, nodes[i].method, nodes[i].falsifier, nodes[i].founder, nodes[i].trig].join('\n')), ...nodes.slice(passageStart).map(n => n.text)];
     const vecs = tfidf(docs, { stems: true });
     const best = [];
@@ -785,7 +817,7 @@ export function buildBrainData(model, { read = null, passageChars = [160, 340] }
       if (top >= 0 && ts >= 0.07) best.push([passageStart + p - cardIdx.length, cardIdx[top], ts]);
     }
     best.sort((a, b) => b[2] - a[2]);
-    for (const [pi, ci, sc] of best.slice(0, 1800)) links.push([pi, ci, Number(sc.toFixed(3)), 'applies-to']);
+    for (const [pi, ci, sc] of best.slice(0, 3200)) links.push([pi, ci, Number(sc.toFixed(3)), 'applies-to']);
   }
   for (const n of nodes) if (n.home) { n.home = index.get(n.home); }
   return {
@@ -803,6 +835,10 @@ export function libraryWorks(model, read) {
     if (e.indexOnly) continue;
     const text = read(e.file).toString('utf8');
     works.push({ id: `W:PG${e.pg}`, title: e.title, author: e.author, short: short(e.title), file: e.file, firstLine: e.gutenbergStartLine + 1, text: slice(text, e.gutenbergStartLine + 1, e.gutenbergEndLine - 1) });
+  }
+  for (const w of model.extensions || []) {
+    const text = read(w.file).toString('utf8');
+    works.push({ id: `W:PG${w.pg}`, title: w.title, author: w.author, short: short(w.title), file: w.file, firstLine: w.startLine + 1, text: slice(text, w.startLine + 1, w.endLine - 1), extension: true });
   }
   const whole = (id, title, author, file) => { const t = read(file).toString('utf8'); works.push({ id, title, author, short: short(title), file, firstLine: 1, text: t }); };
   whole('W:RES', 'Modern research Ω46–Ω52', 'UberMind research', SOURCE.research);

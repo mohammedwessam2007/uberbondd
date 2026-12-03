@@ -32,7 +32,9 @@ function loadLibrary() {
   const num = i => Number(nodes[i].id.slice(1));
   const tensions = brain.tensions.map(t => [t.title, t.a.map(num), t.b.map(num), t.basis]);
   const passages = nodes.filter(n => n.k === 'passage');
-  return { brain, router, cards, greene, o46, tensions, passages };
+  const eq = nodes.filter(n => n.k === 'eq').map(n => ({ code: n.id, name: n.title, method: n.method, falsifier: n.falsifier, source: n.source, evidence: n.evidence, trig: n.trig }));
+  const ideas = new Map(nodes.filter(n => n.k === 'idea').map(n => [n.id, n]));
+  return { brain, router, cards, greene, o46, eq, ideas, tensions, passages };
 }
 
 /** Inverted index over passages, cached next to the vault. */
@@ -64,15 +66,23 @@ function searchPassages(lib, question, k = 5) {
   return [...scores].sort((a, b) => b[1] - a[1]).slice(0, k).filter(([, s]) => s > 0.1).map(([i]) => { const p = lib.passages[i]; return { work: `${p.title} (${p.sub.split(' · ')[0]})`, text: p.text, ref: p.ref }; });
 }
 
+/** Emotional-intelligence lenses whose triggers or name share words with the question. */
+function matchEq(lib, question) {
+  const q = new Set(words(question));
+  return lib.eq.map(e => ({ code: e.code, s: words(`${e.trig} ${e.trig} ${e.name}`).filter(w => q.has(w)).length })).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.code);
+}
+
 export function routeQuestion(question, lib = loadLibrary()) {
-  const r = retrieve(lib.router, question, { cards: 5, greene: 4, omega46: 2, ideas: 0 });
+  const r = retrieve(lib.router, question, { cards: 5, greene: 4, omega46: 2, ideas: 3 });
   const lexical = {
     cards: r.cards.filter(c => c.score >= 0.05).map(c => Number(c.id.split('-').pop())),
     greene: r.greene.filter(g => g.score >= 0.05).map(g => g.id.replace('greene-', '').toUpperCase()),
     o46: r.omega46.filter(o => o.score >= 0.04).map(o => Number(o.id.split('-').pop())),
-    passages: searchPassages(lib, question)
+    eq: matchEq(lib, question),
+    ideas: r.ideas.filter(i => i.score >= 0.1).map(i => { const n = lib.ideas.get(`FM${i.id.split('-').pop()}`); return n ? { id: n.id, title: n.title, text: n.text } : null; }).filter(Boolean),
+    passages: searchPassages(lib, question, 6)
   };
-  return routeExecution({ question, cards: lib.cards, greene: lib.greene, o46: lib.o46, lexical, tensions: lib.tensions });
+  return routeExecution({ question, cards: lib.cards, greene: lib.greene, o46: lib.o46, eq: lib.eq, lexical, tensions: lib.tensions });
 }
 
 function auditWithLibrary(answer, route, lib = loadLibrary()) {

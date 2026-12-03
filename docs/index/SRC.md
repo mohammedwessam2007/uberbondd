@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1147 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1148 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 46
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 77
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 67
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 181
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 182
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 49
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 100
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 39
@@ -469,6 +469,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-cognitive-residual-economics.mjs`](../../src/ubermind-cognitive-residual-economics.mjs) — Planning model of fidelity portfolio keeping unproved work on Opus while assuming exact reuse · **Use:** estimate residual frontier cost _(tested; no static importers)_
 - [`ubermind-conditional-agent-optimizer.mjs`](../../src/ubermind-conditional-agent-optimizer.mjs) — Cost model with event-triggered optional specialists and worst-case all-triggered bound · **Use:** cheaper agent mesh via conditional specialists _(tested; imported by 1)_
 - [`ubermind-exact-source-work.mjs`](../../src/ubermind-exact-source-work.mjs) — Materializes and re-hashes exact JSON-pointer answers from currently read sources, append-only lineage, no duplicate inflation · **Use:** deterministic source-verification work accounting _(tested; imported by 3)_
+- [`ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 1)_
 - [`ubermind-five-hour-quality-budget.mjs`](../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots · **Use:** measure Pro usage savings experiment _(tested; no static importers)_
 - [`ubermind-five-percent-compression-gate.mjs`](../../src/ubermind-five-percent-compression-gate.mjs) — Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-bounded route planning · **Use:** check feasibility of 5% usage target _(tested; imported by 1)_
 - [`ubermind-jev-pending-doctor.mjs`](../../src/ubermind-jev-pending-doctor.mjs) — Read-only inspector of pending Jev claims and their settlement states without re-dispatch · **Use:** prevent duplicate paid Jev dispatches _(tested; imported by 1)_
@@ -481,7 +482,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-real-work-counter.mjs`](../../src/ubermind-real-work-counter.mjs) — Reconciles the Infinite Opus runtime counting a completion only with a durable task result and matching trusted execution receipt; no savings claim. · **Use:** Honest counter of real completed work _(tested; imported by 2)_
 - [`ubermind-sealed-reference-bridge.mjs`](../../src/ubermind-sealed-reference-bridge.mjs) — Summarizes historical sealed reference results as guidance for what to test next, not as fresh authenticated provider proof. · **Use:** Bridge older sealed results into new trial planning _(tested; imported by 1)_
 - [`ubermind-strategy-brief.mjs`](../../src/ubermind-strategy-brief.mjs) — Deterministic zero-inference selector compiling pointers to strategic evidence sources; no verdict, no model call, no book upload. · **Use:** Retrieve relevant doctrine sources for a strategic decision _(tested; imported by 1)_
-- [`ubermind-vault.mjs`](../../src/ubermind-vault.mjs) — UberMind vault compiler: turns the UberMind source pack into a lossless, _(matched by name only; tested; imported by 1)_
+- [`ubermind-vault.mjs`](../../src/ubermind-vault.mjs) — UberMind vault compiler: turns the UberMind source pack into a lossless, _(matched by name only; tested; imported by 2)_
 - [`ubermind-w40-evidence-first-task-compiler.mjs`](../../src/ubermind-w40-evidence-first-task-compiler.mjs) — Compiles a bounded routing proposal from caller-supplied mission facts, sending novelty or critical work to Opus immediately and keeping independent teams off without proof. · **Use:** Route tasks to models in Claude Code usage _(tested; imported by 2)_
 - [`ubermind-w41-proof-constrained-route-auction.mjs`](../../src/ubermind-w41-proof-constrained-route-auction.mjs) — Research sandbox auctioning minimal-cost routes that are quality-admissible per caller-attested receipts, never downgrading an explicit frontier route. · **Use:** Compare candidate model routes by cost under quality evidence _(tested; imported by 1)_
 - [`unified-cognition-ledger-bridge.mjs`](../../src/unified-cognition-ledger-bridge.mjs) — Derives unified cognition month and history from the cognition ledger and unified ledger. · **Use:** Monthly cognition cost view _(tested; imported by 1)_

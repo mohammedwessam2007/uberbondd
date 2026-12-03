@@ -6,11 +6,11 @@ Claude Code project instructions, skills, agents and settings.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**43 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**44 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
-- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 43
+- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 44
 
 ## Capability Genome, skills and Wallbreaker
 
@@ -18,6 +18,7 @@ Claude Code project instructions, skills, agents and settings.
 - [`.claude/agents/ubermind-haiku-scout.md`](../../.claude/agents/ubermind-haiku-scout.md) — Haiku subagent definition limited to Read/Grep/Glob, omitting CLAUDE.md, returning at most 8 evidence lines for bounded source lookups. · **Use:** cheap read-only source lookup to save main-session context
 - [`.claude/agents/ubermind-opus-frontier-judge.md`](../../.claude/agents/ubermind-opus-frontier-judge.md) — Opus subagent definition invoked only for novel high-consequence reasoning or unresolved contradictions; read-only, no shell, no fan-out. · **Use:** on-demand frontier judgment for hard contradictions
 - [`.claude/agents/ubermind-sonnet-falsifier.md`](../../.claude/agents/ubermind-sonnet-falsifier.md) — Sonnet read-only falsifier subagent that seeks counterexamples to a diff after native tests, returning FALSIFIED/NO_COUNTEREXAMPLE/BLOCKED. · **Use:** independent regression/safety check before acceptance
+- [`settings.json`](../../.claude/settings.json) _(matched by name only)_
 - [`.claude/skills/agent-reach/SKILL.md`](../../.claude/skills/agent-reach/SKILL.md) — Project skill wrapping upstream Agent Reach as a public read-only research router, gated by the external capability control plane; denies login/CAPTCHA bypass. · **Use:** lawful public web/social research for Prometheus world sensing
 - [`.claude/skills/agent-reach/references/career.md`](../../.claude/skills/agent-reach/references/career.md) — Agent Reach reference limiting job/hiring research to public postings; forbids contact inference, messaging or applications. · **Use:** rules for public hiring-signal research
 - [`.claude/skills/agent-reach/references/dev.md`](../../.claude/skills/agent-reach/references/dev.md) — Agent Reach reference: prefer connected GitHub tools; record repo/ref/license/mechanism for any donor repository; no automatic vendoring. · **Use:** rules for public software scouting

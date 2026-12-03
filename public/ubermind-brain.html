@@ -162,15 +162,15 @@ async function indexDocs(){IX=[];for(const group of[N.map((n,i)=>i).filter(i=>N[
   const POST=new Map();for(let k=0;k<L;k++){const v=vec(T[k],IDF);for(const [w,x] of v){let a=POST.get(w);if(!a)POST.set(w,a=[]);a.push(group[k],x)}if(k%3000===2999)await new Promise(r=>setTimeout(r))}
   IX.push({IDF,POST})}
   ready=true;statsLine();const pend=$('#q').dataset.pending;if(pend){delete $('#q').dataset.pending;fire(pend)}}
-const KF={card:1.25,o46:1.1,idea:1,greene:1,book:1,passage:.9};
+const KF={card:1.25,eq:1.25,o46:1.1,idea:1,greene:1,book:1,passage:.9};
 function retrieve(q){const qt=toks(q);const base=new Float32Array(N.length);let terms=new Set();for(const {IDF,POST} of IX){const qv=vec(qt,IDF);for(const [w,x] of qv){terms.add(w);const a=POST.get(w);if(a)for(let k=0;k<a.length;k+=2)base[a[k]]+=x*a[k+1]}}
   for(let i=0;i<N.length;i++)if(base[i])base[i]*=KF[N[i].k]||1;
   const act=Float32Array.from(base);for(let i=0;i<N.length;i++){if(!base[i])continue;for(const [j,w] of adj[i])act[j]=Math.max(act[j],(base[j]||0)+.45*base[i]*w)}
   const top=(k,c,min)=>N.map((n,i)=>[i,act[i],base[i]]).filter(([i,a,b])=>N[i].k===k&&b>0&&a>=min).sort((x,y)=>y[1]-x[1]).slice(0,c);
-  const cards=top('card',5,.04),ideas=top('idea',4,.06),greene=top('greene',3,.05),o46=top('o46',2,.04),books=top('book',2,.03),passages=top('passage',6,.1);
-  const fired=new Set([...cards,...ideas,...greene,...o46,...books,...passages].map(x=>x[0]));
+  const cards=top('card',5,.04),eq=top('eq',5,.04),ideas=top('idea',4,.06),greene=top('greene',3,.05),o46=top('o46',2,.04),books=top('book',2,.03),passages=top('passage',6,.1);
+  const fired=new Set([...cards,...eq,...ideas,...greene,...o46,...books,...passages].map(x=>x[0]));
   let counter=null;for(const t of D.tensions){const inA=t.a.some(i=>fired.has(i)),inB=t.b.some(i=>fired.has(i));if(inA!==inB){const other=(inA?t.b:t.a).slice().sort((x,y)=>act[y]-act[x])[0];counter={t,node:other};break}}
-  let max=1e-6;for(const x of act)if(x>max)max=x;return{q,terms:[...terms],cards,ideas,greene,o46,books,passages,counter,act,max}}
+  let max=1e-6;for(const x of act)if(x>max)max=x;return{q,terms:[...terms],cards,eq,ideas,greene,o46,books,passages,counter,act,max}}
 
 // ---------- data ----------
 let D=null,N=[],adj=[],neurons,dens,tracts,pulses,regionCenter=[],focusRegion=null,result=null,selected=null;
@@ -197,11 +197,18 @@ function load(data){
     const j=cand.length?cand[0][1]:rc.near[0];used.add(j);Object.assign(n,{x:P[j].x*1.008,y:P[j].y*1.008,z:P[j].z*1.008})}
   // passages: each work grows outward from its centre in reading order, through cortex and inner tissue
   const free=[];for(let j=0;j<innerEnd;j++)if(!used.has(j))free.push(j);const taken=new Uint8Array(P.length);
-  regionCenter.forEach((rc,ri)=>{if(rc.kind!=='work')return;const ps=N.filter(n=>n.r===ri&&n.k==='passage');if(!ps.length)return;
-    const cand=[];for(const j of free){if(taken[j])continue;cand.push([(P[j].x-rc.x)**2+(P[j].y-rc.y)**2+(P[j].z-rc.z)**2,j])}cand.sort((a,b)=>a[0]-b[0]);
-    const stride=PHONE?2:3;ps.forEach((n,q)=>{const j=cand[Math.min(q*stride,cand.length-1)][1];taken[j]=1;const e=P[j].k===1?1:1.004;Object.assign(n,{x:P[j].x*e,y:P[j].y*e,z:P[j].z*e})})});
+  const W=regionCenter.map((rc,ri)=>rc.kind==='work'?ri:-1).filter(x=>x>=0),cell=new Map(W.map(ri=>[ri,[]]));
+  const need=new Map(W.map(ri=>[ri,0]));for(const n of N)if(n.k==='passage')need.set(n.r,need.get(n.r)+1);
+  const wsum=[...need.values()].reduce((a,b)=>a+b,0)||1;
+  // each free point joins the nearest work, weighted so big works claim bigger territories
+  for(const j of free){let best=-1,bd=1e9;for(const ri of W){const rc=regionCenter[ri];const d=((P[j].x-rc.x)**2+(P[j].y-rc.y)**2+(P[j].z-rc.z)**2)/Math.cbrt(need.get(ri)/wsum*W.length+.05);if(d<bd){bd=d;best=ri}}if(best>=0)cell.get(best).push(j)}
+  for(const ri of W){const rc=regionCenter[ri];const ps=N.filter(n=>n.r===ri&&n.k==='passage');if(!ps.length)continue;
+    const cand=cell.get(ri).map(j=>[(P[j].x-rc.x)**2+(P[j].y-rc.y)**2+(P[j].z-rc.z)**2,j]).sort((a,b)=>a[0]-b[0]);if(!cand.length)cand.push([0,free[0]]);
+    const stride=Math.max(1,Math.min(PHONE?2:3,Math.floor(cand.length/ps.length)));
+    ps.forEach((n,q)=>{const t=q*stride;const j=cand[t%cand.length][1];const lap=Math.floor(t/cand.length);const e=(P[j].k===1?1:1.004)+lap*.006;const jit=lap?.012:0;
+      Object.assign(n,{x:P[j].x*e+(rnd()-.5)*jit,y:P[j].y*e+(rnd()-.5)*jit,z:P[j].z*e+(rnd()-.5)*jit})})}
   N.forEach((n,i)=>{const col=rgb(regionCenter[n.r].color);n.col=n.k==='idea'?(n.home==null?[1,.86,.55]:mix(col,[1,.93,.72],.55)):n.k==='book'?mix(col,[1,1,1],.35):n.k==='passage'?mix(col,[1,1,1],.15):col;
-    n.size=n.k==='card'?24:n.k==='o46'||n.k==='book'?16:n.k==='greene'?9:n.k==='passage'?3:n.home==null?4.5:6;n.alpha=n.k==='passage'?.2:1});
+    n.size=n.k==='card'?24:n.k==='eq'?18:n.k==='o46'||n.k==='book'?16:n.k==='greene'?9:n.k==='passage'?3:n.home==null?4.5:6;n.alpha=n.k==='passage'?.2:1});
   neurons=layer(P.length+N.length);
   P.forEach((p,i)=>{neurons.p.set([p.x,p.y,p.z],i*3);let col=[.55,.7,1],a=p.k===1?.07:p.k===5?.17:.1;const size=p.k===1?2:1.35;
     for(const rc of regionCenter){const d=(p.x-rc.x)**2+(p.y-rc.y)**2+(p.z-rc.z)**2;if(d<.06){const w=(1-d/.06)*.7;col=mix(col,rgb(rc.color),w);a+=w*.1}}
@@ -221,7 +228,7 @@ function load(data){
   pulses=layer(PHONE?220:420);pulses.state=new Array(pulses.n).fill(null);upload(pulses);
   renderRegions();$('#stats').textContent=`Indexing ${N.length.toLocaleString()} knowledge neurons…`;setTimeout(indexDocs,50);
   $('#empty').hidden=true;renderExamples()}
-function statsLine(){const c=D.counts;$('#stats').textContent=`${(P.length+N.length).toLocaleString()} neurons · ${N.length.toLocaleString()} hold knowledge: ${c.passages.toLocaleString()} book passages, ${c.ideas} founder ideas, ${c.cards} doctrines, ${c.greene} Greene, ${c.omega46Sources} Ω46 · ${(D.links.length+c.passages).toLocaleString()} connections`}
+function statsLine(){const c=D.counts;$('#stats').textContent=`${(P.length+N.length).toLocaleString()} neurons · ${N.length.toLocaleString()} hold knowledge: ${c.passages.toLocaleString()} book passages, ${c.ideas} founder ideas, ${c.cards} doctrines, ${c.eqLenses||0} emotional-intelligence lenses, ${c.greene} Greene, ${c.omega46Sources} Ω46, ${c.works||0} works · ${(D.links.length+c.passages).toLocaleString()} connections`}
 function curve(a,b,SEG){const same=a.r===b.r,pull=same?1.1:.35;const mx=(a.x+b.x)/2*pull,my=(a.y+b.y)/2*pull+(same?0:.05),mz=(a.z+b.z)/2*pull;const pts=[];
   for(let s=0;s<=SEG;s++){const t=s/SEG,u=1-t;pts.push([u*u*a.x+2*u*t*mx+t*t*b.x,u*u*a.y+2*u*t*my+t*t*b.y,u*u*a.z+2*u*t*mz+t*t*b.z])}return pts}
 
@@ -251,14 +258,14 @@ function stepPulses(dt,now){
 const CORE={x:0,y:.02,z:-.08};
 function line(a,b,n){const p=[];for(let s=0;s<=n;s++){const t=s/n;p.push([a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,a.z+(b.z-a.z)*t])}return p}
 function fire(q){q=q.trim();if(!q||!D)return;if(!ready){$('#q').dataset.pending=q;$('#stats').textContent='Indexing the library… your question fires in a moment';return}$('#q').blur();selected=null;
-  const r=retrieve(q);r.fired=new Set([...r.cards,...r.ideas,...r.greene,...r.o46,...r.books,...r.passages].map(x=>x[0]));if(r.counter)r.fired.add(r.counter.node);
+  const r=retrieve(q);r.fired=new Set([...r.cards,...r.eq,...r.ideas,...r.greene,...r.o46,...r.books,...r.passages].map(x=>x[0]));if(r.counter)r.fired.add(r.counter.node);
   result=r;N.forEach((_,i)=>glow[i]=0);queue.length=0;pulses.state.fill(null);paintNodes();
   const spine=[...line({x:0,y:cordBot,z:-.34},{x:0,y:cordTop,z:-.36},40),...line({x:0,y:cordTop,z:-.36},CORE,14).slice(1)];
   const T=reduce?0:1500;if(!reduce)for(let k=0;k<6;k++)signal(spine,k*90,{v:.75,col:[.62,.95,1],size:16-k});
-  const order=[...r.cards,...r.o46,...r.greene,...r.ideas,...r.books,...r.passages].sort((a,b)=>b[1]-a[1]);
+  const order=[...r.cards,...r.eq,...r.o46,...r.greene,...r.ideas,...r.books,...r.passages].sort((a,b)=>b[1]-a[1]);
   order.forEach(([i,a],k)=>{const n=N[i];const from={x:CORE.x,y:CORE.y,z:CORE.z};const pts=curve({...from,r:-1},n,22);
     const arrive=()=>{glow[i]=1;glowDirty=true;for(const [j,w] of adj[i])if(r.fired.has(j)&&!reduce){const L=D.links.find(L=>(L[0]===i&&L[1]===j)||(L[1]===i&&L[0]===j));if(L&&L.pts)signal(L.pts,0,{v:1.1,col:rgb('#ffd479'),size:7})}};
-    if(reduce)arrive();else signal(pts,T+k*110,{v:1.25,col:N[i].k==='card'?[1,.9,.6]:[.9,.95,1],size:N[i].k==='card'?14:10,onArrive:arrive})});
+    if(reduce)arrive();else signal(pts,T+k*110,{v:1.25,col:N[i].k==='card'?[1,.9,.6]:N[i].k==='eq'?[1,.6,.8]:[.9,.95,1],size:N[i].k==='card'||N[i].k==='eq'?14:10,onArrive:arrive})});
   if(r.counter&&!reduce)setTimeout(()=>{glow[r.counter.node]=.7;glowDirty=true},T+order.length*110+300);
   const lead=r.cards[0]?N[r.cards[0][0]]:order[0]?N[order[0][0]]:null;if(lead){yawTarget=Math.atan2(lead.x,lead.z);pitchTarget=Math.max(-.5,Math.min(.8,Math.asin(lead.y/Math.hypot(lead.x,lead.y,lead.z))));auto=false}
   renderAnswer(r)}
@@ -268,12 +275,13 @@ const pct=(r,a)=>Math.round(100*a/r.max);
 function lensHTML(r,[i,a],k){const n=N[i];const col=regionCenter[n.r].color;
   return `<div class="lens"><div class="top"><span class="tag" style="color:${col}">${esc(n.id)}</span><span class="ttl" data-i="${i}">${esc(n.title)}</span><span class="sc">${pct(r,a)}%</span></div><div class="bar2" style="width:${pct(r,a)}%"></div>
   <div class="meta">${esc(n.sub)}</div><p><b>Method</b> ${esc(n.method)}</p><p><b>Falsifier</b> ${esc(n.falsifier)}</p>
-  ${n.founder?`<details><summary>Founder's original words</summary><div class="src">${esc(n.founder)}</div></details>`:''}<div class="ref">${esc(n.ref)} · ${esc(n.status)}</div></div>`}
+  ${n.founder?`<details><summary>Founder's original words</summary><div class="src">${esc(n.founder)}</div></details>`:''}${n.ref?`<div class="ref">${esc(n.ref)} · ${esc(n.status)}</div>`:''}</div>`}
 function miniHTML(list,r){return list.map(([i,a])=>{const n=N[i];return `<button class="mini" type="button" data-i="${i}">${esc(n.id)} · ${esc(n.title)} <span class="sc">${pct(r,a)}%</span><small>${esc((n.text||'').slice(0,150))}${(n.text||'').length>150?'…':''}</small></button>`}).join('')}
 function renderAnswer(r){const box=$('#panel');$('#regions').hidden=true;$('#rt').textContent='Regions';
-  const none=!r.cards.length&&!r.ideas.length&&!r.greene.length&&!r.o46.length&&!r.passages.length;
+  const none=!r.cards.length&&!r.eq.length&&!r.ideas.length&&!r.greene.length&&!r.o46.length&&!r.passages.length;
   box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="meta">Signal for</div><h2>“${esc(r.q)}”</h2>
   ${EXEC?`<div class="meta" style="color:var(--hot)">Situation: ${esc(detectSituations(r.q).slice(0,3).map(s=>s.name).join(' + ')||'general')}</div>`:''}<div class="meta">${none?'Nothing in UberMind shares words with this. Try describing the situation in plainer terms.':`${r.fired.size} neurons fired · matched on ${esc(r.terms.slice(0,6).join(', '))}`}</div>
+  ${r.eq.length?`<h3>Emotional intelligence</h3>${r.eq.map((x,k)=>lensHTML(r,x,k)).join('')}`:''}
   ${r.cards.length?`<h3>Doctrines that fired</h3>${r.cards.map((x,k)=>lensHTML(r,x,k)).join('')}`:''}
   ${r.counter?`<h3>Counter-lens</h3><div class="counter"><b>${esc(r.counter.t.title)}.</b> ${esc(r.counter.t.basis)}<br><button class="mini" type="button" data-i="${r.counter.node}">${esc(N[r.counter.node].id)} · ${esc(N[r.counter.node].title)}<small>${esc(N[r.counter.node].method)}</small></button></div>`:''}
   ${r.o46.length?`<h3>Human layer · Ω46</h3>${miniHTML(r.o46,r)}`:''}
@@ -291,7 +299,8 @@ const EXEC=typeof routeExecution==='function';
 function routeFor(r){const num=i=>Number(N[i].id.slice(1));
   return routeExecution({question:r.q,cards:N.filter(n=>n.k==='card').map(n=>({num:Number(n.id.slice(1)),title:n.title,method:n.method,falsifier:n.falsifier})),greene:N.filter(n=>n.k==='greene').map(n=>({key:n.id,title:n.title})),
     o46:N.filter(n=>n.k==='o46').map(n=>({n:Number(n.id.split('-')[1]),title:n.title})),
-    lexical:{cards:r.cards.map(([i])=>num(i)),greene:r.greene.map(([i])=>N[i].id),o46:r.o46.map(([i])=>Number(N[i].id.split('-')[1])),passages:r.passages.map(([i])=>({work:`${N[i].title} (${N[i].sub.split(' · ')[0]})`,text:N[i].text,ref:N[i].ref}))},
+    eq:N.filter(n=>n.k==='eq').map(n=>({code:n.id,name:n.title,method:n.method,falsifier:n.falsifier,source:n.source,evidence:n.evidence})),
+    lexical:{cards:r.cards.map(([i])=>num(i)),eq:r.eq.map(([i])=>N[i].id),ideas:r.ideas.slice(0,3).map(([i])=>({id:N[i].id,title:N[i].title,text:N[i].text})),greene:r.greene.map(([i])=>N[i].id),o46:r.o46.map(([i])=>Number(N[i].id.split('-')[1])),passages:r.passages.map(([i])=>({work:`${N[i].title} (${N[i].sub.split(' · ')[0]})`,text:N[i].text,ref:N[i].ref}))},
     tensions:D.tensions.map(t=>[t.title,t.a.map(num),t.b.map(num),t.basis])})}
 let lastRoute=null,verifier=null,auditCol=new Map();
 window.ubermind={protocol:()=>lastRoute&&buildProtocol(lastRoute),route:()=>lastRoute};
@@ -305,7 +314,7 @@ function packet(r){if(EXEC){lastRoute=routeFor(r);return buildProtocol(lastRoute
   L.push('End your answer with: Applied / Challenged / Rejected lenses.');return L.join('\n')}
 function auditPanel(r){lastRoute=routeFor(r);const box=$('#panel');
   box.innerHTML=`<button class="x" type="button" aria-label="Back">×</button><div class="meta">Execution audit</div><h2>Did the AI really apply UberMind?</h2>
-  <p class="meta">1. Copy the protocol and paste it into Claude or ChatGPT. 2. Paste its full answer here. The auditor checks every lens, every falsifier, the counter-lenses, the 133-lens sweep, the decision, and every quotation against the library.</p>
+  <p class="meta">1. Copy the protocol and paste it into Claude or ChatGPT. 2. Paste its full answer here. The auditor checks the emotional read of every party, every lens and its falsifier, the counter-lenses, the founder-idea crossover, the full sweep of every doctrine and emotional lens, the decision, and every quotation against the library.</p>
   <textarea id="ans" rows="9" style="width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px Inter,sans-serif" placeholder="Paste the AI's answer"></textarea>
   <div class="acts" style="position:static"><button class="primary" type="button" id="run">Run audit</button><button type="button" id="cp2">Copy protocol</button></div><div id="rep"></div>`;
   box.querySelector('.x').onclick=()=>renderAnswer(r);
@@ -322,6 +331,8 @@ function showAudit(rep){const idx=new Map(N.map((n,i)=>[n.id,i]));auditCol=new M
   $('#rep').innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;margin-top:14px"><div style="font:600 44px/1 'Inter Tight';color:${rep.pass?G:B}">${rep.score}</div><div><b style="color:${rep.pass?G:B}">${rep.pass?'PASS: UberMind was applied':'FAIL: not really applied'}</b><div class="meta">execution score out of 100</div></div></div>
   <h3>Primary lenses · ${rep.primary.filter(p=>p.ok).length}/${rep.primary.length} applied</h3>${rep.primary.map(p=>`<div class="meta" style="color:${p.ok?'#9dffc2':'#ff9aa3'}">${p.ok?'✓':'✗'} ${esc(p.code)} ${esc(p.title)}${p.ok?` · ${esc(p.verdict)} · ${p.words} words · falsifier run`:` · ${esc(p.why)}`}</div>`).join('')}
   ${rep.counter.length?`<h3>Counter-lenses</h3>${rep.counter.map(c=>`<div class="meta" style="color:${c.ok?'#9dffc2':'#ff9aa3'}">${c.ok?'✓ argued':'✗ not argued'} ${esc(c.code)}</div>`).join('')}`:''}
+  <h3>Emotional read · ${rep.emotional.parties.length} part${rep.emotional.parties.length===1?'y':'ies'}</h3>${rep.emotional.parties.map(p=>`<div class="meta" style="color:${p.missing.length?'#ff9aa3':'#9dffc2'}">${p.missing.length?'✗':'✓'} ${esc(p.name)}${p.missing.length?` · missing ${esc(p.missing.join(', '))}`:''}</div>`).join('')||`<div class="meta" style="color:#ff9aa3">✗ ${esc(rep.emotional.why)}</div>`}
+  ${rep.ideas.length?`<h3>Founder ideas</h3>${rep.ideas.map(x=>`<div class="meta" style="color:${x.ok?'#9dffc2':'#ff9aa3'}">${x.ok?'✓':'✗'} ${esc(x.id)}</div>`).join('')}`:''}
   <h3>Full sweep · ${rep.sweep.covered}/${rep.sweep.total}</h3><div style="height:6px;border-radius:3px;background:var(--line)"><div style="height:6px;border-radius:3px;width:${pc}%;background:${pc>=95?G:'#ffd479'}"></div></div>
   <div class="meta">${Object.entries(rep.sweep.letters).map(([k,v])=>`${k}: ${v}`).join(' · ')||'no verdicts'}</div>
   <h3>Quotations</h3>${rep.quotes.length?rep.quotes.map(q=>`<div class="meta" style="color:${q.verified?'#9dffc2':'#ff9aa3'}">${q.verified?'✓ found in library':'✗ not in library'}: “${esc(q.quote.slice(0,120))}${q.quote.length>120?'…':''}”</div>`).join(''):'<div class="meta">none</div>'}

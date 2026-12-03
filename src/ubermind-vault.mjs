@@ -742,8 +742,10 @@ export const BRAIN_REGIONS = Object.freeze([
  * source and edition; links are the vault's typed relations. Each node keeps
  * the text the viewer retrieves on and quotes, so the page needs no network.
  */
-export function buildBrainData(model) {
-  const R = Object.fromEntries(BRAIN_REGIONS.map((r, i) => [r.id, i]));
+export function buildBrainData(model, { read = null, passageChars = [160, 340] } = {}) {
+  const works = read ? libraryWorks(model, read) : [];
+  const regions = [...BRAIN_REGIONS, ...works.map(w => ({ id: w.id, label: w.title, kind: 'work' }))];
+  const R = Object.fromEntries(regions.map((r, i) => [r.id, i]));
   const nodes = []; const index = new Map(); const links = [];
   const add = (key, node) => { index.set(key, nodes.length); nodes.push(node); };
   const clip = (t, n) => (t && t.length > n ? `${t.slice(0, n)}…` : t || '');
@@ -754,7 +756,13 @@ export function buildBrainData(model) {
   });
   for (const g of model.greene) add(g.key, { id: g.key, k: 'greene', r: R.G, title: g.title, sub: g.book, text: clip(g.text.split('\n').slice(1).join(' ').replace(/\*\*/g, ''), 500), ref: `${SOURCE.greene}:${g.lineStart}-${g.lineEnd}` });
   for (const s of model.omega46Sources) add(`o${s.n}`, { id: `O46-${s.n}`, k: 'o46', r: R['Ω46'], title: s.title, sub: 'Ω46 primary source (reference only)', text: clip(s.rest, 400), trig: OMEGA46_TRIGGERS[s.n] || '', ref: `${SOURCE.research}:${s.line}` });
-  for (const e of model.editions) add(`pg${e.pg}`, { id: `PG${e.pg}`, k: 'book', r: R.LIB, title: e.title, sub: `${e.author} · Gutenberg #${e.pg}${e.indexOnly ? ' · index only' : ''}`, text: `Full public-domain text preserved in the vault (05 Books and Editions/raw/PG${e.pg}.txt).`, ref: `${e.file}:${e.lineStart}-${e.lineEnd}` });
+  for (const e of model.editions) add(`pg${e.pg}`, { id: `PG${e.pg}`, k: 'book', r: R[`W:PG${e.pg}`] ?? R.LIB, title: e.title, sub: `${e.author} · Gutenberg #${e.pg}${e.indexOnly ? ' · index only' : ''}`, text: `Full public-domain text preserved in the vault (05 Books and Editions/raw/PG${e.pg}.txt).`, ref: `${e.file}:${e.lineStart}-${e.lineEnd}` });
+  // Passages: every work cut into short, quotable passages with exact line refs.
+  const passageStart = nodes.length;
+  for (const w of works) {
+    const chunks = chunkPassages(w.text, w.firstLine, passageChars);
+    chunks.forEach((c, k) => add(`${w.id}#${k}`, { id: `${w.short}·${k + 1}`, k: 'passage', r: R[w.id], title: w.title, sub: `${w.author} · passage ${k + 1} of ${chunks.length}`, text: c.text, ref: `${w.file}:${c.lineStart}-${c.lineEnd}`, seq: k ? nodes.length - 1 : -1 }));
+  }
   const link = (a, b, w, t) => { if (index.has(a) && index.has(b)) links.push([index.get(a), index.get(b), Number(w.toFixed(3)), t]); };
   model.ideaRelations.forEach((rel, k) => {
     const n = model.ideas[k].n;
@@ -765,10 +773,71 @@ export function buildBrainData(model) {
   for (const [num, pgs] of Object.entries(CARD_EDITIONS)) for (const pg of pgs) link(`pg${pg}`, `c${num}`, 0.6, 'source-of');
   for (const [, a, b] of TENSIONS) for (const x of a) for (const y of b) link(`c${x}`, `c${y}`, 0.4, 'contradicts');
   for (const [, [a, b]] of Object.entries(OMEGA_GROUPS)) for (let x = a; x < b; x += 1) link(`c${x}`, `c${x + 1}`, 0.3, 'part-of');
+  // passage -> doctrine wiring: lexical similarity, strongest few thousand only
+  if (nodes.length > passageStart) {
+    const cardIdx = nodes.map((n, i) => (n.k === 'card' ? i : -1)).filter(i => i >= 0);
+    const docs = [...cardIdx.map(i => [nodes[i].title, nodes[i].method, nodes[i].falsifier, nodes[i].founder, nodes[i].trig].join('\n')), ...nodes.slice(passageStart).map(n => n.text)];
+    const vecs = tfidf(docs, { stems: true });
+    const best = [];
+    for (let p = cardIdx.length; p < vecs.length; p += 1) {
+      let top = -1; let ts = 0;
+      for (let c = 0; c < cardIdx.length; c += 1) { const s = cos(vecs[p], vecs[c]); if (s > ts) { ts = s; top = c; } }
+      if (top >= 0 && ts >= 0.07) best.push([passageStart + p - cardIdx.length, cardIdx[top], ts]);
+    }
+    best.sort((a, b) => b[2] - a[2]);
+    for (const [pi, ci, sc] of best.slice(0, 1800)) links.push([pi, ci, Number(sc.toFixed(3)), 'applies-to']);
+  }
   for (const n of nodes) if (n.home) { n.home = index.get(n.home); }
   return {
-    version: UBERMIND_VAULT_VERSION, regions: BRAIN_REGIONS, nodes, links,
+    version: UBERMIND_VAULT_VERSION, regions, nodes, links,
     tensions: TENSIONS.map(([title, a, b, basis]) => ({ title, a: a.map(x => index.get(`c${x}`)), b: b.map(x => index.get(`c${x}`)), basis })),
-    counts: model.counts
+    counts: { ...model.counts, passages: nodes.length - passageStart, works: works.length }
   };
+}
+
+/** The full-text works the brain cuts into passages. */
+export function libraryWorks(model, read) {
+  const works = [];
+  const short = t => t.split(/[\s,:;(]+/).filter(w => w.length > 2 && !/^(the|and|with|its|his|own|art|of)$/i.test(w)).slice(0, 2).join(' ') || t.slice(0, 12);
+  for (const e of model.editions) {
+    if (e.indexOnly) continue;
+    const text = read(e.file).toString('utf8');
+    works.push({ id: `W:PG${e.pg}`, title: e.title, author: e.author, short: short(e.title), file: e.file, firstLine: e.gutenbergStartLine + 1, text: slice(text, e.gutenbergStartLine + 1, e.gutenbergEndLine - 1) });
+  }
+  const whole = (id, title, author, file) => { const t = read(file).toString('utf8'); works.push({ id, title, author, short: short(title), file, firstLine: 1, text: t }); };
+  whole('W:RES', 'Modern research Ω46–Ω52', 'UberMind research', SOURCE.research);
+  whole('W:V9', 'Constitution V3–V9', 'UberMind', SOURCE.v9);
+  whole('W:LAB', 'Game theory lab', 'UberMind', SOURCE.lab);
+  whole('W:READER', 'Greene reader & book queue', 'UberMind', SOURCE.reader);
+  return works;
+}
+
+/**
+ * Cuts text into passages of roughly [min, max] characters on paragraph and
+ * sentence boundaries. Passage text is the source words with whitespace
+ * collapsed; lineStart/lineEnd point at the exact source lines.
+ */
+export function chunkPassages(text, firstLine, [min, max] = [220, 460]) {
+  const L = text.split('\n');
+  const paras = []; let buf = []; let start = 0;
+  L.forEach((line, i) => {
+    if (line.trim() === '') { if (buf.length) paras.push({ text: buf.join(' ').replace(/\s+/g, ' ').trim(), a: start, b: i - 1 }); buf = []; }
+    else { if (!buf.length) start = i; buf.push(line); }
+  });
+  if (buf.length) paras.push({ text: buf.join(' ').replace(/\s+/g, ' ').trim(), a: start, b: L.length - 1 });
+  const out = []; let cur = null;
+  const flush = () => { if (cur && cur.text.length >= 40) out.push({ text: cur.text, lineStart: firstLine + cur.a, lineEnd: firstLine + cur.b }); cur = null; };
+  for (const p of paras) {
+    const pieces = [];
+    if (p.text.length <= max) pieces.push(p.text);
+    else { let acc = ''; for (const s of p.text.split(/(?<=[.!?;:])\s+/)) { if (acc && acc.length + s.length > max) { pieces.push(acc); acc = s; } else acc = acc ? `${acc} ${s}` : s; } if (acc) pieces.push(acc); }
+    for (const piece of pieces) {
+      if (cur && cur.text.length >= min) flush();
+      if (!cur) cur = { text: piece, a: p.a, b: p.b };
+      else { cur.text = `${cur.text} ${piece}`; cur.b = p.b; }
+      if (cur.text.length >= min) flush();
+    }
+  }
+  flush();
+  return out;
 }

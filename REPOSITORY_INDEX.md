@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**5034 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**5035 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -25,7 +25,7 @@
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 705 | JSON registries, receipts, research corpora and recovered history. |
 | [config/](docs/index/CONFIG.md) | 57 | Checked-in configuration and registries read by src and scripts. |
 | [api/](docs/index/API.md) | 18 | Serverless route handlers (Vercel-style). |
-| [public/](docs/index/PUBLIC.md) | 37 | Browser assets: command center, admin and constellation UI. |
+| [public/](docs/index/PUBLIC.md) | 38 | Browser assets: command center, admin and constellation UI. |
 | [ops/](docs/index/OPS.md) | 76 | Host installation, systemd units and operator shell scripts for the self-hosted stack. |
 | [open router/](docs/index/OPEN-ROUTER.md) | 108 | Frontier-Max / Infinite Opus canon folder (numbered documents and reference code). |
 | [library/](docs/index/LIBRARY.md) | 18 | UberMind grand library: manifests, founder 52-concept sources, project-instruction copies. |
@@ -48,7 +48,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [History and forensics](docs/index/DOMAINS.md#history-and-forensics) | 280 | Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineage, archived ZIPs and legacy root documents. |
 | [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 274 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
 | [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 380 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
-| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 757 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
+| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 758 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
 | [Capability Genome, skills and Wallbreaker](docs/index/DOMAINS.md#capability-genome-skills-and-wallbreaker) | 201 | World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner. |
 | [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 372 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
 | [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 156 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |

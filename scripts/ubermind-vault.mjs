@@ -93,7 +93,7 @@ const checkpoint = [
 ].join('\n');
 writeFileSync(join(out, '15 Validation/Recovery checkpoint.md'), checkpoint);
 
-const brain = buildBrainData(model);
+const brain = buildBrainData(model, { read: readPack });
 const brainTemplate = readFileSync(join(repoRoot, 'public', 'ubermind-brain.html'), 'utf8');
 const brainJson = JSON.stringify(brain).replace(/</g, '\\u003c');
 writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate.replace('<script id="ubermind-data" type="application/json">null</script>', () => `<script id="ubermind-data" type="application/json">${brainJson}</script>`));

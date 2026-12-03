@@ -6,7 +6,7 @@ Command center UI and service worker, founder center/ops view, admin pages, oper
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**131 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**132 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -78,7 +78,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/vercel-command-center-visual-cortex-build.mjs`](../../scripts/vercel-command-center-visual-cortex-build.mjs) — Build sequence regenerating feature genome, atom atlas, synaptic map, deep atlas and ultimate graph, then syntax checks UI graph files · **Use:** build the command center visual graph for Vercel
 - [`scripts/visual-qa.mjs`](../../scripts/visual-qa.mjs) — Playwright Chromium script rendering storefront pages at several viewport sizes into previews directory · **Use:** visual QA screenshots of public UI _(npm: `visual`)_
 
-## Config, data, artifacts and services (52)
+## Config, data, artifacts and services (53)
 
 - [`.github/workflows/uberbond-autonomy-wake.yml`](../../.github/workflows/uberbond-autonomy-wake.yml) — Dispatch workflow that checks a pause label on issue #604 then runs a finite completion pulse. · **Use:** wake autonomy loop unless founder paused it
 - [`.github/workflows/uberbond-command-center-control.yml`](../../.github/workflows/uberbond-command-center-control.yml) — Workflow reacting to owner comments on issue #604 to execute command-center control commands. · **Use:** founder control of autonomy via issue comments
@@ -131,6 +131,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`public/uberbond.css`](../../public/uberbond.css) — Stylesheet for Wessam Command Center with goal/donor color tokens and ambient background. · **Use:** style the main founder command center page
 - [`public/uberbond.html`](../../public/uberbond.html) — Wessam Command Center main HTML page loading uberbond.css and graph styles, ambient layout with graph stage. · **Use:** founder's primary command center web page
 - [`public/uberbond.js`](../../public/uberbond.js) — Command center client script holding bearer only in page memory, never in storage, URLs, caches or DOM. · **Use:** authenticated data loading for the command center
+- [`public/ubermind-brain.html`](../../public/ubermind-brain.html) — UberMind Brain _(matched by name only)_
 - [`renaissance.html`](../../renaissance.html) — Standalone page titled INTELLECTUALITY Holiday Renaissance Week, gold-themed personal learning or activity plan. · **Use:** founder's personal holiday learning week page
 
 ## Tests (37)

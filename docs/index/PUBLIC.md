@@ -6,11 +6,12 @@ Browser assets: command center, admin and constellation UI.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**37 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**38 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 10
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 1
 - [Outreach and distribution](#outreach-and-distribution) — 2
 - [Founder operations and command center](#founder-operations-and-command-center) — 25
 
@@ -26,6 +27,10 @@ Browser assets: command center, admin and constellation UI.
 - [`uberbond.css`](../../public/uberbond.css) — Stylesheet for Wessam Command Center with goal/donor color tokens and ambient background. · **Use:** style the main founder command center page
 - [`uberbond.html`](../../public/uberbond.html) — Wessam Command Center main HTML page loading uberbond.css and graph styles, ambient layout with graph stage. · **Use:** founder's primary command center web page
 - [`uberbond.js`](../../public/uberbond.js) — Command center client script holding bearer only in page memory, never in storage, URLs, caches or DOM. · **Use:** authenticated data loading for the command center
+
+## Frontier cognition and model routing
+
+- [`ubermind-brain.html`](../../public/ubermind-brain.html) — UberMind Brain _(matched by name only)_
 
 ## Outreach and distribution
 

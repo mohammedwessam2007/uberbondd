@@ -6,7 +6,7 @@ Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 c
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**202 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**203 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -203,7 +203,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/ubermind-w41-proof-route-doctor.mjs`](../../scripts/ubermind-w41-proof-route-doctor.mjs) — Runs an illustrative W41 proof-constrained route auction across task kinds such as existing-proven-work, novel architecture and source lookup · **Use:** inspect how W41 auction routes tasks by proof requirements
 - [`scripts/verify-ubermind-archives.py`](../../scripts/verify-ubermind-archives.py) — Offline Python validator of the four UberMind grand-library ZIPs, testing integrity and hashing members · **Use:** verify grand library archives before attaching to projects
 
-## Config, data, artifacts and services (35)
+## Config, data, artifacts and services (36)
 
 - [`.github/workflows/ubermind-grand-library-build.yml`](../../.github/workflows/ubermind-grand-library-build.yml) — Workflow building and verifying UberMind private library archives and index with Python when library files change. · **Use:** build Grand Library knowledge packs
 - [`.github/workflows/ubermind-v6-continuity-gate.yml`](../../.github/workflows/ubermind-v6-continuity-gate.yml) — Workflow running the V6 source doctor when 890 corpus, founder directives, 52-operation registry or startup files change. · **Use:** guard founder source continuity
@@ -240,6 +240,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`library/ubermind/LIBRARY_MANIFEST.json`](../../library/ubermind/LIBRARY_MANIFEST.json) — Library manifest JSON: archive names, download workflow, project file strategy and caveats · **Use:** locate library archives and their hashes
 - [`library/ubermind/UBERMIND_V10_10_OF_10_DESIGN_VALIDATION.json`](../../library/ubermind/UBERMIND_V10_10_OF_10_DESIGN_VALIDATION.json) — JSON validation of V10 instruction design: 10/10 checks, character count, explicitly not verifying model behavior · **Use:** evidence V10 instruction meets design checklist
 - [`mind activation/SOURCE_AND_RECEIPT_INDEX.json`](../../mind%20activation/SOURCE_AND_RECEIPT_INDEX.json) — JSON index of sources, hashes, PR and issue state at the mind activation checkpoint · **Use:** machine pointers for the Oct 10 checkpoint
+- [`public/ubermind-brain.html`](../../public/ubermind-brain.html) — UberMind Brain _(matched by name only)_
 
 ## Tests (35)
 

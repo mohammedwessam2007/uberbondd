@@ -42,7 +42,26 @@ data class Settings(
     /** Optional second model (different family) used as the judge in Evolve, to avoid self-preference. */
     val criticUri: String = "",
     val priorArtCheck: Boolean = true,
+    // ---- cloud agent (pay-as-you-go)
+    val cloudBaseUrl: String = "https://api.venice.ai/api/v1",
+    val cloudKey: String = "",
+    val taskBudget: Float = 0.25f,
+    val monthlyCap: Float = 10f,
+    val monthSpent: Float = 0f,
+    val spentMonth: String = "",
+    val roleBrain: String = AgentRoles().brain,
+    val roleCoder: String = AgentRoles().coder,
+    val roleScientist: String = AgentRoles().scientist,
+    val roleWriter: String = AgentRoles().writer,
+    val roleCritic: String = AgentRoles().critic,
+    val roleSwarm: String = AgentRoles().swarm.joinToString(", "),
+    val marginaliaKey: String = "",
 ) {
+    fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
+        roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
+    fun researchConfig() = ResearchConfig(braveKey.trim(), searxUrl.trim(), marginaliaKey.trim())
+    /** Spend so far in the current calendar month (resets when the month changes). */
+    fun spentThisMonth(month: String) = if (spentMonth == month) monthSpent else 0f
     fun bans(topic: String) = Antislop.forTopic(topic, antiSlopProse, antiSlopTropes, extraBans)
     fun evolveConfig() = EvolveConfig(evolveGenerations, evolvePopulation, elites = 4)
     fun webConfig() = WebConfig(braveKey.trim(), searxUrl.trim(), useWikipedia, useNews, useHackerNews)
@@ -90,6 +109,19 @@ class Store(private val ctx: Context) {
             extraBans = prefs.getString("extraBans", d.extraBans)!!,
             criticUri = prefs.getString("criticUri", d.criticUri)!!,
             priorArtCheck = prefs.getBoolean("priorArtCheck", d.priorArtCheck),
+            cloudBaseUrl = prefs.getString("cloudBaseUrl", d.cloudBaseUrl)!!,
+            cloudKey = prefs.getString("cloudKey", d.cloudKey)!!,
+            taskBudget = prefs.getFloat("taskBudget", d.taskBudget),
+            monthlyCap = prefs.getFloat("monthlyCap", d.monthlyCap),
+            monthSpent = prefs.getFloat("monthSpent", d.monthSpent),
+            spentMonth = prefs.getString("spentMonth", d.spentMonth)!!,
+            roleBrain = prefs.getString("roleBrain", d.roleBrain)!!,
+            roleCoder = prefs.getString("roleCoder", d.roleCoder)!!,
+            roleScientist = prefs.getString("roleScientist", d.roleScientist)!!,
+            roleWriter = prefs.getString("roleWriter", d.roleWriter)!!,
+            roleCritic = prefs.getString("roleCritic", d.roleCritic)!!,
+            roleSwarm = prefs.getString("roleSwarm", d.roleSwarm)!!,
+            marginaliaKey = prefs.getString("marginaliaKey", d.marginaliaKey)!!,
         )
     }
 
@@ -108,6 +140,12 @@ class Store(private val ctx: Context) {
             .putInt("evolveGenerations", s.evolveGenerations).putInt("evolvePopulation", s.evolvePopulation)
             .putBoolean("antiSlopProse", s.antiSlopProse).putBoolean("antiSlopTropes", s.antiSlopTropes)
             .putString("extraBans", s.extraBans).putString("criticUri", s.criticUri).putBoolean("priorArtCheck", s.priorArtCheck)
+            .putString("cloudBaseUrl", s.cloudBaseUrl).putString("cloudKey", s.cloudKey)
+            .putFloat("taskBudget", s.taskBudget).putFloat("monthlyCap", s.monthlyCap)
+            .putFloat("monthSpent", s.monthSpent).putString("spentMonth", s.spentMonth)
+            .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
+            .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
+            .putString("marginaliaKey", s.marginaliaKey)
             .apply()
     }
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- INTERNET is used ONLY by WebSearch.kt (search queries + reading result pages). The AI runs on the phone. -->
+<!-- INTERNET: web search, page reading, and the Brain tab calling the user-chosen pay-as-you-go API. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />

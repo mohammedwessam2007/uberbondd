@@ -91,22 +91,23 @@ private fun Locked(onUnlock: () -> Unit) {
     }
 }
 
-private enum class Tab(val title: String) { MUSE("Muse"), VAULT("Vault"), SETTINGS("Settings") }
+private enum class Tab(val title: String) { BRAIN("Brain"), MUSE("Local"), VAULT("Vault"), SETTINGS("Settings") }
 
 @Composable
 fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
-    var tab by rememberSaveable { mutableStateOf(Tab.MUSE) }
+    var tab by rememberSaveable { mutableStateOf(Tab.BRAIN) }
     Scaffold(bottomBar = {
         NavigationBar {
             Tab.entries.forEach { t ->
                 NavigationBarItem(selected = tab == t, onClick = { tab = t }, label = { Text(t.title) }, icon = {
-                    Icon(when (t) { Tab.MUSE -> Icons.Filled.AutoAwesome; Tab.VAULT -> Icons.Filled.Star; Tab.SETTINGS -> Icons.Filled.Tune }, null)
+                    Icon(when (t) { Tab.BRAIN -> Icons.Filled.Psychology; Tab.MUSE -> Icons.Filled.AutoAwesome; Tab.VAULT -> Icons.Filled.Star; Tab.SETTINGS -> Icons.Filled.Tune }, null)
                 })
             }
         }
     }) { pad ->
         Box(Modifier.padding(pad).fillMaxSize()) {
             when (tab) {
+                Tab.BRAIN -> BrainScreen(vm) { tab = Tab.SETTINGS }
                 Tab.MUSE -> MuseScreen(vm) { tab = Tab.SETTINGS }
                 Tab.VAULT -> VaultScreen(vm)
                 Tab.SETTINGS -> SettingsScreen(vm, applySecure)
@@ -282,7 +283,30 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }
     val criticPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickCritic) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Section("Brain")
+        Section("Brain (cloud, pay-as-you-go)")
+        Text("Your key stays in this app's private storage and is sent only to the API address below.", style = MaterialTheme.typography.bodySmall)
+        OutlinedTextField(s.cloudKey, { vm.update(s.copy(cloudKey = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text("API key (Venice, or OpenRouter)") },
+            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
+        Choice("Provider", listOf("Venice", "OpenRouter"), if (s.cloudBaseUrl.contains("openrouter")) "OpenRouter" else "Venice") {
+            vm.update(s.copy(cloudBaseUrl = if (it == "Venice") "https://api.venice.ai/api/v1" else "https://openrouter.ai/api/v1"))
+        }
+        Choice("Max spend per task (USD)", listOf(0.1f, 0.25f, 0.5f, 1f), s.taskBudget) { vm.update(s.copy(taskBudget = it)) }
+        Choice("Monthly cap (USD)", listOf(5f, 10f, 20f, 50f), s.monthlyCap) { vm.update(s.copy(monthlyCap = it)) }
+        Text("Spent this month: \$%.2f".format(vm.agent.monthSpent), style = MaterialTheme.typography.bodySmall)
+        Text("Models per role (model ids from your provider):", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+        RoleField("Brain (plans, routes, writes answers)", s.roleBrain) { vm.update(s.copy(roleBrain = it)) }
+        RoleField("Coder", s.roleCoder) { vm.update(s.copy(roleCoder = it)) }
+        RoleField("Scientist", s.roleScientist) { vm.update(s.copy(roleScientist = it)) }
+        RoleField("Writer", s.roleWriter) { vm.update(s.copy(roleWriter = it)) }
+        RoleField("Critic (judges brainstorms)", s.roleCritic) { vm.update(s.copy(roleCritic = it)) }
+        RoleField("Brainstorm swarm (comma separated)", s.roleSwarm) { vm.update(s.copy(roleSwarm = it)) }
+        TextButton(onClick = { val d = Settings(); vm.update(s.copy(roleBrain = d.roleBrain, roleCoder = d.roleCoder, roleScientist = d.roleScientist,
+            roleWriter = d.roleWriter, roleCritic = d.roleCritic, roleSwarm = d.roleSwarm)) }) { Text("Reset models to defaults") }
+        OutlinedTextField(s.marginaliaKey, { vm.update(s.copy(marginaliaKey = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text("Marginalia key (optional, free: indie/small web)") })
+
+        Section("Local model (offline)")
         Text(if (vm.modelName.isEmpty()) "No model loaded" else vm.modelName, fontWeight = FontWeight.Bold)
         Text(vm.status, style = MaterialTheme.typography.bodySmall)
         Row {
@@ -356,12 +380,16 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
             label = { Text("Your SearXNG URL (JSON enabled)") }, singleLine = true)
 
         Section("Privacy")
-        Text("The only network code is web search (above). Ideas, vault and settings stay in the app's private storage and are excluded from cloud backup.",
+        Text("Network use: web search, and the Brain tab calls your chosen API with your key. Ideas, vault and settings stay in the app's private storage and are excluded from cloud backup.",
             style = MaterialTheme.typography.bodySmall)
         Toggle("Hide from screenshots and recent-apps preview", s.secureScreen) { vm.update(s.copy(secureScreen = it)); applySecure(it) }
         Toggle("Require fingerprint / PIN to open", s.biometricLock) { vm.update(s.copy(biometricLock = it)) }
         Spacer(Modifier.height(40.dp))
     }
+}
+
+@Composable private fun RoleField(label: String, value: String, onChange: (String) -> Unit) {
+    OutlinedTextField(value, onChange, Modifier.fillMaxWidth().padding(vertical = 2.dp), singleLine = true, label = { Text(label) })
 }
 
 @Composable private fun Section(t: String) {

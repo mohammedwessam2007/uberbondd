@@ -56,6 +56,14 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
 
     fun update(s: Settings) { settings = s; store.saveSettings(s) }
 
+    /** Pay-as-you-go research agent (Brain tab). */
+    val agent = AgentSession(viewModelScope, app.filesDir, { settings }, ::update)
+
+    fun saveText(label: String, topic: String, text: String) {
+        if (text.isBlank() || vault.any { it.text == text }) return
+        vault.add(0, SavedIdea(nextId++, System.currentTimeMillis(), label, topic, text)); store.saveVault(vault)
+    }
+
     // ---------- model ----------
 
     fun pickCritic(uri: Uri?) {

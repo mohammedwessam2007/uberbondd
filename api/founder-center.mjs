@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,6 +88,19 @@ function statusView(env) {
     externalEffectLedger: { ...ZERO_EFFECTS }
   };
 }
+function bearerHeader(value) {
+  if (Array.isArray(value)) return value.length === 1 && typeof value[0] === 'string' ? value[0] : '';
+  return typeof value === 'string' ? value : '';
+}
+// Same constant-time admin check as api/command-center.mjs. Every POST action can
+// spend AI Gateway credit or create GitHub relay tasks, so none runs without it.
+function equalBearer(header, secret) {
+  if (typeof secret !== 'string' || !secret) return false;
+  const expected = Buffer.from(`Bearer ${secret}`);
+  const actual = Buffer.from(bearerHeader(header));
+  return actual.length === expected.length && actual.length > 0 && crypto.timingSafeEqual(actual, expected);
+}
+
 function sameOrigin(req) {
   const origin = boundedText(req?.headers?.origin, 1000);
   if (!origin) return true;
@@ -433,6 +447,8 @@ export function createHandler(deps = {}) {
     const method = String(req?.method || '').toUpperCase();
     if (method === 'GET') return send(res, 200, statusView(env));
     if (method !== 'POST') return send(res, 405, { ok: false, status: 'METHOD_NOT_ALLOWED' });
+    if (!env.ADMIN_TOKEN) return send(res, 503, { ok: false, status: 'FOUNDER_CENTER_ADMIN_AUTH_NOT_CONFIGURED' });
+    if (!equalBearer(req?.headers?.authorization, env.ADMIN_TOKEN)) return send(res, 401, { ok: false, status: 'UNAUTHORIZED' });
     if (!sameOrigin(req)) return send(res, 403, { ok: false, status: 'CROSS_ORIGIN_REFUSED' });
     try {
       const body = await readBody(req);

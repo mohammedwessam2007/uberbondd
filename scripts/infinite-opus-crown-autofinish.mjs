@@ -342,7 +342,8 @@ export async function runCrownAutoFinish({store,apiKey,paidAuthorization,mainSha
        requiredRegressions:g.reg,sealedTrialRef:'sealed://trial/'+c.id,
        canonicalZeroLossCertified:g.zero&&g.reg===0,qualityScore:g.score,costUsd:c.cost};
    });
-   const compiled=compileCrownTournament({candidateSnapshotHash,hiddenTasks,candidates,budgetAuthorizationRef:paidAuthorization?.evidenceRef??'owner-approved-usd20-runtime'});
+   if(!paidAuthorization?.evidenceRef)throw new Error('paid-authorization-evidence-ref-required');
+   const compiled=compileCrownTournament({candidateSnapshotHash,hiddenTasks,candidates,budgetAuthorizationRef:paidAuthorization.evidenceRef});
    if(!compiled.ok)throw new Error('canonical-tournament-compile:'+compiled.status);
    const adjudicated=adjudicateCrownTournament({plan:compiled.plan,observations});
    if(!adjudicated.ok||adjudicated.status!=='TASK_CLASS_CROWN_CANDIDATE_EVIDENCE_READY')throw new Error('canonical-tournament-adjudication:'+adjudicated.status);

@@ -84,6 +84,7 @@ summary{cursor:pointer;color:var(--dim);font-size:13px}
 <div id="empty" class="ui" hidden><div><h1><b>Uber</b>Mind</h1><p class="sub">Build the brain with <code>node scripts/ubermind-vault.mjs build</code>; it writes <code>UberMind Brain.html</code> with the corpus inside.</p></div></div>
 
 <script id="ubermind-data" type="application/json">null</script>
+<script id="ubermind-executor">/* executor inlined at build time from src/ubermind-executor.mjs */</script>
 <script>
 {
 const HUES=['#ff6f91','#ff9a5c','#5cc8ff','#6ef2b0','#b58cff','#ffd166','#f58cff','#9ad1ff','#ffe6a8'];
@@ -230,7 +231,7 @@ function paintNodes(){if(!neurons)return;const live=result||focusRegion!==null;
     a=n.alpha;if(result){const on=result.fired.has(q);a=on?1:n.k==='passage'?.03:n.alpha*.16;s=on?Math.max(n.size,8)*(1.35+g*1.6):n.size*.8}
     else if(focusRegion!==null){a=n.r===focusRegion?1:.1}
     if(n===selected){a=1;s=n.size*2.2}
-    const col=g>0?mix(n.col,[1,1,1],Math.min(.85,g*.9)):n.col;neurons.c.set([...col,a],i*4);neurons.m[i*3]=s});
+    const base=auditCol.get(q)||n.col;const col=g>0?mix(base,[1,1,1],Math.min(.6,g*.6)):base;neurons.c.set([...col,a],i*4);neurons.m[i*3]=s});
   const off=P.length;gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bc);gl.bufferSubData(gl.ARRAY_BUFFER,off*16,neurons.c.subarray(off*4));gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bm);gl.bufferSubData(gl.ARRAY_BUFFER,off*12,neurons.m.subarray(off*3))}
 
 // ---------- pulses ----------
@@ -272,7 +273,7 @@ function miniHTML(list,r){return list.map(([i,a])=>{const n=N[i];return `<button
 function renderAnswer(r){const box=$('#panel');$('#regions').hidden=true;$('#rt').textContent='Regions';
   const none=!r.cards.length&&!r.ideas.length&&!r.greene.length&&!r.o46.length&&!r.passages.length;
   box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="meta">Signal for</div><h2>“${esc(r.q)}”</h2>
-  <div class="meta">${none?'Nothing in UberMind shares words with this. Try describing the situation in plainer terms.':`${r.fired.size} neurons fired · matched on ${esc(r.terms.slice(0,6).join(', '))}`}</div>
+  ${EXEC?`<div class="meta" style="color:var(--hot)">Situation: ${esc(detectSituations(r.q).slice(0,3).map(s=>s.name).join(' + ')||'general')}</div>`:''}<div class="meta">${none?'Nothing in UberMind shares words with this. Try describing the situation in plainer terms.':`${r.fired.size} neurons fired · matched on ${esc(r.terms.slice(0,6).join(', '))}`}</div>
   ${r.cards.length?`<h3>Doctrines that fired</h3>${r.cards.map((x,k)=>lensHTML(r,x,k)).join('')}`:''}
   ${r.counter?`<h3>Counter-lens</h3><div class="counter"><b>${esc(r.counter.t.title)}.</b> ${esc(r.counter.t.basis)}<br><button class="mini" type="button" data-i="${r.counter.node}">${esc(N[r.counter.node].id)} · ${esc(N[r.counter.node].title)}<small>${esc(N[r.counter.node].method)}</small></button></div>`:''}
   ${r.o46.length?`<h3>Human layer · Ω46</h3>${miniHTML(r.o46,r)}`:''}
@@ -281,12 +282,20 @@ function renderAnswer(r){const box=$('#panel');$('#regions').hidden=true;$('#rt'
   ${r.passages.length?`<h3>From the library · exact passages</h3>${r.passages.map(([i,a])=>{const n=N[i];return `<button class="mini" type="button" data-i="${i}"><span style="color:${regionCenter[n.r].color}">${esc(n.title)}</span> <span class="sc">${pct(r,a)}%</span><small style="color:#d9d3ea;font-size:13px">“${esc(n.text)}”</small><small class="ref">${esc(n.ref)}</small></button>`}).join('')}`:''}
   ${r.books.length?`<h3>Library</h3>${miniHTML(r.books,r)}`:''}
   <p class="note">Scores are word-overlap retrieval plus spreading activation along the vault's links. They say which lenses to consider, not that a lens is right. Apply, challenge or reject each one.</p>
-  <div class="acts"><button class="primary" type="button" id="copy">Copy for any AI</button><button type="button" id="clear">Clear</button></div>`;
+  <div class="acts"><button class="primary" type="button" id="copy">${EXEC?'Copy UberMind protocol':'Copy for any AI'}</button>${EXEC?'<button type="button" id="audit">Audit answer</button>':''}<button type="button" id="clear">Clear</button></div>`;
   box.hidden=false;box.scrollTop=0;$('#examples').hidden=true;
   box.querySelector('.x').onclick=box.querySelector('#clear').onclick=clearResult;
   box.querySelector('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(packet(r));e.target.textContent='Copied: paste it into Claude or ChatGPT'}catch{e.target.textContent='Copy blocked by this browser'}};
-  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openNode(N[Number(b.dataset.i)],true))}
-function packet(r){const L=[];L.push(`UBERMIND RETRIEVAL — question: "${r.q}"`,'','Use these UberMind lenses before you answer. For EACH one state APPLY, CHALLENGE or REJECT and why, and run its falsifier against my situation. They are candidate lenses, not proof, legal advice or permission. Stay lawful.','');
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openNode(N[Number(b.dataset.i)],true));const au=box.querySelector('#audit');if(au)au.onclick=()=>auditPanel(r)}
+const EXEC=typeof routeExecution==='function';
+function routeFor(r){const num=i=>Number(N[i].id.slice(1));
+  return routeExecution({question:r.q,cards:N.filter(n=>n.k==='card').map(n=>({num:Number(n.id.slice(1)),title:n.title,method:n.method,falsifier:n.falsifier})),greene:N.filter(n=>n.k==='greene').map(n=>({key:n.id,title:n.title})),
+    o46:N.filter(n=>n.k==='o46').map(n=>({n:Number(n.id.split('-')[1]),title:n.title})),
+    lexical:{cards:r.cards.map(([i])=>num(i)),greene:r.greene.map(([i])=>N[i].id),o46:r.o46.map(([i])=>Number(N[i].id.split('-')[1])),passages:r.passages.map(([i])=>({work:`${N[i].title} (${N[i].sub.split(' · ')[0]})`,text:N[i].text,ref:N[i].ref}))},
+    tensions:D.tensions.map(t=>[t.title,t.a.map(num),t.b.map(num),t.basis])})}
+let lastRoute=null,verifier=null,auditCol=new Map();
+window.ubermind={protocol:()=>lastRoute&&buildProtocol(lastRoute),route:()=>lastRoute};
+function packet(r){if(EXEC){lastRoute=routeFor(r);return buildProtocol(lastRoute)}const L=[];L.push(`UBERMIND RETRIEVAL — question: "${r.q}"`,'','Use these UberMind lenses before you answer. For EACH one state APPLY, CHALLENGE or REJECT and why, and run its falsifier against my situation. They are candidate lenses, not proof, legal advice or permission. Stay lawful.','');
   r.cards.forEach(([i],k)=>{const n=N[i];L.push(`LENS ${k+1} — ${n.id} ${n.title} (${n.sub})`,`Method: ${n.method}`,`Falsifier: ${n.falsifier}`);if(n.founder)L.push(`Founder's words: ${n.founder.replace(/\s+/g,' ').slice(0,700)}`);L.push('')});
   if(r.counter){const n=N[r.counter.node];L.push(`COUNTER-LENS — ${r.counter.t.title}: ${r.counter.t.basis}`,`${n.id} ${n.title}: ${n.method}`,'')}
   if(r.o46.length){L.push('HUMAN LAYER (Ω46):');for(const [i] of r.o46)L.push(`- ${N[i].title}`);L.push('')}
@@ -294,7 +303,32 @@ function packet(r){const L=[];L.push(`UBERMIND RETRIEVAL — question: "${r.q}"`
   if(r.passages.length){L.push('PRIMARY-SOURCE PASSAGES (exact words; cite them, do not invent others):');for(const [i] of r.passages)L.push(`- ${N[i].title} (${N[i].sub.split(' · ')[0]}): "${N[i].text}"`);L.push('')}
   if(r.ideas.length){L.push('RELATED FOUNDER IDEAS (hypotheses):');for(const [i] of r.ideas)L.push(`- ${N[i].id} ${N[i].title}: ${N[i].text.slice(0,300)}`);L.push('')}
   L.push('End your answer with: Applied / Challenged / Rejected lenses.');return L.join('\n')}
-function clearResult(){$('#examples').hidden=false;result=null;selected=null;N.forEach((_,i)=>glow[i]=0);queue.length=0;$('#panel').hidden=true;paintNodes();auto=!reduce}
+function auditPanel(r){lastRoute=routeFor(r);const box=$('#panel');
+  box.innerHTML=`<button class="x" type="button" aria-label="Back">×</button><div class="meta">Execution audit</div><h2>Did the AI really apply UberMind?</h2>
+  <p class="meta">1. Copy the protocol and paste it into Claude or ChatGPT. 2. Paste its full answer here. The auditor checks every lens, every falsifier, the counter-lenses, the 133-lens sweep, the decision, and every quotation against the library.</p>
+  <textarea id="ans" rows="9" style="width:100%;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px Inter,sans-serif" placeholder="Paste the AI's answer"></textarea>
+  <div class="acts" style="position:static"><button class="primary" type="button" id="run">Run audit</button><button type="button" id="cp2">Copy protocol</button></div><div id="rep"></div>`;
+  box.querySelector('.x').onclick=()=>renderAnswer(r);
+  box.querySelector('#cp2').onclick=async e=>{try{await navigator.clipboard.writeText(buildProtocol(lastRoute));e.target.textContent='Copied'}catch{e.target.textContent='Copy blocked'}};
+  box.querySelector('#run').onclick=()=>{if(!verifier)verifier=quoteVerifier(N.filter(n=>n.k==='passage').map(n=>n.text));
+    showAudit(auditAnswer(box.querySelector('#ans').value,lastRoute,{verifyQuote:verifier}))}}
+function showAudit(rep){const idx=new Map(N.map((n,i)=>[n.id,i]));auditCol=new Map();
+  for(const p of rep.primary){const i=idx.get(p.code);if(i!=null){auditCol.set(i,p.ok?[.35,1,.55]:[1,.3,.35]);glow[i]=1}}
+  for(const c of rep.counter){const i=idx.get(c.code);if(i!=null){auditCol.set(i,c.ok?[.35,1,.55]:[1,.3,.35]);glow[i]=1}}
+  for(const [k,v] of Object.entries(rep.sweep.codes)){const i=idx.get(k);if(i!=null&&!auditCol.has(i)&&v==='A'){auditCol.set(i,[.55,.9,1]);glow[i]=.6}}
+  if(result)for(const i of auditCol.keys())result.fired.add(i);glowDirty=true;
+  if(!reduce){[...auditCol].filter(([,c])=>c[1]>.8).forEach(([i],k)=>signal(curve({...CORE,r:-1},N[i],22),k*80,{v:1.3,col:[.5,1,.7],size:12}))}
+  const pc=Math.round(100*rep.sweep.covered/rep.sweep.total),G='#5cffa0',B='#ff6f7a';
+  $('#rep').innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;margin-top:14px"><div style="font:600 44px/1 'Inter Tight';color:${rep.pass?G:B}">${rep.score}</div><div><b style="color:${rep.pass?G:B}">${rep.pass?'PASS: UberMind was applied':'FAIL: not really applied'}</b><div class="meta">execution score out of 100</div></div></div>
+  <h3>Primary lenses · ${rep.primary.filter(p=>p.ok).length}/${rep.primary.length} applied</h3>${rep.primary.map(p=>`<div class="meta" style="color:${p.ok?'#9dffc2':'#ff9aa3'}">${p.ok?'✓':'✗'} ${esc(p.code)} ${esc(p.title)}${p.ok?` · ${esc(p.verdict)} · ${p.words} words · falsifier run`:` · ${esc(p.why)}`}</div>`).join('')}
+  ${rep.counter.length?`<h3>Counter-lenses</h3>${rep.counter.map(c=>`<div class="meta" style="color:${c.ok?'#9dffc2':'#ff9aa3'}">${c.ok?'✓ argued':'✗ not argued'} ${esc(c.code)}</div>`).join('')}`:''}
+  <h3>Full sweep · ${rep.sweep.covered}/${rep.sweep.total}</h3><div style="height:6px;border-radius:3px;background:var(--line)"><div style="height:6px;border-radius:3px;width:${pc}%;background:${pc>=95?G:'#ffd479'}"></div></div>
+  <div class="meta">${Object.entries(rep.sweep.letters).map(([k,v])=>`${k}: ${v}`).join(' · ')||'no verdicts'}</div>
+  <h3>Quotations</h3>${rep.quotes.length?rep.quotes.map(q=>`<div class="meta" style="color:${q.verified?'#9dffc2':'#ff9aa3'}">${q.verified?'✓ found in library':'✗ not in library'}: “${esc(q.quote.slice(0,120))}${q.quote.length>120?'…':''}”</div>`).join(''):'<div class="meta">none</div>'}
+  <h3>Decision</h3><div class="meta">${rep.decision?'✓ stated':'✗ missing'}</div>
+  ${rep.findings.length?`<h3>What to fix</h3>${rep.findings.map(f=>`<div class="meta">• ${esc(f)}</div>`).join('')}<div class="acts" style="position:static"><button class="primary" type="button" id="fix">Copy repair instruction</button></div>`:''}`;
+  const fx=$('#fix');if(fx)fx.onclick=async e=>{try{await navigator.clipboard.writeText(repairInstruction(rep));e.target.textContent='Copied: paste it back to the AI'}catch{e.target.textContent='Copy blocked'}}}
+function clearResult(){auditCol=new Map();$('#examples').hidden=false;result=null;selected=null;N.forEach((_,i)=>glow[i]=0);queue.length=0;$('#panel').hidden=true;paintNodes();auto=!reduce}
 function openNode(n,keep){selected=n;paintNodes();const box=$('#panel');const i=N.indexOf(n);const nb=adj[i].slice().sort((a,b)=>b[1]-a[1]).slice(0,10);
   box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>${result?'<button class="x" type="button" id="back" aria-label="Back to results" style="width:auto;padding:0 10px;font-size:13px">Results</button>':''}
   <div class="meta" style="color:${regionCenter[n.r].color}">${esc(n.id)} · ${esc(regionCenter[n.r].label)}</div><h2>${esc(n.title)}</h2><div class="meta">${esc(n.sub)}</div>

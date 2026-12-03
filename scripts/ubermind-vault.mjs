@@ -96,7 +96,10 @@ writeFileSync(join(out, '15 Validation/Recovery checkpoint.md'), checkpoint);
 const brain = buildBrainData(model, { read: readPack });
 const brainTemplate = readFileSync(join(repoRoot, 'public', 'ubermind-brain.html'), 'utf8');
 const brainJson = JSON.stringify(brain).replace(/</g, '\\u003c');
-writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate.replace('<script id="ubermind-data" type="application/json">null</script>', () => `<script id="ubermind-data" type="application/json">${brainJson}</script>`));
+const executorJs = readFileSync(join(repoRoot, 'src', 'ubermind-executor.mjs'), 'utf8').replace(/^export /gm, '').replace(/<\/script/gi, '<\\/script');
+writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate
+  .replace('<script id="ubermind-data" type="application/json">null</script>', () => `<script id="ubermind-data" type="application/json">${brainJson}</script>`)
+  .replace(/<script id="ubermind-executor">[^<]*<\/script>/, () => `<script id="ubermind-executor">${executorJs}</script>`));
 writeFileSync(join(out, 'brain.json'), JSON.stringify(brain));
 console.log(`brain: ${brain.nodes.length} nodes, ${brain.links.length} links -> ${join(out, 'UberMind Brain.html')}`);
 for (const c of result.checks) console.log(`${mark(c)}  ${c.name} — ${c.detail}`);

@@ -100,7 +100,7 @@ class AgentSession(
     /** Bumped whenever workspace files change, so the file browser refreshes. */
     var filesVersion by mutableStateOf(0); private set
 
-    private var chatId = System.currentTimeMillis()
+    var chatId by mutableStateOf(System.currentTimeMillis()); private set
     private var history: List<ChatMsg> = emptyList()
     @Volatile private var cancel = false
     private var nextId = System.currentTimeMillis()

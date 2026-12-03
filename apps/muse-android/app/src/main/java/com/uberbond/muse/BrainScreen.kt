@@ -90,23 +90,21 @@ fun groupRows(rows: List<AgentRow>): List<ChatItem> {
 private val SUGGESTIONS_AGENT = listOf(
     "Research the newest breakthroughs in longevity and rank them by evidence",
     "Read the file I attach and pull out every number into a table",
-    "Brainstorm 10 strange business ideas nobody has tried",
+    "Sort my Downloads folder into subfolders by file type",
 )
 private val SUGGESTIONS_CHAT = listOf("Tell me something wild that happened this week", "Roast my business idea", "Explain quantum computing like I'm 12")
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
+fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> Unit = {}) {
     val a = vm.agent
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var input by rememberSaveable { mutableStateOf("") }
     val s = vm.settings
-    var showChats by remember { mutableStateOf(false) }
-    var showFiles by remember { mutableStateOf(false) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> a.attach(uris) }
-    if (showChats) ChatsDialog(vm) { showChats = false }
-    if (showFiles) FilesDialog(vm) { showFiles = false }
-    if (a.showPlugins) PluginsScreen(vm) { a.showPlugins = false }
+    val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        r.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { input = (input.trimEnd() + " " + it).trim() }
+    }
 
     val items = remember(a.rows.toList()) { groupRows(a.rows) }
     val list = rememberLazyListState()
@@ -118,18 +116,10 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     LaunchedEffect(a.running) { if (a.running && items.isNotEmpty()) list.animateScrollToItem(items.size - 1, Int.MAX_VALUE / 2) }
 
     Column(Modifier.fillMaxSize()) {
-        // ---- top bar
-        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { showChats = true }) { Icon(Icons.Filled.Menu, "Chats") }
-            SingleChoiceSegmentedButtonRow(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-                ChatMode.entries.forEachIndexed { i, m ->
-                    SegmentedButton(selected = a.mode == m, onClick = { a.mode = m }, enabled = !a.running,
-                        shape = SegmentedButtonDefaults.itemShape(i, ChatMode.entries.size),
-                        icon = {}) { Text(m.title, maxLines = 1) }
-                }
-            }
-            IconButton(onClick = { a.showPlugins = true }) { Icon(Icons.Filled.Extension, "Plugins") }
-            IconButton(onClick = { showFiles = true }) { Icon(Icons.Filled.FolderOpen, "Workspace files") }
+        // ---- top bar: drawer, mode picker in the title, new chat
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = openDrawer) { Icon(Icons.Filled.Menu, "Chats and menu") }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { ModePicker(a.mode, !a.running) { a.mode = it } }
             IconButton(onClick = { a.newChat(); input = "" }, enabled = !a.running) { Icon(Icons.Filled.EditNote, "New chat") }
         }
 
@@ -187,11 +177,15 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
                         unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent, unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !a.running) { Icon(Icons.Filled.Add, "Attach files") }
+                    IconButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !a.running) { Icon(Icons.Filled.Add, "Attach files or photos") }
                     Text(costLine(a.taskSpent, a.monthSpent, s.monthlyCap, a.running), Modifier.weight(1f),
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                     if (a.running) FilledIconButton(onClick = a::stop, shape = CircleShape) { Icon(Icons.Filled.Stop, "Stop") }
-                    else FilledIconButton(onClick = { if (a.send(input)) input = "" }, enabled = input.isNotBlank() || a.attachments.isNotEmpty(), shape = CircleShape) {
+                    else if (input.isBlank() && a.attachments.isEmpty()) IconButton(onClick = {
+                        runCatching { voice.launch(android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                            .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)) }
+                    }) { Icon(Icons.Filled.Mic, "Speak") }
+                    else FilledIconButton(onClick = { if (a.send(input)) input = "" }, shape = CircleShape) {
                         Icon(Icons.Filled.ArrowUpward, "Send")
                     }
                 }
@@ -264,26 +258,50 @@ private fun costLine(task: Double, month: Double, cap: Float, running: Boolean) 
 
 @Composable
 private fun EmptyState(mode: ChatMode, needsKey: Boolean, openSettings: () -> Unit, pick: (String) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(Icons.Filled.AutoAwesome, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(12.dp))
-        Text(if (mode == ChatMode.CHAT) "What's on your mind?" else "What should we work on?", style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(6.dp))
-        Text(if (mode == ChatMode.CHAT) "Fast, uncensored conversation. Looks things up when it needs to."
-            else "Researches the web for free, reads any file, writes and edits files, runs code, and brainstorms with a swarm of uncensored models.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp))
-        Spacer(Modifier.height(20.dp))
+    val hour = remember { java.time.LocalTime.now().hour }
+    val greeting = when (hour) { in 5..11 -> "Good morning"; in 12..17 -> "Good afternoon"; in 18..22 -> "Good evening"; else -> "Up late?" }
+    Column(Modifier.fillMaxWidth().padding(top = 72.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(Icons.Filled.AutoAwesome, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(14.dp))
+        Text(greeting, style = Display, color = MaterialTheme.colorScheme.onSurface)
+        Spacer(Modifier.height(36.dp))
         if (needsKey) Button(onClick = openSettings) { Text("Add your Venice API key") }
         else (if (mode == ChatMode.CHAT) SUGGESTIONS_CHAT else SUGGESTIONS_AGENT).forEach { sug ->
-            OutlinedCard(onClick = { pick(sug) }, Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Text(sug, Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium)
+            Surface(onClick = { pick(sug) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Text(sug, Modifier.padding(horizontal = 16.dp, vertical = 13.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+private val MODE_INFO = mapOf(
+    ChatMode.CHAT to "Quick answers and conversation",
+    ChatMode.PLAN to "Researches first, then a plan you approve",
+    ChatMode.AGENT to "Does the work: files, shell, web, plugins",
+)
+
+@Composable
+private fun ModePicker(mode: ChatMode, enabled: Boolean, pick: (ChatMode) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }, enabled = enabled) {
+            Text(mode.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Icon(Icons.Filled.KeyboardArrowDown, "Change mode", Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        DropdownMenu(open, { open = false }, shape = RoundedCornerShape(16.dp)) {
+            ChatMode.entries.forEach { m ->
+                DropdownMenuItem(onClick = { pick(m); open = false },
+                    text = { Column(Modifier.padding(vertical = 4.dp)) {
+                        Text(m.title, style = MaterialTheme.typography.bodyLarge)
+                        Text(MODE_INFO[m].orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } },
+                    trailingIcon = { if (m == mode) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) })
+            }
+        }
+    }
+}
+
 @Composable
 private fun UserBubble(r: AgentRow, isLast: Boolean, onCopy: () -> Unit, onEdit: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
@@ -401,31 +419,7 @@ private fun ErrorCard(error: String, canRetry: Boolean, onRetry: () -> Unit, ope
 }
 
 @Composable
-private fun ChatsDialog(vm: MuseViewModel, close: () -> Unit) {
-    val a = vm.agent
-    AlertDialog(onDismissRequest = close, confirmButton = { TextButton(onClick = close) { Text("Close") } },
-        title = { Text("Saved chats") },
-        text = {
-            if (a.chats.isEmpty()) Text("No saved chats yet. Chats save automatically.")
-            else LazyColumn(Modifier.heightIn(max = 480.dp)) {
-                items(a.chats, key = { it.id }) { c ->
-                    Row(Modifier.fillMaxWidth().clickable { a.openChat(c.id); close() }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(if (c.mode == ChatMode.CHAT) Icons.Filled.ChatBubbleOutline else Icons.Filled.SmartToy, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(c.title.ifBlank { "(untitled)" }, maxLines = 2)
-                            Text(java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(c.time)),
-                                style = MaterialTheme.typography.labelSmall)
-                        }
-                        IconButton(onClick = { a.deleteChat(c.id) }) { Icon(Icons.Filled.DeleteOutline, "Delete") }
-                    }
-                }
-            }
-        })
-}
-
-@Composable
-private fun FilesDialog(vm: MuseViewModel, close: () -> Unit) {
+internal fun FilesDialog(vm: MuseViewModel, close: () -> Unit) {
     val a = vm.agent
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var viewing by remember { mutableStateOf<java.io.File?>(null) }

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performTextInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assume.assumeTrue
@@ -40,8 +41,9 @@ class ScreenshotTest {
         return vm
     }
 
+    private var dark = true
     private fun show(vm: MuseViewModel) = compose.setContent {
-        MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize()) { MuseApp(vm) {} } }
+        MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) { MuseApp(vm) {} } }
     }
 
     private val answer = """
@@ -116,7 +118,7 @@ class ScreenshotTest {
 
     @Test fun pluginsScreen() {
         val vm = vm(); installFixtures(vm)
-        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize()) { PluginsContent(vm) {} } } }
+        compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) { PluginsContent(vm) {} } } }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/6-plugins.png")
     }
@@ -138,13 +140,13 @@ class ScreenshotTest {
     @Test fun slashMenu() {
         val vm = vm(); installFixtures(vm)
         show(vm); compose.waitForIdle()
-        compose.onNode(hasSetTextAction()).performTextInput("/"); compose.waitForIdle()
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("/"); compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/8-slash.png")
     }
 
     @Test fun computerAccess() {
         val vm = vm()
-        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize()) {
+        compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
                 AccessBanner(vm)
                 androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { AccessSettings(vm) }
@@ -152,5 +154,23 @@ class ScreenshotTest {
         } } }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/9-access.png")
+    }
+
+    @Test fun lightThemeAnswerAndDrawer() {
+        dark = false
+        val vm = vm()
+        vm.agent.preview(listOf(AgentRow(1, Kind.USER, "When does China's Tianwen-3 launch and how does it compare to NASA's plan?")) +
+            steps(false) + AgentRow(6, Kind.MUSE, answer), runningIn = false, spent = 0.031)
+        show(vm); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/10-light-answer.png")
+        compose.onNodeWithContentDescription("Chats and menu").performClick(); compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1000); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/11-light-drawer.png")
+    }
+
+    @Test fun lightEmpty() {
+        dark = false
+        val vm = vm(); show(vm); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/12-light-empty.png")
     }
 }

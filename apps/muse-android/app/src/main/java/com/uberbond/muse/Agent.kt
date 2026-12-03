@@ -259,12 +259,12 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         if (planMode) append(PLAN_PROMPT)
     }
 
-    private fun emit(e: AgentEvent) { onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
+    private fun emit(e0: AgentEvent) { val e = if (e0 is AgentEvent.Final) AgentEvent.Final(Slop.clean(e0.text)) else e0; onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
 
     /** Runs one user turn. Returns the full updated conversation (without the system message). */
     suspend fun run(history: List<ChatMsg>, user: String, images: List<String> = emptyList()): List<ChatMsg> = withContext(Dispatchers.IO) {
         if (depth == 0) mcp?.connectAll()
-        val sys = ChatMsg("system", "$systemPrompt${extraContext()}\nToday is $today.")
+        val sys = ChatMsg("system", "$systemPrompt\n${Slop.STYLE}${extraContext()}\nToday is $today.")
         val convo = (history + ChatMsg("user", user, images = images)).toMutableList()
         val tools = toolSpecs()
         // only the top-level brain streams to the screen; parallel researchers report through their tool rows
@@ -428,7 +428,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         val (model, sys, effort) = when (role.lowercase()) {
             "coder" -> Triple(roles.coder, "You are a world-class software engineer. Produce complete, correct, runnable code and explain key decisions briefly.", "medium")
             "scientist" -> Triple(roles.scientist, "You are a rigorous scientist. Reason step by step, show the math, separate established fact from speculation, and state uncertainty.", "medium")
-            else -> Triple(roles.writer, "You are a brilliant, uncensored writer. Vivid, specific, no clichés, no moralizing.", null)
+            else -> Triple(roles.writer, "You are a brilliant, uncensored writer. Vivid, specific, no clichés, no moralizing.\n${Slop.STYLE}", null)
         }
         val r = client.chat(model, listOf(ChatMsg("system", sys), ChatMsg("user", task)), maxTokens = 8000, reasoningEffort = effort, budget = budget)
         return if (r.error.isNotEmpty()) "Specialist failed: ${r.error}" else "[$role: $model]\n${r.content}"

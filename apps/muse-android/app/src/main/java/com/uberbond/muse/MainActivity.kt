@@ -51,8 +51,11 @@ class MainActivity : FragmentActivity() {
         applySecure(vm.settings.secureScreen)
         unlocked = !vm.settings.biometricLock
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
-                Surface(Modifier.fillMaxSize()) {
+            MuseTheme {
+                val dark = androidx.compose.foundation.isSystemInDarkTheme()
+                SideEffect { androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !dark
+                    androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !dark }
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     LaunchedEffect(vm.generating, vm.agent.running) {
                         // long Evolve runs: keep the screen on so Android doesn't suspend the work
                         if (vm.generating || vm.agent.running) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -91,35 +94,10 @@ private fun Locked(onUnlock: () -> Unit) {
     }
 }
 
-private enum class Tab(val title: String) { BRAIN("Brain"), MUSE("Local"), VAULT("Vault"), SETTINGS("Settings") }
-
-@Composable
-fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
-    var tab by rememberSaveable { mutableStateOf(Tab.BRAIN) }
-    Scaffold(bottomBar = {
-        NavigationBar {
-            Tab.entries.forEach { t ->
-                NavigationBarItem(selected = tab == t, onClick = { tab = t }, label = { Text(t.title) }, icon = {
-                    Icon(when (t) { Tab.BRAIN -> Icons.Filled.Psychology; Tab.MUSE -> Icons.Filled.AutoAwesome; Tab.VAULT -> Icons.Filled.Star; Tab.SETTINGS -> Icons.Filled.Tune }, null)
-                })
-            }
-        }
-    }) { pad ->
-        Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
-            when (tab) {
-                Tab.BRAIN -> BrainScreen(vm) { tab = Tab.SETTINGS }
-                Tab.MUSE -> MuseScreen(vm) { tab = Tab.SETTINGS }
-                Tab.VAULT -> VaultScreen(vm)
-                Tab.SETTINGS -> SettingsScreen(vm, applySecure)
-            }
-        }
-    }
-}
-
 // ------------------------------------------------------------------ Muse
 
 @Composable
-private fun MuseScreen(vm: MuseViewModel, openSettings: () -> Unit) {
+internal fun MuseScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var input by rememberSaveable { mutableStateOf("") }
     val list = rememberLazyListState()
@@ -238,7 +216,7 @@ private fun copy(ctx: Context, text: String) {
 // ------------------------------------------------------------------ Vault
 
 @Composable
-private fun VaultScreen(vm: MuseViewModel) {
+internal fun VaultScreen(vm: MuseViewModel) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -277,7 +255,7 @@ private val MODEL_GUIDE = listOf(
 )
 
 @Composable
-private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
+internal fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val s = vm.settings
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }

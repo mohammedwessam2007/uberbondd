@@ -21,8 +21,10 @@ class LiveAgentTest {
                     is AgentEvent.ToolStart -> println("[${s / 1000}s] ${e.agent} -> ${e.name}: ${e.summary}")
                     is AgentEvent.ToolDone -> println("[${s / 1000}s] ${e.agent} <- ${e.name}: ${e.sources.size} sources, ${e.detail.length} chars")
                     is AgentEvent.Say -> println("[${s / 1000}s] ${e.agent}: ${e.text.take(200)}")
-                    is AgentEvent.Final -> println("\n=== FINAL (${s / 1000}s, \$%.4f) ===\n${e.text}".format(budget.spent))
+                    is AgentEvent.Final -> println("\n=== FINAL (${s / 1000}s, \$" + "%.4f".format(budget.spent) + ") ===\n" + e.text)
                     is AgentEvent.Failed -> println("FAILED: ${e.error}")
+                    is AgentEvent.Delta -> print(e.text)
+                    is AgentEvent.Thinking -> println("[${s / 1000}s] (thinking)")
                     is AgentEvent.Spend -> {}
                 }
             })

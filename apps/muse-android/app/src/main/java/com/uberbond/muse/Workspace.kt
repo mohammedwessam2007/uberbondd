@@ -32,7 +32,7 @@ class Workspace(val root: File) {
         val f = resolve(path); if (!f.isFile) return "No such file: $path"
         val lines = extractor(f).lines()
         val from = (offset - 1).coerceIn(0, lines.size); val to = (from + limit.coerceIn(1, 2000)).coerceAtMost(lines.size)
-        val body = (from until to).joinToString("\n") { "%5d  %s".format(it + 1, lines[it].take(2000)) }
+        val body = (from until to).joinToString("\n") { "%5d  %s".format(java.util.Locale.ROOT, it + 1, lines[it].take(2000)) }
         return body + if (to < lines.size) "\n… ${lines.size - to} more lines (read again with offset ${to + 1})" else ""
     }
 
@@ -82,7 +82,7 @@ class Workspace(val root: File) {
         /** Set on Android so PDFs can be read (the PDF library needs the app context). */
         @Volatile var pdfExtractor: ((File) -> String)? = null
 
-        fun human(n: Long) = when { n < 1024 -> "$n B"; n < 1 shl 20 -> "${n / 1024} KB"; else -> "%.1f MB".format(n / 1048576.0) }
+        fun human(n: Long) = when { n < 1024 -> "$n B"; n < 1 shl 20 -> "${n / 1024} KB"; else -> "%.1f MB".format(java.util.Locale.ROOT, n / 1048576.0) }
 
         /** Best-effort plain text of any file. */
         fun extractText(f: File): String {
@@ -96,7 +96,7 @@ class Workspace(val root: File) {
                 else -> {
                     val bytes = f.readBytes()
                     if (looksLikeText(bytes)) String(bytes, Charsets.UTF_8)
-                    else "[binary file ${f.name}, ${human(bytes.size.toLong())}; first bytes: ${bytes.take(32).joinToString(" ") { "%02x".format(it) }}]"
+                    else "[binary file ${f.name}, ${human(bytes.size.toLong())}; first bytes: ${bytes.take(32).joinToString(" ") { "%02x".format(java.util.Locale.ROOT, it) }}]"
                 }
             }
         }

@@ -244,7 +244,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
             val secs = (System.nanoTime() - t0) / 1e9
             viewModelScope.launch(Dispatchers.Main) {
                 replace(id) { it.copy(text = snapshot) }
-                if (secs > 0.5) speed = "%.1f tok/s".format(chunks / secs)
+                if (secs > 0.5) speed = "%.1f tok/s".format(java.util.Locale.ROOT, chunks / secs)
             }
             !cancel
         }

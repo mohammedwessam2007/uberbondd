@@ -53,9 +53,9 @@ class MainActivity : FragmentActivity() {
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
                 Surface(Modifier.fillMaxSize()) {
-                    LaunchedEffect(vm.generating) {
+                    LaunchedEffect(vm.generating, vm.agent.running) {
                         // long Evolve runs: keep the screen on so Android doesn't suspend the work
-                        if (vm.generating) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        if (vm.generating || vm.agent.running) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     }
                     if (unlocked) MuseApp(vm, ::applySecure) else Locked { authenticate() }
@@ -105,7 +105,7 @@ fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
             }
         }
     }) { pad ->
-        Box(Modifier.padding(pad).fillMaxSize()) {
+        Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
             when (tab) {
                 Tab.BRAIN -> BrainScreen(vm) { tab = Tab.SETTINGS }
                 Tab.MUSE -> MuseScreen(vm) { tab = Tab.SETTINGS }
@@ -293,7 +293,7 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         }
         Choice("Max spend per task (USD)", listOf(0.1f, 0.25f, 0.5f, 1f), s.taskBudget) { vm.update(s.copy(taskBudget = it)) }
         Choice("Monthly cap (USD)", listOf(5f, 10f, 20f, 50f), s.monthlyCap) { vm.update(s.copy(monthlyCap = it)) }
-        Text("Spent this month: \$%.2f".format(vm.agent.monthSpent), style = MaterialTheme.typography.bodySmall)
+        Text("Spent this month: \$%.2f".format(java.util.Locale.ROOT, vm.agent.monthSpent), style = MaterialTheme.typography.bodySmall)
         Text("Models per role (model ids from your provider):", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
         RoleField("Brain (plans, routes, writes answers)", s.roleBrain) { vm.update(s.copy(roleBrain = it)) }
         RoleField("Coder", s.roleCoder) { vm.update(s.copy(roleCoder = it)) }
@@ -406,7 +406,7 @@ private fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
 }
 
 @Composable private fun Dial(label: String, value: Float, min: Float, max: Float, onChange: (Float) -> Unit) {
-    Text("$label: ${"%.2f".format(value)}", style = MaterialTheme.typography.bodySmall)
+    Text("$label: ${"%.2f".format(java.util.Locale.ROOT, value)}", style = MaterialTheme.typography.bodySmall)
     Slider(value, onChange, valueRange = min..max)
 }
 

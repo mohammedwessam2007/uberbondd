@@ -22,6 +22,10 @@ data class AgentRoles(
 
 sealed interface AgentEvent {
     data class Say(val agent: String, val text: String) : AgentEvent
+    /** A piece of the brain's reply as it streams in. */
+    data class Delta(val agent: String, val text: String) : AgentEvent
+    /** The brain starts a new reply (stream deltas that follow belong to it). */
+    data class Thinking(val agent: String) : AgentEvent
     data class ToolStart(val agent: String, val id: String, val name: String, val summary: String) : AgentEvent
     data class ToolDone(val agent: String, val id: String, val name: String, val summary: String, val detail: String, val sources: List<WebResult>) : AgentEvent
     data class Spend(val usd: Double) : AgentEvent
@@ -75,6 +79,22 @@ class Agent(
     private val imageLoader: (File) -> String? = ::rawImageDataUrl,
 ) {
     companion object {
+        /** Above this many characters of conversation, old tool outputs are shrunk (Claude-Code-style compaction). */
+        const val COMPACT_CHARS = 240_000
+        private const val KEEP_RECENT = 8
+
+        /** Shrinks tool results older than the last [KEEP_RECENT] messages when the conversation is too long. */
+        fun compact(convo: List<ChatMsg>, limit: Int = COMPACT_CHARS): List<ChatMsg> {
+            var total = convo.sumOf { it.content.length }
+            if (total <= limit) return convo
+            return convo.mapIndexed { i, m ->
+                if (total > limit && i < convo.size - KEEP_RECENT && m.role == "tool" && m.content.length > 600) {
+                    total -= m.content.length - 600
+                    m.copy(content = m.content.take(500) + "\n…[older tool output trimmed to save context; call the tool again if you need it]")
+                } else m
+            }
+        }
+
         val ALL_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "brainstorm", "save_note", "read_notes")
         val FILE_TOOLS = setOf("list_files", "read_file", "write_file", "edit_file", "search_files", "delete_file", "view_image", "run_code")
         /** Agent mode: everything. */
@@ -156,10 +176,14 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         val sys = ChatMsg("system", "$systemPrompt\nToday is $today.")
         val convo = (history + ChatMsg("user", user, images = images)).toMutableList()
         val tools = toolset.mapNotNull { SPECS[it] }
+        // only the top-level brain streams to the screen; parallel researchers report through their tool rows
+        val stream = name == "Muse"
+        val delta: ((String) -> Unit)? = if (stream) { t -> onEvent(AgentEvent.Delta(name, t)) } else null
         suspend fun finish(reason: String): List<ChatMsg> {
             // budget=null: the closing synthesis may overshoot the cap slightly rather than waste the research
-            val last = client.chat(roles.brain, listOf(sys) + convo + ChatMsg("user", "$reason Give your best complete answer now from what you found, with citations, and say what is still unverified."),
-                maxTokens = 4000, reasoningEffort = "low", budget = null)
+            if (stream) emit(AgentEvent.Thinking(name))
+            val last = client.chat(roles.brain, listOf(sys) + compact(convo) + ChatMsg("user", "$reason Give your best complete answer now from what you found, with citations, and say what is still unverified."),
+                maxTokens = 4000, reasoningEffort = "low", budget = null, onDelta = delta, cancelled = cancelled)
             budget.add(last.costUsd)
             if (last.error.isEmpty()) { convo += ChatMsg("assistant", last.content); emit(AgentEvent.Final(last.content)) } else emit(AgentEvent.Failed(last.error))
             return convo
@@ -167,8 +191,11 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         for (step in 1..maxSteps) {
             if (cancelled()) { emit(AgentEvent.Failed("Stopped")); return@withContext convo }
             if (budget.spent >= budget.capUsd * 0.85) return@withContext finish("Research budget is used up.")
-            val r = client.chat(roles.brain, listOf(sys) + convo, tools, maxTokens = 6000, reasoningEffort = "low", budget = budget)
+            if (stream) emit(AgentEvent.Thinking(name))
+            val r = client.chat(roles.brain, listOf(sys) + compact(convo), tools, maxTokens = 6000, reasoningEffort = "low", budget = budget,
+                onDelta = delta, cancelled = cancelled)
             if (r.error.startsWith("Budget cap")) return@withContext finish("Research budget is used up.")
+            if (r.error == "Stopped") { emit(AgentEvent.Failed("Stopped")); return@withContext convo }
             if (r.error.isNotEmpty()) { emit(AgentEvent.Failed(r.error)); return@withContext convo }
             convo += ChatMsg("assistant", r.content, r.toolCalls)
             if (r.toolCalls.isEmpty()) { emit(AgentEvent.Final(r.content)); return@withContext convo }

@@ -4,55 +4,94 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.*
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.automirrored.filled.NoteAdd
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 
-private val TOOL_ICON = mapOf(
-    "web_search" to Icons.Filled.Search, "read_page" to Icons.Filled.Article, "crawl" to Icons.Filled.TravelExplore,
+private val TOOL_ICON: Map<String, ImageVector> = mapOf(
+    "web_search" to Icons.Filled.Search, "read_page" to Icons.AutoMirrored.Filled.Article, "crawl" to Icons.Filled.TravelExplore,
     "deep_research" to Icons.Filled.Hub, "ask_specialist" to Icons.Filled.Psychology, "brainstorm" to Icons.Filled.AutoAwesome,
-    "save_note" to Icons.Filled.Bookmark, "read_notes" to Icons.Filled.Notes,
-    "list_files" to Icons.Filled.FolderOpen, "read_file" to Icons.Filled.Description, "write_file" to Icons.Filled.NoteAdd,
+    "save_note" to Icons.Filled.Bookmark, "read_notes" to Icons.AutoMirrored.Filled.Notes,
+    "list_files" to Icons.Filled.FolderOpen, "read_file" to Icons.Filled.Description, "write_file" to Icons.AutoMirrored.Filled.NoteAdd,
     "edit_file" to Icons.Filled.Edit, "search_files" to Icons.Filled.FindInPage, "delete_file" to Icons.Filled.Delete,
     "view_image" to Icons.Filled.Image, "run_code" to Icons.Filled.Terminal,
 )
 
+private val TOOL_VERB = mapOf(
+    "web_search" to "Searched", "read_page" to "Read", "crawl" to "Crawled", "deep_research" to "Deep research", "ask_specialist" to "Asked",
+    "brainstorm" to "Brainstormed", "save_note" to "Saved note", "read_notes" to "Checked notes", "list_files" to "Listed", "read_file" to "Read",
+    "write_file" to "Wrote", "edit_file" to "Edited", "search_files" to "Searched files", "delete_file" to "Deleted", "view_image" to "Looked at",
+    "run_code" to "Ran code",
+)
+
+private val TOOL_ING = mapOf(
+    "web_search" to "Searching", "read_page" to "Reading", "crawl" to "Crawling", "deep_research" to "Running", "ask_specialist" to "Asking",
+    "brainstorm" to "Brainstorming", "save_note" to "Saving note", "read_notes" to "Checking notes", "list_files" to "Listing", "read_file" to "Reading",
+    "write_file" to "Writing", "edit_file" to "Editing", "search_files" to "Searching files", "delete_file" to "Deleting", "view_image" to "Looking at",
+    "run_code" to "Running code",
+)
+
+/** What the chat list shows: a message, or a folded group of consecutive tool steps (like the Claude app). */
+sealed interface ChatItem {
+    val key: Long
+    data class Message(val row: AgentRow) : ChatItem { override val key get() = row.id }
+    data class Steps(val rows: List<AgentRow>) : ChatItem { override val key get() = rows.first().id }
+}
+
+fun groupRows(rows: List<AgentRow>): List<ChatItem> {
+    val out = mutableListOf<ChatItem>(); var steps = mutableListOf<AgentRow>()
+    fun flush() { if (steps.isNotEmpty()) { out += ChatItem.Steps(steps); steps = mutableListOf() } }
+    for (r in rows) if (r.kind == Kind.NOTE) steps += r else { flush(); out += ChatItem.Message(r) }
+    flush()
+    return out
+}
+
+private val SUGGESTIONS_AGENT = listOf(
+    "Research the newest breakthroughs in longevity and rank them by evidence",
+    "Read the file I attach and pull out every number into a table",
+    "Brainstorm 10 strange business ideas nobody has tried",
+)
+private val SUGGESTIONS_CHAT = listOf("Tell me something wild that happened this week", "Roast my business idea", "Explain quantum computing like I'm 12")
+
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     val a = vm.agent
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var input by rememberSaveable { mutableStateOf("") }
-    val list = rememberLazyListState()
-    LaunchedEffect(a.rows.size) { if (a.rows.isNotEmpty()) list.animateScrollToItem(a.rows.size - 1) }
     val s = vm.settings
     var showChats by remember { mutableStateOf(false) }
     var showFiles by remember { mutableStateOf(false) }
@@ -60,167 +99,228 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit) {
     if (showChats) ChatsDialog(vm) { showChats = false }
     if (showFiles) FilesDialog(vm) { showFiles = false }
 
+    val items = remember(a.rows.toList()) { groupRows(a.rows) }
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    // follow the stream only while the user is at the bottom (scrolling up to read is never yanked back)
+    val atBottom by remember { derivedStateOf { val l = list.layoutInfo; val last = l.visibleItemsInfo.lastOrNull(); last == null || (last.index >= l.totalItemsCount - 1 && last.offset + last.size <= l.viewportEndOffset + 80) } }
+    val lastLen = a.rows.lastOrNull()?.text?.length ?: 0
+    LaunchedEffect(items.size, lastLen) { if (atBottom && items.isNotEmpty()) list.scrollToItem(items.size - 1, Int.MAX_VALUE / 2) }
+    LaunchedEffect(a.running) { if (a.running && items.isNotEmpty()) list.animateScrollToItem(items.size - 1, Int.MAX_VALUE / 2) }
+
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
+        // ---- top bar
+        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { showChats = true }) { Icon(Icons.Filled.Menu, "Chats") }
+            SingleChoiceSegmentedButtonRow(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                 ChatMode.entries.forEachIndexed { i, m ->
                     SegmentedButton(selected = a.mode == m, onClick = { a.mode = m }, enabled = !a.running,
-                        shape = SegmentedButtonDefaults.itemShape(i, ChatMode.entries.size)) { Text(m.title) }
+                        shape = SegmentedButtonDefaults.itemShape(i, ChatMode.entries.size),
+                        icon = { Icon(if (m == ChatMode.CHAT) Icons.Filled.ChatBubbleOutline else Icons.Filled.SmartToy, null, Modifier.size(16.dp)) }) { Text(m.title) }
                 }
             }
-            IconButton(onClick = { showChats = true }) { Icon(Icons.Filled.History, "Saved chats") }
-            IconButton(onClick = { showFiles = true }) { Icon(Icons.Filled.Folder, "Workspace files") }
-            IconButton(onClick = a::newChat, enabled = !a.running) { Icon(Icons.Filled.AddComment, "New chat") }
+            IconButton(onClick = { showFiles = true }) { Icon(Icons.Filled.FolderOpen, "Workspace files") }
+            IconButton(onClick = { a.newChat(); input = "" }, enabled = !a.running) { Icon(Icons.Filled.EditNote, "New chat") }
         }
-        Text("${if (a.mode == ChatMode.CHAT) "Quick replies" else "Researches, reads and writes files, runs code"} · ${s.roleBrain} · " +
-            "task \$%.3f · month \$%.2f / \$%.0f".format(a.taskSpent, a.monthSpent, s.monthlyCap),
-            Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-        if (a.running) LinearProgressIndicator(Modifier.fillMaxWidth())
 
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(12.dp)) {
-            if (a.rows.isEmpty()) item {
-                Column(Modifier.padding(top = 32.dp)) {
-                    Text(if (a.mode == ChatMode.CHAT) "Talk to me." else "What should we work on?", style = MaterialTheme.typography.headlineSmall)
-                    Text(if (a.mode == ChatMode.CHAT) "Fast, uncensored conversation. It looks things up on the web and reads your files when needed."
-                        else "Agent mode works like Claude Code: it plans, searches the web, papers, code and forums for free, reads and crawls sources, " +
-                        "runs parallel researchers, reads any file you attach, writes and edits files in its workspace, runs JavaScript, " +
-                        "and brainstorms with a swarm of uncensored models. You only pay for model tokens.",
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (s.cloudKey.isBlank()) TextButton(onClick = openSettings) { Text("Add your API key →") }
-                }
-            }
-            items(a.rows, key = { it.id }) { r ->
-                when (r.kind) {
-                    Kind.USER -> Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.End) {
-                        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                            Column(Modifier.padding(12.dp)) {
-                                r.attachments.forEach { n -> Text("📎 $n", style = MaterialTheme.typography.labelSmall) }
-                                SelectionContainer { Text(r.text) }
-                            }
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)) {
+                if (items.isEmpty()) item("empty") { EmptyState(a.mode, s.cloudKey.isBlank(), openSettings) { input = it } }
+                items(items, key = { it.key }) { item ->
+                    when (item) {
+                        is ChatItem.Steps -> StepsGroup(item.rows, a.running && item.rows.any { it.running })
+                        is ChatItem.Message -> when (item.row.kind) {
+                            Kind.USER -> UserBubble(item.row, isLast = item.row.id == a.rows.lastOrNull { it.kind == Kind.USER }?.id && a.canRetry,
+                                onCopy = { copyText(ctx, item.row.text) }, onEdit = { input = a.editLast() })
+                            else -> if (item.row.running && item.row.text.isEmpty()) Unit else AssistantMessage(item.row,
+                                isLast = item === items.lastOrNull(), canRetry = a.canRetry,
+                                onCopy = { copyText(ctx, it) },
+                                onSave = { vm.saveText("Brain", a.rows.lastOrNull { r -> r.kind == Kind.USER && r.id < item.row.id }?.text.orEmpty(), item.row.text) },
+                                onShare = { handoff(ctx, item.row.text) }, onRetry = a::retry)
                         }
                     }
-                    Kind.NOTE -> ToolRow(r)
-                    Kind.MUSE -> AnswerCard(r.text,
-                        onCopy = { copyText(ctx, r.text) },
-                        onSave = { vm.saveText("Brain", a.rows.lastOrNull { it.kind == Kind.USER && it.id < r.id }?.text.orEmpty(), r.text) },
-                        onHandoff = { handoff(ctx, r.text) })
+                }
+                // dots only until something visible happens (a step, or the first words of the reply)
+                if (a.running && a.rows.lastOrNull()?.let { it.kind == Kind.USER || (it.kind == Kind.MUSE && it.running && it.text.isEmpty()) } == true)
+                    item("thinking") { ThinkingDots() }
+                if (a.error.isNotEmpty() && !a.running) item("error") { ErrorCard(a.error, a.canRetry, a::retry, openSettings) }
+            }
+            androidx.compose.animation.AnimatedVisibility(!atBottom && items.isNotEmpty(), Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp), enter = fadeIn(), exit = fadeOut()) {
+                SmallFloatingActionButton(onClick = { scope.launch { list.animateScrollToItem(items.size - 1, Int.MAX_VALUE / 2) } }, shape = CircleShape) {
+                    Icon(Icons.Filled.KeyboardArrowDown, "Scroll to bottom")
                 }
             }
         }
-        if (a.error.isNotEmpty()) Text(a.error, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(horizontal = 12.dp))
-        if (a.attachments.isNotEmpty() || a.uploading) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
-            a.attachments.forEach { att ->
-                InputChip(selected = false, onClick = { a.removeAttachment(att) }, label = { Text(att.name.take(28)) },
-                    leadingIcon = { Icon(if (att.image) Icons.Filled.Image else Icons.Filled.Description, null, Modifier.size(16.dp)) },
-                    trailingIcon = { Icon(Icons.Filled.Close, "Remove", Modifier.size(16.dp)) }, modifier = Modifier.padding(end = 6.dp))
+
+        // ---- composer
+        Surface(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh, tonalElevation = 2.dp) {
+            Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 4.dp)) {
+                if (a.attachments.isNotEmpty() || a.uploading) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp)) {
+                    a.attachments.forEach { att ->
+                        InputChip(selected = false, onClick = { a.removeAttachment(att) }, label = { Text(att.name.take(26), maxLines = 1) },
+                            leadingIcon = { Icon(if (att.image) Icons.Filled.Image else Icons.Filled.Description, null, Modifier.size(16.dp)) },
+                            trailingIcon = { Icon(Icons.Filled.Close, "Remove", Modifier.size(16.dp)) }, modifier = Modifier.padding(end = 6.dp))
+                    }
+                    if (a.uploading) CircularProgressIndicator(Modifier.size(20.dp).align(Alignment.CenterVertically), strokeWidth = 2.dp)
+                }
+                TextField(input, { input = it }, Modifier.fillMaxWidth().heightIn(min = 48.dp, max = 180.dp),
+                    placeholder = { Text(if (a.mode == ChatMode.CHAT) "Message Muse" else "Ask Muse to research, build or brainstorm") },
+                    colors = TextFieldDefaults.colors(focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                        unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                        focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent, unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !a.running) { Icon(Icons.Filled.Add, "Attach files") }
+                    Text(costLine(a.taskSpent, a.monthSpent, s.monthlyCap, a.running), Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    if (a.running) FilledIconButton(onClick = a::stop, shape = CircleShape) { Icon(Icons.Filled.Stop, "Stop") }
+                    else FilledIconButton(onClick = { if (a.send(input)) input = "" }, enabled = input.isNotBlank() || a.attachments.isNotEmpty(), shape = CircleShape) {
+                        Icon(Icons.Filled.ArrowUpward, "Send")
+                    }
+                }
             }
-            if (a.uploading) CircularProgressIndicator(Modifier.size(20.dp).align(Alignment.CenterVertically), strokeWidth = 2.dp)
         }
-        Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
-            IconButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !a.running) { Icon(Icons.Filled.AttachFile, "Attach files") }
-            OutlinedTextField(input, { input = it }, Modifier.weight(1f).heightIn(max = 160.dp),
-                placeholder = { Text(if (a.mode == ChatMode.CHAT) "Message…" else "Research, build, analyse, brainstorm…") })
-            Spacer(Modifier.width(6.dp))
-            if (a.running) FilledIconButton(onClick = a::stop) { Icon(Icons.Filled.Stop, "Stop") }
-            else FilledIconButton(onClick = { if (a.send(input)) input = "" }, enabled = input.isNotBlank() || a.attachments.isNotEmpty()) {
-                Icon(Icons.Filled.Send, "Send")
+    }
+}
+
+private fun costLine(task: Double, month: Double, cap: Float, running: Boolean) =
+    (if (task > 0 || running) "This reply \$%.3f · ".format(java.util.Locale.ROOT, task) else "") + "Month \$%.2f of \$%.0f".format(java.util.Locale.ROOT, month, cap)
+
+@Composable
+private fun EmptyState(mode: ChatMode, needsKey: Boolean, openSettings: () -> Unit, pick: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(Icons.Filled.AutoAwesome, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(12.dp))
+        Text(if (mode == ChatMode.CHAT) "What's on your mind?" else "What should we work on?", style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(6.dp))
+        Text(if (mode == ChatMode.CHAT) "Fast, uncensored conversation. Looks things up when it needs to."
+            else "Researches the web for free, reads any file, writes and edits files, runs code, and brainstorms with a swarm of uncensored models.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp))
+        Spacer(Modifier.height(20.dp))
+        if (needsKey) Button(onClick = openSettings) { Text("Add your Venice API key") }
+        else (if (mode == ChatMode.CHAT) SUGGESTIONS_CHAT else SUGGESTIONS_AGENT).forEach { sug ->
+            OutlinedCard(onClick = { pick(sug) }, Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Text(sug, Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun UserBubble(r: AgentRow, isLast: Boolean, onCopy: () -> Unit, onEdit: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp), horizontalArrangement = Arrangement.End) {
+        Box {
+            Surface(shape = RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp), color = MaterialTheme.colorScheme.secondaryContainer,
+                modifier = Modifier.widthIn(max = 320.dp).combinedClickable(onClick = {}, onLongClick = { menu = true })) {
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                    r.attachments.forEach { n ->
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 4.dp)) {
+                            Icon(Icons.Filled.AttachFile, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp))
+                            Text(n, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                        }
+                    }
+                    Text(r.text, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            DropdownMenu(menu, { menu = false }) {
+                DropdownMenuItem(text = { Text("Copy") }, onClick = { menu = false; onCopy() }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) })
+                if (isLast) DropdownMenuItem(text = { Text("Edit and resend") }, onClick = { menu = false; onEdit() }, leadingIcon = { Icon(Icons.Filled.Edit, null) })
             }
         }
     }
 }
 
 @Composable
-private fun ToolRow(r: AgentRow) {
+private fun AssistantMessage(r: AgentRow, isLast: Boolean, canRetry: Boolean, onCopy: (String) -> Unit, onSave: () -> Unit, onShare: () -> Unit, onRetry: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        SelectionContainer { Markdown(r.text, streaming = r.running, onCopyCode = onCopy) }
+        if (!r.running && isLast) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            SmallAction(Icons.Filled.ContentCopy, "Copy") { onCopy(r.text) }
+            if (canRetry) SmallAction(Icons.Filled.Refresh, "Retry", onRetry)
+            SmallAction(Icons.Filled.StarBorder, "Save to Vault", onSave)
+            SmallAction(Icons.Filled.IosShare, "Share", onShare)
+        }
+    }
+}
+
+@Composable
+private fun SmallAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+    IconButton(onClick = onClick, Modifier.size(36.dp)) { Icon(icon, label, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+}
+
+/** Folded tool activity: one line ("Searched, read 4 pages…"), tap to see every step and its sources. */
+@Composable
+private fun StepsGroup(steps: List<AgentRow>, live: Boolean) {
+    var open by rememberSaveable(steps.first().id) { mutableStateOf(false) }
+    val tools = steps.filter { it.tool.isNotEmpty() }
+    val current = steps.lastOrNull { it.running } ?: steps.last()
+    val title = if (live) ((if (current.running) TOOL_ING[current.tool] else TOOL_VERB[current.tool]) ?: "Working") + " " + current.text.take(60)
+    else "Used ${tools.size} tool${if (tools.size == 1) "" else "s"} · ${tools.sumOf { it.sources.size }} sources"
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        Column {
+            Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (live) CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
+                else Icon(TOOL_ICON[tools.lastOrNull()?.tool] ?: Icons.Filled.Build, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(10.dp))
+                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (open) "Hide steps" else "Show steps", Modifier.size(18.dp))
+            }
+            if (open) Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) { steps.forEach { StepLine(it) } }
+        }
+    }
+}
+
+@Composable
+private fun StepLine(r: AgentRow) {
     var open by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (r.tool.isEmpty()) Icon(Icons.Filled.ChatBubbleOutline, null, Modifier.size(16.dp))
-            else Icon(TOOL_ICON[r.tool] ?: Icons.Filled.Build, null, Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
+    Column(Modifier.padding(vertical = 3.dp)) {
+        Row(verticalAlignment = Alignment.Top, modifier = Modifier.clickable(enabled = r.sources.isNotEmpty()) { open = !open }) {
+            Icon(if (r.tool.isEmpty()) Icons.Filled.ChatBubbleOutline else TOOL_ICON[r.tool] ?: Icons.Filled.Build, null, Modifier.size(15.dp).padding(top = 2.dp))
+            Spacer(Modifier.width(8.dp))
             val who = if (r.agent.isNotEmpty() && r.agent != "Muse") "${r.agent} · " else ""
-            Text(who + r.text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = if (open) 20 else 2, modifier = Modifier.weight(1f))
-            if (r.running) CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
-            else if (r.sources.isNotEmpty()) TextButton(onClick = { open = !open }, contentPadding = PaddingValues(4.dp)) {
-                Text("${r.sources.size} src", fontSize = 11.sp)
-            }
+            Text(who + (TOOL_VERB[r.tool]?.let { "$it " } ?: "") + r.text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = if (open) 12 else 2)
+            if (r.running) CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp)
+            else if (r.sources.isNotEmpty()) Text("${r.sources.size}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         }
-        if (open) r.sources.take(12).forEach { w ->
-            Text(linked("• [${w.title.take(90)}](${w.url})"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 22.dp))
+        if (open) r.sources.take(15).forEach { w ->
+            Text(linked("[${w.title.take(90).replace("[", "(").replace("]", ")")}](${w.url})"), Modifier.padding(start = 23.dp, top = 2.dp), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
 
 @Composable
-private fun AnswerCard(text: String, onCopy: () -> Unit, onSave: () -> Unit, onHandoff: () -> Unit) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        Column(Modifier.padding(14.dp)) {
-            SelectionContainer { Markdown(text) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                IconButton(onClick = onCopy) { Icon(Icons.Filled.ContentCopy, "Copy") }
-                IconButton(onClick = onSave) { Icon(Icons.Filled.StarBorder, "Save to Vault") }
-                IconButton(onClick = onHandoff) { Icon(Icons.Filled.Share, "Hand off to another app (Claude, ChatGPT…)") }
-            }
+private fun ThinkingDots() {
+    val t = rememberInfiniteTransition(label = "dots")
+    Row(Modifier.padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        repeat(3) { i ->
+            val alpha by t.animateFloat(0.2f, 1f, infiniteRepeatable(tween(600, delayMillis = i * 180), RepeatMode.Reverse), label = "d$i")
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary, modifier = Modifier.size(8.dp).alpha(alpha)) {}
+            Spacer(Modifier.width(6.dp))
         }
     }
 }
 
-/** Small markdown renderer: headings, bullets, code fences, **bold**, `code`, [text](url) links. */
 @Composable
-fun Markdown(md: String) {
-    val lines = md.lines()
-    var i = 0
-    Column {
-        while (i < lines.size) {
-            val l = lines[i]
-            when {
-                l.trimStart().startsWith("```") -> {
-                    val code = StringBuilder(); i++
-                    while (i < lines.size && !lines[i].trimStart().startsWith("```")) { code.appendLine(lines[i]); i++ }
-                    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Text(code.toString().trimEnd(), Modifier.padding(10.dp), fontFamily = FontFamily.Monospace, fontSize = 12.sp)
-                    }
-                }
-                l.startsWith("#") -> {
-                    val level = l.takeWhile { it == '#' }.length
-                    Text(linked(l.drop(level).trim()), Modifier.padding(top = 10.dp, bottom = 4.dp),
-                        style = if (level <= 2) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall)
-                }
-                Regex("^\\s*([-*]|\\d+\\.)\\s+").containsMatchIn(l) -> {
-                    val indent = l.takeWhile { it == ' ' }.length / 2
-                    val m = Regex("^\\s*([-*]|\\d+\\.)\\s+").find(l)!!
-                    val bullet = if (m.groupValues[1].first().isDigit()) m.groupValues[1] else "•"
-                    Row(Modifier.padding(start = (indent * 12).dp, top = 2.dp)) {
-                        Text("$bullet ", style = MaterialTheme.typography.bodyMedium)
-                        Text(linked(l.substring(m.range.last + 1)), style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-                l.isBlank() -> Spacer(Modifier.height(6.dp))
-                else -> Text(linked(l), style = MaterialTheme.typography.bodyMedium)
-            }
-            i++
-        }
+private fun ErrorCard(error: String, canRetry: Boolean, onRetry: () -> Unit, openSettings: () -> Unit) {
+    val friendly = when {
+        error.contains("401") || error.contains("403") -> "Your API key was rejected. Check it in Settings."
+        error.contains("402") || error.contains("insufficient", true) || error.contains("balance", true) -> "Your Venice balance is empty. Top it up, then retry."
+        error.contains("429") -> "The model is busy (rate limited). Wait a moment and retry."
+        error.startsWith("Network") -> "No connection. Check your internet and retry."
+        else -> error
     }
-}
-
-private val INLINE = Regex("""\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)]\((https?://[^)\s]+)\)""")
-
-@Composable
-fun linked(s: String): AnnotatedString {
-    val linkColor = MaterialTheme.colorScheme.primary
-    return buildAnnotatedString {
-        var at = 0
-        for (m in INLINE.findAll(s)) {
-            append(s.substring(at, m.range.first))
-            val (bold, code, label, url) = m.destructured
-            when {
-                bold.isNotEmpty() -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(bold) }
-                code.isNotEmpty() -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) { append(code) }
-                else -> withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)))) { append(label) }
-            }
-            at = m.range.last + 1
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.ErrorOutline, null, tint = MaterialTheme.colorScheme.onErrorContainer)
+            Spacer(Modifier.width(10.dp))
+            Text(friendly, Modifier.weight(1f), color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodyMedium)
+            val c = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onErrorContainer)
+            if (friendly.contains("Settings")) TextButton(onClick = openSettings, colors = c) { Text("Settings", fontWeight = FontWeight.Bold) }
+            else if (canRetry) TextButton(onClick = onRetry, colors = c) { Text("Retry", fontWeight = FontWeight.Bold) }
         }
-        append(s.substring(at))
     }
 }
 
@@ -303,4 +403,4 @@ private fun handoff(ctx: Context, text: String) {
     ctx.startActivity(Intent.createChooser(send, "Continue in…"))
 }
 
-@Suppress("unused") private fun open(ctx: Context, url: String) = ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+

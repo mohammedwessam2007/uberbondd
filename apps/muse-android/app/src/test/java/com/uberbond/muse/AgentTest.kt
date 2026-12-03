@@ -25,6 +25,28 @@ class AgentTest {
             val b = JSONObject(body); posts += b
             return 200 to chat(b).toString()
         }
+
+        /** Streams the same reply the way Venice does: content in small pieces, tool calls in fragments, cost at the end. */
+        override fun postStream(url: String, headers: Map<String, String>, body: String, onLine: (String) -> Boolean): Pair<Int, String>? {
+            val b = JSONObject(body); posts += b
+            val r = chat(b)
+            val msg = r.getJSONArray("choices").getJSONObject(0).getJSONObject("message")
+            fun send(delta: JSONObject) = onLine("data: " + JSONObject().put("choices", JSONArray().put(JSONObject().put("index", 0).put("delta", delta))))
+            val content = msg.optString("content").takeIf { it != "null" }.orEmpty()
+            send(JSONObject().put("role", "assistant").put("content", ""))
+            content.chunked(7).forEach { send(JSONObject().put("content", it)); onLine("") }
+            msg.optJSONArray("tool_calls")?.let { arr ->
+                for (i in 0 until arr.length()) {
+                    val c = arr.getJSONObject(i); val f = c.getJSONObject("function"); val args = f.getString("arguments")
+                    send(JSONObject().put("tool_calls", JSONArray().put(JSONObject().put("index", i).put("id", c.getString("id")).put("type", "function")
+                        .put("function", JSONObject().put("name", f.getString("name")).put("arguments", "")))))
+                    args.chunked(5).forEach { piece -> send(JSONObject().put("tool_calls", JSONArray().put(JSONObject().put("index", i).put("function", JSONObject().put("arguments", piece))))) }
+                }
+            }
+            onLine("data: " + JSONObject().put("choices", JSONArray()).put("usage", r.optJSONObject("usage") ?: JSONObject()).put("cost", r.optJSONObject("cost") ?: JSONObject().put("usd", 0.0)))
+            onLine("data: [DONE]")
+            return 200 to ""
+        }
     }
 
     private fun reply(content: String = "", calls: List<Pair<String, JSONObject>> = emptyList(), cost: Double = 0.001) = JSONObject()
@@ -223,5 +245,46 @@ class AgentTest {
         val hits = Research(FakeHttp(emptyMap()), null, ResearchConfig(), null, again).search("mycelium compost", listOf("local"))
         assertEquals("https://a.example/m", hits.first().url)
         assertEquals("Mycelium study", hits.first().title)
+    }
+
+    @Test fun parsesARealVeniceStreamWithParallelToolCalls() {
+        val raw = res("venice_stream.txt")
+        val http = object : Http {
+            override fun get(url: String, headers: Map<String, String>, maxBytes: Int, timeoutMs: Int): Pair<Int, String>? = null
+            override fun post(url: String, headers: Map<String, String>, body: String, timeoutMs: Int) = 200 to raw
+        }
+        val pieces = mutableListOf<String>()
+        val budget = Budget(1.0)
+        val r = CloudClient("https://api.venice.ai/api/v1", "k", http).chat("deepseek-v4-1-flash-1017-uncensored", listOf(ChatMsg("user", "hi")),
+            budget = budget, onDelta = { pieces += it })
+        assertEquals("", r.error)
+        assertEquals(r.content, pieces.joinToString(""))
+        assertTrue(r.content.startsWith("Hi there"))
+        assertEquals(2, r.toolCalls.size)
+        r.toolCalls.forEach { assertEquals("web_search", it.name); assertTrue(JSONObject(it.arguments).getString("query").isNotBlank()) }
+        assertEquals(setOf("mars", "venus"), r.toolCalls.map { JSONObject(it.arguments).getString("query").lowercase() }.toSet())
+        assertEquals(0.00018579, r.costUsd, 1e-9); assertEquals(0.00018579, budget.spent, 1e-9)
+        assertEquals(283, r.promptTokens)
+    }
+
+    @Test fun streamStopsWhenCancelled() {
+        var n = 0
+        val http = object : Http {
+            override fun get(url: String, headers: Map<String, String>, maxBytes: Int, timeoutMs: Int): Pair<Int, String>? = null
+            override fun post(url: String, headers: Map<String, String>, body: String, timeoutMs: Int) = 200 to res("venice_stream.txt")
+        }
+        val r = CloudClient("https://api.venice.ai/api/v1", "k", http).chat("m", listOf(ChatMsg("user", "hi")), onDelta = { n++ }, cancelled = { n >= 2 })
+        assertEquals("Stopped", r.error); assertEquals(2, n)
+    }
+
+    @Test fun compactionTrimsOldToolOutputsOnly() {
+        val big = "x".repeat(50_000)
+        val convo = listOf(ChatMsg("user", "q")) + (1..10).flatMap { listOf(ChatMsg("assistant", "", listOf(ToolCall("$it", "read_page", "{}"))), ChatMsg("tool", big, toolCallId = "$it")) }
+        val c = Agent.compact(convo, 240_000)
+        assertTrue(c.sumOf { it.content.length } <= 240_000)
+        assertEquals(big, c.last().content)                     // recent results stay whole
+        assertTrue(c[2].content.contains("trimmed"))             // old ones shrink
+        assertEquals(convo.size, c.size); assertEquals(convo.map { it.toolCallId }, c.map { it.toolCallId })
+        val short = convo.take(3); assertSame(short, Agent.compact(short))   // short chats untouched
     }
 }

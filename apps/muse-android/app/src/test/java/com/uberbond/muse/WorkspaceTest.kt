@@ -125,4 +125,14 @@ class WorkspaceTest {
         assertTrue("web_search" in Agent.CHAT_TOOLS && "read_file" in Agent.CHAT_TOOLS)
         assertTrue(Agent.AGENT_TOOLS.containsAll(Agent.FILE_TOOLS + Agent.ALL_TOOLS))
     }
+
+    @Test fun arabicPhoneLocaleKeepsPlainDigits() {
+        val old = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ar-EG"))
+            val w = ws(); w.write("a.txt", "x\ny")
+            assertTrue(w.read("a.txt").contains("    2  y"))
+            assertEquals("1.5 MB", Workspace.human(1_572_864))
+        } finally { java.util.Locale.setDefault(old) }
+    }
 }

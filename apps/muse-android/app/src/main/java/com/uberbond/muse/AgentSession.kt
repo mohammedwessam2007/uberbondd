@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -84,10 +85,58 @@ class AgentSession(
         }
     }
 
-    fun stop() { cancel = true }
+    /** Bumped on every send/stop/switch, so a stopped run's late events and results are ignored. */
+    @Volatile private var gen = 0
+    private data class Turn(val text: String, val atts: List<Attachment>, val historyBefore: List<ChatMsg>, val mode: ChatMode)
+    private var lastTurn: Turn? = null
+    private val streamBuf = StringBuilder()
+    @Volatile private var flushScheduled = false
+    private var streamingId = -1L
+
+    /** Stops immediately: the screen is released at once; the background call is cut at its next chunk. */
+    fun stop() {
+        if (!running) return
+        cancel = true; gen++
+        flushStream(); dropEmptyStream()
+        lastTurn?.let { t -> history = t.historyBefore + ChatMsg("user", t.text) + ChatMsg("assistant", "[stopped by the user before finishing]") }
+        running = false
+        rows.replaceAll { if (it.running) it.copy(running = false) else it }
+        saveChat()
+    }
+
+    /** Re-runs the last question (after an error, a stop, or to get another answer). */
+    fun retry() {
+        val t = lastTurn ?: return
+        if (running) return
+        rollback(t); attachments.addAll(t.atts); mode = t.mode
+        send(t.text)
+    }
+
+    /** Takes back the last question so it can be edited; returns its text. */
+    fun editLast(): String {
+        val t = lastTurn ?: return ""
+        if (running) return ""
+        rollback(t); attachments.addAll(t.atts); lastTurn = null; saveChat()
+        return t.text
+    }
+
+    private fun rollback(t: Turn) {
+        val i = rows.indexOfLast { it.kind == Kind.USER }
+        if (i >= 0) rows.removeRange(i, rows.size)
+        history = t.historyBefore; error = ""
+    }
+
+    val canRetry get() = !running && lastTurn != null
+
+    /** For screenshot tests only: show a conversation in a given state without calling any API. */
+    internal fun preview(rowsIn: List<AgentRow>, runningIn: Boolean, errorIn: String = "", spent: Double = 0.0) {
+        rows.clear(); rows.addAll(rowsIn); running = runningIn; error = errorIn; taskSpent = spent
+        lastTurn = Turn(rowsIn.lastOrNull { it.kind == Kind.USER }?.text.orEmpty(), emptyList(), emptyList(), mode)
+    }
 
     fun newChat() {
         if (running) return
+        lastTurn = null
         rows.clear(); history = emptyList(); taskSpent = 0.0; error = ""; attachments.clear(); chatId = System.currentTimeMillis()
     }
 
@@ -150,10 +199,12 @@ class AgentSession(
         if (running || (text.isBlank() && attachments.isEmpty())) return false
         if (s.cloudKey.isBlank()) { error = "Add your API key in Settings → Brain (cloud) first."; return false }
         val left = s.monthlyCap - s.spentThisMonth(month)
-        if (left <= 0.005f) { error = "Monthly cap of \$%.2f reached. Raise it in Settings.".format(s.monthlyCap); return false }
+        if (left <= 0.005f) { error = "Monthly cap of \$%.2f reached. Raise it in Settings.".format(java.util.Locale.ROOT, s.monthlyCap); return false }
         error = ""; cancel = false; running = true; taskSpent = 0.0
+        val myGen = ++gen
         val atts = attachments.toList(); attachments.clear()
         val shown = text.trim().ifEmpty { "(see attached)" }
+        lastTurn = Turn(shown, atts, history, mode)
         rows.add(AgentRow(nextId++, Kind.USER, shown, attachments = atts.map { it.name }))
         val m = mode
         val budget = Budget(minOf(if (m == ChatMode.CHAT) minOf(s.taskBudget, 0.10f) else s.taskBudget, left).toDouble())
@@ -165,33 +216,76 @@ class AgentSession(
                     http.get(s.cloudBaseUrl.trimEnd('/') + "/models")?.second?.let(CloudClient::parseVenicePrices).orEmpty()
                 }
                 val client = CloudClient(s.cloudBaseUrl, s.cloudKey, http, prices)
-                val research = Research(http, client, s.researchConfig(), budget, index)
+                val research = withContext(Dispatchers.IO) { Research(http, client, s.researchConfig(), budget, index) }   // index loads from disk
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
-                    onEvent = { e -> scope.launch(Dispatchers.Main) { onEvent(e) } },
-                    cancelled = { cancel },
+                    onEvent = { e ->
+                        if (gen != myGen) return@Agent
+                        if (e is AgentEvent.Delta) appendStream(e.text) else scope.launch(Dispatchers.Main) { if (gen == myGen) onEvent(e) }
+                    },
+                    cancelled = { cancel || gen != myGen },
                     maxSteps = if (m == ChatMode.CHAT) 6 else 30,
                     toolset = if (m == ChatMode.CHAT) Agent.CHAT_TOOLS else Agent.AGENT_TOOLS,
                     systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
                     workspace = workspace, runner = runner, imageLoader = AndroidTools::imageDataUrl)
-                history = agent.run(history, msg, images)
-                withContext(Dispatchers.Main) { taskSpent = budget.spent; recordSpend(budget.spent) }
+                val result = agent.run(history, msg, images)
+                withContext(Dispatchers.Main) {
+                    recordSpend(budget.spent)
+                    // a stopped run's late result is ignored: stop() already recorded the turn as stopped
+                    if (gen == myGen) { history = result; taskSpent = budget.spent }
+                }
             } catch (e: Exception) {
-                withContext(Dispatchers.Main) { error = e.message ?: e.toString(); recordSpend(budget.spent) }
+                withContext(Dispatchers.Main) { if (gen == myGen) error = e.message ?: e.toString(); recordSpend(budget.spent) }
             } finally {
                 withContext(Dispatchers.Main) {
-                    running = false; filesVersion++
-                    rows.replaceAll { if (it.running) it.copy(running = false) else it }
-                    saveChat()
+                    filesVersion++
+                    if (gen == myGen) {
+                        flushStream(); dropEmptyStream()
+                        running = false
+                        rows.replaceAll { if (it.running) it.copy(running = false) else it }
+                        saveChat()
+                    }
                 }
             }
         }
         return true
     }
 
+    // ------------------------------------------------------------ streaming (batched ~20 fps so long answers stay smooth)
+
+    private fun appendStream(t: String) {
+        synchronized(streamBuf) { streamBuf.append(t) }
+        if (!flushScheduled) { flushScheduled = true; scope.launch(Dispatchers.Main) { delay(50); flushScheduled = false; flushStream() } }
+    }
+
+    private fun flushStream() {
+        val t = synchronized(streamBuf) { streamBuf.toString().also { streamBuf.setLength(0) } }
+        if (t.isEmpty()) return
+        val i = rows.indexOfLast { it.id == streamingId }
+        if (i >= 0) rows[i] = rows[i].copy(text = rows[i].text + t)
+        else { streamingId = nextId++; rows.add(AgentRow(streamingId, Kind.MUSE, t, running = true)) }
+    }
+
+    private fun dropEmptyStream() {
+        val i = rows.indexOfLast { it.id == streamingId }
+        if (i >= 0 && rows[i].text.isBlank()) rows.removeAt(i)
+        else if (i >= 0) rows[i] = rows[i].copy(running = false)
+        streamingId = -1
+    }
+
     private fun onEvent(e: AgentEvent) {
         when (e) {
-            is AgentEvent.Say -> if (e.text.isNotBlank()) rows.add(AgentRow(nextId++, Kind.NOTE, e.text, agent = e.agent))
-            is AgentEvent.ToolStart -> rows.add(AgentRow(nextId++, Kind.NOTE, e.summary, e.name, e.agent, running = true, callId = e.agent + e.id))
+            is AgentEvent.Delta -> appendStream(e.text)
+            is AgentEvent.Thinking -> { flushStream(); dropEmptyStream(); streamingId = nextId++; rows.add(AgentRow(streamingId, Kind.MUSE, "", running = true)) }
+            is AgentEvent.Say -> {
+                flushStream()
+                val i = rows.indexOfLast { it.id == streamingId }
+                if (i >= 0 && e.agent == "Muse") { rows[i] = rows[i].copy(text = e.text, running = false); streamingId = -1 }
+                else if (e.text.isNotBlank()) rows.add(AgentRow(nextId++, if (e.agent == "Muse") Kind.MUSE else Kind.NOTE, e.text, agent = e.agent))
+            }
+            is AgentEvent.ToolStart -> {
+                if (e.agent == "Muse") { flushStream(); dropEmptyStream() }
+                rows.add(AgentRow(nextId++, Kind.NOTE, e.summary, e.name, e.agent, running = true, callId = e.agent + e.id))
+            }
             is AgentEvent.ToolDone -> {
                 val i = rows.indexOfLast { it.callId == e.agent + e.id }
                 val row = AgentRow(nextId++, Kind.NOTE, e.summary, e.name, e.agent, false, e.sources, e.agent + e.id)
@@ -199,8 +293,13 @@ class AgentSession(
                 if (e.name in setOf("write_file", "edit_file", "delete_file")) filesVersion++
             }
             is AgentEvent.Spend -> taskSpent = e.usd
-            is AgentEvent.Final -> rows.add(AgentRow(nextId++, Kind.MUSE, e.text))
-            is AgentEvent.Failed -> error = e.error
+            is AgentEvent.Final -> {
+                flushStream()
+                val i = rows.indexOfLast { it.id == streamingId }
+                if (i >= 0) rows[i] = rows[i].copy(text = e.text, running = false) else rows.add(AgentRow(nextId++, Kind.MUSE, e.text))
+                streamingId = -1
+            }
+            is AgentEvent.Failed -> { flushStream(); dropEmptyStream(); if (e.error != "Stopped") error = e.error }
         }
     }
 
@@ -211,10 +310,14 @@ class AgentSession(
     private fun saveChat() {
         if (rows.isEmpty()) return
         val title = rows.firstOrNull { it.kind == Kind.USER }?.text?.lineSequence()?.firstOrNull().orEmpty().take(70)
-        val o = JSONObject().put("id", chatId).put("title", title).put("time", System.currentTimeMillis()).put("mode", mode.name)
-            .put("rows", JSONArray(rows.map { it.toJson() })).put("history", JSONArray(history.map { it.toStore() }))
-        val id = chatId; val text = o.toString()
-        scope.launch(Dispatchers.IO) { runCatching { chatFile(id).writeText(text) } }
+        val id = chatId; val m = mode; val rs = rows.toList(); val h = history
+        scope.launch(Dispatchers.IO) {
+            runCatching {
+                val o = JSONObject().put("id", id).put("title", title).put("time", System.currentTimeMillis()).put("mode", m.name)
+                    .put("rows", JSONArray(rs.map { it.toJson() })).put("history", JSONArray(h.map { it.toStore() }))
+                chatFile(id).writeText(o.toString())
+            }
+        }
         chats.removeAll { it.id == id }; chats.add(0, ChatSummary(id, title, System.currentTimeMillis(), mode))
     }
 
@@ -224,6 +327,7 @@ class AgentSession(
 
     fun openChat(id: Long) {
         if (running) return
+        lastTurn = null
         val o = runCatching { JSONObject(chatFile(id).readText()) }.getOrNull() ?: return
         rows.clear(); attachments.clear(); error = ""; taskSpent = 0.0
         o.optJSONArray("rows")?.let { a -> for (i in 0 until a.length()) rows.add(AgentRow.fromJson(a.getJSONObject(i))) }

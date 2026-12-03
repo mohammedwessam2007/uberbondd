@@ -10,6 +10,17 @@ import java.net.URL
 interface Http {
     fun get(url: String, headers: Map<String, String> = emptyMap(), maxBytes: Int = 1_000_000, timeoutMs: Int = 12_000): Pair<Int, String>?
     fun post(url: String, headers: Map<String, String>, body: String, timeoutMs: Int = 240_000): Pair<Int, String>?
+    /**
+     * POST and hand each response line to [onLine] as it arrives (server-sent events). [onLine] returns
+     * false to abort. Returns (status, body) where body is only filled for error responses; null on I/O failure.
+     */
+    fun postStream(url: String, headers: Map<String, String>, body: String, onLine: (String) -> Boolean): Pair<Int, String>? {
+        // default for fakes without streaming: replay the whole body line by line
+        val r = post(url, headers, body) ?: return null
+        if (r.first !in 200..299) return r
+        for (l in r.second.lineSequence()) if (!onLine(l)) break
+        return r.first to ""
+    }
 }
 
 object RealHttp : Http {
@@ -39,6 +50,22 @@ object RealHttp : Http {
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
         c.outputStream.use { it.write(body.toByteArray()) }
         c.responseCode to read(c, 8_000_000)
+    } catch (e: Exception) { null }
+
+    override fun postStream(url: String, headers: Map<String, String>, body: String, onLine: (String) -> Boolean): Pair<Int, String>? = try {
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 30_000; c.readTimeout = 180_000
+        c.setRequestProperty("User-Agent", UA); c.setRequestProperty("Content-Type", "application/json"); c.setRequestProperty("Accept", "text/event-stream")
+        headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+        c.outputStream.use { it.write(body.toByteArray()) }
+        val code = c.responseCode
+        if (code !in 200..299) code to read(c, 200_000)
+        else {
+            c.inputStream.bufferedReader(Charsets.UTF_8).use { r ->
+                while (true) { val l = r.readLine() ?: break; if (!onLine(l)) { c.disconnect(); break } }
+            }
+            code to ""
+        }
     } catch (e: Exception) { null }
 }
 
@@ -123,8 +150,10 @@ class CloudClient(
     fun chat(
         model: String, messages: List<ChatMsg>, tools: List<ToolSpec> = emptyList(), maxTokens: Int = 2000,
         temperature: Double? = null, reasoningEffort: String? = "low", webSearch: Boolean = false, budget: Budget? = null,
+        onDelta: ((String) -> Unit)? = null, cancelled: () -> Boolean = { false },
     ): ChatResult {
-        if (budget?.exhausted == true) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = "Budget cap reached (\$%.2f)".format(budget.capUsd))
+        if (budget?.exhausted == true) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = "Budget cap reached (\$%.2f)".format(java.util.Locale.ROOT, budget.capUsd))
+        if (onDelta != null && !webSearch) return stream(model, messages, tools, maxTokens, temperature, reasoningEffort, budget, onDelta, cancelled)
         val payload = body(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch).toString()
         var last = ""
         repeat(3) { attempt ->
@@ -136,6 +165,66 @@ class CloudClient(
                     .getOrNull().orEmpty().ifBlank { text.take(200) }
                 if (code !in setOf(408, 429, 500, 502, 503, 504)) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = last)
             }
+            Thread.sleep(1500L * (attempt + 1))
+        }
+        return ChatResult("", "", emptyList(), 0, 0, 0.0, error = last)
+    }
+
+    private fun errorText(code: Int, text: String) = "HTTP $code: " + runCatching {
+        JSONObject(text).optJSONObject("error")?.optString("message") ?: JSONObject(text).optString("error")
+    }.getOrNull().orEmpty().ifBlank { text.take(200) }
+
+    /** Streaming variant: text arrives through [onDelta]; tool calls are assembled from their fragments. */
+    private fun stream(
+        model: String, messages: List<ChatMsg>, tools: List<ToolSpec>, maxTokens: Int, temperature: Double?,
+        reasoningEffort: String?, budget: Budget?, onDelta: (String) -> Unit, cancelled: () -> Boolean,
+    ): ChatResult {
+        val payload = body(model, messages, tools, maxTokens, temperature, reasoningEffort, false).put("stream", true)
+            .put("stream_options", JSONObject().put("include_usage", true)).toString()
+        var last = ""
+        repeat(3) { attempt ->
+            val content = StringBuilder(); val reasoning = StringBuilder()
+            val calls = sortedMapOf<Int, Triple<StringBuilder, StringBuilder, StringBuilder>>()   // id, name, args
+            var pt = 0; var ct = 0; var cost: Double? = null; var got = false; var stopped = false
+            val r = http.postStream(baseUrl.trimEnd('/') + "/chat/completions", mapOf("Authorization" to "Bearer $apiKey"), payload) { line ->
+                if (cancelled()) { stopped = true; return@postStream false }
+                if (!line.startsWith("data:")) return@postStream true
+                val data = line.removePrefix("data:").trim()
+                if (data == "[DONE]") return@postStream false
+                val j = runCatching { JSONObject(data) }.getOrNull() ?: return@postStream true
+                j.optJSONObject("usage")?.let { u -> pt = u.optInt("prompt_tokens", pt); ct = u.optInt("completion_tokens", ct); u.optDouble("cost").takeIf { !it.isNaN() }?.let { cost = it } }
+                j.optJSONObject("cost")?.optDouble("usd")?.takeIf { !it.isNaN() }?.let { cost = it }
+                val d = j.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("delta") ?: return@postStream true
+                d.optString("content").takeIf { it.isNotEmpty() && it != "null" }?.let { got = true; content.append(it); onDelta(it) }
+                (d.optString("reasoning_content").takeIf { it != "null" } ?: d.optString("reasoning").takeIf { it != "null" })?.let { reasoning.append(it) }
+                d.optJSONArray("tool_calls")?.let { arr ->
+                    got = true
+                    for (i in 0 until arr.length()) {
+                        val tc = arr.getJSONObject(i); val slot = calls.getOrPut(tc.optInt("index", i)) { Triple(StringBuilder(), StringBuilder(), StringBuilder()) }
+                        tc.optString("id").takeIf { it.isNotEmpty() && it != "null" }?.let { slot.first.setLength(0); slot.first.append(it) }
+                        tc.optJSONObject("function")?.let { f ->
+                            f.optString("name").takeIf { it.isNotEmpty() && it != "null" }?.let { slot.second.setLength(0); slot.second.append(it) }
+                            f.optString("arguments").takeIf { it != "null" }?.let { slot.third.append(it) }
+                        }
+                    }
+                }
+                true
+            }
+            if (r == null) last = "Network error"
+            else if (r.first in 200..299) {
+                val toolCalls = calls.entries.filter { it.value.second.isNotEmpty() }.map { (i, v) ->
+                    ToolCall(v.first.toString().ifEmpty { "call_$i" }, v.second.toString(), v.third.toString().ifBlank { "{}" })
+                }
+                val usd = cost ?: prices[model]?.let { (i, o) -> (pt * i + ct * o) / 1e6 } ?: 0.0
+                budget?.add(usd)
+                if (got || stopped) return ChatResult(stripThink(content.toString()), reasoning.toString(), toolCalls, pt, ct, usd,
+                    error = if (stopped) "Stopped" else "")
+                last = "Empty response"
+            } else {
+                last = errorText(r.first, r.second)
+                if (r.first !in setOf(408, 429, 500, 502, 503, 504)) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = last)
+            }
+            if (cancelled()) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = "Stopped")
             Thread.sleep(1500L * (attempt + 1))
         }
         return ChatResult("", "", emptyList(), 0, 0, 0.0, error = last)

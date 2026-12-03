@@ -256,7 +256,7 @@ Develop it: the core insight in one line; how it actually works; why nobody has 
         var born = parseIdeas(llm(seedPrompt(topic, cfg.population, persona, evidence, material), sampling, 110 * cfg.population))
         if (born.isEmpty()) return Result(emptyList(), null, "", 0, 0)
         run { val (a, c) = admit(archive, judge(born)); archive = a; culledTotal += c }
-        progress("Gen 0: ${born.size} born · best ${archive.maxByOrNull { it.score }?.let { "${it.name} (%.1f)".format(it.score) } ?: "-"}")
+        progress("Gen 0: ${born.size} born · best ${archive.maxByOrNull { it.score }?.let { it.name + " (" + "%.1f".format(java.util.Locale.ROOT, it.score) + ")" } ?: "-"}")
 
         for (g in 1..cfg.generations) {
             if (cancelled()) break
@@ -267,7 +267,7 @@ Develop it: the core insight in one line; how it actually works; why nobody has 
             if (cancelled()) break
             val (a, c) = admit(archive, judge(born)); archive = a; culledTotal += c
             val best = archive.maxByOrNull { it.score }
-            progress("Gen $g/${cfg.generations}: ${born.size} born, $c duplicates culled · best ${best?.name} (%.1f)".format(best?.score ?: 0.0))
+            progress("Gen $g/${cfg.generations}: ${born.size} born, $c duplicates culled · best ${best?.name} (" + "%.1f".format(java.util.Locale.ROOT, best?.score ?: 0.0) + ")")
         }
 
         var finalists = selectElites(archive, 5)

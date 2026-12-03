@@ -16,8 +16,8 @@ android {
         applicationId = "com.uberbond.muse"
         minSdk = 31
         targetSdk = 36
-        versionCode = 7
-        versionName = "4.0"
+        versionCode = 8
+        versionName = "4.1"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {
@@ -40,10 +40,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    testOptions { unitTests { isIncludeAndroidResources = true } }
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
+// Screenshot tests (-PmuseShots=true) run Robolectric offline from build/robolectric-jars, where
+// android-all-instrumented-15-robolectric-13954326-i7.jar must be placed (Maven Central / its Google mirror).
 tasks.withType<Test>().configureEach {
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric-jars").get().asFile.absolutePath)
     systemProperty("museLive", project.findProperty("museLive") ?: "false")
     systemProperty("museBench", project.findProperty("museBench") ?: "false")
     systemProperty("museBenchModel", project.findProperty("museBenchModel") ?: "mistralai/mistral-nemo")
@@ -52,6 +57,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("museBenchCritic", project.findProperty("museBenchCritic") ?: "")
     systemProperty("museVenice", project.findProperty("museVenice") ?: "false")
     systemProperty("museVeniceCap", project.findProperty("museVeniceCap") ?: "0.06")
+    systemProperty("roborazzi.test.record", "true")
+    systemProperty("museShots", project.findProperty("museShots") ?: "false")
     testLogging { showStandardStreams = project.hasProperty("museBench") || project.hasProperty("museVenice") }
 }
 
@@ -70,5 +77,12 @@ dependencies {
     // PDF text extraction (Apache-2.0)
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     testImplementation("junit:junit:4.13.2")
+    // screenshot tests: real Compose UI rendered on the JVM
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation(bom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.50.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.50.0")
     testImplementation("org.json:json:20250517")
 }

@@ -22,3 +22,21 @@ Risks: root install scripts (`ops/sovereign/*`), Contabo actuator can spend (own
 | tools/uber-socket-extension | Chrome MV3 | none | D | programmatically types into chatgpt.com and clicks Send, looping bot-to-bot (content.js) → high ToS/account-ban risk; never distribute |
 | uberbond-* (23 files) | 4,919 lines | 150/150 | C (native-lead-ops B-) | atlas, bus, graph, synaptic map, self-maintainer: internal meta-infrastructure |
 Risks: repo is public and exposes the 890 transcript (IP exposure, per `mind activation/PRIVACY_AND_AUTHORITY.md`); Supabase project URL + publishable key embedded in the extension.
+
+## Group 1: outreach / mail (27 families; tests all pass on rerun; prospect sends = 0, campaign NOT_ACTIVATED)
+| Family | Grade | Note |
+|---|---|---|
+| uberwarm (37 files, 4.4k lines, 328 pass) | B | LIVE: Neon function `uberwarminbound`, Winnr webhook enabled, provider ping HTTP 202; suppression, signed webhooks, one-click unsubscribe — compliance backbone |
+| uberwinnr (38 pass) | B | the only transport that works: 3 leased mailboxes, SMTP/IMAP 3/3 healthy (Oct 4) |
+| ubersmtp / uberimap | B | real send/receive plumbing (IMAP UID-0 fix) |
+| uberoutbound (56 pass) | B | per-recipient ALLOW/HOLD/REJECT legal compiler; current rules still refuse cold SMTP for the Egypt sender |
+| ubermail (39 pass) | B- | AgentMail-compatible `/v0` inbox API for agents — only family with standalone-product shape; needs a real MTA, reputation, billing; no price anchor |
+| uberreply (39 pass) | B- | reply triage + "artifact first" micro-ask feeding the four offers |
+| uberwarm2 (30 files, 3.8k lines, 282 pass) | C | zero importers; replaces a $0.60/mailbox warmer |
+| uberdoso, uberreach, uberdns, uberplacement, uberrelay, uberegress, uberfleet, uberlead, uberlaunch, uberquality | C | planners, brakes, DNS automation |
+| ubermaildoso, uberinbox, uberinboxes, uberclayinbox, uberpostal, uberreputation, uberprospect, uberverify, uberlookalike | D | stubs, zero importers or untested shells |
+Risks: alias fleets + 28–30 outreach domains (provider-ban/reputation risk); committed `services/uberwarm-callback/neon-private-optout.zip.base64` (contents unverified); Winnr state dated Oct 2–8.
+
+## Totals (≈57 Uber families)
+A: 0 · B: 7 (uberwarm, uberwinnr, ubersmtp, uberimap, uberoutbound, ubereconomics, ubertruth) · B-: 7 (ubermail, uberreply, ubersupply, uberbuy, uberskills, ubermind, uberbond-native-lead-ops) · C: ~20 · D: ~23.
+Reading: every B is a part of ONE money line — compliance-first outreach/agency offers. The Uber family adds two possible standalone products (UberMail agent-inbox API; an API usage-cost audit from UberMind), both needing real builds, and otherwise strengthens the existing engines.

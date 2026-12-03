@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1410 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1411 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 211
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 212
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
@@ -539,6 +539,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) — Tests ubermind-startup-context-audit (5 tests — e.g. "W28 parses unique direct import paths without claiming recursively loaded context")
 - [`ubermind-strategy-brief.test.mjs`](../../tests/ubermind-strategy-brief.test.mjs) — Tests ubermind-strategy-brief (10 tests — e.g. "preserves complete owner nine-thinker, seven-domain inventory")
 - [`ubermind-ultralean-skill.test.mjs`](../../tests/ubermind-ultralean-skill.test.mjs) — Tests ubermind-lean project skill frontmatter, CLAUDE.md imports intact, 890 lineage, Pro-usage minimization, no paid fallback. · **Use:** Guard ubermind-lean skill
+- [`ubermind-vault.test.mjs`](../../tests/ubermind-vault.test.mjs) — 7 tests — e.g. "atlas parser keeps every labelled field and its exact line range" _(matched by name only)_
 - [`ubermind-w19-budget-aware-cache.test.mjs`](../../tests/ubermind-w19-budget-aware-cache.test.mjs) — Tests jev-shared-state-tensor (5 tests — e.g. "32 actual distinct states with 31 paid-prior receipts require only one new budget reservation")
 - [`ubermind-w40-evidence-first-task-compiler.test.mjs`](../../tests/ubermind-w40-evidence-first-task-compiler.test.mjs) — Tests ubermind-w40-evidence-first-task-compiler (21 tests — e.g. "W40 ordinary tasks start one capable Sonnet without unnecessary agents")
 - [`ubermind-w41-proof-constrained-route-auction.test.mjs`](../../tests/ubermind-w41-proof-constrained-route-auction.test.mjs) — Tests ubermind-w41-proof-constrained-route-auction (15 tests — e.g. "exact")

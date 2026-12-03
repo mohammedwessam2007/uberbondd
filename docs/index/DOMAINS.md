@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**754 files** — [root 3](ROOT.md) · [src 180](SRC.md) · [tests 211](TESTS.md) · [scripts 74](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
+**757 files** — [root 3](ROOT.md) · [src 181](SRC.md) · [tests 212](TESTS.md) · [scripts 75](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7), [`cognition-ledger`](../../src/cognition-ledger.mjs) (6)
 
@@ -357,7 +357,7 @@ Server core, shared utilities and files whose name did not match a domain rule. 
 
 **137 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 49](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
 
-Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (1)
+Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2)
 
 Key documents (canon first, then newest):
 

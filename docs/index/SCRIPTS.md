@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**404 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**405 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 31
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 27
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 49
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 74
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 75
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 17
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 19
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 18
@@ -235,6 +235,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`ubermind-public-issue-intake.mjs`](../../scripts/ubermind-public-issue-intake.mjs) — Read-only fetcher of 12 explicitly approved public GitHub issues as a workload, using the existing relay credential, with secret scrubbing and bounded concurrency · **Use:** capture public-issue tasks as untrusted UberMind/Jev evaluation workload
 - [`ubermind-startup-context-audit.mjs`](../../scripts/ubermind-startup-context-audit.mjs) — Parses top-level @path imports in CLAUDE.md and reports their source byte sizes, explicitly not the tokenizer bill · **Use:** audit how much material Claude startup imports load
 - [`ubermind-strategy-brief.mjs`](../../scripts/ubermind-strategy-brief.mjs) — CLI that compiles a strategic brief by combining Omega49 source selection, Omega51 evidence and Omega52 research pointers for a question · **Use:** produce an Opus strategy microbrief from Omega doctrine sources
+- [`ubermind-vault.mjs`](../../scripts/ubermind-vault.mjs) — UberMind vault CLI. Local only: no network, no model call. _(matched by name only)_
 - [`ubermind-w40-route-doctor.mjs`](../../scripts/ubermind-w40-route-doctor.mjs) — Samples routes from the W40 evidence-first task compiler and evaluates contract files against it · **Use:** check UberMind W40 task routing contract health
 - [`ubermind-w41-proof-route-doctor.mjs`](../../scripts/ubermind-w41-proof-route-doctor.mjs) — Runs an illustrative W41 proof-constrained route auction across task kinds such as existing-proven-work, novel architecture and source lookup · **Use:** inspect how W41 auction routes tasks by proof requirements
 

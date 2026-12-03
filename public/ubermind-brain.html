@@ -1,0 +1,347 @@
+<title>UberMind Brain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident, a little cinematic, never mystical: every glow is a real retrieval score
+   IDEA a living nervous system whose hubs are the 52 doctrines; a question enters the spinal cord and lights the principles that fire
+   PICTURE full-screen WebGL brain, region-tinted cortex, white-matter tracts, a spark climbing the cord, cascades to fired lenses
+   COLOUR near-black ground, cool tissue, one hue per region, gold for founder ideas, white spark
+   TYPE Inter Tight light display, Inter text, JetBrains Mono for source references
+   LAYOUT laptop: title top-left, regions top-right, answer panel right, ask bar bottom centre; phone: answer bottom sheet above the ask bar */
+:root{color-scheme:dark;--bg:#03030a;--ink:#f3f0fc;--dim:#a29cba;--line:#26223c;--panel:rgba(10,9,22,.86);--hot:#ffd479;--spark:#9ff2ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#gl,#lab{position:fixed;inset:0;width:100%;height:100%}
+#gl{touch-action:none;cursor:grab}
+#lab{pointer-events:none}
+.ui{position:fixed;z-index:2}
+#head{top:calc(env(safe-area-inset-top,0px) + 18px);left:max(3vw,16px,env(safe-area-inset-left,0px));max-width:min(440px,calc(100vw - 32px));pointer-events:none}
+h1{font:300 clamp(26px,3vw,40px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:0 0 6px}
+h1 b{font-weight:600}
+.sub{color:var(--dim);margin:0;font-size:13px}
+#rt{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));font:500 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;height:40px;cursor:pointer}
+#regions{top:calc(env(safe-area-inset-top,0px) + 66px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:250px;display:flex;flex-direction:column;gap:5px}
+.chip{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;text-align:left;font:13px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;min-height:40px}
+.chip.on{border-color:currentColor}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip .n{color:var(--dim);font-variant-numeric:tabular-nums}
+#ask{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:min(680px,calc(100vw - 32px))}
+#examples{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+#examples button{font:13px Inter,sans-serif;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:34px}
+#examples button:hover{color:var(--ink);border-color:var(--hot)}
+#bar{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,212,121,.05),0 20px 60px rgba(0,0,0,.6)}
+#bar:focus-within{border-color:var(--hot)}
+#q{font:16px Inter,sans-serif;color:var(--ink);background:none;border:0;outline:none;padding:10px 10px}
+#fire{font:600 15px Inter,sans-serif;color:#1b1206;background:var(--hot);border:0;border-radius:11px;padding:0 20px;min-height:44px;cursor:pointer}
+#panel{top:calc(env(safe-area-inset-top,0px) + 18px);right:max(3vw,16px,env(safe-area-inset-right,0px));width:min(420px,calc(100vw - 32px));max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;backdrop-filter:blur(12px)}
+#panel h2{font:600 19px/1.25 "Inter Tight",sans-serif;margin:2px 0 4px}
+#panel h3{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}
+#panel .meta{color:var(--dim);font-size:13px}
+#panel .x{float:right;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:44px;height:36px;cursor:pointer;font-size:18px;margin-left:8px}
+.lens{border-top:1px solid var(--line);padding:11px 0}
+.lens .top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline}
+.lens .tag{font:12px "JetBrains Mono",monospace;padding:1px 7px;border-radius:6px;border:1px solid currentColor}
+.lens .ttl{font-weight:600;cursor:pointer}
+.lens .sc{font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.bar2{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--hot),transparent);margin:6px 0 6px}
+.lens p{margin:4px 0;font-size:14px}
+.lens p b{color:var(--dim);font-weight:500}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--dim);font-size:13px}
+.src{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#d9d3ea;border-left:2px solid var(--line);padding-left:10px;margin:6px 0}
+.ref{font:11px "JetBrains Mono",monospace;color:var(--dim);overflow-wrap:anywhere}
+.mini{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:14px Inter,sans-serif;padding:9px 0;cursor:pointer}
+.mini small{display:block;color:var(--dim);font-size:12px}
+.counter{border:1px dashed #ff8fa3;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:14px}
+.counter b{color:#ff8fa3}
+.acts{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:-14px;background:linear-gradient(transparent,var(--panel) 30%);padding:12px 0 14px}
+.acts button{flex:1;font:600 14px Inter,sans-serif;border-radius:10px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.acts .primary{background:var(--hot);color:#1b1206;border:0}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+#empty{inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+@media(max-width:760px){
+#regions{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);left:16px;right:16px;width:auto;flex-direction:row;overflow-x:auto}
+.chip{flex:0 0 auto;grid-template-columns:10px auto auto}
+#panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);left:16px;right:16px;width:auto;max-height:46%}
+#examples{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+#examples button{flex:0 0 auto}
+}
+</style>
+
+<canvas id="gl" aria-label="3D nervous system of UberMind principles"></canvas>
+<canvas id="lab"></canvas>
+<div id="head" class="ui"><h1><b>Uber</b>Mind</h1><p class="sub" id="stats">Growing neurons…</p></div>
+<button id="rt" class="ui" type="button">Regions</button>
+<div id="regions" class="ui" hidden></div>
+<aside id="panel" class="ui" hidden aria-live="polite"></aside>
+<form id="ask" class="ui" autocomplete="off">
+  <div id="examples"></div>
+  <div id="bar"><input id="q" type="text" placeholder="Ask UberMind anything…" aria-label="Your question"><button id="fire" type="submit">Fire</button></div>
+</form>
+<div id="empty" class="ui" hidden><div><h1><b>Uber</b>Mind</h1><p class="sub">Build the brain with <code>node scripts/ubermind-vault.mjs build</code>; it writes <code>UberMind Brain.html</code> with the corpus inside.</p></div></div>
+
+<script id="ubermind-data" type="application/json">null</script>
+<script>
+{
+const HUES=['#ff6f91','#ff9a5c','#5cc8ff','#6ef2b0','#b58cff','#ffd166','#f58cff','#9ad1ff','#ffe6a8'];
+const $=s=>document.querySelector(s);
+const cv=$('#gl'),lab=$('#lab'),lx=lab.getContext('2d');
+const gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:false});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rgb=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const mix=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const gauss=()=>(rnd()+rnd()+rnd()-1.5)*1.15;
+const PHONE=Math.min(innerWidth,innerHeight)<600;
+
+// ---------- anatomy ----------
+const P=[];
+function cortexPoint(){
+  for(;;){let x=gauss(),y=gauss(),z=gauss();const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
+    if(y<-.62&&z<.2)continue;
+    const fold=1+.045*Math.sin(15*z+5*Math.sin(9*y))*Math.cos(12*y+4*x)+.025*Math.sin(31*x+23*z);
+    const temporal=(y<0&&z>-.3&&z<.55)?.12*Math.exp(-((y+.35)**2)/.05):0;
+    let X=x*(.66+temporal),Y=y*(y<0?.46:.6),Z=z*.86;const d=fold*(.93+rnd()*.07);
+    X*=d;Y*=d;Z*=d;X=Math.sign(X||1)*(.035+Math.abs(X));return [X,Y+.08,Z];}
+}
+const NC=PHONE?60000:130000;
+for(let i=0;i<NC;i++){const p=cortexPoint();P.push({x:p[0],y:p[1],z:p[2],k:0})}
+const cortexEnd=P.length;
+for(let i=0;i<(PHONE?9000:20000);i++){const p=cortexPoint(),s=.25+rnd()*.6;P.push({x:p[0]*s,y:p[1]*s+.02,z:p[2]*s,k:1})}
+for(let i=0;i<(PHONE?12000:26000);i++){let x=gauss(),y=gauss(),z=gauss();const l=Math.hypot(x,y,z)||1;const r=.9+rnd()*.1+.05*Math.sin(60*y/l);P.push({x:x/l*.4*r,y:-.36+y/l*.17*r,z:-.52+z/l*.26*r,k:2})}
+for(let i=0;i<(PHONE?4000:8000);i++){const t=rnd(),a=rnd()*6.283,r=(.085-.03*t)*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:-.18-t*.78,z:-.18-t*.16+Math.sin(a)*r,k:3})}
+const cordTop=-.96,cordBot=-3.4;
+for(let i=0;i<(PHONE?4000:9000);i++){const t=rnd(),a=rnd()*6.283,r=.035*Math.sqrt(rnd());P.push({x:Math.cos(a)*r,y:cordTop+(cordBot-cordTop)*t,z:-.34-.1*Math.sin(t*3)+Math.sin(a)*r,k:4})}
+const NERVE=[];
+function nerve(x,y,z,dx,dy,dz,len,depth){const steps=Math.floor(len*60);let px=x,py=y,pz=z;
+  for(let s=0;s<steps;s++){dx+=(rnd()-.5)*.25;dy+=(rnd()-.5)*.15-.02;dz+=(rnd()-.5)*.25;const l=Math.hypot(dx,dy,dz);dx/=l;dy/=l;dz/=l;
+    const nx=px+dx*.016,ny=py+dy*.016,nz=pz+dz*.016;NERVE.push([px,py,pz,nx,ny,nz,depth]);px=nx;py=ny;pz=nz;
+    if(s%3===0)P.push({x:px,y:py,z:pz,k:5});
+    if(depth<3&&rnd()<.05)nerve(px,py,pz,dx+(rnd()-.5),dy,dz+(rnd()-.5),len*.55,depth+1)}}
+for(let y=cordTop-.08;y>cordBot;y-=PHONE?.18:.12)for(const side of[-1,1])nerve(side*.03,y,-.36,side,-.15,(rnd()-.5)*.6,.5+rnd()*.6,0);
+for(const side of[-1,1])for(let i=0;i<4;i++)nerve(side*.05,-.3-i*.1,-.1,side*.8,-.4,.6,.35,1);
+const DEN=[];{const cell=.035,grid=new Map(),key=(a,b,c)=>a+','+b+','+c;
+  P.forEach((p,i)=>{if(p.k>3)return;const k=key(Math.floor(p.x/cell),Math.floor(p.y/cell),Math.floor(p.z/cell));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i)});
+  P.forEach((p,i)=>{if(p.k>3||rnd()>(PHONE?.35:.3))return;const cx=Math.floor(p.x/cell),cy=Math.floor(p.y/cell),cz=Math.floor(p.z/cell);const best=[];
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)for(const j of grid.get(key(cx+a,cy+b,cz+c))||[]){if(j<=i)continue;const d=(P[j].x-p.x)**2+(P[j].y-p.y)**2+(P[j].z-p.z)**2;if(d<cell*cell)best.push([d,j])}
+    best.sort((u,v)=>u[0]-v[0]);for(const [,j] of best.slice(0,2))DEN.push(i,j)})}
+
+// ---------- GL ----------
+function prog(vs,fs){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,vs));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
+const VS=`attribute vec3 p;attribute vec4 c;attribute vec3 m;uniform mat4 mvp;uniform float t,px,sc,calm;varying vec4 v;
+void main(){gl_Position=mvp*vec4(p,1.);float flick=.75+.25*sin(t*m.z*3.+m.z*40.);if(m.x<3.)flick*=.55+.9*step(.992,fract(sin(m.z*91.+floor(t*2.+m.z*7.))*43758.));
+float a=c.a*flick;if(m.y<.5)a*=calm;v=vec4(c.rgb,a);gl_PointSize=m.x*px*sc/gl_Position.w;}`;
+const FS=`precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=exp(-d*d*3.5);gl_FragColor=vec4(v.rgb*(.6+.8*a),v.a*a);}`;
+const LVS=`attribute vec3 p;attribute vec4 c;uniform mat4 mvp;uniform float calm;varying vec4 v;void main(){gl_Position=mvp*vec4(p,1.);v=vec4(c.rgb,c.a*calm);}`;
+const LFS=`precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}`;
+let PR,LR;
+function buf(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return b}
+function layer(n){return{n,p:new Float32Array(n*3),c:new Float32Array(n*4),m:new Float32Array(n*3)}}
+function upload(L){L.bp=buf(L.p);L.bc=buf(L.c);L.bm=buf(L.m)}
+function bind(pr,L){for(const [name,b,size] of [['p',L.bp,3],['c',L.bc,4],['m',L.bm,3]]){const loc=gl.getAttribLocation(pr,name);if(loc<0)continue;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0)}}
+
+// ---------- retrieval (same idea as the CLI: TF-IDF + triggers + spreading activation) ----------
+const STOP=new Set('the and for with that this from your you are was were will into not but how what who why when can should its our their they them his her has have had been being all any each more most than then there these those about over under only also just like need want make does did doing one get got very much many some would could let lets out off own same such too use used using way where which while yes'.split(' '));
+const stem=w=>w.length>6?w.slice(0,6):(w.replace(/(ing|ed|es|s)$/,'')||w);
+const toks=t=>String(t||'').toLowerCase().split(/[^a-z0-9À-ɏ]+/).filter(w=>w.length>2&&!STOP.has(w)).map(stem);
+let IDF=new Map(),VEC=[];
+function vec(ts){const tf=new Map();for(const w of ts)tf.set(w,(tf.get(w)||0)+1);const v=new Map();let n=0;for(const [w,c] of tf){const i=IDF.get(w);if(!i)continue;const x=(1+Math.log(c))*i;v.set(w,x);n+=x*x}n=Math.sqrt(n)||1;for(const [w,x] of v)v.set(w,x/n);return v}
+const cos=(a,b)=>{let s=0;const [p,q]=a.size<b.size?[a,b]:[b,a];for(const [w,x] of p){const y=q.get(w);if(y)s+=x*y}return s};
+function indexDocs(){const docs=N.map(n=>toks([n.title,n.title,n.trig,n.trig,n.method,n.falsifier,n.founder,n.text,n.sub].join(' ')));const df=new Map();for(const d of docs)for(const w of new Set(d))df.set(w,(df.get(w)||0)+1);
+  const L=docs.length;IDF=new Map();for(const [w,d] of df)if(d<=Math.max(3,L*.2))IDF.set(w,Math.log((L+1)/(d+1))+1);VEC=docs.map(vec)}
+function retrieve(q){const qv=vec(toks(q));const base=N.map((n,i)=>cos(qv,VEC[i])*(n.k==='card'?1.25:n.k==='o46'?1.1:1));
+  const act=base.slice();for(let i=0;i<N.length;i++){let s=0;for(const [j,w] of adj[i])s=Math.max(s,base[j]*w);act[i]+=.45*s}
+  const top=(k,c,min)=>N.map((n,i)=>[i,act[i],base[i]]).filter(([i,a,b])=>N[i].k===k&&b>0&&a>=min).sort((x,y)=>y[1]-x[1]).slice(0,c);
+  const cards=top('card',5,.04),ideas=top('idea',4,.06),greene=top('greene',3,.05),o46=top('o46',2,.04),books=top('book',2,.03);
+  const fired=new Set([...cards,...ideas,...greene,...o46,...books].map(x=>x[0]));
+  let counter=null;for(const t of D.tensions){const inA=t.a.some(i=>fired.has(i)),inB=t.b.some(i=>fired.has(i));if(inA!==inB){const other=(inA?t.b:t.a).slice().sort((x,y)=>act[y]-act[x])[0];counter={t,node:other};break}}
+  return{q,terms:[...qv.keys()],cards,ideas,greene,o46,books,counter,act,max:Math.max(1e-6,...act)}}
+
+// ---------- data ----------
+let D=null,N=[],adj=[],neurons,dens,tracts,pulses,regionCenter=[],focusRegion=null,result=null,selected=null;
+const glow=[];let glowDirty=false;
+function load(data){
+  D=data;N=data.nodes.map(n=>({...n}));adj=N.map(()=>[]);for(const [a,b,w] of data.links){adj[a].push([b,Math.min(1,w*2)]);adj[b].push([a,Math.min(1,w*2)])}
+  const R=data.regions.length;
+  regionCenter=data.regions.map((r,i)=>{const yy=.72-1.25*(i+.5)/R,phi=i*2.399963+.6,rr=Math.sqrt(Math.max(0,1-yy*yy));const dir=[Math.cos(phi)*rr,yy,Math.sin(phi)*rr];
+    let best=0,bd=1e9;for(let j=0;j<cortexEnd;j++){const p=P[j],l=Math.hypot(p.x,p.y,p.z);const d=(p.x/l-dir[0])**2+(p.y/l-dir[1])**2+(p.z/l-dir[2])**2;if(d<bd){bd=d;best=j}}
+    const c=P[best];const near=[];for(let j=0;j<cortexEnd;j++){const d=(P[j].x-c.x)**2+(P[j].y-c.y)**2+(P[j].z-c.z)**2;if(d<.11)near.push([d,j])}near.sort((a,b)=>a[0]-b[0]);
+    return{x:c.x,y:c.y,z:c.z,color:HUES[i%HUES.length],label:r.label,id:r.id,near:near.map(x=>x[1]),count:N.filter(n=>n.r===i).length}});
+  const used=new Set();
+  const take=(list,ok)=>{for(const j of list)if(!used.has(j)&&ok(j)){used.add(j);return j}return list[0]};
+  // hubs first: cards spread through their region
+  regionCenter.forEach((rc,ri)=>{const hubs=N.filter(n=>n.r===ri&&n.k!=='idea');const step=Math.max(2,Math.floor(rc.near.length*.55/Math.max(1,hubs.length)));
+    hubs.forEach((n,q)=>{const j=take(rc.near.slice(q*step),()=>true);Object.assign(n,{x:P[j].x*1.012,y:P[j].y*1.012,z:P[j].z*1.012})})});
+  // ideas orbit the doctrine they resonate with
+  // ideas with no doctrine above threshold drift as a gold haze through the whole cortex
+  for(const n of N.filter(n=>n.k==='idea'&&n.home==null)){let j;do{j=Math.floor(rnd()*cortexEnd)}while(used.has(j));used.add(j);Object.assign(n,{x:P[j].x*1.008,y:P[j].y*1.008,z:P[j].z*1.008})}
+  for(const n of N.filter(n=>n.k==='idea'&&n.home!=null)){const rc=regionCenter[n.r];const h=N[n.home];
+    const cand=rc.near.filter(j=>!used.has(j)).slice(0,1600).map(j=>[(P[j].x-h.x)**2+(P[j].y-h.y)**2+(P[j].z-h.z)**2+rnd()*.004,j]).sort((a,b)=>a[0]-b[0]);
+    const j=cand.length?cand[0][1]:rc.near[0];used.add(j);Object.assign(n,{x:P[j].x*1.008,y:P[j].y*1.008,z:P[j].z*1.008})}
+  N.forEach(n=>{const col=rgb(regionCenter[n.r].color);n.col=n.k==='idea'?(n.home==null?[1,.86,.55]:mix(col,[1,.93,.72],.55)):n.k==='book'?mix(col,[1,1,1],.35):col;
+    n.size=n.k==='card'?24:n.k==='o46'||n.k==='book'?15:n.k==='greene'?9:n.home==null?4.5:6;n.deg=adj[N.indexOf(n)]?.length||0});
+  neurons=layer(P.length+N.length);
+  P.forEach((p,i)=>{neurons.p.set([p.x,p.y,p.z],i*3);let col=[.55,.7,1],a=p.k===1?.07:p.k===5?.17:.1;const size=p.k===1?2:1.35;
+    for(const rc of regionCenter){const d=(p.x-rc.x)**2+(p.y-rc.y)**2+(p.z-rc.z)**2;if(d<.06){const w=(1-d/.06)*.7;col=mix(col,rgb(rc.color),w);a+=w*.1}}
+    neurons.c.set([...col,a],i*4);neurons.m.set([size,0,rnd()],i*3)});
+  N.forEach((n,q)=>{const i=P.length+q;n.slot=i;glow[q]=0;neurons.p.set([n.x,n.y,n.z],i*3);neurons.c.set([...n.col,1],i*4);neurons.m.set([n.size,1,rnd()],i*3)});
+  upload(neurons);
+  dens=layer(DEN.length+NERVE.length*2);let o=0;
+  for(let q=0;q<DEN.length;q++){const p=P[DEN[q]];dens.p.set([p.x,p.y,p.z],o*3);dens.c.set([.5,.64,1,.05],o*4);o++}
+  for(const s of NERVE)for(const e of[0,3]){dens.p.set([s[e],s[e+1],s[e+2]],o*3);dens.c.set([.55,.68,1,.2-s[6]*.045],o*4);o++}
+  upload(dens);
+  const SEG=14;tracts=layer(data.links.length*SEG*2);o=0;
+  for(const L of data.links){const [ai,bi,w]=L,a=N[ai],b=N[bi];const pts=curve(a,b,SEG);L.pts=pts;const strong=a.k==='card'||b.k==='card';
+    for(let s=0;s<SEG;s++)for(const e of[0,1]){const t=(s+e)/SEG;tracts.p.set(pts[s+e],o*3);tracts.c.set([...mix(a.col,b.col,t),(strong?.13:.07)*(.6+w)],o*4);o++}}
+  upload(tracts);
+  pulses=layer(PHONE?220:420);pulses.state=new Array(pulses.n).fill(null);upload(pulses);
+  indexDocs();renderRegions();
+  const c=data.counts;$('#stats').textContent=`${(P.length).toLocaleString()} neurons · ${c.cards} doctrines · ${c.ideas} founder ideas · ${c.greene} Greene · ${c.omega46Sources} Ω46 · ${c.editions} books · ${data.links.length.toLocaleString()} connections`;
+  $('#empty').hidden=true;renderExamples()}
+function curve(a,b,SEG){const same=a.r===b.r,pull=same?1.1:.35;const mx=(a.x+b.x)/2*pull,my=(a.y+b.y)/2*pull+(same?0:.05),mz=(a.z+b.z)/2*pull;const pts=[];
+  for(let s=0;s<=SEG;s++){const t=s/SEG,u=1-t;pts.push([u*u*a.x+2*u*t*mx+t*t*b.x,u*u*a.y+2*u*t*my+t*t*b.y,u*u*a.z+2*u*t*mz+t*t*b.z])}return pts}
+
+// ---------- node appearance ----------
+function paintNodes(){if(!neurons)return;const live=result||focusRegion!==null;
+  N.forEach((n,q)=>{const i=n.slot,g=glow[q];let a=1,s=n.size;
+    if(result){const on=result.fired.has(q);a=on?1:.16;s=n.size*(on?1.35+g*1.6:.8)}
+    else if(focusRegion!==null){a=n.r===focusRegion?1:.12}
+    if(n===selected){a=1;s=n.size*2.2}
+    const col=g>0?mix(n.col,[1,1,1],Math.min(.85,g*.9)):n.col;neurons.c.set([...col,a],i*4);neurons.m[i*3]=s});
+  const off=P.length;gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bc);gl.bufferSubData(gl.ARRAY_BUFFER,off*16,neurons.c.subarray(off*4));gl.bindBuffer(gl.ARRAY_BUFFER,neurons.bm);gl.bufferSubData(gl.ARRAY_BUFFER,off*12,neurons.m.subarray(off*3))}
+
+// ---------- pulses ----------
+const queue=[];// scheduled signals {pts,at,v,col,size,onArrive}
+function signal(pts,delay,opts={}){queue.push({pts,at:performance.now()+delay,v:opts.v||1.4,col:opts.col||[1,1,1],size:opts.size||10,onArrive:opts.onArrive})}
+function stepPulses(dt,now){
+  for(let i=0;i<pulses.n;i++){let s=pulses.state[i];
+    if(!s||s.t>=1){if(s&&s.onArrive)s.onArrive();s=pulses.state[i]=null;
+      const qi=queue.findIndex(x=>x.at<=now);if(qi>=0){const x=queue.splice(qi,1)[0];s=pulses.state[i]={...x,t:0}}
+      else if(!result&&D.links.length&&Math.random()<.03){const L=D.links[Math.floor(Math.random()*D.links.length)];s=pulses.state[i]={pts:Math.random()<.5?L.pts:L.pts.slice().reverse(),t:0,v:.35+Math.random()*.5,col:[1,1,1],size:8}}}
+    if(!s){pulses.c[i*4+3]=0;continue}
+    s.t+=dt*.001*s.v;const pts=s.pts,f=Math.max(0,Math.min(pts.length-1.001,s.t*(pts.length-1))),k=Math.floor(f),u=f-k;
+    pulses.p.set([pts[k][0]*(1-u)+pts[k+1][0]*u,pts[k][1]*(1-u)+pts[k+1][1]*u,pts[k][2]*(1-u)+pts[k+1][2]*u],i*3);pulses.c.set([...s.col,Math.sin(Math.min(1,s.t)*Math.PI)*.95+.05],i*4);pulses.m.set([s.size,1,.5],i*3)}
+  for(const [b,a] of[[pulses.bp,pulses.p],[pulses.bc,pulses.c],[pulses.bm,pulses.m]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,a)}}
+
+// ---------- firing a question ----------
+const CORE={x:0,y:.02,z:-.08};
+function line(a,b,n){const p=[];for(let s=0;s<=n;s++){const t=s/n;p.push([a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,a.z+(b.z-a.z)*t])}return p}
+function fire(q){q=q.trim();if(!q||!D)return;$('#q').blur();selected=null;
+  const r=retrieve(q);r.fired=new Set([...r.cards,...r.ideas,...r.greene,...r.o46,...r.books].map(x=>x[0]));if(r.counter)r.fired.add(r.counter.node);
+  result=r;N.forEach((_,i)=>glow[i]=0);queue.length=0;pulses.state.fill(null);paintNodes();
+  const spine=[...line({x:0,y:cordBot,z:-.34},{x:0,y:cordTop,z:-.36},40),...line({x:0,y:cordTop,z:-.36},CORE,14).slice(1)];
+  const T=reduce?0:1500;if(!reduce)for(let k=0;k<6;k++)signal(spine,k*90,{v:.75,col:[.62,.95,1],size:16-k});
+  const order=[...r.cards,...r.o46,...r.greene,...r.ideas,...r.books].sort((a,b)=>b[1]-a[1]);
+  order.forEach(([i,a],k)=>{const n=N[i];const from={x:CORE.x,y:CORE.y,z:CORE.z};const pts=curve({...from,r:-1},n,22);
+    const arrive=()=>{glow[i]=1;glowDirty=true;for(const [j,w] of adj[i])if(r.fired.has(j)&&!reduce)signal(D.links.find(L=>(L[0]===i&&L[1]===j)||(L[1]===i&&L[0]===j)).pts,0,{v:1.1,col:rgb('#ffd479'),size:7})};
+    if(reduce)arrive();else signal(pts,T+k*110,{v:1.25,col:N[i].k==='card'?[1,.9,.6]:[.9,.95,1],size:N[i].k==='card'?14:10,onArrive:arrive})});
+  if(r.counter&&!reduce)setTimeout(()=>{glow[r.counter.node]=.7;glowDirty=true},T+order.length*110+300);
+  const lead=r.cards[0]?N[r.cards[0][0]]:order[0]?N[order[0][0]]:null;if(lead){yawTarget=Math.atan2(lead.x,lead.z);pitchTarget=Math.max(-.5,Math.min(.8,Math.asin(lead.y/Math.hypot(lead.x,lead.y,lead.z))));auto=false}
+  renderAnswer(r)}
+
+// ---------- panel ----------
+const pct=(r,a)=>Math.round(100*a/r.max);
+function lensHTML(r,[i,a],k){const n=N[i];const col=regionCenter[n.r].color;
+  return `<div class="lens"><div class="top"><span class="tag" style="color:${col}">${esc(n.id)}</span><span class="ttl" data-i="${i}">${esc(n.title)}</span><span class="sc">${pct(r,a)}%</span></div><div class="bar2" style="width:${pct(r,a)}%"></div>
+  <div class="meta">${esc(n.sub)}</div><p><b>Method</b> ${esc(n.method)}</p><p><b>Falsifier</b> ${esc(n.falsifier)}</p>
+  ${n.founder?`<details><summary>Founder's original words</summary><div class="src">${esc(n.founder)}</div></details>`:''}<div class="ref">${esc(n.ref)} · ${esc(n.status)}</div></div>`}
+function miniHTML(list,r){return list.map(([i,a])=>{const n=N[i];return `<button class="mini" type="button" data-i="${i}">${esc(n.id)} · ${esc(n.title)} <span class="sc">${pct(r,a)}%</span><small>${esc((n.text||'').slice(0,150))}${(n.text||'').length>150?'…':''}</small></button>`}).join('')}
+function renderAnswer(r){const box=$('#panel');$('#regions').hidden=true;$('#rt').textContent='Regions';
+  const none=!r.cards.length&&!r.ideas.length&&!r.greene.length&&!r.o46.length;
+  box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><div class="meta">Signal for</div><h2>“${esc(r.q)}”</h2>
+  <div class="meta">${none?'Nothing in UberMind shares words with this. Try describing the situation in plainer terms.':`${r.fired.size} neurons fired · matched on ${esc(r.terms.slice(0,6).join(', '))}`}</div>
+  ${r.cards.length?`<h3>Doctrines that fired</h3>${r.cards.map((x,k)=>lensHTML(r,x,k)).join('')}`:''}
+  ${r.counter?`<h3>Counter-lens</h3><div class="counter"><b>${esc(r.counter.t.title)}.</b> ${esc(r.counter.t.basis)}<br><button class="mini" type="button" data-i="${r.counter.node}">${esc(N[r.counter.node].id)} · ${esc(N[r.counter.node].title)}<small>${esc(N[r.counter.node].method)}</small></button></div>`:''}
+  ${r.o46.length?`<h3>Human layer · Ω46</h3>${miniHTML(r.o46,r)}`:''}
+  ${r.greene.length?`<h3>Greene router</h3>${miniHTML(r.greene,r)}`:''}
+  ${r.ideas.length?`<h3>Founder ideas</h3>${miniHTML(r.ideas,r)}`:''}
+  ${r.books.length?`<h3>Library</h3>${miniHTML(r.books,r)}`:''}
+  <p class="note">Scores are word-overlap retrieval plus spreading activation along the vault's links. They say which lenses to consider, not that a lens is right. Apply, challenge or reject each one.</p>
+  <div class="acts"><button class="primary" type="button" id="copy">Copy for any AI</button><button type="button" id="clear">Clear</button></div>`;
+  box.hidden=false;box.scrollTop=0;$('#examples').hidden=true;
+  box.querySelector('.x').onclick=box.querySelector('#clear').onclick=clearResult;
+  box.querySelector('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(packet(r));e.target.textContent='Copied: paste it into Claude or ChatGPT'}catch{e.target.textContent='Copy blocked by this browser'}};
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openNode(N[Number(b.dataset.i)],true))}
+function packet(r){const L=[];L.push(`UBERMIND RETRIEVAL — question: "${r.q}"`,'','Use these UberMind lenses before you answer. For EACH one state APPLY, CHALLENGE or REJECT and why, and run its falsifier against my situation. They are candidate lenses, not proof, legal advice or permission. Stay lawful.','');
+  r.cards.forEach(([i],k)=>{const n=N[i];L.push(`LENS ${k+1} — ${n.id} ${n.title} (${n.sub})`,`Method: ${n.method}`,`Falsifier: ${n.falsifier}`);if(n.founder)L.push(`Founder's words: ${n.founder.replace(/\s+/g,' ').slice(0,700)}`);L.push('')});
+  if(r.counter){const n=N[r.counter.node];L.push(`COUNTER-LENS — ${r.counter.t.title}: ${r.counter.t.basis}`,`${n.id} ${n.title}: ${n.method}`,'')}
+  if(r.o46.length){L.push('HUMAN LAYER (Ω46):');for(const [i] of r.o46)L.push(`- ${N[i].title}`);L.push('')}
+  if(r.greene.length){L.push('GREENE ROUTER QUESTIONS:');for(const [i] of r.greene)L.push(`- ${N[i].id} ${N[i].title}: ${N[i].text}`);L.push('')}
+  if(r.ideas.length){L.push('RELATED FOUNDER IDEAS (hypotheses):');for(const [i] of r.ideas)L.push(`- ${N[i].id} ${N[i].title}: ${N[i].text.slice(0,300)}`);L.push('')}
+  L.push('End your answer with: Applied / Challenged / Rejected lenses.');return L.join('\n')}
+function clearResult(){$('#examples').hidden=false;result=null;selected=null;N.forEach((_,i)=>glow[i]=0);queue.length=0;$('#panel').hidden=true;paintNodes();auto=!reduce}
+function openNode(n,keep){selected=n;paintNodes();const box=$('#panel');const i=N.indexOf(n);const nb=adj[i].slice().sort((a,b)=>b[1]-a[1]).slice(0,10);
+  box.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>${result?'<button class="x" type="button" id="back" aria-label="Back to results" style="width:auto;padding:0 10px;font-size:13px">Results</button>':''}
+  <div class="meta" style="color:${regionCenter[n.r].color}">${esc(n.id)} · ${esc(regionCenter[n.r].label)}</div><h2>${esc(n.title)}</h2><div class="meta">${esc(n.sub)}</div>
+  ${n.method?`<p><b style="color:var(--dim)">Method</b> ${esc(n.method)}</p><p><b style="color:var(--dim)">Falsifier</b> ${esc(n.falsifier)}</p>`:''}
+  ${n.founder?`<h3>Founder's original words</h3><div class="src">${esc(n.founder)}</div>`:''}${n.text?`<div class="src">${esc(n.text)}</div>`:''}
+  <div class="ref">${esc(n.ref)}</div><h3>Wired to</h3>${nb.map(([j])=>`<button class="mini" type="button" data-i="${j}">${esc(N[j].id)} · ${esc(N[j].title)}</button>`).join('')||'<p class="meta">No links</p>'}`;
+  box.hidden=false;box.scrollTop=0;$('#regions').hidden=true;$('#examples').hidden=true;
+  box.querySelector('.x').onclick=()=>{selected=null;if(result)renderAnswer(result);else{box.hidden=true;$('#examples').hidden=false;paintNodes()}};
+  const back=box.querySelector('#back');if(back)back.onclick=()=>{selected=null;paintNodes();renderAnswer(result)};
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openNode(N[Number(b.dataset.i)]));
+  yawTarget=Math.atan2(n.x,n.z);pitchTarget=Math.max(-.5,Math.min(.8,Math.asin(n.y/Math.hypot(n.x,n.y,n.z))));auto=false}
+function renderRegions(){const box=$('#regions');
+  box.innerHTML=regionCenter.map((rc,i)=>`<button class="chip" type="button" data-r="${i}" style="color:${rc.color}"><span class="dot" style="background:${rc.color}"></span><span style="color:var(--ink)">${esc(rc.label)}</span><span class="n">${rc.count}</span></button>`).join('');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const r=Number(b.dataset.r);focusRegion=focusRegion===r?null:r;box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',Number(x.dataset.r)===focusRegion));
+    if(focusRegion!==null){const rc=regionCenter[r];yawTarget=Math.atan2(rc.x,rc.z);pitchTarget=Math.max(-.5,Math.min(.8,Math.asin(rc.y/Math.hypot(rc.x,rc.y,rc.z))));auto=false}paintNodes()})}
+const EXAMPLES=['A competitor just undercut my price','Should I put all my savings into one trade?','How do I negotiate with a supplier?','My cofounder wants more equity','Someone hacked one of my accounts'];
+function renderExamples(){const box=$('#examples');box.innerHTML=EXAMPLES.map(e=>`<button type="button">${esc(e)}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;fire(b.textContent)})}
+
+// ---------- camera ----------
+const ASP0=innerWidth/innerHeight,DIST0=Math.max(1.6,Math.min(4.3,.62/(Math.min(1,ASP0)/2.2)+.15)),LIFT=ASP0<1?.06:-.02;
+let yaw=-.9,pitch=.18,dist=DIST0,auto=!reduce,yawTarget=null,pitchTarget=null,W=1,H=1,dpr=1,mvp=new Float32Array(16);
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+function camera(){const target=[0,LIFT-Math.max(0,dist-DIST0)*.35,0];const eye=[target[0]+dist*Math.cos(pitch)*Math.sin(yaw),target[1]+dist*Math.sin(pitch),target[2]+dist*Math.cos(pitch)*Math.cos(yaw)];
+  const z=nrm(sub(eye,target)),x=nrm(cross([0,1,0],z)),y=cross(z,x);
+  const view=new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);
+  const f=1/Math.tan(.42),asp=W/H,n=.05,fr=50;const proj=new Float32Array([f/asp,0,0,0,0,f,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);mvp=mul(proj,view)}
+function project(x,y,z){const m=mvp,cx=m[0]*x+m[4]*y+m[8]*z+m[12],cy=m[1]*x+m[5]*y+m[9]*z+m[13],cw=m[3]*x+m[7]*y+m[11]*z+m[15];return{x:(cx/cw*.5+.5)*W,y:(.5-cy/cw*.5)*H,w:cw}}
+
+// ---------- frame ----------
+let tStart=performance.now(),last=tStart,calm=1;
+function frame(now){const dt=Math.min(50,now-last);last=now;
+  if(auto)yaw+=dt*.00007;
+  if(yawTarget!==null){let d=yawTarget-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*.05;pitch+=(pitchTarget-pitch)*.05;if(Math.abs(d)<.002)yawTarget=null}
+  calm+=((result||focusRegion!==null?.45:1)-calm)*.06;
+  if(neurons){let any=false;for(let i=0;i<glow.length;i++){if(glow[i]>.35){glow[i]=Math.max(.35,glow[i]-dt*.0009);any=true}}if(any||glowDirty){paintNodes();glowDirty=false}}
+  camera();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.012,.012,.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  if(neurons){stepPulses(dt,now);
+    gl.useProgram(LR);gl.uniformMatrix4fv(gl.getUniformLocation(LR,'mvp'),false,mvp);gl.uniform1f(gl.getUniformLocation(LR,'calm'),calm);
+    bind(LR,dens);gl.drawArrays(gl.LINES,0,dens.n);bind(LR,tracts);gl.drawArrays(gl.LINES,0,tracts.n);
+    gl.useProgram(PR);gl.uniformMatrix4fv(gl.getUniformLocation(PR,'mvp'),false,mvp);gl.uniform1f(gl.getUniformLocation(PR,'t'),reduce?0:(now-tStart)/1000);gl.uniform1f(gl.getUniformLocation(PR,'px'),dpr);gl.uniform1f(gl.getUniformLocation(PR,'sc'),Math.min(W,H)/800*2.5);gl.uniform1f(gl.getUniformLocation(PR,'calm'),calm);
+    bind(PR,neurons);gl.drawArrays(gl.POINTS,0,neurons.n);gl.uniform1f(gl.getUniformLocation(PR,'calm'),1);bind(PR,pulses);gl.drawArrays(gl.POINTS,0,pulses.n);
+    labels()}
+  requestAnimationFrame(frame)}
+function labels(){lx.setTransform(dpr,0,0,dpr,0,0);lx.clearRect(0,0,W,H);lx.textAlign='center';lx.lineWidth=4;lx.strokeStyle='#03030a';const cam=nrm([Math.sin(yaw),0,Math.cos(yaw)]);
+  const put=(txt,x,y,z,color,font,alpha)=>{const p=project(x,y,z);if(p.w<0)return;const facing=dot(nrm([x,y,z]),cam);lx.globalAlpha=alpha*Math.max(.12,Math.min(1,.35+facing));lx.font=font;lx.strokeText(txt,p.x,p.y);lx.fillStyle=color;lx.fillText(txt,p.x,p.y)};
+  if(!result)regionCenter.forEach((rc,i)=>{if(focusRegion!==null&&i!==focusRegion)return;if(rc.id==='FM')return;put(rc.label,rc.x*1.16,rc.y*1.16+.05,rc.z*1.16,rc.color,'600 13px Inter,sans-serif',.95)});
+  else{const show=[...result.cards.slice(0,PHONE?3:5),...result.o46.slice(0,1)];show.forEach(([i])=>{const n=N[i];if(glow[i]<=0)return;put(n.title.replace(/:$/,'').slice(0,34),n.x*1.1,n.y*1.1+.03,n.z*1.1,'#fff3d6','600 13px Inter,sans-serif',1)})}
+  lx.globalAlpha=1}
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of[cv,lab]){c.width=W*dpr;c.height=H*dpr}}
+new ResizeObserver(resize).observe(document.body);resize();
+
+function pick(x,y){let best=null,bd=22*22;for(const n of N){const p=project(n.x,n.y,n.z);if(p.w<0)continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=n}}return best}
+const ptrs=new Map();let moved=0,pinch0=0,dist0=dist;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;yawTarget=null;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);dist0=dist}});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];dist=Math.max(.9,Math.min(9,dist0*(pinch0||1)/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))));moved+=10;return}
+  moved+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*.006));auto=false});
+const up=e=>{ptrs.delete(e.pointerId);if(moved<6&&D&&e.type==='pointerup'){const n=pick(e.clientX,e.clientY);if(n)openNode(n)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(.9,Math.min(9,dist*Math.exp(e.deltaY*.0012)))},{passive:false});
+$('#rt').onclick=()=>{const r=$('#regions');r.hidden=!r.hidden;$('#rt').textContent=r.hidden?'Regions':'Close';if(!r.hidden)$('#panel').hidden=true};
+$('#ask').addEventListener('submit',e=>{e.preventDefault();fire($('#q').value)});
+
+if(!gl){$('#stats').textContent='This browser has WebGL turned off, so the brain cannot be drawn.'}
+else{PR=prog(VS,FS);LR=prog(LVS,LFS);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  let embedded=null;try{embedded=JSON.parse($('#ubermind-data').textContent)}catch{}
+  if(embedded&&Array.isArray(embedded.nodes))load(embedded);else{$('#empty').hidden=false;$('#stats').textContent=''}
+  const qs=new URLSearchParams(location.search).get('q');if(qs&&D){$('#q').value=qs;setTimeout(()=>fire(qs),600)}
+  requestAnimationFrame(frame)}
+}
+</script>

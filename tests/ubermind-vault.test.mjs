@@ -69,3 +69,14 @@ test('full pack builds and validates with zero failures', { skip: !PACK || !exis
   assert.deepEqual(result.checks.filter(c => c.ok === false), []);
   assert.deepEqual(model.counts.cards + model.counts.ideas + model.counts.greene + model.counts.editions, 52 + 890 + 81 + 11);
 });
+
+test('brain data links every node by index and keeps 52 card hubs', { skip: !PACK || !existsSync(join(PACK || '', 'SOURCE_INVENTORY.json')) }, async () => {
+  const { buildBrainData } = await import('../src/ubermind-vault.mjs');
+  const read = p => readFileSync(join(PACK, p));
+  const { model } = buildVault({ read, inventory: JSON.parse(read('SOURCE_INVENTORY.json').toString('utf8')), builtAt: '2026-12-03T00:00:00Z' });
+  const brain = buildBrainData(model);
+  assert.equal(brain.nodes.filter(n => n.k === 'card').length, 52);
+  assert.equal(brain.nodes.length, 52 + 890 + 81 + 6 + 11);
+  assert.ok(brain.links.every(([a, b]) => a >= 0 && b >= 0 && a < brain.nodes.length && b < brain.nodes.length && a !== b));
+  assert.ok(brain.tensions.every(t => t.a.concat(t.b).every(i => brain.nodes[i].k === 'card')));
+});

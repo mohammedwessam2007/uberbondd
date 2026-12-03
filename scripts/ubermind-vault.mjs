@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildVault, validateVault, retrieve, sha256, UBERMIND_VAULT_VERSION } from '../src/ubermind-vault.mjs';
+import { buildVault, validateVault, retrieve, sha256, buildBrainData, UBERMIND_VAULT_VERSION } from '../src/ubermind-vault.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -93,6 +93,12 @@ const checkpoint = [
 ].join('\n');
 writeFileSync(join(out, '15 Validation/Recovery checkpoint.md'), checkpoint);
 
+const brain = buildBrainData(model);
+const brainTemplate = readFileSync(join(repoRoot, 'public', 'ubermind-brain.html'), 'utf8');
+const brainJson = JSON.stringify(brain).replace(/</g, '\\u003c');
+writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate.replace('<script id="ubermind-data" type="application/json">null</script>', () => `<script id="ubermind-data" type="application/json">${brainJson}</script>`));
+writeFileSync(join(out, 'brain.json'), JSON.stringify(brain));
+console.log(`brain: ${brain.nodes.length} nodes, ${brain.links.length} links -> ${join(out, 'UberMind Brain.html')}`);
 for (const c of result.checks) console.log(`${mark(c)}  ${c.name} — ${c.detail}`);
 console.log(`\n${result.passed} passed, ${result.failed} failed, ${result.informational} informational`);
 console.log(`counts: ${JSON.stringify(counts)}`);

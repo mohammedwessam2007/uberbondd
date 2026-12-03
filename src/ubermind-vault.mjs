@@ -196,6 +196,79 @@ export const THINKER_EDITIONS = Object.freeze({ machiavelli: [1232, 10827, 2464]
 /** Gutenberg ebooks whose content is an index of other works, not a book. */
 export const INDEX_ONLY_EDITIONS = Object.freeze([59024]);
 
+/**
+ * Plain-language triggers per card: everyday words a person would use for
+ * the situation a card covers. DERIVED routing vocabulary written for the
+ * retriever, not founder text; it only decides which card is offered.
+ */
+export const CARD_TRIGGERS = Object.freeze({
+  1: 'power rival ally loyalty betrayal leader reputation fear control politics boss authority enemy',
+  2: 'influence status attention image persuade rivalry office politics credit impression court',
+  3: 'alliance deal coalition interests diplomacy compromise timing partner pragmatic',
+  4: 'value guilt worth price earn independence trade ambition selfish deserve charge',
+  5: 'conformity social pressure expectations family own path individual permission rules',
+  6: 'competitor compete battle war attack strategy surprise terrain undercut market share',
+  7: 'game payoff opponent bid auction price war cooperate defect prisoner incentive',
+  8: 'law rule legal regulation statute legitimacy policy',
+  9: 'lawsuit court sue judge consequences enforcement breach liable',
+  10: 'country jurisdiction abroad relocate residency register company state international',
+  11: 'contract clause agreement terms sign nda liability indemnity termination',
+  12: 'protect assets savings lawsuit trust llc creditor divorce shield',
+  13: 'tax taxes deduction irs vat filing accountant',
+  14: 'fundraising investor equity shares cofounder valuation loan debt dilution funding',
+  15: 'automate outsource lean productivity workflow hire scale operations time',
+  16: 'competitor research market research monitor rivals pricing intel data',
+  17: 'takeover chokepoint control point weak point leverage organization',
+  18: 'speed fast decide quickly react momentum agility tempo first',
+  19: 'indirect flank avoid head on side door workaround bypass misdirect',
+  20: 'argument debate win argument rhetoric fallacy discussion convince',
+  21: 'hostile takeover shareholders board control minority stake',
+  22: 'stake buyback activist investor extortion threat',
+  23: 'holding company subsidiary structure entity compliance',
+  24: 'transfer pricing intercompany cross border royalties',
+  25: 'regulator permit license bureaucracy government lobby red tape',
+  26: 'insider information edge data advantage asymmetry secret',
+  27: 'system feedback organization structure process broken management purpose',
+  28: 'risk uncertainty crash black swan volatility chaos downside fragile robust',
+  29: 'trend narrative hype acceleration future technology belief',
+  30: 'deadline timeline waiting period filing window delay statute limitations',
+  31: 'wording definition ambiguous meaning fine print translation',
+  32: 'two regulators gap overlap agency loophole',
+  33: 'red team critique stress test opposite view devils advocate plan',
+  34: 'dependencies supply chain network single point failure map',
+  35: 'encryption keys security privacy protect data passwords',
+  36: 'hacked security opsec accounts phishing access breach',
+  37: 'anonymity privacy tracking vpn footprint personal data',
+  38: 'backup country multiple countries outage data residency relocation',
+  39: 'backup power offline outage redundancy self host vendor dependency',
+  40: 'predict behavior what will they do psychology motives counterpart react',
+  41: 'creative invent imagination brainstorm crazy idea impossible',
+  42: 'nature design pattern biology growth evolve organism',
+  43: 'translate metaphor sound colour color branding aesthetics',
+  44: 'data shape clusters patterns dimensions complex data map',
+  45: 'survival ruin gamble bet everything repeated bets long run lose',
+  46: 'prove verify correctness logic bugs specification test',
+  47: 'sentiment bubble narrative reflexivity hype boom bust',
+  48: 'money supply inflation interest rates capital banks early access',
+  49: 'monopoly unique differentiation niche moat startup idea competition',
+  50: 'order book trading liquidity spread market making',
+  51: 'pairs trading correlation arbitrage mean reversion spread',
+  52: 'position size how much bet savings all in one trade leverage bankroll invest everything'
+});
+export const OMEGA46_TRIGGERS = Object.freeze({
+  1: 'power prince ruler', 2: 'emotions feelings empathy angry upset relationship friend family calm',
+  3: 'negotiate negotiation deal walk away offer salary alternative supplier', 4: 'persuade influence convince sell yes',
+  5: 'customer buyer product value proposition offer jobs', 6: 'ai empathy chatbot machine'
+});
+/** Card pairs in honest tension; written for navigation (DERIVED_ANALYSIS). */
+export const TENSIONS = Object.freeze([
+  ['Risk versus reward', [28, 45, 52], [14, 47, 49], 'Ruin-avoidance cards argue survival comes before expected return; the asymmetry and monopoly cards push toward concentrated upside.'],
+  ['Fast versus careful decisions', [18, 15], [46, 27], 'OODA tempo and hyper-efficient execution favour speed; formal verification and the viable-system model favour checked structure.'],
+  ['Competition versus cooperation', [1, 2, 6, 17], [7, 4], 'Power and war cards model rivalry; game theory and willing exchange keep positive-sum options on the table. See the game theory lab\'s "do not assume zero-sum" rule.'],
+  ['Source proof versus implementation proof', [9, 8], [46, 34], 'Law-as-practised (Holmes, Hart) and formal proof each certify only what their premises allow; neither proves real-world effect.']
+]);
+
+
 // ---------------------------------------------------------------------------
 // Note rendering
 // ---------------------------------------------------------------------------
@@ -505,12 +578,7 @@ export function buildVault({ read, inventory, builtAt }) {
     '# All 52 falsification tests', '', 'Each line quotes the card\'s "Falsification test" from the V8 atlas exactly.', '',
     ...cards.map(c => `- ${link(cardName(c))}: ${c.falsifier}`), ''
   ].join('\n'));
-  const tensions = [
-    ['Risk versus reward', [28, 45, 52], [14, 47, 49], 'Ruin-avoidance cards argue survival comes before expected return; the asymmetry and monopoly cards push toward concentrated upside.'],
-    ['Fast versus careful decisions', [18, 15], [46, 27], 'OODA tempo and hyper-efficient execution favour speed; formal verification and the viable-system model favour checked structure.'],
-    ['Competition versus cooperation', [1, 2, 6, 17], [7, 4], 'Power and war cards model rivalry; game theory and willing exchange keep positive-sum options on the table. See the game theory lab\'s "do not assume zero-sum" rule.'],
-    ['Source proof versus implementation proof', [9, 8], [46, 34], 'Law-as-practised (Holmes, Hart) and formal proof each certify only what their premises allow; neither proves real-world effect.']
-  ];
+  const tensions = TENSIONS;
   for (const [title, a, b, basis] of tensions) put(`11 Cross-Domain Synthesis/${title}.md`, [
     frontmatter({ id: `synthesis-${safe(title).toLowerCase().replace(/ /g, '-')}`, type: 'comparison', evidence_level: 'DERIVED_ANALYSIS', tags: ['ubermind/synthesis'] }),
     `# ${title}`, '', '> [!note] DERIVED_ANALYSIS\n> A comparison note written for navigation. The cards\' own wording is in each card note.', '', basis, '',
@@ -535,14 +603,14 @@ export function buildVault({ read, inventory, builtAt }) {
 
   // Retrieval router
   const routerEntries = [
-    ...cards.map(c => ({ id: `ubermind-card-${String(c.num).padStart(2, '0')}`, kind: 'card', omega: c.omega, title: c.index.title || c.heading, note: `03 Doctrine Cards/${Object.entries(OMEGA_GROUPS).find(([, [a, b]]) => c.num >= a && c.num <= b)[0]}/${cardName(c)}.md`, method: c.method, falsifier: c.falsifier, bookStatus: c.bookStatus, text: [c.heading, c.method, c.falsifier, c.founder?.text || ''].join('\n') })),
+    ...cards.map(c => ({ id: `ubermind-card-${String(c.num).padStart(2, '0')}`, kind: 'card', omega: c.omega, title: c.index.title || c.heading, note: `03 Doctrine Cards/${Object.entries(OMEGA_GROUPS).find(([, [a, b]]) => c.num >= a && c.num <= b)[0]}/${cardName(c)}.md`, method: c.method, falsifier: c.falsifier, bookStatus: c.bookStatus, triggers: CARD_TRIGGERS[c.num], text: [c.heading, c.method, c.falsifier, c.founder?.text || '', CARD_TRIGGERS[c.num], CARD_TRIGGERS[c.num]].join('\n') })),
     ...ideas.map(i => ({ id: i.id, kind: 'founder-idea', title: i.title, note: `07 Founder Ideas/${String(Math.floor((i.n - 1) / 100) * 100 + 1).padStart(4, '0')}-${String(Math.min(890, Math.floor((i.n - 1) / 100) * 100 + 100)).padStart(4, '0')}/${ideaName(i)}.md`, text: i.text })),
     ...greene.map(g => ({ id: `greene-${g.key.toLowerCase()}`, kind: 'greene-slot', title: `${g.key}: ${g.title}`, note: `08 Greene Topic Router/${g.key.slice(0, 3)}/${greeneName(g)}.md`, text: g.text })),
-    ...omega46Sources.map(s => ({ id: `omega46-source-${s.n}`, kind: 'omega46', title: s.title, note: `06 Research Domains/Ω46/O46-${String(s.n).padStart(2, '0')} ${safe(s.title)}.md`, text: `${s.title} ${s.rest}` }))
+    ...omega46Sources.map(s => ({ id: `omega46-source-${s.n}`, kind: 'omega46', title: s.title, note: `06 Research Domains/Ω46/O46-${String(s.n).padStart(2, '0')} ${safe(s.title)}.md`, triggers: OMEGA46_TRIGGERS[s.n], text: `${s.title} ${s.rest} ${OMEGA46_TRIGGERS[s.n] || ''} ${OMEGA46_TRIGGERS[s.n] || ''}` }))
   ];
   put('ROUTER.json', JSON.stringify({ version: UBERMIND_VAULT_VERSION, builtAt, counts, entries: routerEntries }));
 
-  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries } };
+  return { files, model: { cards, ideas, greene, editions, research, omega46Sources, manifest, index, counts, routerEntries, ideaRelations } };
 }
 
 // ---------------------------------------------------------------------------
@@ -655,5 +723,52 @@ export function retrieve(router, query, { cards = 6, ideas = 4, greene = 3, omeg
     cards: pick('card', cards), ideas: pick('founder-idea', ideas), greene: pick('greene-slot', greene), omega46: pick('omega46', omega46),
     method: 'TF-IDF cosine over the vault router; no model or network call',
     boundary: 'Retrieved lenses are candidates. Apply, challenge or reject each one explicitly; none is proof or authorization.'
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Brain data: the graph the UberMind Brain viewer draws and searches.
+// ---------------------------------------------------------------------------
+
+export const BRAIN_REGIONS = Object.freeze([
+  { id: 'Ω47', label: 'Power, law & money' }, { id: 'Ω49', label: 'Conflict & control' },
+  { id: 'Ω50', label: 'Systems & risk' }, { id: 'Ω51', label: 'Security & resilience' },
+  { id: 'Ω52', label: 'Invention & markets' }, { id: 'Ω46', label: 'Human intelligence' },
+  { id: 'G', label: 'Greene router' }, { id: 'LIB', label: 'Library' }, { id: 'FM', label: 'Founder universe' }
+]);
+
+/**
+ * Compact graph for the viewer: one node per card, idea, Greene slot, Ω46
+ * source and edition; links are the vault's typed relations. Each node keeps
+ * the text the viewer retrieves on and quotes, so the page needs no network.
+ */
+export function buildBrainData(model) {
+  const R = Object.fromEntries(BRAIN_REGIONS.map((r, i) => [r.id, i]));
+  const nodes = []; const index = new Map(); const links = [];
+  const add = (key, node) => { index.set(key, nodes.length); nodes.push(node); };
+  const clip = (t, n) => (t && t.length > n ? `${t.slice(0, n)}…` : t || '');
+  for (const c of model.cards) add(`c${c.num}`, { id: `C${String(c.num).padStart(2, '0')}`, k: 'card', r: R[c.omega], title: c.index.title || c.heading, sub: `${c.omega} · ${c.id}`, method: c.method, falsifier: c.falsifier, status: c.bookStatus, founder: c.founder?.text || '', trig: CARD_TRIGGERS[c.num] || '', ref: `${SOURCE.atlas}:${c.lineStart}-${c.lineEnd}` });
+  model.ideas.forEach((i, k) => {
+    const top = model.ideaRelations[k].toCards[0]?.[0];
+    add(`i${i.n}`, { id: `FM${String(i.n).padStart(4, '0')}`, k: 'idea', r: top ? R[top.omega] : R.FM, home: top ? `c${top.num}` : null, title: i.title, sub: `Founder idea #${String(i.n).padStart(4, '0')}`, text: clip(i.text.split('\n').filter(l => !l.startsWith('**Original') && !l.startsWith('## ')).join(' ').trim(), 700), ref: `${SOURCE.v7}:${i.lineStart}-${i.lineEnd}` });
+  });
+  for (const g of model.greene) add(g.key, { id: g.key, k: 'greene', r: R.G, title: g.title, sub: g.book, text: clip(g.text.split('\n').slice(1).join(' ').replace(/\*\*/g, ''), 500), ref: `${SOURCE.greene}:${g.lineStart}-${g.lineEnd}` });
+  for (const s of model.omega46Sources) add(`o${s.n}`, { id: `O46-${s.n}`, k: 'o46', r: R['Ω46'], title: s.title, sub: 'Ω46 primary source (reference only)', text: clip(s.rest, 400), trig: OMEGA46_TRIGGERS[s.n] || '', ref: `${SOURCE.research}:${s.line}` });
+  for (const e of model.editions) add(`pg${e.pg}`, { id: `PG${e.pg}`, k: 'book', r: R.LIB, title: e.title, sub: `${e.author} · Gutenberg #${e.pg}${e.indexOnly ? ' · index only' : ''}`, text: `Full public-domain text preserved in the vault (05 Books and Editions/raw/PG${e.pg}.txt).`, ref: `${e.file}:${e.lineStart}-${e.lineEnd}` });
+  const link = (a, b, w, t) => { if (index.has(a) && index.has(b)) links.push([index.get(a), index.get(b), Number(w.toFixed(3)), t]); };
+  model.ideaRelations.forEach((rel, k) => {
+    const n = model.ideas[k].n;
+    for (const [c, s] of rel.toCards) link(`i${n}`, `c${c.num}`, s, 'applies-to');
+    for (const [o, s] of rel.toIdeas) if (o.n > n) link(`i${n}`, `i${o.n}`, s, 'complements');
+  });
+  for (const g of model.greene) link(g.key, 'c2', 0.5, 'depends-on');
+  for (const [num, pgs] of Object.entries(CARD_EDITIONS)) for (const pg of pgs) link(`pg${pg}`, `c${num}`, 0.6, 'source-of');
+  for (const [, a, b] of TENSIONS) for (const x of a) for (const y of b) link(`c${x}`, `c${y}`, 0.4, 'contradicts');
+  for (const [, [a, b]] of Object.entries(OMEGA_GROUPS)) for (let x = a; x < b; x += 1) link(`c${x}`, `c${x + 1}`, 0.3, 'part-of');
+  for (const n of nodes) if (n.home) { n.home = index.get(n.home); }
+  return {
+    version: UBERMIND_VAULT_VERSION, regions: BRAIN_REGIONS, nodes, links,
+    tensions: TENSIONS.map(([title, a, b, basis]) => ({ title, a: a.map(x => index.get(`c${x}`)), b: b.map(x => index.get(`c${x}`)), basis })),
+    counts: model.counts
   };
 }

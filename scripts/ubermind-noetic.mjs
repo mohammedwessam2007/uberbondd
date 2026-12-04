@@ -21,8 +21,14 @@ export function buildNoeticApp(vault, { brain = null, log = console.log } = {}) 
   const strip = f => readFileSync(join(repoRoot, 'src', f), 'utf8').replace(/^export /gm, '').replace(/^import .*$/gm, '');
   writeFileSync(join(out, 'lib', 'meaning.js'), `// generated from src/ubermind-meaning.mjs\n${strip('ubermind-meaning.mjs')}`);
   writeFileSync(join(out, 'lib', 'executor.js'), `// generated from src/ubermind-executor.mjs\n${strip('ubermind-executor.mjs')}`);
+  // the living core is wrapped so its helper names cannot collide with the executor's globals
+  const livingSrc = readFileSync(join(repoRoot, 'src', 'ubermind-living.mjs'), 'utf8');
+  const exported = [...livingSrc.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+  writeFileSync(join(out, 'lib', 'living.js'), `// generated from src/ubermind-living.mjs\nwindow.UMLiving = (() => {\n${livingSrc.replace(/^export /gm, '')}\nreturn { ${exported.join(', ')} };\n})();\n`);
   const app = join(repoRoot, 'public', 'noetic');
   for (const f of readdirSync(app)) copyFileSync(join(app, f), join(out, f));
+  // service worker cache name changes with every build so phones pick up new versions
+  writeFileSync(join(out, 'sw.js'), readFileSync(join(app, 'sw.js'), 'utf8').replace('__NOETIC_BUILD__', `${Date.now().toString(36)}-${core.shardHashes[Object.keys(core.shardHashes)[0]]?.slice(0, 8) || 'x'}`));
   const docs = join(repoRoot, 'docs', 'ubermind-noetic');
   if (existsSync(docs)) { mkdirSync(join(out, 'docs'), { recursive: true }); for (const f of readdirSync(docs)) copyFileSync(join(docs, f), join(out, 'docs', f)); }
   writeFileSync(join(out, 'data', 'build-report.json'), JSON.stringify({ builtAt: new Date().toISOString(), ms: Date.now() - t0, ...report, shardHashes: core.shardHashes }, null, 2));

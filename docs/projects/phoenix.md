@@ -6,7 +6,7 @@ Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-fir
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**165 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**166 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -31,7 +31,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query`
 
-## Standing documents (13)
+## Standing documents (14)
 
 - [`docs/PHOENIX_CAPABILITIES_WAVE7_EXPLAINED.md`](../PHOENIX_CAPABILITIES_WAVE7_EXPLAINED.md) — Catalog of 120 Wave 7 discovery-engine designs for scientific frontier radar and bibliographic reconciliation. · **Use:** source-linked list of proposed wave 7 capabilities
 - [`docs/PHOENIX_CAPABILITIES_WAVE8_EXPLAINED.md`](../PHOENIX_CAPABILITIES_WAVE8_EXPLAINED.md) — Catalog of 160 Wave 8 unknown-world transfer designs like sealed prospective evaluation and solver-independent custodians. · **Use:** source-linked list of proposed wave 8 capabilities
@@ -44,6 +44,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`.claude/skills/phoenix-neon-bundle-preflight/SKILL.md`](../../.claude/skills/phoenix-neon-bundle-preflight/SKILL.md) — Skill running a local exact-byte structural check of a Neon Node 24 function ZIP (entrypoint, CRC, traversal, pinned SHA) before deployment. · **Use:** refuse bad function bundles before Neon deploy
 - [`.claude/skills/phoenix-swarm-pr-auditor/SKILL.md`](../../.claude/skills/phoenix-swarm-pr-auditor/SKILL.md) — Skill running a read-only script that compares changed paths across given PRs to flag substantive vs generated-canon overlaps. · **Use:** detect multi-agent PR collisions before merging
 - [`.claude/skills/uberbond-cos-operator/SKILL.md`](../../.claude/skills/uberbond-cos-operator/SKILL.md) — Skill documenting phoenix-cos-operator commands: status, wave ledger browsing (Waves 3-10), mission compile, catalog, route, zero-effect invoke. · **Use:** query and invoke PHOENIX capability waves from a Codespace
+- [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
 - [`mind activation/CONTINUITY_AND_LINEAGE.md`](../../mind%20activation/CONTINUITY_AND_LINEAGE.md) — Continuity ledger pointing to 890 corpus, founder direction and PHOENIX sources, with recovery order · **Use:** pointer layer for resuming UberMind work
 - [`plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md`](../../plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md) — Skill document for the PHOENIX operator: verify repo and main, check the cos operator status, page waves, zero-effect search and mission contracts. · **Use:** Guides an agent on operating PHOENIX capabilities.
 

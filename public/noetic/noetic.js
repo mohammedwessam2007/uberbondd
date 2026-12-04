@@ -428,7 +428,7 @@ addEventListener('keydown', e => {
   if (e.target.matches('input,textarea,select')) return;
   if (e.key === 'Escape') { select(-1); routeLit.clear(); clearHi(); updateLines(); }
   if (e.key === 'Home' || e.key === '0') { select(-1); setLayout(layoutName); }
-  const keys = { 1: 'explore', 2: 'research', 3: 'reason', 4: 'invent', 5: 'adversarial', 6: 'read', 7: 'contemplate', 8: 'control' };
+  const keys = { 1: 'explore', 2: 'research', 3: 'reason', 4: 'invent', 5: 'adversarial', 6: 'read', 7: 'contemplate', 8: 'control', 9: 'living' };
   if (keys[e.key]) setMode(keys[e.key]);
 });
 
@@ -454,7 +454,7 @@ function setMode(m) {
   $('#idle-note').hidden = m !== 'contemplate';
   document.body.classList.toggle('has-panel', m !== 'explore' && m !== 'contemplate');
   document.body.classList.remove('show-inspector');
-  ({ explore: panelExplore, research: panelResearch, reason: panelReason, invent: panelInvent, adversarial: panelAdversarial, read: panelRead, contemplate: () => { panel.innerHTML = ''; }, control: panelControl })[m]();
+  ({ explore: panelExplore, research: panelResearch, reason: panelReason, invent: panelInvent, adversarial: panelAdversarial, read: panelRead, contemplate: () => { panel.innerHTML = ''; }, control: panelControl, living: panelLiving })[m]();
 }
 document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 document.querySelectorAll('#layouts button').forEach(b => b.addEventListener('click', () => setLayout(b.dataset.layout)));
@@ -487,7 +487,7 @@ function panelResearch() {
 }
 
 // ---- Reason: the real execution pipeline, replayed event by event
-let lastRoute = null; let lastEvents = [];
+let lastRoute = null; let lastEvents = []; let lastHistory = null;
 function knowledgeRoute(q) {
   const u = understandQuestion(q);
   const s = scoreIndex(KIX, u.text).scores;
@@ -534,6 +534,7 @@ async function runReason(q) {
   const t0 = performance.now(); setCore('searching');
   const masked = typeof maskNegatedEmotions === 'function' ? maskNegatedEmotions(q) : q;
   const { u, route } = knowledgeRoute(q); const ms = performance.now() - t0; lastRoute = route;
+  const liv = livingRecordRoute(q, route); lastHistory = liv?.h || null;
   const protocol = buildProtocol(route);
   const primary = route.primary.map(p => [p, codeToIndex(p.code)]).filter(([, i]) => i != null);
   const layers = new Float32Array(6); for (const [p, i] of primary) { if (K[i].k === 'card') { const L = OMEGA_ORDER.indexOf(C.regions[K[i].r].id); if (L >= 0) layers[L] = 1; } if (K[i].k === 'eq') layers[0] = Math.max(layers[0], 0.6); }
@@ -550,6 +551,8 @@ async function runReason(q) {
   E('passage', 'Source passages retrieved', route.passages.length ? route.passages.map(p => `${rec(p._i).id} (${p.score.toFixed(2)})`).join(' · ') : `none above threshold (searched ${shardsLoaded()}/${C.works.length} works)`, route.passages.map(p => p._i), 'retrieving', 'passage');
   if (route.counter?.length) E('counter', 'Counter-lenses (opposing perspectives)', route.counter.map(c => `${c.code} ${c.title || ''} — ${c.tension || ''}`).join(' · '), route.counter.map(c => codeToIndex(c.code)).filter(x => x != null));
   E('protocol', 'Execution protocol built', `${protocol.length.toLocaleString()} characters · ${route.primary.length} primary lenses · sweep of ${route.sweep.length} codes required · routed in ${ms.toFixed(0)} ms`, [], null, 'protocol');
+  if (lastHistory?.lines.length) E('history', 'Your history (recorded outcomes)', lastHistory.lines.slice(1).join(' '), [...lastHistory.routed, ...lastHistory.elsewhere].map(x => codeToIndex(x.code)).filter(x => x != null));
+  if (liv) E('ledger', 'Decision recorded', `${liv.d.id} · UberMind will ask what happened on ${liv.d.followUpAt.slice(0, 10)} (Living mode)`);
   E('boundary', 'Boundary: UberMind → external AI', 'UberMind does not write the answer. Copy the protocol into your AI (Claude Code applies it automatically through the hook), then paste the answer back here for the auditor.', [], 'awaiting');
   lastEvents = ev; drawTimeline(ev, false, layers);
 }
@@ -557,11 +560,13 @@ function drawTimeline(ev, instant, layers) {
   const tl = $('#tl'); if (!tl) return;
   tl.innerHTML = `${ev.map((e, k) => `<div class="ev" data-k="${k}"><div class="n">${k + 1}</div><div><b>${esc(e.title)}</b><div class="d">${esc(e.detail)}</div>${e.nodes.length ? `<div class="row" style="margin-top:4px">${e.nodes.slice(0, 8).map(i => `<button class="badge" data-i="${i}" type="button"><i class="sw c${cls[i]}"></i>${esc(rec(i).id)}</button>`).join('')}</div>` : ''}</div></div>`).join('')}
   <div class="boundary">Selection ≠ application ≠ correctness. These lenses were <b>selected</b> by routing. Whether they are applied, and applied well, is decided by the answer and checked by the auditor below; an auditor PASS is a structural check, not verified truth.</div>
-  <div class="row"><button class="btn" id="copyProto">Copy protocol</button><span class="muted" id="copyStat"></span></div>
+  <div class="row"><button class="btn" id="copyProto">Copy protocol</button></div><h3>Answer with your subscription</h3><div class="row">${SUBS.map(x => `<button class="btn" data-sub="${x.id}" title="Copies the protocol and opens ${esc(x.name)}; paste its answer below">${esc(x.name)}</button>`).join('')}${loadEngine().on ? '<button class="btn" id="answerHere" title="Your own API key (optional)">API</button>' : ''}<span class="muted" id="copyStat"></span></div><p class="muted" id="engstat"></p>
   <h3>Paste the AI's answer</h3><textarea id="ans" placeholder="Paste the full answer the AI wrote with this protocol…"></textarea>
   <div class="row" style="margin-top:6px"><button class="btn primary" id="audit">Audit answer</button></div><div id="audres"></div>`;
-  $('#copyProto').onclick = async () => { const t = buildProtocol(lastRoute); try { await navigator.clipboard.writeText(t); $('#copyStat').textContent = 'copied'; } catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('#copyStat').textContent = 'copied'; } };
-  $('#audit').onclick = () => runAudit($('#ans').value);
+  if ($('#answerHere')) $('#answerHere').onclick = () => answerHere(fullProtocol(), lastHistory);
+  tl.querySelectorAll('[data-sub]').forEach(x => x.onclick = () => answerWithSubscription(x.dataset.sub));
+  $('#copyProto').onclick = async () => { const t = fullProtocol(); try { await navigator.clipboard.writeText(t); $('#copyStat').textContent = 'copied'; } catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('#copyStat').textContent = 'copied'; } };
+  $('#audit').onclick = () => runAudit($('#ans').value, pendingSub ? `${SUBS.find(x => x.id === pendingSub).name} (subscription, pasted)` : null);
   clearHi(); routeLit.clear();
   const gen = ++timelineGen; // a newer run cancels the remaining steps of an older one
   const step = k => {
@@ -576,11 +581,24 @@ function drawTimeline(ev, instant, layers) {
   step(0);
   if (!instant) { const lit = ev.flatMap(e => e.nodes); if (lit.length) { const c = [0, 0, 0]; for (const i of lit) { const p = pos(i); c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; } flyTo(c.map(v => v / lit.length), 120, 1600); } }
 }
-function runAudit(answer) {
+// Subscriptions (Claude, ChatGPT Plus, Gemini) have no API for a web page: copy the protocol, answer in their app, paste back.
+const SUBS = [{ id: 'claude', name: 'Claude', url: 'https://claude.ai/new' }, { id: 'chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com/' }, { id: 'gemini', name: 'Gemini', url: 'https://gemini.google.com/app' }];
+let pendingSub = null;
+async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } ta.remove(); return ok; } }
+async function answerWithSubscription(id) {
+  const sub = SUBS.find(x => x.id === id); if (!sub || !lastRoute) return; pendingSub = id;
+  const ok = await copyText(fullProtocol());
+  window.open(sub.url, '_blank', 'noopener');
+  const st = $('#engstat'); if (st) st.textContent = ok ? `Protocol copied. In ${sub.name}: paste it, send, then copy the whole answer back into the box below and press Audit answer.` : `Copy failed in this browser: use Copy protocol, then paste into ${sub.name}.`;
+  $('#ans')?.setAttribute('placeholder', `Paste ${sub.name}'s full answer here…`);
+}
+const fullProtocol = () => buildProtocol(lastRoute) + (lastHistory?.lines.length ? `\n\n${lastHistory.lines.join('\n')}` : '') + (lastDecisionId ? `\n\nDecision record: ${lastDecisionId} (UberMind living ledger).` : '');
+function runAudit(answer, model = null) {
   if (!lastRoute || !answer.trim()) return;
   setCore('receiving');
   const texts = pDocs.map(([, t]) => t);
   const rep = auditAnswer(answer, lastRoute, { verifyQuote: quoteVerifier(texts) });
+  livingRecordAudit(answer, rep, model || 'pasted');
   const box = $('#audres'); const fails = rep.findings || [];
   setTimeout(() => setCore('auditing'), 300);
   setTimeout(() => {
@@ -774,10 +792,143 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function drawMarker() {
-  const box = $('#markers'); if (!synMarker) { box.innerHTML = ''; return; }
-  const m = MVP; const [x, y, z] = synMarker.at; const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; if (cw <= 0) { box.innerHTML = ''; return; }
-  const sx = ((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * 0.5 + 0.5) * W; const sy = (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * 0.5 + 0.5)) * H;
-  box.innerHTML = `<div class="mk" style="left:${sx}px;top:${sy}px"><span>${esc(synMarker.id)} · synthesis record</span></div>`;
+  const box = $('#markers'); const now = performance.now();
+  if (now - livMarkCache.t > 2000) livMarkCache = { t: now, list: livingMarkers() };
+  const m = MVP; const proj = ([x, y, z]) => { const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; if (cw <= 0) return null; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * 0.5 + 0.5) * W, (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * 0.5 + 0.5)) * H]; };
+  const html = [];
+  if (synMarker) { const p = proj(synMarker.at); if (p) html.push(`<div class="mk" style="left:${p[0]}px;top:${p[1]}px"><span>${esc(synMarker.id)} · synthesis record</span></div>`); }
+  const showLiving = mode === 'living' || mode === 'explore' || mode === 'contemplate';
+  if (showLiving) for (const mk of livMarkCache.list) {
+    const c = [0, 0, 0]; for (const i of mk.idx) { const q = pos(i); c[0] += q[0] / mk.idx.length; c[1] += q[1] / mk.idx.length; c[2] += q[2] / mk.idx.length; }
+    const p = proj(c); if (p && p[0] > 0 && p[0] < W && p[1] > 60 && p[1] < H) html.push(`<div class="mk ${mk.cls}" style="left:${p[0]}px;top:${p[1]}px"><span>${mode === 'living' ? esc(mk.label) : ''}</span></div>`);
+  }
+  box.innerHTML = html.join('');
+}
+
+// ---------------------------------------------------------------- Living: decisions -> outcomes -> learning
+// The same ledger format as Claude Code (~/.ubermind/living.json); sync by export/import.
+const LV = window.UMLiving;
+const LIV_KEY = 'ubermind.living.v1'; const ENGINE_KEY = 'ubermind.engine.v1';
+let livMemory = null; // used when browser storage is blocked
+const loadLiv = () => { try { return LV.normalizeLedger(JSON.parse(localStorage.getItem(LIV_KEY) || 'null')); } catch { return livMemory || LV.emptyLedger(); } };
+const saveLiv = L => { livMemory = L; try { localStorage.setItem(LIV_KEY, JSON.stringify(L)); return true; } catch { toast('Browser storage unavailable: the ledger lives only in this tab. Export it from Living → Sync.'); return false; } };
+const device = () => (matchMedia('(pointer: coarse)').matches ? 'phone' : 'browser');
+let lastDecisionId = null; let livTab = 'brief';
+const loadEngine = () => { try { return { on: false, key: '', models: 'nvidia/nemotron-3-ultra-550b-a55b:free, google/gemma-4-31b-it:free', maxTokens: 6000, ...JSON.parse(localStorage.getItem(ENGINE_KEY) || '{}') }; } catch { return { on: false, key: '', models: '', maxTokens: 6000 }; } };
+const saveEngine = e => { try { localStorage.setItem(ENGINE_KEY, JSON.stringify(e)); } catch { toast('Browser storage unavailable: engine settings not saved.'); } };
+
+function livingRecordRoute(q, route) {
+  const L = loadLiv(); const d = LV.createDecision(L, { question: q, route, source: device() }); if (!d) return null;
+  const h = LV.historyForRoute(L, route); saveLiv(L); lastDecisionId = d.id; return { d, h };
+}
+function livingRecordAudit(answer, rep, model) {
+  if (!lastDecisionId) return; const L = loadLiv(); if (LV.recordAnswer(L, lastDecisionId, { answer, audit: rep, model })) saveLiv(L);
+}
+function linkLocal(text) { // lexical links from a note to doctrines and founder ideas, labelled as such
+  const s = scoreIndex(KIX, (typeof understandQuestion === 'function' ? understandQuestion(text).text : text)).scores;
+  const pick = (k, n, min) => [...s].filter(([i, v]) => K[i].k === k && v >= min).sort((a, b) => b[1] - a[1]).slice(0, n).map(([i, v]) => ({ id: K[i].id, score: Number(v.toFixed(3)), how: 'lexical' }));
+  return [...pick('card', 3, 0.06), ...pick('idea', 3, 0.08), ...pick('eq', 2, 0.08)];
+}
+const pickIdeaLocal = (terms, day) => { const t = new Set(tok(terms)); const ideas = K.filter(n => n.k === 'idea'); return LV.seededPick(ideas, n => (t.size ? tok(`${n.title} ${n.text}`).filter(w => t.has(w)).length : 0), day); };
+
+// living markers: your decisions and notes appear in the universe at the centroid of the records they touch
+function livingMarkers() { // records only; positions are taken live at draw time so lens moves carry them
+  const L = loadLiv(); const out = []; const ix = ids => ids.map(id => indexOfId(id)).filter(i => i != null && i >= 0);
+  for (const d of L.decisions.slice(-24)) { const idx = ix(d.lenses.filter(x => /^C\d/.test(x)).concat(d.ideas)); if (idx.length) out.push({ idx, label: `${d.id}${d.outcome ? ` · ${d.outcome.result}` : ''}`, cls: `liv ${d.outcome ? d.outcome.result : 'open'}` }); }
+  for (const n of L.notes.slice(-24)) { const idx = ix(n.links.map(x => x.id)); if (idx.length) out.push({ idx, label: `${n.id} · ${n.text.slice(0, 28)}`, cls: 'liv note' }); }
+  return out;
+}
+let livMarkCache = { t: 0, list: [] };
+
+function panelLiving() {
+  const L = loadLiv(); const b = LV.dailyBrief(L, { pickIdea: pickIdeaLocal }); const E = loadEngine();
+  const tabs = [['brief', `Brief${b.due.length ? ` (${b.due.length})` : ''}`], ['journal', `Journal ${L.decisions.length}`], ['notes', `Notes ${L.notes.length}`], ['learned', 'Learned'], ['sync', 'Sync'], ['engine', `Answers${E.on ? ' ✓' : ''}`]];
+  let body = '';
+  if (livTab === 'brief') {
+    body = `<p class="muted">${b.stats.decisions} decisions · ${b.stats.withOutcome} with outcomes (${b.stats.better} better) · ${b.stats.notes} notes · ${b.day}</p>
+    ${b.due.length ? `<h3>What actually happened?</h3>${b.due.map(d => `<button class="item" data-d="${esc(d.id)}"><div class="t"><code>${esc(d.id)}</code>${esc(d.question)}</div><div class="s">asked ${esc(d.askedOn)} · lenses ${esc(d.lenses.join(' '))}</div></button>`).join('')}` : ''}
+    ${b.topLenses.length ? `<h3>Helping you most</h3><div class="row">${b.topLenses.map(s => `<button class="badge" data-code="${esc(s.code)}">${esc(s.code)} +${s.lift} · ${s.evidence} outcomes</button>`).join('')}</div>` : ''}
+    ${b.weakLenses.length ? `<h3>Misleading you so far</h3><div class="row">${b.weakLenses.map(s => `<button class="badge" data-code="${esc(s.code)}">${esc(s.code)} ${s.lift}</button>`).join('')}</div>` : ''}
+    ${b.idea ? `<h3>Idea of the day</h3><button class="item" data-code="${esc(b.idea.id)}"><div class="t"><code>${esc(b.idea.id)}</code>${esc(b.idea.title)}</div><div class="s">${esc(b.idea.text.slice(0, 260))}</div></button><p class="muted">Picked for today from ideas sharing vocabulary with your recent questions and notes (deterministic per day).</p>` : ''}
+    ${!b.stats.decisions ? '<p>Nothing recorded yet. Ask a real question in <b>Reason</b>: it becomes a decision here, and in three weeks UberMind asks what actually happened. That is how it starts learning about <i>you</i>.</p>' : ''}`;
+  } else if (livTab === 'journal') {
+    body = L.decisions.slice().reverse().map(d => `<button class="item" data-d="${esc(d.id)}"><div class="t"><code>${esc(d.id)}</code>${esc(d.question.slice(0, 90))}<span class="sc">${d.outcome ? esc(d.outcome.result) : d.answer ? `audit ${d.answer.pass ? 'PASS' : 'FAIL'}` : 'open'}</span></div><div class="s">${esc(d.createdAt.slice(0, 10))} · ${esc(d.source)} · ${esc(d.situations.join(' + '))}</div></button>`).join('') || '<p class="muted">No decisions yet.</p>';
+  } else if (livTab === 'notes') {
+    body = `<form id="nf"><textarea id="nt" dir="auto" placeholder="A thought, an idea, something that happened… It becomes part of your universe, linked to the doctrines and founder ideas that share its words."></textarea><div class="row" style="margin-top:6px"><input id="ntags" placeholder="tags (comma separated)" style="flex:1"><button class="btn primary" type="submit">Save note</button></div></form>
+    ${L.notes.slice().reverse().map(n => `<div class="ev on"><div class="n">✎</div><div><b>${esc(n.id)}</b> <span class="muted">${esc(n.createdAt.slice(0, 10))} · ${esc(n.source)}${n.tags.length ? ` · ${esc(n.tags.join(', '))}` : ''}</span><div class="d" dir="auto">${esc(n.text)}</div><div class="row">${n.links.map(x => `<button class="badge" data-code="${esc(x.id)}">${esc(x.id)} <span class="muted">${x.score}</span></button>`).join('')}</div></div></div>`).join('')}
+    <p class="muted">Links are lexical (shared words after Arabic/Arabizi understanding), not proven meaning.</p>`;
+  } else if (livTab === 'learned') {
+    const s = LV.learnedLenses(L).filter(x => x.evidence || x.selected);
+    body = s.length ? `<table class="t"><tr><td><b>lens</b></td><td><b>lift</b></td><td>helped</td><td>misled</td><td>chosen</td></tr>${s.map(x => `<tr><td><button class="badge" data-code="${esc(x.code)}">${esc(x.code)}</button></td><td class="${x.lift > 0 ? 'ok' : x.lift < 0 ? 'bad' : ''}">${x.lift >= 0 ? '+' : ''}${x.lift.toFixed(2)}</td><td>${x.helped}</td><td>${x.misled}</td><td>${x.selected}</td></tr>`).join('')}</table>
+    <p class="muted">Lift comes only from outcomes you recorded: Beta(1,1) prior, shrunk toward 0 until 5 outcomes exist, so two lucky results cannot dominate. It is shown on similar future questions as evidence; it never silently re-routes.</p>` : '<p class="muted">Nothing learned yet. Record outcomes on past decisions.</p>';
+  } else if (livTab === 'sync') {
+    body = `<p>The same ledger works in Claude Code (<code>~/.ubermind/living.json</code>), this page and your phone. Move it by file: nothing leaves your devices.</p>
+    <div class="row"><button class="btn primary" id="lexp">Export ledger</button><label class="btn">Import & merge<input type="file" id="limp" accept=".json,application/json" hidden></label></div>
+    <p class="muted">Merge keeps every record from both sides; where the same decision was edited on two devices, the newest edit wins. In Claude Code: <code>node scripts/ubermind-living.mjs import &lt;file&gt;</code> / <code>export &lt;file&gt;</code>.</p>
+    <h3>Offline on your phone</h3><p class="muted">${'serviceWorker' in navigator && /^https?:/.test(location.protocol) ? (navigator.serviceWorker.controller ? 'Installed for offline use: this page works without network.' : 'Offline support is registering…') : 'Opened from a file: offline already. To install on a phone home screen, serve the vault with <code>node scripts/ubermind-serve.mjs</code> and open the address it prints on the phone (see docs).'}</p>
+    <button class="btn" id="lall">Keep the whole library on this device</button> <span class="muted" id="lallt"></span>`;
+  } else if (livTab === 'engine') {
+    body = `<h3>Your subscriptions (default)</h3><p>Claude, ChatGPT and Gemini subscriptions have no API key, so a web page cannot call them. In <b>Reason</b>, press <b>Claude</b>, <b>ChatGPT</b> or <b>Gemini</b>: the protocol is copied and the app opens; paste its answer back and it is audited and recorded with that subscription's name. On a computer, <code>node scripts/ubermind-ask.mjs "question"</code> runs the same loop through Claude Code, Codex (ChatGPT login) or Gemini CLI automatically; in Claude Code itself the hook does it with no copying at all.</p><h3>Optional: your own API key</h3><p class="muted">Only if you want answers without leaving this page. <b>Off by default.</b> When on, the protocol (your question plus the library excerpts and your history) is sent to <b>OpenRouter</b> and the model provider you choose. In Claude Code this is not needed: Claude answers there.</p>
+    <label class="row"><input type="checkbox" id="eon" ${E.on ? 'checked' : ''}> Answer engine on</label>
+    <h3>OpenRouter key</h3><input type="password" id="ekey" value="${esc(E.key)}" placeholder="sk-or-…" autocomplete="off" style="width:100%"><p class="muted">Stored only in this browser. Free models cost $0; a paid model only runs if you put one in the list yourself.</p>
+    <h3>Models (first available is used)</h3><input id="emod" value="${esc(E.models)}" style="width:100%"><p class="muted">Default: free models. Each answer shows the model that actually answered and the cost OpenRouter reported.</p>
+    <h3>Max tokens</h3><input id="etok" type="number" min="500" max="32000" value="${E.maxTokens}"><div class="row" style="margin-top:8px"><button class="btn primary" id="esave">Save</button></div>`;
+  }
+  panel.innerHTML = `<h2>Living</h2><div class="row tabs">${tabs.map(([k, t]) => `<button class="btn ${livTab === k ? 'primary' : ''}" data-tab="${k}">${esc(t)}</button>`).join('')}</div><div id="livbody">${body}</div>`;
+  panel.querySelectorAll('[data-tab]').forEach(x => x.onclick = () => { livTab = x.dataset.tab; panelLiving(); });
+  panel.querySelectorAll('[data-code]').forEach(x => x.onclick = () => { const i = indexOfId(x.dataset.code); if (i != null && i >= 0) select(i); });
+  panel.querySelectorAll('[data-d]').forEach(x => x.onclick = () => showDecision(x.dataset.d));
+  const nf = $('#nf'); if (nf) nf.onsubmit = e => { e.preventDefault(); const t = $('#nt').value; const L2 = loadLiv(); const n = LV.addNote(L2, { text: t, tags: $('#ntags').value.split(',').map(s => s.trim()).filter(Boolean), links: linkLocal(t), source: device() }); if (!n) return; saveLiv(L2); livMarkCache.t = 0; toast(`${n.id} saved${n.links.length ? ` · linked to ${n.links.map(x => x.id).join(' ')}` : ''}`); panelLiving(); };
+  const ex = $('#lexp'); if (ex) ex.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(loadLiv(), null, 1)], { type: 'application/json' })); a.download = `ubermind-living-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
+  const im = $('#limp'); if (im) im.onchange = async () => { try { const other = JSON.parse(await im.files[0].text()); const m = LV.mergeLedgers(loadLiv(), other); saveLiv(m); livMarkCache.t = 0; toast(`Merged: ${m.decisions.length} decisions, ${m.notes.length} notes`); panelLiving(); } catch (e) { toast(`Import failed: ${e.message}`); } };
+  const la = $('#lall'); if (la) la.onclick = () => loadAllShards((a2, b2) => { const t = $('#lallt'); if (t) t.textContent = `${a2}/${b2} works`; });
+  const es = $('#esave'); if (es) es.onclick = () => { saveEngine({ on: $('#eon').checked, key: $('#ekey').value.trim(), models: $('#emod').value, maxTokens: Math.max(500, Math.min(32000, Number($('#etok').value) || 6000)) }); toast('Answer engine settings saved in this browser.'); panelLiving(); };
+}
+
+function showDecision(id) {
+  const L = loadLiv(); const d = LV.findDecision(L, id); if (!d) return;
+  const codes = [...d.lenses, ...d.counter];
+  panel.innerHTML = `<h2>${esc(d.id)}</h2><p dir="auto">${esc(d.question)}</p>
+  <dl class="kv"><dt>Asked</dt><dd>${esc(d.createdAt.slice(0, 16).replace('T', ' '))} · ${esc(d.source)}</dd><dt>Situations</dt><dd>${esc(d.situations.join(' + '))}</dd><dt>Lenses</dt><dd>${codes.map(c => `<button class="badge" data-code="${esc(c)}">${esc(c)}</button>`).join('')}</dd><dt>Ideas</dt><dd>${d.ideas.map(c => `<button class="badge" data-code="${esc(c)}">${esc(c)}</button>`).join('') || '—'}</dd>
+  <dt>Answer</dt><dd>${d.answer ? `${d.answer.model ? `${esc(d.answer.model)} · ` : ''}audit ${d.answer.pass ? '<span class="ok">PASS</span>' : '<span class="bad">FAIL</span>'} ${d.answer.score ?? ''}/100 · ${d.answer.chars} chars<div class="derived" style="margin-top:4px;white-space:pre-wrap">${esc(d.answer.excerpt)}</div>` : 'not recorded'}</dd><dt>Follow-up</dt><dd>${esc(d.followUpAt.slice(0, 10))}</dd></dl>
+  <h3>What actually happened?</h3>
+  ${d.outcome ? `<p><b>${esc(d.outcome.result)}</b>${d.outcome.rating ? ` · ${d.outcome.rating}/5` : ''} · ${esc(d.outcome.at.slice(0, 10))}</p><p dir="auto">${esc(d.outcome.note)}</p><p class="muted">helped: ${esc(d.outcome.helped.join(' ') || '—')} · misled: ${esc(d.outcome.misled.join(' ') || '—')}</p><p class="muted">You can record it again to correct it.</p>` : ''}
+  <form id="of"><div class="row">${LV.RESULTS.map(r => `<label class="badge"><input type="radio" name="res" value="${r}" ${d.outcome?.result === r ? 'checked' : ''}> ${r}</label>`).join('')}</div>
+  <p class="muted" style="margin:8px 0 4px">Tap each lens once if it <span class="ok">helped</span>, twice if it <span class="bad">misled</span> you:</p>
+  <div class="row" id="ocodes">${codes.map(c => { const st = d.outcome?.helped.includes(c) ? 1 : d.outcome?.misled.includes(c) ? 2 : 0; return `<button type="button" class="badge oc s${st}" data-c="${esc(c)}" data-s="${st}">${esc(c)}</button>`; }).join('')}</div>
+  <textarea id="onote" dir="auto" placeholder="In your words: what happened?" style="margin-top:8px">${esc(d.outcome?.note || '')}</textarea>
+  <div class="row" style="margin-top:6px"><label>rating <select id="orat"><option value="">—</option>${[1, 2, 3, 4, 5].map(n => `<option ${d.outcome?.rating === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn primary" type="submit">Record outcome</button><button class="btn" type="button" id="osnz">Not yet (7 days)</button><button class="btn" type="button" id="oback">Back</button></div></form>`;
+  panel.querySelectorAll('[data-code]').forEach(x => x.onclick = () => { const i = indexOfId(x.dataset.code); if (i != null && i >= 0) select(i); });
+  panel.querySelectorAll('.oc').forEach(x => x.onclick = () => { const s = (Number(x.dataset.s) + 1) % 3; x.dataset.s = s; x.className = `badge oc s${s}`; });
+  $('#oback').onclick = () => panelLiving();
+  $('#osnz').onclick = () => { const L2 = loadLiv(); LV.snooze(L2, d.id, 7); saveLiv(L2); toast('Follow-up moved a week'); panelLiving(); };
+  $('#of').onsubmit = e => {
+    e.preventDefault(); const res = panel.querySelector('input[name=res]:checked'); if (!res) { toast('Pick what happened: better, as-expected, worse or unknown.'); return; }
+    const pick = s => [...panel.querySelectorAll('.oc')].filter(x => x.dataset.s === s).map(x => x.dataset.c);
+    const L2 = loadLiv(); LV.recordOutcome(L2, d.id, { result: res.value, rating: $('#orat').value, helped: pick('1'), misled: pick('2'), note: $('#onote').value }); saveLiv(L2); livMarkCache.t = 0;
+    sound(res.value === 'better' ? 'pass' : res.value === 'worse' ? 'fail' : 'select'); toast(`${d.id}: outcome recorded. It now counts as evidence on similar questions.`); livTab = 'brief'; panelLiving();
+  };
+}
+
+// ---- answer engine (opt-in): OpenRouter, free models by default; every reply goes through the auditor
+async function answerHere(protocol, history) {
+  const E = loadEngine(); if (!E.on || !E.key) { setMode('living'); livTab = 'engine'; panelLiving(); toast('Turn on the answer engine and add your OpenRouter key first.'); return; }
+  const models = E.models.split(',').map(s => s.trim()).filter(Boolean);
+  const stat = $('#engstat'); const say = t => { if (stat) stat.textContent = t; };
+  const call = async messages => {
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${E.key}`, 'Content-Type': 'application/json', 'X-Title': 'UberMind Noetic' }, body: JSON.stringify({ models, messages, max_tokens: E.maxTokens }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error?.message || `HTTP ${r.status}`);
+    const text = j.choices?.[0]?.message?.content || ''; if (!text.trim()) throw new Error(`${j.model || 'model'} returned no text (its token budget may have gone to reasoning; raise Max tokens)`);
+    return { text, model: j.model, cost: j.usage?.cost ?? null, tokens: j.usage?.total_tokens ?? null };
+  };
+  try {
+    setCore('receiving'); say(`asking ${models[0]}…`);
+    const msgs = LV.answerMessages(protocol, history); let a = await call(msgs);
+    const texts = pDocs.map(([, t]) => t); let rep = auditAnswer(a.text, lastRoute, { verifyQuote: quoteVerifier(texts) }); let rounds = 0;
+    if (!rep.pass) { say(`audit ${rep.score}/100 · one repair round…`); const b = await call([...msgs, { role: 'assistant', content: a.text }, { role: 'user', content: repairInstruction(rep) }]); a = { ...b, cost: (a.cost ?? 0) + (b.cost ?? 0) }; rounds = 1; }
+    $('#ans').value = a.text; say(`${a.model} · ${a.tokens ?? '?'} tokens · cost $${a.cost ?? '?'} (reported by OpenRouter)${rounds ? ' · 1 repair round' : ''}`);
+    runAudit(a.text, a.model);
+  } catch (e) { setCore('rest'); say(`answer engine: ${e.message}`); }
 }
 
 // ---------------------------------------------------------------- boot
@@ -785,8 +936,9 @@ resize();
 setLayout('orrery'); cam.fly = null; cam.dist = 215;
 setMode(innerWidth <= 820 ? 'explore' : 'explore');
 requestAnimationFrame(t => { bootMs = t; boot.classList.add('gone'); setTimeout(() => boot.remove(), 700); requestAnimationFrame(frame); setTimeout(startPrefetch, 1500); });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* offline install unavailable; the page still works */ });
 window.NOETIC.onShard = () => { const bar = $('#shbar'); if (bar) { bar.style.width = `${(100 * shardsLoaded() / C.works.length).toFixed(1)}%`; const t = $('#shtxt'); if (t) t.textContent = `${shardsLoaded()}/${C.works.length} works loaded`; } };
 // test & automation surface (read-only views of real state)
-window.noetic = { select, setMode, setLayout, runReason, runAudit, collide: list => collide(list), route: () => lastRoute, events: () => lastEvents, state: () => ({ selected, mode, layout: layoutName, core: core.state, level: semanticLevel(), shards: shardsLoaded(), fps, ft, dist: cam.dist }), idOf: i => rec(i).id, indexOf: indexOfId, loadAllShards, flyTo, cam };
+window.noetic = { living: () => loadLiv(), panelLiving, showDecision, answerHere: () => answerHere(fullProtocol(), lastHistory), select, setMode, setLayout, runReason, runAudit, collide: list => collide(list), route: () => lastRoute, events: () => lastEvents, state: () => ({ selected, mode, layout: layoutName, core: core.state, level: semanticLevel(), shards: shardsLoaded(), fps, ft, dist: cam.dist }), idOf: i => rec(i).id, indexOf: indexOfId, loadAllShards, flyTo, cam };
 updateLevel();
 })();

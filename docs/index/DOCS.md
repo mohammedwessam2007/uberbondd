@@ -6,7 +6,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**747 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**756 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -34,6 +34,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [receipts](#receipts) — 73
 - [reports](#reports) — 17
 - [research](#research) — 5
+- [ubermind-noetic](#ubermind-noetic) — 9
 - [work](#work) — 1
 - [(top level)](#-top-level-) — 266
 
@@ -669,6 +670,18 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md`](../research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md) — 2026-09-02 · Research basis for a proposal acceptance engine: short buyer-specific proposals, discovery first, pricing after value, stakeholders · **Use:** design inputs for improving proposal win rate
 - [`docs/research/UBERBOND_RESEARCH_SINGULARITY.md`](../research/UBERBOND_RESEARCH_SINGULARITY.md) — Research Singularity decision record 2026-08-28: one canary (white-label lead-path sprint), one fallback (AI acceptance sprint) · **Use:** commercial allocation decision from Sol research mission
 - [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
+
+## ubermind-noetic
+
+- [`docs/ubermind-noetic/ARCHITECTURE.md`](../ubermind-noetic/ARCHITECTURE.md) — Noetic architecture _(matched by name only)_
+- [`docs/ubermind-noetic/DESIGN_TOURNAMENT.md`](../ubermind-noetic/DESIGN_TOURNAMENT.md) — Noetic Singularity — design tournament _(matched by name only)_
+- [`docs/ubermind-noetic/KNOWN_LIMITATIONS.md`](../ubermind-noetic/KNOWN_LIMITATIONS.md) — Known limitations (stated, not hidden) _(matched by name only)_
+- [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
+- [`docs/ubermind-noetic/QUALITY_RUBRIC.md`](../ubermind-noetic/QUALITY_RUBRIC.md) — Final quality tournament: 20 targets, scored against the built application _(matched by name only)_
+- [`docs/ubermind-noetic/ROLLBACK.md`](../ubermind-noetic/ROLLBACK.md) — Rollback _(matched by name only)_
+- [`docs/ubermind-noetic/STARTUP_OFFLINE_MOBILE.md`](../ubermind-noetic/STARTUP_OFFLINE_MOBILE.md) — Startup, offline use and mobile _(matched by name only)_
+- [`docs/ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md`](../ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md) — Verification and performance (measured 2026-12-04) _(matched by name only)_
+- [`docs/ubermind-noetic/VISUAL_GRAMMAR.md`](../ubermind-noetic/VISUAL_GRAMMAR.md) — Noetic visual-semantic grammar _(matched by name only)_
 
 ## work
 

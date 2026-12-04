@@ -18,13 +18,15 @@ import { homedir } from 'node:os';
 import { routeExecution, buildProtocol, auditAnswer, quoteVerifier, repairInstruction, words } from '../src/ubermind-executor.mjs';
 import { retrieve } from '../src/ubermind-vault.mjs';
 import { understandQuestion } from '../src/ubermind-meaning.mjs';
+import { createDecision, recordAnswer, historyForRoute, dueFollowUps } from '../src/ubermind-living.mjs';
+import { loadLedger, saveLedger } from './ubermind-living.mjs';
 
 const HOME = join(homedir(), '.ubermind');
 const VAULT = process.env.UBERMIND_VAULT || join(HOME, 'vault');
 const STATE = join(HOME, 'state');
 const MAX_REVISIONS = 2;
 
-function loadLibrary() {
+export function loadLibrary() {
   const brain = JSON.parse(readFileSync(join(VAULT, 'brain.json'), 'utf8'));
   const router = JSON.parse(readFileSync(join(VAULT, 'ROUTER.json'), 'utf8'));
   const nodes = brain.nodes;
@@ -154,6 +156,8 @@ if (isMain) {
     const report = auditWithLibrary(readFileSync(rest[1], 'utf8'), route);
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.pass ? 0 : 1);
+  } else if ((mode === 'prompt' || mode === 'stop') && process.env.UBERMIND_HOOK_OFF) {
+    process.exit(0); // a call made by ubermind-ask.mjs already carries the protocol
   } else if (mode === 'prompt') {
     const input = readStdin();
     const prompt = String(input.prompt || '');
@@ -163,8 +167,21 @@ if (isMain) {
     const route = routeQuestion(question);
     if (!needsProtocol(question, route, { forced })) process.exit(0);
     mkdirSync(STATE, { recursive: true });
-    writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0 }));
-    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: buildProtocol(route) } }));
+    // living ledger: every routed question becomes a decision; the founder's recorded outcomes come back as evidence
+    const extra = []; let decisionId = null;
+    try {
+      const L = loadLedger(); const d = createDecision(L, { question, route, source: 'claude-code' }); decisionId = d?.id || null;
+      const h = historyForRoute(L, route); if (h.lines.length) extra.push('', ...h.lines);
+      const today = new Date().toISOString().slice(0, 10); const due = dueFollowUps(L);
+      if (due.length && L.meta.lastReminderDay !== today) {
+        L.meta.lastReminderDay = today;
+        extra.push('', `UBERMIND FOLLOW-UP (once a day): ${due.length} past decision(s) are due. At the end of your answer, ask the user in one line what actually happened with: ${due.slice(0, 2).map(x => `${x.id} "${x.question.slice(0, 90)}"`).join('; ')}. Record the reply with: node scripts/ubermind-living.mjs outcome <id> <better|as-expected|worse|unknown> --helped <codes> --misled <codes> --note "<their words>".`);
+      }
+      if (decisionId) extra.push('', `Decision record: ${decisionId} (UberMind living ledger).`);
+      saveLedger(L);
+    } catch (e) { extra.push('', `(living ledger unavailable: ${e.message})`); }
+    writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0, decisionId }));
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: buildProtocol(route) + extra.join('\n') } }));
   } else if (mode === 'stop') {
     const input = readStdin();
     const file = stateFile(input.session_id);
@@ -172,6 +189,7 @@ if (isMain) {
     const state = JSON.parse(readFileSync(file, 'utf8'));
     const report = auditWithLibrary(lastAssistantText(input.transcript_path), state.route);
     writeFileSync(file.replace(/\.json$/, '.audit.json'), JSON.stringify(report, null, 2));
+    if (state.decisionId) { try { const L = loadLedger(); if (recordAnswer(L, state.decisionId, { answer: lastAssistantText(input.transcript_path), audit: report, model: 'claude-code' })) saveLedger(L); } catch { /* the audit still applies */ } }
     if (report.pass || state.revisions >= MAX_REVISIONS) { rmSync(file, { force: true }); process.exit(0); }
     state.revisions += 1; writeFileSync(file, JSON.stringify(state));
     console.log(JSON.stringify({ decision: 'block', reason: repairInstruction(report) }));

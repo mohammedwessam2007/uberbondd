@@ -6,7 +6,7 @@ Current handoff and system state, dated handoffs, session checkpoints and cross-
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**139 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**140 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -31,12 +31,13 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run nullstar:failure-debt` · `npm run repo:index` · `npm run repo:index:check` · `npm run test:nullstar`
 
-## Standing documents (8)
+## Standing documents (9)
 
 - [`UBERBOND_ORCHESTRATION_CHECKPOINTS.md`](../../UBERBOND_ORCHESTRATION_CHECKPOINTS.md) — Orchestration-only handoff dated 2026-09-12 preserving founder packets P00-P42, dependency corrections, evidence gates and continuation rules; unverified implementation. · **Use:** plan source for packetized implementation after canon startup
 - [`mind activation/README.md`](../../mind%20activation/README.md) — README for the mind activation folder: checkpoint purpose, main SHA anchor, file index · **Use:** entrypoint to the Oct 10 UberMind checkpoint
 - [`docs/audits/2026-12-02-full-history-audit/HANDOFF.md`](../audits/2026-12-02-full-history-audit/HANDOFF.md) — Handoff: full-history audit (2026-12-02) — Status: COMPLETE. Read-only audit of main @ cdec935 (6,664 commits, Jul 14 → Nov 15 2026). _(matched by name only)_
 - [`docs/neu205/CLAUDE_CODE_PUBLIC_RESUME.md`](../neu205/CLAUDE_CODE_PUBLIC_RESUME.md) — Public source-only Claude Code recovery guide for NEU205 ONE study tool: branch, draft PR #1605, exclusions of private material. · **Use:** Zero-context resume doc for the NEU205 continuation.
+- [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
 - [`mind activation/CLAUDE_NEXT_MISSION.md`](../../mind%20activation/CLAUDE_NEXT_MISSION.md) — Ready-to-paste next task for Claude Project: read-only final readiness review of draft PR 1377 · **Use:** move from activation to real work
 - [`open router/27_NEW_CHAT_INFINITE_OPUS_TERMINAL_CONTINUATION_MONSTER_PROMPT.md`](../../open%20router/27_NEW_CHAT_INFINITE_OPUS_TERMINAL_CONTINUATION_MONSTER_PROMPT.md) — New-chat continuation prompt for Infinite Opus with exact restore steps and PR lineage · **Use:** continue Infinite Opus in a fresh chat
 - [`winnr/CURRENT_STATE.md`](../../winnr/CURRENT_STATE.md) — Human-readable Winnr state as of 2026-10-04: Render deploy and source, IMAP 3/3 healthy, canaries absent from recent window, quarantine preserved. · **Use:** Read current Winnr production truth

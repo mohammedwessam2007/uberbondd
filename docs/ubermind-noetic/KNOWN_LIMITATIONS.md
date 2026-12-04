@@ -28,5 +28,13 @@
 - One shard that fails to load (simulated in adversarial tests) leaves that work's passages out of search; the Control panel shows `passages loaded x / y` so the gap is visible.
 - Pre-existing, unrelated repository test failures (3, in startup-context audit tests over CLAUDE.md imports) fail identically without this release's changes.
 
+## Living loop
+- Learning needs outcomes you record. Until about 5 outcomes exist for a lens, its lift stays close to 0 by design.
+- A web page cannot drive Claude, ChatGPT or Gemini subscriptions: in the browser and on the phone, answering by subscription is copy and paste. Automatic answering by subscription works through the terminal tools (`claude`, `codex`, `gemini`).
+- The `codex` and `gemini` command lines (`codex exec --skip-git-repo-check -`, `gemini -p`) follow those tools' published non-interactive modes, but were tested here only with stand-in programs: neither tool is installed or signed in on the test machine. `doctor` shows what your machine has. If a tool's flags change, override them in `~/.ubermind/engines.json`.
+- The phone service worker only exists when the vault is served over http(s), i.e. once from `ubermind-serve.mjs`. Opened as a file, the page is already offline but cannot be installed to the home screen.
+- Notes are linked by shared vocabulary (after the Arabic/Arabizi meaning layer), not by understood meaning.
+- The ledger lives in each browser and in `~/.ubermind/living.json`. There is no automatic cloud sync (by design); sync is export and import.
+
 ## Rights
 Edition licence notices stay with each source file in `13 Source Archive`. This release is for private local use. Redistribution rights were not re-verified, and nothing was published.

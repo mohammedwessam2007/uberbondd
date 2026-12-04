@@ -11,6 +11,13 @@
 - Hook: `needsProtocol` gate. Executor: compact lens catalogue (protocol −25%).
 - Counts preserved: 52 cards · 890 ideas (#0625 ≠ #0683) · 81 Greene · 50 EQ · 6 Ω46 · 109 works · 105,657 passages · 4,930 links.
 
+## Living loop (2026-12-04, second commit)
+- `src/ubermind-living.mjs`: pure ledger (decisions, answers, outcomes, notes, learned lift, history, merge, brief), shared by Node and the page.
+- Hook records decisions and audits, injects YOUR HISTORY and a once-a-day follow-up; `scripts/ubermind-living.mjs` CLI; skill `.claude/skills/ubermind-living`.
+- `scripts/ubermind-ask.mjs`: answers through the founder's subscriptions (Claude Code, Codex/ChatGPT, Gemini CLI) with fallback, audit, one repair round and recording.
+- Noetic Living mode (brief, journal, outcome form, notes as points, learned, sync, optional API); subscription copy-and-paste buttons in Reason; PWA (manifest, service worker, icons) plus `scripts/ubermind-serve.mjs`.
+- Tests: `tests/ubermind-living.test.mjs` 11/11, including the end-to-end hook loop and fallback via stand-in CLIs.
+
 ## Not in git (by rule)
 The corpus, the vault and the release zip live outside the repository. The release zip carries the vault, the previous version, screenshots, the demo video, verification JSON and the preservation manifest.
 

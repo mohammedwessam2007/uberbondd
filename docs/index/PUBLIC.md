@@ -6,14 +6,15 @@ Browser assets: command center, admin and constellation UI.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**38 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**41 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 10
+- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 2
 - [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 1
 - [Outreach and distribution](#outreach-and-distribution) — 2
-- [Founder operations and command center](#founder-operations-and-command-center) — 25
+- [Founder operations and command center](#founder-operations-and-command-center) — 26
 
 ## Continuity, memory and handoffs
 
@@ -27,6 +28,11 @@ Browser assets: command center, admin and constellation UI.
 - [`uberbond.css`](../../public/uberbond.css) — Stylesheet for Wessam Command Center with goal/donor color tokens and ambient background. · **Use:** style the main founder command center page
 - [`uberbond.html`](../../public/uberbond.html) — Wessam Command Center main HTML page loading uberbond.css and graph styles, ambient layout with graph stage. · **Use:** founder's primary command center web page
 - [`uberbond.js`](../../public/uberbond.js) — Command center client script holding bearer only in page memory, never in storage, URLs, caches or DOM. · **Use:** authenticated data loading for the command center
+
+## GENESIS, moonshots and Perpetual Frontier
+
+- [`public/noetic/noetic.css`](../../public/noetic/noetic.css) _(matched by name only)_
+- [`public/noetic/noetic.js`](../../public/noetic/noetic.js) — UberMind · Noetic Singularity — the application. _(matched by name only)_
 
 ## Frontier cognition and model routing
 
@@ -54,6 +60,7 @@ Browser assets: command center, admin and constellation UI.
 - [`icon.svg`](../../public/icon.svg) — SVG app icon with gold gradient used by pages and manifests. · **Use:** Icon asset.
 - [`index.html`](../../public/index.html) — Public index HTML page of the revenue engine site. · **Use:** Landing page.
 - [`manifest.webmanifest`](../../public/manifest.webmanifest) — Web app manifest for the public UberBond site enabling install-to-home-screen as a progressive web app. · **Use:** lets founder add the web console to iPad home screen
+- [`public/noetic/index.html`](../../public/noetic/index.html) — UberMind · Noetic _(matched by name only)_
 - [`ops.css`](../../public/ops.css) — Dark-theme stylesheet for the Founder Ops page with status tone colors (cyan, green, amber, red). · **Use:** styles the founder ops readiness dashboard
 - [`ops.html`](../../public/ops.html) — Founder Ops HTML page (mobile web-app capable) showing UberBond operational readiness panels, loads ops.css and ops.js. · **Use:** founder view of system readiness on phone or iPad
 - [`ops.js`](../../public/ops.js) — Client script for Founder Ops page: polls API with an in-memory token and tones fields READY/NO/warn by status strings. · **Use:** render live readiness states in the founder ops page

@@ -23,9 +23,7 @@ Both refuse to write the vault inside the git repository. The corpus never goes 
 
 ## Mobile and tablets (Android, iPhone, iPad)
 
-- **Opening:** phones cannot open `file://` HTML from the files app reliably. Two working options:
-  - Android: copy the `UberMind-Vault` folder to the phone and open `Noetic/index.html` with a file-browser app that can launch local HTML in Chrome. Alternatively, serve it on your own Wi-Fi from a computer with `python3 -m http.server` inside the vault folder and open `http://<computer-ip>:8000/Noetic/`. That is local only and nothing is published.
-  - iPhone/iPad: use the local Wi-Fi server method, or a local-file browser app.
+- **Opening and installing:** on the computer run `node scripts/ubermind-serve.mjs` (read-only, your Wi-Fi only). Open the printed `http://<computer-ip>:8765/Noetic/` on the phone and choose *Add to Home screen*. After the first visit it works offline as an app, and your living ledger stays on the phone. Details: LIVING.md.
 - **Gestures:** one-finger drag orbits, two-finger pinch zooms, tap selects, double-tap flies in.
 - **Layout below 820 px:** instruments become a bottom sheet, the inspector becomes a sheet, and the modes become a horizontally scrolling strip (it fades at the edge to show there are more).
 - **Performance:** choose Control → Rendering profile → **light** on older phones. It caps pixel density and stops background passage prefetch, so passages load only when needed.

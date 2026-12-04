@@ -54,7 +54,7 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**382 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 141](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
+**383 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 142](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`context-schema-compatibility`](../../src/context-schema-compatibility.mjs) (2)
 
@@ -92,7 +92,7 @@ Key documents (canon first, then newest):
 
 Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation.
 
-**274 files** — [src 77](SRC.md) · [tests 78](TESTS.md) · [scripts 27](SCRIPTS.md) · [docs 25](DOCS.md) · [artifacts 55](ARTIFACTS.md) · [config 10](CONFIG.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
+**276 files** — [src 77](SRC.md) · [tests 78](TESTS.md) · [scripts 27](SCRIPTS.md) · [docs 25](DOCS.md) · [artifacts 55](ARTIFACTS.md) · [config 10](CONFIG.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`uber-genesis-foundry`](../../src/uber-genesis-foundry.mjs) (11), [`moonshot-reality-compiler`](../../src/moonshot-reality-compiler.mjs) (5), [`perpetual-frontier-genesis`](../../src/perpetual-frontier-genesis.mjs) (5), [`constraint-mutation-engine`](../../src/constraint-mutation-engine.mjs) (4), [`genesis-implementation-evidence-v2`](../../src/genesis-implementation-evidence-v2.mjs) (4), [`genesis-mechanism-compiler`](../../src/genesis-mechanism-compiler.mjs) (4), [`mechanism-lab`](../../src/mechanism-lab.mjs) (4), [`million-branch-ideation-genome`](../../src/million-branch-ideation-genome.mjs) (4)
 
@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**770 files** — [root 3](ROOT.md) · [src 185](SRC.md) · [tests 217](TESTS.md) · [scripts 78](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
+**773 files** — [root 3](ROOT.md) · [src 186](SRC.md) · [tests 218](TESTS.md) · [scripts 79](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7), [`cognition-ledger`](../../src/cognition-ledger.mjs) (6)
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**509 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 144](TESTS.md) · [scripts 88](SCRIPTS.md) · [docs 29](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 7](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 37](OTHER.md)
+**510 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 144](TESTS.md) · [scripts 88](SCRIPTS.md) · [docs 30](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 7](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 37](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -334,7 +334,7 @@ Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:ap
 
 Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health.
 
-**108 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 14](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 25](PUBLIC.md) · [other 1](OTHER.md)
+**110 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 15](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 26](PUBLIC.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`command-center-client-policy`](../../src/command-center-client-policy.mjs) (2), [`command-center-ui-evolution`](../../src/command-center-ui-evolution.mjs) (2), [`founder-absence-blocker-doctor`](../../src/founder-absence-blocker-doctor.mjs) (2), [`founder-absence-readiness`](../../src/founder-absence-readiness.mjs) (2), [`founder-command-center`](../../src/founder-command-center.mjs) (2), [`founder-ops-runtime-probe`](../../src/founder-ops-runtime-probe.mjs) (2), [`operator-escalation-transport`](../../src/operator-escalation-transport.mjs) (2), [`operator-escalation`](../../src/operator-escalation.mjs) (2)
 
@@ -342,12 +342,12 @@ Key documents (canon first, then newest):
 
 - [`docs/KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md`](../KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md) — 2026-08-21 · Evidence-weighted readiness scorecard of main at 2026-08-21 using VERIFIED_LIVE/PASS_LOCAL/PARTIAL classes across cognitive and commercial areas. · **Use:** measure gap to founder-absence autonomous organism
 - [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) — Version 1.4 architecture: web service, worker, PostgreSQL durable queue, Playwright audits, outbound reservations and reports. · **Use:** Understand the original web/worker/queue structure.
+- [`docs/ubermind-noetic/ARCHITECTURE.md`](../ubermind-noetic/ARCHITECTURE.md) — Noetic architecture _(matched by name only)_
 - [`docs/KILIMANJARO_AI_AUTOMATION_COMMERCIAL_TRUTH_2026-08-28.md`](../KILIMANJARO_AI_AUTOMATION_COMMERCIAL_TRUTH_2026-08-28.md) — 2026-08-28 · Issue #74 report comparing ten creator-claimed AI-automation offers to live software pricing; ranks estimate follow-up, missed-call text-back as strongest. · **Use:** evidence for which automation service offers to pursue
 - [`docs/KILIMANJARO_COMMERCIAL_EVIDENCE_CLOSURE_2026-08-28.md`](../KILIMANJARO_COMMERCIAL_EVIDENCE_CLOSURE_2026-08-28.md) — 2026-08-28 · Contradiction-preserving evidence packet closing issues #74-#77 and #79 research, with evidence classes and no external effects. · **Use:** single commercial evidence reference for Kilimanjaro decisions
 - [`docs/KILIMANJARO_DISTRIBUTION_PORTFOLIO_2026-08-28.md`](../KILIMANJARO_DISTRIBUTION_PORTFOLIO_2026-08-28.md) — 2026-08-28 · Issue #77 red-team scoring distribution motions; selects five (cold email, marketplaces, partners, diagnostic, SEO/AEO), paid media off. · **Use:** choose initial distribution channel portfolio
 - [`docs/KILIMANJARO_MASTER_TWO_CAPABILITY_FRONTIER_2026-08-28.md`](../KILIMANJARO_MASTER_TWO_CAPABILITY_FRONTIER_2026-08-28.md) — 2026-08-28 · Issue #76 answer: master Commercial Truth Spine and Governed Conversation & Trigger Engine first, as consolidation rule over existing modules. · **Use:** decide where new business features attach
 - [`docs/KILIMANJARO_PAYMENT_TO_RENEWAL_TRUTH_2026-08-28.md`](../KILIMANJARO_PAYMENT_TO_RENEWAL_TRUTH_2026-08-28.md) — 2026-08-28 · Issue #79 economic ladder from offer to renewal with required durable evidence per transition; states zero customers/revenue. · **Use:** rule for what proves payment, delivery, acceptance, renewal
-- [`docs/KILIMANJARO_VERTICAL_TOURNAMENT_2026-08-28.md`](../KILIMANJARO_VERTICAL_TOURNAMENT_2026-08-28.md) — 2026-08-28 · Issue #75 weighted workflow-density tournament ranking verticals for AI revenue ops; home services 91, auto repair 87. · **Use:** pick target vertical for automation offers
 
 Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run readiness`
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**137 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 49](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
+**143 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 55](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2)
 

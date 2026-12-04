@@ -28,10 +28,10 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [UberMind](ubermind.md) | 215 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
-| [PHOENIX](phoenix.md) | 165 | Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector. |
+| [UberMind](ubermind.md) | 227 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
+| [PHOENIX](phoenix.md) | 166 | Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector. |
 | [Brain, Total Brain and Master Memory](brain-memory.md) | 230 | Repository-native company memory: brain packet, Total Brain, Master Memory, cognitive graph and bus, synaptic map, feature genome, deep atlas. |
-| [Handoffs and checkpoints](handoffs-checkpoints.md) | 139 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
+| [Handoffs and checkpoints](handoffs-checkpoints.md) | 140 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
 | [APOTHEOSIS and orchestration checkpoints](apotheosis-orchestration.md) | 33 | Founder orchestration packets P00-P49, Apotheosis runtime and final orchestrator, orchestration control plane. |
 | [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](historical-lineage.md) | 29 | Named historical milestone programs and their closure audits: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War. |
 | [Work, Astra and Sol sessions](work-astra-sol.md) | 43 | Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessions and Claude mega-missions. |
@@ -65,7 +65,7 @@ When asked about a specific UberBond project, open its page here first and follo
 |---|---:|---|
 | [Infinite Opus and Frontier-Max](infinite-opus.md) | 333 | Intelligence-per-dollar program: Infinite Opus runtime, market, scoreboard, task compilers, TypingMind gateway, and the `open router/` canon folder. |
 | [Crown](crown.md) | 111 | Strongest-model seat: Crown admission, tournament, succession, sealed checkpoints, output surgery, capitalization audit. |
-| [Jev and UberLit](jev-uberlit.md) | 148 | Jev semantic control plane and its UberLit runtime: calibration vault, promotion foundry, governed service, noetic autocompiler, Oracle free-host activation. |
+| [Jev and UberLit](jev-uberlit.md) | 163 | Jev semantic control plane and its UberLit runtime: calibration vault, promotion foundry, governed service, noetic autocompiler, Oracle free-host activation. |
 | [OpenRouter and Open Model Universe](model-routing.md) | 217 | Model market and routing: OpenRouter adapters and auctions, open model registry/foundry, provider executors, model failover. |
 | [Semantic closure and execution-leaf kernel](semantic-closure.md) | 128 | Semantic closure kernel, requirement tribunal, terminal convergence, canonical execution-leaf graph, residual and remaining-cut evidence. |
 | [Cognition ledger and economics](cognition-ledger.md) | 163 | Cognition ledger and transport guard, cognitive capital ledger and journal, unified cognition ledger, compute budgets, decision franchise, System One routing. |
@@ -144,7 +144,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Command center and founder console](command-center.md) | 132 | Command center UI and service worker, founder center/ops view, admin pages, operator escalation and health snapshot, Renaissance page. |
+| [Command center and founder console](command-center.md) | 135 | Command center UI and service worker, founder center/ops view, admin pages, operator escalation and health snapshot, Renaissance page. |
 | [Kilimanjaro and founder absence](kilimanjaro.md) | 69 | Founder-absence autonomous organism: Kilimanjaro scorecards and evidence, absence readiness and blocker doctor, founder outcome missions. |
 | [Global green lane and free routing](green-lane.md) | 90 | Global green-lane router and discovery, route economics and tournament, free runtime mesh, free mission clock, UberZero substitution, UberGrant. |
 
@@ -170,7 +170,7 @@ When asked about a specific UberBond project, open its page here first and follo
 
 - **3435** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
 - **1232** tests by the modules they import.
-- **85** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
+- **100** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
 
 46 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
 

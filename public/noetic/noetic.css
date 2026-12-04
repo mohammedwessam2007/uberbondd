@@ -120,3 +120,14 @@ body[data-mode="read"] #panel { left: 50%; transform: translateX(-50%); width: m
   body.show-inspector #inspector { display: block; }
 }
 .reader .psg code { overflow-wrap: anywhere; word-break: break-word; }
+/* living: your decisions and notes inside the universe */
+.mk.liv { width: 9px; height: 9px; border-radius: 50%; border: 0; background: var(--warn); box-shadow: 0 0 10px 2px rgba(242, 199, 110, .55); }
+.mk.liv.better { background: var(--pass); box-shadow: 0 0 10px 2px rgba(120, 220, 160, .55); }
+.mk.liv.worse { background: var(--fail); box-shadow: 0 0 10px 2px rgba(255, 110, 100, .55); }
+.mk.liv.as-expected, .mk.liv.unknown { background: #cfc9bc; box-shadow: 0 0 8px 1px rgba(207, 201, 188, .4); }
+.mk.liv.note { background: var(--founder); border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); }
+.mk.liv span { left: 14px; top: -3px; color: var(--ink); opacity: .8; }
+.mk.liv.note span { transform: rotate(-45deg); transform-origin: left; }
+.tabs { margin: 4px 0 10px; } .tabs .btn { padding: 4px 9px; font-size: 12px; }
+.badge.oc { cursor: pointer; } .badge.oc.s1 { border-color: var(--pass); color: var(--pass); } .badge.oc.s2 { border-color: var(--fail); color: var(--fail); text-decoration: line-through; }
+#livbody input:not([type=checkbox]):not([type=radio]), #livbody select { background: #0f0e12; border: 1px solid var(--hair); color: var(--ink); border-radius: 4px; padding: 6px 8px; font: inherit; }

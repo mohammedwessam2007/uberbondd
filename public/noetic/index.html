@@ -6,6 +6,10 @@
 <meta name="color-scheme" content="dark">
 <title>UberMind · Noetic</title>
 <link rel="stylesheet" href="noetic.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a090c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body data-mode="explore">
 <canvas id="gl" aria-label="Noetic universe: every point is a stored record of UberMind"></canvas>
@@ -30,6 +34,7 @@
   <button data-mode="adversarial"><i>⚔</i><span>Adversarial</span></button>
   <button data-mode="read"><i>❡</i><span>Read</span></button>
   <button data-mode="contemplate"><i>◌</i><span>Contemplate</span></button>
+  <button data-mode="living"><i>❖</i><span>Living</span></button>
   <button data-mode="control"><i>⚙</i><span>Control</span></button>
 </nav>
 
@@ -53,6 +58,7 @@ function NOETIC_LOAD(kind, key, data) {
 </script>
 <script src="lib/meaning.js"></script>
 <script src="lib/executor.js"></script>
+<script src="lib/living.js"></script>
 <script src="data/core.js"></script>
 <script src="noetic.js"></script>
 </body>

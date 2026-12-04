@@ -43,7 +43,16 @@ import java.text.DateFormat
 import java.util.Date
 
 class MainActivity : FragmentActivity() {
+    companion object { @Volatile var visible = false; private set }
     private val vm: MuseViewModel by viewModels()
+
+    override fun onResume() { super.onResume(); visible = true }
+    override fun onPause() { visible = false; super.onPause() }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handleShare(intent) }
+
+    private fun handleShare(i: Intent?) {
+        if (i?.action in setOf(Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE, Intent.ACTION_PROCESS_TEXT)) { vm.agent.receive(i!!); vm.openChat = true }
+    }
     private var unlocked by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,6 +75,7 @@ class MainActivity : FragmentActivity() {
             }
         }
         if (!unlocked) authenticate()
+        if (savedInstanceState == null) handleShare(intent)
     }
 
     fun applySecure(on: Boolean) {
@@ -266,21 +276,26 @@ internal fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         Section("Brain (cloud, pay-as-you-go)")
         Text("Your key stays in this app's private storage and is sent only to the API address below.", style = MaterialTheme.typography.bodySmall)
         OutlinedTextField(s.cloudKey, { vm.update(s.copy(cloudKey = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,
-            label = { Text("API key (Venice, or OpenRouter)") },
+            label = { Text("API key for the provider below") },
             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
-        Choice("Provider", listOf("Venice", "OpenRouter"), if (s.cloudBaseUrl.contains("openrouter")) "OpenRouter" else "Venice") {
-            vm.update(s.copy(cloudBaseUrl = if (it == "Venice") "https://api.venice.ai/api/v1" else "https://openrouter.ai/api/v1"))
+        val provider = when { s.cloudBaseUrl.contains("venice.ai") -> "Venice"; s.cloudBaseUrl.contains("openrouter.ai") -> "OpenRouter"; else -> "Custom" }
+        Choice("Provider", listOf("Venice", "OpenRouter", "Custom"), provider) {
+            vm.update(s.copy(cloudBaseUrl = when (it) { "Venice" -> "https://api.venice.ai/api/v1"; "OpenRouter" -> "https://openrouter.ai/api/v1"; else -> "" }))
         }
+        if (provider == "Custom") OutlinedTextField(s.cloudBaseUrl, { vm.update(s.copy(cloudBaseUrl = it.trim())) }, Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text("Base URL (any OpenAI-compatible API)") }, placeholder = { Text("https://api.groq.com/openai/v1") },
+            supportingText = { Text("Works with Groq, Together, DeepSeek, Mistral, xAI and other HTTPS endpoints. Tap the list icon by a model to browse.") })
         Choice("Max spend per task (USD)", listOf(0.1f, 0.25f, 0.5f, 1f), s.taskBudget) { vm.update(s.copy(taskBudget = it)) }
         Choice("Monthly cap (USD)", listOf(5f, 10f, 20f, 50f), s.monthlyCap) { vm.update(s.copy(monthlyCap = it)) }
         Text("Spent this month: \$%.2f".format(java.util.Locale.ROOT, vm.agent.monthSpent), style = MaterialTheme.typography.bodySmall)
         Text("Models per role (model ids from your provider):", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
-        RoleField("Brain (plans, routes, writes answers)", s.roleBrain) { vm.update(s.copy(roleBrain = it)) }
-        RoleField("Coder", s.roleCoder) { vm.update(s.copy(roleCoder = it)) }
-        RoleField("Scientist", s.roleScientist) { vm.update(s.copy(roleScientist = it)) }
-        RoleField("Writer", s.roleWriter) { vm.update(s.copy(roleWriter = it)) }
-        RoleField("Critic (judges brainstorms)", s.roleCritic) { vm.update(s.copy(roleCritic = it)) }
+        ModelField("Brain (plans, routes, writes answers)", s.roleBrain, s.cloudBaseUrl, s.cloudKey) { vm.update(s.copy(roleBrain = it)) }
+        ModelField("Coder", s.roleCoder, s.cloudBaseUrl, s.cloudKey) { vm.update(s.copy(roleCoder = it)) }
+        ModelField("Scientist", s.roleScientist, s.cloudBaseUrl, s.cloudKey) { vm.update(s.copy(roleScientist = it)) }
+        ModelField("Writer", s.roleWriter, s.cloudBaseUrl, s.cloudKey) { vm.update(s.copy(roleWriter = it)) }
+        ModelField("Critic (judges brainstorms)", s.roleCritic, s.cloudBaseUrl, s.cloudKey) { vm.update(s.copy(roleCritic = it)) }
         RoleField("Brainstorm swarm (comma separated)", s.roleSwarm) { vm.update(s.copy(roleSwarm = it)) }
+        if (provider == "Venice") ModelField("Images (generate_image)", s.roleImage, s.cloudBaseUrl, s.cloudKey, type = "image") { vm.update(s.copy(roleImage = it)) }
         TextButton(onClick = { val d = Settings(); vm.update(s.copy(roleBrain = d.roleBrain, roleCoder = d.roleCoder, roleScientist = d.roleScientist,
             roleWriter = d.roleWriter, roleCritic = d.roleCritic, roleSwarm = d.roleSwarm)) }) { Text("Reset models to defaults") }
         Text("Internet search is free: DuckDuckGo, Marginalia, papers (OpenAlex, arXiv), GitHub, Hacker News, news and Wikipedia, all fetched by your phone. Every page read is kept in Muse's own offline index. You only pay for model tokens.",

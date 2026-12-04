@@ -144,6 +144,26 @@ class ScreenshotTest {
         compose.onRoot().captureRoboImage("$out/8-slash.png")
     }
 
+    @Test fun phoneTaskWithImage() {
+        val vm = vm()
+        val png = java.io.File.createTempFile("fox", ".png")
+        val bmp = android.graphics.Bitmap.createBitmap(512, 512, android.graphics.Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(bmp)
+        cv.drawPaint(android.graphics.Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 512f, 512f, 0xFFF3C9A8.toInt(), 0xFF8A3B1C.toInt(), android.graphics.Shader.TileMode.CLAMP) })
+        cv.drawCircle(256f, 256f, 150f, android.graphics.Paint().apply { color = 0xFFFFF4EA.toInt(); isAntiAlias = true })
+        cv.drawPath(android.graphics.Path().apply { moveTo(170f, 200f); lineTo(200f, 120f); lineTo(240f, 190f); lineTo(272f, 190f); lineTo(312f, 120f); lineTo(342f, 200f); lineTo(256f, 340f); close() },
+            android.graphics.Paint().apply { color = 0xFFC2622D.toInt(); isAntiAlias = true })
+        png.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        vm.agent.preview(listOf(AgentRow(1, Kind.USER, "Set an alarm for 6:30, then draw my clinic logo as a copper fox"),
+            AgentRow(2, Kind.NOTE, "set_alarm 6 30 Gym", "phone", "Muse"),
+            AgentRow(3, Kind.NOTE, "a copper fox head, minimal clinic logo", "generate_image", "Muse"),
+            AgentRow(4, Kind.MUSE, "", images = listOf(png.absolutePath)),
+            AgentRow(5, Kind.MUSE, "Alarm set for **6:30** (Gym). The logo cost about \$0.01; the area of the circle is \$\\pi r^2\$ with \$r = 40\$px.")),
+            runningIn = false, spent = 0.012)
+        show(vm); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/13-phone-image.png")
+    }
+
     @Test fun computerAccess() {
         val vm = vm()
         compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) {

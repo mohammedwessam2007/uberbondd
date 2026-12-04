@@ -18,6 +18,9 @@ import java.time.LocalDate
 
 enum class Kind { USER, MUSE, NOTE }
 
+/** Outlives the screen: an agent task keeps going (with MuseRunService) after he leaves the app. */
+object AppScope { val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate) }
+
 data class FeedItem(
     val id: Long, val kind: Kind, val mode: Mode, val label: String, val text: String,
     val topic: String = "", val done: Boolean = true, val sources: List<WebResult> = emptyList(),
@@ -55,9 +58,11 @@ class MuseViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun update(s: Settings) { settings = s; store.saveSettings(s) }
+    /** Set when something is shared in: the app jumps to the chat screen. */
+    var openChat by mutableStateOf(false)
 
     /** Pay-as-you-go research agent (Brain tab). */
-    val agent = AgentSession(app, viewModelScope, { settings }, ::update)
+    val agent = AgentSession(app, AppScope.scope, { settings }, ::update)
 
     fun saveText(label: String, topic: String, text: String) {
         if (text.isBlank() || vault.any { it.text == text }) return

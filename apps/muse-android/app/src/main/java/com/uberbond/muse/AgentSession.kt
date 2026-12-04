@@ -25,15 +25,18 @@ data class AgentRow(
     val tool: String = "", val agent: String = "", val running: Boolean = false,
     val sources: List<WebResult> = emptyList(), val callId: String = "",
     val attachments: List<String> = emptyList(),
+    /** Pictures in this row (absolute paths): images the agent generated. */
+    val images: List<String> = emptyList(),
 ) {
     fun toJson(): JSONObject = JSONObject().put("id", id).put("kind", kind.name).put("text", text).put("tool", tool).put("agent", agent)
-        .put("attachments", JSONArray(attachments))
+        .put("attachments", JSONArray(attachments)).put("images", JSONArray(images))
         .put("sources", JSONArray(sources.map { JSONObject().put("t", it.title).put("u", it.url).put("s", it.source) }))
 
     companion object {
         fun fromJson(o: JSONObject) = AgentRow(o.getLong("id"), Kind.valueOf(o.getString("kind")), o.optString("text"), o.optString("tool"), o.optString("agent"),
             sources = o.optJSONArray("sources")?.let { a -> (0 until a.length()).map { a.getJSONObject(it).let { s -> WebResult(s.optString("t"), s.optString("u"), "", "", s.optString("s")) } } }.orEmpty(),
-            attachments = o.optJSONArray("attachments")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty())
+            attachments = o.optJSONArray("attachments")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
+            images = o.optJSONArray("images")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty())
     }
 }
 
@@ -95,6 +98,9 @@ class AgentSession(
     var pluginMsg by mutableStateOf("")
     var pluginsVersion by mutableStateOf(0); private set
     var showPlugins by mutableStateOf(false)
+    /** Text shared into Muse from another app, picked up by the composer. */
+    var draft by mutableStateOf("")
+    private var imagePrices: Map<String, Double> = emptyMap()
     private var hub: McpHub? = null
     private var hubKey = ""
     /** Bumped whenever workspace files change, so the file browser refreshes. */
@@ -266,6 +272,11 @@ class AgentSession(
                 val mcpHub = if (m == ChatMode.CHAT) null else mcpHub(s, http)
                 val memory = withContext(Dispatchers.IO) { readMemory() }
                 val ws = withContext(Dispatchers.IO) { workspace }
+                if (imagePrices.isEmpty() && s.cloudBaseUrl.contains("venice.ai")) imagePrices = withContext(Dispatchers.IO) {
+                    http.get(s.cloudBaseUrl.trimEnd('/') + "/models?type=image")?.second?.let(::parseImagePrices).orEmpty()
+                }
+                val phone = if (m == ChatMode.PLAN) null else AndroidPhone(app, { workspace }, s.cloudBaseUrl, s.cloudKey, http, imagePrices)
+                if (m != ChatMode.CHAT) MuseRunService.start(app, shown.lineSequence().first().take(100))
                 val agent = Agent(client, research, s.roles(), budget, FileNotes(File(dir, "agent-notes")),
                     onEvent = { e ->
                         if (gen != myGen) return@Agent
@@ -276,7 +287,8 @@ class AgentSession(
                     toolset = when (m) { ChatMode.CHAT -> Agent.CHAT_TOOLS; ChatMode.PLAN -> Agent.PLAN_TOOLS; ChatMode.AGENT -> Agent.FULL_TOOLS },
                     systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
                     workspace = ws, runner = runner, imageLoader = AndroidTools::imageDataUrl,
-                    plugins = plugins, mcp = mcpHub, memory = memory, shells = if (m == ChatMode.AGENT) shells(ws) else emptyMap())
+                    plugins = plugins, mcp = mcpHub, memory = memory, shells = if (m == ChatMode.AGENT) shells(ws) else emptyMap(),
+                    phone = if (m == ChatMode.AGENT) phone else null, imageModel = s.roleImage)
                 val result = agent.run(history, msg, images)
                 withContext(Dispatchers.Main) {
                     recordSpend(budget.spent)
@@ -288,6 +300,11 @@ class AgentSession(
             } finally {
                 withContext(Dispatchers.Main) {
                     filesVersion++
+                    MuseRunService.stop(app)
+                    if (gen == myGen && !MainActivity.visible) {
+                        val last = rows.lastOrNull { it.kind == Kind.MUSE && it.text.isNotBlank() }?.text
+                        AndroidPhone.notify(app, if (error.isNotEmpty()) "Muse hit a problem" else "Muse finished", error.ifEmpty { last?.take(300) ?: "Done." }, 4208)
+                    }
                     if (gen == myGen) {
                         flushStream(); dropEmptyStream()
                         running = false
@@ -352,7 +369,26 @@ class AgentSession(
             is AgentEvent.Failed -> { flushStream(); dropEmptyStream(); if (e.error != "Stopped") error = e.error }
             is AgentEvent.Todos -> { todos.clear(); todos.addAll(e.items) }
             is AgentEvent.Plan -> pendingPlan = e.text
+            is AgentEvent.Image -> { flushStream(); dropEmptyStream(); rows.add(AgentRow(nextId++, Kind.MUSE, "", images = listOf(e.path))); filesVersion++ }
         }
+    }
+
+    // ------------------------------------------------------------ sharing into Muse
+
+    /** Text or files shared from another app (share sheet, or "Ask Muse" on selected text). */
+    fun receive(intent: android.content.Intent) {
+        val text = intent.getCharSequenceExtra(android.content.Intent.EXTRA_PROCESS_TEXT)?.toString()
+            ?: intent.getStringExtra(android.content.Intent.EXTRA_TEXT)
+        val subject = intent.getStringExtra(android.content.Intent.EXTRA_SUBJECT)
+        val uris = when (intent.action) {
+            android.content.Intent.ACTION_SEND -> listOfNotNull(intent.getParcelableExtra(android.content.Intent.EXTRA_STREAM, Uri::class.java))
+            android.content.Intent.ACTION_SEND_MULTIPLE -> intent.getParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+            else -> emptyList()
+        }
+        if (running) { error = "Muse is busy; shared item kept in the box once it finishes." }
+        if (uris.isNotEmpty()) attach(uris)
+        val t = listOfNotNull(subject, text).joinToString("\n").trim()
+        if (t.isNotEmpty()) draft = if (intent.action == android.content.Intent.ACTION_PROCESS_TEXT) "\"$t\"\n\n" else t
     }
 
     // ------------------------------------------------------------ plan mode
@@ -532,3 +568,14 @@ class AgentSession(
         if (id == chatId) newChat()
     }
 }
+
+/** Venice image model prices (1K or flat generation price, USD). */
+fun parseImagePrices(json: String): Map<String, Double> = runCatching {
+    val arr = JSONObject(json).getJSONArray("data")
+    (0 until arr.length()).mapNotNull { i ->
+        val m = arr.getJSONObject(i); val p = m.optJSONObject("model_spec")?.optJSONObject("pricing") ?: return@mapNotNull null
+        val usd = p.optJSONObject("generation")?.optDouble("usd")?.takeIf { !it.isNaN() }
+            ?: p.optJSONObject("resolutions")?.optJSONObject("1K")?.optDouble("usd")?.takeIf { !it.isNaN() } ?: return@mapNotNull null
+        m.getString("id") to usd
+    }.toMap()
+}.getOrDefault(emptyMap())

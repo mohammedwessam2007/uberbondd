@@ -35,6 +35,8 @@ sealed interface AgentEvent {
     data class Todos(val items: List<Todo>) : AgentEvent
     /** Plan mode: the agent proposes this plan and waits for approval. */
     data class Plan(val text: String) : AgentEvent
+    /** A picture the agent made (absolute file path). */
+    data class Image(val path: String) : AgentEvent
 }
 
 data class Todo(val content: String, val status: String) {
@@ -95,6 +97,9 @@ class Agent(
     private val depth: Int = 0,
     /** Shells the agent may use: "phone" (Android's sh) and/or "termux" (real Linux). Empty = no shell. */
     private val shells: Map<String, Shell> = emptyMap(),
+    /** Phone actions, screen control and image generation (Android). */
+    private val phone: Phone? = null,
+    private val imageModel: String = "z-image-turbo",
 ) {
     companion object {
         /** Above this many characters of conversation, old tool outputs are shrunk (Claude-Code-style compaction). */
@@ -122,7 +127,8 @@ class Agent(
         /** Claude Code extras. */
         val PLUGIN_TOOLS = setOf("skill", "find_skill", "read_skill_file")
         val CLAUDE_CODE_TOOLS = setOf("task", "todo_write")
-        val FULL_TOOLS = AGENT_TOOLS + PLUGIN_TOOLS + CLAUDE_CODE_TOOLS + "bash"
+        val PHONE_TOOLS = setOf("phone", "screen", "generate_image")
+        val FULL_TOOLS = AGENT_TOOLS + PLUGIN_TOOLS + CLAUDE_CODE_TOOLS + "bash" + PHONE_TOOLS
         /** Plan mode: look, research and think, but change nothing; finish with exit_plan_mode. */
         val PLAN_TOOLS = setOf("web_search", "read_page", "crawl", "deep_research", "ask_specialist", "read_notes", "list_files", "read_file",
             "search_files", "view_image", "task", "todo_write", "exit_plan_mode") + PLUGIN_TOOLS
@@ -209,6 +215,17 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "bash" to ToolSpec("bash", "Run a shell command on his phone and get exit code + output. Chain with && and pipes. 'termux' is real Linux (bash, pkg install, python, node, git, curl, ffmpeg); 'phone' is Android's sh (toybox: ls cp mv rm grep sed find tar sha256sum…).",
                 schema("command" to str("shell command"), "env" to str("termux or phone (default: termux when available)"),
                     "cwd" to str("working folder (default: the workspace)"), "timeout_s" to int("seconds, default 120, max 600"), required = listOf("command"))),
+            "phone" to ToolSpec("phone", "Do things on his phone. Actions: " + PhoneSpec.ACTIONS.joinToString("; ") + ". " + PhoneSpec.NOTE,
+                schema("action" to str("one of the actions above"), "args" to JSONObject().put("type", "object").put("description", "arguments for the action, e.g. {\"name\":\"WhatsApp\"}"),
+                    required = listOf("action"))),
+            "screen" to ToolSpec("screen", "Control any app on screen like a person (Accessibility). read: the visible screen as numbered elements. tap {n} or tap {text}; long_press {n}; type {n?, text, enter?}; scroll {direction: down|up|left|right, n?}; back; home; recents; notifications; open_app {name}; wait {ms}. Always read before acting and after each action to confirm what happened. Ask him before purchases, payments, sending messages to new people or deleting accounts.",
+                schema("action" to str("read | tap | long_press | type | scroll | back | home | recents | notifications | open_app | wait"),
+                    "n" to int("element number from the last read"), "text" to str("text to tap or type"), "direction" to str("scroll direction"),
+                    "name" to str("app name for open_app"), "enter" to JSONObject().put("type", "boolean").put("description", "press enter/search after typing"),
+                    "ms" to int("milliseconds to wait"), required = listOf("action"))),
+            "generate_image" to ToolSpec("generate_image", "Create an image from a text prompt (uncensored models). Saved to the workspace and shown to him. Write a rich, specific visual prompt in English.",
+                schema("prompt" to str("detailed visual description"), "model" to str("optional image model id"), "width" to int("default 1024"), "height" to int("default 1024"),
+                    required = listOf("prompt"))),
             "exit_plan_mode" to ToolSpec("exit_plan_mode", "Present your finished plan for approval (plan mode only). Nothing is executed until he approves.",
                 schema("plan" to str("the plan, in markdown, numbered steps"), required = listOf("plan"))),
             "run_code" to ToolSpec("run_code", "Run JavaScript in an offline sandbox. Returns console output and the value of the last expression. 20 s limit.",
@@ -231,7 +248,8 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
 
     private fun toolSpecs(): List<ToolSpec> {
         val hasSkills = plugins?.skills()?.isNotEmpty() == true
-        val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) && (it != "bash" || shells.isNotEmpty()) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
+        val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) && (it != "bash" || shells.isNotEmpty()) &&
+            (it !in PHONE_TOOLS || (phone != null && (it != "screen" || phone.screenReady))) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
         val m = if (depth < 2 && mcp != null) mcp.specs() else emptyList()
         return base + m
     }
@@ -256,6 +274,9 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         if (shells.isNotEmpty() && "bash" in toolset) append("\n- Shells available for bash: ${shells.keys.joinToString()}." +
             (if ("termux" in shells) " Termux is real Linux: install what you need with `pkg install -y python nodejs git` etc., and run skill scripts (.py/.sh) by copying them into the workspace first." else "") +
             " Prefer bash for bulk file work, data processing and checking your own work.")
+        if (phone != null && "phone" in toolset) append("\n- You can act on his phone: the phone tool (apps, alarms, timers, calendar, messages, clipboard, device info, flashlight, media)" +
+            (if (phone.screenReady && "screen" in toolset) ", and the screen tool to operate any app like a person (read, tap, type, scroll). For multi-step app tasks use screen; confirm each step by reading the screen again." else ".") +
+            " generate_image makes pictures.")
         if (planMode) append(PLAN_PROMPT)
     }
 
@@ -329,6 +350,9 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "todo_write" -> a.optJSONArray("todos")?.let { arr -> "${(0 until arr.length()).count { arr.optJSONObject(it)?.optString("status") == "completed" }}/${arr.length()} done" }.orEmpty()
             "exit_plan_mode" -> "Plan ready"
             "bash" -> a.optString("command").lineSequence().firstOrNull().orEmpty().take(90)
+            "phone" -> (a.optString("action") + " " + (a.optJSONObject("args")?.let { o -> o.keys().asSequence().map { o.opt(it).toString() }.joinToString(" ") } ?: "")).trim().take(90)
+            "screen" -> (a.optString("action") + " " + listOf(a.optString("n").takeIf { a.has("n") }, a.optString("text"), a.optString("name"), a.optString("direction")).filter { !it.isNullOrBlank() }.joinToString(" ")).trim().take(90)
+            "generate_image" -> a.optString("prompt").take(90)
             else -> if (c.name.startsWith("mcp__")) c.name.substringAfterLast("__") + " " + (a.keys().asSequence().firstOrNull()?.let { a.opt(it).toString() }?.take(70) ?: "")
                 else a.optString("query").take(80)
         }
@@ -378,6 +402,21 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                         sh.run(a.optString("command"), cwd, a.optInt("timeout_s", 120).coerceIn(1, 600) * 1000L)
                     }
                 }
+                "phone" -> phone?.act(a.optString("action"), a.optJSONObject("args") ?: JSONObject()) ?: "Phone actions are not available."
+                "screen" -> phone?.screen(a.optString("action"), a) ?: "Screen control is not available."
+                "generate_image" -> {
+                    val p = phone ?: error("Image generation is not available.")
+                    val model = a.optString("model").ifBlank { imageModel }
+                    val price = p.imagePrice(model)
+                    if (budget.spent + price > budget.capUsd) "Not enough budget left for an image (about \$%.3f).".format(java.util.Locale.ROOT, price)
+                    else {
+                        val path = p.image(a.optString("prompt"), model, a.optInt("width", 1024).coerceIn(256, 2048), a.optInt("height", 1024).coerceIn(256, 2048))
+                        if (path.startsWith("Error")) path else {
+                            budget.add(price); onEvent(AgentEvent.Image(path))
+                            "Saved and shown to him: ${workspace?.rel(java.io.File(path)) ?: path}"
+                        }
+                    }
+                }
                 "exit_plan_mode" -> { submittedPlan = a.optString("plan"); "Plan sent to him for approval. Stop now." }
                 else -> if (mcp != null && c.name.startsWith("mcp__")) mcp.call(c.name, a).also {
                     if (it.isNotBlank()) sources = listOf(WebResult(c.name.removePrefix("mcp__").replace("__", " · "), "", "", "", "mcp"))
@@ -403,7 +442,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             }
         }, cancelled, maxSteps = 16, name = label, toolset = (if (planMode) PLAN_TOOLS else FULL_TOOLS) - SUBAGENT_EXCLUDE,
             systemPrompt = sys, today = today, workspace = workspace, runner = runner, imageLoader = imageLoader, plugins = plugins, mcp = mcp,
-            memory = memory, depth = depth + 1, shells = if (planMode) emptyMap() else shells)
+            memory = memory, depth = depth + 1, shells = if (planMode) emptyMap() else shells, phone = if (planMode) null else phone, imageModel = imageModel)
         sub.run(emptyList(), prompt)
         return "[$label]\n" + answer.ifBlank { "(no result)" }
     }

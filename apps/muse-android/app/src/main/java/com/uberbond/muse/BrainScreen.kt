@@ -34,6 +34,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -102,6 +105,7 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> U
     var input by rememberSaveable { mutableStateOf("") }
     val s = vm.settings
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> a.attach(uris) }
+    LaunchedEffect(a.draft) { if (a.draft.isNotEmpty()) { input = (input.trimEnd() + "\n" + a.draft).trim() + if (a.draft.endsWith("\n")) "\n\n" else ""; a.draft = "" } }
     val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { input = (input.trimEnd() + " " + it).trim() }
     }
@@ -329,14 +333,35 @@ private fun UserBubble(r: AgentRow, isLast: Boolean, onCopy: () -> Unit, onEdit:
 
 @Composable
 private fun AssistantMessage(r: AgentRow, isLast: Boolean, canRetry: Boolean, onCopy: (String) -> Unit, onSave: () -> Unit, onShare: () -> Unit, onRetry: () -> Unit) {
+    val ctx = LocalContext.current
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        SelectionContainer { Markdown(r.text, streaming = r.running, onCopyCode = onCopy) }
-        if (!r.running && isLast) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        r.images.forEach { path -> GeneratedImage(path) }
+        if (r.text.isNotEmpty()) SelectionContainer { Markdown(r.text, streaming = r.running, onCopyCode = onCopy) }
+        if (!r.running && isLast && r.text.isNotEmpty()) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallAction(Icons.Filled.ContentCopy, "Copy") { onCopy(r.text) }
+            val reading = Speaker.speaking == r.id.toString()
+            SmallAction(if (reading) Icons.Filled.Stop else Icons.AutoMirrored.Filled.VolumeUp, if (reading) "Stop reading" else "Read aloud") { Speaker.toggle(ctx, r.id.toString(), r.text) }
             if (canRetry) SmallAction(Icons.Filled.Refresh, "Retry", onRetry)
             SmallAction(Icons.Filled.StarBorder, "Save to Vault", onSave)
             SmallAction(Icons.Filled.IosShare, "Share", onShare)
         }
+    }
+}
+
+@Composable
+private fun GeneratedImage(path: String) {
+    val ctx = LocalContext.current
+    val bmp = remember(path) { loadPreview(path) }
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        if (bmp != null) androidx.compose.foundation.Image(bmp, "Generated image", Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            .clickable { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(
+                androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", java.io.File(path)), "image/png")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) } },
+            contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+        else Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth().height(120.dp)) {
+            Box(contentAlignment = Alignment.Center) { Text("Image not found", color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+        Text("Saved to " + path.substringAfter("/storage/emulated/0/").substringBeforeLast('/'), Modifier.padding(top = 4.dp),
+            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

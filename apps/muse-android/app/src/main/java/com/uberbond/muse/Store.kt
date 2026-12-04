@@ -63,6 +63,8 @@ data class Settings(
     val mcpUrls: String = "",
     /** Full computer access: files anywhere on the phone + shell (phone sh, Termux). On by default. */
     val fullAccess: Boolean = true,
+    /** Image model for generate_image (Venice id). */
+    val roleImage: String = "z-image-turbo",
 ) {
     fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
         roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
@@ -133,6 +135,7 @@ class Store(private val ctx: Context) {
             mcpBuiltins = prefs.getBoolean("mcpBuiltins", d.mcpBuiltins),
             mcpUrls = prefs.getString("mcpUrls", d.mcpUrls)!!,
             fullAccess = prefs.getBoolean("fullAccess", d.fullAccess),
+            roleImage = prefs.getString("roleImage", d.roleImage)!!,
         )
     }
 
@@ -157,7 +160,7 @@ class Store(private val ctx: Context) {
             .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
             .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
             .putString("marginaliaKey", s.marginaliaKey).putBoolean("paidWebSearch", s.paidWebSearch)
-            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls).putBoolean("fullAccess", s.fullAccess)
+            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls).putBoolean("fullAccess", s.fullAccess).putString("roleImage", s.roleImage)
             .apply()
     }
 

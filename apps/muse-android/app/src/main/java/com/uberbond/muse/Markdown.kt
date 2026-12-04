@@ -35,6 +35,7 @@ sealed interface MdBlock {
     data class Code(val lang: String, val code: String, val closed: Boolean) : MdBlock
     data class Quote(val text: String) : MdBlock
     data class Table(val header: List<String>, val rows: List<List<String>>) : MdBlock
+    data class Math(val tex: String) : MdBlock
     data object Rule : MdBlock
 }
 
@@ -59,6 +60,16 @@ object Md {
                     while (i < lines.size) { if (lines[i].trim().startsWith("```")) { closed = true; break }; code.appendLine(lines[i]); i++ }
                     out += MdBlock.Code(lang, code.toString().trimEnd('\n'), closed)
                 }
+                t.startsWith("$$") || t.startsWith("\\[") -> {
+                    flush(); val close = if (t.startsWith("$$")) "$$" else "\\]"
+                    val first = t.drop(2)
+                    if (first.trimEnd().endsWith(close) && first.trim().length > close.length) out += MdBlock.Math(first.trimEnd().removeSuffix(close).trim())
+                    else {
+                        val tex = StringBuilder(first); i++
+                        while (i < lines.size) { val x = lines[i].trimEnd(); if (x.endsWith(close)) { tex.appendLine().append(x.removeSuffix(close)); break }; tex.appendLine().append(x); i++ }
+                        out += MdBlock.Math(tex.toString().trim())
+                    }
+                }
                 t.startsWith("|") && i + 1 < lines.size && TABLE_SEP.matches(lines[i + 1]) -> {
                     flush(); val header = cells(t); i += 2
                     val rows = mutableListOf<List<String>>()
@@ -80,6 +91,46 @@ object Md {
         }
         flush()
         return out
+    }
+
+    private val GREEK = listOf("alpha" to "α","beta" to "β","gamma" to "γ","delta" to "δ","epsilon" to "ε","varepsilon" to "ε","zeta" to "ζ","eta" to "η",
+        "theta" to "θ","iota" to "ι","kappa" to "κ","lambda" to "λ","mu" to "μ","nu" to "ν","xi" to "ξ","pi" to "π","rho" to "ρ","sigma" to "σ","tau" to "τ",
+        "upsilon" to "υ","phi" to "φ","varphi" to "φ","chi" to "χ","psi" to "ψ","omega" to "ω","Gamma" to "Γ","Delta" to "Δ","Theta" to "Θ","Lambda" to "Λ",
+        "Xi" to "Ξ","Pi" to "Π","Sigma" to "Σ","Phi" to "Φ","Psi" to "Ψ","Omega" to "Ω","infty" to "∞","times" to "×","cdot" to "·","div" to "÷","pm" to "±",
+        "mp" to "∓","leq" to "≤","le" to "≤","geq" to "≥","ge" to "≥","neq" to "≠","ne" to "≠","approx" to "≈","equiv" to "≡","sim" to "∼","propto" to "∝",
+        "to" to "→","rightarrow" to "→","leftarrow" to "←","Rightarrow" to "⇒","iff" to "⇔","Leftrightarrow" to "⇔","in" to "∈","notin" to "∉","subset" to "⊂",
+        "subseteq" to "⊆","cup" to "∪","cap" to "∩","emptyset" to "∅","forall" to "∀","exists" to "∃","partial" to "∂","nabla" to "∇","sum" to "∑","prod" to "∏",
+        "int" to "∫","sqrt" to "√","ldots" to "…","cdots" to "⋯","dots" to "…","circ" to "∘","degree" to "°","neg" to "¬","land" to "∧","lor" to "∨","quad" to " ",
+        "qquad" to "  ", "," to " ").sortedByDescending { it.first.length }
+    private const val SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹+-=()ni"; private const val SUP_SRC = "0123456789+-=()ni"
+    private const val SUB = "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑᵢₒₓₙₖₘₜ"; private const val SUB_SRC = "0123456789+-=()aeioxnkmt"
+
+    private fun script(body: String, src: String, dst: String, mark: String): String =
+        if (body.all { it in src }) body.map { dst[src.indexOf(it)] }.joinToString("") else "$mark($body)"
+
+    /** Turns a small LaTeX fragment into readable Unicode (x^2 -> x², \\frac{a}{b} -> (a)/(b), \\alpha -> α). */
+    fun texToUnicode(tex: String): String {
+        var s = tex
+        repeat(3) { s = Regex("\\\\[dt]?frac\\{([^{}]*)}\\{([^{}]*)}").replace(s) { m -> val (a, b) = m.destructured
+            (if (a.length > 1) "($a)" else a) + "/" + (if (b.length > 1) "($b)" else b) } }
+        s = Regex("\\\\sqrt\\{([^{}]*)}").replace(s) { "√(" + it.groupValues[1] + ")" }
+        s = Regex("\\\\(?:text|mathrm|mathbf|mathit|operatorname)\\{([^{}]*)}").replace(s) { it.groupValues[1] }
+        for ((k, v) in GREEK) s = Regex("\\\\" + Regex.escape(k) + "(?![A-Za-z])" + if (v[0].isLetter()) " ?" else "").replace(s, Regex.escapeReplacement(v))
+        s = Regex("\\^\\{([^{}]*)}|\\^(\\S)").replace(s) { m -> script(m.groupValues[1].ifEmpty { m.groupValues[2] }, SUP_SRC, SUP, "^") }
+        s = Regex("_\\{([^{}]*)}|_(\\w)").replace(s) { m -> script(m.groupValues[1].ifEmpty { m.groupValues[2] }, SUB_SRC, SUB, "_") }
+        return s.replace("\\left", "").replace("\\right", "").replace("\\{", "{").replace("\\}", "}").replace(Regex("[{}]"), "")
+    }
+
+    // \\( x \\) always; $x$ only when it looks like maths, so "$5 and $10" stays money
+    private val INLINE_MATH = Regex("\\\\\\((.+?)\\\\\\)|(?<![\\w$\\\\])\\$(?![\\s\\d$])([^$\\n]{1,120}?)(?<!\\s)\\$(?![\\d$])")
+
+    /** Replaces inline maths with Unicode text, leaving code spans alone. */
+    fun inlineMath(s: String): String {
+        if ('$' !in s && "\\(" !in s) return s
+        return s.split("`").mapIndexed { i, part -> if (i % 2 == 1) part else INLINE_MATH.replace(part) { m ->
+            val body = m.groupValues[1].ifEmpty { m.groupValues[2] }
+            if (m.groupValues[1].isEmpty() && !Regex("[\\\\^_=+]|^[A-Za-z]$|[A-Za-z]\\d").containsMatchIn(body)) m.value else texToUnicode(body)
+        } }.joinToString("`")
     }
 
     private val INLINE = Regex("""\*\*(.+?)\*\*|__(.+?)__|(?<![*\w])\*(?!\s)([^*\n]+?)\*(?!\w)|`([^`]+)`|\[([^\]]+)]\((https?://[^)\s]+)\)|(https?://[^\s)\]]+)""")
@@ -107,7 +158,7 @@ fun linked(s: String): AnnotatedString {
     val link = MaterialTheme.colorScheme.primary
     val codeBg = MaterialTheme.colorScheme.surfaceVariant
     return buildAnnotatedString {
-        Md.spans(s).forEach { (k, t, u) ->
+        Md.spans(Md.inlineMath(s)).forEach { (k, t, u) ->
             when (k) {
                 'b' -> withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(t) }
                 'i' -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(t) }
@@ -127,7 +178,7 @@ fun Markdown(md: String, streaming: Boolean = false, onCopyCode: (String) -> Uni
     Column {
         blocks.forEachIndexed { idx, b ->
             val last = idx == blocks.lastIndex
-            val tail = if (streaming && last && b !is MdBlock.Code && b !is MdBlock.Table) " ▍" else ""
+            val tail = if (streaming && last && b !is MdBlock.Code && b !is MdBlock.Table && b !is MdBlock.Math) " ▍" else ""
             when (b) {
                 is MdBlock.Heading -> Text(linked(b.text + tail), Modifier.padding(top = 14.dp, bottom = 4.dp),
                     style = when (b.level) { 1 -> MaterialTheme.typography.titleLarge; 2 -> MaterialTheme.typography.titleMedium; else -> MaterialTheme.typography.titleSmall },
@@ -142,7 +193,8 @@ fun Markdown(md: String, streaming: Boolean = false, onCopyCode: (String) -> Uni
                     Text(linked(b.text + tail), Modifier.padding(start = 10.dp), style = body, fontStyle = FontStyle.Italic,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                is MdBlock.Code -> CodeBlock(b, onCopyCode)
+                is MdBlock.Code -> if (Rich.isMermaid(b.lang) && b.closed) MermaidBlock(b.code) else CodeBlock(b, onCopyCode)
+                is MdBlock.Math -> MathBlock(b.tex)
                 is MdBlock.Table -> TableBlock(b)
                 MdBlock.Rule -> HorizontalDivider(Modifier.padding(vertical = 10.dp))
             }
@@ -154,11 +206,14 @@ fun Markdown(md: String, streaming: Boolean = false, onCopyCode: (String) -> Uni
 @Composable
 private fun CodeBlock(b: MdBlock.Code, onCopy: (String) -> Unit) {
     var copied by remember { mutableStateOf(false) }
+    var preview by remember { mutableStateOf(false) }
+    if (preview) HtmlPreviewDialog(b.code, b.lang) { preview = false }
     LaunchedEffect(copied) { if (copied) { delay(1500); copied = false } }
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(b.lang.ifEmpty { "code" }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (b.closed && Rich.previewable(b.lang)) PreviewButton { preview = true }
                 IconButton(onClick = { onCopy(b.code); copied = true }, Modifier.size(36.dp)) {
                     Icon(if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy, "Copy code", Modifier.size(16.dp))
                 }

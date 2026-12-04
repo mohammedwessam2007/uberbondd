@@ -33,6 +33,7 @@ fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     var showFiles by remember { mutableStateOf(false) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+    LaunchedEffect(vm.openChat) { if (vm.openChat) { page = Page.CHAT; vm.openChat = false } }
     LaunchedEffect(a.showPlugins) { if (a.showPlugins) { page = Page.PLUGINS; a.showPlugins = false } }
     BackHandler(drawer.isOpen) { scope.launch { drawer.close() } }
     BackHandler(page != Page.CHAT && drawer.isClosed) { page = Page.CHAT }

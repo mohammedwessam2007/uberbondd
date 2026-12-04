@@ -80,6 +80,20 @@ fun AccessSettings(vm: MuseViewModel) {
         }, termuxInstalled && termuxOk, if (!termuxInstalled) ({ runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://f-droid.org/packages/com.termux/"))) } })
             else if (!termuxOk) ({ ask.launch(TermuxShell.PERMISSION) }) else null)
     }
+    val screenOn = remember(tick) { MuseAccessibility.instance != null }
+    StatusRow("Screen control", if (screenOn) "On · the agent can read the screen, tap, type and swipe in other apps"
+        else "Off · Settings › Accessibility › Installed apps › Muse. If it's greyed out: App info › ⋮ › Allow restricted settings, then try again", screenOn,
+        if (screenOn) null else ({ runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS)) } }))
+    if (android.os.Build.VERSION.SDK_INT >= 33) {
+        val notif = remember(tick, permTick) { ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED }
+        StatusRow("Notifications", if (notif) "On · you get a ping when a long task finishes in the background" else "Off · allow to hear when background tasks finish", notif,
+            if (notif) null else ({ ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) }))
+    }
+    val pm = ctx.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
+    val unrestricted = remember(tick) { pm.isIgnoringBatteryOptimizations(ctx.packageName) }
+    StatusRow("Keep running in background", if (unrestricted) "On · tasks keep going when you switch apps or lock the phone"
+        else "Battery saver may pause long tasks. On OnePlus also set Battery › Muse › Allow background activity", unrestricted,
+        if (unrestricted) null else ({ runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName))) } }))
 }
 
 @Composable

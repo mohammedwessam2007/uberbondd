@@ -18,6 +18,13 @@
 - Noetic Living mode (brief, journal, outcome form, notes as points, learned, sync, optional API); subscription copy-and-paste buttons in Reason; PWA (manifest, service worker, icons) plus `scripts/ubermind-serve.mjs`.
 - Tests: `tests/ubermind-living.test.mjs` 11/11, including the end-to-end hook loop and fallback via stand-in CLIs.
 
+## Gap closure (2026-12-04, third commit)
+- `src/chat-export-parsers.mjs`: browser-safe ChatGPT/Claude/notes parsers (the Thought Ocean re-exports them with SHA-256 ids, unchanged). `importThoughts` turns your own messages into dated, deduped, linked notes (CLI `import-chats`, page Notes → Import).
+- Forecasts: `setExpectation` / `calibration` (Brier, verdict after 5). Recorded by CLI `expect`, the page's decision view, or the hook's one-line prompt; shown in brief, Learned and YOUR HISTORY.
+- `scripts/ubermind-setup.mjs` (one command and a checklist); `ubermind-serve.mjs` pairing-code LAN ledger merge (same-origin, locks after 5 wrong codes, `--no-sync`); Living onboarding card; Control → Measure this device.
+- Fixed: `ubermind-living.mjs ask` deadlocked on a circular import (top-level await).
+- Tests: `tests/ubermind-living-gaps.test.mjs` 6/6. Browser: `gaps-flow` desktop and mobile, with 0 errors apart from the deliberate wrong-code 403 and 0 off-device requests.
+
 ## Not in git (by rule)
 The corpus, the vault and the release zip live outside the repository. The release zip carries the vault, the previous version, screenshots, the demo video, verification JSON and the preservation manifest.
 

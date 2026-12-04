@@ -21,6 +21,37 @@ similar question later ◄─ "YOUR HISTORY" evidence ◄─ learning ◄─ out
 
 Subscriptions do not come with API keys, so a web page cannot call them by itself. That is why the page uses copy and paste, and the terminal uses each company's own command-line tool, which signs in with your subscription. Nothing here switches between accounts to get around a usage limit. Moving from one company's tool to another when one is out of quota is ordinary fallback across your own logins.
 
+## Set up in one command
+
+```
+node scripts/ubermind-setup.mjs --pack <corpus pack folder>   # first time: builds the vault, then a checklist
+node scripts/ubermind-setup.mjs                               # any time: what is ready and what is missing
+node scripts/ubermind-setup.mjs --always-on | --only-um       # every real question, or only "um:" messages
+```
+
+It installs nothing, makes no network calls and touches no accounts. Each ✗ line says the exact fix.
+
+## Bring your past thinking (chat and note import)
+
+1. Export your history:
+   - ChatGPT: Settings → Data controls → Export.
+   - Claude: Settings → Privacy → Export data.
+   Unzip the file you receive; it contains `conversations.json`.
+2. Import:
+   - `node scripts/ubermind-living.mjs import-chats --chatgpt <conversations.json> --claude <conversations.json> --notes <Obsidian or notes folder> --dry-run` (then again without `--dry-run`);
+   - or Living → Notes → **Import chats or notes** on the page or phone.
+
+Only **your own messages** come in. Assistant replies are never filed as your thoughts. Each message keeps the date you wrote it, is linked to the doctrines and founder ideas that share its words, and appears in the universe. Duplicates are skipped, and very short messages ("ok thanks") are not counted as thoughts. Importing the same export on two devices merges without duplicates. Nothing leaves the machine.
+
+## Your own forecasts (calibration)
+
+After asking, say what you expect and how sure you are, before it plays out:
+- open the decision → **Your forecast**; or
+- `node scripts/ubermind-living.mjs expect <id> better 70`; or
+- simply tell Claude ("I think it'll go as expected, 70 %"), and the hook asks for it.
+
+When you record the outcome, your forecasts are scored with a Brier score (0 is perfect, 0.25 is coin-flip guessing). After five, UberMind tells you whether you tend to be overconfident or underconfident, and shows that as evidence on similar future questions. `calibration` (or Learned → Your forecasts) shows it. A forecast made after the outcome is refused, because it would not be a forecast.
+
 ## The daily loop
 
 - **Morning:** `node scripts/ubermind-living.mjs brief` (or Living → Brief) shows:
@@ -41,8 +72,9 @@ Subscriptions do not come with API keys, so a web page cannot call them by itsel
 ## Your data
 
 - **Claude Code and terminal:** `~/.ubermind/living.json`. Browser or phone: that browser's local storage.
-- **Moving it between devices:** export, then import and merge.
-  - Living → Sync → Export / Import.
+- **Moving it between devices:**
+  - Same Wi-Fi: run `node scripts/ubermind-serve.mjs` on the computer. On the phone, open Living → Sync → **Sync with computer** and type the 6-digit pairing code it prints. Both sides end with every record.
+  - Anywhere: export, then import and merge (Living → Sync → Export / Import).
   - Terminal: `node scripts/ubermind-living.mjs export file.json` and `… import file.json`.
   - Merging keeps every record; where the same decision was edited on two devices, the newest edit wins.
 - Never in git, never uploaded. The optional API mode sends the protocol to OpenRouter only when you switch it on.
@@ -53,7 +85,13 @@ Subscriptions do not come with API keys, so a web page cannot call them by itsel
 2. On the phone, on the same Wi-Fi, open that address and choose *Add to Home screen*.
 3. From then on it opens like an app and works offline: the server and network are no longer needed. Living → Sync → "Keep the whole library on this device" caches every passage.
 
-The server is read-only, local to your Wi-Fi, and stops with Ctrl+C. Nothing is published.
+The server is local to your Wi-Fi and stops with Ctrl+C. Nothing is published. Files are served read-only. The single write, the ledger merge:
+- needs the pairing code;
+- accepts only requests from the page itself;
+- locks after 5 wrong codes;
+- never deletes a record.
+
+`--no-sync` turns it off.
 
 ## Commands
 
@@ -64,6 +102,9 @@ node scripts/ubermind-living.mjs outcome <id> better --helped C01,E22 --misled C
 node scripts/ubermind-living.mjs snooze <id> 7
 node scripts/ubermind-living.mjs note "a thought" --tags partner,money
 node scripts/ubermind-living.mjs export <file> | import <file>
+node scripts/ubermind-living.mjs expect <id> <better|as-expected|worse> <percent> | calibration
+node scripts/ubermind-living.mjs import-chats [--chatgpt f] [--claude f] [--notes dir] [--file f] [--dry-run]
+node scripts/ubermind-setup.mjs [--pack dir] [--always-on | --only-um]
 node scripts/ubermind-ask.mjs [--with claude|codex|gemini] "question" | doctor
-node scripts/ubermind-serve.mjs [--port 8765] [--local]
+node scripts/ubermind-serve.mjs [--port 8765] [--local] [--no-sync]
 ```

@@ -27,7 +27,7 @@ import { createDecision, recordAnswer, historyForRoute, answerMessages } from '.
 
 export const DEFAULT_ENGINES = Object.freeze({
   claude: { cmd: 'claude', args: ['-p'], stdin: true, label: 'Claude (subscription via Claude Code)' },
-  codex: { cmd: 'codex', args: ['exec', '--skip-git-repo-check', '-'], stdin: true, label: 'ChatGPT (subscription via Codex CLI)' },
+  codex: { cmd: 'codex', args: ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', '-'], stdin: true, label: 'ChatGPT (subscription via Codex CLI)' },
   gemini: { cmd: 'gemini', args: ['-p', 'Answer the UberMind protocol given on standard input, exactly as it instructs.'], stdin: true, label: 'Gemini (subscription via Gemini CLI)' }
 });
 export const AUTO_ORDER = ['claude', 'codex', 'gemini'];
@@ -38,7 +38,7 @@ export function loadEngines(home = join(homedir(), '.ubermind')) {
   return { ...DEFAULT_ENGINES, ...extra };
 }
 
-const installed = cmd => spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], { encoding: 'utf8' }).status === 0;
+export const installed = cmd => spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], { encoding: 'utf8' }).status === 0;
 
 /** Runs one engine on a prompt. Returns { ok, text, error }. Never throws. */
 export function runEngine(engine, prompt, { timeoutMs = 15 * 60000, env = process.env } = {}) {

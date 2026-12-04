@@ -117,6 +117,7 @@ export function historyForRoute(ledger, route, { max = 6 } = {}) {
   if (routed.length) lines.push(`- Routed lenses with a track record: ${routed.slice(0, max).map(fmt).join('; ')}.`);
   if (elsewhere.length) lines.push(`- Lenses that repeatedly helped you but were not routed this time (consider them in Lens selection): ${elsewhere.slice(0, 3).map(fmt).join('; ')}.`);
   for (const d of similar) lines.push(`- Similar past decision ${d.id} (${d.situations.join(' + ')}): "${clip(d.question, 120)}" → ${d.outcome.result}${d.outcome.note ? `: ${clip(d.outcome.note, 160)}` : ''}`);
+  const cal = calibration(ledger); if (cal.n >= 3) lines.push(`- ${calibrationText(cal)}.`);
   return { lines, routed, elsewhere, similar };
 }
 
@@ -128,6 +129,66 @@ export function mergeLedgers(a, b) {
   out.meta = { ...A.meta, ...B.meta };
   return out;
 }
+
+
+const normBody = t => String(t ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+/**
+ * Imports the founder's own words from chat exports and note folders (see chat-export-parsers.mjs)
+ * as notes. Deterministic ids, so importing the same export on two devices merges cleanly;
+ * duplicates by text are skipped; very short messages ("ok thanks") are not thoughts.
+ */
+export function importThoughts(ledger, utterances, { link = null, minChars = 40, max = 20000, now = Date.now() } = {}) {
+  const have = new Set(ledger.notes.map(n => n.hash || fnv(normBody(n.text))));
+  const r = { added: 0, duplicates: 0, tooShort: 0, overLimit: 0, bySource: {} };
+  for (const u of utterances || []) {
+    const body = String(u?.body ?? '').trim();
+    if (body.length < minChars) { r.tooShort += 1; continue; }
+    const hash = fnv(normBody(body));
+    if (have.has(hash)) { r.duplicates += 1; continue; }
+    if (r.added >= max) { r.overLimit += 1; continue; }
+    have.add(hash);
+    const at = Number.isFinite(Date.parse(u.occurredAt)) ? u.occurredAt : iso(now);
+    ledger.notes.push({
+      id: `N-${fnv(`import|${hash}`)}`, hash, text: clip(body, 8000), title: u.title ? clip(u.title, 160) : null,
+      tags: [...new Set([u.source || 'import', ...(u.tags || []).map(String)])].slice(0, 12), links: link ? link(body).slice(0, 12) : [],
+      source: `import:${u.source || 'unknown'}`, createdAt: at, updatedAt: at
+    });
+    r.added += 1; r.bySource[u.source || 'unknown'] = (r.bySource[u.source || 'unknown'] || 0) + 1;
+  }
+  ledger.notes.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+  return r;
+}
+
+/** The founder's own forecast for a decision, made before the outcome: which result, how sure (50–100 %). */
+export function setExpectation(ledger, id, { result, confidence, now = Date.now() }) {
+  const d = findDecision(ledger, id); if (!d) return null;
+  if (!RESULTS.includes(result) || result === 'unknown') throw new Error(`expected result must be one of ${RESULTS.filter(x => x !== 'unknown').join(', ')}`);
+  let c = Number(confidence); if (!Number.isFinite(c)) throw new Error('confidence must be a number');
+  if (c > 1) c /= 100; c = Math.min(1, Math.max(0.34, c));
+  if (d.outcome) throw new Error('outcome already recorded: a forecast made afterwards would not be a forecast');
+  d.expect = { result, p: Number(c.toFixed(2)), at: iso(now) }; d.updatedAt = iso(now);
+  return d;
+}
+
+/**
+ * How well the founder's own forecasts match what happened (Brier score; lower is better,
+ * 0.25 = coin-flip guessing at 50 %). Only decisions with a forecast and a known outcome count.
+ */
+export function calibration(ledger) {
+  const scored = ledger.decisions.filter(d => d.expect && d.outcome && d.outcome.result !== 'unknown').map(d => ({ p: d.expect.p, hit: d.outcome.result === d.expect.result ? 1 : 0 }));
+  const n = scored.length;
+  if (!n) return { n: 0, brier: null, meanConfidence: null, hitRate: null, verdict: 'no-data', pending: ledger.decisions.filter(d => d.expect && !d.outcome).length };
+  const mean = f => scored.reduce((a, x) => a + f(x), 0) / n;
+  const brier = mean(x => (x.p - x.hit) ** 2), meanConfidence = mean(x => x.p), hitRate = mean(x => x.hit);
+  const gap = meanConfidence - hitRate;
+  const verdict = n < 5 ? 'too-few' : gap > 0.1 ? 'overconfident' : gap < -0.1 ? 'underconfident' : 'calibrated';
+  return { n, brier: Number(brier.toFixed(3)), meanConfidence: Number(meanConfidence.toFixed(2)), hitRate: Number(hitRate.toFixed(2)), verdict, pending: ledger.decisions.filter(d => d.expect && !d.outcome).length };
+}
+
+export const calibrationText = c => (c.n
+  ? `Your forecasts: ${c.n} scored · you were ${Math.round(c.meanConfidence * 100)} % sure on average and right ${Math.round(c.hitRate * 100)} % of the time · Brier ${c.brier} (0 perfect, 0.25 coin-flip) · ${{ 'too-few': 'too few to judge yet (5+)', overconfident: 'overconfident: widen your ranges', underconfident: 'underconfident: you know more than you think', calibrated: 'well calibrated' }[c.verdict]}`
+  : c.pending ? `Your forecasts: ${c.pending} waiting for outcomes.` : '');
 
 /**
  * Daily brief. `pickIdea(seedTerms, dayKey)` is supplied by the caller (it knows the library);
@@ -145,7 +206,8 @@ export function dailyBrief(ledger, { now = Date.now(), pickIdea = null } = {}) {
   return {
     day, due: due.map(d => ({ id: d.id, question: clip(d.question, 160), askedOn: d.createdAt.slice(0, 10), lenses: d.lenses.slice(0, 8) })),
     idea, topLenses: learned.slice(0, 3), weakLenses: learned.filter(s => s.lift < 0).slice(-3).reverse(),
-    stats: { decisions: ledger.decisions.length, withOutcome: withOutcome.length, better, notes: ledger.notes.length, recent: recent.length }
+    stats: { decisions: ledger.decisions.length, withOutcome: withOutcome.length, better, notes: ledger.notes.length, recent: recent.length },
+    calibration: calibration(ledger)
   };
 }
 
@@ -154,6 +216,7 @@ export function briefText(b) {
   if (b.due.length) { L.push('', `Follow-ups due (${b.due.length}): what actually happened?`); for (const d of b.due.slice(0, 5)) L.push(`- ${d.id} (asked ${d.askedOn}): ${d.question}`); }
   if (b.topLenses.length) L.push('', `Helping you most: ${b.topLenses.map(s => `${s.code} (+${s.lift}, ${s.evidence} outcomes)`).join(', ')}`);
   if (b.weakLenses.length) L.push(`Misleading you so far: ${b.weakLenses.map(s => `${s.code} (${s.lift})`).join(', ')}`);
+  const cal = b.calibration ? calibrationText(b.calibration) : ''; if (cal) L.push('', cal);
   if (b.idea) L.push('', `Idea of the day: ${b.idea.id} ${b.idea.title}`, clip(b.idea.text, 420));
   if (!b.stats.decisions) L.push('', 'Nothing recorded yet. Ask a real question with um: in Claude Code, or in Reason mode, and it starts learning.');
   return L.join('\n');

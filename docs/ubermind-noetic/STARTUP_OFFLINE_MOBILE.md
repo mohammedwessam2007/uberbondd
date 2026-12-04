@@ -2,6 +2,9 @@
 
 ## Start (desktop)
 
+Fastest: `node scripts/ubermind-setup.mjs --pack <corpus pack folder>` builds everything and prints a checklist. Otherwise:
+
+
 1. Unzip the release anywhere.
 2. Open `UberMind-Vault/Noetic/index.html` in Chrome, Edge, Firefox or Safari (double-click works; there is no server, install or account).
 3. The universe appears after about 1 s. Passages stream in as you use them.
@@ -26,6 +29,6 @@ Both refuse to write the vault inside the git repository. The corpus never goes 
 - **Opening and installing:** on the computer run `node scripts/ubermind-serve.mjs` (read-only, your Wi-Fi only). Open the printed `http://<computer-ip>:8765/Noetic/` on the phone and choose *Add to Home screen*. After the first visit it works offline as an app, and your living ledger stays on the phone. Details: LIVING.md.
 - **Gestures:** one-finger drag orbits, two-finger pinch zooms, tap selects, double-tap flies in.
 - **Layout below 820 px:** instruments become a bottom sheet, the inspector becomes a sheet, and the modes become a horizontally scrolling strip (it fades at the edge to show there are more).
-- **Performance:** choose Control → Rendering profile → **light** on older phones. It caps pixel density and stops background passage prefetch, so passages load only when needed.
+- **Performance:** run Control → **Measure this device** once. It measures each rendering profile on the phone's own GPU and recommends one. Or choose Control → Rendering profile → **light** on older phones. It caps pixel density and stops background passage prefetch, so passages load only when needed.
 
 Mobile verification in this release: a 390 × 844 touch viewport in headless Chromium (screenshots `mob-*.png`). It has not been tried on a physical phone; see KNOWN_LIMITATIONS.

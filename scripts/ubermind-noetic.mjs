@@ -24,6 +24,9 @@ export function buildNoeticApp(vault, { brain = null, log = console.log } = {}) 
   // the living core is wrapped so its helper names cannot collide with the executor's globals
   const livingSrc = readFileSync(join(repoRoot, 'src', 'ubermind-living.mjs'), 'utf8');
   const exported = [...livingSrc.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+  const chatSrc = readFileSync(join(repoRoot, 'src', 'chat-export-parsers.mjs'), 'utf8');
+  const chatExported = [...chatSrc.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]);
+  writeFileSync(join(out, 'lib', 'chatimport.js'), `// generated from src/chat-export-parsers.mjs\nwindow.UMChat = (() => {\n${chatSrc.replace(/^export /gm, '')}\nreturn { ${chatExported.join(', ')} };\n})();\n`);
   writeFileSync(join(out, 'lib', 'living.js'), `// generated from src/ubermind-living.mjs\nwindow.UMLiving = (() => {\n${livingSrc.replace(/^export /gm, '')}\nreturn { ${exported.join(', ')} };\n})();\n`);
   const app = join(repoRoot, 'public', 'noetic');
   for (const f of readdirSync(app)) copyFileSync(join(app, f), join(out, f));

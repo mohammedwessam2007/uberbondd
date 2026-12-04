@@ -745,14 +745,41 @@ function panelControl() {
   <h3>Link origins</h3><table class="t">${Object.entries(C.linkKinds).map(([k, v]) => `<tr><td title="${esc(C.linkOrigin[k] || '')}">${esc(k)}<br><span class="muted">${esc((C.linkOrigin[k] || '').split(' (')[0])}</span></td><td>${v}</td></tr>`).join('')}</table>
   <h3>Library</h3><div class="bar"><i id="shbar" style="width:${(100 * shardsLoaded() / C.works.length).toFixed(1)}%"></i></div><p class="muted" id="shtxt">${shardsLoaded()}/${C.works.length} works loaded</p><button class="btn" id="loadall">Load whole library now</button>
   <h3>Performance</h3><table class="t"><tr><td>frame time (rolling)</td><td id="pf-ft">—</td></tr><tr><td>fps</td><td id="pf-fps">—</td></tr><tr><td>JS heap</td><td id="pf-mem">${performance.memory ? '' : 'not exposed by this browser'}</td></tr><tr><td>boot to first frame</td><td>${bootMs.toFixed(0)} ms</td></tr><tr><td>renderer</td><td>${esc(gl.getParameter(gl.VERSION))}</td></tr><tr><td>device pixel ratio used</td><td id="pf-dpr">${DPR.toFixed(2)}</td></tr></table>
+  <h3>Measure this device</h3><p class="muted">About 15 seconds: the universe orbits under each rendering profile and real frame times are recorded on <i>this</i> device's GPU. Results stay in this browser.</p><div class="row"><button class="btn primary" id="bench">Measure this device</button><button class="btn" id="benchcp" ${benchLast() ? '' : 'disabled'}>Copy result</button></div><div id="benchout">${benchHTML(benchLast())}</div>
   <h3>Rendering profile</h3><div class="row">${['cinematic', 'balanced', 'light'].map(p => `<button class="btn ${profile === p ? 'primary' : ''}" data-prof="${p}">${p}</button>`).join('')}</div>
   <p class="muted">Cinematic: full pixel density and all labels. Balanced: capped density. Light: 1× density, fewer labels, no background library prefetch (phones).</p>
   <h3>Sound</h3><label><input type="checkbox" id="snd" ${soundOn ? 'checked' : ''}> event tones (off by default)</label><p class="muted">Pitch = event kind: received C4 · concepts E4 · situations/select G4 · lens A4 · idea C5 · passage D5 · protocol F4 · audit pass E5 · audit fail low G♯. Sine tones only; no music.</p>
   <h3>Epistemic optics</h3>${legendHTML()}
   <h3>Motion honesty</h3><p class="muted">Data-driven: lens pulls, route lighting, core ring brightness (Ω layers of selected doctrines), audit scan/tear/gaps. Artistic: the core's slow ring wobble at rest and the Contemplate orbit.</p>`;
   panel.querySelectorAll('[data-prof]').forEach(b => b.onclick = () => { profile = b.dataset.prof; try { localStorage.setItem('noetic.profile', profile); } catch { /* ignore */ } resize(); panelControl(); });
+  $('#bench').onclick = async () => { const b = $('#bench'); b.disabled = true; try { const r = await runBenchmark(t => { const o = $('#benchout'); if (o) o.textContent = t; }); if (mode === 'control') panelControl(); toast(r.verdict); } catch (e) { toast(`Benchmark failed: ${e.message}`); if ($('#bench')) $('#bench').disabled = false; } };
+  $('#benchcp').onclick = () => copyText(JSON.stringify(benchLast(), null, 1)).then(() => toast('Benchmark result copied'));
   $('#snd').onchange = e => { soundOn = e.target.checked; if (soundOn) sound('select'); };
   $('#loadall').onclick = () => loadAllShards((a, b) => { const bar = $('#shbar'); if (bar) bar.style.width = `${(100 * a / b).toFixed(1)}%`; const t = $('#shtxt'); if (t) t.textContent = `${a}/${b} works loaded`; });
+}
+// ---------------------------------------------------------------- device benchmark (real frame times on this device)
+const BENCH_KEY = 'noetic.bench';
+const benchLast = () => { try { return JSON.parse(localStorage.getItem(BENCH_KEY) || 'null'); } catch { return null; } };
+function gpuName() { const ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : 'not exposed by this browser'; }
+async function runBenchmark(progress = () => {}) {
+  const saved = { profile, yaw: cam.yaw, dist: cam.dist }; const results = {};
+  const frameTimes = ms => new Promise(res => { const ts = []; let prev = performance.now(); const t0 = prev; const step = now => { ts.push(now - prev); prev = now; cam.yaw += 0.01; if (now - t0 < ms) requestAnimationFrame(step); else res(ts.slice(3)); }; requestAnimationFrame(step); });
+  for (const p of ['cinematic', 'balanced', 'light']) {
+    profile = p; resize(); progress(`Measuring ${p}…`); await frameTimes(400); // settle
+    const ts = (await frameTimes(4500)).sort((a, b) => a - b); const q = f => ts[Math.min(ts.length - 1, Math.floor(f * ts.length))];
+    results[p] = { frames: ts.length, medianMs: Number(q(0.5).toFixed(1)), p95Ms: Number(q(0.95).toFixed(1)), fps: Number((1000 / q(0.5)).toFixed(0)), dpr: Number(DPR.toFixed(2)) };
+  }
+  profile = saved.profile; cam.yaw = saved.yaw; cam.dist = saved.dist; resize();
+  const smooth = ['cinematic', 'balanced', 'light'].find(p => results[p].fps >= 50 && results[p].p95Ms <= 33);
+  const r = { at: new Date().toISOString(), gpu: gpuName(), webgl: gl.getParameter(gl.VERSION), screen: `${screen.width}×${screen.height} @${devicePixelRatio}`, touch: matchMedia('(pointer: coarse)').matches, userAgent: navigator.userAgent, results,
+    recommended: smooth || 'light', verdict: smooth ? `${smooth} runs smoothly on this device` : 'even light is below 50 fps here: use light, and the Markdown vault for long reading' };
+  try { localStorage.setItem(BENCH_KEY, JSON.stringify(r)); } catch { /* shown, not stored */ }
+  return r;
+}
+function benchHTML(r) {
+  if (!r) return '<p class="muted">Not measured on this device yet.</p>';
+  return `<table class="t"><tr><td><b>profile</b></td><td><b>fps</b></td><td>median</td><td>95th pct</td></tr>${Object.entries(r.results).map(([p, x]) => `<tr><td>${p}</td><td class="${x.fps >= 50 ? 'ok' : x.fps >= 30 ? '' : 'bad'}">${x.fps}</td><td>${x.medianMs} ms</td><td>${x.p95Ms} ms</td></tr>`).join('')}</table>
+  <p><b>${esc(r.verdict)}</b>. <button class="badge" data-prof="${esc(r.recommended)}">use ${esc(r.recommended)}</button></p><p class="muted">GPU: ${esc(r.gpu)} · ${esc(r.screen)} · ${esc(r.at.slice(0, 16).replace('T', ' '))}</p>`;
 }
 function startPrefetch() { if (prefetching || profile === 'light') return; prefetching = true; const idle = window.requestIdleCallback || (f => setTimeout(f, 200)); const next = k => { if (k >= C.works.length) return; loadShard(C.works[k].r).catch(() => {}).finally(() => idle(() => next(k + 1))); }; next(0); }
 
@@ -846,25 +873,34 @@ function panelLiving() {
   let body = '';
   if (livTab === 'brief') {
     body = `<p class="muted">${b.stats.decisions} decisions · ${b.stats.withOutcome} with outcomes (${b.stats.better} better) · ${b.stats.notes} notes · ${b.day}</p>
+    ${!b.stats.decisions && !b.stats.notes ? `<div class="derived" id="onboard"><h3>Start here (3 steps, about 5 minutes)</h3><ol>
+      <li><b>Ask one real question</b> in <button class="badge" data-go="reason">Reason</button>, something you are actually deciding. Answer it with your Claude, ChatGPT or Gemini button. It is recorded here, and in three weeks UberMind asks what happened.</li>
+      <li><b>Bring your past thinking</b>: <button class="badge" data-go="import">Import chats or notes</button> (your ChatGPT or Claude export, or markdown notes). Only your own messages come in, and only into this browser.</li>
+      <li><b>Put it on your phone</b>: run <code>node scripts/ubermind-serve.mjs</code> on the computer, open the address on the phone, <i>Add to Home screen</i>, then <button class="badge" data-go="sync">Sync with computer</button> using the code it prints.</li></ol></div>` : ''}
     ${b.due.length ? `<h3>What actually happened?</h3>${b.due.map(d => `<button class="item" data-d="${esc(d.id)}"><div class="t"><code>${esc(d.id)}</code>${esc(d.question)}</div><div class="s">asked ${esc(d.askedOn)} · lenses ${esc(d.lenses.join(' '))}</div></button>`).join('')}` : ''}
     ${b.topLenses.length ? `<h3>Helping you most</h3><div class="row">${b.topLenses.map(s => `<button class="badge" data-code="${esc(s.code)}">${esc(s.code)} +${s.lift} · ${s.evidence} outcomes</button>`).join('')}</div>` : ''}
     ${b.weakLenses.length ? `<h3>Misleading you so far</h3><div class="row">${b.weakLenses.map(s => `<button class="badge" data-code="${esc(s.code)}">${esc(s.code)} ${s.lift}</button>`).join('')}</div>` : ''}
     ${b.idea ? `<h3>Idea of the day</h3><button class="item" data-code="${esc(b.idea.id)}"><div class="t"><code>${esc(b.idea.id)}</code>${esc(b.idea.title)}</div><div class="s">${esc(b.idea.text.slice(0, 260))}</div></button><p class="muted">Picked for today from ideas sharing vocabulary with your recent questions and notes (deterministic per day).</p>` : ''}
-    ${!b.stats.decisions ? '<p>Nothing recorded yet. Ask a real question in <b>Reason</b>: it becomes a decision here, and in three weeks UberMind asks what actually happened. That is how it starts learning about <i>you</i>.</p>' : ''}`;
+    ${b.calibration && LV.calibrationText(b.calibration) ? `<h3>Your forecasts</h3><p class="muted">${esc(LV.calibrationText(b.calibration))}</p>` : ''}
+    ${!b.stats.decisions && b.stats.notes ? '<p>Nothing recorded yet. Ask a real question in <b>Reason</b>: it becomes a decision here, and in three weeks UberMind asks what actually happened. That is how it starts learning about <i>you</i>.</p>' : ''}`;
   } else if (livTab === 'journal') {
     body = L.decisions.slice().reverse().map(d => `<button class="item" data-d="${esc(d.id)}"><div class="t"><code>${esc(d.id)}</code>${esc(d.question.slice(0, 90))}<span class="sc">${d.outcome ? esc(d.outcome.result) : d.answer ? `audit ${d.answer.pass ? 'PASS' : 'FAIL'}` : 'open'}</span></div><div class="s">${esc(d.createdAt.slice(0, 10))} · ${esc(d.source)} · ${esc(d.situations.join(' + '))}</div></button>`).join('') || '<p class="muted">No decisions yet.</p>';
   } else if (livTab === 'notes') {
     body = `<form id="nf"><textarea id="nt" dir="auto" placeholder="A thought, an idea, something that happened… It becomes part of your universe, linked to the doctrines and founder ideas that share its words."></textarea><div class="row" style="margin-top:6px"><input id="ntags" placeholder="tags (comma separated)" style="flex:1"><button class="btn primary" type="submit">Save note</button></div></form>
-    ${L.notes.slice().reverse().map(n => `<div class="ev on"><div class="n">✎</div><div><b>${esc(n.id)}</b> <span class="muted">${esc(n.createdAt.slice(0, 10))} · ${esc(n.source)}${n.tags.length ? ` · ${esc(n.tags.join(', '))}` : ''}</span><div class="d" dir="auto">${esc(n.text)}</div><div class="row">${n.links.map(x => `<button class="badge" data-code="${esc(x.id)}">${esc(x.id)} <span class="muted">${x.score}</span></button>`).join('')}</div></div></div>`).join('')}
+    <div class="row" style="margin-top:8px"><label class="btn">Import chats or notes<input type="file" id="cimp" accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain" multiple hidden></label><span class="muted" id="cimpt">ChatGPT or Claude <code>conversations.json</code> (from their data export), or markdown/text notes. Only your own messages, only into this browser.</span></div>
+    ${L.notes.length > 200 ? `<p class="muted">Showing the newest 200 of ${L.notes.length} notes.</p>` : ''}
+    ${L.notes.slice(-200).reverse().map(n => `<div class="ev on"><div class="n">✎</div><div><b>${esc(n.id)}</b> <span class="muted">${esc(n.createdAt.slice(0, 10))} · ${esc(n.source)}${n.tags.length ? ` · ${esc(n.tags.join(', '))}` : ''}</span><div class="d" dir="auto">${esc(n.text)}</div><div class="row">${n.links.map(x => `<button class="badge" data-code="${esc(x.id)}">${esc(x.id)} <span class="muted">${x.score}</span></button>`).join('')}</div></div></div>`).join('')}
     <p class="muted">Links are lexical (shared words after Arabic/Arabizi understanding), not proven meaning.</p>`;
   } else if (livTab === 'learned') {
     const s = LV.learnedLenses(L).filter(x => x.evidence || x.selected);
     body = s.length ? `<table class="t"><tr><td><b>lens</b></td><td><b>lift</b></td><td>helped</td><td>misled</td><td>chosen</td></tr>${s.map(x => `<tr><td><button class="badge" data-code="${esc(x.code)}">${esc(x.code)}</button></td><td class="${x.lift > 0 ? 'ok' : x.lift < 0 ? 'bad' : ''}">${x.lift >= 0 ? '+' : ''}${x.lift.toFixed(2)}</td><td>${x.helped}</td><td>${x.misled}</td><td>${x.selected}</td></tr>`).join('')}</table>
+    ${LV.calibrationText(LV.calibration(L)) ? `<h3>Your forecasts</h3><p class="muted">${esc(LV.calibrationText(LV.calibration(L)))}</p>` : '<p class="muted">Forecasts: open a decision and say what you expect and how sure you are, before it plays out. They are scored against what happens (Brier score).</p>'}
     <p class="muted">Lift comes only from outcomes you recorded: Beta(1,1) prior, shrunk toward 0 until 5 outcomes exist, so two lucky results cannot dominate. It is shown on similar future questions as evidence; it never silently re-routes.</p>` : '<p class="muted">Nothing learned yet. Record outcomes on past decisions.</p>';
   } else if (livTab === 'sync') {
     body = `<p>The same ledger works in Claude Code (<code>~/.ubermind/living.json</code>), this page and your phone. Move it by file: nothing leaves your devices.</p>
     <div class="row"><button class="btn primary" id="lexp">Export ledger</button><label class="btn">Import & merge<input type="file" id="limp" accept=".json,application/json" hidden></label></div>
     <p class="muted">Merge keeps every record from both sides; where the same decision was edited on two devices, the newest edit wins. In Claude Code: <code>node scripts/ubermind-living.mjs import &lt;file&gt;</code> / <code>export &lt;file&gt;</code>.</p>
+    <h3>Sync with computer (same Wi-Fi)</h3>${/^https?:/.test(location.protocol) ? `<p class="muted">Enter the 6-digit pairing code printed by <code>ubermind-serve.mjs</code>. Both sides keep every record; the newest edit of each wins.</p><div class="row"><input id="scode" inputmode="numeric" maxlength="6" placeholder="pairing code" style="width:9em"><button class="btn primary" id="ssync">Sync with computer</button></div><p class="muted" id="ssynct"></p>` : '<p class="muted">Available when this page is opened from <code>node scripts/ubermind-serve.mjs</code> (the phone setup). Opened from a file, use Export and Import.</p>'}
     <h3>Offline on your phone</h3><p class="muted">${'serviceWorker' in navigator && /^https?:/.test(location.protocol) ? (navigator.serviceWorker.controller ? 'Installed for offline use: this page works without network.' : 'Offline support is registering…') : 'Opened from a file: offline already. To install on a phone home screen, serve the vault with <code>node scripts/ubermind-serve.mjs</code> and open the address it prints on the phone (see docs).'}</p>
     <button class="btn" id="lall">Keep the whole library on this device</button> <span class="muted" id="lallt"></span>`;
   } else if (livTab === 'engine') {
@@ -881,8 +917,35 @@ function panelLiving() {
   const nf = $('#nf'); if (nf) nf.onsubmit = e => { e.preventDefault(); const t = $('#nt').value; const L2 = loadLiv(); const n = LV.addNote(L2, { text: t, tags: $('#ntags').value.split(',').map(s => s.trim()).filter(Boolean), links: linkLocal(t), source: device() }); if (!n) return; saveLiv(L2); livMarkCache.t = 0; toast(`${n.id} saved${n.links.length ? ` · linked to ${n.links.map(x => x.id).join(' ')}` : ''}`); panelLiving(); };
   const ex = $('#lexp'); if (ex) ex.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(loadLiv(), null, 1)], { type: 'application/json' })); a.download = `ubermind-living-${new Date().toISOString().slice(0, 10)}.json`; a.click(); };
   const im = $('#limp'); if (im) im.onchange = async () => { try { const other = JSON.parse(await im.files[0].text()); const m = LV.mergeLedgers(loadLiv(), other); saveLiv(m); livMarkCache.t = 0; toast(`Merged: ${m.decisions.length} decisions, ${m.notes.length} notes`); panelLiving(); } catch (e) { toast(`Import failed: ${e.message}`); } };
+  panel.querySelectorAll('[data-go]').forEach(x => x.onclick = () => { const g = x.dataset.go; if (g === 'reason') { setMode('reason'); return; } livTab = g === 'import' ? 'notes' : 'sync'; panelLiving(); const el = $(g === 'import' ? '#cimp' : '#scode'); if (el) el.closest('label, .row')?.scrollIntoView({ block: 'center' }); });
+  const ci = $('#cimp'); if (ci) ci.onchange = async () => { try { toast('Reading…'); toast(await importChatFiles([...ci.files])); livMarkCache.t = 0; panelLiving(); } catch (e) { toast(`Import failed: ${e.message}`); } };
+  const ss = $('#ssync'); if (ss) ss.onclick = async () => { const t = $('#ssynct'); t.textContent = 'Syncing…'; try { t.textContent = await syncWithComputer($('#scode').value.trim()); livMarkCache.t = 0; } catch (e) { t.textContent = e.message; } };
   const la = $('#lall'); if (la) la.onclick = () => loadAllShards((a2, b2) => { const t = $('#lallt'); if (t) t.textContent = `${a2}/${b2} works`; });
   const es = $('#esave'); if (es) es.onclick = () => { saveEngine({ on: $('#eon').checked, key: $('#ekey').value.trim(), models: $('#emod').value, maxTokens: Math.max(500, Math.min(32000, Number($('#etok').value) || 6000)) }); toast('Answer engine settings saved in this browser.'); panelLiving(); };
+}
+
+/** Chat exports / note files -> notes (only the founder's own messages), deduped, linked lexically. */
+async function importChatFiles(files) {
+  const CH = window.UMChat; const utterances = []; const report = []; const md = [];
+  for (const f of files) {
+    const text = await f.text();
+    if (/\.json$/i.test(f.name) || /^\s*[[{]/.test(text)) {
+      let data; try { data = JSON.parse(text); } catch { report.push(`${f.name}: not JSON`); continue; }
+      const r = CH.parseAnyExport(data); if (!r.ok) { report.push(`${f.name}: not a ChatGPT, Claude or notes export`); continue; }
+      utterances.push(...r.utterances); report.push(`${f.name}: ${r.utterances.length} of your messages (${r.source})`);
+    } else md.push({ path: f.name, content: text, modifiedAt: new Date(f.lastModified || Date.now()).toISOString() });
+  }
+  if (md.length) { const r = CH.parseMarkdownNotes(md); if (r.ok) { utterances.push(...r.utterances); report.push(`${md.length} note file(s)`); } }
+  const L = loadLiv(); const r = LV.importThoughts(L, utterances, { link: linkLocal }); saveLiv(L);
+  return `${report.join(' · ')} → added ${r.added} notes · ${r.duplicates} already there · ${r.tooShort} too short`;
+}
+/** LAN merge with the computer running ubermind-serve.mjs (pairing code; same origin only). */
+async function syncWithComputer(code) {
+  if (!/^\d{6}$/.test(code)) throw new Error('The pairing code has 6 digits (printed by ubermind-serve.mjs).');
+  const res = await fetch('/api/living-sync', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-UberMind-Code': code }, body: JSON.stringify(loadLiv()) });
+  const j = await res.json().catch(() => ({})); if (!res.ok) throw new Error(j.error ? `Computer said: ${j.error}${j.attemptsLeft != null ? ` (${j.attemptsLeft} tries left)` : ''}` : `Sync failed (${res.status})`);
+  saveLiv(LV.mergeLedgers(loadLiv(), j.ledger));
+  return `Synced: ${j.decisions} decisions and ${j.notes} notes on both this device and the computer.`;
 }
 
 function showDecision(id) {
@@ -891,6 +954,8 @@ function showDecision(id) {
   panel.innerHTML = `<h2>${esc(d.id)}</h2><p dir="auto">${esc(d.question)}</p>
   <dl class="kv"><dt>Asked</dt><dd>${esc(d.createdAt.slice(0, 16).replace('T', ' '))} · ${esc(d.source)}</dd><dt>Situations</dt><dd>${esc(d.situations.join(' + '))}</dd><dt>Lenses</dt><dd>${codes.map(c => `<button class="badge" data-code="${esc(c)}">${esc(c)}</button>`).join('')}</dd><dt>Ideas</dt><dd>${d.ideas.map(c => `<button class="badge" data-code="${esc(c)}">${esc(c)}</button>`).join('') || '—'}</dd>
   <dt>Answer</dt><dd>${d.answer ? `${d.answer.model ? `${esc(d.answer.model)} · ` : ''}audit ${d.answer.pass ? '<span class="ok">PASS</span>' : '<span class="bad">FAIL</span>'} ${d.answer.score ?? ''}/100 · ${d.answer.chars} chars<div class="derived" style="margin-top:4px;white-space:pre-wrap">${esc(d.answer.excerpt)}</div>` : 'not recorded'}</dd><dt>Follow-up</dt><dd>${esc(d.followUpAt.slice(0, 10))}</dd></dl>
+  <h3>Your forecast</h3>${d.expect ? `<p>${esc(d.expect.result)} at ${Math.round(d.expect.p * 100)} % · ${esc(d.expect.at.slice(0, 10))}${d.outcome && d.outcome.result !== 'unknown' ? ` · ${d.outcome.result === d.expect.result ? '<span class="ok">came true</span>' : '<span class="bad">did not happen</span>'}` : ''}</p>` : ''}
+  ${d.outcome ? (d.expect ? '' : '<p class="muted">No forecast was made before the outcome.</p>') : `<form id="ef" class="row"><select id="eres">${LV.RESULTS.filter(r => r !== 'unknown').map(r => `<option ${d.expect?.result === r ? 'selected' : ''}>${r}</option>`).join('')}</select><label>how sure <input id="econf" type="range" min="50" max="100" step="5" value="${d.expect ? Math.round(d.expect.p * 100) : 70}" oninput="this.nextElementSibling.textContent=this.value+' %'"><span>${d.expect ? Math.round(d.expect.p * 100) : 70} %</span></label><button class="btn" type="submit">${d.expect ? 'Update forecast' : 'Save forecast'}</button></form><p class="muted">Say it before it plays out. When you record the outcome, your forecasts are scored (Learned → Your forecasts).</p>`}
   <h3>What actually happened?</h3>
   ${d.outcome ? `<p><b>${esc(d.outcome.result)}</b>${d.outcome.rating ? ` · ${d.outcome.rating}/5` : ''} · ${esc(d.outcome.at.slice(0, 10))}</p><p dir="auto">${esc(d.outcome.note)}</p><p class="muted">helped: ${esc(d.outcome.helped.join(' ') || '—')} · misled: ${esc(d.outcome.misled.join(' ') || '—')}</p><p class="muted">You can record it again to correct it.</p>` : ''}
   <form id="of"><div class="row">${LV.RESULTS.map(r => `<label class="badge"><input type="radio" name="res" value="${r}" ${d.outcome?.result === r ? 'checked' : ''}> ${r}</label>`).join('')}</div>
@@ -900,6 +965,7 @@ function showDecision(id) {
   <div class="row" style="margin-top:6px"><label>rating <select id="orat"><option value="">—</option>${[1, 2, 3, 4, 5].map(n => `<option ${d.outcome?.rating === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn primary" type="submit">Record outcome</button><button class="btn" type="button" id="osnz">Not yet (7 days)</button><button class="btn" type="button" id="oback">Back</button></div></form>`;
   panel.querySelectorAll('[data-code]').forEach(x => x.onclick = () => { const i = indexOfId(x.dataset.code); if (i != null && i >= 0) select(i); });
   panel.querySelectorAll('.oc').forEach(x => x.onclick = () => { const s = (Number(x.dataset.s) + 1) % 3; x.dataset.s = s; x.className = `badge oc s${s}`; });
+  const ef = $('#ef'); if (ef) ef.onsubmit = e => { e.preventDefault(); const L2 = loadLiv(); try { LV.setExpectation(L2, d.id, { result: $('#eres').value, confidence: $('#econf').value }); saveLiv(L2); toast('Forecast saved. It is scored when you record what happened.'); showDecision(d.id); } catch (err) { toast(err.message); } };
   $('#oback').onclick = () => panelLiving();
   $('#osnz').onclick = () => { const L2 = loadLiv(); LV.snooze(L2, d.id, 7); saveLiv(L2); toast('Follow-up moved a week'); panelLiving(); };
   $('#of').onsubmit = e => {
@@ -939,6 +1005,6 @@ requestAnimationFrame(t => { bootMs = t; boot.classList.add('gone'); setTimeout(
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* offline install unavailable; the page still works */ });
 window.NOETIC.onShard = () => { const bar = $('#shbar'); if (bar) { bar.style.width = `${(100 * shardsLoaded() / C.works.length).toFixed(1)}%`; const t = $('#shtxt'); if (t) t.textContent = `${shardsLoaded()}/${C.works.length} works loaded`; } };
 // test & automation surface (read-only views of real state)
-window.noetic = { living: () => loadLiv(), panelLiving, showDecision, answerHere: () => answerHere(fullProtocol(), lastHistory), select, setMode, setLayout, runReason, runAudit, collide: list => collide(list), route: () => lastRoute, events: () => lastEvents, state: () => ({ selected, mode, layout: layoutName, core: core.state, level: semanticLevel(), shards: shardsLoaded(), fps, ft, dist: cam.dist }), idOf: i => rec(i).id, indexOf: indexOfId, loadAllShards, flyTo, cam };
+window.noetic = { living: () => loadLiv(), importChatFiles, syncWithComputer, runBenchmark, benchLast, panelLiving, showDecision, answerHere: () => answerHere(fullProtocol(), lastHistory), select, setMode, setLayout, runReason, runAudit, collide: list => collide(list), route: () => lastRoute, events: () => lastEvents, state: () => ({ selected, mode, layout: layoutName, core: core.state, level: semanticLevel(), shards: shardsLoaded(), fps, ft, dist: cam.dist }), idOf: i => rec(i).id, indexOf: indexOfId, loadAllShards, flyTo, cam };
 updateLevel();
 })();

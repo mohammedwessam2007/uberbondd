@@ -177,7 +177,7 @@ if (isMain) {
         L.meta.lastReminderDay = today;
         extra.push('', `UBERMIND FOLLOW-UP (once a day): ${due.length} past decision(s) are due. At the end of your answer, ask the user in one line what actually happened with: ${due.slice(0, 2).map(x => `${x.id} "${x.question.slice(0, 90)}"`).join('; ')}. Record the reply with: node scripts/ubermind-living.mjs outcome <id> <better|as-expected|worse|unknown> --helped <codes> --misled <codes> --note "<their words>".`);
       }
-      if (decisionId) extra.push('', `Decision record: ${decisionId} (UberMind living ledger).`);
+      if (decisionId) extra.push('', `Decision record: ${decisionId} (UberMind living ledger). After your answer, ask the user in one line for their own forecast before it plays out (better / as-expected / worse, and how sure, 50-100 %). If they give one, record it with: node scripts/ubermind-living.mjs expect ${decisionId} <result> <percent>. Their forecasts are scored against outcomes so they learn their own calibration.`);
       saveLedger(L);
     } catch (e) { extra.push('', `(living ledger unavailable: ${e.message})`); }
     writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0, decisionId }));

@@ -2,7 +2,7 @@
 // App shell is cached on install; library shards are cached the first time they load.
 const VERSION = '__NOETIC_BUILD__';
 const CACHE = `ubermind-noetic-${VERSION}`;
-const SHELL = ['./', './index.html', './noetic.css', './noetic.js', './lib/meaning.js', './lib/executor.js', './lib/living.js', './data/core.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const SHELL = ['./', './index.html', './noetic.css', './noetic.js', './lib/meaning.js', './lib/executor.js', './lib/living.js', './lib/chatimport.js', './data/core.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ubermind-noetic-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

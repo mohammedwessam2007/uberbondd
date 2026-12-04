@@ -23,7 +23,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class Page(val title: String) { CHAT("Muse"), PLUGINS("Plugins"), STUDIO("Creative studio"), SAVED("Saved"), SETTINGS("Settings") }
+enum class Page(val title: String) { CHAT("Muse"), PLUGINS("Plugins"), CHARACTERS("Characters"), KNOWLEDGE("Knowledge"), STUDIO("Creative studio"), SAVED("Saved"), SETTINGS("Settings") }
 
 /** The whole app, laid out like a modern AI chat app: one conversation screen, a drawer with history and everything else. */
 @Composable
@@ -58,6 +58,8 @@ fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
                             when (page) {
                                 Page.STUDIO -> MuseScreen(vm) { page = Page.SETTINGS }
                                 Page.SAVED -> VaultScreen(vm)
+                                Page.CHARACTERS -> CharactersContent(vm) { page = Page.CHAT }
+                                Page.KNOWLEDGE -> KnowledgeContent(vm)
                                 Page.SETTINGS -> SettingsScreen(vm, applySecure)
                                 else -> {}
                             }
@@ -131,6 +133,10 @@ private fun MuseDrawer(vm: MuseViewModel, onNewChat: () -> Unit, onOpenChat: (Lo
         HorizontalDivider(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         val skills = remember(a.pluginsVersion) { a.plugins.skills().size }
         DrawerLink(Icons.Filled.Extension, "Plugins", if (skills > 0) "$skills skills" else null) { onPage(Page.PLUGINS) }
+        val people = remember(a.charactersVersion) { a.characters.all().size }
+        DrawerLink(Icons.Filled.TheaterComedy, "Characters", if (people > 0) "$people" else null) { onPage(Page.CHARACTERS) }
+        val docs = remember(a.knowledgeVersion) { a.knowledge.docs().size }
+        DrawerLink(Icons.Filled.LocalLibrary, "Knowledge", if (docs > 0) "$docs docs" else null) { onPage(Page.KNOWLEDGE) }
         DrawerLink(Icons.Filled.FolderOpen, "Files", null, onFiles)
         DrawerLink(Icons.Filled.AutoAwesome, "Creative studio", "on-device") { onPage(Page.STUDIO) }
         DrawerLink(Icons.Filled.BookmarkBorder, "Saved", null) { onPage(Page.SAVED) }

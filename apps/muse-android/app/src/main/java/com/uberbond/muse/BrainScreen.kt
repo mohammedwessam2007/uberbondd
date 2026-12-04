@@ -47,7 +47,7 @@ import kotlinx.coroutines.launch
 private val TOOL_ICON: Map<String, ImageVector> = mapOf(
     "web_search" to Icons.Filled.Search, "read_page" to Icons.AutoMirrored.Filled.Article, "crawl" to Icons.Filled.TravelExplore,
     "deep_research" to Icons.Filled.Hub, "ask_specialist" to Icons.Filled.Psychology, "brainstorm" to Icons.Filled.AutoAwesome,
-    "save_note" to Icons.Filled.Bookmark, "read_notes" to Icons.AutoMirrored.Filled.Notes,
+    "save_note" to Icons.Filled.Bookmark, "read_notes" to Icons.AutoMirrored.Filled.Notes, "search_knowledge" to Icons.Filled.LocalLibrary,
     "list_files" to Icons.Filled.FolderOpen, "read_file" to Icons.Filled.Description, "write_file" to Icons.AutoMirrored.Filled.NoteAdd,
     "edit_file" to Icons.Filled.Edit, "search_files" to Icons.Filled.FindInPage, "delete_file" to Icons.Filled.Delete,
     "view_image" to Icons.Filled.Image, "run_code" to Icons.Filled.Terminal,
@@ -61,7 +61,7 @@ private fun toolIng(t: String?) = TOOL_ING[t] ?: toolVerb(t)
 
 private val TOOL_VERB = mapOf(
     "web_search" to "Searched", "read_page" to "Read", "crawl" to "Crawled", "deep_research" to "Deep research", "ask_specialist" to "Asked",
-    "brainstorm" to "Brainstormed", "save_note" to "Saved note", "read_notes" to "Checked notes", "list_files" to "Listed", "read_file" to "Read",
+    "brainstorm" to "Brainstormed", "save_note" to "Saved note", "read_notes" to "Checked notes", "search_knowledge" to "Searched your documents for", "list_files" to "Listed", "read_file" to "Read",
     "write_file" to "Wrote", "edit_file" to "Edited", "search_files" to "Searched files", "delete_file" to "Deleted", "view_image" to "Looked at",
     "run_code" to "Ran code", "skill" to "Used skill", "find_skill" to "Found skills for", "read_skill_file" to "Read",
     "task" to "Subagent", "todo_write" to "Todos", "exit_plan_mode" to "Plan ready", "bash" to "Ran",
@@ -69,7 +69,7 @@ private val TOOL_VERB = mapOf(
 
 private val TOOL_ING = mapOf(
     "web_search" to "Searching", "read_page" to "Reading", "crawl" to "Crawling", "deep_research" to "Running", "ask_specialist" to "Asking",
-    "brainstorm" to "Brainstorming", "save_note" to "Saving note", "read_notes" to "Checking notes", "list_files" to "Listing", "read_file" to "Reading",
+    "brainstorm" to "Brainstorming", "save_note" to "Saving note", "read_notes" to "Checking notes", "search_knowledge" to "Searching your documents for", "list_files" to "Listing", "read_file" to "Reading",
     "write_file" to "Writing", "edit_file" to "Editing", "search_files" to "Searching files", "delete_file" to "Deleting", "view_image" to "Looking at",
     "run_code" to "Running code", "skill" to "Loading skill", "find_skill" to "Finding skills for", "read_skill_file" to "Reading",
     "task" to "Subagent working:", "todo_write" to "Todos", "exit_plan_mode" to "Writing plan", "bash" to "Running",
@@ -123,7 +123,16 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> U
         // ---- top bar: drawer, mode picker in the title, new chat
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = openDrawer) { Icon(Icons.Filled.Menu, "Chats and menu") }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { ModePicker(a.mode, !a.running) { a.mode = it } }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                val card = a.character
+                if (card == null) ModePicker(a.mode, !a.running) { a.mode = it }
+                else Row(verticalAlignment = Alignment.CenterVertically) {
+                    Avatar(a.characters.avatar(card.id), card.name, 30); Spacer(Modifier.width(8.dp))
+                    Text(card.name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    if (a.greetings(card).size > 1 && a.rows.none { it.kind == Kind.USER })
+                        IconButton(onClick = a::nextGreeting) { Icon(Icons.Filled.Shuffle, "Another greeting") }
+                }
+            }
             IconButton(onClick = { a.newChat(); input = "" }, enabled = !a.running) { Icon(Icons.Filled.EditNote, "New chat") }
         }
 
@@ -176,7 +185,7 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> U
                 val suggestions = remember(input, a.pluginsVersion) { a.slashSuggestions(input) }
                 if (suggestions.isNotEmpty()) SlashMenu(suggestions) { input = "/${it.name} " }
                 TextField(input, { input = it }, Modifier.fillMaxWidth().heightIn(min = 48.dp, max = 180.dp),
-                    placeholder = { Text(when (a.mode) { ChatMode.CHAT -> "Message Muse"; ChatMode.PLAN -> "Describe the task; Muse plans first"; ChatMode.AGENT -> "Ask Muse anything · / for commands" }) },
+                    placeholder = { Text(if (a.character != null) "Message ${a.character!!.name}" else when (a.mode) { ChatMode.CHAT -> "Message Muse"; ChatMode.PLAN -> "Describe the task; Muse plans first"; ChatMode.AGENT -> "Ask Muse anything · / for commands" }) },
                     colors = TextFieldDefaults.colors(focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent, unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent))

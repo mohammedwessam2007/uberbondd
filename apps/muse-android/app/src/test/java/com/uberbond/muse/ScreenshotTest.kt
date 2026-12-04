@@ -164,6 +164,38 @@ class ScreenshotTest {
         compose.onRoot().captureRoboImage("$out/13-phone-image.png")
     }
 
+    private fun page(vm: MuseViewModel, title: String, content: @androidx.compose.runtime.Composable () -> Unit) = compose.setContent {
+        MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) { androidx.compose.foundation.layout.Column { PageHeader(title) {}; content() } } }
+    }
+
+    private fun nyx() = CharacterCard("cnyx", "Nyx", description = "A sharp-tongued thief in a rainy port city who never pays for anything.",
+        firstMes = "*Nyx leans on the rail, flipping a stolen coin.* Lost, darling? The harbor eats tourists.", alternateGreetings = listOf("Back again?"),
+        creator = "you", lore = listOf(listOf("harbor") to "Run by the Gull Syndicate."))
+
+    @Test fun charactersPage() {
+        val vm = vm(); vm.agent.saveCharacter(nyx()); vm.agent.saveCharacter(CharacterCard("cdoc", "Dr. Hale", description = "A blunt ER physician who quizzes you on cases."))
+        page(vm, "Characters") { CharactersContent(vm) {} }; compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/14-characters.png")
+    }
+
+    @Test fun characterChat() {
+        val vm = vm(); vm.agent.saveCharacter(nyx()); vm.agent.startCharacter(nyx())
+        vm.agent.preview(vm.agent.rows.toList() + AgentRow(90, Kind.USER, "Just looking for a ship north.") +
+            AgentRow(91, Kind.MUSE, "*She pockets the coin.* North means the Syndicate's docks. I can get you aboard, for a price you won't like."), runningIn = false, spent = 0.002)
+        show(vm); compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/15-character-chat.png")
+    }
+
+    @Test fun knowledgePage() {
+        val vm = vm()
+        vm.agent.knowledge.add("clinic-handbook.pdf.txt", ("Refund policy: patients may cancel up to 48 hours before an appointment for a full refund. " +
+            "Later cancellations pay 50 percent. ").repeat(30).toByteArray())
+        vm.agent.knowledge.add("anatomy-notes.md", "The brachial plexus is formed by the ventral rami of C5 to T1. ".repeat(60).toByteArray())
+        vm.agent.knowledgeVersion++
+        page(vm, "Knowledge") { KnowledgeContent(vm) }; compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/16-knowledge.png")
+    }
+
     @Test fun computerAccess() {
         val vm = vm()
         compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain http is allowed so Muse can reach Ollama / LM Studio on your Wi-Fi. Settings warns
+     when a non-local http address is entered, because the API key would travel unencrypted. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors><certificates src="system" /></trust-anchors>
+    </base-config>
+</network-security-config>

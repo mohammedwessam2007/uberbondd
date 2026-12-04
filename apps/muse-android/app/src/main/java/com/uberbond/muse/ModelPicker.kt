@@ -72,6 +72,11 @@ fun ModelBrowser(base: String, key: String, type: String, http: Http, close: () 
     var error by remember { mutableStateOf("") }
     var q by remember { mutableStateOf("") }
     LaunchedEffect(base, type) {
+        if (Claude.isClaude(base)) {
+            withContext(Dispatchers.IO) { runCatching { ClaudeBackend(key).listModels() } }
+                .onSuccess { if (it.isEmpty()) error = "No models in the reply" else all = it }.onFailure { error = it.message ?: "Could not list Claude models" }
+            return@LaunchedEffect
+        }
         val r = withContext(Dispatchers.IO) { runCatching { http.get(Models.url(base, type), if (key.isBlank()) emptyMap() else mapOf("Authorization" to "Bearer $key"), 4_000_000, 20_000) }.getOrNull() }
         if (r == null) error = "Could not reach $base"
         else if (r.first !in 200..299) error = "HTTP ${r.first}: ${r.second.take(160)}"

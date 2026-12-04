@@ -100,6 +100,10 @@ class Agent(
     /** Phone actions, screen control and image generation (Android). */
     private val phone: Phone? = null,
     private val imageModel: String = "z-image-turbo",
+    /** His own documents (Knowledge page). */
+    private val knowledge: KnowledgeBase? = null,
+    /** Roleplay character: no house writing style, no answer clean-up. */
+    private val persona: Boolean = false,
 ) {
     companion object {
         /** Above this many characters of conversation, old tool outputs are shrunk (Claude-Code-style compaction). */
@@ -192,6 +196,8 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             "brainstorm" to ToolSpec("brainstorm", "Evolve highly original ideas with a swarm of different uncensored models that breed and judge each other, then check finalists against the web.",
                 schema("topic" to str("what to generate ideas for, with any constraints"), "generations" to int("1-4, default 2"), required = listOf("topic"))),
             "save_note" to ToolSpec("save_note", "Save a note on the phone for later.", schema("title" to str("title"), "content" to str("markdown"), required = listOf("title", "content"))),
+            "search_knowledge" to ToolSpec("search_knowledge", "Search HIS OWN documents (the files he added to Knowledge). Use it whenever the question could be answered from them, before the web. Returns the best-matching passages with file names; cite them.",
+                schema("query" to str("keywords to look for; try synonyms if nothing matches"), required = listOf("query"))),
             "read_notes" to ToolSpec("read_notes", "Search saved notes.", schema("query" to str("what to look for"), required = listOf("query"))),
             "list_files" to ToolSpec("list_files", "List files in the workspace (or a sub-folder).", schema("path" to str("folder, default ."), required = emptyList())),
             "read_file" to ToolSpec("read_file", "Read any file as text with line numbers: code, text, CSV, JSON, PDF, Word, Excel, PowerPoint, EPUB…",
@@ -251,7 +257,8 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         val base = toolset.filter { (it !in PLUGIN_TOOLS || hasSkills) && (it !in FILE_TOOLS || workspace != null) && (it != "bash" || shells.isNotEmpty()) &&
             (it !in PHONE_TOOLS || (phone != null && (it != "screen" || phone.screenReady))) }.mapNotNull { if (it == "task") taskSpec() else SPECS[it] }
         val m = if (depth < 2 && mcp != null) mcp.specs() else emptyList()
-        return base + m
+        val kb = if (knowledge != null && !knowledge.isEmpty) listOfNotNull(SPECS["search_knowledge"]) else emptyList()
+        return kb + base + m
     }
 
     /** CLAUDE.md-style context: memory file, skill index, plugin bootstrap skills. */
@@ -280,12 +287,13 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
         if (planMode) append(PLAN_PROMPT)
     }
 
-    private fun emit(e0: AgentEvent) { val e = if (e0 is AgentEvent.Final) AgentEvent.Final(Slop.clean(e0.text)) else e0; onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
+    private fun emit(e0: AgentEvent) { val e = if (e0 is AgentEvent.Final && !persona) AgentEvent.Final(Slop.clean(e0.text)) else e0; onEvent(e); if (e !is AgentEvent.Spend) onEvent(AgentEvent.Spend(budget.spent)) }
 
     /** Runs one user turn. Returns the full updated conversation (without the system message). */
     suspend fun run(history: List<ChatMsg>, user: String, images: List<String> = emptyList()): List<ChatMsg> = withContext(Dispatchers.IO) {
         if (depth == 0) mcp?.connectAll()
-        val sys = ChatMsg("system", "$systemPrompt\n${Slop.STYLE}${extraContext()}\nToday is $today.")
+        val docs = knowledge?.takeIf { !it.isEmpty }?.docs()?.joinToString(", ") { it.name }?.let { "\n\nHis documents (search them with search_knowledge): $it" }.orEmpty()
+        val sys = ChatMsg("system", if (persona) systemPrompt + docs else "$systemPrompt\n${Slop.STYLE}${extraContext()}$docs\nToday is $today.")
         val convo = (history + ChatMsg("user", user, images = images)).toMutableList()
         val tools = toolSpecs()
         // only the top-level brain streams to the screen; parallel researchers report through their tool rows
@@ -297,7 +305,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             val last = client.chat(roles.brain, listOf(sys) + compact(convo) + ChatMsg("user", "$reason Give your best complete answer now from what you found, with citations, and say what is still unverified."),
                 maxTokens = 4000, reasoningEffort = "low", budget = null, onDelta = delta, cancelled = cancelled)
             budget.add(last.costUsd)
-            if (last.error.isEmpty()) { convo += ChatMsg("assistant", last.content); emit(AgentEvent.Final(last.content)) } else emit(AgentEvent.Failed(last.error))
+            if (last.error.isEmpty()) { convo += ChatMsg("assistant", last.content, raw = last.raw); emit(AgentEvent.Final(last.content)) } else emit(AgentEvent.Failed(last.error))
             return convo
         }
         for (step in 1..maxSteps) {
@@ -309,7 +317,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
             if (r.error.startsWith("Budget cap")) return@withContext finish("Research budget is used up.")
             if (r.error == "Stopped") { emit(AgentEvent.Failed("Stopped")); return@withContext convo }
             if (r.error.isNotEmpty()) { emit(AgentEvent.Failed(r.error)); return@withContext convo }
-            convo += ChatMsg("assistant", r.content, r.toolCalls)
+            convo += ChatMsg("assistant", r.content, r.toolCalls, raw = r.raw)
             if (r.toolCalls.isEmpty()) { emit(AgentEvent.Final(r.content)); return@withContext convo }
             if (r.content.isNotBlank()) emit(AgentEvent.Say(name, r.content))
             val results = coroutineScope { r.toolCalls.map { c -> async { c to execute(c) } }.awaitAll() }
@@ -369,6 +377,7 @@ Return dense findings: concrete facts, numbers, names, dates, disagreements, and
                 "ask_specialist" -> specialist(a.optString("role"), a.optString("task"))
                 "brainstorm" -> brainstorm(a.optString("topic"), a.optInt("generations", 2))
                 "save_note" -> notes.save(a.optString("title"), a.optString("content"))
+                "search_knowledge" -> knowledge?.let { it.format(it.search(a.optString("query"))) } ?: "No documents added."
                 "read_notes" -> notes.search(a.optString("query"))
                 "list_files" -> ws().list(a.optString("path").ifBlank { "." })
                 "read_file" -> ws().read(a.optString("path"), a.optInt("offset", 1), a.optInt("limit", 400))

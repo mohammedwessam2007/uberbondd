@@ -16,8 +16,8 @@ android {
         applicationId = "com.uberbond.muse"
         minSdk = 31
         targetSdk = 36
-        versionCode = 12
-        versionName = "5.3"
+        versionCode = 13
+        versionName = "5.4"
         ndk { abiFilters += listOf("arm64-v8a") }
         externalNativeBuild {
             cmake {
@@ -78,6 +78,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // PDF text extraction (Apache-2.0)
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation("com.anthropic:anthropic-java:3.8.0")
     testImplementation("junit:junit:4.13.2")
     // screenshot tests: real Compose UI rendered on the JVM
     testImplementation("org.robolectric:robolectric:4.16")

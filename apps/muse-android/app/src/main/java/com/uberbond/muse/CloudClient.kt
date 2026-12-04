@@ -92,6 +92,8 @@ data class ChatMsg(
     val toolCalls: List<ToolCall> = emptyList(), val toolCallId: String = "",
     /** Images as data: URLs (vision models see them). */
     val images: List<String> = emptyList(),
+    /** Provider-native reply blocks (Claude), replayed unchanged on the next request. */
+    val raw: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject().put("role", role).apply {
         if (images.isEmpty()) put("content", content)
@@ -108,7 +110,7 @@ data class ChatMsg(
 
 /** Lossless storage form (for saved chats). */
 fun ChatMsg.toStore(): JSONObject = JSONObject().put("role", role).put("content", content).put("toolCallId", toolCallId)
-    .put("images", JSONArray(images))
+    .put("images", JSONArray(images)).apply { if (raw.isNotEmpty()) put("raw", raw) }
     .put("toolCalls", JSONArray(toolCalls.map { JSONObject().put("id", it.id).put("name", it.name).put("arguments", it.arguments) }))
 
 fun chatMsgFromStore(o: JSONObject): ChatMsg = ChatMsg(
@@ -116,6 +118,7 @@ fun chatMsgFromStore(o: JSONObject): ChatMsg = ChatMsg(
     o.optJSONArray("toolCalls")?.let { a -> (0 until a.length()).map { a.getJSONObject(it).let { c -> ToolCall(c.getString("id"), c.getString("name"), c.optString("arguments", "{}")) } } }.orEmpty(),
     o.optString("toolCallId"),
     o.optJSONArray("images")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
+    o.optString("raw"),
 )
 
 data class ToolSpec(val name: String, val description: String, val parameters: JSONObject) {
@@ -127,6 +130,8 @@ data class ChatResult(
     val content: String, val reasoning: String, val toolCalls: List<ToolCall>,
     val promptTokens: Int, val completionTokens: Int, val costUsd: Double,
     val citations: List<WebResult> = emptyList(), val error: String = "",
+    /** Provider-native reply blocks to keep in history (Claude). */
+    val raw: String = "",
 )
 
 /** Spend guard shared by everything one task does. Thread-safe. */
@@ -143,8 +148,11 @@ class Budget(val capUsd: Double) {
 class CloudClient(
     val baseUrl: String, private val apiKey: String,
     private val http: Http = RealHttp, private val prices: Map<String, Pair<Double, Double>> = emptyMap(),
+    private val claudeBackend: ClaudeBackend? = null,
 ) {
     val isVenice get() = baseUrl.contains("venice.ai")
+    val isClaude get() = Claude.isClaude(baseUrl)
+    private val claude by lazy { claudeBackend ?: ClaudeBackend(apiKey) }
 
     fun body(
         model: String, messages: List<ChatMsg>, tools: List<ToolSpec>, maxTokens: Int,
@@ -157,7 +165,7 @@ class CloudClient(
                 reasoningEffort?.let { put("reasoning_effort", it) }
                 put("venice_parameters", JSONObject().put("include_venice_system_prompt", false)
                     .put("enable_web_search", if (webSearch) "on" else "off").put("enable_web_citations", webSearch))
-            } else {
+            } else if (baseUrl.contains("openrouter.ai")) {
                 reasoningEffort?.let { put("reasoning", JSONObject().put("effort", it)) }
                 put("usage", JSONObject().put("include", true))
             }
@@ -169,6 +177,7 @@ class CloudClient(
         onDelta: ((String) -> Unit)? = null, cancelled: () -> Boolean = { false },
     ): ChatResult {
         if (budget?.exhausted == true) return ChatResult("", "", emptyList(), 0, 0, 0.0, error = "Budget cap reached (\$%.2f)".format(java.util.Locale.ROOT, budget.capUsd))
+        if (isClaude) return claude.chat(model, messages, tools, maxTokens, budget, onDelta, cancelled)
         if (onDelta != null && !webSearch) return stream(model, messages, tools, maxTokens, temperature, reasoningEffort, budget, onDelta, cancelled)
         val payload = body(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch).toString()
         var last = ""

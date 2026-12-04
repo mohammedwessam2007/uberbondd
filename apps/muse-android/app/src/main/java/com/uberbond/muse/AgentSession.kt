@@ -90,6 +90,14 @@ class AgentSession(
     var uploading by mutableStateOf(false); private set
     /** Installed Claude Code plugins (skills, commands, subagents, MCP servers). */
     val plugins = PluginStore(File(dir, "plugins"))
+    /** His documents, searchable offline (Knowledge page). */
+    val knowledge = KnowledgeBase(File(dir, "knowledge"))
+    var knowledgeVersion by androidx.compose.runtime.mutableIntStateOf(0)
+    /** Roleplay characters (SillyTavern cards). */
+    val characters = CharacterStore(File(dir, "characters"))
+    var charactersVersion by androidx.compose.runtime.mutableIntStateOf(0)
+    /** The character this chat is with, or null for Muse itself. */
+    var character by mutableStateOf<CharacterCard?>(null)
     /** The agent's live checklist (todo_write). */
     val todos = mutableStateListOf<Todo>()
     /** Plan mode: a plan waiting for approval. */
@@ -181,7 +189,60 @@ class AgentSession(
         if (running) return
         lastTurn = null; todos.clear(); pendingPlan = null
         rows.clear(); history = emptyList(); taskSpent = 0.0; error = ""; attachments.clear(); chatId = System.currentTimeMillis()
+        character = null
     }
+
+    // ------------------------------------------------------------ characters and documents
+
+    fun greetings(card: CharacterCard) = (listOf(card.firstMes) + card.alternateGreetings).filter { it.isNotBlank() }
+
+    /** New chat with a character; it opens with its greeting (alternate greetings via [nextGreeting]). */
+    fun startCharacter(card: CharacterCard, greeting: Int = 0) {
+        if (running) return
+        newChat(); character = card; mode = ChatMode.CHAT
+        val g = greetings(card).getOrNull(greeting)?.let { Cards.fill(it, card, settings().userName) }.orEmpty()
+        if (g.isNotBlank()) { rows.add(AgentRow(nextId++, Kind.MUSE, g, agent = card.name)); history = listOf(ChatMsg("assistant", g)) }
+    }
+
+    /** Swipe to the card's next greeting before the first message. */
+    fun nextGreeting() {
+        val card = character ?: return
+        if (running || rows.any { it.kind == Kind.USER }) return
+        val all = greetings(card); if (all.size < 2) return
+        val cur = all.indexOfFirst { Cards.fill(it, card, settings().userName) == rows.firstOrNull()?.text }
+        val next = all[(cur + 1).mod(all.size)].let { Cards.fill(it, card, settings().userName) }
+        rows.clear(); rows.add(AgentRow(nextId++, Kind.MUSE, next, agent = card.name)); history = listOf(ChatMsg("assistant", next))
+    }
+
+    fun importCharacter(uri: Uri): String = runCatching {
+        val bytes = app.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+        val name = displayName(uri)
+        characters.import(bytes, name)?.also { charactersVersion++ }?.let { "Added ${it.name}" } ?: "That file isn't a character card (PNG or JSON)."
+    }.getOrElse { "Could not read it: ${it.message}" }
+
+    fun deleteCharacter(id: String) { characters.delete(id); charactersVersion++ }
+
+    fun saveCharacter(card: CharacterCard) { characters.save(card); charactersVersion++ }
+
+    /** Adds documents to Knowledge; returns a short report. */
+    fun addKnowledge(uris: List<Uri>, done: (String) -> Unit) {
+        scope.launch(Dispatchers.IO) {
+            val report = uris.map { uri ->
+                runCatching {
+                    val name = displayName(uri)
+                    val n = knowledge.add(name, app.contentResolver.openInputStream(uri)!!.use { it.readBytes() })
+                    if (n == 0) "$name: no text found" else "$name: $n passages"
+                }.getOrElse { "error: ${it.message}" }
+            }.joinToString("\n")
+            withContext(Dispatchers.Main) { knowledgeVersion++; done(report) }
+        }
+    }
+
+    fun removeKnowledge(name: String) { scope.launch(Dispatchers.IO) { knowledge.remove(name); withContext(Dispatchers.Main) { knowledgeVersion++ } } }
+
+    private fun displayName(uri: Uri): String = runCatching {
+        app.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+    }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "file"
 
     // ------------------------------------------------------------ uploads
 
@@ -259,6 +320,8 @@ class AgentSession(
         lastTurn = Turn(shown, atts, history, mode)
         rows.add(AgentRow(nextId++, Kind.USER, shown, attachments = atts.map { it.name }))
         val m = mode
+        val card = character
+        val recentText = history.takeLast(6).joinToString("\n") { it.content } + "\n" + prompt
         val budget = Budget(minOf(if (m == ChatMode.CHAT) minOf(s.taskBudget, 0.10f) else s.taskBudget, left).toDouble())
         scope.launch {
             try {
@@ -269,7 +332,7 @@ class AgentSession(
                 }
                 val client = CloudClient(s.cloudBaseUrl, s.cloudKey, http, prices)
                 val research = withContext(Dispatchers.IO) { Research(http, client, s.researchConfig(), budget, index) }   // index loads from disk
-                val mcpHub = if (m == ChatMode.CHAT) null else mcpHub(s, http)
+                val mcpHub = if (m == ChatMode.CHAT || card != null) null else mcpHub(s, http)
                 val memory = withContext(Dispatchers.IO) { readMemory() }
                 val ws = withContext(Dispatchers.IO) { workspace }
                 if (imagePrices.isEmpty() && s.cloudBaseUrl.contains("venice.ai")) imagePrices = withContext(Dispatchers.IO) {
@@ -283,11 +346,12 @@ class AgentSession(
                         if (e is AgentEvent.Delta) appendStream(e.text) else scope.launch(Dispatchers.Main) { if (gen == myGen) onEvent(e) }
                     },
                     cancelled = { cancel || gen != myGen },
-                    maxSteps = when (m) { ChatMode.CHAT -> 6; ChatMode.PLAN -> 20; ChatMode.AGENT -> 40 },
-                    toolset = when (m) { ChatMode.CHAT -> Agent.CHAT_TOOLS; ChatMode.PLAN -> Agent.PLAN_TOOLS; ChatMode.AGENT -> Agent.FULL_TOOLS },
-                    systemPrompt = if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
+                    maxSteps = if (card != null) 4 else when (m) { ChatMode.CHAT -> 6; ChatMode.PLAN -> 20; ChatMode.AGENT -> 40 },
+                    toolset = if (card != null) setOf("web_search", "read_page") else when (m) { ChatMode.CHAT -> Agent.CHAT_TOOLS; ChatMode.PLAN -> Agent.PLAN_TOOLS; ChatMode.AGENT -> Agent.FULL_TOOLS },
+                    systemPrompt = if (card != null) Cards.systemPrompt(card, s.userName, recentText) else if (m == ChatMode.CHAT) Agent.CHAT else Agent.SYSTEM,
+                    persona = card != null, knowledge = knowledge, name = "Muse",
                     workspace = ws, runner = runner, imageLoader = AndroidTools::imageDataUrl,
-                    plugins = plugins, mcp = mcpHub, memory = memory, shells = if (m == ChatMode.AGENT) shells(ws) else emptyMap(),
+                    plugins = if (card != null) null else plugins, mcp = mcpHub, memory = if (card != null) "" else memory, shells = if (m == ChatMode.AGENT) shells(ws) else emptyMap(),
                     phone = if (m == ChatMode.AGENT) phone else null, imageModel = s.roleImage)
                 val result = agent.run(history, msg, images)
                 withContext(Dispatchers.Main) {
@@ -536,12 +600,14 @@ class AgentSession(
 
     private fun saveChat() {
         if (rows.isEmpty()) return
-        val title = rows.firstOrNull { it.kind == Kind.USER }?.text?.lineSequence()?.firstOrNull().orEmpty().take(70)
-        val id = chatId; val m = mode; val rs = rows.toList(); val h = history
+        val firstLine = rows.firstOrNull { it.kind == Kind.USER }?.text?.lineSequence()?.firstOrNull().orEmpty()
+        val title = (character?.let { "${it.name}: " }.orEmpty() + firstLine).take(70)
+        val id = chatId; val m = mode; val rs = rows.toList(); val h = history; val cid = character?.id
         scope.launch(Dispatchers.IO) {
             runCatching {
                 val o = JSONObject().put("id", id).put("title", title).put("time", System.currentTimeMillis()).put("mode", m.name)
                     .put("rows", JSONArray(rs.map { it.toJson() })).put("history", JSONArray(h.map { it.toStore() }))
+                if (cid != null) o.put("character", cid)
                 chatFile(id).writeText(o.toString())
             }
         }
@@ -560,6 +626,7 @@ class AgentSession(
         o.optJSONArray("rows")?.let { a -> for (i in 0 until a.length()) rows.add(AgentRow.fromJson(a.getJSONObject(i))) }
         history = o.optJSONArray("history")?.let { a -> (0 until a.length()).map { chatMsgFromStore(a.getJSONObject(it)) } }.orEmpty()
         chatId = id; mode = ChatMode.valueOf(o.optString("mode", "AGENT"))
+        character = o.optString("character").takeIf { it.isNotBlank() }?.let { characters.get(it) }
         nextId = maxOf(nextId, (rows.maxOfOrNull { it.id } ?: 0) + 1)
     }
 

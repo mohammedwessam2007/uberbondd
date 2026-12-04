@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1415 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1416 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 216
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 217
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
@@ -378,6 +378,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`finite-closure-tribunal.test.mjs`](../../tests/finite-closure-tribunal.test.mjs) — Tests finite-closure-tribunal, execution-leaf-graph-receipt-digest (9 tests — e.g. "finite engineering may reach 100 while runtime commercial life ASI and frontier remain separate")
 - [`finite-completion-seed.test.mjs`](../../tests/finite-completion-seed.test.mjs) — Tests uberbond-finite-completion-seed, github-relay (5 tests — e.g. "exact canonical finite closure emits no task")
 - [`tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt`](../../tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt) — Frozen excerpt of server.mjs Infinite Opus admin routes (capital campaigns, franchises, contexts) at the retired Crown inventory guard. · **Use:** Fixture for retired startup-guard regression test
+- [`tests/fixtures/ubermind-understanding-bench.json`](../../tests/fixtures/ubermind-understanding-bench.json) _(matched by name only)_
 - [`frontier-assimilation-tournament.test.mjs`](../../tests/frontier-assimilation-tournament.test.mjs) — Tests frontier-assimilation-tournament (0 tests — e.g. "Frontier Assimilation Tournament ranks independently judged candidates as research candidates only")
 - [`frontier-capability-closure-router.test.mjs`](../../tests/frontier-capability-closure-router.test.mjs) — Tests frontier-capability-closure-router (8 tests — e.g. "source-only primitive is routed to runtime evidence before any later maturity claim")
 - [`frontier-capability-fusion.test.mjs`](../../tests/frontier-capability-fusion.test.mjs) — Tests frontier-capability-fusion (8 tests — e.g. "effort escalates with risk and uncertainty")
@@ -527,7 +528,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-five-percent-compression-gate.test.mjs`](../../tests/ubermind-five-percent-compression-gate.test.mjs) — Tests ubermind-five-percent-compression-gate (12 tests — e.g. "W35 95% exact reuse with no overhead reaches 5% modeled, not measured")
 - [`ubermind-five-percent-native-preflight.test.mjs`](../../tests/ubermind-five-percent-native-preflight.test.mjs) — Tests ubermind-five-percent-compression-gate (7 tests — e.g. "W35 script executes existing verified source work, not new API tool")
 - [`ubermind-jev-pending-doctor.test.mjs`](../../tests/ubermind-jev-pending-doctor.test.mjs) — Tests ubermind-jev-pending-doctor (6 tests — e.g. "empty work cache reports zero verified unresolved calls with no provider effect")
-- [`ubermind-meaning.test.mjs`](../../tests/ubermind-meaning.test.mjs) — 5 tests — e.g. "Egyptian and MSA Arabic are understood as English concepts" _(matched by name only)_
+- [`ubermind-meaning.test.mjs`](../../tests/ubermind-meaning.test.mjs) — 8 tests — e.g. "Egyptian and MSA Arabic are understood as English concepts" _(matched by name only)_
 - [`ubermind-operational-work-scoreboard.test.mjs`](../../tests/ubermind-operational-work-scoreboard.test.mjs) — Tests infinite-opus-scoreboard (3 tests — e.g. "never self-promote caller-asserted financial models to an economic result")
 - [`ubermind-opus-quality-cost-floor.test.mjs`](../../tests/ubermind-opus-quality-cost-floor.test.mjs) — Tests ubermind-opus-quality-cost-floor (9 tests — e.g. "W23 same-model price floor includes cache-writing cost and preserves Opus identity")
 - [`ubermind-personal-library.test.mjs`](../../tests/ubermind-personal-library.test.mjs) — 2 tests — e.g. "htmlToText keeps paragraphs and decodes entities" _(matched by name only)_

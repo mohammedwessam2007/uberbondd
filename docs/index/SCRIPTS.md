@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**407 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**408 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 31
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 27
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 49
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 77
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 78
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 17
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 19
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 18
@@ -227,6 +227,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`ubermind-55-agent-mesh-doctor.mjs`](../../scripts/ubermind-55-agent-mesh-doctor.mjs) — Doctor with 55-agent mesh total cost illustrations. · **Use:** Cost illustration of agent mesh.
 - [`ubermind-55-family-price-doctor.mjs`](../../scripts/ubermind-55-family-price-doctor.mjs) — Doctor inspecting 55 family tariff scenarios and subscription price proxy. · **Use:** Price scenarios.
 - [`ubermind-890-evidence-cycle.mjs`](../../scripts/ubermind-890-evidence-cycle.mjs) — Cycle running 890 evidence flywheel and sealed reference bridge; 231/231 is an island not independent comparisons. · **Use:** Runs evidence proof cycle.
+- [`ubermind-bench.mjs`](../../scripts/ubermind-bench.mjs) — Measures situation understanding on tests/fixtures/ubermind-understanding-bench.json. _(matched by name only)_
 - [`ubermind-cheapest-reference-doctor.mjs`](../../scripts/ubermind-cheapest-reference-doctor.mjs) — Doctor for cheapest eligible reference. · **Use:** Reference selection doctor.
 - [`ubermind-claude-ai-skill-pack.mjs`](../../scripts/ubermind-claude-ai-skill-pack.mjs) — Validates and zips the ubermind-lean skill for claude.ai upload. · **Use:** Packages the skill.
 - [`ubermind-cloud-market-doctor.mjs`](../../scripts/ubermind-cloud-market-doctor.mjs) — Doctor checking cloud market and OpenRouter catalog with provider readiness, optional live catalog. · **Use:** Checks cloud cognition resources. _(npm: `ubermind:cloud:doctor`, `ubermind:cloud:catalog`)_

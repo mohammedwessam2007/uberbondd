@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPersonalLibrary } from '../src/ubermind-personal-library.mjs';
+import { buildNoeticApp } from './ubermind-noetic.mjs';
 import { buildVault, validateVault, retrieve, sha256, buildBrainData, UBERMIND_VAULT_VERSION } from '../src/ubermind-vault.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,6 +102,8 @@ const checkpoint = [
 writeFileSync(join(out, '15 Validation/Recovery checkpoint.md'), checkpoint);
 
 const brain = buildBrainData(model, { read: readPack });
+const { migration } = brain; delete brain.migration;
+writeFileSync(join(out, '15 Validation/passage-id-migration.tsv'), `# Passage ID migration. Old title-based IDs collided (the same old ID could name passages of different editions);\n# occurrence = the old ID's nth appearance in build order. Columns: old_id\toccurrence\tnew_id\n${(() => { const seen = new Map(); return migration.map(([o, n]) => { const k = (seen.get(o) || 0) + 1; seen.set(o, k); return `${o}\t${k}\t${n}`; }).join('\n'); })()}\n`);
 const brainTemplate = readFileSync(join(repoRoot, 'public', 'ubermind-brain.html'), 'utf8');
 const brainJson = JSON.stringify(brain).replace(/</g, '\\u003c');
 const meaningJs = readFileSync(join(repoRoot, 'src', 'ubermind-meaning.mjs'), 'utf8').replace(/^export /gm, '').replace(/<\/script/gi, '<\\/script');
@@ -111,6 +114,7 @@ writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate
   .replace(/<script id="ubermind-meaning">[^<]*<\/script>/, () => `<script id="ubermind-meaning">${meaningJs}</script>`));
 writeFileSync(join(out, 'brain.json'), JSON.stringify(brain));
 console.log(`brain: ${brain.nodes.length} nodes, ${brain.links.length} links -> ${join(out, 'UberMind Brain.html')}`);
+buildNoeticApp(out, { brain });
 for (const c of result.checks) console.log(`${mark(c)}  ${c.name} — ${c.detail}`);
 console.log(`\n${result.passed} passed, ${result.failed} failed, ${result.informational} informational`);
 console.log(`counts: ${JSON.stringify(counts)}`);

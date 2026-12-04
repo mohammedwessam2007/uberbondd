@@ -113,6 +113,16 @@ export function routeQuestion(question, lib = loadLibrary()) {
   return route;
 }
 
+/**
+ * Light-touch gate for always-on mode: a short question that matches no
+ * situation (e.g. "what time is it in Tokyo") does not get the full lens
+ * protocol. A forced `um:` prompt is always executed in full.
+ */
+export function needsProtocol(question, route, { forced = false } = {}) {
+  if (forced) return true;
+  return route.situations.some(s => !/^General/.test(s.name)) || words(question).length > 12;
+}
+
 function auditWithLibrary(answer, route, lib = loadLibrary()) {
   return auditAnswer(answer, route, { verifyQuote: quoteVerifier(lib.passages.map(p => p.text)) });
 }
@@ -151,6 +161,7 @@ if (isMain) {
     if (!existsSync(join(VAULT, 'brain.json')) || (!forced && !existsSync(join(HOME, 'ACTIVE')))) process.exit(0);
     const question = prompt.replace(/^\s*(um:|\/um\b)\s*/i, '');
     const route = routeQuestion(question);
+    if (!needsProtocol(question, route, { forced })) process.exit(0);
     mkdirSync(STATE, { recursive: true });
     writeFileSync(stateFile(input.session_id), JSON.stringify({ route, revisions: 0 }));
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: buildProtocol(route) } }));

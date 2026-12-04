@@ -170,9 +170,19 @@ export function buildProtocol(route) {
   for (let i = 0; i < route.sweep.length; i += 13) L.push(route.sweep.slice(i, i + 13).join(' '));
   L.push('', 'PART 6. DECISION: a heading "Decision:" with the concrete recommended move, the first step, the exact words to open with, what would change your mind, and the worst-case downside.');
   if (route.catalog?.length) {
-    L.push('', 'LENS CATALOGUE (for Lens selection; codes already routed are marked *):');
+    // Compact: routed lenses are already in full above; doctrine cards keep a short gist because their
+    // titles are mostly thinker names; Greene and EQ titles already say what the lens is about.
     const routed = new Set(route.primary.map(p => p.code));
-    for (const c of route.catalog) L.push(`${routed.has(c.code) ? '*' : ' '}${c.code} ${c.title}${c.method ? ` — ${c.method.split(/[;.]/)[0].slice(0, 110)}` : ''}`);
+    const rest = route.catalog.filter(c => !routed.has(c.code));
+    L.push('', `LENS CATALOGUE (for Lens selection; ${rest.length} not yet routed; the ${routed.size} routed lenses are listed in full above):`);
+    const gist = m => { const g = String(m || '').split(/[;.]/)[0]; return g.length > 64 ? `${g.slice(0, 64).replace(/\s+\S*$/, '')}…` : g; };
+    const fam = [['C', true], ['O', false], ['G', false], ['E', false]];
+    for (const [f, withGist] of fam) {
+      const list = rest.filter(c => c.code.startsWith(f) && (f !== 'O' || true)); if (!list.length) continue;
+      if (withGist) for (const c of list) L.push(`${c.code} ${c.title}${c.method ? ` — ${gist(c.method)}` : ''}`);
+      else for (let i = 0; i < list.length; i += 4) L.push(list.slice(i, i + 4).map(c => `${c.code} ${c.title}`).join(' · '));
+    }
+    const other = rest.filter(c => !/^[COGE]/.test(c.code)); for (const c of other) L.push(`${c.code} ${c.title}`);
   }
   L.push('', 'Quotation rule: double quotation marks are reserved for exact library quotations. Write suggested wording or paraphrase in italics or single quotes.');
   L.push('', 'Rules: stay lawful and honest; influence only with true claims; name manipulation used on the user, never design it against a real person; uncertainty stays visible; the founder decides.');

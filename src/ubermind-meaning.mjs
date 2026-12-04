@@ -35,6 +35,13 @@ const AR_PREFIXES = ['وبال', 'فبال', 'وال', 'بال', 'فال', 'كا
 const AR_SUFFIXES = ['تهم', 'تها', 'تنا', 'توا', 'ليا', 'لهم', 'لها', 'لنا', 'لكم', 'لي', 'لك', 'له', 'كم', 'هم', 'ها', 'نا', 'ني', 'وا', 'ين', 'ون', 'ات', 'يه', 'تي', 'ه', 'ي', 'ك', 'ت', 'ش'];
 const AR_FUNCTION = new Set(['في', 'من', 'علي', 'على', 'عن', 'الي', 'الى', 'مع', 'ده', 'دي', 'دا', 'دول', 'اللي', 'الذي', 'التي', 'انا', 'انت', 'انتي', 'هو', 'هي', 'احنا', 'نحن', 'هما', 'هم', 'مش', 'لا', 'لم', 'لن', 'ما', 'و', 'او', 'ولا', 'بس', 'كده', 'كدا', 'ليه', 'ازاي', 'ايه', 'امتي', 'فين', 'هل', 'كيف', 'لماذا', 'متي', 'اين', 'عشان', 'علشان', 'لان', 'لأن', 'يعني', 'برضه', 'خالص', 'اوي', 'قوي', 'جدا', 'شويه', 'كل', 'حاجه', 'حد', 'واحد', 'ان', 'انه', 'انها', 'اني', 'كان', 'كانت', 'يكون', 'لو', 'اذا']);
 
+// Negation: a negator directly before an emotion word cancels it ("مش زعلان",
+// "I'm not angry"). Only emotion concepts are cancelled; "won't pay" or
+// "مش واثق" keep their meaning because the negation is part of the phrase.
+const AR_NEGATORS = new Set(['مش', 'مو', 'مب', 'لست', 'لسنا', 'ليس', 'ليست', 'لا', 'ما', 'مكنتش', 'مكانش']);
+const EMOTION_CONCEPT = /^(?:\S+ )*(upset|angry|anger|afraid|fear|anxious|anxiety|sad|sadness|depressed|jealous|jealousy|guilt|guilty|ashamed|shame|embarrassed|hurt|stressed|frustrated|furious|lonely|regret)\b/;
+const EN_NEGATION = /\b(not|never|no longer|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|ain['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|am not|i['’]?m not)\s+(?:(?:really|that|very|so|even|at all|feeling|feel)\s+)*$/i;
+
 /** Candidate stems of an Arabic token, longest first (layered light stemming; the dictionary decides). */
 export function arabicStems(tok) {
   const w = normalizeArabic(tok); const out = new Set([w]);
@@ -157,9 +164,11 @@ export function arabicToConcepts(text) {
   const phrases = Object.keys(AR_CONCEPTS).filter(k => k.includes(' ')).sort((a, b) => b.length - a.length);
   for (const p of phrases) { const np = normalizeArabic(p); if (rest.includes(` ${np} `)) { found.push(AR_CONCEPTS[p]); rest = rest.replace(` ${np} `, ' '); } }
   const dict = new Map(Object.entries(AR_CONCEPTS).filter(([k]) => !k.includes(' ')).map(([k, v]) => [normalizeArabic(k), v]));
+  let prev = '';
   for (const tok of rest.split(/\s+/).filter(Boolean)) {
+    const negated = AR_NEGATORS.has(prev); prev = tok;
     if (AR_FUNCTION.has(tok)) continue;
-    for (const s of arabicStems(tok)) if (dict.has(s)) { found.push(dict.get(s)); break; }
+    for (const s of arabicStems(tok)) if (dict.has(s)) { if (!(negated && EMOTION_CONCEPT.test(dict.get(s)))) found.push(dict.get(s)); break; }
   }
   return found.join(' ');
 }
@@ -222,9 +231,9 @@ export const EN_LEXICON = Object.freeze([
   ['friend friends social', 'friend|buddy|bestie|best friend|roommate|neighbour|neighbor|group chat|friendship'],
   ['family decision', 'dropped out|drop out|disowned|won\'t speak to me|stopped talking to me|cut me off|not speaking'],
   // emotions
-  ['anger angry', 'furious|livid|rage|raging|pissed|mad at|blow up|blowing up|blew up|snap at|snapping|yell|yelling|shout|shouting|temper|irritable'],
-  ['anxiety anxious fear', 'nervous|worried|worry|panic|dread|on edge|can\'t sleep|insomnia|scared|terrified|freaking out|racing thoughts|stomach in knots'],
-  ['sad sadness hurt', 'depressed|down lately|heartbroken|crying|cry|grief|grieving|lonely|empty inside|miserable'],
+  ['anger angry', 'angry|anger|furious|livid|rage|raging|pissed|mad at|blow up|blowing up|blew up|snap at|snapping|yell|yelling|shout|shouting|temper|irritable'],
+  ['anxiety anxious fear', 'anxious|anxiety|afraid|fear|nervous|worried|worry|panic|dread|on edge|can\'t sleep|insomnia|scared|terrified|freaking out|racing thoughts|stomach in knots'],
+  ['sad sadness hurt', 'sad|hurt|disappointed|let down|depressed|down lately|heartbroken|crying|cry|grief|grieving|lonely|empty inside|miserable'],
   ['shame guilt', 'ashamed|embarrassed|humiliated|guilty|regret|impostor|imposter|fraud inside|don\'t deserve|not good enough|failure as a'],
   ['jealous jealousy', 'envious|envy|jealous|resent|resentment|bitter about'],
   ['gaslight manipulat', 'remember things wrong|never happened|making it up|imagining things|you\'re crazy|too sensitive|rewrites what happened|denies what he said|denies what she said|twists my words'],
@@ -298,7 +307,11 @@ const EN_RE = EN_LEXICON.map(([concepts, forms]) => {
 /** English concept words for the situations an English question describes. */
 export function englishToConcepts(text) {
   const t = ` ${String(text || '').toLowerCase()} `; const out = [];
-  for (const [re, concepts] of EN_RE) if (re.test(t)) out.push(concepts);
+  for (const [re, concepts] of EN_RE) {
+    const g = new RegExp(re.source, 'gi'); let m; let keep = false;
+    while ((m = g.exec(t))) { if (!(EMOTION_CONCEPT.test(concepts) && EN_NEGATION.test(t.slice(Math.max(0, m.index - 40), m.index + 1)))) { keep = true; break; } }
+    if (keep) out.push(concepts);
+  }
   return out.join(' ');
 }
 
@@ -332,7 +345,7 @@ function skeletonDict() {
   for (const [k, v] of Object.entries(AR_CONCEPTS)) {
     if (k.includes(' ')) continue;
     for (const s of arabicStems(k)) {
-      const sk = arabicSkeleton(s); if (sk.length < 2) continue;
+      const sk = arabicSkeleton(s); if (sk.length < (s === normalizeArabic(k) ? 2 : 3)) continue;
       const senses = SKEL_DICT.get(sk) || []; if (!senses.some(x => x.v === v)) senses.push({ v, fem: /ه$/.test(normalizeArabic(s)) }); SKEL_DICT.set(sk, senses);
     }
   }
@@ -355,15 +368,24 @@ export function arabiziToConcepts(text) {
     const cands = [sk];
     for (const p of ARABIZI_PRE) if (sk.startsWith(p) && sk.length - p.length >= 2) cands.push(sk.slice(p.length));
     for (const c of [...cands]) for (const s of ARABIZI_SUF) if (c.endsWith(s) && c.length - s.length >= 2) cands.push(c.slice(0, -s.length));
-    const hit = cands.filter(c => c.length >= 2).sort((a, b) => b.length - a.length).find(c => dict.has(c) && (c.length >= 3 || c === sk));
+    // two-consonant skeletons are ambiguous; accept them only for an unstripped
+    // token that carries an Arabizi digit-letter (5ayef), never for plain Latin words
+    const hit = cands.filter(c => c.length >= 2).sort((a, b) => b.length - a.length).find(c => dict.has(c) && (c.length >= 3 || (c === sk && /[2-9]/.test(raw))));
     if (hit) out.push(pickSense(dict.get(hit), raw));
   }
   return out.join(' ');
 }
 
 /** Everything the system should "hear" in a question: original words, Arabic concepts, implied concepts. */
+const EMOTION_WORDS = /^(upset|angry|mad|furious|anxious|afraid|scared|worried|nervous|sad|depressed|jealous|envious|guilty|ashamed|embarrassed|hurt|stressed|frustrated|lonely|bitter|resentful|offended)$/i;
+/** Removes emotion words that a negator cancels ("not angry"), so neither the router nor the concepts hear them. */
+export function maskNegatedEmotions(text) {
+  return String(text || '').replace(/\b(not|never|no longer|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|ain['’]?t|don['’]?t feel|doesn['’]?t feel|didn['’]?t feel)((?:\s+(?:really|that|very|so|even|too|feeling|feel))*)\s+([a-z]+)/gi,
+    (m, neg, fill, w) => (EMOTION_WORDS.test(w) ? `${neg}${fill}` : m));
+}
+
 export function understandQuestion(question) {
-  const q = String(question || '');
+  const q = maskNegatedEmotions(String(question || ''));
   const ar = hasArabic(q) ? arabicToConcepts(q) : '';
   const english = q.replace(/[؀-ۿ]+/g, ' ');
   const franco = arabiziToConcepts(english);

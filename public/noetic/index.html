@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>UberMind · Noetic</title>
+<link rel="stylesheet" href="noetic.css">
+</head>
+<body data-mode="explore">
+<canvas id="gl" aria-label="Noetic universe: every point is a stored record of UberMind"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="markers" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="brand"><span class="glyph" aria-hidden="true"></span><b>UberMind</b><span class="sub">Noetic</span></div>
+  <div id="level" title="Semantic level: what the current view shows"></div>
+  <div id="layouts" role="group" aria-label="Spatial structure">
+    <button data-layout="orrery" class="on" title="Orrery: Ω shells, works as filaments of their passages, Genesis nebula">Orrery</button>
+    <button data-layout="genesis" title="Genesis: the 890 founder ideas in numbered golden-angle order">Genesis</button>
+    <button data-layout="manifold" title="Lexical manifold: PCA of shared vocabulary (not meaning)">Manifold</button>
+  </div>
+</header>
+
+<nav id="modes" aria-label="Modes">
+  <button data-mode="explore" class="on"><i>◎</i><span>Explore</span></button>
+  <button data-mode="research"><i>⌕</i><span>Research</span></button>
+  <button data-mode="reason"><i>⟁</i><span>Reason</span></button>
+  <button data-mode="invent"><i>✣</i><span>Invent</span></button>
+  <button data-mode="adversarial"><i>⚔</i><span>Adversarial</span></button>
+  <button data-mode="read"><i>❡</i><span>Read</span></button>
+  <button data-mode="contemplate"><i>◌</i><span>Contemplate</span></button>
+  <button data-mode="control"><i>⚙</i><span>Control</span></button>
+</nav>
+
+<section id="panel" aria-live="polite"></section>
+<aside id="inspector" aria-live="polite"></aside>
+<div id="idle-note" hidden>Idle motion · artistic, not computation</div>
+
+<div id="boot">
+  <div class="boot-glyph" aria-hidden="true"></div>
+  <div id="boot-text">Loading the core…</div>
+  <noscript>The Noetic view needs JavaScript. The vault's Markdown files remain readable in any editor or Obsidian.</noscript>
+</div>
+
+<script>
+// Data arrives through NOETIC_LOAD so every file works from file:// with no server.
+window.NOETIC = { core: null, shards: Object.create(null), onShard: null };
+function NOETIC_LOAD(kind, key, data) {
+  if (kind === 'core') window.NOETIC.core = data;
+  else if (kind === 'shard') { window.NOETIC.shards[key] = data; if (window.NOETIC.onShard) window.NOETIC.onShard(key); }
+}
+</script>
+<script src="lib/meaning.js"></script>
+<script src="lib/executor.js"></script>
+<script src="data/core.js"></script>
+<script src="noetic.js"></script>
+</body>
+</html>

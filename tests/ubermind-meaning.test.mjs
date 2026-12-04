@@ -43,3 +43,29 @@ test('understanding benchmark: held-out sets stay above their measured floor', a
   assert.ok(t3.hit2 >= base.hit2 + 30, `meaning layer must beat words-only by 30 points (${t3.hit2} vs ${base.hit2})`);
   assert.ok(Number(t3.falseAlarms.split('/')[0]) <= 1, `false alarms ${t3.falseAlarms}`);
 });
+
+test('negated emotions are not heard; negation that is the meaning is kept', async () => {
+  const { maskNegatedEmotions } = await import('../src/ubermind-meaning.mjs');
+  const sit = q => detectSituations(understandQuestion(q).text).map(s => s.name);
+  assert.equal(maskNegatedEmotions('I am not anxious at all'), 'I am not at all');
+  assert.deepEqual(sit('I am not anxious at all'), []);
+  assert.deepEqual(sit('مش زعلان منه'), []);
+  assert.ok(sit('انا زعلان منه').includes('Emotion and manipulation'));
+  assert.ok(sit("I'm not angry, just disappointed").includes('Emotion and manipulation'));
+  assert.match(understandQuestion('the client won\'t pay').text, /unpaid|invoice/);
+});
+
+test('plain Latin words never ride a two-consonant Arabizi skeleton', async () => {
+  const { arabiziToConcepts } = await import('../src/ubermind-meaning.mjs');
+  assert.doesNotMatch(arabiziToConcepts('sabah el 5eer'), /quit|proud|equity/);
+  assert.match(arabiziToConcepts('ana 5ayef'), /afraid/);
+});
+
+test('always-on mode skips the full protocol for short questions with no situation', async () => {
+  const { needsProtocol } = await import('../scripts/ubermind-hook.mjs');
+  const general = { situations: [{ name: 'General (no specific situation detected)' }] };
+  const real = { situations: [{ name: 'Negotiation' }] };
+  assert.equal(needsProtocol('what time is it in Tokyo', general), false);
+  assert.equal(needsProtocol('what time is it in Tokyo', general, { forced: true }), true);
+  assert.equal(needsProtocol('my supplier raised prices', real), true);
+});

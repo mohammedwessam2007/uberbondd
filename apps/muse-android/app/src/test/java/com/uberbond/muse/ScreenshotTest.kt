@@ -37,7 +37,7 @@ class ScreenshotTest {
 
     private fun vm(): MuseViewModel {
         val vm = MuseViewModel(RuntimeEnvironment.getApplication())
-        vm.update(vm.settings.copy(cloudKey = "test-key", monthSpent = 0.42f, spentMonth = java.time.YearMonth.now().toString()))
+        vm.update(vm.settings.copy(cloudKey = "test-key", setupDone = true, monthSpent = 0.42f, spentMonth = java.time.YearMonth.now().toString()))
         return vm
     }
 
@@ -200,7 +200,7 @@ class ScreenshotTest {
         val vm = vm()
         compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) {
             androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
-                AccessBanner(vm)
+                AccessBanner(vm) {}
                 androidx.compose.foundation.layout.Column(Modifier.padding(16.dp)) { AccessSettings(vm) }
             }
         } } }
@@ -224,5 +224,11 @@ class ScreenshotTest {
         dark = false
         val vm = vm(); show(vm); compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/12-light-empty.png")
+    }
+
+    @Test fun setupScreen() {
+        val vm = vm(); vm.update(vm.settings.copy(cloudKey = "", setupDone = false))
+        compose.setContent { MuseTheme(dark = dark) { Surface(Modifier.fillMaxSize()) { MuseApp(vm) {} } } }; compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/17-setup.png")
     }
 }

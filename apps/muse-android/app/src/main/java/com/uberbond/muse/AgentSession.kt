@@ -63,13 +63,15 @@ class AgentSession(
     val workspace: Workspace get() {
         val full = fullAccessActive
         wsCache?.let { if (it.fullAccess == full) return it }
-        val root = if (full) sharedRoot.also { migrate(it) } else privateRoot
+        val root = if (full) sharedRoot.also { it.mkdirs() } else privateRoot
+        if (full) scope.launch(kotlinx.coroutines.Dispatchers.IO) { migrate(root) }
         return Workspace(root, full).also { wsCache = it }
     }
 
     /** First switch to the shared folder: bring the private workspace along. */
     private fun migrate(to: File) {
-        if (to.exists() && to.list()?.isNotEmpty() == true) return
+        // runs off the main thread: copying a big private workspace used to freeze the screen right after granting access
+        if (to.list()?.isNotEmpty() == true) return
         runCatching { if (privateRoot.isDirectory) privateRoot.copyRecursively(to, overwrite = false) else to.mkdirs() }
     }
 

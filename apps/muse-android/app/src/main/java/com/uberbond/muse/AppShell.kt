@@ -23,13 +23,13 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class Page(val title: String) { CHAT("Muse"), PLUGINS("Plugins"), CHARACTERS("Characters"), KNOWLEDGE("Knowledge"), STUDIO("Creative studio"), SAVED("Saved"), SETTINGS("Settings") }
+enum class Page(val title: String) { CHAT("Muse"), PLUGINS("Plugins"), CHARACTERS("Characters"), KNOWLEDGE("Knowledge"), STUDIO("Creative studio"), SAVED("Saved"), SETTINGS("Settings"), SETUP("Setup") }
 
 /** The whole app, laid out like a modern AI chat app: one conversation screen, a drawer with history and everything else. */
 @Composable
 fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
     val a = vm.agent
-    var page by rememberSaveable { mutableStateOf(Page.CHAT) }
+    var page by rememberSaveable { mutableStateOf(if (vm.settings.setupDone) Page.CHAT else Page.SETUP) }
     var showFiles by remember { mutableStateOf(false) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -50,7 +50,8 @@ fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
         Scaffold(containerColor = MaterialTheme.colorScheme.background) { pad ->
             Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
                 when (page) {
-                    Page.CHAT -> BrainScreen(vm, openSettings = { page = Page.SETTINGS }, openDrawer = { scope.launch { drawer.open() } })
+                    Page.CHAT -> BrainScreen(vm, openSettings = { page = Page.SETTINGS }, openDrawer = { scope.launch { drawer.open() } }, openSetup = { page = Page.SETUP })
+                    Page.SETUP -> SetupScreen(vm) { page = Page.CHAT }
                     Page.PLUGINS -> PluginsContent(vm) { page = Page.CHAT }
                     else -> Column(Modifier.fillMaxSize()) {
                         PageHeader(page.title) { page = Page.CHAT }
@@ -60,7 +61,7 @@ fun MuseApp(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
                                 Page.SAVED -> VaultScreen(vm)
                                 Page.CHARACTERS -> CharactersContent(vm) { page = Page.CHAT }
                                 Page.KNOWLEDGE -> KnowledgeContent(vm)
-                                Page.SETTINGS -> SettingsScreen(vm, applySecure)
+                                Page.SETTINGS -> SettingsScreen(vm, applySecure, openSetup = { page = Page.SETUP })
                                 else -> {}
                             }
                         }

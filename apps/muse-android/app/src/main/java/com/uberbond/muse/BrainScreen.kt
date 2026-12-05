@@ -99,7 +99,7 @@ private val SUGGESTIONS_CHAT = listOf("Tell me something wild that happened this
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> Unit = {}) {
+fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> Unit = {}, openSetup: () -> Unit = {}) {
     val a = vm.agent
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var input by rememberSaveable { mutableStateOf("") }
@@ -165,7 +165,7 @@ fun BrainScreen(vm: MuseViewModel, openSettings: () -> Unit, openDrawer: () -> U
             }
         }
 
-        AccessBanner(vm)
+        AccessBanner(vm, openSetup)
         // ---- plan approval (Plan mode) and the live checklist (todo_write), like Claude Code
         a.pendingPlan?.let { if (!a.running) PlanCard(onApprove = a::approvePlan, onRevise = a::rejectPlan) }
         if (a.todos.isNotEmpty()) TodoPanel(a.todos)

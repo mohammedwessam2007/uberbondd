@@ -265,13 +265,14 @@ private val MODEL_GUIDE = listOf(
 )
 
 @Composable
-internal fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit) {
+internal fun SettingsScreen(vm: MuseViewModel, applySecure: (Boolean) -> Unit, openSetup: () -> Unit = {}) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val s = vm.settings
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickModel) }
     val criticPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(vm::pickCritic) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Section("Computer access")
+        OutlinedButton(onClick = openSetup, Modifier.fillMaxWidth()) { Text("Open setup checklist") }
         AccessSettings(vm)
         Section("Brain (cloud, pay-as-you-go)")
         Text("Your key stays in this app's private storage and is sent only to the API address below.", style = MaterialTheme.typography.bodySmall)

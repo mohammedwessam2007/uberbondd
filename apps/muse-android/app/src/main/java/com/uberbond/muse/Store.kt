@@ -67,6 +67,7 @@ data class Settings(
     val roleImage: String = "z-image-turbo",
     /** Your name in roleplay ({{user}}). */
     val userName: String = "User",
+    val setupDone: Boolean = false,
 ) {
     fun roles() = AgentRoles(roleBrain.trim(), roleCoder.trim(), roleScientist.trim(), roleWriter.trim(), roleCritic.trim(),
         roleSwarm.split(',').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { AgentRoles().swarm })
@@ -139,6 +140,7 @@ class Store(private val ctx: Context) {
             fullAccess = prefs.getBoolean("fullAccess", d.fullAccess),
             roleImage = prefs.getString("roleImage", d.roleImage)!!,
             userName = prefs.getString("userName", d.userName)!!,
+            setupDone = prefs.getBoolean("setupDone", d.setupDone),
         )
     }
 
@@ -163,7 +165,7 @@ class Store(private val ctx: Context) {
             .putString("roleBrain", s.roleBrain).putString("roleCoder", s.roleCoder).putString("roleScientist", s.roleScientist)
             .putString("roleWriter", s.roleWriter).putString("roleCritic", s.roleCritic).putString("roleSwarm", s.roleSwarm)
             .putString("marginaliaKey", s.marginaliaKey).putBoolean("paidWebSearch", s.paidWebSearch)
-            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls).putBoolean("fullAccess", s.fullAccess).putString("roleImage", s.roleImage).putString("userName", s.userName)
+            .putBoolean("mcpBuiltins", s.mcpBuiltins).putString("mcpUrls", s.mcpUrls).putBoolean("fullAccess", s.fullAccess).putString("roleImage", s.roleImage).putString("userName", s.userName).putBoolean("setupDone", s.setupDone)
             .apply()
     }
 

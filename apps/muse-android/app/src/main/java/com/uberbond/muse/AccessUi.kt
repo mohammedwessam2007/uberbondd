@@ -6,6 +6,7 @@ import android.provider.Settings as AndroidSettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -31,20 +32,114 @@ fun rememberResumeTick(): Int {
 
 private fun allFilesIntent(pkg: String) = Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$pkg"))
 
-/** Banner on the Brain tab while full access is on but Android hasn't granted "All files access" yet. */
+/** Small reminder on the chat screen while setup still has steps left. */
 @Composable
-fun AccessBanner(vm: MuseViewModel) {
+fun AccessBanner(vm: MuseViewModel, openSetup: () -> Unit) {
     val ctx = LocalContext.current
     val tick = rememberResumeTick()
-    val granted = remember(tick) { vm.agent.allFilesGranted }
-    if (!vm.settings.fullAccess || granted) return
+    val left = remember(tick, vm.settings) { setupSteps(ctx, vm).count { !it.done } }
+    if (left == 0) return
     Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
         Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.PhonelinkSetup, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onTertiaryContainer)
-            Text("Give Muse full phone access", Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.titleSmall,
+            Text("Finish setup · $left left", Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onTertiaryContainer)
-            Button(onClick = { runCatching { ctx.startActivity(allFilesIntent(ctx.packageName)) } }) { Text("Allow") }
+            Button(onClick = openSetup) { Text("Open") }
         }
+    }
+}
+
+/** One thing Android makes the owner switch on by hand. */
+class SetupStep(val key: String, val title: String, val why: String, val done: Boolean, val open: () -> Unit)
+
+private fun appInfo(ctx: android.content.Context) = Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName))
+
+/** Opens a system page; adds NEW_TASK when called from a non-Activity context so it never silently fails. */
+private fun start(ctx: android.content.Context, i: Intent) {
+    if (ctx !is android.app.Activity) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { ctx.startActivity(i) }
+}
+
+/** Everything the app needs, in the order it's easiest to grant. */
+fun setupSteps(ctx: android.content.Context, vm: MuseViewModel, askNotifications: () -> Unit = {}): List<SetupStep> {
+    val s = vm.settings
+    val out = mutableListOf<SetupStep>()
+    out += SetupStep("key", "Your ${Providers.of(s.cloudBaseUrl)?.name ?: "API"} key", "So Muse can think. It stays on this phone.", s.cloudKey.isNotBlank()) {}
+    if (android.os.Build.VERSION.SDK_INT >= 33) {
+        val ok = ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        out += SetupStep("notif", "Notifications", "A ping when a long task finishes.", ok, askNotifications)
+    }
+    if (s.fullAccess) out += SetupStep("files", "All files access", "Read and write any file on the phone.", vm.agent.allFilesGranted) {
+        start(ctx, allFilesIntent(ctx.packageName))
+    }
+    out += SetupStep("screen", "Screen control", "Tap, type and swipe in other apps for you.", MuseAccessibility.instance != null) {
+        start(ctx, Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS))
+    }
+    val pm = ctx.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
+    out += SetupStep("battery", "Keep running", "Long tasks keep going when the screen is off.", pm.isIgnoringBatteryOptimizations(ctx.packageName)) {
+        start(ctx, Intent(AndroidSettings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName)))
+    }
+    return out
+}
+
+/** First-launch screen: one button walks through every switch, and it ticks itself off when you come back. */
+@Composable
+fun SetupScreen(vm: MuseViewModel, onDone: () -> Unit) {
+    val ctx = LocalContext.current
+    val tick = rememberResumeTick()
+    var permTick by remember { mutableIntStateOf(0) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permTick++ }
+    val steps = remember(tick, permTick, vm.settings) { setupSteps(ctx, vm) { ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) } }
+    val next = steps.firstOrNull { !it.done }
+    var key by remember { mutableStateOf(vm.settings.cloudKey) }
+    var triedScreen by remember { mutableStateOf(false) }
+    fun finish() { vm.update(vm.settings.copy(setupDone = true)); onDone() }
+
+    Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 20.dp, vertical = 24.dp)) {
+        Text("Get Muse ready", style = Display.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize))
+        Text("Android makes you switch these on yourself, once. Tap Continue and Muse opens each one; come back and it ticks itself off.",
+            Modifier.padding(top = 8.dp, bottom = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        steps.forEachIndexed { i, st ->
+            val current = st === next
+            Surface(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                color = if (current) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow,
+                onClick = { if (!st.done && st.key != "key") { if (st.key == "screen") triedScreen = true; st.open() } }) {
+                Column(Modifier.padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (st.done) Icon(Icons.Filled.CheckCircle, "Done", Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+                        else Surface(Modifier.size(24.dp), shape = androidx.compose.foundation.shape.CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+                            Box(contentAlignment = Alignment.Center) { Text("${i + 1}", style = MaterialTheme.typography.labelMedium) }
+                        }
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                            Text(st.title, style = MaterialTheme.typography.titleSmall)
+                            Text(st.why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    if (st.key == "key" && !st.done) {
+                        OutlinedTextField(key, { key = it.trim() }, Modifier.fillMaxWidth().padding(top = 10.dp), singleLine = true,
+                            placeholder = { Text("Paste your key") }, visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
+                        Text("Get one at venice.ai › Settings › API. Other providers are in Settings.", Modifier.padding(top = 4.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (st.key == "screen" && !st.done && current && triedScreen) {
+                        Text("Muse greyed out? Android locks this for apps installed from a file. Open App info, tap ⋮ (top right), Allow restricted settings, then Continue again.",
+                            Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall)
+                        TextButton(onClick = { runCatching { ctx.startActivity(appInfo(ctx)) } }) { Text("Open App info") }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = {
+            when {
+                next == null -> finish()
+                next.key == "key" -> if (key.isNotBlank()) vm.update(vm.settings.copy(cloudKey = key))
+                else -> { if (next.key == "screen") triedScreen = true; next.open() }
+            }
+        }, Modifier.fillMaxWidth().height(52.dp), enabled = next?.key != "key" || key.isNotBlank()) {
+            Text(if (next == null) "Start using Muse" else "Continue")
+        }
+        if (next != null) TextButton(onClick = ::finish, Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp)) { Text("Skip for now") }
     }
 }
 

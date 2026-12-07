@@ -66,7 +66,7 @@ function passageIndex(lib) {
  * trigger words widen recall; passages from works that a routed lens is built
  * on (its library edition) get a boost. Exact text is returned unchanged.
  */
-function searchPassages(lib, question, k = 6, { expand = '', boostWorks = new Set() } = {}) {
+export function searchPassages(lib, question, k = 6, { expand = '', boostWorks = new Set() } = {}) {
   const ix = passageIndex(lib);
   const qv = new Map();
   for (const w of words(question)) if (ix.idf[w]) qv.set(w, (qv.get(w) || 0) + 2 * ix.idf[w]);
@@ -125,7 +125,7 @@ export function needsProtocol(question, route, { forced = false } = {}) {
   return route.situations.some(s => !/^General/.test(s.name)) || words(question).length > 12;
 }
 
-function auditWithLibrary(answer, route, lib = loadLibrary()) {
+export function auditWithLibrary(answer, route, lib = loadLibrary()) {
   return auditAnswer(answer, route, { verifyQuote: quoteVerifier(lib.passages.map(p => p.text)) });
 }
 

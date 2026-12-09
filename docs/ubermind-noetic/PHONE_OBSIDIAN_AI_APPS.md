@@ -53,3 +53,14 @@ The 3D view and the automatic auditor are at your private link (Noetic): Reason,
   - Quotations are only for words copied exactly.
 - The full book texts are in Obsidian, not in the AI apps, because they are too large for project files. The cards carry their quotes and methods.
 - Nothing syncs automatically between the apps and Obsidian. You move text by copy and paste or Share. That is the price of using subscriptions instead of paid API keys.
+
+## The vault as a brain (Obsidian visuals)
+
+`node scripts/ubermind-brain-visuals.mjs --vault <vault>` (also run by `ubermind-vault.mjs build`) draws the vault as a nervous system, using only Obsidian's built-in features (no plugins):
+
+- `00 Home/UberMind Brain.md`: an animated neon brain and spinal cord (SVG), with a table of regions.
+- `00 Home/UberMind Brain.canvas`: the same brain as a JSON Canvas; each label opens that region's hub note.
+- `00 Home/Brain/*.md`: one hub note per region, listing its notes and the regions it signals to. The 890 founder ideas are the spine (9 segments of 100); the constitution and PHOENIX are the brainstem; the Ω layers are the thalamus; the 52 cards are the frontal lobe; Greene and Ω46 are the limbic system; falsifiers and validation are the cerebellum.
+- `.obsidian/graph.json`: graph view coloured by region (merged with existing settings); `.obsidian/snippets/ubermind-neural.css`: dark neural theme, enabled in `appearance.json`.
+
+Preview: `ubermind-brain-preview.jpg`. The anatomy is a navigation map, not a claim about neuroscience. Optional 3D graph plugins with mobile support exist (Cortex Graph, CosmoGraph 3D); check their licence and permissions before installing.

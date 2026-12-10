@@ -62,6 +62,13 @@ button,input{font:inherit;color:inherit}
 .card .links button:hover{color:#fff}
 .card .links i{width:8px;height:8px;border-radius:50%;transform:translateY(-1px)}
 .card .links small{color:var(--mute);font-size:13px;display:block}
+.card mark{background:none;color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 rgba(255,255,255,.45)}
+.card .q{font:600 22px/1.15 var(--d);letter-spacing:-.02em;margin:4px 0 4px}
+.card .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.75);margin-top:5px}
+.card .pass{border-top:1px solid var(--line);padding:10px 0;cursor:pointer;font-size:14.5px;line-height:1.55;color:#dcdce4}
+.card .pass:hover{color:#fff}
+.card .pass small{display:block;color:var(--mute);font-size:13px;margin-bottom:3px}
+.card .note{color:var(--mute);font-size:13px;margin-top:16px}
 .tip{position:fixed;z-index:7;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;max-width:280px;backdrop-filter:blur(10px)}
 .lbl{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font-size:12.5px;color:rgba(255,255,255,.82);white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 1px 8px #000,0 0 2px #000;transition:opacity .25s}
 .load{position:fixed;inset:0;display:grid;place-items:center;z-index:8;pointer-events:none;transition:opacity .6s}
@@ -92,15 +99,16 @@ button,input{font:inherit;color:inherit}
 <div class="top">
   <div class="mark">UberMind <span>Cortex</span></div>
   <div class="sp"></div>
-  <div class="search"><input id="q" type="search" placeholder="Search 106,842 records" autocomplete="off" aria-label="Search records"><div class="results" id="res" hidden></div></div>
+  <div class="search"><input id="q" type="search" placeholder="Search, or ask the brain anything" autocomplete="off" enterkeyhint="search" aria-label="Search records or ask a question"><div class="results" id="res" hidden></div></div>
   <button class="tg opt" id="sig" aria-pressed="true">Signals</button>
   <button class="tg opt" id="rot" aria-pressed="true">Rotate</button>
+  <button class="tg opt" id="tour" aria-pressed="false">Tour</button>
   <button class="tg" id="reset">Reset</button>
 </div>
 <section class="hero" id="hero">
   <h1>106,842 records.<br>One mind.</h1>
   <p>Every light is a real record from the library: book passages, the 890 founder ideas and the 52 doctrine cards, each placed in the part of the brain that does its kind of work. Signals travel the links between them.</p>
-  <div class="live" id="live">Drag to turn · pinch to zoom · tap any light to read it</div>
+  <div class="live" id="live">Ask a question and press Enter to watch it think · tap any light to read it</div>
 </section>
 <nav class="atlas" id="atlas" aria-label="Brain areas"></nav>
 <aside class="card" id="card" hidden></aside>
@@ -113,6 +121,7 @@ function NOETIC_LOAD(kind, key, data) { if (kind === 'cortex') window.NOETIC.cor
 window.NOETIC.wait = {};
 </script>
 <script src="data/cortex.js"></script>
+<script src="lib/meaning.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -429,6 +438,7 @@ function buildLines(i) {
 }
 const areaDot = a => `<i style="background:${AREAS[a].color}"></i>`;
 async function select(i, fly = true) {
+  if (i >= 0) state.trace = null;
   state.sel = i; document.body.classList.toggle('sel', i >= 0); const card = $('#card');
   if (i < 0) { card.hidden = true; setHL(state.area >= 0 ? areaMembers(state.area) : []); linCount = 0; if (fly) cam.fly = { t0: performance.now(), ms: 1100, from: { yaw: cam.yaw, dist: cam.dist, tgt: [...cam.tgt] }, to: { yaw: cam.yaw, dist: fitDistance(), tgt: [0, -0.32, -0.05] } }; return; }
   const ns = adj[i] || []; setHL(ns.map(n => n[0]), i); buildLines(i);
@@ -461,9 +471,92 @@ function search(q) {
   res.hidden = false; res.querySelectorAll('button[data-i]').forEach(b => { b.onclick = () => { res.hidden = true; select(Number(b.dataset.i)); }; }); return hits;
 }
 
+// ------------------------------------------------------------------ ask the brain: real retrieval, drawn as thought
+const STOP = new Set(CX.stopwords || []);
+const stem = w => { if (w.length <= 4) return w; const r = w.replace(/(ingly|edly|fully|ings|ing|ied|ies|ful|ed|es|ly|ments|ment|ness|ions|ion|ity|ous|ive|s)$/, ''); return (r.length >= 4 ? r : w).slice(0, 6); };
+const toks = t => (String(t).toLowerCase().match(/\p{L}+/gu) || []).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+let NIDX = null; let TOPIC = null;
+function nodeIndex() {
+  if (NIDX) return NIDX; const docs = NODES.map(n => { const tf = new Map(); const add = (s, w) => { for (const k of toks(s)) tf.set(k, (tf.get(k) || 0) + w); }; add(n[3], 3); add(n[4], 1.5); add(n[5], 1); let len = 0; for (const v of tf.values()) len += v; return { tf, len }; });
+  const df = new Map(); for (const d of docs) for (const k of d.tf.keys()) df.set(k, (df.get(k) || 0) + 1);
+  return (NIDX = { docs, df, avg: docs.reduce((a, d) => a + d.len, 0) / docs.length });
+}
+const idf = (df, n, k) => Math.log(1 + (n - (df.get(k) || 0) + 0.5) / ((df.get(k) || 0) + 0.5));
+function rankNodes(terms) {
+  const { docs, df, avg } = nodeIndex(); const out = [];
+  docs.forEach((d, i) => { let s = 0; const hit = []; for (const k of terms) { const f = d.tf.get(k); if (!f) continue; s += idf(df, docs.length, k) * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * d.len / avg)); hit.push(k); } if (s > 0) out.push({ i, s: s * (1 + 0.35 * (hit.length - 1)), hit }); });
+  return out.sort((a, b) => b.s - a.s);
+}
+function rankPassages(w, terms) {
+  const rows = window.NOETIC.shards[w.r]; if (!rows) return []; const df = new Map(); const tk = rows.map(r => { const t = toks(r[1]); const u = new Set(t); for (const k of terms) if (u.has(k)) df.set(k, (df.get(k) || 0) + 1); return t; });
+  const out = []; tk.forEach((t, k) => { let s = 0; const hit = []; for (const q of terms) { const f = t.reduce((a, x) => a + (x === q), 0); if (!f) continue; s += idf(df, rows.length, q) * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * t.length / 60)); hit.push(q); } if (s > 0) out.push({ i: w.start + k, s: s * (1 + 0.5 * (hit.length - 1)), hit }); });
+  return out.sort((a, b) => b.s - a.s).slice(0, 4);
+}
+function mark(text, hit, n = 260) {
+  const words = String(text); const re = new RegExp(`\\b(${hit.map(h => h.replace(/[^\p{L}]/gu, '')).filter(Boolean).join('|')})\\p{L}*`, 'giu');
+  const m = re.exec(words); let start = m ? Math.max(0, m.index - 90) : 0; let body = words.slice(start, start + n); if (start) body = `…${body}`; if (start + n < words.length) body += '…';
+  return esc(body).replace(new RegExp(`\\b(${hit.map(h => h.replace(/[^\p{L}]/gu, '')).filter(Boolean).join('|')})\\p{L}*`, 'giu'), x => `<mark>${x}</mark>`);
+}
+function spawnPts(A, B, t, c, strength = 1.4) {
+  const K = [(A[0] + B[0]) / 2 * 0.7, (A[1] + B[1]) / 2 * 0.7 + 0.05, (A[2] + B[2]) / 2 * 0.7]; const dur = 0.6 + (dist(A, K) + dist(K, B)) * 0.5;
+  const s = impSlot; impSlot = (impSlot + 1) % MAXI; const base = s * TRAIL * IMPF;
+  for (let k = 0; k < TRAIL; k++) impData.set([...A, ...B, ...K, t, dur, k / (TRAIL - 1), strength, ...c], base + k * IMPF);
+  gl.bindBuffer(gl.ARRAY_BUFFER, impBuf); gl.bufferSubData(gl.ARRAY_BUFFER, base * 4, impData.subarray(base, base + TRAIL * IMPF));
+}
+const nowT = () => (performance.now() - state.t0) / 1000;
+function lightTrace(top, near) { HL.fill(0); for (const i of near) HL[i] = 1; for (const i of top) HL[i] = 2; gl.bindBuffer(gl.ARRAY_BUFFER, hlBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, HL); state.dimTo = 1; }
+async function think(raw) {
+  const q = raw.trim(); if (q.length < 2) return; stopTour(); select(-1, false); state.area = -1;
+  const understood = typeof understandQuestion === 'function' ? understandQuestion(q) : { text: q };
+  const terms = [...new Set(toks(`${q} ${understood.text}`))].slice(0, 24);
+  const shown = [...new Set((`${q} ${understood.text}`.toLowerCase().match(/\p{L}+/gu) || []).filter(w => w.length > 2 && !STOP.has(w) && !/^(على|في|من|عن|الى|إلى|ازاي|ايه|اللي|انا)$/.test(w)))].slice(0, 12);
+  const card = $('#card'); document.body.classList.add('sel');
+  if (!terms.length) { card.innerHTML = `<header><span class="chip">Thinking</span><button class="x" aria-label="Close">×</button></header><div class="body"><p class="q">${esc(q)}</p><p class="sub">No searchable words in that question. Try naming a subject, a book or a decision.</p></div>`; card.hidden = false; card.querySelector('.x').onclick = () => { state.trace = null; select(-1); }; return; }
+  const ranked = rankNodes(terms).slice(0, 10); const top = ranked.map(r => r.i);
+  const near = []; for (const i of top.slice(0, 6)) for (const [j] of (adj[i] || []).slice(0, 12)) if (!top.includes(j)) near.push(j);
+  // which books to read: matched books, books linked from matched records, books whose title/author matches
+  const wscore = new Map(); const bump = (r, v) => { const w = WORKS.findIndex(x => x.r === r); if (w >= 0) wscore.set(w, (wscore.get(w) || 0) + v); };
+  ranked.forEach((r, k) => { const n = NODES[r.i]; if (n[1] === 'book') bump(n[2], 3 - k * 0.1); for (const [j] of adj[r.i] || []) if (j < N0 && NODES[j][1] === 'book') bump(NODES[j][2], 1.5 - k * 0.1); });
+  WORKS.forEach((w, wi) => { const tt = new Set(toks(`${w.title} ${w.author}`)); const h = terms.filter(k => tt.has(k)).length; if (h) wscore.set(wi, (wscore.get(wi) || 0) + 2 * h); });
+  if (CX.topics) { if (!TOPIC) TOPIC = CX.topics.map(t => new Map(t.split(' ').filter(Boolean).map(x => { const c = x.lastIndexOf(':'); return [x.slice(0, c), Number(x.slice(c + 1))]; })));
+    const ts = TOPIC.map(m => terms.reduce((a, k) => a + (m.get(k) || 0), 0) * (1 + 0.6 * (terms.filter(k => m.has(k)).length - 1))); const mx = Math.max(...ts, 1);
+    ts.forEach((v, wi) => { if (v > 0) wscore.set(wi, (wscore.get(wi) || 0) + 4 * v / mx); }); }
+  const books = [...wscore.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(e => WORKS[e[0]]);
+  state.trace = { q, top: top.length ? top : [0], passages: [] };
+  lightTrace(top, near); const t = nowT(); const cTh = [1, 1, 1]; const entry = spineAt(0.05);
+  spawnPts(entry, THAL, t, cTh, 2.2); spawnPts(spineAt(0.25), THAL, t + 0.15, cTh, 1.6);
+  top.forEach((i, k) => spawnPts(THAL, posOf(i), t + 0.8 + k * 0.12, linkColor(i, i), 1.9));
+  near.slice(0, 40).forEach((j, k) => { const from = top[k % Math.min(top.length, 6)]; if (from != null) spawn(from, j, t + 1.9 + k * 0.03, 1.2); });
+  if (top.length) { const c = top.slice(0, 6).reduce((a, i) => { const p = posOf(i); return [a[0] + p[0], a[1] + p[1], a[2] + p[2]]; }, [0, 0, 0]).map(v => v / Math.min(top.length, 6)); flyTo(c, fitDistance() * 0.86); }
+  const render = (passages, reading) => {
+    const max = ranked[0]?.s || 1;
+    card.innerHTML = `<header><span class="chip"><i style="background:#fff"></i>Thought trace</span><span class="chip">${ranked.length + passages.length} records</span><button class="x" aria-label="Close">×</button></header><div class="body">
+      <p class="q">${esc(q)}</p><p class="sub">Read as: ${shown.map(esc).join(', ')}${understood.arabic ? ' (from Arabic)' : ''}</p>
+      ${ranked.length ? `<h3>What the library holds on this</h3><div class="links">${ranked.map(r => { const x = record(r.i); return `<button data-i="${r.i}">${areaDot(x.area)}<span>${esc(x.title)}<small>${esc(x.kind)} · ${esc(AREAS[x.area].name)} · matched ${r.hit.map(esc).join(', ')}</small><div class="bar" style="width:${Math.max(6, Math.round(r.s / max * 100))}%;background:${AREAS[x.area].color}"></div></span></button>`; }).join('')}</div>` : '<p class="sub">No card, idea or book title matches yet.</p>'}
+      <h3>${reading ? `Reading ${books.length} book${books.length === 1 ? '' : 's'}…` : `Passages that answer it${books.length ? ` · from ${books.map(b => esc(b.title)).join(', ')}` : ''}`}</h3>
+      ${passages.map(p => { const x = record(p.i); return `<div class="pass" data-i="${p.i}"><small>${areaDot(x.area)} ${esc(x.title)} · ${esc(x.sub)}</small>${mark(x.text || '', p.hit)}</div>`; }).join('') || (reading ? '' : '<p class="sub">No passage in those books uses these words.</p>')}
+      <p class="note">Retrieved, not generated: every line above is a real record of the library, ranked by word match (BM25) and the library's own links. Nothing here is written by a model.</p></div>`;
+    card.hidden = false; card.querySelector('.x').onclick = () => { state.trace = null; select(-1); };
+    card.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => select(Number(b.dataset.i)); });
+  };
+  render([], books.length > 0);
+  if (!books.length) return;
+  await Promise.all(books.map(b => loadShard(b.r).catch(() => null)));
+  if (state.trace?.q !== q) return;
+  const passages = books.flatMap(b => rankPassages(b, terms)).sort((a, b) => b.s - a.s).slice(0, 8);
+  state.trace.passages = passages.map(p => p.i); state.trace.top = [...top, ...state.trace.passages];
+  lightTrace(state.trace.top, near); const t2 = nowT();
+  passages.forEach((p, k) => { const w = WORKS[workOf[p.i]]; const bi = NODES.findIndex(n => n[1] === 'book' && n[2] === w.r); spawnPts(bi >= 0 ? posOf(bi) : THAL, posOf(p.i), t2 + k * 0.15, linkColor(p.i, p.i), 2.2); });
+  render(passages, false);
+}
+// guided tour of the areas
+let tourTimer = 0; let tourK = 0;
+function stopTour() { if (!tourTimer) return; clearInterval(tourTimer); tourTimer = 0; $('#tour').setAttribute('aria-pressed', 'false'); }
+$('#tour').onclick = () => { if (tourTimer) { stopTour(); return; } $('#tour').setAttribute('aria-pressed', 'true'); state.trace = null; tourK = 0; const step = () => { state.area = -1; focusArea(tourK % AREAS.length); tourK++; }; step(); tourTimer = setInterval(step, 3800); };
+
 // ------------------------------------------------------------------ input
 const ptrs = new Map(); let dragged = 0; let pinch0 = 0;
-cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); dragged = 0; state.idle = performance.now(); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+cv.addEventListener('pointerdown', e => { stopTour(); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); dragged = 0; state.idle = performance.now(); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
 cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) { hover(e); return; } const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptrs.size === 1) { const dx = e.clientX - prev[0]; const dy = e.clientY - prev[1]; dragged += Math.abs(dx) + Math.abs(dy); cam.vy = -dx * 0.0055; cam.vp = dy * 0.004; cam.yaw += cam.vy; cam.pitch = Math.max(-1.2, Math.min(1.2, cam.pitch + cam.vp)); state.idle = performance.now(); }
@@ -480,9 +573,9 @@ function pick(cx, cy, rad) {
   return best;
 }
 let hoverT = 0; function hover(e) { if (e.pointerType !== 'mouse') return; const now = performance.now(); if (now - hoverT < 90) return; hoverT = now; const i = pick(e.clientX, e.clientY, 10); const tip = $('#tip'); if (i < 0) { tip.hidden = true; return; } const r = record(i); tip.innerHTML = `${esc(r.title)}<br><span style="color:var(--mute)">${esc(r.kind)} · ${esc(AREAS[r.area].name)}</span>`; tip.style.left = `${e.clientX + 14}px`; tip.style.top = `${e.clientY + 14}px`; tip.hidden = false; }
-function reset() { select(-1, false); state.area = -1; $('#atlas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#q').value = ''; search(''); cam.fly = { t0: performance.now(), ms: 1200, from: { yaw: cam.yaw, dist: cam.dist, tgt: [...cam.tgt] }, to: { yaw: cam.yaw, dist: fitDistance(), tgt: [0, -0.32, -0.05] } }; }
+function reset() { stopTour(); state.trace = null; select(-1, false); state.area = -1; $('#atlas').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#q').value = ''; search(''); cam.fly = { t0: performance.now(), ms: 1200, from: { yaw: cam.yaw, dist: cam.dist, tgt: [...cam.tgt] }, to: { yaw: cam.yaw, dist: fitDistance(), tgt: [0, -0.32, -0.05] } }; }
 $('#q').addEventListener('input', e => search(e.target.value));
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('#res button[data-i]'); if (b) b.click(); } if (e.key === 'Escape') { e.target.value = ''; search(''); } });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#res').hidden = true; think(e.target.value); e.target.blur(); } if (e.key === 'Escape') { e.target.value = ''; search(''); } });
 const tog = (id, key) => { const b = $(id); b.onclick = () => { state[key] = !state[key]; b.setAttribute('aria-pressed', String(state[key])); }; b.setAttribute('aria-pressed', String(state[key])); };
 tog('#sig', 'signals'); tog('#rot', 'rotate'); $('#reset').onclick = reset;
 addEventListener('keydown', e => { if (e.key === 'Escape' && state.sel >= 0) select(-1); });
@@ -509,7 +602,7 @@ function draw(t) {
   gl.uniform1f(COMP.u.uExp, 1.85); gl.uniform1f(COMP.u.uBloom, 0.5); gl.uniform1f(COMP.u.uT, t % 100); gl.uniform2f(COMP.u.uRes, W, H); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function updateLabels() {
-  const box = $('#labels'); if (RENDER) return; if (!box.children.length) box.innerHTML = AREAS.map(a => `<div class="lbl">${esc(a.name)}</div>`).join('');
+  const box = $('#labels'); if (RENDER) return; if (!box.children.length) box.innerHTML = AREAS.map(a => `<div class="lbl"><b style="font-weight:600">${esc(a.name)}</b><br><span style="color:#c9c9d3">${esc(a.role)} · ${areaCount[AREAS.indexOf(a)].toLocaleString('en-US')} records</span></div>`).join('');
   const e = eye(); [...box.children].forEach((el, a) => { const c = ANCH[a]; if (!c || state.grow < 0.95) { el.style.opacity = 0; return; }
     const p = c.p; const m = VP; const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; const toEye = nrm(sub(e, p)); const facing = AREAS[a].id === 'spine' || AREAS[a].id === 'brainstem' ? 0.6 : dotv(toEye, nrm([p[0], 0, 0])) + 0.25;
     if (w < 0.1) { el.style.opacity = 0; return; } const x = ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * 0.5 + 0.5) * W / DPR; const y = (1 - ((m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * 0.5 + 0.5)) * H / DPR;
@@ -524,6 +617,7 @@ function loop(now) {
   if (state.grow < 1.2) state.grow = Math.min(1.2, state.grow + dt / 6.5);
   state.dim += (state.dimTo - state.dim) * Math.min(1, dt * 5);
   stepCamera(now, dt); frameCamera(); ambientSignals(t, state.grow);
+  if (state.trace && state.sel < 0 && Math.floor(t * 7) !== Math.floor((t - dt) * 7)) { const T = state.trace.top; const a = T[Math.floor(Math.random() * T.length)]; const b = T[Math.floor(Math.random() * T.length)]; if (a !== b) spawn(a, b, t, 1.5); }
   if (state.sel >= 0 && (adj[state.sel] || []).length && Math.floor(t * 6) !== Math.floor((t - dt) * 6)) { const ns = adj[state.sel]; const j = ns[Math.floor(Math.random() * ns.length)][0]; spawn(Math.random() < 0.5 ? state.sel : j, state.sel === j ? j : (Math.random() < 0.5 ? j : state.sel), t, 1.4); }
   draw(t); updateLabels();
   frames++; ftAcc += dt; if (frames === 90) { if (ftAcc / frames > 0.03 && scale > 0.55) { scale *= 0.82; resize(); } frames = 0; ftAcc = 0; }

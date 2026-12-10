@@ -46,3 +46,17 @@ export const areaOfWork = id => WORK_AREA[id] || DEFAULT_AREA;
 
 /** Spinal colour for a founder idea by its Ω group (brain.json region index 0-4), else founder white. */
 export const IDEA_COLORS = ['#ffb86b', '#ff6a5c', '#8fe36b', '#39d0c4', '#b46bff'];
+
+// Tokenizer shared with public/noetic/cortex.html (the page carries an identical copy; a test checks it).
+export const STOPWORDS = 'the a an and or of to in on for with is are was were be been it its this that these those i me my we you your he she they them his her what which who whom how why when where do does did can could should would will shall may might not no yes as at by from into about than then so if but any all some more most very just also there here have has had get got make made want need way ways thing things good better best high higher low lower big bigger small more less much many new really feel like know think one two use using upon unto thou thee thy shall said say says'.split(' ');
+const STOP = new Set(STOPWORDS);
+export const stem = w => { if (w.length <= 4) return w; const r = w.replace(/(ingly|edly|fully|ings|ing|ied|ies|ful|ed|es|ly|ments|ment|ness|ions|ion|ity|ous|ive|s)$/, ''); return (r.length >= 4 ? r : w).slice(0, 6); };
+export const toks = t => (String(t).toLowerCase().match(/\p{L}+/gu) || []).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+
+/** Topic signature per book: its most distinctive stems (tf·idf across books), for choosing which books to read. */
+export function workTopics(texts, keep = 400) {
+  const tfs = texts.map(t => { const m = new Map(); for (const k of toks(t)) m.set(k, (m.get(k) || 0) + 1); return m; });
+  const df = new Map(); for (const m of tfs) for (const k of m.keys()) df.set(k, (df.get(k) || 0) + 1);
+  return tfs.map(m => { let tot = 0; for (const v of m.values()) tot += v; const sc = [...m.entries()].filter(([, v]) => v >= 3).map(([k, v]) => [k, (v / tot) * Math.log(1 + texts.length / df.get(k))]);
+    sc.sort((a, b) => b[1] - a[1]); const top = sc.slice(0, keep); const mx = top[0]?.[1] || 1; return top.map(([k, v]) => `${k}:${Math.max(1, Math.round(v / mx * 99))}`).join(' '); });
+}

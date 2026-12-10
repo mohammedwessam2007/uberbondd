@@ -15,6 +15,7 @@
 // outside this repository.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { installBrainVisuals } from '../src/ubermind-brain-visuals.mjs';
+import { installVaultIntelligence } from '../src/ubermind-vault-intelligence.mjs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPersonalLibrary } from '../src/ubermind-personal-library.mjs';
@@ -117,8 +118,10 @@ writeFileSync(join(out, 'brain.json'), JSON.stringify(brain));
 console.log(`brain: ${brain.nodes.length} nodes, ${brain.links.length} links -> ${join(out, 'UberMind Brain.html')}`);
 const { cortex } = buildNoeticApp(out, { brain });
 installBrainVisuals(out, { cortex });
+const intelligence = installVaultIntelligence(out);
 for (const c of result.checks) console.log(`${mark(c)}  ${c.name} — ${c.detail}`);
 console.log(`\n${result.passed} passed, ${result.failed} failed, ${result.informational} informational`);
 console.log(`counts: ${JSON.stringify(counts)}`);
+console.log(`intelligence: ${JSON.stringify(intelligence)}`);
 console.log(`vault: ${out}`);
 process.exit(result.ok ? 0 : 1);

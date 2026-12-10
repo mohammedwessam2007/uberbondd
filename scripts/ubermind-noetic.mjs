@@ -20,7 +20,7 @@ export function buildNoeticApp(vault, { brain = null, log = console.log } = {}) 
   for (const [r, body] of shardFiles) writeFileSync(join(out, 'data', 'p', `${r}.js`), asLoader('shard', r, body));
   writeFileSync(join(out, 'data', 'core.js'), asLoader('core', 'core', JSON.stringify(core)));
   // the live cortex (cortex.html): one light per record; passage text stays in the shards
-  const cortex = buildCortexData(core);
+  const cortex = buildCortexData(core, r => (shardFiles.has(r) ? JSON.parse(shardFiles.get(r)) : null));
   writeFileSync(join(out, 'data', 'cortex.js'), cortexLoader(cortex));
   const strip = f => readFileSync(join(repoRoot, 'src', f), 'utf8').replace(/^export /gm, '').replace(/^import .*$/gm, '');
   writeFileSync(join(out, 'lib', 'meaning.js'), `// generated from src/ubermind-meaning.mjs\n${strip('ubermind-meaning.mjs')}`);

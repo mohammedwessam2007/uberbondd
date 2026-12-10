@@ -115,8 +115,8 @@ writeFileSync(join(out, 'UberMind Brain.html'), brainTemplate
   .replace(/<script id="ubermind-meaning">[^<]*<\/script>/, () => `<script id="ubermind-meaning">${meaningJs}</script>`));
 writeFileSync(join(out, 'brain.json'), JSON.stringify(brain));
 console.log(`brain: ${brain.nodes.length} nodes, ${brain.links.length} links -> ${join(out, 'UberMind Brain.html')}`);
-buildNoeticApp(out, { brain });
-installBrainVisuals(out);
+const { cortex } = buildNoeticApp(out, { brain });
+installBrainVisuals(out, { cortex });
 for (const c of result.checks) console.log(`${mark(c)}  ${c.name} — ${c.detail}`);
 console.log(`\n${result.passed} passed, ${result.failed} failed, ${result.informational} informational`);
 console.log(`counts: ${JSON.stringify(counts)}`);

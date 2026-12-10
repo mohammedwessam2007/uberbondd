@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1417 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1425 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 218
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 226
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
@@ -378,6 +378,8 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`finite-closure-tribunal.test.mjs`](../../tests/finite-closure-tribunal.test.mjs) — Tests finite-closure-tribunal, execution-leaf-graph-receipt-digest (9 tests — e.g. "finite engineering may reach 100 while runtime commercial life ASI and frontier remain separate")
 - [`finite-completion-seed.test.mjs`](../../tests/finite-completion-seed.test.mjs) — Tests uberbond-finite-completion-seed, github-relay (5 tests — e.g. "exact canonical finite closure emits no task")
 - [`tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt`](../../tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt) — Frozen excerpt of server.mjs Infinite Opus admin routes (capital campaigns, franchises, contexts) at the retired Crown inventory guard. · **Use:** Fixture for retired startup-guard regression test
+- [`tests/fixtures/ubermind-chat-export-chatgpt.json`](../../tests/fixtures/ubermind-chat-export-chatgpt.json) — Partner talk _(matched by name only)_
+- [`tests/fixtures/ubermind-chat-note.md`](../../tests/fixtures/ubermind-chat-note.md) — date: 2025-03-01 _(matched by name only)_
 - [`tests/fixtures/ubermind-understanding-bench.json`](../../tests/fixtures/ubermind-understanding-bench.json) _(matched by name only)_
 - [`frontier-assimilation-tournament.test.mjs`](../../tests/frontier-assimilation-tournament.test.mjs) — Tests frontier-assimilation-tournament (0 tests — e.g. "Frontier Assimilation Tournament ranks independently judged candidates as research candidates only")
 - [`frontier-capability-closure-router.test.mjs`](../../tests/frontier-capability-closure-router.test.mjs) — Tests frontier-capability-closure-router (8 tests — e.g. "source-only primitive is routed to runtime evidence before any later maturity claim")
@@ -513,7 +515,9 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-55-agent-mesh-total-cost.test.mjs`](../../tests/ubermind-55-agent-mesh-total-cost.test.mjs) — Tests ubermind-55-agent-mesh-total-cost (13 tests — e.g. "W37 no reuse and no agents reproduces W36 $3.66 mix")
 - [`ubermind-55-family-subscription-price-proxy.test.mjs`](../../tests/ubermind-55-family-subscription-price-proxy.test.mjs) — Tests ubermind-55-family-subscription-price-proxy (13 tests — e.g. "W36 official API tariffs: all Opus reference geometry costs 8 USD")
 - [`ubermind-890-evidence-flywheel.test.mjs`](../../tests/ubermind-890-evidence-flywheel.test.mjs) — Tests ubermind-890-evidence-flywheel, ubermind-890-evidence-cycle (19 tests — e.g. "complete literal universe 890/890 ten SHA-validated shards with material donor lineage")
+- [`ubermind-ai-pack.test.mjs`](../../tests/ubermind-ai-pack.test.mjs) — 2 tests — e.g. "AI-app instructions fit a project/Gem instructions box and keep the UberMind contract" _(matched by name only)_
 - [`ubermind-architecture-atlas.test.mjs`](../../tests/ubermind-architecture-atlas.test.mjs) — Tests UberMind 890/Jev/all-models routing atlas keeps 890 ideas hash-bound, covers registered models, mirrors Mermaid diagrams. · **Use:** Validate UberMind architecture atlas
+- [`ubermind-brain-visuals.test.mjs`](../../tests/ubermind-brain-visuals.test.mjs) — 6 tests — e.g. "svg is deterministic, well formed and the canvas background is static" _(matched by name only)_
 - [`ubermind-certified-work-batch.test.mjs`](../../tests/ubermind-certified-work-batch.test.mjs) — Tests semantic-closure-kernel, decision-franchise (6 tests — e.g. "materializes 1024 bounded distinct responses with just two independently cross-checked states")
 - [`ubermind-cheapest-eligible-reference.test.mjs`](../../tests/ubermind-cheapest-eligible-reference.test.mjs) — Tests ubermind-cheapest-eligible-reference (8 tests — e.g. "same Opus model permits cheaper batch only when workload can wait")
 - [`ubermind-claude-ai-skill-pack.test.mjs`](../../tests/ubermind-claude-ai-skill-pack.test.mjs) — Tests ubermind-claude-ai-skill-pack (3 tests — e.g. "shipped claude.ai skill passes validation")
@@ -521,6 +525,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-cognitive-exchange.test.mjs`](../../tests/ubermind-cognitive-exchange.test.mjs) — Tests ubermind-cognitive-exchange (6 tests — e.g. "UberMind refuses unbounded cognition stakes")
 - [`ubermind-cognitive-residual-economics.test.mjs`](../../tests/ubermind-cognitive-residual-economics.test.mjs) — Tests ubermind-cognitive-residual-economics (8 tests — e.g. "W24 50 percent assumed certified reuse + same Opus batch/cache + $0.20 proof = $1.56")
 - [`ubermind-conditional-agent-optimizer.test.mjs`](../../tests/ubermind-conditional-agent-optimizer.test.mjs) — Tests ubermind-conditional-agent-optimizer (13 tests — e.g. "W38 defaults count precise expected and worst-case scout/reviewer overhead")
+- [`ubermind-cortex.test.mjs`](../../tests/ubermind-cortex.test.mjs) — 3 tests — e.g. "atlas: unique areas, every mapped work lands in a real area" _(matched by name only)_
 - [`ubermind-eval.test.mjs`](../../tests/ubermind-eval.test.mjs) — 2 tests — e.g. "statistics: Wilson interval, exact sign test, Brier calibration" _(matched by name only)_
 - [`ubermind-exact-source-work.test.mjs`](../../tests/ubermind-exact-source-work.test.mjs) — Tests ubermind-exact-source-work (7 tests — e.g. "resolves a bounded actual JSON-source workload with exact output receipts")
 - [`ubermind-executor.test.mjs`](../../tests/ubermind-executor.test.mjs) — 8 tests — e.g. "EQ lenses are well-formed, unique and honest about evidence and rights" _(matched by name only)_
@@ -528,6 +533,9 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-five-percent-compression-gate.test.mjs`](../../tests/ubermind-five-percent-compression-gate.test.mjs) — Tests ubermind-five-percent-compression-gate (12 tests — e.g. "W35 95% exact reuse with no overhead reaches 5% modeled, not measured")
 - [`ubermind-five-percent-native-preflight.test.mjs`](../../tests/ubermind-five-percent-native-preflight.test.mjs) — Tests ubermind-five-percent-compression-gate (7 tests — e.g. "W35 script executes existing verified source work, not new API tool")
 - [`ubermind-jev-pending-doctor.test.mjs`](../../tests/ubermind-jev-pending-doctor.test.mjs) — Tests ubermind-jev-pending-doctor (6 tests — e.g. "empty work cache reports zero verified unresolved calls with no provider effect")
+- [`ubermind-living-gaps.test.mjs`](../../tests/ubermind-living-gaps.test.mjs) — 6 tests — e.g. "chat import: only the founder\" _(matched by name only)_
+- [`ubermind-living.test.mjs`](../../tests/ubermind-living.test.mjs) — 11 tests — e.g. "a routed question becomes a decision with what was selected and a follow-up date" _(matched by name only)_
+- [`ubermind-mcp-server.test.mjs`](../../tests/ubermind-mcp-server.test.mjs) — 1 test — e.g. "UberMind connector: auth, MCP handshake, route → audit → forecast → outcome, library reads, Obsidian mirror" _(matched by name only)_
 - [`ubermind-meaning.test.mjs`](../../tests/ubermind-meaning.test.mjs) — 8 tests — e.g. "Egyptian and MSA Arabic are understood as English concepts" _(matched by name only)_
 - [`ubermind-noetic.test.mjs`](../../tests/ubermind-noetic.test.mjs) — 7 tests — e.g. "compileNoetic keeps every record, splits passages into one shard per work, ids unique" _(matched by name only)_
 - [`ubermind-operational-work-scoreboard.test.mjs`](../../tests/ubermind-operational-work-scoreboard.test.mjs) — Tests infinite-opus-scoreboard (3 tests — e.g. "never self-promote caller-asserted financial models to an economic result")

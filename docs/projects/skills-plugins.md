@@ -6,7 +6,7 @@ Project skills under `.claude/skills`, UberSkills registry, plugins, Task Observ
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**130 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**131 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -30,7 +30,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:apply` · `npm run capabilities:cos` · `npm run capabilities:doctor` · `npm run test:external-capabilities`
 
-## Standing documents (31)
+## Standing documents (32)
 
 - [`.claude/skills/agent-reach/references/search.md`](../../.claude/skills/agent-reach/references/search.md) — Agent Reach reference for public web search: run doctor first, preserve query/URL/date/evidence class, no access bypass. · **Use:** rules for public search via Agent Reach
 - [`.claude/skills/agent-reach/references/social.md`](../../.claude/skills/agent-reach/references/social.md) — Agent Reach reference for public social/community sources: no login automation, cookies, posting or contact inference; stop at REVIEW if auth required. · **Use:** rules for buyer-language and trend research on social platforms
@@ -57,6 +57,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`.claude/skills/uberbond-orchestrator/SKILL.md`](../../.claude/skills/uberbond-orchestrator/SKILL.md) — Skill selecting DIRECT, FABLE_GRAPH, SWARM or RECURSIVE_SWARM mode with a node contract (ownership, deps, verification, stop condition). · **Use:** structure complex multi-agent engineering work
 - [`.claude/skills/ubermind-adversarial-resilience/SKILL.md`](../../.claude/skills/ubermind-adversarial-resilience/SKILL.md) — Omega51 skill: plan-falsifier-repair-test loop, owned dependency graph audit via ubermind-omega51-evidence, calibrated organizational forecasts. · **Use:** adversarial review and resilience analysis of strategies
 - [`.claude/skills/ubermind-lean/SKILL.md`](../../.claude/skills/ubermind-lean/SKILL.md) — Omega12 playbook for minimizing actual Claude Pro usage per mission, with Omega20 claude.ai port and Omega42 agent-tree console pointers. · **Use:** quota-efficient Claude Code workflow for UberBond missions
+- [`.claude/skills/ubermind-living/SKILL.md`](../../.claude/skills/ubermind-living/SKILL.md) — UberMind living ledger _(matched by name only)_
 - [`.claude/skills/wallbreaker/SKILL.md`](../../.claude/skills/wallbreaker/SKILL.md) — Skill instructing how to compile a wall, generate mechanism tournaments and call src/wallbreaker.mjs with verified Genome atom IDs. · **Use:** unstick repeatedly failing missions
 - [`integrations/claude-ai/ubermind-lean/SKILL.md`](../../integrations/claude-ai/ubermind-lean/SKILL.md) — Portable claude.ai version of the ubermind-lean skill: environment limits, recovery order, 890 corpus usage · **Use:** skill text loaded in claude.ai for UberBond work
 - [`plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md`](../../plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md) — Skill document for the PHOENIX operator: verify repo and main, check the cos operator status, page waves, zero-effect search and mission contracts. · **Use:** Guides an agent on operating PHOENIX capabilities.

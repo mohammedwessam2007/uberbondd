@@ -6,7 +6,7 @@ Claude Code project config and executors, ChatGPT project importer, MCP registra
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**86 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**90 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -27,7 +27,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`docs/handoffs/UBERMIND_W29_LEAN_STARTUP_IMPORTS_2026-10-09.md`](../handoffs/UBERMIND_W29_LEAN_STARTUP_IMPORTS_2026-10-09.md) — 2026-10-09 · Receipt of measured reduction of root CLAUDE.md unconditional imports by moving two large Winnr mission prompts to conditional reading; 39.84% source-byte cut. · **Use:** Evidence of the lean startup import change and its limits.
 - [`docs/handoffs/UBERMIND_W30_HOT18_CONDITIONAL_FACTORY_2026-10-09.md`](../handoffs/UBERMIND_W30_HOT18_CONDITIONAL_FACTORY_2026-10-09.md) — 2026-10-09 · Handoff for W30 moving the software-factory prompt and the Aug-30 resume doc from unconditional imports to mandatory conditional reads, with blob hashes. · **Use:** Records the second lean-startup import change preserving full source.
 
-## Standing documents (15)
+## Standing documents (16)
 
 - [`integrations/claude-ai/README.md`](../../integrations/claude-ai/README.md) — README listing the claude.ai skill zip, project instructions and skill source plus rebuild/test commands · **Use:** explains how to install UberMind into claude.ai
 - [`.claude/agents/ubermind-haiku-scout.md`](../../.claude/agents/ubermind-haiku-scout.md) — Haiku subagent definition limited to Read/Grep/Glob, omitting CLAUDE.md, returning at most 8 evidence lines for bounded source lookups. · **Use:** cheap read-only source lookup to save main-session context
@@ -39,6 +39,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`.claude/skills/claude-automation-recommender/references/subagent-templates.md`](../../.claude/skills/claude-automation-recommender/references/subagent-templates.md) — Reference on subagent patterns (reviewer, security, tests) with minimum-tool rule and no authority from subagent prose. · **Use:** designing bounded Claude subagents
 - [`.claude/skills/claude-automation-recommender/SKILL.md`](../../.claude/skills/claude-automation-recommender/SKILL.md) — Read-only adaptation of Anthropic claude-code-setup that recommends hooks, subagents, skills, plugins and MCP servers after dedupe against UberBond. · **Use:** audit Claude Code setup for automation gaps
 - [`.claude/skills/ubermind-lean/SKILL.md`](../../.claude/skills/ubermind-lean/SKILL.md) — Omega12 playbook for minimizing actual Claude Pro usage per mission, with Omega20 claude.ai port and Omega42 agent-tree console pointers. · **Use:** quota-efficient Claude Code workflow for UberBond missions
+- [`.claude/skills/ubermind-living/SKILL.md`](../../.claude/skills/ubermind-living/SKILL.md) — UberMind living ledger _(matched by name only)_
 - [`.codex/skills/uberbond-orchestrator/SKILL.md`](../../.codex/skills/uberbond-orchestrator/SKILL.md) — Codex variant of the orchestrator skill: Codex validates planner graphs, node ownership and verification before dispatch. · **Use:** multi-agent coding orchestration under Codex
 - [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) — Copilot compatibility pointer to AI_START_HERE, AGENTS, universal context protocol and brain/context-universe commands. · **Use:** bootstrap GitHub Copilot into canonical context
 - [`integrations/claude-ai/PROJECT_INSTRUCTIONS.md`](../../integrations/claude-ai/PROJECT_INSTRUCTIONS.md) — Claude.ai Project custom instructions for UberMind Omega20: truth rules, recovery order, single-pass routing, Reality Court check · **Use:** paste into the UberBond claude.ai Project
@@ -79,11 +80,12 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`src/phoenix-native-cli-health.mjs`](../../src/phoenix-native-cli-health.mjs) — Inspects native CLI authentication health without copying stdout/stderr into receipts · **Use:** check assistant CLI auth status safely for PHOENIX _(tested; imported by 1)_
 - [`src/uber-socket-runtime.mjs`](../../src/uber-socket-runtime.mjs) — Singleton Uber Socket runtime wiring OpenAI conversation adapter, project mesh, content fabric, backplane, whole-brain orchestrator, ChatGPT importer and transport guard · **Use:** boot and reload the Uber Socket service _(imported by 2)_
 
-## Scripts (4)
+## Scripts (5)
 
 - [`scripts/sovereign-founder-console-server.mjs`](../../scripts/sovereign-founder-console-server.mjs) — Founder console HTTP server: unauthenticated shell only, all data and control APIs need Bearer auth, uses model executor for dialogue. · **Use:** Server behind the founder console UI.
 - [`scripts/uberbond-mcp.mjs`](../../scripts/uberbond-mcp.mjs) — MCP stdio server exposing UberBond tools (state, relay) to Claude via the project directory. · **Use:** Claude Code integration of UberBond tools.
 - [`scripts/ubermind-claude-ai-skill-pack.mjs`](../../scripts/ubermind-claude-ai-skill-pack.mjs) — Validates and zips the ubermind-lean skill for claude.ai upload. · **Use:** Packages the skill.
+- [`scripts/ubermind-mcp-server.mjs`](../../scripts/ubermind-mcp-server.mjs) — UberMind as a connector (remote MCP server) for the Claude and ChatGPT apps, on your normal subscriptions. _(matched by name only)_
 - [`scripts/ubermind-startup-context-audit.mjs`](../../scripts/ubermind-startup-context-audit.mjs) — Parses top-level @path imports in CLAUDE.md and reports their source byte sizes, explicitly not the tokenizer bill · **Use:** audit how much material Claude startup imports load
 
 ## Config, data, artifacts and services (12)
@@ -101,9 +103,9 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`ops/sovereign/activate-communication-center.sh`](../../ops/sovereign/activate-communication-center.sh) — Root bash script activating the communication center with llama-server and model, binding loopback or private RFC1918 address via founder-node bootstrap. · **Use:** Setup script for the local founder communication console.
 - [`plugins/phoenix-capability-bridge/plugin.json`](../../plugins/phoenix-capability-bridge/plugin.json) — Plugin manifest for phoenix-capability-bridge describing 1,560 source-backed PHOENIX designs reached through Chat On Steroids Core. · **Use:** Registers the PHOENIX capability bridge plugin.
 
-## Tests (13)
+## Tests (15)
 
-[`chatgpt-project-importer`](../../tests/chatgpt-project-importer.test.mjs) · [`chatgpt-relay-client`](../../tests/chatgpt-relay-client.test.mjs) · [`claude-code-sandbox-executor`](../../tests/claude-code-sandbox-executor.test.mjs) · [`claude-mcp`](../../tests/claude-mcp.test.mjs) · [`durable-claude-engineering-executor`](../../tests/durable-claude-engineering-executor.test.mjs) · [`github-issues-relay-client`](../../tests/github-issues-relay-client.test.mjs) · [`phoenix-native-cli-health`](../../tests/phoenix-native-cli-health.test.mjs) · [`uber-socket-cognitive-backplane`](../../tests/uber-socket-cognitive-backplane.test.mjs) · [`uber-socket-connectome-runtime`](../../tests/uber-socket-connectome-runtime.test.mjs) · [`uber-socket-durable-state`](../../tests/uber-socket-durable-state.test.mjs) · [`ubermind-claude-ai-skill-pack`](../../tests/ubermind-claude-ai-skill-pack.test.mjs) · [`ubermind-omega18-precision-specialists`](../../tests/ubermind-omega18-precision-specialists.test.mjs) · [`ubermind-startup-context-audit`](../../tests/ubermind-startup-context-audit.test.mjs)
+[`chatgpt-project-importer`](../../tests/chatgpt-project-importer.test.mjs) · [`chatgpt-relay-client`](../../tests/chatgpt-relay-client.test.mjs) · [`claude-code-sandbox-executor`](../../tests/claude-code-sandbox-executor.test.mjs) · [`claude-mcp`](../../tests/claude-mcp.test.mjs) · [`durable-claude-engineering-executor`](../../tests/durable-claude-engineering-executor.test.mjs) · [`ubermind-chat-export-chatgpt.json`](../../tests/fixtures/ubermind-chat-export-chatgpt.json) · [`github-issues-relay-client`](../../tests/github-issues-relay-client.test.mjs) · [`phoenix-native-cli-health`](../../tests/phoenix-native-cli-health.test.mjs) · [`uber-socket-cognitive-backplane`](../../tests/uber-socket-cognitive-backplane.test.mjs) · [`uber-socket-connectome-runtime`](../../tests/uber-socket-connectome-runtime.test.mjs) · [`uber-socket-durable-state`](../../tests/uber-socket-durable-state.test.mjs) · [`ubermind-claude-ai-skill-pack`](../../tests/ubermind-claude-ai-skill-pack.test.mjs) · [`ubermind-mcp-server`](../../tests/ubermind-mcp-server.test.mjs) · [`ubermind-omega18-precision-specialists`](../../tests/ubermind-omega18-precision-specialists.test.mjs) · [`ubermind-startup-context-audit`](../../tests/ubermind-startup-context-audit.test.mjs)
 
 ## Frozen history
 

@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**409 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**417 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,7 +15,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 31
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 27
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 49
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 79
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 87
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 17
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 19
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 18
@@ -227,16 +227,24 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`ubermind-55-agent-mesh-doctor.mjs`](../../scripts/ubermind-55-agent-mesh-doctor.mjs) — Doctor with 55-agent mesh total cost illustrations. · **Use:** Cost illustration of agent mesh.
 - [`ubermind-55-family-price-doctor.mjs`](../../scripts/ubermind-55-family-price-doctor.mjs) — Doctor inspecting 55 family tariff scenarios and subscription price proxy. · **Use:** Price scenarios.
 - [`ubermind-890-evidence-cycle.mjs`](../../scripts/ubermind-890-evidence-cycle.mjs) — Cycle running 890 evidence flywheel and sealed reference bridge; 231/231 is an island not independent comparisons. · **Use:** Runs evidence proof cycle.
+- [`ubermind-ai-pack.mjs`](../../scripts/ubermind-ai-pack.mjs) — UberMind for the AI apps on your phone: a small set of files you upload once to a _(matched by name only)_
+- [`ubermind-ask.mjs`](../../scripts/ubermind-ask.mjs) — Ask UberMind and get the answer from YOUR subscriptions, audited and recorded. _(matched by name only)_
 - [`ubermind-bench.mjs`](../../scripts/ubermind-bench.mjs) — Measures situation understanding on tests/fixtures/ubermind-understanding-bench.json. _(matched by name only)_
+- [`ubermind-brain-visuals.mjs`](../../scripts/ubermind-brain-visuals.mjs) — Draw an existing UberMind vault as a brain and spinal cord for Obsidian. _(matched by name only)_
 - [`ubermind-cheapest-reference-doctor.mjs`](../../scripts/ubermind-cheapest-reference-doctor.mjs) — Doctor for cheapest eligible reference. · **Use:** Reference selection doctor.
 - [`ubermind-claude-ai-skill-pack.mjs`](../../scripts/ubermind-claude-ai-skill-pack.mjs) — Validates and zips the ubermind-lean skill for claude.ai upload. · **Use:** Packages the skill.
 - [`ubermind-cloud-market-doctor.mjs`](../../scripts/ubermind-cloud-market-doctor.mjs) — Doctor checking cloud market and OpenRouter catalog with provider readiness, optional live catalog. · **Use:** Checks cloud cognition resources. _(npm: `ubermind:cloud:doctor`, `ubermind:cloud:catalog`)_
 - [`ubermind-conditional-agent-doctor.mjs`](../../scripts/ubermind-conditional-agent-doctor.mjs) — Doctor for conditional agent optimizer (Omega16). · **Use:** Checks Omega16 optimizer.
+- [`ubermind-cortex-data.mjs`](../../scripts/ubermind-cortex-data.mjs) — Build Noetic/data/cortex.js (the compact data the live cortex needs) from Noetic/data/core.js. _(matched by name only)_
 - [`ubermind-eval.mjs`](../../scripts/ubermind-eval.mjs) — UberMind proof kit: does UberMind make answers (and decisions) better? _(matched by name only)_
 - [`ubermind-five-percent-preflight.mjs`](../../scripts/ubermind-five-percent-preflight.mjs) — Offline preflight that runs source-bound E1 proof execution and measures source bytes of startup context against a five-percent compression gate, no model calls · **Use:** check whether UberMind startup context compression target is met without claiming token savings
 - [`ubermind-hook.mjs`](../../scripts/ubermind-hook.mjs) — UberMind enforcement for Claude Code, plus a CLI for any other AI. _(matched by name only)_
+- [`ubermind-living.mjs`](../../scripts/ubermind-living.mjs) — UberMind living ledger CLI (Claude Code, terminal, any AI with a shell). _(matched by name only)_
+- [`ubermind-mcp-server.mjs`](../../scripts/ubermind-mcp-server.mjs) — UberMind as a connector (remote MCP server) for the Claude and ChatGPT apps, on your normal subscriptions. _(matched by name only)_
 - [`ubermind-noetic.mjs`](../../scripts/ubermind-noetic.mjs) — Builds the Noetic Singularity application into <vault>/Noetic from <vault>/brain.json. _(matched by name only)_
 - [`ubermind-public-issue-intake.mjs`](../../scripts/ubermind-public-issue-intake.mjs) — Read-only fetcher of 12 explicitly approved public GitHub issues as a workload, using the existing relay credential, with secret scrubbing and bounded concurrency · **Use:** capture public-issue tasks as untrusted UberMind/Jev evaluation workload
+- [`ubermind-serve.mjs`](../../scripts/ubermind-serve.mjs) — Serves your UberMind vault on your own Wi-Fi so your phone can open and install it. _(matched by name only)_
+- [`ubermind-setup.mjs`](../../scripts/ubermind-setup.mjs) — One command to get UberMind working on this computer, then a checklist of what is ready. _(matched by name only)_
 - [`ubermind-startup-context-audit.mjs`](../../scripts/ubermind-startup-context-audit.mjs) — Parses top-level @path imports in CLAUDE.md and reports their source byte sizes, explicitly not the tokenizer bill · **Use:** audit how much material Claude startup imports load
 - [`ubermind-strategy-brief.mjs`](../../scripts/ubermind-strategy-brief.mjs) — CLI that compiles a strategic brief by combining Omega49 source selection, Omega51 evidence and Omega52 research pointers for a question · **Use:** produce an Opus strategy microbrief from Omega doctrine sources
 - [`ubermind-vault.mjs`](../../scripts/ubermind-vault.mjs) — UberMind vault CLI. Local only: no network, no model call. _(matched by name only)_

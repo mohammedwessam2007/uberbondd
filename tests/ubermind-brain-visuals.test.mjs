@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { brainSvg, brainCanvas, installBrainVisuals, REGIONS, SEGMENTS, lobeAt, CANVAS, HERO, SVG_CANVAS, SVG_LABELED, BRAIN_DIR } from '../src/ubermind-brain-visuals.mjs';
+import { brainSvg, brainCanvas, installBrainVisuals, REGIONS, SEGMENTS, lobeAt, CANVAS, HERO, SVG_CANVAS, SVG_LABELED, BRAIN_DIR, VIDEO, POSTER, CANVAS_IMG, DEFAULT_MEDIA, readMedia } from '../src/ubermind-brain-visuals.mjs';
+import { AREAS } from '../src/ubermind-cortex-atlas.mjs';
 
 function fixture() {
   const v = mkdtempSync(join(tmpdir(), 'ubm-brain-'));
@@ -44,7 +45,7 @@ test('canvas follows JSON Canvas 1.0: unique ids, edges between real nodes, one 
 
 test('install writes resolvable notes, merges settings and is idempotent', () => {
   const v = fixture();
-  const { counts } = installBrainVisuals(v); installBrainVisuals(v);
+  const { counts } = installBrainVisuals(v, { media: null }); installBrainVisuals(v, { media: null });
   assert.equal(counts.frontal, 2); assert.equal(counts['spine-l1'], 2); assert.equal(counts.hippocampus, 1, 'raw archive sources are not listed');
   assert.equal(counts.amygdala, 2, 'missing sources + Ω51 layer');
   for (const rel of [CANVAS, HERO, SVG_LABELED, SVG_CANVAS, '.obsidian/snippets/ubermind-neural.css']) assert.ok(existsSync(join(v, rel)), rel);
@@ -71,4 +72,27 @@ test('table links escape the alias pipe so Obsidian keeps the columns', async ()
   const rows = heroNote({}).split('\n').filter(l => l.startsWith('| <span'));
   assert.equal(rows.length, REGIONS.length + SEGMENTS.length);
   for (const r of rows) { assert.match(r, /\[\[[^\]]+\\\|[^\]]+\]\]/); assert.equal(r.replace(/\\\|/g, '').split('|').length, 6); }
+});
+
+test('with the rendered cortex: video, poster and canvas image replace the SVG, labels sit on the render', () => {
+  const media = readMedia(DEFAULT_MEDIA); assert.ok(media, 'docs/ubermind-cortex holds the rendered media');
+  const v = fixture();
+  installBrainVisuals(v, { media: null });
+  assert.ok(existsSync(join(v, SVG_LABELED)));
+  const cortex = { areas: AREAS, works: [[10, 0, 7791, 'The Wealth of Nations', 'Adam Smith', 'W:PG3300', AREAS.findIndex(a => a.id === 'parietal')]] };
+  const r = installBrainVisuals(v, { cortex }); assert.equal(r.media, true);
+  for (const rel of [VIDEO, POSTER, CANVAS_IMG]) assert.ok(existsSync(join(v, rel)), rel);
+  assert.ok(!existsSync(join(v, SVG_LABELED)) && !existsSync(join(v, SVG_CANVAS)), 'stale neon SVGs are removed');
+  const hero = readFileSync(join(v, HERO), 'utf8');
+  assert.match(hero, /!\[\[00 Home\/Brain\/UberMind Cortex\.mp4\]\]/); assert.match(hero, /claude\.ai\/artifact\//);
+  for (const l of linksIn(hero)) if (l !== 'UberMind Brain') assert.ok(resolves(v, l), l);
+  const canvas = JSON.parse(readFileSync(join(v, CANVAS), 'utf8'));
+  assert.equal(canvas.nodes.find(n => n.type === 'group').background, CANVAS_IMG);
+  for (const n of canvas.nodes.filter(x => x.text === '')) { assert.ok(n.x > 0 && n.x < 1200 && n.y > 0 && n.y < 1700, 'every dot lands on the image'); }
+  assert.match(readFileSync(join(v, `${BRAIN_DIR}/Parietal lobe.md`), 'utf8'), /Lit in the live cortex \(1 books, 7,791 passages\)[\s\S]*The Wealth of Nations · Adam Smith/);
+  assert.doesNotMatch(readFileSync(join(v, '.obsidian/snippets/ubermind-neural.css'), 'utf8'), /text-shadow|neon/);
+});
+
+test('region colours match the cortex atlas so the graph, canvas and live cortex agree', () => {
+  for (const r of REGIONS) { const a = AREAS.find(x => x.id === r.area); assert.ok(a, r.id); assert.equal(r.color.toLowerCase(), a.color.toLowerCase(), r.id); }
 });

@@ -6,7 +6,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**105 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**107 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -21,6 +21,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [integrations](#integrations) — 4
 - [mind activation](#mind-activation) — 7
 - [operator-tools](#operator-tools) — 1
+- [phone](#phone) — 2
 - [plugins](#plugins) — 2
 - [policy](#policy) — 3
 - [relay](#relay) — 7
@@ -108,6 +109,11 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 ## operator-tools
 
 - [`uberwarm2-execute-approved-once.mjs`](../../operator-tools/uberwarm2-execute-approved-once.mjs) — Manual single-run CLI executing one approved UberWarm2 seed probe, requiring signed evidence readers, recipient consent, owner-HMAC batch and atomic Postgres claim. · **Use:** Only sanctioned path to send one placement probe; denies by default.
+
+## phone
+
+- [`README-PHONE.md`](../../phone/README-PHONE.md) — UberMind on your OnePlus: one connector for Claude and ChatGPT, written into Obsidian
+- [`start-ubermind.sh`](../../phone/start-ubermind.sh) — Starts the UberMind connector on this phone (Termux). Run: bash ~/ubermind/start-ubermind.sh _(matched by name only)_
 
 ## plugins
 

@@ -6,11 +6,11 @@ Claude Code project instructions, skills, agents and settings.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**44 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**45 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
-- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 44
+- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 45
 
 ## Capability Genome, skills and Wallbreaker
 
@@ -51,6 +51,7 @@ Claude Code project instructions, skills, agents and settings.
 - [`.claude/skills/uberbond-orchestrator/SKILL.md`](../../.claude/skills/uberbond-orchestrator/SKILL.md) — Skill selecting DIRECT, FABLE_GRAPH, SWARM or RECURSIVE_SWARM mode with a node contract (ownership, deps, verification, stop condition). · **Use:** structure complex multi-agent engineering work
 - [`.claude/skills/ubermind-adversarial-resilience/SKILL.md`](../../.claude/skills/ubermind-adversarial-resilience/SKILL.md) — Omega51 skill: plan-falsifier-repair-test loop, owned dependency graph audit via ubermind-omega51-evidence, calibrated organizational forecasts. · **Use:** adversarial review and resilience analysis of strategies
 - [`.claude/skills/ubermind-lean/SKILL.md`](../../.claude/skills/ubermind-lean/SKILL.md) — Omega12 playbook for minimizing actual Claude Pro usage per mission, with Omega20 claude.ai port and Omega42 agent-tree console pointers. · **Use:** quota-efficient Claude Code workflow for UberBond missions
+- [`.claude/skills/ubermind-living/SKILL.md`](../../.claude/skills/ubermind-living/SKILL.md) — UberMind living ledger _(matched by name only)_
 - [`.claude/skills/ubermind-math-invention/SKILL.md`](../../.claude/skills/ubermind-math-invention/SKILL.md) — Omega52 skill for classified invention (fiction/math/science) and research-only quant analysis via omega52 atoms config and strategy-brief script. · **Use:** mathematical invention and survival-quant research tasks
 - [`.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md`](../../.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md) — Addendum pointing to Machiavelli source index (183 source slots, 106 principles) retrieved via machiavelli-canon search/get. · **Use:** Machiavelli-informed negotiation and power analysis on demand
 - [`.claude/skills/ubermind-social-strategy/SKILL.md`](../../.claude/skills/ubermind-social-strategy/SKILL.md) — Omega46 human-intelligence skill for negotiations, offers, buyer conversations and leadership, layered with Omega47 Machiavelli corpus. · **Use:** Opus-first social/economic strategy lens

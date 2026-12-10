@@ -6,7 +6,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**756 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**762 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -34,7 +34,8 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [receipts](#receipts) — 73
 - [reports](#reports) — 17
 - [research](#research) — 5
-- [ubermind-noetic](#ubermind-noetic) — 9
+- [ubermind-cortex](#ubermind-cortex) — 4
+- [ubermind-noetic](#ubermind-noetic) — 11
 - [work](#work) — 1
 - [(top level)](#-top-level-) — 266
 
@@ -671,12 +672,21 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/research/UBERBOND_RESEARCH_SINGULARITY.md`](../research/UBERBOND_RESEARCH_SINGULARITY.md) — Research Singularity decision record 2026-08-28: one canary (white-label lead-path sprint), one fallback (AI acceptance sprint) · **Use:** commercial allocation decision from Sol research mission
 - [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
 
+## ubermind-cortex
+
+- [`docs/ubermind-cortex/UberMind Cortex canvas.jpg`](../ubermind-cortex/UberMind%20Cortex%20canvas.jpg) _(matched by name only)_
+- [`docs/ubermind-cortex/UberMind Cortex.jpg`](../ubermind-cortex/UberMind%20Cortex.jpg) _(matched by name only)_
+- [`docs/ubermind-cortex/UberMind Cortex.mp4`](../ubermind-cortex/UberMind%20Cortex.mp4) _(matched by name only)_
+- [`docs/ubermind-cortex/anchors.json`](../ubermind-cortex/anchors.json) _(matched by name only)_
+
 ## ubermind-noetic
 
 - [`docs/ubermind-noetic/ARCHITECTURE.md`](../ubermind-noetic/ARCHITECTURE.md) — Noetic architecture _(matched by name only)_
 - [`docs/ubermind-noetic/DESIGN_TOURNAMENT.md`](../ubermind-noetic/DESIGN_TOURNAMENT.md) — Noetic Singularity — design tournament _(matched by name only)_
 - [`docs/ubermind-noetic/KNOWN_LIMITATIONS.md`](../ubermind-noetic/KNOWN_LIMITATIONS.md) — Known limitations (stated, not hidden) _(matched by name only)_
+- [`docs/ubermind-noetic/LIVING.md`](../ubermind-noetic/LIVING.md) — UberMind as a living organism: how to use it every day _(matched by name only)_
 - [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
+- [`docs/ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md`](../ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md) — UberMind on an Android phone: Obsidian plus your Claude, ChatGPT and Gemini apps _(matched by name only)_
 - [`docs/ubermind-noetic/QUALITY_RUBRIC.md`](../ubermind-noetic/QUALITY_RUBRIC.md) — Final quality tournament: 20 targets, scored against the built application _(matched by name only)_
 - [`docs/ubermind-noetic/ROLLBACK.md`](../ubermind-noetic/ROLLBACK.md) — Rollback _(matched by name only)_
 - [`docs/ubermind-noetic/STARTUP_OFFLINE_MOBILE.md`](../ubermind-noetic/STARTUP_OFFLINE_MOBILE.md) — Startup, offline use and mobile _(matched by name only)_

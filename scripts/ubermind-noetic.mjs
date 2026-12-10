@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileNoetic, asLoader } from '../src/ubermind-noetic-build.mjs';
+import { buildCortexData, cortexLoader } from './ubermind-cortex-data.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -18,6 +19,9 @@ export function buildNoeticApp(vault, { brain = null, log = console.log } = {}) 
   mkdirSync(join(out, 'data', 'p'), { recursive: true }); mkdirSync(join(out, 'lib'), { recursive: true });
   for (const [r, body] of shardFiles) writeFileSync(join(out, 'data', 'p', `${r}.js`), asLoader('shard', r, body));
   writeFileSync(join(out, 'data', 'core.js'), asLoader('core', 'core', JSON.stringify(core)));
+  // the live cortex (cortex.html): one light per record; passage text stays in the shards
+  const cortex = buildCortexData(core);
+  writeFileSync(join(out, 'data', 'cortex.js'), cortexLoader(cortex));
   const strip = f => readFileSync(join(repoRoot, 'src', f), 'utf8').replace(/^export /gm, '').replace(/^import .*$/gm, '');
   writeFileSync(join(out, 'lib', 'meaning.js'), `// generated from src/ubermind-meaning.mjs\n${strip('ubermind-meaning.mjs')}`);
   writeFileSync(join(out, 'lib', 'executor.js'), `// generated from src/ubermind-executor.mjs\n${strip('ubermind-executor.mjs')}`);
@@ -36,7 +40,7 @@ export function buildNoeticApp(vault, { brain = null, log = console.log } = {}) 
   if (existsSync(docs)) { mkdirSync(join(out, 'docs'), { recursive: true }); for (const f of readdirSync(docs)) copyFileSync(join(docs, f), join(out, 'docs', f)); }
   writeFileSync(join(out, 'data', 'build-report.json'), JSON.stringify({ builtAt: new Date().toISOString(), ms: Date.now() - t0, ...report, shardHashes: core.shardHashes }, null, 2));
   log(`noetic: ${report.nodes} nodes (${report.knowledge} knowledge + ${report.passages} passages in ${report.works} shards), ${report.links} links, unique ids ${report.uniqueIds} -> ${out} (${Date.now() - t0} ms)`);
-  return { out, report };
+  return { out, report, cortex };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

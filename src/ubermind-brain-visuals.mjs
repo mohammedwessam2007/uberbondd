@@ -1,12 +1,15 @@
-// UberMind vault drawn as a nervous system: a procedural neon brain with spinal cord (SVG),
-// an Obsidian JSON Canvas whose labels open each region, one hub note per region, graph-view
+// UberMind vault drawn as a nervous system. With the rendered cortex media (docs/ubermind-cortex:
+// a video, a poster and a canvas image from public/noetic/cortex.html, where every light is a real
+// record) the hero note and canvas use those; without them a procedural SVG brain is the fallback.
+// Also: an Obsidian JSON Canvas whose labels open each region, one hub note per region, graph-view
 // colours and a CSS snippet. Pure functions plus installBrainVisuals(vault), which writes files
 // only inside the vault. No network, no dependencies.
 //
 // Anatomy is used as a map: each region names the vault folder that plays that role. It is a
 // navigation metaphor, not a claim about neuroscience or about the founder's mind.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, copyFileSync, rmSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const BRAIN_VISUALS_VERSION = 'ubermind-brain-visuals-1';
 export const SIZE = { w: 1200, h: 1700 };
@@ -17,28 +20,40 @@ export const SVG_CANVAS = `${BRAIN_DIR}/UberMind Brain (canvas background).svg`;
 export const CANVAS = `${HOME}/UberMind Brain.canvas`;
 export const HERO = `${HOME}/UberMind Brain.md`;
 export const SNIPPET = 'ubermind-neural';
+// Rendered cortex (docs/ubermind-cortex): a WebGL point cloud in which every light is a real record.
+export const VIDEO = `${BRAIN_DIR}/UberMind Cortex.mp4`;
+export const POSTER = `${BRAIN_DIR}/UberMind Cortex.jpg`;
+export const CANVAS_IMG = `${BRAIN_DIR}/UberMind Cortex canvas.jpg`;
+export const LIVE_URL = 'https://claude.ai/artifact/AiJ5HaJhd3zHhiwXkaX3CY';
+export const DEFAULT_MEDIA = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'ubermind-cortex');
+const MEDIA_FILES = { 'UberMind Cortex.mp4': VIDEO, 'UberMind Cortex.jpg': POSTER, 'UberMind Cortex canvas.jpg': CANVAS_IMG };
+/** The media dir is usable only when every file is there; otherwise the procedural SVG stays the fallback. */
+export function readMedia(dir) {
+  if (!dir || !existsSync(join(dir, 'anchors.json')) || !Object.keys(MEDIA_FILES).every(f => existsSync(join(dir, f)))) return null;
+  return { dir, anchors: JSON.parse(readFileSync(join(dir, 'anchors.json'), 'utf8')) };
+}
 
 // ---------------------------------------------------------------------------
 // Regions: anatomy -> vault folder
 // ---------------------------------------------------------------------------
 
 export const REGIONS = [
-  { id: 'prefrontal', name: 'Prefrontal cortex', role: 'Will and command', what: 'START HERE and the maps', body: 'Sets goals and holds the plan.', folders: ['00 Home'], color: '#FFE066', anchor: [235, 330], side: 'L' },
-  { id: 'frontal', name: 'Frontal lobe', role: 'Strategy', what: 'the 52 doctrine cards', body: 'Reasons, weighs options and decides.', folders: ['03 Doctrine Cards'], color: '#FF9F43', anchor: [400, 250], side: 'L' },
-  { id: 'motor', name: 'Motor cortex', role: 'Moves', what: 'the game theory lab', body: 'Turns a decision into a movement.', folders: ['09 Game Theory Lab'], color: '#FF5E7E', anchor: [560, 175], side: 'L' },
-  { id: 'parietal', name: 'Parietal lobe', role: 'Integration', what: 'cross-domain synthesis', body: 'Joins the senses into one picture.', folders: ['11 Cross-Domain Synthesis'], color: '#B388FF', anchor: [760, 215], side: 'R' },
-  { id: 'occipital', name: 'Occipital lobe', role: 'Seeing evidence', what: 'research and evidence', body: 'Sees.', folders: ['10 Research and Evidence'], color: '#5C9DFF', anchor: [985, 430], side: 'R' },
-  { id: 'temporal', name: 'Temporal lobe', role: 'Language and books', what: 'the full-text books and the thinkers', body: 'Language, reading, meaning.', folders: ['05 Books and Editions', '04 Thinkers'], color: '#2DD4BF', anchor: [790, 545], side: 'R' },
-  { id: 'hippocampus', name: 'Hippocampus', role: 'Exact memory', what: 'the byte-exact source archive', body: 'Stores memories so they can be recalled.', folders: ['13 Source Archive'], color: '#7CFFB2', anchor: [655, 580], side: 'L' },
-  { id: 'amygdala', name: 'Amygdala', role: 'Threat and gaps', what: 'missing sources and the Ω51 red team', body: 'Detects threat before you think about it.', folders: ['14 Missing Sources'], extra: ['02 Omega Layers/Ω51 layer.md'], color: '#FF2E4D', anchor: [510, 588], side: 'L' },
-  { id: 'limbic', name: 'Limbic system', role: 'Emotion and power', what: "Greene's 81 topics + Ω46 human layer", body: 'Emotion, bonding, status and drive.', folders: ['08 Greene Topic Router', '06 Research Domains'], color: '#FF4FD8', anchor: [620, 330], side: 'R' },
-  { id: 'thalamus', name: 'Thalamus', role: 'Relay', what: 'the Ω layers that route between cards', body: 'Relays every signal to the right region.', folders: ['02 Omega Layers'], color: '#F4F7FF', anchor: [655, 445], side: 'R' },
-  { id: 'cerebellum', name: 'Cerebellum', role: 'Calibration', what: 'falsifiers, experiments and validation', body: 'Corrects error and fine-tunes every movement.', folders: ['12 Experiments and Falsifiers', '15 Validation'], color: '#A3E635', anchor: [930, 690], side: 'R' },
-  { id: 'brainstem', name: 'Brainstem', role: 'Survival core', what: 'the constitution and PHOENIX', body: 'Keeps you alive without being asked.', folders: ['01 Constitution and PHOENIX'], color: '#38BDF8', anchor: [700, 735], side: 'R' }
+  { id: 'prefrontal', name: 'Prefrontal cortex', role: 'Will and command', what: 'START HERE and the maps', body: 'Sets goals and holds the plan.', folders: ['00 Home'], color: '#FF6A5C', area: 'prefrontal', anchor: [235, 330], side: 'L' },
+  { id: 'frontal', name: 'Frontal lobe', role: 'Strategy', what: 'the 52 doctrine cards', body: 'Reasons, weighs options and decides.', folders: ['03 Doctrine Cards'], color: '#FF9B42', area: 'frontal', anchor: [400, 250], side: 'L' },
+  { id: 'motor', name: 'Motor cortex', role: 'Moves', what: 'the game theory lab', body: 'Turns a decision into a movement.', folders: ['09 Game Theory Lab'], color: '#FFD447', area: 'motor', anchor: [560, 175], side: 'L' },
+  { id: 'parietal', name: 'Parietal lobe', role: 'Integration', what: 'cross-domain synthesis', body: 'Joins the senses into one picture.', folders: ['11 Cross-Domain Synthesis'], color: '#8FE36B', area: 'parietal', anchor: [760, 215], side: 'R' },
+  { id: 'occipital', name: 'Occipital lobe', role: 'Seeing evidence', what: 'research and evidence', body: 'Sees.', folders: ['10 Research and Evidence'], color: '#39D0C4', area: 'occipital', anchor: [985, 430], side: 'R' },
+  { id: 'temporal', name: 'Temporal lobe', role: 'Language and books', what: 'the full-text books and the thinkers', body: 'Language, reading, meaning.', folders: ['05 Books and Editions', '04 Thinkers'], color: '#4A90FF', area: 'temporal', anchor: [790, 545], side: 'R' },
+  { id: 'hippocampus', name: 'Hippocampus', role: 'Exact memory', what: 'the byte-exact source archive', body: 'Stores memories so they can be recalled.', folders: ['13 Source Archive'], color: '#B46BFF', area: 'hippocampus', anchor: [655, 580], side: 'L' },
+  { id: 'amygdala', name: 'Amygdala', role: 'Threat and gaps', what: 'missing sources and the Ω51 red team', body: 'Detects threat before you think about it.', folders: ['14 Missing Sources'], extra: ['02 Omega Layers/Ω51 layer.md'], color: '#FF3D6E', area: 'amygdala', anchor: [510, 588], side: 'L' },
+  { id: 'limbic', name: 'Limbic system', role: 'Emotion and power', what: "Greene's 81 topics + Ω46 human layer", body: 'Emotion, bonding, status and drive.', folders: ['08 Greene Topic Router', '06 Research Domains'], color: '#FF5CCF', area: 'cingulate', anchor: [620, 330], side: 'R' },
+  { id: 'thalamus', name: 'Thalamus', role: 'Relay', what: 'the Ω layers that route between cards', body: 'Relays every signal to the right region.', folders: ['02 Omega Layers'], color: '#F2F4FF', area: 'thalamus', anchor: [655, 445], side: 'R' },
+  { id: 'cerebellum', name: 'Cerebellum', role: 'Calibration', what: 'falsifiers, experiments and validation', body: 'Corrects error and fine-tunes every movement.', folders: ['12 Experiments and Falsifiers', '15 Validation'], color: '#8A7DFF', area: 'cerebellum', anchor: [930, 690], side: 'R' },
+  { id: 'brainstem', name: 'Brainstem', role: 'Survival core', what: 'the constitution and PHOENIX', body: 'Keeps you alive without being asked.', folders: ['01 Constitution and PHOENIX'], color: '#BFE6FF', area: 'brainstem', anchor: [700, 735], side: 'R' }
 ];
 
 const SEG_NAMES = ['C1', 'C2', 'C3', 'T1', 'T2', 'T3', 'L1', 'L2', 'S'];
-const SEG_COLORS = ['#00F0FF', '#22D3EE', '#38BDF8', '#60A5FA', '#818CF8', '#A78BFA', '#C084FC', '#E879F9', '#FF4FD8'];
+const SEG_COLORS = ['#E8F4FF', '#E2EEFF', '#DCE8FF', '#D6E2FF', '#D0DCFF', '#CAD6FF', '#C4D0FF', '#BECAFF', '#B8C4FF'];
 export const SEGMENTS = SEG_NAMES.map((name, i) => {
   const a = i * 100 + 1; const b = Math.min(890, a + 99);
   const range = `${String(a).padStart(4, '0')}-${String(b).padStart(4, '0')}`;
@@ -385,12 +400,16 @@ export function brainSvg({ labels = true, animate = true, seed = 52890 } = {}) {
 }
 
 /** Label rows for both the labeled SVG and the canvas: [{item, y}] per side, spaced so text never overlaps. */
-export function labelRows() {
-  const items = [...REGIONS.map(r => ({ ...r, ay: r.anchor[1] })), ...SEGMENTS.map(s => ({ ...s, anchor: [spineX(s.y), s.y], ay: s.y }))];
+export function labelRows(placed = null) {
+  const items = placed || [...REGIONS.map(r => ({ ...r, ay: r.anchor[1] })), ...SEGMENTS.map(s => ({ ...s, anchor: [spineX(s.y), s.y], ay: s.y }))];
   const rows = { L: [], R: [] };
   for (const side of ['L', 'R']) {
     let last = -Infinity;
     for (const it of items.filter(i => i.side === side).sort((a, b) => a.ay - b.ay)) { const y = Math.max(it.ay, last + 100); rows[side].push({ item: it, y }); last = y; }
+    // pushing labels down drifts them below their anchors: re-centre the column on the anchors
+    const r = rows[side]; if (!r.length) continue;
+    const drift = r.reduce((a, x) => a + x.y - x.item.ay, 0) / r.length; const up = Math.min(drift, r[0].y + 40);
+    for (const x of r) x.y = Math.round(x.y - up);
   }
   return rows;
 }
@@ -426,15 +445,23 @@ const hubLink = (item, alias) => `[[${hubPath(item).replace(/\.md$/, '')}|${alia
 const nid = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0') + s.length.toString(16).padStart(8, '0'); };
 
 /** JSON Canvas 1.0 (https://jsoncanvas.org/spec/1.0/): brain background group + tappable region labels. */
-export function brainCanvas() {
+/** Regions and segments placed on the rendered cortex image (anchors are projected by the renderer). */
+export function placedItems(anchors) {
+  const at = Object.fromEntries(anchors.areas.map(a => [a.id, a]));
+  const put = (it, p) => { const x = Math.round(p.x * SIZE.w); const y = Math.round(p.y * SIZE.h); return { ...it, anchor: [x, y], ay: y, side: p.x < 0.5 ? 'L' : 'R' }; };
+  return [...REGIONS.map(r => put(r, at[r.area])), ...SEGMENTS.map((sg, i) => ({ ...put(sg, anchors.spine[i]), side: i % 2 ? 'R' : 'L' }))];
+}
+
+/** JSON Canvas 1.0 (https://jsoncanvas.org/spec/1.0/): brain background group + tappable region labels. */
+export function brainCanvas(media = null) {
   const nodes = []; const edges = [];
-  nodes.push({ id: nid('group'), type: 'group', x: 0, y: 0, width: SIZE.w, height: SIZE.h, label: 'UberMind nervous system', background: SVG_CANVAS, backgroundStyle: 'ratio' });
-  nodes.push({ id: nid('title'), type: 'text', x: 250, y: -300, width: 700, height: 230, color: '#00F0FF', text: '# UBERMIND\n**One nervous system** · 52 doctrines · 890 founder ideas · 81 Greene topics\n\nTap a label to open that region. [[UberMind Brain|About this map]]' });
-  const rows = labelRows();
+  nodes.push({ id: nid('group'), type: 'group', x: 0, y: 0, width: SIZE.w, height: SIZE.h, label: 'UberMind nervous system', background: media ? CANVAS_IMG : SVG_CANVAS, backgroundStyle: 'ratio' });
+  nodes.push({ id: nid('title'), type: 'text', x: 250, y: -300, width: 700, height: 230, text: `# UberMind\n**One nervous system** · 52 doctrines · 890 founder ideas · 81 Greene topics${media ? ' · every light in the picture is a real record' : ''}\n\nTap a label to open that region. [[UberMind Brain|About this map]]` });
+  const rows = labelRows(media ? placedItems(media.anchors) : null);
   for (const side of ['L', 'R']) {
     for (const { item, y } of rows[side]) {
       const [ax, ay] = item.anchor;
-      const label = { id: nid(`label-${item.id}`), type: 'text', x: side === 'L' ? -500 : 1260, y: Math.round(y - 46), width: 440, height: 96, color: item.color, text: `**${hubLink(item, item.name.toUpperCase())}**\n${item.role}${item.what ? `\n*${item.what}*` : ''}` };
+      const label = { id: nid(`label-${item.id}`), type: 'text', x: side === 'L' ? -500 : 1260, y: Math.round(y - 46), width: 440, height: 96, color: item.color, text: `**${hubLink(item, media ? item.name : item.name.toUpperCase())}**\n${item.role}${item.what ? `\n*${item.what}*` : ''}` };
       const dot = { id: nid(`dot-${item.id}`), type: 'text', x: Math.round(ax - 14), y: Math.round(ay - 14), width: 28, height: 28, color: item.color, text: '' };
       nodes.push(label, dot);
       edges.push({ id: nid(`edge-${item.id}`), fromNode: label.id, fromSide: side === 'L' ? 'right' : 'left', toNode: dot.id, toSide: side === 'L' ? 'left' : 'right', toEnd: 'none', color: item.color });
@@ -451,7 +478,7 @@ function listNotes(vault, rel) {
   return out;
 }
 
-export function hubNote(item, members) {
+export function hubNote(item, members, books = []) {
   const linked = PATHWAYS.filter(p => p.includes(item.id)).map(p => (p[0] === item.id ? p[1] : p[0]));
   const all = [...REGIONS, ...SEGMENTS];
   const isSeg = item.id.startsWith('spine-');
@@ -464,22 +491,31 @@ export function hubNote(item, members) {
     `Back to [[UberMind Brain]] · [[${CANVAS}|open the brain canvas]]`, '',
     '## Signals to', ...linked.map(id => `- ${hubLink(all.find(x => x.id === id))}`), '',
     `## What lives here (${members.length})`, ...members.map(m => `- [[${m.replace(/\.md$/, '')}|${m.split('/').pop().replace(/\.md$/, '')}]]`), '',
+    ...(books.length ? [`## Lit in the live cortex (${books.length} books, ${books.reduce((a, b) => a + b.passages, 0).toLocaleString('en-US')} passages)`, `Each passage is one light in this part of the [live cortex](${LIVE_URL}).`, '', ...books.map(b => `- ${b.title}${b.author ? ` · ${b.author}` : ''} · ${b.passages.toLocaleString('en-US')} passages`), ''] : []),
     '_The anatomy is a navigation map, not a claim about neuroscience._', ''
   ].join('\n');
 }
 
-export function heroNote(counts) {
+export function heroNote(counts, media = null) {
   // Inside a table the alias pipe must be escaped, or Obsidian splits the cell.
   const rows = [...REGIONS, ...SEGMENTS].map(r => `| <span style="color:${r.color}">●</span> ${hubLink(r).replace('|', '\\|')} | ${r.role} | ${r.what || 'founder ideas'} | ${counts[r.id] ?? 0} |`);
   return [
     '---', 'id: "brain-home"', 'type: "brain-map"', `generator: "${BRAIN_VISUALS_VERSION}"`, 'tags:', '  - "ubermind/brain"', 'cssclasses:', '  - "ubermind-brain"', '---', '',
     '# UberMind · one nervous system', '',
-    `![[${SVG_LABELED}]]`, '',
-    `**[[${CANVAS}|Open the brain canvas]]**: pinch to zoom; tap any label to open that region.`, '',
+    ...(media ? [
+      `![[${VIDEO}]]`, '',
+      `**106,842 records. One mind.** Every light is a real record: 105,657 book passages, the 890 founder ideas (the spinal cord and its nerve roots) and the 52 doctrine cards, each placed in the part of the brain that does its kind of work. Signals travel the 4,930 real links between them.`, '',
+      `- **[Open the live cortex](${LIVE_URL})**: turn it, pinch to zoom, tap any light to read that passage, search any book or idea. Needs a connection; private to your account.`,
+      `- **[[${CANVAS}|Open the brain canvas]]**: the same brain, with a tappable label on every region of this vault.`, '',
+      `![[${POSTER}]]`, ''
+    ] : [
+      `![[${SVG_LABELED}]]`, '',
+      `**[[${CANVAS}|Open the brain canvas]]**: pinch to zoom; tap any label to open that region.`, ''
+    ]),
     'Each region of the brain is a part of this vault. Signals rise from the spine (the 890 founder ideas) through the brainstem (constitution and PHOENIX) to the thalamus (Ω layers), which relays them to every lobe.', '',
     '| Region | Role | What lives there | Notes |', '|---|---|---|---|', ...rows, '',
-    '## Seeing it at its best', '- **Graph view** is coloured by region (set in this vault). Open it from the left sidebar and zoom out.',
-    `- **Theme**: Settings → Appearance → CSS snippets → \`${SNIPPET}\` is on (deep-space background, neon headings and graph).`,
+    '## Seeing it at its best', '- **Graph view** is coloured by region, in the same colours as the cortex. Open it from the left sidebar and zoom out.',
+    `- **Theme**: Settings → Appearance → CSS snippets → \`${SNIPPET}\` is on (black ground, white type, the cortex colours in the graph).`,
     '- **3D**: optional community plugins with mobile support, e.g. Cortex Graph or CosmoGraph 3D (check each plugin\'s licence and permissions before installing).', '',
     '_Anatomy is a navigation map, not a claim about neuroscience or about anyone\'s mind._', ''
   ].join('\n');
@@ -495,69 +531,80 @@ export function graphColorGroups() {
 }
 
 export function neuralCss() {
-  return `/* UberMind neural theme (${BRAIN_VISUALS_VERSION}). Dark mode only; delete this file to remove it. */
+  return `/* UberMind cortex theme (${BRAIN_VISUALS_VERSION}). Dark mode only; delete this file to remove it. */
 .theme-dark {
-  --background-primary: #070912;
-  --background-primary-alt: #0a0d1c;
-  --background-secondary: #090c18;
-  --background-secondary-alt: #0c1022;
-  --background-modifier-border: #1c2350;
-  --text-normal: #dfe6ff;
-  --text-muted: #9aa6d6;
-  --text-accent: #5ce1ff;
-  --interactive-accent: #00c8ff;
-  --interactive-accent-hover: #4fe0ff;
-  --link-color: #5ce1ff;
-  --link-color-hover: #a5f0ff;
-  --h1-color: #eaf6ff;
-  --h2-color: #9fe7ff;
-  --h3-color: #c4b5fd;
-  --canvas-background: #04050d;
-  --canvas-dot-pattern: #1a2150;
+  --background-primary: #000000;
+  --background-primary-alt: #0b0b0d;
+  --background-secondary: #070708;
+  --background-secondary-alt: #0e0e11;
+  --background-modifier-border: #24242a;
+  --text-normal: #f3f3f5;
+  --text-muted: #9a9aa6;
+  --text-accent: #ffffff;
+  --interactive-accent: #ffffff;
+  --interactive-accent-hover: #d8d8de;
+  --text-on-accent: #000000;
+  --link-color: #ffffff;
+  --link-color-hover: #cfcfd8;
+  --link-decoration: underline;
+  --h1-color: #ffffff;
+  --h2-color: #ffffff;
+  --h3-color: #e4e4ea;
+  --h1-weight: 650;
+  --h1-size: 2.2em;
+  --h1-line-height: 1.05;
+  --canvas-background: #000000;
+  --canvas-dot-pattern: #1b1b20;
 }
-.theme-dark .graph-view.color-fill { color: #8ea2ff; }
+.theme-dark .graph-view.color-fill { color: #8a8a96; }
 .theme-dark .graph-view.color-fill-focused { color: #ffffff; }
-.theme-dark .graph-view.color-fill-highlight { color: #00f0ff; }
-.theme-dark .graph-view.color-line { color: #2a3474; }
-.theme-dark .graph-view.color-line-highlight { color: #00f0ff; }
-.theme-dark .graph-view.color-text { color: #dfe6ff; }
-.theme-dark .graph-view.color-circle { color: #00f0ff; }
-.theme-dark .graph-view.color-fill-tag { color: #ff4fd8; }
-.theme-dark .graph-view.color-fill-attachment { color: #a3e635; }
-.theme-dark .graph-view.color-fill-unresolved { color: #4b5280; }
+.theme-dark .graph-view.color-fill-highlight { color: #ffffff; }
+.theme-dark .graph-view.color-line { color: #26262c; }
+.theme-dark .graph-view.color-line-highlight { color: #ffffff; }
+.theme-dark .graph-view.color-text { color: #e4e4ea; }
+.theme-dark .graph-view.color-circle { color: #ffffff; }
+.theme-dark .graph-view.color-fill-tag { color: #ff5ccf; }
+.theme-dark .graph-view.color-fill-attachment { color: #8fe36b; }
+.theme-dark .graph-view.color-fill-unresolved { color: #44444c; }
 .theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
-.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content {
-  background: radial-gradient(ellipse at 50% 38%, #151c4a 0%, #080b1d 52%, #020309 100%);
-}
-.theme-dark .canvas-wrapper { background: radial-gradient(ellipse at 50% 30%, #10163d 0%, #05060f 60%, #010207 100%); }
-.theme-dark .ubermind-brain h1 { letter-spacing: .06em; text-shadow: 0 0 18px rgba(0,229,255,.55), 0 0 42px rgba(124,58,237,.35); }
-.theme-dark .ubermind-brain h2 { text-shadow: 0 0 12px rgba(0,229,255,.35); }
-.theme-dark .ubermind-brain img[src*="UberMind%20Brain"], .theme-dark .ubermind-brain img[alt*="UberMind Brain"] { border-radius: 14px; box-shadow: 0 0 40px rgba(0,200,255,.22); }
-.theme-dark .ubermind-brain .callout { background: rgba(20,26,70,.55); border: 1px solid rgba(92,225,255,.25); box-shadow: 0 0 24px rgba(0,200,255,.08); }
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content,
+.theme-dark .canvas-wrapper { background: #000000; }
+.theme-dark .ubermind-brain h1 { letter-spacing: -.03em; }
+.theme-dark .ubermind-brain video, .theme-dark .ubermind-brain img { border-radius: 12px; background: #000; }
+.theme-dark .ubermind-brain .callout { background: #0b0b0d; border: 1px solid #24242a; }
 `;
 }
 
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return {}; } };
 
 /** Write the visuals into an existing vault. Idempotent; merges .obsidian settings instead of replacing them. */
-export function installBrainVisuals(vault) {
+export function installBrainVisuals(vault, { media: mediaDir = DEFAULT_MEDIA, cortex = null } = {}) {
   const w = (rel, text) => { const p = join(vault, rel); mkdirSync(join(p, '..'), { recursive: true }); writeFileSync(p, text); };
+  const media = readMedia(mediaDir);
+  // books placed in each cortex area (cortex = buildCortexData output), for the hub notes
+  const booksIn = id => !cortex ? [] : cortex.works.filter(wk => cortex.areas[wk[6]]?.id === id).map(wk => ({ title: wk[3], author: wk[4], passages: wk[2] })).sort((x, y) => y.passages - x.passages);
   const counts = {};
   for (const item of [...REGIONS, ...SEGMENTS]) {
     const members = [...item.folders.flatMap(fd => listNotes(vault, fd)), ...(item.extra || []).filter(e => existsSync(join(vault, e)))].filter(m => !m.startsWith(BRAIN_DIR) && m !== HERO);
     counts[item.id] = members.length;
-    w(hubPath(item), hubNote(item, members));
+    w(hubPath(item), hubNote(item, members, item.area ? booksIn(item.area) : []));
   }
-  w(SVG_LABELED, brainSvg({ labels: true, animate: true }));
-  w(SVG_CANVAS, brainSvg({ labels: false, animate: false }));
-  w(CANVAS, JSON.stringify(brainCanvas(), null, 1));
-  w(HERO, heroNote(counts));
+  if (media) {
+    mkdirSync(join(vault, BRAIN_DIR), { recursive: true });
+    for (const [f, rel] of Object.entries(MEDIA_FILES)) copyFileSync(join(media.dir, f), join(vault, rel));
+    for (const old of [SVG_LABELED, SVG_CANVAS]) rmSync(join(vault, old), { force: true });
+  } else {
+    w(SVG_LABELED, brainSvg({ labels: true, animate: true }));
+    w(SVG_CANVAS, brainSvg({ labels: false, animate: false }));
+  }
+  w(CANVAS, JSON.stringify(brainCanvas(media), null, 1));
+  w(HERO, heroNote(counts, media));
   w(`.obsidian/snippets/${SNIPPET}.css`, neuralCss());
 
   const appearance = readJson(join(vault, '.obsidian/appearance.json'));
   appearance.enabledCssSnippets = [...new Set([...(appearance.enabledCssSnippets || []), SNIPPET])];
   if (!appearance.theme) appearance.theme = 'obsidian';
-  if (!appearance.accentColor) appearance.accentColor = '#00c8ff';
+  if (!appearance.accentColor || appearance.accentColor === '#00c8ff') appearance.accentColor = '#ffffff';
   w('.obsidian/appearance.json', JSON.stringify(appearance, null, 2));
 
   const graph = readJson(join(vault, '.obsidian/graph.json'));
@@ -571,5 +618,5 @@ export function installBrainVisuals(vault) {
     const t = readFileSync(start, 'utf8'); const line = `- [[UberMind Brain]] · [[${CANVAS}|brain canvas]] (the vault drawn as a brain and spinal cord)`;
     if (!t.includes('[[UberMind Brain]]')) writeFileSync(start, t.includes('## Maps\n') ? t.replace('## Maps\n', `## Maps\n${line}\n`) : `${t}\n${line}\n`);
   }
-  return { counts, files: 5 + REGIONS.length + SEGMENTS.length };
+  return { counts, media: !!media, files: (media ? 6 : 5) + REGIONS.length + SEGMENTS.length };
 }

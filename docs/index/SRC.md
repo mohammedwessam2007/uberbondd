@@ -6,16 +6,16 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1152 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1156 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [North Star and life systems](#north-star-and-life-systems) — 66
 - [UberMind doctrine and library](#ubermind-doctrine-and-library) — 5
-- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 46
+- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 47
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 77
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 67
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 186
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 189
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 49
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 100
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 39
@@ -107,6 +107,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 ## Continuity, memory and handoffs
 
+- [`chat-export-parsers.mjs`](../../src/chat-export-parsers.mjs) — Chat-export parsers shared by the Thought Ocean (Node) and the UberMind living loop _(imported by 2)_
 - [`chat-peer-envelope.mjs`](../../src/chat-peer-envelope.mjs) — Peer message schema and constructor for message/prompt/response/handoff/ack between chats · **Use:** envelope for cross-chat peer messages _(tested; imported by 1)_
 - [`context-compress-reversible.mjs`](../../src/context-compress-reversible.mjs) — UberSkill atom wrapper for reversible context compression · **Use:** skill atom for compressing context with originals kept _(tested; imported by 1)_
 - [`context-history-retrieval.mjs`](../../src/context-history-retrieval.mjs) — Retrieves relevant cognitive history from the journal under privacy rules and compiles context mounts · **Use:** load relevant past context into a session _(tested; imported by 1)_
@@ -464,16 +465,19 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-55-agent-mesh-total-cost.mjs`](../../src/ubermind-55-agent-mesh-total-cost.mjs) — Computes all-in cost of a 55-family agent mesh after certified reuse including auxiliary calls · **Use:** cost model for multi-agent mesh _(tested; imported by 2)_
 - [`ubermind-55-family-subscription-price-proxy.mjs`](../../src/ubermind-55-family-subscription-price-proxy.mjs) — Official 5.5 family API tariff equivalents for partitioning token geometry across models; Opus-required price floor · **Use:** price proxy for model mix planning _(tested; imported by 3)_
 - [`ubermind-890-evidence-flywheel.mjs`](../../src/ubermind-890-evidence-flywheel.mjs) — Recovers the 890 founder idea universe and compiles an evidence flywheel with integer microusd costs and non-reused receipts · **Use:** tie cognition savings evidence to 890 corpus _(tested; imported by 1)_
+- [`ubermind-brain-visuals.mjs`](../../src/ubermind-brain-visuals.mjs) — UberMind vault drawn as a nervous system. With the rendered cortex media (docs/ubermind-cortex: _(matched by name only; tested; imported by 2)_
 - [`ubermind-cheapest-eligible-reference.mjs`](../../src/ubermind-cheapest-eligible-reference.mjs) — Compares task token geometry against multiple provider prices and a batch counterfactual; planning only · **Use:** find fair cheapest frontier route _(tested; imported by 1)_
 - [`ubermind-cognitive-exchange.mjs`](../../src/ubermind-cognitive-exchange.mjs) — Chooses cognition topology depth from consequence, uncertainty, reversibility and importance and delegates supplier selection to frontier fabric · **Use:** decide how much cognition a mission gets _(tested; imported by 2)_
 - [`ubermind-cognitive-residual-economics.mjs`](../../src/ubermind-cognitive-residual-economics.mjs) — Planning model of fidelity portfolio keeping unproved work on Opus while assuming exact reuse · **Use:** estimate residual frontier cost _(tested; no static importers)_
 - [`ubermind-conditional-agent-optimizer.mjs`](../../src/ubermind-conditional-agent-optimizer.mjs) — Cost model with event-triggered optional specialists and worst-case all-triggered bound · **Use:** cheaper agent mesh via conditional specialists _(tested; imported by 1)_
+- [`ubermind-cortex-atlas.mjs`](../../src/ubermind-cortex-atlas.mjs) — The UberMind cortex atlas: which part of the brain each record lives in. Shared by the live _(matched by name only; imported by 1)_
 - [`ubermind-eq.mjs`](../../src/ubermind-eq.mjs) — UberMind emotional-intelligence layer: executable lenses for reading, _(matched by name only; imported by 1)_
 - [`ubermind-exact-source-work.mjs`](../../src/ubermind-exact-source-work.mjs) — Materializes and re-hashes exact JSON-pointer answers from currently read sources, append-only lineage, no duplicate inflation · **Use:** deterministic source-verification work accounting _(tested; imported by 3)_
-- [`ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 6)_
+- [`ubermind-executor.mjs`](../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(matched by name only; tested; imported by 10)_
 - [`ubermind-five-hour-quality-budget.mjs`](../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots · **Use:** measure Pro usage savings experiment _(tested; no static importers)_
 - [`ubermind-five-percent-compression-gate.mjs`](../../src/ubermind-five-percent-compression-gate.mjs) — Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-bounded route planning · **Use:** check feasibility of 5% usage target _(tested; imported by 1)_
 - [`ubermind-jev-pending-doctor.mjs`](../../src/ubermind-jev-pending-doctor.mjs) — Read-only inspector of pending Jev claims and their settlement states without re-dispatch · **Use:** prevent duplicate paid Jev dispatches _(tested; imported by 1)_
+- [`ubermind-living.mjs`](../../src/ubermind-living.mjs) — UberMind living ledger: decisions -> answers -> audits -> real outcomes -> learning. _(matched by name only; tested; imported by 5)_
 - [`ubermind-meaning.mjs`](../../src/ubermind-meaning.mjs) — UberMind meaning layer: match questions to lenses and passages by what they _(matched by name only; tested; imported by 2)_
 - [`ubermind-noetic-build.mjs`](../../src/ubermind-noetic-build.mjs) — Noetic Singularity data compiler. _(matched by name only; imported by 1)_
 - [`ubermind-opus-quality-cost-floor.mjs`](../../src/ubermind-opus-quality-cost-floor.mjs) — Same-model Opus 5.5 tariff optimizer including cache write/read accounting · **Use:** compute minimum Opus cost for fixed token geometry _(tested; imported by 1)_
@@ -486,7 +490,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`ubermind-real-work-counter.mjs`](../../src/ubermind-real-work-counter.mjs) — Reconciles the Infinite Opus runtime counting a completion only with a durable task result and matching trusted execution receipt; no savings claim. · **Use:** Honest counter of real completed work _(tested; imported by 2)_
 - [`ubermind-sealed-reference-bridge.mjs`](../../src/ubermind-sealed-reference-bridge.mjs) — Summarizes historical sealed reference results as guidance for what to test next, not as fresh authenticated provider proof. · **Use:** Bridge older sealed results into new trial planning _(tested; imported by 1)_
 - [`ubermind-strategy-brief.mjs`](../../src/ubermind-strategy-brief.mjs) — Deterministic zero-inference selector compiling pointers to strategic evidence sources; no verdict, no model call, no book upload. · **Use:** Retrieve relevant doctrine sources for a strategic decision _(tested; imported by 1)_
-- [`ubermind-vault.mjs`](../../src/ubermind-vault.mjs) — UberMind vault compiler: turns the UberMind source pack into a lossless, _(matched by name only; tested; imported by 2)_
+- [`ubermind-vault.mjs`](../../src/ubermind-vault.mjs) — UberMind vault compiler: turns the UberMind source pack into a lossless, _(matched by name only; tested; imported by 4)_
 - [`ubermind-w40-evidence-first-task-compiler.mjs`](../../src/ubermind-w40-evidence-first-task-compiler.mjs) — Compiles a bounded routing proposal from caller-supplied mission facts, sending novelty or critical work to Opus immediately and keeping independent teams off without proof. · **Use:** Route tasks to models in Claude Code usage _(tested; imported by 2)_
 - [`ubermind-w41-proof-constrained-route-auction.mjs`](../../src/ubermind-w41-proof-constrained-route-auction.mjs) — Research sandbox auctioning minimal-cost routes that are quality-admissible per caller-attested receipts, never downgrading an explicit frontier route. · **Use:** Compare candidate model routes by cost under quality evidence _(tested; imported by 1)_
 - [`unified-cognition-ledger-bridge.mjs`](../../src/unified-cognition-ledger-bridge.mjs) — Derives unified cognition month and history from the cognition ledger and unified ledger. · **Use:** Monthly cognition cost view _(tested; imported by 1)_

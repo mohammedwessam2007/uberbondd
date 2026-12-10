@@ -12,7 +12,7 @@ Each file is assigned to exactly one domain by ordered name/path rules in `scrip
 
 Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models.
 
-**166 files** — [root 1](ROOT.md) · [src 66](SRC.md) · [tests 69](TESTS.md) · [scripts 9](SCRIPTS.md) · [docs 11](DOCS.md) · [artifacts 8](ARTIFACTS.md) · [config 2](CONFIG.md)
+**167 files** — [root 1](ROOT.md) · [src 66](SRC.md) · [tests 69](TESTS.md) · [scripts 9](SCRIPTS.md) · [docs 12](DOCS.md) · [artifacts 8](ARTIFACTS.md) · [config 2](CONFIG.md)
 
 Most-imported modules: [`personal-civilization-core`](../../src/personal-civilization-core.mjs) (6), [`forecast-stack`](../../src/forecast-stack.mjs) (5), [`epistemic`](../../src/overnight/journey/epistemic.mjs) (4), [`reality-calibration-ledger`](../../src/reality-calibration-ledger.mjs) (4), [`life-decision-dimensions`](../../src/life-decision-dimensions.mjs) (3), [`life-knowledge-graph`](../../src/life-knowledge-graph.mjs) (3), [`life-possibility-engine`](../../src/life-possibility-engine.mjs) (3), [`unknown-unknown-mining`](../../src/unknown-unknown-mining.mjs) (3)
 
@@ -54,9 +54,9 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**383 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 142](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
+**384 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 31](SCRIPTS.md) · [docs 142](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 2](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
 
-Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`context-schema-compatibility`](../../src/context-schema-compatibility.mjs) (2)
+Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (2)
 
 Key documents (canon first, then newest):
 
@@ -134,9 +134,9 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**773 files** — [root 3](ROOT.md) · [src 186](SRC.md) · [tests 218](TESTS.md) · [scripts 79](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
+**796 files** — [root 3](ROOT.md) · [src 189](SRC.md) · [tests 226](TESTS.md) · [scripts 87](SCRIPTS.md) · [docs 140](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 4](OTHER.md)
 
-Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7), [`cognition-ledger`](../../src/cognition-ledger.mjs) (6)
+Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`ubermind-executor`](../../src/ubermind-executor.mjs) (10), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7)
 
 Key documents (canon first, then newest):
 
@@ -155,7 +155,7 @@ Commands: `npm run absolute:quality:doctor` · `npm run apex:fqc:custodian-reque
 
 World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner.
 
-**202 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 44](CLAUDE.md) · [other 16](OTHER.md)
+**203 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 45](CLAUDE.md) · [other 16](OTHER.md)
 
 Most-imported modules: [`uberskills-core`](../../src/uberskills-core.mjs) (26), [`capability-genome-runtime`](../../src/capability-genome-runtime.mjs) (7), [`wallbreaker`](../../src/wallbreaker.mjs) (7), [`capability-genome-admission`](../../src/capability-genome-admission.mjs) (6), [`capability-genome-schema`](../../src/capability-genome-schema.mjs) (6), [`neural-exocortex-genome`](../../src/neural-exocortex-genome.mjs) (6), [`capability-graph`](../../src/capability-graph.mjs) (5), [`avengers-arsenal`](../../src/avengers-arsenal.mjs) (4)
 
@@ -334,7 +334,7 @@ Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:ap
 
 Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health.
 
-**110 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 15](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 26](PUBLIC.md) · [other 1](OTHER.md)
+**116 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 15](DOCS.md) · [artifacts 11](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 32](PUBLIC.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`command-center-client-policy`](../../src/command-center-client-policy.mjs) (2), [`command-center-ui-evolution`](../../src/command-center-ui-evolution.mjs) (2), [`founder-absence-blocker-doctor`](../../src/founder-absence-blocker-doctor.mjs) (2), [`founder-absence-readiness`](../../src/founder-absence-readiness.mjs) (2), [`founder-command-center`](../../src/founder-command-center.mjs) (2), [`founder-ops-runtime-probe`](../../src/founder-ops-runtime-probe.mjs) (2), [`operator-escalation-transport`](../../src/operator-escalation-transport.mjs) (2), [`operator-escalation`](../../src/operator-escalation.mjs) (2)
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**143 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 55](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
+**146 files** — [root 7](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 57](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2)
 

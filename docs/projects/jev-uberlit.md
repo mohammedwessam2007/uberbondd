@@ -6,7 +6,7 @@ Jev semantic control plane and its UberLit runtime: calibration vault, promotion
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**163 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**171 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -18,8 +18,8 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`.claude/skills/oracle-free-uberlit-jev-activation/SKILL.md`](../../.claude/skills/oracle-free-uberlit-jev-activation/SKILL.md) — Live activation skill walking Oracle Always Free host -> UberCel -> UberLit -> Jev shadow readiness, stopping at owner auth, terms, secrets or spend. · **Use:** finish zero-spend Jev runtime activation
 - [`docs/ubermind-noetic/DESIGN_TOURNAMENT.md`](../ubermind-noetic/DESIGN_TOURNAMENT.md) — Noetic Singularity — design tournament _(matched by name only)_
 - [`docs/ubermind-noetic/KNOWN_LIMITATIONS.md`](../ubermind-noetic/KNOWN_LIMITATIONS.md) — Known limitations (stated, not hidden) _(matched by name only)_
+- [`docs/ubermind-noetic/LIVING.md`](../ubermind-noetic/LIVING.md) — UberMind as a living organism: how to use it every day _(matched by name only)_
 - [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
-- [`docs/ubermind-noetic/QUALITY_RUBRIC.md`](../ubermind-noetic/QUALITY_RUBRIC.md) — Final quality tournament: 20 targets, scored against the built application _(matched by name only)_
 - [`docs/architecture/UBERMIND_OMEGA_V15_INTEGRATED_PRICE_QUALITY_2026-10-10.md`](../architecture/UBERMIND_OMEGA_V15_INTEGRATED_PRICE_QUALITY_2026-10-10.md) — 2026-10-10 · Combined cost model of Claude 5.5 family, subagents, Jev and exact source reuse for maximum accepted intelligence per price. · **Use:** Integrated price-quality estimate for the agent mesh.
 - [`docs/architecture/UBERMIND_890_JEV_ALL_MODELS_ROUTING_2026-10-09.md`](../architecture/UBERMIND_890_JEV_ALL_MODELS_ROUTING_2026-10-09.md) — 2026-10-09 · Architecture of 890-genome x JEV x registered-model workflow: context compile, market refresh, admission and routing with mermaid diagram. · **Use:** design for routing missions through Jev and models
 - [`docs/handoffs/UBERMIND_W16_JEV_REUSE_2026-10-09.md`](../handoffs/UBERMIND_W16_JEV_REUSE_2026-10-09.md) — 2026-10-09 · W16 adds exact cross-batch reuse of billed public Jev answers bound to tenant, source hash and price provenance. · **Use:** Duplicate-avoidance design for Jev calls.
@@ -31,8 +31,10 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 `npm run jev:calibration` · `npm run jev:doctor` · `npm run jev:shadow:route` · `npm run jev:uberlit:canary` · `npm run jev:uberlit:secret` · `npm run open-router:vault:doctor` · `npm run oracle:record-free-evidence` · `npm run uberocean:admit:oracle`
 
-## Standing documents (7)
+## Standing documents (9)
 
+- [`docs/ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md`](../ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md) — UberMind on an Android phone: Obsidian plus your Claude, ChatGPT and Gemini apps _(matched by name only)_
+- [`docs/ubermind-noetic/QUALITY_RUBRIC.md`](../ubermind-noetic/QUALITY_RUBRIC.md) — Final quality tournament: 20 targets, scored against the built application _(matched by name only)_
 - [`docs/ubermind-noetic/ROLLBACK.md`](../ubermind-noetic/ROLLBACK.md) — Rollback _(matched by name only)_
 - [`docs/ubermind-noetic/STARTUP_OFFLINE_MOBILE.md`](../ubermind-noetic/STARTUP_OFFLINE_MOBILE.md) — Startup, offline use and mobile _(matched by name only)_
 - [`docs/ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md`](../ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md) — Verification and performance (measured 2026-12-04) _(matched by name only)_
@@ -164,7 +166,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`scripts/ubermind-public-issue-intake.mjs`](../../scripts/ubermind-public-issue-intake.mjs) — Read-only fetcher of 12 explicitly approved public GitHub issues as a workload, using the existing relay credential, with secret scrubbing and bounded concurrency · **Use:** capture public-issue tasks as untrusted UberMind/Jev evaluation workload
 - [`scripts/uberocean-admit-oracle-host.mjs`](../../scripts/uberocean-admit-oracle-host.mjs) — Compiles an admission decision for an Oracle free-tier host from owner evidence under the UberLit runtime root, probing via https and child processes · **Use:** admit Oracle Always Free host into UberOcean/UberLit runtime _(npm: `uberocean:admit:oracle`)_
 
-## Config, data, artifacts and services (29)
+## Config, data, artifacts and services (35)
 
 - [`.github/workflows/uberlit-free-runtime.yml`](../../.github/workflows/uberlit-free-runtime.yml) — Five-minute and dispatch-triggered workflow running the free runtime witness script. · **Use:** witness UberLit free runtime mesh liveness
 - [`artifacts/cowork-jev-live/verification-20260919.json`](../../artifacts/cowork-jev-live/verification-20260919.json) — 2026-09-19 · Verification dated 2026-09-19 of a Claude Cowork package for Oracle Free -> UberCel -> UberLit -> Jev shadow activation. · **Use:** evidence of Jev live activation package
@@ -191,9 +193,15 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 - [`ops/sovereign/uberlit-tls-edge.service`](../../ops/sovereign/uberlit-tls-edge.service) — systemd service for the UberLit HTTPS edge on loopback 32443 proxying to web port 32123. · **Use:** TLS ingress for UberLit.
 - [`ops/sovereign/uberlit-worker.service`](../../ops/sovereign/uberlit-worker.service) — systemd notify service for the UberLit worker with outbound and discovery disabled. · **Use:** Runs the UberLit worker safely off.
 - [`ops/sovereign/uberlit.service`](../../ops/sovereign/uberlit.service) — systemd service for the UberLit supervisor runtime with outbound and discovery disabled, ports 32123 and 35432. · **Use:** Runs the UberLit sovereign runtime.
+- [`public/noetic/cortex.html`](../../public/noetic/cortex.html) — UberMind Cortex _(matched by name only)_
+- [`public/noetic/icon-192.png`](../../public/noetic/icon-192.png) _(matched by name only)_
+- [`public/noetic/icon-512.png`](../../public/noetic/icon-512.png) _(matched by name only)_
+- [`public/noetic/icon.svg`](../../public/noetic/icon.svg) _(matched by name only)_
 - [`public/noetic/index.html`](../../public/noetic/index.html) — UberMind · Noetic _(matched by name only)_
+- [`public/noetic/manifest.webmanifest`](../../public/noetic/manifest.webmanifest) _(matched by name only)_
 - [`public/noetic/noetic.css`](../../public/noetic/noetic.css) _(matched by name only)_
 - [`public/noetic/noetic.js`](../../public/noetic/noetic.js) — UberMind · Noetic Singularity — the application. _(matched by name only)_
+- [`public/noetic/sw.js`](../../public/noetic/sw.js) — Offline support when the vault is served over http(s) (phone home-screen install). _(matched by name only)_
 - [`runtime/supabase/functions/genesis-system-one-worker/index.ts`](../../runtime/supabase/functions/genesis-system-one-worker/index.ts) — Supabase edge worker acting as supplier jev-system-one that claims and processes GENESIS cognition jobs. · **Use:** deterministic System One supplier for GENESIS jobs
 
 ## Tests (42)

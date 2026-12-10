@@ -58,9 +58,10 @@ The 3D view and the automatic auditor are at your private link (Noetic): Reason,
 
 `node scripts/ubermind-brain-visuals.mjs --vault <vault>` (also run by `ubermind-vault.mjs build`) draws the vault as a nervous system, using only Obsidian's built-in features (no plugins):
 
-- `00 Home/UberMind Brain.md`: an animated neon brain and spinal cord (SVG), with a table of regions.
-- `00 Home/UberMind Brain.canvas`: the same brain as a JSON Canvas; each label opens that region's hub note.
+- `00 Home/UberMind Brain.md`: a video of the live cortex growing from the spinal cord up, a poster, and a table of regions. Every light in it is a real record (105,657 passages, 890 founder ideas, 52 cards), placed by the atlas in `src/ubermind-cortex-atlas.mjs`.
+- The live cortex itself is `Noetic/cortex.html` (WebGL2, offline, reads `data/cortex.js`; tap a light to read the passage). Media are rendered from it into `docs/ubermind-cortex/` (`?render` mode, `window.cortexFrame(t)`); without them the procedural SVG brain is the fallback.
+- `00 Home/UberMind Brain.canvas`: the rendered brain as a JSON Canvas background; each label opens that region's hub note, and its dot sits on that region in the render.
 - `00 Home/Brain/*.md`: one hub note per region, listing its notes and the regions it signals to. The 890 founder ideas are the spine (9 segments of 100); the constitution and PHOENIX are the brainstem; the Ω layers are the thalamus; the 52 cards are the frontal lobe; Greene and Ω46 are the limbic system; falsifiers and validation are the cerebellum.
-- `.obsidian/graph.json`: graph view coloured by region (merged with existing settings); `.obsidian/snippets/ubermind-neural.css`: dark neural theme, enabled in `appearance.json`.
+- `.obsidian/graph.json`: graph view coloured by region (merged with existing settings); `.obsidian/snippets/ubermind-neural.css`: black theme in the cortex colours, enabled in `appearance.json`.
 
-Preview: `ubermind-brain-preview.jpg`. The anatomy is a navigation map, not a claim about neuroscience. Optional 3D graph plugins with mobile support exist (Cortex Graph, CosmoGraph 3D); check their licence and permissions before installing.
+Preview: `docs/ubermind-cortex/UberMind Cortex.jpg`. The anatomy is a navigation map, not a claim about neuroscience. Optional 3D graph plugins with mobile support exist (Cortex Graph, CosmoGraph 3D); check their licence and permissions before installing.

@@ -1,0 +1,84 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 7f12f29..4097ca5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 9   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2-oneplus"
++        versionCode = 10   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.1-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/DeepSeekClient.kt b/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
+index ebea6d9..a548d8a 100644
+--- a/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
++++ b/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
+@@ -1,5 +1,6 @@
+ package com.medsnap.app
+ 
++import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+ import okhttp3.*
+ import okhttp3.MediaType.Companion.toMediaType
+ import okhttp3.RequestBody.Companion.toRequestBody
+@@ -103,6 +104,7 @@ be misheard (drug names especially): interpret charitably from context, never co
+         .protocols(listOf(Protocol.HTTP_2, Protocol.HTTP_1_1))
+         .retryOnConnectionFailure(true)
+         .pingInterval(20, TimeUnit.SECONDS) // HTTP/2 PING keeps the warm TLS connection from being dropped
++        .followSslRedirects(false)          // never let a server bounce the key onto plain http://
+     @Volatile private var http: OkHttpClient = baseHttp().build()
+ 
+     /**
+@@ -120,7 +122,7 @@ be misheard (drug names especially): interpret charitably from context, never co
+ 
+     /** Opens DNS + TCP + TLS (+HTTP/2) ahead of time, so the real request skips ~150-400 ms of handshakes. */
+     fun warmup() {
+-        if (prefs.apiKey.isEmpty()) return
++        if (prefs.apiKey.isEmpty() || !keySafe(prefs.baseUrl)) return
+         val path = if (prefs.openRouter) "/key" else "/models"     // OpenRouter's /models is megabytes; /key is tiny
+         val req = runCatching { Request.Builder().url("${prefs.baseUrl}$path")
+             .header("Authorization", "Bearer ${prefs.apiKey}").get().build() }.getOrNull() ?: return
+@@ -233,6 +235,11 @@ ${prefs.extra}
+         return stream
+     }
+ 
++    internal fun keySafe(base: String): Boolean {
++        val u = base.trim().toHttpUrlOrNull() ?: return true   // malformed: the request builder reports "Bad base URL"
++        return u.isHttps || u.host == "localhost" || u.host == "127.0.0.1" || u.host == "::1"
++    }
++
+     private val timer = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "llm-hedge").apply { isDaemon = true } }
+ 
+     /**
+@@ -241,6 +248,9 @@ ${prefs.extra}
+      */
+     private fun leg(stream: AnswerStream, tag: String, body: JSONObject, final: Boolean,
+                     onEarlyFail: ((Boolean) -> Boolean)? = null): Boolean {
++        // the app allows plain http:// for the Wi-Fi camera, so the AI address is checked here: the key only travels
++        // encrypted (or to this phone itself, e.g. a local proxy)
++        if (!keySafe(prefs.baseUrl)) { stream.fail(tag, "AI address must start with https:// (Settings)", true); return true }
+         val req = runCatching {
+             Request.Builder().url("${prefs.baseUrl}/chat/completions")
+                 .header("Authorization", "Bearer ${prefs.apiKey}")
+diff --git a/app/src/test/java/com/medsnap/app/ProviderTest.kt b/app/src/test/java/com/medsnap/app/ProviderTest.kt
+index 6c59fea..f4a2043 100644
+--- a/app/src/test/java/com/medsnap/app/ProviderTest.kt
++++ b/app/src/test/java/com/medsnap/app/ProviderTest.kt
+@@ -133,4 +133,14 @@ class ProviderTest {
+         assertFalse(s.push("primary", "stale text"))
+         assertEquals("", s.text())
+     }
++
++    @Test fun keyNeverSentOverPlainHttp() {
++        assertFalse(client.keySafe("http://openrouter.ai/api/v1"))
++        assertFalse(client.keySafe("http://192.168.1.20:8080/v1"))
++        assertTrue(client.keySafe("https://openrouter.ai/api/v1"))
++        assertTrue(client.keySafe("http://127.0.0.1:8080/v1"))     // this phone only (tests, local proxy)
++        val prefs = Prefs(FakeCtx(MemPrefs())); prefs.apiKey = "sk-test"; prefs.baseUrl = "http://example.com/v1"
++        val r = run(DeepSeekClient(prefs).start("q", null))
++        assertFalse(r.done); assertTrue(r.error, r.error!!.contains("https://"))
++    }
+ }

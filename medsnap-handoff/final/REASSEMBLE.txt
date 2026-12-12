@@ -1,0 +1,19 @@
+MedSnap-FINAL — how to rebuild the two large files from their parts
+(Drive's upload limit for this connector is ~7 MB, so they arrive split.)
+
+Download every part of a file into one folder, then join them in order.
+
+Windows (Command Prompt, in that folder):
+  copy /b MedSnap-FINAL.apk.part001+MedSnap-FINAL.apk.part002+... MedSnap-FINAL.apk
+  (or simpler, PowerShell:)
+  Get-ChildItem MedSnap-FINAL.apk.part* | Sort-Object Name | Get-Content -AsByteStream -ReadCount 0 | Set-Content MedSnap-FINAL.apk -AsByteStream
+  Get-FileHash MedSnap-FINAL.apk     -> must equal the SHA-256 below
+
+macOS / Linux:
+  cat MedSnap-FINAL.apk.part* > MedSnap-FINAL.apk && shasum -a 256 MedSnap-FINAL.apk
+  cat MedSnap-FINAL-source.zip.part* > MedSnap-FINAL-source.zip && shasum -a 256 MedSnap-FINAL-source.zip
+
+Expected whole-file SHA-256:
+eac375b05f5e8a98ce7c018e4e5714b997bb20264e4a3b3c01b9d4926a138f7d  MedSnap-FINAL.apk
+856a2014a9e096c8769b2f9883e54d352254381f6066fa9a9bd1e0d61a42606c  MedSnap-FINAL-source.zip
+Per-part hashes: PARTS-SHA256SUMS.txt

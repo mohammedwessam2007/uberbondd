@@ -1,0 +1,17 @@
+MedSnap 1.2-oneplus — putting the parts back together
+
+Google Drive's upload tool limits each file to about 7 MB, so the APK (286 MB) is in 42 parts and the
+source (43 MB) in 7 parts. Join them in order, then check the checksum.
+
+Windows (Command Prompt, in the folder with the parts):
+  copy /b MedSnap-1.2-oneplus.apk.part000+MedSnap-1.2-oneplus.apk.part001+... MedSnap-1.2-oneplus.apk
+  (or simply: copy /b MedSnap-1.2-oneplus.apk.part* MedSnap-1.2-oneplus.apk   — parts are numbered so they sort in order)
+  certutil -hashfile MedSnap-1.2-oneplus.apk SHA256
+Mac / Linux:
+  cat MedSnap-1.2-oneplus.apk.part* > MedSnap-1.2-oneplus.apk && shasum -a 256 MedSnap-1.2-oneplus.apk
+Expected APK SHA-256: e564d022cdc97ee2d70eff8226dc653a32016fea027634bd8486dcbfeaa40928
+
+Same for the source: MedSnap-1.2-source-nomodels.zip.part* -> MedSnap-1.2-oneplus-source-without-models.zip
+Each part's own SHA-256 is in PARTS-SHA256SUMS.txt.
+
+Then copy the APK to the phone and open it (see INSTALL.md).

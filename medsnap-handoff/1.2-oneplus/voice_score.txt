@@ -1,0 +1,21 @@
+normalized WER 0.192 (38/198) | numbers heard exactly 18/19 | negations/minus kept 5/5 | TTS RTF 0.202 (host x86, 4 threads)
+ 1/10                    Give 0.5 milligrams of epiphenaryone intramuscular for anaphylaxis.
+ 1/11                    Potassium more than 5.5 millimoles per liter is hypergrainemia.
+ 0/ 7                    The patient is not allergic to penicillin.
+ 4/12                    Do not give metformin if egr less than 30.
+ 5/10                    Target INR is 2-3 on Warfare in.
+ 0/17                    Sodium 135 to 145 millimoles per liter is the normal range.
+ 0/ 8                    Base excess of minus 5 suggests metabolic acidosis.
+ 4/19                    Heart rate 110 per minute with BP85 over 50 mm of mercury means shock.
+ 5/10 MISSING 500        A moxicillin fired 100 mg every 8 hours for 7 days.
+ 3/ 5                    Who rosemary causes hypokalemia, not hyperalemia?
+ 1/ 5                    Insulin moves potassium in cells.
+ 1/ 6                    Left ventricular failure causes pulmonary EMA.
+ 0/12                    The right coronary artery supplies the S-A node in most people.
+ 3/ 9                    Atropine 0.6 mg intravenous for symptomatic bratty cardia.
+ 4/10                    He moved low been less than seven grams per deciliter usually needs transfusion.
+ 1/ 8                    Option C: ACE inhibitors cause a dry cuff.
+ 2/ 6                    Paracetamol overdose is treated with asththal cysteine.
+ 2/16                    Temperature 38.5 degrees with neutrophils less than 0.5 is nutri panic fever.
+ 1/ 7                    Never give potassium as an entravens push.
+ 0/10                    Glucose of 2.8 millimoles per liter is hypoglycemia.

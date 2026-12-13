@@ -1,0 +1,133 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 9fcaa2f..7ab23b0 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 12   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.3-oneplus"
++        versionCode = 13   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.4-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/MedTranscript.kt b/app/src/main/java/com/medsnap/app/MedTranscript.kt
+index 2b67fe6..6705421 100644
+--- a/app/src/main/java/com/medsnap/app/MedTranscript.kt
++++ b/app/src/main/java/com/medsnap/app/MedTranscript.kt
+@@ -120,28 +120,58 @@ object MedTranscript {
+         "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million half quarter " +
+         "mg mcg ml kg mm cm mmol units milligrams micrograms milliliters millilitres grams litres liters degrees left right").split(' ').toHashSet()
+ 
++    /** Spoken forms MedSpeech itself produces and routes the AI must hear exactly; never snapped to a look-alike. */
++    private val KNOWN_GOOD = ("intramuscular intravenous subcutaneous sublingual nasogastric intraosseous intravascular " +
++        "intradermal intrathecal transdermal inhaled topical oral rectal metabolic metabolism").split(' ').toHashSet()
++
++    /** Opposite prefixes: a snap may never turn one into the other (hypokalemia -> hyperkalemia flips the meaning). */
++    private val OPPOSITE = listOf("hypo" to "hyper", "brady" to "tachy", "intra" to "extra", "pre" to "post", "ante" to "post",
++        "sub" to "supra", "endo" to "exo", "micro" to "macro", "oligo" to "poly", "in" to "ex")
++
++    private fun flipsMeaning(a: String, b: String) = OPPOSITE.any { (x, y) ->
++        (a.startsWith(x) && b.startsWith(y)) || (a.startsWith(y) && b.startsWith(x)) }
++
++    /** Same stem, different ending (metabolic/metabolism, neutrophil/neutrophils): the heard word is a real word. */
++    private fun inflection(a: String, b: String): Boolean {
++        var k = 0; while (k < a.length && k < b.length && a[k] == b[k]) k++
++        return k >= 5 && k >= min(a.length, b.length) - 3
++    }
++
++    /**
++     * Snaps misheard medical words to the page's terms / the lexicon. Works on the ORIGINAL tokens: anything with a
++     * digit ("0.5", "2-3", "BP85"), single letters (MCQ "option C") and punctuation pass through byte for byte, so a dose
++     * like "0.5 mg" can never become "0 5 mg". A window may not swallow one of its own words ("to penicillin" ->
++     * "penicillin"), turn a real word into its inflection, or flip an opposite prefix.
++     */
+     fun correct(text: String, pageTerms: List<String>, lexicon: Set<String>): String {
+-        val w = words(text).toMutableList()
+-        if (w.isEmpty()) return ""
++        val tok = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
++        if (tok.isEmpty()) return ""
++        // core = lowercase letters of a pure-alphabetic token (leading/trailing punctuation allowed), else null
++        val core = tok.map { t ->
++            val c = t.lowercase().trim { !it.isLetterOrDigit() && it != '\'' }
++            if (c.length >= 2 && c.all { it in 'a'..'z' || it == '\'' } && c != "unintelligible") c else null
++        }
+         val page = pageTerms.filter { it.length >= 6 }
+-        val used = BooleanArray(w.size)
++        val used = BooleanArray(tok.size)
+         data class Hit(val i: Int, val len: Int, val term: String, val s: Float)
+         val hits = ArrayList<Hit>()
+-        for (i in w.indices) for (len in 1..3) {
+-            if (i + len > w.size) break
+-            val win = w.subList(i, i + len)
+-            if (len == 1 && (win[0] in lexicon || win[0] in page)) continue        // already a known term
++        for (i in tok.indices) for (len in 1..3) {
++            if (i + len > tok.size) break
++            val cw = core.subList(i, i + len); if (cw.any { it == null }) break
++            val win = cw.map { it!! }
++            if (len == 1 && (win[0] in lexicon || win[0] in page || win[0] in KNOWN_GOOD)) continue        // already a known term
+             if (win.all { it in COMMON }) continue
+-            if (win.any { it in PROTECTED || it.any(Char::isDigit) }) continue
++            if (win.any { it in PROTECTED }) continue
+             val joined = win.joinToString("")
+             if (joined.length < 5) continue
++            fun ok(t: String) = t !in win && !flipsMeaning(joined, t) && !(len == 1 && inflection(joined, t))
+             for (t in page) {
+                 if (kotlin.math.abs(t.length - joined.length) > max(3, t.length / 3)) continue
+-                val s = sim(joined, t); if (s >= 0.62f) hits += Hit(i, len, t, s + 0.05f)   // page terms get a bonus
++                val s = sim(joined, t); if (s >= 0.62f && ok(t)) hits += Hit(i, len, t, s + 0.05f)   // page terms get a bonus
+             }
+             if (joined.length >= 7) for (t in lexicon) {
+                 if (t.length < 7 || kotlin.math.abs(t.length - joined.length) > 2) continue
+-                val s = sim(joined, t); if (s >= 0.8f) hits += Hit(i, len, t, s)
++                val s = sim(joined, t); if (s >= 0.8f && ok(t)) hits += Hit(i, len, t, s)
+             }
+         }
+         // apply best first, no overlaps; prefer longer windows on ties
+@@ -152,7 +182,13 @@ object MedTranscript {
+             replace[h.i] = h.len to h.term
+         }
+         val out = ArrayList<String>(); var i = 0
+-        while (i < w.size) { val r = replace[i]; if (r != null) { out += r.second; i += r.first } else { out += w[i]; i++ } }
++        while (i < tok.size) {
++            val r = replace[i]
++            if (r == null) { out += tok[i]; i++; continue }
++            val first = tok[i]; val last = tok[i + r.first - 1]
++            val lead = first.takeWhile { !it.isLetterOrDigit() }; val trail = last.takeLastWhile { !it.isLetterOrDigit() }
++            out += lead + r.second + trail; i += r.first
++        }
+         return out.joinToString(" ")
+     }
+ }
+diff --git a/app/src/test/java/com/medsnap/app/MeaningTest.kt b/app/src/test/java/com/medsnap/app/MeaningTest.kt
+index 7531699..06c1cfc 100644
+--- a/app/src/test/java/com/medsnap/app/MeaningTest.kt
++++ b/app/src/test/java/com/medsnap/app/MeaningTest.kt
+@@ -48,6 +48,25 @@ class MeaningTest {
+         assertEquals("nonsteroidal", MedTranscript.correct("non steroid all", emptyList(), lex))
+     }
+ 
++    /** Defects found by re-scoring real recognitions (tools/medsnap-bench/voice_result.json) through correct(). */
++    private val lex2 = setOf("metabolism", "intravascular", "hyperkalemia", "penicillin", "anaphylaxis", "inhibitors", "pulmonary")
++    @Test fun transcriptKeepsDosesLettersAndMeaning() {
++        // decimals and ranges used to be split into "0 5" / "2 3"
++        assertEquals("Give 0.5 milligrams for anaphylaxis.", MedTranscript.correct("Give 0.5 milligrams for anaphylaxis.", emptyList(), lex2))
++        assertEquals("Target INR is 2-3 on warfarin.", MedTranscript.correct("Target INR is 2-3 on warfarin.", listOf("warfarin"), lex2))
++        // the MCQ answer letter used to be swallowed ("Option C: ACE inhibitors" -> "option inhibitors")
++        assertEquals("Option C: ACE inhibitors cause a dry cough.", MedTranscript.correct("Option C: ACE inhibitors cause a dry cough.", emptyList(), lex2))
++        // a window may not swallow its own neighbour word
++        assertEquals("The patient is not allergic to penicillin.", MedTranscript.correct("The patient is not allergic to penicillin.", listOf("patient", "penicillin"), lex2))
++        // real words are not turned into look-alikes / inflections
++        assertEquals("intramuscular", MedTranscript.correct("intramuscular", emptyList(), lex2))
++        assertEquals("metabolic acidosis", MedTranscript.correct("metabolic acidosis", emptyList(), lex2))
++        // an opposite prefix is never flipped
++        assertEquals("hypokalemia", MedTranscript.correct("hypokalemia", emptyList(), lex2))
++        // still fixes a genuine mishearing of a term on the page
++        assertEquals("Potassium is hyperkalemia.", MedTranscript.correct("Potassium is hypergrainemia.", listOf("hyperkalemia"), lex2))
++    }
++
+     @Test fun bareRateIsPerMinute() {
+         val o = MedSpeech.speakable("Heart rate 110/min with BP 85/50 mmHg.")
+         assertTrue(o, o.contains("one hundred ten per minute"))

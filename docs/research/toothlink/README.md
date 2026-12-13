@@ -1,5 +1,13 @@
 # ToothLink external bench study · 2026-12-13
 
+### [Download the interactive E viewer](ToothLink_3D.html)
+
+On GitHub, open the HTML file and choose **Download raw file**. Open the saved file in a browser. The viewer works offline in Egyptian Arabic and English. Drag to rotate, pinch to zoom and tap a numbered part. Use the layer slider to reveal the receiver and charger. **USB detail** shows the nominal 0.6 mm board gap and 1.5 mm socket clearance. **Fit blocks** switches from illustrative components to the reserved volumes. The measurement calculator changes the height estimate only.
+
+حمّل ملف العرض وافتحه في المتصفح. اسحب المجسّم عشان تلفّه واضغط على رقم القطعة عشان تشوف مقاسها. اختار «الشاحن» عشان تشوف الخلوص. تفاصيل البوردات تقريبية ومش مرجع للحام.
+
+![ToothLink E exploded view](ToothLink_E_preview.png)
+
 **Compare E and D on paper first. Keep B as the fallback if the driver stack fails.** The only confirmed starting point is the owner's report of working audio and approximately 20 mm thickness before a final case. No physical changes, procurement, human use or acoustic validation. This research checkpoint is independent of the UberBond runtime.
 
 ## E · Shorter package with a separate USB recess
@@ -55,6 +63,8 @@ Run in this directory with Python 3 and GCC 14.2 / libstdc++. Different shuffle 
 
 ```sh
 python3 check.py
+python3 fit_e.py
+python3 check_viewer.py
 g++ -std=c++17 -O3 -Wall -Wextra -Werror search.cpp -o /tmp/toothlink-search
 /tmp/toothlink-search > /tmp/toothlink-replay.txt
 cmp search-results.txt /tmp/toothlink-replay.txt

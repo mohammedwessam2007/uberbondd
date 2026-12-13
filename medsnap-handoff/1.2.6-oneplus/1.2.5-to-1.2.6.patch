@@ -1,0 +1,86 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index b733246..a685397 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 14   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.5-oneplus"
++        versionCode = 15   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.6-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/Conversation.kt b/app/src/main/java/com/medsnap/app/Conversation.kt
+index e03c9e6..74735a0 100644
+--- a/app/src/main/java/com/medsnap/app/Conversation.kt
++++ b/app/src/main/java/com/medsnap/app/Conversation.kt
+@@ -186,11 +186,14 @@ object Parakeet {
+     @Volatile var rec: OfflineRecognizer? = null; private set
+     @Volatile private var loading = false
+     @Volatile var failed = false; private set
++    /** Wall time of the one background load, for the phone check; -1 until it finishes. */
++    @Volatile var loadMs = -1L; private set
+     @Synchronized fun load(ctx: android.content.Context) {
+         if (rec != null || loading || failed) return
+         loading = true
+         val app = ctx.applicationContext
+         Thread({
++            val t0 = android.os.SystemClock.elapsedRealtime()
+             rec = runCatching {
+                 OfflineRecognizer(app.assets, OfflineRecognizerConfig(
+                     featConfig = FeatureConfig(16000, 80),
+@@ -199,7 +202,15 @@ object Parakeet {
+                             decoder = "asr_pk/decoder.int8.onnx", joiner = "asr_pk/joiner.int8.onnx"),
+                         tokens = "asr_pk/tokens.txt", modelType = "nemo_transducer", numThreads = 4, provider = "cpu")))
+             }.getOrNull()
++            loadMs = android.os.SystemClock.elapsedRealtime() - t0
+             failed = rec == null; loading = false
+         }, "parakeet-load").apply { priority = Thread.NORM_PRIORITY - 1; isDaemon = true }.start()
+     }
++    /** Blocking (never on the main thread): starts the load if needed and waits for it, up to [timeoutMs]. */
++    fun await(ctx: android.content.Context, timeoutMs: Long): OfflineRecognizer? {
++        load(ctx)
++        val end = android.os.SystemClock.elapsedRealtime() + timeoutMs
++        while (rec == null && !failed && android.os.SystemClock.elapsedRealtime() < end) Thread.sleep(50)
++        return rec
++    }
+ }
+diff --git a/app/src/main/java/com/medsnap/app/DeviceCheck.kt b/app/src/main/java/com/medsnap/app/DeviceCheck.kt
+index 1cea301..8d8fc9c 100644
+--- a/app/src/main/java/com/medsnap/app/DeviceCheck.kt
++++ b/app/src/main/java/com/medsnap/app/DeviceCheck.kt
+@@ -253,6 +253,31 @@ object DeviceCheck {
+             res += if (ok) Item(Level.OK, "Speech recognition works (it understood the voice exactly)", detail = "heard \"$heard\" in $ms ms")
+                 else Item(Level.WARN, "Speech recognition heard the test sentence imperfectly", "Nothing to do unless voice commands misbehave.", "heard \"$heard\"")
+         } finally { asr.release() }
++
++        // Parakeet writes out every spoken question: check it loads on this phone and time it on the same test audio.
++        // It is the shared instance the conversation uses (loaded once, ~650 MB), so this measures the real thing.
++        val pk = Parakeet.await(ctx, 90_000)
++        if (pk == null) res += Item(Level.WARN, "The precise speech recogniser did not load",
++            "Nothing to do: spoken questions use the basic recogniser instead. Send this report if it persists.",
++            if (Parakeet.failed) "load failed" else "still loading after 90 s")
++        else {
++            val x = resample(audio, sr, 16000)
++            fun once(): Pair<String, Long> { val s = pk.createStream()
++                try { val t0 = SystemClock.elapsedRealtime(); s.acceptWaveform(x, 16000); pk.decode(s)
++                    return pk.getResult(s).text.trim() to SystemClock.elapsedRealtime() - t0 } finally { s.release() } }
++            once()
++            val (heard, ms) = once()
++            val h = heard.lowercase()
++            val ok = "potassium" in h && "not" in h && ("5.5" in h || "five point five" in h)
++            val typical = (ms * 3.7f / maxOf(0.5f, dur)).toLong()
++            val detail = "heard \"$heard\" in $ms ms for %.1f s of speech (a typical 3.7 s question ≈ $typical ms)".format(dur) +
++                if (Parakeet.loadMs >= 0) " · loaded in ${Parakeet.loadMs} ms" else ""
++            res += when {
++                !ok -> Item(Level.WARN, "The precise speech recogniser heard the test sentence imperfectly", "Send this report.", detail)
++                typical > 1500 -> Item(Level.WARN, "Question transcription is slower than expected", "Check the phone is not in battery saver and not hot.", detail)
++                else -> Item(Level.OK, "Spoken questions are transcribed precisely and fast", detail = detail)
++            }
++        }
+         return res
+     }
+ 

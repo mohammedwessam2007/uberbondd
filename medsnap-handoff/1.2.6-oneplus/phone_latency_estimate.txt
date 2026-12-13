@@ -1,0 +1,17 @@
+Parakeet TDT 0.6B v2 int8 (sherpa-onnx 2.0.3), OnePlus 15 latency estimate. ESTIMATE, not a phone measurement.
+
+Measured on this build host (4 vCPU Xeon 2.3 GHz), best of 2 runs per utterance, 44 utterances (median 3.67 s):
+  threads 1: median 527 ms; 11 s clip RTF 0.127; 30 s clip RTF 0.137
+  threads 2: median 319 ms; 11 s clip RTF 0.080; 30 s clip RTF 0.088
+  threads 4: median 262 ms; 11 s clip RTF 0.055; 30 s clip RTF 0.054   (app uses 4 threads)
+
+Published same-runtime anchors (voiceping.net offline benchmark):
+  Galaxy S10 (Exynos 9820), sherpa-onnx Parakeet TDT v3, 30 s clip: 2,841 ms (RTF 0.09)
+  Intel i5-1035G1, sherpa-onnx Parakeet TDT v2, 11 s clip: 1,239 ms (RTF 0.113)
+Geekbench 6 (user-submitted, approx.): S10 ~1000/~2400; i5-1035G1 ~1600/~4400; OnePlus 15 ~3700/~11000
+
+Scaling (utterance/clip shape taken from host): typical 3.7 s question
+  via S10 anchor: ~455 ms on S10 -> /3.7-4.6 -> ~100-125 ms
+  via i5 anchor:  ~535 ms on i5  -> /2.3-2.5 -> ~215-235 ms
+Estimate on OnePlus 15: ~0.1-0.25 s per typical question; 8 s question ~0.2-0.5 s.
+Real number: run Settings > "Check this phone" in 1.2.6 (reports measured ms on the device).

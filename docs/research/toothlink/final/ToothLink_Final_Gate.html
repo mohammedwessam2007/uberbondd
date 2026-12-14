@@ -1,0 +1,27 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ToothLink | Gate</title>
+<style>body{background:#0c2231;color:#ecf7f3;font:17px/1.5 system-ui;max-width:820px;margin:4vh auto;padding:0 18px}small,b{color:#8ce0c8}h1{line-height:1.1}svg{background:#b6d4e6;border-radius:5px;margin:1em 0;width:100%}button{background:#9be4ce;border:0;border-radius:6px;padding:11px 14px;margin:4px;font-weight:bold}input{width:100%;accent-color:#8ce0c8}output{display:block;background:#183b49;padding:1em;margin-top:1em}p{font-size:15px}</style>
+<small>TOOTHLINK &nbsp; / &nbsp; DRY MODEL &nbsp; / &nbsp; MILLIMETRES</small><h1>Switch off before lifting</h1>
+<p>The amber area is the plug outline. The brown tab slides right to OFF. Green is the 28 mm captive plate on the 35 mm face. Try the three positions or deliberately move the controls into a collision.</p>
+<svg viewBox="0 0 350 80"><g transform="translate(0 80) scale(10 -10)" stroke="#123047" stroke-width=".09">
+<rect x="5.375" y="2.8" width="8.25" height="2.4" fill="#ffcb76"/>
+<path id="gate" fill-rule="evenodd" fill="#81d9be" d="M3 0H5V3.5H14V0H31V6H3Z M25.3 1.05H27.7V4.95H23.3V3.05H25.3Z"/>
+<rect id="pin" y="3.25" width="2" height="1.5" fill="#a45214"/></g></svg>
+<button onclick="pose(2,0)">1 · Play</button><button onclick="pose(0,0)">2 · Off</button><button onclick="pose(0,2)">3 · Port open</button>
+<p><label>Switch travel from OFF <b id="sx"></b><input type="range" id="s" min=0 max=2 step=.01></label>
+<label>Lift from bottom <b id="ly"></b><input type="range" id="l" min=0 max=2 step=.01></label>
+<label>Extra error at each interface <b id="ex"></b><input type="range" id="e" min=0 max=.9 value=.3 step=.01></label>
+<label>Minimum travel that can conduct <b id="mx"></b><input type="range" id="m" min=0 max=2 value=1.25 step=.01></label></p>
+<output id="out"></output><p>The figure shows nominal geometry. Margins below zero or at zero fail. Positive margins only mean geometric exclusion in the modeled range. A bent guide or an early electrical connection can bypass it. Use a disconnected dummy. No cell or charger test.</p>
+<script>
+const el=id=>document.getElementById(id)
+function pose(a,b){el('s').value=a;el('l').value=b;update()}
+function update(){
+let [s,l,e,m]=['s','l','e','m'].map(id=>Number(el(id).value))
+for(let [id,v] of Object.entries({sx:s,ly:l,ex:e,mx:m}))el(id).textContent=v.toFixed(2)+' mm'
+el('gate').setAttribute('transform','translate(0 '+l+')');el('pin').setAttribute('x',25.5-s)
+let clash=s>.2&&l>.2, vertical=1.5-2*e, lateral=m-.2-e
+el('pin').setAttribute('fill',clash?'#ed2548':'#a45214')
+el('out').innerText=(clash?'Collision. The rigid tab cannot occupy this position.':l>=1.7?'Nominal plug opening clear.':'Nominal plug opening blocked.')+'\nVertical margin '+vertical.toFixed(2)+' mm · Lateral margin '+lateral.toFixed(2)+' mm\n'+(Math.min(vertical,lateral)>1e-8?'Model excludes overlap with these assumptions.':'FAIL · possible overlap across the motion range.')
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=update);pose(2,0)
+</script></html>

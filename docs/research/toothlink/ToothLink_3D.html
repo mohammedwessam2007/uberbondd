@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ToothLink E • 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d41;background:#f2f5f7;font:15px/1.55 system-ui,Tahoma,sans-serif}
+header,nav,.row,.controls,.pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{background:#102939;color:white;padding:15px 4vw;justify-content:space-between;direction:ltr}
+strong{font-size:21px;letter-spacing:-.7px}em{font-style:normal;color:#78e3c5}small{font-size:12px;color:#52697a}
+header small{color:#c0d4dc;margin-inline-start:12px;letter-spacing:1.6px}
+button,select{cursor:pointer;font:inherit;font-weight:600;color:inherit;border:1px solid #d2dfe4;border-radius:10px;background:white;padding:8px 12px;min-height:42px}
+button:hover{background:#e1f4ef;color:#125b56}button[aria-pressed=true],.primary{background:#11685f;color:white;border-color:#11685f}
+header button{background:#233f50;border-color:#486170;font-size:13px;min-height:35px}button:focus-visible,canvas:focus-visible{outline:3px solid #df9222}
+main{max-width:1460px;margin:auto;padding:18px 3vw}
+h1{margin:0;font-size:clamp(22px,2vw,32px)}h2{margin:0;font-size:20px}p{margin:6px 0 10px}
+.lead{justify-content:space-between;margin-bottom:15px}.metric{font:bold 16px ui-monospace,monospace;color:#136861;direction:ltr}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;direction:ltr}
+.panel{background:white;border:1px solid #d8e2e7;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #18364507}
+nav,.controls{padding:12px}.controls{border-top:1px solid #dae4e9;gap:12px}
+nav{border-bottom:1px solid #dae4e9}.stage{position:relative;background:radial-gradient(ellipse,#fcfefe,#e7eef2);overflow:hidden}
+canvas{display:block;width:100%;height:clamp(405px,56vh,730px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.zoom{position:absolute;bottom:10px;left:10px;display:flex;gap:5px;direction:ltr}.zoom button{padding:4px;width:39px;min-height:37px;font-size:20px}
+#state{position:absolute;top:12px;left:14px;font:700 11px monospace;letter-spacing:1px;color:#426372;pointer-events:none}
+#hint{position:absolute;bottom:15px;right:14px;font-size:12px;color:#3c5261;pointer-events:none}
+input{accent-color:#11685f;min-width:65px;flex:1;direction:ltr;height:24px}
+.controls label{display:flex;align-items:center;gap:10px;flex:1 1 220px;font-weight:600}.controls button,nav button{font-size:14px}
+aside{padding:16px}.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px}
+.parts button{font-size:13px;text-align:start;display:flex;align-items:center;gap:7px;padding:6px;border-radius:8px}
+i{font:bold 12px monospace;border-radius:50%;color:white;display:inline-grid;place-items:center;width:23px;height:23px;flex:none}
+#detail{border-top:1px solid #dce5e8;margin-top:16px;padding-top:14px;min-height:155px}
+#detail b{color:#10685e;font:600 14px monospace}#detail p{font-size:14px}
+.pages{justify-content:space-between}.pages button{font-size:14px;flex:1}
+.note{background:#fff7e6;color:#684a1b;padding:12px 15px;border-radius:12px;margin:14px 0;font-size:14px}
+details{padding:12px 16px}summary{cursor:pointer;font-weight:bold}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.fields label{display:grid;grid-template-columns:1fr 75px;gap:9px;align-items:center}.fields input{width:75px;height:36px;border:1px solid #bccdd6;border-radius:6px;font:16px monospace;padding:4px}output{font-weight:700;color:#136861}
+@media(max-width:930px){.grid{grid-template-columns:1fr}main{padding:10px}.parts{grid-template-columns:repeat(3,1fr)}#detail{min-height:0}canvas{height:clamp(315px,49vh,520px)}.lead{margin:3px 2px 10px}nav,.controls{gap:5px;padding:8px}nav button,.controls button{font-size:13px;padding:6px 9px;min-height:39px}header small{display:none}#hint{font-size:11px;max-width:57%}.controls label{flex-basis:100%}aside{padding:12px}.fields{grid-template-columns:1fr}.parts button{font-size:12px}header{padding:10px 15px}}
+@media(max-width:390px){.parts{grid-template-columns:1fr 1fr}}
+</style>
+<header><div><strong>ToothLink <em>/ E</em></strong><small>EXTERNAL BENCH &nbsp; • &nbsp; 3D</small></div><button id="lang">English</button></header>
+<main>
+<div class="row lead"><h1 data-t="فحص ترتيب القطع|Component fit inspection"></h1><div class="metric">62.5 × 34.5 × 9 mm</div></div>
+<div class="grid">
+<section class="panel" id="view">
+<nav id="views"></nav>
+<div class="stage"><canvas id="c" tabindex="0" aria-label="ToothLink E 3D"></canvas><span id="state" dir="ltr"></span>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset">↺</button><button id="plus" aria-label="Zoom in">+</button></div>
+<span id="hint" data-t="اسحب للتدوير واضغط على أي قطعة|Drag to rotate · Tap a part"></span></div>
+<div class="controls"><label><span data-t="فصل الطبقات|Separate layers"></span><input aria-label="Layer spacing" id="gap" type="range" min="0" max="100" value="100"><bdi id="pct"></bdi></label>
+<button id="pins" data-t="الأرقام|Numbers"></button><button id="block" data-t="حدود القطع|Fit blocks"></button><button id="solo" data-t="عزل القطعة|Isolate"></button></div>
+</section>
+<aside class="panel" id="side">
+<div class="row" style="justify-content:space-between"><h2 data-t="دليل القطع|Part guide"></h2><button id="all" data-t="الكل|All"></button></div>
+<div class="parts" id="parts"></div>
+<div id="detail" aria-live="polite"></div>
+<div class="pages"><button id="prev" data-t="السابق|Previous"></button><button class="primary" id="next" data-t="التالي|Next"></button></div>
+</aside>
+</div>
+<div class="note" data-t="تجربة مقاسات خارجية على الترابيزة فقط. تفاصيل البوردات تقريبية ومش مرجع للحام. ما تضغطش على البطارية أو تسخّنها. ممنوع التشغيل أو الشحن قبل مراجعة الحماية وحدود الخلية. ممنوع التجربة على الجسم.|External bench fit only. Board details are illustrative. Do not use as a wiring guide. No pressure or heat on the cell. Check protection and cell limits before power or charging. No body contact."></div>
+<details class="panel"><summary data-t="احسب السُمك بالمقاسات الفعلية (مم)|Check thickness with measured values (mm)"></summary>
+<div class="fields" id="fields"></div><output id="result"></output><p data-t="الحساب للسمك فقط. الرسم بيفضل بالمقاسات التقديرية. لو في سلك مش واصل أو الغطا بيضغط على قطعة، وقف.|Height check only. The drawing retains its nominal dimensions. Stop if a lead is strained or the cover presses on any part."></p></details>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), canvas=$('c'),ctx=canvas.getContext('2d');
+let ar=true,sel=-1,solo=false,pins=true,blocks=false,angle=-.35,tilt=.94,zoom=1,gap=1,mode=0;
+const tr=s=>s.split('|')[ar?0:1];
+const parts=[
+['السماعة|Speaker','SP • 8 Ω / 0.5 W','#324c61','سيب وش السماعة حر. قيس ارتفاعها باللحام. لو ٥ مم بدل ٤، السُمك الكلي يوصل لـ٩٫٤ مم.|Keep the speaker face free. Include terminals. A 5 mm driver raises the nominal stack to 9.4 mm.'],
+['البلوتوث|Receiver','JDY-62A','#235faf','الأنتنة ناحية الطرف الشمال في منظر الوش. اتأكد إن المعدن بعيد عنها وإن الاتصال ثابت. المسافة المقترحة ٦ مم محتاجة اختبار.|Antenna at the left in front view. Keep metal clear and check reception. The 6 mm end reserve needs testing.'],
+['المفتاح|Switch','SW','#4d5963','قيس الارتفاع شامل الأرجل وحركة الزرار. ما تغيّرش المفتاح لو مفيش توفير في السُمك.|Include solder tails and actuator travel. Keep the existing switch unless it limits height.'],
+['البيزو|Piezo','PZ • Ø12','#aa670c','سيب القرص حر من غير ضغط. مكانه منفصل عن الأمب. حافظ على التثبيت الحالي لو تغييره بيضعف الصوت.|Keep the disc unloaded and clear of the amplifier. Preserve the original support if response worsens.'],
+['المقاومة|Resistor','R','#934836','دي مساحة للمقاومة والعزل. قيمتها الفعلية غير مؤكدة. حافظ عليها زي ما هي.|Slot includes insulation. Actual resistance is unverified. Preserve the fitted series resistor.'],
+['البطارية|Cell','CELL • 400925PT','#667983','دي مساحة البطارية بالحماية وأطرافها. مفيش بورد فوقها. ممنوع الضغط أو التسخين أو إزالة الغلاف.|Space for the intact protected pack and leads. Nothing above it. Never compress, heat or unwrap.'],
+['الأمب|Amplifier','PAM8403','#007365','الأمب تحت الجزء الرفيع من الشاحن في منظر الخلف. راجع عزل البوردتين. ممنوع توصيل مخارج الأمب بالأرضي أو ببعض.|Amplifier sits behind the low charger region in rear view. Check isolation. Keep outputs separate from each other and ground.'],
+['الشاحن|Charger','TP4056','#6243ad','قيس الجزء البعيد عن مدخل الشحن. المسموح في النموذج ٣ مم. ممنوع الشحن أثناء التشغيل. راجع الحرارة والحماية.|Measure away from the socket. Budget 3 mm. No simultaneous charge and playback. Check protection and heat.'],
+['مدخل الشحن|USB port','USB-C','#8550a8','الجزء البنفسجي الفاتح في وضع الحدود مساحة محجوزة للمدخل على نفس البوردة. لو العمق عدى ٨ مم راجع التصميم.|Light purple block reserves space for the socket on the same board. Recheck fit if depth exceeds 8 mm.']
+];
+const slots=[[7.5,1.5,0,20,20,4],[1.5,3.5,5,23,16,2.4],[29,1.5,1,14,10,6],[44.5,1.5,0,12,12,2],[58,3.5,1,3,8,3],[1.5,23,1,29,10,5],[32,15,1,21,18,3.4],[36.5,15.5,5,18,17,3],[54.5,15.5,3,8,17,5]];
+const upper=i=>[1,7,8].includes(i);
+const views=['منظور|3D','مجمّع|Assembled','الوش|Front','الخلف|Rear','الجانب|Side','الشاحن|USB detail'];
+const labels=['السماعة|Speaker','البلوتوث|Receiver','الأمب|Amplifier','الشاحن بدون المدخل|Low charger region','ارتفاع المدخل|Socket height','عمق المدخل|Socket depth','المفتاح|Switch','البطارية بالحماية|Protected pack'];
+function calculate(){
+ const v=[...$('fields').querySelectorAll('input')].map(el=>el.valueAsNumber);
+ const [s,r,a,u,h,d,k,b]=v,H=Math.max(s+r+2,a+u+2.6,h+2,k+2,b+2,5);
+ $('result').textContent=v.some(x=>!(x>0&&x<=50))?tr('راجع المقاسات|Check the values'):d>8?tr('المدخل أعمق من المساحة المتاحة|Socket exceeds its reserved depth'):H.toFixed(2)+' mm • '+(H*62.5*34.5/1000).toFixed(2)+' cm³ • '+(H>9?tr('أكبر من الهدف|Over target'):tr('ضمن هدف السُمك فقط|Within height target only'));
+}
+function language(){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=$('view').dir=$('side').dir=ar?'rtl':'ltr';
+ $('lang').textContent=ar?'English':'العربي';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
+ $('views').innerHTML=views.map((s,i)=>'<button data-v="'+i+'">'+tr(s)+'</button>').join('');
+ $('parts').innerHTML=parts.map((p,i)=>'<button data-i="'+i+'"><i style="background:'+p[2]+'">'+(i+1)+'</i>'+tr(p[0])+'</button>').join('');
+ let old=[...$('fields').querySelectorAll('input')].map(e=>e.value);
+ $('fields').innerHTML=labels.map((s,i)=>'<label>'+tr(s)+'<input type="number" min="0.1" step="0.1" value="'+(old.length?old[i]:[4,2.4,3.4,3,5,8,6,5][i])+'"></label>').join('');
+ calculate();sync()
+}
+function sync(){
+ $('parts').querySelectorAll('button').forEach((e,i)=>e.setAttribute('aria-pressed',i===sel));
+ $('views').querySelectorAll('button').forEach((e,i)=>e.setAttribute('aria-pressed',i===mode));
+ for(let [id,b] of [['pins',pins],['block',blocks],['solo',solo],['all',sel<0]])$(id).setAttribute('aria-pressed',b);
+ $('detail').innerHTML=sel<0?'<h2>'+tr('ابدأ من منظر الوش|Start with the front view')+'</h2><p>'+tr('اضغط على رقم عشان تعرف القطعة ومقاسها. حرّك الشريط عشان تشوف البوردات اللي ورا. اختار «الشاحن» فوق عشان تشوف الفراغ جنب مدخل الشحن.|Tap a number to inspect a part. Move the slider to reveal the second level. Use USB detail to check the socket recess.')+'</p><small>'+tr('المقاسات تقديرية وتشمل مساحات محجوزة.|Nominal dimensions include reserved space.')+'</small>':
+ '<h2>'+tr(parts[sel][0])+'</h2><bdi><b>'+parts[sel][1]+'</b></bdi><p>'+tr(parts[sel][3])+'</p><small>'+tr('المساحة المحجوزة|Reserved space')+' &nbsp; <bdi>'+slots[sel].slice(3).join(' × ')+' mm</bdi></small>';
+ $('pct').textContent=Math.round(gap*100)+'%';$('gap').value=Math.round(gap*100);
+ draw()
+}
+// Orthographic triangle renderer with per-pixel depth and part IDs. No network or GPU required.
+const tau=Math.PI*2,geometry=[[],[]];
+let mesh=geometry[0],id;
+function tri(a,b,c,col,light=1){
+ let n=parseInt(col.replace('#',''),16);
+ mesh.push([a,b,c,id,...[n>>16,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*light)))])
+}
+function quad(a,b,c,d,col,l){tri(a,b,c,col,l);tri(a,c,d,col,l)}
+function box(x,y,z,w,h,d,c){
+ let a=[x,y,z],b=[x+w,y,z],e=[x+w,y+h,z],f=[x,y+h,z],g=[x,y,z+d],j=[x+w,y,z+d],k=[x+w,y+h,z+d],m=[x,y+h,z+d];
+ quad(a,b,e,f,c,1.06);quad(g,j,k,m,c,.94);quad(a,g,j,b,c,.87);quad(b,e,k,j,c,.79);quad(e,f,m,k,c,.68);quad(f,a,g,m,c,.91)
+}
+function disc(x,y,profile,col){
+ for(let n=1;n<profile.length;n++)for(let i=0;i<56;i++){
+  let a=tau*i/56,b=tau*(i+1)/56;
+  const v=(i,a)=>[x+profile[i][0]*Math.cos(a),y+profile[i][0]*Math.sin(a),profile[i][1]];
+  let dr=profile[n][0]-profile[n-1][0],dz=profile[n][1]-profile[n-1][1];
+  quad(v(n-1,a),v(n-1,b),v(n,b),v(n,a),col,1+(.28*Math.cos(a+1.9)-.08)*dz/(Math.hypot(dr,dz)||1))
+ }
+}
+function cyl(x,y,z,r,h,c){disc(x,y,[[0,z],[r,z],[r,z+h],[0,z+h]],c)}
+const gold='#e3b556',tin='#b3c6ce',ink='#243143';
+function chip(x,y,z,w,h,d,pairs=4){
+ box(x,y,z,w,h,d,ink);
+ for(let i=0;i<pairs;i++)for(let b of [x-.56,x+w])box(b,y+.18+i*(h-.36)/pairs,z+.09,.56,h*.46/pairs,d-.15,tin);
+ cyl(x+.52,y+.5,z-.015,.16,.04,'#8695a2')
+}
+function pcb(i,x,y,w,h,z,base,board,color){
+ id=i;box(x,y,base,w,h,.8,board);
+ for(let j=0;j<6;j++){
+  box(x+1.2,y+1+j*.55,base-.04,w-2.4,.14,.05,color);
+  box(x+w-1.4-j*.6,y+1+j*.55,base-.04,.14,h-2-j*.55,.05,color)
+ }
+ for(let j=0;j<6;j++)for(let v of [x+1,x+w-1]){
+  let t=y+1.4+j*(h-2.8)/5;
+  cyl(v,t,base-.055,.64,.92,gold);cyl(v,t,base-.08,.32,.99,'#243239')
+ }
+ for(let j=0;j<4;j++){
+  let k=x+2.6+j*2.1;
+  box(k,y+h-3,base-.65,1.45,.91,.66,tin);box(k+.25,y+h-3,base-.7,.95,.91,.7,j%2?'#c69965':'#394758')
+ }
+ box(x+3,y+3,base+.8,w-6,.19,.025,color);
+ for(let j=0;j<3;j++)box(x+3+j,y+3,base+.8,.19,h-6-j,.025,color)
+}
+id=0;
+cyl(17.5,11.5,1.7,9.5,1.1,'#869ba9');cyl(17.5,11.5,2.8,6.1,1.2,'#697b89');
+disc(17.5,11.5,[[0,1.3],[3,1.4],[7.3,.48],[8,.28],[8.5,.58],[9,.15],[10,.15],[10,1.8],[0,1.8]],'#293644');
+disc(17.5,11.5,[[0,.36],[1,.4],[2,.62],[3,1.39]],'#46586a');
+disc(17.5,11.5,[[8.9,.1],[9.1,0],[9.8,0],[10,.15]],tin);
+for(let i=0;i<10;i++)cyl(17.5+7.7*Math.cos(i*tau/10),11.5+7.7*Math.sin(i*tau/10),2.8,.74,.05,ink);
+pcb(1,7.5,3.5,17,16,5,6.55,'#175aa5','#4497ca');
+box(1.5,3.5,6.55,6,16,.8,'#175aa5');
+for(let j=0;j<6;j++){
+ box(2.1,4.7+j*2.4,6.46,4.7,.56,.1,gold);
+ if(j<5)box(j%2?2.1:6.25,4.7+j*2.4,6.46,.55,2.45,.1,gold)
+}
+chip(12.2,7,5,6.8,5.8,1.55,7);
+id=2;box(29,4.5,2,14,7,4.8,'#495764');box(29.2,4.5,1.6,13.6,7,.6,tin);box(31,5.5,1.3,10,2.5,.35,ink);box(34,1.5,1,4.6,6,3,ink);
+for(let i=0;i<4;i++)box(34.3+i*1.1,1.6,1, .35,4,.2,'#526170');
+id=3;cyl(50.5,7.5,1,6,1,'#d9a43b');cyl(50.5,7.5,.18,4.25,.83,'#f6ead4');cyl(50.5,7.5,0,3.65,.18,'#cfdbdc');
+id=4;box(59.25,3.5,2.2,.5,8,.5,tin);box(58.3,4.8,1.3,2.4,5.4,2.4,'#ab7356');
+for(let y of [4.7,9.7])box(58.2,y,1.2,2.6,.58,2.6,tin);
+id=5;box(1.5,23,1.3,29,10,4.4,'#9aaeba');box(2.1,23.55,1,26,8.9,5,'#c2cfd6');
+box(26.6,23,1,3.9,10,5,'#c88b2b');box(1.5,23,1.1,1.2,10,4.8,'#d7a143');
+for(let i=0;i<3;i++)box(8,26+i*1.1,.99,10-i*1.7,.19,.05,'#718693');
+pcb(6,32,15,21,18,1,3.55,'#057e68','#57b895');chip(39.3,19,1,6.7,8.45,2.55,8);
+for(let x of [35,47.6]){box(x,20,2,2,4,1.55,'#ab804d');box(x,19.6,2,2,.7,1.55,tin);box(x,23.6,2,2,.7,1.55,tin)}
+pcb(7,36.5,15.5,18,17,5,7.15,'#5c42a1','#9681cf');chip(44,19.9,5,5.5,6,2.15);chip(39,20,5.75,3,4,1.4,3);chip(39,25,5.75,3,3,1.4,3);
+id=8;box(54.5,15.5,7.15,7.5,17,.8,'#5c42a1');box(54.5,19.3,3,7.99,9.4,4.14,tin);box(62.49,19.85,3.55,.01,8.3,3,'#1e2b3b');box(62.496,20.5,4.8,.004,7,.5,'#91a5af');
+mesh=geometry[1];slots.forEach((s,i)=>{id=i;box(...s,parts[i][2])});
+let W,H,dpr,frame,depth,hit,marks=[],pending=false;
+function draw(){if(!pending){pending=true;requestAnimationFrame(render)}}
+function render(){
+ pending=false;
+ const cw=canvas.clientWidth,ch=canvas.clientHeight;if(!cw||!ch)return;
+ dpr=Math.min(touches.size ? 1 : 2,window.devicePixelRatio||1,Math.sqrt((touches.size ? 420000 : 1650000)/(cw*ch)));
+ let w=Math.round(cw*dpr),h=Math.round(ch*dpr);
+ if(w!==W||h!==H){W=canvas.width=w;H=canvas.height=h;frame=ctx.createImageData(W,H);depth=new Float32Array(W*H);hit=new Int8Array(W*H)}
+ depth.fill(-Infinity);hit.fill(-1);frame.data.fill(0);marks=[];
+ const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ const active=i=>solo?i===sel||([7,8].includes(sel)&&[7,8].includes(i)):mode===5?[6,7,8].includes(i):true;
+ const raw=([x,y,z],i)=>{let v=-sa*x+ca*y;z+=upper(i)?gap*26:0;return [ca*x+sa*y,ct*v+st*z,st*v-ct*z]};
+ let lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+ for(let i=0;i<9;i++)if(active(i)){
+  let s=slots[i];for(let j=0;j<8;j++){
+   let v=raw([0,1,2].map(k=>s[k]+((j>>k)&1)*s[k+3]),i);
+   for(let k=0;k<2;k++){lo[k]=Math.min(lo[k],v[k]);hi[k]=Math.max(hi[k],v[k])}
+  }
+ }
+ let scale=Math.min(.85*W/Math.max(hi[0]-lo[0],10),.74*H/Math.max(hi[1]-lo[1],10))*zoom;
+ function project(v,i){let [x,y,z]=raw(v,i);return [W/2+(x-(lo[0]+hi[0])/2)*scale,H/2+(y-(lo[1]+hi[1])/2)*scale,z]}
+ const data=frame.data;
+ for(let [p,q,r,i,red,green,blue] of geometry[+blocks]){
+  if(!active(i))continue;
+  let [x,y,z]=project(p,i),[X,Y,Z]=project(q,i),[U,V,T]=project(r,i);
+  let left=Math.max(0,Math.floor(Math.min(x,X,U))),right=Math.min(W-1,Math.ceil(Math.max(x,X,U))),top=Math.max(0,Math.floor(Math.min(y,Y,V))),bottom=Math.min(H-1,Math.ceil(Math.max(y,Y,V)));
+  X-=x;Y-=y;U-=x;V-=y;let det=X*V-Y*U;if(Math.abs(det)<1e-7)continue;
+  let dim=(sel>=0 && sel!==i && !([7,8].includes(sel)&&[7,8].includes(i))) ? .42 : 1;
+  red=red*dim+205*(1-dim);green=green*dim+215*(1-dim);blue=blue*dim+225*(1-dim);
+  for(let b=top;b<=bottom;b++)for(let a=left;a<=right;a++){
+   let s=((a-x)*V-(b-y)*U)/det,t=(X*(b-y)-Y*(a-x))/det;
+   if(s<-.00001||t<-.00001||s+t>1.00001)continue;
+   let dz=z+s*(Z-z)+t*(T-z),k=b*W+a;
+   if(dz<depth[k])continue;
+   depth[k]=dz;hit[k]=i;k*=4;data[k]=red;data[k+1]=green;data[k+2]=blue;data[k+3]=255
+  }
+ }
+ ctx.putImageData(frame,0,0);
+ ctx.save();ctx.scale(dpr,dpr);
+ // Registration lines connect the same XY location at each level.
+ if(gap>.08&&!solo&&mode!==5){
+  ctx.save();ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.strokeStyle='#56788799';
+  ctx.globalCompositeOperation='destination-over';
+  for(let [x,y,i] of [[8,4,1],[24,18,1],[37,16,7],[53,32,7]]){
+   let a=project([x,y,4.5],0),b=project([x,y,5],i);
+   ctx.beginPath();ctx.moveTo(a[0]/dpr,a[1]/dpr);ctx.lineTo(b[0]/dpr,b[1]/dpr);ctx.stroke()
+  }
+  ctx.restore()
+ }
+ if(mode===5&&!solo&&gap===0&&blocks&&angle===0&&tilt===Math.PI/2&&zoom===1){
+  ctx.save();ctx.font='bold 12px sans-serif';ctx.fillStyle='#125a59';ctx.strokeStyle='#125a59';
+  function callout(x,z,caption,dy){
+   const q=project([x,17,z],6),a=q[0]/dpr,b=q[1]/dpr;
+   ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a,b+dy);ctx.stroke();
+   ctx.beginPath();ctx.arc(a,b,3,0,tau);ctx.fill();
+   ctx.textAlign='center';ctx.fillText(caption,a,b+dy+(dy<0?-6:16))
+  }
+  callout(40,4.7,'0.6 mm',-ch*.28);
+  callout(53.75,3.75,'1.5 mm',-ch*.28);
+  ctx.restore()
+ }
+ // Place markers on the nearest visible pixel of each item. Never label a hidden board.
+ let nearest=slots.map((s,i)=>[...project(s.slice(0,3).map((x,k)=>x+s[k+3]*.5),i),Infinity]);
+ for(let k=0;k<hit.length;k+=3){
+  let i=hit[k];if(i<0)continue;
+  let a=k%W,b=Math.floor(k/W),v=nearest[i],d=(a-v[0])**2+(b-v[1])**2;
+  if(d<v[3]){v[3]=d;v[4]=a/dpr;v[5]=b/dpr}
+ }
+ if(pins)nearest.forEach((v,i)=>{
+  if(!isFinite(v[3]))return;
+  let x=v[4],y=v[5],a=x,b=y,rr=cw<500?11:13;
+  for(let t=0;t<90&&marks.some(m=>Math.hypot(a-m[0],b-m[1])<rr*2+4);t++){
+   a=x+Math.cos(t*2.4)*(15+t*.65);b=y+Math.sin(t*2.4)*(15+t*.65)
+  }
+  a=Math.max(16,Math.min(cw-16,a));b=Math.max(20,Math.min(ch-30,b));
+  marks.push([a,b,i]);ctx.lineWidth=2;ctx.strokeStyle='white';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();
+  ctx.beginPath();ctx.arc(a,b,rr,0,tau);ctx.fillStyle=sel===i?'#f6b938':'#112c40';ctx.fill();ctx.stroke();
+  ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=sel===i?'#102939':'white';ctx.fillText(String(i+1),a,b+.5)
+ });
+ if(!solo && mode!==5 && cw>330){
+  let span=scale/dpr,mm=[20,10,5,2,1].find(m=>m*span<cw*.21)||1;
+  let x=cw-18-mm*span;
+  ctx.fillStyle='#335569';ctx.textAlign='center';ctx.font='bold 11px monospace';
+  ctx.fillText(mm+' mm',x+mm*span/2,17);
+  ctx.fillRect(x,23,mm*span,1.5);ctx.fillRect(x,20,1.5,7);ctx.fillRect(cw-18,20,1.5,7)
+ }
+ ctx.restore();
+ $('state').textContent=(blocks?'FIT':'3D')+'  /  '+Math.round(zoom*100)+'%  /  '+(gap?'EXPLODED':'ASSEMBLED')
+}
+function view(v){
+ mode=v;solo=false;sel=v===5?7:-1;zoom=1;
+ [angle,tilt,gap]=[[-.28,1.04,1],[-.39,.82,0],[0,0,0],[Math.PI,Math.PI,0],[0,Math.PI/2,0],[0,Math.PI/2,0]][v];
+ if(v===3)angle=0;
+ blocks=v===5;sync()
+}
+function choose(i){
+ if(i<0){solo=false;sel=-1;view(0);return}
+ if(mode===5&&i<6){mode=0;blocks=false}
+ sel=i;zoom=1;
+ if(!solo&&mode!==5&&!marks.some(m=>m[2]===i)){angle=-.33;tilt=1.01;gap=1;mode=-1}
+ sync()
+}
+$('views').onclick=e=>{let t=e.target.closest('button');if(t)view(+t.dataset.v)};
+$('parts').onclick=e=>{let t=e.target.closest('button');if(t)choose(+t.dataset.i)};
+$('fields').oninput=calculate;
+$('lang').onclick=()=>{ar=!ar;language()};
+$('pins').onclick=()=>{pins=!pins;sync()};
+$('block').onclick=()=>{blocks=!blocks;sync()};
+$('all').onclick=()=>choose(-1);
+$('solo').onclick=()=>{if(sel<0)sel=0;solo=!solo;if(!solo)mode=-1;angle=-.5;tilt=.85;zoom=1;sync()};
+$('prev').onclick=()=>choose(sel<0?8:(sel+8)%9);
+$('next').onclick=()=>choose((sel+1)%9);
+$('gap').oninput=e=>{gap=+e.target.value/100;solo=false;if(mode!==5)mode=-1;if(Math.abs(Math.sin(tilt))<.4)tilt=1;sync()};
+function magnify(z){zoom=Math.max(.55,Math.min(3,z));draw()}
+$('minus').onclick=()=>magnify(zoom/1.22);$('plus').onclick=()=>magnify(zoom*1.22);
+$('reset').onclick=()=>{pins=true;view(0)};
+canvas.onwheel=e=>{e.preventDefault();magnify(zoom*Math.exp(-e.deltaY*.001))};
+const touches=new Map();
+let moved=0;
+function distance(){let [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=touches.size>1?100:0};
+canvas.onpointermove=e=>{
+ let prev=touches.get(e.pointerId);if(!prev)return;
+ let d=touches.size===2?distance():0,dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+ touches.set(e.pointerId,{x:e.clientX,y:e.clientY});moved+=Math.abs(dx)+Math.abs(dy);
+ if(d){magnify(zoom*distance()/d);return}
+ if(moved>4){angle-=dx*.011;tilt-=dy*.011;if(mode!==5&&mode!==-1){mode=-1;sync()}else draw()}
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>touches.delete(e.pointerId);
+canvas.onpointerup=e=>{
+ touches.delete(e.pointerId);draw();if(moved>5||!hit)return;
+ let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ let mark=marks.find(m=>Math.hypot(x-m[0],y-m[1])<18);
+ let i=mark?mark[2]:hit[Math.floor(y*dpr)*W+Math.floor(x*dpr)];if(i>=0)choose(i)
+};
+canvas.onkeydown=e=>{
+ if(e.key==='ArrowLeft')angle+=.16;else if(e.key==='ArrowRight')angle-=.16;
+ else if(e.key==='ArrowUp')tilt+=.16;else if(e.key==='ArrowDown')tilt-=.16;
+ else if(e.key==='Escape')view(0);else if(/^[1-9]$/.test(e.key))choose(+e.key-1);else return;
+ e.preventDefault();draw()
+};
+window.addEventListener('resize',draw);language();
+</script>
+</html>

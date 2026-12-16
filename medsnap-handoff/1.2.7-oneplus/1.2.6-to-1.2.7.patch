@@ -1,0 +1,148 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index a685397..2d0654d 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 15   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.6-oneplus"
++        versionCode = 16   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.7-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/MainActivity.kt b/app/src/main/java/com/medsnap/app/MainActivity.kt
+index 3e75937..c7583d5 100644
+--- a/app/src/main/java/com/medsnap/app/MainActivity.kt
++++ b/app/src/main/java/com/medsnap/app/MainActivity.kt
+@@ -177,6 +177,15 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+         val v = layoutInflater.inflate(R.layout.dialog_settings, null)
+         v.findViewById<View>(R.id.keepAlive).setOnClickListener { KeepAliveGuide.show(this) }
+         v.findViewById<View>(R.id.phoneCheck).setOnClickListener { DeviceCheck.show(this) }
++        val adv = v.findViewById<View>(R.id.advanced)
++        v.findViewById<android.widget.Button>(R.id.advancedToggle).apply {
++            val label = text.toString().removePrefix("Advanced ▸").removePrefix("Advanced ▾")
++            setOnClickListener {
++                val open = adv.visibility != View.VISIBLE
++                adv.visibility = if (open) View.VISIBLE else View.GONE
++                text = (if (open) "Advanced ▾" else "Advanced ▸") + label
++            }
++        }
+         val key = v.findViewById<EditText>(R.id.key).apply { setText(prefs.apiKey) }
+         val keyStatus = v.findViewById<TextView>(R.id.keyStatus).apply {
+             text = if (prefs.apiKey.isBlank()) "No AI key yet: tap Connect OpenRouter." else "AI key saved (not shown)."
+diff --git a/app/src/main/res/layout/dialog_settings.xml b/app/src/main/res/layout/dialog_settings.xml
+index b88b665..d07d2a0 100644
+--- a/app/src/main/res/layout/dialog_settings.xml
++++ b/app/src/main/res/layout/dialog_settings.xml
+@@ -7,35 +7,9 @@
+             android:text="Keep MedSnap alive (ColorOS checklist)"/>
+         <Button android:id="@+id/phoneCheck" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:text="Check this phone (self-test)"/>
+-        <Button android:id="@+id/tuneUp" android:layout_width="match_parent" android:layout_height="wrap_content"
+-            android:text="Tune-up: measure + tune to this phone (~20 s)"/>
+-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"
+-            android:text="Point the camera at a page and connect your earpiece first: it times your real setup.\nOnePlus 15 Plus Key: ColorOS can\'t send it to other apps by itself. Install the free open-source “Plus Key” app (github.com/hiddemoens/PlusKey, tested on OnePlus 15 / Android 17), and set single press → app shortcut “Snap” (MedSnap Final). Long-press the app icon also shows Snap and Hush."/>
+         <Button android:id="@+id/connectOr" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:layout_marginTop="8dp" android:text="Connect OpenRouter (sign in, no typing)"/>
+         <TextView android:id="@+id/keyStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"/>
+-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="API key (OpenRouter sk-or-… or DeepSeek sk-…)"/>
+-        <EditText android:id="@+id/key" android:layout_width="match_parent" android:layout_height="wrap_content"
+-            android:inputType="textPassword" android:hint="sk-or-..." android:singleLine="true"/>
+-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Model" android:layout_marginTop="8dp"/>
+-        <EditText android:id="@+id/model" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:hint="deepseek/deepseek-v4.1-flash-1017:nitro"/>
+-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Base URL" android:layout_marginTop="8dp"/>
+-        <EditText android:id="@+id/baseUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:inputType="textUri"/>
+-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+-            android:text="Wi-Fi camera stream URL (empty = phone camera)"/>
+-        <EditText android:id="@+id/wifiCam" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
+-            android:inputType="textUri" android:hint="http://192.168.4.1:81/stream"/>
+-        <EditText android:id="@+id/wifiSsid" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
+-            android:hint="Camera Wi-Fi name (optional: direct link)"/>
+-        <EditText android:id="@+id/wifiPass" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
+-            android:inputType="textPassword" android:hint="Camera Wi-Fi password (empty = open network)"/>
+-        <RadioGroup android:id="@+id/wifiRot" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rotate: "/>
+-            <RadioButton android:id="@+id/rot0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0°"/>
+-            <RadioButton android:id="@+id/rot90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="90°"/>
+-            <RadioButton android:id="@+id/rot180" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="180°"/>
+-            <RadioButton android:id="@+id/rot270" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="270°"/>
+-        </RadioGroup>
+         <CheckBox android:id="@+id/headsetMic" android:layout_width="wrap_content" android:layout_height="wrap_content"
+             android:text="Listen through the Bluetooth earpiece mic (phone in pocket; older Bluetooth drops to call-quality sound)"/>
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Answer language" android:layout_marginTop="8dp"/>
+@@ -45,8 +19,6 @@
+         </RadioGroup>
+         <TextView android:id="@+id/rateLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+         <SeekBar android:id="@+id/rate" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="20"/>
+-        <TextView android:id="@+id/engine" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:layout_marginTop="8dp" android:textSize="12sp" android:fontFamily="monospace"/>
+         <CheckBox android:id="@+id/neural" android:layout_width="wrap_content" android:layout_height="wrap_content"
+             android:text="Natural AI voice (Supertonic 3, on-device)"/>
+         <TextView android:id="@+id/voiceLabel" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+@@ -59,20 +31,53 @@
+             android:text="Voice commands: &quot;snap it&quot;, &quot;stop talking&quot;, &quot;repeat that&quot;, &quot;explain more&quot; (on-device)"/>
+         <CheckBox android:id="@+id/offKeys" android:layout_width="wrap_content" android:layout_height="wrap_content"
+             android:text="Volume buttons work with the screen off (silent keep-alive)"/>
+-        <CheckBox android:id="@+id/enhance" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:text="Scanner mode: multi-frame fusion + shadow removal + PP-OCRv6"/>
+-        <CheckBox android:id="@+id/preRead" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:text="Pre-read: read the page while you aim (faster, a bit more battery)"/>
+         <CheckBox android:id="@+id/instant" android:layout_width="wrap_content" android:layout_height="wrap_content"
+             android:text="Instant answers: start answering while you aim, voice ready before you press (fastest; a few extra API calls)"/>
+-        <CheckBox android:id="@+id/autoTorch" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:text="Auto flash in the dark"/>
+-        <CheckBox android:id="@+id/deblur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:text="AI deblur for shaky photos (NPU)"/>
+-        <CheckBox android:id="@+id/think" android:layout_width="wrap_content" android:layout_height="wrap_content"
+-            android:text="Deep thinking (smarter, much slower)"/>
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Extra instructions (optional)" android:layout_marginTop="8dp"/>
+         <EditText android:id="@+id/extra" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:hint="e.g. I'm a 4th-year student, focus on Davidson's" android:minLines="2"/>
++        <Button android:id="@+id/advancedToggle" android:layout_width="match_parent" android:layout_height="wrap_content"
++            android:layout_marginTop="12dp" android:text="Advanced ▸ (camera link, AI model, scanner, tune-up)"/>
++        <LinearLayout android:id="@+id/advanced" android:layout_width="match_parent" android:layout_height="wrap_content"
++            android:orientation="vertical" android:visibility="gone">
++            <Button android:id="@+id/tuneUp" android:layout_width="match_parent" android:layout_height="wrap_content"
++                android:text="Tune-up: measure + tune to this phone (~20 s)"/>
++            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"
++                android:text="Point the camera at a page and connect your earpiece first: it times your real setup.\nOnePlus 15 Plus Key: ColorOS can\'t send it to other apps by itself. Install the free open-source “Plus Key” app (github.com/hiddemoens/PlusKey, tested on OnePlus 15 / Android 17), and set single press → app shortcut “Snap” (MedSnap Final). Long-press the app icon also shows Snap and Hush."/>
++            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="API key (OpenRouter sk-or-… or DeepSeek sk-…)"/>
++            <EditText android:id="@+id/key" android:layout_width="match_parent" android:layout_height="wrap_content"
++                android:inputType="textPassword" android:hint="sk-or-..." android:singleLine="true"/>
++            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Model" android:layout_marginTop="8dp"/>
++            <EditText android:id="@+id/model" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:hint="deepseek/deepseek-v4.1-flash-1017:nitro"/>
++            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Base URL" android:layout_marginTop="8dp"/>
++            <EditText android:id="@+id/baseUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:inputType="textUri"/>
++            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
++                android:text="Wi-Fi camera stream URL (empty = phone camera)"/>
++            <EditText android:id="@+id/wifiCam" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
++                android:inputType="textUri" android:hint="http://192.168.4.1:81/stream"/>
++            <EditText android:id="@+id/wifiSsid" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
++                android:hint="Camera Wi-Fi name (optional: direct link)"/>
++            <EditText android:id="@+id/wifiPass" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true"
++                android:inputType="textPassword" android:hint="Camera Wi-Fi password (empty = open network)"/>
++            <RadioGroup android:id="@+id/wifiRot" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
++                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rotate: "/>
++                <RadioButton android:id="@+id/rot0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0°"/>
++                <RadioButton android:id="@+id/rot90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="90°"/>
++                <RadioButton android:id="@+id/rot180" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="180°"/>
++                <RadioButton android:id="@+id/rot270" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="270°"/>
++            </RadioGroup>
++            <TextView android:id="@+id/engine" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:layout_marginTop="8dp" android:textSize="12sp" android:fontFamily="monospace"/>
++            <CheckBox android:id="@+id/enhance" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:text="Scanner mode: multi-frame fusion + shadow removal + PP-OCRv6"/>
++            <CheckBox android:id="@+id/preRead" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:text="Pre-read: read the page while you aim (faster, a bit more battery)"/>
++            <CheckBox android:id="@+id/autoTorch" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:text="Auto flash in the dark"/>
++            <CheckBox android:id="@+id/deblur" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:text="AI deblur for shaky photos (NPU)"/>
++            <CheckBox android:id="@+id/think" android:layout_width="wrap_content" android:layout_height="wrap_content"
++                android:text="Deep thinking (smarter, much slower)"/>
++        </LinearLayout>
+     </LinearLayout>
+ </ScrollView>

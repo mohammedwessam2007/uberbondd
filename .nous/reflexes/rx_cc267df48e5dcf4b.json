@@ -1,0 +1,22 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 = engine_label() if \u27e6$2\u27e7 else \"deterministic-fallback\""
+    }
+  ],
+  "before_hash": "806bd64e3d5f7398421beeefa069166dc765069d537ebebad06fe60c749730bc",
+  "before_norm": [
+    "$0 = $1 if $2 else \"deterministic-fallback\""
+  ],
+  "id": "rx_cc267df48e5dcf4b",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 3,
+  "replays": 0,
+  "sources": [
+    "0d62d405c80f1e6c729d8f16cf61cbb705591837..97b2c74936e2b77715e750771ad64a3e07f54428"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

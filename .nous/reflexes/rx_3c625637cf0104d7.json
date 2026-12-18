@@ -1,0 +1,22 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 = engine_label()"
+    }
+  ],
+  "before_hash": "faed8f0cd80f6c35e31b21e16904c8e4b6dc11819f1f09eae328b60e31260e4e",
+  "before_norm": [
+    "$0 = $1"
+  ],
+  "id": "rx_3c625637cf0104d7",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 2,
+  "replays": 0,
+  "sources": [
+    "0d62d405c80f1e6c729d8f16cf61cbb705591837..97b2c74936e2b77715e750771ad64a3e07f54428"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

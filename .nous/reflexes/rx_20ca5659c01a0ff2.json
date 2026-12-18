@@ -1,0 +1,22 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "if \u27e6$0\u27e7 is None or \u27e6$1\u27e7 in (\"UNKNOWN\", \"refusal\") or \u27e6$2\u27e7(\u27e6$0\u27e7, \"is_unknown\"):"
+    }
+  ],
+  "before_hash": "dc54a7036421d6a6ab74496dae8102208db9255b5ab5d5ba6cf8d3522d2d7df0",
+  "before_norm": [
+    "if $0 is None or $1 == \"UNKNOWN\" or $2 ( $0 , \"is_unknown\" ) :"
+  ],
+  "id": "rx_20ca5659c01a0ff2",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 3,
+  "replays": 0,
+  "sources": [
+    "0d62d405c80f1e6c729d8f16cf61cbb705591837..97b2c74936e2b77715e750771ad64a3e07f54428"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

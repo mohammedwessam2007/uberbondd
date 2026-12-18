@@ -1,0 +1,5 @@
+cache/
+state/
+worktrees/
+NOUS.lock
+__pycache__/

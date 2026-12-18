@@ -1,0 +1,6 @@
+# HYPER-NOUS optional accelerators. Every layer also runs without these
+# (pure-Python engines in .nous/), so a missing package degrades capability
+# reporting, never correctness of the gate itself.
+google-genai>=1.0      # Layer [1]/[3]/[7] live oracle (only used when GEMINI_API_KEY is set)
+z3-solver>=4.12        # Layer [6] SMT proofs (fallback: built-in interval + boundary solver)
+hypothesis>=6.0        # Layer [4]/[6] Python property tests (fallback: seeded built-in generator)

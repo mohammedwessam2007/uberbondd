@@ -1,0 +1,35 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 \u27e6$1\u27e7 mirror the Decisions API question types: `choice` (\u27e6$3\u27e7 label from"
+    },
+    {
+      "indent": 0,
+      "text": "named criteria), `score` (graded against an ordered criteria list), and `noul`"
+    },
+    {
+      "indent": 0,
+      "text": "(a true/false question answered with the probability of `true`). Every answer"
+    },
+    {
+      "indent": 0,
+      "text": "carries a model confidence, which drives the 0.90 spread gate."
+    }
+  ],
+  "before_hash": "fcbcdf0548050086c6cd09780372e70420b7277c4ed06b1be4f909e5e584f03c",
+  "before_norm": [
+    "$0 $1 : `choice` ( $2 $3 $4 ) , `score` ( 0 . . 1 ) , and `noul`",
+    "( $5 / $6 / $7 $8 ) ."
+  ],
+  "id": "rx_8bedb733abd478c4",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 9,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

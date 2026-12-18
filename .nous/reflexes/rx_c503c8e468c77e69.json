@@ -1,0 +1,49 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7-\u27e6$1\u27e7-2       \u27e6$2\u27e7, \u27e6$3\u27e7 \u27e6$4\u27e7 is set and \u27e6$5\u27e7"
+    },
+    {
+      "indent": 24,
+      "text": "is not 1. Uses \u27e6$6\u27e7 Gemini Decisions API through"
+    },
+    {
+      "indent": 24,
+      "text": "\u27e6$8\u27e7-\u27e6$9\u27e7: `client.decisions.create(model=,"
+    },
+    {
+      "indent": 24,
+      "text": "input=, questions=)` on api_version v1beta. The"
+    },
+    {
+      "indent": 24,
+      "text": "shared context is \u27e6$6\u27e7 `input` prefix, evaluated"
+    },
+    {
+      "indent": 24,
+      "text": "once \u27e6$17\u27e7 call; probes \u27e6$12\u27e7 \u27e6$13\u27e7 \u27e6$14\u27e7 \u27e6$15\u27e7"
+    },
+    {
+      "indent": 24,
+      "text": "(\u27e6$16\u27e7, default 250) \u27e6$17\u27e7 call."
+    }
+  ],
+  "before_hash": "dc606571f1e68b04e968af9ecdb33b5acaf966087ce702c5aef4c86aa1f0b29f",
+  "before_norm": [
+    "$0 - $1 - 2 $2 , $3 $4 is set , $5",
+    "is not 1 , and $6 $7 $8 - $9 $10 $11",
+    "`client.models.decide` . Probes $12 $13 $14",
+    "$15 ( $16 , default 250 ) $17 $18 ."
+  ],
+  "id": "rx_c503c8e468c77e69",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 19,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

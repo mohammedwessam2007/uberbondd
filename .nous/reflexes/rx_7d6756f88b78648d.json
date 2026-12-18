@@ -1,0 +1,35 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7.append({\"id\": \u27e6$1\u27e7[\"id\"], \"kind\": \"noul\", \"family\": \"hunk\", \"facet_weight\": 1.0,"
+    },
+    {
+      "indent": 15,
+      "text": "\"true_description\": \"the hunk satisfies every law and introduces no defect\","
+    },
+    {
+      "indent": 15,
+      "text": "\"false_description\": \"the hunk violates a law or introduces a defect\","
+    },
+    {
+      "indent": 15,
+      "text": "\"question\": \"Does this hunk satisfy every law: \" + \"; \".join(\u27e6$2\u27e7)[:600]"
+    }
+  ],
+  "before_hash": "a09b3affd8233500437c358635e286330284ecf0db6fba2c14c33805bceafe58",
+  "before_norm": [
+    "$0 . append ( { \"id\" : $1 [ \"id\" ] , \"kind\" : \"score\" , \"family\" : \"hunk\" , \"facet_weight\" : 1.0 ,",
+    "\"question\" : \"Probability this hunk satisfies every law: \" + \"; \" . join ( $2 ) [ : 600 ]"
+  ],
+  "id": "rx_7d6756f88b78648d",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 3,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

@@ -1,0 +1,36 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "def _field(obj, name):"
+    },
+    {
+      "indent": 4,
+      "text": "if obj is None:"
+    }
+  ],
+  "before_hash": "5d11871ab3239c712567ef2ea3f9c414dde00a0016bf600fad5d06d5a9f150f0",
+  "before_norm": [
+    "def $0 ( $1 ) -> $2 [ $3 ] | None :",
+    "$4 = $1",
+    "for $5 in ( \"decisions\" , \"answers\" , \"results\" ) :",
+    "if $6 ( $1 , $5 ) :",
+    "$4 = $7 ( $1 , $5 )",
+    "break",
+    "if $6 ( $4 , \"model_dump\" ) :",
+    "$4 = $4 . model_dump ( )",
+    "if $8 ( $4 , $3 ) :",
+    "$4 = $4 . get ( \"decisions\" ) or $4 . get ( \"answers\" ) or $4 . get ( \"results\" )",
+    "if not $8 ( $4 , $2 ) :"
+  ],
+  "id": "rx_76386df0d5eb4c02",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 9,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

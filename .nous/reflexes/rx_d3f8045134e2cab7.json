@@ -1,0 +1,25 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 = answer_risk(\u27e6$1\u27e7)"
+    }
+  ],
+  "before_hash": "02b6411460550799ebab9dbe829640a8fa8436710c08c94fe736c298adfc3da5",
+  "before_norm": [
+    "$0 = $1 . get ( \"score\" )",
+    "if $0 is None :",
+    "$2 = $1 . get ( \"choice\" )",
+    "$0 = { \"NO\" : 0.05 , \"UNKNOWN\" : 0.5 , \"LIKELY\" : 0.85 , \"none\" : 0.05 , \"low\" : 0.3 , \"medium\" : 0.6 , \"high\" : 0.9 } . get ( $2 , 0.5 )"
+  ],
+  "id": "rx_d3f8045134e2cab7",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 3,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

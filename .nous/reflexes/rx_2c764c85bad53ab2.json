@@ -1,0 +1,57 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "if \u27e6$5\u27e7 is None:"
+    },
+    {
+      "indent": 4,
+      "text": "\u27e6$0\u27e7, \u27e6$1\u27e7 = \u27e6$2\u27e7()"
+    },
+    {
+      "indent": 4,
+      "text": "if not \u27e6$0\u27e7:"
+    },
+    {
+      "indent": 8,
+      "text": "return None, \u27e6$1\u27e7"
+    },
+    {
+      "indent": 4,
+      "text": "\u27e6$5\u27e7 = _make_client()"
+    },
+    {
+      "indent": 0,
+      "text": "decisions = \u27e6$9\u27e7(\u27e6$5\u27e7, \"decisions\", None)"
+    },
+    {
+      "indent": 0,
+      "text": "if decisions is None or not hasattr(decisions, \"create\"):"
+    },
+    {
+      "indent": 4,
+      "text": "return None, \"installed google-genai has no client.decisions.create (Decisions API unavailable in this SDK)\""
+    }
+  ],
+  "before_hash": "8b76ff5c432578f37ca5619fda26fc64573d8a0455d7ab8da1c5322e5a7c6da1",
+  "before_norm": [
+    "$0 , $1 = $2 ( )",
+    "if not $0 :",
+    "return None , $1",
+    "from $3 import $4",
+    "$5 = $4 . Client ( $6 = $7 . environ [ \"GEMINI_API_KEY\" ] )",
+    "$8 = $9 ( $5 . models , \"decide\" , None )",
+    "if $8 is None :",
+    "return None , \"installed google-genai has no models.decide (gemini-decision-2 endpoint unavailable in this SDK)\""
+  ],
+  "id": "rx_2c764c85bad53ab2",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 10,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

@@ -1,0 +1,35 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7.append({\"id\": \u27e6$1\u27e7\"A{pi + 1}-{u['id']}\", \"kind\": \"noul\", \"family\": \u27e6$2\u27e7[\"failure\"], \"facet_weight\": \u27e6$2\u27e7[\"severity\"],"
+    },
+    {
+      "indent": 15,
+      "text": "\"true_description\": \"the paradigm keeps every invariant in this failure universe\","
+    },
+    {
+      "indent": 15,
+      "text": "\"false_description\": \"the paradigm deadlocks, corrupts state, leaks or otherwise fails here\","
+    },
+    {
+      "indent": 15,
+      "text": "\"question\": \u27e6$1\u27e7\"Does paradigm '{p.get('name')}' survive {u['failure']} \""
+    }
+  ],
+  "before_hash": "e55abd810630d3acf898aa980f9b9b8d45cdfd3092fb60346b28e9b0f247d83d",
+  "before_norm": [
+    "$0 . append ( { \"id\" : $1 \"A{pi + 1}-{u['id']}\" , \"kind\" : \"score\" , \"family\" : $2 [ \"failure\" ] , \"facet_weight\" : $2 [ \"severity\" ] ,",
+    "\"question\" : $1 \"Probability paradigm '{p.get('name')}' survives {u['failure']} \""
+  ],
+  "id": "rx_56c92d3f9d5886dc",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 3,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

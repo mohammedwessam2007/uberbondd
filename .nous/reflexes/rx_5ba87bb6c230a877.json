@@ -1,0 +1,23 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "return {\"id\": \u27e6$2\u27e7[\"id\"], \"noul\": \u27e6$1\u27e7, \"confidence\": \u27e6$3\u27e7}"
+    }
+  ],
+  "before_hash": "1c703f30d2738ea9c268ea8484b391d5356f6bd1355e9a12cce3314bf31fb22a",
+  "before_norm": [
+    "$0 = \"NO\" if $1 < 0.25 else ( \"LIKELY\" if $1 > 0.6 else \"UNKNOWN\" )",
+    "return { \"id\" : $2 [ \"id\" ] , \"choice\" : $0 , \"confidence\" : $3 if $0 != \"UNKNOWN\" else $4 ( $3 , 0.7 ) }"
+  ],
+  "id": "rx_5ba87bb6c230a877",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 5,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

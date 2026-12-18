@@ -1,0 +1,22 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 = [answer_risk(\u27e6$2\u27e7[\u27e6$3\u27e7\"A{pi + 1}-{u['id']}\"]) for \u27e6$4\u27e7 in \u27e6$5\u27e7]  # noul = P(survives)"
+    }
+  ],
+  "before_hash": "ddeed414943a83a210d2051bb559ab3089ac458b82812054f4cb7ff78e55c379",
+  "before_norm": [
+    "$0 = [ $1 ( $2 [ $3 \"A{pi + 1}-{u['id']}\" ] . get ( \"score\" ) or 0 ) for $4 in $5 ]"
+  ],
+  "id": "rx_292f8e062e747fe4",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 6,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

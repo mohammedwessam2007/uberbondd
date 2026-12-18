@@ -1,0 +1,26 @@
+{
+  "after_template": [
+    {
+      "indent": 0,
+      "text": "a = \u27e6$2\u27e7[\u27e6$3\u27e7[\"id\"]]"
+    },
+    {
+      "indent": 0,
+      "text": "\u27e6$0\u27e7 = min(answer_risk(a), \u27e6$1\u27e7(a.get(\"confidence\") or 0))  # P(satisfies), discounted by model confidence"
+    }
+  ],
+  "before_hash": "4f7e4777e0c3ec3b0c72d02a2f3175faaf003203c703749459dc3e21fb4e4918",
+  "before_norm": [
+    "$0 = $1 ( $2 [ $3 [ \"id\" ] ] . get ( \"score\" ) or $2 [ $3 [ \"id\" ] ] . get ( \"confidence\" ) or 0 )"
+  ],
+  "id": "rx_b7ae0042946dd360",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 4,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

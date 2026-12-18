@@ -1,0 +1,34 @@
+{
+  "after_template": [
+    {
+      "indent": 4,
+      "text": "usage = _field(resp, \"usage\")"
+    },
+    {
+      "indent": 4,
+      "text": "tok = _field(usage, \"total_input_tokens\") or _field(usage, \"input_tokens\") or 0"
+    },
+    {
+      "indent": 4,
+      "text": "usage_in += int(tok or 0)"
+    },
+    {
+      "indent": 0,
+      "text": "return \u27e6$0\u27e7, \u27e6$1\u27e7\"{len(answers)} live answers from {MODEL} in {calls} call(s); input tokens reported: {usage_in or 'n/a'}\""
+    }
+  ],
+  "before_hash": "26fd445c75d733cc307933723201e20796f580e97daf4e89e53d0969e0753d33",
+  "before_norm": [
+    "return $0 , $1 \"{len(answers)} live answers in {math.ceil(len(probes) / batch)} prefill pass(es)\""
+  ],
+  "id": "rx_a80b7c50ba0314dc",
+  "lang": "python",
+  "observations": 1,
+  "origin_file": ".nous/oracle.py",
+  "placeholders": 2,
+  "replays": 0,
+  "sources": [
+    "07d7d9c161df6db1a66a0f88d874898c6fee3bb6..930c72c50e24a870111b33ce896ca15473fb5ac7"
+  ],
+  "verified": "anti-lazy-clean committed hunk"
+}

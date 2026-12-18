@@ -423,6 +423,55 @@ class OpenRouterDecisionsTests(unittest.TestCase):
         self.assertEqual(O.live_provider(), "offline")
 
 
+class LiveBudgetTests(unittest.TestCase):
+    """Cost controls: chat prompts stay offline; code prompts send only the least-confident probes."""
+
+    def test_code_task_gate(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle as O
+        no_intent = {"intent": {}}
+        self.assertFalse(O.is_code_task("Sure make it cheaper", no_intent))
+        self.assertFalse(O.is_code_task("I don't understand is it working", no_intent))
+        self.assertTrue(O.is_code_task("look at src/gspot.mjs", no_intent))
+        self.assertTrue(O.is_code_task("why does planWallbreakerCycle loop", no_intent))
+        self.assertTrue(O.is_code_task("anything", {"intent": {"bugfix": 1}}))
+
+    def test_selection_covers_every_family_and_prefers_low_confidence(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle as O
+        probes = O.radar_probes("fix the race in the billing webhook")
+        offline = [{"id": p["id"], "confidence": (0.4 if i % 7 == 0 else 0.97)} for i, p in enumerate(probes)]
+        chosen = O.select_live_probes(probes, offline, 250)
+        self.assertEqual(len(chosen), 250)
+        self.assertEqual({p["family"] for p in chosen}, {p["family"] for p in probes})
+        low = {p["id"] for i, p in enumerate(probes) if i % 7 == 0}
+        self.assertTrue(low <= {p["id"] for p in chosen})
+
+    def test_chat_prompt_never_calls_live(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle as O
+        saved = {k: os.environ.get(k) for k in ("NOUS_ORACLE_PROVIDER", "NOUS_ORACLE_OFFLINE", "NOUS_ORACLE_LIVE_ALWAYS")}
+        try:
+            os.environ.pop("NOUS_ORACLE_OFFLINE", None)
+            os.environ.pop("NOUS_ORACLE_LIVE_ALWAYS", None)
+            os.environ["NOUS_ORACLE_PROVIDER"] = "openrouter"
+            original = O.live_decide
+            O.live_decide = lambda *a, **k: self.fail("live_decide called for a chat prompt")
+            probes = O.radar_probes("Sure make it cheaper")
+            ctx = {"features": O.feature_vector("Sure make it cheaper"), "metrics": O.complexity_metrics(""),
+                   "intent": {}, "prompt_features": O.feature_vector("Sure make it cheaper")}
+            answers, engine, note = O.decide_all("ctx", probes, ctx, "Sure make it cheaper")
+            self.assertEqual(engine, "deterministic-fallback")
+            self.assertIn("$0", note)
+        finally:
+            O.live_decide = original
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
 class HoleCompilerAndGauntletTests(unittest.TestCase):
     def test_compile_fill_and_gate(self):
         repo = TempRepo()

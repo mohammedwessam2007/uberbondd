@@ -476,14 +476,59 @@ def _parse_decisions(resp, chunk: list[dict]) -> tuple[list[dict] | None, str]:
     return out, "ok"
 
 
-def decide_all(context: str, probes: list[dict], ctx: dict) -> tuple[list[dict], str, str]:
-    answers, note = live_decide(context, probes)
-    if answers is not None and len(answers) == len(probes):
-        return answers, engine_label(), note
+CODE_TOKEN_RE = re.compile(
+    r"`[^`]+`|\b[\w./-]+\.(?:py|mjs|cjs|js|ts|tsx|jsx|json|go|rs|rb|java|sql|sh|ya?ml|md)\b"
+    r"|\b[a-z]+_[a-z0-9_]+\b|\b[a-z]+[A-Z][A-Za-z0-9]*\b|\w\(\)|=>|::")
+
+
+def is_code_task(task: str, ctx: dict) -> bool:
+    """True when the prompt shows coding intent or code-shaped text (paths, identifiers, backticks)."""
+    return any(ctx.get("intent", {}).values()) or bool(CODE_TOKEN_RE.search(task))
+
+
+def select_live_probes(probes: list[dict], offline: list[dict], limit: int) -> list[dict]:
+    """The `limit` probes with the least offline confidence, at least one per family.
+
+    Spending the paid calls where the free engine is least sure is where a live
+    answer can change the route; confident offline answers are kept as they are.
+    """
+    if limit >= len(probes):
+        return list(probes)
+    conf = {a["id"]: float(a.get("confidence", 0.0)) for a in offline}
+    order = sorted(probes, key=lambda p: (conf.get(p["id"], 0.0), p["id"]))
+    chosen, seen_family = [], set()
+    for p in order:
+        if p["family"] not in seen_family:
+            seen_family.add(p["family"])
+            chosen.append(p)
+    picked = {p["id"] for p in chosen}
+    for p in order:
+        if len(chosen) >= limit:
+            break
+        if p["id"] not in picked:
+            picked.add(p["id"])
+            chosen.append(p)
+    return chosen[:max(limit, len(seen_family))]
+
+
+def decide_all(context: str, probes: list[dict], ctx: dict, task: str = "") -> tuple[list[dict], str, str]:
     offline = [answer_probe(p, ctx) for p in probes]
-    if answers is not None:
-        note = f"live returned {len(answers)}/{len(probes)} answers; used deterministic engine"
-    return offline, "deterministic-fallback", note
+    if live_provider() == "offline":
+        _, why = live_available()
+        return offline, "deterministic-fallback", why
+    if os.environ.get("NOUS_ORACLE_LIVE_ALWAYS") != "1" and not is_code_task(task, ctx):
+        return offline, "deterministic-fallback", "no coding intent in prompt; live call skipped ($0)"
+    limit = max(1, int(os.environ.get("NOUS_ORACLE_LIVE_PROBES", "250")))
+    chosen = select_live_probes(probes, offline, limit)
+    answers, note = live_decide(context, chosen)
+    if answers is None or len(answers) != len(chosen):
+        if answers is not None:
+            note = f"live returned {len(answers)}/{len(chosen)} answers; used deterministic engine"
+        return offline, "deterministic-fallback", note
+    live = {a["id"]: a for a in answers}
+    merged = [live.get(a["id"], a) for a in offline]
+    engine = engine_label() if len(chosen) == len(probes) else f"{engine_label()}+deterministic"
+    return merged, engine, f"{note}; {len(probes) - len(chosen)} confident probes answered by the deterministic engine"
 
 
 # --------------------------------------------------------------------------
@@ -549,7 +594,7 @@ def cmd_radar(args: argparse.Namespace) -> int:
         "prompt_features": feature_vector(task),
     }
     probes = radar_probes(task)
-    answers, engine, note = decide_all(text, probes, ctx)
+    answers, engine, note = decide_all(text, probes, ctx, task)
     by_id = {a["id"]: a for a in answers}
     fam_conf: dict[str, list[float]] = {}
     fam_risk: dict[str, list[float]] = {}

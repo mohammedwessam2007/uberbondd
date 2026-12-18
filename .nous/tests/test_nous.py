@@ -359,6 +359,70 @@ class DecisionsApiTests(unittest.TestCase):
             self.assertTrue(note)
 
 
+class OpenRouterDecisionsTests(unittest.TestCase):
+    """OpenRouter transport against an injected HTTP poster (no network)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle
+        self.O = oracle
+        self.saved = {k: os.environ.get(k) for k in ("OPENROUTER_API_KEY", "GEMINI_API_KEY",
+                                                       "NOUS_ORACLE_PROVIDER", "NOUS_ORACLE_OFFLINE")}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def test_request_shape_and_answer_parsing(self):
+        O = self.O
+        sent = []
+
+        def post(url, headers, body, timeout):
+            sent.append((url, headers, json.loads(body)))
+            return 200, json.dumps({"id": "gen-dec-1", "model": O.OPENROUTER_MODEL, "answers": {
+                "n1": {"type": "noul", "noul": 0.2, "confidence": 0.8},
+                "c1": {"type": "choice", "choice": "high", "probabilities": {"high": 0.9}, "confidence": 0.9},
+                "s1": {"type": "score", "score": 3.0, "legend": {str(i): l for i, l in enumerate(O.SCORE_LEVELS)},
+                       "confidence": 0.7},
+                "r1": {"type": "refusal"},
+            }, "usage": {"input_tokens": 120, "output_tokens": 0, "cost": 0.000012}})
+
+        probes = [{"id": "n1", "kind": "noul", "question": "q"}, {"id": "c1", "kind": "choice", "question": "q"},
+                  {"id": "s1", "kind": "score", "question": "q"}, {"id": "r1", "kind": "noul", "question": "q"}]
+        os.environ["OPENROUTER_API_KEY"] = "sk-or-test"
+        answers, note = O.openrouter_decide("ctx", probes, post=post)
+        url, headers, body = sent[0]
+        self.assertEqual(url, "https://openrouter.ai/api/v1/decisions")
+        self.assertEqual(headers["Authorization"], "Bearer sk-or-test")
+        self.assertEqual(body["model"], "google/gemini-decision-2")
+        self.assertEqual(body["state"], "ctx")
+        self.assertEqual(set(body["questions"]["n1"]["criteria"]), {"true", "false"})
+        self.assertIsInstance(body["questions"]["s1"]["criteria"], list)
+        by = {a["id"]: a for a in answers}
+        self.assertAlmostEqual(by["n1"]["noul"], 0.2)
+        self.assertAlmostEqual(by["s1"]["score"], 0.75)  # index 3 of 0..4
+        self.assertTrue(by["r1"].get("unknown"))
+        self.assertIn("cost reported 0.000012", note)
+
+    def test_http_error_falls_back_and_provider_selection(self):
+        O = self.O
+        answers, note = O.openrouter_decide("ctx", [{"id": "n1", "kind": "noul", "question": "q"}],
+                                            post=lambda *a: (402, json.dumps({"error": {"code": 402, "message": "Insufficient credits"}})))
+        self.assertIsNone(answers)
+        self.assertIn("402", note)
+        os.environ.pop("NOUS_ORACLE_OFFLINE", None)
+        os.environ.pop("NOUS_ORACLE_PROVIDER", None)
+        os.environ.pop("GEMINI_API_KEY", None)
+        os.environ["OPENROUTER_API_KEY"] = "sk-or-test"
+        self.assertEqual(O.live_provider(), "openrouter")
+        self.assertEqual(O.engine_label(), "openrouter:google/gemini-decision-2")
+        os.environ["NOUS_ORACLE_OFFLINE"] = "1"
+        self.assertEqual(O.live_provider(), "offline")
+
+
 class HoleCompilerAndGauntletTests(unittest.TestCase):
     def test_compile_fill_and_gate(self):
         repo = TempRepo()

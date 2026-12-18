@@ -10,6 +10,13 @@ Engines, chosen per call and always reported in the output's `engine` field:
                           shared context is the `input` prefix, evaluated
                           once per call; probes are packed into batches
                           (NOUS_ORACLE_BATCH, default 250) per call.
+  openrouter:google/gemini-decision-2
+                          Live, preferred when OPENROUTER_API_KEY is set (or
+                          NOUS_ORACLE_PROVIDER=openrouter, for a key the
+                          network proxy injects). Plain-stdlib HTTPS POST to
+                          OpenRouter's Decisions endpoint
+                          https://openrouter.ai/api/v1/decisions with
+                          {model, state, questions}; no SDK needed.
   deterministic-fallback  Otherwise. Every probe is answered by a feature
                           detector over the causal cone / diff text, with a
                           calibrated confidence from evidence margin.
@@ -33,6 +40,8 @@ import os
 import re
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,6 +51,10 @@ from nous_common import (  # noqa: E402
 )
 
 MODEL = os.environ.get("NOUS_ORACLE_MODEL", "gemini-decision-2")
+OPENROUTER_MODEL = os.environ.get("NOUS_OPENROUTER_MODEL", "google/gemini-decision-2")
+OPENROUTER_URL = os.environ.get("NOUS_OPENROUTER_URL", "https://openrouter.ai/api/v1/decisions")
+# A placeholder bearer is sent when the real key is a network secret the proxy injects.
+OPENROUTER_PLACEHOLDER_KEY = "sk-or-proxy-injected"
 GATE = 0.90
 SEAL = 0.992
 QUARANTINE_TOKENS = 220
@@ -269,9 +282,32 @@ def answer_risk(a: dict) -> float:
     return CHOICE_RISK.get(str(a.get("choice")).strip().lower(), 0.5)
 
 
+def live_provider() -> str:
+    """'openrouter', 'gemini' or 'offline', from NOUS_ORACLE_PROVIDER (auto by default)."""
+    if os.environ.get("NOUS_ORACLE_OFFLINE") == "1":
+        return "offline"
+    choice = os.environ.get("NOUS_ORACLE_PROVIDER", "auto").strip().lower()
+    if choice in ("openrouter", "gemini", "offline"):
+        return choice
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return "openrouter"
+    if os.environ.get("GEMINI_API_KEY"):
+        return "gemini"
+    return "offline"
+
+
+def engine_label() -> str:
+    return f"openrouter:{OPENROUTER_MODEL}" if live_provider() == "openrouter" else MODEL
+
+
 def live_available() -> tuple[bool, str]:
     if os.environ.get("NOUS_ORACLE_OFFLINE") == "1":
         return False, "NOUS_ORACLE_OFFLINE=1"
+    provider = live_provider()
+    if provider == "openrouter":
+        return True, "ok"
+    if provider == "offline":
+        return False, "no OPENROUTER_API_KEY or GEMINI_API_KEY set"
     if not os.environ.get("GEMINI_API_KEY"):
         return False, "GEMINI_API_KEY not set"
     try:
@@ -309,6 +345,8 @@ def live_decide(context: str, probes: list[dict], client=None) -> tuple[list[dic
         ok, why = live_available()
         if not ok:
             return None, why
+        if live_provider() == "openrouter":
+            return openrouter_decide(context, probes)
         client = _make_client()
     decisions = getattr(client, "decisions", None)
     if decisions is None or not hasattr(decisions, "create"):
@@ -335,6 +373,66 @@ def live_decide(context: str, probes: list[dict], client=None) -> tuple[list[dic
     return answers, f"{len(answers)} live answers from {MODEL} in {calls} call(s); input tokens reported: {usage_in or 'n/a'}"
 
 
+def to_openrouter_question(p: dict) -> dict:
+    """A probe in OpenRouter's Decisions question shape (noul criteria use true/false keys)."""
+    q = to_question(p)
+    if q["type"] == "noul":
+        c = q["criteria"]
+        q["criteria"] = {"true": c["true_description"], "false": c["false_description"]}
+    return q
+
+
+def openrouter_decide(context: str, probes: list[dict], post=None) -> tuple[list[dict] | None, str]:
+    """Answer probes with google/gemini-decision-2 through OpenRouter's Decisions endpoint.
+
+    `post(url, headers, body_bytes, timeout) -> (status, body_text)` is injectable for tests;
+    the default uses urllib through the environment's HTTPS proxy.
+    """
+    post = post or _http_post
+    key = os.environ.get("OPENROUTER_API_KEY") or OPENROUTER_PLACEHOLDER_KEY
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+               "X-Title": "HYPER-NOUS oracle"}
+    batch = max(1, int(os.environ.get("NOUS_ORACLE_BATCH", "250")))
+    timeout = float(os.environ.get("NOUS_ORACLE_TIMEOUT", "45"))
+    answers: list[dict] = []
+    calls, tokens_in, cost = 0, 0, 0.0
+    for start in range(0, len(probes), batch):
+        chunk = probes[start:start + batch]
+        body = {"model": OPENROUTER_MODEL, "state": context or "(empty context)",
+                "questions": {p["id"]: to_openrouter_question(p) for p in chunk}}
+        try:
+            status, text = post(OPENROUTER_URL, headers, json.dumps(body).encode("utf-8"), timeout)
+        except Exception as exc:  # transport failure degrades to the offline engine
+            return None, f"openrouter POST failed: {type(exc).__name__}: {str(exc)[:200]}"
+        calls += 1
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            return None, f"openrouter HTTP {status}: non-JSON body {text[:160]!r}"
+        if status != 200 or "error" in data:
+            err = data.get("error") if isinstance(data, dict) else None
+            msg = (err or {}).get("message", text[:160]) if isinstance(err, dict) else text[:160]
+            return None, f"openrouter HTTP {status}: {str(msg)[:200]}"
+        parsed, why = _parse_decisions(data, chunk)
+        if parsed is None:
+            return None, why
+        answers.extend(parsed)
+        usage = data.get("usage") or {}
+        tokens_in += int(usage.get("input_tokens") or 0)
+        cost += float(usage.get("cost") or 0.0)
+    return answers, (f"{len(answers)} live answers from openrouter:{OPENROUTER_MODEL} in {calls} call(s); "
+                     f"input tokens {tokens_in}; cost reported {cost:.6f} credits")
+
+
+def _http_post(url: str, headers: dict, body: bytes, timeout: float) -> tuple[int, str]:
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")
+
+
 def _field(obj, name):
     if obj is None:
         return None
@@ -355,7 +453,7 @@ def _parse_decisions(resp, chunk: list[dict]) -> tuple[list[dict] | None, str]:
         a = raw.get(p["id"])
         kind = _field(a, "type")
         conf = _field(a, "confidence")
-        if a is None or kind == "UNKNOWN" or _field(a, "is_unknown"):
+        if a is None or kind in ("UNKNOWN", "refusal") or _field(a, "is_unknown"):
             # A missing or UNKNOWN answer carries zero confidence, which forces the
             # SINGULARITY route / quarantine downstream rather than a silent pass.
             out.append({"id": p["id"], "noul": 0.5, "confidence": 0.0, "unknown": True})
@@ -366,9 +464,12 @@ def _parse_decisions(resp, chunk: list[dict]) -> tuple[list[dict] | None, str]:
         elif kind == "choice":
             entry["choice"] = _field(a, "choice")
         elif kind == "score":
+            # `score` is the expected bucket index on 0..N-1 (N = criteria levels); map to [0, 1].
             score = float(_field(a, "score"))
-            top = max(1, len(SCORE_LEVELS) - 1)
-            entry["score"] = score / top if score > 1.0 else score  # accept index or unit-interval scores
+            legend = _field(a, "legend")
+            levels = len(legend) if isinstance(legend, dict) and legend else len(SCORE_LEVELS)
+            top = max(1, levels - 1)
+            entry["score"] = min(1.0, max(0.0, score / top))
         else:
             return None, f"unrecognised answer type {kind!r} for {p['id']}"
         out.append(entry)
@@ -378,7 +479,7 @@ def _parse_decisions(resp, chunk: list[dict]) -> tuple[list[dict] | None, str]:
 def decide_all(context: str, probes: list[dict], ctx: dict) -> tuple[list[dict], str, str]:
     answers, note = live_decide(context, probes)
     if answers is not None and len(answers) == len(probes):
-        return answers, MODEL, note
+        return answers, engine_label(), note
     offline = [answer_probe(p, ctx) for p in probes]
     if answers is not None:
         note = f"live returned {len(answers)}/{len(probes)} answers; used deterministic engine"
@@ -551,7 +652,7 @@ def cmd_arena(args: argparse.Namespace) -> int:
                            "paradigm": pi, "universe": u})
     context = json.dumps(paradigms)[:20000]
     answers, note = live_decide(context, probes)
-    engine = MODEL
+    engine = engine_label()
     if answers is None or len(answers) != len(probes):
         engine = "deterministic-fallback"
         answers = []
@@ -700,7 +801,7 @@ def cmd_sieve(args: argparse.Namespace) -> int:
                                    + "\n" + compact_hunk(h, 400)})
     answers, note = live_decide("\n".join(laws)[:4000], probes) if probes else (None, "no hunks to judge")
     live = {a["id"]: a for a in answers} if answers and len(answers) == len(probes) else None
-    engine = MODEL if live else "deterministic-fallback"
+    engine = engine_label() if live else "deterministic-fallback"
     sealed, quarantined = [], []
     for h in hunks:
         conf, reasons = offline[h["id"]]

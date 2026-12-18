@@ -3,10 +3,13 @@
 
 Engines, chosen per call and always reported in the output's `engine` field:
 
-  gemini-decision-2       Live, when GEMINI_API_KEY is set, NOUS_ORACLE_OFFLINE
-                          is not 1, and the installed google-genai SDK exposes
-                          `client.models.decide`. Probes are packed into
-                          batches (NOUS_ORACLE_BATCH, default 250) per prefill.
+  gemini-decision-2       Live, when GEMINI_API_KEY is set and NOUS_ORACLE_OFFLINE
+                          is not 1. Uses the Gemini Decisions API through
+                          google-genai: `client.decisions.create(model=,
+                          input=, questions=)` on api_version v1beta. The
+                          shared context is the `input` prefix, evaluated
+                          once per call; probes are packed into batches
+                          (NOUS_ORACLE_BATCH, default 250) per call.
   deterministic-fallback  Otherwise. Every probe is answered by a feature
                           detector over the causal cone / diff text, with a
                           calibrated confidence from evidence margin.
@@ -16,8 +19,10 @@ checks, not independent model judgements, and its confidences are calibrated
 to evidence strength rather than learned from outcomes. A failing live call
 never crashes the pipeline; it falls back and records why.
 
-Probe kinds: `choice` (pick one option), `score` (0..1), and `noul`
-(NO / UNKNOWN / LIKELY ternary).
+Probe kinds mirror the Decisions API question types: `choice` (one label from
+named criteria), `score` (graded against an ordered criteria list), and `noul`
+(a true/false question answered with the probability of `true`). Every answer
+carries a model confidence, which drives the 0.90 spread gate.
 """
 from __future__ import annotations
 
@@ -161,8 +166,7 @@ def answer_probe(probe: dict, ctx: dict) -> dict:
     if probe["kind"] == "score":
         return {"id": probe["id"], "score": p, "confidence": c}
     if probe["kind"] == "noul":
-        label = "NO" if p < 0.25 else ("LIKELY" if p > 0.6 else "UNKNOWN")
-        return {"id": probe["id"], "choice": label, "confidence": c if label != "UNKNOWN" else min(c, 0.7)}
+        return {"id": probe["id"], "noul": p, "confidence": c}
     opts = probe["options"]
     idx = min(len(opts) - 1, int(p * len(opts)))
     return {"id": probe["id"], "choice": opts[idx], "confidence": c}
@@ -253,6 +257,18 @@ def paradigm_defense(paradigm: dict, failure: str) -> float:
 # Live engine
 # --------------------------------------------------------------------------
 
+CHOICE_RISK = {"none": 0.05, "low": 0.3, "medium": 0.6, "high": 0.9}
+SCORE_LEVELS = ["no risk at all", "low risk", "moderate risk", "high risk", "near-certain defect"]
+
+
+def answer_risk(a: dict) -> float:
+    """Risk in [0, 1] from any normalized answer (score, noul or choice)."""
+    for key in ("score", "noul"):
+        if a.get(key) is not None:
+            return float(a[key])
+    return CHOICE_RISK.get(str(a.get("choice")).strip().lower(), 0.5)
+
+
 def live_available() -> tuple[bool, str]:
     if os.environ.get("NOUS_ORACLE_OFFLINE") == "1":
         return False, "NOUS_ORACLE_OFFLINE=1"
@@ -265,65 +281,98 @@ def live_available() -> tuple[bool, str]:
     return True, "ok"
 
 
-def live_decide(context: str, probes: list[dict]) -> tuple[list[dict] | None, str]:
-    """Answer probes with gemini-decision-2 via the prefill-only decide endpoint.
+def to_question(p: dict) -> dict:
+    """One probe as a Decisions API question (TypedDict-shaped plain dict)."""
+    if p["kind"] == "noul":
+        return {"type": "noul", "instructions": p["question"],
+                "criteria": {"true_description": p.get("true_description", "the risk is present for this task"),
+                             "false_description": p.get("false_description", "the risk is absent or negligible for this task")}}
+    if p["kind"] == "choice":
+        labels = p.get("options") or list(CHOICE_RISK)
+        return {"type": "choice", "instructions": p["question"],
+                "criteria": {lab: f"{lab} risk" for lab in labels}}
+    return {"type": "score", "instructions": p["question"], "criteria": list(SCORE_LEVELS)}
+
+
+def _make_client():
+    from google import genai
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
+
+
+def live_decide(context: str, probes: list[dict], client=None) -> tuple[list[dict] | None, str]:
+    """Answer probes with gemini-decision-2 through the Decisions API.
 
     Returns (answers, note). answers is None when the live engine is unusable;
     the caller then uses the deterministic engine and records the note.
     """
-    ok, why = live_available()
-    if not ok:
-        return None, why
-    from google import genai
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    decide = getattr(client.models, "decide", None)
-    if decide is None:
-        return None, "installed google-genai has no models.decide (gemini-decision-2 endpoint unavailable in this SDK)"
+    if client is None:
+        ok, why = live_available()
+        if not ok:
+            return None, why
+        client = _make_client()
+    decisions = getattr(client, "decisions", None)
+    if decisions is None or not hasattr(decisions, "create"):
+        return None, "installed google-genai has no client.decisions.create (Decisions API unavailable in this SDK)"
     batch = max(1, int(os.environ.get("NOUS_ORACLE_BATCH", "250")))
     answers: list[dict] = []
+    calls = 0
+    usage_in = 0
     for start in range(0, len(probes), batch):
         chunk = probes[start:start + batch]
-        questions = []
-        for p in chunk:
-            q = {"id": p["id"], "question": p["question"], "type": p["kind"]}
-            if p["kind"] == "choice":
-                q["options"] = p["options"]
-            elif p["kind"] == "noul":
-                q["options"] = ["NO", "UNKNOWN", "LIKELY"]
-            questions.append(q)
         try:
-            resp = decide(model=MODEL, contents=context, config={"questions": questions})
-        except Exception as exc:  # any SDK/transport error degrades to the offline engine
-            return None, f"live decide failed: {type(exc).__name__}: {str(exc)[:160]}"
-        parsed = _parse_decisions(resp)
+            resp = decisions.create(model=MODEL, input=context or "(empty context)",
+                                    questions={p["id"]: to_question(p) for p in chunk})
+        except Exception as exc:  # any SDK/transport/quota error degrades to the offline engine
+            return None, f"live decisions.create failed: {type(exc).__name__}: {str(exc)[:200]}"
+        calls += 1
+        parsed, why = _parse_decisions(resp, chunk)
         if parsed is None:
-            return None, "live decide returned an unrecognised response shape"
+            return None, why
         answers.extend(parsed)
-    return answers, f"{len(answers)} live answers in {math.ceil(len(probes) / batch)} prefill pass(es)"
+        usage = _field(resp, "usage")
+        tok = _field(usage, "total_input_tokens") or _field(usage, "input_tokens") or 0
+        usage_in += int(tok or 0)
+    return answers, f"{len(answers)} live answers from {MODEL} in {calls} call(s); input tokens reported: {usage_in or 'n/a'}"
 
 
-def _parse_decisions(resp) -> list[dict] | None:
-    data = resp
-    for attr in ("decisions", "answers", "results"):
-        if hasattr(resp, attr):
-            data = getattr(resp, attr)
-            break
-    if hasattr(data, "model_dump"):
-        data = data.model_dump()
-    if isinstance(data, dict):
-        data = data.get("decisions") or data.get("answers") or data.get("results")
-    if not isinstance(data, list):
+def _field(obj, name):
+    if obj is None:
         return None
+    if isinstance(obj, dict):
+        return obj.get(name)
+    return getattr(obj, name, None)
+
+
+def _parse_decisions(resp, chunk: list[dict]) -> tuple[list[dict] | None, str]:
+    feedback = _field(resp, "prompt_feedback")
+    if feedback is not None and _field(feedback, "block_reason"):
+        return None, f"input blocked by prompt_feedback: {_field(feedback, 'block_reason')}"
+    raw = _field(resp, "answers")
+    if not isinstance(raw, dict):
+        return None, "live response had no answers map"
     out = []
-    for item in data:
-        if hasattr(item, "model_dump"):
-            item = item.model_dump()
-        if not isinstance(item, dict) or "id" not in item:
-            return None
-        conf = item.get("confidence", item.get("probability"))
-        out.append({"id": item["id"], "choice": item.get("choice"), "score": item.get("score"),
-                    "confidence": float(conf) if conf is not None else 0.5})
-    return out
+    for p in chunk:
+        a = raw.get(p["id"])
+        kind = _field(a, "type")
+        conf = _field(a, "confidence")
+        if a is None or kind == "UNKNOWN" or _field(a, "is_unknown"):
+            # A missing or UNKNOWN answer carries zero confidence, which forces the
+            # SINGULARITY route / quarantine downstream rather than a silent pass.
+            out.append({"id": p["id"], "noul": 0.5, "confidence": 0.0, "unknown": True})
+            continue
+        entry = {"id": p["id"], "confidence": float(conf) if conf is not None else 0.0}
+        if kind == "noul":
+            entry["noul"] = float(_field(a, "noul"))
+        elif kind == "choice":
+            entry["choice"] = _field(a, "choice")
+        elif kind == "score":
+            score = float(_field(a, "score"))
+            top = max(1, len(SCORE_LEVELS) - 1)
+            entry["score"] = score / top if score > 1.0 else score  # accept index or unit-interval scores
+        else:
+            return None, f"unrecognised answer type {kind!r} for {p['id']}"
+        out.append(entry)
+    return out, "ok"
 
 
 def decide_all(context: str, probes: list[dict], ctx: dict) -> tuple[list[dict], str, str]:
@@ -406,10 +455,7 @@ def cmd_radar(args: argparse.Namespace) -> int:
     for p in probes:
         a = by_id.get(p["id"], {"confidence": 0.0})
         fam_conf.setdefault(p["family"], []).append(float(a.get("confidence", 0.0)))
-        risk = a.get("score")
-        if risk is None:
-            choice = a.get("choice")
-            risk = {"NO": 0.05, "UNKNOWN": 0.5, "LIKELY": 0.85, "none": 0.05, "low": 0.3, "medium": 0.6, "high": 0.9}.get(choice, 0.5)
+        risk = answer_risk(a)
         fam_risk.setdefault(p["family"], []).append(float(risk))
     min_conf = min((min(v) for v in fam_conf.values()), default=0.0)
     low = sorted({p["family"] for p in probes if float(by_id.get(p["id"], {}).get("confidence", 0)) < GATE})
@@ -497,8 +543,10 @@ def cmd_arena(args: argparse.Namespace) -> int:
     probes = []
     for pi, p in enumerate(paradigms):
         for u in universes:
-            probes.append({"id": f"A{pi + 1}-{u['id']}", "kind": "score", "family": u["failure"], "facet_weight": u["severity"],
-                           "question": f"Probability paradigm '{p.get('name')}' survives {u['failure']} "
+            probes.append({"id": f"A{pi + 1}-{u['id']}", "kind": "noul", "family": u["failure"], "facet_weight": u["severity"],
+                           "true_description": "the paradigm keeps every invariant in this failure universe",
+                           "false_description": "the paradigm deadlocks, corrupts state, leaks or otherwise fails here",
+                           "question": f"Does paradigm '{p.get('name')}' survive {u['failure']} "
                                        f"(severity {u['severity']}) in context '{u['context']}'?",
                            "paradigm": pi, "universe": u})
     context = json.dumps(paradigms)[:20000]
@@ -512,11 +560,11 @@ def cmd_arena(args: argparse.Namespace) -> int:
             u = pr["universe"]
             defense = paradigm_defense(p, u["failure"])
             survive = max(0.0, min(1.0, 1.0 - u["severity"] * (1.0 - defense)))
-            answers.append({"id": pr["id"], "score": round(survive, 4), "confidence": round(0.55 + 0.4 * abs(survive - 0.5) * 2, 4)})
+            answers.append({"id": pr["id"], "noul": round(survive, 4), "confidence": round(0.55 + 0.4 * abs(survive - 0.5) * 2, 4)})
     by_id = {a["id"]: a for a in answers}
     table = []
     for pi, p in enumerate(paradigms):
-        scores = [float(by_id[f"A{pi + 1}-{u['id']}"].get("score") or 0) for u in universes]
+        scores = [answer_risk(by_id[f"A{pi + 1}-{u['id']}"]) for u in universes]  # noul = P(survives)
         per_fail: dict[str, list[float]] = {}
         for u, sc in zip(universes, scores):
             per_fail.setdefault(u["failure"], []).append(sc)
@@ -645,8 +693,10 @@ def cmd_sieve(args: argparse.Namespace) -> int:
     for h in hunks:
         conf, reasons = hunk_confidence(h, laws, gauntlet)
         offline[h["id"]] = (conf, reasons)
-        probes.append({"id": h["id"], "kind": "score", "family": "hunk", "facet_weight": 1.0,
-                       "question": "Probability this hunk satisfies every law: " + "; ".join(laws)[:600]
+        probes.append({"id": h["id"], "kind": "noul", "family": "hunk", "facet_weight": 1.0,
+                       "true_description": "the hunk satisfies every law and introduces no defect",
+                       "false_description": "the hunk violates a law or introduces a defect",
+                       "question": "Does this hunk satisfy every law: " + "; ".join(laws)[:600]
                                    + "\n" + compact_hunk(h, 400)})
     answers, note = live_decide("\n".join(laws)[:4000], probes) if probes else (None, "no hunks to judge")
     live = {a["id"]: a for a in answers} if answers and len(answers) == len(probes) else None
@@ -655,7 +705,8 @@ def cmd_sieve(args: argparse.Namespace) -> int:
     for h in hunks:
         conf, reasons = offline[h["id"]]
         if live:
-            live_conf = float(live[h["id"]].get("score") or live[h["id"]].get("confidence") or 0)
+            a = live[h["id"]]
+            live_conf = min(answer_risk(a), float(a.get("confidence") or 0))  # P(satisfies), discounted by model confidence
             conf = min(conf, live_conf)
         gauntlet_ok = (gauntlet.get("files") or {}).get(h["file"]) == "pass"
         entry = {"id": h["id"], "file": h["file"], "line": h["new_start"], "confidence": conf, "reasons": reasons}

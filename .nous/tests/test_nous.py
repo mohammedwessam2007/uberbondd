@@ -294,6 +294,71 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(len(out["sealed"]), 1, out)
 
 
+class DecisionsApiTests(unittest.TestCase):
+    """The live engine against a fake `client.decisions.create` (no network)."""
+
+    def test_live_decide_builds_questions_and_parses_every_answer_type(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle as O
+        from types import SimpleNamespace as NS
+        calls = []
+
+        class FakeDecisions:
+            def create(self, *, model, input, questions):
+                calls.append((model, input, questions))
+                return NS(prompt_feedback=None, usage=NS(prompt_token_count=42), answers={
+                    "n1": NS(type="noul", noul=0.81, confidence=0.9),
+                    "c1": NS(type="choice", choice="HIGH", confidence=0.7, probabilities=None),
+                    "s1": NS(type="score", score=3, confidence=0.6, probabilities=None),
+                    "u1": NS(type="UNKNOWN", is_unknown=True),
+                })
+
+        probes = [
+            {"id": "n1", "kind": "noul", "question": "q-n"},
+            {"id": "c1", "kind": "choice", "question": "q-c"},
+            {"id": "s1", "kind": "score", "question": "q-s"},
+            {"id": "u1", "kind": "noul", "question": "q-u"},
+            {"id": "m1", "kind": "score", "question": "q-m"},
+        ]
+        answers, note = O.live_decide("ctx", probes, client=NS(decisions=FakeDecisions()))
+        self.assertEqual(len(calls), 1)
+        model, inp, questions = calls[0]
+        self.assertEqual(model, O.MODEL)
+        self.assertEqual(inp, "ctx")
+        self.assertEqual(questions["n1"]["type"], "noul")
+        self.assertIn("true_description", questions["n1"]["criteria"])
+        self.assertEqual(questions["c1"]["type"], "choice")
+        self.assertIsInstance(questions["c1"]["criteria"], dict)
+        self.assertEqual(questions["s1"]["type"], "score")
+        self.assertIsInstance(questions["s1"]["criteria"], list)
+        by = {a["id"]: a for a in answers}
+        self.assertAlmostEqual(by["n1"]["noul"], 0.81)
+        self.assertEqual(by["c1"]["choice"], "HIGH")
+        self.assertTrue(0.0 <= by["s1"]["score"] <= 1.0)
+        self.assertTrue(by["u1"].get("unknown"))
+        self.assertTrue(by["m1"].get("unknown"))
+        self.assertGreater(O.answer_risk(by["c1"]), O.answer_risk({"choice": "NONE"}))
+
+    def test_live_decide_falls_back_on_block_or_exception(self):
+        sys.path.insert(0, str(NOUS))
+        import oracle as O
+        from types import SimpleNamespace as NS
+
+        class Blocked:
+            def create(self, **kw):
+                return NS(prompt_feedback=NS(block_reason="SAFETY"), answers={}, usage=None)
+
+        class Boom:
+            def create(self, **kw):
+                raise RuntimeError("network down")
+
+        probes = [{"id": "n1", "kind": "noul", "question": "q"}]
+        for fake in (Blocked(), Boom()):
+            answers, note = O.live_decide("ctx", probes, client=NS(decisions=fake))
+            self.assertIsNone(answers)
+            self.assertTrue(note)
+
+
 class HoleCompilerAndGauntletTests(unittest.TestCase):
     def test_compile_fill_and_gate(self):
         repo = TempRepo()

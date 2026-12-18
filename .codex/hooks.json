@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 .nous/causal_kernel.py shadow && python3 .nous/causal_kernel.py slice | python3 .nous/oracle.py radar --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 .nous/gauntlet.py --anti-lazy",
+            "timeout": 60
+          }
+        ],
+        "matcher": "^(apply_patch|Edit|Write|Bash)$"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 .nous/gauntlet.py --anti-lazy && python3 .nous/causal_kernel.py distill",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

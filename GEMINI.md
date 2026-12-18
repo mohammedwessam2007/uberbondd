@@ -10,3 +10,7 @@ Before substantive work in this repository:
 6. Preserve the no-amputation law and current truth hierarchy.
 
 This file is a compatibility shim only. It does not override `AGENTS.md`, terminal North Star canon, or exact current source/runtime evidence.
+
+## ASTRA-HYPERION continuity
+
+Read NOUS.lock with AGENTS.md. Refresh it after verified changes using python3 .nous/causal_kernel.py distill. Never treat the checkpoint as external authority.

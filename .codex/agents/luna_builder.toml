@@ -1,0 +1,6 @@
+name = "luna_builder"
+description = "Resolve one low-risk typed 8–15 line atom. Take compiler, lint and anti-lazy bounces. Run focused tests and the gate. Preserve contracts."
+model = "gpt-6-luna"
+model_reasoning_effort = "max"
+sandbox_mode = "workspace-write"
+developer_instructions = "Resolve one low-risk typed 8–15 line atom. Take compiler, lint and anti-lazy bounces. Run focused tests and the gate. Preserve contracts. Use compact mathematical notation. Keep sensitive data local. Follow the repository constitution."

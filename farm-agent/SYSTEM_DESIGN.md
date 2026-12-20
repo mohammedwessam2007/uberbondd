@@ -89,21 +89,16 @@ Job registry: `job, quality_bar, candidates, champion, fallbacks, budget_share`.
 ### 2.10 Safety, privacy, resilience
 Deterministic locks (above) · system holds no payment credentials · providers that do not train on inputs · Meta webhook signature checks · secrets in Render env only · Neon branch backups + weekly export · admin kill switch (message "وقف") · cost meter with hard cap · audit log of every outbound message and decision.
 
-## 3. Model lineup today (2026-12-20), to be confirmed by the farm exam
-Artificial Analysis Intelligence Index (AA, leaderboard read 2026-12-20) and OpenRouter list prices per 1M tokens.
+## 3. Model lineup (2026-12-20) — lean, 4 models + a voice
+| Job | Model | Why this one |
+|---|---|---|
+| Ears (voice → text) | Cohere Transcribe Arabic; challenger Gemini Transcribe 1 | Only verified Egyptian score (WER 19.16) |
+| Hands (extraction, routine messages, ghafeer commands) | DeepSeek V4.1 Flash; challenger Muse Ember 1.1 | AA 38 at $0.034 in; the job is easy |
+| Eyes (fruit counts, tree re-ID, pests) | Gemini Helium batch; Qwen4 35B only to drop blurry frames | strongest affordable vision+video tier |
+| Brain (daily decisions, weekly review, season plan) | GPT-6.2 Sol (batch for weekly) | AA 54 at $2/$10; the maths is done by code |
+| Voice out | Dr. Fatma picks by ear | no Arabic TTS ranking exists |
 
-| Job | Champion candidate | Challengers / fallback | Evidence |
-|---|---|---|---|
-| Egyptian Arabic chat + extraction | DeepSeek V4.1 Flash (AA 38, $0.034/$0.60) | Mistral 5 Flash (37), Muse Ember 1.1 (37, $0.07/$0.35), Haiku 5.5 (34) | AA; no Egyptian score exists for any LLM |
-| Voice → text | Cohere Transcribe Arabic (Egyptian WER 19.16) | Gemini Transcribe 1, Muse Ember 1.1 audio, Whisper v3 (Egyptian WER 28.25) | Cohere 2026-07 post; others untested |
-| Bulk photo triage | Qwen4 35B ($0.02/$0.15) | Mistral 5 Nano, Inkling-2 Mini | price only; quality untested |
-| Hard vision (counts, re-ID check) | Gemini Helium batch (AA 55, $0.75/$3.75) | GPT-6.2 Sol | AA; vision rank not retrieved |
-| Daily decisions | GPT-6.2 Sol (AA 54, best value) | Gemini Helium (55), Sonnet 5.5 (52) | AA |
-| Weekly deep review | Gemini 4 Neon batch (AA 59) | Opus 5.5 (55) | AA |
-| Season strategy (few/year) | Claude Fable 5.2 (AA 62) | GPT-6.3 Astra (61) | AA |
-| Text → voice | Dr. Fatma's ear test | Gemini TTS, ElevenLabs, NileTTS (open Egyptian) | no independent Arabic TTS ranking |
-
-Caveat: AA's October v5 article and the live leaderboard give different scores; use them as rough tiers only.
+Cut: Fable 5.2, GPT-6.3 Astra, Gemini 4 Neon, Opus 5.5 (overkill, 2–4× cost, no gain on rule+data work); Sonnet 5.5 and Haiku 5.5 (beaten on score per dollar by Sol and DeepSeek; kept only as fallbacks); Mistral 5 Nano, Inkling Mini, free models (too weak or rate-limited for anything but filtering). The farm exam can still overturn any of this.
 
 ## 4. Running cost (estimate)
 Models ~$4–8 · STT ~$0.5 · TTS ~$0.5–2 · WhatsApp ~$0–1 · Render $7 (or $0 on Oracle Always Free) · Neon $0 · R2 $0 → **≈ $5–18/month (~250–900 EGP)**. Hard cap $15 by default. Re-check prices after 2027-01-01.

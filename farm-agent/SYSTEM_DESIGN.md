@@ -95,8 +95,10 @@ Deterministic locks (above) · system holds no payment credentials · providers 
 | Ears (voice → text) | Cohere Transcribe Arabic; challenger Gemini Transcribe 1 | Only verified Egyptian score (WER 19.16) |
 | Hands (extraction, routine messages, ghafeer commands) | DeepSeek V4.1 Flash; challenger Muse Ember 1.1 | AA 38 at $0.034 in; the job is easy |
 | Eyes (fruit counts, tree re-ID, pests) | Gemini Helium batch; Qwen4 35B only to drop blurry frames | strongest affordable vision+video tier |
-| Brain (daily decisions, weekly review, season plan) | GPT-6.2 Sol (batch for weekly) | AA 54 at $2/$10; the maths is done by code |
+| Brain (daily decisions, weekly review, season plan) | Gemini Helium (batch for weekly); challengers Gemini Hydrogen, GPT-6.2 Sol | AA 55 at $1.50/$7.50, reads voice/photo/video; watch its reported ~18% AA-Omniscience hallucination rate (Hydrogen ~8%); Sol has widespread late-Nov 2026 user reports of laziness |
 | Voice out | Dr. Fatma picks by ear | no Arabic TTS ranking exists |
+
+Rule for the brain: every number and fact in a message must point to a record ID; a code check rejects any message whose facts are not in the database.
 
 Cut: Fable 5.2, GPT-6.3 Astra, Gemini 4 Neon, Opus 5.5 (overkill, 2–4× cost, no gain on rule+data work); Sonnet 5.5 and Haiku 5.5 (beaten on score per dollar by Sol and DeepSeek; kept only as fallbacks); Mistral 5 Nano, Inkling Mini, free models (too weak or rate-limited for anything but filtering). The farm exam can still overturn any of this.
 

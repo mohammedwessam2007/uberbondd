@@ -4,84 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alter Ego</title>
-<meta name="claude:search" content="A private, voice-first alter ego: you speak or type and a second version of you answers aloud, drawn from your own past words. Your mind floats as a 3D galaxy of thoughts around a living plasma orb that breathes, listens and speaks; tap a star to read it, scrub time to watch your mind grow. Modes for a morning message, a council of past and future selves in different voices, calm-self contracts and a mirror. Also called a second self, personal Jarvis, digital twin journal.">
+<meta name="claude:search" content="A JARVIS-style heads-up display for your own mind: a holographic arc-reactor core that listens, thinks and speaks back to you in your own voice, drawn only from your past words. Live telemetry of your memory core, recurring themes and cross-referenced records; your thoughts float as a hologram above a projection table, and the HUD locks onto every memory it cites. Morning briefing, a council of past and future selves, calm-self protocols, a mirror. Also called a personal Jarvis, Iron Man HUD, second self, digital twin journal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#03070b;--ink:#e9f1f3;--dim:#8ea3aa;--accent:#ff7a59;--line:#e9f1f31f;--panel:#07141bcc}
+:root{color-scheme:dark;--bg:#010509;--c:#5ff2ff;--ink:#d8faff;--dim:#6b98a2;--amber:#ffb347;--line:#5ff2ff33;--panel:#020f16d9;--mono:'Share Tech Mono',ui-monospace,monospace;--below:60vh}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-nav{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 12px;z-index:4}
-nav button{background:#03070b66;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-height:44px;font:500 14px Sora,sans-serif;color:var(--dim)}
-nav button[aria-pressed=true]{color:var(--ink);border-color:var(--accent);box-shadow:0 0 18px #ff7a5944}
-#voice{position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% - 170px));width:min(720px,90vw);text-align:center;z-index:3;pointer-events:none;text-shadow:0 0 24px #03070b}
-#voice p{margin:.3em 0;font:300 clamp(19px,2.7vw,27px)/1.35 Sora,sans-serif;opacity:0;transition:opacity 1s,filter 1s;filter:blur(6px)}
-#voice p.on{opacity:1;filter:none}
-#voice p.warn{color:var(--accent);font-weight:500}
-#voice small{display:block;color:var(--dim);font-size:13px;margin-top:10px}
-#state{position:fixed;left:50%;top:50%;transform:translate(-50%,110px);font:300 13px Sora,sans-serif;color:var(--dim);z-index:3;pointer-events:none;white-space:nowrap}
-form#say{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(720px,94vw);display:flex;gap:8px;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px;backdrop-filter:blur(16px);box-shadow:0 0 40px #ff7a5914}
-form#say input{flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;padding:0 14px;min-height:44px}
-form#say input:focus-visible{outline:0}
-.round{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--accent);color:#1b0a05;flex:none}
-.round.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.round[data-on=true]{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 12px #ff7a5933}}
-#time{position:fixed;right:16px;bottom:92px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:300 12px Sora,sans-serif;color:var(--dim)}
-#time input{width:min(240px,46vw);accent-color:var(--accent)}
-#hum{position:fixed;left:16px;bottom:92px;z-index:4;min-height:44px}
-#card{position:fixed;z-index:5;max-width:min(360px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(16px);box-shadow:0 0 30px #ff7a5922}
-#card p{margin:0 0 6px}#card em{display:block;color:var(--dim);font-style:normal;font-size:13px;margin-bottom:8px}
-#sheet{position:fixed;left:50%;top:72px;bottom:96px;transform:translateX(-50%);width:min(720px,94vw);overflow:auto;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(18px);display:none}
-#sheet.open{display:block;animation:rise .5s ease}
-@keyframes rise{from{opacity:0;transform:translate(-50%,16px)}}
-#sheet h2{font:600 clamp(24px,3vw,34px)/1.1 Sora,sans-serif;margin:0 0 6px}
-#sheet h3{font:500 18px Sora,sans-serif;margin:18px 0 4px}
-#sheet .lead{color:var(--dim);margin:0 0 16px}
-.item{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.item span{flex:1 1 260px}.item em{display:block;color:var(--dim);font-style:normal;font-size:13px}
-.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px}
-.pill.go{border-color:var(--accent)}
-textarea,.field{width:100%;background:#00000033;border:1px solid var(--line);border-radius:14px;color:var(--ink);font:16px Inter,sans-serif;padding:12px;margin:6px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Rajdhani,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--c);outline-offset:2px}
+#gl,#hud{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none}#hud{pointer-events:none;z-index:2}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,#5ff2ff08 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 46%,transparent 40%,#000a 100%)}
+.panel{position:fixed;z-index:4;background:var(--panel);border:1px solid var(--line);padding:12px 14px;backdrop-filter:blur(6px);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.panel h4{font:12px var(--mono);letter-spacing:.22em;color:var(--c);margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}
+.panel h4 span{color:var(--dim)}
+.row{display:flex;justify-content:space-between;gap:14px;font:13px/1.7 var(--mono);color:var(--dim);letter-spacing:.06em}
+.row b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+.note{font:13px var(--mono);color:var(--dim);margin:0}
+#sys{top:16px;left:16px;width:230px}
+#clock{font:300 34px/1 var(--mono);color:var(--ink);letter-spacing:.04em;margin:2px 0 4px}
+.link{display:flex;align-items:center;gap:8px;font:12px/1.8 var(--mono);color:var(--dim);letter-spacing:.12em}
+.link i{width:7px;height:7px;border-radius:50%;background:#33464b}.link.on i{background:var(--c);box-shadow:0 0 8px var(--c)}.link.on{color:var(--ink)}
+#tele{top:16px;right:16px;width:260px}
+#themes{top:244px;left:16px;width:230px}
+#xref{top:290px;right:16px;width:260px;max-height:calc(100vh - 440px);overflow:auto}
+.theme{display:grid;grid-template-columns:1fr 70px 26px;align-items:center;gap:8px;width:100%;min-height:32px;font:13px var(--mono);color:var(--ink);text-align:left;letter-spacing:.05em}
+.theme i{height:3px;background:linear-gradient(90deg,var(--c) calc(var(--p)*100%),#5ff2ff1a 0)}
+.theme b{font-weight:400;color:var(--dim);text-align:right}
+.theme:hover span{color:var(--c)}
+.ref{display:block;width:100%;text-align:left;padding:7px 0;border-top:1px solid #5ff2ff1a;font:500 15px/1.3 Rajdhani,sans-serif;color:var(--ink)}
+.ref em{display:block;font:11px var(--mono);font-style:normal;color:var(--amber);letter-spacing:.1em}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:2px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 580px)}
+nav button{font:13px var(--mono);letter-spacing:.16em;color:var(--dim);padding:0 12px;min-height:44px}
+nav button[aria-pressed=true]{color:var(--c);text-shadow:0 0 10px var(--c)}
+nav button[aria-pressed=true]::before{content:'[ '}nav button[aria-pressed=true]::after{content:' ]'}
+#state{position:fixed;left:50%;top:var(--below);transform:translateX(-50%);font:12px var(--mono);letter-spacing:.3em;color:var(--c);z-index:4;white-space:nowrap;pointer-events:none}
+#voice{position:fixed;left:50%;top:calc(var(--below) + 26px);transform:translateX(-50%);width:min(680px,90vw);text-align:center;z-index:4;max-height:calc(100vh - var(--below) - 170px);overflow:auto;scrollbar-width:none}
+#voice p{margin:.15em 0;font:500 clamp(19px,2.3vw,26px)/1.3 Rajdhani,sans-serif;color:var(--ink);opacity:0;transition:opacity .6s;text-shadow:0 0 18px #5ff2ff55}
+#voice p.on{opacity:1}
+#voice p.warn{font-size:clamp(16px,1.8vw,20px);color:var(--amber);text-shadow:0 0 18px #ffb34766}
+#voice small{display:block;font:12px var(--mono);color:var(--dim);letter-spacing:.1em;margin-top:8px}
+form#say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(720px,94vw);display:flex;align-items:center;gap:8px;z-index:5;border:1px solid var(--line);background:var(--panel);padding:5px 5px 5px 16px;backdrop-filter:blur(10px);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+form#say::before{content:'›';color:var(--c);font:22px var(--mono)}
+form#say input{flex:1;background:transparent;border:0;color:var(--ink);font:500 18px Rajdhani,sans-serif;min-height:44px}
+form#say input::placeholder{color:var(--dim)}form#say input:focus-visible{outline:0}
+.sq{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);color:var(--c);flex:none}
+.sq.go{background:var(--c);color:var(--bg);border-color:var(--c)}
+.sq[data-on=true]{background:var(--c);color:var(--bg);animation:blink 1s infinite}
+@keyframes blink{50%{box-shadow:0 0 22px var(--c)}}
+#dock{position:fixed;left:16px;right:16px;bottom:84px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;z-index:4;pointer-events:none}
+#dock>*{pointer-events:auto}
+#hum{font:12px var(--mono);letter-spacing:.18em;color:var(--dim);border:1px solid var(--line);padding:0 12px;min-height:44px}
+#hum[aria-pressed=true]{color:var(--c);border-color:var(--c)}
+#time{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:11px var(--mono);letter-spacing:.14em;color:var(--dim)}
+#time input{width:min(260px,48vw);accent-color:var(--c);min-height:32px}
+#card{z-index:6;width:min(360px,86vw);padding:14px 16px}
+#card p{margin:0 0 10px;font-size:17px}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:12px var(--mono);letter-spacing:.14em;border:1px solid var(--line);color:var(--c);padding:0 14px;min-height:44px}
+.btn.go{background:var(--c);color:var(--bg);border-color:var(--c)}
+#sheet{left:50%;top:76px;bottom:90px;transform:translateX(-50%);width:min(700px,94vw);overflow:auto;padding:20px 22px;display:none;z-index:6}
+#sheet.open{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translate(-50%,10px)}}
+#sheet h2{font:600 clamp(26px,3vw,34px)/1 Rajdhani,sans-serif;margin:4px 0 6px;letter-spacing:.02em}
+#sheet h3{font:12px var(--mono);letter-spacing:.2em;color:var(--c);margin:18px 0 6px}
+#sheet .lead{color:var(--dim);margin:0 0 14px}
+#sheet p{margin:.3em 0}
+.item{border-top:1px solid #5ff2ff1a;padding:10px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item span{flex:1 1 260px}.item em{display:block;font:11px var(--mono);font-style:normal;color:var(--dim);letter-spacing:.1em}
+textarea,.field{width:100%;background:#00000055;border:1px solid var(--line);color:var(--ink);font:500 17px Rajdhani,sans-serif;padding:10px 12px;margin:5px 0}
 textarea{min-height:140px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.council{border-left:3px solid var(--accent);padding:6px 0 6px 14px;margin:14px 0}
-.council b{font:600 15px Sora,sans-serif}
-#boot{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);transition:opacity 1.6s;text-align:center;padding:24px}
+.voiceblk{border-left:2px solid var(--c);padding:4px 0 4px 14px;margin:12px 0}
+.voiceblk b{font:12px var(--mono);letter-spacing:.16em;color:var(--c);display:block}
+#boot{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);transition:opacity 1.2s;padding:24px}
 #boot.gone{opacity:0;pointer-events:none}
-#boot h1{font:200 clamp(30px,5vw,52px)/1.05 Sora,sans-serif;margin:0}
-#boot p{color:var(--dim);font:300 16px Sora,sans-serif;margin:12px 0 0;min-height:1.5em}
+#bootin{width:min(520px,92vw);font:13px/2 var(--mono);letter-spacing:.12em;color:var(--dim)}
+#bootin h1{font:600 clamp(34px,6vw,56px)/1 Rajdhani,sans-serif;color:var(--ink);letter-spacing:.12em;margin:0 0 18px;text-shadow:0 0 24px #5ff2ff88}
+.bl{display:flex;gap:10px;animation:rise .2s ease}
+.bl i{flex:1;border-bottom:1px dotted #5ff2ff40;margin-bottom:.7em}
+.bl b{font-weight:400;color:var(--c)}.bl b.bad{color:var(--amber)}
+.greet{font:500 26px Rajdhani,sans-serif;color:var(--ink);letter-spacing:.02em;margin-top:16px}
+@media (max-width:1000px){#sys,#themes{width:200px}#tele,#xref{width:220px}nav{max-width:calc(100vw - 470px)}}
+@media (max-width:760px){
+  #sys,#themes,#xref{display:none}
+  nav{max-width:none;width:100vw;left:0;transform:none;top:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 8px;scrollbar-width:none}
+  nav button{flex:none;padding:0 10px;letter-spacing:.1em}
+  #tele{top:58px;left:12px;right:12px;width:auto;padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  #tele h4{grid-column:1/-1;margin-bottom:2px}#tele .row:nth-child(n+6){display:none}#tele .row{font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="boot"><div><h1>Alter Ego</h1><p id="bootline">Syncing with you…</p></div></div>
-<canvas id="gl" aria-label="Your thoughts as a galaxy around a glowing orb. Tap a star to read the thought."></canvas>
+<div id="boot"><div id="bootin"><h1>ALTER EGO</h1><div id="bootlog"></div></div></div>
+<canvas id="gl" aria-label="Your memories as a hologram. Drag to rotate, tap a point to read that memory."></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<div id="fx"></div>
+
+<aside id="sys" class="panel"><h4>ALTER EGO<span>MK I</span></h4><div id="clock">--:--:--</div><div class="row"><span id="date">—</span></div><div id="links" style="margin-top:8px"></div></aside>
+<aside id="tele" class="panel"><h4>TELEMETRY<span>LIVE</span></h4></aside>
+<aside id="themes" class="panel"><h4>RECURRING THEMES<span>—</span></h4></aside>
+<aside id="xref" class="panel"><h4>CROSS-REFERENCE<span>0</span></h4><p class="note">Nothing linked yet.</p></aside>
+
 <nav aria-label="Modes">
-  <button data-mode="talk" aria-pressed="true">Talk</button>
-  <button data-mode="morning" aria-pressed="false">Morning</button>
-  <button data-mode="council" aria-pressed="false">Council</button>
-  <button data-mode="contracts" aria-pressed="false">Contracts</button>
-  <button data-mode="mirror" aria-pressed="false">Mirror</button>
-  <button data-mode="teach" aria-pressed="false">Teach</button>
+  <button data-mode="talk" aria-pressed="true">TALK</button>
+  <button data-mode="morning" aria-pressed="false">BRIEFING</button>
+  <button data-mode="council" aria-pressed="false">COUNCIL</button>
+  <button data-mode="contracts" aria-pressed="false">PROTOCOLS</button>
+  <button data-mode="mirror" aria-pressed="false">MIRROR</button>
+  <button data-mode="teach" aria-pressed="false">UPLOAD</button>
 </nav>
+
+<div id="state" aria-live="polite">BOOTING</div>
 <div id="voice" aria-live="polite"></div>
-<div id="state">waking up…</div>
-<div id="card" hidden role="dialog" aria-label="A thought"></div>
-<button id="hum" class="pill" aria-pressed="false">Hum off</button>
-<label id="time"><span id="timelabel">Now</span><input id="timeline" type="range" min="0" max="1000" value="1000" aria-label="Travel back in time through your thoughts"></label>
-<section id="sheet" aria-live="polite"></section>
+<div id="card" class="panel" hidden role="dialog" aria-label="A memory"></div>
+<section id="sheet" class="panel" aria-live="polite"></section>
+
+<div id="dock">
+  <button id="hum" aria-pressed="false">AUDIO · OFF</button>
+  <label id="time"><span id="timelabel">TIMELINE · NOW</span><input id="timeline" type="range" min="0" max="1000" value="1000" aria-label="Travel back in time through your memories"></label>
+</div>
 <form id="say" autocomplete="off">
-  <button type="button" class="round ghost" id="mic" aria-label="Speak" hidden>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+  <input id="said" placeholder="Talk to me…" aria-label="Your thought">
+  <button type="button" class="sq" id="mic" aria-label="Speak" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
   </button>
-  <input id="said" placeholder="Think out loud…" aria-label="Your thought">
-  <button class="round" aria-label="Send">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  <button class="sq go" aria-label="Send">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </button>
 </form>
 
@@ -97,7 +148,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mind = { memories: new Map(), contracts: new Map(), selves: new Map() };
 let db = null, uid = null, ask = null, tts = null, dict = null, mode = 'talk';
 const turns = [];
-const STOP = new Set('a an the and or but if then so of to in on at for with by from as is are was were be been it its this that i me my we our you your he she they not no do did have has had will would can could should just very really about into than too also only more some any all what when where which who how why في من على عن الى إلى ان أن كان هو هي انا أنا انت احنا ده دي اللي مش لا ما و او بس يعني عشان كده'.split(' '));
+const STOP = new Set('a an the and or but if then so of to in on at for with by from as is are was were be been it its this that i me my we our you your he she they not no do did have has had will would can could should just very really about into than too also only more some any all what when where which who how why im ive dont thats note في من على عن الى إلى ان أن كان هو هي انا أنا انت احنا ده دي اللي مش لا ما و او بس يعني عشان كده'.split(' '));
 const tok = t => String(t ?? '').toLowerCase().normalize('NFKC').replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
   .split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1 && !STOP.has(w)).map(w => /^ال[\u0621-\u064A]{3,}$/.test(w) ? w.slice(2) : w);
 function recall(query, limit = 8) {
@@ -128,17 +179,20 @@ function gate(lines, said = '') {
   return { kept, blocked };
 }
 
-// ================= words on screen: decode from noise =================
-const voiceEl = $('#voice'), stateEl = $('#state');
-let orbState = 'idle';
-function setState(s, label) { orbState = s; stateEl.textContent = label ?? s; }
-const GLYPHS = '⋅∴∵◦•∘⁘⁙·';
+// ================= HUD state =================
+const hud = { state: 'boot', energy: .15, alertUntil: 0, targets: new Map(), thinkStart: 0, lastMs: null };
+const stateEl = $('#state'), voiceEl = $('#voice');
+function setState(s, label) { hud.state = s; stateEl.textContent = label ?? s.toUpperCase(); if (s === 'thinking') hud.thinkStart = performance.now(); }
+const bump = x => { hud.energy = Math.min(1.5, hud.energy + x); };
+const target = (ids, secs = 9) => { const until = performance.now() + secs * 1000; for (const id of ids) if (mind.memories.has(id)) hud.targets.set(id, until); };
+
+const GLYPHS = '01<>/\\|_-=+*#';
 function decode(el, text, delay) {
   if (reduce) { el.textContent = text; return; }
-  let i = 0; const n = text.length, step = Math.max(1, Math.ceil(n / 40));
+  let i = 0; const n = text.length, step = Math.max(1, Math.ceil(n / 36));
   setTimeout(function tick() {
     i = Math.min(n, i + step);
-    el.textContent = text.slice(0, i) + [...text.slice(i, i + 8)].map(c => c === ' ' ? ' ' : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+    el.textContent = text.slice(0, i) + [...text.slice(i, i + 6)].map(c => c === ' ' ? ' ' : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
     if (i < n) requestAnimationFrame(tick);
   }, delay);
 }
@@ -146,164 +200,258 @@ function show(lines, warn = []) {
   voiceEl.innerHTML = '';
   [...warn.map(t => [t, 'warn']), ...lines.map(t => [t, ''])].forEach(([t, c], k) => {
     const p = document.createElement('p'); if (c) p.className = c; voiceEl.append(p);
-    setTimeout(() => p.classList.add('on'), 200 * k); decode(p, t, 200 * k);
+    setTimeout(() => p.classList.add('on'), 140 * k); decode(p, t, 140 * k);
   });
 }
 async function speak(text, voice) {
   if (!tts || !text) return;
-  try { setState('speaking', 'speaking'); await tts.speak(text, voice ? { voice } : undefined); } catch {}
-  finally { if (orbState === 'speaking') setState('idle', 'listening for you'); }
+  const iv = setInterval(() => bump(.18 + Math.random() * .2), 170);
+  try { setState('speaking', 'SPEAKING'); await tts.speak(text, voice ? { voice } : undefined); } catch {}
+  finally { clearInterval(iv); if (hud.state === 'speaking') setState('idle', 'STANDING BY'); }
 }
 
-// ================= the cosmos (WebGL) =================
+// ================= hologram (WebGL) =================
 const canvas = $('#gl');
 const cosmos = (() => {
   if (!window.THREE) return null;
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { return null; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x03070b, 0.009);
-  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 600); camera.position.set(0, 4, 62);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0x010509);
+  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0x010509, 0.0075);
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 700);
   const world = new THREE.Group(); scene.add(world);
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
 
-  // --- noise for the orb (Ashima simplex 3D)
-  const NOISE = `vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
-  float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
+  // projection table
+  const grid = new THREE.GridHelper(260, 52, 0x5ff2ff, 0x5ff2ff); grid.material.transparent = true; grid.material.opacity = .06; grid.position.y = -26; scene.add(grid);
+  const polar = new THREE.PolarGridHelper(64, 24, 6, 96, 0x5ff2ff, 0x5ff2ff); polar.material.transparent = true; polar.material.opacity = .16; polar.position.y = -25.9; scene.add(polar);
+  const beamG = new THREE.CylinderGeometry(64, 6, 52, 64, 1, true);
+  const beam = new THREE.Mesh(beamG, new THREE.MeshBasicMaterial({ color: 0x5ff2ff, transparent: true, opacity: .015, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  beam.position.y = 0; beam.rotation.x = Math.PI; scene.add(beam);
 
-  // --- the orb: a living plasma sphere
-  const orbU = { uTime: { value: 0 }, uAmp: { value: .25 }, uSpeed: { value: .35 }, uHeat: { value: .4 } };
-  const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(5, 48), new THREE.ShaderMaterial({
-    uniforms: orbU, transparent: true,
-    vertexShader: `${NOISE} uniform float uTime,uAmp,uSpeed; varying float vN; varying vec3 vNormal; varying vec3 vView;
-      void main(){ float n=snoise(normal*1.6+uTime*uSpeed)*.6+snoise(normal*4.+uTime*uSpeed*1.7)*.25; vN=n;
-        vec3 p=position+normal*n*uAmp*5.*.35; vec4 mv=modelViewMatrix*vec4(p,1.); vNormal=normalize(normalMatrix*normal); vView=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `uniform float uHeat; varying float vN; varying vec3 vNormal; varying vec3 vView;
-      void main(){ float f=pow(1.-max(dot(vNormal,vView),0.),2.2); vec3 core=vec3(1.,.93,.88); vec3 coral=vec3(1.,.48,.35); vec3 deep=vec3(.55,.12,.18);
-        vec3 c=mix(core,coral,smoothstep(-.2,.6,vN)); c=mix(c,deep,f*.6); c+=coral*f*(1.2+uHeat); gl_FragColor=vec4(c,1.); }`
-  }));
-  scene.add(orb);
-  const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(255,122,89,.9)'); gr.addColorStop(.3, 'rgba(255,122,89,.25)'); gr.addColorStop(1, 'rgba(255,122,89,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  halo.scale.set(34, 34, 1); scene.add(halo);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff7a59, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(8.5, .06, 8, 160), ringMat); scene.add(ring);
-
-  // --- deep space dust
-  const DUST = reduce ? 1200 : 3500, dp = new Float32Array(DUST * 3);
-  for (let i = 0; i < DUST; i++) { const r = 80 + Math.random() * 220, a = Math.random() * 6.28, b = Math.acos(2 * Math.random() - 1);
-    dp.set([r * Math.sin(b) * Math.cos(a), r * Math.sin(b) * Math.sin(a) * .6, r * Math.cos(b)], i * 3); }
+  // dust
+  const DUST = reduce ? 900 : 2600, dp = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) { const r = 90 + Math.random() * 240, a = Math.random() * 6.28, b = Math.acos(2 * Math.random() - 1);
+    dp.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b) * .5, r * Math.sin(b) * Math.sin(a)], i * 3); }
   const dustG = new THREE.BufferGeometry(); dustG.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-  const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color: 0x9fb3ba, size: .5, transparent: true, opacity: .55, depthWrite: false }));
+  const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color: 0x2f6b78, size: 1.3, sizeAttenuation: false, transparent: true, opacity: .6, depthWrite: false }));
   scene.add(dust);
 
-  // --- thought stars
+  // memory points
   const MAX = 1500, pos = new Float32Array(MAX * 3), col = new Float32Array(MAX * 3), size = new Float32Array(MAX), seed = new Float32Array(MAX), born = new Float32Array(MAX);
   const sg = new THREE.BufferGeometry();
   sg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
   sg.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); sg.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1)); sg.setAttribute('aBorn', new THREE.BufferAttribute(born, 1));
   sg.setDrawRange(0, 0);
   const starU = { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } };
-  const starMat = new THREE.ShaderMaterial({ uniforms: starU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+  const starPts = new THREE.Points(sg, new THREE.ShaderMaterial({ uniforms: starU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
     vertexShader: `attribute float aSize,aSeed,aBorn; uniform float uTime,uPx; varying vec3 vC; varying float vA;
-      void main(){ float age=clamp((uTime-aBorn)/1.6,0.,1.); vec3 p=position*(.15+.85*smoothstep(0.,1.,age));
-        vec4 mv=modelViewMatrix*vec4(p,1.); float tw=.6+.4*sin(uTime*1.4+aSeed*6.28); vC=color; vA=tw*age;
-        gl_PointSize=aSize*uPx*(220./-mv.z)*(1.+(1.-age)*2.); gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `varying vec3 vC; varying float vA; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d); float a=smoothstep(.5,0.,r); a=pow(a,1.8); if(a<.01) discard; gl_FragColor=vec4(vC*(.6+a),a*vA); }` });
-  const starPts = new THREE.Points(sg, starMat); world.add(starPts);
+      void main(){ float age=clamp((uTime-aBorn)/1.4,0.,1.); vec3 p=position*(.1+.9*smoothstep(0.,1.,age));
+        vec4 mv=modelViewMatrix*vec4(p,1.); vC=color; vA=(.65+.35*sin(uTime*1.6+aSeed*6.28))*age;
+        gl_PointSize=aSize*uPx*(230./-mv.z)*(1.+(1.-age)*2.5); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `varying vec3 vC; varying float vA; void main(){ vec2 d=gl_PointCoord-.5; float r=length(d);
+      float core=smoothstep(.22,.0,r); float ring=smoothstep(.04,.0,abs(r-.38))*.55; float a=core+ring; if(a<.02) discard; gl_FragColor=vec4(vC,a*vA); }` }));
+  world.add(starPts);
   const index = [], at = new Map();
-  const WARM = new THREE.Color(0xfff1e6), COOL = new THREE.Color(0x7fa6b5), HOT = new THREE.Color(0xff7a59);
+  const OWN = new THREE.Color(0xd6fdff), DOC = new THREE.Color(0x2b9fb3), HOT = new THREE.Color(0xffb347);
   function place(m) {
     const t = (m._t ??= tok(m.text)), key = t.slice().sort((a, b) => b.length - a.length)[0] || m.id;
-    const theta = hash(key) * Math.PI * 2, phi = (hash(key + 'p') - .5) * 1.6;
+    const theta = hash(key) * Math.PI * 2, phi = (hash(key + 'p') - .5) * 1.4;
     const ageDays = Math.max(0, (Date.now() - new Date(m.at).getTime()) / 864e5);
-    const r = 11 + Math.min(42, Math.sqrt(ageDays) * 5) + hash(m.id) * 10;
-    const j = () => (Math.random() - .5) * 9;
-    return [Math.cos(theta) * Math.cos(phi) * r + j(), Math.sin(phi) * r * .55 + j(), Math.sin(theta) * Math.cos(phi) * r + j()];
+    const r = 12 + Math.min(40, Math.sqrt(ageDays) * 5) + hash(m.id) * 9, j = () => (Math.random() - .5) * 9;
+    return [Math.cos(theta) * Math.cos(phi) * r + j(), Math.sin(phi) * r * .5 + j() * .6, Math.sin(theta) * Math.cos(phi) * r + j()];
   }
+  const baseCol = i => index[i].origin === 'stated' ? OWN : DOC;
+  const baseSize = i => index[i].origin === 'stated' ? 2.8 : 1.7;
   function paint(i, c) { col.set([c.r, c.g, c.b], i * 3); sg.attributes.color.needsUpdate = true; }
   function add(m, now) {
     if (at.has(m.id) || index.length >= MAX) return;
     const i = index.length; index.push(m); at.set(m.id, i);
-    pos.set(place(m), i * 3); size[i] = m.origin === 'stated' ? 2.6 : 1.5; seed[i] = hash(m.id); born[i] = now ?? -10;
-    paint(i, m.origin === 'stated' ? WARM : COOL);
+    pos.set(place(m), i * 3); size[i] = baseSize(i); seed[i] = hash(m.id); born[i] = now ?? -10; paint(i, baseCol(i));
     for (const k of ['position', 'aSize', 'aSeed', 'aBorn']) sg.attributes[k].needsUpdate = true;
     sg.setDrawRange(0, index.length);
   }
   function remove(id) { const i = at.get(id); if (i == null) return; size[i] = 0; sg.attributes.aSize.needsUpdate = true; }
 
-  // --- constellation lines
-  const LMAX = 600, lp = new Float32Array(LMAX * 6), lc = new Float32Array(LMAX * 6); let lines = [];
+  const LMAX = 700, lp = new Float32Array(LMAX * 6), lc = new Float32Array(LMAX * 6); let lines = [];
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.BufferAttribute(lc, 3));
-  const lineObj = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
-  world.add(lineObj);
+  world.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .6, blending: THREE.AdditiveBlending, depthWrite: false })));
   function relink() {
     lines = lines.filter(l => at.has(l[0]) && at.has(l[1])).slice(-LMAX);
     lines.forEach(([a, b, hot], k) => { const ia = at.get(a), ib = at.get(b);
       lp.set([pos[ia*3], pos[ia*3+1], pos[ia*3+2], pos[ib*3], pos[ib*3+1], pos[ib*3+2]], k * 6);
-      const c = hot ? [1, .48, .35] : [.16, .24, .27]; lc.set([...c, ...c], k * 6); });
+      const c = hot ? [1, .7, .28] : [.09, .3, .36]; lc.set([...c, ...c], k * 6); });
     lg.setDrawRange(0, lines.length * 2); lg.attributes.position.needsUpdate = lg.attributes.color.needsUpdate = true;
   }
-  function link(a, b, hot) { lines.push([a, b, hot]); relink(); }
+  const link = (a, b, hot) => { lines.push([a, b, hot]); relink(); };
 
-  // --- glow and pulse when thoughts connect
   const glowing = new Map();
-  function glow(ids) { const now = clock.getElapsedTime(); for (const id of ids) { const i = at.get(id); if (i == null) continue; glowing.set(i, now); paint(i, HOT); size[i] = Math.max(size[i], 3.4); } sg.attributes.aSize.needsUpdate = true; }
+  function glow(ids) { const now = clock.getElapsedTime(); for (const id of ids) { const i = at.get(id); if (i == null || !size[i]) continue; glowing.set(i, now); paint(i, HOT); size[i] = 3.6; } sg.attributes.aSize.needsUpdate = true; }
 
-  // --- a thought dissolving into the galaxy
-  const BURST = 160, bp = new Float32Array(BURST * 3), bv = []; let burstT = -1, burstTarget = null;
+  const BURST = 140, bp = new Float32Array(BURST * 3), bv = []; let burstT = -1, burstTarget = null;
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3));
-  const burst = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xffd9cc, size: .6, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const burst = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xbff8ff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   scene.add(burst);
   function launch(id) {
-    const i = at.get(id); if (i == null) return; const v = new THREE.Vector3(pos[i*3], pos[i*3+1], pos[i*3+2]); world.localToWorld(v); burstTarget = v;
-    for (let k = 0; k < BURST; k++) { bp.set([(Math.random() - .5) * 14, -22 + (Math.random() - .5) * 3, 30 + (Math.random() - .5) * 6], k * 3); bv[k] = Math.random() * .5 + .5; }
+    const i = at.get(id); if (i == null) return; burstTarget = new THREE.Vector3(pos[i*3], pos[i*3+1], pos[i*3+2]);
+    for (let k = 0; k < BURST; k++) { const a = Math.random() * 6.28; bp.set([Math.cos(a) * 6, -25 + Math.random() * 2, Math.sin(a) * 6], k * 3); bv[k] = Math.random() * .5 + .5; }
     bg.attributes.position.needsUpdate = true; burstT = clock.getElapsedTime();
   }
 
-  // --- time travel
   let cutoff = Infinity;
-  function travel(ms) { cutoff = ms; index.forEach((m, i) => { size[i] = new Date(m.at).getTime() <= cutoff ? (m.origin === 'stated' ? 2.6 : 1.5) : 0; }); sg.attributes.aSize.needsUpdate = true; }
+  function travel(ms) { cutoff = ms; index.forEach((m, i) => { if (!at.has(m.id) || !mind.memories.has(m.id)) return; size[i] = new Date(m.at).getTime() <= cutoff ? baseSize(i) : 0; }); sg.attributes.aSize.needsUpdate = true; }
 
-  // --- camera: drift, drag, zoom
-  let yaw = 0, pitch = .08, dist = 62, tYaw = 0, tPitch = .08, tDist = 62, drag = null, idleSpin = .02;
+  let yaw = .4, pitch = .36, dist = 82, tYaw = .4, tPitch = .36, tDist = 82, drag = null;
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy);
-    tYaw -= dx * .005; tPitch = Math.max(-.9, Math.min(.9, tPitch + dy * .004)); drag.x = e.clientX; drag.y = e.clientY; });
+    tYaw -= dx * .005; tPitch = Math.max(-.2, Math.min(1.1, tPitch + dy * .004)); drag.x = e.clientX; drag.y = e.clientY; });
   canvas.addEventListener('pointerup', e => { if (drag && drag.moved < 6) pick(e.clientX, e.clientY); drag = null; });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); tDist = Math.max(22, Math.min(140, tDist + e.deltaY * .05)); }, { passive: false });
-  const ray = new THREE.Raycaster(); ray.params.Points.threshold = 1.2;
+  canvas.addEventListener('wheel', e => { e.preventDefault(); tDist = Math.max(30, Math.min(160, tDist + e.deltaY * .05)); }, { passive: false });
+  const ray = new THREE.Raycaster(); ray.params.Points.threshold = 1.3;
   let onPick = () => {};
   function pick(x, y) {
-    const v = new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(v, camera);
+    ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
     const hit = ray.intersectObject(starPts).find(h => size[h.index] > 0); onPick(hit ? index[hit.index] : null, x, y);
+  }
+  const v = new THREE.Vector3();
+  function screen(id) {
+    const i = at.get(id); if (i == null || !size[i]) return null;
+    v.set(pos[i*3], pos[i*3+1], pos[i*3+2]).project(camera); if (v.z > 1) return null;
+    return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight };
   }
 
   const clock = new THREE.Clock();
-  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 640 ? 68 : 55; camera.updateProjectionMatrix(); }
+  function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 640 ? 66 : 50;
+    camera.setViewOffset(w, h, 0, h * .04, w, h); camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
-  const targets = { idle: [.22, .3, .3, 0], listening: [.45, .9, .8, .5], thinking: [.35, .6, .6, .9], speaking: [.75, 1.6, 1.2, .3] };
   function frame() {
-    const t = clock.getElapsedTime(), [amp, spd, heat, ringO] = targets[orbState] || targets.idle;
-    orbU.uTime.value = t; starU.uTime.value = t;
-    orbU.uAmp.value += (amp - orbU.uAmp.value) * .06; orbU.uSpeed.value += (spd - orbU.uSpeed.value) * .05; orbU.uHeat.value += (heat - orbU.uHeat.value) * .05;
-    ringMat.opacity += (ringO - ringMat.opacity) * .08; ring.rotation.x = 1.2 + Math.sin(t * .7) * .3; ring.rotation.y = t * 1.4;
-    halo.scale.setScalar(30 + orbU.uAmp.value * 22 + (reduce ? 0 : Math.sin(t * 1.2) * 1.5));
-    if (!reduce && !drag) tYaw += idleSpin * .016;
+    const t = clock.getElapsedTime(); starU.uTime.value = t;
+    if (!reduce && !drag) tYaw += .00035 * (hud.state === 'thinking' ? 6 : 1) * 16;
     yaw += (tYaw - yaw) * .06; pitch += (tPitch - pitch) * .06; dist += (tDist - dist) * .06;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); camera.lookAt(0, 0, 0);
-    dust.rotation.y = t * .004;
-    for (const [i, s] of glowing) if (t - s > 6) { glowing.delete(i); paint(i, index[i].origin === 'stated' ? WARM : COOL); }
-    if (burstT >= 0) { const k = Math.min(1, (t - burstT) / 1.5), e = k * k * (3 - 2 * k);
-      for (let q = 0; q < BURST; q++) { const o = q * 3, sp = bv[q]; bp[o] += (burstTarget.x - bp[o]) * .05 * sp; bp[o+1] += (burstTarget.y - bp[o+1]) * .05 * sp; bp[o+2] += (burstTarget.z - bp[o+2]) * .05 * sp; }
-      bg.attributes.position.needsUpdate = true; burst.material.opacity = Math.sin(e * Math.PI); if (k >= 1) burstT = -1; }
+    polar.rotation.y = t * .03; dust.rotation.y = t * .004; beam.material.opacity = .012 + hud.energy * .02;
+    for (const [i, s] of glowing) if (t - s > 7) { glowing.delete(i); paint(i, baseCol(i)); if (size[i]) size[i] = baseSize(i); sg.attributes.aSize.needsUpdate = true; }
+    if (burstT >= 0) { const k = Math.min(1, (t - burstT) / 1.4);
+      for (let q = 0; q < BURST; q++) { const o = q * 3, sp = bv[q] * .06; bp[o] += (burstTarget.x - bp[o]) * sp; bp[o+1] += (burstTarget.y - bp[o+1]) * sp; bp[o+2] += (burstTarget.z - bp[o+2]) * sp; }
+      bg.attributes.position.needsUpdate = true; burst.material.opacity = Math.sin(k * Math.PI); if (k >= 1) burstT = -1; }
     renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return { add: m => add(m, clock.getElapsedTime()), addQuiet: m => add(m), remove, glow, link, launch, travel, set onPick(f) { onPick = f; } };
+  return { add: m => add(m, clock.getElapsedTime()), addQuiet: m => add(m), remove, glow, link, launch, travel, screen, set onPick(f) { onPick = f; } };
 })();
-if (!cosmos) canvas.style.background = 'radial-gradient(circle at 50% 50%,#ff7a59 0,#ff7a5944 8%,transparent 22%)';
+
+// ================= HUD (2D overlay: reactor + target locks) =================
+const hc = $('#hud'), hx = hc.getContext('2d'); let W = 0, H = 0, cx = 0, cy = 0, R = 80;
+function hresize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; hc.width = W * dpr; hc.height = H * dpr; hx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx = W / 2; cy = H * .46; R = Math.max(64, Math.min(W * .17, H * .15));
+  document.documentElement.style.setProperty('--below', `${cy + R * 1.08}px`);
+}
+addEventListener('resize', hresize); hresize();
+const RING = 'ALTER EGO · SECOND SELF · MEMORY CORE · ';
+const TAU = Math.PI * 2;
+const circle = r => { hx.beginPath(); hx.arc(0, 0, r, 0, TAU); hx.stroke(); };
+function drawTargets(now) {
+  if (!cosmos) return;
+  hx.font = '11px "Share Tech Mono",monospace'; hx.textAlign = 'left'; hx.textBaseline = 'alphabetic'; const labels = [];
+  for (const [id, until] of hud.targets) {
+    if (now > until || !mind.memories.has(id)) { hud.targets.delete(id); continue; }
+    const p = cosmos.screen(id); if (!p) continue;
+    const life = Math.min(1, (until - now) / 1500), s = 12 + 3 * Math.sin(now / 180 + p.x);
+    hx.strokeStyle = `rgba(255,179,71,${.95 * life})`; hx.lineWidth = 1.4;
+    for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { hx.beginPath(); hx.moveTo(p.x + dx * s, p.y + dy * (s - 5)); hx.lineTo(p.x + dx * s, p.y + dy * s); hx.lineTo(p.x + dx * (s - 5), p.y + dy * s); hx.stroke(); }
+    const d = Math.hypot(p.x - cx, p.y - cy);
+    if (d > R * 1.05 + 16) { const a = Math.atan2(p.y - cy, p.x - cx);
+      hx.strokeStyle = `rgba(255,179,71,${.28 * life})`; hx.setLineDash([3, 5]); hx.beginPath(); hx.moveTo(cx + Math.cos(a) * R * 1.05, cy + Math.sin(a) * R * 1.05); hx.lineTo(p.x, p.y); hx.stroke(); hx.setLineDash([]); }
+    if (labels.some(q => Math.abs(q.x - p.x) < 90 && Math.abs(q.y - p.y) < 16)) continue; labels.push(p);
+    hx.fillStyle = `rgba(255,205,140,${.9 * life})`; hx.fillText((mind.memories.get(id).at || '').slice(0, 10), p.x + s + 5, p.y - s + 6);
+  }
+}
+let lastStateTick = 0;
+function hframe(now) {
+  const t = now / 1000, st = hud.state, alert = now < hud.alertUntil;
+  const base = { idle: .15, listening: .45, thinking: .6, speaking: .5, boot: .3 }[st] ?? .15;
+  hud.energy += (base - hud.energy) * .05;
+  const e = hud.energy, C = a => alert ? `rgba(255,179,71,${a})` : `rgba(95,242,255,${a})`;
+  hx.clearRect(0, 0, W, H);
+  drawTargets(now);
+  hx.save(); hx.translate(cx, cy);
+  // core
+  const cr = R * .3 * (1 + e * .14);
+  const g = hx.createRadialGradient(0, 0, 0, 0, 0, cr * 1.9);
+  g.addColorStop(0, alert ? 'rgba(255,244,225,1)' : 'rgba(230,255,255,1)'); g.addColorStop(.22, C(.75)); g.addColorStop(.55, C(.16)); g.addColorStop(1, C(0));
+  hx.fillStyle = g; hx.beginPath(); hx.arc(0, 0, cr * 1.9, 0, TAU); hx.fill();
+  hx.lineWidth = 1.5; hx.strokeStyle = C(.95); circle(R * .17);
+  // reactor coils
+  hx.save(); hx.rotate(t * .12 * (st === 'thinking' ? 5 : 1)); hx.lineWidth = R * .08; hx.strokeStyle = C(.28 + e * .3);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; hx.beginPath(); hx.arc(0, 0, R * .29, a + .07, a + TAU / 10 - .07); hx.stroke(); }
+  hx.lineWidth = 1; hx.strokeStyle = C(.6); circle(R * .34); hx.restore();
+  // tick ring
+  hx.save(); hx.rotate(-t * .05); hx.strokeStyle = C(.45); hx.lineWidth = 1;
+  for (let i = 0; i < 120; i++) { const a = i / 120 * TAU, l = i % 10 === 0 ? R * .07 : R * .028; const ca = Math.cos(a), sa = Math.sin(a);
+    hx.beginPath(); hx.moveTo(ca * R * .52, sa * R * .52); hx.lineTo(ca * (R * .52 + l), sa * (R * .52 + l)); hx.stroke(); }
+  hx.restore();
+  // voice / listening spectrum
+  if (st === 'listening' || st === 'speaking') { const n = 90, sp = st === 'speaking' ? 11 : 7; hx.strokeStyle = C(.85); hx.lineWidth = 2;
+    for (let i = 0; i < n; i++) { const a = i / n * TAU, amp = Math.abs(Math.sin(i * 1.7 + t * sp) * Math.sin(i * .37 + t * 3.1)) * e, r0 = R * .4, r1 = r0 + 2 + R * .12 * amp;
+      hx.beginPath(); hx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); hx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); hx.stroke(); } }
+  // segmented arcs
+  const sp = { idle: .22, listening: .6, thinking: 2.4, speaking: .9, boot: 1.2 }[st] ?? .22;
+  hx.save(); hx.rotate(t * sp); hx.lineWidth = 3; hx.strokeStyle = C(.9);
+  for (const [a, l] of [[0, 1.1], [2.1, .45], [3.3, 1.5], [5.3, .4]]) { hx.beginPath(); hx.arc(0, 0, R * .66, a, a + l); hx.stroke(); }
+  hx.restore();
+  hx.save(); hx.rotate(-t * sp * .55); hx.lineWidth = 1; hx.strokeStyle = C(.35); hx.setLineDash([2, 7]); circle(R * .74); hx.setLineDash([]);
+  hx.lineWidth = 6; hx.strokeStyle = C(.5); hx.beginPath(); hx.arc(0, 0, R * .74, 0, .25); hx.stroke(); hx.beginPath(); hx.arc(0, 0, R * .74, Math.PI, Math.PI + .25); hx.stroke(); hx.restore();
+  // thinking sweep
+  if (st === 'thinking') { const a = t * 3.4;
+    for (let k = 0; k < 16; k++) { hx.fillStyle = C(.13 * (1 - k / 16)); hx.beginPath(); hx.moveTo(0, 0); hx.arc(0, 0, R * .98, a - (k + 1) * .045, a - k * .045); hx.closePath(); hx.fill(); }
+    if (now - lastStateTick > 100) { lastStateTick = now; stateEl.textContent = `COGNITION · ${((now - hud.thinkStart) / 1000).toFixed(1)} s`; } }
+  // speaking pulses
+  if (st === 'speaking') for (let k = 0; k < 3; k++) { const p = (t * .8 + k / 3) % 1; hx.strokeStyle = C(.45 * (1 - p)); hx.lineWidth = 1.5; circle(R * (.42 + p * .75)); }
+  // text ring
+  hx.save(); hx.rotate(t * .035); hx.fillStyle = C(.6); hx.font = `${Math.max(9, R * .072)}px "Share Tech Mono",monospace`; hx.textAlign = 'center'; hx.textBaseline = 'middle';
+  const ch = [...RING]; for (let i = 0; i < ch.length; i++) { hx.save(); hx.rotate(i / ch.length * TAU); hx.fillText(ch[i], 0, -R * .87); hx.restore(); }
+  hx.restore();
+  // outer brackets + heading markers
+  hx.strokeStyle = C(.75); hx.lineWidth = 1.5;
+  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; hx.beginPath(); hx.arc(0, 0, R * 1.02, a - .22, a + .22); hx.stroke(); }
+  hx.fillStyle = C(.8); for (let k = 0; k < 4; k++) { hx.save(); hx.rotate(k * Math.PI / 2); hx.beginPath(); hx.moveTo(0, -R * 1.07); hx.lineTo(-4, -R * 1.14); hx.lineTo(4, -R * 1.14); hx.closePath(); hx.fill(); hx.restore(); }
+  hx.restore();
+  requestAnimationFrame(hframe);
+}
+requestAnimationFrame(hframe);
+
+// ================= panels =================
+const linksEl = $('#links');
+function setLinks(map) { linksEl.innerHTML = Object.entries(map).map(([k, on]) => `<div class="link${on ? ' on' : ''}"><i></i>${esc(k)} · ${on ? 'ONLINE' : 'OFFLINE'}</div>`).join(''); }
+setLinks({ VOICE: false, EARS: false, COGNITION: false, 'MEMORY LINK': false });
+function tickClock() { const d = new Date(); $('#clock').textContent = d.toTimeString().slice(0, 8); $('#date').textContent = d.toDateString().toUpperCase(); }
+tickClock(); setInterval(tickClock, 1000);
+let panelsQueued = false;
+function refreshHud() { if (panelsQueued) return; panelsQueued = true; requestAnimationFrame(() => { panelsQueued = false; drawPanels(); }); }
+function drawPanels() {
+  const ms = [...mind.memories.values()], stated = ms.filter(m => m.origin === 'stated').length, self = [...mind.selves.values()];
+  const first = ms.length ? ms.map(m => m.at).sort()[0].slice(0, 10) : '—';
+  $('#tele').innerHTML = `<h4>TELEMETRY<span>LIVE</span></h4>` + [
+    ['MEMORY CORE', ms.length], ['OWN WORDS', stated], ['TODAY', ms.filter(m => m.day === today()).length],
+    ['PROTOCOLS ARMED', [...mind.contracts.values()].filter(c => c.active !== false).length], ['DOCUMENTS', ms.length - stated],
+    ['SELF-MODEL', `${self.filter(h => h.status === 'confirmed').length} / ${self.length}`], ['FIRST RECORD', first],
+    ['LAST COGNITION', hud.lastMs == null ? '—' : `${(hud.lastMs / 1000).toFixed(1)} s`]
+  ].map(([k, v]) => `<div class="row"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+  const recent = ms.filter(m => Date.now() - new Date(m.at) < 14 * 864e5), pool = recent.length >= 5 ? recent : ms, f = new Map();
+  for (const m of pool) for (const w of new Set(m._t ??= tok(m.text))) if (w.length > 2 && !/^\d+$/.test(w)) f.set(w, (f.get(w) || 0) + 1);
+  const top = [...f].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 7), max = top[0]?.[1] || 1;
+  $('#themes').innerHTML = `<h4>RECURRING THEMES<span>${recent.length >= 5 ? '14 D' : 'ALL'}</span></h4>` +
+    (top.map(([w, n]) => `<button class="theme" data-w="${esc(w)}"><span>${esc(w.toUpperCase())}</span><i style="--p:${n / max}"></i><b>${n}</b></button>`).join('') || '<p class="note">Not enough records yet.</p>');
+}
+function setXref(list, label = 'CROSS-REFERENCE') {
+  $('#xref').innerHTML = `<h4>${esc(label)}<span>${list.length}</span></h4>` + (list.slice(0, 6).map(m =>
+    `<button class="ref" data-id="${esc(m.id)}"><em>${esc((m.at || '').slice(0, 10))} · ${m.origin === 'stated' ? 'YOUR WORDS' : 'DOCUMENT'}</em>${esc(m.text.slice(0, 96))}${m.text.length > 96 ? '…' : ''}</button>`).join('') || '<p class="note">Nothing linked.</p>');
+}
+$('#themes').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return;
+  const hits = recall(b.dataset.w, 8); target(hits.map(h => h.id)); cosmos?.glow(hits.map(h => h.id)); setXref(hits, `THEME · ${b.dataset.w.toUpperCase()}`); });
+$('#xref').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const m = mind.memories.get(b.dataset.id); if (!m) return;
+  const r = b.getBoundingClientRect(); openCard(m, r.left - 380, r.top); });
 
 // ================= storage =================
 const memCol = () => db.collection('data/users/' + uid);
@@ -311,14 +459,15 @@ const listCol = name => db.collection(`data/users/${uid}/lists/${name}`);
 async function remember(text, origin = 'stated', source = 'talk') {
   const m = { text: String(text).slice(0, 4000), origin, source, at: new Date().toISOString(), day: today() };
   const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const rec = { ...m, id }; mind.memories.set(id, rec); cosmos?.add(rec);
-  if (db && uid) try { await memCol().doc(id).set(m); } catch (e) { show([], [e?.code === 'quota_exceeded' ? 'My memory is full. Some thoughts need to go before new ones fit.' : 'That thought did not save. It lives only in this session.']); }
+  const rec = { ...m, id }; mind.memories.set(id, rec); cosmos?.add(rec); refreshHud();
+  if (db && uid) try { await memCol().doc(id).set(m); } catch (e) { show([], [e?.code === 'quota_exceeded' ? 'MEMORY CORE FULL · some records must go before new ones fit.' : 'WRITE FAILED · this memory lives only in this session.']); }
   return rec;
 }
 async function forgetMemory(id) {
-  mind.memories.delete(id); cosmos?.remove(id);
+  mind.memories.delete(id); cosmos?.remove(id); hud.targets.delete(id);
   for (const [hid, h] of mind.selves) if ((h.sources || []).includes(id)) { mind.selves.delete(hid); if (db && uid) try { await listCol('selfmodel').doc(hid).delete(); } catch {} }
   if (db && uid) try { await memCol().doc(id).delete(); } catch {}
+  refreshHud();
 }
 
 // ================= thinking, as him =================
@@ -332,32 +481,33 @@ const confirmed = () => selfModel().filter(h => h.status === 'confirmed').map(h 
 const rejected = () => selfModel().filter(h => h.status === 'rejected').map(h => `- ${h.claim}`).join('\n') || '(none)';
 async function think(prompt, tier = 'default') {
   if (!ask) throw { code: 'no_sample' };
-  setState('thinking', 'thinking…');
+  setState('thinking', 'COGNITION'); const t0 = performance.now();
   try { return await ask.json(prompt, { modelTier: tier, cache: false }); }
-  finally { if (orbState === 'thinking') setState('idle', 'listening for you'); }
+  finally { hud.lastMs = Math.round(performance.now() - t0); refreshHud(); if (hud.state === 'thinking') setState('idle', 'STANDING BY'); }
 }
 async function addGuess(gs) {
   const claim = String(gs.claim).trim().slice(0, 300), sources = (gs.sources || []).filter(id => mind.memories.has(id));
   if (!claim || !sources.length || selfModel().some(h => h.claim.toLowerCase() === claim.toLowerCase())) return;
   const h = { claim, sources, status: 'guess', at: new Date().toISOString() }, id = 'h' + Date.now().toString(36);
-  mind.selves.set(id, { ...h, id });
+  mind.selves.set(id, { ...h, id }); refreshHud();
   if (db && uid) try { await listCol('selfmodel').doc(id).set(h); } catch {}
 }
 function fail(e) {
   const code = e?.code;
-  show([code === 'no_sample' ? 'I can only think inside Claude. Open this page in the Claude app.' :
-    code === 'rate_limited' ? 'I need a moment. Too many thoughts at once.' :
-    code === 'not_granted' ? 'Thinking is turned off for this page. Turn it on to wake me.' : 'Something broke while I was thinking. Try again.']);
-  setState('idle', 'listening for you');
+  show([code === 'no_sample' ? 'Cognition is offline. Open me inside the Claude app.' :
+    code === 'rate_limited' ? 'Give me a moment. Too many thoughts at once.' :
+    code === 'not_granted' ? 'Cognition is switched off for this page. Turn it on to wake me.' : 'Something broke while I was thinking. Say it again.']);
+  setState('idle', 'STANDING BY');
 }
 
 async function talk(text) {
   const said = text.trim(); if (!said) return;
   const rel = recall(said, 8), hits = triggered(said);
   const me = await remember(said);
-  cosmos?.launch(me.id); for (const r of rel.slice(0, 4)) cosmos?.link(me.id, r.id, true); cosmos?.glow(rel.map(r => r.id));
-  const warn = hits.map(c => `On ${c.at.slice(0, 10)}, calm you said: “${c.text}”`);
-  if (warn.length) { show([], warn); await speak(warn.join(' ')); }
+  cosmos?.launch(me.id); for (const r of rel.slice(0, 4)) cosmos?.link(me.id, r.id, true);
+  cosmos?.glow(rel.map(r => r.id)); target(rel.map(r => r.id)); setXref(rel, rel.length ? 'CROSS-REFERENCE' : 'NEW TERRITORY');
+  const warn = hits.map(c => `PROTOCOL · On ${c.at.slice(0, 10)}, calm you said: “${c.text}”`);
+  if (warn.length) { hud.alertUntil = performance.now() + 8000; show([], warn); await speak(warn.map(w => w.replace('PROTOCOL · ', '')).join(' ')); }
   turns.push({ who: 'me', text: said }); turns.splice(0, turns.length - 8);
   try {
     const out = await think(`${SOUL}
@@ -379,8 +529,9 @@ Reply as my alter ego to my last line. Return JSON only:
     const { kept, blocked } = gate(out?.lines, said);
     const lines = kept.map(l => l.text); if (!lines.length) lines.push('I have nothing honest to add yet. Keep going.');
     show(lines, warn); turns.push({ who: 'ego', text: lines.join(' ') });
-    cosmos?.glow(kept.flatMap(l => l.sources));
-    if (blocked.length) setTimeout(() => voiceEl.insertAdjacentHTML('beforeend', `<small>${blocked.length} line(s) blocked: no proof in your records.</small>`), 600);
+    const cited = [...new Set(kept.flatMap(l => l.sources))].map(id => mind.memories.get(id)).filter(Boolean);
+    if (cited.length) { cosmos?.glow(cited.map(m => m.id)); target(cited.map(m => m.id), 12); setXref(cited, 'CITED IN REPLY'); }
+    if (blocked.length) setTimeout(() => voiceEl.insertAdjacentHTML('beforeend', `<small>${blocked.length} LINE(S) BLOCKED · NO PROOF IN YOUR RECORDS</small>`), 600);
     if (out?.guess?.claim) await addGuess(out.guess);
     await speak(lines.join(' '));
   } catch (e) { fail(e); }
@@ -399,8 +550,9 @@ document.querySelector('nav').addEventListener('click', e => { const b = e.targe
 
 async function morning() {
   const week = [...mind.memories.values()].filter(m => Date.now() - new Date(m.at) < 7 * 864e5).sort((a, b) => (a.origin === 'stated' ? 0 : 1) - (b.origin === 'stated' ? 0 : 1) || b.at.localeCompare(a.at)).slice(0, 40);
-  openSheet(`<h2>Morning, from you</h2><p class="lead">${week.length ? 'Reading your last 7 days…' : 'Nothing from the last 7 days yet. Talk to me first.'}</p>`);
+  openSheet(`<h3>BRIEFING · ${esc(today())}</h3><h2>Morning, from you</h2><p class="lead">${week.length ? 'Compiling your last 7 days…' : 'No records from the last 7 days. Talk to me first.'}</p>`);
   if (!week.length) return;
+  target(week.map(m => m.id));
   const older = [...new Map(week.flatMap(m => recall(m.text, 2)).filter(r => !week.includes(r)).map(r => [r.id, r])).values()].slice(0, 15);
   try {
     const out = await think(`${SOUL}
@@ -420,24 +572,24 @@ Write my morning message from me to me. JSON only:
     const L = gate(out?.lines), T = gate(out?.threads), P = gate(out?.push ? [out.push] : []);
     if (out?.guess?.claim) await addGuess(out.guess);
     const blocked = L.blocked.length + T.blocked.length + P.blocked.length;
-    openSheet(`<h2>Morning, from you</h2><p class="lead">${esc(today())}</p>${L.kept.map(l => `<p>${esc(l.text)}</p>`).join('')}
-      ${P.kept[0] ? `<div class="council"><b>Pushback</b><p>${esc(P.kept[0].text)}</p></div>` : ''}
-      ${T.kept.length ? `<h3>Unfinished thoughts</h3>${T.kept.map(t => `<p>${esc(t.text)}</p>`).join('')}` : ''}
+    openSheet(`<h3>BRIEFING · ${esc(today())}</h3><h2>Morning, from you</h2>${L.kept.map(l => `<p>${esc(l.text)}</p>`).join('')}
+      ${P.kept[0] ? `<div class="voiceblk"><b>PUSHBACK</b><p>${esc(P.kept[0].text)}</p></div>` : ''}
+      ${T.kept.length ? `<h3>OPEN THREADS</h3>${T.kept.map(t => `<p>${esc(t.text)}</p>`).join('')}` : ''}
       ${blocked ? `<p class="lead">${blocked} line(s) blocked: no proof in your records.</p>` : ''}
-      <div class="row"><button class="pill go" id="hear">Hear it</button></div>`);
-    cosmos?.glow([...L.kept, ...T.kept].flatMap(l => l.sources));
+      <div class="act"><button class="btn go" id="hear">PLAY BRIEFING</button></div>`);
+    const ids = [...L.kept, ...T.kept, ...P.kept].flatMap(l => l.sources); cosmos?.glow(ids); target(ids, 14);
     $('#hear').onclick = () => speak([...L.kept.map(l => l.text), P.kept[0]?.text].filter(Boolean).join(' '));
   } catch (e) { fail(e); }
 }
 
 function council() {
-  openSheet(`<h2>Council of selves</h2><p class="lead">Bring a real decision. Your past self, your future selves and the self you didn't become argue it out, each in their own voice. They advise; you choose.</p>
-  <textarea id="q" placeholder="What are you deciding?"></textarea><div class="row"><button class="pill go" id="convene">Convene</button></div><div id="verdict"></div>`);
+  openSheet(`<h3>COUNCIL</h3><h2>Council of selves</h2><p class="lead">Bring a real decision. Your past self, your future selves and the self you didn't become argue it out, each in their own voice. They advise; you choose.</p>
+  <textarea id="q" placeholder="What are you deciding?"></textarea><div class="act"><button class="btn go" id="convene">CONVENE</button></div><div id="verdict"></div>`);
   $('#convene').onclick = async () => {
     const q = $('#q').value.trim(); if (!q) return;
     await remember('Deciding: ' + q, 'stated', 'council');
-    const rel = recall(q, 12); cosmos?.glow(rel.map(r => r.id));
-    $('#verdict').innerHTML = '<p class="lead">The council is gathering…</p>';
+    const rel = recall(q, 12); cosmos?.glow(rel.map(r => r.id)); target(rel.map(r => r.id), 14);
+    $('#verdict').innerHTML = '<p class="lead">Assembling the council…</p>';
     try {
       const out = await think(`${SOUL}
 I am deciding: ${q}
@@ -449,94 +601,95 @@ Stage a council of four versions of me, each grounded in my records: "Me, a year
 Then name the real tension in one line and the cheapest reversible test.
 JSON only: {"voices":[{"who":"...","text":"...","kind":"reflect","sources":["ids"]}],"tension":"...","test":"..."}`, 'complex');
       const V = gate(out?.voices, q), voices = ['buttery', 'airy', 'glassy', 'rounded'];
-      $('#verdict').innerHTML = V.kept.map(v => `<div class="council"><b>${esc(v.who || 'Me')}</b><p>${esc(v.text)}</p></div>`).join('') +
-        (out?.tension ? `<p><b>The tension:</b> ${esc(out.tension)}</p>` : '') + (out?.test ? `<p><b>Cheapest test:</b> ${esc(out.test)}</p>` : '') +
-        `<p class="lead">You decide. Nothing here is a vote.</p><div class="row"><button class="pill go" id="listen">Hear them argue</button></div>`;
-      $('#listen').onclick = async () => { if (!tts) return; setState('speaking', 'the council speaks');
-        try { await tts.speak(V.kept.map((v, i) => ({ text: `${v.who || 'Me'}. ${v.text}`, voice: voices[i % 4] }))); } catch {} finally { setState('idle', 'listening for you'); } };
+      $('#verdict').innerHTML = V.kept.map(v => `<div class="voiceblk"><b>${esc((v.who || 'Me').toUpperCase())}</b><p>${esc(v.text)}</p></div>`).join('') +
+        (out?.tension ? `<h3>THE TENSION</h3><p>${esc(out.tension)}</p>` : '') + (out?.test ? `<h3>CHEAPEST TEST</h3><p>${esc(out.test)}</p>` : '') +
+        `<p class="lead">You decide. Nothing here is a vote.</p><div class="act"><button class="btn go" id="listen">HEAR THEM ARGUE</button></div>`;
+      $('#listen').onclick = async () => { if (!tts) return; setState('speaking', 'COUNCIL IN SESSION'); const iv = setInterval(() => bump(.2), 170);
+        try { await tts.speak(V.kept.map((v, i) => ({ text: `${v.who || 'Me'}. ${v.text}`, voice: voices[i % 4] }))); } catch {} finally { clearInterval(iv); setState('idle', 'STANDING BY'); } };
     } catch (e) { fail(e); }
   };
 }
 
 function contracts() {
   const list = [...mind.contracts.values()];
-  openSheet(`<h2>Calm-self contracts</h2><p class="lead">Rules you set when you're clear-headed. When the trigger words come up, I say them back to you, in your words, with the date.</p>
+  openSheet(`<h3>PROTOCOLS</h3><h2>Calm-self protocols</h2><p class="lead">Rules you set when you're clear-headed. When a trigger word comes up, the HUD goes amber and I play your own words back to you, with the date.</p>
   <input class="field" id="rule" placeholder="The rule, in your words"><input class="field" id="trig" placeholder="Trigger words, comma separated (quit, all-nighter, pivot)">
-  <div class="row"><button class="pill go" id="addc">Make the contract</button></div>
-  ${list.map(c => `<div class="item"><span>${esc(c.text)}<em>since ${esc(c.at.slice(0, 10))} · fires on ${esc((c.triggers || []).join(', '))}</em></span><button class="pill" data-del="${esc(c.id)}">Release</button></div>`).join('') || '<p class="lead">No contracts yet.</p>'}`);
+  <div class="act"><button class="btn go" id="addc">ARM PROTOCOL</button></div>
+  ${list.map(c => `<div class="item"><span>${esc(c.text)}<em>ARMED ${esc(c.at.slice(0, 10))} · TRIGGERS ${esc((c.triggers || []).join(', ').toUpperCase())}</em></span><button class="btn" data-del="${esc(c.id)}">DISARM</button></div>`).join('') || '<p class="lead">No protocols armed.</p>'}`);
   $('#addc').onclick = async () => {
     const text = $('#rule').value.trim(), triggers = [...new Set($('#trig').value.split(',').flatMap(tok))];
     if (!text || !triggers.length) return;
     const c = { text, triggers, active: true, at: new Date().toISOString() }, id = 'c' + Date.now().toString(36);
-    mind.contracts.set(id, { ...c, id }); if (db && uid) try { await listCol('contracts').doc(id).set(c); } catch {}
+    mind.contracts.set(id, { ...c, id }); refreshHud(); if (db && uid) try { await listCol('contracts').doc(id).set(c); } catch {}
     contracts();
   };
-  sheet.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const id = b.dataset.del; mind.contracts.delete(id); if (db && uid) try { await listCol('contracts').doc(id).delete(); } catch {} contracts(); });
+  sheet.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const id = b.dataset.del; mind.contracts.delete(id); refreshHud(); if (db && uid) try { await listCol('contracts').doc(id).delete(); } catch {} contracts(); });
 }
 
 function mirror() {
-  const hs = selfModel().sort((a, b) => b.at.localeCompare(a.at)), st = { guess: 'my guess', confirmed: 'you confirmed', rejected: 'you rejected' };
-  openSheet(`<h2>Mirror</h2><p class="lead">What I think I've learned about you, each one tied to your own words. Your answer always beats my guess.</p>
-  ${hs.map(h => `<div class="item"><span>${esc(h.claim)}<em>${st[h.status] || esc(h.status)} · from ${h.sources.length} of your thoughts</em></span>
-    ${h.status === 'guess' ? `<button class="pill go" data-yes="${esc(h.id)}">That's me</button><button class="pill" data-no="${esc(h.id)}">Not me</button>` : ''}</div>`).join('') || '<p class="lead">No guesses yet. Talk to me for a while.</p>'}
-  <p class="lead">${mind.memories.size} thoughts remembered · ${[...mind.memories.values()].filter(m => m.origin === 'stated').length} in your own words.</p>`);
+  const hs = selfModel().sort((a, b) => b.at.localeCompare(a.at)), st = { guess: 'UNCONFIRMED', confirmed: 'CONFIRMED BY YOU', rejected: 'REJECTED BY YOU' };
+  openSheet(`<h3>MIRROR</h3><h2>What I think I know about you</h2><p class="lead">Each guess is tied to your own words. Your answer always beats my guess.</p>
+  ${hs.map(h => `<div class="item"><span>${esc(h.claim)}<em>${st[h.status] || esc(h.status)} · FROM ${h.sources.length} RECORD(S)</em></span>
+    ${h.status === 'guess' ? `<button class="btn go" data-yes="${esc(h.id)}">THAT'S ME</button><button class="btn" data-no="${esc(h.id)}">NOT ME</button>` : ''}</div>`).join('') || '<p class="lead">No guesses yet. Talk to me for a while.</p>'}`);
   const decide = async (id, status) => {
     const h = mind.selves.get(id); if (!h) return; const next = { ...h, status, decidedAt: new Date().toISOString() };
-    mind.selves.set(id, next); const { id: _, ...body } = next;
+    mind.selves.set(id, next); refreshHud(); const { id: _, ...body } = next;
     if (db && uid) try { await listCol('selfmodel').doc(id).set(body); } catch {}
     mirror();
   };
   sheet.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => decide(b.dataset.yes, 'confirmed'));
   sheet.querySelectorAll('[data-no]').forEach(b => b.onclick = () => decide(b.dataset.no, 'rejected'));
+  sheet.querySelectorAll('.item').forEach((el, i) => el.onmouseenter = () => { const h = hs[i]; if (h) target(h.sources, 6); });
 }
 
 function teach() {
-  openSheet(`<h2>Teach me who you are</h2><p class="lead">Paste your own writing: journal entries, notes, old chats, your founder docs. Each passage becomes a star.</p>
+  openSheet(`<h3>UPLOAD</h3><h2>Teach me who you are</h2><p class="lead">Paste your own writing: journal entries, notes, old chats. Each passage becomes a point in the hologram.</p>
   <textarea id="doc" placeholder="Paste here"></textarea><input class="field" id="docname" placeholder="Where it's from (optional)">
-  <div class="row"><button class="pill go" id="learn">Learn this</button></div><p class="lead" id="learned"></p>`);
+  <div class="act"><button class="btn go" id="learn">INGEST</button></div><p class="lead" id="learned"></p>`);
   $('#learn').onclick = async () => {
     const parts = $('#doc').value.split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(p => tok(p).length >= 5);
     const chunks = parts.flatMap(p => p.match(/.{1,700}(\s|$)/gs) || []).slice(0, 300);
-    let n = 0; for (const c of chunks) { await remember(c.trim(), 'document', $('#docname').value.trim() || 'pasted'); n++; $('#learned').textContent = `Learned ${n} of ${chunks.length} passages…`; }
-    $('#learned').textContent = `Learned ${n} passages. They're in the sky now.`; $('#doc').value = '';
+    let n = 0; for (const c of chunks) { await remember(c.trim(), 'document', $('#docname').value.trim() || 'pasted'); n++; $('#learned').textContent = `INGESTING · ${n} / ${chunks.length}`; }
+    $('#learned').textContent = `${n} passages ingested.`; $('#doc').value = '';
   };
 }
 
-// ================= star cards, time travel, hum =================
+// ================= cards, timeline, audio =================
 const card = $('#card');
-if (cosmos) cosmos.onPick = (m, x, y) => {
+function openCard(m, x, y) {
   if (!m) { card.hidden = true; return; }
-  card.innerHTML = `<p></p><em></em><div class="row"><button class="pill go" id="echo">Talk about this</button><button class="pill" id="forget">Forget</button></div>`;
-  card.querySelector('p').textContent = m.text.length > 280 ? m.text.slice(0, 280) + '…' : m.text;
-  card.querySelector('em').textContent = `${m.at.slice(0, 10)} · ${m.origin === 'stated' ? 'your words' : 'from your writing'}`;
-  card.hidden = false; card.style.left = Math.min(x + 12, innerWidth - card.offsetWidth - 10) + 'px'; card.style.top = Math.min(y + 12, innerHeight - card.offsetHeight - 100) + 'px';
-  cosmos.glow([m.id, ...recall(m.text, 4).map(r => r.id)]);
+  card.innerHTML = `<h4>RECORD<span></span></h4><p></p><div class="act"><button class="btn go" id="echo">TALK ABOUT THIS</button><button class="btn" id="forget">FORGET</button></div>`;
+  card.querySelector('h4 span').textContent = `${m.at.slice(0, 10)} · ${m.origin === 'stated' ? 'YOUR WORDS' : 'DOCUMENT'}`;
+  card.querySelector('p').textContent = m.text.length > 300 ? m.text.slice(0, 300) + '…' : m.text;
+  card.hidden = false; card.style.left = Math.max(10, Math.min(x + 14, innerWidth - card.offsetWidth - 10)) + 'px'; card.style.top = Math.max(70, Math.min(y + 14, innerHeight - card.offsetHeight - 100)) + 'px';
+  const near = recall(m.text, 5).map(r => r.id); cosmos?.glow([m.id, ...near]); target([m.id, ...near], 8);
   $('#echo').onclick = () => { card.hidden = true; setMode('talk'); talk(`Thinking again about what I said on ${m.at.slice(0, 10)}: "${m.text.slice(0, 300)}"`); };
   $('#forget').onclick = async () => { card.hidden = true; await forgetMemory(m.id); show(['Forgotten. Along with every guess that leaned on it.']); };
-};
+}
+if (cosmos) cosmos.onPick = openCard;
 const timeline = $('#timeline'), timelabel = $('#timelabel');
 timeline.addEventListener('input', () => {
   const all = [...mind.memories.values()].map(m => new Date(m.at).getTime()); if (!all.length) return;
   const lo = Math.min(...all), hi = Date.now(), v = +timeline.value / 1000, ms = lo + (hi - lo) * v;
   cosmos?.travel(v >= .999 ? Infinity : ms);
-  timelabel.textContent = v >= .999 ? 'Now' : `${new Date(ms).toISOString().slice(0, 10)} · ${all.filter(a => a <= ms).length} thoughts`;
+  timelabel.textContent = v >= .999 ? 'TIMELINE · NOW' : `${new Date(ms).toISOString().slice(0, 10)} · ${all.filter(a => a <= ms).length} RECORDS`;
 });
 let audio = null;
 $('#hum').addEventListener('click', () => {
   const b = $('#hum');
-  if (audio) { audio.close(); audio = null; b.textContent = 'Hum off'; b.setAttribute('aria-pressed', 'false'); return; }
+  if (audio) { audio.close(); audio = null; b.textContent = 'AUDIO · OFF'; b.setAttribute('aria-pressed', 'false'); return; }
   try {
     audio = new AudioContext(); const out = audio.createGain(); out.gain.value = 0; out.connect(audio.destination);
-    const lp = audio.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(out);
+    const lp = audio.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380; lp.connect(out);
     for (const [f, d] of [[55, 0], [82.4, 4], [110, -6], [164.8, 3]]) { const o = audio.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = d; const g = audio.createGain(); g.gain.value = .18; o.connect(g).connect(lp); o.start(); }
-    const lfo = audio.createOscillator(), lg = audio.createGain(); lfo.frequency.value = .08; lg.gain.value = 180; lfo.connect(lg).connect(lp.frequency); lfo.start();
-    out.gain.linearRampToValueAtTime(.12, audio.currentTime + 3);
-    b.textContent = 'Hum on'; b.setAttribute('aria-pressed', 'true');
+    const lfo = audio.createOscillator(), lg = audio.createGain(); lfo.frequency.value = .08; lg.gain.value = 160; lfo.connect(lg).connect(lp.frequency); lfo.start();
+    out.gain.linearRampToValueAtTime(.11, audio.currentTime + 3);
+    b.textContent = 'AUDIO · ON'; b.setAttribute('aria-pressed', 'true');
   } catch { audio = null; }
 });
 
 // ================= input =================
-$('#say').addEventListener('submit', e => { e.preventDefault(); const v = $('#said').value; $('#said').value = ''; if (mode !== 'talk') setMode('talk'); talk(v); });
+$('#say').addEventListener('submit', e => { e.preventDefault(); const v = $('#said').value; $('#said').value = ''; if (mode !== 'talk') setMode('talk'); card.hidden = true; talk(v); });
 let listening = false, heard = '';
 $('#mic').addEventListener('click', () => {
   if (!dict) return;
@@ -546,43 +699,55 @@ $('#mic').addEventListener('click', () => {
 addEventListener('keydown', e => { if (e.key === 'Escape') { card.hidden = true; setMode('talk'); } });
 
 // ================= boot =================
-const bootline = $('#bootline');
-function wake(text) { bootline.textContent = text; setTimeout(() => $('#boot').classList.add('gone'), reduce ? 200 : 1800); }
+const bootlog = $('#bootlog'); let bq = Promise.resolve();
+const bootLine = (label, value, ok = true) => { bq = bq.then(() => new Promise(r => {
+  const d = document.createElement('div'); d.className = 'bl'; d.innerHTML = `<span>${esc(label)}</span><i></i><b class="${ok ? '' : 'bad'}">${esc(value)}</b>`; bootlog.append(d); setTimeout(r, reduce ? 0 : 170); })); };
+const bootDone = greet => { bq = bq.then(() => new Promise(r => {
+  const d = document.createElement('div'); d.className = 'greet'; d.textContent = greet; bootlog.append(d);
+  setTimeout(() => { $('#boot').classList.add('gone'); r(); }, reduce ? 200 : 1300); })); };
+const greeting = () => { const h = new Date().getHours(); return h < 5 ? 'Up late. I\'m here.' : h < 12 ? 'Good morning. I\'m here.' : h < 18 ? 'Good afternoon. I\'m here.' : 'Good evening. I\'m here.'; };
 (async () => {
+  bootLine('INTERFACE', cosmos ? 'HOLOGRAPHIC' : 'FLAT (NO WEBGL)', !!cosmos);
   const [user, dbx, s, t, d] = await Promise.all(['user', 'db', 'sample', 'tts', 'dictation'].map(n => (self.claude?.use?.(n) ?? Promise.resolve(null)).catch(() => null)));
   ask = s; tts = t; dict = d;
+  bootLine('VOICE SYNTHESIS', tts ? 'ONLINE' : 'OFFLINE', !!tts);
+  bootLine('SPEECH RECOGNITION', dict ? 'ONLINE' : 'OFFLINE', !!dict);
+  bootLine('COGNITION', ask ? 'ONLINE' : 'OFFLINE', !!ask);
   if (dict) {
     $('#mic').hidden = false;
-    dict.onPartial(({ text }) => { $('#said').value = (heard + ' ' + text).trim(); });
-    dict.onFinal(({ text }) => { heard = (heard + ' ' + text).trim(); $('#said').value = heard; });
+    dict.onPartial(({ text }) => { $('#said').value = (heard + ' ' + text).trim(); bump(.25); });
+    dict.onFinal(({ text }) => { heard = (heard + ' ' + text).trim(); $('#said').value = heard; bump(.4); });
     dict.onState(({ state }) => { listening = state === 'listening'; $('#mic').dataset.on = String(listening);
-      setState(listening ? 'listening' : 'idle', listening ? 'listening…' : 'listening for you');
+      setState(listening ? 'listening' : 'idle', listening ? 'LISTENING' : 'STANDING BY');
       if (!listening && heard) { const v = heard; heard = ''; $('#said').value = ''; if (mode !== 'talk') setMode('talk'); talk(v); } });
   }
   uid = user ? await user.id() : null;
   db = dbx && uid ? dbx : null;
-  if (!ask) show(['I can only think inside Claude.', 'Open this page in the Claude app to wake me.']);
-  if (!db) { setState('idle', 'memory off: this session only'); wake('Memory is off here. This session only.'); return; }
+  setLinks({ VOICE: !!tts, EARS: !!dict, COGNITION: !!ask, 'MEMORY LINK': !!db });
+  if (!ask) show(['Cognition is offline here.', 'Open me inside the Claude app to wake me.']);
+  if (!db) { bootLine('MEMORY CORE', 'OFFLINE · SESSION ONLY', false); bootDone(greeting()); setState('idle', 'STANDING BY'); refreshHud(); return; }
   let first = true;
-  const timer = setTimeout(() => { setState('idle', "can't reach your memory yet"); wake("I can't reach your memory yet."); }, 10000);
-  const sub = (col, map, done) => col.onSnapshot(snap => {
+  const sub = (col, map) => new Promise(res => col.onSnapshot(snap => {
     for (const ch of snap.docChanges()) { const id = ch.doc.id;
       if (ch.type === 'removed') { map.delete(id); if (map === mind.memories) cosmos?.remove(id); continue; }
-      const rec = { ...ch.doc.data(), id }; const isNew = !map.has(id); map.set(id, rec);
+      const rec = { ...ch.doc.data(), id }, isNew = !map.has(id); map.set(id, rec);
       if (map === mind.memories && isNew) (first ? cosmos?.addQuiet(rec) : cosmos?.add(rec)); }
-    if (!snap.metadata.fromCache) done?.();
-  }, () => setState('idle', 'memory unreachable'));
-  sub(memCol().orderBy('at', 'desc').limit(1000), mind.memories, () => {
-    if (!first) return; first = false; clearTimeout(timer);
-    const ms = [...mind.memories.values()], n = ms.length;
-    const since = n ? ms.map(m => m.at).sort()[0].slice(0, 10) : null;
-    wake(n ? `I know ${n} of your thoughts, since ${since}.` : 'We start today. Say anything.');
-    setState('idle', n ? 'listening for you · tap a star to read it' : 'listening for you');
-    show(n ? ['I\'m here.', 'What\'s on your mind?'] : ['I\'m new. Teach me who you are,', 'or just start talking.']);
-    setTimeout(() => { for (const m of ms.slice(0, 220)) for (const r of recall(m.text, 2)) if (r.id !== m.id) cosmos?.link(m.id, r.id, false); }, 1200);
-  });
-  sub(listCol('contracts'), mind.contracts);
-  sub(listCol('selfmodel'), mind.selves);
+    refreshHud(); if (!snap.metadata.fromCache) res(true);
+  }, () => res(false)));
+  const loaded = await Promise.race([
+    Promise.all([sub(memCol().orderBy('at', 'desc').limit(1000), mind.memories), sub(listCol('contracts'), mind.contracts), sub(listCol('selfmodel'), mind.selves)]),
+    new Promise(r => setTimeout(() => r(null), 10000))]);
+  first = false;
+  const ms = [...mind.memories.values()], n = ms.length;
+  if (!loaded) bootLine('MEMORY CORE', 'UNREACHABLE', false);
+  else bootLine('MEMORY CORE', `${n} RECORDS`);
+  bootLine('CALM-SELF PROTOCOLS', `${[...mind.contracts.values()].filter(c => c.active !== false).length} ARMED`);
+  bootLine('SELF-MODEL', `${selfModel().filter(h => h.status === 'confirmed').length} CONFIRMED · ${selfModel().length} TOTAL`);
+  if (n) bootLine('FIRST RECORD', ms.map(m => m.at).sort()[0].slice(0, 10));
+  bootDone(greeting());
+  setState('idle', 'STANDING BY');
+  show(n ? ['I\'m here. What\'s on your mind?'] : ['Memory core is empty.', 'Upload your writing, or just start talking.']);
+  setTimeout(() => { for (const m of ms.slice(0, 240)) for (const r of recall(m.text, 2)) if (r.id !== m.id) cosmos?.link(m.id, r.id, false); }, 1500);
 })();
 }
 </script>

@@ -127,3 +127,18 @@ Models ~$4–8 · STT ~$0.5 · TTS ~$0.5–2 · WhatsApp ~$0–1 · Render $7 (o
 - Tree re-ID unreliable → fall back to row/landmark-level records.
 - Price extraction wrong → two-source rule; Fatma confirms before any sale decision.
 - Forecasts no better than "same as last year" → scoreboard shows it; drop the model.
+
+## 8. Revision v1.1 — deeper review (2026-12-20)
+1. **Code decides, models talk.** All decisions (sell/hold, fair price, spray timing, pre-sale cap, alerts) are computed by rules and statistical models. LLMs only (a) read inputs, (b) phrase outputs, (c) handle genuinely new cases. The "which brain" question shrinks to a few calls a week.
+2. **Facts-first messages.** The planner outputs a list of fact IDs from the database; a cheap model phrases them; a checker from a *different model family* verifies every claim maps to a fact; failures are regenerated or dropped. Generator Gemini/DeepSeek, checker Claude Haiku 5.5 (anti-correlated errors).
+3. **Painted tree numbers.** Number every trunk with paint (≈0 cost). Vision reads the number (OCR); visual re-ID is only the backup. Far more reliable than tagless matching.
+4. **WhatsApp compresses video.** Fruit counting uses still photos from fixed stops, not videos. Videos are only for walk-throughs and freshness checks.
+5. **Media expires on Meta's side.** Download every media file to R2 immediately on webhook.
+6. **Calibration trees.** 20 trees picked and weighed individually each harvest — the ground truth for fruit-count and yield models.
+7. **Farm-gate vs Obour.** News prices are wholesale categories; learn the gap between Obour and Dr. Fatma's actual sale prices from her real sales.
+8. **Baseline scoreboard.** Every recommendation is scored against a naive baseline ("same as last year"). If the system can't beat it, we say so.
+9. **Bonus integrity.** Ghafeer bonuses pay only on findings confirmed by photo + later evidence, so they can't be gamed.
+10. **Consent and data law.** Tell everyone what is recorded; Egypt's Personal Data Protection Law 151/2020 applies to recordings of people (check obligations).
+11. **The real bottleneck is people, not models.** Track weekly: messages from the ghafeer, Dr. Fatma's replies, uncle's Saturday checks. If those fall, fix friction before touching models.
+
+Updated lineup: Ears Cohere Transcribe Arabic · Hands/phrasing DeepSeek V4.1 Flash · Checker Claude Haiku 5.5 · Eyes + new cases + weekly synthesis Gemini Helium · Decisions: code.

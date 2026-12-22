@@ -24,6 +24,9 @@ import { loadSendingMailbox } from './sending-mailbox-registry.mjs';
 import { selectFleetMailbox, dispatchSmtpFleetAccount } from './uberfleet.mjs';
 import { evaluateOutreachPersonalization } from './ubertruth-outreach.mjs';
 import { pollImapForwardingAccount } from './uberimap.mjs';
+import { verifiedDefectAuditItems } from './verified-defect-evidence.mjs';
+import { buildContraPaymentStep } from './contra-payment-step.mjs';
+import { probeInquiryPath } from './inquiry-path-probe.mjs';
 
 export class Pipeline {
   constructor(store, cfg, hooks = {}) {
@@ -112,7 +115,7 @@ export class Pipeline {
     }
 
     await this.store.patch('prospects', prospect.id, { status: 'crawling', startedAt: now(), error: '' });
-    const crawl = await crawlSiteBrowser(prospect.website, {
+    const crawl = await (this.hooks.crawlSite || crawlSiteBrowser)(prospect.website, {
       maxPages: this.cfg.crawl.maxPages,
       delayMs: this.cfg.crawl.delayMs,
       timeoutMs: this.cfg.crawl.timeoutMs,
@@ -180,6 +183,23 @@ export class Pipeline {
       }
     } catch (error) {
       await this.store.log('ai_audit_failed', { prospectId: prospect.id, error: error.message });
+    }
+
+    // Verified lead-path defects (probe + independent re-probe) outrank every
+    // other audit item. Off unless cfg.evidence.verifiedDefects === true.
+    if (this.cfg.evidence?.verifiedDefects === true) {
+      try {
+        const probe = this.hooks.inquiryProbe || (website => probeInquiryPath({ website, maxPages: this.cfg.evidence?.maxPagesPerSite || 5 }));
+        const { items, summary } = await verifiedDefectAuditItems({ website: prospect.website, probe });
+        if (items.length) {
+          audit = [...items, ...audit]
+            .filter((item, index, all) => all.findIndex(other => other.title === item.title && other.evidenceUrl === item.evidenceUrl) === index)
+            .slice(0, 12);
+        }
+        await this.store.log('verified_defect_evidence', { prospectId: prospect.id, ...summary });
+      } catch (error) {
+        await this.store.log('verified_defect_evidence_failed', { prospectId: prospect.id, error: error.message });
+      }
     }
 
     const ownerRecordedContact = prospect.sourceMetadata?.authorization?.status === 'owner-evidence-recorded'
@@ -1032,6 +1052,8 @@ export class Pipeline {
           offerId: prospect.offerDecision.offer.offerId,
           replyState
         });
+        const paymentStep = buildContraPaymentStep({ prospect, decision: asyncCloseDecision });
+        if (paymentStep) asyncCloseDecision = { ...asyncCloseDecision, paymentStep };
       }
       try {
         await this.store.add('replies', {

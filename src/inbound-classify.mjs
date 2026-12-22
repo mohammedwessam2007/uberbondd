@@ -73,6 +73,32 @@ const COMPLAINT_MARKERS = [/complaint/i, /abuse report/i, /spam report/i, /this 
 const UNSUB_MARKERS = [/unsubscribe/i, /opt.?out/i, /remove me/i, /stop emailing/i];
 const OOO_MARKERS = [/out of office/i, /automatic reply/i, /auto.?reply/i, /vacation/i, /away from (the )?office/i];
 
+// Plain-language opt-outs written by a person. Human replies never carry a
+// List-Unsubscribe header, so these are checked on the person's own words only
+// (quoted copies of our outgoing footer are stripped first). Over-suppression is
+// the safe failure: a missed opt-out is a compliance breach, an extra one is not.
+const HUMAN_OPTOUT_MARKERS = [
+  /\bunsubscribe\b/i, /\bopt(?:ing)?[\s-]?out\b/i, /\bopt (?:me|us) out\b/i, /\bremove me\b/i, /\bremove us\b/i,
+  /\btake (?:me|us) off\b/i, /\bstop (?:emailing|contacting|sending|messaging|writing)\b/i,
+  /\bdo(?:n'?t| not) (?:email|contact|message|write to) (?:me|us)\b/i,
+  /\bno (?:more|further) (?:emails?|messages?|contact)\b/i, /\bnot interested\b/i,
+  /^\s*stop\s*[.!]?\s*$/im,
+  /إلغاء الاشتراك/, /الغاء الاشتراك/, /أزلني|ازلني|إزالة بريدي|احذف بريدي/, /توقف(?:وا)? عن (?:مراسلتي|الإرسال|إرسال)/, /لا (?:ترسل|ترسلوا|تراسلني|تراسلوني)/, /غير مهتم/
+];
+const QUOTE_BOUNDARIES = [/^\s*on .+ wrote:\s*$/im, /^-{2,}\s*original message\s*-{2,}/im, /^\s*from:\s.+$/im, /^\s*sent from my /im, /^\s*في .+ كتب:\s*$/m];
+
+// Returns only the text the sender wrote, without quoted history.
+export function ownWords(body = '') {
+  let text = String(body || '').slice(0, 20000);
+  let cut = text.length;
+  for (const rx of QUOTE_BOUNDARIES) {
+    const m = rx.exec(text);
+    if (m && m.index < cut) cut = m.index;
+  }
+  text = text.slice(0, cut);
+  return text.split('\n').filter(line => !/^\s*>/.test(line)).join('\n');
+}
+
 export function classifyInboundEvent({ headers = {}, body = '' } = {}) {
   const lowerHeaders = Object.fromEntries(Object.entries(headers || {}).map(([key, value]) => [String(key).toLowerCase(), String(value ?? '')]));
   const from = lowerHeaders.from?.toLowerCase() || '';
@@ -87,6 +113,8 @@ export function classifyInboundEvent({ headers = {}, body = '' } = {}) {
   if (COMPLAINT_MARKERS.some(rx => rx.test(subject) || rx.test(text))) return { category: 'complaint', confidence: 'high' };
   if (lowerHeaders['list-unsubscribe'] && UNSUB_MARKERS.some(rx => rx.test(text))) return { category: 'unsubscribe', confidence: 'medium' };
   if (UNSUB_MARKERS.some(rx => rx.test(subject))) return { category: 'unsubscribe', confidence: 'high' };
+  const own = ownWords(body);
+  if (HUMAN_OPTOUT_MARKERS.some(rx => rx.test(own))) return { category: 'unsubscribe', confidence: 'high' };
   if (autoSubmitted === 'auto-replied' || OOO_MARKERS.some(rx => rx.test(subject))) return { category: 'out-of-office', confidence: 'high' };
   if (lowerHeaders['in-reply-to'] || lowerHeaders.references) return { category: 'reply', confidence: 'high' };
   return { category: 'unknown', confidence: 'low' };

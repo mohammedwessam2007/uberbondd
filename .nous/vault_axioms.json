@@ -1,0 +1,10 @@
+{
+"C41":"Invert geometry. Which distance makes the detour optimal?",
+"C42":"Grow local rules. Test emergence against a global oracle.",
+"C46":"Negate the postcondition. Solve for the smallest witness.",
+"C45":"Bound ruin on one path before maximizing expected gain.",
+"C44":"Sweep thresholds. Preserve only persistent topology.",
+"C27":"Measure feedback lag. Close the loop at the lowest level.",
+"C28":"Cap losses. Inject shocks and measure convex upside.",
+"C36":"Distrust input. Bind each decision to fresh evidence."
+}

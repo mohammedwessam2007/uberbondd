@@ -1,0 +1,12 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+model_context_window = 272000
+
+[features]
+hooks = true
+memories = true
+memory_notes = true
+
+[agents]
+max_threads = 3
+max_concurrent_threads_per_session = 3

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.hypothesis/
+.shadow/
+.nous/run/
+.env*
+*.txt
+!requirements.txt
+media/
+03 Doctrine Cards/

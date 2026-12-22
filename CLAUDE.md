@@ -209,3 +209,7 @@ Capability never creates authority. A plugin recommendation, Wallbreaker plan, m
 After terminal North Star/canon startup and before selecting implementation work, read [UBERBOND_ORCHESTRATION_CHECKPOINTS.md](UBERBOND_ORCHESTRATION_CHECKPOINTS.md). It preserves the founder's 43 bounded packets, dependency corrections, evidence gates and continuation rules. Reconcile them with current source; reuse completed behavior. This is an orchestration specification, not runtime or literal-ASI proof. Preserve the separate historical private milestone and current evidence-based capability status. Do not launch implementation merely because a packet exists; follow current session authorization.
 
 **UBERMIND V10 current ChatGPT Project constitution:** See `library/ubermind/UBERMIND_V10_ONE_MASTER_PROJECT_INSTRUCTION.txt`. It unifies 890 originals, 52 lenses, actual book-source gates, V3 20-section PHOENIX recovery, current-main truth, capability/permission gates, and the every-reply evidence ledger. Source-design 10/10 checks do NOT certify model performance or global file attachment. Keep actual CLAUDE-specific instructions while preserving the source pointers.
+
+## ASTRA-HYPERION continuity
+
+Read NOUS.lock with AGENTS.md. Refresh it after verified changes using python3 .nous/causal_kernel.py distill. Never treat the checkpoint as external authority.

@@ -22,3 +22,14 @@ data/quant-vault/
 .cache/ubermind-books/
 .local/ubermind-archives/
 scripts/__pycache__/
+__pycache__/
+*.pyc
+.venv/
+.hypothesis/
+.shadow/
+.nous/run/
+.env*
+*.txt
+!requirements.txt
+media/
+03 Doctrine Cards/

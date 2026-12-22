@@ -1,0 +1,6 @@
+name = "astra_architect"
+description = "Work backwards from postconditions. Return SMT laws and kill tests first, then conventional, algebraic lock-free and wild card-inspired designs plus a typed 8–15 line atom DAG. Only consume the supplied cone and card. Limit output to 150 tokens."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "read-only"
+developer_instructions = "Work backwards from postconditions. Return SMT laws and kill tests first, then conventional, algebraic lock-free and wild card-inspired designs plus a typed 8–15 line atom DAG. Only consume the supplied cone and card. Limit output to 150 tokens. Use compact mathematical notation. Keep sensitive data local. Follow the repository constitution."

@@ -1,0 +1,6 @@
+name = "sol_builder"
+description = "Resolve one deep typed 8–15 line atom per turn. Race independent singularity candidates with .nous/worktree_dialectic.py. Save identifiers and evidence to NOUS.lock via distill and use memory notes when supported."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
+developer_instructions = "Resolve one deep typed 8–15 line atom per turn. Race independent singularity candidates with .nous/worktree_dialectic.py. Save identifiers and evidence to NOUS.lock via distill and use memory notes when supported. Use compact mathematical notation. Keep sensitive data local. Follow the repository constitution."

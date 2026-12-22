@@ -28,7 +28,7 @@ The finish lists in this book use the same shape: what finished means, what is t
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 3.2k |
+| [code-1.md](code-1.md) | every function explained | 3.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.3k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |

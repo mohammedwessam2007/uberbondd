@@ -28,8 +28,8 @@ _120 lines · nothing starts it yet · tested by omnia-v9-external-effect-proper
 - `TERMINAL_STATES` (line 76) is a list: PROVIDER_ACCEPTED, PROVIDER_REJECTED, RECONCILED_ACCEPTED, RECONCILED_REJECTED, RECONCILED_NOT_SUBMITTED, ABORTED_BEFORE_DISPATCH.
 - `BUSINESS_KEY_RELEASING_STATES` (line 81) is a list: ABORTED_BEFORE_DISPATCH, RECONCILED_NOT_SUBMITTED. Terminal states that free a business key for a brand-new execution attempt -- see migration 011's partial unique index.
 - `DISPATCH_ATTEMPTED_STATES` (line 84) is a list: DISPATCHING, PROVIDER_ACCEPTED, PROVIDER_REJECTED, RESULT_UNCERTAIN, RECONCILING, OWNER_REVIEW_REQUIRED, RECONCILED_ACCEPTED, RECONCILED_REJECTED, RECONCILED_NOT_SUBMITTED. Every dispatch-attempted state: any state reachable only after a real provider call may have begun.
-- `isLegalTransition(from, to)` (line 89): Tells whether it is legal transition.
-- `isTerminal(status)` (line 95): Tells whether it is terminal.
+- `isLegalTransition(from, to)` (line 89): Tells whether it is legal transition. In code: `if (!ALL_STATES.includes(to)) return false; const allowed = LEGAL_TRANSITIONS.get(from ?? null); return !!allowed && allowed.has(to)`
+- `isTerminal(status)` (line 95): Tells whether it is terminal. In code: `TERMINAL_STATES.has(status)`
 - `wasDispatchAttempted(status)` (line 99): In code: `DISPATCH_ATTEMPTED_STATES.has(status)`
 - `listLegalTransitionPairs()` (line 104): Every legal (from,to) pair, including creation (from=null). Used by both the DB-agreement test and the migration's own comment for cross-reference.
 - `listAllTransitionPairsForExhaustiveCheck()` (line 112): In code: `const pairs = []; const froms = [null, ...ALL_STATES]; for (const from of froms) { for (const to of ALL_STATES) pairs.push([from, to]); } return pairs`

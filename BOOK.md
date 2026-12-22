@@ -89,7 +89,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (3.9k, parked): The attempt to get the strongest model's quality for about 30 dollars a month.
 - [Crown](book/crown/README.md) (1.3k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
-- [Jev and UberLit](book/jev-uberlit/README.md) (2.4k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
+- [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
 - [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.2k, part of others): Picks a model for each job and moves to another when one is full, while recording which model really answered.
 - [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (1.9k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
 - [Cognition ledger and economics](book/cognition-ledger/README.md) (1.3k, use it): The meter and the spending limit on every paid model call.
@@ -160,7 +160,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 14. Infrastructure
 
-- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.4k, parked): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
+- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.5k, parked): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
 - [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked): Your own small version of Vercel: publish, move and roll back a service on any provider.
 - [UBER/OS](book/uberos/README.md) (700, parked): The long dream: an operating system in which permission is built in from the start.
 - [UberWatt and energy-compute mesh](book/uberwatt/README.md) (400, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.

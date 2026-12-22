@@ -113,7 +113,7 @@ _32 lines · runs from a command · tested by external-proof-router.test.mjs_
 - `EXTERNAL_PROOF_ROUTER_VERSION` (line 3) = "uberbond.external-proof-router.v1".
 - `EXTERNAL_PROOF_CLASSES` (line 4) is a list: SOURCE_INTERNAL, RUNTIME_PHYSICAL, PROVIDER_ACCEPTANCE, BANK_PAYMENT, CUSTOMER_ACCEPTANCE, OWNER_IDENTITY, OWNER_CUSTODY, LEGAL_CLEARANCE, ELAPSED_TIME, REAL_WORLD_OBSERVATION.
 - `routeMissingProofs({ requirements })` (line 11): _Answers:_ ALL_PROOF_REQUIREMENTS_SATISFIED, INTERNAL_CLOSABLE, EXTERNAL_OR_OWNER_ONLY, INTERNAL_PROOF_WORK_REMAINS. _Reason codes and errors:_ proof-requirement-id-and-description-required.
-- `canInternalEngineeringClose(requirement)` (line 28): Tells whether it can internal engineering close.
+- `canInternalEngineeringClose(requirement)` (line 28): Tells whether it can internal engineering close. In code: `const proofClass=text(requirement.proofClass,80)?.toUpperCase(); return proofClass==='SOURCE_INTERNAL'`
 - Inner helpers: `text`, `refs`, `hash`, `fail`.
 
 ## [`src/external-reality-action-law.mjs`](../../src/external-reality-action-law.mjs)
@@ -165,7 +165,7 @@ _107 lines · runs from a command · tested by provider-neutral-runtime-acceptan
 
 - `RUNTIME_EVIDENCE_ATTESTATION_VERSION` (line 3) = "uberbond.runtime-evidence-attestation.v1.2".
 - `runtimeEvidenceAttestationPayload({ sourceCommit, host, postgresRestoreReceipt, restartRecoveryReceipt, durableWorkloadReceipt, cutoverRollbackReceipt, continuityRehearsal, providerLo…)` (line 49): _Gives back:_ version, sourceCommit, host, acceptanceEvidenceDigests.
-- `runtimeEvidencePublicKeyFingerprint(publicKeyPem)` (line 82): A 8-line calculation; read it in the source.
+- `runtimeEvidencePublicKeyFingerprint(publicKeyPem)` (line 82): Runtime evidence public key fingerprint (8 lines, pure calculation).
 - `verifyRuntimeEvidenceAttestation({ attestation, input, publicKeyPem })` (line 91): Checks runtime evidence attestation.
 - Inner helpers: `text`, `stable`, `objectDigest`, `configuredEd25519PublicKey`.
 
@@ -212,7 +212,7 @@ _157 lines · runs from a command · tested by supplier-exit-drill.test.mjs_
 - `DRILL_STEPS` (line 29) is a list: EXPORT, RESTORE, CUTOVER, ROLLBACK. The steps a drill must actually perform, in order.
 - `DRILL_SCOPES` (line 32) is a table: LOCAL_STATE_PORTABILITY, AUTHORIZED_PROVIDER_CUTOVER. What a drill can and cannot establish.
 - `stateDigest(entries)` (line 54): Content digest over a set of named byte payloads. _Gives back:_ digest, fileCount, files.
-- `judgeExitDrill({ supplier, scope, steps, replacement, now })` (line 70): Judges a drill from the evidence each step actually produced. Every step must supply observed bytes or an observed absence. A step that reports success without evidence is treated as not run -- which is the whole difference between a drill and a claim, and the reason 'ok' is computed here rather than passed in. _Answers:_ EXIT_DRILL_PASSED. _Reason codes and errors:_ supplier-required, valid-drill-scope-required, every-drill-step-must-run, restored-state-does-not-match-export, export-was-empty, cutover-did-not-serve-from-the-restored-copy, original-not-reachable-after-rollback.
+- `judgeExitDrill({ supplier, scope, steps, replacement, now })` (line 70): Judges a drill from the evidence each step actually produced. Every step must supply observed bytes or an observed absence. A step that reports success without evidence is treated as not run -- which is the whole difference between a drill and a claim, and the reason 'ok' is computed here rather than passed in. _Answers:_ EXIT_DRILL_PASSED, EXIT_DRILL_INVALID, EXIT_DRILL_INCOMPLETE, EXIT_DRILL_FAILED. _Reason codes and errors:_ supplier-required, valid-drill-scope-required, every-drill-step-must-run, restored-state-does-not-match-export, export-was-empty, cutover-did-not-serve-from-the-restored-copy, original-not-reachable-after-rollback.
 - `survivalPosture(drills)` (line 141): Which suppliers UberBond could actually survive losing. A supplier with no passing drill is unproven, not safe. Reported by name because an aggregate score would let one untested critical dependency hide behind nine rehearsed trivial ones. _Answers:_ EXIT_DRILL_PASSED, SURVIVAL_POSTURE, NOT_RUN, A_SUPPLIER_WITH_NO_PASSING_DRILL_IS_UNPROVEN_NOT_SAFE.
 - Inner helpers: `text`, `fail`.
 

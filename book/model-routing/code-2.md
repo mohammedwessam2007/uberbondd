@@ -4,6 +4,20 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/open-model-foundry.mjs`](../../src/open-model-foundry.mjs)
+
+Normalizes model supply records, ranks candidates and plans a model tournament through lifecycle states DISCOVERED to ACTIVE, DEGRADED, REVOKED. **For:** Admit and rank open models.
+
+_182 lines · nothing starts it yet · tested by frontier-expansion.test.mjs, open-model-foundry.test.mjs_
+
+- `OPEN_MODEL_FOUNDRY_VERSION` (line 3) = "uberbond.open-model-foundry-1.0.1".
+- `MODEL_SUPPLY_TYPES` (line 4) is a list: OPEN_WEIGHT, CLOSED_API, LOCAL_RUNTIME, HOSTED_OPEN_WEIGHT.
+- `MODEL_SUPPLY_STATES` (line 5) is a list: DISCOVERED, SCREENED, BENCHMARKED, APPROVED, ACTIVE, DEGRADED, REVOKED.
+- `normalizeModelSupply(input)` (line 40): Cleans and checks model supply. _Answers:_ DISCOVERED, MODEL_SUPPLY_INVALID, MODEL_SUPPLY_NORMALIZED. _Reason codes and errors:_ model-identity-and-revision-required, recognized-model-supply-type-required, recognized-model-state-required, bounded-model-capability-fields-required, bounded-model-metrics-required, open-or-local-runtime-cost-must-be-known, open-weight-supply-requires-observed-weight-availability (+1 more).
+- `rankModelCandidates({ candidates, taskClass, maxEstimatedCostUsd, now, benchmarkMaxAgeDays })` (line 103): Ranks model candidates. _Answers:_ MODEL_RANKING_INVALID, MODEL_CANDIDATES_RANKED, NO_ELIGIBLE_MODEL. _Reason codes and errors:_ bounded-ranking-input-required, model-not-approved-or-active, permission-not-eligible, task-class-not-benchmarked, benchmark-observation-missing, benchmark-stale-or-future, runtime-cost-unknown (+1 more).
+- `planModelTournament({ baseline, candidates, taskClass, holdoutId })` (line 145): Plans model tournament. _Answers:_ MODEL_TOURNAMENT_INVALID, MODEL_TOURNAMENT_PLAN_ONLY. _Reason codes and errors:_ valid-baseline-required, bounded-candidates-required, task-class-and-holdout-required, all-candidates-must-normalize, current-benchmark-evidence, permission-eligibility.
+- Inner helpers: `clone`, `text`, `number`, `list`, `iso`, `zeroEffectEnvelope`.
+
 ## [`src/open-model-registry-crawler.mjs`](../../src/open-model-registry-crawler.mjs)
 
 Crawls open model registries using the open model universe planner and returns records with effect ledger. **For:** Discover open models from registries.

@@ -27,6 +27,7 @@ Bash bootstrap for a fresh Oracle Always Free Ubuntu ARM64 VM that installs the 
 
 _145 lines_
 
+- When run: uses apt-get, curl, tar, node, npm, systemctl, git. Can be changed with ID, VERSION_CODENAME.
 
 ## [`ops/sovereign/complete-live-jev-activation.sh`](../../ops/sovereign/complete-live-jev-activation.sh)
 
@@ -34,6 +35,7 @@ Bash script completing live Jev activation on the UberLit host, requiring author
 
 _143 lines_
 
+- When run: uses node, systemctl. Can be changed with TYPESAFE_JEV_ENABLED.
 - `ensure_env_value`: shell function.
 - `rollback_enable`: shell function.
 
@@ -43,6 +45,7 @@ Bash installer for UberLit from a clean git checkout, optionally starting the se
 
 _77 lines_
 
+- When run: uses git, systemctl.
 - `ensure_env_default`: shell function.
 
 ## [`src/jev-calibration-vault.mjs`](../../src/jev-calibration-vault.mjs)
@@ -97,7 +100,7 @@ _317 lines · runs in the server or worker · tested by jev-scaled-preflight.tes
 - `JEV_SCALED_PREFLIGHT_SCHEMA` (line 4) = "uberbond.jev-exact-coalesced-preflight.v1".
 - `compileScaledJevPreflight({ batchId, requests })` (line 44): Exact zero-inference coalescer for a large collection of PUBLIC Jev jobs. Distinct original questions, source versions, tenants, credentials and privacy contracts never acquire equivalence merely by semantic similarity. Every atomic question is first checked through the existing governed compiler, which already enforces secrets, types, context and scope. This emits bounded executable SHARD PLANS. It never invokes th… _Answers:_ JEV_SCALED_EXACT_EQUIVALENCE_PLAN_ONLY. _Reason codes and errors:_ bounded-batch-required, original-request-identity-invalid-or-duplicate, bounded-original-questions-required, public-only-preflight, governed-compiler-refused, original-questions-cap-exceeded, unique-questions-cap-exceeded (+2 more). _Uses:_ semanticHash, compileJevSharedStateTensor.
 - `expandScaledJevAnswers({ plan, shardResults })` (line 125): Restore original request/question identities from independently executed governed shard results. Fail the WHOLE restore on any missing or uncertain shard. Zero network calls. Returns only advisory answers; caller owns actual ledger, invoice and separate quality certification. _Answers:_ JEV_SCALED_ADVISORY_FANOUT_COMPLETE. _Reason codes and errors:_ plan-and-exact-shard-results-required, preflight-mapping-integrity-failed, missing-or-unverified-governed-shard, invalid-governed-shard-answer, unique-answer-missing, duplicate-original-answer-identity, fanout-count-not-conserved.
-- `executeScaledJevUnderBudget({ batchId, requests, executeShard, lookupValidatedPublicAnswer, maximumTotalSpendUsd, maximumPerGroupSpendUsd })` (line 181): Safely compose EXISTING governed tensor execution across exact-duplicate scaled shards. This is opt-in: caller must supply the existing authorized paid tensor executor; the function never touches a network by itself. Reserve the ENTIRE batch ceiling before the first external effect. _Answers:_ JEV_SCALED_GOVERNED_ADVISORY_COMPLETE.
+- `executeScaledJevUnderBudget({ batchId, requests, executeShard, lookupValidatedPublicAnswer, maximumTotalSpendUsd, maximumPerGroupSpendUsd })` (line 181): Safely compose EXISTING governed tensor execution across exact-duplicate scaled shards. This is opt-in: caller must supply the existing authorized paid tensor executor; the function never touches a network by itself. Reserve the ENTIRE batch ceiling before the first external effect. _Answers:_ JEV_SCALED_GOVERNED_ADVISORY_COMPLETE, JEV_SCALED_GLOBAL_BUDGET_EXHAUSTED_NO_RETRY, JEV_SCALED_DISPATCH_UNCERTAIN_NO_RETRY, JEV_SCALED_PARTIAL_OR_UNRECONCILED_NO_RETRY, JEV_SCALED_FANOUT_INTEGRITY_HOLD.
 - Inner helpers: `isObj`, `probability`, `validAdvisory`, `refuse`, `hashPlan`.
 
 ## [`src/jev-shared-state-tensor.mjs`](../../src/jev-shared-state-tensor.mjs)
@@ -108,7 +111,7 @@ _341 lines · runs in the server or worker · tested by jev-scaled-preflight.tes
 
 - `JEV_TENSOR_SCHEMA` (line 4) = "uberbond.jev-shared-state-tensor.v1".
 - `compileJevSharedStateTensor({ batchId, requests })` (line 67): Compile same-state, same-authority-scope typed questions into one bounded Jev request. Never merge tenants, credential scopes, data classes, source versions, freshness contracts, or distinct states. No inference or savings proof here. _Answers:_ JEV_SHARED_STATE_TENSOR_PLAN_ONLY, MODELED_UNVERIFIED_NO_ACTUAL_BASELINE. _Reason codes and errors:_ bounded-batch-required, unique-request-id-required, complete-identical-authority-scope-required, object-state-required, canonical-state-required, secret-bearing-tensor-refused, bounded-typed-questions-required (+4 more). _Uses:_ semanticHash, redactSecrets.
-- `executeGovernedJevTensor({ plan, executeDecision, lookupValidatedPublicAnswer, claimExactPublicDecision, releaseUncalledPublicDecision, recordValidatedPublicAnswer, maximumTo…)` (line 151): Execute compiled Jev tensor only through the existing paid runtime, one group at a time, with a conservative aggregate reserved ceiling. Never retry an uncertain dispatch and never silently accept partial/misaddressed answers. _Answers:_ UNKNOWN, JEV_TENSOR_ADVISORY_DECISIONS_OBSERVED, NO_MATCHED_COUNTERFACTUAL_OBSERVED. _Uses:_ semanticHash.
+- `executeGovernedJevTensor({ plan, executeDecision, lookupValidatedPublicAnswer, claimExactPublicDecision, releaseUncalledPublicDecision, recordValidatedPublicAnswer, maximumTo…)` (line 151): Execute compiled Jev tensor only through the existing paid runtime, one group at a time, with a conservative aggregate reserved ceiling. Never retry an uncertain dispatch and never silently accept partial/misaddressed answers. _Answers:_ UNKNOWN, JEV_TENSOR_ADVISORY_DECISIONS_OBSERVED, NO_MATCHED_COUNTERFACTUAL_OBSERVED, JEV_TENSOR_EXECUTION_INPUT_REFUSED, JEV_TENSOR_PLAN_SHAPE_REFUSED, JEV_TENSOR_MAPPING_REFUSED, JEV_TENSOR_DUPLICATE_ANSWER_REFUSED (+24 more). _Uses:_ semanticHash.
 - Inner helpers: `isObj`, `refusal`, `validateQuestion`, `validateScope`, `sizeOf`, `limitOk`, `validProb`, `validateAnswer`.
 
 ## [`src/native-jev-page-fault.mjs`](../../src/native-jev-page-fault.mjs)
@@ -146,6 +149,7 @@ Bash script rolling UberLit source back from a failed current directory to the p
 
 _28 lines_
 
+- When run: uses git, systemctl.
 
 ## [`src/semantic-shadow-ledger.mjs`](../../src/semantic-shadow-ledger.mjs)
 
@@ -165,6 +169,7 @@ Bash script prompting for the TypeSafe API key on a hidden TTY and storing it vi
 
 _27 lines_
 
+- When run: uses node.
 - `restore_tty`: shell function.
 
 ## [`src/uberlit-runtime-doctor.mjs`](../../src/uberlit-runtime-doctor.mjs)
@@ -201,7 +206,7 @@ _49 lines · runs from a command · tested by uberlit-runtime.test.mjs_
 - `stopUberLitProcess({ rootDir, graceMs })` (line 45): _Answers:_ UBERLIT_PROCESS_ABSENT, UBERLIT_PROCESS_STOPPED. _Touches:_ files (writes).
 - `promoteUberLitRelease({ rootDir, releaseId, port, env, healthTimeoutMs })` (line 46): Promotes uber lit release. _Answers:_ UBERLIT_RELEASE_PROMOTED, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-promotion-release-or-build-invalid, uberlit-health-admission-failed.
 - `rollbackUberLitRelease({ rootDir, env, healthTimeoutMs })` (line 47): _Answers:_ UBERLIT_RELEASE_ROLLED_BACK, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-no-rollback-target, uberlit-rollback-target-invalid, uberlit-rollback-health-failed.
-- `tailUberLitLog({ rootDir, releaseId, maxBytes })` (line 48): A 1-line calculation; read it in the source.
+- `tailUberLitLog({ rootDir, releaseId, maxBytes })` (line 48): Tail uber lit log (one long line, pure calculation).
 - Inner helpers: `canonical`, `hash`, `exact`, `atomic`, `readJson`, `args`, `envNames`, `healthPath`, `port`, `commit`, `releaseDir`, `strip`, `releaseDigest`, `pointerDigest`, `processDigest`, `buildDigest` (+11 more).
 
 ## [`src/uberlit-typesafe-secret.mjs`](../../src/uberlit-typesafe-secret.mjs)
@@ -345,12 +350,3 @@ _76 lines · runs in the server or worker · tested by jev-tensor-provider-metad
 - `JEV_TENSOR_METADATA_SCHEMA` (line 4) = "uberbond.jev-tensor-generation-readback.v1".
 - `readJevTensorProviderBilling({ store, apiKey, fetchImpl, clock })` (line 26): Reads jev tensor provider billing. _Answers:_ JEV_TENSOR_PROVIDER_BILLING_METADATA_CONFIRMED, JEV_TENSOR_METADATA_ORIGINAL_PROVIDER_ID_UNAVAILABLE, JEV_TENSOR_METADATA_CREDENTIAL_REQUIRED, JEV_TENSOR_PROVIDER_METADATA_HTTP_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_NETWORK_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_IDENTITY_OR_COST_REFUSED, JEV_TENSOR_PROVIDER_METADATA_COST_MISMATCH. _Reason codes and errors:_ jev-metadata-durable-store-required. _Touches:_ the network; the database (transaction).
 - Inner helpers: `view`.
-
-## [`scripts/record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs)
-
-Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. **For:** evidence of zero-spend Oracle host activation.
-
-_31 lines · runs from a command · `npm run oracle:record-free-evidence`_
-
-- When run: _Answers:_ FOUNDER_OR_AUTHORIZED_COWORK_BROWSER_SESSION. _Reason codes and errors:_ explicit-always-free-observation-required, bounded-oracle-console-source-ref-required, zero-incremental-cost-observation-required. _Touches:_ files (writes); settings (UBERLIT_ROOT).
-- Inner helpers: `arg`, `flag`.

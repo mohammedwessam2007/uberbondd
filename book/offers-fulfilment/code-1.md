@@ -53,7 +53,7 @@ _207 lines · nothing starts it yet · tested by creator-ai-automation-service-b
 - `CREATOR_AI_AUTOMATION_BUNDLE_SOURCE` (line 13) is a table: sourceType, observedAt, claimType, sourceSummary, paymentProof, buyerProof, marketPriceVerification.
 - `CREATOR_AI_AUTOMATION_SERVICE_BUNDLE` (line 175) is worked out when the module loads.
 - `listCreatorAiAutomationServices()` (line 179): In code: `clone(CREATOR_AI_AUTOMATION_SERVICE_BUNDLE)`
-- `getCreatorAiAutomationService(serviceId)` (line 183): Gets creator ai automation service.
+- `getCreatorAiAutomationService(serviceId)` (line 183): Gets creator ai automation service. In code: `const found = CREATOR_AI_AUTOMATION_SERVICE_BUNDLE.find(item => item.id === String(serviceId || '').trim()); return found ? clone(found) : null`
 - `summarizeCreatorAiAutomationBundle()` (line 188): Sums up creator ai automation bundle. _Answers:_ CREATOR_CLAIM, MASTER_SHARED_CAPABILITIES__COMPOSE_MULTIPLE_OFFERS.
 - Inner helpers: `clone`, `normalize`.
 
@@ -92,7 +92,7 @@ _198 lines · runs in the server or worker · tested by commercialization-money-
 - `LEAD_PATH_SPRINT_PRICE` (line 6) is a table: amountCents, currency.
 - `LEAD_PATH_SPRINT_SKU` (line 7) = "lead-path-revenue-leak-evidence-sprint-usd-450".
 - `LEAD_PATH_SPRINT_STATES` (line 8) is a list: PAID, INPUT_READY, ANALYSIS_RUNNING, QA_REQUIRED, QA_PASSED, DELIVERY_READY, DELIVERED, CUSTOMER_ACCEPTED, CUSTOMER_REJECTED, CUSTOMER_SILENT, SUPPORT_WINDOW, COMPLETE.
-- `canonicalPaymentTruthDigest(truth)` (line 37): A 12-line calculation; read it in the source.
+- `canonicalPaymentTruthDigest(truth)` (line 37): Canonical payment truth digest (12 lines, pure calculation).
 - `validateCanonicalSprintPaymentTruth(truth, { paymentLeadId })` (line 50): Checks canonical sprint payment truth. _Gives back:_ ok, reasonCodes, canonicalTruthRef. _Reason codes and errors:_ canonical-payment-truth-not-ok, canonical-payment-policy-version-required, canonical-payment-truth-digest-required, canonical-payment-truth-digest-mismatch, payment-lead-id-required, canonical-payment-lead-id-required, canonical-payment-lead-scope-mismatch (+18 more).
 - `createLeadPathSprint({ customerRef, paymentLeadId, canonicalPaymentTruth, at })` (line 121): Creates lead path sprint. _Answers:_ PAID, CANONICAL_PAYMENT_TRUTH. _Uses:_ compileFulfillmentPlan.
 - `advanceLeadPathSprint({ state, to, evidence, artifactRefs, qaEvidenceRef, at })` (line 152): _Answers:_ WORK_STARTED, WORK_COMPLETE, QA_RESULT, DELIVERY_RECORDED, ACCEPTANCE_REQUESTED, EXTERNAL_CUSTOMER. _Reason codes and errors:_ valid-sprint-state-required, valid-sprint-target-required, delivery-artifact-required, customer-bound-external-acceptance-evidence-required, customer-bound-external-rejection-evidence-required, underlying-fulfillment-transition-failed.
@@ -184,7 +184,7 @@ _45 lines · nothing starts it yet · tested by cost-stage-fulfill-learn-spine.t
 
 - `STAGING_CONTENT_POLICY_VERSION` (line 3) = "uberbond.staging-content-repository.v1".
 - `compileStagedContent(input)` (line 10): Builds staged content. _Answers:_ STAGED_CONTENT_READY. _Reason codes and errors:_ audience-ref-required, offer-ref-required, profile-ref-required, compiled-payload-required, secret-like-content-prohibited, source-evidence-required, policy-ref-required (+1 more).
-- `stagingContentSchemaSql()` (line 17): A 3-line calculation; read it in the source.
+- `stagingContentSchemaSql()` (line 17): Staging content schema sql (3 lines, pure calculation).
 - `claimReadyContentSql()` (line 21): _Answers:_ READY, CLAIMED.
 - `createPostgresStagingContentRepository(pool)` (line 25): Creates postgres staging content repository. _Answers:_ READY, CONSUMED, CLAIMED. _Reason codes and errors:_ PostgreSQL pool with query() required, valid staged content required, worker id required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `fail`.

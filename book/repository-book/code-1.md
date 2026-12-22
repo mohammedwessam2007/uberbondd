@@ -8,14 +8,14 @@ What every function takes, gives back, refuses, uses and touches, read from the 
 
 Reads code and says in plain English what each function takes, gives back, refuses, uses and touches.
 
-_192 lines · runs from a command · tested by repository-index.test.mjs_
+_200 lines · runs from a command · tested by repository-index.test.mjs_
 
 - `mask(text)` (line 11): Same length as the input, with the insides of strings, comments and regular expressions blanked out.
-- `closing(m, i)` (line 41): A 1-line calculation; read it in the source.
+- `closing(m, i)` (line 41): Closing (one long line, pure calculation).
 - `words(name)` (line 66): In code: `name.replace(/^_+/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase().trim();`
-- `phrase(name)` (line 67): A 1-line calculation; read it in the source.
-- `explain(file, text)` (line 174): head: the author's own opening note. lines: one bullet per function, class or value. _Gives back:_ head, lines, packs.
-- `testTitles(file, text)` (line 187): The names of the tests in a file: the clearest list of promises the code keeps.
+- `phrase(name)` (line 67): Phrase (one long line, pure calculation).
+- `explain(file, text)` (line 182): head: the author's own opening note. lines: one bullet per function, class or value. _Gives back:_ head, lines, packs.
+- `testTitles(file, text)` (line 195): The names of the tests in a file: the clearest list of promises the code keeps.
 - Inner helpers: `uniq`, `some`, `clip`, `cell`, `depths`, `splitTop`, `parameters`, `commentAbove`, `collect`, `facts`, `sentence`, `plain` (Nothing else to say about it: show the code itself when it is short, or say how long it is.), `valueOf`, `javascript`, `python`, `jvm` (+3 more).
 
 ## [`scripts/repository-book.mjs`](../../scripts/repository-book.mjs)
@@ -41,14 +41,16 @@ _168 lines · runs from a command · tested by repository-index.test.mjs_
 
 Searches files, code symbols, branches, pull requests and issues from one command. **For:** npm run repo:find -- words.
 
-> One search over the whole repository: files, code symbols, unmerged branches, pull requests, issues. Files are read live from the working tree, so results never depend on a stale index page. npm run repo:find -- payment link all words must match; falls back to any word npm run repo:find -- --limit 30 uberwarm more rows per section npm run repo:find -- --json jarvis machine output
+> One search over the whole repository: the book, files, code symbols, unmerged branches, pull requests, issues. Files are read live from the working tree, so results never depend on a stale index page. npm run repo:find -- payment link all words must match; falls back to any word npm run repo:find -- --limit 30 uberwarm more rows per section npm run repo:find -- --json jarvis machine output
 
-_91 lines · runs from a command · `npm run repo:find` · tested by repository-index.test.mjs_
+_111 lines · runs from a command · `npm run repo:find` · tested by repository-index.test.mjs_
 
 - `score(terms, fields)` (line 20): fields: [[text, weight], ...]. Every term must appear somewhere; the best field per term scores.
 - `search(terms, sources)` (line 30): _Gives back:_ projects, files, branchFiles, branches, pulls, issues. _Uses:_ PROJECTS.
 - `loadSources(root)` (line 43): Loads sources. _Gives back:_ files, branchProjects, branchFiles, branches, pulls, issues. _Uses:_ buildIndex, extractSymbols. _Touches:_ files (reads).
-- `textMatches(terms, root)` (line 50): Files whose text holds every word, for terms no description mentions. Frozen exports are skipped. _Touches:_ another program.
+- `bookSections(root)` (line 50): The book, cut into sections: one per chapter explanation, one per explained file, one per heading of the opening pages. _Touches:_ files (reads).
+- `searchBook(terms, sections)` (line 61): Search book (4 lines, pure calculation).
+- `textMatches(terms, root)` (line 66): Files whose text holds every word, for terms no description mentions. Frozen exports are skipped. _Touches:_ another program.
 - Inner helpers: `norm`, `newBranches`.
 
 ## [`scripts/repository-index-branches.mjs`](../../scripts/repository-index-branches.mjs)
@@ -60,7 +62,7 @@ Catalogues every remote branch, branch-only file, pull request and issue. **For:
 _161 lines · runs from a command · `npm run repo:index:branches` · tested by repository-index.test.mjs_
 
 - `classifyUnmerged(files, mainBlobs, mainPaths)` (line 34): Pure: split files into those main never had by path, and new versions of paths main knows. _Gives back:_ only, changed.
-- `projectForPath(file, branch, projects)` (line 39): A 4-line calculation; read it in the source.
+- `projectForPath(file, branch, projects)` (line 39): Project for path (4 lines, pure calculation).
 - `buildBranchCatalogue({ projects })` (line 67): Builds branch catalogue. _Gives back:_ branches, files, onlyTotal. _Reason codes and errors:_ rev-list, SHALLOW_CLONE: run. _Uses:_ describe. _Touches:_ another program.
 - Inner helpers: `git`, `esc`, `clip`, `folderOf`, `countBy`, `readJsonl`, `writeJsonl`, `pool`, `refreshGithub`, `render`.
 
@@ -96,15 +98,15 @@ _551 lines · runs from a command · `npm run repo:index` · tested by repositor
 
 - `REPOSITORY_INDEX_SCHEMA` (line 16) = "uberbond.repository-index.v1".
 - `DOMAINS` (line 24) is a list of 18. Ordered: the first matching rule wins. Names are normalised (lower-case, '_' -> '-').
-- `normaliseName(file)` (line 97): Cleans and checks name.
+- `normaliseName(file)` (line 97): Cleans and checks name. In code: `path.posix.basename(file).toLowerCase().replace(/\.test(?=\.)/, '').replace(/\.[a-z0-9]+$/, '') .replace(/[_\s.]+/g, '-').replace(/^-+/, '')`
 - `classifyDomain(file)` (line 101): Sorts into a class: domain.
 - `PROJECTS` (line 117) is worked out when the module loads. Tuple shape: [id, title, description, pathRegex, family, mentionsRegex|null]
 - `loadSemantics(root)` (line 122): Loads semantics. _Touches:_ files (reads).
 - `projectsFor(file)` (line 136): In code: `const key = file.toLowerCase().replace(/[_\s]+/g, m => (m.includes(' ') ? ' ' : '-')); return PROJECTS.filter(p => p[3].test(key)).map(p => p[0])`
 - `AREAS` (line 142) is a list of 18.
-- `classifyArea(file)` (line 163): Sorts into a class: area.
-- `dateFromName(file)` (line 208): A 1-line calculation; read it in the source.
-- `describe(file, text)` (line 210): A 36-line calculation; read it in the source.
+- `classifyArea(file)` (line 163): Sorts into a class: area. In code: `if (!file.includes('/')) return 'root'; const top = file.slice(0, file.indexOf('/')); return AREA_IDS.has(top) ? top : 'other'`
+- `dateFromName(file)` (line 208): Date from name (one long line, pure calculation).
+- `describe(file, text)` (line 210): Describe (36 lines, pure calculation).
 - `buildIndex(root)` (line 252): Builds index. _Gives back:_ schema, truthBoundary, regenerate, totals, projectStats, projectDeps, domains, areas, files. _Uses:_ EXTRA_TEXT_RE, describeOther. _Touches:_ files (reads).
 - `renderAll(index, root)` (line 530): Renders all. _Uses:_ renderSpecialized.
 - Inner helpers: `A`, `clip`, `git`, `isGenerated`, `rel`, `slug`, `areaFile`, `line`, `renderArea`, `renderDomains`, `renderMaster`, `usedBy`, `dependsOn`, `period`, `wiringSentence`, `renderAtlas`.

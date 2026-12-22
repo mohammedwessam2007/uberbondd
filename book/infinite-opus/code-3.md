@@ -4,6 +4,18 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/provable-execution-ledger.mjs`](../../src/provable-execution-ledger.mjs)
+
+Creates and appends provable execution records and summarizes them via reference economics. **For:** ledger of cognition work for reference-cost accounting.
+
+_35 lines · runs in the server or worker · tested by cognitive-capital-ledger.test.mjs, infinite-opus-haiku55-canary-reconcile.test.mjs, provable-execution-ledger.test.mjs_
+
+- `PROVABLE_EXECUTION_LEDGER_SCHEMA` (line 3) = "uberbond.provable-execution-ledger.v1".
+- `createProvableExecutionLedger({ period })` (line 6): Creates provable execution ledger. _Gives back:_ schemaVersion, period, executions. _Reason codes and errors:_ period-required.
+- `appendProvableExecution(ledger, receipt)` (line 7): Adds provable execution. _Answers:_ E0_E4_PROOF_PLUS_COUNTERFACTUAL_ARITHMETIC. _Reason codes and errors:_ provable-execution-ledger-required, bound-execution-receipt-required, execution-period-binding-required, reference-contract-hash-mismatch, tokenized-counterfactual-binding-required, duplicate-provable-execution-id, unprovable-execution:. _Uses:_ validateProvableWorkItem.
+- `summarizeProvableExecutions({ ledger, actualAllInMicrousd })` (line 21): Sums up provable executions. _Answers:_ NO_PROVABLE_EXECUTIONS, E0_E4_VERIFIED_EQUIVALENCE. _Reason codes and errors:_ provable-execution-ledger-required. _Uses:_ proveReferenceEconomics.
+- Inner helpers: `sha`, `digest`.
+
 ## [`src/provable-reference-economics.mjs`](../../src/provable-reference-economics.mjs)
 
 Counterfactual arithmetic estimator of direct-frontier reference cost from caller-declared work items; never mints real-dollar multipliers. **For:** planning estimates of Frontier-Max compression economics.
@@ -145,7 +157,7 @@ Launcher requiring --execute, private authorization file and canary output path 
 
 _45 lines · runs from a command · `npm run infinite-opus:activate:owner-gate`_
 
-- When run: accepts `--authorization`, `--canary-output`, `--execute`, `--output`. _Answers:_ LIVE_TRANSPORT_AND_BILLING_CANARY_PROVEN__SEALED_TOURNAMENT_NEXT. _Touches:_ files (reads); another program; settings (OPENROUTER_API_KEY, OPENROUTER_MANAGEMENT_KEY, OPENROUTER_MEMBER_ID).
+- When run: accepts `--authorization`, `--canary-output`, `--execute`, `--output`. _Answers:_ LIVE_TRANSPORT_AND_BILLING_CANARY_PROVEN__SEALED_TOURNAMENT_NEXT, EXECUTE_FLAG_REQUIRED, PRIVATE_AUTHORIZATION_AND_CANARY_OUTPUT_REQUIRED, OPENROUTER_API_KEY_REQUIRED_IN_PRIVATE_ENV, OPENROUTER_MANAGEMENT_KEY_REQUIRED_IN_PRIVATE_ENV, OPENROUTER_MEMBER_ID_REQUIRED_IN_PRIVATE_ENV, CANARY_RECEIPT_UNREADABLE (+1 more). _Touches:_ files (reads); another program; settings (OPENROUTER_API_KEY, OPENROUTER_MANAGEMENT_KEY, OPENROUTER_MEMBER_ID).
 - Inner helpers: `arg`, `fail`, `run`.
 
 ## [`scripts/infinite-opus-postgres-proof.mjs`](../../scripts/infinite-opus-postgres-proof.mjs)

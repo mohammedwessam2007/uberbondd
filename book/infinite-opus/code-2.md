@@ -25,10 +25,10 @@ Compiles Frontier VM burn-in campaigns, certifies paired runs against zero-loss 
 _277 lines · nothing starts it yet · tested by frontier-vm-burnin.test.mjs_
 
 - `FRONTIER_VM_BURNIN_VERSION` (line 7) = "uberbond.frontier-vm-burnin.v1".
-- `compileFrontierVmBurnInCampaign({ campaignId, taskClass, crownArchitecture, candidateArchitecture, compilerPasses, minimumTaskCount, monthlyBudgetUsd, ablationBudgetFraction, requir…)` (line 43): Builds frontier vm burn in campaign. _Answers:_ FRONTIER_VM_BURNIN_CAMPAIGN_COMPILED, DIRECT_CROWN_BASELINE, FRONTIER_BASELINE, FULL_COMPILED_CANDIDATE, NONE_BEFORE_CERTIFICATION, ABLATION_CHALLENGER. _Reason codes and errors:_ campaign-id-and-task-class-required, frozen-crown-architecture-required, frozen-candidate-architecture-required, baseline-and-candidate-must-differ, at-least-one-compiler-pass-required, valid-bounds-required.
-- `certifyBurnInPair({ baselineTrial, candidateTrial, requireEconomicsImprovement, minimumTaskCount })` (line 138): _Answers:_ FRONTIER_VM_BURNIN_ZERO_LOSS_EVIDENCE_READY. _Reason codes and errors:_ canonical-sealed-baseline-required, canonical-sealed-candidate-required, valid-minimum-task-count-required. _Uses:_ certifyCanonicalZeroLoss, validateCanonicalZeroLossCertificate, validateCompiledSealedArchitectureTrial.
-- `assessAblationContribution({ fullCandidateTrial, ablationTrial, passName })` (line 186): Judges ablation contribution. _Answers:_ FRONTIER_VM_ABLATION_ASSESSED. _Reason codes and errors:_ canonical-full-candidate-trial-required, canonical-ablation-trial-required, pass-name-required. _Uses:_ validateCompiledSealedArchitectureTrial.
-- `compileFalsificationChecklist({ maxAllowedPairedRegressions, maxAllowedQualityDelta })` (line 245): Builds falsification checklist. _Answers:_ FRONTIER_VM_FALSIFICATION_CHECKLIST_READY, A_REVOLUTIONARY_CLAIM_MUST_BE_EASIER_TO_FALSIFY_THAN_TO_MARKET. _Reason codes and errors:_ quality-regression-tolerance-must-remain-zero.
+- `compileFrontierVmBurnInCampaign({ campaignId, taskClass, crownArchitecture, candidateArchitecture, compilerPasses, minimumTaskCount, monthlyBudgetUsd, ablationBudgetFraction, requir…)` (line 43): Builds frontier vm burn in campaign. _Answers:_ FRONTIER_VM_BURNIN_CAMPAIGN_COMPILED, DIRECT_CROWN_BASELINE, FRONTIER_BASELINE, FULL_COMPILED_CANDIDATE, NONE_BEFORE_CERTIFICATION, ABLATION_CHALLENGER, FRONTIER_VM_BURNIN_REFUSED. _Reason codes and errors:_ campaign-id-and-task-class-required, frozen-crown-architecture-required, frozen-candidate-architecture-required, baseline-and-candidate-must-differ, at-least-one-compiler-pass-required, valid-bounds-required.
+- `certifyBurnInPair({ baselineTrial, candidateTrial, requireEconomicsImprovement, minimumTaskCount })` (line 138): _Answers:_ FRONTIER_VM_BURNIN_ZERO_LOSS_EVIDENCE_READY, FRONTIER_VM_BURNIN_PAIR_REFUSED, FRONTIER_VM_BURNIN_ZERO_LOSS_NOT_PROVEN. _Reason codes and errors:_ canonical-sealed-baseline-required, canonical-sealed-candidate-required, valid-minimum-task-count-required. _Uses:_ certifyCanonicalZeroLoss, validateCanonicalZeroLossCertificate, validateCompiledSealedArchitectureTrial.
+- `assessAblationContribution({ fullCandidateTrial, ablationTrial, passName })` (line 186): Judges ablation contribution. _Answers:_ FRONTIER_VM_ABLATION_ASSESSED, FRONTIER_VM_ABLATION_REFUSED. _Reason codes and errors:_ canonical-full-candidate-trial-required, canonical-ablation-trial-required, pass-name-required. _Uses:_ validateCompiledSealedArchitectureTrial.
+- `compileFalsificationChecklist({ maxAllowedPairedRegressions, maxAllowedQualityDelta })` (line 245): Builds falsification checklist. _Answers:_ FRONTIER_VM_FALSIFICATION_CHECKLIST_READY, A_REVOLUTIONARY_CLAIM_MUST_BE_EASIER_TO_FALSIFY_THAN_TO_MARKET, FRONTIER_VM_FALSIFICATION_POLICY_REFUSED. _Reason codes and errors:_ quality-regression-tolerance-must-remain-zero.
 - Inner helpers: `zeroEffects`, `text`, `finite`, `integer`, `stable`, `digest`, `unique`, `envelope`, `fail`.
 
 ## [`src/frontier-vm-longitudinal-evaluator.mjs`](../../src/frontier-vm-longitudinal-evaluator.mjs)
@@ -38,7 +38,7 @@ Evaluates a Frontier VM longitudinal run against the absolute frontier-quality i
 _165 lines · nothing starts it yet · tested by frontier-vm-longitudinal-evaluator.test.mjs_
 
 - `FRONTIER_VM_LONGITUDINAL_EVALUATOR_VERSION` (line 4) = "uberbond.frontier-vm-longitudinal-evaluator.v1".
-- `evaluateFrontierVmLongitudinalRun({ campaignId, episodes, minimumEpisodes, requireCrownSuccessionPhase })` (line 94): Judges frontier vm longitudinal run. _Answers:_ QUALITY_REGRESSION_DETECTED__DEOPTIMIZE, LONGITUDINAL_COMPRESSION_SIGNAL_OBSERVED, QUALITY_HELD_BUT_COMPRESSION_NOT_YET_ESTABLISHED. _Reason codes and errors:_ campaign-id-and-minimum-required, minimum-episode-count-not-met, post-succession-phase-required.
+- `evaluateFrontierVmLongitudinalRun({ campaignId, episodes, minimumEpisodes, requireCrownSuccessionPhase })` (line 94): Judges frontier vm longitudinal run. _Answers:_ QUALITY_REGRESSION_DETECTED__DEOPTIMIZE, LONGITUDINAL_COMPRESSION_SIGNAL_OBSERVED, QUALITY_HELD_BUT_COMPRESSION_NOT_YET_ESTABLISHED, FRONTIER_VM_LONGITUDINAL_REFUSED. _Reason codes and errors:_ campaign-id-and-minimum-required, minimum-episode-count-not-met, post-succession-phase-required.
 - Inner helpers: `ZERO_EFFECTS`, `text`, `finite`, `integer`, `unique`, `envelope`, `fail`, `normalizeEpisode`, `metrics`.
 
 ## [`src/infinite-opus-activation-diagnostic.mjs`](../../src/infinite-opus-activation-diagnostic.mjs)
@@ -220,8 +220,8 @@ _91 lines · runs from a command · tested by openrouter-market-catalog.test.mjs
 
 - `OPENROUTER_MARKET_CATALOG_VERSION` (line 4) = "uberbond.openrouter-market-catalog.v1".
 - `OPENROUTER_MODELS_ENDPOINT` (line 5) = "https://openrouter.ai/api/v1/models".
-- `compileOpenRouterCatalogSnapshot(payload, { observedAt })` (line 50): Builds open router catalog snapshot. _Answers:_ OPENROUTER_MARKET_SNAPSHOT_READY. _Reason codes and errors:_ valid-observation-time-required, openrouter-model-data-array-required, priced-openrouter-model-required.
-- `observeOpenRouterCatalog({ fetchImpl, apiKey })` (line 72): Observes open router catalog. _Reason codes and errors:_ fetch-implementation-required, openrouter-catalog-transport-failure, openrouter-catalog-json-invalid. _Touches:_ the network.
+- `compileOpenRouterCatalogSnapshot(payload, { observedAt })` (line 50): Builds open router catalog snapshot. _Answers:_ OPENROUTER_MARKET_SNAPSHOT_READY, OPENROUTER_CATALOG_REFUSED. _Reason codes and errors:_ valid-observation-time-required, openrouter-model-data-array-required, priced-openrouter-model-required.
+- `observeOpenRouterCatalog({ fetchImpl, apiKey })` (line 72): Observes open router catalog. _Answers:_ OPENROUTER_CATALOG_OBSERVATION_REFUSED, OPENROUTER_CATALOG_OBSERVATION_UNCERTAIN. _Reason codes and errors:_ fetch-implementation-required, openrouter-catalog-transport-failure, openrouter-catalog-json-invalid. _Touches:_ the network.
 - Inner helpers: `zeroEffects`, `text`, `finite`, `stable`, `digest`, `envelope`, `fail`, `dollarsPerMillion`, `normalizeModel`.
 
 ## [`src/openrouter-processor-auction-v5.mjs`](../../src/openrouter-processor-auction-v5.mjs)
@@ -235,32 +235,20 @@ _387 lines · runs in the server or worker · tested by jev-native-hyperreflex.t
 - `selectProcessorPlan(task)` (line 23): Picks processor plan. _Answers:_ Q_FRONTIER, EXACT_COMPILED, CODE_OR_E0_E4, BY_CONSTRUCTION, MULTI_QUESTION_SHARED_STATE, CERTIFIED_BOUNDED, SHADOW_ONLY (+22 more).
 - `processorRolesFromConfig(config)` (line 94): _Gives back:_ control, bandwidth, divergent, agenticDiversity, anthropicMidTier, builder, hardResidual, crown. _Reason codes and errors:_ processor-fabric-v5-required, missing-processor:.
 - `estimateJevControlUsd({ sharedStateTokens, inputUsdPerMillion })` (line 113): Estimates jev control usd. _Reason codes and errors:_ jev-shared-state-tokens-required, jev-input-tariff-required.
-- `estimateDirectOpusUsd({ freshInputTokens, cachedInputTokens, outputTokens })` (line 119): Estimates direct opus usd.
+- `estimateDirectOpusUsd({ freshInputTokens, cachedInputTokens, outputTokens })` (line 119): Estimates direct opus usd. In code: `usdPerToken(4,freshInputTokens)+usdPerToken(.2,cachedInputTokens)+usdPerToken(20,outputTokens)`
 - `estimateSolThenOpusAcceptUsd({ inputTokens, builderOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 123): Estimates sol then opus accept usd.
 - `estimateCompressedFrontierUsd({ originalInputTokens, compressedEvidenceTokens, builderOutputTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 129): Estimates compressed frontier usd.
 - `estimateFusedMimoFrontierUsd({ originalInputTokens, compressedEvidenceTokens, candidateOutputTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens, includeIndep…)` (line 144): Estimates fused mimo frontier usd.
 - `chooseFreshFrontierPath({ inputTokens, expectedOutputTokens, compressedEvidenceTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens, compressionLosslessCo…)` (line 164): Picks fresh frontier path. _Answers:_ DIRECT_OPUS, SOL_THEN_OPUS_ACCEPT, MIMO_COMPRESS_SOL_DEEPSEEK_OPUS, MIMO_FUSED_EVIDENCE_CANDIDATE_DEEPSEEK_OPUS. _Reason codes and errors:_ fresh-path-token-estimates-required.
 - `buildGenericJevControlQuestions()` (line 191): Builds generic jev control questions. _Gives back:_ task_shape, source_compression_value, independent_challenge, hard_reasoning, crown_necessity.
-- `effectiveRouteRates(route, inputTokens)` (line 217): A 17-line calculation; read it in the source.
+- `effectiveRouteRates(route, inputTokens)` (line 217): Effective route rates (17 lines, pure calculation).
 - `estimateWriterThenCrownAcceptUsd({ writerRoute, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, writerCachedInputTokens, crownCachedInputTokens })` (line 241): Estimates writer then crown accept usd.
-- `cheapestPossibleWriterLowerBound({ writerRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 256): A 10-line calculation; read it in the source.
+- `cheapestPossibleWriterLowerBound({ writerRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 256): Cheapest possible writer lower bound (10 lines, pure calculation).
 - `chooseAdaptiveCandidateWriter({ jevAnswers, availableRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 274): Picks adaptive candidate writer. _Answers:_ JEV_HARD_RESIDUAL__MEASURED_SOL_PRO_PRIOR, HARD_RESIDUAL_STANDARD_SOL_FALLBACK, HAIKU_5_5_NEW_MARKET_SHADOW__CROWN_SUPERVISED, CODING_DIVERGENT_CED_PRIOR, STRONG_BUILDER_FALLBACK, HAIKU_5_5_NEW_MARKET_SHADOW__TIER_AWARE, CHEAP_LONG_CONTEXT_BANDWIDTH (+5 more). _Reason codes and errors:_ source_heavy, agentic_tool.
-- `shouldRunIndependentCritic({ jevAnswers, selectedWriterModel, deepseekModel })` (line 331): Tells whether it should run independent critic.
+- `shouldRunIndependentCritic({ jevAnswers, selectedWriterModel, deepseekModel })` (line 331): Tells whether it should run independent critic. In code: `const value=jevNoul(jevAnswers,'independent_challenge'); return Number.isFinite(value)&&value>=0.75&&selectedWriterModel!==deepseekModel`
 - `exactCriticPolicy({ independentChallenge, errorCorrelationRisk, highStakes, writerModel, criticModel })` (line 336): _Answers:_ SAME_LINEAGE_NO_INDEPENDENCE_GAIN, HIGH_STAKES_SECOND_LINEAGE, HIGH_ERROR_CORRELATION_RISK, EXPLICIT_INDEPENDENT_CHALLENGE, EXACT_METADATA_SAYS_OPTIONAL_CRITIC_NOT_REQUIRED.
 - `estimateIndependentCriticSurchargeUsd({ criticRoute, crownRoute, inputTokens, candidateOutputTokens, criticOutputTokens })` (line 348): Estimates independent critic surcharge usd.
 - `estimateRouteWithCacheUsd({ route, inputTokens, cachedInputTokens, outputTokens })` (line 363): Estimates route with cache usd.
-- `estimateDirectCrownUsd({ crownRoute, inputTokens, cachedInputTokens, outputTokens })` (line 373): Estimates direct crown usd.
+- `estimateDirectCrownUsd({ crownRoute, inputTokens, cachedInputTokens, outputTokens })` (line 373): Estimates direct crown usd. In code: `estimateRouteWithCacheUsd({route:crownRoute,inputTokens,cachedInputTokens,outputTokens})`
 - `chooseCheapestFusedSourceWorker({ workerRoutes, originalInputTokens, compressedEvidenceTokens, candidateOutputTokens })` (line 377): Picks cheapest fused source worker.
 - Inner helpers: `usdPerToken`, `routeCost`, `jevChoice`, `jevScore`, `jevNoul`.
-
-## [`src/provable-execution-ledger.mjs`](../../src/provable-execution-ledger.mjs)
-
-Creates and appends provable execution records and summarizes them via reference economics. **For:** ledger of cognition work for reference-cost accounting.
-
-_35 lines · runs in the server or worker · tested by cognitive-capital-ledger.test.mjs, infinite-opus-haiku55-canary-reconcile.test.mjs, provable-execution-ledger.test.mjs_
-
-- `PROVABLE_EXECUTION_LEDGER_SCHEMA` (line 3) = "uberbond.provable-execution-ledger.v1".
-- `createProvableExecutionLedger({ period })` (line 6): Creates provable execution ledger. _Gives back:_ schemaVersion, period, executions. _Reason codes and errors:_ period-required.
-- `appendProvableExecution(ledger, receipt)` (line 7): Adds provable execution. _Answers:_ E0_E4_PROOF_PLUS_COUNTERFACTUAL_ARITHMETIC. _Reason codes and errors:_ provable-execution-ledger-required, bound-execution-receipt-required, execution-period-binding-required, reference-contract-hash-mismatch, tokenized-counterfactual-binding-required, duplicate-provable-execution-id, unprovable-execution:. _Uses:_ validateProvableWorkItem.
-- `summarizeProvableExecutions({ ledger, actualAllInMicrousd })` (line 21): Sums up provable executions. _Answers:_ NO_PROVABLE_EXECUTIONS, E0_E4_VERIFIED_EQUIVALENCE. _Reason codes and errors:_ provable-execution-ledger-required. _Uses:_ proveReferenceEconomics.
-- Inner helpers: `sha`, `digest`.

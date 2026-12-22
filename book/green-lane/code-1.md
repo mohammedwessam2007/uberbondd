@@ -84,7 +84,7 @@ _358 lines · runs in the server or worker · tested by global-green-lane.fixtur
 - `POLICY_FRESHNESS_DAYS` (line 49) is a table: LAW, REGULATOR_GUIDANCE, PROVIDER_POLICY, UBERBOND_CONSERVATIVE_POLICY, OWNER_AUTHORITY. Default freshness (days since lastVerifiedAt). Provider terms drift fastest.
 - `POLICY_RULE_CATALOG` (line 102) is a list of 18.
 - `policyRuleIds()` (line 124): In code: `POLICY_RULE_CATALOG.map(r => r.ruleId);`
-- `getPolicyRule(ruleId)` (line 125): Gets policy rule.
+- `getPolicyRule(ruleId)` (line 125): Gets policy rule. In code: `CATALOG_BY_ID.get(clean(ruleId, 200)) || null;`
 - `compilePolicyEvidenceRow(input, { now, evidenceText })` (line 139): Normalize and validate one evidence row against the catalog. Returns { ok, row, errors }. A row that fails validation is never used. _Answers:_ ACTIVE. _Reason codes and errors:_ policy-evidence-row-not-object, policy-evidence-rule-not-in-catalog, policy-evidence-authority-type-invalid, policy-evidence-source-url-invalid, policy-evidence-source-host-not-authoritative-for-rule, policy-evidence-source-url-or-ref-required, policy-evidence-retrieved-at-required (+11 more).
 - `evaluatePolicyEvidenceFreshness(row, { now })` (line 227): Freshness of one compiled row at 'now'. Anything other than FRESH cannot support a permissive route. _Answers:_ REVOKED, SUPERSEDED.
 - `createPolicyEvidenceRegistry({ rows, now, loadErrors })` (line 245): Creates policy evidence registry. _Gives back:_ ruleId, fresh, state, reason, ageDays, evidence, refreshTarget. _Reason codes and errors:_ rule-not-in-catalog.
@@ -206,7 +206,7 @@ _474 lines · runs in the server or worker · tested by free-first-outreach-doct
 - `HEALTH_STATES` (line 27) is a list: HEALTHY, DEGRADED, UNKNOWN.
 - `RECEIPT_STATES` (line 28) is a list: FRESH, STALE, MISSING, INVALID.
 - `ACTIVE_ACCOUNT_STATES` (line 29) is a list: CREATED, EXISTING.
-- `stricterColdRule(a, b)` (line 72): A 5-line calculation; read it in the source.
+- `stricterColdRule(a, b)` (line 72): Stricter cold rule (5 lines, pure calculation).
 - `scanReceiptForSecrets(value, path, depth, hits)` (line 80): Walks every key and every string at bounded depth. Reports paths only -- never the offending value -- so the rejection itself cannot leak. _Uses:_ containsSecretValue, SECRET_KEY_PATTERN.
 - `validateProviderActivationReceipt(input, { now, registryProvider })` (line 145): Checks provider activation receipt. _Gives back:_ ok, schemaVersion, receipt, reasonCodes, flags, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ valid-validation-time-required, receipt-object-required, receipt-schema-version-unsupported, provider-id-required, receipt-provider-mismatch, cold-b2b-rule, free-plan-verified (+21 more).
 - `isLiveReadyProviderState(state)` (line 352): Tells whether it is live ready provider state.

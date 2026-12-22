@@ -21,7 +21,7 @@ _151 lines · runs in the server or worker · tested by browser.test.mjs, consen
 
 - `deterministicAudit(crawl, prospect)` (line 16): _Gives back:_ raw, message. _Reason codes and errors:_ missing-title, thin-title, missing-description, missing-h1, excessive-h1, invalid-structured-data, generic-hero (+15 more).
 - `scoreProspect(prospect, audit, contact)` (line 133): Scores prospect. _Gives back:_ total, tier, breakdown, explanation. _Uses:_ clamp.
-- `chooseIssue(audit)` (line 149): Picks issue.
+- `chooseIssue(audit)` (line 149): Picks issue. In code: `audit.find(x=>x.safeForOutreach!==false&&x.confidence>=0.8)||audit.find(x=>x.safeForOutreach!==false&&x.confidence>=0.72)||null`
 - `capabilitiesFromAudit(audit)` (line 150): _Uses:_ uniq.
 - Inner helpers: `finding`, `hasRx`, `firstPage`.
 
@@ -49,7 +49,7 @@ _121 lines · runs in the server or worker · tested by browser-runtime-pool.tes
   - `recycle()`
   - `close()`  _Reason codes and errors:_ browser-runtime-closed.
 - `getSharedBrowserRuntime({ key, launchBrowser, launchOptions, maxConcurrentContexts, recycleAfterContexts })` (line 102): Gets shared browser runtime. _Touches:_ settings (PROCESS_ROLE).
-- `closeSharedBrowserRuntimes()` (line 116): Closes shared browser runtimes.
+- `closeSharedBrowserRuntimes()` (line 116): Closes shared browser runtimes. In code: `const runtimes = [...shared.values()]; shared.clear(); await Promise.all(runtimes.map(runtime => runtime.close()))`
 - Inner helpers: `boundedInt`.
 
 ## [`src/inquiry-findings.mjs`](../../src/inquiry-findings.mjs)
@@ -77,10 +77,10 @@ _550 lines · runs in the server or worker · tested by declared-number-reconcil
 
 - `INQUIRY_PATH_COHERENCE_VERSION` (line 26) = "uberbond.inquiry-path-coherence-1.0.0".
 - `FINDING_CLASSES` (line 28) is a list: CONTRADICTION, MALFORMATION, ABSENCE, OBSERVATION.
-- `decodeEntities(value)` (line 81): A 9-line calculation; read it in the source.
+- `decodeEntities(value)` (line 81): Decode entities (9 lines, pure calculation).
 - `visibleText(html)` (line 105): In code: `clip(decodeEntities(stripInvisible(html).replace(/<[^>]+>/g, ' ')), 2_000_000)`
 - `normalizeTelHref(href)` (line 110): Ten-digit NANP key, or a structured reason the value is not one. _Answers:_ LETTERS_IN_TEL_HREF, NON_NANP_NOT_ANALYZED, TOO_FEW_DIGITS, TOO_MANY_DIGITS, INVALID_NANP_DIGITS.
-- `phonesInText(text)` (line 124): A 9-line calculation; read it in the source.
+- `phonesInText(text)` (line 124): Phones in text (9 lines, pure calculation).
 - `formatNanp(key)` (line 134): Formats nanp.
 - `diagnoseJsonLd(body, error)` (line 139): When a block is valid JSON followed by stray characters (the common copy-paste accident: one extra '}'), the valid prefix shows exactly what machines are throwing away and the stray tail is the whole repair. _Gives back:_ repair, discarded.
 - `schemaDeclaresAlwaysOpen(entities)` (line 177): true = schema declares always-open, false = schema declares hours that are not always-open, null = no hours declared.
@@ -100,8 +100,8 @@ _193 lines · runs in the server or worker · tested by commercialization-runtim
 
 - `INQUIRY_PATH_PROBE_VERSION` (line 20) = "uberbond.inquiry-path-probe-1.0.0".
 - `PROBE_USER_AGENT` (line 21) = "Mozilla/5.0 (compatible; UberBondInquiryPathProbe/1.0; read-only; no form submission)".
-- `robotsDisallows(robotsText, path)` (line 25): A 25-line calculation; read it in the source.
-- `inquiryLinks(html, baseUrl, limit)` (line 68): A 17-line calculation; read it in the source.
+- `robotsDisallows(robotsText, path)` (line 25): Robots disallows (25 lines, pure calculation).
+- `inquiryLinks(html, baseUrl, limit)` (line 68): Inquiry links (17 lines, pure calculation).
 - `class ProbeRefusal` (line 88): 1 methods.
 - `probeInquiryPath({ website, business, maxPages, witnessImpl, delayMs, fetchImpl, lookupImpl, urlGuard, now, sleep, signal, maxSiteMs, maxRssBytes })` (line 90): _Answers:_ ROBOTS_UNAVAILABLE, COMPLETED, ROBOTS_DISALLOW, SITE_RATE_LIMITED_OR_UNAVAILABLE, FETCH_FAILED. _Uses:_ boundedSignal, abortable, extractInquirySurface, analyzeInquiryCoherence, compileCoherenceSnapshot. _Touches:_ the network.
 - Inner helpers: `readCapped`, `sameSite`.
@@ -128,7 +128,7 @@ Bounded, abortable operations used by both the static and browser witnesses.
 _29 lines · runs in the server or worker_
 
 - `boundedSignal(parent, milliseconds)` (line 2): Bounded, abortable operations used by both the static and browser witnesses.
-- `abortable(promise, signal)` (line 7): A 9-line calculation; read it in the source.
+- `abortable(promise, signal)` (line 7): Abortable (9 lines, pure calculation).
 - `unobservableProbe(website, reason, elapsedMs)` (line 17): _Answers:_ NOT_OBSERVABLE_FROM_STATIC_HTML.
 
 ## [`src/inquiry-public-http.mjs`](../../src/inquiry-public-http.mjs)
@@ -168,9 +168,9 @@ Public revenue ladder catalog: free snapshot lead generator plus four paid audit
 _122 lines · runs in the server or worker · tested by revenue-offers.test.mjs_
 
 - `REVENUE_OFFER_CATALOG_VERSION` (line 6) = "uberbond.revenue-offers-1.0.0".
-- `isRevenueOfferId(value, { paidOnly })` (line 81): Tells whether it is revenue offer id.
+- `isRevenueOfferId(value, { paidOnly })` (line 81): Tells whether it is revenue offer id. In code: `const id = String(value || '').trim().toLowerCase(); return (paidOnly ? PAID_IDS : new Set(DEFINITIONS.map(item => item.id))).has(id)`
 - `buildRevenueOfferCatalog(revenue)` (line 86): Builds revenue offer catalog. _Answers:_ CONFIGURED_PRODUCT_METADATA_NOT_PAYMENT_OR_REVENUE_PROOF.
-- `getRevenueOffer(value, revenue)` (line 111): Gets revenue offer.
+- `getRevenueOffer(value, revenue)` (line 111): Gets revenue offer. In code: `const id = String(value || '').trim().toLowerCase(); return buildRevenueOfferCatalog(revenue).find(item => item.id === id) || null`
 - `revenueOfferDefinitions()` (line 116): In code: `clone(DEFINITIONS)`
 - `REVENUE_OFFER_IDS` (line 120) is worked out when the module loads.
 - `PAID_REVENUE_OFFER_IDS` (line 121) is a list of 1.

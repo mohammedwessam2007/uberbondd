@@ -32,8 +32,8 @@ Check renewal dates and let the unused ones expire. A DNS check could be sold as
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: dns-verification.mjs … sending-mailbox-registry.mjs | 9.1k |
-| [code-2.md](code-2.md) | every function explained: uberdns-control-plane.mjs … outreach-fleet-dns-observe.mjs | 3.0k |
+| [code-1.md](code-1.md) | every function explained: dns-verification.mjs … sending-domain-registry.mjs | 8.2k |
+| [code-2.md](code-2.md) | every function explained: sending-mailbox-registry.mjs … outreach-fleet-dns-observe.mjs | 3.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.8k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
@@ -65,7 +65,7 @@ Check renewal dates and let the unused ones expire. A DNS check could be sold as
 - ○ **outreach-fleet-dns-observatory.mjs** (code-1): Public DNS observation across all owned domains flagging duplicate DMARC or SPF records and GoDaddy parking addresses; failures recorded as failures.
 - ● **reserved-domains.mjs** (code-1): Single decision point refusing RFC 2606/6761 reserved domains as sending domains outside simulation.
 - ● **sending-domain-registry.mjs** (code-1): Append-only event registry of sending domains over audit log: registration, DNS verification, warmup, authorization, pause, retire.
-- ● **sending-mailbox-registry.mjs** (code-1): Append-only registry of sending mailboxes rejecting secret-shaped fields; records authentication, warmup, health, signals, pause.
+- ● **sending-mailbox-registry.mjs** (code-2): Append-only registry of sending mailboxes rejecting secret-shaped fields; records authentication, warmup, health, signals, pause.
 - ○ **uberdns-control-plane.mjs** (code-2): Compiles and applies UberDNS plans.
 - ○ **uberdns-godaddy-adapter.mjs** (code-2): GoDaddy DNS adapter replacing TXT records only by purpose and deciding all zone actions before writes.
 - **uberegress-topology.mjs** (code-2): Counts outbound capacity only from observed authorized routes with fresh cold-send caps.

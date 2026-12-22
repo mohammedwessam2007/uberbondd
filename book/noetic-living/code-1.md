@@ -10,13 +10,13 @@ Chat-export parsers shared by the Thought Ocean (Node) and the UberMind living l
 
 _151 lines · runs from a command · tested by ubermind-living-gaps.test.mjs_
 
-- `iso(value)` (line 7): A 7-line calculation; read it in the source.
+- `iso(value)` (line 7): Iso (7 lines, pure calculation).
 - `fail(status, reasonCodes, extra)` (line 15): In code: `({ ok: false, status, reasonCodes: [...new Set(reasonCodes.filter(Boolean))], businessEffectAuthority: 'NONE', ...extra });`
 - `cleanText(value)` (line 20): In code: `String(value ?? '').replace(/\r\n/g, '\n').trim();`
-- `parseChatGPTExport(data, { hashId })` (line 42): ChatGPT 'conversations.json': an array of conversations whose messages live in a 'mapping' tree. The visible thread is the path from 'current_node' back to the root; branches the founder abandoned by editing are not on it and are not imported, because they are not what the founder ended up saying. _Answers:_ EXPORT_PARSED. _Reason codes and errors:_ chatgpt-export-must-be-an-array.
-- `parseClaudeExport(data, { hashId })` (line 82): Claude 'conversations.json': conversations with a flat 'chat_messages' list. _Answers:_ EXPORT_PARSED. _Reason codes and errors:_ claude-export-must-be-an-array.
-- `parseMarkdownNotes(files)` (line 114): Markdown notes (an Obsidian vault or any folder). Input is a list of '{ path, content, modifiedAt }'; reading the disk is the script's job. Wikilinks and #tags are kept as the founder's own explicit structure. _Answers:_ EXPORT_PARSED. _Reason codes and errors:_ notes-must-be-a-list.
-- `parseAnyExport(data, options)` (line 145): Detects ChatGPT, Claude or a list of {path, content} notes and parses it. _Reason codes and errors:_ not-a-chatgpt-claude-or-notes-export.
+- `parseChatGPTExport(data, { hashId })` (line 42): ChatGPT 'conversations.json': an array of conversations whose messages live in a 'mapping' tree. The visible thread is the path from 'current_node' back to the root; branches the founder abandoned by editing are not on it and are not imported, because they are not what the founder ended up saying. _Answers:_ EXPORT_PARSED, EXPORT_INVALID. _Reason codes and errors:_ chatgpt-export-must-be-an-array.
+- `parseClaudeExport(data, { hashId })` (line 82): Claude 'conversations.json': conversations with a flat 'chat_messages' list. _Answers:_ EXPORT_PARSED, EXPORT_INVALID. _Reason codes and errors:_ claude-export-must-be-an-array.
+- `parseMarkdownNotes(files)` (line 114): Markdown notes (an Obsidian vault or any folder). Input is a list of '{ path, content, modifiedAt }'; reading the disk is the script's job. Wikilinks and #tags are kept as the founder's own explicit structure. _Answers:_ EXPORT_PARSED, EXPORT_INVALID. _Reason codes and errors:_ notes-must-be-a-list.
+- `parseAnyExport(data, options)` (line 145): Detects ChatGPT, Claude or a list of {path, content} notes and parses it. _Answers:_ EXPORT_UNRECOGNIZED. _Reason codes and errors:_ not-a-chatgpt-claude-or-notes-export.
 - Inner helpers: `fnvId`, `chatgptPartsText`.
 
 ## [`src/noetic-autocompiler.mjs`](../../src/noetic-autocompiler.mjs)
@@ -31,10 +31,10 @@ _249 lines · runs from a command · tested by noetic-autocompiler.test.mjs_
 - `SEMANTIC_OPS` (line 14) is a list: NOUL, CHOICE, SCORE.
 - `SEMANTIC_MODES` (line 15) is a list: PLAN_ONLY, SHADOW.
 - `MAX_SEMANTIC_INSTRUCTIONS` (line 16) = 256.
-- `compileSemanticProgram({ programId, version, purpose, instructions })` (line 61): Builds semantic program. _Answers:_ SEMANTIC_PROGRAM_COMPILED, JUDGEMENT_ONLY. _Reason codes and errors:_ program-id-required, purpose-required, at-least-one-instruction-required, instruction-count-exceeds-bound, instruction-ids-must-be-unique.
-- `planSemanticExecution({ program, state, mode })` (line 109): Plans semantic execution. _Answers:_ SEMANTIC_EXECUTION_PLANNED. _Reason codes and errors:_ compiled-program-required, valid-mode-required, state-required.
-- `executeSemanticProgram({ program, state, decisionAdapter, mode, providerCallAuthorized, dataClass, spendCeilingUsd })` (line 133): Runs semantic program. _Answers:_ SEMANTIC_EXECUTION_PLAN_ONLY, SEMANTIC_SHADOW_OBSERVED__FRONTIER_REVIEW_REQUIRED, SEMANTIC_SHADOW_OBSERVED. _Reason codes and errors:_ decision-adapter-required, complete-register-file-required.
-- `assessRealityDrift({ baseline, recent })` (line 173): Judges reality drift. _Answers:_ REALITY_DRIFT_DETECTED__DECOMPILE, IMMEDIATE_DECOMPILE_TO_FRONTIER_AND_REVALIDATE, NO_MATERIAL_DRIFT_OBSERVED, KEEP_CURRENT_EXECUTION_TIER. _Reason codes and errors:_ complete-baseline-and-recent-metrics-required, at-least-20-recent-outcomes-required. _Uses:_ qualityInvariantAttestation.
+- `compileSemanticProgram({ programId, version, purpose, instructions })` (line 61): Builds semantic program. _Answers:_ SEMANTIC_PROGRAM_COMPILED, JUDGEMENT_ONLY, SEMANTIC_PROGRAM_REFUSED. _Reason codes and errors:_ program-id-required, purpose-required, at-least-one-instruction-required, instruction-count-exceeds-bound, instruction-ids-must-be-unique.
+- `planSemanticExecution({ program, state, mode })` (line 109): Plans semantic execution. _Answers:_ SEMANTIC_EXECUTION_PLANNED, SEMANTIC_EXECUTION_REFUSED. _Reason codes and errors:_ compiled-program-required, valid-mode-required, state-required.
+- `executeSemanticProgram({ program, state, decisionAdapter, mode, providerCallAuthorized, dataClass, spendCeilingUsd })` (line 133): Runs semantic program. _Answers:_ SEMANTIC_EXECUTION_PLAN_ONLY, SEMANTIC_SHADOW_OBSERVED__FRONTIER_REVIEW_REQUIRED, SEMANTIC_SHADOW_OBSERVED, SEMANTIC_EXECUTION_REFUSED, SEMANTIC_EXECUTION_RESPONSE_REFUSED. _Reason codes and errors:_ decision-adapter-required, complete-register-file-required.
+- `assessRealityDrift({ baseline, recent })` (line 173): Judges reality drift. _Answers:_ REALITY_DRIFT_DETECTED__DECOMPILE, IMMEDIATE_DECOMPILE_TO_FRONTIER_AND_REVALIDATE, NO_MATERIAL_DRIFT_OBSERVED, KEEP_CURRENT_EXECUTION_TIER, DRIFT_ASSESSMENT_REFUSED. _Reason codes and errors:_ complete-baseline-and-recent-metrics-required, at-least-20-recent-outcomes-required. _Uses:_ qualityInvariantAttestation.
 - `proposeCognitiveCompilation({ programDigest, outcomeCount, accuracy, calibrationError, stableWindows, drift, minimumOutcomes, minimumAccuracy, maximumCalibrationError, zeroLossC…)` (line 200): Proposes cognitive compilation. _Answers:_ DETERMINISTIC_COMPILATION_CANDIDATE, KEEP_SEMANTIC_OR_FRONTIER_TIER. _Reason codes and errors:_ program-digest-required, insufficient-reality-outcomes, minimum-accuracy-must-remain-one, maximum-calibration-error-must-remain-zero, accuracy-below-zero-loss-threshold, calibration-error-above-zero-loss-threshold, insufficient-stable-windows (+1 more). _Uses:_ qualityInvariantAttestation, validateCanonicalZeroLossCertificate.
 - Inner helpers: `text`, `finite`, `digest`, `unique`, `fail`, `questionFor`, `validateInstruction`, `normalizedRegisters`.
 
@@ -54,6 +54,7 @@ Starts the UberMind connector on this phone (Termux). Run: bash ~/ubermind/start
 
 _31 lines_
 
+- When run: uses termux-wake-lock, node. Can be changed with UBERMIND_LIVING, UBERMIND_OBSIDIAN_DIR.
 
 ## [`public/noetic/sw.js`](../../public/noetic/sw.js)
 
@@ -74,13 +75,13 @@ _400 lines · runs from a command · tested by thought-ocean.test.mjs, ubermind-
 - `parseChatGPTExport(data)` (line 39): Parsers live in chat-export-parsers.mjs (browser-safe). Here the fallback conversation id stays SHA-256. _Uses:_ parseChatGPT.
 - `parseClaudeExport(data)` (line 40): Parses claude export. _Uses:_ parseClaude.
 - `oceanDestinationAllowed(destination, { repoRoot })` (line 52): Whether an output directory is safe for private life data. The core refuses known repository folder names; this also refuses anywhere inside the repository root itself, so '<repo>/my-brain' cannot slip past by name. _Gives back:_ allowed, reasonCodes. _Reason codes and errors:_ absolute-private-destination-required, private-data-may-not-enter-repository-path. _Uses:_ cleanText.
-- `importUtterances({ store, utterances, consent, authorization, destination, repoRoot, now })` (line 70): Captures parsed utterances into the private store via the capture layer. Re-importing the same export is idempotent: ids are content-addressed. An utterance longer than the core accepts is split into numbered parts rather than silently truncated. _Answers:_ OCEAN_IMPORT_PARTIAL, OCEAN_IMPORTED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ captureWillEvent, founderAuthorized, fail.
-- `tokenize(body)` (line 117): A 5-line calculation; read it in the source.
-- `buildThoughtGraph({ store, meta, authorization, neighbours, minSimilarity, mergeSimilarity, now })` (line 137): Builds the brain map from records the founder allowed to be modelled. Deterministic: same store, same map. No model or network call. _Answers:_ OCEAN_GRAPH_BUILT. _Reason codes and errors:_ founder-authorization-required. _Uses:_ recordsEligibleFor, founderAuthorized, iso, fail.
+- `importUtterances({ store, utterances, consent, authorization, destination, repoRoot, now })` (line 70): Captures parsed utterances into the private store via the capture layer. Re-importing the same export is idempotent: ids are content-addressed. An utterance longer than the core accepts is split into numbered parts rather than silently truncated. _Answers:_ OCEAN_IMPORT_PARTIAL, OCEAN_IMPORTED, OCEAN_FOUNDER_AUTHORITY_REQUIRED, OCEAN_DESTINATION_REFUSED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ captureWillEvent, founderAuthorized, fail.
+- `tokenize(body)` (line 117): Tokenize (5 lines, pure calculation).
+- `buildThoughtGraph({ store, meta, authorization, neighbours, minSimilarity, mergeSimilarity, now })` (line 137): Builds the brain map from records the founder allowed to be modelled. Deterministic: same store, same map. No model or network call. _Answers:_ OCEAN_GRAPH_BUILT, OCEAN_FOUNDER_AUTHORITY_REQUIRED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ recordsEligibleFor, founderAuthorized, iso, fail.
 - `thoughtLeaf(record)` (line 319): The leaf for a record commits to its id, time and exact body.
-- `buildPriorThoughtProof({ store, now })` (line 330): Merkle tree over every THOUGHT in the store (consent does not exclude a record from its own proof: proving is not modelling). Leaves are sorted so the root does not depend on import order. _Answers:_ OCEAN_PROOF_BUILT. _Uses:_ iso, fail. _Touches:_ the database (filter).
+- `buildPriorThoughtProof({ store, now })` (line 330): Merkle tree over every THOUGHT in the store (consent does not exclude a record from its own proof: proving is not modelling). Leaves are sorted so the root does not depend on import order. _Answers:_ OCEAN_PROOF_BUILT, OCEAN_PROOF_EMPTY. _Uses:_ iso, fail. _Touches:_ the database (filter).
 - `verifyPriorThought({ record, proof, root })` (line 363): Verifies that a record, exactly as given, is included under a root. _Answers:_ OCEAN_PROOF_MALFORMED, OCEAN_PROOF_RECORD_ALTERED, OCEAN_PROOF_VERIFIED, OCEAN_PROOF_ROOT_MISMATCH.
-- `renderVault({ graph })` (line 378): Renders vault. _Answers:_ OCEAN_VAULT_RENDERED. _Reason codes and errors:_ graph-required. _Uses:_ fail.
+- `renderVault({ graph })` (line 378): Renders vault. _Answers:_ OCEAN_VAULT_RENDERED, OCEAN_GRAPH_REQUIRED. _Reason codes and errors:_ graph-required. _Uses:_ fail.
 - Inner helpers: `sha256`, `cosine`, `parentHash`.
 
 ## [`src/ubermind-brain-visuals.mjs`](../../src/ubermind-brain-visuals.mjs)
@@ -107,10 +108,10 @@ _623 lines · runs from a command · tested by ubermind-brain-visuals.test.mjs_
 - `REGIONS` (line 40) is a list of 12: prefrontal, frontal, motor, parietal, occipital, temporal, hippocampus, amygdala, limbic, thalamus (+2 more).
 - `SEGMENTS` (line 57) is worked out when the module loads.
 - `PATHWAYS` (line 64) is a list of 21. Signals between regions (hub-to-hub links; they shape the graph view).
-- `rng(seed)` (line 77): A 4-line calculation; read it in the source.
-- `smoothPath(pts, closed)` (line 82): A 10-line calculation; read it in the source.
-- `sampleSpline(pts, closed, per)` (line 93): A 13-line calculation; read it in the source.
-- `inPoly([…], poly)` (line 107): A 8-line calculation; read it in the source.
+- `rng(seed)` (line 77): Rng (4 lines, pure calculation).
+- `smoothPath(pts, closed)` (line 82): Smooth path (10 lines, pure calculation).
+- `sampleSpline(pts, closed, per)` (line 93): Sample spline (13 lines, pure calculation).
+- `inPoly([…], poly)` (line 107): In poly (8 lines, pure calculation).
 - `CEREBRUM` (line 117) is a list of 24. Lateral (left side) view, front of the head on the left.
 - `CEREBELLUM` (line 118) is a list of 10.
 - `BRAINSTEM` (line 119) is a list of 11.
@@ -120,13 +121,13 @@ _623 lines · runs from a command · tested by ubermind-brain-visuals.test.mjs_
 - `spineX(y)` (line 148): In code: `const i = SPINE.findIndex(p => p[1] >= y); return SPINE[Math.max(0, i)][0]`
 - `brainSvg({ labels, animate, seed })` (line 212): The brain + spinal cord as SVG. labels: draw region callouts and the title (for notes); without labels it is the canvas background (canvas nodes provide the labels). animate: SMIL impulses and twinkles (works when Obsidian shows the SVG as an image).
 - `labelRows(placed)` (line 403): Label rows for both the labeled SVG and the canvas: [{item, y}] per side, spaced so text never overlaps.
-- `hubPath(item)` (line 443): A 1-line calculation; read it in the source.
+- `hubPath(item)` (line 443): Hub path (one long line, pure calculation).
 - `placedItems(anchors)` (line 449): Regions and segments placed on the rendered cortex image (anchors are projected by the renderer). _Gives back:_ anchor, ay, side.
 - `brainCanvas(media)` (line 456): JSON Canvas 1.0 (https://jsoncanvas.org/spec/1.0/): brain background group + tappable region labels. _Gives back:_ nodes, edges.
-- `hubNote(item, members, books)` (line 481): A 17-line calculation; read it in the source.
-- `heroNote(counts, media)` (line 499): A 24-line calculation; read it in the source.
-- `graphColorGroups()` (line 525): A 7-line calculation; read it in the source.
-- `neuralCss()` (line 533): A 44-line calculation; read it in the source.
+- `hubNote(item, members, books)` (line 481): Hub note (17 lines, pure calculation).
+- `heroNote(counts, media)` (line 499): Hero note (24 lines, pure calculation).
+- `graphColorGroups()` (line 525): Graph color groups (7 lines, pure calculation).
+- `neuralCss()` (line 533): Neural css (44 lines, pure calculation).
 - `installBrainVisuals(vault, { media, cortex })` (line 581): Write the visuals into an existing vault. Idempotent; merges .obsidian settings instead of replacing them. _Gives back:_ counts, media, files. _Touches:_ files (writes).
 - Inner helpers: `f`, `color`, `arc`, `hex`, `mix`, `esc`, `sulci`, `labelLayer`, `hubLink`, `nid`, `listNotes`, `rgbInt`, `readJson`.
 
@@ -144,7 +145,7 @@ _63 lines · runs from a command · tested by ubermind-brain-visuals.test.mjs, u
 - `areaOfWork(id)` (line 45): In code: `WORK_AREA[id] || DEFAULT_AREA;`
 - `IDEA_COLORS` (line 48) is a list: #ffb86b, #ff6a5c, #8fe36b, #39d0c4, #b46bff. Spinal colour for a founder idea by its Ω group (brain.json region index 0-4), else founder white.
 - `STOPWORDS` (line 51) = "the a an and or of to in on for with is are was were be been it its this that these those i me my we you your…". Tokenizer shared with public/noetic/cortex.html (the page carries an identical copy; a test checks it).
-- `stem(w)` (line 53): A 1-line calculation; read it in the source.
+- `stem(w)` (line 53): Stem (one long line, pure calculation).
 - `toks(t)` (line 54): In code: `(String(t).toLowerCase().match(/\p{L}+/gu) || []).filter(w => w.length > 2 && !STOP.has(w)).map(stem);`
 - `workTopics(texts, keep)` (line 57): Topic signature per book: its most distinctive stems (tf·idf across books), for choosing which books to read.
 - Inner helpers: `PG`.
@@ -207,9 +208,9 @@ _242 lines · runs from a command · tested by ubermind-living-gaps.test.mjs, ub
 - `importThoughts(ledger, utterances, { link, minChars, max, now })` (line 141): Imports the founder's own words from chat exports and note folders (see chat-export-parsers.mjs) as notes. Deterministic ids, so importing the same export on two devices merges cleanly; duplicates by text are skipped; very short messages ("ok thanks") are not thoughts.
 - `setExpectation(ledger, id, { result, confidence, now })` (line 164): The founder's own forecast for a decision, made before the outcome: which result, how sure (50–100 %). _Reason codes and errors:_ expected result must be one of, confidence must be a number, outcome already recorded: a forecast made afterwards would not be a forecast.
 - `calibration(ledger)` (line 178): How well the founder's own forecasts match what happened (Brier score; lower is better, 0.25 = coin-flip guessing at 50 %). Only decisions with a forecast and a known outcome count. _Gives back:_ n, brier, meanConfidence, hitRate, verdict, pending.
-- `calibrationText(c)` (line 189): A 3-line calculation; read it in the source.
+- `calibrationText(c)` (line 189): Calibration text (3 lines, pure calculation).
 - `dailyBrief(ledger, { now, pickIdea })` (line 197): Daily brief. 'pickIdea(seedTerms, dayKey)' is supplied by the caller (it knows the library); it returns { id, title, text } or null. Deterministic per day. _Gives back:_ day, due, idea, topLenses, weakLenses, stats, calibration.
-- `briefText(b)` (line 214): A 10-line calculation; read it in the source.
+- `briefText(b)` (line 214): Brief text (10 lines, pure calculation).
 - `seededPick(items, scoreFn, dayKey)` (line 226): Deterministic day-seeded pick, weighted toward ideas that share vocabulary with recent life.
 - `answerMessages(protocol, history)` (line 236): Answer-engine prompt: the protocol plus the founder's history; the auditor checks the reply.
 - Inner helpers: `fnv`, `iso`, `clip`, `normBody`.
@@ -222,7 +223,7 @@ _397 lines · runs from a command · tested by ubermind-meaning.test.mjs_
 
 - `MEANING_VERSION` (line 17) = "uberbond.ubermind-meaning.v2".
 - `hasArabic(t)` (line 22): Arabic normalisation and the bilingual concept dictionary
-- `normalizeArabic(t)` (line 24): Cleans and checks arabic.
+- `normalizeArabic(t)` (line 24): Cleans and checks arabic. In code: `String(t || '') .replace(/[ً-ْٰـ]/g, '') // diacritics, tatweel .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')`
 - `arabicStems(tok)` (line 46): Candidate stems of an Arabic token, longest first (layered light stemming; the dictionary decides).
 - `AR_CONCEPTS` (line 66) is a table: شريكي, الشريك, شراكه, صاحبي, صاحب, صديق, صحاب, اصحاب, مراتي, جوزي, زوج, زوجه, خطيبتي, خطيبي (+549 more). Arabic word or phrase (normalised) -> English concept words. Egyptian colloquial and MSA forms side by side. Phrases are matched before single words.
 - `arabicToConcepts(text)` (line 161): English concept words for an Arabic question (empty string if none).
@@ -232,7 +233,7 @@ _397 lines · runs from a command · tested by ubermind-meaning.test.mjs_
 - `englishToConcepts(text)` (line 308): English concept words for the situations an English question describes.
 - `arabicSkeleton(w)` (line 327): Consonant skeleton of a (normalised) Arabic word.
 - `arabiziSkeleton(w)` (line 331): Consonant skeleton of an Arabizi word.
-- `hasArabizi(t)` (line 337): Tells whether it has arabizi.
+- `hasArabizi(t)` (line 337): Tells whether it has arabizi. In code: `i.test(String(t || '')) || /\b(msh|mesh|ana|enta|enty|howa|heya|3ayez|3ayza|keda|leh|ezay|bta3|bta3y|delwa2ty)\b/i.test(String(t || ''));`
 - `arabiziToConcepts(text)` (line 362): English concepts for an Arabizi question (empty string if none).
 - `maskNegatedEmotions(text)` (line 382): Removes emotion words that a negator cancels ("not angry"), so neither the router nor the concepts hear them.
 - `understandQuestion(question)` (line 387): _Gives back:_ text, arabicConcepts, englishConcepts, impliedConcepts, arabic, arabizi.
@@ -249,7 +250,7 @@ _184 lines · runs from a command · tested by ubermind-noetic.test.mjs_
 - `NOETIC_VERSION` (line 17) = "uberbond.ubermind-noetic.v1".
 - `EPISTEMIC` (line 20) is a list of 6: PRIMARY_SOURCE, FOUNDER_ORIGINAL, DOCTRINE, ROUTER_DERIVED, SECONDARY_METHOD, REFERENCE_ONLY. Epistemic classes: what kind of knowledge a record is. Shape + colour are assigned in the app.
 - `LINK_ORIGIN` (line 31) is a table: idea>idea:complements, idea>card:applies-to, passage>card:applies-to, passage>eq:applies-to, greene>card:depends-on, book>card:source-of, card>card:contradicts, card>card:part-of. Link origins: how a relationship came to exist.
-- `epistemicClass(n)` (line 42): A 9-line calculation; read it in the source.
+- `epistemicClass(n)` (line 42): Epistemic class (9 lines, pure calculation).
 - `lexicalPCA(texts, { vocab, iters })` (line 56): PCA (3 components) of TF-IDF vectors by power iteration with deflation. Deterministic. _Gives back:_ coords, explained, vocabulary. _Uses:_ words.
 - `compileNoetic(brain)` (line 95): Compiles the brain into { core, shards, report }. core: plain object written to data/core.js; shards: Map(regionIndex -> passage rows). _Gives back:_ core, shardFiles, report.
 - `asLoader(kind, key, json)` (line 183): Wraps a JSON payload so it loads from file:// via a <script> tag.
@@ -289,7 +290,7 @@ _146 lines · runs from a command_
 - `search(q, { k, books })` (line 56): _Gives back:_ terms, hits. _Reason codes and errors:_ book-passage.
 - `cmdEval(args)` (line 107): _Touches:_ files (writes).
 - `cards()` (line 114): _Touches:_ files (reads).
-- `due()` (line 119): A 4-line calculation; read it in the source.
+- `due()` (line 119): Due (4 lines, pure calculation).
 - Inner helpers: `today`, `walk`, `frontmatter`, `snippet`, `find`, `out`, `cmdSearch`, `cmdRelated`, `cmdPath`, `cmdCheck`, `attempts`, `cmdReview`, `cmdBrief`, `appendLine`.
 
 ## [`src/ubermind-vault.mjs`](../../src/ubermind-vault.mjs)
@@ -318,11 +319,11 @@ _903 lines · runs from a command · tested by ubermind-vault.test.mjs_
 - `CARD_TRIGGERS` (line 206) is a table: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (+38 more). Plain-language triggers per card: everyday words a person would use for the situation a card covers. DERIVED routing vocabulary written for the retriever, not founder text; it only decides which card is offered.
 - `OMEGA46_TRIGGERS` (line 260) is a table: 1, 2, 3, 4, 5, 6.
 - `TENSIONS` (line 266) is a list of 4. Card pairs in honest tension; written for navigation (DERIVED_ANALYSIS).
-- `originalBlock(file, a, b, text)` (line 293): A 1-line calculation; read it in the source.
-- `cardName(c)` (line 296): A 1-line calculation; read it in the source.
-- `ideaName(i)` (line 297): A 1-line calculation; read it in the source.
-- `greeneName(g)` (line 298): A 1-line calculation; read it in the source.
-- `editionName(e)` (line 299): A 1-line calculation; read it in the source.
+- `originalBlock(file, a, b, text)` (line 293): Original block (one long line, pure calculation).
+- `cardName(c)` (line 296): Card name (one long line, pure calculation).
+- `ideaName(i)` (line 297): Idea name (one long line, pure calculation).
+- `greeneName(g)` (line 298): Greene name (one long line, pure calculation).
+- `editionName(e)` (line 299): Edition name (one long line, pure calculation).
 - `readExtensions(read)` (line 334): Reads pack/extensions/MANIFEST.json when the pack carries the extension library. _Reason codes and errors:_ extensions/MANIFEST.json is malformed.
 - `buildVault({ read, inventory, builtAt, personal })` (line 342): Builds vault. _Answers:_ PRIMARY_SOURCE, PERSONAL_COPY_LOCAL_ONLY, SOURCE_TEXT_PRESENT, NOT_LOCATED, SOURCE_GUIDE_ONLY, REFERENCE_ONLY, DERIVED_ANALYSIS (+1 more). _Reason codes and errors:_ missing-sources-ledger, duplicate output path. _Uses:_ EQ_LENSES.
 - `validateVault({ model, files, inventory, readPack, readOut })` (line 663): Deterministic checks over the built vault. 'readOut(path)' returns the written file as a Buffer (so the check reads what is on disk, not memory). _Answers:_ REFERENCE_ONLY.

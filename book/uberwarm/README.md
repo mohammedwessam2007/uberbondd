@@ -48,8 +48,8 @@ Nothing until outreach earns. Then join the safety fixes from the October stack,
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [code-1.md](code-1.md) | every function explained: health.mjs … uberwarm2-pg-ledger.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: uberwarm2-protected-activation-wiring-donor.mjs … uberwarm2-trusted-seed-consent-supplier.mjs | 9.0k |
-| [code-3.md](code-3.md) | every function explained: uberwarm2-winnr-https-seed-bridge.mjs … uberwarm-provider-identity-canon-20261018.yml | 6.4k |
+| [code-2.md](code-2.md) | every function explained: uberwarm2-protected-activation-wiring-donor.mjs … uberwarm2-trusted-receiver-evidence-donor.mjs | 8.5k |
+| [code-3.md](code-3.md) | every function explained: uberwarm2-trusted-seed-consent-supplier.mjs … uberwarm-provider-identity-canon-20261018.yml | 6.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 6.9k |
 | [papers-1.md](papers-1.md) | the documents | 1.8k |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
@@ -112,7 +112,7 @@ Nothing until outreach earns. Then join the safety fixes from the October stack,
 - **uberwarm2-sovereign-ramp.mjs** (code-2): Composes UberPlacement and UberWarm into an evidence-first ramp plan, PLAN_ONLY with no manufactured engagement, plus a purchase boundary.
 - **uberwarm2-trusted-health-supplier.mjs** (code-2): Read-only supplier reconciling independent readers into the single canonical sender-health row for live preflight, collapsing contradiction to nothing.
 - **uberwarm2-trusted-receiver-evidence-donor.mjs** (code-2): Bridges an external authenticated read-only receiver connector into the received-evidence compiler with a synchronous content-bound proof; fails closed on duplicates and unknown folders.
-- **uberwarm2-trusted-seed-consent-supplier.mjs** (code-2): Composes three protected read-only sources (consent, receive-readiness, suppression) into the seed-consent row, collapsing any inconsistency to an empty list.
+- **uberwarm2-trusted-seed-consent-supplier.mjs** (code-3): Composes three protected read-only sources (consent, receive-readiness, suppression) into the seed-consent row, collapsing any inconsistency to an empty list.
 - **uberwarm2-winnr-https-seed-bridge.mjs** (code-3): Winnr HTTPS alternative submitting one approved seed without SMTP, inert without send capability, trusted readers and provider-confirmed identity.
 - **uberwarm2-winnr-readonly-observation-donor.mjs** (code-3): Read-only Winnr observation bridge using an injected client, requiring complete inventory pages and provider DNS timestamps; identity only, never clearance.
 - ○ **uberwarm2-zero-paid-cycle-gate.mjs** (code-3): Gate between the read-only five-minute cron monitor and a separately approved one-shot, requiring both operator controls for a single exact seed.

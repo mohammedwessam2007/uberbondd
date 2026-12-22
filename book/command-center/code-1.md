@@ -23,7 +23,7 @@ _111 lines · runs from a command · tested by autonomy-command-center-control.t
 - `AUTONOMY_COMMAND_CENTER_ISSUE` (line 4) = 604.
 - `AUTONOMY_PAUSE_LABEL` (line 5) = "uberbond-autonomy-paused".
 - `compileAutonomyCommand({ body, actor, repositoryOwner, authorAssociation, issueNumber })` (line 32): Builds autonomy command. _Answers:_ COMMAND_AUTHORIZED. _Reason codes and errors:_ command-center-issue-mismatch, repository-owner-command-required, github-owner-association-required, unsupported-or-nonexact-command.
-- `helpMarkdown()` (line 63): A 13-line calculation; read it in the source.
+- `helpMarkdown()` (line 63): Help markdown (13 lines, pure calculation).
 - `statusMarkdown({ status, paused, sourceCommit })` (line 77): _Answers:_ AVAILABLE, UNKNOWN.
 - Inner helpers: `zeroEffects`, `text`, `refusal`.
 
@@ -57,7 +57,7 @@ _74 lines · runs from a command · tested by command-center-2-policy.test.mjs_
 - `COMMAND_CENTER_MAX_CACHE_AGE_MS` (line 3) = 6 * 60 * 60 * 1000.
 - `COMMAND_CENTER_MAX_LIVE_AGE_MS` (line 4) = 5 * 60 * 1000.
 - `COMMAND_CENTER_GRAPH_LIMITS` (line 5) is a table: nodes, edges.
-- `sanitizeCommandCenterSnapshot(value, depth)` (line 10): A 13-line calculation; read it in the source.
+- `sanitizeCommandCenterSnapshot(value, depth)` (line 10): Sanitize command center snapshot (13 lines, pure calculation).
 - `buildLastGoodCache(status, { storedAt })` (line 24): Builds last good cache. _Gives back:_ schemaVersion, storedAt, sourceGeneratedAt, payload. _Reason codes and errors:_ status-object-required, valid-stored-at-required.
 - `classifyCachedSnapshot(cache, { now, maxAgeMs, maxFutureSkewMs })` (line 35): Sorts into a class: cached snapshot. _Answers:_ UNAVAILABLE, INVALID, CACHED_STALE, CACHED_LAST_GOOD.
 - `capSynapticGraph(preview, limits)` (line 45): _Gives back:_ nodes, edges, sourceNodeCount, sourceEdgeCount, truncated.
@@ -80,7 +80,7 @@ _83 lines · runs from a command · tested by command-center-2-policy.test.mjs_
 - `COMMAND_CENTER_UI_EVOLUTION_POLICY` (line 3) = "uberbond.command-center-ui-evolution.v1".
 - `COMMAND_CENTER_UI_PROMOTION_AUTHORITY` (line 4) = "REVIEW_PR_ONLY".
 - `uiEvolutionFingerprint(value)` (line 23): In code: `crypto.createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex')`
-- `normalizeUiBenchmark(input)` (line 27): Cleans and checks ui benchmark.
+- `normalizeUiBenchmark(input)` (line 27): Cleans and checks ui benchmark. In code: `const out = {}; for (const metric of METRICS) out[metric] = finite01(input?.[metric]); return out`
 - `scoreUiBenchmark(input)` (line 33): Scores ui benchmark.
 - `evaluateUiCandidate({ baseline, candidate, candidateId, evidenceRefs })` (line 39): Judges ui candidate. _Answers:_ ELIGIBLE_FOR_REVIEW_PR, REVERT_REVIEWED_SOURCE_CHANGE_AND_RESTORE_BASELINE_FINGERPRINT. _Reason codes and errors:_ candidate-id-required, truth-integrity-regression, accessibility-regression, weighted-score-regression.
 - `assertReviewOnlyPromotion(receipt)` (line 80): Insists on review only promotion. _Answers:_ ELIGIBLE_FOR_REVIEW_PR.
@@ -153,8 +153,8 @@ Builds and verifies integrity of runtime probe receipts identifying founder-ops 
 _178 lines · runs from a command · tested by founder-ops-runtime-probe.test.mjs, provider-neutral-runtime-acceptance.test.mjs_
 
 - `FOUNDER_OPS_RUNTIME_PROBE_VERSION` (line 4) = "uberbond.founder-ops-runtime-probe.v1.3".
-- `founderOpsRuntimeIdentity(runtime)` (line 46): A 9-line calculation; read it in the source.
-- `founderOpsTargetIdentity(targetUrl)` (line 56): A 4-line calculation; read it in the source.
+- `founderOpsRuntimeIdentity(runtime)` (line 46): Founder ops runtime identity (9 lines, pure calculation).
+- `founderOpsTargetIdentity(targetUrl)` (line 56): Founder ops target identity (4 lines, pure calculation).
 - `founderOpsRuntimeProbeReceiptPreimage(receipt)` (line 61): _Gives back:_ ok, schemaVersion, status, evidenceClass, receiptClass, sourceCommit, targetUrl, targetIdentity, runtimeIdentity (+10 more).
 - `verifyFounderOpsRuntimeProbeReceiptIntegrity(receipt)` (line 85): Checks founder ops runtime probe receipt integrity. _Uses:_ runtimeTransitionIdentityEquivalent.
 - `compileFounderOpsRuntimeProbeReceipt({ expectedSourceCommit, targetUrl, httpStatus, view, verifierRef, evidenceRef, providerCallObserved, observedAt, now })` (line 111): Convert one independently observed authenticated GET into the C17 receipt shape. _Answers:_ FOUNDER_OPS_RUNTIME_READ_INDEPENDENTLY_OBSERVED, OBSERVED_RUNTIME, FOUNDER_CONTROL_PLANE. _Reason codes and errors:_ exact-expected-source-commit-required, canonical-https-target-required, authenticated-founder-ops-http-200-required, provider-call-observation-required, founder-ops-read-only-view-required, control-plane-business-authority-must-be-none, runtime-source-commit-required (+12 more). _Uses:_ runtimeTransitionIdentityEquivalent.
@@ -214,7 +214,7 @@ _57 lines · runs from a command · tested by sovereign-founder-console.test.mjs
 
 - `SOVEREIGN_FOUNDER_CONSOLE_VERSION` (line 4) = "uberbond.sovereign-founder-console.v1.2".
 - `FOUNDER_CONSOLE_COMMANDS` (line 5) is a list: status, wake, pause, resume, verify, doctor.
-- `constantTimeTokenEqual(expected, supplied)` (line 10): A 5-line calculation; read it in the source.
+- `constantTimeTokenEqual(expected, supplied)` (line 10): Constant time token equal (5 lines, pure calculation).
 - `compileFounderConsoleBinding({ host, token })` (line 16): Builds founder console binding. _Answers:_ FOUNDER_CONSOLE_BINDING_REFUSED, FOUNDER_CONSOLE_LOOPBACK_ONLY, FOUNDER_CONSOLE_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ non-loopback-founder-console-requires-strong-token.
 - `parseFounderConsoleInput(input)` (line 25): Parses founder console input. _Answers:_ FOUNDER_CONSOLE_INPUT_REFUSED, CONTROL_COMMAND, FOUNDER_INTENT. _Reason codes and errors:_ founder-command-required.
 - `compileFounderConsoleSnapshot({ autonomyStatus, continuation, verifiedChange, localPromotion, releaseRequest, runtimeReceipt, latestIntent })` (line 41): Builds founder console snapshot. _Answers:_ FOUNDER_CONSOLE_SNAPSHOT, NO_AUTONOMY_PULSE_RECORDED, QUEUED.
@@ -229,7 +229,7 @@ _56 lines · runs from a command · tested by sovereign-founder-private-gateway.
 - `SOVEREIGN_FOUNDER_PRIVATE_GATEWAY_VERSION` (line 4) = "uberbond.sovereign-founder-private-gateway.v1".
 - `classifyFounderPrivateHost(value)` (line 9): Sorts into a class: founder private host.
 - `compileFounderPrivateGatewayBinding({ host, port, token })` (line 28): Builds founder private gateway binding. _Answers:_ LOOPBACK, FOUNDER_PRIVATE_GATEWAY_LOOPBACK_TEST_BINDING, FOUNDER_PRIVATE_GATEWAY_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ private-or-loopback-founder-gateway-host-required, valid-founder-private-gateway-port-required, founder-private-gateway-256-bit-token-required.
-- `founderGatewayTokenFromAuthorization(header)` (line 39): A 13-line calculation; read it in the source.
+- `founderGatewayTokenFromAuthorization(header)` (line 39): Founder gateway token from authorization (13 lines, pure calculation).
 - `founderGatewayAuthorized(expectedToken, authorizationHeader)` (line 53): _Uses:_ constantTimeTokenEqual.
 - Inner helpers: `fail`, `cleanHost`.
 

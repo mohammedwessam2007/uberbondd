@@ -108,7 +108,7 @@ Classifies legacy-vs-V9 decision pairs into six categories; LEGACY_DENY_V9_ALLOW
 _33 lines · runs in the server or worker · tested by omnia-v9-integration-compare.test.mjs, omnia-v9-reality-shadow-integration.test.mjs_
 
 - `classifyComparison({ legacyEligible, v9Status, v9Decision })` (line 16): Classifies one legacy-vs-V9 decision pair into exactly one of the six mandated comparison categories. This never resolves a disagreement — it only labels it. LEGACY_DENY_V9_ALLOW is the category that must block promotion until every instance is investigated. _Answers:_ V9_ERROR, V9_INCOMPLETE, BOTH_ALLOW, BOTH_DENY, LEGACY_ALLOW_V9_DENY, LEGACY_DENY_V9_ALLOW.
-- `isCriticalDisagreement(category)` (line 28): Tells whether it is critical disagreement.
+- `isCriticalDisagreement(category)` (line 28): Tells whether it is critical disagreement. In code: `category === 'LEGACY_DENY_V9_ALLOW'`
 
 ## [`src/omnia-v9/integrations/config.mjs`](../../src/omnia-v9/integrations/config.mjs)
 
@@ -117,9 +117,9 @@ Resolves OMNIA_V9_MODE env switch to off, compare or canary_null; unknown values
 _38 lines · runs in the server or worker · tested by omnia-v9-canary-failure-drills.test.mjs, omnia-v9-integration-config.test.mjs, omnia-v9-reality-shadow-failure-drills.test.mjs_
 
 - `resolveOmniaV9Mode(env)` (line 17): Resolves the OMNIA_V9_MODE integration switch. Unknown, empty, or malformed values resolve to 'off', never to an enforcing or ambiguous state. This is the only place V9 integration mode is decided; no runtime code (including V9's own learning/policy layers) may set or promote this value — it is read once from process.env by whatever process wires the outbound hook. 'canary_null' is the one mode in which V9 is author…
-- `isOmniaV9Active(mode)` (line 24): Tells whether it is omnia v9 active.
-- `isOmniaV9CompareMode(mode)` (line 28): Tells whether it is omnia v9 compare mode.
-- `isOmniaV9CanaryNullMode(mode)` (line 32): Tells whether it is omnia v9 canary null mode.
+- `isOmniaV9Active(mode)` (line 24): Tells whether it is omnia v9 active. In code: `mode === 'shadow' || mode === 'compare'`
+- `isOmniaV9CompareMode(mode)` (line 28): Tells whether it is omnia v9 compare mode. In code: `mode === 'compare'`
+- `isOmniaV9CanaryNullMode(mode)` (line 32): Tells whether it is omnia v9 canary null mode. In code: `mode === 'canary_null'`
 - `OMNIA_V9_ALLOWED_MODES` (line 36) is a list of 1.
 - `OMNIA_V9_DEFAULT_MODE` (line 37) is worked out when the module loads.
 

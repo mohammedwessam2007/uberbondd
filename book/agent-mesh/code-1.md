@@ -244,7 +244,7 @@ Begin/finish cycle receipts with redacted reason codes, detection and reconcilia
 _463 lines · runs in the server or worker · tested by agent-mesh-abandoned-cycle-reconciliation.test.mjs, agent-mesh-control-plane.test.mjs, agent-mesh-cycle-receipt-concurrency.test.mjs +11_
 
 - `AGENT_MESH_CYCLE_RECEIPT_VERSION` (line 5) = "agent-mesh-cycle-receipt-1.6.0".
-- `supportsAgentMeshCycleReceipts(store)` (line 145): A 5-line calculation; read it in the source.
+- `supportsAgentMeshCycleReceipts(store)` (line 145): Supports agent mesh cycle receipts (5 lines, pure calculation).
 - `deriveAgentMeshCycleId(occurrenceKey)` (line 155): Works out agent mesh cycle id. _Reason codes and errors:_ scheduler-occurrence-key-required, scheduler-occurrence-key-too-long.
 - `beginAgentMeshCycleReceipt({ store, occurrenceKey, startedAt, sourceCommit, policyVersions, workers, configuration })` (line 208): _Answers:_ CONFIGURED. _Reason codes and errors:_ invalid-cycle-receipt-timestamp, scheduler-occurrence-identity-conflict, durable-cycle-receipt-store-required.
 - `finishAgentMeshCycleReceipt({ store, cycleId, startedAt, finishedAt, sourceCommit, policyVersions, status, reasonCodes, firstSweep, workers, secondSweep })` (line 254): _Gives back:_ duplicate, receipt. _Reason codes and errors:_ valid-cycle-id-required, terminal-cycle-status-required, cycle-start-receipt-required-before-terminal, scheduler-occurrence-identity-conflict, scheduler-occurrence-start-time-conflict, scheduler-occurrence-finished-before-start, invalid-cycle-receipt-timestamp (+2 more).

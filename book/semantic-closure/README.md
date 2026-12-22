@@ -28,8 +28,8 @@ Nothing on its own. The simple version is in the finish lists: a step counts as 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs … semantic-test-title-evidence.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: sovereign-cut-set-audit.mjs … terminal-realization.mjs | 2.1k |
+| [code-1.md](code-1.md) | every function explained: 63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs … semantic-reuse-foundry.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: semantic-test-title-evidence.mjs … terminal-realization.mjs | 2.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.4k |
 
 ## Connections
@@ -67,7 +67,7 @@ Nothing on its own. The simple version is in the finish lists: a step counts as 
 - ○ **semantic-recovery-surface.mjs** (code-1): Detects concrete recovery surfaces in semantic requirements.
 - ○ **semantic-requirement-tribunal.mjs** (code-1): Infers semantic requirement classes and compiles the requirement tribunal.
 - ● **semantic-reuse-foundry.mjs** (code-1): Partial evaluation, specialization verification, verified semantic e-graph with order-independent canonical identity and microcode verdicts.
-- ○ **semantic-test-title-evidence.mjs** (code-1): Recognizes hostile and recovery test titles already bound to requirement rows.
+- ○ **semantic-test-title-evidence.mjs** (code-2): Recognizes hostile and recovery test titles already bound to requirement rows.
 - ○ **sovereign-cut-set-audit.mjs** (code-2): Compiles audit of sovereign cut IDs by cut class.
 - ○ **terminal-convergence-adjudicator.mjs** (code-2): Selects verified survivors and adjudicates a frozen gate.
 - ○ **terminal-convergence-engine.mjs** (code-2): Compiles terminal convergence plan across Uber organs.

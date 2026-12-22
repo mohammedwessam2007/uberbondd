@@ -34,7 +34,7 @@ _48 lines · runs from a command · tested by ubermind-cortex.test.mjs_
 
 - `readCore(noeticDir)` (line 10): Reads core. _Reason codes and errors:_ data/core.js did not call NOETIC_LOAD(. _Touches:_ files (reads).
 - `buildCortexData(core, shardRows)` (line 18): shardRows(r) -> [[id, text, ref], …] for a work, or null; when given, each work gets a topic signature. _Gives back:_ version, total, firstPassage, counts, regions, areas, nodes, works, links (+2 more). _Uses:_ AREAS, areaOfWork, workTopics.
-- `cortexLoader(data)` (line 37): A 1-line calculation; read it in the source.
+- `cortexLoader(data)` (line 37): Cortex loader (one long line, pure calculation).
 
 ## [`scripts/ubermind-hook.mjs`](../../scripts/ubermind-hook.mjs)
 

@@ -28,8 +28,8 @@ Copy the method, not the tasks. NEU205 already did this well with sealed questio
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: nullstar-cognitive-solvers.mjs … nullstar-omega-denominator.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: nullstar-omega-evidence-reuse.mjs … nullstar-baselines-v2.mjs | 8.7k |
+| [code-1.md](code-1.md) | every function explained: nullstar-cognitive-solvers.mjs … nullstar-omega-denominator.mjs | 8.9k |
+| [code-2.md](code-2.md) | every function explained: nullstar-omega-evidence-reuse.mjs … nullstar-baselines-v2.mjs | 8.8k |
 | [code-3.md](code-3.md) | every function explained: nullstar-branch-debt.mjs … nullstar-stranded-supersession.mjs | 8.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.7k |
 | [papers-1.md](papers-1.md) | the documents | 300 |

@@ -42,7 +42,7 @@ _81 lines · runs from a command · tested by avengers-frontier-execution-guard.
 
 - `FRONTIER_SIMULATION_EXECUTOR_VERSION` (line 3) = "uberbond.frontier-simulation-executor-1.0.0".
 - `createFrontierSimulationExecutorFactory({ responses })` (line 46): This is the only production-module seam that may execute a synthetic frontier admission. It cannot accept fetch, callbacks, endpoints, credentials or arbitrary executors. It returns only predeclared in-memory results and therefore cannot create network/provider side effects. _Answers:_ CONFIRMED_FAILURE, COMPLETED, REQUEST_BODY_ATTESTED. _Reason codes and errors:_ valid-simulation-task-and-budget-required, frontier-simulation-response-not-scripted, complete frontier simulation worker required, bounded frontier simulation responses required, simulation response object required:, simulation response task/cost invalid:, simulation response result too large: (+1 more).
-- `isFrontierSimulationExecutorFactory(value)` (line 78): Tells whether it is frontier simulation executor factory.
+- `isFrontierSimulationExecutorFactory(value)` (line 78): Tells whether it is frontier simulation executor factory. In code: `typeof value === 'function' && simulationFactories.has(value)`
 - Inner helpers: `text`, `integer`, `clone`, `bytes`, `digest`, `normalizeResponses`.
 
 ## [`src/frontier-source-coverage.mjs`](../../src/frontier-source-coverage.mjs)

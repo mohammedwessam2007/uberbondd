@@ -137,13 +137,13 @@ Seeded deterministic DAG generator and hash pick helpers using capability topolo
 
 _1 lines · runs from a command_
 
-- `h(x)` (line 1): A 1-line calculation; read it in the source.
-- `graph(seed, size, maxParents)` (line 1): A 1-line calculation; read it in the source.
+- `h(x)` (line 1): H (one long line, pure calculation).
+- `graph(seed, size, maxParents)` (line 1): Graph (one long line, pure calculation).
 - `topo(rows)` (line 1): _Gives back:_ order, waves, depth.
 - `parents(rows)` (line 1): In code: `Object.fromEntries(rows.map(r=>[r.id,r.dependencies]));`
 - `children(rows)` (line 1): In code: `const c=Object.fromEntries(rows.map(r=>[r.id,[]]));for(const r of rows)for(const d of r.dependencies)c[d].push(r.id);for(const v of Object.values(c))v.sort();return c`
 - `makeBreadthWorkload({ slug, seed, familyIndex })` (line 1): Makes breadth workload. _Gives back:_ slug, seed, rows, queries.
-- `runBreadthWorkload(w, semantic, { compiled })` (line 1): Runs breadth workload.
+- `runBreadthWorkload(w, semantic, { compiled })` (line 1): Runs breadth workload. In code: `const cached=compiled?computeCapabilityTopology(w.rows):null,out=[];for(const q of w.queries)out.push(semantic(w.rows,compiled?cached:topo(w.rows),w.seed,q));return out`
 - `digest(v)` (line 1): In code: `crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');`
 
 ## [`scripts/c21-critical-dimension-evaluator.mjs`](../../scripts/c21-critical-dimension-evaluator.mjs)

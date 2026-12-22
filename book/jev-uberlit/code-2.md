@@ -4,6 +4,15 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs)
+
+Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. **For:** evidence of zero-spend Oracle host activation.
+
+_31 lines · runs from a command · `npm run oracle:record-free-evidence`_
+
+- When run: _Answers:_ FOUNDER_OR_AUTHORIZED_COWORK_BROWSER_SESSION. _Reason codes and errors:_ explicit-always-free-observation-required, bounded-oracle-console-source-ref-required, zero-incremental-cost-observation-required. _Touches:_ files (writes); settings (UBERLIT_ROOT).
+- Inner helpers: `arg`, `flag`.
+
 ## [`scripts/sovereign-24x7-acceptance.mjs`](../../scripts/sovereign-24x7-acceptance.mjs)
 
 Acceptance script observing the three UberLit systemd services over a time window and checking they stay running. **For:** 24/7 acceptance probe for the UberLit host.
@@ -19,7 +28,7 @@ _47 lines · runs from a command_
 
 _96 lines · runs from a command_
 
-- When run: accepts `--porcelain`, `--untracked-files`, `--kill-who`, `--signal`. _Answers:_ LIVE_WEALTH_ADVANCING, DEAD_CHILD, DEGRADED_STALE_WEALTH_RECEIPT, UBERLIT_24X7_STATE_MACHINE_SMOKE_PASSED, UBERLIT_24X7_SMOKE_PASSED. _Reason codes and errors:_ rev-parse. _Uses:_ diagnoseUberLitRuntime, readUberLitPointer. _Touches:_ files (writes); another program; settings (UBERLIT_ROOT).
+- When run: accepts `--porcelain`, `--untracked-files`, `--kill-who`, `--signal`. _Answers:_ LIVE_WEALTH_ADVANCING, DEAD_CHILD, DEGRADED_STALE_WEALTH_RECEIPT, UBERLIT_24X7_STATE_MACHINE_SMOKE_PASSED, UBERLIT_24X7_SMOKE_PASSED, UBERLIT_24X7_SIMULATION_FAILED, UBERLIT_24X7_LIVENESS_RECEIPT_MISSING (+7 more). _Reason codes and errors:_ rev-parse. _Uses:_ diagnoseUberLitRuntime, readUberLitPointer. _Touches:_ files (writes); another program; settings (UBERLIT_ROOT).
 - Inner helpers: `has`, `arg`, `sleep`, `sh`, `readJson`, `atomicJson`, `fail`, `simulateStateMachine`, `serviceState`, `sample`, `waitHealthy`.
 
 ## [`scripts/uberlit-build-uberbond.mjs`](../../scripts/uberlit-build-uberbond.mjs)

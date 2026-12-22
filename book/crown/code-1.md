@@ -23,7 +23,7 @@ _100 lines · runs in the server or worker · tested by certified-frontier-resid
 
 - `sourceDigest(source)` (line 7): _Reason codes and errors:_ string-source-required.
 - `buildExactAnchors(source, ranges)` (line 12): Builds exact anchors. _Gives back:_ id, startByte, endByte, excerpt, excerptHash. _Reason codes and errors:_ bounded-source-ranges-required, valid-byte-range-required, range-splits-utf8-codepoint.
-- `residualPacketHash(packet)` (line 24): A 11-line calculation; read it in the source.
+- `residualPacketHash(packet)` (line 24): Residual packet hash (11 lines, pure calculation).
 - `verifyCertifiedFrontierResidual({ source, packet, coverageAuthority, currentCoverageContext, now })` (line 38): This verifier deliberately proves only exact source binding and independently certified coverage. It does NOT infer that a compressor preserved semantics. _Answers:_ FULL_CONTEXT_CROWN_REQUIRED, CERTIFIED_FRONTIER_RESIDUAL, INDEPENDENT_COVERAGE_AUTHORITY_PLUS_EXACT_SOURCE_BINDING. _Reason codes and errors:_ residual-packet-required, source-hash-mismatch, quality-and-obligation-hashes-required, bounded-evidence-required, candidate-required, unique-anchor-id-required, anchor-range-invalid (+10 more).
 - `crownResidualMessages({ packet, verification })` (line 93): _Reason codes and errors:_ verified-current-residual-required.
 - Inner helpers: `sha256`, `digest`, `plain`.
@@ -116,7 +116,7 @@ Validates Crown replacement authority by a replacement key. **For:** authorize r
 _11 lines · runs in the server or worker · tested by crown-financial-replacement.test.mjs_
 
 - `REPLACEMENT_KEY` (line 1) = "infinite_opus_crown_replacement_20261001_r1".
-- `validReplacementAuthority(a, now)` (line 2): A 9-line calculation; read it in the source.
+- `validReplacementAuthority(a, now)` (line 2): Valid replacement authority (9 lines, pure calculation).
 
 ## [`src/crown-resume-checkpoint.mjs`](../../src/crown-resume-checkpoint.mjs)
 
@@ -129,7 +129,7 @@ _92 lines · runs in the server or worker · tested by crown-interrupted-recover
 - `INTERRUPTED_RESUME_KEY` (line 6) = "infinite_opus_crown_resume_20261002_r3".
 - `INTERRUPTED_GENERATION` (line 7) = "gen-1790900587-TKEqsFrik1iupnf4Ljrd".
 - `crownResumeKeys(a)` (line 8): In code: `a?.attemptKey===INTERRUPTED_RESUME_KEY?{attemptKey:INTERRUPTED_RESUME_KEY,sourceKey:RESUME_KEY}:{attemptKey:RESUME_KEY,sourceKey:SOURCE_KEY}`
-- `validCrownResumeAuthority(a, now)` (line 12): A 8-line calculation; read it in the source.
+- `validCrownResumeAuthority(a, now)` (line 12): Valid crown resume authority (8 lines, pure calculation).
 - `recoverInterruptedCrownCheckpoint(state, { key, originalState })` (line 22): Prepare only the exact two missing edges. This function creates no authority and requires either an exact bill or a full-reserve UNKNOWN-charge quarantine before opening sealed payloads. _Answers:_ RECONCILED_BILL_ONLY_NO_RETAINED_ANSWER, UNKNOWN_CHARGE_MAX_RESERVE_QUARANTINED. _Reason codes and errors:_ exact-interrupted-failure-required, fully-reconciled-or-max-reserved-interrupted-billing-required, fully-reconciled-interrupted-billing-required, interrupted-billing-identity-drift, interrupted-spend-total-drift, exact-three-answer-checkpoint-required, interrupted-answer-trust-pin-refused (+1 more). _Uses:_ openCrownCheckpoint, verifyCrownProviderModel.
 - `recoverCrownResumeCheckpoint(state, { key })` (line 69): Recovers crown resume checkpoint. _Gives back:_ tasks, answers, calls, taskCommitment, inheritedSpendUsd, custodianGenerationId. _Reason codes and errors:_ exact-paid-failure-required, fully-reconciled-prior-billing-required, exact-prior-generations-required, exact-partial-checkpoint-required, sealed-task-commitment-drift, prior-answer-trust-pin-refused. _Uses:_ openCrownCheckpoint, verifyCrownProviderModel.
 - Inner helpers: `hash`.

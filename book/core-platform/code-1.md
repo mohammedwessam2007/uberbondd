@@ -83,7 +83,7 @@ _141 lines · runs in the server or worker · tested by first-cash-canary-packet
 - `SECRET_VALUE_PATTERNS` (line 22) is a list of 14. Value shapes that are credentials wherever they appear. The \b anchors matter: without them an ordinary generated identifier that happens to contain "sk-" as a substring -- a taskId like "e2e-task-1787174626471" contains "sk-1787174626471" -- reads as a secret.
 - `SECRET_KEY_PATTERN` (line 81) is worked out when the module loads. Key names that have no legitimate non-credential meaning.
 - `SECRET_ASSIGNMENT_PATTERN` (line 87) is worked out when the module loads. Named environment variables worth redacting on sight when they appear as assignments. Case-insensitive: the names are conventionally uppercase in an environment file and conventionally lowercase in a config file or a shell export, and only the uppercase spelling was matched.
-- `containsSecretValue(value)` (line 114): A 13-line calculation; read it in the source.
+- `containsSecretValue(value)` (line 114): Contains secret value (13 lines, pure calculation).
 - `redactSecrets(value)` (line 129): Replace anything credential-shaped with a marker, for logs and receipts.
 - Inner helpers: `decodesToSecret` (A credential that arrives base64-wrapped. Twenty-five of twenty-six shapes were caught directly; this was the one that walked thr…).
 
@@ -127,17 +127,17 @@ _33 lines · runs in the server or worker_
 
 - `sleep(ms)` (line 3): In code: `new Promise(resolve => setTimeout(resolve, ms));`
 - `now()` (line 4): In code: `new Date().toISOString();`
-- `id(prefix)` (line 5): A 1-line calculation; read it in the source.
+- `id(prefix)` (line 5): Id (one long line, pure calculation).
 - `clamp(n, min, max)` (line 6): In code: `Math.max(min, Math.min(max, Number(n) || 0));`
 - `safeJson(text, fallback)` (line 7): In code: `try { return JSON.parse(text); } catch { return fallback; }`
 - `normalizeDomain(input)` (line 8): Cleans and checks domain.
 - `absoluteUrl(href, base)` (line 14): In code: `try { return new URL(href, base).href; } catch { return ''; }`
-- `stripHtml(html)` (line 15): A 6-line calculation; read it in the source.
+- `stripHtml(html)` (line 15): Strip html (6 lines, pure calculation).
 - `uniq(arr)` (line 21): In code: `[...new Set(arr.filter(Boolean))];`
 - `emailRx` (line 22) is worked out when the module loads.
-- `isEmail(value)` (line 23): Tells whether it is email.
-- `csvEscape(value)` (line 24): A 4-line calculation; read it in the source.
-- `redact(value)` (line 28): A 5-line calculation; read it in the source.
+- `isEmail(value)` (line 23): Tells whether it is email. In code: `.test(String(value || '').trim());`
+- `csvEscape(value)` (line 24): Csv escape (4 lines, pure calculation).
+- `redact(value)` (line 28): Redact (5 lines, pure calculation).
 
 ## [`worker.mjs`](../../worker.mjs)
 

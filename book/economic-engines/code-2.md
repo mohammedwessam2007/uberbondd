@@ -74,7 +74,7 @@ _110 lines · runs from a command · tested by economic-asset-atlas.test.mjs_
 - `classifyPath(file, indexRecord, genome)` (line 37): Sorts into a class: path. _Answers:_ INTERNAL_LEVERAGE, UNKNOWN_NEEDS_EVIDENCE.
 - `ideaDisposition(record)` (line 47): Founder ideas: disposition follows the wealth atlas's own two fields; nothing is inferred from the title. _Answers:_ ECONOMICALLY_IRRELEVANT_AT_THIS_STAGE, FUTURE_RESEARCH_OPTION, INDIRECT_ENABLER, DIRECT_CANDIDATE_UNVALIDATED, PRODUCT_COMBINATION_CANDIDATE.
 - `buildAtlas(root, { trackedFiles })` (line 56): Builds atlas. _Gives back:_ paths, ideas, coverage. _Touches:_ files (reads); another program.
-- `render({ paths, ideas, coverage })` (line 85): A 7-line calculation; read it in the source.
+- `render({ paths, ideas, coverage })` (line 85): Render (7 lines, pure calculation).
 - Inner helpers: `idOf`.
 
 ## [`scripts/founder-economic-mission-pulse.mjs`](../../scripts/founder-economic-mission-pulse.mjs)

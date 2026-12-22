@@ -4,6 +4,62 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java)
+
+Reads an owner-selected stream once.
+
+_72 lines_
+
+- `class GgufReferenceValidator` (line 12): Reads an owner-selected stream once. It neither copies model weights nor starts inference.
+- `class Receipt` (line 15): receipt
+- `class Result` (line 22): result
+  - `metadata()` (line 25): metadata
+  - `verify(source, expected, cancelled, progress)` (line 27): verify
+
+## [`neu205-one/tools/grade_probe_eval.py`](../../neu205-one/tools/grade_probe_eval.py)
+
+Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection).
+
+_59 lines_
+
+- When run: accepts --probes, --predictions, --show-failures, --verbose. Uses argparse, collections.
+- `norm(s)` (line 18): norm
+- `verdict(probe, row)` (line 23): verdict
+- `main()` (line 32): main
+
+## [`neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java)
+
+In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained).
+
+_80 lines_
+
+- `class Hub` (line 16): In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained). Turn timings are software timestamps, NOT acoustic measurements.
+  - `attach(v)` (line 31): attach
+  - `detach(v)` (line 32): detach
+  - `state(s, d)` (line 34): state
+  - `reply(q, a, c, k)` (line 39): reply
+  - `level(rms, noise, speech)` (line 44): level
+  - `diag(k, v)` (line 48): diag
+  - `notice(text)` (line 51): Short user-visible notice (e.g. "Didn't catch that"); does not change state.
+  - `turn(asrMs, resolveMs, ttsQueueMs, estEndToVoiceMs)` (line 54): asr, resolve, ttsQueue, estimated speech-end -> TTS-start (all ms).
+  - `report()` (line 59): report
+
+## [`neu205-one/tools/ilo_questions.py`](../../neu205-one/tools/ilo_questions.py)
+
+Turn the book's printed ILO bullets into spoken-style questions (held-out evaluation).
+
+_31 lines_
+
+- When run: plain script.
+
+## [`neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java)
+
+Owner-initiated SAF imports only.
+
+_62 lines_
+
+- `class ImportController` (line 17): Owner-initiated SAF imports only. No permissions or companion files are modified.
+
 ## [`neu205-one/core/src/main/java/ai/neu205/one/core/KnowledgeBase.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/KnowledgeBase.java)
 
 Owner-private study pack: verbatim book units grouped by topic, with an inverted index.
@@ -31,6 +87,7 @@ Fixed owner-opted Termux companion entrypoint.
 
 _97 lines_
 
+- When run: Uses contextlib, bridge.
 - `occupied(port)` (line 12): occupied
 - `owned_model_env()` (line 16): owned model env
 - `start_qwen_if_authorized(private, brain)` (line 21): Starts qwen if authorized.
@@ -98,6 +155,7 @@ Summarize owner-observed acoustic measurements; never infer sound from TTS callb
 
 _36 lines_
 
+- When run: accepts observations. Uses argparse, statistics.
 - `summarize(rows)` (line 10): summarize
 
 ## [`neu205-one/backend/memory_tools_v11.py`](../../neu205-one/backend/memory_tools_v11.py)
@@ -205,6 +263,7 @@ Normalize an unsigned APK before zipalign/signing.
 
 _41 lines_
 
+- When run: accepts unsigned_input, unsigned_output, --epoch. Uses argparse, datetime, zipfile.
 - `normalize(source, destination, epoch)` (line 9): normalize
 
 ## [`neu205-one/tools/PackSigner.java`](../../neu205-one/tools/PackSigner.java)
@@ -222,6 +281,7 @@ Make a Whisper ONNX encoder accept < 3000 mel frames (whisper.cpp 'audio_ctx' id
 
 _47 lines_
 
+- When run: Uses onnx.
 - `patch(src, dst)` (line 15): patch
 
 ## [`neu205-one/app/src/main/java/ai/neu205/one/app/PhoneSpeaker.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/PhoneSpeaker.java)
@@ -239,6 +299,7 @@ Read-only actual GGUF verification; writes a new owner-only deployment receipt.
 
 _18 lines_
 
+- When run: accepts model, --out. Uses argparse, frozen_gguf_identity.
 - `main()` (line 9): main
 
 ## [`neu205-one/tools/probe_eval.py`](../../neu205-one/tools/probe_eval.py)
@@ -247,6 +308,7 @@ Score the NEU205 engine on independently written book probes.
 
 _51 lines_
 
+- When run: plain script.
 
 ## [`neu205-one/tools/publication_scan.py`](../../neu205-one/tools/publication_scan.py)
 
@@ -254,6 +316,7 @@ Conservative code-publication guard; emits filenames/reasons, never secret value
 
 _42 lines_
 
+- When run: accepts --root, --files. Uses argparse.
 - `scan(root, paths)` (line 14): scan
 
 ## [`neu205-one/retrieval/qwen_eval.py`](../../neu205-one/retrieval/qwen_eval.py)
@@ -264,6 +327,7 @@ Qwen grounded-answer benchmark (host).
 
 _170 lines_
 
+- When run: accepts --gguf, --work, --probes, --split, --evidence, --k, --limit, --threads, --retriever, --colbert-dir (+7 more). Uses argparse, bm25, tournament.
 - `prompt_messages(question, passages)` (line 26): prompt messages
 - `sentence_evidence(question, cands, budget_words)` (line 35): Compact evidence: best-matching verbatim sentences from the top chunks, within a word budget. Score = IDF-free term coverage of the question in the sentence + small rank prior. Never edits text.
 - `main()` (line 60): main
@@ -289,6 +353,7 @@ Run questions through the PRODUCTION Brain (real PDF hash, real 299-page corpus,
 
 _87 lines_
 
+- When run: accepts --, --qwen-url, --mode, --response-mode, --active-memory, --memory-tools, --word-budget, --limit. Uses argparse, bridge, evidence_adapter.
 - `make_brain(a)` (line 20): Makes brain.
 - `ask(b, rid, question, mode, response_mode)` (line 31): ask
 - `main()` (line 51): main
@@ -299,6 +364,7 @@ Register owner-approved visual source custody; never invent diagram interpretati
 
 _48 lines_
 
+- When run: accepts --file, --expected-sha256, --source-reference, --rights, --digital-page, --out. Uses argparse, hashlib, shutil.
 - `main()` (line 13): main
 
 ## [`neu205-one/retrieval/rescore.py`](../../neu205-one/retrieval/rescore.py)
@@ -307,6 +373,7 @@ Re-score qwen_eval outputs with a stem-level lenient matcher alongside the stric
 
 _23 lines_
 
+- When run: Uses bm25.
 
 ## [`neu205-one/tools/run_frozen_predictions.py`](../../neu205-one/tools/run_frozen_predictions.py)
 
@@ -314,6 +381,7 @@ Freeze real local Qwen predictions without opening an evaluation key or assignin
 
 _114 lines_
 
+- When run: accepts --questions, --sealed-key-sha256, --assets, --model-identity, --out, --memory-mode, --active-memory, --active-memory-manifest, --word-budget, --mode (+1 more). Uses argparse, hashlib, bridge.
 - `sha(path)` (line 15): sha
 - `questions(path)` (line 19): questions
 - `main()` (line 37): main
@@ -335,6 +403,7 @@ Source-only integrity and human-grade arithmetic.
 
 _291 lines_
 
+- When run: accepts --, --development-cutoff, --preregistration, --manifest, --target-supported, --target-unsupported. Uses argparse, collections, datetime, hashlib, subprocess.
 - `digest(path)` (line 17): digest
 - `read_jsonl(path)` (line 21): Reads jsonl.
 - `read_predictions(path)` (line 29): Reads predictions.
@@ -363,6 +432,7 @@ Owner-opted, fixed-path RUN_COMMAND target. No arguments and no arbitrary shell 
 
 _17 lines_
 
+- When run: 12 simple shell lines.
 
 ## [`neu205-one/android/app/src/main/java/ai/neu205/one/StreamingUtf8.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/StreamingUtf8.java)
 
@@ -378,6 +448,7 @@ Host tests for the pure-Java core. Usage: tools/test_core.sh [private/kb.json pr
 
 _10 lines_
 
+- When run: uses javac, java.
 
 ## [`neu205-one/core/src/main/java/ai/neu205/one/core/Text.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/Text.java)
 
@@ -402,6 +473,7 @@ Retrieval tournament over independently authored book probes (see docs/PREREGIST
 
 _143 lines_
 
+- When run: Uses numpy, bm25, encoders.
 - `norm(s)` (line 16): norm
 - `gold_chunks(probe, chunks, ntexts)` (line 20): gold chunks
 - `EdgeColbertMax(q, d)` (line 32): edge colbert max
@@ -415,6 +487,7 @@ Strict, offline aggregate triage of an already-reviewed NEU205 evaluation.
 
 _94 lines_
 
+- When run: accepts aggregate. Uses argparse.
 - `integer(n, name)` (line 19): integer
 - `duration(n, name)` (line 25): duration
 - `assess(receipt)` (line 31): assess
@@ -524,6 +597,7 @@ Reference Whisper (HF/transformers.js ONNX export) runner for host benchmarking.
 
 _205 lines_
 
+- When run: Uses numpy, onnxruntime.
 - `mel_filters(n_mels)` (line 20): mel filters
   - `hz_to_mel(f)` (line 23): hz to mel
   - `mel_to_hz(m)` (line 31): mel to hz
@@ -572,6 +646,7 @@ Python script in neu205-one/tools.
 
 _22 lines_
 
+- When run: Uses whisper_host, asr_bench.
 
 ## [`neu205-one/core/src/main/java/ai/neu205/one/evidence/WordPiece.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/WordPiece.java)
 
@@ -590,6 +665,7 @@ Minimal zipalign: rewrite an APK so every STORED entry's data starts on a 4-byte
 
 _44 lines_
 
+- When run: plain script.
 - `align(src, dst)` (line 10): align
 
 ## [`.github/workflows/neu205-codex-v11.yml`](../../.github/workflows/neu205-codex-v11.yml)

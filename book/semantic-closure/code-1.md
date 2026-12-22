@@ -88,8 +88,8 @@ Recomputes digests for execution-leaf graph receipts, binding the concurrency pr
 _40 lines · runs from a command · tested by blackout-first-compute-planner.test.mjs, current-truth-regeneration.test.mjs, finite-closure-tribunal.test.mjs +1_
 
 - `EXECUTION_LEAF_GRAPH_RECEIPT_DIGEST_VERSION` (line 3) = "uberbond.execution-leaf-graph-receipt-digest.v1.2".
-- `recomputeExecutionLeafGraphDigest(graph)` (line 7): A 17-line calculation; read it in the source.
-- `recomputeCanonicalExecutionBindingDigest(binding)` (line 25): A 15-line calculation; read it in the source.
+- `recomputeExecutionLeafGraphDigest(graph)` (line 7): Recompute execution leaf graph digest (17 lines, pure calculation).
+- `recomputeCanonicalExecutionBindingDigest(binding)` (line 25): Recompute canonical execution binding digest (15 lines, pure calculation).
 - Inner helpers: `digest`.
 
 ## [`src/execution-leaf-graph.mjs`](../../src/execution-leaf-graph.mjs)
@@ -102,7 +102,7 @@ _347 lines · runs from a command · tested by execution-leaf-continuation-paral
 - `REQUIREMENT_DISPOSITIONS` (line 5) is a list: OWNED_INTERNAL, OWNED_EXTERNAL, OWNED_ELAPSED, OPEN_ENDED_FRONTIER, SUPERSEDED_WITH_PROOF.
 - `EXECUTION_LEAF_KINDS` (line 13) is a list: IMPLEMENTATION, VERIFICATION, BOUNDARY, INTEGRATION, RUNTIME, RECOVERY.
 - `compileExecutionLeafGraph({ sourceCommit, requirements, leaves })` (line 188): Builds execution leaf graph. _Answers:_ SUPERSEDED_WITH_PROOF, ZERO_ORPHAN_EXECUTION_LEAF_GRAPH_COMPILED. _Reason codes and errors:_ valid-source-commit-required, at-least-one-requirement-required, at-least-one-execution-leaf-required, every-requirement-needs-id, every-leaf-needs-id, requirement-ids-must-be-unique, leaf-ids-must-be-unique (+1 more).
-- `requirementsFromCoverageRows(rows, ownership)` (line 332): A 15-line calculation; read it in the source.
+- `requirementsFromCoverageRows(rows, ownership)` (line 332): Requirements from coverage rows (15 lines, pure calculation).
 - Inner helpers: `text`, `unique`, `digest`, `fail`, `normalizeRequirement`, `normalizeLeaf`, `topologicalAnalysis`, `conflictFreeBounds`.
 
 ## [`src/finite-closure-tribunal.mjs`](../../src/finite-closure-tribunal.mjs)
@@ -239,7 +239,7 @@ _32 lines · runs from a command · tested by semantic-recovery-surface-classifi
 
 - `SEMANTIC_RECOVERY_SURFACE_VERSION` (line 1) = "uberbond.semantic-recovery-surface.v1.3".
 - `detectConcreteRecoverySurfaces(sourceText)` (line 20): Detects concrete recovery surfaces. _Reason codes and errors:_ surface-5.
-- `hasConcreteRecoverySurface(sourceText)` (line 29): Tells whether it has concrete recovery surface.
+- `hasConcreteRecoverySurface(sourceText)` (line 29): Tells whether it has concrete recovery surface. In code: `detectConcreteRecoverySurfaces(sourceText).length > 0`
 - Inner helpers: `hasImportedChildProcessFork`.
 
 ## [`src/semantic-requirement-tribunal.mjs`](../../src/semantic-requirement-tribunal.mjs)
@@ -250,7 +250,7 @@ _122 lines · runs from a command · tested by semantic-requirement-tribunal.tes
 
 - `SEMANTIC_REQUIREMENT_TRIBUNAL_VERSION` (line 4) = "uberbond.semantic-requirement-tribunal.v1.3".
 - `SEMANTIC_REQUIREMENT_CLASSES` (line 5) is a list: FINITE_BEHAVIOR, STRUCTURAL_CONSTITUTION, EXTERNAL, ELAPSED, OPEN_ENDED_FRONTIER.
-- `inferSemanticRequirementClass(row, explicit)` (line 24): A 9-line calculation; read it in the source.
+- `inferSemanticRequirementClass(row, explicit)` (line 24): Infer semantic requirement class (9 lines, pure calculation).
 - `compileSemanticRequirementTribunal({ coverage, contracts })` (line 80): Builds semantic requirement tribunal. _Answers:_ SEMANTIC_ZERO_ORPHAN_REQUIREMENTS_VERIFIED. _Reason codes and errors:_ exact-canonical-coverage-required, exact-source-commit-required, canonical-requirements-required, unique-canonical-requirement-ids-required, unique-semantic-contract-ids-required, semantic-orphan-requirements-remain, floating-semantic-contracts-remain (+1 more).
 - Inner helpers: `text`, `uniq`, `stable`, `digest`, `fail`, `meaningReasons`, `finiteReasons`, `structuralReasons`, `boundaryReasons`.
 
@@ -268,13 +268,3 @@ _123 lines · runs in the server or worker · tested by infinite-opus-live-closu
 - `microcodeVerdict(program)` (line 50): _Answers:_ MICROCODE_PAGE_FAULT, MICROCODE_EXACT_SUBSET, BOUNDED_ONLY.
 - `compileVerifiedSemanticCanonicalizer({ expressions, rewriteReceipts, rewriteTrustPins, qualityContractHash, crownRevision, sourceDependencies, invalidators, now })` (line 56): Builds verified semantic canonicalizer. _Answers:_ SEMANTIC_CANONICALIZER_REFUSED, VERIFIED_SEMANTIC_CANONICALIZER_COMPILED, NO_VERIFIED_REWRITE_IDENTITY, ALREADY_CANONICAL, E2_VERIFIED_TRANSFORMATION_ONLY, E2_CANONICALIZED. _Reason codes and errors:_ bounded-expressions-and-trust-pins-required, quality-and-crown-binding-required, current-dependency-and-invalidator-state-required, unique-valued-expression-required, duplicate-exact-value-expression, known-rewrite-endpoints-required, trusted-rewrite-receipt-required (+6 more).
 - Inner helpers: `hash`, `exact`.
-
-## [`src/semantic-test-title-evidence.mjs`](../../src/semantic-test-title-evidence.mjs)
-
-Recognizes hostile and recovery test titles already bound to requirement rows. **For:** classify tests as falsifiers for coverage.
-
-_22 lines · runs from a command · tested by semantic-test-title-evidence.test.mjs_
-
-- `SEMANTIC_TEST_TITLE_EVIDENCE_VERSION` (line 4) = "uberbond.semantic-test-title-evidence.v2".
-- `isHostileTestTitle(title)` (line 12): A hostile falsifier is still required to be a real test bound to the row. This classifier only recognizes the language of a negative invariant in that already-bound test title. It cannot create a test, bind an unrelated test, or promote a requirement state.
-- `isRecoveryTestTitle(title)` (line 19): Recovery classification stays conservative: a bound test title must name replay/retry/restart/checkpoint/rollback semantics (or an explicitly deterministic rerun), not merely mention persistence in prose.

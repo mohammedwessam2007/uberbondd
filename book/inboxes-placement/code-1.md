@@ -26,7 +26,7 @@ _143 lines · nothing starts it yet · tested by nervous-system-integration.test
 
 - `INBOUND_SCOPES` (line 3) is a list: https://www.googleapis.com/auth/gmail.readonly.
 - `class GmailInboundError` (line 6): 1 methods.
-- `inboundAuthUrl(cfg, state)` (line 15): A 13-line calculation; read it in the source.
+- `inboundAuthUrl(cfg, state)` (line 15): Inbound auth url (13 lines, pure calculation).
 - `sealInboundTokens(tokens, key)` (line 73): Seals inbound tokens. _Uses:_ encryptJson.
 - `openInboundTokens(blob, key)` (line 74): _Uses:_ decryptJson.
 - `boundMessageLimit(maxResults)` (line 117): In code: `const n = Number(maxResults); if (!Number.isFinite(n)) return 50; return Math.max(1, Math.min(500, Math.trunc(n)))`
@@ -168,7 +168,7 @@ _155 lines · nothing starts it yet · tested by uberplacement.test.mjs, uberwar
 - `compilePlacementProbePlan({ senders, seedInboxes, campaignId, maxSeedsPerSender, now })` (line 26): Builds placement probe plan. _Answers:_ PLAN_ONLY.
 - `normalizePlacementObservation({ probeId, senderEmail, seedEmail, seedProvider, folder, observedAt, evidenceRef, messageId })` (line 73): Cleans and checks placement observation. _Answers:_ UNKNOWN, UBERPLACEMENT_OBSERVATION_REFUSED, UBERPLACEMENT_OBSERVED. _Reason codes and errors:_ probe-id-required, sender-email-required, seed-email-required, observed-folder-required, placement-evidence-ref-required, placement-observed-at-required.
 - `compilePlacementReport({ plan, observations, now })` (line 96): Builds placement report. _Answers:_ INBOX, SPAM, MISSING, OTHER.
-- `uberWarmPlacementObservation(senderReport)` (line 146): A 9-line calculation; read it in the source.
+- `uberWarmPlacementObservation(senderReport)` (line 146): Uber warm placement observation (9 lines, pure calculation).
 - Inner helpers: `clean`, `lower`, `digest`, `emailOk`, `providerFrom`, `normalizeFolder`, `ratio`.
 
 ## [`src/uberquality-capacity-governor.mjs`](../../src/uberquality-capacity-governor.mjs)

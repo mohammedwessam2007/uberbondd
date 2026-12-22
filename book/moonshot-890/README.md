@@ -28,7 +28,7 @@ Pick one idea at a time, run its smallest real test, and record the result next 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.2k |
+| [code-1.md](code-1.md) | every function explained | 8.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.4k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 4.1k |

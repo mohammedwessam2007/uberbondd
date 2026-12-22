@@ -30,6 +30,7 @@ Unpowered bench envelope study, millimetres.
 
 _106 lines_
 
+- When run: Uses itertools.
 - `layout(gap, low, speaker, socket, depth, receiver, amp, switch, pack)` (line 8): x,y start at top left. z starts at the open driver face.
 - `validate(size, parts, gap)` (line 41): validate
 - `run()` (line 59): run

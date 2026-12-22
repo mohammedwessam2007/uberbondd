@@ -136,8 +136,8 @@ _136 lines · runs in the server or worker · tested by outreach-domain-fleet.te
 - `OUTREACH_FLEET_DOMAINS` (line 28) is a list: uberbond.site, uberbondai.shop, uberbondapp.site, uberbondcloud.shop, uberbondconnect.online, uberbondcore.space, uberbondengine.website, uberbondflow.space, uberbondforge.space, uberbondglobal.website, uberbondgrid.space, uberbondgroup.site, uberbondgrowth.online, uberbondhq.site (+14 more). These are the 28 non-canonical roots visible alongside the two original UberBond roots in the live GoDaddy portfolio. Keep this list exact: an unobserved or guessed domain must not enter the sending fleet.
 - `OUTREACH_FLEET_DOMAIN_RECORDS` (line 59) is worked out when the module loads.
 - `OWNED_OUTREACH_DOMAINS` (line 95) is a list of 2. Founder statement 2026-09-25: all 30 owned domains are outreach domains, the two original roots included (docs/OUTREACH_ACTIVATION_CARD.md also names both roots as outreach roots). The fleet list above stays the 28 later names; this is the full set any sender identity may use.
-- `isOwnedOutreachDomain(value)` (line 97): Tells whether it is owned outreach domain.
-- `isOutreachFleetDomain(value)` (line 102): Tells whether it is outreach fleet domain.
+- `isOwnedOutreachDomain(value)` (line 97): Tells whether it is owned outreach domain. In code: `const domain = String(value ?? '').trim().toLowerCase().replace(/\.$/, ''); return OWNED_OUTREACH_DOMAINS.includes(domain)`
+- `isOutreachFleetDomain(value)` (line 102): Tells whether it is outreach fleet domain. In code: `const domain = String(value ?? '').trim().toLowerCase().replace(/\.$/, ''); return OUTREACH_FLEET_DOMAINS.includes(domain)`
 - `outreachFleetPlan()` (line 107): _Gives back:_ policyVersion, evidence, canonicalRootsRemainSeparate, domains, summary.
 
 ## [`src/outreach-fleet-dns-observatory.mjs`](../../src/outreach-fleet-dns-observatory.mjs)
@@ -188,30 +188,6 @@ _314 lines · runs in the server or worker · tested by domain-mailbox-readiness
 - `recordDomainRetired({ store, domainId, reason, date })` (line 139): Records domain retired. _Reason codes and errors:_ domain-id-required.
 - `logSendingDomainEvent(store, event)` (line 143): _Touches:_ the database (log).
 - `computeSendingDomainState(events, { date, minWarmupDays, maxDnsEvidenceAgeHours })` (line 176): Pure fold over one domain's chronological event history. Deterministic: the same events in the same order always produce the same state. _Answers:_ DNS_INCOMPLETE, UNKNOWN, OWNERSHIP_UNVERIFIED, DNS_CONTRADICTORY, RED, BLOCKED, MAILBOX_UNVERIFIED (+8 more).
-- `loadSendingDomain(store, domainId, opts)` (line 297): Loads sending domain.
+- `loadSendingDomain(store, domainId, opts)` (line 297): Loads sending domain. In code: `const events = await loadDomainEvents(store, domainId); return computeSendingDomainState(events, opts)`
 - `listSendingDomains(store, opts)` (line 302): _Touches:_ the database (list).
 - Inner helpers: `referenceDate`, `digest`, `text`, `isValidDomainName`, `failed`, `domainEvent`, `loadDomainEvents`, `nextSafeAction`.
-
-## [`src/sending-mailbox-registry.mjs`](../../src/sending-mailbox-registry.mjs)
-
-Append-only registry of sending mailboxes rejecting secret-shaped fields; records authentication, warmup, health, signals, pause. **For:** canonical state of each sending mailbox.
-
-> Canonical SendingMailbox registry. Same append-only-receipt-over-auditLog pattern as src/sending-domain-registry.mjs -- see that file's header. Hard invariant: this module never stores a password, OAuth token, API key, or any other credential. Registration is REJECTED outright (not silently stripped) if the caller passes anything shaped like a secret, so a caller mistake surfaces immediately instead of a secret quietly landing in auditLog.
-
-_245 lines · runs in the server or worker · tested by domain-mailbox-readiness.test.mjs, pipeline-domain-mailbox-gate.test.mjs, uberdoso-job-handler.test.mjs_
-
-- `SENDING_MAILBOX_REGISTRY_POLICY_VERSION` (line 11) = "sending-mailbox-registry-1.0.0".
-- `MAILBOX_AUTHENTICATION_STATUSES` (line 13) is a list: UNKNOWN, UNAUTHENTICATED, AUTHENTICATED, AUTHENTICATION_LOST.
-- `detectSecretFields(value, path, depth)` (line 44): Scans every key in a caller-supplied object (recursively, bounded depth) for a secret-shaped field name. Returns the offending field paths.
-- `registerSendingMailbox({ store, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, plannedDailyCap, date, ...rest })` (line 55): Registers sending mailbox. _Gives back:_ ok, policyVersion, timestamp, mailboxId, event. _Reason codes and errors:_ mailbox-id-required, workspace-id-required, sending-address-invalid-or-missing, sending-domain-id-required, planned-daily-cap-invalid.
-- `recordMailboxAuthentication({ store, mailboxId, authenticationStatus, mxStatus, spfStatus, dkimStatus, dmarcStatus, alignmentStatus, date })` (line 96): Records mailbox authentication. _Reason codes and errors:_ authentication-status-invalid, mailbox-id-required.
-- `recordMailboxWarmupStatus({ store, mailboxId, warmupStatus, warmupStartTime, currentDailyCap, currentHourlyCap, date })` (line 104): Records mailbox warmup status. _Reason codes and errors:_ mailbox-id-required.
-- `recordMailboxProviderHealthCheck({ store, mailboxId, providerReceipt, date })` (line 118): providerReceipt: a REDACTED provider status snapshot only -- opaque reference ids and counters, never a credential. See src/provider-adapter-contract.mjs#redactProviderReceipt. _Reason codes and errors:_ mailbox-id-required.
-- `recordMailboxSignal({ store, mailboxId, signal, count, date })` (line 122): Records mailbox signal. _Reason codes and errors:_ mailbox-id-required.
-- `recordMailboxPause({ store, mailboxId, reasonCodes, ownerRequired, date })` (line 127): Records mailbox pause. _Reason codes and errors:_ pause-reason-required, mailbox-id-required.
-- `recordMailboxResume({ store, mailboxId, resumedBy, date })` (line 133): Records mailbox resume. _Reason codes and errors:_ resumed-by-required, mailbox-id-required.
-- `logSendingMailboxEvent(store, event)` (line 138): _Reason codes and errors:_ refusing to log mailbox event containing secret-shaped fields:. _Touches:_ the database (log).
-- `computeSendingMailboxState(events, { date })` (line 160): Works out sending mailbox state. _Gives back:_ policyVersion, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, authenticationStatus, mxStatus (+19 more).
-- `loadSendingMailbox(store, mailboxId, opts)` (line 226): Loads sending mailbox.
-- `listSendingMailboxesForDomain(store, sendingDomainId, opts)` (line 231): _Touches:_ the database (list).
-- Inner helpers: `referenceDate`, `text`, `digest`, `failed`, `mailboxEvent`, `loadMailboxEvents`, `warmupAgeDays`.

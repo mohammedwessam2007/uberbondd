@@ -28,8 +28,8 @@ When something needs a paid call, start here and add the DeepSeek route you alre
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 32_PROCESSOR_AUCTION_V5_2026-09-30.mjs … open-model-foundry.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: open-model-registry-crawler.mjs … ubermind-cloud-market-doctor.mjs | 3.9k |
+| [code-1.md](code-1.md) | every function explained: 32_PROCESSOR_AUCTION_V5_2026-09-30.mjs … model-provider-runtime-evidence.mjs | 8.6k |
+| [code-2.md](code-2.md) | every function explained: open-model-foundry.mjs … ubermind-cloud-market-doctor.mjs | 4.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.2k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
@@ -68,7 +68,7 @@ When something needs a paid call, start here and add the DeepSeek route you alre
 - **model-foundry-control-plane.mjs** (code-1): UberLM model foundry recording datasets, training recipes, checkpoints, promotion evaluation and deployment candidates.
 - ○ **model-provider-doctor.mjs** (code-1): Classifies provider routing blockers and emits at most three owner actions to enable failover.
 - ○ **model-provider-runtime-evidence.mjs** (code-1): Compiles, integrity-checks and loads model provider runtime evidence receipts.
-- **open-model-foundry.mjs** (code-1): Normalizes model supply records, ranks candidates and plans a model tournament through lifecycle states DISCOVERED to ACTIVE, DEGRADED, REVOKED.
+- **open-model-foundry.mjs** (code-2): Normalizes model supply records, ranks candidates and plans a model tournament through lifecycle states DISCOVERED to ACTIVE, DEGRADED, REVOKED.
 - **open-model-registry-crawler.mjs** (code-2): Crawls open model registries using the open model universe planner and returns records with effect ledger.
 - ● **open-model-runtime-executor.mjs** (code-2): Plans and executes open model runtimes (OpenAI-style APIs, local runtimes) behind an executor interface.
 - **open-model-source-coverage.mjs** (code-2): Builds a receipt of which open model sources and capabilities are covered.

@@ -28,7 +28,7 @@ Nothing. The day reports in `docs/audits/` say what each night really delivered.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: account-intent-ledger.mjs … night-postal-focused.yml | 8.9k |
+| [code-1.md](code-1.md) | every function explained: account-intent-ledger.mjs … night-postal-focused.yml | 9.0k |
 | [code-2.md](code-2.md) | every function explained: night-verification.yml … night-verification.yml | 200 |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.4k |
 | [papers-1.md](papers-1.md) | the documents | 400 |

@@ -3,7 +3,7 @@ import { extractSymbols } from '../scripts/repository-index-specialized.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { classifyUnmerged } from '../scripts/repository-index-branches.mjs';
-import { score, search } from '../scripts/repository-find.mjs';
+import { bookSections, score, search, searchBook } from '../scripts/repository-find.mjs';
 import { stateOf, tokens, written } from '../scripts/repository-book.mjs';
 import { explain, testTitles } from '../scripts/repository-book-code.mjs';
 import path from 'node:path';
@@ -176,4 +176,11 @@ test('the reader explains what code takes, answers, refuses and touches', () => 
   assert.match(lines[2], /Inner helpers: `inner`/);
   assert.match(explain('a.py', 'def add(a, b=1):\n    """Adds two numbers."""\n    return a + b\n').lines[0], /`add\(a, b\)` \(line 1\): Adds two numbers\./);
   assert.deepEqual(testTitles('t.test.mjs', "test('a \\'quoted\\' promise', () => {});\nit(`second`, () => {});"), ["a 'quoted' promise", 'second']);
+});
+
+test('find opens the right page of the book', () => {
+  const sections = bookSections(root);
+  const top = q => searchBook(q.split(' '), sections).slice(0, 5).map(x => x.r.page);
+  for (const [q, page] of [['alter ego', 'book/alter-ego/README.md'], ['arabic stop request', 'book/reply-closing/README.md'], ['dry run', 'book/HOW-IT-RUNS.md'], ['chess sacrifices', 'book/chimera-final-boss/README.md'], ['prices budget guard', 'book/infinite-opus/README.md'], ['mango', 'book/farm-agent/README.md'], ['contra payout', 'book/client-engagements/README.md']])
+    assert.ok(top(q).includes(page), `${q}: ${top(q).join(', ')}`);
 });

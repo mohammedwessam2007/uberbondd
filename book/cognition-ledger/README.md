@@ -28,7 +28,7 @@ Nothing to build. Before connecting a paid provider, set the limit and make one 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 6.9k |
+| [code-1.md](code-1.md) | every function explained | 7.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 

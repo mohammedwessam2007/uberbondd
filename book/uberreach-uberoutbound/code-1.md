@@ -73,7 +73,7 @@ _610 lines · runs in the server or worker · tested by uberoutbound-genome.test
 - `UBEROUTBOUND_SAMPLE_SIZE_PRIORS` (line 47) is a list of 7.
 - `normalizedOutboundSeniority(value)` (line 98): _Answers:_ IC_OR_OTHER, C_SUITE, VP_HEAD, DIRECTOR, MANAGER.
 - `outboundProblemAltitude(seniority)` (line 107): In code: `UBEROUTBOUND_PROBLEM_ALTITUDES[normalizedOutboundSeniority(seniority)] || 'UNKNOWN'`
-- `outboundPersonalizationPrior(seniority)` (line 111): A 10-line calculation; read it in the source.
+- `outboundPersonalizationPrior(seniority)` (line 111): Outbound personalization prior (10 lines, pure calculation).
 - `compileOutboundLegalEvidence(legalDecision)` (line 122): Builds outbound legal evidence. _Answers:_ UNKNOWN. _Reason codes and errors:_ jurisdiction-legal-eligibility-not-passed, jurisdiction-required, legal-basis-required, legal-policy-version-required, legal-evidence-id-required.
 - `compileOutboundTriggerPrior(trigger)` (line 150): Builds outbound trigger prior. _Answers:_ UNKNOWN.
 - `compileOutboundOpportunityScore({ prospect, sender, legalEvidence })` (line 181): Builds outbound opportunity score. _Gives back:_ score, components, trigger, formula, truthBoundary.

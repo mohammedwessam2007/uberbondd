@@ -33,7 +33,7 @@ This book now does most of the job PHOENIX was built for. What is still missing 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.3k |
+| [code-1.md](code-1.md) | every function explained | 8.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.1k |
 | [papers-1.md](papers-1.md) | the documents | 2.4k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.5k |

@@ -28,8 +28,8 @@ Nothing. Keep it as a source of puzzles if you ever test a model.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: causal-compiler-canary-v1.mjs … omega-structural-transfer-canary-v2.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: omega-structural-transfer-canary.mjs … ontological-representation-canary.mjs | 2.5k |
+| [code-1.md](code-1.md) | every function explained: causal-compiler-canary-v1.mjs … omega-sovereign-execution-fabric.mjs | 8.7k |
+| [code-2.md](code-2.md) | every function explained: omega-structural-transfer-canary-v2.mjs … ontological-representation-canary.mjs | 2.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.0k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 4.8k |
@@ -72,7 +72,7 @@ Nothing. Keep it as a source of puzzles if you ever test a model.
 - **omega-private-lab-core.mjs** (code-1): Omega lab core: problem normalization, assignment verification, solver policies, controlled language and canonical semantics.
 - **omega-private-lab-protocol.mjs** (code-1): Holdout commit/reveal, policy crystal learning, structural adapters, transfer, renaming robustness and amortization adjudication.
 - **omega-sovereign-execution-fabric.mjs** (code-1): Compiles sovereign execution plans across backends and verifies execution receipt binding.
-- **omega-structural-transfer-canary-v2.mjs** (code-1): Version 2 structural transfer canary: assignment verification, structural policy learning and transfer evaluation.
+- **omega-structural-transfer-canary-v2.mjs** (code-2): Version 2 structural transfer canary: assignment verification, structural policy learning and transfer evaluation.
 - **omega-structural-transfer-canary.mjs** (code-2): Structural transfer canary with conflict assignment verification and ordering crystal learning.
 - **ontological-novelty-gated-canary-v4.mjs** (code-2): Runs an ontological canary version 4 gated by a semantic novelty preflight, with zero-effect ledger.
 - **ontological-primitive-synthesis-canary-v3.mjs** (code-2): Runs canary v3 synthesizing an ontological primitive that is frozen before transfer tasks so labels cannot influence it.

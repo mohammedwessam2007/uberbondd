@@ -33,7 +33,7 @@ Freeze new doctrine. Run a blind comparison of twenty real questions, answered w
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [code-1.md](code-1.md) | every function explained: ubermind-55-agent-mesh-total-cost.mjs … ubermind-w40-evidence-first-task-compiler.mjs | 8.6k |
-| [code-2.md](code-2.md) | every function explained: ubermind-w41-proof-constrained-route-auction.mjs … ubermind-v6-continuity-gate.yml | 4.3k |
+| [code-2.md](code-2.md) | every function explained: ubermind-w41-proof-constrained-route-auction.mjs … ubermind-v6-continuity-gate.yml | 4.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.4k |
 | [papers-1.md](papers-1.md) | the documents | 5.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |

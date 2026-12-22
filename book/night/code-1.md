@@ -213,14 +213,14 @@ _136 lines · nothing starts it yet · tested by partner-referral-owned-distribu
 - `clone(value)` (line 47): In code: `JSON.parse(JSON.stringify(value))`
 - `digest(value)` (line 51): In code: `crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')`
 - `iso(value, fallback)` (line 55): In code: `const parsed = value instanceof Date ? value : new Date(value || fallback); return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString()`
-- `publicHttpsUrl(value)` (line 60): A 12-line calculation; read it in the source.
+- `publicHttpsUrl(value)` (line 60): Public https url (12 lines, pure calculation).
 - `hasContactLikeFields(value)` (line 73): Tells whether it has contact like fields.
 - `unique(values)` (line 78): In code: `[...new Set((Array.isArray(values) ? values : []).filter(Boolean))]`
 - `externalEffects()` (line 82): In code: `{ ...ZERO_EXTERNAL_EFFECTS }`
 - `baseReceipt({ status, reasonCodes, date, extra })` (line 86): _Gives back:_ ok, policyVersion, status, timestamp, reasonCodes, authorization, externalEffectLedger.
 - `normalizeEvidence(raw, { allowedClasses, now })` (line 99): Cleans and checks evidence. _Gives back:_ ok, evidence. _Reason codes and errors:_ evidence-object-required, evidence-id-required, synthetic-evidence-must-not-carry-source-url, external-evidence-source-url-required, evidence-time-required.
-- `suppressionSet(suppressions)` (line 127): A 4-line calculation; read it in the source.
-- `isSuppressed(values, suppressions)` (line 132): Tells whether it is suppressed.
+- `suppressionSet(suppressions)` (line 127): Suppression set (4 lines, pure calculation).
+- `isSuppressed(values, suppressions)` (line 132): Tells whether it is suppressed. In code: `const blocked = suppressionSet(suppressions); return list(values, 30, 320).some(value => blocked.has(value))`
 
 ## [`src/overnight/distribution/referral-ledger.mjs`](../../src/overnight/distribution/referral-ledger.mjs)
 

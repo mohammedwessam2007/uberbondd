@@ -19,6 +19,7 @@ Sustained random-read test of the phone's storage, the make-or-break number for 
 
 _113 lines_
 
+- When run: plain script.
 - `batt_c()` (line 20): batt c
 - `drop_cache(fd)` (line 28): drop cache
 - `ensure_file(path, size_gb)` (line 35): ensure file
@@ -31,6 +32,7 @@ Pocket-Ergo budget: will Ergo fit and how fast would it run on this phone?
 
 _98 lines_
 
+- When run: plain script.
 - `load(path)` (line 14): load
 - `ergo_shapes(c)` (line 19): ergo shapes
 - `budget(ergo_cfg, pocket)` (line 44): budget
@@ -50,6 +52,7 @@ Pocket-Ergo installer for Termux on Android (built for OnePlus 15 / ColorOS 17).
 
 _34 lines_
 
+- When run: uses pkg, git, cmake, curl.
 - `read_cfg`: shell function.
 
 ## [`pocket-ergo/router.py`](../../pocket-ergo/router.py)
@@ -58,6 +61,7 @@ Pocket-Ergo router: one OpenAI-compatible endpoint on the phone.
 
 _250 lines_
 
+- When run: Uses datetime, http.
 - `load_cfg(path)` (line 18): Loads cfg.
 - `class Ledger` (line 23): ledger
   - `month_spend(month)` (line 28): month spend
@@ -77,6 +81,7 @@ Starts the local model server and the Pocket-Ergo router in the background.
 
 _21 lines_
 
+- When run: uses termux-wake-lock, python. Can be changed with OPENROUTER_API_KEY.
 - `cfg`: shell function.
 
 ## [`pocket-ergo/stop.sh`](../../pocket-ergo/stop.sh)
@@ -84,3 +89,5 @@ _21 lines_
 Shell script: stop (pocket-ergo).
 
 _8 lines_
+
+- When run: uses kill, termux-wake-unlock.

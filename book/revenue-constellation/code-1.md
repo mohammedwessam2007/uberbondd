@@ -76,8 +76,8 @@ _110 lines · nothing starts it yet · tested by owner-session.test.mjs, revenue
 - `OWNER_SESSION_IDLE_MS` (line 11) = 14 * 24 * 3600 * 1000.
 - `parseCookies(header)` (line 24): Parses cookies.
 - `createOwnerSessionManager({ adminToken, now })` (line 34): Creates owner session manager. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, BAD_SIGNATURE, FUTURE_DATED, EXPIRED_ABSOLUTE, EXPIRED_IDLE.
-- `cookieHeader(value, { secure, maxAgeMs })` (line 83): A 1-line calculation; read it in the source.
-- `clearCookieHeader({ secure })` (line 85): A 1-line calculation; read it in the source.
+- `cookieHeader(value, { secure, maxAgeMs })` (line 83): Cookie header (one long line, pure calculation).
+- `clearCookieHeader({ secure })` (line 85): Clear cookie header (one long line, pure calculation).
 - `authorizeOwnerCookie(manager, req)` (line 93): Cookie authority for a request. State-changing methods additionally need the custom CSRF header (not sendable cross-site without a CORS preflight) and a same-origin Origin header when one is present. _Answers:_ NO_COOKIE, CSRF_HEADER_MISSING, BAD_ORIGIN, CROSS_ORIGIN.
 - Inner helpers: `b64`, `unb64`, `deriveKey`, `sign`, `equal`.
 
@@ -92,7 +92,7 @@ _161 lines · runs in the server or worker · tested by revenue-constellation.te
 - `CONSTELLATION_VERSION` (line 15) = "uberbond.revenue-constellation.v1".
 - `STAGE_ORDER` (line 16) is a list: DISCOVERED, QUEUED, SENT, REPLIED, HALTED, PAID.
 - `LENSES` (line 17) is a list: pipeline, economic, proof, buyer, demand, outreach, reliability, infrastructure, uncertainty.
-- `collectEvents({ outboundEvents, replies, leads, orders, revenueEvents, auditLog, now })` (line 22): A 13-line calculation; read it in the source.
+- `collectEvents({ outboundEvents, replies, leads, orders, revenueEvents, auditLog, now })` (line 22): Collect events (13 lines, pure calculation).
 - `stageAt(prospect, events, atMs, haltedIds)` (line 36): _Answers:_ HALTED, PAID, REPLIED, SENT, QUEUED, DISCOVERED.
 - `buildConstellation({ prospects, outboundEvents, replies, senderHealth, leads, moneyQueue, radar, gspotRun, orders, revenueEvents, auditLog, infra, offers, now })` (line 46): Builds constellation. _Answers:_ NO_RUN. _Reason codes and errors:_ core:gspot, sends-through, depends-on, cleared-payment. _Uses:_ compileReplyRadar.
 - `xray({ prospectId, prospects, outboundEvents, replies, leads, orders, revenueEvents, auditLog, moneyQueue, radar, gspotRun, now })` (line 139): Prospect X-Ray: everything known (and explicitly unknown) about one prospect. _Answers:_ PROSPECT_NOT_FOUND. _Reason codes and errors:_ not-in-current-gspot-run.
@@ -106,7 +106,7 @@ Reuses an already observed independent verifier receipt to prepare prospect line
 
 _60 lines · runs in the server or worker · tested by revenue-terminal-hostile.test.mjs_
 
-- `runObservedRevenueFuel({ store, config, fetchFn, now })` (line 10): Runs observed revenue fuel. _Answers:_ DRAFT, REAL_VERIFIED_OPPORTUNITY_RANKED, LEAD_TO_BOOKING_LEAK_AUDIT, REAL_VERIFIED_OPPORTUNITY_EXCLUDED. _Uses:_ importProspects, normalizeContactVerification, compileContactHistory, RESULT_STATUS, snapshot, ingestDemandSignal, moneyQueueFromSnapshot. _Touches:_ the network; the database (get, add, patch, log); files (reads).
+- `runObservedRevenueFuel({ store, config, fetchFn, now })` (line 10): Runs observed revenue fuel. _Answers:_ DRAFT, REAL_VERIFIED_OPPORTUNITY_RANKED, LEAD_TO_BOOKING_LEAK_AUDIT, REAL_VERIFIED_OPPORTUNITY_EXCLUDED, INDEPENDENT_VERIFIER_RECEIPT_UNDATED, INDEPENDENT_VERIFIER_RECEIPT_NOT_CURRENT, FIRST_PARTY_SOURCE_FETCH_REFUSED (+6 more). _Uses:_ importProspects, normalizeContactVerification, compileContactHistory, RESULT_STATUS, snapshot, ingestDemandSignal, moneyQueueFromSnapshot. _Touches:_ the network; the database (get, add, patch, log); files (reads).
 
 ## [`src/revenue-real-prospect-canary.mjs`](../../src/revenue-real-prospect-canary.mjs)
 
@@ -117,8 +117,8 @@ _199 lines · runs in the server or worker · tested by revenue-real-prospect-ca
 - `REVENUE_REAL_PROSPECT_CANARY_VERSION` (line 4) = "uberbond.revenue-real-prospect-canary.v1".
 - `REVENUE_REAL_PROSPECT_CANARY_SOURCE` (line 5) = "https://relai.ai/careers".
 - `REVENUE_REAL_PROSPECT_CANARY_RECORD` (line 6) = "revenue-real-canary-relai-20261004".
-- `compileRelaiCanaryProspect(pageText, { observedAt })` (line 42): Compile a prospect only when the current first-party page still contains the exact public evidence we came to observe. The public careers inbox is used as an identity/reachability candidate only. It is deliberately imported as unverified and therefore cannot satisfy the canonical VERIFIED_ROUTE gate. _Answers:_ REAL_PROSPECT_CANARY_SOURCE_COMPILED. _Reason codes and errors:_ production-reliability-evidence-missing, ai-research-role-evidence-missing, public-careers-route-evidence-missing.
-- `runRevenueRealProspectCanary({ store, config, logger, fetchFn, importFn, signalFn, snapshotFn, moneyQueueFn, now })` (line 129): One-shot production reality canary. It performs one public GET, then only internal durable writes through existing UberBond prospect/signal APIs. It never verifies an email, sends a message, grants authority, or spends money. _Answers:_ REAL_PROSPECT_MONEY_QUEUE_CANARY_OBSERVED, NOT_PRESENT, SIGNAL_ALREADY_PRESENT, SIGNAL_INGESTED. _Reason codes and errors:_ store-config-and-fetch-required, existing-relai-prospect-owned-by-other-lineage, canonical-import-did-not-add-prospect, signal-ingest-failed, first-party-source-fetch-failed, network-error, first-party-source-too-large. _Touches:_ the database (list, log).
+- `compileRelaiCanaryProspect(pageText, { observedAt })` (line 42): Compile a prospect only when the current first-party page still contains the exact public evidence we came to observe. The public careers inbox is used as an identity/reachability candidate only. It is deliberately imported as unverified and therefore cannot satisfy the canonical VERIFIED_ROUTE gate. _Answers:_ REAL_PROSPECT_CANARY_SOURCE_COMPILED, REAL_PROSPECT_CANARY_SOURCE_REFUSED. _Reason codes and errors:_ production-reliability-evidence-missing, ai-research-role-evidence-missing, public-careers-route-evidence-missing.
+- `runRevenueRealProspectCanary({ store, config, logger, fetchFn, importFn, signalFn, snapshotFn, moneyQueueFn, now })` (line 129): One-shot production reality canary. It performs one public GET, then only internal durable writes through existing UberBond prospect/signal APIs. It never verifies an email, sends a message, grants authority, or spends money. _Answers:_ REAL_PROSPECT_MONEY_QUEUE_CANARY_OBSERVED, NOT_PRESENT, SIGNAL_ALREADY_PRESENT, SIGNAL_INGESTED, REAL_PROSPECT_CANARY_REFUSED, REAL_PROSPECT_CANARY_COLLISION, REAL_PROSPECT_CANARY_IMPORT_REFUSED (+1 more). _Reason codes and errors:_ store-config-and-fetch-required, existing-relai-prospect-owned-by-other-lineage, canonical-import-did-not-add-prospect, signal-ingest-failed, first-party-source-fetch-failed, network-error, first-party-source-too-large. _Touches:_ the database (list, log).
 - Inner helpers: `clean`, `fail`, `publishedCareersRoute`, `fetchFirstPartyPage`.
 
 ## [`src/revenue-reliability.mjs`](../../src/revenue-reliability.mjs)

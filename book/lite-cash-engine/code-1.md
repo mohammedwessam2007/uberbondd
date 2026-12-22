@@ -30,23 +30,23 @@ _279 lines · runs from a command · tested by lite-flow.test.mjs, lite-p0.test.
 - `getPool()` (line 7): Gets pool. _Reason codes and errors:_ no_database. _Touches:_ settings (DATABASE_URL).
 - `q(text, params)` (line 28): _Touches:_ the database.
 - `ensureSchema(runner)` (line 34): Idempotent (CREATE ... IF NOT EXISTS) so the app self-provisions on first use.
-- `closePool()` (line 44): Closes pool.
+- `closePool()` (line 44): Closes pool. In code: `if (pool) { await pool.end(); pool = null; } schemaReady = null`
 - `PROCESSING_STAGES` (line 51) is a list: waiting_for_audit_worker, loading_website, testing_desktop_experience, testing_mobile_experience, checking_links_and_conversion_paths, generating_findings, preparing_report, completed, failed_after_retries.
 - `createAuditRequest(query, { websiteUrl, domain, email, tokenHash, requesterHash })` (line 66): Creates audit request.
 - `createOrGetAuditRequest(query, { websiteUrl, domain, email, tokenHash, requesterHash })` (line 79): Idempotent submission path used by Cash Engine Lite. A caller-supplied, high-entropy report token lets a safe browser retry recover the same private report link without storing the raw capability token in PostgreSQL. _Gives back:_ id, created.
-- `countRecentRequestsByRequester(query, requesterHash, since)` (line 106): A 7-line calculation; read it in the source.
+- `countRecentRequestsByRequester(query, requesterHash, since)` (line 106): Count recent requests by requester (7 lines, pure calculation).
 - `countRecentRequestsByEmail(query, email, since)` (line 114): In code: `const res = await query( 'SELECT COUNT(*)::int AS n FROM lite_audit_requests WHERE email = $1 AND created_at > $2', [email, since] ); return res.rows[0]?.n ?? 0`
 - `countActiveRequests(query)` (line 122): In code: `const res = await query("SELECT COUNT(*)::int AS n FROM lite_audit_requests WHERE status IN ('queued','running')"); return res.rows[0]?.n ?? 0`
 - `sweepStaleRequests(query, { staleBefore, maxAttempts })` (line 128): Mark stale, retry-exhausted work as failed before claiming new work. _Reason codes and errors:_ failed_after_retries.
-- `claimNextAudit(query, { staleBefore, maxAttempts })` (line 142): A 18-line calculation; read it in the source.
+- `claimNextAudit(query, { staleBefore, maxAttempts })` (line 142): Claim next audit (18 lines, pure calculation).
 - `updateAuditStage(query, requestId, stage)` (line 161): _Reason codes and errors:_ Unsupported active audit stage:.
-- `completeAudit(query, { requestId, domain, score, summary, findings })` (line 173): A 16-line calculation; read it in the source.
+- `completeAudit(query, { requestId, domain, score, summary, findings })` (line 173): Complete audit (16 lines, pure calculation).
 - `failAudit(query, { requestId, error, maxAttempts })` (line 190): _Reason codes and errors:_ failed_after_retries, waiting_for_audit_worker.
 - `getReportByTokenHash(query, tokenHash)` (line 203): Gets report by token hash.
 - `createLead(query, { requestId, email, name, message, requesterHash })` (line 217): Creates lead.
 - `createImplementationRequest(query, { requestId, email, name, message, requesterHash, selectedIssueCode, serviceInterest, sourcePage })` (line 227): Creates implementation request. _Gives back:_ id, created. _Reason codes and errors:_ Implementation request deduplication failed..
 - `countRecentLeadsByRequester(query, requesterHash, since)` (line 253): In code: `const res = await query( 'SELECT COUNT(*)::int AS n FROM lite_leads WHERE requester_hash = $1 AND created_at > $2', [requesterHash, since] ); return res.rows[0]?.n ?? 0`
-- `pendingLeads(query, limit)` (line 261): A 14-line calculation; read it in the source.
+- `pendingLeads(query, limit)` (line 261): Pending leads (14 lines, pure calculation).
 - `markLeadNotified(query, leadId)` (line 276): In code: `await query('UPDATE lite_leads SET owner_notified = true WHERE id = $1', [leadId])`
 - Inner helpers: `id`.
 
@@ -76,9 +76,9 @@ Lite HTTP helpers: JSON body limits, salted requester hash, JSON responses and e
 _69 lines · runs from a command · tested by lite.test.mjs_
 
 - `readJson(req, maxBytes)` (line 6): Reads json. _Reason codes and errors:_ Request body is too large., Invalid JSON body.. _Uses:_ LiteInputError.
-- `clientAddress(req)` (line 37): A 5-line calculation; read it in the source.
+- `clientAddress(req)` (line 37): Client address (5 lines, pure calculation).
 - `requesterHash(req)` (line 44): Hashed with a salt so raw visitor IPs are never persisted. _Uses:_ sha256Hex. _Touches:_ settings (LITE_HASH_SALT).
-- `sendJson(res, status, body, headers)` (line 49): A 8-line calculation; read it in the source.
+- `sendJson(res, status, body, headers)` (line 49): Send json (8 lines, pure calculation).
 - `handleError(res, error, context)` (line 58): Handles error. _Reason codes and errors:_ no_database.
 
 ## [`lite/api/interest.mjs`](../../lite/api/interest.mjs)
@@ -201,7 +201,7 @@ _16 lines · runs from a command · tested by lite-flow.test.mjs, lite-p0.test.m
 
 - `createReportToken()` (line 4): 256-bit URL-safe capability token. Only its SHA-256 is stored.
 - `hashToken(token)` (line 7): In code: `crypto.createHash('sha256').update(String(token)).digest('hex')`
-- `isTokenShape(token)` (line 10): Tells whether it is token shape.
+- `isTokenShape(token)` (line 10): Tells whether it is token shape. In code: `typeof token === 'string' && /^[A-Za-z0-9_-]{24,100}$/.test(token)`
 - `sha256Hex(value)` (line 13): In code: `crypto.createHash('sha256').update(String(value)).digest('hex')`
 
 ## [`lite/public/uberbond-static-data.js`](../../lite/public/uberbond-static-data.js)
@@ -229,7 +229,7 @@ _46 lines · runs from a command · tested by lite.test.mjs_
 
 - `class LiteInputError` (line 3): 1 methods.
 - `parseEmail(value, field)` (line 13): Parses email. _Reason codes and errors:_ Please enter your, Please enter a valid.
-- `normalizeDomain(url)` (line 20): Cleans and checks domain.
+- `normalizeDomain(url)` (line 20): Cleans and checks domain. In code: `url.hostname.toLowerCase().replace(/^www\./, '')`
 - `parseWebsite(value, { lookup })` (line 25): Validates syntax + protocol + credentials + private/reserved targets (incl. DNS resolution). _Gives back:_ href, domain. _Reason codes and errors:_ Please enter your website address., That website address is too long.. _Uses:_ assertPublicUrl.
 - `parseLeadInput(body)` (line 39): Parses lead input. _Gives back:_ name, message, email.
 

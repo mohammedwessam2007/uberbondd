@@ -13,14 +13,14 @@ Backtest engine with no lookahead, explicit costs, walk-forward selection, defla
 _188 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 
 - `QUANT_BACKTEST_VERSION` (line 15) = "uberbond.quant-backtest-1.0.0".
-- `normalCdf(x)` (line 18): A 8-line calculation; read it in the source.
+- `normalCdf(x)` (line 18): Normal cdf (8 lines, pure calculation).
 - `normalInv(p)` (line 27): _Reason codes and errors:_ normalInv domain is (0,1).
 - `riskFreePerPeriod(annual, periodsPerYear)` (line 53): Per-period risk-free return equivalent to an annual rate.
 - `performance(returns, { periodsPerYear, riskFreeAnnual })` (line 60): Per-period performance of a return series (returns on deployed capital). Sharpe and Sortino are in excess of riskFreeAnnual (default 0), the return idle capital could have earned in T-bills instead. _Gives back:_ periods, totalReturn, cagr, annualVol, sharpe, sharpePerPeriod, sortino, maxDrawdown, calmar (+2 more).
 - `deflatedSharpe({ returns, trialSharpes, riskFreePerPeriod })` (line 92): Deflated Sharpe Ratio: probability that the observed per-period Sharpe is above zero after accounting for the best-of-N selection among 'trials' per-period Sharpe ratios, sample length and non-normal returns. _Gives back:_ dsr, sharpePerPeriod, expectedMaxSharpeUnderNull, trials.
 - `runBacktest({ length, legs, decide, carry, capitalPerUnit, start, end })` (line 115): Run a strategy over aligned bars. legs: { name: string, returns: number[] (bar t return, index-aligned), costBps: number per unit turnover } carry(t, positionsHeldIntoBarT) -> fraction of notional credited at bar t (e.g. funding) decide(t) -> { [legName]: position } using information through the close of bar t only. capitalPerUnit: capital required per unit of gross position (margin + buffer). _Gives back:_ returns, turnover, trades, exposureFraction, carryTotal, costTotal.
 - `walkForward({ folds, grid, runWith, periodsPerYear })` (line 153): Walk-forward: for each fold choose the parameter set with the best training Sharpe, then record only its out-of-sample returns. folds: [{ trainStart, trainEnd, testStart, testEnd }] in bar indices. _Gives back:_ oosReturns, choices, trialSharpes.
-- `monthlyFolds({ timestamps, trainMonths, testMonths, stopBefore })` (line 172): A 16-line calculation; read it in the source.
+- `monthlyFolds({ timestamps, trainMonths, testMonths, stopBefore })` (line 172): Monthly folds (16 lines, pure calculation).
 - Inner helpers: `moments`.
 
 ## [`src/quant-data-vault.mjs`](../../src/quant-data-vault.mjs)
@@ -38,7 +38,7 @@ _133 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 - `parseKlinesCsv(csv)` (line 57): Parses klines csv.
 - `parseFundingCsv(csv)` (line 67): Parses funding csv.
 - `fetchVerifiedMonth({ market, kind, symbol, interval, month, cacheDir, fetchImpl, now })` (line 81): Fetch one archive month, verify it against the publisher checksum, and return parsed rows plus a provenance receipt. Verified raw zips are cached. _Answers:_ NOT_PUBLISHED, FETCH_FAILED, CHECKSUM_MISMATCH. _Touches:_ the network; files (writes).
-- `monthsBetween(from, to)` (line 105): A 10-line calculation; read it in the source.
+- `monthsBetween(from, to)` (line 105): Months between (10 lines, pure calculation).
 - `loadVerifiedSeries({ market, kind, symbol, interval, from, to, cacheDir, fetchImpl })` (line 117): A multi-month dataset with one manifest whose digest pins every input file. _Gives back:_ ok, rows, manifest.
 - Inner helpers: `sha256`.
 
@@ -86,10 +86,10 @@ _114 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 - `alignSeries({ spot, perp, funding })` (line 32): Align spot bars, perp bars and funding events on hourly open times. _Gives back:_ timestamps, spotClose, perpClose, spotRet, perpRet, fundingAnnualAt, gaps.
 - `buyAndHold()` (line 61): In code: `() => ({ spot: 1 });`
 - `timeSeriesMomentum(series, { lookback })` (line 63): In code: `t => ({ spot: t >= lookback && series.spotClose[t] > series.spotClose[t - lookback] ? 1 : 0 });`
-- `fundingCarry(series, { events, enterAnnual, exitAnnual })` (line 72): A 11-line calculation; read it in the source.
+- `fundingCarry(series, { events, enterAnnual, exitAnnual })` (line 72): Funding carry (11 lines, pure calculation).
 - `fundingCarryCredit(series)` (line 85): Funding credited at bar t to the perp position held into t. Shorts receive positive funding.
 - `fundingRotation(universe, { events, enterAnnual, exitAnnual, switchMarginAnnual })` (line 91): Multi-asset rotation. 'universe' is { [asset]: alignedSeries } sharing timestamps. Holds the carry in at most one asset at a time.
-- `rotationCredit(universe)` (line 110): A 4-line calculation; read it in the source.
+- `rotationCredit(universe)` (line 110): Rotation credit (4 lines, pure calculation).
 - Inner helpers: `trailingFunding` (Trailing mean of the last 'events' annualised funding rates settled by the close of bar t.).
 
 ## [`scripts/quant-lab.mjs`](../../scripts/quant-lab.mjs)

@@ -57,7 +57,7 @@ Make the findings right before anything else. The steps are below.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.7k |
+| [code-1.md](code-1.md) | every function explained | 7.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.3k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |

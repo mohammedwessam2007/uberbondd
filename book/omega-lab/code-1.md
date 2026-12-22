@@ -37,7 +37,7 @@ _529 lines · nothing starts it yet · tested by causal-semantic-crystallizer-v1
 - `describeCausalMotif({ id, model, rootId })` (line 79): _Answers:_ CAUSAL_MOTIF_INVALID, CAUSAL_MOTIF_DESCRIBED, TRUTH_TABLE_DESCRIBES_ONLY_THE_DECLARED_FINITE_BOOLEAN_BOUNDARY. _Reason codes and errors:_ id-model-root-required, bounded-executable-boolean-cone-required.
 - `crystallizeSemanticCausalOperators({ motifs, minimumDistinctSyntaxes })` (line 99): _Answers:_ CAUSAL_CRYSTALLIZATION_INVALID, CAUSAL_SEMANTIC_CRYSTALS_READY. _Reason codes and errors:_ bounded-motifs-and-distinct-syntax-threshold-required.
 - `compileCausalGoalWithCrystals({ model, goal, crystals })` (line 253): Builds causal goal with crystals. _Answers:_ CAUSAL_CRYSTAL_GOAL_INVALID, CAUSAL_CRYSTAL_GOAL_UNREACHABLE, CAUSAL_CRYSTAL_FORWARD_VERIFICATION_FAILED, CAUSAL_CRYSTAL_GOAL_COMPILED. _Reason codes and errors:_ single-target-goal-model-and-crystals-required, compiled-plan-failed-forward-verification. _Uses:_ simulateCausalModel, compileCausalGoalV2.
-- `frozenTrainingMotifs()` (line 381): A 10-line calculation; read it in the source.
+- `frozenTrainingMotifs()` (line 381): Frozen training motifs (10 lines, pure calculation).
 - `runCausalSemanticCrystallizerV1()` (line 450): Runs causal semantic crystallizer v1. _Answers:_ CAUSAL_SEMANTIC_CRYSTALLIZER_V1_SUPPORTED__REVIEW_REQUIRED, SOFTWARE_DEMONSTRATED, EXHAUSTIVE_ALL_CONTROLS, CAUSAL_SEMANTIC_CRYSTALLIZER_V1_FALSIFIER_TRIGGERED, SEMANTICALLY_VERIFIED_CAUSAL_SUBGRAPH_CRYSTALLIZATION, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ compileMinimumIntervention, compileCausalGoalV2.
 - Inner helpers: `envelope`, `digest`, `bool`, `byId`, `ancestorCone`, `coneSyntaxDigest`, `truthTableForRoot`, `usageCounts`, `matchesByNode`, `canonicalPlan`, `planCost`, `dedupeMinimum`, `mergePlans`, `combineSets`, `desiredVectors`, `directTreeEligibility` (+10 more).
 
@@ -187,15 +187,15 @@ Cognitive law families, law topology crystallization, crystallized vs cold solve
 _437 lines · nothing starts it yet · tested by omega-lawspace-canary.test.mjs, omega-lawspace-cross-domain.test.mjs_
 
 - `OMEGA_LAWSPACE_CANARY_VERSION` (line 4) = "uberbond.omega-lawspace-canary.v1".
-- `compileCognitiveLawFamily({ variables, constraints, name })` (line 81): Builds cognitive law family. _Answers:_ COGNITIVE_LAW_FAMILY_COMPILED. _Reason codes and errors:_ invalid-variables, invalid-constraints.
-- `instantiateCognitiveLaw({ family, givens, instanceId })` (line 99): _Answers:_ COGNITIVE_LAW_INSTANCE_READY. _Reason codes and errors:_ compiled-family-required, given-outside-family-domain.
-- `crystallizeLawTopology({ family })` (line 125): _Answers:_ LAW_TOPOLOGY_CRYSTALLIZED. _Reason codes and errors:_ compiled-family-required.
-- `verifyLawAssignment({ instance, assignment })` (line 161): Checks law assignment. _Answers:_ LAW_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ instance-and-assignment-required.
-- `solveWithCrystallizedDynamics({ instance, crystal, failureGeometry })` (line 284): _Answers:_ CRYSTALLIZED_DYNAMICS_SOLVED, CRYSTALLIZED_DYNAMICS_UNSOLVED. _Reason codes and errors:_ instance-and-crystal-required, crystal-family-mismatch.
-- `solveColdGenericDynamics({ instance, failureGeometry })` (line 320): _Answers:_ COLD_GENERIC_DYNAMICS_SOLVED, COLD_GENERIC_DYNAMICS_UNSOLVED. _Reason codes and errors:_ instance-required.
-- `solveColdEnumeration({ instance, maxCandidates })` (line 335): _Answers:_ COLD_ENUMERATION_SOLVED, COLD_ENUMERATION_UNSOLVED. _Reason codes and errors:_ instance-required.
-- `compileExactFailureRepeller({ instance, failedAssignment, evidenceRef })` (line 369): Builds exact failure repeller. _Answers:_ EXACT_FAILURE_REPELLER_COMPILED, EXACT_ASSIGNMENT_ONLY. _Reason codes and errors:_ instance-and-failed-assignment-required, complete-failed-assignment-required, valid-solution-cannot-be-repeller.
-- `benchmarkStructuralCrystallization({ family, instances })` (line 392): _Answers:_ STRUCTURAL_CRYSTALLIZATION_BENCHMARK_READY, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_INCOMPLETE. _Reason codes and errors:_ instances-required, instance-family-mismatch.
+- `compileCognitiveLawFamily({ variables, constraints, name })` (line 81): Builds cognitive law family. _Answers:_ COGNITIVE_LAW_FAMILY_COMPILED, COGNITIVE_LAW_FAMILY_REFUSED. _Reason codes and errors:_ invalid-variables, invalid-constraints.
+- `instantiateCognitiveLaw({ family, givens, instanceId })` (line 99): _Answers:_ COGNITIVE_LAW_INSTANCE_READY, COGNITIVE_LAW_INSTANCE_REFUSED. _Reason codes and errors:_ compiled-family-required, given-outside-family-domain.
+- `crystallizeLawTopology({ family })` (line 125): _Answers:_ LAW_TOPOLOGY_CRYSTALLIZED, LAW_TOPOLOGY_CRYSTALLIZATION_REFUSED. _Reason codes and errors:_ compiled-family-required.
+- `verifyLawAssignment({ instance, assignment })` (line 161): Checks law assignment. _Answers:_ LAW_ASSIGNMENT_VERIFIED, LAW_ASSIGNMENT_VERIFICATION_REFUSED. _Reason codes and errors:_ instance-and-assignment-required.
+- `solveWithCrystallizedDynamics({ instance, crystal, failureGeometry })` (line 284): _Answers:_ CRYSTALLIZED_DYNAMICS_SOLVED, CRYSTALLIZED_DYNAMICS_UNSOLVED, CRYSTALLIZED_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-and-crystal-required, crystal-family-mismatch.
+- `solveColdGenericDynamics({ instance, failureGeometry })` (line 320): _Answers:_ COLD_GENERIC_DYNAMICS_SOLVED, COLD_GENERIC_DYNAMICS_UNSOLVED, COLD_GENERIC_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-required.
+- `solveColdEnumeration({ instance, maxCandidates })` (line 335): _Answers:_ COLD_ENUMERATION_SOLVED, COLD_ENUMERATION_UNSOLVED, COLD_ENUMERATION_REFUSED. _Reason codes and errors:_ instance-required.
+- `compileExactFailureRepeller({ instance, failedAssignment, evidenceRef })` (line 369): Builds exact failure repeller. _Answers:_ EXACT_FAILURE_REPELLER_COMPILED, EXACT_ASSIGNMENT_ONLY, FAILURE_REPELLER_REFUSED. _Reason codes and errors:_ instance-and-failed-assignment-required, complete-failed-assignment-required, valid-solution-cannot-be-repeller.
+- `benchmarkStructuralCrystallization({ family, instances })` (line 392): _Answers:_ STRUCTURAL_CRYSTALLIZATION_BENCHMARK_READY, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_INCOMPLETE, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_REFUSED. _Reason codes and errors:_ instances-required, instance-family-mismatch.
 - Inner helpers: `envelope`, `fail`, `stable`, `digest`, `primitive`, `idOk`, `symmetricConstraint`, `normalizeVariables`, `normalizeConstraints`, `constraintSatisfied`, `domainsFromInstance`, `cloneDomains`, `singleton`, `possibleSum`, `propagateConstraint`, `propagate` (+2 more).
 
 ## [`src/omega-operator-crystallizer.mjs`](../../src/omega-operator-crystallizer.mjs)
@@ -267,7 +267,7 @@ _28 lines · nothing starts it yet · tested by omega-controlled-semantic-compil
 
 - `OMEGA_PRIVATE_EVIDENCE_LAB_VERSION` (line 3) = "uberbond.omega-private-evidence-lab.v1".
 - `commitHoldout({ tasks, salt })` (line 13): _Gives back:_ commitment, taskCount. _Reason codes and errors:_ tasks and >=16-char salt required.
-- `verifyHoldoutReveal({ commitment, tasks, salt })` (line 14): Checks holdout reveal.
+- `verifyHoldoutReveal({ commitment, tasks, salt })` (line 14): Checks holdout reveal. In code: `Boolean(commitment&&digest({tasks,salt})===commitment)`
 - `generateTask({ seed, family, domain, size })` (line 18): Generates task. _Reason codes and errors:_ unsupported family.
 - `solveTask(problem, policy, budget)` (line 23): _Gives back:_ solved, assignment, verified, metrics, work.
 - `discoverRegimeCrystal({ sourceTasks, probeBudget })` (line 25): _Gives back:_ version, regimes, discoveryWork, sourceHashes, containsAnswers, containsTargetTasks, crystalHash. _Reason codes and errors:_ at least six source tasks required.
@@ -289,7 +289,7 @@ _214 lines · nothing starts it yet · tested by omega-private-lab-evidence.test
 - `POLICIES` (line 116) is a list: INPUT_ORDER, HIGH_DEGREE, HIGH_WEIGHTED_DEGREE, SMALL_DOMAIN, LOW_DEGREE, ACTIVE_PRESSURE, FAIL_FIRST.
 - `solveProblem({ problem, policy, maxWork })` (line 162): _Answers:_ OMEGA_PROBLEM_SOLVED, OMEGA_PROBLEM_CUTOFF, OMEGA_PROBLEM_UNSOLVED. _Reason codes and errors:_ invalid-problem, unsupported-policy.
 - `compileControlledLanguage({ id, domain, text })` (line 184): Builds controlled language. _Answers:_ OMEGA_CONTROLLED_LANGUAGE_COMPILED, CONTROLLED_EXPLICIT_GRAMMAR. _Reason codes and errors:_ unparsed-controlled-language-clause, domain-declaration-required-before-relations, compiled-problem-invalid.
-- `canonicalProblemSemantics(problem)` (line 210): A 4-line calculation; read it in the source.
+- `canonicalProblemSemantics(problem)` (line 210): Canonical problem semantics (4 lines, pure calculation).
 - Inner helpers: `envelope`, `fail`, `stable`, `primitive`, `idOk`, `partialFeasible`, `featureTable`, `structuralRoleKeys`, `chooseVariable`.
 
 ## [`src/omega-private-lab-protocol.mjs`](../../src/omega-private-lab-protocol.mjs)
@@ -317,18 +317,6 @@ _145 lines · nothing starts it yet · tested by omega-sovereign-execution-fabri
 
 - `OMEGA_SOVEREIGN_EXECUTION_FABRIC_VERSION` (line 4) = "uberbond.omega-sovereign-execution-fabric.v1".
 - `OMEGA_EXECUTION_BACKENDS` (line 6) is a list: LOCAL_TRUSTED, CONFIDENTIAL_TEE, FHE, MPC_FSS, ZK_VERIFIABLE, UNTRUSTED_REEXECUTABLE.
-- `compileSovereignExecutionPlan({ job, candidates })` (line 88): Builds sovereign execution plan. _Answers:_ OMEGA_EXECUTION_PLAN_COMPILED, FOUNDER_ROOT_KEY_NEVER_DELEGATED, RELEASE_ONLY_TO_VERIFIED_PROTOCOL_OR_LOCAL_TRUST_BOUNDARY, NO_PRIVATE_SECRET_RELEASE_REQUIRED. _Reason codes and errors:_ invalid-job, candidates-required, invalid-candidate, backend-not-observed-available, observed-cost-over-job-limit, observed-latency-over-job-limit, untrusted-backend-private-data-refused.
+- `compileSovereignExecutionPlan({ job, candidates })` (line 88): Builds sovereign execution plan. _Answers:_ OMEGA_EXECUTION_PLAN_COMPILED, FOUNDER_ROOT_KEY_NEVER_DELEGATED, RELEASE_ONLY_TO_VERIFIED_PROTOCOL_OR_LOCAL_TRUST_BOUNDARY, NO_PRIVATE_SECRET_RELEASE_REQUIRED, OMEGA_EXECUTION_PLAN_REFUSED, OMEGA_EXECUTION_PLAN_NO_ADMISSIBLE_BACKEND. _Reason codes and errors:_ invalid-job, candidates-required, invalid-candidate, backend-not-observed-available, observed-cost-over-job-limit, observed-latency-over-job-limit, untrusted-backend-private-data-refused.
 - `verifyExecutionReceiptBinding({ plan, receipt })` (line 127): Checks execution receipt binding. _Answers:_ OMEGA_EXECUTION_RECEIPT_BOUND, OMEGA_EXECUTION_RECEIPT_REFUSED. _Reason codes and errors:_ plan-and-receipt-required, plan-hash-mismatch, payload-hash-mismatch, backend-id-mismatch, backend-type-mismatch, execution-evidence-required.
 - Inner helpers: `envelope`, `fail`, `text`, `refs`, `finite`, `digest`, `normalizeJob`, `normalizeCandidate`, `privacyRequiredModes`, `verifierRequiredModes`, `evaluateCandidate`.
-
-## [`src/omega-structural-transfer-canary-v2.mjs`](../../src/omega-structural-transfer-canary-v2.mjs)
-
-Version 2 structural transfer canary: assignment verification, structural policy learning and transfer evaluation. **For:** Measure structural transfer learning.
-
-_72 lines · nothing starts it yet · tested by omega-structural-transfer-canary.test.mjs_
-
-- `OMEGA_STRUCTURAL_TRANSFER_CANARY_V2` (line 4) = "uberbond.omega-structural-transfer-canary.v2".
-- `verifyStructuralAssignment({ problem, assignment })` (line 33): Checks structural assignment. _Answers:_ OMEGA_STRUCTURAL_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
-- `learnStructuralPolicy({ sourceProblems })` (line 51): _Answers:_ OMEGA_STRUCTURAL_POLICY_LEARNED, CONFLICT_CSP_VARIABLE_ORDER. _Reason codes and errors:_ two-source-problems-required, invalid-source-problem, source-unsolved.
-- `evaluateStructuralPolicyTransfer({ crystal, targetProblems })` (line 61): Judges structural policy transfer. _Answers:_ OMEGA_STRUCTURAL_POLICY_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, valid-target-problems-required, target-leakage-detected, target-verification-failed.
-- Inner helpers: `envelope`, `fail`, `digest`, `normalize`, `problemHash`, `makeAdj`, `solve`.

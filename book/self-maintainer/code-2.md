@@ -4,6 +4,18 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/sovereign-local-promotion.mjs`](../../src/sovereign-local-promotion.mjs)
+
+Fingerprints local changes and compiles promotion admission and receipts via code-change contract. **For:** promote locally authored changes.
+
+_106 lines · runs from a command · tested by sovereign-local-promotion.test.mjs_
+
+- `SOVEREIGN_LOCAL_PROMOTION_VERSION` (line 10) = "uberbond.sovereign-local-promotion.v1.2".
+- `sovereignChangeFingerprint(changeSet)` (line 64): Sovereign change fingerprint (one long line, pure calculation).
+- `compileSovereignLocalPromotionAdmission({ verifiedChange, currentHead, branchName, worktreeClean })` (line 66): Builds sovereign local promotion admission. _Answers:_ LOCAL_PROMOTION_ADMITTED_FOR_ISOLATED_STAGE_AND_FIXED_GATES, LOCAL_REFS_HEADS_MAIN. _Reason codes and errors:_ exact-current-head-required, local-promotion-main-branch-required, clean-local-main-required, independent-sovereign-verifier-receipt-required, unpromoted-verified-change-required, verified-change-cannot-carry-signing-authority, verified-change-cannot-carry-deployment-authority (+15 more). _Uses:_ validateAgentCodeChangeSet.
+- `compileSovereignLocalPromotionReceipt({ admission, promotionCommitSha, parentSha, verification })` (line 99): Builds sovereign local promotion receipt. _Answers:_ PASS, LOCAL_MAIN_FAST_FORWARD. _Reason codes and errors:_ admitted-local-promotion-required, exact-promotion-commit-required, promotion-parent-must-equal-admitted-base.
+- Inner helpers: `text`, `zeroEffects`, `unique`, `fail`, `sha`, `normalizedPath`, `matchesPrefix`, `protectedReason`, `exactSandwichTask`, `sandwichAdmissionShape`.
+
 ## [`src/uberbond-self-maintainer-trusted-runtime.mjs`](../../src/uberbond-self-maintainer-trusted-runtime.mjs)
 
 Two-phase runtime: zero-network apply/test, receipt issuance, then optional PR promotion after sandbox destruction. **For:** separate tested candidate from GitHub credential.
@@ -171,7 +183,7 @@ _413 lines · runs from a command · tested by uberbond-self-maintainer-tick.tes
 
 - `UBERBOND_SELF_MAINTAINER_TICK_POLICY_VERSION` (line 14) = "uberbond-self-maintainer-tick-1.2.0".
 - `loadCognitiveMaintenanceContext({ repoRoot, env })` (line 66): Loads cognitive maintenance context. _Answers:_ COGNITIVE_CONTEXT_PATH_MISSING, COGNITIVE_CONTEXT_PATH_REJECTED, ENOENT, COGNITIVE_CONTEXT_TOO_LARGE, COGNITIVE_CONTEXT_JSON_INVALID, COGNITIVE_CONTEXT_SCHEMA_OR_AUTHORITY_INVALID, COGNITIVE_CONTEXT_GRAPH_DIGEST_INVALID (+3 more). _Touches:_ files (reads); settings (UBERBOND_COGNITIVE_CYCLE_PATH).
-- `selfMaintenanceTaskId(baseRevision)` (line 126): A 4-line calculation; read it in the source.
+- `selfMaintenanceTaskId(baseRevision)` (line 126): Self maintenance task id (4 lines, pure calculation).
 - `compileSelfMaintenanceRelayTask({ baseRevision, date, cognitiveContext })` (line 131): Builds self maintenance relay task. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ exact-main-base-revision-required.
 - `validateRelayCandidate({ result, task, baseRevision })` (line 190): Checks relay candidate. _Answers:_ CANDIDATE_ADMITTED. _Reason codes and errors:_ worker-result-required, valid-agent-code-change-set-required, candidate-task-identity-mismatch, candidate-base-revision-mismatch, candidate-local-preparation-only, candidate-business-effect-authority-must-be-none. _Uses:_ validateAgentCodeChangeSet.
 - `runSelfMaintainerTick({ env, repoRoot, date })` (line 288): Runs self maintainer tick. _Answers:_ ALREADY_QUEUED, WAITING_FOR_WORKER_RESULT, ALREADY_PROMOTED_REVIEW_PENDING, RELAY_TASK_ALREADY_QUEUED, RELAY_TASK_QUEUED, BATTERY_CYCLE_COMPLETE_REVIEW_REQUIRED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, workflow_dispatch, trusted-workflow-event-required, relay-task-create-failed (+5 more). _Uses:_ createGithubIssuesRelayClient, createLinuxSelfMaintainerSandboxHost, issueVerifiedGithubActionsSelfMaintainerAuthority, createTrustedGithubSelfMaintainerPromotionAdapter, runTrustedUberBondSelfMaintenance. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS, GITHUB_EVENT_NAME (+1 more)).
@@ -227,7 +239,7 @@ _295 lines · runs in the server or worker · tested by self-maintainer-proposal
 - `SELF_MAINTAINER_PROPOSAL_POLICY_VERSION` (line 5) = "self-maintainer-proposal-1.2.0".
 - `SELF_MAINTAINER_PROPOSAL_PROFILE` (line 6) = "SELF_MAINTAINER_PROPOSAL".
 - `selfMaintainerProposalTaskReasons(task)` (line 65): _Reason codes and errors:_ self-maintainer-task-identity-required, uberbond-max-council-controller, self-maintainer-origin-required, claude-code, self-maintainer-target-agent-required, self-maintainer-local-preparation-only, self-maintainer-exact-base-binding-required (+1 more).
-- `isSelfMaintainerProposalTask(task)` (line 83): Tells whether it is self maintainer proposal task.
+- `isSelfMaintainerProposalTask(task)` (line 83): Tells whether it is self maintainer proposal task. In code: `selfMaintainerProposalTaskReasons(task).length === 0`
 - `SELF_MAINTAINER_RAW_PROPOSAL_SCHEMA` (line 87) is a table: type, additionalProperties, properties, required.
 - `compileSelfMaintainerProposalWorkerResult({ task, proposal })` (line 208): Builds self maintainer proposal worker result. _Answers:_ STOP, VERIFIED, UNRESOLVED, PROCEED, ENGINEERING_REQUIRED, CANONICAL_CHANGESET_PROPOSED, LOCAL_PREPARATION. _Reason codes and errors:_ proposal-base-revision-mismatch, proposal-decision-invalid, proceed-proposal-requires-changes, proposal-canonical-compilation-failed, proposal-canonical-validation-failed, proposal-decision-string-required, proposal-summary-string-required (+10 more). _Uses:_ compileAgentCodeChangeSet, validateAgentCodeChangeSet.
 - Inner helpers: `text`, `unique`, `fail`, `exactTaskBase`, `normalizedProposalPath`, `selfProtectedPath`, `closedRawProposalReasons`, `normalizeModelChange`, `stopResult`.
@@ -241,13 +253,3 @@ _330 lines · tested by self-maintainer-proposal-dispatch.test.mjs_
 - `SELF_MAINTAINER_PROPOSAL_DISPATCH_POLICY_VERSION` (line 16) = "self-maintainer-proposal-dispatch-1.3.0".
 - `runSelfMaintainerProposalDispatch({ env, fetchImpl, githubClient, oidcRequester, initialReceipt, date, repoRoot, buildInventory, buildSourceContext })` (line 139): Runs self maintainer proposal dispatch. _Answers:_ RESULT_ALREADY_PRESENT, SELECT_CONTEXT, PROPOSE, COMPLETED, CANONICAL_SOURCE_GROUNDED_PROPOSAL_SUBMITTED. _Reason codes and errors:_ fetch-implementation-required, github-actions-runtime-required, github-repository-required, github-token-required, exact-main-base-revision-required, self-maintainer-issue-number-required, source-context-runtime-required (+16 more). _Uses:_ claimGithubRelayTask, readGithubRelayTask, submitGithubRelayResult, validResult. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, UBERBOND_SELF_MAINTAINER_ISSUE_NUMBER, UBERBOND_SELF_MAINTAINER_PROPOSAL_URL (+2 more)).
 - Inner helpers: `zeroEffects`, `text`, `failure`, `parseRepository`, `exactSha`, `githubRestClient`, `boundedJsonResponse`, `callProposalEndpoint`, `relayCost`, `main`.
-
-## [`.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs)
-
-Wraps a model executor so raw model edits are rebound to exact local source bytes before the protected compiler builds a change set. **For:** prevent model-forged source hashes in proposals.
-
-_139 lines · runs in the server or worker · tested by self-maintainer-proposal-model-wrapper.test.mjs_
-
-- `SELF_MAINTAINER_PROPOSAL_MODEL_WRAPPER_VERSION` (line 12) = "self-maintainer-proposal-model-wrapper-1.2.0".
-- `createSelfMaintainerProposalModelWrapper({ modelExecutor })` (line 73): Wrap any proposal-capable model executor. The provider can reason and return raw edits, but exact local source bytes and inventory are rebound before only the protected UberBond compiler can create the canonical change set. _Answers:_ COMPLETED. _Reason codes and errors:_ proposal-model-executor-required, proposal-exact-source-inventory-required, proposal-exact-source-context-required, proposal-source-context-inventory-mismatch, proposal-model-executor-threw, provider-compute-outcome-uncertain, provider-proposal-rejected. _Uses:_ selfMaintainerProposalTaskReasons, compileSourceBoundSelfMaintainerProposal, validateSourceContextEnvelope, validateSourceInventoryEnvelope.
-- Inner helpers: `text`, `failure`, `exactTaskBase`, `modelTask`.

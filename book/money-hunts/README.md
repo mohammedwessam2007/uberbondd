@@ -32,7 +32,7 @@ Nothing here. The surviving idea is the proven defect report.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.7k |
+| [code-1.md](code-1.md) | every function explained | 5.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.4k |
 | [papers-1.md](papers-1.md) | the documents | 3.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |

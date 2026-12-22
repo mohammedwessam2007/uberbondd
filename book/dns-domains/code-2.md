@@ -4,6 +4,30 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/sending-mailbox-registry.mjs`](../../src/sending-mailbox-registry.mjs)
+
+Append-only registry of sending mailboxes rejecting secret-shaped fields; records authentication, warmup, health, signals, pause. **For:** canonical state of each sending mailbox.
+
+> Canonical SendingMailbox registry. Same append-only-receipt-over-auditLog pattern as src/sending-domain-registry.mjs -- see that file's header. Hard invariant: this module never stores a password, OAuth token, API key, or any other credential. Registration is REJECTED outright (not silently stripped) if the caller passes anything shaped like a secret, so a caller mistake surfaces immediately instead of a secret quietly landing in auditLog.
+
+_245 lines · runs in the server or worker · tested by domain-mailbox-readiness.test.mjs, pipeline-domain-mailbox-gate.test.mjs, uberdoso-job-handler.test.mjs_
+
+- `SENDING_MAILBOX_REGISTRY_POLICY_VERSION` (line 11) = "sending-mailbox-registry-1.0.0".
+- `MAILBOX_AUTHENTICATION_STATUSES` (line 13) is a list: UNKNOWN, UNAUTHENTICATED, AUTHENTICATED, AUTHENTICATION_LOST.
+- `detectSecretFields(value, path, depth)` (line 44): Scans every key in a caller-supplied object (recursively, bounded depth) for a secret-shaped field name. Returns the offending field paths.
+- `registerSendingMailbox({ store, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, plannedDailyCap, date, ...rest })` (line 55): Registers sending mailbox. _Gives back:_ ok, policyVersion, timestamp, mailboxId, event. _Reason codes and errors:_ mailbox-id-required, workspace-id-required, sending-address-invalid-or-missing, sending-domain-id-required, planned-daily-cap-invalid.
+- `recordMailboxAuthentication({ store, mailboxId, authenticationStatus, mxStatus, spfStatus, dkimStatus, dmarcStatus, alignmentStatus, date })` (line 96): Records mailbox authentication. _Reason codes and errors:_ authentication-status-invalid, mailbox-id-required.
+- `recordMailboxWarmupStatus({ store, mailboxId, warmupStatus, warmupStartTime, currentDailyCap, currentHourlyCap, date })` (line 104): Records mailbox warmup status. _Reason codes and errors:_ mailbox-id-required.
+- `recordMailboxProviderHealthCheck({ store, mailboxId, providerReceipt, date })` (line 118): providerReceipt: a REDACTED provider status snapshot only -- opaque reference ids and counters, never a credential. See src/provider-adapter-contract.mjs#redactProviderReceipt. _Reason codes and errors:_ mailbox-id-required.
+- `recordMailboxSignal({ store, mailboxId, signal, count, date })` (line 122): Records mailbox signal. _Reason codes and errors:_ mailbox-id-required.
+- `recordMailboxPause({ store, mailboxId, reasonCodes, ownerRequired, date })` (line 127): Records mailbox pause. _Reason codes and errors:_ pause-reason-required, mailbox-id-required.
+- `recordMailboxResume({ store, mailboxId, resumedBy, date })` (line 133): Records mailbox resume. _Reason codes and errors:_ resumed-by-required, mailbox-id-required.
+- `logSendingMailboxEvent(store, event)` (line 138): _Reason codes and errors:_ refusing to log mailbox event containing secret-shaped fields:. _Touches:_ the database (log).
+- `computeSendingMailboxState(events, { date })` (line 160): Works out sending mailbox state. _Gives back:_ policyVersion, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, authenticationStatus, mxStatus (+19 more).
+- `loadSendingMailbox(store, mailboxId, opts)` (line 226): Loads sending mailbox. In code: `const events = await loadMailboxEvents(store, mailboxId); return computeSendingMailboxState(events, opts)`
+- `listSendingMailboxesForDomain(store, sendingDomainId, opts)` (line 231): _Touches:_ the database (list).
+- Inner helpers: `referenceDate`, `text`, `digest`, `failed`, `mailboxEvent`, `loadMailboxEvents`, `warmupAgeDays`.
+
 ## [`src/uberdns-control-plane.mjs`](../../src/uberdns-control-plane.mjs)
 
 Compiles and applies UberDNS plans. **For:** plan DNS record changes.

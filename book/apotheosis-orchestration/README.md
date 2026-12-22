@@ -28,7 +28,7 @@ Claude Code and Codex now do this natively, so do not build further. The one thi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 4.3k |
+| [code-1.md](code-1.md) | every function explained | 4.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.0k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |

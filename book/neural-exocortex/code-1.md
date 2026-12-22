@@ -12,7 +12,7 @@ _139 lines · runs in the server or worker · tested by connectome-autopoiesis.t
 
 - `CONNECTOME_AUTOPOIESIS_VERSION` (line 5) = "uberbond.connectome-autopoiesis.v1".
 - `CONNECTOME_SYNERGY_CONTRACTS` (line 8) is a list of 21.
-- `shortestConnectomePath({ graph, from, to, maxDepth })` (line 43): A 19-line calculation; read it in the source.
+- `shortestConnectomePath({ graph, from, to, maxDepth })` (line 43): Shortest connectome path (19 lines, pure calculation).
 - `auditUberBondConnectome({ graph, synergyContracts })` (line 65): _Answers:_ CONNECTOME_INTEGRATION_DEBT, MISSING_ORGAN, DISCONNECTED_SYNERGY, INDIRECT_SYNERGY, UNREACHABLE_FROM_WORLD, NO_LEARNING_RETURN, CONNECTOME_SYNERGY_CONTRACTS_SATISFIED. _Reason codes and errors:_ valid-cognitive-graph-required. _Uses:_ reachableNodes.
 - `compileConnectomeAutopoiesis({ graph, evidenceRefs })` (line 95): Builds connectome autopoiesis. _Answers:_ CONNECTOME_SYNERGY_CONTRACTS_SATISFIED, CONNECTOME_NO_FEATURE_REQUIRED, CONNECTOME_FEATURE_HYPOTHESIS_READY, INTERNAL_SOURCE, CONNECTOME_GAP, INTEGRATION_FEATURE_CANDIDATE, RESEARCH_ASSET.
 - Inner helpers: `text`, `digest`, `envelope`, `fail`, `adjacency`, `directEdge`.
@@ -33,6 +33,7 @@ Bash installer for the Neural Exocortex GitHub harvester service and timer writi
 
 _50 lines_
 
+- When run: uses systemctl. Can be changed with UBERBOND_SOURCE_ROOT, UBERBOND_CAPABILITY_GENOME_CORPUS_DIR.
 
 ## [`src/neural-exocortex-admission.mjs`](../../src/neural-exocortex-admission.mjs)
 
@@ -118,7 +119,7 @@ _187 lines · runs from a command · tested by neural-exocortex-genome.test.mjs,
 - `compileNeuralAtlasPlan({ target, starBands, pushedAfter })` (line 92): Builds neural atlas plan. _Answers:_ NEURAL_ATLAS_DISCOVERY_PLAN_COMPILED.
 - `scoreNeuralRepository(repository, { family, now })` (line 120): Scores neural repository.
 - `buildNeuralRepositoryTournament({ repositories, target, now })` (line 141): Builds neural repository tournament. _Answers:_ NEURAL_ATLAS_REPOSITORY_TARGET_SATISFIED, UNTRUSTED_REPOSITORY_CANDIDATE, NEURAL_ATLAS_MORE_DISCOVERY_REQUIRED.
-- `neuralAtlasCoverage()` (line 184): A 3-line calculation; read it in the source.
+- `neuralAtlasCoverage()` (line 184): Neural atlas coverage (3 lines, pure calculation).
 - Inner helpers: `digest`, `bounded`.
 
 ## [`scripts/neural-exocortex-brain-pulse.mjs`](../../scripts/neural-exocortex-brain-pulse.mjs)

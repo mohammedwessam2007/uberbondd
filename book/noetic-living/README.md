@@ -44,7 +44,7 @@ Log five decisions in the next three weeks. No code is needed for that.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … thought-ocean.mjs | 8.9k |
+| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … thought-ocean.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: ubermind-ask.mjs … ubermind-vault.mjs | 1.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.7k |
 | [papers-1.md](papers-1.md) | the documents | 600 |

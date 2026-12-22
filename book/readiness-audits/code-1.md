@@ -15,7 +15,7 @@ _343 lines · runs in the server or worker · tested by capability-graph.test.mj
 - `CAPABILITY_GRAPH_POLICY_VERSION` (line 14) = "capability-graph-1.0.0".
 - `CAPABILITY_STATUSES` (line 22) is a list: IMPLEMENTED, VERIFIED_LIVE, TEST_VERIFIED, LIVE_UNPROVEN, PARTIAL, RESEARCH_ONLY, MISSING. VERIFIED_LIVE is the strongest label and was deliberately absent from this list until 2026-08-20, because nothing had earned it: every capability was either tested-but-never-run (TEST_VERIFIED) or run-but-unproven (LIVE_UNPROVEN). It means a real task crossed the real system on real infrastructure and produced an externally-addressable receipt -- not that the tests pass. Do not promote anything here without that rec…
 - `listCapabilities({ status })` (line 305): In code: `status ? REGISTRY.filter(entry => entry.status === status) : REGISTRY.slice()`
-- `getCapability(id)` (line 309): Gets capability.
+- `getCapability(id)` (line 309): Gets capability. In code: `BY_ID.get(id) || null`
 - `existingCapabilityIds()` (line 318): The set of capability ids considered "already built" for build-distance purposes -- deliberately excludes RESEARCH_ONLY, PARTIAL, and MISSING (including the two stranded-but-real lineages, since they are not available on THIS branch to actually reuse without the integration work docs/PROMETHEUS_CANONICAL_INTEGRATION_PLAN.md describes).
 - `capabilityGraphSummary()` (line 322): _Gives back:_ policyVersion, total, counts.
 - `validateCapabilityGraph()` (line 331): Validates that every dependency id actually exists in the registry -- catches a stale/renamed reference rather than silently returning undefined at query time. _Gives back:_ ok, problems.
@@ -63,7 +63,7 @@ _38 lines · runs from a command · tested by current-truth-regeneration.test.mj
 - `EXPECTED_TRUTH_OUTPUTS` (line 10) is a list: artifacts/system-readiness.json, artifacts/sovereign/implementation-coverage-matrix.json, artifacts/sovereign/canonical-execution-leaf-graph.json, docs/CURRENT_SYSTEM_STATE.md.
 - `TRUTH_INPUT_PREFIXES` (line 11) is a list: src/, scripts/, tests/, api/, config/, artifacts/, docs/, .claude/.
 - `TRUTH_INPUT_FILES` (line 12) is a list: package.json, package-lock.json, server.mjs, worker.mjs, AGENTS.md, CLAUDE.md, UBERBOND_BOOTSTRAP.json.
-- `truthInputDirtyPaths(paths)` (line 15): A 1-line calculation; read it in the source.
+- `truthInputDirtyPaths(paths)` (line 15): Truth input dirty paths (one long line, pure calculation).
 - `verifyCurrentTruthRegeneration({ headSha, readiness, coverage, leafGraph, freeze, dirtyPaths, generatorResults, preRegenerationDirtyPaths })` (line 18): Checks current truth regeneration. _Answers:_ INDEPENDENTLY_VERIFIED, EXACT_HEAD_GENERATED_AND_CROSS_CHECKED, CURRENT_IMPLEMENTATION_STATES_INDEPENDENTLY_BOUND_TO_ROW_EVIDENCE, ONLY_GENERATOR_AND_VERIFIER_EXECUTION_PROVEN_BY_THIS_RECEIPT, NOT_INFERRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ valid-exact-head-required, readiness-generator-must-exit-zero, coverage-generator-must-exit-zero, canonical-leaf-graph-generator-must-exit-zero, canonical-readiness-generator-required, readiness-head-mismatch, readiness-must-be-measured-from-clean-source-checkout (+26 more). _Uses:_ sovereignCoverageContentDigest, recomputeExecutionLeafGraphDigest, recomputeCanonicalExecutionBindingDigest, verifyCoverageDenominatorConservation, verifyReachabilityConservation, verifyCoverageStateEvidenceIntegrity.
 - Inner helpers: `unique`, `fail`.
 
@@ -126,7 +126,7 @@ Computes content digest for the sovereign coverage matrix. **For:** pin coverage
 _30 lines · runs from a command · tested by current-truth-regeneration.test.mjs_
 
 - `SOVEREIGN_COVERAGE_CONTENT_DIGEST_VERSION` (line 3) = "uberbond.sovereign-coverage-content-digest.v1".
-- `sovereignCoverageContentDigest(coverage)` (line 14): A 16-line calculation; read it in the source.
+- `sovereignCoverageContentDigest(coverage)` (line 14): Sovereign coverage content digest (16 lines, pure calculation).
 - Inner helpers: `canonicalize`.
 
 ## [`src/sovereign-coverage-denominator.mjs`](../../src/sovereign-coverage-denominator.mjs)
@@ -204,8 +204,8 @@ Builds a current reality freeze, classifying which paths are readiness, coverage
 _136 lines · runs from a command · tested by current-reality-freeze-integration.test.mjs_
 
 - `readinessRelevant(path)` (line 54): In code: `EXACT_READINESS_FILES.has(path) || /^(src|scripts|api|tests|config|migrations|public|\.github\/workflows)\//.test(path)`
-- `coverageRelevant(path)` (line 59): A 8-line calculation; read it in the source.
-- `currentTruthRelevant(path)` (line 68): A 5-line calculation; read it in the source.
+- `coverageRelevant(path)` (line 59): Coverage relevant (8 lines, pure calculation).
+- `currentTruthRelevant(path)` (line 68): Current truth relevant (5 lines, pure calculation).
 - `buildCurrentRealityFreeze({ rootDir })` (line 91): Builds current reality freeze. _Uses:_ compileCurrentRealityFreeze, extractPresentTenseMainClaims.
 - Inner helpers: `readJson`, `git`, `changedPathsSince`, `sourceChangedSince`, `artifactSourceChanged`.
 
@@ -215,9 +215,9 @@ Regenerates current-truth artifacts, checking git porcelain for newly dirty path
 
 _29 lines · runs from a command · tested by current-truth-regeneration-porcelain.test.mjs_
 
-- `parseGitPorcelainPaths(porcelain)` (line 14): Parses git porcelain paths.
+- `parseGitPorcelainPaths(porcelain)` (line 14): Parses git porcelain paths. In code: `String(porcelain).split('\n').filter(Boolean).map(line=>{const path=line.slice(3).trim();return path.includes(' -> ')?path.split(' -> ').at(-1):path;}).filter(Boolean)`
 - `newlyDirtyPaths(before, after)` (line 15): In code: `const prior=new Set(Array.isArray(before)?before:[]);return [...new Set((Array.isArray(after)?after:[]).filter(path=>!prior.has(path)))].sort()`
-- `parseTrackedPaths(output)` (line 16): Parses tracked paths.
+- `parseTrackedPaths(output)` (line 16): Parses tracked paths. In code: `[...new Set(String(output).split('\n').map(path=>path.trim()).filter(Boolean))].sort()`
 - `executeCurrentTruthRegeneration()` (line 19): Runs current truth regeneration. _Answers:_ CURRENT_TRUTH_REGENERATION_REFUSED. _Reason codes and errors:_ git-head-status-and-tracked-tree-required, clean-truth-input-checkout-required-before-regeneration, readiness-generator-failed, coverage-generator-failed, canonical-leaf-graph-generator-failed. _Uses:_ buildCurrentRealityFreeze, verifyCurrentTruthRegenerationWithReferenceIntegrity, truthInputDirtyPaths.
 - Passes on: { truthInputDirtyPaths } from `../src/current-truth-regeneration.mjs`.
 - Inner helpers: `git`, `readJson`, `run`, `trackedPaths`, `dirtyPaths`.

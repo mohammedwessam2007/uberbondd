@@ -32,7 +32,7 @@ Nothing before the first reply arrives.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.8k |
+| [code-1.md](code-1.md) | every function explained | 5.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |

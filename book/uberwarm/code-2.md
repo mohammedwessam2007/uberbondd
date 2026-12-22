@@ -156,7 +156,7 @@ _74 lines · nothing starts it yet · tested by uberwarm2-donor-gap-closure.test
 - `sendBindingDigest(binding)` (line 31): Every field is coerced to a string before hashing, so a binding cannot be satisfied by an object whose string conversion changes between reads.
 - `issueSendCapability(reservationKey, binding, { ttlMs })` (line 40): _Reason codes and errors:_ invalid-reservation-key, binding-does-not-match-reservation, send-capability-already-issued.
 - `consumeSendCapability(reservationKey, binding)` (line 54): Consumes the capability only when the binding matches and it is still live. A mismatch leaves the capability in place for the send it was issued for. Success consumes it, so one claim yields at most one transmission.
-- `revokeSendCapability(reservationKey)` (line 63): Revokes send capability.
+- `revokeSendCapability(reservationKey)` (line 63): Revokes send capability. In code: `if (validKey(reservationKey)) issued.delete(reservationKey); return true`
 - `hasSendCapability(reservationKey, binding)` (line 68): Tells whether it has send capability.
 - Inner helpers: `validKey`.
 
@@ -215,15 +215,3 @@ _183 lines · nothing starts it yet · tested by uberwarm2-free-deepseek-swarm.t
 - `UBERWARM2_TRUSTED_RECEIVER_EVIDENCE_DONOR_VERSION` (line 18) = "uberbond.uberwarm2-trusted-receiver-evidence-donor.v1".
 - `createUberWarm2TrustedReceiverEvidenceDonor({ readAuthenticatedReceivingEvidence, readVerifiedEvidenceReference, clock, maxAgeMs })` (line 57): Build the donor from a protected authenticated read-only receiver connector plus a current verified-evidence-reference proof source. Both are re-read, exactly-one-row, on every inspect call; absence fails closed. _Answers:_ UBERWARM2_RECEIVER_EVIDENCE_VERIFIED, RECIPIENT_PROVIDER. _Reason codes and errors:_ invalid-freshness-bound, probe-id-required, sender-email-required, owned-seed-email-required, seed-provider-and-body-token-required, receipt-identity-mismatch, provider-message-id-required (+14 more).
 - Inner helpers: `str`, `lower`, `emailOk`, `digest`, `providerFromEmail`, `canonicalUtcMs` (Canonical UTC instant: an ISO-8601 'Z' timestamp whose parsed value re-serialises to the same calendar fields. Offset/date-only f…), `deny`, `hasRawPii`.
-
-## [`src/uberwarm2-trusted-seed-consent-supplier.mjs`](../../src/uberwarm2-trusted-seed-consent-supplier.mjs)
-
-Composes three protected read-only sources (consent, receive-readiness, suppression) into the seed-consent row, collapsing any inconsistency to an empty list. **For:** Trusted seed consent input.
-
-> UberWarm² trusted seed-consent supplier. Composes three independent, protected, read-only trusted observation sources (authenticated consent, current recipient receive-readiness, and suppression/ opt-out) into the single fresh row shape expected by createUberWarm2LivePreflight's readSeedConsent. The three callbacks are re-read on every invocation. This module establishes no consent, verifies nothing on behalf of the caller, performs no network, SMTP, provider or production call, and can only narrow what the trusted sources already assert. Missing, stale, duplicate, contradictory, mismatched, expired, thrown or impossible-clock inputs all collapse to an empty list (fail closed).
-
-_131 lines · nothing starts it yet · tested by uberwarm2-trusted-seed-consent-supplier.test.mjs_
-
-- `UBERWARM2_TRUSTED_SEED_CONSENT_SUPPLIER_VERSION` (line 16) = "uberbond.uberwarm2-trusted-seed-consent-supplier.v1". UberWarm² trusted seed-consent supplier. Composes three independent, protected, read-only trusted observation sources (authenticated consent, current recipient receive-readiness, and suppression/ opt-out) into the single fresh row shape expected by createUberWarm2LivePreflight's readSeedConsent. The three callbacks are re-read on every invocation. This module establishes no consent, verifies nothing on behalf of the…
-- `createUberWarm2TrustedSeedConsentSupplier({ readAuthenticatedConsent, readCurrentReceiveReady, readSuppression, clock, maxAgeMs })` (line 68): Build the supplier from three trusted, read-only sources. Trust must be established by the caller; this factory does not create consent, contacts recipients, or register any route.
-- Inner helpers: `lower`, `emailOk`, `nonEmpty`, `canonicalUtcMs` (Canonical UTC instant: an ISO-8601 'Z' timestamp whose parsed value re-serialises to the same calendar fields. Date-only, offset…), `readOne` (Reads one protected source into a fresh, single, exact-identity, proof-carrying row. Exactly one row is required: duplicates or a…).

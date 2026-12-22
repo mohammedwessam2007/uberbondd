@@ -36,7 +36,7 @@ Record real decisions with `ubermind-living` and score them. Then see whether th
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: bounded-experiment-compiler.mjs … ruin-firewall.mjs | 8.6k |
+| [code-1.md](code-1.md) | every function explained: bounded-experiment-compiler.mjs … ruin-firewall.mjs | 8.9k |
 | [code-2.md](code-2.md) | every function explained: sovereign-decision-packet.mjs … value-of-information-doctor.mjs | 1.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |

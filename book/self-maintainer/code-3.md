@@ -4,6 +4,16 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs)
+
+Wraps a model executor so raw model edits are rebound to exact local source bytes before the protected compiler builds a change set. **For:** prevent model-forged source hashes in proposals.
+
+_139 lines · runs in the server or worker · tested by self-maintainer-proposal-model-wrapper.test.mjs_
+
+- `SELF_MAINTAINER_PROPOSAL_MODEL_WRAPPER_VERSION` (line 12) = "self-maintainer-proposal-model-wrapper-1.2.0".
+- `createSelfMaintainerProposalModelWrapper({ modelExecutor })` (line 73): Wrap any proposal-capable model executor. The provider can reason and return raw edits, but exact local source bytes and inventory are rebound before only the protected UberBond compiler can create the canonical change set. _Answers:_ COMPLETED. _Reason codes and errors:_ proposal-model-executor-required, proposal-exact-source-inventory-required, proposal-exact-source-context-required, proposal-source-context-inventory-mismatch, proposal-model-executor-threw, provider-compute-outcome-uncertain, provider-proposal-rejected. _Uses:_ selfMaintainerProposalTaskReasons, compileSourceBoundSelfMaintainerProposal, validateSourceContextEnvelope, validateSourceInventoryEnvelope.
+- Inner helpers: `text`, `failure`, `exactTaskBase`, `modelTask`.
+
 ## [`.github/workflows/runtime/self-maintainer-source-bound-compiler.mjs`](../../.github/workflows/runtime/self-maintainer-source-bound-compiler.mjs)
 
 Binds model-authored UPDATE/DELETE/CREATE edits to exact local hashes and tracked-file inventory before change-set compilation. **For:** source-bind autonomous edits.
@@ -54,7 +64,7 @@ REST client for Vercel Sandbox with OIDC claim decoding. **For:** run candidate 
 _132 lines_
 
 - `VERCEL_SANDBOX_CLIENT_POLICY_VERSION` (line 3) = "uberbond.vercel-sandbox-client-1.0.0".
-- `decodeVercelOidcClaims(token)` (line 14): A 9-line calculation; read it in the source.
+- `decodeVercelOidcClaims(token)` (line 14): Decode vercel oidc claims (9 lines, pure calculation).
 - `createVercelSandboxRestClient({ env, fetchImpl, baseUrl })` (line 29): Creates vercel sandbox rest client. _Answers:_ SANDBOX_CREATED, COMMAND_STARTED, COMMAND_FINISHED, FILE_READ, NETWORK_POLICY_UPDATED, SANDBOX_STOPPED, COMMAND_RUNNING. _Reason codes and errors:_ vercel-oidc-token-required, vercel-project-id-required, vercel-team-id-required, fetch-implementation-required, valid-public-repository-required, exact-base-revision-required, vercel-sandbox-create-response-invalid (+12 more). _Touches:_ the network; files (reads); settings (VERCEL_OIDC_TOKEN, VERCEL_PROJECT_ID, VERCEL_TEAM_ID).
 - Inner helpers: `text`, `digest`, `fail`, `boundedJson`.
 

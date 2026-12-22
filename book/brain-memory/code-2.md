@@ -4,6 +4,18 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/uberbond-synaptic-map.mjs`](../../src/uberbond-synaptic-map.mjs)
+
+Compiles synaptic map over cognitive graph and queries neighbors. **For:** neighbor lookup across organs.
+
+_250 lines · runs from a command · tested by uberbond-synaptic-map.test.mjs_
+
+- `UBERBOND_SYNAPTIC_MAP_SCHEMA` (line 5) = "uberbond.synaptic-map.v1".
+- `UBERBOND_SYNAPTIC_MAP_POLICY_VERSION` (line 6) = "uberbond-synaptic-map-1.0.0".
+- `compileUberBondSynapticMap({ featureGenome, featureAtomAtlas })` (line 71): Builds uber bond synaptic map. _Answers:_ SYNAPTIC_MAP_DISCONNECTED, COGNITIVE_ORGAN, REPOSITORY_ARTIFACT, SYNAPTIC_MAP_COMPLETE. _Reason codes and errors:_ valid-feature-genome-required, valid-feature-atom-atlas-required, feature-atlas-genome-digest-mismatch, valid-cognitive-graph-required. _Uses:_ compileUberBondCognitiveGraph.
+- `querySynapticNeighbors(map, { nodeId, direction, edgeTypes, limit })` (line 225): _Answers:_ SYNAPTIC_QUERY_COMPLETE. _Reason codes and errors:_ valid-synaptic-map-required, known-node-required, recognized-direction-required.
+- Inner helpers: `zeroEffects`, `stable`, `digest`, `text`, `unique`, `nodeIdForArtifact`, `nodeIdForOrgan`, `nodeIdForAtom`, `edgeId`, `fail`, `addNode`, `addEdge`, `commandTargets`.
+
 ## [`src/uberbond-ultimate-graph-cycle-binding.mjs`](../../src/uberbond-ultimate-graph-cycle-binding.mjs)
 
 Validates and augments cognitive cycles with the ultimate graph. **For:** bind ultimate graph to cycles.

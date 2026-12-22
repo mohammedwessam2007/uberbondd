@@ -11,7 +11,7 @@ Imports a ChatGPT project export. **For:** bring ChatGPT project history into re
 _121 lines · runs in the server or worker_
 
 - `CHATGPT_PROJECT_IMPORTER_VERSION` (line 3) = "uberbond.chatgpt-project-importer.v1".
-- `flattenConversation(conv)` (line 18): A 15-line calculation; read it in the source.
+- `flattenConversation(conv)` (line 18): Flatten conversation (15 lines, pure calculation).
 - `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 57): _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
 - Inner helpers: `text`, `safeId`, `epoch`, `messageText`, `conversationHaystack`, `matchConversation`, `transcriptChunks`.
 

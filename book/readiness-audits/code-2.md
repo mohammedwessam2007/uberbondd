@@ -145,5 +145,5 @@ Classifies each constitutional rule by what kind of evidence could settle it ver
 
 _127 lines · runs from a command · tested by v7-proof-and-claims.test.mjs_
 
-- `classify(row)` (line 49): A 6-line calculation; read it in the source.
+- `classify(row)` (line 49): Classify (6 lines, pure calculation).
 - `main()` (line 56): _Gives back:_ id, provenance, class, authorityClass, obligationKind, dischargeableBy, discharged, mutationGuards, testsMentioning. _Touches:_ files (writes); another program.

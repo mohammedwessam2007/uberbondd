@@ -214,6 +214,7 @@ Python script segmenting a legacy observation log by headings into per-observati
 
 _51 lines_
 
+- When run: accepts legacy, --check-only. Uses argparse.
 - `split_sections(raw)` (line 16): split sections
 - `main()` (line 29): main
 
@@ -270,7 +271,7 @@ _91 lines · runs from a command · tested by uberskills-atom-contract.mjs_
 
 - `UBERSKILLS_CORE_VERSION` (line 4) = "uberbond.uberskills-core.v1".
 - `UBERSKILL_ATOMS` (line 13) is a table: web.crawl, web.render-js, data.extract-structured, http.retry, contact.validate-email, buyer.classify-intent, code.search, cloud.inspect-deployment, database.query-postgres, document.generate-spreadsheet, messaging.send-authorized-email, payment.verify-cleared, invoice.parse, document.summarize (+11 more).
-- `getUberSkillAtomSpec(atomId)` (line 17): Gets uber skill atom spec.
+- `getUberSkillAtomSpec(atomId)` (line 17): Gets uber skill atom spec. In code: `const id=text(atomId,120);const spec=id&&UBERSKILL_ATOMS[id];return spec?{id,effect:spec.effect}:null`
 - `compileUberSkillAtomPlan({ atomId, inputRef, input, dataClass, adapters, authority })` (line 58): Builds uber skill atom plan. _Answers:_ UBERSKILL_ATOM_PLAN_READY, UBERBOND_NATIVE_PURE, ADMITTED_REPLACEABLE_ADAPTER, EXPLICIT_MESSAGE_AUTHORITY_REQUIRED, NO_EXTERNAL_EFFECT_AUTHORITY_CREATED_BY_PLAN. _Reason codes and errors:_ recognized-capability-atom-required, input-ref-and-recognized-data-class-required, recognized-effect-class-required, invalid-adapter-profile, admitted-callable-adapter-required, adapter-identity-provenance-required, adapter-callability-required (+16 more).
 - `executeUberSkillAtom({ planResult, executor })` (line 76): Runs uber skill atom. _Answers:_ UBERSKILL_ATOM_EXECUTED_WITH_BOUND_RECEIPT. _Reason codes and errors:_ verified-uberskill-plan-required, executor-required, executor-adapter-identity-mismatch, successful-result-ref-required, executor-authority-escalation-prohibited, observed-effect-class-mismatch.
 - `UBERSKILL_ATOM_IDS` (line 89) is worked out when the module loads.

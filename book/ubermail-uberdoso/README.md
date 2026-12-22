@@ -28,7 +28,7 @@ Do not do this for the first customer. Renting is cheaper until you send a lot. 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.5k |
+| [code-1.md](code-1.md) | every function explained | 5.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.8k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |

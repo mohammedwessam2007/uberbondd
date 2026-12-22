@@ -32,8 +32,8 @@ Keep the documents as history. For "what is here and how does it work", use this
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: cognitive-event-journal.mjs … uberbond-synaptic-map.mjs | 9.1k |
-| [code-2.md](code-2.md) | every function explained: uberbond-ultimate-graph-cycle-binding.mjs … uberbond-ultimate-graph.mjs | 7.9k |
+| [code-1.md](code-1.md) | every function explained: cognitive-event-journal.mjs … uberbond-synaptic-cycle-binding.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: uberbond-synaptic-map.mjs … uberbond-ultimate-graph.mjs | 8.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 1.0k |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
@@ -74,7 +74,7 @@ Keep the documents as history. For "what is here and how does it work", use this
 - **uberbond-repository-deep-atlas-persistence.mjs** (code-1): Streams redacted atlas JSON in bounded chunks avoiding split surrogates and cross-chunk secret leaks.
 - ○ **uberbond-repository-deep-atlas.mjs** (code-1): Builds a chunk-indexed deep atlas of the repository with bounded structural expansion and streamed SHA-256 digest.
 - ○ **uberbond-synaptic-cycle-binding.mjs** (code-1): Validates and augments cognitive cycles with the synaptic map.
-- ○ **uberbond-synaptic-map.mjs** (code-1): Compiles synaptic map over cognitive graph and queries neighbors.
+- ○ **uberbond-synaptic-map.mjs** (code-2): Compiles synaptic map over cognitive graph and queries neighbors.
 - ○ **uberbond-ultimate-graph-cycle-binding.mjs** (code-2): Validates and augments cognitive cycles with the ultimate graph.
 - ○ **uberbond-ultimate-graph.mjs** (code-2): Compiles and queries the ultimate graph derived from the deep atlas.
 - ● **ultimate-graph.mjs** (code-2): Bearer-protected handler serving the cognitive ultimate graph JSON artifact with hardened headers.

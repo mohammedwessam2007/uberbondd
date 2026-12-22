@@ -28,7 +28,7 @@ When the money line ends, for better or worse, choose the next idea here and in 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.2k |
+| [code-1.md](code-1.md) | every function explained | 7.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 900 |
 | [data-1.md](data-1.md) | settings, data, assets | 800 |

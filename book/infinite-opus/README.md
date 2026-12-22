@@ -28,9 +28,9 @@ Two subscriptions already give you strong models at a fixed price, so this solve
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 38_FULL_STACK_NO_AMPUTATION_TESTS_2026-09-30.mjs … frontier-quality-market-compiler.mjs | 8.7k |
-| [code-2.md](code-2.md) | every function explained: frontier-thought-bond.mjs … provable-execution-ledger.mjs | 9.0k |
-| [code-3.md](code-3.md) | every function explained: provable-reference-economics.mjs … ubermind-cheapest-reference-doctor.mjs | 5.7k |
+| [code-1.md](code-1.md) | every function explained: 38_FULL_STACK_NO_AMPUTATION_TESTS_2026-09-30.mjs … frontier-quality-market-compiler.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: frontier-thought-bond.mjs … openrouter-processor-auction-v5.mjs | 8.8k |
+| [code-3.md](code-3.md) | every function explained: provable-execution-ledger.mjs … ubermind-cheapest-reference-doctor.mjs | 6.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.2k |
 | [papers-1.md](papers-1.md) | the documents | 4.7k |
 | [data-1.md](data-1.md) | settings, data, assets | 3.2k |
@@ -90,7 +90,7 @@ Two subscriptions already give you strong models at a fixed price, so this solve
 - ● **openrouter-decision-market.mjs** (code-2): Compiles OpenRouter Jev model endpoint and public price records and augments the Infinite Opus market with decision records.
 - ○ **openrouter-market-catalog.mjs** (code-2): Observes the OpenRouter models endpoint and compiles dated catalog snapshots.
 - ● **openrouter-processor-auction-v5.mjs** (code-2): Estimates and selects processor plans (Sol, MiMo, DeepSeek, Opus Crown accept) by cost, never letting Jev suppress the Crown on fresh frontier semantics; based on a 2026-10-07 two-task prior.
-- ● **provable-execution-ledger.mjs** (code-2): Creates and appends provable execution records and summarizes them via reference economics.
+- ● **provable-execution-ledger.mjs** (code-3): Creates and appends provable execution records and summarizes them via reference economics.
 - ● **provable-reference-economics.mjs** (code-3): Counterfactual arithmetic estimator of direct-frontier reference cost from caller-declared work items; never mints real-dollar multipliers.
 - ● **ubermind-33k-reality-gate.mjs** (code-3): Admission precheck for claims of 33k reference capacity, refusing self-promotion and requiring independent audit.
 - ● **ubermind-public-workload-precommit.mjs** (code-3): Precommits public workloads and reviews paired submissions, treating consent flags as claims and not proving fresh holdout status.

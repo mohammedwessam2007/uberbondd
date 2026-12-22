@@ -12,6 +12,7 @@ Python materializer reconstructing the Inevitability Engine V9 source from base6
 
 _138 lines_
 
+- When run: Uses base64.
 - `sha(b)` (line 27): sha
 - `inspect(section, subdir)` (line 31): Check every part and return what is wrong with each, not just the first.
 - `rebuild(section, subdir)` (line 59): Strict reconstruction. Raises with the full picture rather than the first fault.

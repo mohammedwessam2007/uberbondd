@@ -24,6 +24,7 @@ Python script building UberMind knowledge ZIP archives from tracked scoped sourc
 
 _136 lines_
 
+- When run: Uses hashlib, datetime.
 - `sha(b)` (line 19): sha
 - `data(path)` (line 20): data
 - `git_files(patterns)` (line 22): git files
@@ -46,6 +47,7 @@ Python script generating a searchable index of the UberMind Grand Library archiv
 
 _38 lines_
 
+- When run: plain script.
 
 ## [`scripts/query-ubermind-library.py`](../../scripts/query-ubermind-library.py)
 
@@ -55,6 +57,7 @@ Local bounded retrieval of exact snippets from the four private UberMind ZIP pac
 
 _34 lines_
 
+- When run: accepts --q, --archives, --limit. Uses argparse.
 
 ## [`scripts/ubermind-ai-pack.mjs`](../../scripts/ubermind-ai-pack.mjs)
 
@@ -64,8 +67,8 @@ _98 lines · runs from a command · tested by ubermind-ai-pack.test.mjs_
 
 - `INSTRUCTION_LIMIT` (line 18) = 8000.
 - `concatFolders(vault, folders, title)` (line 26): _Gives back:_ text, files. _Touches:_ files (reads).
-- `routerTable()` (line 36): A 8-line calculation; read it in the source.
-- `instructions()` (line 45): A 30-line calculation; read it in the source.
+- `routerTable()` (line 36): Router table (8 lines, pure calculation).
+- `instructions()` (line 45): Instructions (30 lines, pure calculation).
 - `buildPack(vault, out)` (line 76): Builds pack. _Touches:_ files (writes).
 - Inner helpers: `walk`, `body`.
 

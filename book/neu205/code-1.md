@@ -78,6 +78,7 @@ Host ASR benchmark: Whisper tiny/base/small (q8 ONNX) x prompt x encoder window.
 
 _72 lines_
 
+- When run: Uses whisper_host.
 - `norm(s)` (line 19): norm
 - `wer(ref, hyp)` (line 25): wer
 - `main(root, corpus_path, out_path)` (line 36): main
@@ -114,6 +115,7 @@ NEU205 Atlas v0.1: optional diagnostic lexical proximity index.
 
 _181 lines_
 
+- When run: accepts --corpus, --manifest, --dev-probes. Uses argparse, collections, hashlib.
 - `stem(w)` (line 23): stem
 - `terms(t, drop_stop)` (line 31): terms
 - `sha(b)` (line 39): sha
@@ -160,6 +162,7 @@ Reproduce the exposed 150-question DEV WARP3 experiment; write aggregates only.
 
 _109 lines_
 
+- When run: accepts --private-zip, --output. Uses argparse, statistics, zipfile, warp2_offline_page_index, warp3_evidence_packets.
 - `normalized(text)` (line 22): normalized
 - `percentile(values, fraction)` (line 26): percentile
 - `main()` (line 30): main
@@ -170,6 +173,7 @@ DEV-only source-location/quote-retention and memory stress; NOT answer accuracy.
 
 _72 lines_
 
+- When run: accepts --memory, --manifest, --corpus, --corpus-manifest, --claude-source, --out. Uses argparse, active_memory_v11, evidence_adapter, bridge.
 - `norm(s)` (line 15): norm
 - `main()` (line 16): main
 
@@ -188,6 +192,7 @@ Run llama-bench locally against an explicit checksum-pinned Qwen asset.
 
 _71 lines_
 
+- When run: accepts --binary, --model, --expected-sha256, --backend, --device, --identity, --out. Uses argparse, hashlib, platform, subprocess.
 - `sha256(path)` (line 13): sha256
 - `write_private(path, content)` (line 21): Create a private receipt without ever exposing it under default 0644 modes.
 - `main()` (line 28): main
@@ -200,6 +205,7 @@ PRIVATE source-only historical DEV evaluation.
 
 _50 lines_
 
+- When run: accepts --private-zip. Uses argparse, warp2_offline_page_index.
 - `percentile(nums, p)` (line 12): percentile
 - `main(path)` (line 15): main
 
@@ -209,6 +215,7 @@ Exposed DEV-only, bounded term-coverage rerank experiment; aggregate output only
 
 _139 lines_
 
+- When run: accepts --private-zip, --output. Uses argparse, collections, statistics, zipfile, warp2_offline_page_index, warp3_evidence_packets.
 - `ranked_ids(index, question)` (line 25): ranked ids
 - `select(index, candidates)` (line 37): select
 - `run(index, word_sets, question, method)` (line 60): run
@@ -220,6 +227,7 @@ Exposed DEV-only alternatives to WARP3 ranking and packing, aggregate output onl
 
 _136 lines_
 
+- When run: accepts --private-zip, --output. Uses argparse, collections, statistics, zipfile, warp2_offline_page_index, warp3_evidence_packets.
 - `pack_variant(index, question, config)` (line 36): pack variant
   - `key(i)` (line 44): key
 - `main()` (line 74): main
@@ -258,6 +266,7 @@ Owner-private, loopback-only NEU205 companion.
 
 _418 lines_
 
+- When run: accepts --corpus, --manifest, --pdf, --token-file, --whisper-cli, --whisper-model, --port, --qwen-url, --model-identity, --active-memory (+4 more). Uses argparse, subprocess, http, urllib, evidence_adapter, frozen_gguf_identity, active_memory_v11, memory_tools_v11.
 - `class Failure` (line 18): failure
 - `class Settings` (line 22): settings
 - `local_url(url)` (line 39): local url
@@ -304,6 +313,7 @@ Reproducible NEU205 ONE APK build without Gradle.
 
 _46 lines_
 
+- When run: uses javac, java, python3. Must be given ANDROID_JAR, ORT_AAR, AAPT2, D8_JAR, APKSIGNER, ASSETS, KEYSTORE, KS_PASS.
 
 ## [`neu205-one/evaluation/build_blind_packet.py`](../../neu205-one/evaluation/build_blind_packet.py)
 
@@ -311,6 +321,7 @@ Build a blinded grading packet from one or two prediction runs (owner-private).
 
 _51 lines_
 
+- When run: accepts --reference, --pages, --runs, --packet, --keymap. Uses argparse.
 - `load_preds(p)` (line 12): Loads preds.
 - `main()` (line 16): main
 
@@ -320,6 +331,7 @@ Build the NEU205 knowledge pack from the owner's text-only department book.
 
 _175 lines_
 
+- When run: Uses hashlib.
 - `clean(s)` (line 55): clean
 - `is_title(line)` (line 62): Tells whether it is title.
 - `build(text_path, out_path, overlay_path)` (line 78): build
@@ -332,6 +344,7 @@ A replacement signer would break the installed app's identity and pack trust.
 
 _58 lines_
 
+- When run: uses java, python3. Must be given NEU205_QWEN_LIB. Can be changed with NEU205_BUILD_DIR.
 
 ## [`neu205-one/tools/build-instrumentation.sh`](../../neu205-one/tools/build-instrumentation.sh)
 
@@ -339,6 +352,7 @@ Shell script: build instrumentation (neu205-one/tools).
 
 _23 lines_
 
+- When run: uses java.
 
 ## [`neu205-one/tools/build-qwen-cpu.sh`](../../neu205-one/tools/build-qwen-cpu.sh)
 
@@ -346,6 +360,7 @@ Cross-build only. Does not install, use ADB, launch inference, or alter a model.
 
 _16 lines_
 
+- When run: uses git, cmake. Must be given LLAMA_SOURCE, ANDROID_NDK_HOME, NEU205_NATIVE_OUT.
 
 ## [`neu205-one/tools/build-qwen-jni.sh`](../../neu205-one/tools/build-qwen-jni.sh)
 
@@ -353,6 +368,7 @@ Private build products only; no model, signing key, phone or private book is mod
 
 _20 lines_
 
+- When run: uses git, cmake. Must be given LLAMA_SOURCE, NEU205_JNI_OUT, ANDROID_NDK_HOME. Can be changed with NEU205_JNI_HOST.
 
 ## [`neu205-one/tools/build-study-pack.py`](../../neu205-one/tools/build-study-pack.py)
 
@@ -362,6 +378,7 @@ Prepare a private signed Android import ZIP.
 
 _31 lines_
 
+- When run: accepts --assets, --source-pdf, --output, --keystore, --password-file, --model-receipt, --with-asr. Uses argparse.
 
 ## [`neu205-one/core/src/main/java/ai/neu205/one/evidence/ByteBpe.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/ByteBpe.java)
 
@@ -379,6 +396,7 @@ Emit ONLY fixed public error categories; never export log text, paths or identif
 
 _29 lines_
 
+- When run: plain script.
 - `classify(text)` (line 20): classify
 
 ## [`neu205-one/retrieval/colbert.py`](../../neu205-one/retrieval/colbert.py)
@@ -419,6 +437,7 @@ Compile a new private active-memory version, preserving all existing source/inde
 
 _15 lines_
 
+- When run: accepts --pages, --pdf, --frozen-corpus, --frozen-manifest, --out. Uses argparse, active_memory_v11.
 - `main()` (line 8): main
 
 ## [`neu205-one/evaluation/compile_sealed_drafts.py`](../../neu205-one/evaluation/compile_sealed_drafts.py)
@@ -427,6 +446,7 @@ Compile independent author drafts into sealed_source_eval.py gold + question-onl
 
 _63 lines_
 
+- When run: accepts --drafts, --pages, --pdf, --gold, --questions. Uses argparse.
 - `sha(b)` (line 13): sha
 - `main()` (line 17): main
 
@@ -487,6 +507,7 @@ Structure-aware evidence chunks for the NEU205 book (owner-private output).
 
 _96 lines_
 
+- When run: Uses hashlib.
 - `is_title(l)` (line 20): Tells whether it is title.
 - `clean(s)` (line 31): clean
 - `build(pages_jsonl, out_prefix)` (line 35): build
@@ -532,6 +553,7 @@ Host G2: WAV -> Whisper-small (device config: window max(8s, len+1s), no prompt)
 
 _46 lines_
 
+- When run: Uses whisper_host.
 
 ## [`neu205-one/retrieval/encoders.py`](../../neu205-one/retrieval/encoders.py)
 
@@ -620,6 +642,7 @@ Qwen + book-evidence MCQ solver for the sealed exam (solver side; never reads an
 
 _83 lines_
 
+- When run: accepts --gguf, --work, --items, --out, --k, --threads, --max-tokens, --retriever. Uses argparse, bm25, tournament.
 - `main()` (line 23): main
 
 ## [`neu205-one/core/src/main/java/ai/neu205/one/core/tools/ExamRunner.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/tools/ExamRunner.java)
@@ -642,6 +665,7 @@ Vocab.json + added_tokens.json -> tokens.txt (line i = token string of id i).
 
 _14 lines_
 
+- When run: plain script.
 
 ## [`neu205-one/tools/fetch_verified_qwen.py`](../../neu205-one/tools/fetch_verified_qwen.py)
 
@@ -649,6 +673,7 @@ Fetch baseline Qwen only through authorized HTTPS; independently pin Hub LFS met
 
 _86 lines_
 
+- When run: accepts --out. Uses argparse, hashlib, urllib.
 - `checked_url(url)` (line 19): checked url
 - `class Redirects` (line 29): redirects
   - `redirect_request(req, fp, code, msg, headers, newurl)` (line 30): redirect request
@@ -661,6 +686,7 @@ Recover public Whisper assets from the custody-pinned npm archive.
 
 _194 lines_
 
+- When run: accepts --recovery, --output. Uses argparse, base64, ctypes, hashlib, shutil, subprocess, tempfile, tarfile (+1 more).
 - `digest(path, algorithm)` (line 25): digest
 - `verify_archive(path)` (line 32): Checks archive.
 - `extract_verified(path, output)` (line 37): Extracts verified.
@@ -690,6 +716,7 @@ Read a GGUF file's identity without loading weights (stdlib only).
 
 _62 lines_
 
+- When run: Uses hashlib.
 - `_str(f)` (line 16): str
 - `_val(f, t)` (line 21): val
 - `identity(path, hash_file)` (line 34): identity
@@ -700,6 +727,7 @@ Ungraded fixed diagnostic queries: source/routing parity, never medical accuracy
 
 _40 lines_
 
+- When run: accepts --corpus, --manifest, --out. Uses argparse, collections, evidence_adapter.
 - `main()` (line 16): main
 
 ## [`neu205-one/retrieval/gguf_identity.py`](../../neu205-one/retrieval/gguf_identity.py)
@@ -708,60 +736,7 @@ Read a GGUF file's identity without loading weights (stdlib only).
 
 _62 lines_
 
+- When run: Uses hashlib.
 - `_str(f)` (line 16): str
 - `_val(f, t)` (line 21): val
 - `identity(path, hash_file)` (line 34): identity
-
-## [`neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java)
-
-Reads an owner-selected stream once.
-
-_72 lines_
-
-- `class GgufReferenceValidator` (line 12): Reads an owner-selected stream once. It neither copies model weights nor starts inference.
-- `class Receipt` (line 15): receipt
-- `class Result` (line 22): result
-  - `metadata()` (line 25): metadata
-  - `verify(source, expected, cancelled, progress)` (line 27): verify
-
-## [`neu205-one/tools/grade_probe_eval.py`](../../neu205-one/tools/grade_probe_eval.py)
-
-Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection).
-
-_59 lines_
-
-- `norm(s)` (line 18): norm
-- `verdict(probe, row)` (line 23): verdict
-- `main()` (line 32): main
-
-## [`neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java)
-
-In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained).
-
-_80 lines_
-
-- `class Hub` (line 16): In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained). Turn timings are software timestamps, NOT acoustic measurements.
-  - `attach(v)` (line 31): attach
-  - `detach(v)` (line 32): detach
-  - `state(s, d)` (line 34): state
-  - `reply(q, a, c, k)` (line 39): reply
-  - `level(rms, noise, speech)` (line 44): level
-  - `diag(k, v)` (line 48): diag
-  - `notice(text)` (line 51): Short user-visible notice (e.g. "Didn't catch that"); does not change state.
-  - `turn(asrMs, resolveMs, ttsQueueMs, estEndToVoiceMs)` (line 54): asr, resolve, ttsQueue, estimated speech-end -> TTS-start (all ms).
-  - `report()` (line 59): report
-
-## [`neu205-one/tools/ilo_questions.py`](../../neu205-one/tools/ilo_questions.py)
-
-Turn the book's printed ILO bullets into spoken-style questions (held-out evaluation).
-
-_31 lines_
-
-
-## [`neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java)
-
-Owner-initiated SAF imports only.
-
-_62 lines_
-
-- `class ImportController` (line 17): Owner-initiated SAF imports only. No permissions or companion files are modified.

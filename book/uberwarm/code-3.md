@@ -4,6 +4,18 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/uberwarm2-trusted-seed-consent-supplier.mjs`](../../src/uberwarm2-trusted-seed-consent-supplier.mjs)
+
+Composes three protected read-only sources (consent, receive-readiness, suppression) into the seed-consent row, collapsing any inconsistency to an empty list. **For:** Trusted seed consent input.
+
+> UberWarm² trusted seed-consent supplier. Composes three independent, protected, read-only trusted observation sources (authenticated consent, current recipient receive-readiness, and suppression/ opt-out) into the single fresh row shape expected by createUberWarm2LivePreflight's readSeedConsent. The three callbacks are re-read on every invocation. This module establishes no consent, verifies nothing on behalf of the caller, performs no network, SMTP, provider or production call, and can only narrow what the trusted sources already assert. Missing, stale, duplicate, contradictory, mismatched, expired, thrown or impossible-clock inputs all collapse to an empty list (fail closed).
+
+_131 lines · nothing starts it yet · tested by uberwarm2-trusted-seed-consent-supplier.test.mjs_
+
+- `UBERWARM2_TRUSTED_SEED_CONSENT_SUPPLIER_VERSION` (line 16) = "uberbond.uberwarm2-trusted-seed-consent-supplier.v1". UberWarm² trusted seed-consent supplier. Composes three independent, protected, read-only trusted observation sources (authenticated consent, current recipient receive-readiness, and suppression/ opt-out) into the single fresh row shape expected by createUberWarm2LivePreflight's readSeedConsent. The three callbacks are re-read on every invocation. This module establishes no consent, verifies nothing on behalf of the…
+- `createUberWarm2TrustedSeedConsentSupplier({ readAuthenticatedConsent, readCurrentReceiveReady, readSuppression, clock, maxAgeMs })` (line 68): Build the supplier from three trusted, read-only sources. Trust must be established by the caller; this factory does not create consent, contacts recipients, or register any route.
+- Inner helpers: `lower`, `emailOk`, `nonEmpty`, `canonicalUtcMs` (Canonical UTC instant: an ISO-8601 'Z' timestamp whose parsed value re-serialises to the same calendar fields. Date-only, offset…), `readOne` (Reads one protected source into a fresh, single, exact-identity, proof-carrying row. Exactly one row is required: duplicates or a…).
+
 ## [`src/uberwarm2-winnr-https-seed-bridge.mjs`](../../src/uberwarm2-winnr-https-seed-bridge.mjs)
 
 Winnr HTTPS alternative submitting one approved seed without SMTP, inert without send capability, trusted readers and provider-confirmed identity. **For:** Send an approved seed where SMTP ports are closed.

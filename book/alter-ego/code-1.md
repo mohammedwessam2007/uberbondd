@@ -11,12 +11,12 @@ Alter Ego heartbeat: capture -> private memory -> reflection -> morning.
 _281 lines · runs from a command · tested by alter-ego.test.mjs_
 
 - `ALTER_EGO_VERSION` (line 17) = "uberbond.alter-ego.heartbeat.v1".
-- `tokenize(text)` (line 26): A 10-line calculation; read it in the source.
+- `tokenize(text)` (line 26): Tokenize (10 lines, pure calculation).
 - `emptyState()` (line 37): _Gives back:_ schemaVersion, records, hypotheses, edges, updatedAt.
 - `capture(state, text, { source, ref, origin, now })` (line 48): Store a thought exactly as said. Returns reminders and related past thoughts. _Answers:_ EMPTY_CAPTURE, ALREADY_REMEMBERED, REMEMBERED.
 - `recall(state, query, { limit, kinds })` (line 62): _Gives back:_ id, kind, text, at, score.
 - `commit(state, rule, { when, now })` (line 87): _Answers:_ EMPTY_COMMITMENT, TRIGGER_REQUIRED, COMMITTED.
-- `triggeredCommitments(state, text)` (line 98): A 6-line calculation; read it in the source.
+- `triggeredCommitments(state, text)` (line 98): Triggered commitments (6 lines, pure calculation).
 - `proposeHypotheses(state, proposals, { model, now })` (line 108): Add model-proposed hypotheses; each must cite existing memories. _Answers:_ NO_VALID_SOURCE, OWNER_REJECTED_BEFORE.
 - `confirmHypothesis(state, id, { now })` (line 125): _Answers:_ NO_SUCH_HYPOTHESIS, CONFIRMED.
 - `rejectHypothesis(state, id, correction, { now })` (line 133): The owner says a guess is wrong. The guess is retired; his words become a stated memory. _Answers:_ NO_SUCH_HYPOTHESIS, REJECTED.

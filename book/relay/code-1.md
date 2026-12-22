@@ -106,7 +106,7 @@ _55 lines_
 - `RELAY_ADAPTER_VERSION` (line 4) = "vercel-relay-adapter-1.0.0".
 - `ZERO_EXTERNAL_EFFECTS` (line 6) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
 - `responseBody({ status, reasonCodes, supported })` (line 17): _Answers:_ HEALTHY_PARTIAL_ADAPTER, NOT_CONFIGURED, NOT_DEPLOYED, INTERFACE_ONLY, NOT_RUN.
-- `sendJson(res, statusCode, body)` (line 38): A 11-line calculation; read it in the source.
+- `sendJson(res, statusCode, body)` (line 38): Send json (11 lines, pure calculation).
 - `methodNotAllowed(req, res, allowed)` (line 50): _Answers:_ REJECTED. _Reason codes and errors:_ method-not-allowed.
 
 ## [`src/github-issues-relay-client.mjs`](../../src/github-issues-relay-client.mjs)
@@ -138,14 +138,14 @@ _850 lines · runs in the server or worker · `npm run check:vercel-relay` · te
 - `decodeHtmlEntities(text)` (line 126): Decodes HTML entities in a single left-to-right pass. This is load-bearing, not defensive padding. Different GitHub clients return issue bodies differently: the REST API returns raw text, but some clients (including the MCP GitHub server this repository is driven through) return bodies with entities escaped -- '"' arrives as '&#34;'. A packet written as valid JSON is then unparseable on read, and the relay silently…
 - `extractFencedJson(body, fence)` (line 148): Extracts the payload of a named fenced JSON block. Fenced blocks (rather than "parse the whole body") mean a human can add free prose above or below a packet in the same issue/comment without breaking machine parsing. Parses the raw slice first and only falls back to entity-decoding if that fails, so a packet legitimately containing the text "&amp;" is never mangled on the happy path.
 - `buildTaskIssueBody(task)` (line 172): Builds task issue body.
-- `parseTaskIssueBody(body)` (line 183): Parses task issue body.
+- `parseTaskIssueBody(body)` (line 183): Parses task issue body. In code: `extractFencedJson(body, TASK_FENCE)`
 - `buildClaimComment({ workerId, observedAt, leaseSeconds, recovered })` (line 187): Builds claim comment.
 - `buildHeartbeatComment({ workerId, observedAt, leaseSeconds })` (line 209): Builds heartbeat comment.
 - `RELAY_RECEIPT_VERSION` (line 222) = "uberbond-relay-receipt-1.0.0".
 - `buildRelayReceipt({ taskId, workerId, status, result, sourceCommit, commands, tests, artifacts, findings, limitations, confidence, cost, duration, submittedAt })` (line 244): Assembles the canonical receipt a reviewer (ChatGPT) reads back. 'validResult()' from the HTTP relay stays the safety gate -- required fields, size ceiling, secret scan, zero-effect ledger. This adds the *provenance* layer on top: which commit was this measured against, what exactly was run, how confident is the worker, and what did it NOT establish. Without sourceCommit and limitations a receipt is unfalsifiable, w… _Gives back:_ receiptVersion, taskId, workerId, status, sourceCommit, commands, tests, artifacts, findings (+6 more).
 - `validateRelayReceipt(receipt)` (line 276): Structural check for the receipt envelope. Returns reason codes, never throws. _Reason codes and errors:_ receipt-task-id-required, receipt-worker-id-required, receipt-invalid-status, receipt-invalid-confidence, incomplete-external-effect-ledger-rejected, receipt-incomplete-external-effect-ledger-rejected, receipt-nonzero-external-effects-rejected (+1 more). _Uses:_ hasSecret, canonicalZeroEffectLedger.
 - `buildResultComment(receipt, { workerId, observedAt, status })` (line 307): Builds result comment.
-- `parseResultComment(body)` (line 324): Parses result comment.
+- `parseResultComment(body)` (line 324): Parses result comment. In code: `extractFencedJson(body, RESULT_FENCE)`
 - `resolveLease(comments, now, leaseSeconds)` (line 338): Determines who currently holds the lease on an issue, from its comments. Deterministic tie-break: the EARLIEST claim (by GitHub's own server-assigned, monotonically-increasing comment id) wins, so two workers that raced still converge on the same answer regardless of which one asks. A later claim is only honoured once the earlier holder's lease has actually expired without a heartbeat -- otherwise a second worker co… _Answers:_ COMPLETED, UNCLAIMED, HELD, EXPIRED.
 - `createGithubRelayTask({ client, owner, repo, input, date })` (line 443): Opens a bounded relay task as a GitHub Issue. The packet is compiled and secret-scanned before anything is written, so a rejected task never reaches GitHub at all. _Answers:_ ALREADY_QUEUED, QUEUED. _Reason codes and errors:_ github-client-required, github-list-issues-required-for-duplicate-check, secret-or-oversized-task-rejected, valid-target-agent-required, relay-duplicate-check-inconclusive-too-many-open-tasks, relay-task-id-reused-with-different-content. _Uses:_ compileAgentTask, hasSecret, sameJson.
 - `pollGithubRelayTasks({ client, owner, repo, targetAgent, limit })` (line 502): Polls github relay tasks. _Answers:_ OPEN. _Reason codes and errors:_ github-client-required.

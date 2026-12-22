@@ -28,7 +28,7 @@ Nothing until there is a question worth paying several models for. Then run one 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: frontier-absorption-engine.mjs … frontier-operator.mjs | 8.6k |
+| [code-1.md](code-1.md) | every function explained: frontier-absorption-engine.mjs … frontier-operator.mjs | 8.7k |
 | [code-2.md](code-2.md) | every function explained: frontier-reasoning-runtime.mjs … frontier-vm-v5-doctor.mjs | 3.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.3k |
 | [papers-1.md](papers-1.md) | the documents | 400 |

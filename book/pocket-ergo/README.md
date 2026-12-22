@@ -41,7 +41,7 @@ Run the storage test once. The number decides whether the research continues.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 600 |
+| [code-1.md](code-1.md) | every function explained | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |

@@ -32,9 +32,9 @@ Close the duplicate issues after your yes, and keep the workflow paused with the
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: agent-evolution-wave.mjs … sovereign-local-promotion.mjs | 9.1k |
-| [code-2.md](code-2.md) | every function explained: uberbond-self-maintainer-trusted-runtime.mjs … self-maintainer-proposal-model-wrapper.mjs | 8.8k |
-| [code-3.md](code-3.md) | every function explained: self-maintainer-source-bound-compiler.mjs … vercel-sandbox-worker.mjs | 1.9k |
+| [code-1.md](code-1.md) | every function explained: agent-evolution-wave.mjs … self-upgrade.mjs | 8.7k |
+| [code-2.md](code-2.md) | every function explained: sovereign-local-promotion.mjs … self-maintainer-proposal-dispatch.mjs | 8.8k |
+| [code-3.md](code-3.md) | every function explained: self-maintainer-proposal-model-wrapper.mjs … vercel-sandbox-worker.mjs | 2.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.7k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
@@ -72,7 +72,7 @@ Close the duplicate issues after your yes, and keep the workflow paused with the
 - ● **self-maintainer-proposal.mjs** (code-1): Thin serverless route exporting the self-maintainer proposal API handler config.
 - ○ **self-maintenance-receipt-provenance.mjs** (code-1): Issues verified self-maintenance receipts bound in a WeakMap so copies lose promotion authority.
 - ● **self-upgrade.mjs** (code-1): Turns referenced weaknesses into bounded engineering packets with BUILD/BUY/PARTNER/ADAPT/DEFER/REJECT routing defaulting to DEFER.
-- ○ **sovereign-local-promotion.mjs** (code-1): Fingerprints local changes and compiles promotion admission and receipts via code-change contract.
+- ○ **sovereign-local-promotion.mjs** (code-2): Fingerprints local changes and compiles promotion admission and receipts via code-change contract.
 - ○ **uberbond-self-maintainer-trusted-runtime.mjs** (code-2): Two-phase runtime: zero-network apply/test, receipt issuance, then optional PR promotion after sandbox destruction.
 - ○ **uberbond-self-maintainer.mjs** (code-2): Applies model-produced AgentCodeChangeSets in a zero-network sandbox, verifies them and optionally promotes to branch/PR.
 - ○ **uberdna-software-genome.mjs** (code-2): Compiles UberDNA software genome from feature genome and gates mutations on sandbox, adversarial, verifier and rollback evidence.

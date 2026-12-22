@@ -32,7 +32,7 @@ Only the 40-site sample from the money line. Do not build another lead source fi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … profile-discovery-provenance.mjs | 8.8k |
+| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … profile-discovery-provenance.mjs | 8.9k |
 | [code-2.md](code-2.md) | every function explained: prospect-contact-history.mjs … ubersupply-public-contact-capacity.mjs | 9.0k |
 | [code-3.md](code-3.md) | every function explained: uberverify-contact-hygiene.mjs … review-probes.mjs | 1.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 7.7k |

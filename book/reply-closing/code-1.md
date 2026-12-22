@@ -105,7 +105,7 @@ Classifies replies, halts prospect automation on material human replies, flags i
 _93 lines · runs in the server or worker · tested by revenue-singularity-core.test.mjs, revenue-terminal-hostile.test.mjs_
 
 - `REPLY_RADAR_VERSION` (line 13) = "uberbond.reply-radar.v1".
-- `detectReplyInjection(text)` (line 26): Detects reply injection.
+- `detectReplyInjection(text)` (line 26): Detects reply injection. In code: `INJECTION.filter(re => re.test(String(text || ''))).map(re => re.source);`
 - `radarReply(reply)` (line 30): _Answers:_ STOP_ALL_PROSPECT_AUTOMATION, PAUSE_SEQUENCE. _Uses:_ classifyUberReply.
 - `compileReplyRadar({ replies, now })` (line 55): Build the cockpit queue. Nothing here sends: each item carries a suggested-draft slot Mohamed may copy, edit and send himself. _Answers:_ EMPTY_MOHAMED_WRITES_AND_SENDS, MANUAL_MOHAMED, SUPPRESS_NOW.
 - `assertProspectNotHalted(radar, prospectId)` (line 87): Guard used by dispatchers: refuse any automation for a halted prospect.
@@ -122,7 +122,7 @@ _731 lines · runs in the server or worker · tested by contra-payment-step.test
 - `UBERREPLY_DAILY_LANE_TARGET` (line 13) = 25_000.
 - `UBERREPLY_OFFER_PORTFOLIO` (line 37) is a list of 4.
 - `UBERREPLY_HYBRID` (line 123) is a table: name, structure, donorPrinciples, firstTouch, followups, evidenceState, truthBoundary.
-- `getUberReplyOffer(offerId)` (line 155): Gets uber reply offer.
+- `getUberReplyOffer(offerId)` (line 155): Gets uber reply offer. In code: `UBERREPLY_OFFER_PORTFOLIO.find(row => row.offerId === upper(offerId)) || null`
 - `scoreUberReplyOfferFit(offer, prospect)` (line 180): Scores uber reply offer fit. _Gives back:_ offerId, score, evidenceConfidence, semanticFit, truthBoundary.
 - `selectUberReplyOffer(prospect, { minimumFit })` (line 210): Picks uber reply offer. _Answers:_ ABSTAIN_NO_STRONG_OFFER_FIT, OFFER_FIT_SELECTED.
 - `compileUberReplyResearchDepth({ accountValueScore, signalStrength, artifactFeasibility, evidenceDensity, estimatedResearchMinutes })` (line 236): Builds uber reply research depth. _Answers:_ DEEP_ECONOMIC_CAUSAL, ECONOMIC_CAUSAL, SEGMENT_TRIGGER_CAUSAL.

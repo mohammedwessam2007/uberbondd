@@ -10,6 +10,7 @@ Bash bootstrap for a UberDoso mail cell from a clean checkout, installing Postal
 
 _165 lines_
 
+- When run: uses git, apt-get, systemctl, docker, node, openssl. Can be changed with UBERDOSO_ADMIN_EMAIL, UBERDOSO_ADMIN_FIRST_NAME, UBERDOSO_ADMIN_LAST_NAME, UBERDOSO_POSTAL_SENDER_DOMAINS.
 
 ## [`src/uberdoso-activation.mjs`](../../src/uberdoso-activation.mjs)
 
@@ -156,7 +157,7 @@ Creates UberMail runtime combining agent API, HTTP, file repository and UberDoso
 _57 lines · runs in the server or worker · tested by ubermail-runtime.test.mjs_
 
 - `UBERMAIL_RUNTIME_VERSION` (line 7) = "uberbond.ubermail-runtime.v1".
-- `defaultUberMailStatePath({ env, cwd })` (line 9): A 7-line calculation; read it in the source.
+- `defaultUberMailStatePath({ env, cwd })` (line 9): Default uber mail state path (7 lines, pure calculation).
 - `createUberMailRuntime({ statePath, governedDispatch, domainVerifier, webhookDispatcher, webhookMasterSecret, now, repository })` (line 17): Creates uber mail runtime. _Gives back:_ ok, version, statePath, health, capabilities, externalEffectAuthority, truthBoundary. _Uses:_ createUberMailAgentApi, createUberMailAgentHttp, createFileUberMailRepository, createUberMailUberDosoTransport.
 
 ## [`src/ubermail-uberdoso-bridge.mjs`](../../src/ubermail-uberdoso-bridge.mjs)
@@ -207,6 +208,7 @@ Bash verifier for the UberDoso mail cell checking source lock, Postal receipt, d
 
 _68 lines_
 
+- When run: uses git, curl, node, docker.
 
 ## [`scripts/uberdoso-dns-publish.mjs`](../../scripts/uberdoso-dns-publish.mjs)
 

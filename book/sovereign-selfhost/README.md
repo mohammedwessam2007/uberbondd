@@ -28,7 +28,8 @@ The useful small version is a regular copy of this repository on your own disk. 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.9k |
+| [code-1.md](code-1.md) | every function explained: activate-air-node.sh … sovereign-local-model-proxy.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: sovereign-release-request.mjs … sovereign-self-host-doctor.mjs | 500 |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.9k |
@@ -87,6 +88,6 @@ The useful small version is a regular copy of this repository on your own disk. 
 - ○ **compute-sovereignty-doctor.mjs** (code-1): CLI normalizing compute offers and allocating sovereign compute from args.
 - ○ **sovereign-bootstrap-doctor.mjs** (code-1): Doctor collecting sovereign bootstrap readiness measurements for the host.
 - ○ **sovereign-local-model-proxy.mjs** (code-1): Unix-socket HTTP proxy forwarding bounded requests to an open-model endpoint if enabled.
-- ○ **sovereign-release-request.mjs** (code-1): CLI compiling a sovereign release request from a merge receipt, with zero authorities.
-- ○ **sovereign-root-recovery-doctor.mjs** (code-1): Doctor compiling a sovereign recovery charter and admitting recovery on synthetic multi-factor data.
-- ○ **sovereign-self-host-doctor.mjs** (code-1): Doctor inspecting whether a host satisfies sovereign self-host requirements.
+- ○ **sovereign-release-request.mjs** (code-2): CLI compiling a sovereign release request from a merge receipt, with zero authorities.
+- ○ **sovereign-root-recovery-doctor.mjs** (code-2): Doctor compiling a sovereign recovery charter and admitting recovery on synthetic multi-factor data.
+- ○ **sovereign-self-host-doctor.mjs** (code-2): Doctor inspecting whether a host satisfies sovereign self-host requirements.

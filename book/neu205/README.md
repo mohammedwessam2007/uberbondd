@@ -46,8 +46,8 @@ Seven more right answers, then the test on your phone. After that the same machi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: AcceptanceInstrumentation.java … ImportController.java | 8.9k |
-| [code-2.md](code-2.md) | every function explained: KnowledgeBase.java … neu205-codex-v11.yml | 7.2k |
+| [code-1.md](code-1.md) | every function explained: AcceptanceInstrumentation.java … gguf_identity.py | 9.0k |
+| [code-2.md](code-2.md) | every function explained: GgufReferenceValidator.java … neu205-codex-v11.yml | 8.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.2k |
 | [papers-1.md](papers-1.md) | the documents | 2.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |
@@ -113,11 +113,11 @@ Seven more right answers, then the test on your phone. After that the same machi
 - **frozen_gguf_identity.py** (code-1): Read a GGUF file's identity without loading weights (stdlib only).
 - **gate_diagnostics.py** (code-1): Ungraded fixed diagnostic queries: source/routing parity, never medical accuracy.
 - **gguf_identity.py** (code-1): Read a GGUF file's identity without loading weights (stdlib only).
-- **GgufReferenceValidator.java** (code-1): Reads an owner-selected stream once.
-- **grade_probe_eval.py** (code-1): Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection).
-- **Hub.java** (code-1): In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained).
-- **ilo_questions.py** (code-1): Turn the book's printed ILO bullets into spoken-style questions (held-out evaluation).
-- **ImportController.java** (code-1): Owner-initiated SAF imports only.
+- **GgufReferenceValidator.java** (code-2): Reads an owner-selected stream once.
+- **grade_probe_eval.py** (code-2): Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection).
+- **Hub.java** (code-2): In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained).
+- **ilo_questions.py** (code-2): Turn the book's printed ILO bullets into spoken-style questions (held-out evaluation).
+- **ImportController.java** (code-2): Owner-initiated SAF imports only.
 - **KnowledgeBase.java** (code-2): Owner-private study pack: verbatim book units grouped by topic, with an inverted index.
 - **launch_local.py** (code-2): Fixed owner-opted Termux companion entrypoint.
 - **LocalTransport.java** (code-2): Endpoint is deliberately not configurable: redirects, DNS, and remote hosts are forbidden.

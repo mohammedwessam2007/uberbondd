@@ -61,7 +61,7 @@ Seals adapter verification results and checks contact verification is from owned
 
 _24 lines · runs in the server or worker · tested by revenue-singularity-evidence-bridge.test.mjs, uberreach-control-plane.test.mjs, uberreach-missing-layers.test.mjs_
 
-- `sealAdapterVerification(receipt, key)` (line 8): Seals adapter verification.
+- `sealAdapterVerification(receipt, key)` (line 8): Seals adapter verification. In code: `key?.length >= 16 ? {...receipt,receiptSignature:signature(receipt,key)} : receipt`
 - `isTrustedContactVerification(receipt, key)` (line 11): Tells whether it is trusted contact verification. _Answers:_ VALID. _Touches:_ files (reads).
 - Inner helpers: `payload`, `signature`.
 
@@ -101,7 +101,7 @@ _83 lines · nothing starts it yet · tested by cost-stage-fulfill-learn-spine.t
 - `EVIDENCE_SOURCE_TIERS` (line 4) is a list: CACHE, DNS_PUBLIC, OFFICIAL_REGISTRY, PUBLIC_HTTP, PUBLIC_BROWSER, LICENSED_API, MODEL_INFERENCE.
 - `compileEvidenceAcquisitionPlan(input)` (line 23): Builds evidence acquisition plan. _Answers:_ PUBLIC_BROWSER, LICENSED_API, CACHE, USE_CACHE, MODEL_INFERENCE, CACHE_SATISFIES_FIRST_TIER, CALL_ONLY_IF_LOWER_TIERS_INSUFFICIENT (+3 more). _Reason codes and errors:_ target-ref-required, field-required, occurrence-key-required, secret-or-private-credential-prohibited, prohibited-source-access, unsupported-tier, source-not-configured (+6 more).
 - `compileEvidenceCacheEntry({ targetRef, field, sourceId, sourcePolicyRef, contentHash, observedAt, expiresAt, evidenceRef })` (line 55): Builds evidence cache entry. _Answers:_ CACHE_ENTRY_READY. _Reason codes and errors:_ target-ref-required, field-required, source-id-required, source-policy-ref-required, sha256-content-hash-required, evidence-ref-required, valid-cache-window-required.
-- `publicEvidenceCacheSchemaSql()` (line 64): A 3-line calculation; read it in the source.
+- `publicEvidenceCacheSchemaSql()` (line 64): Public evidence cache schema sql (3 lines, pure calculation).
 - `createPublicEvidenceCacheRepository(pool)` (line 68): Creates public evidence cache repository. _Gives back:_ ok, cacheKey. _Reason codes and errors:_ PostgreSQL pool with query() required, valid public evidence cache entry required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `uniq`, `bad`, `sensitiveKeys`.
 
@@ -223,7 +223,7 @@ _429 lines · nothing starts it yet · tested by lead-intelligence-v3.test.mjs_
 - `buildLeadAttributionSnapshot({ prospects, intakeEvents, signals, now })` (line 369): Builds lead attribution snapshot. _Gives back:_ version, generatedAt, totalProspects, funnel, bySource, successfulSignalTypes, learning, policy, providerCalls (+1 more).
 - `buildLeadCaptureSpec({ publicRoute, enabled })` (line 396): Builds lead capture spec. _Gives back:_ version, route, method, enabled, eventKinds, required, optional, response, privacy (+1 more).
 - `buildLeadIntelligenceWorkspace({ prospects, leadLists, searches, signals, enrichmentRuns, suppressions, intakeEvents, fieldResults, targetProfiles, profile, now })` (line 408): Builds lead intelligence workspace. _Gives back:_ version, generatedAt, generation, controlTower, actionQueue, attribution, intake, enrichment, nextBestAction (+3 more). _Reason codes and errors:_ needs_verification. _Uses:_ buildLeadGenerationWorkspace, buildLeadControlTower.
-- `isSupportedLeadTaskType(value)` (line 428): Tells whether it is supported lead task type.
+- `isSupportedLeadTaskType(value)` (line 428): Tells whether it is supported lead task type. In code: `TASK_SET.has(String(value || '').trim())`
 - Inner helpers: `text`, `lower`, `unique`, `iso`, `number`, `validHttps`, `validEmail`, `emailDomain`, `emailOf`, `domainOf`, `ageDays`, `rate`, `eventCore`, `normalizeUtm`, `normalizeKind`, `sourceForProspect` (+10 more).
 
 ## [`src/lead-operations.mjs`](../../src/lead-operations.mjs)

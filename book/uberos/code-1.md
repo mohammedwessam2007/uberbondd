@@ -11,10 +11,10 @@ Creates authority roots, delegates and revokes authority and checks usability fo
 _145 lines · runs from a command · tested by uberos-system.test.mjs_
 
 - `UBEROS_AUTHORITY_VERSION` (line 3) = "uberos.authority.v1".
-- `createAuthorityRoot({ authorityId, epoch, scopes, effects, expiresAt, provenanceRef })` (line 22): Creates authority root. _Answers:_ AUTHORITY_ROOT_READY. _Reason codes and errors:_ authority-id-and-positive-epoch-required, authority-provenance-required, at-least-one-scope-required, valid-expiry-required.
-- `delegateAuthority(parent, { authorityId, scopes, effects, expiresAt, provenanceRef })` (line 62): _Answers:_ AUTHORITY_DELEGATED, DELEGATION_MAY_ONLY_ATTENUATE_AUTHORITY. _Reason codes and errors:_ live-parent-authority-required, child-id-and-provenance-required, scope-expansion-forbidden, effect-expansion-forbidden, valid-child-expiry-required, expiry-extension-forbidden.
-- `revokeAuthority(authority, { reason, revokedAt })` (line 118): Revokes authority. _Answers:_ AUTHORITY_REVOKED, DESCENDANTS_MUST_TREAT_REVOKED_ANCESTOR_AS_REVOKED. _Reason codes and errors:_ authority-reason-and-time-required.
-- `authorityIsUsable(authority, { now, ancestorRevoked })` (line 139): A 6-line calculation; read it in the source.
+- `createAuthorityRoot({ authorityId, epoch, scopes, effects, expiresAt, provenanceRef })` (line 22): Creates authority root. _Answers:_ AUTHORITY_ROOT_READY, AUTHORITY_ROOT_INVALID. _Reason codes and errors:_ authority-id-and-positive-epoch-required, authority-provenance-required, at-least-one-scope-required, valid-expiry-required.
+- `delegateAuthority(parent, { authorityId, scopes, effects, expiresAt, provenanceRef })` (line 62): _Answers:_ AUTHORITY_DELEGATED, DELEGATION_MAY_ONLY_ATTENUATE_AUTHORITY, AUTHORITY_DELEGATION_BLOCKED. _Reason codes and errors:_ live-parent-authority-required, child-id-and-provenance-required, scope-expansion-forbidden, effect-expansion-forbidden, valid-child-expiry-required, expiry-extension-forbidden.
+- `revokeAuthority(authority, { reason, revokedAt })` (line 118): Revokes authority. _Answers:_ AUTHORITY_REVOKED, DESCENDANTS_MUST_TREAT_REVOKED_ANCESTOR_AS_REVOKED, AUTHORITY_REVOCATION_INVALID. _Reason codes and errors:_ authority-reason-and-time-required.
+- `authorityIsUsable(authority, { now, ancestorRevoked })` (line 139): Authority is usable (6 lines, pure calculation).
 - Inner helpers: `clean`, `uniq`, `hash`, `fail`.
 
 ## [`uberos/scripts/build-gen0.sh`](../../uberos/scripts/build-gen0.sh)
@@ -23,6 +23,7 @@ Downloads SHA-256-pinned Buildroot 2026.08 into a cache and builds the Gen-0 ima
 
 _53 lines_
 
+- When run: uses curl, tar, make, python3. Can be changed with BUILDROOT_VERSION, BUILDROOT_SHA256, UBEROS_CACHE.
 
 ## [`src/uberos/kernel-adapter.mjs`](../../src/uberos/kernel-adapter.mjs)
 
@@ -53,6 +54,7 @@ Boots the built UBER/OS image in QEMU for x86_64 or aarch64 without networking. 
 
 _18 lines_
 
+- When run: 16 simple shell lines.
 
 ## [`src/uberos/state-engine.mjs`](../../src/uberos/state-engine.mjs)
 
@@ -81,6 +83,7 @@ Shell profile exporting UBEROS_GENERATION=0 and attenuation-only authority mode 
 
 _4 lines_
 
+- When run: 2 simple shell lines.
 
 ## [`src/uberos/unknown-unknown-lab.mjs`](../../src/uberos/unknown-unknown-lab.mjs)
 
@@ -92,7 +95,7 @@ _40 lines · runs from a command · tested by uberos-system.test.mjs_
 - `PERTURBATION_FAMILIES` (line 5) is a list: CLOCK_DISCONTINUITY, STORAGE_ACK_LIES, NETWORK_IDENTITY_SHIFT, MEMORY_WITHDRAWAL, AUTHORITY_REVOCATION_MID_ACTION, MODEL_PROVIDER_DISAPPEARANCE, PARTIAL_BOOT_CORRUPTION, CPU_HETEROGENEITY, DEPENDENCY_DISAPPEARANCE, POWER_LOSS_AT_COMMIT_BOUNDARY, FILESYSTEM_READ_ONLY_FLIP, ENTROPY_SOURCE_FAILURE.
 - `compileAssumptionExperiment({ assumption, invariant, observable, sourceA, sourceB, families })` (line 9): Builds assumption experiment. _Answers:_ ASSUMPTION_EXPERIMENT_INVALID, ASSUMPTION_EXPERIMENT_COMPILED. _Reason codes and errors:_ assumption-invariant-observable-required, known-perturbation-family-required.
 - `analyzeExperimentOutcomes({ observations, expectations, declaredDomains, sourceCoverage, phenomenon, existingCategories, fitsAny, distortionIfForced })` (line 18): _Answers:_ UBEROS_UNKNOWN_UNKNOWN_ANALYSIS_READY. _Uses:_ mine, conceptPressure.
-- `defaultOsAssumptionPortfolio()` (line 24): A 16-line calculation; read it in the source.
+- `defaultOsAssumptionPortfolio()` (line 24): Default os assumption portfolio (16 lines, pure calculation).
 - Inner helpers: `clean`, `digest`.
 
 ## [`scripts/uberos-doctor.mjs`](../../scripts/uberos-doctor.mjs)

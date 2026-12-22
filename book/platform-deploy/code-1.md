@@ -132,7 +132,7 @@ Plans and executes a Vercel install that refuses when git porcelain shows packag
 _133 lines · runs from a command · tested by vercel-immutable-install-contract.test.mjs_
 
 - `VERCEL_IMMUTABLE_INSTALL_VERSION` (line 6) = "uberbond.vercel-immutable-install.v1".
-- `parsePorcelainPaths(output)` (line 10): Parses porcelain paths.
+- `parsePorcelainPaths(output)` (line 10): Parses porcelain paths. In code: `String(output) .split(/\r?\n/) .filter(Boolean) .map(line => line.slice(3).trim()) .filter(Boolean) .sort()`
 - `packageTruthDirt({ cwd })` (line 19): _Touches:_ another program.
 - `compileVercelImmutableInstallPlan({ cwd })` (line 35): Builds vercel immutable install plan. _Answers:_ TRACKED_PACKAGE_TRUTH_MUST_BE_CLEAN_BEFORE_AND_AFTER_INSTALL.
 - `executeVercelImmutableInstall({ cwd })` (line 45): Runs vercel immutable install. _Answers:_ VERCEL_IMMUTABLE_INSTALL_REFUSED, VERCEL_IMMUTABLE_INSTALL_FAILED, VERCEL_IMMUTABLE_INSTALL_PASSED, DEPENDENCY_INSTALL_ONLY. _Reason codes and errors:_ git-package-truth-status-required, package-truth-dirty-before-install, npm-ci-failed-to-start, npm-ci-nonzero, git-package-truth-status-required-after-install, package-truth-mutated-by-install. _Touches:_ another program.

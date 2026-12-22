@@ -66,7 +66,7 @@ _46 lines · runs from a command · tested by cost-stage-fulfill-learn-spine.tes
 
 - `ECONOMIC_FEEDBACK_ALLOCATOR_POLICY_VERSION` (line 3) = "uberbond.economic-feedback-allocator.v1".
 - `proposeProfileWeightUpdates({ segments, policy })` (line 10): Proposes profile weight updates. _Answers:_ ALLOCATION_PROPOSAL_READY, HOLD_FOR_MORE_EVIDENCE, BOUNDED_REALLOCATION_PROPOSED, INSUFFICIENT_ECONOMIC_EVIDENCE. _Reason codes and errors:_ profile-key-required, protected-or-sensitive-profile-dimension-prohibited, invalid-outcome-counts, invalid-segment-observation.
-- `economicProfileWeightsSchemaSql()` (line 31): A 3-line calculation; read it in the source.
+- `economicProfileWeightsSchemaSql()` (line 31): Economic profile weights schema sql (3 lines, pure calculation).
 - `applyWeightProposal(pool, proposal)` (line 35): Applies weight proposal. _Answers:_ PARTIAL_CONCURRENT_CONFLICT, WEIGHTS_APPLIED. _Reason codes and errors:_ concurrent-weight-change-requires-recompute, PostgreSQL pool with query() required, valid allocation proposal required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `clamp`, `fail`.
 
@@ -112,7 +112,7 @@ Runs calibration, reliability evaluation, expansion planning and dependency chec
 _98 lines · runs from a command · tested by economic-reliability-control-loop.test.mjs_
 
 - `ECONOMIC_RELIABILITY_CONTROL_LOOP_VERSION` (line 6) = "uberbond.economic-reliability-control-loop.v1.3".
-- `domainsNeededAtProbability({ currentResidual, p, target })` (line 54): A 8-line calculation; read it in the source.
+- `domainsNeededAtProbability({ currentResidual, p, target })` (line 54): Domains needed at probability (8 lines, pure calculation).
 - `runEconomicReliabilityControlLoop({ activeRoutes, candidateRoutes, trials, maxAdditions, now })` (line 63): Runs economic reliability control loop. _Answers:_ ECONOMIC_RELIABILITY_MODEL_THRESHOLD_REACHED, ACTIVATE_SELECTED_ORTHOGONAL_ROUTE, ECONOMIC_RELIABILITY_WORK_REMAINS. _Reason codes and errors:_ highest-marginal-evidence-backed-zero-money-risk-reduction, route-id-failure-domain-and-regime-required, structured-dependency-receipt-required, policy-clearance-required, route-not-executable-now, fresh-current-regime-calibration-insufficient, reliability-target-not-yet-reached (+1 more). _Uses:_ compileReliabilityRouteFromCalibration, evaluateEconomicReliability, planEconomicReliabilityExpansion.
 - Inner helpers: `arr`, `text`, `finite`, `routeShell`, `calibrationFor`, `evidenceRequestFor`.
 
@@ -160,8 +160,8 @@ _137 lines · nothing starts it yet_
 - `DEFAULT_PREPARATION_MEMORY_MAX_AGE_MS` (line 5) = 7*24*60*60*1000.
 - `compilePreparationEvidenceRecord({ result, actionContext, observedAt })` (line 25): Builds preparation evidence record. _Answers:_ PREPARATION_EVIDENCE_REJECTED, PREPARATION_EVIDENCE_COMPILED, LOCAL_PREPARATION_ONLY. _Reason codes and errors:_ successful-local-preparation-result-required, opportunity-route-and-observed-at-required.
 - `validatePreparationEvidenceRecord(record, { maxAgeMs, now })` (line 80): Checks preparation evidence record. _Gives back:_ ok, reasonCodes, ageMs. _Reason codes and errors:_ record-required, schema-version-mismatch, local-preparation-observed-required, local-preparation-mode-required, authority-must-remain-none, preparation-must-not-promote-runtime-or-probability-truth, commercial-route-required (+2 more).
-- `indexPreparationRecords(records, options)` (line 99): A 10-line calculation; read it in the source.
-- `indexPreparationEvidence(auditRows, options)` (line 110): A 9-line calculation; read it in the source.
+- `indexPreparationRecords(records, options)` (line 99): Index preparation records (10 lines, pure calculation).
+- `indexPreparationEvidence(auditRows, options)` (line 110): Index preparation evidence (9 lines, pure calculation).
 - `filterFreshPreparedActions(actions, records, options)` (line 120): _Gives back:_ kept, suppressed, freshPreparedRouteCount, suppressedCount, truthBoundary.
 - Inner helpers: `arr`, `text`, `iso`, `digest`, `provenanceRefs`.
 
@@ -197,7 +197,7 @@ _103 lines · runs from a command · tested by economic-route-calibration.test.m
 - `DEFAULT_MIN_TRIALS` (line 5) = 20.
 - `DEFAULT_MAX_TRIAL_AGE_MS` (line 6) = 30*24*60*60*1000.
 - `MAX_FUTURE_SKEW_MS` (line 7) = 60_000.
-- `wilsonLowerBound(successes, trials, { z })` (line 14): A 10-line calculation; read it in the source.
+- `wilsonLowerBound(successes, trials, { z })` (line 14): Wilson lower bound (10 lines, pure calculation).
 - `calibrateEconomicRoute({ routeId, failureDomain, regimeId, trials, minTrials, z, maxTrialAgeMs, now })` (line 39): _Answers:_ ECONOMIC_ROUTE_CALIBRATED, ECONOMIC_ROUTE_CALIBRATION_INSUFFICIENT_EVIDENCE.
 - `compileReliabilityRouteFromCalibration({ calibration, routeEvidenceRefs, independenceEvidenceRefs, dependencyReceipt, policyCleared, executableNow, founderMinutes, timeToCashMinutes })` (line 79): Builds reliability route from calibration. _Answers:_ RELIABILITY_ROUTE_NOT_ADMISSIBLE, RELIABILITY_ROUTE_CALIBRATION_BOUND. _Reason codes and errors:_ valid-fresh-calibration-required.
 - Inner helpers: `arr`, `text`, `int`, `digest`, `normalizeTrial`.

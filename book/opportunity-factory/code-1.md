@@ -24,10 +24,10 @@ _1634 lines · nothing starts it yet · tested by ai-access-opportunity-registry
 - `getAIAccessUniverseCoverage()` (line 1299): Gets ai access universe coverage. _Gives back:_ policyVersion, catalogCount, familyCount, coveredFamilyCount, uncoveredFamilies, families.
 - `validateAIAccessUniverseCoverage()` (line 1322): Checks ai access universe coverage. _Gives back:_ ok, policyVersion, catalogCount, familyCount, coveredFamilyCount, failures.
 - `listAIAccessOpportunities({ includeClosed })` (line 1338): In code: `clone(includeClosed ? AI_ACCESS_OPPORTUNITIES : AI_ACCESS_OPPORTUNITIES.filter((item) => !['EXPIRED', 'PROGRAM_CLOSED'].includes(item.status)))`
-- `getAIAccessOpportunity(opportunityId)` (line 1344): Gets ai access opportunity.
+- `getAIAccessOpportunity(opportunityId)` (line 1344): Gets ai access opportunity. In code: `const found = AI_ACCESS_OPPORTUNITIES.find((item) => item.id === opportunityId); return found ? clone(found) : null`
 - `evaluateAIAccessOpportunity({ opportunityId, context, date })` (line 1385): Judges ai access opportunity. _Answers:_ UNKNOWN_OPPORTUNITY, DENIED_ACCOUNT_FARMING, EXPIRED, PROGRAM_CLOSED, NOT_ELIGIBLE_GIVEN_CONTEXT, NOT_MATCHED_TO_PUBLISHED_LIST, FREE_TIER_AVAILABLE (+1 more). _Reason codes and errors:_ opportunity-not-in-catalog, multiple-accounts-or-identities-not-permitted, catalog-route-not-current, published-expiry-passed, previous-use-needs-owner-confirmation, eligibility-proof-owner-required, account-and-key-owner-required (+4 more).
 - `buildAIAccessOwnerActionQueue({ context, date, includeClosed })` (line 1474): Builds ai access owner action queue. _Answers:_ OWNER_REQUIRED.
-- `getAIAccessModelRoutingPlan()` (line 1542): Gets ai access model routing plan.
+- `getAIAccessModelRoutingPlan()` (line 1542): Gets ai access model routing plan. In code: `clone(MODEL_ROUTING_PLAN)`
 - `buildAIAccessReceipt({ context, date, selectedOpportunityIds })` (line 1546): Builds ai access receipt. _Answers:_ INTERFACE_ONLY.
 - `logAIAccessReceipt(store, receipt)` (line 1586): _Touches:_ the database (log).
 - `validateAIAccessCatalog(records)` (line 1600): Checks ai access catalog. _Gives back:_ ok, policyVersion, count, uniqueIdCount, failures. _Reason codes and errors:_ record-object-required, id-required, duplicate-id, official-https-url-required, official-catalog-record-must-be-verified-fact, unknown-status, last-verified-date-required (+2 more).
@@ -47,7 +47,7 @@ _494 lines · runs in the server or worker · tested by approved-source-rehearsa
 - `validateOpportunityRegistry()` (line 334): Checks opportunity registry. _Gives back:_ policyVersion, schemaVersion.
 - `canonicalOpportunityRegistrySummary()` (line 343): _Answers:_ UNRESOLVED. _Uses:_ validateCanonicalOpportunityRegistry.
 - `listCommercialOpportunityCatalog()` (line 375): In code: `clone(CATALOG).sort((a, b) => a.rank - b.rank)`
-- `getCommercialOpportunity(opportunityId)` (line 379): Gets commercial opportunity.
+- `getCommercialOpportunity(opportunityId)` (line 379): Gets commercial opportunity. In code: `const entry = CATALOG.find(candidate => candidate.id === String(opportunityId || '').trim()); return entry ? clone(entry) : null`
 - `buildOpportunityCandidate(opportunityId, overrides)` (line 384): Builds opportunity candidate. _Gives back:_ id, name, category.
 - `compileCommercialOpportunity({ opportunityId, date })` (line 390): Builds commercial opportunity. _Answers:_ READY_FOR_LOCAL_PREPARATION, PROBE, LOCAL_PREPARATION_ONLY, CLEARED_PAYMENT, EXTERNAL_PROOF_REQUIRED, OWNER_REQUIRED. _Reason codes and errors:_ unknown-opportunity-id, task-blueprint-compilation-failed. _Uses:_ compileTaskBlueprint.
 - `compileAllCommercialOpportunities({ date })` (line 464): Builds all commercial opportunities. _Answers:_ CATALOG_COMPILED, CATALOG_REVIEW_REQUIRED.

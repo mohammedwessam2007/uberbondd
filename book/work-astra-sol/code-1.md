@@ -23,6 +23,7 @@ Builds a hashed map of the code, cuts small context slices and applies reviewed 
 
 _345 lines_
 
+- When run: accepts mode, target, --learn, --language, --write. Uses argparse, ast, hashlib, subprocess, tempfile.
 - `git(*args)` (line 20): git
 - `files()` (line 24): files
 - `digest(data)` (line 35): digest
@@ -50,6 +51,7 @@ Checks changed code for lazy edits, then runs algebraic, schedule and mutation t
 
 _576 lines_
 
+- When run: accepts paths, --base, --anti-lazy, --budget, --native, --cases, --seed, --algorithm, --contract, --mutate (+1 more). Uses argparse, ast, copy, random, subprocess, tempfile, causal_kernel, fs.
 - `changes(paths)` (line 56): changes
 - `violations(delta)` (line 95): violations
 - `record(path, line)` (line 149): record
@@ -74,6 +76,7 @@ Turns a small decision plan into checked JavaScript with safe-integer types. **F
 
 _146 lines_
 
+- When run: accepts folder, --dag, --bounds, --project, --fill. Uses argparse, causal_kernel.
 - `validate(plan)` (line 12): validate
 - `bounds(a)` (line 26): bounds
 - `atom(a, solution)` (line 33): atom
@@ -87,6 +90,7 @@ Runs native test suites on Linux with network sockets blocked. **For:** Proves t
 
 _40 lines_
 
+- When run: Uses ctypes, errno, subprocess, tempfile.
 - `isolate()` (line 11): isolate
 
 ## [`.nous/oracle.py`](../../.nous/oracle.py)
@@ -97,6 +101,7 @@ Makes typed routing decisions; network use needs an explicit provider flag. **Fo
 
 _363 lines_
 
+- When run: accepts mode, prompt, --provider, --turn, --hook. Uses argparse, itertools, random, urllib, concurrent, causal_kernel.
 - `decisions(provider, state, qs)` (line 17): decisions
 - `probes()` (line 61): probes
 - `radar(prompt, context, provider, turn)` (line 110): radar
@@ -133,5 +138,6 @@ Races two candidate plans in separate worktrees and checks their union. **For:**
 
 _101 lines_
 
+- When run: accepts thesis, antithesis, --out, --cases. Uses argparse, shutil, subprocess, tempfile, concurrent, causal_kernel, hole_compiler.
 - `run(folder, tree, cases)` (line 16): run
 - `race(left, right, destination, cases)` (line 43): race

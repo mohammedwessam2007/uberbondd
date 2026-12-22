@@ -14,18 +14,18 @@ _299 lines_
 - `vectorizeJevQuestions(questions)` (line 11): _Reason codes and errors:_ jev-questions-required, typed-jev-question-required.
 - `selectProcessorPlan(task)` (line 23): Picks processor plan. _Answers:_ Q_FRONTIER, EXACT_COMPILED, CODE_OR_E0_E4, BY_CONSTRUCTION, MULTI_QUESTION_SHARED_STATE, CERTIFIED_BOUNDED, SHADOW_ONLY (+22 more).
 - `processorRolesFromConfig(config)` (line 94): _Gives back:_ control, bandwidth, divergent, agenticDiversity, anthropicMidTier, builder, hardResidual, crown. _Reason codes and errors:_ processor-fabric-v5-required, missing-processor:.
-- `estimateDirectOpusUsd({ freshInputTokens, cachedInputTokens, outputTokens })` (line 113): Estimates direct opus usd.
+- `estimateDirectOpusUsd({ freshInputTokens, cachedInputTokens, outputTokens })` (line 113): Estimates direct opus usd. In code: `usdPerToken(4,freshInputTokens)+usdPerToken(.2,cachedInputTokens)+usdPerToken(20,outputTokens)`
 - `estimateSolThenOpusAcceptUsd({ inputTokens, builderOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 117): Estimates sol then opus accept usd.
 - `estimateCompressedFrontierUsd({ originalInputTokens, compressedEvidenceTokens, builderOutputTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 123): Estimates compressed frontier usd.
 - `chooseFreshFrontierPath({ inputTokens, expectedOutputTokens, compressedEvidenceTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens, compressionLosslessCo…)` (line 138): Picks fresh frontier path. _Answers:_ DIRECT_OPUS, SOL_THEN_OPUS_ACCEPT, MIMO_COMPRESS_SOL_DEEPSEEK_OPUS. _Reason codes and errors:_ fresh-path-token-estimates-required.
 - `buildGenericJevControlQuestions()` (line 161): Builds generic jev control questions. _Gives back:_ task_shape, source_compression_value, independent_challenge, hard_reasoning, crown_necessity.
 - `estimateWriterThenCrownAcceptUsd({ writerRoute, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, writerCachedInputTokens, crownCachedInputTokens })` (line 192): Estimates writer then crown accept usd.
-- `cheapestPossibleWriterLowerBound({ writerRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 207): A 10-line calculation; read it in the source.
+- `cheapestPossibleWriterLowerBound({ writerRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 207): Cheapest possible writer lower bound (10 lines, pure calculation).
 - `chooseAdaptiveCandidateWriter({ jevAnswers, availableRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 225): Picks adaptive candidate writer. _Answers:_ JEV_HARD_RESIDUAL, CODING_DIVERGENT_CED_PRIOR, STRONG_BUILDER_FALLBACK, CHEAP_LONG_CONTEXT_BANDWIDTH, CHEAP_DIVERGENT_LONG_CONTEXT, TOOLS_DISABLED_TEXT_ONLY_GATEWAY, ROUTINE_CHEAP_DRAFT (+1 more). _Reason codes and errors:_ source_heavy, agentic_tool.
-- `shouldRunIndependentCritic({ jevAnswers, selectedWriterModel, deepseekModel })` (line 272): Tells whether it should run independent critic.
+- `shouldRunIndependentCritic({ jevAnswers, selectedWriterModel, deepseekModel })` (line 272): Tells whether it should run independent critic. In code: `const value=jevNoul(jevAnswers,'independent_challenge'); return Number.isFinite(value)&&value>=0.75&&selectedWriterModel!==deepseekModel`
 - `estimateIndependentCriticSurchargeUsd({ criticRoute, crownRoute, inputTokens, candidateOutputTokens, criticOutputTokens })` (line 278): Estimates independent critic surcharge usd.
 - `estimateRouteWithCacheUsd({ route, inputTokens, cachedInputTokens, outputTokens })` (line 287): Estimates route with cache usd.
-- `estimateDirectCrownUsd({ crownRoute, inputTokens, cachedInputTokens, outputTokens })` (line 296): Estimates direct crown usd.
+- `estimateDirectCrownUsd({ crownRoute, inputTokens, cachedInputTokens, outputTokens })` (line 296): Estimates direct crown usd. In code: `estimateRouteWithCacheUsd({route:crownRoute,inputTokens,cachedInputTokens,outputTokens})`
 - Inner helpers: `usdPerToken`, `routeCost`, `jevChoice`, `jevScore`, `jevNoul`.
 
 ## [`open router/33_PROCESSOR_AUCTION_V5_TESTS_2026-09-30.mjs`](../../open%20router/33_PROCESSOR_AUCTION_V5_TESTS_2026-09-30.mjs)
@@ -96,7 +96,7 @@ _333 lines · runs in the server or worker · tested by agent-mesh-activation-ev
 - `AGENT_MODEL_EXECUTOR_FACTORY_POLICY_VERSION` (line 16) = "agent-model-executor-factory-1.7.0".
 - `pricingFrom(env, prefix)` (line 64): _Gives back:_ cacheWriteUsdPerMillion, cacheReadUsdPerMillion.
 - `createModelExecutorFactory({ env, sandboxIsolationReceipt, fetchImpl })` (line 165): Build the per-worker model executor resolver. _Reason codes and errors:_ unsupported provider, reasoning/service-tier setting not supported by canonical claude-code-sandbox e…, claude-code-sandbox worker configured but CLAUDE_CODE_SANDBOX_ROOT is absent, claude-code-sandbox worker configured but no OS isolation receipt was supplied, reasoning/service-tier setting not supported by canonical open-model executor, open-model worker configured but OPEN_MODEL_RUNTIME is absent, open-model worker configured but model identity is absent (+6 more). _Uses:_ createOpenAIAgentExecutor, createAnthropicAgentExecutor, createClaudeCodeSandboxExecutor, createVercelAIGatewayExecutor, createOpenModelRuntimeExecutor, createOpenRouterAgentExecutor. _Touches:_ settings (CLAUDE_CODE_SANDBOX_ROOT, CLAUDE_CODE_SANDBOX_ENABLED, CLAUDE_CODE_EXECUTABLE, OPENROUTER_PROVIDER_SORT, OPENROUTER_REQUIRE_ZDR (+4 more)).
-- `isCanonicalModelExecutorFactory(value)` (line 275): Tells whether it is canonical model executor factory.
+- `isCanonicalModelExecutorFactory(value)` (line 275): Tells whether it is canonical model executor factory. In code: `typeof value === 'function' && canonicalModelExecutorFactories.has(value)`
 - `describeProviderReadiness({ env, sandboxIsolationReceipt })` (line 280): Which providers this environment could actually drive, and why not if not. _Answers:_ PER_MODEL_REQUIRED_AT_EXECUTION. _Reason codes and errors:_ credential-absent, pricing-evidence-absent, explicitly-disabled, infinite-opus-openrouter-only-cash-perimeter, runtime-absent, model-identity-absent, runtime-endpoint-absent (+4 more). _Touches:_ settings (CLAUDE_CODE_SANDBOX_ROOT, CLAUDE_CODE_SANDBOX_ENABLED).
 - Inner helpers: `cashPerimeterMode`, `zeroCashPricing`, `assertCashPerimeter`, `pricingEvidenceFromObject`, `openModelPricingFrom`, `apiProviderConfig`, `openModelProviderConfig`, `workerReasoningEffort`, `workerServiceTier`.
 
@@ -168,7 +168,7 @@ Admits model adaptations (prompt, retrieval, tools, decomposition, composition) 
 _24 lines · runs from a command · tested by model-adaptation-admission.test.mjs_
 
 - `MODEL_ADAPTATION_ADMISSION_VERSION` (line 4) = "uberbond.model-adaptation-admission.v1.1".
-- `admitModelAdaptation({ bottleneck, cheaperRoutes, dataset, trainingPlan, evaluationPlan, servingPlan })` (line 23): Pure pre-training C16 admission gate. It authorizes neither training nor serving. _Answers:_ MODEL_ADAPTATION_DEFER_TO_CHEAPER_ROUTE, MODEL_ADAPTATION_ADMISSION_REFUSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ evidence-bound-bottleneck-required, cheaper-route.
+- `admitModelAdaptation({ bottleneck, cheaperRoutes, dataset, trainingPlan, evaluationPlan, servingPlan })` (line 23): Pure pre-training C16 admission gate. It authorizes neither training nor serving. _Answers:_ MODEL_ADAPTATION_DEFER_TO_CHEAPER_ROUTE, MODEL_ADAPTATION_ADMISSION_REFUSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, MODEL_ADAPTATION_PROTOCOL_INVALID. _Reason codes and errors:_ evidence-bound-bottleneck-required, cheaper-route.
 - Inner helpers: `text`, `unique`, `hash`, `zero`, `fail`, `strictInt`, `strictNum`, `validateCheaperRoutes`, `validateDataset`, `validateTraining`, `validateEvaluation`, `validateServing`.
 
 ## [`src/model-failure-map.mjs`](../../src/model-failure-map.mjs)
@@ -185,7 +185,7 @@ _271 lines · runs in the server or worker · tested by model-failure-map.test.m
 - `SYSTEMATIC_THRESHOLD` (line 67) = 3. Minimum independent observations before a mode is called systematic.
 - `MAX_MODE_PENALTY` (line 70) = 0.4. Largest routing penalty a single failure mode may contribute.
 - `MAX_TOTAL_PENALTY` (line 73) = 0.75. Largest total penalty the map will ever recommend for one candidate.
-- `candidateKey(provider, model)` (line 94): A 3-line calculation; read it in the source.
+- `candidateKey(provider, model)` (line 94): Candidate key (3 lines, pure calculation).
 - `normalizeFailureObservation(input)` (line 105): One observed failure. 'observationId' is required and is what makes "independent" mean something: replaying the same receipt ten times must not manufacture a systematic mode, so identical ids collapse rather than accumulate. _Gives back:_ ok, provider, model, candidateKey, taskClass, failureMode, observationSource, observationId, observedAt (+2 more). _Reason codes and errors:_ observation-provider-required, observation-model-required, observation-task-class-required, recognized-failure-mode-required, recognized-observation-source-required, observation-identity-required, observation-timestamp-required.
 - `compileModelFailureMap({ observations, threshold })` (line 148): Compiles observations into per-candidate, per-task-class failure verdicts. A mode becomes SYSTEMATIC only on enough distinct, non-weak observations. Everything below that is reported as OBSERVED with its count, because the difference between "this happened twice" and "this model does this" is the entire value of the map -- collapsing them would let a bad afternoon set routing policy. _Answers:_ SYSTEMATIC, MODEL_FAILURE_MAP_COMPILED. _Reason codes and errors:_ observations-array-required.
 - `failurePenaltyFor(map, { provider, model, taskClass })` (line 245): The routing advice for one candidate on one task class. Returns a penalty the router may subtract from its own score, plus the reasons. Only SYSTEMATIC findings contribute: an OBSERVED mode is visible to a human reading the map and does not move a route on its own. _Answers:_ SYSTEMATIC, OBSERVED.
@@ -238,17 +238,3 @@ _64 lines · runs from a command · tested by founder-absence-canonical-evidence
 - `validateModelProviderRuntimeEvidence({ receipt, expectedSourceCommit, evidenceRef })` (line 53): Checks model provider runtime evidence. _Answers:_ EXACT_SOURCE_MODEL_PROVIDER_EVIDENCE_ACCEPTED, MODEL_PROVIDER_EVIDENCE_REJECTED. _Reason codes and errors:_ exact-expected-source-commit-required, provider-evidence-reference-required, canonical-model-provider-runtime-receipt-required, model-provider-source-mismatch.
 - `loadModelProviderRuntimeEvidence({ path, expectedSourceCommit })` (line 63): Loads model provider runtime evidence. _Gives back:_ reasonCodes. _Reason codes and errors:_ provider-evidence-file-unreadable-or-invalid-json. _Touches:_ files (reads).
 - Inner helpers: `digest`, `exactKeys`, `text`, `integer`, `zeroLedger`.
-
-## [`src/open-model-foundry.mjs`](../../src/open-model-foundry.mjs)
-
-Normalizes model supply records, ranks candidates and plans a model tournament through lifecycle states DISCOVERED to ACTIVE, DEGRADED, REVOKED. **For:** Admit and rank open models.
-
-_182 lines · nothing starts it yet · tested by frontier-expansion.test.mjs, open-model-foundry.test.mjs_
-
-- `OPEN_MODEL_FOUNDRY_VERSION` (line 3) = "uberbond.open-model-foundry-1.0.1".
-- `MODEL_SUPPLY_TYPES` (line 4) is a list: OPEN_WEIGHT, CLOSED_API, LOCAL_RUNTIME, HOSTED_OPEN_WEIGHT.
-- `MODEL_SUPPLY_STATES` (line 5) is a list: DISCOVERED, SCREENED, BENCHMARKED, APPROVED, ACTIVE, DEGRADED, REVOKED.
-- `normalizeModelSupply(input)` (line 40): Cleans and checks model supply. _Answers:_ DISCOVERED, MODEL_SUPPLY_INVALID, MODEL_SUPPLY_NORMALIZED. _Reason codes and errors:_ model-identity-and-revision-required, recognized-model-supply-type-required, recognized-model-state-required, bounded-model-capability-fields-required, bounded-model-metrics-required, open-or-local-runtime-cost-must-be-known, open-weight-supply-requires-observed-weight-availability (+1 more).
-- `rankModelCandidates({ candidates, taskClass, maxEstimatedCostUsd, now, benchmarkMaxAgeDays })` (line 103): Ranks model candidates. _Answers:_ MODEL_RANKING_INVALID, MODEL_CANDIDATES_RANKED, NO_ELIGIBLE_MODEL. _Reason codes and errors:_ bounded-ranking-input-required, model-not-approved-or-active, permission-not-eligible, task-class-not-benchmarked, benchmark-observation-missing, benchmark-stale-or-future, runtime-cost-unknown (+1 more).
-- `planModelTournament({ baseline, candidates, taskClass, holdoutId })` (line 145): Plans model tournament. _Answers:_ MODEL_TOURNAMENT_INVALID, MODEL_TOURNAMENT_PLAN_ONLY. _Reason codes and errors:_ valid-baseline-required, bounded-candidates-required, task-class-and-holdout-required, all-candidates-must-normalize, current-benchmark-evidence, permission-eligibility.
-- Inner helpers: `clone`, `text`, `number`, `list`, `iso`, `zeroEffectEnvelope`.

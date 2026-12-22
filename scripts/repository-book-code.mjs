@@ -72,7 +72,7 @@ function facts(text, m, a, b, imports, locals, self) {
   const t = text.slice(a, b), k = m.slice(a, b); const f = {};
   const near = []; for (const x of t.matchAll(/(['"`])([a-z][a-z0-9]*(?:[-_:][a-z0-9]+){1,10})\1/g)) if (/reason|fail|refus|den(y|ied)|block|error|push|throw|missing|requir|invalid|hold|reject/i.test(t.slice(Math.max(0, x.index - 90), x.index)) && !HEADERISH.test(x[2])) near.push(x[2]);
   f.no = uniq([...near, ...collect(/throw\s+new\s+\w*Error\(\s*['"`]([^'"`$]{4,90})/g, t).map(s => s.trim())]);
-  f.states = uniq(collect(/(?:status|decision|state|verdict|disposition|outcome|stage|action|classification|tier)\s*[:=]\s*[^,;\n]{0,80}?['"]([A-Z][A-Z0-9_]{2,60})['"]/g, t).concat(collect(/[?:]\s*['"]([A-Z][A-Z0-9]*_[A-Z0-9_]{2,60})['"]/g, t), collect(/return\s+['"]([A-Z][A-Z0-9_]{2,60})['"]/g, t)));
+  f.states = uniq(collect(/(?:status|decision|state|verdict|disposition|outcome|stage|action|classification|tier)\s*[:=]\s*[^,;\n]{0,80}?['"]([A-Z][A-Z0-9_]{2,60})['"]/g, t).concat(collect(/[?:]\s*['"]([A-Z][A-Z0-9]*_[A-Z0-9_]{2,60})['"]/g, t), collect(/return\s+['"]([A-Z][A-Z0-9_]{2,60})['"]/g, t), collect(/\b(?:fail|refuse|reject|block|blocked|deny|hold|refusal)\(\s*['"]([A-Z][A-Z0-9_]{3,60})['"]/g, t)));
   let ret = null; for (const x of k.matchAll(/\breturn\s*\(?\s*\{/g)) ret = x.index + x[0].length - 1;
   if (ret != null) f.keys = splitTop(t, k, ret + 1, closing(k, ret)).map(([p, q]) => t.slice(p, q).trim()).filter(s => !s.startsWith('...')).map(s => s.match(/^['"]?([\w$]+)/)?.[1]).filter(Boolean);
   f.uses = [...imports].filter(([nm]) => new RegExp(`(?<![\\w$.])${nm.replace(/\$/g, '\\$')}\\s*[(.]`).test(k)).map(([nm, from]) => [nm, from]);
@@ -95,7 +95,7 @@ function sentence(f) {
   return cell(s.join(' '));
 }
 /** Nothing else to say about it: show the code itself when it is short, or say how long it is. */
-function plain(text, f) { const body = text.slice(f.a, f.b + 1).replace(/^\{\s*(return\s+)?|\s*;?\s*\}$/g, '').replace(/\s+/g, ' ').trim(); return body.length <= 170 && !body.includes('`') ? `In code: \`${body}\`` : `A ${text.slice(f.a, f.b).split('\n').length}-line calculation; read it in the source.`; }
+function plain(text, f) { const body = text.slice(f.a, f.b + 1).replace(/^\{\s*(return\s+)?|\s*;?\s*\}$/g, '').replace(/\s+/g, ' ').trim(); const w = words(f.name); return body.length <= 170 && !body.includes('`') ? `In code: \`${body}\`` : `${w[0].toUpperCase()}${w.slice(1)} (${text.slice(f.a, f.b).split('\n').length === 1 ? 'one long line' : `${text.slice(f.a, f.b).split('\n').length} lines`}, pure calculation).`; }
 function valueOf(text, m, a) {
   while (/\s/.test(text[a])) a++;
   const fz = m.slice(a).match(/^Object\.freeze\s*\(\s*(?:new\s+Set\s*\(\s*)?|^new\s+(?:Set|Map)\s*\(\s*/); if (fz) a += fz[0].length;
@@ -134,7 +134,7 @@ function javascript(file, text) {
     if (f.kind === 'class') { L.push(`- \`class ${f.name}\` (line ${line(f.at)}): ${note || `${f.methods.length} methods.`}`); for (const g of f.methods) { if (g.name === 'constructor') continue; const k = facts(text, m, g.a, g.b, own, [], g.name); L.push(`  - \`${g.name}(${clip(g.params, 90)})\` ${cell(clip(commentAbove(text, g.at), 240)) || phrase(g.name)} ${sentence(k)}`.trimEnd()); } continue; }
     const k = facts(text, m, f.a, f.b, own, locals, f.name);
     for (const h of k.helpers) { const g = found.find(x => x.name === h && x.kind === 'function' && !x.exported); if (g) k.no = uniq([...k.no, ...facts(text, m, g.a, g.b, [], [], h).no]); }
-    if (pub) L.push(`- \`${f.name}(${clip(f.params, 150)})\` (line ${line(f.at)}): ${`${cell(note) || phrase(f.name)} ${sentence(k)}`.trim() || plain(text, f)}`);
+    if (pub) { const said = sentence(k), body = plain(text, f); L.push(`- \`${f.name}(${clip(f.params, 150)})\` (line ${line(f.at)}): ${note || said ? `${cell(note) || phrase(f.name)} ${said}`.trim() : body.startsWith('In code') ? `${phrase(f.name)} ${body}`.trim() : phrase(f.name) || body}`); }
     else inner.push(note ? `\`${f.name}\` (${cell(clip(note, 130))})` : `\`${f.name}\``);
   }
   const re = [...m.matchAll(/(?<![\w$.])export\s*(\*(?:\s+as\s+\w+)?|\{[^}]*\})\s*from\s*['"]/g)].map(x => { const q = x.index + x[0].length; return `${x[1].replace(/\s+/g, ' ')} from \`${text.slice(q, text.indexOf(text[q - 1], q))}\``; });
@@ -153,6 +153,7 @@ function python(text) {
     const args = x[2] === 'def' ? `(${clip((x[5] ?? '').split(',').map(a => a.trim().split(/[:=]/)[0].trim()).filter(a => a && a !== 'self' && a !== 'cls').join(', '), 110)})` : '';
     L.push(`${x[1] ? '  ' : ''}- \`${x[2] === 'class' ? 'class ' : ''}${x[3]}${args}\` (line ${n + (text[x.index] === '\n' ? 1 : 0)}): ${cell(clip(x[8]?.trim() || phrase(x[3].replace(/_(\w)/g, (_, c) => c.toUpperCase())) || words(x[3]), 260))}`);
   }
+  if (!L.length || /^if __name__/m.test(text)) { const args = uniq([...text.matchAll(/add_argument\(\s*['"]([\w-]+)/g)].map(x => x[1])), libs = uniq([...text.matchAll(/^(?:import|from)\s+(\w+)/gm)].map(x => x[1])).filter(x => !/^(__future__|os|sys|re|json|typing|pathlib|time|math|dataclasses)$/.test(x)); L.unshift(`- When run:${args.length ? ` accepts ${some(args, 10)}.` : ''}${libs.length ? ` Uses ${some(libs, 8)}.` : ''}${!args.length && !libs.length ? ' plain script.' : ''}`); }
   return { head, lines: L, packs: [] };
 }
 function jvm(file, text) {
@@ -167,7 +168,14 @@ function jvm(file, text) {
   return { head: '', lines: L, packs: [] };
 }
 function sql(text) { const L = []; for (const x of text.matchAll(/create\s+(?:or\s+replace\s+)?(table|index|unique index|function|trigger|view|type|schema)\s+(?:if\s+not\s+exists\s+)?([\w."]+)\s*(\(([\s\S]*?)\n\s*\))?/gi)) { const cols = x[1].toLowerCase() === 'table' && x[4] ? x[4].split('\n').map(l => l.trim().match(/^"?([a-z_][\w]*)"?\s+\w/i)?.[1]).filter(c => c && !/^(primary|unique|check|constraint|foreign)$/i.test(c)) : []; if (/index/i.test(x[1])) continue; L.push(`- Creates ${x[1].toLowerCase()} \`${x[2]}\`${cols.length ? ` with ${some(cols, 16)}` : ''}.`); } for (const x of text.matchAll(/alter\s+table\s+(?:if\s+exists\s+)?([\w."]+)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?(\w+)/gi)) L.push(`- Adds column \`${x[2]}\` to \`${x[1]}\`.`); return { head: clip([...text.matchAll(/^--\s?(.*)$/gm)].slice(0, 6).map(x => x[1]).join(' '), 400), lines: uniq(L), packs: [] }; }
-function shell(text) { return { head: clip(text.replace(/^#!.*\n/, '').match(/^\s*((?:#[^\n]*\n)+)/)?.[1]?.replace(/^#\s?/gm, '') ?? '', 500), lines: [...text.matchAll(/^(?:function\s+)?(\w+)\s*\(\)\s*\{/gm)].map(x => `- \`${x[1]}\`: shell function.`), packs: [] }; }
+function shell(text) {
+  const code = text.replace(/^\s*#.*$/gm, ''); const tools = uniq([...code.matchAll(/(?:^|[;&|(]|\bsudo|\bexec|\bthen|\bdo)\s*(docker|podman|systemctl|curl|wget|git|node|npm|python3?|psql|apt-get|pkg|adb|gradle|\.\/gradlew|cmake|make|javac|java|kotlinc|aapt2?|zipalign|apksigner|clang\+?\+?|ssh|scp|rsync|openssl|wg|ufw|tar|kill|pkill|nohup|termux-[\w-]+)\b/gm)].map(x => x[1]));
+  const need = uniq([...code.matchAll(/\$\{([A-Z][A-Z0-9_]+):?\?/g)].map(x => x[1])), opt = uniq([...code.matchAll(/\$\{([A-Z][A-Z0-9_]+):?-/g)].map(x => x[1]));
+  const L = [...text.matchAll(/^(?:function\s+)?(\w+)\s*\(\)\s*\{/gm)].map(x => `- \`${x[1]}\`: shell function.`);
+  if (tools.length || need.length || opt.length) L.unshift(`- When run:${tools.length ? ` uses ${some(tools, 10)}.` : ''}${need.length ? ` Must be given ${some(need, 8)}.` : ''}${opt.length ? ` Can be changed with ${some(opt, 8)}.` : ''}`);
+  if (!L.length) L.push(`- When run: ${code.split('\n').filter(l => l.trim()).length} simple shell lines.`);
+  return { head: clip(text.replace(/^#!.*\n/, '').match(/^\s*((?:#[^\n]*\n)+)/)?.[1]?.replace(/^#\s?/gm, '') ?? '', 500), lines: L, packs: [] };
+}
 function workflow(text) { const on = text.match(/^on:\s*([\s\S]*?)^\w/m)?.[1] ?? ''; const when = uniq([...on.matchAll(/\b(push|pull_request(?:_target)?|schedule|workflow_dispatch|workflow_run|workflow_call|issues|issue_comment|repository_dispatch)\b/g)].map(x => x[1])); const cron = [...text.matchAll(/cron:\s*['"]([^'"]+)/g)].map(x => x[1]); const runs = [...text.matchAll(/(?:run:\s*|&&\s*|^\s+)((?:npm run|npm ci|node|python3?)\s[^\n|]{3,80})/gm)].map(x => x[1].trim()); return { head: '', lines: [when.length || cron.length ? `- Starts on: ${some(when, 6)}${cron.length ? ` (timetable ${cron.join('; ')})` : ''}.` : null, runs.length ? `- Runs: ${some(runs.map(r => `\`${cell(clip(r, 80))}\``), 6)}.` : null].filter(Boolean), packs: [] }; }
 
 /** head: the author's own opening note. lines: one bullet per function, class or value. */

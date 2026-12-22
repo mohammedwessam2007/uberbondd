@@ -4,6 +4,18 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/omega-structural-transfer-canary-v2.mjs`](../../src/omega-structural-transfer-canary-v2.mjs)
+
+Version 2 structural transfer canary: assignment verification, structural policy learning and transfer evaluation. **For:** Measure structural transfer learning.
+
+_72 lines · nothing starts it yet · tested by omega-structural-transfer-canary.test.mjs_
+
+- `OMEGA_STRUCTURAL_TRANSFER_CANARY_V2` (line 4) = "uberbond.omega-structural-transfer-canary.v2".
+- `verifyStructuralAssignment({ problem, assignment })` (line 33): Checks structural assignment. _Answers:_ OMEGA_STRUCTURAL_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
+- `learnStructuralPolicy({ sourceProblems })` (line 51): _Answers:_ OMEGA_STRUCTURAL_POLICY_LEARNED, CONFLICT_CSP_VARIABLE_ORDER. _Reason codes and errors:_ two-source-problems-required, invalid-source-problem, source-unsolved.
+- `evaluateStructuralPolicyTransfer({ crystal, targetProblems })` (line 61): Judges structural policy transfer. _Answers:_ OMEGA_STRUCTURAL_POLICY_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, valid-target-problems-required, target-leakage-detected, target-verification-failed.
+- Inner helpers: `envelope`, `fail`, `digest`, `normalize`, `problemHash`, `makeAdj`, `solve`.
+
 ## [`src/omega-structural-transfer-canary.mjs`](../../src/omega-structural-transfer-canary.mjs)
 
 Structural transfer canary with conflict assignment verification and ordering crystal learning. **For:** Measure structural transfer v1.

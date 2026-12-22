@@ -32,7 +32,7 @@ For a new session, a short prompt is enough: "Open BOOK.md in this repository, t
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 1.2k |
+| [code-1.md](code-1.md) | every function explained | 1.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 100 |
 | [papers-1.md](papers-1.md) | the documents | 1.2k |
 | [data-1.md](data-1.md) | settings, data, assets | 900 |

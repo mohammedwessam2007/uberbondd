@@ -28,8 +28,8 @@ Only worth it once there are hundreds of small judgements a day. Outreach replie
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 51_OPENROUTER_JEV_GOVERNED_ADAPTER_2026-09-30.mjs … record-oracle-free-owner-evidence.mjs | 9.1k |
-| [code-2.md](code-2.md) | every function explained: sovereign-24x7-acceptance.mjs … uberlit-free-runtime.yml | 2.7k |
+| [code-1.md](code-1.md) | every function explained: 51_OPENROUTER_JEV_GOVERNED_ADAPTER_2026-09-30.mjs … jev-tensor-provider-metadata-readback.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: record-oracle-free-owner-evidence.mjs … uberlit-free-runtime.yml | 2.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.2k |
 | [papers-1.md](papers-1.md) | the documents | 1.3k |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
@@ -82,7 +82,7 @@ Only worth it once there are hundreds of small judgements a day. Outreach replie
 - ● **jev-shared-state-tensor-doctor.mjs** (code-1): Startup doctor for the Jev shared state tensor.
 - ● **jev-tensor-one-shot-live-canary.mjs** (code-1): One-shot live Jev tensor canary with max USD and synthetic routine/moderate/exceptional requests; unknown cost requires reconciliation not retry.
 - ● **jev-tensor-provider-metadata-readback.mjs** (code-1): Reads provider billing metadata for the Jev tensor canary at integer microdollar precision.
-- ○ **record-oracle-free-owner-evidence.mjs** (code-1): Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts.
+- ○ **record-oracle-free-owner-evidence.mjs** (code-2): Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts.
 - ○ **sovereign-24x7-acceptance.mjs** (code-2): Acceptance script observing the three UberLit systemd services over a time window and checking they stay running.
 - ○ **uberlit-24x7-smoke.mjs** (code-2): 24x7 smoke of UberLit runtime using doctor and pointer.
 - ○ **uberlit-build-uberbond.mjs** (code-2): Builds UberBond for UberLit with embedded Postgres fixture and symlink flattening.

@@ -32,7 +32,7 @@ Do not build another screen. Alter Ego's page should become the one you open, wi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.2k |
+| [code-1.md](code-1.md) | every function explained | 7.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.6k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |

@@ -26,7 +26,7 @@ _47 lines · runs from a command · tested by context-active-layered-journal.tes
 - `CONTEXT_LAYERED_STORE_SCHEMA` (line 10) = "uberbond.context-layered-journal-store.v1".
 - `CONTEXT_LAYERED_GENERATION_SCHEMA` (line 11) = "uberbond.context-layered-journal-store.v2".
 - `CONTEXT_LAYERED_REQUIRED_SENTINEL` (line 12) = "UBERBOND_CONTEXT_LAYERED_REQUIRED_V2".
-- `contextLayeredRequiredPath(journalPath, layeredStorePath)` (line 23): A 1-line calculation; read it in the source.
+- `contextLayeredRequiredPath(journalPath, layeredStorePath)` (line 23): Context layered required path (one long line, pure calculation).
 - `compileContextLayeredStoreDescriptor({ archiveManifestId, archiveEntryCount, archiveTipDigest, legacyJournalPath })` (line 27): Builds context layered store descriptor. _Answers:_ GLOBAL_COGNITIVE_JOURNAL_ENTRY_V1.
 - `compileContextLayeredGenerationDescriptor({ archiveManifestId, archiveEntryCount, archiveTipDigest, legacyJournalPath, previousDescriptorId, activatedAt })` (line 28): Builds context layered generation descriptor. _Answers:_ GLOBAL_COGNITIVE_JOURNAL_ENTRY_V1.
 - `readContextJournalRuntime({ journalPath, layeredStorePath })` (line 32): Reads context journal runtime. _Answers:_ CONTEXT_JOURNAL_READ, LEGACY_JSONL, LAYERED_ARCHIVE_TAIL. _Reason codes and errors:_ journal-path-required, valid-layered-required-sentinel-required, activated-layered-store-missing, canonical-layered-store-descriptor-required, safe-layered-generation-path-required, layered-archive-manifest-required, layered-archive-segments-required (+7 more). _Uses:_ readCognitiveJournal, verifyCognitiveJournalEntries, verifyCognitiveJournalSegments, verifyCognitiveJournalTail.
@@ -111,12 +111,12 @@ _161 lines · runs from a command · tested by phoenix-continuity-capsule.test.m
 - `PHOENIX_CAPSULE_VERSION` (line 3) = "uberbond.phoenix-continuity-capsule.v1".
 - `PHOENIX_MOONSHOT_CORPUS_SHA` (line 4) = "23bb3c1813e3b5997d8ec76c801db2d5c59baf780573fb496da867d90d7017f0".
 - `PHOENIX_MOONSHOT_MANIFEST` (line 5) = "artifacts/research/founder-moonshot-literal-corpus/manifest.json".
-- `verifyPhoenixCapsule(capsule)` (line 77): Checks phoenix capsule. _Answers:_ CAPSULE_INTEGRITY_VERIFIED, CAPSULE_INVALID. _Reason codes and errors:_ PHOENIX_.
-- `createPhoenixCapsule({ sessionId, recordedAt, baseMainSha, parentDigest, events, moonshotCorpusSha })` (line 91): Creates phoenix capsule. _Answers:_ RECORDED_NOT_REHYDRATED. _Reason codes and errors:_ PHOENIX_.
-- `appendPhoenixEvent(capsule, event, recordedAt)` (line 110): Adds phoenix event. _Reason codes and errors:_ PHOENIX_.
+- `verifyPhoenixCapsule(capsule)` (line 77): Checks phoenix capsule. _Answers:_ CAPSULE_INTEGRITY_VERIFIED, CAPSULE_INVALID, DIGEST_FORMAT, SCHEMA, EXTRA_OR_CHANGED_FIELDS, DIGEST_MISMATCH. _Reason codes and errors:_ PHOENIX_.
+- `createPhoenixCapsule({ sessionId, recordedAt, baseMainSha, parentDigest, events, moonshotCorpusSha })` (line 91): Creates phoenix capsule. _Answers:_ RECORDED_NOT_REHYDRATED, SESSION_ID_FORMAT, MAIN_SHA_REQUIRED, PARENT_DIGEST_INVALID, MOONSHOT_CORPUS_DRIFT, EVENT_COUNT, DUPLICATE_EVENT_ID. _Reason codes and errors:_ PHOENIX_.
+- `appendPhoenixEvent(capsule, event, recordedAt)` (line 110): Adds phoenix event. _Answers:_ PARENT_UNVERIFIED, EVENT_REPLAY_OR_COLLISION. _Reason codes and errors:_ PHOENIX_.
 - `compilePhoenixRecoveryChallenge(capsule)` (line 120): Builds phoenix recovery challenge. _Answers:_ CAPSULE_INVALID, RECOVERY_CHALLENGE_OPEN.
 - `reconcilePhoenixRecovery({ capsule, acknowledgment })` (line 130): Reconciles phoenix recovery. _Answers:_ CAPSULE_INVALID, RECOVERY_NOT_ATTEMPTED, ACK_INVALID, RECOVERY_INCOMPLETE, CAPSULE_RECOVERED_SOURCE_RECHECK_REQUIRED, CAPSULE_RECOVERED_MAIN_DRIFT_RECONCILE, CAPSULE_RECOVERED_SOURCES_REPORTED_CHECKED.
-- `compilePhoenixResumeText(capsule)` (line 154): Builds phoenix resume text. _Reason codes and errors:_ PHOENIX_.
+- `compilePhoenixResumeText(capsule)` (line 154): Builds phoenix resume text. _Answers:_ CAPSULE_UNVERIFIED. _Reason codes and errors:_ PHOENIX_.
 - Inner helpers: `fail`, `bounded`, `optional`, `plain`, `canonical`, `hash`, `validateTime`, `sourceRef`, `eventRecord`, `bodyOf`.
 
 ## [`src/phoenix-native-cli-health.mjs`](../../src/phoenix-native-cli-health.mjs)
@@ -137,7 +137,7 @@ Static validation of Neon Node.js 24 function ZIPs (entrypoint, integrity) with 
 
 _101 lines · runs from a command · tested by phoenix-neon-zip-preflight.test.mjs_
 
-- `inspectPhoenixNeonZip(raw, { expectedSha256 })` (line 35): Looks at phoenix neon zip. _Answers:_ PHOENIX_NEON_BUNDLE_STATIC_PREFLIGHT_PASSED.
+- `inspectPhoenixNeonZip(raw, { expectedSha256 })` (line 35): Looks at phoenix neon zip. _Answers:_ PHOENIX_NEON_BUNDLE_STATIC_PREFLIGHT_PASSED, BUNDLE_BYTES_MISSING_OR_OUT_OF_BOUNDS, INVALID_EXPECTED_SHA256, PINNED_BUNDLE_SHA256_MISMATCH, ZIP_END_RECORD_MISSING, SPANNED_ZIP_UNSUPPORTED, ZIP_CENTRAL_DIRECTORY_INVALID (+17 more).
 - Inner helpers: `uint16`, `uint32`, `fail`, `crc32`, `safeName`, `validSha`.
 
 ## [`src/phoenix-owner-vault.mjs`](../../src/phoenix-owner-vault.mjs)
@@ -147,10 +147,10 @@ Validates and saves local PHOENIX drafts and lists/reads stored capsules by kind
 _72 lines · nothing starts it yet · tested by phoenix-owner-vault.test.mjs_
 
 - `PHOENIX_VAULT_VERSION` (line 3) = "uberbond.phoenix-owner-vault.v1".
-- `validatePhoenixLocalDraft(envelope)` (line 17): Checks phoenix local draft. _Answers:_ PHOENIX_MANUAL_DRAFT_INTEGRITY_CHECKED.
+- `validatePhoenixLocalDraft(envelope)` (line 17): Checks phoenix local draft. _Answers:_ PHOENIX_MANUAL_DRAFT_INTEGRITY_CHECKED, ENVELOPE_SHAPE, DIGEST_FORMAT, BODY_SHAPE, SCHEMA, CORPUS_ANCHOR, AUTHORITY (+8 more).
 - `savePhoenixLocalDraft(store, envelope, { now })` (line 41): Saves phoenix local draft. _Answers:_ PHOENIX_ALREADY_SAVED, PHOENIX_SAVED_TO_APP_DATABASE, OWNER_MANUAL_SOURCE_UNVERIFIED. _Touches:_ the database (get, add).
 - `listPhoenixCapsules(store, { limit })` (line 58): _Answers:_ PHOENIX_VAULT_READ_ONLY. _Touches:_ the database (list).
-- `readPhoenixCapsule(store, id)` (line 63): Reads phoenix capsule. _Answers:_ PHOENIX_NOT_FOUND, PHOENIX_SAVED_DRAFT_RESTORED. _Touches:_ the database (get).
+- `readPhoenixCapsule(store, id)` (line 63): Reads phoenix capsule. _Answers:_ PHOENIX_NOT_FOUND, PHOENIX_SAVED_DRAFT_RESTORED, BAD_CAPSULE_ID, PERSISTED_ID_MISMATCH. _Touches:_ the database (get).
 - Inner helpers: `STRING`, `fail`, `exactKeys`, `timeValid`.
 
 ## [`src/phoenix-runtime-doctor.mjs`](../../src/phoenix-runtime-doctor.mjs)
@@ -182,7 +182,7 @@ _67 lines · runs from a command · tested by phoenix-ten-wave-intake.test.mjs_
 
 - `PHOENIX_MANIFEST_SHA256` (line 7) = "33f699492ff3d9247b45cde41f2e50d8eb795ed3e1994723f349fe0df796e064".
 - `PHOENIX_SNAPSHOT_CANONICAL_SHA256` (line 8) = "da0947f762ea54c5d760ef5e8d930606e642f3c07dda6ce28ef86aed967100fe".
-- `importPhoenixPublicHeads({ manifestText, receipt })` (line 14): _Answers:_ PHOENIX_243_MEASURED_REPOSITORY_CANDIDATES, PHOENIX_WAVES_3_TO_10_EXISTING_PUBLIC_HEAD_SNAPSHOT. _Uses:_ buildMeasuredRepositoryCorpus.
+- `importPhoenixPublicHeads({ manifestText, receipt })` (line 14): _Answers:_ PHOENIX_243_MEASURED_REPOSITORY_CANDIDATES, PHOENIX_WAVES_3_TO_10_EXISTING_PUBLIC_HEAD_SNAPSHOT, MISSING_SOURCE_EVIDENCE, MANIFEST_DIGEST_MISMATCH, OBSERVATION_SNAPSHOT_DIGEST_MISMATCH, MANIFEST_ORDER_OR_IDENTITY_REFUSED, UNTRUSTED_SOURCE_RECEIPT (+3 more). _Uses:_ buildMeasuredRepositoryCorpus.
 - Inner helpers: `zero`, `refuse`.
 
 ## [`src/phoenix-ten-wave-mission-compiler.mjs`](../../src/phoenix-ten-wave-mission-compiler.mjs)
@@ -191,9 +191,9 @@ Reports PHOENIX wave status, lists proposals and compiles a proposal into a miss
 
 _128 lines · runs from a command · tested by phoenix-ten-wave-mission-compiler.test.mjs_
 
-- `getPhoenixWaveStatus()` (line 42): Gets phoenix wave status. _Answers:_ ORIGINAL_WAVE_SPEC_NOT_RECOVERED, PINNED_RESEARCH_DESIGNS_NOT_INSTALLED, PHOENIX_TEN_WAVE_SOURCE_STATUS, NOT_DONE.
-- `listPhoenixWaveProposals(wave, { offset, limit })` (line 75): _Answers:_ PHOENIX_WAVE_PAGE_RESEARCH_ONLY.
-- `compilePhoenixProposalMission(id, { nativeMarket })` (line 90): Builds phoenix proposal mission. _Answers:_ PHOENIX_SOURCE_VERIFIED_IMPLEMENTATION_CONTRACT, LEXICAL_ONLY_NO_SEMANTIC_EQUIVALENCE, RESEARCH_PROPOSAL_NOT_CAPABILITY, NOT_VERIFIED, REQUIRES_INDEPENDENT_ASSESSMENT. _Uses:_ inspectNativeCapabilityUniverse, routeNativeCapability.
+- `getPhoenixWaveStatus()` (line 42): Gets phoenix wave status. _Answers:_ ORIGINAL_WAVE_SPEC_NOT_RECOVERED, PINNED_RESEARCH_DESIGNS_NOT_INSTALLED, PHOENIX_TEN_WAVE_SOURCE_STATUS, NOT_DONE, CANONICAL_RESEARCH_CORPUS_DID_NOT_VERIFY.
+- `listPhoenixWaveProposals(wave, { offset, limit })` (line 75): _Answers:_ PHOENIX_WAVE_PAGE_RESEARCH_ONLY, WAVE_3_10_AND_BOUNDED_PAGINATION_REQUIRED, PINNED_WAVE_INTEGRITY_FAILED.
+- `compilePhoenixProposalMission(id, { nativeMarket })` (line 90): Builds phoenix proposal mission. _Answers:_ PHOENIX_SOURCE_VERIFIED_IMPLEMENTATION_CONTRACT, LEXICAL_ONLY_NO_SEMANTIC_EQUIVALENCE, RESEARCH_PROPOSAL_NOT_CAPABILITY, NOT_VERIFIED, REQUIRES_INDEPENDENT_ASSESSMENT, CANONICAL_RECOVERED_PROPOSAL_ID_REQUIRED, SOURCE_PINNED_PROPOSAL_UNAVAILABLE_OR_TAMPERED (+1 more). _Uses:_ inspectNativeCapabilityUniverse, routeNativeCapability.
 - Inner helpers: `sha`, `noAuthority`, `reject`, `verifiedIndex`, `verifyRow`.
 
 ## [`public/phoenix.js`](../../public/phoenix.js)
@@ -271,6 +271,7 @@ Samples public GitHub metadata for PHOENIX ten-wave repository inventory without
 
 _39 lines_
 
+- When run: accepts --max, --start, --delay. Uses argparse, datetime.
 
 ## [`scripts/phoenix-repository-refs.py`](../../scripts/phoenix-repository-refs.py)
 
@@ -280,6 +281,7 @@ Reads repository refs for PHOENIX inventory in clean environment preventing auth
 
 _60 lines_
 
+- When run: accepts --max, --workers, --output. Uses argparse, concurrent, hashlib, subprocess, datetime.
 - `probe(index, url, timeout)` (line 18): probe
 - `main()` (line 35): main
 
@@ -301,6 +303,7 @@ Heuristic whole-token relevance doctor over PHOENIX ten-wave research inventory,
 
 _199 lines_
 
+- When run: accepts --id, --wave, --query, --limit, --offset, --output. Uses argparse, collections, hashlib.
 - `source_hash(value)` (line 36): source hash
 - `unique_obj(pairs)` (line 40): unique obj
 - `_read_json(path)` (line 48): Reads json.
@@ -328,6 +331,7 @@ Computes partial overlap between PHOENIX ten-wave registry entries. **For:** ded
 
 _52 lines_
 
+- When run: accepts --output, --min-score. Uses argparse, importlib.
 - `tokens(x)` (line 19): tokens
 - `similarity(a, b)` (line 20): similarity
 - `probe(root)` (line 24): probe
@@ -341,7 +345,7 @@ Bounded query bridge from Node workflow to source-pinned PHOENIX research index;
 
 _52 lines · runs from a command · `npm run capabilities:phoenix:query`_
 
-- When run: accepts `--query`, `--limit`. _Answers:_ PHOENIX_RESEARCH_QUERY_REFUSED, PHOENIX_SOURCE_LINKED_RESEARCH_ONLY. _Touches:_ another program; settings (PATH).
+- When run: accepts `--query`, `--limit`. _Answers:_ PHOENIX_RESEARCH_QUERY_REFUSED, PHOENIX_SOURCE_LINKED_RESEARCH_ONLY, QUERY_REQUIRED_MAX_200_CHARACTERS, LIMIT_OUT_OF_BOUNDS, SOURCE_VERIFICATION_OR_PYTHON_FAILED, INVALID_SOURCE_LINKED_QUERY_RESULT, RESEARCH_RESULT_INVALID_JSON. _Touches:_ another program; settings (PATH).
 - Inner helpers: `fail`.
 
 ## [`scripts/phoenix-ten-wave-reconcile.py`](../../scripts/phoenix-ten-wave-reconcile.py)
@@ -352,6 +356,7 @@ Validates and reconciles PHOENIX ten-wave research catalogs against expected URL
 
 _123 lines_
 
+- When run: accepts --repos, --capabilities, --original, --output. Uses argparse, collections, csv, hashlib, datetime.
 - `digest(raw)` (line 22): digest
 - `load_csv(path, required)` (line 25): Loads csv.
 - `atomic_tokens(text)` (line 33): atomic tokens

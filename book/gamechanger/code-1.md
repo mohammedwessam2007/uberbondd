@@ -73,7 +73,7 @@ _57 lines · runs from a command · tested by gamechanger-genesis-adapter.test.m
 - `GAMECHANGER_DOMAINS` (line 4) is a list: AI_MODELS, AGENT_RUNTIME, OPEN_SOURCE, PROTOCOLS, AUTOMATION, DEVTOOLS, INFRASTRUCTURE, DATA, DISTRIBUTION, PAYMENTS, PRICING_FREE_TIERS, POLICY_REGULATION, SECURITY, RESEARCH (+2 more).
 - `GAMECHANGER_SOURCE_TIERS` (line 5) is a table: PRIMARY_OFFICIAL, PRIMARY_RESEARCH, OPEN_SOURCE_ORIGINAL, REPUTABLE_SECONDARY, COMMUNITY_SIGNAL, UNSOURCED_CLAIM.
 - `GAMECHANGER_ATTENTION_STATES` (line 6) is a list: IGNORE, WATCH, RESEARCH, ATOMIZE, EXPERIMENT_CANDIDATE.
-- `canonicalizePublicUrl(value)` (line 15): A 1-line calculation; read it in the source.
+- `canonicalizePublicUrl(value)` (line 15): Canonicalize public url (one long line, pure calculation).
 - `normalizeGamechangerObservation(input)` (line 18): Cleans and checks gamechanger observation. _Answers:_ GAMECHANGER_OBSERVATION_INVALID, GAMECHANGER_OBSERVATION_NORMALIZED. _Reason codes and errors:_ observation-id-required, source-id-required, recognized-source-tier-required, source-type-required, public-https-url-required, title-required, summary-required (+5 more).
 - `fingerprintGamechangerObservation(input)` (line 25): _Answers:_ GAMECHANGER_FINGERPRINTED.
 - `dedupeGamechangerObservations(observations)` (line 27): Removes duplicates from gamechanger observations. _Answers:_ GAMECHANGER_DEDUPE_INVALID, GAMECHANGER_DEDUPED. _Reason codes and errors:_ bounded-observation-list-required.
@@ -135,8 +135,8 @@ _35 lines · runs from a command · tested by capability-universe-v2.test.mjs_
 - `SOURCE_GENESIS_VERSION` (line 1) = "uberbond.source-genesis.v2".
 - `scoreSource(input)` (line 5): Scores source.
 - `proposeSource(input)` (line 13): Proposes source. _Answers:_ DISCOVERED. _Reason codes and errors:_ sourceId required.
-- `rankSources(inputs)` (line 18): Ranks sources.
-- `discoverSourceCandidatesFromLinks(links)` (line 22): A 13-line calculation; read it in the source.
+- `rankSources(inputs)` (line 18): Ranks sources. In code: `inputs.map(proposeSource).sort((a,b)=>b.score-a.score)`
+- `discoverSourceCandidatesFromLinks(links)` (line 22): Discover source candidates from links (13 lines, pure calculation).
 - Inner helpers: `num`, `id`.
 
 ## [`src/zero-day-frontier-radar.mjs`](../../src/zero-day-frontier-radar.mjs)

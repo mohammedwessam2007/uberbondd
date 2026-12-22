@@ -32,9 +32,10 @@ The program is ready. It needs a proven problem to write about, a working payout
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-automation.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: outreach-cold-route-policy.mjs … outreach-zero-barrier-fabric.mjs | 9.0k |
-| [code-3.md](code-3.md) | every function explained: pipeline.mjs … 20261005_preserve_owner_footer_authorization.sql | 7.5k |
+| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-control.mjs | 8.5k |
+| [code-2.md](code-2.md) | every function explained: outreach-automation.mjs … outreach-upgrades.mjs | 7.8k |
+| [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outreach-reality-doctor.mjs | 8.9k |
+| [code-4.md](code-4.md) | every function explained: zero-barrier-outreach-doctor.mjs … 20261005_preserve_owner_footer_authorization.sql | 500 |
 | [tests-1.md](tests-1.md) | what the tests promise: consent-bridge-letter.test.mjs … ubertruth-outreach.test.mjs | 9.0k |
 | [tests-2.md](tests-2.md) | what the tests promise: volume-quota.test.mjs … volume-quota.test.mjs | 300 |
 | [papers-1.md](papers-1.md) | the documents | 2.6k |
@@ -75,7 +76,7 @@ The program is ready. It needs a proven problem to write about, a working payout
 - ● **outreach-100k-packet-corpus.mjs** (code-1): Inspects the 100K packet corpus for integrity.
 - ● **outreach-100k-runtime-bundle.mjs** (code-1): Compiles and writes the runtime bundle for 100K outreach.
 - ● **outreach-100k-runtime-control.mjs** (code-1): Runtime control for 100K batches evaluating raw ingress evidence, launch gate, governed dispatch, warm ingress fence, SMTP adapter and fleet; builds live summary.
-- **outreach-automation.mjs** (code-1): Provider-neutral owner workbench automation plans mapping triggers to local workflow actions; HTTP actions stay blocked.
+- **outreach-automation.mjs** (code-2): Provider-neutral owner workbench automation plans mapping triggers to local workflow actions; HTTP actions stay blocked.
 - ● **outreach-cold-route-policy.mjs** (code-2): Inert fail-closed policy for a narrow cold first-touch route over the Winnr smtp-relay, with its own envelope and recomputed legal eligibility; nothing imports it.
 - ○ **outreach-drift-doctor.mjs** (code-2): Detects drift between current documents, handoff, hot pointer and provider state, flagging stale historical claims presented as current.
 - **outreach-economics-snapshot.mjs** (code-2): Builds outreach economics from existing compilers and payment truth; costs without receipts stay UNKNOWN and only provider-reconciled net revenue counts.
@@ -86,8 +87,8 @@ The program is ready. It needs a proven problem to write about, a working payout
 - **outreach-operator.mjs** (code-2): Owner decision layer comparing UberBond with Instantly per job and sector, and building sender routing, deliverability, evidence supply and copilot plans.
 - **outreach-provider-events.mjs** (code-2): Signs and verifies provider webhooks with timestamp skew checks, normalizes provider events and derives internal replies.
 - **outreach-upgrades.mjs** (code-2): Local planning helpers for campaign send controls, deliverability preflight, provider integration spec and portable campaign export, comparing with Instantly options.
-- **outreach-workbench.mjs** (code-2): Single-user provider-neutral workbench handling sequences, previews, send windows, variant and revenue-weighted analytics, inbox threads and reply drafts; never sends.
-- ○ **outreach-zero-barrier-fabric.mjs** (code-2): Compiles zero-barrier outreach readiness combining 100K launch contract, mail capacity exchange, swarm edge fabric, universal transport and zero-cost registry.
+- **outreach-workbench.mjs** (code-3): Single-user provider-neutral workbench handling sequences, previews, send windows, variant and revenue-weighted analytics, inbox threads and reply drafts; never sends.
+- ○ **outreach-zero-barrier-fabric.mjs** (code-3): Compiles zero-barrier outreach readiness combining 100K launch contract, mail capacity exchange, swarm edge fabric, universal transport and zero-cost registry.
 - ● **pipeline.mjs** (code-3): Main outbound Pipeline class: crawl, audit rules, dossier, copy, contacts, Gmail send with send-safety, deliverability guard, consequence gate and optional V9 admission.
 - ● **prospect-effect-package.mjs** (code-3): Assembles all facts into an immutable effect digest for a verified prospect, refusing placeholders; stops at READY_FOR_AUTHORIZATION.
 - ● **prospect-message-tournament.mjs** (code-3): Generates V5 cold-email candidates from grounded evidence slots, applies hard critics and selects a recomputable winner; sends nothing.
@@ -106,5 +107,5 @@ The program is ready. It needs a proven problem to write about, a working payout
 - ○ **outreach-launch-facts.mjs** (code-3): Initializes or compiles a private launch facts file (incl. postal address) outside repo, reporting what is missing.
 - ○ **outreach-reachability-audit.mjs** (code-3): Forensic gap compiler classifying outreach/lead-gen modules by real static import callers.
 - ○ **outreach-reality-doctor.mjs** (code-3): Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch runtime evidence for outreach reality.
-- ○ **zero-barrier-outreach-doctor.mjs** (code-3): Checks the zero-barrier outreach fabric combining DePIN gateway, reputation credentials, UberMail JIT provisioning, attention stake ledger and UberZero substitution.
-- **20261005_preserve_owner_footer_authorization.sql** (code-3): Migration recording founder authorization to use stored postal address in email footers.
+- ○ **zero-barrier-outreach-doctor.mjs** (code-4): Checks the zero-barrier outreach fabric combining DePIN gateway, reputation credentials, UberMail JIT provisioning, attention stake ledger and UberZero substitution.
+- **20261005_preserve_owner_footer_authorization.sql** (code-4): Migration recording founder authorization to use stored postal address in email footers.

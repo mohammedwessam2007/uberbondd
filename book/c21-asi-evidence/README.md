@@ -28,7 +28,7 @@ Nothing. Do not open another tribunal; the evidence it needs comes from real use
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.3k |
+| [code-1.md](code-1.md) | every function explained | 5.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.5k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |

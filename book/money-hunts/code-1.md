@@ -13,7 +13,7 @@ _64 lines · runs from a command · tested by definitive-email-verifier.test.mjs
 - `ROLE_LOCALS` (line 8) is a list: abuse, accounts, accounting, admin, administrator, billing, careers, contact, customerservice, enquiries, enquiry, finance, hello, help (+25 more).
 - `FREE_PROVIDERS` (line 9) is a list: gmail.com, googlemail.com, yahoo.com, yahoo.co.uk, yahoo.fr, yahoo.de, ymail.com, rocketmail.com, outlook.com, hotmail.com, hotmail.co.uk, hotmail.fr, live.com, msn.com (+23 more).
 - `loadDisposableDomains(file)` (line 20): Loads disposable domains. _Touches:_ files (reads).
-- `isDisposableDomain(domain, list)` (line 24): Tells whether it is disposable domain.
+- `isDisposableDomain(domain, list)` (line 24): Tells whether it is disposable domain. In code: `const parts = String(domain).toLowerCase().split('.'); for (let i = 0; i < parts.length - 1; i += 1) if (list.has(parts.slice(i).join('.'))) return true; return false`
 - `parseAddress(raw)` (line 33): Returns { ok, reason, local, domain, normalized }. 'normalized' lower-cases the domain only: the local part is case-preserved because RFC 5321 leaves its case to the receiving host. Dedupe keys lower-case both (see dedupeKey). _Answers:_ CONTAINS_WHITESPACE, MISSING_AT_OR_PART, QUOTED_LOCAL_UNSUPPORTED, INVALID_LOCAL_PART, IP_LITERAL_UNSUPPORTED, INVALID_DOMAIN, INVALID_TLD (+1 more).
 - `dedupeKey(parsed)` (line 53): Removes duplicates from key.
 - `classifyOffline(parsed)` (line 55): Sorts into a class: offline. _Gives back:_ role, freeProvider, disposable, didYouMean.
@@ -28,7 +28,7 @@ _127 lines · runs from a command · tested by apify-breakage-observatory.test.m
 - `titleTokens(title)` (line 15): In code: `new Set(String(title).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(t => t.length > 1 && !STOPWORDS.has(t)))`
 - `compactActor(item)` (line 19): _Gives back:_ id, title, categories, pricingModel, notice, users7, users30, users90, totalUsers (+8 more).
 - `failShare(actor)` (line 43): In code: `actor.runs30 > 0 ? (actor.failed30 + actor.timedOut30) / actor.runs30 : null`
-- `dedupeActors(actors)` (line 47): Removes duplicates from actors.
+- `dedupeActors(actors)` (line 47): Removes duplicates from actors. In code: `const byId = new Map(); for (const actor of actors) if (!byId.has(actor.id)) byId.set(actor.id, actor); return [...byId.values()]`
 - `STORE_OFFSET_CAP` (line 55) = 15_000.
 - `completeness(partitions, defs)` (line 60): Amendment X2-A1: a partition that reached the offset cap is complete for this experiment only if its last page has no Actor at the substitute floor. partitions: [{ name, reachedCap, lastPageMaxUsers30 }] _Gives back:_ complete, floor, failingPartitions.
 - `enumerationCompleteness(partitions, { minCalibrationTotal, tolerance })` (line 70): Amendment X2-A2: completeness by direct enumeration. The Store reports items it never returns, so the attainable coverage is calibrated on categories that were fully enumerated (never reached the cap). partitions: [{ name, reachedCap, reportedTotal, distinct }] _Gives back:_ complete, visibleFraction, needed, coverage, failingPartitions.
@@ -42,7 +42,7 @@ Successor S1: can public FAC fields predict an auditor change a year ahead?
 _93 lines · runs from a command · tested by auditor-change-hindcast.test.mjs_
 
 - `buildAuditorChangeRows(rows)` (line 17): rows: FAC general rows with auditee_uei, audit_year, auditor_ein, entity_type, total_amount_expended, is_going_concern_included, is_internal_control_material_weakness_disclosed, is_low_risk_auditee, auditee_state, auditor_state. Later rows for the same UEI-year win. _Uses:_ PLACEHOLDER_UEIS.
-- `isTrain(uei)` (line 51): Tells whether it is train.
+- `isTrain(uei)` (line 51): Tells whether it is train. In code: `parseInt(crypto.createHash('sha256').update(uei).digest('hex')[0], 16) % 2 === 0;`
 - `fitBackoff(train)` (line 59): _Gives back:_ base, predict.
 - `evaluate(test, model, { minSkill, minLift })` (line 77): _Answers:_ KILL, CONTINUE.
 - Inner helpers: `validEin`, `yes`, `portfolioBucket`, `expendedBucket`.
@@ -130,8 +130,8 @@ _178 lines · runs from a command · tested by single-audit-hindcast.test.mjs_
 - `PLACEHOLDER_UEIS` (line 13) is a list: GSA_MIGRATION, XXXXXXXXXXXX. FAC rows migrated from the Census clearinghouse carry these instead of a real UEI (every 2016-2021 row is GSA_MIGRATION), so they identify nothing.
 - `csvRecords(chunks)` (line 16): Streaming RFC 4180 reader: yields each record as an array of strings.
 - `csvObjects(chunks, columns)` (line 44): _Reason codes and errors:_ csv column missing:.
-- `normalizeEntityName(name)` (line 64): Cleans and checks entity name.
-- `nameStateKey(name, state)` (line 69): A 1-line calculation; read it in the source.
+- `normalizeEntityName(name)` (line 64): Cleans and checks entity name. In code: `String(name).toUpperCase().replace(/&/g, ' AND ').replace(/[^A-Z0-9 ]+/g, ' ') .split(/\s+/).filter(word => word && !NAME_NOISE.has(word)).join(' ')`
+- `nameStateKey(name, state)` (line 69): Name state key (one long line, pure calculation).
 - `buildFacIndex(generalRows, additionalRows)` (line 73): general rows: { report_id, auditee_uei, audit_year, auditee_name, auditee_state, auditor_firm_name, fac_accepted_date } additional rows: { report_id, additional_uei } _Gives back:_ reports, byUei, byNameState.
 - `runHindcast({ recipients, index, thresholdUsd, forecastDate, historyYears, primaryOutcomeYears, strictOutcomeYears, laterYears, coreCapUsd })` (line 96): recipients: [{ uei, name, state, amount }] with amount = FY direct obligations. _Answers:_ FILED_PRIMARY, FILED_LATER_ONLY, NEVER_FILED.
 - `summarizeHindcast(flagged, { states, killPrecision, thinYieldMedian })` (line 120): Sums up hindcast. _Answers:_ FILED_PRIMARY, FILED_LATER_ONLY, NEVER_FILED, KILL, PRECISE_BUT_THIN, CONTINUE.

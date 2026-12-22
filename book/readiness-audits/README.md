@@ -32,7 +32,7 @@ Refresh or delete the stale truth files. The measure that matters is on the ship
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: capability-graph.mjs … reachability-report.mjs | 8.9k |
+| [code-1.md](code-1.md) | every function explained: capability-graph.mjs … reachability-report.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: sovereign-coverage-matrix.mjs … v7-proof-obligations.mjs | 4.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.2k |
 | [papers-1.md](papers-1.md) | the documents | 300 |

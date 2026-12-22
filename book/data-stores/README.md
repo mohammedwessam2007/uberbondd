@@ -32,7 +32,7 @@ Join the safer file saving and the Postgres startup check from the October stack
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: artifact-storage-contract.mjs … 103_external_artifact_storage.sql | 9.0k |
+| [code-1.md](code-1.md) | every function explained: artifact-storage-contract.mjs … 103_external_artifact_storage.sql | 9.1k |
 | [code-2.md](code-2.md) | every function explained: 105_campaign_idempotency.sql … 20261004_outbound_events_provider_event_id.sql | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.7k |
 | [history-1.md](history-1.md) | frozen old records | 200 |

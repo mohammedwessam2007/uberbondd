@@ -67,7 +67,7 @@ _46 lines · runs from a command · tested by embedded-postgres-platform.test.mj
 
 - `APPROVED_EMBEDDED_POSTGRES_VERSION` (line 3) = "18.4.0-beta.17".
 - `resolveEmbeddedPostgresPlatform({ platform, arch, cwd })` (line 10): Works out embedded postgres platform. _Answers:_ UNREVIEWED_EMBEDDED_POSTGRES_PLATFORM.
-- `approvedEmbeddedPostgresBuildScripts()` (line 40): A 6-line calculation; read it in the source.
+- `approvedEmbeddedPostgresBuildScripts()` (line 40): Approved embedded postgres build scripts (6 lines, pure calculation).
 
 ## [`src/json-import.mjs`](../../src/json-import.mjs)
 
@@ -105,7 +105,7 @@ Runs a Postgres backup/restore rehearsal with database identity checks and produ
 _168 lines · runs from a command · tested by postgres-backup-restore-runner.test.mjs_
 
 - `POSTGRES_BACKUP_RESTORE_RUNNER_VERSION` (line 4) = "uberbond.postgres-backup-restore-runner.v1.1".
-- `databaseIdentity(databaseUrl)` (line 22): A 11-line calculation; read it in the source.
+- `databaseIdentity(databaseUrl)` (line 22): Database identity (11 lines, pure calculation).
 - `runPostgresBackupRestoreRehearsal({ sourceCommit, primaryDatabaseUrl, runtimeIdentity, observerRef, evidenceRef, rollbackRef, manifestDigest, adapter, restoreName })` (line 34): Runs postgres backup restore rehearsal. _Answers:_ OBSERVED_RUNTIME. _Reason codes and errors:_ exact-source-commit-required, valid-postgres-primary-url-required, runtime-identity-required, observer-reference-required, evidence-reference-required, rollback-reference-required, safe-isolated-restore-name-required (+8 more). _Uses:_ compilePostgresBackupRestoreReceipt.
 - Inner helpers: `digest`, `safeText`, `fail`.
 
@@ -267,7 +267,7 @@ _1157 lines · runs in the server or worker · tested by agent-model-failover.te
   - `deleteExpiredArtifacts()`  _Touches:_ the database.
   - `queueStats()`  _Gives back:_ counts, nextRunAt, total. _Touches:_ the database.
 - `class Store` (line 1149): Backward-compatible test/development name.
-- `createStore(config)` (line 1151): Creates store.
+- `createStore(config)` (line 1151): Creates store. In code: `if (config.storeBackend === 'postgres') { return new PostgresStore({ databaseUrl: config.databaseUrl, ssl: config.databaseSsl }); } return new JsonStore(config.dataDir)`
 - Inner helpers: `definition` (Object.hasOwn, not truthiness. 'MAP[key]' walks the prototype chain, so 'definition('constructor')' returned Object -- truthy, pa…), `columnFor` (Resolve a caller-supplied property to a real column, or refuse.), `dateOnly`, `normalizeRecord`, `postgresValues`, `duplicateError`.
 
 ## [`scripts/deploy-restart-recovery-drill.mjs`](../../scripts/deploy-restart-recovery-drill.mjs)

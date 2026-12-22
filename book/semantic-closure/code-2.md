@@ -4,6 +4,16 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/semantic-test-title-evidence.mjs`](../../src/semantic-test-title-evidence.mjs)
+
+Recognizes hostile and recovery test titles already bound to requirement rows. **For:** classify tests as falsifiers for coverage.
+
+_22 lines · runs from a command · tested by semantic-test-title-evidence.test.mjs_
+
+- `SEMANTIC_TEST_TITLE_EVIDENCE_VERSION` (line 4) = "uberbond.semantic-test-title-evidence.v2".
+- `isHostileTestTitle(title)` (line 12): A hostile falsifier is still required to be a real test bound to the row. This classifier only recognizes the language of a negative invariant in that already-bound test title. It cannot create a test, bind an unrelated test, or promote a requirement state.
+- `isRecoveryTestTitle(title)` (line 19): Recovery classification stays conservative: a bound test title must name replay/retry/restart/checkpoint/rollback semantics (or an explicitly deterministic rerun), not merely mention persistence in prose.
+
 ## [`src/sovereign-cut-set-audit.mjs`](../../src/sovereign-cut-set-audit.mjs)
 
 Compiles audit of sovereign cut IDs by cut class. **For:** track remaining sovereign cuts.

@@ -16,12 +16,12 @@ _197 lines · runs from a command · tested by agency-leak-pipeline.test.mjs_
 - `portfolioPages(links, agencyHost, limit)` (line 51): In code: `links.filter(l => hostOf(l.href) === agencyHost && (PORTFOLIO.test(new URL(l.href).pathname) || PORTFOLIO.test(l.text))).slice(0, limit).map(l => l.href);`
 - `contactPages(links, agencyHost, limit)` (line 52): In code: `links.filter(l => hostOf(l.href) === agencyHost && (CONTACT.test(new URL(l.href).pathname) || CONTACT.test(l.text))).slice(0, limit).map(l => l.href);`
 - `projectPages(links, portfolioUrl, agencyHost, limit)` (line 54): Project pages one level below a portfolio page (e.g. /portfolio/acme-plumbing).
-- `externalSites(links, agencyHost)` (line 58): A 9-line calculation; read it in the source.
+- `externalSites(links, agencyHost)` (line 58): External sites (9 lines, pure calculation).
 - `isHomeServiceSite(html)` (line 67): Tells whether it is home service site. _Uses:_ visibleText.
 - `companyInboxes(html, pageUrl, agencyHost, observedAt)` (line 70): Generic company inboxes the agency itself publishes on its own pages. _Answers:_ OWN_SITE_PAGE. _Uses:_ visibleText, classifyRecipientInbox.
 - `pitchableFindings(receipt)` (line 83): In code: `(receipt?.analysis?.findings ?? []).filter(f => f.firstTouchUse === 'MAY_STATE_AS_OBSERVED_FACT' && PITCHABLE_CODES.includes(f.code));`
 - `draftEmail({ agencyName, clientHost, finding, senderName })` (line 90): _Gives back:_ subject, body, words.
-- `evidenceArtifact({ agencyName, clientSite, finding, observedAt, reproducedAt })` (line 96): A 3-line calculation; read it in the source.
+- `evidenceArtifact({ agencyName, clientSite, finding, observedAt, reproducedAt })` (line 96): Evidence artifact (3 lines, pure calculation).
 - `politeFetcher({ fetchImpl, urlGuard, delayMs })` (line 100): _Answers:_ ROBOTS_DISALLOW. _Uses:_ robotsDisallows. _Touches:_ the network.
 - `scanAgency(agencyUrl, { fetcher, probe, now, maxClients })` (line 123): _Answers:_ DO_NOT_SEND, SEND_CANDIDATE. _Uses:_ decodeEntities, claimKeyOf.
 - `writeOutputs(results, outDir, senderName)` (line 164): Writes outputs. _Answers:_ SEND_CANDIDATE. _Reason codes and errors:_ draft_file, artifact_file. _Touches:_ files (writes).
@@ -35,6 +35,7 @@ Send founder-approved first-touch emails from review.csv.
 
 _160 lines_
 
+- When run: accepts --out, --config, --send, --insecure-local-test, --no-delay. Uses argparse, email.
 - `load_config(path)` (line 23): Loads config.
 - `read_log(path)` (line 40): Reads log.
 - `footer(cfg)` (line 47): footer

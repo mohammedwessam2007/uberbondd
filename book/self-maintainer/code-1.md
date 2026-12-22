@@ -119,11 +119,11 @@ Extracts recursion genome, evolves recursion mechanisms, evaluates meta-recursio
 _209 lines · nothing starts it yet · tested by recursion-civilization-stack.test.mjs_
 
 - `RECURSION_CIVILIZATION_STACK_VERSION` (line 3) = "uberbond.recursion-civilization-stack.v1".
-- `extractRecursionGenome({ lineages })` (line 34): Extracts recursion genome. _Answers:_ SUPPORTED, FALSIFIED, RECURSION_GENOME_EXTRACTED, REUSABLE_CANDIDATE, INSUFFICIENT_REPLICATION. _Reason codes and errors:_ bounded-lineages-required.
-- `evolveRecursionMechanisms({ motif, mutations })` (line 80): _Answers:_ REFUSED, RECURSION_EVOLUTION_CANDIDATES_READY. _Reason codes and errors:_ motif-and-bounded-mutations-required, mutation-would-weaken-governance.
-- `evaluateMetaRecursionDesign({ designs })` (line 105): Judges meta recursion design. _Answers:_ META_RECURSION_DESIGNS_EVALUATED. _Reason codes and errors:_ bounded-designs-required, authority-expansion-forbidden.
-- `governRecursionLoops({ loops })` (line 142): _Answers:_ BOUNDED_RECURSION_PERMITTED, RECURSION_HELD, RECURSION_SINGULARITY_GOVERNOR_HOLD, RECURSION_SINGULARITY_GOVERNOR_CLEAR. _Reason codes and errors:_ bounded-loops-required, authority-growth, rollback-required, evidence-bound-required, feedback-risk-too-high.
-- `compileCivilizationControlPlane({ systems })` (line 181): Builds civilization control plane. _Answers:_ CIVILIZATION_CONTROL_PLANE_COMPILED, SEPARATE_EXPLICIT_AUTHORITY_REQUIRED. _Reason codes and errors:_ bounded-systems-required.
+- `extractRecursionGenome({ lineages })` (line 34): Extracts recursion genome. _Answers:_ SUPPORTED, FALSIFIED, RECURSION_GENOME_EXTRACTED, REUSABLE_CANDIDATE, INSUFFICIENT_REPLICATION, RECURSION_GENOME_INVALID. _Reason codes and errors:_ bounded-lineages-required.
+- `evolveRecursionMechanisms({ motif, mutations })` (line 80): _Answers:_ REFUSED, RECURSION_EVOLUTION_CANDIDATES_READY, RECURSION_EVOLUTION_INVALID. _Reason codes and errors:_ motif-and-bounded-mutations-required, mutation-would-weaken-governance.
+- `evaluateMetaRecursionDesign({ designs })` (line 105): Judges meta recursion design. _Answers:_ META_RECURSION_DESIGNS_EVALUATED, META_RECURSION_INVALID. _Reason codes and errors:_ bounded-designs-required, authority-expansion-forbidden.
+- `governRecursionLoops({ loops })` (line 142): _Answers:_ BOUNDED_RECURSION_PERMITTED, RECURSION_HELD, RECURSION_SINGULARITY_GOVERNOR_HOLD, RECURSION_SINGULARITY_GOVERNOR_CLEAR, RECURSION_GOVERNOR_INVALID. _Reason codes and errors:_ bounded-loops-required, authority-growth, rollback-required, evidence-bound-required, feedback-risk-too-high.
+- `compileCivilizationControlPlane({ systems })` (line 181): Builds civilization control plane. _Answers:_ CIVILIZATION_CONTROL_PLANE_COMPILED, SEPARATE_EXPLICIT_AUTHORITY_REQUIRED, CIVILIZATION_CONTROL_PLANE_INVALID. _Reason codes and errors:_ bounded-systems-required.
 - Inner helpers: `envelope`, `fail`, `text`, `num`, `uniq`, `motifSignature`.
 
 ## [`src/recursive-governance-principals.mjs`](../../src/recursive-governance-principals.mjs)
@@ -153,7 +153,7 @@ Evaluates whether recursive improvements are retained across generations. **For:
 _61 lines · runs from a command · tested by recursive-improvement-retention.test.mjs_
 
 - `RECURSIVE_IMPROVEMENT_RETENTION_VERSION` (line 4) = "uberbond.recursive-improvement-retention.v1.2".
-- `evaluateRecursiveImprovementRetention({ candidate, selfMaintenance, promotionReceipt, compoundEvaluation, securityAdmission, securityRehearsal, recursiveGovernance, runtimeObservation, ro…)` (line 36): Evidence-only C16 parent. It never promotes, retains, deploys, revokes or rolls back. _Answers:_ RETAIN_SUPPORTED_WITHIN_DECLARED_SCOPE, C16_RETAIN_SUPPORTED_WITHIN_DECLARED_SCOPE, C16_ROLLBACK_OR_REVOCATION_REQUIRED, C16_REPAIR_OR_MORE_EVIDENCE_REQUIRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ exact-candidate-identity-composition-promotion-time-and-clock-required, promotion-time-must-not-be-future-dated, verified-self-maintenance-receipt-required, exact-tested-change-fingerprint-required, self-maintenance-must-not-create-business-authority, observed-repository-promotion-receipt-required, promotion-candidate-identity-mismatch (+17 more).
+- `evaluateRecursiveImprovementRetention({ candidate, selfMaintenance, promotionReceipt, compoundEvaluation, securityAdmission, securityRehearsal, recursiveGovernance, runtimeObservation, ro…)` (line 36): Evidence-only C16 parent. It never promotes, retains, deploys, revokes or rolls back. _Answers:_ RETAIN_SUPPORTED_WITHIN_DECLARED_SCOPE, C16_RETAIN_SUPPORTED_WITHIN_DECLARED_SCOPE, C16_ROLLBACK_OR_REVOCATION_REQUIRED, C16_REPAIR_OR_MORE_EVIDENCE_REQUIRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C16_RETENTION_PROTOCOL_INVALID. _Reason codes and errors:_ exact-candidate-identity-composition-promotion-time-and-clock-required, promotion-time-must-not-be-future-dated, verified-self-maintenance-receipt-required, exact-tested-change-fingerprint-required, self-maintenance-must-not-create-business-authority, observed-repository-promotion-receipt-required, promotion-candidate-identity-mismatch (+17 more).
 - Inner helpers: `text`, `time`, `uniq`, `hash`, `zero`, `finite`, `fail`, `same`, `runtimeReasons`, `rollbackReasons`, `revokeReasons`.
 
 ## [`src/self-improvement-causal-admission.mjs`](../../src/self-improvement-causal-admission.mjs)
@@ -213,15 +213,3 @@ _404 lines · runs in the server or worker · tested by agent-evolution-wave.tes
 - `evaluateUpgradeGate({ proposal, testResults, baseline, candidate, ownerRepairCountBaseline, ownerRepairCountCandidate, externalProof, date })` (line 333): Evaluate only local evidence. Passing tests may make a candidate eligible for shadow review, never for automatic promotion or deployment. _Answers:_ REGRESSION, SHADOW_READY, PROMOTION_BLOCKED, NOT_RUN, REPAIR_REQUIRED, OWNER_REQUIRED. _Reason codes and errors:_ valid-proposal-required, complete-test-receipt-required, tests-not-passing, candidate-regresses-baseline, owner-repairs-increased, external-proof-cannot-be-inferred-locally.
 - `logSelfUpgradeReceipt(store, type, detail)` (line 383): _Touches:_ the database (log).
 - Inner helpers: `referenceDate`, `digest`, `text`, `uniqueStrings`, `finiteNumber`, `nonNegativeNumber`, `normalizedUnknown`, `failed`, `requiredEvidenceRefs`, `normalizeEconomicEffect`, `normalizeBuildCost`, `normalizeRisk`, `testSummary`, `metricStatus`.
-
-## [`src/sovereign-local-promotion.mjs`](../../src/sovereign-local-promotion.mjs)
-
-Fingerprints local changes and compiles promotion admission and receipts via code-change contract. **For:** promote locally authored changes.
-
-_106 lines · runs from a command · tested by sovereign-local-promotion.test.mjs_
-
-- `SOVEREIGN_LOCAL_PROMOTION_VERSION` (line 10) = "uberbond.sovereign-local-promotion.v1.2".
-- `sovereignChangeFingerprint(changeSet)` (line 64): A 1-line calculation; read it in the source.
-- `compileSovereignLocalPromotionAdmission({ verifiedChange, currentHead, branchName, worktreeClean })` (line 66): Builds sovereign local promotion admission. _Answers:_ LOCAL_PROMOTION_ADMITTED_FOR_ISOLATED_STAGE_AND_FIXED_GATES, LOCAL_REFS_HEADS_MAIN. _Reason codes and errors:_ exact-current-head-required, local-promotion-main-branch-required, clean-local-main-required, independent-sovereign-verifier-receipt-required, unpromoted-verified-change-required, verified-change-cannot-carry-signing-authority, verified-change-cannot-carry-deployment-authority (+15 more). _Uses:_ validateAgentCodeChangeSet.
-- `compileSovereignLocalPromotionReceipt({ admission, promotionCommitSha, parentSha, verification })` (line 99): Builds sovereign local promotion receipt. _Answers:_ PASS, LOCAL_MAIN_FAST_FORWARD. _Reason codes and errors:_ admitted-local-promotion-required, exact-promotion-commit-required, promotion-parent-must-equal-admitted-base.
-- Inner helpers: `text`, `zeroEffects`, `unique`, `fail`, `sha`, `normalizedPath`, `matchesPrefix`, `protectedReason`, `exactSandwichTask`, `sandwichAdmissionShape`.

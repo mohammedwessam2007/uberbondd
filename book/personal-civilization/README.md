@@ -38,9 +38,10 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: experience-compiler.mjs … life-knowledge-graph.mjs | 8.7k |
-| [code-2.md](code-2.md) | every function explained: life-possibility-engine.mjs … personal-civilization-kernel.mjs | 8.9k |
-| [code-3.md](code-3.md) | every function explained: personal-civilization-model-graph.mjs … personal-civilization-private.mjs | 8.7k |
+| [code-1.md](code-1.md) | every function explained: experience-compiler.mjs … life-knowledge-graph.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: life-possibility-engine.mjs … personal-civilization-job-handler.mjs | 7.7k |
+| [code-3.md](code-3.md) | every function explained: personal-civilization-kernel.mjs … relationship-opportunity-graph.mjs | 8.2k |
+| [code-4.md](code-4.md) | every function explained: temporal-civilization.mjs … personal-civilization-private.mjs | 2.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 6.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
@@ -76,7 +77,7 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 - ○ **personal-civilization-core.mjs** (code-2): Private life-record core: append, derive living model, export and delete with derived-closure deletion and refusal of repository destinations.
 - ○ **personal-civilization-decision-loop.mjs** (code-2): Composes Sovereign Decision Packets from forecast ledger, forecast stack and life dimensions; refuses winners at value boundaries; closes loop with outcomes.
 - ● **personal-civilization-job-handler.mjs** (code-2): Small job handler that runs the personal civilization kernel as a scheduled job.
-- ● **personal-civilization-kernel.mjs** (code-2): Builders for every Personal Civilization organ: sovereign self, world model, counterfactual universe, capability genome, osteogenesis, experiences, life knowledge graph, council.
+- ● **personal-civilization-kernel.mjs** (code-3): Builders for every Personal Civilization organ: sovereign self, world model, counterfactual universe, capability genome, osteogenesis, experiences, life knowledge graph, council.
 - ○ **personal-civilization-model-graph.mjs** (code-3): Keeps competing hypotheses per life dimension, forbids trait promotion from temporary states, provenance-asserted edges and graph reconciliation after deletion.
 - ○ **personal-civilization-possibility.mjs** (code-3): Generates portfolios of causally distinct life possibilities, compares them, derives osteogenesis skeletons and smallest reversible experience plans.
 - ○ **personal-civilization-private-operator.mjs** (code-3): Executes founder-authorized private commands on encrypted state stored only at absolute paths outside the repo, refusing symlinks back into git.
@@ -84,6 +85,6 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 - **possibility-civilization-kernel.mjs** (code-3): Evaluates human-authority kernel, possibility-set measures, sovereign future kernel, civilizational invariants and a possibility constitution.
 - ● **reachable-futures.mjs** (code-3): Projects futures counted by lineage, finds ancestors across independent lineages, time telescope and council of future selves without authority.
 - **relationship-opportunity-graph.mjs** (code-3): Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions.
-- ○ **temporal-civilization.mjs** (code-3): Holds observations with tense across decades, applies them to the present, finds long-range themes and records transformations.
-- ○ **personal-civilization-doctor.mjs** (code-3): Runs life loop end to end (possibility, compression, gamechanger for life, genesis for life, freedom gradient, antifragility) on synthetic or supplied situation.
-- ○ **personal-civilization-private.mjs** (code-3): Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive session.
+- ○ **temporal-civilization.mjs** (code-4): Holds observations with tense across decades, applies them to the present, finds long-range themes and records transformations.
+- ○ **personal-civilization-doctor.mjs** (code-4): Runs life loop end to end (possibility, compression, gamechanger for life, genesis for life, freedom gradient, antifragility) on synthetic or supplied situation.
+- ○ **personal-civilization-private.mjs** (code-4): Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive session.

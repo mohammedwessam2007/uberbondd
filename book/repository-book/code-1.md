@@ -59,7 +59,7 @@ Catalogues every remote branch, branch-only file, pull request and issue. **For:
 
 > Branch, pull-request and issue catalogue: what exists outside main, and where. Reads git objects already fetched plus GitHub titles; writes only docs/index/branches/* and artifacts/repository-index/{branches,branch-only-files,pulls,issues}.jsonl. Never checks a branch out. npm run repo:index:branches rebuild from fetched refs (needs full history) npm run repo:index:branches -- --github also refresh PR and issue titles through `gh api` "Not in main" means main's history never contained that exact file version. A branch can still be obsolete: the idea may have reached main in another form. This is a locator, not a merge list.
 
-_161 lines · runs from a command · `npm run repo:index:branches` · tested by repository-index.test.mjs_
+_163 lines · runs from a command · `npm run repo:index:branches` · tested by repository-index.test.mjs_
 
 - `classifyUnmerged(files, mainBlobs, mainPaths)` (line 34): Pure: split files into those main never had by path, and new versions of paths main knows. _Gives back:_ only, changed.
 - `projectForPath(file, branch, projects)` (line 39): Project for path (4 lines, pure calculation).

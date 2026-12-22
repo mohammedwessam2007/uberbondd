@@ -4,15 +4,15 @@
 
 [Branches overview](README.md) · [Unmerged branches](UNMERGED.md) · [Files only on branches](BRANCH-ONLY-FILES.md) · [Pull requests](PULL-REQUESTS.md) · [Issues](ISSUES.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-> Locator, not a merge list. "Not in main" means main never held that exact file version; the idea may have landed in another form, or been rejected on purpose.
+> Locator, not a merge list. "Not here" means that neither main nor this tree ever held that exact file version; the idea may have landed in another form, or been rejected on purpose.
 
 The folder index covers files on the checked-out branch. This page covers the rest: **1655 other branches** (newest commit 2026-12-22), **1353 pull requests** and **264 issues**.
 
 | | Count |
 |---|---:|
-| Branches whose every file version is already in main's history | 1096 |
-| Branches holding something main never had | 559 |
-| File paths that never existed on main | 9977 |
+| Branches whose every file version is already here | 1137 |
+| Branches holding something this tree never had | 518 |
+| File paths that never existed here | 9084 |
 | Pull requests: merged / closed / open | 1023 / 211 / 119 |
 | Issues still open | 128 |
 
@@ -25,25 +25,29 @@ git show origin/<branch>:<path>     # read one file without switching branches
 
 Search everything at once, main and branches: `npm run repo:find -- <words>`.
 
+## Projects that now have a chapter here
+
+These lived only on a branch until December 2026. Read the chapter; the branch is kept as history.
+
+- **Alter Ego (JARVIS-style companion)**: [chapter](../../../book/alter-ego/README.md), from [`claude/charming-brown-prgfgg`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/charming-brown-prgfgg)
+- **Mango orchard agent (Adleya)**: [chapter](../../../book/farm-agent/README.md), from [`claude/charming-brown-prgfgg`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/charming-brown-prgfgg)
+- **MedSnap for OnePlus 15**: [chapter](../../../book/medsnap/README.md), from [`handoff/medsnap-final-opus`](https://github.com/mohammedwessam2007/uberbondd/tree/handoff/medsnap-final-opus)
+- **ToothLink hardware bench study**: [chapter](../../../book/toothlink/README.md), from [`research/toothlink-bench-fit-20261213`](https://github.com/mohammedwessam2007/uberbondd/tree/research/toothlink-bench-fit-20261213)
+- **UberMind Noetic app and vault**: [chapter](../../../book/noetic-living/README.md), from [`ccr-958f3bc2-b1awpo`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-958f3bc2-b1awpo)
+- **Muse Android brainstorming app**: [chapter](../../../book/muse-android/README.md), from [`ccr-74c20644-fgzf1s`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-74c20644-fgzf1s)
+- **Pocket-Ergo local model router**: [chapter](../../../book/pocket-ergo/README.md), from [`ccr-74c20644-fgzf1s`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-74c20644-fgzf1s)
+- **CHIMERA Final Boss**: [chapter](../../../book/chimera-final-boss/README.md), from [`claude/chimera-refactor-architecture-sxjxqa`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/chimera-refactor-architecture-sxjxqa)
+- **NEU205 ONE Android and retrieval code**: [chapter](../../../book/neu205/README.md), from [`codex/neu205-v13b-reconcile-20261107`](https://github.com/mohammedwessam2007/uberbondd/tree/codex/neu205-v13b-reconcile-20261107)
+- **Agency Revenue Leak pipeline and email verifier**: [chapter](../../../book/agency-leak/README.md), from [`ccr-0338b026-8du80h`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-0338b026-8du80h)
+- **Verified inquiry-defects Apify actor and wealth swarm**: [chapter](../../../book/inquiry-audit-product/README.md), from [`swarm/recovery-execution-20261024`](https://github.com/mohammedwessam2007/uberbondd/tree/swarm/recovery-execution-20261024)
+- **Project Cash Now research**: [chapter](../../../book/money-hunts/README.md), from [`research/cash-window-500-20261022`](https://github.com/mohammedwessam2007/uberbondd/tree/research/cash-window-500-20261022)
+- **Machiavelli money hunt**: [chapter](../../../book/money-hunts/README.md), from [`claude/machiavelli-money-hunt-20261022`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/machiavelli-money-hunt-20261022)
+- **Wealth Frontier Omega**: [chapter](../../../book/money-hunts/README.md), from [`work/wealth-frontier-omega-20261023`](https://github.com/mohammedwessam2007/uberbondd/tree/work/wealth-frontier-omega-20261023)
+- **890 moonshot execution programs**: [chapter](../../../book/moonshot-890/README.md), from [`research/moonshot-reality-bridge-20260920`](https://github.com/mohammedwessam2007/uberbondd/tree/research/moonshot-reality-bridge-20260920)
+
 ## Projects that live only on a branch
 
 Summaries were written from each branch's own files. "Status" repeats what those files say; it was not re-verified here.
-
-### Alter Ego (JARVIS-style companion)
-
-Personal companion that captures thoughts, reflects, and writes a morning message as the founder. Includes a voice-first web page with a JARVIS-style HUD, an encrypted private store outside the repo, and a CLI.
-
-- **Status:** Working offline core with a test file; live model is opt-in. Its README lists the chat/voice channel, nightly schedule and approval queue as next steps.
-- **Branch:** [`claude/charming-brown-prgfgg`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/charming-brown-prgfgg) · 10 branch-only files
-- **Open first:** `alter-ego/README.md`
-
-### Mango orchard agent (Adleya)
-
-System design, Arabic feature list and six research files for a WhatsApp voice-first farm assistant: agronomy, market prices, model lineup.
-
-- **Status:** Design only. Its own file says nothing is built or deployed.
-- **Branch:** [`claude/charming-brown-prgfgg`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/charming-brown-prgfgg) · 8 branch-only files
-- **Open first:** `farm-agent/SYSTEM_DESIGN.md`
 
 ### HYPER-NOUS coding harness for Claude Code
 
@@ -53,46 +57,6 @@ Claude Code version of the .nous coding harness: prompt hooks, edit gate, routin
 - **Branch:** [`claude/clever-dijkstra-hbbtgw`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/clever-dijkstra-hbbtgw) · 23 branch-only files
 - **Open first:** `.nous/HYPER_NOUS.md`
 
-### MedSnap for OnePlus 15
-
-Handoff records for a private medical-study Android app (OCR plus voice): patches, checksums, install notes and bench scores for versions 1.1-final to 1.2.7.
-
-- **Status:** Source and APK are not in this repo; they sit in the founder's private Drive. Per its README nothing was run on the physical phone at 1.2.
-- **Branch:** [`handoff/medsnap-final-opus`](https://github.com/mohammedwessam2007/uberbondd/tree/handoff/medsnap-final-opus) · 55 branch-only files
-- **Open first:** `medsnap-handoff/1.2-oneplus/README.md`
-
-### ToothLink hardware bench study
-
-Fit study for a small audio device: 3D offline viewer in Arabic and English, exploded views, cut plans and measurements.
-
-- **Status:** Paper and simulation study. Separate from UberBond's runtime.
-- **Branch:** [`research/toothlink-bench-fit-20261213`](https://github.com/mohammedwessam2007/uberbondd/tree/research/toothlink-bench-fit-20261213) · 18 branch-only files
-- **Open first:** `docs/research/toothlink/README.md`
-
-### UberMind Noetic app and vault
-
-Offline app that shows the UberMind library as an explorable universe: 1,185 knowledge records, 109 works, 105,657 passages. Also a meaning-based router with Arabic support, a decision/outcome ledger, chat-export import and a phone start script.
-
-- **Status:** Checkpoint says implemented and locally verified, not deployed.
-- **Branch:** [`ccr-958f3bc2-b1awpo`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-958f3bc2-b1awpo) · 66 branch-only files
-- **Open first:** `docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`
-
-### Muse Android brainstorming app
-
-Private brainstorming app for the OnePlus 15. The model runs on the phone through llama.cpp; web search is the only network use.
-
-- **Status:** Source at version 5.5 on the branch.
-- **Branch:** [`ccr-74c20644-fgzf1s`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-74c20644-fgzf1s) · 112 branch-only files
-- **Open first:** `apps/muse-android/README.md`
-
-### Pocket-Ergo local model router
-
-Phone-side OpenAI-compatible endpoint that sends each message to a local model or to a hosted one under a hard monthly cap, plus a storage benchmark and RAM/speed calculator.
-
-- **Status:** README: router, benchmark and calculator tested; the literal on-phone Ergo build does not exist.
-- **Branch:** [`ccr-74c20644-fgzf1s`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-74c20644-fgzf1s) · 13 branch-only files
-- **Open first:** `pocket-ergo/README.md`
-
 ### CHIMERA chess engine (research line)
 
 Offline chess engine with a native C++ core, a 167-item idea ledger, calibration campaigns and proof experiments.
@@ -100,38 +64,6 @@ Offline chess engine with a native C++ core, a 167-item idea ledger, calibration
 - **Status:** V13 status file: mission INCOMPLETE, 167/167 ideas accounted for, engine unrated.
 - **Branch:** [`research/chimera-terminus-branch-proof`](https://github.com/mohammedwessam2007/uberbondd/tree/research/chimera-terminus-branch-proof) · 649 branch-only files
 - **Open first:** `projects/chimera-chess/RESUME_HERE.md`
-
-### CHIMERA Final Boss
-
-Self-contained chess style engine: Stockfish supplies candidates and CHIMERA picks the move, mixing the Trojan and Bloodbath presets.
-
-- **Status:** Handoff ready for another agent; benchmark is Maia-2.
-- **Branch:** [`claude/chimera-refactor-architecture-sxjxqa`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/chimera-refactor-architecture-sxjxqa) · 97 branch-only files
-- **Open first:** `chess/final-boss/HANDOFF.md`
-
-### NEU205 ONE Android and retrieval code
-
-Voice exam-study app for one neurology textbook: Android client, Java core, retrieval code, native Qwen/Whisper integration and evaluations.
-
-- **Status:** Experimental candidate. Private-book accuracy and physical Android runs are recorded as unmeasured.
-- **Branch:** [`codex/neu205-v13b-reconcile-20261107`](https://github.com/mohammedwessam2007/uberbondd/tree/codex/neu205-v13b-reconcile-20261107) · 229 branch-only files
-- **Open first:** `neu205-one/README.md`
-
-### Agency Revenue Leak pipeline and email verifier
-
-Verified-defect scanner for agencies, approval-gated sender, an operator runbook called Jarvis, an Apify email-verifier actor and an atlas of economic assets.
-
-- **Status:** Pipeline tests passed 8/8 when run on 2026-12-02. The branch records a KILL verdict for the live Apify test.
-- **Branch:** [`ccr-0338b026-8du80h`](https://github.com/mohammedwessam2007/uberbondd/tree/ccr-0338b026-8du80h) · 25 branch-only files
-- **Open first:** `actors/definitive-email-verifier/README.md`
-
-### Verified inquiry-defects Apify actor and wealth swarm
-
-Pay-per-verified-finding website contact-path actor with billing reservations, plus the A01-A20 commercial swarm's plans, unit economics and store-readiness notes.
-
-- **Status:** Built and container-tested per its receipts; store publication not recorded.
-- **Branch:** [`swarm/recovery-execution-20261024`](https://github.com/mohammedwessam2007/uberbondd/tree/swarm/recovery-execution-20261024) · 83 branch-only files
-- **Open first:** `docs/commercialization/STATUS_AND_PHOENIX_2026-10-22.md`
 
 ### Offline Revenue Factory v1
 
@@ -162,7 +94,7 @@ July automation layer: mode gating, signed campaign policies, fulfilment lanes, 
 Agent operating kit for Claude Code: execution and decision kernels, 5,777-file instruction library, review pipeline, evaluation harness, skills, rules and hooks.
 
 - **Status:** Main keeps the conclusions but not this kit. Largest branch-only body of files.
-- **Branch:** [`claude/uberbond-v4-v5-validation-rkabw0`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/uberbond-v4-v5-validation-rkabw0) · 706 branch-only files
+- **Branch:** [`claude/uberbond-v4-v5-validation-rkabw0`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/uberbond-v4-v5-validation-rkabw0) · 705 branch-only files
 - **Open first:** `tools/elite-duo-apex/docs/00_START_HERE_V4.md`
 
 ### OMNIA V9 complete build
@@ -188,38 +120,6 @@ October operations branch: encrypted database archive jobs, held runners, later 
 - **Status:** Staged and gated. Not merged.
 - **Branch:** [`ops/phoenix-zero-touch-archive-20261017`](https://github.com/mohammedwessam2007/uberbondd/tree/ops/phoenix-zero-touch-archive-20261017) · 8 branch-only files
 - **Open first:** `ops/phoenix-continuity-20261014/APPROVAL_SCOPE.md`
-
-### Project Cash Now research
-
-Recovered founder chat, decisions, rejected tests and a 500-item cash-window study for near-term income inventions.
-
-- **Status:** Research. Code modules sit on feat/project-cash-now-integrity-20261022.
-- **Branch:** [`research/cash-window-500-20261022`](https://github.com/mohammedwessam2007/uberbondd/tree/research/cash-window-500-20261022) · 10 branch-only files
-- **Open first:** `docs/project-cash-now/START_HERE.md`
-
-### Machiavelli money hunt
-
-Money experiments tested against past data: auditor-change signals, single-audit filings and an Apify store observatory.
-
-- **Status:** Hindcast research with recorded results, including incomplete ones.
-- **Branch:** [`claude/machiavelli-money-hunt-20261022`](https://github.com/mohammedwessam2007/uberbondd/tree/claude/machiavelli-money-hunt-20261022) · 10 branch-only files
-- **Open first:** `artifacts/machiavelli/scoreboard.json`
-
-### Wealth Frontier Omega
-
-Buyer hunt, mechanism list and quantitative review of ten funded leads.
-
-- **Status:** Preparation record. Its report says no contact, application or payment occurred.
-- **Branch:** [`work/wealth-frontier-omega-20261023`](https://github.com/mohammedwessam2007/uberbondd/tree/work/wealth-frontier-omega-20261023) · 14 branch-only files
-- **Open first:** `docs/wealth-frontier-omega-20261023/EXECUTION_REPORT.md`
-
-### 890 moonshot execution programs
-
-One execution program per founder idea (890), with adapter type and the consent, specialist or authority it needs.
-
-- **Status:** Planning layer: 193 internal, 697 external.
-- **Branch:** [`research/moonshot-reality-bridge-20260920`](https://github.com/mohammedwessam2007/uberbondd/tree/research/moonshot-reality-bridge-20260920) · 11 branch-only files
-- **Open first:** `artifacts/research/moonshot-execution-programs/manifest.json`
 
 ### Extra history and recovery exports
 

@@ -7,16 +7,16 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 | Product | When | Next step for an assistant | Waiting on Mohamed |
 |---|---|---|---|
 | [Proof-first website defect reports](#proof-first-website-defect-reports) | now | `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep t… | `m4` Say yes to a read-only check of 40 public business sites, robots rules respected. |
-| [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a2` Choose the channel: Telegram (simplest), WhatsApp or Claude. |
+| [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a0` Decide one privacy rule. A test says that only one command, which needs you present, may… |
 | [NEU205 One: offline neurology tutor](#neu205-one-offline-neurology-tutor) | next | `n3` Run the Python and Java checks in one place and record what passes without private files. | `n2` Tell me your next neuro exam date. Under 8 weeks moves this to NOW. |
 | [MedSnap on the OnePlus 15](#medsnap-on-the-oneplus-15) | next | nothing until his step | `s1` Install 1.2.7 from Drive, tap "Check this phone" in Settings and paste the report here. |
+| [Muse: the AI agent on your phone](#muse-the-ai-agent-on-your-phone) | next | `u1` Run its tests, build a fresh APK and hand it over with a checksum. | nothing |
 | [Decision ledger (UberMind Living and Noetic)](#decision-ledger-ubermind-living-and-noetic) | next | `d1` Make the ledger work without the big UberMind vault, so logging a decision needs no setup. | `d4` Export your ChatGPT and Claude chats for import. |
 | [Adleya mango orchard agent](#adleya-mango-orchard-agent) | next, by 2027-01-31 | nothing until his step | `f1` Ask the family who will record and who receives the summary. |
 | [CHIMERA Final Boss](#chimera-final-boss) | next | `c1` Measure who starts the queen trades. The results file says this was never measured. | nothing |
 | [A repository that stays organised](#a-repository-that-stays-organised) | next | nothing until his step | `r3` Say yes to merging this branch into main. |
 | [October PHOENIX and UberWarm stack](#october-phoenix-and-uberwarm-stack) | later | `o1` List the stack by behaviour: storage safety, bounce handling, opt-outs, warm-up, hosting. | nothing |
 | [Signed proof-of-work receipts for agencies](#signed-proof-of-work-receipts-for-agencies) | later | `e1` Make one real receipt from the money line's first delivered report. | nothing |
-| [Muse: private brainstorming on the phone](#muse-private-brainstorming-on-the-phone) | later | `u1` Build a fresh APK and hand it over with a checksum. | nothing |
 | [Pocket-Ergo](#pocket-ergo) | later | nothing until his step | `p1` Run the 10-minute storage test in Termux and paste the numbers. |
 | [ToothLink](#toothlink) | later | nothing until his step | `t1` Print the full-size plan, place the real parts on it, and measure the charger column. |
 | ["Am I in Wave 25?" Arabic checker](#am-i-in-wave-25-arabic-checker) | idea, by 2027-02-01 | `w1` Re-read the official ZATCA Wave 25 page and store the rule, date and quote as a dated evidence file. | nothing |
@@ -50,14 +50,15 @@ Chapters: [inquiry-audit-product](inquiry-audit-product/README.md), [outreach](o
 
 **Today:** The offline core works: capture, encrypted memory, reflection, morning message, commitments. The JARVIS-style page exists. It has no phone channel and has never held real data.
 
+- [ ] `a0` Decide one privacy rule. A test says that only one command, which needs you present, may open your private life store. Alter Ego opens it too, and a daily morning message would open it while you are away. Allow Alter Ego on your own machine, or keep the rule and start it by hand. **Mohamed, about 2 min.** Needs a yes for: changing a privacy guard.
 - [ ] `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you.
-- [ ] `a2` Choose the channel: Telegram (simplest), WhatsApp or Claude. **Mohamed, about 1 min.**
+- [ ] `a2` Choose the channel: the Muse app on your phone (most of it exists), Telegram (simplest to build), WhatsApp or Claude. **Mohamed, about 1 min.**
 - [ ] `a3` Build the channel for one person only: brief out, voice or text in, yes/no buttons. After a2.
 - [ ] `a4` Create the bot and enter its token in the host settings, never in chat. **Mohamed, about 10 min.** After a3.
 - [ ] `a5` Choose what it may learn from: founder docs, chat exports, notes, voice notes. **Mohamed, about 3 min.**
 - [ ] `a6` Import the allowed sources into the encrypted store and draft "you as I understand you" for correction. After a5.
-- [ ] `a7` Choose where it runs every morning. Free options first. After a3.
-- [ ] `a8` Run it for 14 days and record each brief sent and answered. After a4, a6, a7.
+- [ ] `a7` Choose where it runs every morning. Free options first. After a0, a3.
+- [ ] `a8` Run it for 14 days and record each brief sent and answered. After a0, a4, a6, a7.
 
 **Stop rule:** Stop adding features if you ignore 5 briefs in a row; ask why first.
 
@@ -101,6 +102,24 @@ Chapters: [neu205](neu205/README.md).
 **Where the code is:** [`medsnap-handoff`](../medsnap-handoff). **Evidence:** [`README.txt`](../medsnap-handoff/1.2.7-oneplus/README.txt), [`VERIFICATION.md`](../medsnap-handoff/1.2-oneplus/VERIFICATION.md).
 
 Chapters: [medsnap](medsnap/README.md).
+
+## Muse: the AI agent on your phone
+
+**Finished means:** It runs on your OnePlus and finishes three real jobs you give it in one week.
+
+**Today:** Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model, spending caps. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.
+
+- [ ] `u1` Run its tests, build a fresh APK and hand it over with a checksum.
+- [ ] `u2` Rewrite its README for version 5.5: what it can do, what it may touch, what it costs.
+- [ ] `u3` Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job. **Mohamed, about 20 min.** After u1. Needs a yes for: money for the model key; a free or local model also works.
+- [ ] `u4` Fix what broke on the real phone. After u3.
+- [ ] `u5` Try Alter Ego's morning message as a Muse skill or plugin instead of a separate app. After u4.
+
+**Stop rule:** If it crashes or taps wrong in 3 of the first 5 jobs, switch screen control off and keep chat and research.
+
+**Where the code is:** [`apps/muse-android`](../apps/muse-android). **Evidence:** [`README.md`](../apps/muse-android/README.md).
+
+Chapters: [muse-android](muse-android/README.md).
 
 ## Decision ledger (UberMind Living and Noetic)
 
@@ -210,22 +229,6 @@ Chapters: [uberwarm](uberwarm/README.md), [phoenix](phoenix/README.md), [work-as
 **Where the code is:** [`src/effect-ledgers.mjs`](../src/effect-ledgers.mjs), [`src/consent-receipt.mjs`](../src/consent-receipt.mjs), [`src/content-addressed-proof-dag.mjs`](../src/content-addressed-proof-dag.mjs). **Evidence:** [`FINAL_LIST.md`](../docs/audits/2026-12-02-full-history-audit/money-sweep/FINAL_LIST.md).
 
 Chapters: [authority-evidence](authority-evidence/README.md), [omnia](omnia/README.md).
-
-## Muse: private brainstorming on the phone
-
-**Finished means:** You use it for one real idea session and keep at least one idea.
-
-**Today:** Version 5.5 builds and has 24 passing unit tests. It has never run on a real phone.
-
-- [ ] `u1` Build a fresh APK and hand it over with a checksum.
-- [ ] `u2` Install it, pick a model file, and time three answers. **Mohamed, about 20 min.** After u1.
-- [ ] `u3` Tune the model choice and speed from those numbers. After u2.
-
-**Stop rule:** If replies take over 10 seconds on the OnePlus, use a smaller model or stop.
-
-**Where the code is:** [`apps/muse-android`](../apps/muse-android). **Evidence:** [`README.md`](../apps/muse-android/README.md).
-
-Chapters: [muse-android](muse-android/README.md).
 
 ## Pocket-Ergo
 

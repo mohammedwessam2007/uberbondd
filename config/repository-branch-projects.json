@@ -2,30 +2,340 @@
   "schema": "uberbond.repository-branch-projects.v1",
   "note": "Hand-written summaries of work that lives only on unmerged branches. Each summary was written from that branch's own README, handoff or commit log on 2026-12-22. Status lines repeat what those files claim; nothing here was re-run unless it says so.",
   "projects": [
-    { "id": "alter-ego", "title": "Alter Ego (JARVIS-style companion)", "branch": "claude/charming-brown-prgfgg", "prefixes": ["alter-ego/", "src/alter-ego/", "scripts/alter-ego", "tests/alter-ego"], "what": "Personal companion that captures thoughts, reflects, and writes a morning message as the founder. Includes a voice-first web page with a JARVIS-style HUD, an encrypted private store outside the repo, and a CLI.", "status": "Working offline core with a test file; live model is opt-in. Its README lists the chat/voice channel, nightly schedule and approval queue as next steps.", "start": "alter-ego/README.md" },
-    { "id": "farm-agent", "title": "Mango orchard agent (Adleya)", "branch": "claude/charming-brown-prgfgg", "prefixes": ["farm-agent/"], "what": "System design, Arabic feature list and six research files for a WhatsApp voice-first farm assistant: agronomy, market prices, model lineup.", "status": "Design only. Its own file says nothing is built or deployed.", "start": "farm-agent/SYSTEM_DESIGN.md" },
-    { "id": "hyper-nous", "title": "HYPER-NOUS coding harness for Claude Code", "branch": "claude/clever-dijkstra-hbbtgw", "prefixes": [".nous/"], "what": "Claude Code version of the .nous coding harness: prompt hooks, edit gate, routing subagents, Gemini and OpenRouter Decisions transports and stored code reflexes.", "status": "Built the same day as main's .nous (PR #1616) on a separate line. The two share file names, so merging needs a choice.", "start": ".nous/HYPER_NOUS.md" },
-    { "id": "medsnap", "title": "MedSnap for OnePlus 15", "branch": "handoff/medsnap-final-opus", "prefixes": ["medsnap-handoff/"], "what": "Handoff records for a private medical-study Android app (OCR plus voice): patches, checksums, install notes and bench scores for versions 1.1-final to 1.2.7.", "status": "Source and APK are not in this repo; they sit in the founder's private Drive. Per its README nothing was run on the physical phone at 1.2.", "start": "medsnap-handoff/1.2-oneplus/README.md" },
-    { "id": "toothlink", "title": "ToothLink hardware bench study", "branch": "research/toothlink-bench-fit-20261213", "prefixes": ["docs/research/toothlink/"], "what": "Fit study for a small audio device: 3D offline viewer in Arabic and English, exploded views, cut plans and measurements.", "status": "Paper and simulation study. Separate from UberBond's runtime.", "start": "docs/research/toothlink/README.md" },
-    { "id": "noetic", "title": "UberMind Noetic app and vault", "branch": "ccr-958f3bc2-b1awpo", "prefixes": ["public/noetic/", "docs/ubermind-noetic/", "docs/ubermind-cortex/", "phone/", "src/ubermind-", "src/thought-ocean", "src/chat-export-parsers", "scripts/ubermind-", "tests/ubermind-"], "what": "Offline app that shows the UberMind library as an explorable universe: 1,185 knowledge records, 109 works, 105,657 passages. Also a meaning-based router with Arabic support, a decision/outcome ledger, chat-export import and a phone start script.", "status": "Checkpoint says implemented and locally verified, not deployed.", "start": "docs/ubermind-noetic/PHOENIX_CHECKPOINT.md" },
-    { "id": "muse-android", "title": "Muse Android brainstorming app", "branch": "ccr-74c20644-fgzf1s", "prefixes": ["apps/muse-android/"], "what": "Private brainstorming app for the OnePlus 15. The model runs on the phone through llama.cpp; web search is the only network use.", "status": "Source at version 5.5 on the branch.", "start": "apps/muse-android/README.md" },
-    { "id": "pocket-ergo", "title": "Pocket-Ergo local model router", "branch": "ccr-74c20644-fgzf1s", "prefixes": ["pocket-ergo/"], "what": "Phone-side OpenAI-compatible endpoint that sends each message to a local model or to a hosted one under a hard monthly cap, plus a storage benchmark and RAM/speed calculator.", "status": "README: router, benchmark and calculator tested; the literal on-phone Ergo build does not exist.", "start": "pocket-ergo/README.md" },
-    { "id": "chimera-chess", "title": "CHIMERA chess engine (research line)", "branch": "research/chimera-terminus-branch-proof", "prefixes": ["projects/chimera-chess/"], "what": "Offline chess engine with a native C++ core, a 167-item idea ledger, calibration campaigns and proof experiments.", "status": "V13 status file: mission INCOMPLETE, 167/167 ideas accounted for, engine unrated.", "start": "projects/chimera-chess/RESUME_HERE.md" },
-    { "id": "chimera-final-boss", "title": "CHIMERA Final Boss", "branch": "claude/chimera-refactor-architecture-sxjxqa", "prefixes": ["chess/final-boss/"], "what": "Self-contained chess style engine: Stockfish supplies candidates and CHIMERA picks the move, mixing the Trojan and Bloodbath presets.", "status": "Handoff ready for another agent; benchmark is Maia-2.", "start": "chess/final-boss/HANDOFF.md" },
-    { "id": "neu205-app", "title": "NEU205 ONE Android and retrieval code", "branch": "codex/neu205-v13b-reconcile-20261107", "prefixes": ["neu205-one/"], "what": "Voice exam-study app for one neurology textbook: Android client, Java core, retrieval code, native Qwen/Whisper integration and evaluations.", "status": "Experimental candidate. Private-book accuracy and physical Android runs are recorded as unmeasured.", "start": "neu205-one/README.md" },
-    { "id": "agency-leak-pipeline", "title": "Agency Revenue Leak pipeline and email verifier", "branch": "ccr-0338b026-8du80h", "prefixes": ["actors/definitive-email-verifier/", "artifacts/monetization-singularity/", "docs/monetization/"], "what": "Verified-defect scanner for agencies, approval-gated sender, an operator runbook called Jarvis, an Apify email-verifier actor and an atlas of economic assets.", "status": "Pipeline tests passed 8/8 when run on 2026-12-02. The branch records a KILL verdict for the live Apify test.", "start": "actors/definitive-email-verifier/README.md" },
-    { "id": "verified-inquiry-actor", "title": "Verified inquiry-defects Apify actor and wealth swarm", "branch": "swarm/recovery-execution-20261024", "prefixes": ["actors/verified-inquiry-defects/", "docs/commercialization/", "artifacts/commercialization/", ".github/agents/", "src/apify-", "src/charge-", "src/inquiry-", "src/verified-inquiry-"], "what": "Pay-per-verified-finding website contact-path actor with billing reservations, plus the A01-A20 commercial swarm's plans, unit economics and store-readiness notes.", "status": "Built and container-tested per its receipts; store publication not recorded.", "start": "docs/commercialization/STATUS_AND_PHOENIX_2026-10-22.md" },
-    { "id": "offline-revenue-factory", "title": "Offline Revenue Factory v1", "branch": "claude/offline-revenue-factory-v1-s28c75", "prefixes": ["experiments/offline-revenue-factory-v1/"], "what": "Python factory that turns input files into evidence-backed client reports in five lanes: Microsoft CSP, hospital price files, agency RFPs, accessibility and lead paths.", "status": "Its handoff expects 82 passing tests. No real engagement recorded.", "start": "experiments/offline-revenue-factory-v1/17_OWNER_HANDOFF.md" },
-    { "id": "revenue-os", "title": "Revenue OS (24/7 continuous revenue core)", "branch": "overnight/first-payment-revenue-os", "prefixes": ["revenue-os/", "tests/revenue-os/"], "what": "July rebuild of the revenue loop: buyer intent, campaign policy, channel safety, claims, fulfilment, retention and capital allocation, with its own migrations and demo output.", "status": "Demo runs on synthetic data only. Never merged.", "start": "revenue-os/docs/REUSE_VS_REPLACE_DECISION.md" },
-    { "id": "full-commercial-loop", "title": "Full commercial automation loop", "branch": "automation/full-commercial-loop", "prefixes": ["src/automation/", "config/campaigns/", ".claude/uberbond-continuity/", "UBERBOND_"], "what": "July automation layer: mode gating, signed campaign policies, fulfilment lanes, monitoring, owner exception queue and digests, with architecture and runbook files.", "status": "Outbound adapter is a fake by design. Never merged.", "start": "UBERBOND_FULL_AUTOMATION_READINESS.md" },
-    { "id": "elite-duo-apex", "title": "Elite Duo Apex", "branch": "claude/uberbond-v4-v5-validation-rkabw0", "prefixes": ["tools/elite-duo-apex/", ".claude/skills/", ".claude/rules/", ".claude/hooks/"], "what": "Agent operating kit for Claude Code: execution and decision kernels, 5,777-file instruction library, review pipeline, evaluation harness, skills, rules and hooks.", "status": "Main keeps the conclusions but not this kit. Largest branch-only body of files.", "start": "tools/elite-duo-apex/docs/00_START_HERE_V4.md" },
-    { "id": "omnia-v9-build", "title": "OMNIA V9 complete build", "branch": "claude/from-v9-complete-build-2026-08-10", "prefixes": ["docs/omnia-v9/"], "what": "Closure documents for the V9 admission kernel: frozen baseline, canary contract, crash recovery, compare mode and branch reconciliation.", "status": "Baseline file records V9 closure as verified at its own SHA.", "start": "docs/omnia-v9/OMNIA_V9_FROZEN_BASELINE.md" },
-    { "id": "canon-v3", "title": "Canon V3 commercial registries", "branch": "claude/canon-v3-commercial-activation", "prefixes": ["data/canon/"], "what": "Machine registries for offers, gates, experiments, message variants, attribution and a company revalidation queue.", "status": "PR #7 line; last commit is a runtime-wiring repair.", "start": "data/canon/MANIFEST.json" },
-    { "id": "phoenix-archive", "title": "PHOENIX archive, UberWarm 3-6 and egypt route modules", "branch": "ops/phoenix-zero-touch-archive-20261017", "prefixes": ["ops/phoenix-", "src/uberwarm3-", "src/uberwarm4-", "src/uberwarm5-", "src/uberwarm6-", "src/egypt-self-service-", "src/phoenix-", "src/revenue-", "src/inbound-", "src/db-compat/", "src/postgres-", "winnr/"], "what": "October operations branch: encrypted database archive jobs, held runners, later UberWarm generations, inbound retention and suppression propagation, revenue truth ledger and Egypt payment-route inventory.", "status": "Staged and gated. Not merged.", "start": "ops/phoenix-continuity-20261014/APPROVAL_SCOPE.md" },
-    { "id": "cash-now", "title": "Project Cash Now research", "branch": "research/cash-window-500-20261022", "prefixes": ["docs/project-cash-now/", "artifacts/project-cash-now/", "src/cash-now-"], "what": "Recovered founder chat, decisions, rejected tests and a 500-item cash-window study for near-term income inventions.", "status": "Research. Code modules sit on feat/project-cash-now-integrity-20261022.", "start": "docs/project-cash-now/START_HERE.md" },
-    { "id": "machiavelli", "title": "Machiavelli money hunt", "branch": "claude/machiavelli-money-hunt-20261022", "prefixes": ["artifacts/machiavelli/", "docs/machiavelli/", "src/auditor-change-hindcast", "src/single-audit-hindcast"], "what": "Money experiments tested against past data: auditor-change signals, single-audit filings and an Apify store observatory.", "status": "Hindcast research with recorded results, including incomplete ones.", "start": "artifacts/machiavelli/scoreboard.json" },
-    { "id": "wealth-frontier", "title": "Wealth Frontier Omega", "branch": "work/wealth-frontier-omega-20261023", "prefixes": ["docs/wealth-frontier-omega-20261023", "artifacts/wealth-frontier-omega-20261023"], "what": "Buyer hunt, mechanism list and quantitative review of ten funded leads.", "status": "Preparation record. Its report says no contact, application or payment occurred.", "start": "docs/wealth-frontier-omega-20261023/EXECUTION_REPORT.md" },
-    { "id": "moonshot-programs", "title": "890 moonshot execution programs", "branch": "research/moonshot-reality-bridge-20260920", "prefixes": ["artifacts/research/moonshot-execution-programs/"], "what": "One execution program per founder idea (890), with adapter type and the consent, specialist or authority it needs.", "status": "Planning layer: 193 internal, 697 external.", "start": "artifacts/research/moonshot-execution-programs/manifest.json" },
-    { "id": "history-forensics-branches", "title": "Extra history and recovery exports", "branch": "forensics/day-by-day-total-history-20261009", "prefixes": ["docs/forensics/", "artifacts/recovery/"], "what": "Additional day-by-day indexes and GitHub exports beyond the copies on main.", "status": "Historical record.", "start": "docs/forensics/DAY_BY_DAY_INDEX_2026-07-14_TO_2026-10-09.md" }
+    {
+      "id": "alter-ego",
+      "title": "Alter Ego (JARVIS-style companion)",
+      "branch": "claude/charming-brown-prgfgg",
+      "prefixes": [
+        "alter-ego/",
+        "src/alter-ego/",
+        "scripts/alter-ego",
+        "tests/alter-ego"
+      ],
+      "what": "Personal companion that captures thoughts, reflects, and writes a morning message as the founder. Includes a voice-first web page with a JARVIS-style HUD, an encrypted private store outside the repo, and a CLI.",
+      "status": "Working offline core with a test file; live model is opt-in. Its README lists the chat/voice channel, nightly schedule and approval queue as next steps.",
+      "start": "alter-ego/README.md",
+      "chapter": "alter-ego"
+    },
+    {
+      "id": "farm-agent",
+      "title": "Mango orchard agent (Adleya)",
+      "branch": "claude/charming-brown-prgfgg",
+      "prefixes": [
+        "farm-agent/"
+      ],
+      "what": "System design, Arabic feature list and six research files for a WhatsApp voice-first farm assistant: agronomy, market prices, model lineup.",
+      "status": "Design only. Its own file says nothing is built or deployed.",
+      "start": "farm-agent/SYSTEM_DESIGN.md",
+      "chapter": "farm-agent"
+    },
+    {
+      "id": "hyper-nous",
+      "title": "HYPER-NOUS coding harness for Claude Code",
+      "branch": "claude/clever-dijkstra-hbbtgw",
+      "prefixes": [
+        ".nous/"
+      ],
+      "what": "Claude Code version of the .nous coding harness: prompt hooks, edit gate, routing subagents, Gemini and OpenRouter Decisions transports and stored code reflexes.",
+      "status": "Built the same day as main's .nous (PR #1616) on a separate line. The two share file names, so merging needs a choice.",
+      "start": ".nous/HYPER_NOUS.md"
+    },
+    {
+      "id": "medsnap",
+      "title": "MedSnap for OnePlus 15",
+      "branch": "handoff/medsnap-final-opus",
+      "prefixes": [
+        "medsnap-handoff/"
+      ],
+      "what": "Handoff records for a private medical-study Android app (OCR plus voice): patches, checksums, install notes and bench scores for versions 1.1-final to 1.2.7.",
+      "status": "Source and APK are not in this repo; they sit in the founder's private Drive. Per its README nothing was run on the physical phone at 1.2.",
+      "start": "medsnap-handoff/1.2-oneplus/README.md",
+      "chapter": "medsnap"
+    },
+    {
+      "id": "toothlink",
+      "title": "ToothLink hardware bench study",
+      "branch": "research/toothlink-bench-fit-20261213",
+      "prefixes": [
+        "docs/research/toothlink/"
+      ],
+      "what": "Fit study for a small audio device: 3D offline viewer in Arabic and English, exploded views, cut plans and measurements.",
+      "status": "Paper and simulation study. Separate from UberBond's runtime.",
+      "start": "docs/research/toothlink/README.md",
+      "chapter": "toothlink"
+    },
+    {
+      "id": "noetic",
+      "title": "UberMind Noetic app and vault",
+      "branch": "ccr-958f3bc2-b1awpo",
+      "prefixes": [
+        "public/noetic/",
+        "docs/ubermind-noetic/",
+        "docs/ubermind-cortex/",
+        "phone/",
+        "src/ubermind-",
+        "src/thought-ocean",
+        "src/chat-export-parsers",
+        "scripts/ubermind-",
+        "tests/ubermind-"
+      ],
+      "what": "Offline app that shows the UberMind library as an explorable universe: 1,185 knowledge records, 109 works, 105,657 passages. Also a meaning-based router with Arabic support, a decision/outcome ledger, chat-export import and a phone start script.",
+      "status": "Checkpoint says implemented and locally verified, not deployed.",
+      "start": "docs/ubermind-noetic/PHOENIX_CHECKPOINT.md",
+      "chapter": "noetic-living"
+    },
+    {
+      "id": "muse-android",
+      "title": "Muse Android brainstorming app",
+      "branch": "ccr-74c20644-fgzf1s",
+      "prefixes": [
+        "apps/muse-android/"
+      ],
+      "what": "Private brainstorming app for the OnePlus 15. The model runs on the phone through llama.cpp; web search is the only network use.",
+      "status": "Source at version 5.5 on the branch.",
+      "start": "apps/muse-android/README.md",
+      "chapter": "muse-android"
+    },
+    {
+      "id": "pocket-ergo",
+      "title": "Pocket-Ergo local model router",
+      "branch": "ccr-74c20644-fgzf1s",
+      "prefixes": [
+        "pocket-ergo/"
+      ],
+      "what": "Phone-side OpenAI-compatible endpoint that sends each message to a local model or to a hosted one under a hard monthly cap, plus a storage benchmark and RAM/speed calculator.",
+      "status": "README: router, benchmark and calculator tested; the literal on-phone Ergo build does not exist.",
+      "start": "pocket-ergo/README.md",
+      "chapter": "pocket-ergo"
+    },
+    {
+      "id": "chimera-chess",
+      "title": "CHIMERA chess engine (research line)",
+      "branch": "research/chimera-terminus-branch-proof",
+      "prefixes": [
+        "projects/chimera-chess/"
+      ],
+      "what": "Offline chess engine with a native C++ core, a 167-item idea ledger, calibration campaigns and proof experiments.",
+      "status": "V13 status file: mission INCOMPLETE, 167/167 ideas accounted for, engine unrated.",
+      "start": "projects/chimera-chess/RESUME_HERE.md"
+    },
+    {
+      "id": "chimera-final-boss",
+      "title": "CHIMERA Final Boss",
+      "branch": "claude/chimera-refactor-architecture-sxjxqa",
+      "prefixes": [
+        "chess/final-boss/"
+      ],
+      "what": "Self-contained chess style engine: Stockfish supplies candidates and CHIMERA picks the move, mixing the Trojan and Bloodbath presets.",
+      "status": "Handoff ready for another agent; benchmark is Maia-2.",
+      "start": "chess/final-boss/HANDOFF.md",
+      "chapter": "chimera-final-boss"
+    },
+    {
+      "id": "neu205-app",
+      "title": "NEU205 ONE Android and retrieval code",
+      "branch": "codex/neu205-v13b-reconcile-20261107",
+      "prefixes": [
+        "neu205-one/"
+      ],
+      "what": "Voice exam-study app for one neurology textbook: Android client, Java core, retrieval code, native Qwen/Whisper integration and evaluations.",
+      "status": "Experimental candidate. Private-book accuracy and physical Android runs are recorded as unmeasured.",
+      "start": "neu205-one/README.md",
+      "chapter": "neu205"
+    },
+    {
+      "id": "agency-leak-pipeline",
+      "title": "Agency Revenue Leak pipeline and email verifier",
+      "branch": "ccr-0338b026-8du80h",
+      "prefixes": [
+        "actors/definitive-email-verifier/",
+        "artifacts/monetization-singularity/",
+        "docs/monetization/"
+      ],
+      "what": "Verified-defect scanner for agencies, approval-gated sender, an operator runbook called Jarvis, an Apify email-verifier actor and an atlas of economic assets.",
+      "status": "Pipeline tests passed 8/8 when run on 2026-12-02. The branch records a KILL verdict for the live Apify test.",
+      "start": "actors/definitive-email-verifier/README.md",
+      "chapter": "agency-leak"
+    },
+    {
+      "id": "verified-inquiry-actor",
+      "title": "Verified inquiry-defects Apify actor and wealth swarm",
+      "branch": "swarm/recovery-execution-20261024",
+      "prefixes": [
+        "actors/verified-inquiry-defects/",
+        "docs/commercialization/",
+        "artifacts/commercialization/",
+        ".github/agents/",
+        "src/apify-",
+        "src/charge-",
+        "src/inquiry-",
+        "src/verified-inquiry-"
+      ],
+      "what": "Pay-per-verified-finding website contact-path actor with billing reservations, plus the A01-A20 commercial swarm's plans, unit economics and store-readiness notes.",
+      "status": "Built and container-tested per its receipts; store publication not recorded.",
+      "start": "docs/commercialization/STATUS_AND_PHOENIX_2026-10-22.md",
+      "chapter": "inquiry-audit-product"
+    },
+    {
+      "id": "offline-revenue-factory",
+      "title": "Offline Revenue Factory v1",
+      "branch": "claude/offline-revenue-factory-v1-s28c75",
+      "prefixes": [
+        "experiments/offline-revenue-factory-v1/"
+      ],
+      "what": "Python factory that turns input files into evidence-backed client reports in five lanes: Microsoft CSP, hospital price files, agency RFPs, accessibility and lead paths.",
+      "status": "Its handoff expects 82 passing tests. No real engagement recorded.",
+      "start": "experiments/offline-revenue-factory-v1/17_OWNER_HANDOFF.md"
+    },
+    {
+      "id": "revenue-os",
+      "title": "Revenue OS (24/7 continuous revenue core)",
+      "branch": "overnight/first-payment-revenue-os",
+      "prefixes": [
+        "revenue-os/",
+        "tests/revenue-os/"
+      ],
+      "what": "July rebuild of the revenue loop: buyer intent, campaign policy, channel safety, claims, fulfilment, retention and capital allocation, with its own migrations and demo output.",
+      "status": "Demo runs on synthetic data only. Never merged.",
+      "start": "revenue-os/docs/REUSE_VS_REPLACE_DECISION.md"
+    },
+    {
+      "id": "full-commercial-loop",
+      "title": "Full commercial automation loop",
+      "branch": "automation/full-commercial-loop",
+      "prefixes": [
+        "src/automation/",
+        "config/campaigns/",
+        ".claude/uberbond-continuity/",
+        "UBERBOND_"
+      ],
+      "what": "July automation layer: mode gating, signed campaign policies, fulfilment lanes, monitoring, owner exception queue and digests, with architecture and runbook files.",
+      "status": "Outbound adapter is a fake by design. Never merged.",
+      "start": "UBERBOND_FULL_AUTOMATION_READINESS.md"
+    },
+    {
+      "id": "elite-duo-apex",
+      "title": "Elite Duo Apex",
+      "branch": "claude/uberbond-v4-v5-validation-rkabw0",
+      "prefixes": [
+        "tools/elite-duo-apex/",
+        ".claude/skills/",
+        ".claude/rules/",
+        ".claude/hooks/"
+      ],
+      "what": "Agent operating kit for Claude Code: execution and decision kernels, 5,777-file instruction library, review pipeline, evaluation harness, skills, rules and hooks.",
+      "status": "Main keeps the conclusions but not this kit. Largest branch-only body of files.",
+      "start": "tools/elite-duo-apex/docs/00_START_HERE_V4.md"
+    },
+    {
+      "id": "omnia-v9-build",
+      "title": "OMNIA V9 complete build",
+      "branch": "claude/from-v9-complete-build-2026-08-10",
+      "prefixes": [
+        "docs/omnia-v9/"
+      ],
+      "what": "Closure documents for the V9 admission kernel: frozen baseline, canary contract, crash recovery, compare mode and branch reconciliation.",
+      "status": "Baseline file records V9 closure as verified at its own SHA.",
+      "start": "docs/omnia-v9/OMNIA_V9_FROZEN_BASELINE.md"
+    },
+    {
+      "id": "canon-v3",
+      "title": "Canon V3 commercial registries",
+      "branch": "claude/canon-v3-commercial-activation",
+      "prefixes": [
+        "data/canon/"
+      ],
+      "what": "Machine registries for offers, gates, experiments, message variants, attribution and a company revalidation queue.",
+      "status": "PR #7 line; last commit is a runtime-wiring repair.",
+      "start": "data/canon/MANIFEST.json"
+    },
+    {
+      "id": "phoenix-archive",
+      "title": "PHOENIX archive, UberWarm 3-6 and egypt route modules",
+      "branch": "ops/phoenix-zero-touch-archive-20261017",
+      "prefixes": [
+        "ops/phoenix-",
+        "src/uberwarm3-",
+        "src/uberwarm4-",
+        "src/uberwarm5-",
+        "src/uberwarm6-",
+        "src/egypt-self-service-",
+        "src/phoenix-",
+        "src/revenue-",
+        "src/inbound-",
+        "src/db-compat/",
+        "src/postgres-",
+        "winnr/"
+      ],
+      "what": "October operations branch: encrypted database archive jobs, held runners, later UberWarm generations, inbound retention and suppression propagation, revenue truth ledger and Egypt payment-route inventory.",
+      "status": "Staged and gated. Not merged.",
+      "start": "ops/phoenix-continuity-20261014/APPROVAL_SCOPE.md"
+    },
+    {
+      "id": "cash-now",
+      "title": "Project Cash Now research",
+      "branch": "research/cash-window-500-20261022",
+      "prefixes": [
+        "docs/project-cash-now/",
+        "artifacts/project-cash-now/",
+        "src/cash-now-"
+      ],
+      "what": "Recovered founder chat, decisions, rejected tests and a 500-item cash-window study for near-term income inventions.",
+      "status": "Research. Code modules sit on feat/project-cash-now-integrity-20261022.",
+      "start": "docs/project-cash-now/START_HERE.md",
+      "chapter": "money-hunts"
+    },
+    {
+      "id": "machiavelli",
+      "title": "Machiavelli money hunt",
+      "branch": "claude/machiavelli-money-hunt-20261022",
+      "prefixes": [
+        "artifacts/machiavelli/",
+        "docs/machiavelli/",
+        "src/auditor-change-hindcast",
+        "src/single-audit-hindcast"
+      ],
+      "what": "Money experiments tested against past data: auditor-change signals, single-audit filings and an Apify store observatory.",
+      "status": "Hindcast research with recorded results, including incomplete ones.",
+      "start": "artifacts/machiavelli/scoreboard.json",
+      "chapter": "money-hunts"
+    },
+    {
+      "id": "wealth-frontier",
+      "title": "Wealth Frontier Omega",
+      "branch": "work/wealth-frontier-omega-20261023",
+      "prefixes": [
+        "docs/wealth-frontier-omega-20261023",
+        "artifacts/wealth-frontier-omega-20261023"
+      ],
+      "what": "Buyer hunt, mechanism list and quantitative review of ten funded leads.",
+      "status": "Preparation record. Its report says no contact, application or payment occurred.",
+      "start": "docs/wealth-frontier-omega-20261023/EXECUTION_REPORT.md",
+      "chapter": "money-hunts"
+    },
+    {
+      "id": "moonshot-programs",
+      "title": "890 moonshot execution programs",
+      "branch": "research/moonshot-reality-bridge-20260920",
+      "prefixes": [
+        "artifacts/research/moonshot-execution-programs/"
+      ],
+      "what": "One execution program per founder idea (890), with adapter type and the consent, specialist or authority it needs.",
+      "status": "Planning layer: 193 internal, 697 external.",
+      "start": "artifacts/research/moonshot-execution-programs/manifest.json",
+      "chapter": "moonshot-890"
+    },
+    {
+      "id": "history-forensics-branches",
+      "title": "Extra history and recovery exports",
+      "branch": "forensics/day-by-day-total-history-20261009",
+      "prefixes": [
+        "docs/forensics/",
+        "artifacts/recovery/"
+      ],
+      "what": "Additional day-by-day indexes and GitHub exports beyond the copies on main.",
+      "status": "Historical record.",
+      "start": "docs/forensics/DAY_BY_DAY_INDEX_2026-07-14_TO_2026-10-09.md"
+    }
   ]
 }

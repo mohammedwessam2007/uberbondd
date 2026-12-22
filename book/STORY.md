@@ -47,6 +47,7 @@ The audit also found habits to avoid: building a new system beside an old one in
 - **Sealed testing.** NEU205 and the trading lab wrote the test first and accepted a bad result.
 - **Consent and effect receipts.** A clean record of who agreed to what and what was done.
 - **The study tutor.** It answers from the course book and refuses when the book is silent.
+- **Muse.** A complete AI agent for the phone, hidden behind a README that still calls it a brainstorming app. Alter Ego needs exactly the phone connection that Muse has.
 
 ## Money, honestly
 

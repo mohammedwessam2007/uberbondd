@@ -32,7 +32,7 @@ export function search(terms, sources) {
   const rank = (rows, fields) => rows.map(r => ({ r, s: score(terms, fields(r)) })).filter(x => x.s).sort((a, b) => b.s - a.s || norm(b.r.d ?? b.r.c ?? b.r.date).localeCompare(norm(a.r.d ?? a.r.c ?? a.r.date)) || String(a.r.path ?? a.r.p ?? a.r.b ?? a.r.n).localeCompare(String(b.r.path ?? b.r.p ?? b.r.b ?? b.r.n)));
   const title = Object.fromEntries(PROJECTS.map(p => [p[0], p[1]]));
   return {
-    projects: rank([...PROJECTS.map(p => ({ id: p[0], title: p[1], what: p[2], page: `book/${p[0]}/README.md` })), ...sources.branchProjects.map(p => ({ id: p.id, title: p.title, what: p.what, page: `branch ${p.branch}${p.start ? ` : ${p.start}` : ''}` }))], r => [[r.id, 6], [r.title, 6], [r.what, 3]]),
+    projects: rank([...PROJECTS.map(p => ({ id: p[0], title: p[1], what: p[2], page: `book/${p[0]}/README.md` })), ...sources.branchProjects.filter(p => !p.chapter).map(p => ({ id: p.id, title: p.title, what: p.what, page: `branch ${p.branch}${p.start ? ` : ${p.start}` : ''}` }))], r => [[r.id, 6], [r.title, 6], [r.what, 3]]),
     files: rank(sources.files, r => { const k = FROZEN.test(r.path) ? 0.3 : 1; return [[path.posix.basename(r.path), 6 * k], [r.path, 4 * k], [r.what, 3 * k], [r.title, 3 * k], [r.use, 2 * k], [(r.projects ?? []).map(p => `${p} ${title[p]}`).join(' '), 1.5 * k], [r.symbols, 2.5 * k]]; }),
     branchFiles: rank(sources.branchFiles.filter(f => !here.has(f.p)), r => [[path.posix.basename(r.p), 5], [r.p, 4], [r.what, 3], [r.project, 2]]),
     branches: rank(sources.branches, r => [[r.b, 4], [r.s, 3], [r.dirs.join(' '), 1]]),

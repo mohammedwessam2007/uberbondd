@@ -367,11 +367,6 @@
       "gate": "NO_GMAIL_READONLY_GRANT",
       "reason": "Readonly inbound sensing needs an owner-authorised gmail.readonly grant."
     },
-    "src/inbound-classify.mjs": {
-      "category": "AWAITING_ACTIVATION",
-      "gate": "NO_GMAIL_READONLY_GRANT",
-      "reason": "Classifies inbound messages that cannot yet be read."
-    },
     "src/inbound-feedback-kernel.mjs": {
       "category": "AWAITING_ACTIVATION",
       "gate": "NO_GMAIL_READONLY_GRANT",
@@ -1369,6 +1364,31 @@
       "category": "AWAITING_ACTIVATION",
       "gate": "NO_PAYMENT_PROVIDER",
       "reason": "Imported only by the Apify Actor shell actors/verified-inquiry-defects/main.mjs, which is outside the scanned entry points. It maps Apify pay-per-event charging onto the sale's charge contract and refuses unpriced, fractional-cent or dataset-item-billed configurations. No priced Actor is published and no platform charge event exists, so it has nothing real to bill."
+    },
+    "src/commercialization/swarm-admission-gate.mjs": {
+      "category": "RESEARCH_ONLY",
+      "gate": null,
+      "reason": "Admission gate of the October wealth-swarm recovery, brought home from its branch. Run by its own test; the swarm it guarded has ended and nothing should start it."
+    },
+    "src/moonshot-batch-reality-program.mjs": {
+      "category": "RESEARCH_ONLY",
+      "gate": null,
+      "reason": "Compiles reality-test programs for batches of the 890 ideas. Run by its own test; no production, worker or unattended caller until one idea earns a real test."
+    },
+    "src/moonshot-physical-reality-bridge.mjs": {
+      "category": "RESEARCH_ONLY",
+      "gate": null,
+      "reason": "Describes what a physical test of an idea would need and refuses unsafe ones. Used by moonshot-batch-reality-program and its test only; it plans and performs nothing."
+    },
+    "src/moonshot-source-atomization.mjs": {
+      "category": "RESEARCH_ONLY",
+      "gate": null,
+      "reason": "Splits the literal text of the 890 ideas into claims. Run by its own test; read-only over the corpus."
+    },
+    "src/ubermind-claude-project-pack.mjs": {
+      "category": "RESEARCH_ONLY",
+      "gate": null,
+      "reason": "Builds a file pack for a Claude project from UberMind sources. Run by hand or by its own test; the book's single file now covers the same need."
     }
   }
 }

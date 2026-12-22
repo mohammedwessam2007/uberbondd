@@ -659,7 +659,7 @@
    "family": "16. Personal products",
    "id": "muse-android",
    "title": "Muse",
-   "description": "An Android brainstorming app that runs a language model on the phone and searches for ideas no one has had.",
+   "description": "An AI agent for Android with tools, research, screen control and plugins, plus an offline brainstorming mode.",
    "path": "^apps/muse-android/",
    "mentions": "Muse"
   },

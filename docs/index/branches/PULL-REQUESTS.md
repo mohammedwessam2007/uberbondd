@@ -4,7 +4,7 @@
 
 [Branches overview](README.md) · [Unmerged branches](UNMERGED.md) · [Files only on branches](BRANCH-ONLY-FILES.md) · [Pull requests](PULL-REQUESTS.md) · [Issues](ISSUES.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-> Locator, not a merge list. "Not in main" means main never held that exact file version; the idea may have landed in another form, or been rejected on purpose.
+> Locator, not a merge list. "Not here" means that neither main nor this tree ever held that exact file version; the idea may have landed in another form, or been rejected on purpose.
 
 Open and closed-without-merge requests are listed in full because their work is easy to lose. All 1353, merged ones included, are in `artifacts/repository-index/pulls.jsonl`.
 

@@ -20,7 +20,7 @@ The names used in this project, in plain words, with the chapter to open.
 - **Alter Ego, Jarvis**: the private companion with the morning message. [Chapter](alter-ego/README.md).
 - **NEU205 ONE**: the offline study tutor. [Chapter](neu205/README.md).
 - **MedSnap**: reads or hears a study question and answers aloud. [Chapter](medsnap/README.md).
-- **Muse**: the private brainstorming app. [Chapter](muse-android/README.md).
+- **Muse**: the AI agent for the phone, with an offline brainstorming mode. [Chapter](muse-android/README.md).
 - **CHIMERA, Final Boss**: the chess engine with a character. [Chapter](chimera-final-boss/README.md).
 - **Noetic, Living, `um:`**: the decision notebook. **Thought Ocean**: the archive of Mohamed's own words. [Chapter](noetic-living/README.md).
 - **Adleya**: the mango orchard helper. [Chapter](farm-agent/README.md).

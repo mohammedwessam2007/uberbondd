@@ -10,17 +10,17 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 **What UberBond is.** A private system meant to give one person, Mohamed, more intelligence, more options and more freedom. He gives the will, the system gives the intelligence, and reality gives the feedback. Underneath that sit about 1,200 code modules, a sales machine, a study tutor, phone apps, a chess engine and a large library of ideas.
 
-**Where it stands.** Most of the code works and is tested. Almost none of it has met the outside world: there are no paying customers and no cleared income. The nearest things to finished are the study tutor (NEU205), MedSnap, the chess engine, Alter Ego and the website defect reports.
+**Where it stands.** Most of the code works and is tested. Almost none of it has met the outside world: there are no paying customers and no cleared income. The nearest things to finished are the study tutor (NEU205), MedSnap, Muse, the chess engine, Alter Ego and the website defect reports.
 
 ### How to use it
 
-1. **Asked to ship or finish something?** Open What is left to ship. It lists each product with its next step, what Mohamed must do himself, and when to stop.
+1. **Asked to ship or finish something?** Open What is left to ship (6k). It lists each product with its next step, what Mohamed must do himself, and when to stop.
 2. **Asked about one program?** Find it in the contents below and open its chapter. Each chapter gives the idea, how it works, what is true today and what is left. Then it lists every code file in one line.
 3. **Need the code?** The chapter links to code pages. They explain every function: what it takes, what it gives back, which reasons it can give, what it uses and what it touches.
-4. **Only know a name?** Look in Words and names.
+4. **Only know a name?** Look in Words and names (2k).
 5. **Looking for anything else?** Run `npm run repo:find -- <words>`. It searches files, functions, text, unmerged branches, pull requests and issues.
 
-**Mind your context window.** Every link shows its size in tokens. This page and one chapter are enough to start. No page is larger than about 9,000 tokens. Never load the whole book.
+**Mind your context window.** Every link shows its size in tokens. This page and one chapter are enough to start. Apart from the single-file edition and the lookup lists, no page is larger than about 9,000 tokens. Never load the whole book.
 
 ### Rules for any assistant
 
@@ -42,10 +42,10 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Read these first
 
-- The story: what was built, in which order, why, and what it adds up to.
-- How it runs: what happens when the server starts, step by step, and every safety switch.
-- How the programs connect: who depends on whom, measured from the code.
-- The whole book in one file: for an assistant that cannot open this repository. Upload that file.
+- The story (1.6k): what was built, in which order, why, and what it adds up to.
+- How it runs (1.4k): what happens when the server starts, step by step, and every safety switch.
+- How the programs connect (4k): who depends on whom, measured from the code.
+- The whole book in one file (26k): for an assistant that cannot open this repository. Upload that file.
 
 ## The story
 
@@ -96,6 +96,7 @@ The audit also found habits to avoid: building a new system beside an old one in
 - **Sealed testing.** NEU205 and the trading lab wrote the test first and accepted a bad result.
 - **Consent and effect receipts.** A clean record of who agreed to what and what was done.
 - **The study tutor.** It answers from the course book and refuses when the book is silent.
+- **Muse.** A complete AI agent for the phone, hidden behind a README that still calls it a brainstorming app. Alter Ego needs exactly the phone connection that Muse has.
 
 ### Money, honestly
 
@@ -174,7 +175,7 @@ It checks the settings, opens the store, deletes expired files and runs one smal
 
 ### Running it yourself
 
-- `npm test` runs all tests. On this branch 32 of 1,432 test files fail. 31 of those also failed before the December merges, many of them because they expect a clean clone or a special sandbox.
+- `npm test` runs all tests. On 22 December 2026, 10,897 tests passed and 31 of 1,432 test files had a failure. The same 31 failed before the December merges; the causes were not all investigated. One of them now also reports a privacy decision about Alter Ego, explained in its chapter.
 - `node --test tests/<name>.test.mjs` runs one file.
 - `npm run brain` prints a starting packet. `npm run repo:find -- <words>` searches.
 - `npm run repo:index` rebuilds this book. `npm run repo:index:check` says whether it is current.
@@ -1644,7 +1645,7 @@ Try many ways to earn cheaply, on paper or on old data, and kill the weak ones f
 
 ### How it works
 
-Each hunt has a folder with its plan, its sources and its verdict. The code is small. `single-audit-hindcast.mjs` and `auditor-change-hindcast.mjs` ask whether public US records could have predicted a customer a year ahead. `apify-store-observatory.mjs` looks for paid tools on Apify that are broken. The email verifier in `actors/` is a finished tool.
+Each hunt has a folder with its plan, its sources and its verdict. The code is small. `single-audit-hindcast.mjs` and `auditor-change-hindcast.mjs` ask whether public US records could have predicted a customer a year ahead. `apify-store-observatory.mjs` looks for paid tools on Apify that are broken. The email verifier in `actors/` is a finished tool. The Wealth Swarm is a set of twenty worker roles in `.claude/agents` and `.github/agents`, from finding buyers to attacking the result; you can still call them for a new hunt.
 
 ### What is true today
 
@@ -1988,9 +1989,11 @@ You have built many parts that never speak to you. Alter Ego is the one that doe
 
 The core works offline and is tested. It holds no real data, it cannot reach your phone, and it has never sent a real morning message.
 
+One test fails because of it, on purpose. `tests/reachability-ratchet.test.mjs` lets only one command open your private life store, and Alter Ego is a second one. The rule protects you, so no assistant should switch it off without your decision.
+
 ### What is left
 
-One message channel and two weeks of real use. The steps are below. Do not add a feature before that.
+One message channel and two weeks of real use. Before building a channel, try Muse: that app already has the phone, voice, notifications and models. The steps are below. Do not add a feature before that.
 
 ## UberMind Living and Noetic
 
@@ -2060,25 +2063,33 @@ Voice note in, a written diary line out, one evening summary. Two weeks with the
 
 ## Muse
 
-A brainstorming app that runs a language model on the phone and searches for ideas that nobody has had.
+A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode that runs without any cloud.
 
-**State:** finish it only if you still want to use it.
+**State:** finish it. It is far bigger than its own README says, and it was never installed on a real phone.
 
 ### The idea
 
-Ordinary models give the average idea. Muse makes many, measures how far each one is from the usual answers, and keeps the strange ones that still make sense.
+It began as an offline app for strange ideas. From version 4 it grew into something like Claude Code for a phone: you say what you want, it makes a plan, uses tools, looks at the result and continues until the job is done.
 
 ### How it works
 
-A native Android app in `apps/muse-android`. The model runs on the phone and your ideas never leave it. The engine blocks clichés while the model writes and steps back when one begins. The Evolve mode collects real mechanisms from distant fields, breeds ideas from them, lets a second model judge them and removes near copies. It can also search the web to see whether an idea already exists; that search is the only use of the network.
+- **The agent.** `Agent.kt` runs the loop: a main model plans, calls a tool, reads the result and repeats. It can ask a coder, a scientist, a writer and a critic, or a group of models at once. `AgentSession.kt` keeps the chats and the limits: 0.25 dollars for one task and 10 dollars a month unless you change them.
+- **Any model.** `Providers.kt` has settings for Venice, OpenRouter, Claude, Gemini, DeepSeek, Groq, xAI, Mistral and a computer at home. The default models are on Venice and cost money per use.
+- **Hands on the phone.** `MuseAccessibility.kt` reads the screen as numbered items, then taps, types and scrolls, once you allow it in Android's settings. `Shell.kt` and `Termux.kt` run commands. `Workspace.kt` reads and edits files.
+- **Research.** `Research.kt` finds links, reads the pages on the phone and follows the best ones.
+- **Plugins.** `Plugins.kt` loads the same plugins, skills, commands and subagents that Claude Code uses. `Mcp.kt` connects outside tool servers.
+- **Brainstorm mode.** This is the first Muse. A model file runs on the phone through llama.cpp, clichés are blocked while it writes, and `Evolve.kt` breeds ideas, judges them and removes near copies. Here only a web search uses the network.
+- **Extras.** Characters for role play, a knowledge folder, pictures, formulas and diagrams.
 
 ### What is true today
 
-Version 5.5 builds and passes 24 unit tests. It has never run on a real phone, so speed and heat are unknown.
+Version 5.5. The source holds 109 tests, which were not run for this book. The README still describes the early version and counts 24. Nobody has started the app on a real phone, so speed, heat and stability are unknown.
+
+Look at two settings before the first run. It has access to all files on the phone by default. An agent that can tap in any app can also tap the wrong thing, so begin with an app that does not matter.
 
 ### What is left
 
-Install it, time one answer, and use it for one real problem.
+Build it, install it and give it one small job. If that works, Muse may be the shortest way to Alter Ego: it already has the phone, the voice, the notifications and the model connection that Alter Ego lacks. The README needs to be brought up to version 5.5.
 
 ## Pocket-Ergo
 

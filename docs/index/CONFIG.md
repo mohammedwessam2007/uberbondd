@@ -130,7 +130,7 @@ Checked-in configuration and registries read by src and scripts.
 - [`config/finish-lines/alter-ego.json`](../../config/finish-lines/alter-ego.json) — Alter Ego: your Jarvis _(matched by name only)_
 - [`config/finish-lines/farm-agent.json`](../../config/finish-lines/farm-agent.json) — Adleya mango orchard agent _(matched by name only)_
 - [`config/finish-lines/medsnap.json`](../../config/finish-lines/medsnap.json) — MedSnap on the OnePlus 15 _(matched by name only)_
-- [`config/finish-lines/muse.json`](../../config/finish-lines/muse.json) — Muse: private brainstorming on the phone _(matched by name only)_
+- [`config/finish-lines/muse.json`](../../config/finish-lines/muse.json) — Muse: the AI agent on your phone _(matched by name only)_
 - [`config/finish-lines/neu205.json`](../../config/finish-lines/neu205.json) — NEU205 One: offline neurology tutor _(matched by name only)_
 - [`config/finish-lines/october-stack.json`](../../config/finish-lines/october-stack.json) — October PHOENIX and UberWarm stack _(matched by name only)_
 - [`config/finish-lines/pocket-ergo.json`](../../config/finish-lines/pocket-ergo.json) — Pocket-Ergo _(matched by name only)_

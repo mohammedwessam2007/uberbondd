@@ -67,7 +67,7 @@ async function refreshGithub() {
 export async function buildBranchCatalogue({ projects }) {
   if (git('rev-parse', '--is-shallow-repository').trim() === 'true') throw new Error('SHALLOW_CLONE: run `git fetch --unshallow origin` first; a shallow clone would report merged work as missing.');
   const mainBlobs = new Set(), mainPaths = new Set();
-  for (const l of git('rev-list', '--objects', 'origin/main').split('\n')) { const i = l.indexOf(' '); if (i < 0) { if (l) mainBlobs.add(l); continue; } mainBlobs.add(l.slice(0, i)); if (l.length > i + 1) mainPaths.add(l.slice(i + 1)); }
+  for (const l of git('rev-list', '--objects', 'origin/main', 'HEAD').split('\n')) { const i = l.indexOf(' '); if (i < 0) { if (l) mainBlobs.add(l); continue; } mainBlobs.add(l.slice(0, i)); if (l.length > i + 1) mainPaths.add(l.slice(i + 1)); }
   const refs = git('for-each-ref', '--format=%(refname:strip=3)%09%(objectname)%09%(tree)%09%(committerdate:short)%09%(ahead-behind:origin/main)%09%(subject)', 'refs/remotes/origin')
     .trim().split('\n').map(l => { const [b, sha, tree, d, ab, ...s] = l.split('\t'); return { b, sha, tree, d, ahead: Number(ab.split(' ')[0]), s: s.join(' ') }; })
     .filter(r => r.b !== 'HEAD' && r.b !== 'main');
@@ -107,27 +107,29 @@ function render({ branches, files, onlyTotal, projects, pulls, issues }) {
   const prCell = b => { const p = prByHead.get(b); return p ? `#${p.n} ${p.s}` : '—'; };
   const live = branches.filter(b => b.only + b.changed > 0), done = branches.filter(b => !(b.only + b.changed));
   const st = countBy(pulls, p => p.s), openIssues = issues.filter(i => i.s === 'open');
-  const NOTE = '> Locator, not a merge list. "Not in main" means main never held that exact file version; the idea may have landed in another form, or been rejected on purpose.\n';
+  const NOTE = '> Locator, not a merge list. "Not here" means that neither main nor this tree ever held that exact file version; the idea may have landed in another form, or been rejected on purpose.\n';
   const nav = '[Branches overview](README.md) · [Unmerged branches](UNMERGED.md) · [Files only on branches](BRANCH-ONLY-FILES.md) · [Pull requests](PULL-REQUESTS.md) · [Issues](ISSUES.md) · [Master index](../../../REPOSITORY_INDEX.md)\n';
   const page = (name, title, lines) => outs.set(`${PAGES}/${name}`, `${[HEADER, `# ${title}`, '', nav, NOTE, ...lines].join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`);
   page('README.md', 'Outside main: branches, pull requests and issues', [
     `The folder index covers files on the checked-out branch. This page covers the rest: **${branches.length} other branches** (newest commit ${branches[0]?.d}), **${pulls.length} pull requests** and **${issues.length} issues**.`, '',
     '| | Count |', '|---|---:|',
-    `| Branches whose every file version is already in main's history | ${done.length} |`,
-    `| Branches holding something main never had | ${live.length} |`,
-    `| File paths that never existed on main | ${onlyTotal} |`,
+    `| Branches whose every file version is already here | ${done.length} |`,
+    `| Branches holding something this tree never had | ${live.length} |`,
+    `| File paths that never existed here | ${onlyTotal} |`,
     `| Pull requests: ${st.map(([k]) => k).join(' / ')} | ${st.map(([, n]) => n).join(' / ')} |`,
     `| Issues still open | ${openIssues.length} |`, '',
     '## How to open something from a branch', '', '```bash', 'git fetch origin <branch>', 'git show origin/<branch>:<path>     # read one file without switching branches', '```', '',
     'Search everything at once, main and branches: `npm run repo:find -- <words>`.', '',
+    '## Projects that now have a chapter here', '', 'These lived only on a branch until December 2026. Read the chapter; the branch is kept as history.', '',
+    ...projects.filter(p => p.chapter).map(p => `- **${p.title}**: [chapter](../../../book/${p.chapter}/README.md), from ${link(p.branch)}`), '',
     '## Projects that live only on a branch', '', 'Summaries were written from each branch\'s own files. "Status" repeats what those files say; it was not re-verified here.', '',
-    ...projects.flatMap(p => { const n = files.filter(f => f.project === p.id).reduce((a, f) => a + (f.files ?? 1), 0); return [`### ${p.title}`, '', p.what, '', `- **Status:** ${p.status}`, `- **Branch:** ${link(p.branch)}${n ? ` · ${n} branch-only files` : ''}`, ...(p.start ? [`- **Open first:** \`${p.start}\``] : []), '']; })
+    ...projects.filter(p => !p.chapter).flatMap(p => { const n = files.filter(f => f.project === p.id).reduce((a, f) => a + (f.files ?? 1), 0); return [`### ${p.title}`, '', p.what, '', `- **Status:** ${p.status}`, `- **Branch:** ${link(p.branch)}${n ? ` · ${n} branch-only files` : ''}`, ...(p.start ? [`- **Open first:** \`${p.start}\``] : []), '']; })
   ]);
-  page('UNMERGED.md', `Branches holding work main never had (${live.length})`, [
-    'Newest first. **New** counts paths main never had; **Changed** counts other versions of files main knows.', '',
+  page('UNMERGED.md', `Branches holding work this tree never had (${live.length})`, [
+    'Newest first. **New** counts paths this tree never had; **Changed** counts other versions of files it knows.', '',
     '| Date | Branch | Last commit | New | Changed | Where | PR |', '|---|---|---|---:|---:|---|---|',
     ...live.map(b => `| ${b.d} | ${link(b.b)} | ${clip(b.s, 110)} | ${b.only} | ${b.changed} | ${b.dirs.map(esc).join(', ')} | ${prCell(b.b)} |`), '',
-    `The other ${done.length} branches are fully contained in main's history. They are listed in \`${DATA}/branches.jsonl\`.`
+    `The other ${done.length} branches are fully contained here. They are listed in \`${DATA}/branches.jsonl\`.`
   ]);
   const groups = new Map(); for (const f of files) { const k = folderOf(f.p); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); }
   const mods = files.filter(f => /^src\/[^/]+\.mjs$/.test(f.p));

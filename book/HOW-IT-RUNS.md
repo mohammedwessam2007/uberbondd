@@ -62,7 +62,7 @@ It checks the settings, opens the store, deletes expired files and runs one smal
 
 ## Running it yourself
 
-- `npm test` runs all tests. On this branch 32 of 1,432 test files fail. 31 of those also failed before the December merges, many of them because they expect a clean clone or a special sandbox.
+- `npm test` runs all tests. On 22 December 2026, 10,897 tests passed and 31 of 1,432 test files had a failure. The same 31 failed before the December merges; the causes were not all investigated. One of them now also reports a privacy decision about Alter Ego, explained in [its chapter](alter-ego/README.md).
 - `node --test tests/<name>.test.mjs` runs one file.
 - `npm run brain` prints a starting packet. `npm run repo:find -- <words>` searches.
 - `npm run repo:index` rebuilds this book. `npm run repo:index:check` says whether it is current.

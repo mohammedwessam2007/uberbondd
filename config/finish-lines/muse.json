@@ -1,14 +1,14 @@
 {
   "id": "muse",
-  "title": "Muse: private brainstorming on the phone",
-  "rank": 12,
-  "state": "later",
-  "finish": "You use it for one real idea session and keep at least one idea.",
-  "today": "Version 5.5 builds and has 24 passing unit tests. It has never run on a real phone.",
+  "title": "Muse: the AI agent on your phone",
+  "rank": 5,
+  "state": "next",
+  "finish": "It runs on your OnePlus and finishes three real jobs you give it in one week.",
+  "today": "Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model, spending caps. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.",
   "evidence": [
     "apps/muse-android/README.md"
   ],
-  "kill": "If replies take over 10 seconds on the OnePlus, use a smaller model or stop.",
+  "kill": "If it crashes or taps wrong in 3 of the first 5 jobs, switch screen control off and keep chat and research.",
   "programs": [
     "muse-android"
   ],
@@ -18,24 +18,38 @@
   "steps": [
     {
       "id": "u1",
-      "do": "Build a fresh APK and hand it over with a checksum.",
+      "do": "Run its tests, build a fresh APK and hand it over with a checksum.",
       "who": "agent"
     },
     {
       "id": "u2",
-      "do": "Install it, pick a model file, and time three answers.",
+      "do": "Rewrite its README for version 5.5: what it can do, what it may touch, what it costs.",
+      "who": "agent"
+    },
+    {
+      "id": "u3",
+      "do": "Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job.",
       "who": "you",
       "min": 20,
       "after": [
         "u1"
+      ],
+      "needs": "money for the model key; a free or local model also works"
+    },
+    {
+      "id": "u4",
+      "do": "Fix what broke on the real phone.",
+      "who": "agent",
+      "after": [
+        "u3"
       ]
     },
     {
-      "id": "u3",
-      "do": "Tune the model choice and speed from those numbers.",
+      "id": "u5",
+      "do": "Try Alter Ego's morning message as a Muse skill or plugin instead of a separate app.",
       "who": "agent",
       "after": [
-        "u2"
+        "u4"
       ]
     }
   ]

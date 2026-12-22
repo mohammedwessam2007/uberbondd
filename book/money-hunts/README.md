@@ -10,7 +10,7 @@ Try many ways to earn cheaply, on paper or on old data, and kill the weak ones f
 
 ## How it works
 
-Each hunt has a folder with its plan, its sources and its verdict. The code is small. `single-audit-hindcast.mjs` and `auditor-change-hindcast.mjs` ask whether public US records could have predicted a customer a year ahead. `apify-store-observatory.mjs` looks for paid tools on Apify that are broken. The email verifier in `actors/` is a finished tool.
+Each hunt has a folder with its plan, its sources and its verdict. The code is small. `single-audit-hindcast.mjs` and `auditor-change-hindcast.mjs` ask whether public US records could have predicted a customer a year ahead. `apify-store-observatory.mjs` looks for paid tools on Apify that are broken. The email verifier in `actors/` is a finished tool. The Wealth Swarm is a set of twenty worker roles in `.claude/agents` and `.github/agents`, from finding buyers to attacking the result; you can still call them for a new hunt.
 
 ## What is true today
 

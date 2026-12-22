@@ -14,3 +14,5 @@ Before substantive work in UberBond:
 - Current exact source and durable external evidence outrank handoffs, memory, historical docs, and chat recollection.
 
 This rule is a pointer to canonical context, not a competing source of truth.
+
+To find anything, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.

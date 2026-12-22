@@ -54,10 +54,12 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`docs/handoffs/SOVEREIGN_AIR_FABRIC_CURRENT.md`](../handoffs/SOVEREIGN_AIR_FABRIC_CURRENT.md) — Architectural law that heavy workload must not run on the founder's iPad, with sovereign air fabric topology and source context. · **Use:** Topology rule for where UberBond runs.
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (4)
 
 - [`docs/handoffs/UBERBOND_WORMHOLE_CURRENT.md`](../handoffs/UBERBOND_WORMHOLE_CURRENT.md) — Fast-moving shared execution context for every repo-aware chat (Wormhole), observed 2026-09-12, with execution law. · **Use:** Continue the organism in a fresh chat. _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(5 mentions)_
 - [`docs/UBER_OUTREACH_ARSENAL_2026-09-25.md`](../UBER_OUTREACH_ARSENAL_2026-09-25.md) — 2026-09-25 · Inventory of 107 Uber* modules and ~100 outreach/lead modules layer by layer with PRs, replaced SaaS and state; 1,083 tests pass. · **Use:** full map of outreach machinery _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · Audit of 2026-09-15: Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations (277 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(3 mentions)_
 
 ## Source modules (21)
 

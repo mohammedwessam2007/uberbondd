@@ -8,7 +8,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 [All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**251 commands** in 51 groups.
+**253 commands** in 51 groups.
 
 ## (single-word commands)
 
@@ -386,6 +386,8 @@ Each `npm run` command, the file it executes, what that file does and the projec
 |---|---|---|---|
 | `npm run repo:index` | [`scripts/repository-index.mjs`](../../../scripts/repository-index.mjs) | Deterministic card catalog of every tracked file classified into domains, areas and keyword projects; writes docs/index and index JSON. | Brain, Total Brain and Master Memory |
 | `npm run repo:index:check` | [`scripts/repository-index.mjs`](../../../scripts/repository-index.mjs) | Deterministic card catalog of every tracked file classified into domains, areas and keyword projects; writes docs/index and index JSON. | Brain, Total Brain and Master Memory |
+| `npm run repo:index:branches` | [`scripts/repository-index-branches.mjs`](../../../scripts/repository-index-branches.mjs) | Catalogues every remote branch, branch-only file, pull request and issue. | Brain, Total Brain and Master Memory |
+| `npm run repo:find` | [`scripts/repository-find.mjs`](../../../scripts/repository-find.mjs) | Searches files, code symbols, branches, pull requests and issues from one command. | Brain, Total Brain and Master Memory |
 
 ## smoke
 

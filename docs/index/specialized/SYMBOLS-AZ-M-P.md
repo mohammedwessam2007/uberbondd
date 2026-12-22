@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (922 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (923 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -592,6 +592,7 @@ Alphabetical lookup: exported name → defining module (922 entries). Use it to 
 | `ownerActionQueueFor` | function | [`src/model-provider-doctor.mjs`](../../../src/model-provider-doctor.mjs) | OpenRouter and Open Model Universe |
 | `OwnerReviewError` | class | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `OWNERSHIP_STATUSES` | const | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
+| `ownWords` | function | [`src/inbound-classify.mjs`](../../../src/inbound-classify.mjs) | UberReply, replies and async closing |
 | `PACKET_SCHEMA_VERSION` | const | [`src/opportunity-factory.mjs`](../../../src/opportunity-factory.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `PACKET_STATUSES` | const | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `PAGE_AUDIT_TYPE` | const | [`src/operator-escalation-transport.mjs`](../../../src/operator-escalation-transport.mjs) | Kilimanjaro and founder absence |

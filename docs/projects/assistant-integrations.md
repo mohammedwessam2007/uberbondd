@@ -6,7 +6,7 @@ Claude Code project config and executors, ChatGPT project importer, MCP registra
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**85 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**82 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -133,8 +133,4 @@ _Wiring is static import reachability, not proof that code runs in production. "
 ## Tests (13)
 
 [`chatgpt-project-importer`](../../tests/chatgpt-project-importer.test.mjs) · [`chatgpt-relay-client`](../../tests/chatgpt-relay-client.test.mjs) · [`claude-code-sandbox-executor`](../../tests/claude-code-sandbox-executor.test.mjs) · [`claude-mcp`](../../tests/claude-mcp.test.mjs) · [`durable-claude-engineering-executor`](../../tests/durable-claude-engineering-executor.test.mjs) · [`github-issues-relay-client`](../../tests/github-issues-relay-client.test.mjs) · [`phoenix-native-cli-health`](../../tests/phoenix-native-cli-health.test.mjs) · [`uber-socket-cognitive-backplane`](../../tests/uber-socket-cognitive-backplane.test.mjs) · [`uber-socket-connectome-runtime`](../../tests/uber-socket-connectome-runtime.test.mjs) · [`uber-socket-durable-state`](../../tests/uber-socket-durable-state.test.mjs) · [`ubermind-claude-ai-skill-pack`](../../tests/ubermind-claude-ai-skill-pack.test.mjs) · [`ubermind-omega18-precision-specialists`](../../tests/ubermind-omega18-precision-specialists.test.mjs) · [`ubermind-startup-context-audit`](../../tests/ubermind-startup-context-audit.test.mjs)
-
-## Frozen history
-
-3 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

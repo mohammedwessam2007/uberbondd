@@ -60,9 +60,14 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`docs/SOVEREIGN_INSTITUTIONAL_HARNESS.md`](../SOVEREIGN_INSTITUTIONAL_HARNESS.md) — Doc of harness module imposing roles, gated phases, test-first build, independent review, risk gate and rollback on model work. · **Use:** engineering discipline for model-built changes
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(48 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md) — 2026-09-06 · Audit of 2026-09-06: (sheet window 04:03 to 01:54 next day, local +03:00) — Overnight build marathon: safety gates, Ultimate Graph and a self-maintainer proposal pipeline, almost no customer work (200 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(16 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md) — 2026-09-05 · Audit of 2026-09-05: Self-maintainer and whole-brain scaffolding built in one day; mostly internal plumbing, with heavy churn in readiness/closure lanes (197 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(14 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md) — 2026-09-07 · Audit of 2026-09-07: Self-maintainer exact-source hardening, then a day of North Star canon and 24 "organ" commits (93 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(11 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — Thirteen-phase timeline of 6,664 main commits, 14 July to 15 November 2026. · **Use:** Fastest way to learn the project history. _(4 mentions)_
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain _(3 mentions)_
 
 ## Source modules (34)

@@ -45,6 +45,12 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/UBER_OS_CANON.md`](../UBER_OS_CANON.md) — UBER/OS canon: kernel-neutral OS evolution program starting from Linux, generation-0 build path, control-plane contracts, no physical boot yet. · **Use:** governs sovereign OS program
 - [`uberos/README.md`](../../uberos/README.md) — Describes UBER/OS generation ladder G0-GOmega, Gen-0 minimal Buildroot 2026.08 Linux with UberBond contracts, and build/QEMU commands; disclaims production OS. · **Use:** Entry point for the sovereign OS substrate program
 
+## Documents that discuss this project without naming it in the filename (3)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md) — 2026-09-16 · Audit of 2026-09-16: Uber closure organ batch, a branch-debt reconciliation session, and a CD012 archaeology closure; one real safety fix, several overstated commit messages (33 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(4 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · Audit of 2026-09-15: Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations (277 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(3 mentions)_
+
 ## Source modules (6)
 
 - [`src/uberos/authority.mjs`](../../src/uberos/authority.mjs) — Creates authority roots, delegates and revokes authority and checks usability for UBER/OS. · **Use:** Authority model in the OS manifest _(imported by 1)_

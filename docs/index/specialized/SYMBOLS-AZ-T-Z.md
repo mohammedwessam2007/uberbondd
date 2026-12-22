@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (703 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (705 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -515,6 +515,8 @@ Alphabetical lookup: exported name → defining module (703 entries). Use it to 
 | `VERIFICATION_CLAIMS` | const | [`src/omnia-v9/schema.mjs`](../../../src/omnia-v9/schema.mjs) | OMNIA |
 | `VERIFICATION_OUTCOMES` | const | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
 | `VERIFICATION_STATES` | const | [`src/market-signal.mjs`](../../../src/market-signal.mjs) | Prometheus |
+| `VERIFIED_DEFECT_EVIDENCE_VERSION` | const | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
+| `verifiedDefectAuditItems` | function | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
 | `verifierMayCertify` | function | [`src/verifier-trust.mjs`](../../../src/verifier-trust.mjs) | Consent, authority, proof and effect ledgers |
 | `verifyAbsorptionClaim` | function | [`src/frontier-absorption-proof.mjs`](../../../src/frontier-absorption-proof.mjs) | Frontier intelligence runtime |
 | `verifyAdversarialTribunal` | function | [`src/moonshot-ancestor-verification.mjs`](../../../src/moonshot-ancestor-verification.mjs) | Founder 890 moonshots |

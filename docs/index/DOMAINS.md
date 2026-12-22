@@ -54,7 +54,7 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**383 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 32](SCRIPTS.md) · [docs 140](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 3](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
+**389 files** — [root 6](ROOT.md) · [src 46](SRC.md) · [tests 69](TESTS.md) · [scripts 34](SCRIPTS.md) · [docs 143](DOCS.md) · [artifacts 35](ARTIFACTS.md) · [config 4](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`context-schema-compatibility`](../../src/context-schema-compatibility.mjs) (2)
 
@@ -69,7 +69,7 @@ Key documents (canon first, then newest):
 - [`docs/handoffs/WORK_LAUNCH_TODAY_CURRENT_2026-10-06.md`](../handoffs/WORK_LAUNCH_TODAY_CURRENT_2026-10-06.md) — 2026-10-06 · Launch-today package 2026-10-06 splitting readiness into purchase, send, collection and delivery domains for Winnr $69 purchase, outreach and payment collection. · **Use:** Current operating law for decoupling launch gates that supersedes the Oct 5 gate.
 - [`docs/handoffs/WORK_FINISH_TO_WINNR_69_UPGRADE_2026-10-05.md`](../handoffs/WORK_FINISH_TO_WINNR_69_UPGRADE_2026-10-05.md) — 2026-10-05 · Work handoff of 2026-10-05 to finish Revenue Singularity up to the Winnr $69 upgrade gate: main SHA, Render deploy, Money Queue state, recovery order. · **Use:** Historical recovery for the Oct 5 Winnr purchase-gate frontier.
 
-Commands: `npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query` · `npm run memory:doctor` · `npm run repo:index` · `npm run repo:index:check`
+Commands: `npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query` · `npm run memory:doctor` · `npm run repo:find` · `npm run repo:index` · `npm run repo:index:branches` · `npm run repo:index:check`
 
 ## History and forensics
 
@@ -79,14 +79,14 @@ Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineag
 
 Key documents (canon first, then newest):
 
-- [`docs/history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md`](../history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md) — 2026-09-17 · UberBond Current Checkpoint — Lead Generation and Four-Offer Revenue Cell _(matched by name only)_
-- [`docs/history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md`](../history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md) — 2026-09-17 · UberBond Outreach Readiness Checkpoint — 2026-09-17 _(matched by name only)_
-- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md`](../archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md) — UberBond — Current System State _(matched by name only)_
-- [`docs/history/README_REVENUE_ENGINE_1_4_2026-07.md`](../history/README_REVENUE_ENGINE_1_4_2026-07.md) — UberBond Revenue Engine 1.4 _(matched by name only)_
-- [`docs/history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md`](../history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md) — Activate Outbound on iPad _(matched by name only)_
-- [`docs/history/root-legacy/BEGINNER_SETUP.md`](../history/root-legacy/BEGINNER_SETUP.md) — Beginner Setup
-- [`docs/history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md`](../history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md) — UBERBOND Mission 1 — Final Independent Review _(matched by name only)_
-- [`docs/history/root-legacy/CLAUDE_REVIEW_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_MISSION_1.md) — Claude Independent Review Mission _(matched by name only)_
+- [`docs/history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md`](../history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md) — 2026-09-17 · Checkpoint of 17 September: lead generation and four offers live on Render, with no payment or customer claimed. · **Use:** Origin of the four-offer revenue cell.
+- [`docs/history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md`](../history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md) — 2026-09-17 · Checkpoint of 17 September on what outreach still needed before sending. · **Use:** History of the outreach blockers.
+- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md`](../archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md) — System-state document replaced on 30 August 2026. · **Use:** What was claimed true at that date.
+- [`docs/history/README_REVENUE_ENGINE_1_4_2026-07.md`](../history/README_REVENUE_ENGINE_1_4_2026-07.md) — Original root README for the website-audit Revenue Engine 1.4. · **Use:** What the product was in July; not the current identity.
+- [`docs/history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md`](../history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md) — Staged guide for turning on email sending in Revenue Engine 1.4 from an iPad, with every send flag off until the last stage. · **Use:** July activation order; superseded by the Winnr fleet docs.
+- [`docs/history/root-legacy/BEGINNER_SETUP.md`](../history/root-legacy/BEGINNER_SETUP.md) — Simplest local setup in rules mode: Node, Chromium and a CSV, with no AI cost. · **Use:** Run the original engine locally.
+- [`docs/history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md`](../history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md) — Independent ChatGPT review approving the OpenStreetMap discovery release as the Mission 1 baseline. · **Use:** Evidence of what v1.1 was approved for.
+- [`docs/history/root-legacy/CLAUDE_REVIEW_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_MISSION_1.md) — Instructions asking Claude to review the v1.1 discovery code against ten claims. · **Use:** Shows the review scope behind the Mission 1 report.
 
 ## GENESIS, moonshots and Perpetual Frontier
 
@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**754 files** — [root 3](ROOT.md) · [src 180](SRC.md) · [tests 211](TESTS.md) · [scripts 74](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
+**755 files** — [root 3](ROOT.md) · [src 180](SRC.md) · [tests 212](TESTS.md) · [scripts 74](SCRIPTS.md) · [docs 137](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 21](CONFIG.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 3](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7), [`cognition-ledger`](../../src/cognition-ledger.mjs) (6)
 
@@ -155,7 +155,7 @@ Commands: `npm run absolute:quality:doctor` · `npm run apex:fqc:custodian-reque
 
 World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner.
 
-**201 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 43](CLAUDE.md) · [other 16](OTHER.md)
+**207 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 43](CLAUDE.md) · [other 22](OTHER.md)
 
 Most-imported modules: [`uberskills-core`](../../src/uberskills-core.mjs) (26), [`capability-genome-runtime`](../../src/capability-genome-runtime.mjs) (7), [`wallbreaker`](../../src/wallbreaker.mjs) (7), [`capability-genome-admission`](../../src/capability-genome-admission.mjs) (6), [`capability-genome-schema`](../../src/capability-genome-schema.mjs) (6), [`neural-exocortex-genome`](../../src/neural-exocortex-genome.mjs) (6), [`capability-graph`](../../src/capability-graph.mjs) (5), [`avengers-arsenal`](../../src/avengers-arsenal.mjs) (4)
 
@@ -178,7 +178,7 @@ Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling
 
 **372 files** — [root 2](ROOT.md) · [src 100](SRC.md) · [tests 145](TESTS.md) · [scripts 19](SCRIPTS.md) · [docs 35](DOCS.md) · [artifacts 53](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 2](API.md) · [.github 5](GITHUB.md) · [other 10](OTHER.md)
 
-Most-imported modules: [`cloud-agent-relay`](../../src/cloud-agent-relay.mjs) (20), [`github-relay`](../../src/github-relay.mjs) (11), [`agent-code-change-contract`](../../src/agent-code-change-contract.mjs) (10), [`agent-model-executor-factory`](../../src/agent-model-executor-factory.mjs) (10), [`agent-relay`](../../src/agent-relay.mjs) (10), [`queue`](../../src/queue.mjs) (8), [`agent-autonomy-store`](../../src/agent-autonomy-store.mjs) (5), [`apotheosis-orchestration-runtime`](../../src/apotheosis-orchestration-runtime.mjs) (5)
+Most-imported modules: [`cloud-agent-relay`](../../src/cloud-agent-relay.mjs) (20), [`github-relay`](../../src/github-relay.mjs) (11), [`agent-code-change-contract`](../../src/agent-code-change-contract.mjs) (10), [`agent-model-executor-factory`](../../src/agent-model-executor-factory.mjs) (10), [`agent-relay`](../../src/agent-relay.mjs) (10), [`queue`](../../src/queue.mjs) (8), [`agent-autonomy-store`](../../src/agent-autonomy-store.mjs) (5), [`ai-compute-budget`](../../src/ai-compute-budget.mjs) (5)
 
 Key documents (canon first, then newest):
 
@@ -197,7 +197,7 @@ Commands: `npm run agent-evolution:doctor` · `npm run agent-evolution:run` · `
 
 Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps.
 
-**156 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 4](DOCS.md) · [artifacts 4](ARTIFACTS.md) · [config 3](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md)
+**158 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 4](DOCS.md) · [artifacts 4](ARTIFACTS.md) · [config 3](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md) · [other 2](OTHER.md)
 
 Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (378), [`secret-patterns`](../../src/secret-patterns.mjs) (24), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3), [`recursive-governance-principals`](../../src/recursive-governance-principals.mjs) (3)
 
@@ -250,9 +250,9 @@ Commands: `npm run domain:plan` · `npm run outreach:winnr:doctor` · `npm run u
 
 Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS.
 
-**324 files** — [root 3](ROOT.md) · [src 102](SRC.md) · [tests 125](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 48](DOCS.md) · [artifacts 23](ARTIFACTS.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
+**326 files** — [root 3](ROOT.md) · [src 102](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 48](DOCS.md) · [artifacts 23](ARTIFACTS.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
 
-Most-imported modules: [`uberreply-four-offer-genome`](../../src/uberreply-four-offer-genome.mjs) (12), [`outreach-governance`](../../src/outreach-governance.mjs) (10), [`prospect-contact-history`](../../src/prospect-contact-history.mjs) (9), [`uberoutbound-genome`](../../src/uberoutbound-genome.mjs) (9), [`uberoutbound-recipient-eligibility`](../../src/uberoutbound-recipient-eligibility.mjs) (9), [`outreach-domain-fleet`](../../src/outreach-domain-fleet.mjs) (7), [`lead-generation`](../../src/lead-generation.mjs) (6), [`lead-path-sprint-fulfillment`](../../src/lead-path-sprint-fulfillment.mjs) (6)
+Most-imported modules: [`uberreply-four-offer-genome`](../../src/uberreply-four-offer-genome.mjs) (13), [`outreach-governance`](../../src/outreach-governance.mjs) (10), [`prospect-contact-history`](../../src/prospect-contact-history.mjs) (9), [`uberoutbound-genome`](../../src/uberoutbound-genome.mjs) (9), [`uberoutbound-recipient-eligibility`](../../src/uberoutbound-recipient-eligibility.mjs) (9), [`outreach-domain-fleet`](../../src/outreach-domain-fleet.mjs) (7), [`lead-generation`](../../src/lead-generation.mjs) (6), [`lead-path-sprint-fulfillment`](../../src/lead-path-sprint-fulfillment.mjs) (6)
 
 Key documents (canon first, then newest):
 
@@ -271,9 +271,9 @@ Commands: `npm run outreach:drift-doctor` · `npm run outreach:eligibility` · `
 
 Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine.
 
-**325 files** — [src 94](SRC.md) · [tests 117](TESTS.md) · [scripts 13](SCRIPTS.md) · [docs 27](DOCS.md) · [artifacts 30](ARTIFACTS.md) · [config 2](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 1](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
+**329 files** — [src 95](SRC.md) · [tests 118](TESTS.md) · [scripts 13](SCRIPTS.md) · [docs 29](DOCS.md) · [artifacts 30](ARTIFACTS.md) · [config 2](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 1](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
 
-Most-imported modules: [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4), [`revenue-singularity-service`](../../src/revenue-singularity-service.mjs) (4), [`economic-reliability-engine`](../../src/economic-reliability-engine.mjs) (3), [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (3)
+Most-imported modules: [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4), [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (4), [`revenue-singularity-service`](../../src/revenue-singularity-service.mjs) (4), [`contra-collection-readiness`](../../src/contra-collection-readiness.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -281,10 +281,10 @@ Key documents (canon first, then newest):
 - [`docs/research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md`](../research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md) — 2026-09-02 · Research basis for a proposal acceptance engine: short buyer-specific proposals, discovery first, pricing after value, stakeholders · **Use:** design inputs for improving proposal win rate
 - [`docs/AI_AUTOMATION_SERVICE_BUNDLE_2026-08-22.md`](../AI_AUTOMATION_SERVICE_BUNDLE_2026-08-22.md) — 2026-08-22 · Records a social post's ten AI automation services and prices as creator claims only, and the thesis to build one shared capability spine. · **Use:** Research-only opportunity input for automation service bundles.
 - [`docs/opportunities/WEBSITE_QA_DIAGNOSTIC_OFFER_CONTRACT_2026-08-13.md`](../opportunities/WEBSITE_QA_DIAGNOSTIC_OFFER_CONTRACT_2026-08-13.md) — 2026-08-13 · Offer contract for the USD 250 fixed website QA and release-readiness diagnostic: buyer, deliverables, 12-24 hour timing. · **Use:** Frozen buyer-facing terms of the one active experiment of that time.
+- [`docs/audits/2026-12-02-full-history-audit/MONEY_FLEET.md`](../audits/2026-12-02-full-history-audit/MONEY_FLEET.md) — Plan for running several automated income lines on code that already exists. · **Use:** Portfolio view behind the build plan.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/MONEY_MAP.md`](../audits/2026-12-02-full-history-audit/money-sweep/MONEY_MAP.md) — Match between what the code can do and what the market pays for. · **Use:** Choose a product from existing code.
 - [`docs/COMMERCIAL_OPPORTUNITY_CATALOG.md`](../COMMERCIAL_OPPORTUNITY_CATALOG.md) — Explains the catalog of 438 deduplicated opportunity records: three buyer-signal finalists plus 435 research-only thread hypotheses. · **Use:** Understand the opportunity registry contents and limits.
 - [`docs/contracts/POWERHOUSE_CONTRA_PROJECT_DRAFT.md`](../contracts/POWERHOUSE_CONTRA_PROJECT_DRAFT.md) — Internal draft of a Contra project listing for Powerhouse's Revenue Proof and Renewal Pack; not created, sent or accepted. · **Use:** Prepared fields for a Powerhouse Contra project.
-- [`docs/ECONOMIC_INTELLIGENCE_EXPLOSION_LAW.md`](../ECONOMIC_INTELLIGENCE_EXPLOSION_LAW.md) — Defines how a command like make as much money as possible expands to a broad lawful economic search space rather than a single tactic. · **Use:** Interpret high-level money commands.
-- [`docs/INQUIRY_PATH_COHERENCE_ENGINE.md`](../INQUIRY_PATH_COHERENCE_ENGINE.md) — Doc of engine detecting home-service websites that contradict themselves on phone/contact channels, field-calibrated on public sites 2026-10-21, as prospect evidence. · **Use:** produce verified problem evidence for first-touch outreach artifacts
 
 Commands: `npm run firstcash:packet` · `npm run inquiry:probe` · `npm run payment:doctor` · `npm run probes` · `npm run test:inquiry-path` · `npm run visual`
 
@@ -292,7 +292,7 @@ Commands: `npm run firstcash:packet` · `npm run inquiry:probe` · `npm run paym
 
 Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research.
 
-**128 files** — [src 40](SRC.md) · [tests 33](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 29](DOCS.md) · [artifacts 14](ARTIFACTS.md) · [other 6](OTHER.md)
+**130 files** — [src 40](SRC.md) · [tests 33](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 14](ARTIFACTS.md) · [other 6](OTHER.md)
 
 Most-imported modules: [`opportunity-registry`](../../src/opportunity-registry.mjs) (8), [`company-registry-adapter`](../../src/company-registry-adapter.mjs) (5), [`market-signal`](../../src/market-signal.mjs) (4), [`browser-crawler`](../../src/browser-crawler.mjs) (3), [`companies-house-adapter`](../../src/companies-house-adapter.mjs) (3), [`web-runtime-host-receipt`](../../src/web-runtime-host-receipt.mjs) (3), [`browser-runtime-pool`](../../src/browser-runtime-pool.mjs) (2), [`egypt-corporate-role-scope`](../../src/egypt-corporate-role-scope.mjs) (2)
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**509 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 144](TESTS.md) · [scripts 88](SCRIPTS.md) · [docs 29](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 7](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 37](OTHER.md)
+**512 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 144](TESTS.md) · [scripts 88](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 7](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 38](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -355,17 +355,20 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**90 files** — [root 7](ROOT.md) · [src 2](SRC.md) · [tests 29](TESTS.md) · [scripts 4](SCRIPTS.md) · [docs 5](DOCS.md) · [artifacts 42](ARTIFACTS.md) · [config 1](CONFIG.md)
+**164 files** — [root 9](ROOT.md) · [src 3](SRC.md) · [tests 30](TESTS.md) · [scripts 4](SCRIPTS.md) · [docs 57](DOCS.md) · [artifacts 47](ARTIFACTS.md) · [config 1](CONFIG.md) · [other 13](OTHER.md)
 
-Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2)
+Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`verified-defect-evidence`](../../src/verified-defect-evidence.mjs) (1)
 
 Key documents (canon first, then newest):
 
-- [`docs/MULTIDIMENSIONAL_VELOCITY_SINGULARITY_AUDIT_2026-09-15.md`](../MULTIDIMENSIONAL_VELOCITY_SINGULARITY_AUDIT_2026-09-15.md) — 2026-09-15 · Research audit defining velocity objective V and missing mechanisms so each mission shortens future work, listing existing acceleration machinery. · **Use:** plan compounding execution-speed improvements
-- [`docs/AUTOMATION_ACQUISITION_LOOP_2026-08-28.md`](../AUTOMATION_ACQUISITION_LOOP_2026-08-28.md) — 2026-08-28 · Loop for acquiring only missing automation capabilities from public repos, mapped to coverage, with dated GitHub observations and no authority grants. · **Use:** Rules and observations for capability acquisition.
-- [`docs/EXTERNAL_ASSET_REALITY.md`](../EXTERNAL_ASSET_REALITY.md) — Canonical statement of owner-supplied asset truth: owned outreach domains and the PayPal path being implemented, taking precedence over stale docs. · **Use:** Fix stale claims about domains and PayPal.
-- [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
-- [`README.md`](../../README.md) — Repository entrypoint with hot pointers to outreach autoload, private ASI status, project pages, repository index and terminal North Star. · **Use:** first orientation for humans and agents opening the repo
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md) — 2026-10-25 · Audit of 2026-10-25: , 2026-11-04, 2026-11-14, 2026-11-15 — One real code day (repo index tool), the rest is docs, handoffs and self-scored checklists (9 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md) — 2026-10-24 · Audit of 2026-10-24: Canon and prompt-startup day: PHOENIX local operator plus a large Ω42–Ω52 "Opus doctrine" layer; little product progress (122 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md) — 2026-10-18 · Audit of 2026-10-18: PHOENIX research intake, Winnr/UberWarm sender-safety gates, and Deep Atlas streaming repair; no live send or customer effect (68 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md) — 2026-10-17 · Audit of 2026-10-17: UberWarm2 send-safety and infra hardening, plus a large PHOENIX research intake with inflated counts (60 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md) — 2026-10-08 · Audit of 2026-10-08: to 2026-10-11 — Heavy UberMind/Jev cost-and-evidence machinery with many labelled "waves"; real but unmonetized progress, one paid canary, and a large docs/archive push (, commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md) — 2026-10-05 · Audit of 2026-10-05: to 2026-10-07 — two docs-only handoff days, then a heavy code week on Infinite Opus, JEV, Contra and PHOENIX (67 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md) — 2026-10-04 · Audit of 2026-10-04: Revenue Singularity build-out, Winnr IMAP/SMTP repair, and one unresolved live customer send (108 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
 
 Commands: `npm run oracle:record-free-evidence`
 

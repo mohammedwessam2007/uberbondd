@@ -6,7 +6,7 @@ Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessio
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**43 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**66 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -20,10 +20,10 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 | | |
 |---|---|
-| Wiring | No source modules of its own (doctrine and plans, no source modules). |
+| Wiring | No source modules of its own (records and data, no source modules). |
 | Tests and commands | 0 test files, 0 npm commands |
 | Dated activity | 2026-08 to 2026-10 |
-| Builds on | nothing |
+| Builds on | [Cognition ledger and economics](cognition-ledger.md) (1) |
 | Relied on by | nothing |
 
 _Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
@@ -40,11 +40,12 @@ _Wiring is static import reachability, not proof that code runs in production. "
 | Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
 | Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
 
-## Read first (10)
+## Read first (11)
 
 - [`docs/AI_EMPLOYEE_COMPANY_CHARTER.md`](../AI_EMPLOYEE_COMPANY_CHARTER.md) — Charter defining AI workers as bounded employees: Sol company brain, Claude Code software factory and ChatGPT mission control roles. · **Use:** Role definitions for AI employees.
 - [`docs/UBERBOND_SOL_CLAUDE_CODE_5MB_EXTERNAL_EXECUTION_PACK.md`](../UBERBOND_SOL_CLAUDE_CODE_5MB_EXTERNAL_EXECUTION_PACK.md) — 5 MB Sol/Claude Code execution pack: controlling mission first, then paged just-in-time blueprint atlas to read selectively by index. · **Use:** bulk mission context handed from Sol to Claude Code
 - [`docs/UBERBOND_SOL_CLAUDE_CODE_GO_LIVE_MEGA_MISSION.md`](../UBERBOND_SOL_CLAUDE_CODE_GO_LIVE_MEGA_MISSION.md) — Project ARGUS mega-prompt instructing Claude Code to make the ChatGPT-UberBond-Claude task bridge cloud-durable and live-ready. · **Use:** execute relay go-live mission
+- [`.nous/README.md`](../../.nous/README.md) — How to run the ASTRA-HYPERION harness offline, what each tool does and what stays unproven. · **Use:** Open first for .nous.
 - [`docs/research/UBERBOND_RESEARCH_SINGULARITY.md`](../research/UBERBOND_RESEARCH_SINGULARITY.md) — Research Singularity decision record 2026-08-28: one canary (white-label lead-path sprint), one fallback (AI acceptance sprint) · **Use:** commercial allocation decision from Sol research mission
 - [`docs/missions/PHOENIX_UBERWARM_OMEGA_OTHER_ENGINE_LAUNCHER_20261018.txt`](../missions/PHOENIX_UBERWARM_OMEGA_OTHER_ENGINE_LAUNCHER_20261018.txt) — 2026-10-18 · Launcher text telling a new engine to read the full PHOENIX UberWarm closure spec and execute it under no-new-subscription constraints. · **Use:** Paste-in prompt to start the UberWarm total closure mission.
 - [`docs/handoffs/WORK_LAUNCH_TODAY_CURRENT_2026-10-06.md`](../handoffs/WORK_LAUNCH_TODAY_CURRENT_2026-10-06.md) — 2026-10-06 · Launch-today package 2026-10-06 splitting readiness into purchase, send, collection and delivery domains for Winnr $69 purchase, outreach and payment collection. · **Use:** Current operating law for decoupling launch gates that supersedes the Oct 5 gate.
@@ -73,23 +74,48 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/UBERBOND_CLAUDE_TASKPACKETS_2026-08-21.md`](../UBERBOND_CLAUDE_TASKPACKETS_2026-08-21.md) — 2026-08-21 · ChatGPT Work-prepared narrow engineering packets for Claude Code, e.g. authenticating relay result comments before terminal completion. · **Use:** hand bounded engineering tasks to Claude Code
 - [`docs/UBERBOND_WORK_OVERNIGHT_REPORT_2026-08-21.md`](../UBERBOND_WORK_OVERNIGHT_REPORT_2026-08-21.md) — 2026-08-21 · ChatGPT Work independent red-team review of Prometheus and cognitive bus, finding integrity gaps and no external economic proof. · **Use:** independent review evidence
 
-## Other documents (4)
+## Other documents (5)
 
+- [`.nous/requirements.txt`](../../.nous/requirements.txt) — Optional Python packages: openai, google-genai, z3-solver, hypothesis. · **Use:** Install only for live or proof features.
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier.
 - [`docs/prompts/CLAUDE_OPUS_MAX_SOFTWARE_FACTORY.md`](../prompts/CLAUDE_OPUS_MAX_SOFTWARE_FACTORY.md) — Claude Code Opus Max software factory prompt: implementation, verification, merge, deployment lane rules and start-of-session law. · **Use:** Required reading for any software development mission per CLAUDE.md.
 - [`docs/prompts/GPT_5_6_SOL_COMPANY_BRAIN.md`](../prompts/GPT_5_6_SOL_COMPANY_BRAIN.md) — GPT-5.6 Sol Company Brain prompt: research, distribution strategy, economic reasoning and packets for the software lane. · **Use:** Prompt that activates the Sol research lane.
 - [`docs/prompts/README.md`](../prompts/README.md) — Index of executive lane prompts pointing to Sol brain, Claude factory, company charter and Trinity night shift. · **Use:** Directory page for which prompt activates which lane.
 
-## Documents that discuss this project without naming it in the filename (5)
+## Documents that discuss this project without naming it in the filename (7)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(8 mentions)_
 - [`docs/UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md`](../UBERMIND_FRONTIER_QUALITY_COMPRESSION_BACKUP_2026-09-29.md) — 2026-09-29 · Chat-frontier backup of UberMind/APEX frontier quality compression objective, competitive map, model mix hypotheses and proof status. · **Use:** recover UberMind/APEX reasoning after chat loss _(7 mentions)_
 - [`open router/20_OPUS_QUALITY_INSANE_VOLUME_FABRIC.md`](../../open%20router/20_OPUS_QUALITY_INSANE_VOLUME_FABRIC.md) — Opus-quality insane-volume fabric: allowed final states for important work, current candidate model market and roles · **Use:** keep Opus-level quality while scaling cheap volume _(4 mentions)_
 - [`docs/APEX_JEV_REASONING_HYPERCOMPILER_2026-09-29.md`](../APEX_JEV_REASONING_HYPERCOMPILER_2026-09-29.md) — 2026-09-29 · Fuses frontier fabric, council, Jev System-One and crystallization into a quality-first reasoning architecture, with no global-best claim. · **Use:** Architecture reference for APEX plus Jev reasoning tiers. _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md) — 2026-09-08 · Audit of 2026-09-08: Governance-heavy day: hardened infra and real payment/ops plumbing, buried under canon checkpoints and zero-effect doctors (172 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(3 mentions)_
 - [`docs/memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md`](../memory/UBERBOND_WHOLE_BRAIN_SINGULARITY_2026-09-05.md) — 2026-09-05 · Whole-brain singularity checkpoint 2026-09-05: connect every feature into one brain map and pursue intelligence per dollar without quota evasion. · **Use:** Records owner directive and draft-branch state for the brain map. _(3 mentions)_
 - [`open router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md`](../../open%20router/SOURCE_SNAPSHOT_APEX_JEV_2026-09-29.md) — 2026-09-29 · Recovery snapshot of APEX + Jev reasoning hypercompiler doc · **Use:** preserve APEX architecture text _(3 mentions)_
 
-## Config, data, artifacts and services (11)
+## Config, data, artifacts and services (33)
 
+- [`.codex/agents/astra_architect.toml`](../../.codex/agents/astra_architect.toml) — Codex profile for the architect role: laws and kill tests first, then a small plan of typed steps. · **Use:** Design step of the ASTRA-HYPERION loop.
+- [`.codex/agents/astra_court.toml`](../../.codex/agents/astra_court.toml) — Codex profile for the reviewer role: accepts one bounded packet and challenges the fix. · **Use:** Review step of the ASTRA-HYPERION loop.
+- [`.codex/agents/luna_builder.toml`](../../.codex/agents/luna_builder.toml) — Codex profile for a low-risk builder that fixes one small typed step. · **Use:** Cheap implementation step.
+- [`.codex/agents/sol_builder.toml`](../../.codex/agents/sol_builder.toml) — Codex profile for the deep builder that handles one hard step per turn. · **Use:** Main implementation step.
+- [`.codex/config.toml`](../../.codex/config.toml) — Codex defaults for this repo: model, reasoning effort, context window, hooks and a three-thread limit. · **Use:** Loaded by Codex when opened here.
+- [`.codex/hooks.json`](../../.codex/hooks.json) — Codex hooks that build a code slice on each prompt and run the gauntlet after edits. · **Use:** Connects Codex to the .nous tools.
+- [`.codexignore`](../../.codexignore) — Paths Codex should not read, including run output, env files and media. · **Use:** Keeps Codex context small.
+- [`.nous/ERROR_GENOME.json`](../../.nous/ERROR_GENOME.json) — Store of learned error patterns; empty lists when merged. · **Use:** Read by the gauntlet.
+- [`.nous/budget.mjs`](../../.nous/budget.mjs) — Randomised exercise of src/ai-compute-budget.mjs reservations, releases and commits. · **Use:** Checks the local compute ledger with no spending.
+- [`.nous/causal_kernel.py`](../../.nous/causal_kernel.py) — Builds a hashed map of the code, cuts small context slices and applies reviewed rewrites; also writes NOUS.lock. · **Use:** Core command: shadow, slice, replay, distill.
+- [`.nous/gauntlet.py`](../../.nous/gauntlet.py) — Checks changed code for lazy edits, then runs algebraic, schedule and mutation tests. · **Use:** Post-edit gate for the harness.
+- [`.nous/hole_compiler.py`](../../.nous/hole_compiler.py) — Turns a small decision plan into checked JavaScript with safe-integer types. · **Use:** Generates typed code steps.
+- [`.nous/offline.py`](../../.nous/offline.py) — Runs native test suites on Linux with network sockets blocked. · **Use:** Proves tests need no network.
+- [`.nous/oracle.py`](../../.nous/oracle.py) — Makes typed routing decisions; network use needs an explicit provider flag. · **Use:** Radar step of the harness.
+- [`.nous/reflex.cjs`](../../.nous/reflex.cjs) — Matches and applies stored code rewrites on JavaScript syntax trees. · **Use:** Helper for the causal kernel.
+- [`.nous/reflexes/9985910da9ae292fc23ec516769d4a588b7b12cac6b84b25f972072792b552da.json`](../../.nous/reflexes/9985910da9ae292fc23ec516769d4a588b7b12cac6b84b25f972072792b552da.json) — One stored code rewrite for the harness, named by the hash of the code it replaces. · **Use:** Replayed by the causal kernel when the same code appears.
+- [`.nous/reflexes/a28ce78295df73f2b548d5c69c15076efaca795d50175129c18d6a2d33347e1c.json`](../../.nous/reflexes/a28ce78295df73f2b548d5c69c15076efaca795d50175129c18d6a2d33347e1c.json) — One stored code rewrite for the harness, named by the hash of the code it replaces. · **Use:** Replayed by the causal kernel when the same code appears.
+- [`.nous/syntax.cjs`](../../.nous/syntax.cjs) — Parses JavaScript files with Node's bundled parser, without importing them. · **Use:** Safe code inspection for the harness.
+- [`.nous/test_engine.py`](../../.nous/test_engine.py) — Unit tests for the harness; also keeps AGENTS.md under 16,384 bytes. · **Use:** Run after touching .nous or AGENTS.md.
+- [`.nous/vault_axioms.json`](../../.nous/vault_axioms.json) — Short prompts drawn from the founder concept cards, used to vary designs. · **Use:** Input to the architect role.
+- [`.nous/worktree_dialectic.py`](../../.nous/worktree_dialectic.py) — Races two candidate plans in separate worktrees and checks their union. · **Use:** Compare two designs safely.
+- [`NOUS.lock`](../../NOUS.lock) — Shared checkpoint of the harness: a Merkle root of the code map, active invariants and recent state. · **Use:** Read at session start; it is a checkpoint, not authority.
 - [`artifacts/astra-harness-donor-2026-09-14.json`](../../artifacts/astra-harness-donor-2026-09-14.json) — 2026-09-14 · Record of Astra harness donor workflow absorbed into named modules/PRs with durable principles and non-promoted items. · **Use:** lineage of Astra session donations
 - [`artifacts/claude-implementation-queue.json`](../../artifacts/claude-implementation-queue.json) — Queue of Claude implementation packets with statuses (claimed by PR, deferred, blocked on provider/budget) and no-build decisions. · **Use:** select next dependency-satisfied engineering packet
 - [`artifacts/outreach/work-admin-recovery-preflight-20261003.json`](../../artifacts/outreach/work-admin-recovery-preflight-20261003.json) — 2026-10-03 · Recovery preflight receipt: production history, runtime, identity, sender, one-button, provider account, cold dispatch and remaining blockers. · **Use:** state of send readiness after admin recovery on 2026-10-03
@@ -101,8 +127,4 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`artifacts/work/astra-orchestrator-state-2026-09-08.json`](../../artifacts/work/astra-orchestrator-state-2026-09-08.json) — 2026-09-08 · Large Astra orchestrator state: checkpoints C03-C10, adversarial gap audit, ASI north star, prepared-not-dispatched packets, commercial truth. · **Use:** durable orchestrator state for Astra Work sessions
 - [`artifacts/work/astra-terminal-proof-2026-09-09.json`](../../artifacts/work/astra-terminal-proof-2026-09-09.json) — 2026-09-09 · Astra terminal proof: requirement index, repair graph and leaves, cut sets, merge items (C11-A, C23, C25, C26), final counterfactual. · **Use:** prove which requirements remain open at Astra closure
 - [`config/infinite-opus-work-astra-activation-v1.json`](../../config/infinite-opus-work-astra-activation-v1.json) — Work/Astra activation config for Infinite Opus: production, OpenRouter, TypingMind, Render, spend gates, Crown bootstrap, stop conditions. · **Use:** activation plan executed by a Work session
-
-## Frozen history
-
-1 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

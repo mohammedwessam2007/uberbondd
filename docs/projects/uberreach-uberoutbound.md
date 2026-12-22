@@ -62,8 +62,12 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/outreach/INSTANTLY_FULL_COMPARISON_AND_UPGRADE_PLAN_2026-08-12.md`](../outreach/INSTANTLY_FULL_COMPARISON_AND_UPGRADE_PLAN_2026-08-12.md) — 2026-08-12 · Aug 12 comparison of Instantly versus UberBond with scorecards and an upgrade plan. · **Use:** Shows where UberBond wins or loses against Instantly.
 - [`docs/outreach/INSTANTLY_PARITY_LEDGER_2026-08-12.md`](../outreach/INSTANTLY_PARITY_LEDGER_2026-08-12.md) — 2026-08-12 · Parity ledger mapping Instantly job features to UberBond coverage and boundaries. · **Use:** Checklist of implemented versus plan-only Instantly-equivalent features.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (5)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(11 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · Audit of 2026-09-14: Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day (156 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md) — 2026-09-16 · Audit of 2026-09-16: Uber closure organ batch, a branch-debt reconciliation session, and a CD012 archaeology closure; one real safety fix, several overstated commit messages (33 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — Thirteen-phase timeline of 6,664 main commits, 14 July to 15 November 2026. · **Use:** Fastest way to learn the project history. _(3 mentions)_
 - [`UBERBOND_NIGHT_WAR_FINAL.md`](../../UBERBOND_NIGHT_WAR_FINAL.md) — Night War final report dated 2026-09-25: zero effects, $0 revenue, closed software gaps for lawful first batch, print-card $0 path, founder-only remaining actions. · **Use:** evidence of first-cash readiness state and remaining founder actions _(3 mentions)_
 
 ## Source modules (33)

@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1145 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1147 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -22,11 +22,11 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Governance, authority and proof](#governance-authority-and-proof) — 71
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 96
 - [Outreach and distribution](#outreach-and-distribution) — 102
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 94
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 95
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 2
+- [Core and uncategorised](#core-and-uncategorised) — 3
 
 ## North Star and life systems
 
@@ -577,7 +577,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`agent-worker-job.mjs`](../../src/agent-worker-job.mjs) — One worker tick: replay one pending provider result bound to its committed reservation, or claim and execute one relay task with failover · **Use:** scheduler-safe worker step in the mesh _(imported by 1)_
 - [`agent-worker-result-truth.mjs`](../../src/agent-worker-result-truth.mjs) — Decides whether a worker result may end a run: stricter than validity, checks identity smuggling and evidence behind DONE claims · **Use:** stop unproven DONE claims from terminating work _(imported by 2)_
 - [`agent-worker-runtime.mjs`](../../src/agent-worker-runtime.mjs) — Canonical bounded model invocation: requires consequence class, reserves compute, invokes, commits, hands failures back in failover mode, resumes submissions · **Use:** the actual spend-money worker execution path _(tested; imported by 1)_
-- [`ai-compute-budget.mjs`](../../src/ai-compute-budget.mjs) — Compute budget with reserve/commit/release semantics; refuses re-reservation of RESERVED or COMMITTED tasks but allows retry after RELEASED · **Use:** prevent double model spend per task _(imported by 4)_
+- [`ai-compute-budget.mjs`](../../src/ai-compute-budget.mjs) — Compute budget with reserve/commit/release semantics; refuses re-reservation of RESERVED or COMMITTED tasks but allows retry after RELEASED · **Use:** prevent double model spend per task _(imported by 5)_
 - [`ai-creator-revenue-cell.mjs`](../../src/ai-creator-revenue-cell.mjs) — Scores creator experiments, validates virtual creators and builds a creator revenue cell recording outcomes · **Use:** model AI virtual-creator revenue experiments _(tested; imported by 1)_
 - [`ai-employee-relay-result-admission.mjs`](../../src/ai-employee-relay-result-admission.mjs) — Validates admission of AI employee role-bound relay results using terminal identity checks · **Use:** accept employee results only with matching role identity _(tested; imported by 1)_
 - [`ai-employee-relay.mjs`](../../src/ai-employee-relay.mjs) — Compiles employee agent tasks retaining origin task id, evaluates employee result truth and terminal receipts · **Use:** relay tasks to role-bound AI employees with traceable attribution _(tested; imported by 1)_
@@ -881,7 +881,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`gmail-inbound.mjs`](../../src/gmail-inbound.mjs) — Gmail inbound OAuth scopes, sealed tokens, bounded message limits and inbound reader plus test reader. · **Use:** Read replies from Gmail inbox _(no static importers)_
 - [`gmail.mjs`](../../src/gmail.mjs) — Gmail OAuth, token sealing, profile, sendEmail with optional caller Message-ID and injectable fetch, list and parse messages. · **Use:** Gmail send/read transport for outreach _(imported by 4)_
 - [`governed-outreach-dispatch.mjs`](../../src/governed-outreach-dispatch.mjs) — Dispatches outreach only through the outreach launch gate. · **Use:** Governed send entrypoint for outreach _(tested; imported by 3)_
-- [`inbound-classify.mjs`](../../src/inbound-classify.mjs) — Pure network-free helpers bounding headers, parsing inbound MIME and classifying inbound email events; no send or mutate capability. · **Use:** Classify incoming replies and bounces safely _(imported by 1)_
+- [`inbound-classify.mjs`](../../src/inbound-classify.mjs) — Pure network-free helpers bounding headers, parsing inbound MIME and classifying inbound email events; no send or mutate capability. · **Use:** Classify incoming replies and bounces safely _(imported by 2)_
 - [`inbound-feedback-kernel.mjs`](../../src/inbound-feedback-kernel.mjs) — Compiles classified inbound events into feedback events with evidence classes and local intents. · **Use:** Turn replies into suppression/feedback intents _(no static importers)_
 - [`invited-contact-classifier.mjs`](../../src/invited-contact-classifier.mjs) — Decides from dated verbatim https evidence whether a public invitation to pitch exists and its scope; no-solicitation statements override. · **Use:** Classify invited vs cold first contact _(tested; imported by 3)_
 - [`lawful-channel-router.mjs`](../../src/lawful-channel-router.mjs) — Routes prospects to cheapest permitted channel; when cold email ineligible routes to non-email first touch with consent-bridge invitation. · **Use:** Keep ineligible prospects reachable lawfully _(tested; imported by 3)_
@@ -952,7 +952,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`uberreach-objective-substitution.mjs`](../../src/uberreach-objective-substitution.mjs) — Compiles objective substitution toward an economic reach target using universal transport. · **Use:** Substitute reach mechanisms toward the target _(tested; imported by 1)_
 - [`uberreach-scale-frontier.mjs`](../../src/uberreach-scale-frontier.mjs) — Plans horizontal outreach scale treating provider capacity as planning envelope and operational capacity as the minimum of observed constraints. · **Use:** Scale planning without lowering quality _(tested; no static importers)_
 - [`uberreach-universal-transport.mjs`](../../src/uberreach-universal-transport.mjs) — Defines reach channels, evaluates endpoints and compiles a universal reach plan. · **Use:** Channel-neutral reach planning _(imported by 4)_
-- [`uberreply-four-offer-genome.mjs`](../../src/uberreply-four-offer-genome.mjs) — Defines the four final commercial offer lanes with fit scoring, selection, research depth, message policy, rendered-message validation, daily allocation and outcome fitness. · **Use:** Choose and validate offer lane per prospect _(tested; imported by 12)_
+- [`uberreply-four-offer-genome.mjs`](../../src/uberreply-four-offer-genome.mjs) — Defines the four final commercial offer lanes with fit scoring, selection, research depth, message policy, rendered-message validation, daily allocation and outcome fitness. · **Use:** Choose and validate offer lane per prospect _(tested; imported by 13)_
 - [`uberreply-prework-artifact.mjs`](../../src/uberreply-prework-artifact.mjs) — Compiles the prework artifact promised in the first touch for a chosen offer lane. · **Use:** Prepare the artifact sent on permission _(tested; imported by 3)_
 - [`uberreply-taxonomy.mjs`](../../src/uberreply-taxonomy.mjs) — Deterministic reply classifier with labels such as out-of-office, commercial question, negative response, and normalizer for AI classification. · **Use:** Classify inbound replies _(tested; imported by 2)_
 - [`uberreply-tournament.mjs`](../../src/uberreply-tournament.mjs) — Experiment library and tournament assigning arms, applying them to message candidates and proposing economic weights and offer portfolio state. · **Use:** Run message and offer experiments _(tested; imported by 1)_
@@ -981,7 +981,8 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`commercial-outcome.mjs`](../../src/commercial-outcome.mjs) — Normalizes commercial outcomes, accepting cleared payment only with payment classifier decision and provider event proof · **Use:** lineage receipts of commercial outcomes _(tested; imported by 4)_
 - [`commercial-reconciliation.mjs`](../../src/commercial-reconciliation.mjs) — Bounded reconciliation: market signal registry to business genome to opportunity tournament, dry-run unless persist · **Use:** run commercial evidence spine end to end _(tested; imported by 2)_
 - [`commercial-signature-contract.mjs`](../../src/commercial-signature-contract.mjs) — E-signature provider contract: commands, events (viewed, signed, declined), folding and unconfigured adapter · **Use:** provider-neutral contract signing _(tested; no static importers)_
-- [`contra-collection-readiness.mjs`](../../src/contra-collection-readiness.mjs) — Compiles Contra collection readiness states and default Contra first-cash project plan · **Use:** readiness to collect payment through Contra _(tested; imported by 2)_
+- [`contra-collection-readiness.mjs`](../../src/contra-collection-readiness.mjs) — Compiles Contra collection readiness states and default Contra first-cash project plan · **Use:** readiness to collect payment through Contra _(tested; imported by 3)_
+- [`contra-payment-step.mjs`](../../src/contra-payment-step.mjs) — Turns an async-close decision into a Contra payment step for the founder to send. · **Use:** Payment step when a buyer says yes; sends nothing itself. _(tested; imported by 1)_
 - [`creator-ai-automation-service-bundle.mjs`](../../src/creator-ai-automation-service-bundle.mjs) — Structured capture of a creator social post listing ten AI automation services totalling 14,750 dollars per month as creator claims only · **Use:** research reference for service offers _(tested; no static importers)_
 - [`delivery-loop.mjs`](../../src/delivery-loop.mjs) — Forward-only state machine from delivery to accepted result, case evidence, referral, renewal and expansion, each step evidence-gated; records and recommends only. · **Use:** Track post-payment delivery and retention stages truthfully _(imported by 1)_
 - [`delivery-transport-contract.mjs`](../../src/delivery-transport-contract.mjs) — Contract for attempting fulfillment delivery, compiling delivery events, evaluating acceptance windows and late customer events. · **Use:** Define how deliverables are handed over and acceptance timed _(tested; imported by 1)_
@@ -1007,9 +1008,9 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`first-cash-prospect-completion.mjs`](../../src/first-cash-prospect-completion.mjs) — Routes completed prospects through generic audit delivery or the paid-sprint path ending at DELIVERY_READY, keeping delivered and accepted separate. · **Use:** Prevent paid sprint prospects entering generic report delivery _(tested; imported by 1)_
 - [`future-capital-reserve.mjs`](../../src/future-capital-reserve.mjs) — Thin wrapper exporting compileFutureCapitalReserve via uber-genesis-foundry. · **Use:** Compile a future capital reserve candidate in GENESIS foundry _(tested; imported by 1)_
 - [`gspot.mjs`](../../src/gspot.mjs) — G-SPOT one-button durable idempotent pipeline sequencing with stage evidence, human-reply halts, single-use batch-digest authorization and reserved effects. · **Use:** Orchestrate commercial pipeline over existing gates _(imported by 1)_
-- [`inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 1)_
+- [`inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 2)_
 - [`inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 2)_
-- [`inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 3)_
+- [`inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 4)_
 - [`inquiry-path-runtime-witness.mjs`](../../src/inquiry-path-runtime-witness.mjs) — Headless Chromium witness reading tel links after scripts run, confirming static mismatches without clicking or submitting. · **Use:** Second witness for call-tracking phone mismatches _(imported by 2)_
 - [`invoice-parse.mjs`](../../src/invoice-parse.mjs) — UberSkills atom wrapper for invoice parsing. · **Use:** Invoice parsing capability atom _(tested; imported by 1)_
 - [`money-entry-rails.mjs`](../../src/money-entry-rails.mjs) — Registry of payment rails with dated status for an Egypt-resident founder; classifies mechanism rails, blocked rails block mechanisms. · **Use:** Reject ideas whose money cannot arrive _(imported by 1)_
@@ -1223,3 +1224,4 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 - [`adaptive-source-ceiling-governor.mjs`](../../src/adaptive-source-ceiling-governor.mjs) — Parses rate-limit headers and builds per-source ceiling policies and next actions for an always-on public-source sensorium · **Use:** pace public source polling within provider limits _(tested; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
+- [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_

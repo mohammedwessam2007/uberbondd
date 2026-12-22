@@ -6,10 +6,11 @@ Entry points, constitutions, server/worker processes and platform manifests.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**41 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**43 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 | File | Role |
 |---|---|
+| [`.codexignore`](../../.codexignore) |  |
 | [`.env.example`](../../.env.example) | Environment variable template (no secrets). |
 | [`.gitattributes`](../../.gitattributes) |  |
 | [`.gitignore`](../../.gitignore) |  |
@@ -28,6 +29,7 @@ Entry points, constitutions, server/worker processes and platform manifests.
 | [`GEMINI.md`](../../GEMINI.md) | Gemini pointer to the shared constitution. |
 | [`NEXT_STEPS.md`](../../NEXT_STEPS.md) | Outreach next steps consumed by the outreach drift doctor. |
 | [`NORTH_STAR.md`](../../NORTH_STAR.md) | Terminal North Star: Sovereign Cognitive Continuum. |
+| [`NOUS.lock`](../../NOUS.lock) |  |
 | [`PRIVATE_ASI_STATUS.md`](../../PRIVATE_ASI_STATUS.md) | Private internal milestone status (not an external ASI claim). |
 | [`README.md`](../../README.md) | Repository entry point; points to the North Star reading order. |
 | [`START_HERE.md`](../../START_HERE.md) | Original Revenue Engine 1.4 quick start (historical orientation). |

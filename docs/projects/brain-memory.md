@@ -6,7 +6,7 @@ Repository-native company memory: brain packet, Total Brain, Master Memory, cogn
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**230 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**239 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -21,7 +21,7 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 | | |
 |---|---|
 | Wiring | 24 source modules: 3 reachable from the server/worker, 7 only from CLI commands, 14 from no entry point. |
-| Tests and commands | 69 test files, 9 npm commands |
+| Tests and commands | 69 test files, 11 npm commands |
 | Dated activity | 2026-08 to 2026-10 |
 | Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (33), [PHOENIX](phoenix.md) (17), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (4), [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md) (4), [Capability Genome](capability-genome.md) (3), [Server core, shared utilities and test harness](core-platform.md) (3), [Wallbreaker](wallbreaker.md) (2), [Neural Exocortex and Connectome](neural-exocortex.md) (1) |
 | Relied on by | [PHOENIX](phoenix.md) (6), [Readiness, reachability and coverage audits](readiness-audits.md) (4), [Uber Socket](uber-socket.md) (3), [Command center and founder console](command-center.md) (2), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (2), [Neural Exocortex and Connectome](neural-exocortex.md) (2), [Sovereign Cognitive Continuum](sovereign-continuum.md) (2), [Agent mesh and autonomy loop](agent-mesh.md) (1) |
@@ -37,7 +37,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 | Collections and tables touched | `jobs` — [data stores](../index/specialized/DATA.md) |
 | Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
 | External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
-| Founder 890 ideas cited by ID | #0625 #0683 — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Founder 890 ideas cited by ID | #0001 #0625 #0683 #0890 — [all 890](../index/specialized/MOONSHOTS-890.md) |
 | Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
 
 ## Read first (14)
@@ -48,8 +48,8 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/HISTORICAL_PROJECT_LINEAGE.md`](../HISTORICAL_PROJECT_LINEAGE.md) — Preserved lineage from retained project artifacts: the historical Brain role and its decision laws, product families and distribution ambitions. · **Use:** Prevent historical amnesia about early program identity.
 - [`docs/UBERBOND_COGNITIVE_MAP.md`](../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities. · **Use:** see how organs connect in the brain
 - [`docs/UBERBOND_MASTER_MEMORY.md`](../UBERBOND_MASTER_MEMORY.md) — Human-readable long-horizon memory: final goal, product families, recurring ladder, named-program lineage, later Open Router and Infinite Opus addenda. · **Use:** anti-forgetting memory for new sessions
+- [`docs/UBERBOND_SESSION_CONSTITUTION.md`](../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy. · **Use:** Binding startup order, laws and limits for every agent.
 - [`docs/UBERBOND_TOTAL_BRAIN_FRONTIER_ADDENDUM.md`](../UBERBOND_TOTAL_BRAIN_FRONTIER_ADDENDUM.md) — Overlay pointing to Perpetual Frontier canon, GENESIS module, tick script, hourly workflow, doctor and tests. · **Use:** preserve frontier/GENESIS in Total Brain
-- [`docs/UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md`](../UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md) — 2026-09-04 overlay preserving Fable-derived provider-neutral orchestration pattern from packet to DAG to verification. · **Use:** keep orchestration doctrine across sessions
 - [`docs/receipts/PHOENIX_ATLAS_FULL_MUTATION_ACCEPTANCE_20261019.md`](../receipts/PHOENIX_ATLAS_FULL_MUTATION_ACCEPTANCE_20261019.md) — 2026-10-19 · Atlas repair receipt: full local mutation acceptance satisfied; Vercel daily deployment quota blocks hosted merge · **Use:** records mutation-war acceptance and hosted blocker
 - [`docs/receipts/PHOENIX_ATLAS_COMPLETE_GRAPH_PROOF_20261018.md`](../receipts/PHOENIX_ATLAS_COMPLETE_GRAPH_PROOF_20261018.md) — 2026-10-18 · Local execution proof that feature genome, synaptic map, Deep Atlas and Ultimate Graph pipeline ran over 4,696 files · **Use:** evidence the full atlas-to-graph build executes locally
 - [`docs/receipts/PHOENIX_ATLAS_SOURCE_REPAIR_20261018.md`](../receipts/PHOENIX_ATLAS_SOURCE_REPAIR_20261018.md) — 2026-10-18 · Source repair receipt for Deep Atlas/Ultimate Graph RangeError: streamed hashing and bounded atomic JSON writer · **Use:** explains how large atlas persistence was fixed
@@ -57,12 +57,13 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/memory/UBERBOND_ULTIMATE_GRAPH_2026-09-06.md`](../memory/UBERBOND_ULTIMATE_GRAPH_2026-09-06.md) — 2026-09-06 · Checkpoint documenting the Ultimate Graph: repository deep atlas modules extending Feature Genome and Synaptic Map to cover every file. · **Use:** Records the self-map implementation on PR #400 and prior counts.
 - [`docs/memory/UBERBOND_VISUAL_CORTEX_2026-09-06.md`](../memory/UBERBOND_VISUAL_CORTEX_2026-09-06.md) — 2026-09-06 · Visual cortex checkpoint: protected /api/ultimate-graph projection, lenses, iPad pan/zoom and rule that hidden in projection never means deleted. · **Use:** Records graph visualization surface and its deletion-authority law.
 
-## Commands (9)
+## Commands (11)
 
-`npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run memory:doctor` · `npm run readiness` · `npm run repo:index` · `npm run repo:index:check` · `npm run test:sovereign-coverage`
+`npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run memory:doctor` · `npm run readiness` · `npm run repo:find` · `npm run repo:index` · `npm run repo:index:branches` · `npm run repo:index:check` · `npm run test:sovereign-coverage`
 
-## Standing documents (6)
+## Standing documents (7)
 
+- [`docs/UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md`](../UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md) — 2026-09-04 overlay preserving Fable-derived provider-neutral orchestration pattern from packet to DAG to verification. · **Use:** keep orchestration doctrine across sessions
 - [`docs/UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md`](../UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md) — Overlay recording recovered lineages such as Growth Graph and owner laws from the 2026-09-03 anti-amputation sweep. · **Use:** preserve recovered named systems
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing
 - [`docs/UBERBOND_ULTIMATE_GRAPH.md`](../UBERBOND_ULTIMATE_GRAPH.md) — Spec of repository-complete self-map: feature genome, atom atlas, synaptic map and deep atlas compiled from checkout. · **Use:** let brain reason over whole repository
@@ -86,9 +87,11 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/memory/NO_EVAPORATION_LAW.txt`](../memory/NO_EVAPORATION_LAW.txt) — Short law: important work must be on main or in a durable PR/issue/checkpoint; chat-only progress is not project truth. · **Use:** One-line anti-loss rule for agents.
 - [`docs/memory/UBERBOND_CHECKPOINT_CURRENT.md`](../memory/UBERBOND_CHECKPOINT_CURRENT.md) — Current checkpoint pointer naming the Sept 4 18:55 closure checkpoint and noting Avengers and GENESIS are merged. · **Use:** Entry point to find the live closure checkpoint.
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (5)
 
-- [`AGENTS.md`](../../AGENTS.md) — Session constitution: Wessam Singularity precedence, terminal North Star, 890 inheritance, PHOENIX, startup steps, no-amputation, truth and engineering laws. · **Use:** mandatory startup rules for every agent session _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md) — 2026-09-03 · Audit of 2026-09-03: Night integration hardening, then a large GENESIS/Gamechanger declaration burst (193 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(5 mentions)_
+- [`AGENTS.md`](../../AGENTS.md) — Session constitution: Wessam Singularity precedence, terminal North Star, 890 inheritance, PHOENIX, startup steps, no-amputation, truth and engineering laws. · **Use:** mandatory startup rules for every agent session _(4 mentions)_
 - [`AI_START_HERE.md`](../../AI_START_HERE.md) — Universal AI entry point indexing V10 constitution, project context pages, repository index and historical hot pointers. · **Use:** first file any AI reads to locate context _(4 mentions)_
 - [`docs/FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md`](../FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md) — Founder directive that all 890 moonshot ideas stay addressable in every UberBond session, with recovery algorithm and crossover scan rules. · **Use:** Rule for retrieving the 890 corpus in missions. _(3 mentions)_
 
@@ -135,13 +138,15 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`src/uberbond-ultimate-graph.mjs`](../../src/uberbond-ultimate-graph.mjs) — Compiles and queries the ultimate graph derived from the deep atlas · **Use:** whole-repository graph queries _(tested; imported by 1)_
 - [`src/whole-brain-cognitive-adapters.mjs`](../../src/whole-brain-cognitive-adapters.mjs) — Adapters converting feature genome, frontier model team doctor and compute sovereignty outputs into cognitive bus events. · **Use:** Feed subsystem state into the UberBond cognitive bus _(tested; imported by 1)_
 
-## Scripts (36)
+## Scripts (38)
 
 - [`scripts/context-universe.mjs`](../../scripts/context-universe.mjs) — Lists git files, classifies them (startup canon etc.) and hashes them to build a context universe manifest. · **Use:** inventory repository context for loading
 - [`scripts/memory-truth-doctor.mjs`](../../scripts/memory-truth-doctor.mjs) — Runs memory truth boundary over the memory index, asking historical counts commercial questions and reporting refusals. · **Use:** prevent historical counts read as traction _(npm: `memory:doctor`)_
 - [`scripts/neural-exocortex-brain-pulse.mjs`](../../scripts/neural-exocortex-brain-pulse.mjs) — Compiles the neural exocortex cognitive graph from an external capability corpus directory final manifest; refuses without corpus dir. · **Use:** refresh exocortex cognitive graph from harvested corpus
 - [`scripts/nullstar-stranded-supersession.mjs`](../../scripts/nullstar-stranded-supersession.mjs) — Per-module archaeology checking whether stranded pre-rewrite src module exports or concepts exist on main; returns ABSENT when not. · **Use:** find lost concepts in pre-rewrite branches
-- [`scripts/repository-index-specialized.mjs`](../../scripts/repository-index-specialized.mjs) — Specialized lookup indexes, extracted from source and corpus: symbols, commands, HTTP routes, _(matched by name only)_
+- [`scripts/repository-find.mjs`](../../scripts/repository-find.mjs) — Searches files, code symbols, branches, pull requests and issues from one command. · **Use:** npm run repo:find -- words. _(npm: `repo:find`)_
+- [`scripts/repository-index-branches.mjs`](../../scripts/repository-index-branches.mjs) — Catalogues every remote branch, branch-only file, pull request and issue. · **Use:** npm run repo:index:branches. _(npm: `repo:index:branches`)_
+- [`scripts/repository-index-specialized.mjs`](../../scripts/repository-index-specialized.mjs) — Extracts the lookup tables: symbols, routes, environment variables, jobs, data stores, the 890 ideas and more. · **Use:** Called by npm run repo:index.
 - [`scripts/repository-index.mjs`](../../scripts/repository-index.mjs) — Deterministic card catalog of every tracked file classified into domains, areas and keyword projects; writes docs/index and index JSON. · **Use:** npm run repo:index navigation catalog _(npm: `repo:index`, `repo:index:check`)_
 - [`scripts/sovereign-context-authorize-suppression.mjs`](../../scripts/sovereign-context-authorize-suppression.mjs) — Module authorizing suppression of a context event with privacy checks and effect ledgers. · **Use:** Owner-authorized step before suppressing remembered context.
 - [`scripts/sovereign-context-checkpoint.mjs`](../../scripts/sovereign-context-checkpoint.mjs) — Module checkpointing the sovereign context fabric using journal runtime and doctor. · **Use:** Writes a durable context checkpoint.
@@ -174,51 +179,58 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`scripts/uberbond-ultimate-graph.mjs`](../../scripts/uberbond-ultimate-graph.mjs) — CLI building the ultimate graph artifact with streamed compact JSON. · **Use:** Generates ultimate graph.
 - [`scripts/vercel-command-center-visual-cortex-build.mjs`](../../scripts/vercel-command-center-visual-cortex-build.mjs) — Build sequence regenerating feature genome, atom atlas, synaptic map, deep atlas and ultimate graph, then syntax checks UI graph files · **Use:** build the command center visual graph for Vercel
 
-## Config, data, artifacts and services (53)
+## Config, data, artifacts and services (60)
 
 - [`UBERBOND_BOOTSTRAP.json`](../../UBERBOND_BOOTSTRAP.json) — Machine bootstrap: objective, truth hierarchy, canonPointers, goals, architecture spine, capability/product families, protected paths, external proof gates, startup protocol. · **Use:** machine-readable session startup and canon pointer list
 - [`api/ultimate-graph.mjs`](../../api/ultimate-graph.mjs) — Bearer-protected handler serving the cognitive ultimate graph JSON artifact with hardened headers. · **Use:** fetch the latest UberBond cognitive graph
-- [`artifacts/repository-index/semantics/batch-01.jsonl`](../../artifacts/repository-index/semantics/batch-01.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-02.jsonl`](../../artifacts/repository-index/semantics/batch-02.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-03.jsonl`](../../artifacts/repository-index/semantics/batch-03.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-04.jsonl`](../../artifacts/repository-index/semantics/batch-04.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-05.jsonl`](../../artifacts/repository-index/semantics/batch-05.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-06.jsonl`](../../artifacts/repository-index/semantics/batch-06.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-07.jsonl`](../../artifacts/repository-index/semantics/batch-07.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-08.jsonl`](../../artifacts/repository-index/semantics/batch-08.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-09.jsonl`](../../artifacts/repository-index/semantics/batch-09.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-10.jsonl`](../../artifacts/repository-index/semantics/batch-10.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-11.jsonl`](../../artifacts/repository-index/semantics/batch-11.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-12.jsonl`](../../artifacts/repository-index/semantics/batch-12.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-13.jsonl`](../../artifacts/repository-index/semantics/batch-13.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-14.jsonl`](../../artifacts/repository-index/semantics/batch-14.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-15.jsonl`](../../artifacts/repository-index/semantics/batch-15.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-16.jsonl`](../../artifacts/repository-index/semantics/batch-16.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-17.jsonl`](../../artifacts/repository-index/semantics/batch-17.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-18.jsonl`](../../artifacts/repository-index/semantics/batch-18.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-19.jsonl`](../../artifacts/repository-index/semantics/batch-19.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-20.jsonl`](../../artifacts/repository-index/semantics/batch-20.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-21.jsonl`](../../artifacts/repository-index/semantics/batch-21.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-22.jsonl`](../../artifacts/repository-index/semantics/batch-22.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-23.jsonl`](../../artifacts/repository-index/semantics/batch-23.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-24.jsonl`](../../artifacts/repository-index/semantics/batch-24.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-25.jsonl`](../../artifacts/repository-index/semantics/batch-25.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-26.jsonl`](../../artifacts/repository-index/semantics/batch-26.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-27.jsonl`](../../artifacts/repository-index/semantics/batch-27.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-28.jsonl`](../../artifacts/repository-index/semantics/batch-28.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-29.jsonl`](../../artifacts/repository-index/semantics/batch-29.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-30.jsonl`](../../artifacts/repository-index/semantics/batch-30.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-31.jsonl`](../../artifacts/repository-index/semantics/batch-31.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-32.jsonl`](../../artifacts/repository-index/semantics/batch-32.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-33.jsonl`](../../artifacts/repository-index/semantics/batch-33.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-34.jsonl`](../../artifacts/repository-index/semantics/batch-34.jsonl) _(matched by name only)_
-- [`artifacts/repository-index/semantics/batch-35.jsonl`](../../artifacts/repository-index/semantics/batch-35.jsonl) _(matched by name only)_
+- [`artifacts/repository-index/branch-only-files.jsonl`](../../artifacts/repository-index/branch-only-files.jsonl) — One row per file path that never existed on main, with the newest branch holding it. · **Use:** Machine data behind docs/index/branches.
+- [`artifacts/repository-index/branches.jsonl`](../../artifacts/repository-index/branches.jsonl) — One row per remote branch: date, head, last subject, unmerged file counts and folders. · **Use:** Machine data behind docs/index/branches.
+- [`artifacts/repository-index/issues.jsonl`](../../artifacts/repository-index/issues.jsonl) — Number, title, state and date for every issue. · **Use:** Machine data behind docs/index/branches.
+- [`artifacts/repository-index/pulls.jsonl`](../../artifacts/repository-index/pulls.jsonl) — Number, title, state, dates and branch for every pull request. · **Use:** Machine data behind docs/index/branches.
+- [`artifacts/repository-index/semantics/batch-01.jsonl`](../../artifacts/repository-index/semantics/batch-01.jsonl) — File descriptions, batch 01: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-02.jsonl`](../../artifacts/repository-index/semantics/batch-02.jsonl) — File descriptions, batch 02: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-03.jsonl`](../../artifacts/repository-index/semantics/batch-03.jsonl) — File descriptions, batch 03: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-04.jsonl`](../../artifacts/repository-index/semantics/batch-04.jsonl) — File descriptions, batch 04: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-05.jsonl`](../../artifacts/repository-index/semantics/batch-05.jsonl) — File descriptions, batch 05: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-06.jsonl`](../../artifacts/repository-index/semantics/batch-06.jsonl) — File descriptions, batch 06: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-07.jsonl`](../../artifacts/repository-index/semantics/batch-07.jsonl) — File descriptions, batch 07: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-08.jsonl`](../../artifacts/repository-index/semantics/batch-08.jsonl) — File descriptions, batch 08: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-09.jsonl`](../../artifacts/repository-index/semantics/batch-09.jsonl) — File descriptions, batch 09: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-10.jsonl`](../../artifacts/repository-index/semantics/batch-10.jsonl) — File descriptions, batch 10: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-11.jsonl`](../../artifacts/repository-index/semantics/batch-11.jsonl) — File descriptions, batch 11: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-12.jsonl`](../../artifacts/repository-index/semantics/batch-12.jsonl) — File descriptions, batch 12: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-13.jsonl`](../../artifacts/repository-index/semantics/batch-13.jsonl) — File descriptions, batch 13: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-14.jsonl`](../../artifacts/repository-index/semantics/batch-14.jsonl) — File descriptions, batch 14: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-15.jsonl`](../../artifacts/repository-index/semantics/batch-15.jsonl) — File descriptions, batch 15: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-16.jsonl`](../../artifacts/repository-index/semantics/batch-16.jsonl) — File descriptions, batch 16: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-17.jsonl`](../../artifacts/repository-index/semantics/batch-17.jsonl) — File descriptions, batch 17: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-18.jsonl`](../../artifacts/repository-index/semantics/batch-18.jsonl) — File descriptions, batch 18: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-19.jsonl`](../../artifacts/repository-index/semantics/batch-19.jsonl) — File descriptions, batch 19: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-20.jsonl`](../../artifacts/repository-index/semantics/batch-20.jsonl) — File descriptions, batch 20: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-21.jsonl`](../../artifacts/repository-index/semantics/batch-21.jsonl) — File descriptions, batch 21: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-22.jsonl`](../../artifacts/repository-index/semantics/batch-22.jsonl) — File descriptions, batch 22: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-23.jsonl`](../../artifacts/repository-index/semantics/batch-23.jsonl) — File descriptions, batch 23: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-24.jsonl`](../../artifacts/repository-index/semantics/batch-24.jsonl) — File descriptions, batch 24: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-25.jsonl`](../../artifacts/repository-index/semantics/batch-25.jsonl) — File descriptions, batch 25: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-26.jsonl`](../../artifacts/repository-index/semantics/batch-26.jsonl) — File descriptions, batch 26: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-27.jsonl`](../../artifacts/repository-index/semantics/batch-27.jsonl) — File descriptions, batch 27: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-28.jsonl`](../../artifacts/repository-index/semantics/batch-28.jsonl) — File descriptions, batch 28: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-29.jsonl`](../../artifacts/repository-index/semantics/batch-29.jsonl) — File descriptions, batch 29: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-30.jsonl`](../../artifacts/repository-index/semantics/batch-30.jsonl) — File descriptions, batch 30: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-31.jsonl`](../../artifacts/repository-index/semantics/batch-31.jsonl) — File descriptions, batch 31: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-32.jsonl`](../../artifacts/repository-index/semantics/batch-32.jsonl) — File descriptions, batch 32: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-33.jsonl`](../../artifacts/repository-index/semantics/batch-33.jsonl) — File descriptions, batch 33: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-34.jsonl`](../../artifacts/repository-index/semantics/batch-34.jsonl) — File descriptions, batch 34: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-35.jsonl`](../../artifacts/repository-index/semantics/batch-35.jsonl) — File descriptions, batch 35: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
+- [`artifacts/repository-index/semantics/batch-36.jsonl`](../../artifacts/repository-index/semantics/batch-36.jsonl) — File descriptions, batch 36: one row per file with what it is, its use, projects and confidence. · **Use:** Source of the descriptions shown in the index.
 - [`artifacts/research-source-registry.json`](../../artifacts/research-source-registry.json) — Registry of research sources (internal state docs and external reports like home-service trends) with truth law and contradictions. · **Use:** provenance index for commercial research claims
 - [`artifacts/uberbond-memory-index.json`](../../artifacts/uberbond-memory-index.json) — Machine-readable Master Memory index: final goal, corpus snapshots, named initiatives, product families, platforms, stages, unresolved names. · **Use:** anti-forgetting lookup of programs and lineage
 - [`artifacts/uberbond-memory-reconciliation.json`](../../artifacts/uberbond-memory-reconciliation.json) — Memory reconciliation overlay: lineage entries like SUMMIT 100 and BLACK SKY, replaced/appended initiatives, owner-recalled unresolved program names. · **Use:** reconcile historical program names into Master Memory
 - [`artifacts/uberbond-owner-goals-2026-09-02.json`](../../artifacts/uberbond-owner-goals-2026-09-02.json) — 2026-09-02 · Owner goals capture 2026-09-02: economic north star, parallel loops, current champion offer, free-first doctrine, Genome/Wallbreaker/model/absence goals, anti-amnesia laws. · **Use:** preserve founder intent and strategic doctrine
 - [`artifacts/uberbond-total-brain-recovery-addendum.json`](../../artifacts/uberbond-total-brain-recovery-addendum.json) — Anti-amputation overlay adding recovered lineages to Total Brain: Growth Graph Expansion, Cost-Stage-Fulfill-Learn spine, Agent Mesh V1, Agent Relay Bus. · **Use:** keep recovered program lineages discoverable
 - [`artifacts/uberbond-total-brain.json`](../../artifacts/uberbond-total-brain.json) — Machine Total Brain: truth classes, economic loop, constitutional spine, product families, capability domains, model routing doctrine, named initiative families. · **Use:** no-amputation superset memory read at startup
+- [`config/repository-branch-projects.json`](../../config/repository-branch-projects.json) — Hand-written summaries of projects that exist only on unmerged branches. · **Use:** Edit here to change docs/index/branches/README.md.
+- [`config/repository-project-briefs.json`](../../config/repository-project-briefs.json) — Hand-written "what it is" and "what you use it for" text for each project page. · **Use:** Edit here to change the explanations in the atlas.
 - [`config/repository-projects.json`](../../config/repository-projects.json) — Project roster config: 76 project ids with titles and descriptions spanning North Star to infrastructure. · **Use:** canonical list of repository projects for classification
 - [`config/uberbond-cognitive-lineage.json`](../../config/uberbond-cognitive-lineage.json) — Mapping of historical program names to living cognitive organs as donors and aliases, not runtime proof. · **Use:** trace cognitive lineage of named programs
 - [`docs/memory/.do-not-delete-placeholder`](../memory/.do-not-delete-placeholder) — 68-byte placeholder file keeping docs/memory directory tracked. · **Use:** Prevents the memory directory from being removed.
@@ -236,5 +248,5 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 ## Frozen history
 
-2 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
+1 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

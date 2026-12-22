@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (584 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (588 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -115,6 +115,16 @@ Normalizes commercial outcomes, accepting cleared payment only with payment clas
 - **Imports (2):** [`payments`](../../../src/payments.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (4):** [`causal-attribution-spine`](../../../src/causal-attribution-spine.mjs), [`commercial-first-payment-packet`](../../../src/commercial-first-payment-packet.mjs), [`job-handlers`](../../../src/job-handlers.mjs), [`referral-ledger`](../../../src/overnight/distribution/referral-ledger.mjs)
 - **Tests (4):** [`commercial-outcome`](../../../tests/commercial-outcome.test.mjs), [`economic-anchor-forgery`](../../../tests/economic-anchor-forgery.test.mjs), [`partner-referral-owned-distribution`](../../../tests/overnight-distribution/partner-referral-owned-distribution.test.mjs), [`prometheus-adversarial`](../../../tests/prometheus-adversarial.test.mjs)
+
+### [`src/contra-payment-step.mjs`](../../../src/contra-payment-step.mjs)
+
+Turns an async-close decision into a Contra payment step for the founder to send. **Use:** Payment step when a buyer says yes; sends nothing itself.
+
+- **Functions (1):** `buildContraPaymentStep({ prospect = {}, decision = null, at = new Date()`
+- **Constants and re-exports (1):** `CONTRA_PAYMENT_STEP_VERSION`
+- **Imports (2):** [`uberreply-four-offer-genome`](../../../src/uberreply-four-offer-genome.mjs), [`contra-collection-readiness`](../../../src/contra-collection-readiness.mjs)
+- **Imported by (1):** [`pipeline`](../../../src/pipeline.mjs)
+- **Tests (1):** [`contra-payment-step`](../../../tests/contra-payment-step.test.mjs)
 
 ### [`src/institutional-financial-sovereignty.mjs`](../../../src/institutional-financial-sovereignty.mjs)
 
@@ -896,7 +906,7 @@ Bridges inquiry coherence findings to self-verifying sellable findings with clai
 - **Functions (5):** `claimKeyOf(finding)` · `canonicalSiteKey(website)` · `sellableFindingsFromProbe(receipt)` · `inquiryReprobeVerifier({ probe })` · `runVerifiedDefectsSale({ buyerId, websites, probe, verifyProbe = probe…)`
 - **Constants and re-exports (1):** `INQUIRY_FINDINGS_VERSION`
 - **Imports (1):** [`self-verifying-findings`](../../../src/self-verifying-findings.mjs)
-- **Imported by (1):** [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs)
+- **Imported by (2):** [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`verified-defect-evidence`](../../../src/verified-defect-evidence.mjs)
 - **Tests (1):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs)
 
 ### [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs)
@@ -916,7 +926,7 @@ Read-only public fetcher: GET only, robots.txt honored, public-address guard, sa
 - **Functions (3):** `robotsDisallows(robotsText, path)` · `inquiryLinks(html, baseUrl, limit)` · `probeInquiryPath({ website, business = null, maxPages = 5, witne…)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_PROBE_VERSION` · `PROBE_USER_AGENT`
 - **Imports (2):** [`security`](../../../src/security.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs)
-- **Imported by (3):** [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Imported by (4):** [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`pipeline`](../../../src/pipeline.mjs)
 - **Tests (1):** [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
 
 ### [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs)
@@ -957,6 +967,16 @@ Parses robots.txt and stops crawling when robots fetch fails or is malformed **U
 - **Imported by (1):** [`browser-crawler`](../../../src/browser-crawler.mjs)
 - **Tests (1):** [`core`](../../../tests/core.test.mjs)
 
+### [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs)
+
+Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. **Use:** Evidence source for outreach, off by default.
+
+- **Functions (1):** `verifiedDefectAuditItems({ website, probe, now = ()`
+- **Constants and re-exports (1):** `VERIFIED_DEFECT_EVIDENCE_VERSION`
+- **Imports (1):** [`inquiry-findings`](../../../src/inquiry-findings.mjs)
+- **Imported by (1):** [`pipeline`](../../../src/pipeline.mjs)
+- **Tests (1):** [`verified-defect-evidence`](../../../tests/verified-defect-evidence.test.mjs)
+
 ## Client engagements (Powerhouse, Contra, Halfteck)
 
 ### [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs)
@@ -966,7 +986,7 @@ Compiles Contra collection readiness states and default Contra first-cash projec
 - **Functions (3):** `compileContraCollectionReadiness(observation = null, { at = new Date()` · `summarizeContraCollectionReadiness(report = {})` · `defaultContraFirstCashProjectPlan({ priceUsd = null, currency = 'USD' } = {})`
 - **Constants and re-exports (2):** `CONTRA_COLLECTION_READINESS_VERSION` · `CONTRA_COLLECTION_STATES`
 - **Imports (2):** [`secret-patterns`](../../../src/secret-patterns.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
-- **Imported by (2):** [`contra-collection-doctor`](../../../scripts/contra-collection-doctor.mjs), [`revenue-singularity-service`](../../../src/revenue-singularity-service.mjs)
+- **Imported by (3):** [`contra-collection-doctor`](../../../scripts/contra-collection-doctor.mjs), [`contra-payment-step`](../../../src/contra-payment-step.mjs), [`revenue-singularity-service`](../../../src/revenue-singularity-service.mjs)
 - **Tests (1):** [`contra-collection-readiness`](../../../tests/contra-collection-readiness.test.mjs)
 
 ## Cash Engine Lite

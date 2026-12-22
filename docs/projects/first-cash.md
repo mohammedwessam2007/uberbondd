@@ -6,7 +6,7 @@ First-cash canary guard and packets, first payment packet, fulfilment runtime, f
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**100 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**102 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -81,7 +81,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`src/commercial-first-payment-packet.mjs`](../../src/commercial-first-payment-packet.mjs) — Owner-reviewable seven-day first-payment packet composing experiment, adapter gate, payment truth and outcome lineage with kill conditions · **Use:** prepare everything for a first payment attempt _(tested; imported by 1)_
 - [`src/consent-bridge-letter.mjs`](../../src/consent-bridge-letter.mjs) — Renders printable letters or hand-out cards with public-page evidence and invitation code; refuses without findings, sender identity or stop route · **Use:** zero-email first touch for first cash _(tested; imported by 1)_
-- [`src/contra-collection-readiness.mjs`](../../src/contra-collection-readiness.mjs) — Compiles Contra collection readiness states and default Contra first-cash project plan · **Use:** readiness to collect payment through Contra _(tested; imported by 2)_
+- [`src/contra-collection-readiness.mjs`](../../src/contra-collection-readiness.mjs) — Compiles Contra collection readiness states and default Contra first-cash project plan · **Use:** readiness to collect payment through Contra _(tested; imported by 3)_
 - [`src/delivery-transport-contract.mjs`](../../src/delivery-transport-contract.mjs) — Contract for attempting fulfillment delivery, compiling delivery events, evaluating acceptance windows and late customer events. · **Use:** Define how deliverables are handed over and acceptance timed _(tested; imported by 1)_
 - [`src/eight-hour-overdetermination-engine.mjs`](../../src/eight-hour-overdetermination-engine.mjs) — Compiles money attempts across route axes opportunity to reconciliation to plan an eight-hour overdetermined cash attempt. · **Use:** Plan many independent money routes in an eight-hour window _(tested; imported by 1)_
 - [`src/first-cash-canary-guard.mjs`](../../src/first-cash-canary-guard.mjs) — Evaluates a first-cash canary against a maximum number of qualified conversations. · **Use:** Cap the first-cash canary exposure _(imported by 2)_
@@ -144,5 +144,5 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 ## Frozen history
 
-1 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
+3 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

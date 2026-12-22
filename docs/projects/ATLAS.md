@@ -4,13 +4,13 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-This page is the model of the repository: what each of the 76 projects is, what it is for, how the projects depend on each other, how much of each is wired to a running entry point, and when each was active. It is built from 3435 per-file content judgements, the import graph and dated filenames. Open a project's own page for its files, or the [specialized indexes](../index/specialized/README.md) to look up a function, route, variable, table, job, founder idea or concept.
+This page is the model of the repository: what each of the 76 projects is, what it is for, how the projects depend on each other, how much of each is wired to a running entry point, and when each was active. It is built from 3848 per-file content judgements, the import graph and dated filenames. Open a project's own page for its files, or the [specialized indexes](../index/specialized/README.md) to look up a function, route, variable, table, job, founder idea or concept.
 
 ## 1. The shape of the whole
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1145 source modules: 393 reachable from the server/worker, 218 only from CLI commands, and 534 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1147 source modules: 400 reachable from the server/worker, 216 only from CLI commands, and 531 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -46,8 +46,8 @@ flowchart LR
   F4 -->|33| F8
   F11 -->|26| F14
   F10 -->|24| F9
+  F11 -->|23| F10
   F10 -->|23| F14
-  F11 -->|22| F10
   F6 -->|21| F14
   F13 -->|21| F8
   F14 -->|21| F9
@@ -67,6 +67,7 @@ flowchart LR
   F6 -->|11| F2
   F8 -->|11| F11
   F6 -->|10| F11
+  F10 -->|10| F11
   F14 -->|10| F11
   F13 -->|9| F11
   F14 -->|9| F6
@@ -87,12 +88,12 @@ flowchart LR
 | [Postgres, stores and migrations](data-stores.md) | 16 | 45 |
 | [OMNIA](omnia.md) | 12 | 47 |
 | [Capability Genome](capability-genome.md) | 12 | 27 |
-| [Revenue and payments (umbrella)](revenue-payments.md) | 12 | 24 |
+| [Revenue and payments (umbrella)](revenue-payments.md) | 12 | 25 |
 | [Sovereign Cognitive Continuum](sovereign-continuum.md) | 12 | 15 |
+| [Cognition ledger and economics](cognition-ledger.md) | 11 | 38 |
 | [Agent mesh and autonomy loop](agent-mesh.md) | 11 | 32 |
 | [Brain, Total Brain and Master Memory](brain-memory.md) | 11 | 25 |
 | [Infinite Opus and Frontier-Max](infinite-opus.md) | 10 | 43 |
-| [Cognition ledger and economics](cognition-ledger.md) | 10 | 37 |
 
 ## 4. Wiring: built versus connected
 
@@ -107,27 +108,27 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements.md) | 1 | 1 | 0 | 0 | 4 |
 | [Winnr](winnr.md) | 14 | 13 | 0 | 1 | 31 |
 | [Crown](crown.md) | 13 | 12 | 0 | 1 | 36 |
-| [Server core, shared utilities and test harness](core-platform.md) | 10 | 9 | 0 | 1 | 95 |
+| [Inquiry-path audits and verified defects](inquiry-audit-product.md) | 12 | 11 | 1 | 0 | 30 |
+| [Server core, shared utilities and test harness](core-platform.md) | 10 | 9 | 0 | 1 | 96 |
 | [First cash and first customer](first-cash.md) | 7 | 6 | 1 | 0 | 23 |
-| [Outreach (umbrella)](outreach.md) | 40 | 30 | 4 | 6 | 123 |
+| [Outreach (umbrella)](outreach.md) | 40 | 30 | 4 | 6 | 124 |
+| [Revenue and payments (umbrella)](revenue-payments.md) | 25 | 17 | 0 | 8 | 64 |
 | [Prospecting and lead generation](prospecting-leadgen.md) | 40 | 27 | 0 | 13 | 69 |
-| [Revenue and payments (umbrella)](revenue-payments.md) | 24 | 16 | 0 | 8 | 63 |
+| [UberReply, replies and async closing](reply-closing.md) | 12 | 8 | 1 | 3 | 32 |
 | [Infinite Opus and Frontier-Max](infinite-opus.md) | 31 | 20 | 2 | 9 | 85 |
-| [Inquiry-path audits and verified defects](inquiry-audit-product.md) | 11 | 7 | 3 | 1 | 28 |
 | [DNS, domains and fleet](dns-domains.md) | 19 | 12 | 2 | 5 | 43 |
 | [Cognition ledger and economics](cognition-ledger.md) | 13 | 8 | 3 | 2 | 56 |
 | [Global green lane and free routing](green-lane.md) | 13 | 8 | 0 | 5 | 28 |
 | [Jev and UberLit](jev-uberlit.md) | 17 | 10 | 4 | 3 | 41 |
 | [UberMail and UberDoso](ubermail-uberdoso.md) | 17 | 10 | 2 | 5 | 38 |
-| [UberReply, replies and async closing](reply-closing.md) | 12 | 7 | 1 | 4 | 29 |
 | [Sovereign Cognitive Continuum](sovereign-continuum.md) | 22 | 12 | 7 | 3 | 56 |
+| [Offers, services and fulfilment](offers-fulfilment.md) | 13 | 6 | 0 | 7 | 28 |
 | [Command center and founder console](command-center.md) | 13 | 6 | 3 | 4 | 37 |
 | [OpenRouter and Open Model Universe](model-routing.md) | 22 | 10 | 6 | 6 | 82 |
 | [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md) | 11 | 5 | 2 | 4 | 26 |
 | [Economic reliability and wealth engines](economic-engines.md) | 29 | 13 | 1 | 15 | 41 |
 | [Sovereign Option and Outcome Forecast Engine](forecast-engine.md) | 9 | 4 | 0 | 5 | 29 |
-| [Inboxes, placement and reputation](inboxes-placement.md) | 15 | 6 | 0 | 9 | 40 |
-| [Offers, services and fulfilment](offers-fulfilment.md) | 13 | 5 | 0 | 8 | 27 |
+| [Inboxes, placement and reputation](inboxes-placement.md) | 15 | 6 | 0 | 9 | 41 |
 | [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) | 14 | 5 | 1 | 8 | 42 |
 | [Consent, authority, proof and effect ledgers](authority-evidence.md) | 15 | 5 | 3 | 7 | 105 |
 | [OMNIA](omnia.md) | 52 | 16 | 3 | 33 | 60 |
@@ -135,7 +136,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Platform deployment and providers](platform-deploy.md) | 7 | 2 | 0 | 5 | 41 |
 | [Agent mesh and autonomy loop](agent-mesh.md) | 40 | 11 | 17 | 12 | 164 |
 | [AI employees and Avengers](ai-employees.md) | 11 | 3 | 8 | 0 | 28 |
-| [Postgres, stores and migrations](data-stores.md) | 11 | 3 | 3 | 5 | 110 |
+| [Postgres, stores and migrations](data-stores.md) | 11 | 3 | 3 | 5 | 111 |
 | [Relays (ChatGPT, Claude, cloud, GitHub)](relay.md) | 15 | 4 | 3 | 8 | 43 |
 | [Distribution OS and channels](distribution-os.md) | 15 | 4 | 0 | 11 | 17 |
 | [Wallbreaker](wallbreaker.md) | 4 | 1 | 2 | 1 | 11 |
@@ -175,78 +176,78 @@ Projects with source modules, ordered by the share reachable from the server/wor
 
 Count of dated files per month (dates come from filenames). Blank means no dated file that month.
 
-| Project | 26-08 | 26-09 | 26-10 |
-|---|---:|---:|---:|
-| [Distribution OS and channels](distribution-os.md) | 13 | 2 |  |
-| [Outreach (umbrella)](outreach.md) | 7 | 29 | 65 |
-| [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) | 2 | 15 | 2 |
-| [First cash and first customer](first-cash.md) | 3 | 17 | 15 |
-| [Inquiry-path audits and verified defects](inquiry-audit-product.md) | 3 |  | 5 |
-| [Offers, services and fulfilment](offers-fulfilment.md) | 6 | 2 | 6 |
-| [Prospecting and lead generation](prospecting-leadgen.md) | 10 | 4 | 19 |
-| [Agent mesh and autonomy loop](agent-mesh.md) | 6 | 2 | 3 |
-| [Consent, authority, proof and effect ledgers](authority-evidence.md) | 1 | 1 | 16 |
-| [Handoffs and checkpoints](handoffs-checkpoints.md) | 8 | 40 | 19 |
-| [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](historical-lineage.md) | 3 | 5 |  |
-| [OMNIA](omnia.md) | 1 |  |  |
-| [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md) | 10 |  |  |
-| [Relays (ChatGPT, Claude, cloud, GitHub)](relay.md) | 5 |  | 1 |
-| [Self-maintainer, constitution and recursive governance](self-maintainer.md) | 1 | 4 | 1 |
-| [Kilimanjaro and founder absence](kilimanjaro.md) | 10 | 2 |  |
-| [Prometheus](prometheus.md) | 1 |  |  |
-| [Readiness, reachability and coverage audits](readiness-audits.md) | 3 | 29 | 9 |
-| [Work, Astra and Sol sessions](work-astra-sol.md) | 7 | 12 | 13 |
-| [Night Shift, Nightfall and overnight lanes](night.md) | 13 | 54 |  |
-| [Capability Genome](capability-genome.md) | 6 | 16 | 11 |
-| [Revenue and payments (umbrella)](revenue-payments.md) | 4 | 16 | 8 |
-| [Skills, plugins and Task Observer](skills-plugins.md) | 4 | 2 | 1 |
-| [AI employees and Avengers](ai-employees.md) | 1 | 4 |  |
-| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) | 4 | 5 | 9 |
-| [Brain, Total Brain and Master Memory](brain-memory.md) | 2 | 8 | 4 |
-| [Cash Engine Lite](lite-cash-engine.md) | 1 |  |  |
-| [Platform deployment and providers](platform-deploy.md) | 1 | 11 | 14 |
-| [Economic reliability and wealth engines](economic-engines.md) | 1 | 2 | 3 |
-| [OpenRouter and Open Model Universe](model-routing.md) | 1 | 38 | 5 |
-| [Global green lane and free routing](green-lane.md) |  | 1 | 13 |
-| [UberReply, replies and async closing](reply-closing.md) |  | 5 | 7 |
-| [UberMind](ubermind.md) |  | 3 | 48 |
-| [Frontier intelligence runtime](frontier.md) |  | 13 |  |
-| [Gamechanger mesh and frontier sensing](gamechanger.md) |  | 2 |  |
-| [GENESIS, GENESIS2 and Ontogenesis](genesis.md) |  | 26 | 2 |
-| [APOTHEOSIS and orchestration checkpoints](apotheosis-orchestration.md) |  | 9 |  |
-| [Cognition ledger and economics](cognition-ledger.md) |  | 16 | 18 |
-| [Command center and founder console](command-center.md) |  | 7 | 2 |
-| [Postgres, stores and migrations](data-stores.md) |  | 3 | 17 |
-| [Neural Exocortex and Connectome](neural-exocortex.md) |  | 2 |  |
-| [Sovereign Cognitive Continuum](sovereign-continuum.md) |  | 3 |  |
-| [C21 and ASI evidence tribunals](c21-asi-evidence.md) |  | 8 |  |
-| [Semantic closure and execution-leaf kernel](semantic-closure.md) |  | 5 | 1 |
-| [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md) |  | 5 | 15 |
-| [DNS, domains and fleet](dns-domains.md) |  | 7 | 4 |
-| [Inboxes, placement and reputation](inboxes-placement.md) |  | 4 | 10 |
-| [NULLSTAR Omega](nullstar.md) |  | 2 |  |
-| [Reasoning architecture and evaluation](reasoning-lab.md) |  | 7 | 2 |
-| [Sovereign self-host stack](sovereign-selfhost.md) |  | 2 |  |
-| [Jev and UberLit](jev-uberlit.md) |  | 18 | 17 |
-| [Million-branch ideation and Wormhole](million-wormhole.md) |  | 2 |  |
-| [Omega private-evidence lab and canaries](omega-lab.md) |  | 74 |  |
-| [Personal Civilization Engine](personal-civilization.md) |  | 1 |  |
-| [UberMail and UberDoso](ubermail-uberdoso.md) |  | 5 |  |
-| [UberCel, UberCloud and UberOcean](ubercel-cloud.md) |  | 4 |  |
-| [Founder 890 moonshots](moonshot-890.md) |  | 47 | 5 |
-| [Temporal Foundry and timeline topology](temporal-foundry.md) |  | 1 |  |
-| [UberWatt and energy-compute mesh](uberwatt.md) |  | 2 |  |
-| [Wallbreaker](wallbreaker.md) |  | 1 |  |
-| [UberWarm and UberWarm2](uberwarm.md) |  | 1 | 37 |
-| [APEX campaigns](apex.md) |  | 8 |  |
-| [Crown](crown.md) |  | 17 | 9 |
-| [Infinite Opus and Frontier-Max](infinite-opus.md) |  | 84 | 26 |
-| [Wessam Singularity](wessam-singularity.md) |  | 2 |  |
-| [Server core, shared utilities and test harness](core-platform.md) |  | 2 | 2 |
-| [Winnr](winnr.md) |  |  | 32 |
-| [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements.md) |  |  | 25 |
-| [PHOENIX](phoenix.md) |  |  | 40 |
-| [Quant research lab](quant-lab.md) |  |  | 1 |
+| Project | 26-07 | 26-08 | 26-09 | 26-10 |
+|---|---:|---:|---:|---:|
+| [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](historical-lineage.md) | 1 | 10 | 28 | 10 |
+| [Distribution OS and channels](distribution-os.md) |  | 13 | 2 |  |
+| [Outreach (umbrella)](outreach.md) |  | 7 | 29 | 65 |
+| [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) |  | 2 | 15 | 2 |
+| [First cash and first customer](first-cash.md) |  | 3 | 17 | 15 |
+| [Inquiry-path audits and verified defects](inquiry-audit-product.md) |  | 3 |  | 5 |
+| [Offers, services and fulfilment](offers-fulfilment.md) |  | 6 | 2 | 6 |
+| [Prospecting and lead generation](prospecting-leadgen.md) |  | 10 | 4 | 19 |
+| [Agent mesh and autonomy loop](agent-mesh.md) |  | 6 | 2 | 3 |
+| [Consent, authority, proof and effect ledgers](authority-evidence.md) |  | 1 | 1 | 16 |
+| [Handoffs and checkpoints](handoffs-checkpoints.md) |  | 8 | 40 | 19 |
+| [OMNIA](omnia.md) |  | 1 |  |  |
+| [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md) |  | 10 |  |  |
+| [Relays (ChatGPT, Claude, cloud, GitHub)](relay.md) |  | 5 |  | 1 |
+| [Self-maintainer, constitution and recursive governance](self-maintainer.md) |  | 1 | 4 | 1 |
+| [Kilimanjaro and founder absence](kilimanjaro.md) |  | 10 | 2 |  |
+| [Prometheus](prometheus.md) |  | 1 |  |  |
+| [Readiness, reachability and coverage audits](readiness-audits.md) |  | 3 | 29 | 9 |
+| [Work, Astra and Sol sessions](work-astra-sol.md) |  | 7 | 12 | 13 |
+| [Night Shift, Nightfall and overnight lanes](night.md) |  | 13 | 54 |  |
+| [Capability Genome](capability-genome.md) |  | 6 | 16 | 11 |
+| [Revenue and payments (umbrella)](revenue-payments.md) |  | 4 | 16 | 8 |
+| [Skills, plugins and Task Observer](skills-plugins.md) |  | 4 | 2 | 1 |
+| [AI employees and Avengers](ai-employees.md) |  | 1 | 4 |  |
+| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) |  | 4 | 5 | 9 |
+| [Brain, Total Brain and Master Memory](brain-memory.md) |  | 2 | 8 | 4 |
+| [Cash Engine Lite](lite-cash-engine.md) |  | 1 |  |  |
+| [Platform deployment and providers](platform-deploy.md) |  | 1 | 11 | 14 |
+| [Economic reliability and wealth engines](economic-engines.md) |  | 1 | 2 | 3 |
+| [OpenRouter and Open Model Universe](model-routing.md) |  | 1 | 38 | 5 |
+| [Global green lane and free routing](green-lane.md) |  |  | 1 | 13 |
+| [UberReply, replies and async closing](reply-closing.md) |  |  | 5 | 7 |
+| [UberMind](ubermind.md) |  |  | 3 | 48 |
+| [Frontier intelligence runtime](frontier.md) |  |  | 13 |  |
+| [Gamechanger mesh and frontier sensing](gamechanger.md) |  |  | 2 |  |
+| [GENESIS, GENESIS2 and Ontogenesis](genesis.md) |  |  | 26 | 2 |
+| [APOTHEOSIS and orchestration checkpoints](apotheosis-orchestration.md) |  |  | 9 |  |
+| [Cognition ledger and economics](cognition-ledger.md) |  |  | 16 | 18 |
+| [Command center and founder console](command-center.md) |  |  | 7 | 2 |
+| [Postgres, stores and migrations](data-stores.md) |  |  | 3 | 17 |
+| [Neural Exocortex and Connectome](neural-exocortex.md) |  |  | 2 |  |
+| [Sovereign Cognitive Continuum](sovereign-continuum.md) |  |  | 3 |  |
+| [C21 and ASI evidence tribunals](c21-asi-evidence.md) |  |  | 8 |  |
+| [Semantic closure and execution-leaf kernel](semantic-closure.md) |  |  | 5 | 1 |
+| [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md) |  |  | 5 | 15 |
+| [DNS, domains and fleet](dns-domains.md) |  |  | 7 | 4 |
+| [Inboxes, placement and reputation](inboxes-placement.md) |  |  | 4 | 10 |
+| [NULLSTAR Omega](nullstar.md) |  |  | 2 |  |
+| [Reasoning architecture and evaluation](reasoning-lab.md) |  |  | 7 | 2 |
+| [Sovereign self-host stack](sovereign-selfhost.md) |  |  | 2 |  |
+| [Jev and UberLit](jev-uberlit.md) |  |  | 18 | 17 |
+| [Million-branch ideation and Wormhole](million-wormhole.md) |  |  | 2 |  |
+| [Omega private-evidence lab and canaries](omega-lab.md) |  |  | 74 |  |
+| [Personal Civilization Engine](personal-civilization.md) |  |  | 1 |  |
+| [UberMail and UberDoso](ubermail-uberdoso.md) |  |  | 5 |  |
+| [UberCel, UberCloud and UberOcean](ubercel-cloud.md) |  |  | 4 |  |
+| [Founder 890 moonshots](moonshot-890.md) |  |  | 47 | 5 |
+| [Temporal Foundry and timeline topology](temporal-foundry.md) |  |  | 1 |  |
+| [UberWatt and energy-compute mesh](uberwatt.md) |  |  | 2 |  |
+| [Wallbreaker](wallbreaker.md) |  |  | 1 |  |
+| [UberWarm and UberWarm2](uberwarm.md) |  |  | 1 | 37 |
+| [APEX campaigns](apex.md) |  |  | 8 |  |
+| [Crown](crown.md) |  |  | 17 | 9 |
+| [Infinite Opus and Frontier-Max](infinite-opus.md) |  |  | 84 | 26 |
+| [Wessam Singularity](wessam-singularity.md) |  |  | 2 |  |
+| [Server core, shared utilities and test harness](core-platform.md) |  |  | 2 | 2 |
+| [Winnr](winnr.md) |  |  |  | 32 |
+| [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements.md) |  |  |  | 25 |
+| [PHOENIX](phoenix.md) |  |  |  | 40 |
+| [Quant research lab](quant-lab.md) |  |  |  | 1 |
 
 ## 6. Every project, explained
 
@@ -308,7 +309,7 @@ The repository's own memory and self-model: a cognitive graph of organs with typ
 
 **Used for:** Reconstructing the whole organism before narrowing to a task; the brain packet you run at startup comes from here.
 
-_228 files · 24 source modules: 3 reachable from the server/worker, 7 only from CLI commands, 14 from no entry point. 69 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, PHOENIX, GENESIS, GENESIS2 and Ontogenesis, Opportunity factory, Event Horizon and World Brain, Capability Genome · relied on by: PHOENIX, Readiness, reachability and coverage audits, Uber Socket, Command center and founder console, GENESIS, GENESIS2 and Ontogenesis_
+_238 files · 24 source modules: 3 reachable from the server/worker, 7 only from CLI commands, 14 from no entry point. 69 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, PHOENIX, GENESIS, GENESIS2 and Ontogenesis, Opportunity factory, Event Horizon and World Brain, Capability Genome · relied on by: PHOENIX, Readiness, reachability and coverage audits, Uber Socket, Command center and founder console, GENESIS, GENESIS2 and Ontogenesis_
 
 #### [Handoffs and checkpoints](handoffs-checkpoints.md)
 
@@ -332,7 +333,7 @@ The record of earlier named programs: Everest, SUMMIT 100, BLACK SKY, Reality Ac
 
 **Used for:** Not forgetting what older programs donated, and seeing honest closure verdicts such as NIGHT-10 meeting 9 of 11 obligations.
 
-_29 files · No source modules of its own (records and data, no source modules). 3 tests · active 2026-08 to 2026-09_
+_76 files · No source modules of its own (records and data, no source modules). 3 tests · active 2026-07 to 2026-10_
 
 #### [Work, Astra and Sol sessions](work-astra-sol.md)
 
@@ -340,7 +341,7 @@ The prompts, bootstraps and packet queues that drive GPT Work, Astra and Sol ses
 
 **Used for:** Starting a working session for another assistant with the right mission and reporting format.
 
-_42 files · No source modules of its own (doctrine and plans, no source modules). 0 tests · active 2026-08 to 2026-10_
+_66 files · No source modules of its own (records and data, no source modules). 0 tests · active 2026-08 to 2026-10 · builds on: Cognition ledger and economics_
 
 ### 3. Invention and frontier
 
@@ -358,7 +359,7 @@ Your 890 original ideas as an immutable, hash-verified corpus in ten shards, plu
 
 **Used for:** Retrieving any original idea exactly, and choosing which shared building blocks to construct first. Source-complete does not mean realized.
 
-_146 files · 16 source modules: 0 reachable from the server/worker, 6 only from CLI commands, 10 from no entry point. 26 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, GENESIS, GENESIS2 and Ontogenesis, Sovereign Option and Outcome Forecast Engine, OMNIA, Personal Civilization Engine · relied on by: GENESIS, GENESIS2 and Ontogenesis, Temporal Foundry and timeline topology_
+_148 files · 16 source modules: 0 reachable from the server/worker, 6 only from CLI commands, 10 from no entry point. 26 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, GENESIS, GENESIS2 and Ontogenesis, Sovereign Option and Outcome Forecast Engine, OMNIA, Personal Civilization Engine · relied on by: GENESIS, GENESIS2 and Ontogenesis, Temporal Foundry and timeline topology_
 
 #### [Gamechanger mesh and frontier sensing](gamechanger.md)
 
@@ -608,7 +609,7 @@ The shared truth plumbing nearly everything imports: one vocabulary for external
 
 **Used for:** Making every claim traceable and every side effect counted. It is the most depended-on project in the repository.
 
-_269 files · 15 source modules: 5 reachable from the server/worker, 3 only from CLI commands, 7 from no entry point. 105 tests · active 2026-08 to 2026-10 · builds on: Inboxes, placement and reputation, Platform deployment and providers · relied on by: Brain, Total Brain and Master Memory, Omega private-evidence lab and canaries, GENESIS, GENESIS2 and Ontogenesis, Capability Genome, Self-maintainer, constitution and recursive governance_
+_270 files · 15 source modules: 5 reachable from the server/worker, 3 only from CLI commands, 7 from no entry point. 105 tests · active 2026-08 to 2026-10 · builds on: Inboxes, placement and reputation, Platform deployment and providers · relied on by: Brain, Total Brain and Master Memory, Omega private-evidence lab and canaries, GENESIS, GENESIS2 and Ontogenesis, Capability Genome, Self-maintainer, constitution and recursive governance_
 
 #### [Readiness, reachability and coverage audits](readiness-audits.md)
 
@@ -616,7 +617,7 @@ The self-honesty tools: a capability inventory with statuses, a no-drop coverage
 
 **Used for:** Knowing what is actually implemented, reachable and regenerable, as opposed to documented.
 
-_267 files · 14 source modules: 3 reachable from the server/worker, 3 only from CLI commands, 8 from no entry point. 82 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Capability Genome, Economic reliability and wealth engines, Self-maintainer, constitution and recursive governance, Semantic closure and execution-leaf kernel · relied on by: Semantic closure and execution-leaf kernel, Command center and founder console, NULLSTAR Omega, Agent mesh and autonomy loop, C21 and ASI evidence tribunals_
+_270 files · 14 source modules: 3 reachable from the server/worker, 3 only from CLI commands, 8 from no entry point. 82 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Capability Genome, Economic reliability and wealth engines, Self-maintainer, constitution and recursive governance, Semantic closure and execution-leaf kernel · relied on by: Semantic closure and execution-leaf kernel, Command center and founder console, NULLSTAR Omega, Agent mesh and autonomy loop, C21 and ASI evidence tribunals_
 
 ### 9. Email infrastructure
 
@@ -650,7 +651,7 @@ Inbox supply and quality: an IMAP reader, adapters for mailbox vendors with appr
 
 **Used for:** Reading replies and knowing whether mail lands in the inbox or spam.
 
-_108 files · 15 source modules: 6 reachable from the server/worker, 0 only from CLI commands, 9 from no entry point. 40 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, DNS, domains and fleet, Server core, shared utilities and test harness, UberMail and UberDoso, Outreach (umbrella) · relied on by: Winnr, Outreach (umbrella), Platform deployment and providers, UberWarm and UberWarm2, Agent mesh and autonomy loop_
+_109 files · 15 source modules: 6 reachable from the server/worker, 0 only from CLI commands, 9 from no entry point. 41 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, DNS, domains and fleet, Server core, shared utilities and test harness, UberMail and UberDoso, Outreach (umbrella) · relied on by: Winnr, Outreach (umbrella), Platform deployment and providers, UberWarm and UberWarm2, Agent mesh and autonomy loop_
 
 #### [DNS, domains and fleet](dns-domains.md)
 
@@ -668,7 +669,7 @@ The outreach core: route policy and approval governance, canonical send eligibil
 
 **Used for:** Deciding whether a specific contact may be messaged, and sending only through that gate. The most server-wired commercial project.
 
-_382 files · 40 source modules: 30 reachable from the server/worker, 4 only from CLI commands, 6 from no entry point. 123 tests · active 2026-08 to 2026-10 · builds on: Prospecting and lead generation, Global green lane and free routing, DNS, domains and fleet, UberReach, UberOutbound and UberLaunch, OMNIA · relied on by: Server core, shared utilities and test harness, Distribution OS and channels, Global green lane and free routing, OMNIA, UberReach, UberOutbound and UberLaunch_
+_384 files · 40 source modules: 30 reachable from the server/worker, 4 only from CLI commands, 6 from no entry point. 124 tests · active 2026-08 to 2026-10 · builds on: Prospecting and lead generation, Global green lane and free routing, DNS, domains and fleet, UberReach, UberOutbound and UberLaunch, OMNIA · relied on by: Server core, shared utilities and test harness, Distribution OS and channels, Global green lane and free routing, OMNIA, UberReach, UberOutbound and UberLaunch_
 
 #### [Prospecting and lead generation](prospecting-leadgen.md)
 
@@ -692,7 +693,7 @@ What happens after someone answers: four offer lanes with fit scoring, the prewo
 
 **Used for:** Closing without meetings by default, with every real human reply handled by you personally.
 
-_75 files · 12 source modules: 7 reachable from the server/worker, 1 only from CLI commands, 4 from no entry point. 29 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, UberReach, UberOutbound and UberLaunch, Cognition ledger and economics, Server core, shared utilities and test harness, Economic reliability and wealth engines · relied on by: Outreach (umbrella), Revenue Singularity, Constellation and G-SPOT, Prospecting and lead generation, UberReach, UberOutbound and UberLaunch, Server core, shared utilities and test harness_
+_79 files · 12 source modules: 8 reachable from the server/worker, 1 only from CLI commands, 3 from no entry point. 32 tests · active 2026-09 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, UberReach, UberOutbound and UberLaunch, Cognition ledger and economics, Server core, shared utilities and test harness, Economic reliability and wealth engines · relied on by: Outreach (umbrella), Revenue Singularity, Constellation and G-SPOT, Prospecting and lead generation, UberReach, UberOutbound and UberLaunch, Server core, shared utilities and test harness_
 
 #### [Distribution OS and channels](distribution-os.md)
 
@@ -710,7 +711,7 @@ Payment truth: reconciliation of cleared payments, refunds and renewals, Lemon S
 
 **Used for:** Knowing what money has actually cleared, never counting a link or an invoice as revenue.
 
-_159 files · 24 source modules: 16 reachable from the server/worker, 0 only from CLI commands, 8 from no entry point. 63 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Postgres, stores and migrations, Economic reliability and wealth engines, Server core, shared utilities and test harness, Distribution OS and channels · relied on by: First cash and first customer, Revenue Singularity, Constellation and G-SPOT, Agent mesh and autonomy loop, Economic reliability and wealth engines, Command center and founder console_
+_168 files · 25 source modules: 17 reachable from the server/worker, 0 only from CLI commands, 8 from no entry point. 64 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Postgres, stores and migrations, Economic reliability and wealth engines, Client engagements (Powerhouse, Contra, Halfteck), Server core, shared utilities and test harness · relied on by: First cash and first customer, Revenue Singularity, Constellation and G-SPOT, Agent mesh and autonomy loop, Economic reliability and wealth engines, Outreach (umbrella)_
 
 #### [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md)
 
@@ -734,7 +735,7 @@ What is sold and how it is delivered: offer packets with deliverables, exclusion
 
 **Used for:** Defining the offer and tracking a paid order to accepted delivery.
 
-_82 files · 13 source modules: 5 reachable from the server/worker, 0 only from CLI commands, 8 from no entry point. 27 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Server core, shared utilities and test harness, UberReply, replies and async closing, Revenue Singularity, Constellation and G-SPOT, Revenue and payments (umbrella) · relied on by: First cash and first customer, Command center and founder console, Inquiry-path audits and verified defects, Revenue Singularity, Constellation and G-SPOT, Kilimanjaro and founder absence_
+_83 files · 13 source modules: 6 reachable from the server/worker, 0 only from CLI commands, 7 from no entry point. 28 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Server core, shared utilities and test harness, UberReply, replies and async closing, Revenue Singularity, Constellation and G-SPOT, Revenue and payments (umbrella) · relied on by: First cash and first customer, Command center and founder console, Inquiry-path audits and verified defects, Revenue Singularity, Constellation and G-SPOT, Kilimanjaro and founder absence_
 
 #### [Economic reliability and wealth engines](economic-engines.md)
 
@@ -742,7 +743,7 @@ Economic reasoning tools: founder outcome missions, a reliability engine that ra
 
 **Used for:** Choosing which money path to work on next and avoiding false redundancy.
 
-_102 files · 29 source modules: 13 reachable from the server/worker, 1 only from CLI commands, 15 from no entry point. 41 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Opportunity factory, Event Horizon and World Brain, Revenue and payments (umbrella), Postgres, stores and migrations, Server core, shared utilities and test harness · relied on by: Agent mesh and autonomy loop, Readiness, reachability and coverage audits, Revenue and payments (umbrella), Command center and founder console, Kilimanjaro and founder absence_
+_105 files · 29 source modules: 13 reachable from the server/worker, 1 only from CLI commands, 15 from no entry point. 41 tests · active 2026-08 to 2026-10 · builds on: Consent, authority, proof and effect ledgers, Opportunity factory, Event Horizon and World Brain, Revenue and payments (umbrella), Postgres, stores and migrations, Server core, shared utilities and test harness · relied on by: Agent mesh and autonomy loop, Readiness, reachability and coverage audits, Revenue and payments (umbrella), Command center and founder console, Kilimanjaro and founder absence_
 
 #### [Inquiry-path audits and verified defects](inquiry-audit-product.md)
 
@@ -750,7 +751,7 @@ The original product: a website lead-path audit. A robots-respecting crawler and
 
 **Used for:** Producing verified problem evidence for a prospect; it is both a sellable audit and the proof used in first touches.
 
-_88 files · 11 source modules: 7 reachable from the server/worker, 3 only from CLI commands, 1 from no entry point. 28 tests · active 2026-08 to 2026-10 · builds on: Server core, shared utilities and test harness, Consent, authority, proof and effect ledgers, Offers, services and fulfilment, Postgres, stores and migrations, Outreach (umbrella) · relied on by: Server core, shared utilities and test harness, Outreach (umbrella), Distribution OS and channels, Cash Engine Lite, Capability Genome_
+_92 files · 12 source modules: 11 reachable from the server/worker, 1 only from CLI commands, 0 from no entry point. 30 tests · active 2026-08 to 2026-10 · builds on: Server core, shared utilities and test harness, Consent, authority, proof and effect ledgers, Offers, services and fulfilment, Postgres, stores and migrations, Outreach (umbrella) · relied on by: Outreach (umbrella), Server core, shared utilities and test harness, Distribution OS and channels, Cash Engine Lite, Capability Genome_
 
 #### [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements.md)
 
@@ -758,7 +759,7 @@ Records about specific counterparties: Powerhouse proof rechecks and scope, a dr
 
 **Used for:** The exact state of each real prospect or supplier conversation. The Contra project is a draft, not created or sent.
 
-_36 files · 1 source modules: 1 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. 4 tests · active 2026-10 · builds on: Consent, authority, proof and effect ledgers, Server core, shared utilities and test harness · relied on by: Revenue Singularity, Constellation and G-SPOT_
+_36 files · 1 source modules: 1 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. 4 tests · active 2026-10 · builds on: Consent, authority, proof and effect ledgers, Server core, shared utilities and test harness · relied on by: Revenue Singularity, Constellation and G-SPOT, Revenue and payments (umbrella)_
 
 #### [Cash Engine Lite](lite-cash-engine.md)
 
@@ -784,7 +785,7 @@ The market-sensing spine: a source-neutral signal schema with evidence classes, 
 
 **Used for:** Turning world observations into candidate opportunities. All ten modules are wired into the server.
 
-_74 files · 10 source modules: 10 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. 25 tests · active 2026-08 · builds on: Consent, authority, proof and effect ledgers, Opportunity factory, Event Horizon and World Brain, Command center and founder console, Offers, services and fulfilment, Readiness, reachability and coverage audits · relied on by: Agent mesh and autonomy loop, Command center and founder console, Night Shift, Nightfall and overnight lanes_
+_76 files · 10 source modules: 10 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. 25 tests · active 2026-08 · builds on: Consent, authority, proof and effect ledgers, Opportunity factory, Event Horizon and World Brain, Command center and founder console, Offers, services and fulfilment, Readiness, reachability and coverage audits · relied on by: Agent mesh and autonomy loop, Command center and founder console, Night Shift, Nightfall and overnight lanes_
 
 #### [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md)
 
@@ -860,7 +861,7 @@ Persistence: JSON and Postgres stores implementing every collection with reserva
 
 **Used for:** Where all durable state lives; nearly every runtime project writes through it.
 
-_204 files · 11 source modules: 3 reachable from the server/worker, 3 only from CLI commands, 5 from no entry point. 110 tests · active 2026-09 to 2026-10 · builds on: Server core, shared utilities and test harness, Agent mesh and autonomy loop, Outreach (umbrella), Platform deployment and providers · relied on by: Server core, shared utilities and test harness, Agent mesh and autonomy loop, Command center and founder console, Winnr, Infinite Opus and Frontier-Max_
+_205 files · 11 source modules: 3 reachable from the server/worker, 3 only from CLI commands, 5 from no entry point. 111 tests · active 2026-09 to 2026-10 · builds on: Server core, shared utilities and test harness, Agent mesh and autonomy loop, Outreach (umbrella), Platform deployment and providers · relied on by: Server core, shared utilities and test harness, Agent mesh and autonomy loop, Command center and founder console, Winnr, Infinite Opus and Frontier-Max_
 
 #### [Platform deployment and providers](platform-deploy.md)
 
@@ -876,7 +877,7 @@ The shared base: server and worker entry points, central config with startup val
 
 **Used for:** The foundation every other project stands on.
 
-_151 files · 10 source modules: 9 reachable from the server/worker, 0 only from CLI commands, 1 from no entry point. 95 tests · active 2026-09 to 2026-10 · builds on: Infinite Opus and Frontier-Max, Outreach (umbrella), Prospecting and lead generation, Jev and UberLit, Winnr · relied on by: Inquiry-path audits and verified defects, Prospecting and lead generation, Agent mesh and autonomy loop, Infinite Opus and Frontier-Max, Outreach (umbrella)_
+_152 files · 10 source modules: 9 reachable from the server/worker, 0 only from CLI commands, 1 from no entry point. 96 tests · active 2026-09 to 2026-10 · builds on: Infinite Opus and Frontier-Max, Outreach (umbrella), Prospecting and lead generation, Jev and UberLit, Winnr · relied on by: Inquiry-path audits and verified defects, Prospecting and lead generation, Agent mesh and autonomy loop, Infinite Opus and Frontier-Max, Outreach (umbrella)_
 
 ### 15. Side programs
 

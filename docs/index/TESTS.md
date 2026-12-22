@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1409 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1414 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,18 +15,18 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 211
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 212
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
 - [Governance, authority and proof](#governance-authority-and-proof) — 64
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 93
-- [Outreach and distribution](#outreach-and-distribution) — 125
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 117
+- [Outreach and distribution](#outreach-and-distribution) — 127
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 118
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 33
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 144
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 29
+- [Core and uncategorised](#core-and-uncategorised) — 30
 
 ## North Star and life systems
 
@@ -153,7 +153,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`phoenix-ten-wave-intake.test.mjs`](../../tests/phoenix-ten-wave-intake.test.mjs) — Tests phoenix-ten-wave-intake (6 tests — e.g. "real 243 GitHub observations feed current measured Capability Genome with zero authority")
 - [`phoenix-ten-wave-mission-compiler.test.mjs`](../../tests/phoenix-ten-wave-mission-compiler.test.mjs) — Tests phoenix-ten-wave-mission-compiler, phoenix-cos-operator (4 tests — e.g. "source-backed wave summary preserves 1560 proposals and acknowledges missing 1–2 originals")
 - [`phoenix-ten-wave-query.test.mjs`](../../tests/phoenix-ten-wave-query.test.mjs) — Tests PHOENIX ten-wave query script returns bounded source-pinned pointers deterministically with zero authority. · **Use:** Validate PHOENIX research query CLI
-- [`repository-index.test.mjs`](../../tests/repository-index.test.mjs) — Tests repository-index (7 tests — e.g. "names normalise across code and document conventions")
+- [`repository-index.test.mjs`](../../tests/repository-index.test.mjs) — Tests repository-index-specialized, repository-index-branches, repository-find (11 tests — e.g. "names normalise across code and document conventions")
 - [`repository-memory-ingestion-law.test.mjs`](../../tests/repository-memory-ingestion-law.test.mjs) — Tests repository-memory-ingestion-law (3 tests — e.g. "material memory ingestion binds provenance date authority digest decisions contradictions and supersession links")
 - [`uberbond-atlas-stream-writer.test.mjs`](../../tests/uberbond-atlas-stream-writer.test.mjs) — Tests uberbond-atlas-stream-writer (9 tests — e.g. "clean JSON preserves content, order and pretty-print structure")
 - [`uberbond-brain-bootstrap.test.mjs`](../../tests/uberbond-brain-bootstrap.test.mjs) — Tests uberbond-brain-bootstrap, uberbond-brain-context (14 tests — e.g. "one-command loader validates actual bootstrap, reconciled memory, and external capability pack into a zero-effect startup packet")
@@ -478,6 +478,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`pipeline-domain-mailbox-gate.test.mjs`](../../tests/pipeline-domain-mailbox-gate.test.mjs) — Tests pipeline, store, sending-domain-registry (3 tests — e.g. "production-default gate denies a connected account without canonical domain/mailbox/workspace linkage")
 - [`pipeline-smtp-fleet.test.mjs`](../../tests/pipeline-smtp-fleet.test.mjs) — Tests store, pipeline, uberfleet (2 tests — e.g. "SMTP relay canary traverses governance and authoritative effect gate exactly once")
 - [`pipeline-v9-admission.test.mjs`](../../tests/pipeline-v9-admission.test.mjs) — Tests pipeline, store, kernel (6 tests — e.g. "v9AdmissionRequired defaults to false: sends proceed exactly as before, V9 is never consulted")
+- [`pipeline-verified-defect-e2e.test.mjs`](../../tests/pipeline-verified-defect-e2e.test.mjs) — Tests config, store, pipeline (2 tests — e.g. "with the flag on, a reproduced lead-path defect becomes the pitched issue and nothing is sent")
 - [`reasoning-architecture-lab.test.mjs`](../../tests/reasoning-architecture-lab.test.mjs) — Tests apex-reasoning-hypercompiler, reasoning-architecture-lab (5 tests — e.g. "offline architecture candidate preserves immutable quality and authority guards")
 - [`reasoning-quality-doctor.test.mjs`](../../tests/reasoning-quality-doctor.test.mjs) — Tests reasoning quality doctor runs anomaly search, assumption escape and regime organs on a fixture, flagging source-bound anomalies and decided questions. · **Use:** Validate reasoning quality organs
 - [`remaining-cut-evidence.test.mjs`](../../tests/remaining-cut-evidence.test.mjs) — Tests remaining-cut-evidence, remaining-cut-evidence-overlay (9 tests — e.g. "messaging closes only with two distinct authorized callable evidence-bearing paths")
@@ -1016,6 +1017,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`tests/helpers/outbound-consequence-gate.mjs`](../../tests/helpers/outbound-consequence-gate.mjs) — Test helper that allows an outbound consequence through the canonical gate. · **Use:** Exercise outbound positive paths in tests
 - [`tests/helpers/outbound-route-package.mjs`](../../tests/helpers/outbound-route-package.mjs) — Builds a synthetic valid outbound send authorization package for one message and sender for route tests. · **Use:** Prove outbound route positive path in tests
 - [`tests/helpers/outreach-governance.mjs`](../../tests/helpers/outreach-governance.mjs) — Test helper with an approval secret and function to approve a prospect through outreach governance. · **Use:** Approve prospects in outreach tests
+- [`inbound-classify-optout.test.mjs`](../../tests/inbound-classify-optout.test.mjs) — Tests inbound-classify (5 tests — e.g. "plain-language opt-outs from a person are caught without a List-Unsubscribe header")
 - [`invited-business-governance.test.mjs`](../../tests/invited-business-governance.test.mjs) — Tests global-green-lane-router, outreach-governance, prospect-preflight (7 tests — e.g. "qualified Intelo invitation uses its own canonical class, passes provider policy, and retains the Egypt hold")
 - [`invited-contact-classifier.test.mjs`](../../tests/invited-contact-classifier.test.mjs) — Tests invited-contact-classifier (9 tests — e.g. "every invitation signal the founder named is recognised from specific text")
 - [`lawful-channel-router.test.mjs`](../../tests/lawful-channel-router.test.mjs) — Tests lawful-channel-router, uberoutbound-recipient-eligibility, uberpostal-identity (10 tests — e.g. "a lawful cold-email recipient takes the free automated route")
@@ -1112,6 +1114,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`uberreach-scale-frontier.test.mjs`](../../tests/uberreach-scale-frontier.test.mjs) — Tests uberreach-scale-frontier (4 tests — e.g. "scales the planning envelope horizontally without relaxing quality")
 - [`uberreply-four-offer-genome.test.mjs`](../../tests/uberreply-four-offer-genome.test.mjs) — Tests uberreply-four-offer-genome (14 tests — e.g. "portfolio is exactly four distinct 25k lanes targeting 100k total")
 - [`uberreply-prework-artifact.test.mjs`](../../tests/uberreply-prework-artifact.test.mjs) — Tests uberreply-prework-artifact (2 tests — e.g. "prework artifact is evidence-bound and zero-authority")
+- [`uberreply-taxonomy-live-path.test.mjs`](../../tests/uberreply-taxonomy-live-path.test.mjs) — Tests uberreply-taxonomy, ai (4 tests — e.g. "an interested reply that quotes our footer is never suppressed")
 - [`uberreply-taxonomy.test.mjs`](../../tests/uberreply-taxonomy.test.mjs) — Tests uberreply-taxonomy (2 tests — e.g. "classifies ${label}")
 - [`uberreply-tournament.test.mjs`](../../tests/uberreply-tournament.test.mjs) — Tests uberreply-tournament (7 tests — e.g. "experiment library uses down-funnel economic primary metrics")
 - [`uberreply-uberreach-integration.test.mjs`](../../tests/uberreply-uberreach-integration.test.mjs) — Tests uberreach-control-plane (4 tests — e.g. "UberReach can compile UBERREPLY offer and feed its strategy into Outbound Genome")
@@ -1138,6 +1141,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`commercial-reconciliation.test.mjs`](../../tests/commercial-reconciliation.test.mjs) — Tests market-signal, commercial-reconciliation, job-handlers (5 tests — e.g. "dry-run reconciliation composes ingestion, genome, and tournament without writing")
 - [`commercial-signature-contract.test.mjs`](../../tests/commercial-signature-contract.test.mjs) — Tests commercial-signature-contract (12 tests — e.g. "signature request command is reference-only and cannot sign for a user")
 - [`contra-collection-readiness.test.mjs`](../../tests/contra-collection-readiness.test.mjs) — Tests contra-collection-readiness (9 tests — e.g. "general provider support never mints collection readiness")
+- [`contra-payment-step.test.mjs`](../../tests/contra-payment-step.test.mjs) — Tests contra-payment-step, uberreply-four-offer-genome (2 tests — e.g. "a price question produces a ready-to-paste Contra project with the offer price and no payment authority")
 - [`contra-revenue-live-wire.test.mjs`](../../tests/contra-revenue-live-wire.test.mjs) — Tests revenue-singularity-service, payment-compression (4 tests — e.g. "Revenue Terminal keeps Contra blocked when no current authenticated observation exists")
 - [`creator-ai-automation-service-bundle.test.mjs`](../../tests/creator-ai-automation-service-bundle.test.mjs) — Tests creator-ai-automation-service-bundle (6 tests — e.g. "captures exactly the ten creator-posted automation services")
 - [`delivery-and-partners.test.mjs`](../../tests/delivery-and-partners.test.mjs) — Tests offer-market-maker, payment-compression, delivery-loop (9 tests — e.g. "offer market never invents a fifth offer and proposes one dimension with control preserved")
@@ -1484,6 +1488,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`superseded-fulfillment-invariants.test.mjs`](../../tests/superseded-fulfillment-invariants.test.mjs) — Tests service-sku, service-fulfillment (Two ServiceSKU compilers and two acceptance state machines arrived within a)
 - [`tp03-conflict-safe-execution-graph.test.mjs`](../../tests/tp03-conflict-safe-execution-graph.test.mjs) — Tests execution-leaf-graph, canonical-execution-leaf-materializer, execution-leaf-graph-receipt-digest (6 tests — e.g. "conflictless width is proven exactly with a concrete witness")
 - [`ultimate-graph-api.test.mjs`](../../tests/ultimate-graph-api.test.mjs) — Tests Ultimate Graph API owner auth, overview compression, search, bounded neighborhood and anti-amputation summary. · **Use:** Guard repository graph API
+- [`verified-defect-evidence.test.mjs`](../../tests/verified-defect-evidence.test.mjs) — Tests that only a defect reproduced by a second probe becomes pipeline evidence. · **Use:** Guards src/verified-defect-evidence.mjs.
 - [`volume-quota.test.mjs`](../../tests/volume-quota.test.mjs) — Tests store, deliverability-guard, send-safety (12 tests — e.g. "outboundVolumeWindow buckets are UTC-derived and timezone-independent")
 - [`webhook-route-truth.test.mjs`](../../tests/webhook-route-truth.test.mjs) — Tests Lemon Squeezy webhook: nine forged signatures refused with non-retryable 401, tampered bodies refused, replays deduped, acknowledgements carry no buyer email. · **Use:** Protect the money-creating webhook entry point
 - [`zero-effect-agreement.test.mjs`](../../tests/zero-effect-agreement.test.mjs) — Tests cloud-agent-relay, effect-ledgers (Three implementations of "did this touch the outside world", and only one of)

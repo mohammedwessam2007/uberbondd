@@ -53,6 +53,11 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run nullstar:attribution` · `npm run nullstar:baselines-v2` · `npm run nullstar:branch-debt` · `npm run nullstar:completion-debt` · `npm run nullstar:failure-debt` · `npm run nullstar:final-report` · `npm run nullstar:ga1` · `npm run nullstar:generalization` · `npm run nullstar:generation` · `npm run nullstar:meta-improvement` · `npm run nullstar:probe-saturation` · `npm run nullstar:reconcile` · `npm run nullstar:transfer` · `npm run omega:baselines` · `npm run omega:bottleneck` · `npm run omega:denominator` · `npm run omega:final-report` · `npm run omega:g0` · `npm run omega:g1` · `npm run omega:g2` · `npm run omega:g3` · `npm run omega:g4` · `npm run omega:g5` · `npm run omega:g6` · `npm run omega:generalization` · `npm run omega:meta` · `npm run omega:reality` · `npm run omega:retire-suite` · `npm run omega:velocity`
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · Audit of 2026-09-14: Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day (156 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(6 mentions)_
+
 ## Source modules (31)
 
 - [`src/apex-sealed-tournament.mjs`](../../src/apex-sealed-tournament.mjs) — Sealed architecture trials with manifest commitment digests and NULLSTAR holdouts, evaluating architecture tournaments · **Use:** compare reasoning architectures on sealed corpora _(tested; imported by 4)_

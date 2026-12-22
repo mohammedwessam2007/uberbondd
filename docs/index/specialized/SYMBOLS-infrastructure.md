@@ -474,7 +474,7 @@ JsonStore and PostgresStore implementing all collections, reservation transactio
 - **Constants and re-exports (1):** `COLLECTIONS`
 - **Imports (2):** [`utils`](../../../src/utils.mjs), [`send-safety`](../../../src/send-safety.mjs)
 - **Imported by (37):** [`retry-dead-letter`](../../../api/admin/retry-dead-letter.mjs), [`agent-mesh-cron`](../../../api/agent-mesh-cron.mjs), [`founder-center`](../../../api/founder-center.mjs), [`founder-ops`](../../../api/founder-ops.mjs), [`paypal-capture`](../../../api/payments/paypal-capture.mjs), [`paypal-order`](../../../api/payments/paypal-order.mjs), [`paypal`](../../../api/webhooks/paypal.mjs), [`postal`](../../../api/webhooks/postal.mjs), [`69_OPENROUTER_CANARY_2026-09-30`](../../../open%20router/69_OPENROUTER_CANARY_2026-09-30.mjs), [`agent-mesh-tick`](../../../scripts/agent-mesh-tick.mjs), …
-- **Tests (63):** [`agent-model-failover`](../../../tests/agent-model-failover.test.mjs), [`billing-backlog-postgres-real`](../../../tests/billing-backlog-postgres-real.test.mjs), [`cleared-revenue-truth`](../../../tests/cleared-revenue-truth.test.mjs), [`commercial-memory`](../../../tests/commercial-memory.test.mjs), [`consent-receipt`](../../../tests/consent-receipt.test.mjs), [`database-hygiene-postgres-real`](../../../tests/database-hygiene-postgres-real.test.mjs), …
+- **Tests (64):** [`agent-model-failover`](../../../tests/agent-model-failover.test.mjs), [`billing-backlog-postgres-real`](../../../tests/billing-backlog-postgres-real.test.mjs), [`cleared-revenue-truth`](../../../tests/cleared-revenue-truth.test.mjs), [`commercial-memory`](../../../tests/commercial-memory.test.mjs), [`consent-receipt`](../../../tests/consent-receipt.test.mjs), [`database-hygiene-postgres-real`](../../../tests/database-hygiene-postgres-real.test.mjs), …
 
 ## Platform deployment and providers
 
@@ -572,7 +572,7 @@ Central runtime config and startup validation, including trusted proxy hops for 
 - **Functions (1):** `validateStartupConfig(cfg = config)`
 - **Constants and re-exports (1):** `config`
 - **Imported by (13):** [`retry-dead-letter`](../../../api/admin/retry-dead-letter.mjs), [`agent-mesh-cron`](../../../api/agent-mesh-cron.mjs), [`founder-center`](../../../api/founder-center.mjs), [`founder-ops`](../../../api/founder-ops.mjs), [`69_OPENROUTER_CANARY_2026-09-30`](../../../open%20router/69_OPENROUTER_CANARY_2026-09-30.mjs), [`agent-mesh-tick`](../../../scripts/agent-mesh-tick.mjs), [`founder-economic-mission-pulse`](../../../scripts/founder-economic-mission-pulse.mjs), [`infinite-opus-openrouter-canary`](../../../scripts/infinite-opus-openrouter-canary.mjs), [`provider-neutral-backend-doctor`](../../../scripts/provider-neutral-backend-doctor.mjs), [`uberinboxes-apply`](../../../scripts/uberinboxes-apply.mjs), …
-- **Tests (3):** [`cleared-revenue-truth`](../../../tests/cleared-revenue-truth.test.mjs), [`founder-ops-view`](../../../tests/founder-ops-view.test.mjs), [`input-config`](../../../tests/input-config.test.mjs)
+- **Tests (4):** [`cleared-revenue-truth`](../../../tests/cleared-revenue-truth.test.mjs), [`founder-ops-view`](../../../tests/founder-ops-view.test.mjs), [`input-config`](../../../tests/input-config.test.mjs), [`pipeline-verified-defect-e2e`](../../../tests/pipeline-verified-defect-e2e.test.mjs)
 
 ### [`src/crypto.mjs`](../../../src/crypto.mjs)
 

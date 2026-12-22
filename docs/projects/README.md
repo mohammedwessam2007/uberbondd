@@ -32,18 +32,18 @@ When asked about a specific UberBond project, open its page here first and follo
 |---|---:|---|
 | [UberMind](ubermind.md) | 199 | Cognition program: constitutions V4-V10, Omega46-52 doctrine cards, founder 52 concepts, grand library, Mind Activation folder, and UberMind economics modules. |
 | [PHOENIX](phoenix.md) | 165 | Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector. |
-| [Brain, Total Brain and Master Memory](brain-memory.md) | 230 | Repository-native company memory: brain packet, Total Brain, Master Memory, cognitive graph and bus, synaptic map, feature genome, deep atlas. |
-| [Handoffs and checkpoints](handoffs-checkpoints.md) | 138 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
+| [Brain, Total Brain and Master Memory](brain-memory.md) | 239 | Repository-native company memory: brain packet, Total Brain, Master Memory, cognitive graph and bus, synaptic map, feature genome, deep atlas. |
+| [Handoffs and checkpoints](handoffs-checkpoints.md) | 132 | Current handoff and system state, dated handoffs, session checkpoints and cross-chat recovery protocols. |
 | [APOTHEOSIS and orchestration checkpoints](apotheosis-orchestration.md) | 33 | Founder orchestration packets P00-P49, Apotheosis runtime and final orchestrator, orchestration control plane. |
-| [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](historical-lineage.md) | 29 | Named historical milestone programs and their closure audits: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War. |
-| [Work, Astra and Sol sessions](work-astra-sol.md) | 43 | Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessions and Claude mega-missions. |
+| [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](historical-lineage.md) | 312 | Named historical milestone programs and their closure audits: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War. |
+| [Work, Astra and Sol sessions](work-astra-sol.md) | 66 | Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessions and Claude mega-missions. |
 
 ### 3. Invention and frontier
 
 | Project | Files | What it is |
 |---|---:|---|
 | [GENESIS, GENESIS2 and Ontogenesis](genesis.md) | 208 | Open-ended invention engine: idea bursts, mechanism compiler, ontology, scientist, escalation tribunal, venture organism, world resilience. |
-| [Founder 890 moonshots](moonshot-890.md) | 148 | Immutable 890 founder idea corpus and everything compiled from it: realization state, technology tree, substrate mesh, experiment and portfolio compilers. |
+| [Founder 890 moonshots](moonshot-890.md) | 150 | Immutable 890 founder idea corpus and everything compiled from it: realization state, technology tree, substrate mesh, experiment and portfolio compilers. |
 | [Gamechanger mesh and frontier sensing](gamechanger.md) | 72 | Always-on world sensing for discontinuities: Gamechanger mesh, zero-day frontier radar, sensorium, future primitive extractor. |
 | [Million-branch ideation and Wormhole](million-wormhole.md) | 43 | Million-branch ideation genome, wormhole universe/tournament/operators, interstellar wormhole mechanisms, billion-capability and task universes. |
 | [Temporal Foundry and timeline topology](temporal-foundry.md) | 15 | Temporal foundry, timeline topology engine and challenge, epoch branching. |
@@ -69,7 +69,7 @@ When asked about a specific UberBond project, open its page here first and follo
 | [Crown](crown.md) | 111 | Strongest-model seat: Crown admission, tournament, succession, sealed checkpoints, output surgery, capitalization audit. |
 | [Jev and UberLit](jev-uberlit.md) | 148 | Jev semantic control plane and its UberLit runtime: calibration vault, promotion foundry, governed service, noetic autocompiler, Oracle free-host activation. |
 | [OpenRouter and Open Model Universe](model-routing.md) | 215 | Model market and routing: OpenRouter adapters and auctions, open model registry/foundry, provider executors, model failover. |
-| [Semantic closure and execution-leaf kernel](semantic-closure.md) | 128 | Semantic closure kernel, requirement tribunal, terminal convergence, canonical execution-leaf graph, residual and remaining-cut evidence. |
+| [Semantic closure and execution-leaf kernel](semantic-closure.md) | 127 | Semantic closure kernel, requirement tribunal, terminal convergence, canonical execution-leaf graph, residual and remaining-cut evidence. |
 | [Cognition ledger and economics](cognition-ledger.md) | 163 | Cognition ledger and transport guard, cognitive capital ledger and journal, unified cognition ledger, compute budgets, decision franchise, System One routing. |
 | [Reasoning architecture and evaluation](reasoning-lab.md) | 55 | Reasoning architecture lab, compound intelligence evaluation, cross-domain transfer, invariant cognition compiler, self-alienating challengers. |
 
@@ -77,13 +77,13 @@ When asked about a specific UberBond project, open its page here first and follo
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Agent mesh and autonomy loop](agent-mesh.md) | 303 | Autonomous agent loop, scheduler, pump, mesh control plane and activation gate, worker runtime, code-change contract and sandbox verifier. |
+| [Agent mesh and autonomy loop](agent-mesh.md) | 301 | Autonomous agent loop, scheduler, pump, mesh control plane and activation gate, worker runtime, code-change contract and sandbox verifier. |
 | [Relays (ChatGPT, Claude, cloud, GitHub)](relay.md) | 98 | Cross-agent relay: agent relay adapters, ChatGPT/Claude/cloud relay clients, GitHub issues relay, Vercel preview relay deployment. |
 | [Uber Socket](uber-socket.md) | 29 | Uber Socket runtime, connectome runtime, cognitive backplane, project mesh, shared content fabric, and the browser extension. |
 | [AI employees and Avengers](ai-employees.md) | 59 | AI employee charter, relay and role contracts; Avengers arsenal, squad planner and execution guard; ghost agent. |
-| [Night Shift, Nightfall and overnight lanes](night.md) | 125 | Overnight control, intent, journey and distribution; Nightfall handoffs; night frontier, verification, postal, payment-closure and integration lanes. |
+| [Night Shift, Nightfall and overnight lanes](night.md) | 123 | Overnight control, intent, journey and distribution; Nightfall handoffs; night frontier, verification, postal, payment-closure and integration lanes. |
 | [Self-maintainer, constitution and recursive governance](self-maintainer.md) | 185 | Self-upgrade under governance: self-maintainer runtime and trusted promotion, constitution compiler, recursive governance, mutation inventory, UberDNA software genome. |
-| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) | 85 | Claude Code project config and executors, ChatGPT project importer, MCP registration, claude.ai integration, Cursor/Codex/Gemini pointers. |
+| [Claude, ChatGPT and assistant integrations](assistant-integrations.md) | 82 | Claude Code project config and executors, ChatGPT project importer, MCP registration, claude.ai integration, Cursor/Codex/Gemini pointers. |
 
 ### 7. Capabilities and skills
 
@@ -98,8 +98,8 @@ When asked about a specific UberBond project, open its page here first and follo
 | Project | Files | What it is |
 |---|---:|---|
 | [OMNIA](omnia.md) | 160 | OMNIA V9 policy-evidence-execution admission kernel, Cedar policy, V7 state and gap ledger, OMNIA lineage X10-X512M. |
-| [Consent, authority, proof and effect ledgers](authority-evidence.md) | 270 | Consent bridge and receipts, proof factory and proof DAG, evidence integrity, effect ledgers, consequence boundary, external proof router, supplier exit drills. |
-| [Readiness, reachability and coverage audits](readiness-audits.md) | 268 | Coverage matrices, reachability classification, organ callability, readiness conservation, health matrices and the doctor scripts. |
+| [Consent, authority, proof and effect ledgers](authority-evidence.md) | 271 | Consent bridge and receipts, proof factory and proof DAG, evidence integrity, effect ledgers, consequence boundary, external proof router, supplier exit drills. |
+| [Readiness, reachability and coverage audits](readiness-audits.md) | 276 | Coverage matrices, reachability classification, organ callability, readiness conservation, health matrices and the doctor scripts. |
 
 ### 9. Email infrastructure
 
@@ -108,38 +108,38 @@ When asked about a specific UberBond project, open its page here first and follo
 | [UberWarm and UberWarm2](uberwarm.md) | 170 | Mailbox warmup: seed and receiver evidence, one-shot runtimes, provider observation, placement reading, ledgers, callback services. |
 | [Winnr](winnr.md) | 119 | Winnr mailbox/domain provider integration: adapters, procurement, bootstrap, placement canaries, first-cash Winnr missions. |
 | [UberMail and UberDoso](ubermail-uberdoso.md) | 83 | Owned mail stack: UberMail agent API, foundry and JIT provisioning; UberDoso kernel, DNS contract and delivery policy; Maildoso bridge. |
-| [Inboxes, placement and reputation](inboxes-placement.md) | 108 | Inbox supply and quality: UberInboxes, UberClayInbox, UberPlacement, UberReputation, UberQuality, UberAttention, UberWorm, AgentMail, Gmail inbound. |
+| [Inboxes, placement and reputation](inboxes-placement.md) | 109 | Inbox supply and quality: UberInboxes, UberClayInbox, UberPlacement, UberReputation, UberQuality, UberAttention, UberWorm, AgentMail, Gmail inbound. |
 | [DNS, domains and fleet](dns-domains.md) | 109 | UberDNS control plane and GoDaddy adapter, domain purpose plan, domain/mailbox readiness and circuit breakers, sending registries, UberFleet, egress topology. |
 
 ### 10. Outreach and distribution
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Outreach (umbrella)](outreach.md) | 386 | Everything outreach: cold email system, 100K corpus, governance, launch gates, workbench, provider reality, one-button activation. |
-| [Prospecting and lead generation](prospecting-leadgen.md) | 180 | Prospect identity, qualification, enrichment and preflight; lead generation and intelligence; contact verification; company registry and public-web discovery. |
+| [Outreach (umbrella)](outreach.md) | 389 | Everything outreach: cold email system, 100K corpus, governance, launch gates, workbench, provider reality, one-button activation. |
+| [Prospecting and lead generation](prospecting-leadgen.md) | 184 | Prospect identity, qualification, enrichment and preflight; lead generation and intelligence; contact verification; company registry and public-web discovery. |
 | [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) | 116 | UberOutbound genome and policy registry, UberReach control plane and universal transport, UberLaunch one-button closure, UberPostal identity, postal live send. |
-| [UberReply, replies and async closing](reply-closing.md) | 75 | Reply taxonomy and tournament, four-offer genome, prework artifacts, reply radar, inbound classification, proposal acceptance, UberClose, async no-meeting sales. |
+| [UberReply, replies and async closing](reply-closing.md) | 79 | Reply taxonomy and tournament, four-offer genome, prework artifacts, reply radar, inbound classification, proposal acceptance, UberClose, async no-meeting sales. |
 | [Distribution OS and channels](distribution-os.md) | 74 | Distribution control plane, channel and concentration models, vendor map, omnichannel, voice, social and form contracts, partner multiplier. |
 
 ### 11. Revenue and commerce
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Revenue and payments (umbrella)](revenue-payments.md) | 160 | Money path: revenue runtime and ledgers, PayPal and payment truth, billing webhooks, reconciliation, renewal truth, accounting export. |
+| [Revenue and payments (umbrella)](revenue-payments.md) | 168 | Money path: revenue runtime and ledgers, PayPal and payment truth, billing webhooks, reconciliation, renewal truth, accounting export. |
 | [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md) | 61 | Revenue Singularity service, Revenue Constellation spatial model, G-SPOT one-button orchestration, Money Queue, owner session. |
-| [First cash and first customer](first-cash.md) | 100 | First-cash canary guard and packets, first payment packet, fulfilment runtime, first-customer playbook, pre-customer readiness. |
-| [Offers, services and fulfilment](offers-fulfilment.md) | 83 | Offer compiler, market maker and quartet; service SKUs; fulfilment router; delivery loop and transport; booking; staging content. |
-| [Economic reliability and wealth engines](economic-engines.md) | 102 | Economic reliability engine and control loop, metabolism, universal wealth engine, eight-hour simulators, capital allocator, Machiavelli wealth engine, commercial genome. |
-| [Inquiry-path audits and verified defects](inquiry-audit-product.md) | 88 | The website lead-path audit product: inquiry path probe, coherence and runtime witness, verified-defects actor, findings, audit rules, visual QA. |
+| [First cash and first customer](first-cash.md) | 102 | First-cash canary guard and packets, first payment packet, fulfilment runtime, first-customer playbook, pre-customer readiness. |
+| [Offers, services and fulfilment](offers-fulfilment.md) | 85 | Offer compiler, market maker and quartet; service SKUs; fulfilment router; delivery loop and transport; booking; staging content. |
+| [Economic reliability and wealth engines](economic-engines.md) | 105 | Economic reliability engine and control loop, metabolism, universal wealth engine, eight-hour simulators, capital allocator, Machiavelli wealth engine, commercial genome. |
+| [Inquiry-path audits and verified defects](inquiry-audit-product.md) | 93 | The website lead-path audit product: inquiry path probe, coherence and runtime witness, verified-defects actor, findings, audit rules, visual QA. |
 | [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements.md) | 36 | Named counterparties and their receipts: Powerhouse EG scope and proof, Contra collection readiness and project draft, Halfteck supplier packet. |
-| [Cash Engine Lite](lite-cash-engine.md) | 43 | Standalone `lite/` app and its deployment guides. Do not modify without a separately justified mission. |
+| [Cash Engine Lite](lite-cash-engine.md) | 47 | Standalone `lite/` app and its deployment guides. Do not modify without a separately justified mission. |
 | [Quant research lab](quant-lab.md) | 17 | Research-only quant: backtest, data vault, paper ledger, research protocol, strategies. No live trading authority. |
 
 ### 12. Opportunity and world intelligence
 
 | Project | Files | What it is |
 |---|---:|---|
-| [Prometheus](prometheus.md) | 74 | Market-sensing and commercial-memory spine: control tower, economic spine, opportunity system, source adapters, self-upgrade waves. |
+| [Prometheus](prometheus.md) | 76 | Market-sensing and commercial-memory spine: control tower, economic spine, opportunity system, source adapters, self-upgrade waves. |
 | [Opportunity factory, Event Horizon and World Brain](opportunity-factory.md) | 100 | Opportunity registry, factory and tournament; Event Horizon economic genome; World Brain field mission; market signals; mechanism lab; AI access registry. |
 
 ### 13. Founder operations
@@ -158,9 +158,9 @@ When asked about a specific UberBond project, open its page here first and follo
 | [UberCel, UberCloud and UberOcean](ubercel-cloud.md) | 67 | Owned deployment plane: UberCel actuator and doctor, UberCloud Contabo cells, UberOcean compute fabric, UberStatic runtime, UberSubstrate. |
 | [UBER/OS](uberos.md) | 21 | Sovereign compute substrate program: Buildroot generation 0, kernel adapter, state engine, machine manifest. |
 | [UberWatt and energy-compute mesh](uberwatt.md) | 13 | UberWatt energy program and the moonshot energy/compute substrate mesh. |
-| [Postgres, stores and migrations](data-stores.md) | 205 | Postgres platform and backup/restore, embedded Postgres fixtures, store and queue, database hygiene, SQL migrations. |
-| [Platform deployment and providers](platform-deploy.md) | 152 | Vercel, Render, Railway, Docker and Cloudflare/Supabase runtimes; provider adapter contracts; systemd units and host install scripts; CI workflows. |
-| [Server core, shared utilities and test harness](core-platform.md) | 151 | Web and worker entry points, shared utility modules (config, crypto, csv, http retry, input, pipeline, store), package manifest, syntax check and test runner. |
+| [Postgres, stores and migrations](data-stores.md) | 208 | Postgres platform and backup/restore, embedded Postgres fixtures, store and queue, database hygiene, SQL migrations. |
+| [Platform deployment and providers](platform-deploy.md) | 151 | Vercel, Render, Railway, Docker and Cloudflare/Supabase runtimes; provider adapter contracts; systemd units and host install scripts; CI workflows. |
+| [Server core, shared utilities and test harness](core-platform.md) | 157 | Web and worker entry points, shared utility modules (config, crypto, csv, http retry, input, pipeline, store), package manifest, syntax check and test runner. |
 
 ### 15. Side programs
 
@@ -170,9 +170,9 @@ When asked about a specific UberBond project, open its page here first and follo
 
 ## How files were assigned
 
-- **3435** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
-- **1232** tests by the modules they import.
-- **66** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
+- **3848** files by reading their content (purpose and use written per file; records in `artifacts/repository-index/semantics/`).
+- **1236** tests by the modules they import.
+- **0** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.
 
-1 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
+0 live files match no project keyword; find them through the [folder and domain index](../../REPOSITORY_INDEX.md).
 

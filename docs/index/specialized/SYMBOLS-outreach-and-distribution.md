@@ -2,7 +2,7 @@
 
 # Symbols — Outreach and distribution
 
-Every exported function, class and constant of each module in this family (696 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (697 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -302,9 +302,9 @@ Compiles zero-barrier outreach readiness combining 100K launch contract, mail ca
 Main outbound Pipeline class: crawl, audit rules, dossier, copy, contacts, Gmail send with send-safety, deliverability guard, consequence gate and optional V9 admission **Use:** core audit-to-outreach send pipeline
 
 - **Functions (1):** `class Pipeline`
-- **Imports (26):** [`utils`](../../../src/utils.mjs), [`browser-crawler`](../../../src/browser-crawler.mjs), [`audit-rules`](../../../src/audit-rules.mjs), [`ai`](../../../src/ai.mjs), [`contacts`](../../../src/contacts.mjs), [`copy`](../../../src/copy.mjs), [`dossier`](../../../src/dossier.mjs), [`gmail`](../../../src/gmail.mjs), [`store`](../../../src/store.mjs), [`artifacts`](../../../src/artifacts.mjs), [`send-safety`](../../../src/send-safety.mjs), [`deliverability-guard`](../../../src/deliverability-guard.mjs), …
+- **Imports (29):** [`utils`](../../../src/utils.mjs), [`browser-crawler`](../../../src/browser-crawler.mjs), [`audit-rules`](../../../src/audit-rules.mjs), [`ai`](../../../src/ai.mjs), [`contacts`](../../../src/contacts.mjs), [`copy`](../../../src/copy.mjs), [`dossier`](../../../src/dossier.mjs), [`gmail`](../../../src/gmail.mjs), [`store`](../../../src/store.mjs), [`artifacts`](../../../src/artifacts.mjs), [`send-safety`](../../../src/send-safety.mjs), [`deliverability-guard`](../../../src/deliverability-guard.mjs), …
 - **Imported by (3):** [`outbound-safety-smoke`](../../../scripts/outbound-safety-smoke.mjs), [`server-core`](../../../server-core.mjs), [`worker`](../../../worker.mjs)
-- **Tests (7):** [`omnia-v9-outbound-shadow`](../../../tests/omnia-v9-outbound-shadow.test.mjs), [`outreach-live-canary`](../../../tests/outreach-live-canary.test.mjs), [`pipeline-deliverability-guard`](../../../tests/pipeline-deliverability-guard.test.mjs), [`pipeline-domain-mailbox-gate`](../../../tests/pipeline-domain-mailbox-gate.test.mjs), [`pipeline-smtp-fleet`](../../../tests/pipeline-smtp-fleet.test.mjs), [`pipeline-v9-admission`](../../../tests/pipeline-v9-admission.test.mjs), …
+- **Tests (8):** [`omnia-v9-outbound-shadow`](../../../tests/omnia-v9-outbound-shadow.test.mjs), [`outreach-live-canary`](../../../tests/outreach-live-canary.test.mjs), [`pipeline-deliverability-guard`](../../../tests/pipeline-deliverability-guard.test.mjs), [`pipeline-domain-mailbox-gate`](../../../tests/pipeline-domain-mailbox-gate.test.mjs), [`pipeline-smtp-fleet`](../../../tests/pipeline-smtp-fleet.test.mjs), [`pipeline-v9-admission`](../../../tests/pipeline-v9-admission.test.mjs), …
 
 ### [`src/prospect-effect-package.mjs`](../../../src/prospect-effect-package.mjs)
 
@@ -931,7 +931,7 @@ Enhances audits and classifies replies using the reply taxonomy behind the cogni
 - **Functions (2):** `enhanceAudit(cfg, prospect, crawl, ruleIssues)` · `classifyReply(cfg, text)`
 - **Imports (3):** [`cognition-transport-guard`](../../../src/cognition-transport-guard.mjs), [`uberreply-taxonomy`](../../../src/uberreply-taxonomy.mjs), [`utils`](../../../src/utils.mjs)
 - **Imported by (1):** [`pipeline`](../../../src/pipeline.mjs)
-- **Tests (1):** [`infinite-opus-live-closure`](../../../tests/infinite-opus-live-closure.test.mjs)
+- **Tests (2):** [`infinite-opus-live-closure`](../../../tests/infinite-opus-live-closure.test.mjs), [`uberreply-taxonomy-live-path`](../../../tests/uberreply-taxonomy-live-path.test.mjs)
 
 ### [`src/decision-twin.mjs`](../../../src/decision-twin.mjs)
 
@@ -957,9 +957,9 @@ Compiles a private packet of recent, excerpted findings from the prospect's own 
 
 Pure network-free helpers bounding headers, parsing inbound MIME and classifying inbound email events; no send or mutate capability. **Use:** Classify incoming replies and bounces safely
 
-- **Functions (3):** `boundHeaders(rawHeaders, limits = {})` · `parseInboundMime(payload, limits = {})` · `classifyInboundEvent({ headers = {}, body = '' } = {})`
-- **Imported by (1):** [`inbound-feedback-kernel`](../../../src/inbound-feedback-kernel.mjs)
-- **Tests (1):** [`nervous-system-integration`](../../../tests/nervous-system-integration.test.mjs)
+- **Functions (4):** `boundHeaders(rawHeaders, limits = {})` · `parseInboundMime(payload, limits = {})` · `ownWords(body = '')` · `classifyInboundEvent({ headers = {}, body = '' } = {})`
+- **Imported by (2):** [`inbound-feedback-kernel`](../../../src/inbound-feedback-kernel.mjs), [`uberreply-taxonomy`](../../../src/uberreply-taxonomy.mjs)
+- **Tests (2):** [`inbound-classify-optout`](../../../tests/inbound-classify-optout.test.mjs), [`nervous-system-integration`](../../../tests/nervous-system-integration.test.mjs)
 
 ### [`src/inbound-feedback-kernel.mjs`](../../../src/inbound-feedback-kernel.mjs)
 
@@ -1007,8 +1007,8 @@ Defines the four final commercial offer lanes with fit scoring, selection, resea
 - **Functions (17):** `getUberReplyOffer(offerId)` · `scoreUberReplyOfferFit(offer, prospect = {})` · `selectUberReplyOffer(prospect = {}, { minimumFit = 0.55 } = {})` · `compileUberReplyResearchDepth({ accountValueScore = 0, signalStrength = 0, ar…)` · `compileUberReplyMessagePolicy({ offerId, prospect = {}, sequencePosition = 1,…)` · `validateUberReplyRenderedMessage({ policy = {}, subject = '', body = '', evidenc…)` · `compileUberReplyPortfolioAllocation({ eligibleByOffer = {}, targetPerLane = UBERREP…)` · `compileUberReplyOutcomeFitness(outcome = {})` · `compareUberReplyFitness(aOutcome = {}, bOutcome = {})` · `compileUberReplyOfferLifecycle({ offerId, outcome = {}, minimumPaidForScaleRev…)` · `compileUberReplyStrategyLifecycle({ genotype = {}, experimentEvidence = {}, valid…)` · `compileUberReplyPortfolioDecision({ prospect = {}, research = {}, sequencePositio…)` · `compileUberReplyCampaignDecision({ offerId, prospect = {}, research = {}, sequen…)` · `compileUberReplyPreSendGate({ offerId, prospect = {}, evidence = {}, eligib…)` · `scoreUberReplyMessageCandidate(candidate = {})` · `compileUberReplyCandidateTournament({ offerId, prospect = {}, research = {}, candid…)` · `compileUberReplyAsyncCloseDecision({ offerId, replyState, qualification = {} } = {})`
 - **Constants and re-exports (5):** `UBERREPLY_FOUR_OFFER_GENOME_VERSION` · `UBERREPLY_DAILY_PORTFOLIO_TARGET` · `UBERREPLY_DAILY_LANE_TARGET` · `UBERREPLY_OFFER_PORTFOLIO` · `UBERREPLY_HYBRID`
 - **Imports (2):** [`uberoutbound-genome`](../../../src/uberoutbound-genome.mjs), [`uberoutbound-promotion-gate`](../../../src/uberoutbound-promotion-gate.mjs)
-- **Imported by (12):** [`uberreply-four-offer-doctor`](../../../scripts/uberreply-four-offer-doctor.mjs), [`server-core`](../../../server-core.mjs), [`offer-market-maker`](../../../src/offer-market-maker.mjs), [`pipeline`](../../../src/pipeline.mjs), [`proof-factory`](../../../src/proof-factory.mjs), [`prospect-message-tournament`](../../../src/prospect-message-tournament.mjs), [`prospect-preflight-handoff`](../../../src/prospect-preflight-handoff.mjs), [`prospect-verification-intake`](../../../src/prospect-verification-intake.mjs), [`revenue-singularity-service`](../../../src/revenue-singularity-service.mjs), [`uberreach-control-plane`](../../../src/uberreach-control-plane.mjs), …
-- **Tests (3):** [`delivery-and-partners`](../../../tests/delivery-and-partners.test.mjs), [`proof-factory`](../../../tests/proof-factory.test.mjs), [`uberreply-four-offer-genome`](../../../tests/uberreply-four-offer-genome.test.mjs)
+- **Imported by (13):** [`uberreply-four-offer-doctor`](../../../scripts/uberreply-four-offer-doctor.mjs), [`server-core`](../../../server-core.mjs), [`contra-payment-step`](../../../src/contra-payment-step.mjs), [`offer-market-maker`](../../../src/offer-market-maker.mjs), [`pipeline`](../../../src/pipeline.mjs), [`proof-factory`](../../../src/proof-factory.mjs), [`prospect-message-tournament`](../../../src/prospect-message-tournament.mjs), [`prospect-preflight-handoff`](../../../src/prospect-preflight-handoff.mjs), [`prospect-verification-intake`](../../../src/prospect-verification-intake.mjs), [`revenue-singularity-service`](../../../src/revenue-singularity-service.mjs), …
+- **Tests (4):** [`contra-payment-step`](../../../tests/contra-payment-step.test.mjs), [`delivery-and-partners`](../../../tests/delivery-and-partners.test.mjs), [`proof-factory`](../../../tests/proof-factory.test.mjs), [`uberreply-four-offer-genome`](../../../tests/uberreply-four-offer-genome.test.mjs)
 
 ### [`src/uberreply-prework-artifact.mjs`](../../../src/uberreply-prework-artifact.mjs)
 
@@ -1026,8 +1026,9 @@ Deterministic reply classifier with labels such as out-of-office, commercial que
 
 - **Functions (2):** `classifyUberReply(input='')` · `normalizeAiReplyClassification(raw={})`
 - **Constants and re-exports (2):** `UBERREPLY_TAXONOMY_VERSION` · `UBERREPLY_LABELS`
+- **Imports (1):** [`inbound-classify`](../../../src/inbound-classify.mjs)
 - **Imported by (2):** [`ai`](../../../src/ai.mjs), [`reply-radar`](../../../src/reply-radar.mjs)
-- **Tests (1):** [`uberreply-taxonomy`](../../../tests/uberreply-taxonomy.test.mjs)
+- **Tests (2):** [`uberreply-taxonomy-live-path`](../../../tests/uberreply-taxonomy-live-path.test.mjs), [`uberreply-taxonomy`](../../../tests/uberreply-taxonomy.test.mjs)
 
 ### [`src/uberreply-tournament.mjs`](../../../src/uberreply-tournament.mjs)
 

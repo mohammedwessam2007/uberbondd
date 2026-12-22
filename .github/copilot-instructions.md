@@ -7,3 +7,5 @@ Do not infer UberBond from the current file, issue, PR, UI, offer, or provider. 
 When shell access exists, run `npm run brain` and `node scripts/context-universe.mjs --mission "<current request>"`, then inspect the emitted mandatory and mission-relevant paths before editing.
 
 This file is only a compatibility pointer. `AGENTS.md`, canonical repo memory, current exact source, and durable external evidence remain authoritative.
+
+To find anything, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.

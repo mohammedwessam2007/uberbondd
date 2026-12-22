@@ -2,7 +2,7 @@
 
 # Chronology — 2026-08
 
-Every dated live file from 2026-08, newest day first (63 files). Dates come from filenames.
+Every dated live file from 2026-08, newest day first (70 files). Dates come from filenames.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -21,6 +21,7 @@ Every dated live file from 2026-08, newest day first (63 files). Dates come from
 
 ## 2026-08-30
 
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — _research_ · Audit of 2026-08-30: to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue (85 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 - [`docs/memory/AI_CAPABILITY_ASSIMILATION_RECEIPT_2026-08-30.md`](../../memory/AI_CAPABILITY_ASSIMILATION_RECEIPT_2026-08-30.md) — _receipt_ · Receipt of the Aug-30 mission integrating eight owner-supplied external AI skills and plugins (Find Skills, Claude-Mem, Headroom, OmniRoute, Strix and others) into canon. · Skills, plugins and Task Observer, Capability Genome
 - [`docs/memory/CLAUDE_CODE_RESUME_2026-08-30.md`](../../memory/CLAUDE_CODE_RESUME_2026-08-30.md) — _prompt_ · Aug-30 Claude Code resume mission: bootstrap read order, company objective and software-factory lane instructions for a resumed session. · Handoffs and checkpoints, Claude, ChatGPT and assistant integrations
 - [`docs/memory/UBERBOND_CHECKPOINT_2026-08-30.md`](../../memory/UBERBOND_CHECKPOINT_2026-08-30.md) — _handoff_ · Crash-safe 2026-08-30 checkpoint: final goal, company architecture (Sol brain, Claude factory), operating loop and status for resuming work. · Handoffs and checkpoints, Brain, Total Brain and Master Memory
@@ -32,6 +33,7 @@ Every dated live file from 2026-08, newest day first (63 files). Dates come from
 - [`artifacts/partner-canary-public-evidence-20260829.json`](../../../artifacts/partner-canary-public-evidence-20260829.json) — _research_ · Ranked public evidence on agency partner candidates with qualification gate and ranking method; demand unproven, outreach blocked. · Distribution OS and channels, Prospecting and lead generation
 - [`artifacts/partner-canary-seed-universe-20260829.json`](../../../artifacts/partner-canary-seed-universe-20260829.json) — _data_ · Seed list of public home-service marketing agencies (BXB Media, Lemon Seed, etc.) classified as ecosystem seeds, not a contact list. · Distribution OS and channels, Prospecting and lead generation
 - [`artifacts/partner-distribution-source-registry-20260829.json`](../../../artifacts/partner-distribution-source-registry-20260829.json) — _data_ · Registry of public ecosystem sources for finding agency partners for the white-label home-service evidence sprint. · Distribution OS and channels, Prospecting and lead generation
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md) — _research_ · Audit of 2026-08-29: Hardening and governance day: real infra code, heavy canon/docs churn, one duplicated sync branch (91 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 - [`docs/distribution/NIGHTFALL_PARTNER_CANARY_CORROBORATION_2026-08-29.md`](../../distribution/NIGHTFALL_PARTNER_CANARY_CORROBORATION_2026-08-29.md) — _receipt_ · Receipt challenging the top three partner canary candidates with independent platform evidence and what remains unknown. · Distribution OS and channels, Night Shift, Nightfall and overnight lanes
 - [`docs/distribution/NIGHTFALL_PARTNER_CANARY_PUBLIC_EVIDENCE_2026-08-29.md`](../../distribution/NIGHTFALL_PARTNER_CANARY_PUBLIC_EVIDENCE_2026-08-29.md) — _receipt_ · Public-only evidence receipt for partner canary qualification with a decision, tied to a machine-readable artifact. · Distribution OS and channels, Night Shift, Nightfall and overnight lanes
 - [`docs/NIGHTFALL_ARTIFACT_STORAGE_BOUNDARY_HANDOFF_2026-08-29.json`](../../NIGHTFALL_ARTIFACT_STORAGE_BOUNDARY_HANDOFF_2026-08-29.json) — _handoff_ · Nightfall handoff for extracting artifact/object-storage resilience slice from stale PR #214; status stale donor only, not executed. · Night Shift, Nightfall and overnight lanes, Handoffs and checkpoints
@@ -60,15 +62,25 @@ Every dated live file from 2026-08, newest day first (63 files). Dates come from
 - [`docs/overnight/UBERBOND_OVERNIGHT_UPGRADE_RECEIPT_20260825.md`](../../overnight/UBERBOND_OVERNIGHT_UPGRADE_RECEIPT_20260825.md) — _receipt_ · Receipt of draft overnight 2026-08-25 branch adding non-provider capability slices: intent scoring, journey assurance, partner fit. · Night Shift, Nightfall and overnight lanes, Distribution OS and channels
 - [`docs/UBERBOND_OVERNIGHT_UPGRADE_20260825.md`](../../UBERBOND_OVERNIGHT_UPGRADE_20260825.md) — _plan_ · 2026-08-25 overnight market capability upgrade plan with five workstreams (reliability, intent enrichment, journey assurance, partners, capability registry). · Night Shift, Nightfall and overnight lanes, Distribution OS and channels
 
+## 2026-08-24
+
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md) — _research_ · Audit of 2026-08-24: , 2026-08-25, 2026-08-28 — Sovereignty-boundary hardening on 08-24, zero commits on 08-25 (UTC), and a 08-28 burst of infrastructure, docs and marker-file churn (08 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
+
+## 2026-08-23
+
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md) — _research_ · Audit of 2026-08-23: Largest day in the sample: fail-closed truth kernels, payment/renewal proof, and a long run of canon and receipt commits (108 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
+
 ## 2026-08-22
 
 - [`docs/AI_AUTOMATION_SERVICE_BUNDLE_2026-08-22.md`](../../AI_AUTOMATION_SERVICE_BUNDLE_2026-08-22.md) — _research_ · Records a social post's ten AI automation services and prices as creator claims only, and the thesis to build one shared capability spine. · Opportunity factory, Event Horizon and World Brain, Offers, services and fulfilment
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md) — _research_ · Audit of 2026-08-22: Hardening-heavy day: duplicated commercial scaffolding, a real receipt/idempotency spine, and about 50 commits of occurrence-key and test churn (50 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 - [`docs/KILIMANJARO_OVERNIGHT_TASKFORCE_2026-08-22.md`](../../KILIMANJARO_OVERNIGHT_TASKFORCE_2026-08-22.md) — _prompt_ · Overnight taskforce packet assigning GPT Work and Claude tasks toward KILIMANJARO_100 gates with global no-effect laws. · Kilimanjaro and founder absence, Night Shift, Nightfall and overnight lanes
 - [`docs/KILIMANJARO_ZERO_GAP_OVERNIGHT_REPORT_2026-08-22.md`](../../KILIMANJARO_ZERO_GAP_OVERNIGHT_REPORT_2026-08-22.md) — _receipt_ · Report that agent-mesh control plane was unreachable outside tests, lacking adapterFactory and relay task compiler, and how entry points were added. · Kilimanjaro and founder absence, Agent mesh and autonomy loop
 - [`docs/UBERBOND_FINAL_BOSS_KILIMANJARO_REPORT_2026-08-22.md`](../../UBERBOND_FINAL_BOSS_KILIMANJARO_REPORT_2026-08-22.md) — _receipt_ · Kilimanjaro closure verdict INTERNAL_ARCHITECTURE_COMPLETE_EXTERNAL_PROOF_DOMINATES; zero customers/revenue; no human paging gap. · Kilimanjaro and founder absence, Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 
 ## 2026-08-21
 
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md) — _research_ · Audit of 2026-08-21: Relay and verifier hardening day, plus an AI-access credit catalog and a Vercel preview transport (57 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 - [`docs/KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md`](../../KILIMANJARO_ARCHITECTURE_SCORECARD_2026-08-21.md) — _research_ · Evidence-weighted readiness scorecard of main at 2026-08-21 using VERIFIED_LIVE/PASS_LOCAL/PARTIAL classes across cognitive and commercial areas. · Kilimanjaro and founder absence, Readiness, reachability and coverage audits
 - [`docs/UBERBOND_CLAUDE_TASKPACKETS_2026-08-21.md`](../../UBERBOND_CLAUDE_TASKPACKETS_2026-08-21.md) — _prompt_ · ChatGPT Work-prepared narrow engineering packets for Claude Code, e.g. authenticating relay result comments before terminal completion. · Work, Astra and Sol sessions, Relays (ChatGPT, Claude, cloud, GitHub)
 - [`docs/UBERBOND_WORK_OVERNIGHT_REPORT_2026-08-21.md`](../../UBERBOND_WORK_OVERNIGHT_REPORT_2026-08-21.md) — _receipt_ · ChatGPT Work independent red-team review of Prometheus and cognitive bus, finding integrity gaps and no external economic proof. · Work, Astra and Sol sessions, Prometheus
@@ -77,6 +89,7 @@ Every dated live file from 2026-08, newest day first (63 files). Dates come from
 
 - [`docs/AGENT_EVOLUTION_WAVE_RECEIPT_2026-08-20T0114Z.json`](../../AGENT_EVOLUTION_WAVE_RECEIPT_2026-08-20T0114Z.json) — _receipt_ · Receipt for the agent evolution wave on 2026-08-20: tasks completed, changed artifacts, local test passes and external-effect ledger. · Agent mesh and autonomy loop, Self-maintainer, constitution and recursive governance
 - [`docs/APPROVED_SOURCE_REHEARSAL_2026-08-20.json`](../../APPROVED_SOURCE_REHEARSAL_2026-08-20.json) — _receipt_ · Rehearsal record of approved source selection for an opportunity with reconciliation, reason codes and external-effect ledger; review required. · Opportunity factory, Event Horizon and World Brain, Consent, authority, proof and effect ledgers
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md) — _research_ · Audit of 2026-08-20: One very large autonomy-and-relay day: real unattended relay proof, plus a lot of self-labelled "bounded/hostile" architecture with no customer behind it (123 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
 - [`docs/AUTONOMOUS_AGENT_MESH_RECEIPT_2026-08-20.md`](../../AUTONOMOUS_AGENT_MESH_RECEIPT_2026-08-20.md) — _receipt_ · Implementation receipt for the first autonomy mesh wave: modules, 37 focused tests passing and hardening found by self-review. · Agent mesh and autonomy loop
 - [`docs/AUTONOMOUS_RELAY_CLIENT_RECEIPT_2026-08-20T0103Z.json`](../../AUTONOMOUS_RELAY_CLIENT_RECEIPT_2026-08-20T0103Z.json) — _receipt_ · Receipt for the relay client wave on 2026-08-20 with outcome, changed artifacts, tests, invariants and limitations. · Relays (ChatGPT, Claude, cloud, GitHub)
 - [`docs/CLAUDE_RESUME_HANDOFF_2026-08-20.md`](../../CLAUDE_RESUME_HANDOFF_2026-08-20.md) — _handoff_ · Handoff for resuming draft PR #40: list of the GPT-UberBond-Claude engineering mesh pieces built and prohibitions on effects. · Agent mesh and autonomy loop, Handoffs and checkpoints

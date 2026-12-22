@@ -14,3 +14,5 @@ This file is a compatibility shim only. It does not override `AGENTS.md`, termin
 ## ASTRA-HYPERION continuity
 
 Read NOUS.lock with AGENTS.md. Refresh it after verified changes using python3 .nous/causal_kernel.py distill. Never treat the checkpoint as external authority.
+
+To find anything, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.

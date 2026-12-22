@@ -6,7 +6,7 @@ Overnight control, intent, journey and distribution; Nightfall handoffs; night f
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**125 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**123 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -80,8 +80,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`docs/prompts/README.md`](../prompts/README.md) — Index of executive lane prompts pointing to Sol brain, Claude factory, company charter and Trinity night shift. · **Use:** Directory page for which prompt activates which lane.
 
-## Documents that discuss this project without naming it in the filename (2)
+## Documents that discuss this project without naming it in the filename (4)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md) — 2026-08-29 · Audit of 2026-08-29: Hardening and governance day: real infra code, heavy canon/docs churn, one duplicated sync branch (91 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(6 mentions)_
 - [`docs/UBERBOND_TOTAL_BRAIN.md`](../UBERBOND_TOTAL_BRAIN.md) — Superset anti-amputation memory with truth classes, preserving goals, donors, named initiatives and chat-only specs. · **Use:** reconstruct whole organism before narrowing _(6 mentions)_
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission _(3 mentions)_
 
@@ -180,8 +182,4 @@ _Wiring is static import reachability, not proof that code runs in production. "
 ## Tests (16)
 
 [`mutation-registry-anchor-integrity`](../../tests/mutation-registry-anchor-integrity.test.mjs) · [`night-runtime-admin-retry-route`](../../tests/night-runtime-admin-retry-route.test.mjs) · [`night-verification-frontier-open-model`](../../tests/night-verification-frontier-open-model.test.mjs) · [`nightfall-research-artifacts`](../../tests/nightfall-research-artifacts.test.mjs) · [`organism-foundations-doctor`](../../tests/organism-foundations-doctor.test.mjs) · [`automation-acquisition-frontier`](../../tests/overnight-control/automation-acquisition-frontier.test.mjs) · [`automation-acquisition-loop`](../../tests/overnight-control/automation-acquisition-loop.test.mjs) · [`market-capability-control`](../../tests/overnight-control/market-capability-control.test.mjs) · [`upgrade-plan-cli`](../../tests/overnight-control/upgrade-plan-cli.test.mjs) · [`upgrade-task-compiler`](../../tests/overnight-control/upgrade-task-compiler.test.mjs) · [`partner-referral-owned-distribution`](../../tests/overnight-distribution/partner-referral-owned-distribution.test.mjs) · [`hostile-guards`](../../tests/overnight-intent/hostile-guards.test.mjs) · [`diagnosis`](../../tests/overnight-journey/diagnosis.test.mjs) · [`fixtures.mjs`](../../tests/overnight-journey/fixtures.mjs) · [`observation`](../../tests/overnight-journey/observation.test.mjs) · [`overnight-market-capability`](../../tests/overnight-market-capability.test.mjs)
-
-## Frozen history
-
-2 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

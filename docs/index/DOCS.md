@@ -6,12 +6,13 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**702 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**763 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [architecture](#architecture) — 58
 - [archive](#archive) — 3
+- [audits](#audits) — 60
 - [checkpoints](#checkpoints) — 3
 - [constitution](#constitution) — 4
 - [contracts](#contracts) — 2
@@ -34,7 +35,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [reports](#reports) — 17
 - [research](#research) — 5
 - [work](#work) — 1
-- [(top level)](#-top-level-) — 266
+- [(top level)](#-top-level-) — 267
 
 ## architecture
 
@@ -104,9 +105,86 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 ## archive
 
-- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json`](../archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json) — PUBLIC_SITE_LIVE__PRODUCTION_STALE_RELATIVE_TO_MAIN · uberbond-handoff-1.4.0 _(matched by name only)_
-- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md`](../archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md) — UberBond — Current System State _(matched by name only)_
-- [`docs/archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json`](../archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json) — uberbond-bootstrap-1.1.0 _(matched by name only)_
+- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json`](../archive/2026-08-30-pre-checkpoint/CURRENT_HANDOFF.json) — Handoff record replaced on 30 August 2026. · **Use:** Compare with later handoffs. Not current.
+- [`docs/archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md`](../archive/2026-08-30-pre-checkpoint/CURRENT_SYSTEM_STATE.md) — System-state document replaced on 30 August 2026. · **Use:** What was claimed true at that date.
+- [`docs/archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json`](../archive/2026-08-30-pre-checkpoint/UBERBOND_BOOTSTRAP.json) — Bootstrap 1.1.0 replaced on 30 August 2026. · **Use:** See the older reading order and objective.
+
+## audits
+
+**Continuity, memory and handoffs**
+
+- [`docs/audits/2026-12-02-full-history-audit/HANDOFF.md`](../audits/2026-12-02-full-history-audit/HANDOFF.md) — Scope, status and file map of the full-history audit. · **Use:** Open first for this audit.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/FINAL_LIST.md`](../audits/2026-12-02-full-history-audit/money-sweep/FINAL_LIST.md) — Checked list of money opportunities with evidence, blockers and ranking. · **Use:** The answer to "how many real opportunities are there".
+
+**Commerce, payments and economics**
+
+- [`docs/audits/2026-12-02-full-history-audit/MONEY_FLEET.md`](../audits/2026-12-02-full-history-audit/MONEY_FLEET.md) — Plan for running several automated income lines on code that already exists. · **Use:** Portfolio view behind the build plan.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/MONEY_MAP.md`](../audits/2026-12-02-full-history-audit/money-sweep/MONEY_MAP.md) — Match between what the code can do and what the market pays for. · **Use:** Choose a product from existing code.
+
+**Opportunity and world intelligence**
+
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/MARKET.md`](../audits/2026-12-02-full-history-audit/money-sweep/MARKET.md) — Web research on what buyers paid for in late 2026, with sources. · **Use:** Market evidence behind the final list.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/research_role.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/research_role.md) — Brief for a December 2026 market scout with web access. · **Use:** Repeat the market research.
+
+**Sovereign infrastructure and runtime**
+
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md`](../audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md) — Resumable build plan for the first money line, with step status. · **Use:** Continue the money-line build after a cutoff.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md`](../audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md) — Grades for about 57 Uber-named families after reading code and running tests. · **Use:** See what each Uber system is worth now.
+
+**Core and uncategorised**
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main.
+- [`docs/audits/2026-12-02-full-history-audit/GEM_REPORT.md`](../audits/2026-12-02-full-history-audit/GEM_REPORT.md) — Shortlist of existing code that could earn money, with what blocks each item. · **Use:** Start here for monetisation candidates already built.
+- [`docs/audits/2026-12-02-full-history-audit/HAIKU_DAY_AUDIT_INSTRUCTIONS.md`](../audits/2026-12-02-full-history-audit/HAIKU_DAY_AUDIT_INSTRUCTIONS.md) — Instructions given to the day auditors: evidence rules, report format and limits. · **Use:** Understand or repeat the audit method.
+- [`docs/audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md`](../audits/2026-12-02-full-history-audit/QUICK_TIMELINE.md) — Thirteen-phase timeline of 6,664 main commits, 14 July to 15 November 2026. · **Use:** Fastest way to learn the project history.
+- [`docs/audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md`](../audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md) — Verdict per system from the day reports: finish, freeze or leave. · **Use:** Decide where to spend effort.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-07-14.md) — 2026-07-14 · Audit of 2026-07-14: , 2026-07-15, 2026-07-17, 2026-08-17, 2026-08-18, 2026-08-19 — repo history audit: a base import, then a burst of economic-spine and relay work with heavy doc and receipt churn (2 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-20.md) — 2026-08-20 · Audit of 2026-08-20: One very large autonomy-and-relay day: real unattended relay proof, plus a lot of self-labelled "bounded/hostile" architecture with no customer behind it (123 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-21.md) — 2026-08-21 · Audit of 2026-08-21: Relay and verifier hardening day, plus an AI-access credit catalog and a Vercel preview transport (57 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-22.md) — 2026-08-22 · Audit of 2026-08-22: Hardening-heavy day: duplicated commercial scaffolding, a real receipt/idempotency spine, and about 50 commits of occurrence-key and test churn (50 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-23.md) — 2026-08-23 · Audit of 2026-08-23: Largest day in the sample: fail-closed truth kernels, payment/renewal proof, and a long run of canon and receipt commits (108 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-24.md) — 2026-08-24 · Audit of 2026-08-24: , 2026-08-25, 2026-08-28 — Sovereignty-boundary hardening on 08-24, zero commits on 08-25 (UTC), and a 08-28 burst of infrastructure, docs and marker-file churn (08 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-29.md) — 2026-08-29 · Audit of 2026-08-29: Hardening and governance day: real infra code, heavy canon/docs churn, one duplicated sync branch (91 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-08-30.md) — 2026-08-30 · Audit of 2026-08-30: to 2026-09-01 — Money-truth and coverage hardening, then Genome/Wallbreaker and outreach/effect plumbing, with zero customers and zero cleared revenue (85 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-02.md) — 2026-09-02 · Audit of 2026-09-02: Readiness-canon repairs, a payment-rail truth gate, and a large frontier/open-model wave that is mostly planning code (69 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-03.md) — 2026-09-03 · Audit of 2026-09-03: Night integration hardening, then a large GENESIS/Gamechanger declaration burst (193 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-04.md) — 2026-09-04 · Audit of 2026-09-04: Governance and verification machinery dominates: Avengers guard, frontier admission membrane, GENESIS/Vercel gate churn, one real payment-safety fix (189 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-05.md) — 2026-09-05 · Audit of 2026-09-05: Self-maintainer and whole-brain scaffolding built in one day; mostly internal plumbing, with heavy churn in readiness/closure lanes (197 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-06.md) — 2026-09-06 · Audit of 2026-09-06: (sheet window 04:03 to 01:54 next day, local +03:00) — Overnight build marathon: safety gates, Ultimate Graph and a self-maintainer proposal pipeline, almost no customer work (200 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-07.md) — 2026-09-07 · Audit of 2026-09-07: Self-maintainer exact-source hardening, then a day of North Star canon and 24 "organ" commits (93 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-08.md) — 2026-09-08 · Audit of 2026-09-08: Governance-heavy day: hardened infra and real payment/ops plumbing, buried under canon checkpoints and zero-effect doctors (172 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-09.md) — 2026-09-09 · Audit of 2026-09-09: Governance-heavy day: ~300 commits of C11–C21 "tribunal" hardening, a self-merging autonomy loop, and a few real safety fixes; almost no customer-facing work (300 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-10.md) — 2026-09-10 · Audit of 2026-09-10: (UTC day; local times below are UTC+3) — sovereign self-governance, founder console and gating infrastructure, with almost no product output (371 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-11.md) — 2026-09-11 · Audit of 2026-09-11: Largest day in the window: 304 commits across ~20 themes; real runtime and safety work sits next to a large layer of self-scored "sovereign" taxonomy and evidence labels (304 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-12.md) — 2026-09-12 · Audit of 2026-09-12: Heavy machine day: real sovereign-infra and deploy-gate work mixed with a large volume of zero-effect planning organs, canon churn, and one contradictory "ASI achieved" label (209 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-13.md) — 2026-09-13 · Audit of 2026-09-13: Gates and internal machinery for a money/mission loop; zero customers, zero cleared payments, heavy self-referential churn (223 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · Audit of 2026-09-14: Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day (156 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-15.md) — 2026-09-15 · Audit of 2026-09-15: Largest day in the window: ~277 commits, mostly new engine/research scaffolding plus a 100K outreach launch path, with ~20 readiness-canon regenerations (277 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-16.md) — 2026-09-16 · Audit of 2026-09-16: Uber closure organ batch, a branch-debt reconciliation session, and a CD012 archaeology closure; one real safety fix, several overstated commit messages (33 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md) — 2026-09-17 · Audit of 2026-09-17: Constitution compiler, outreach canary wiring, a 146 MB V9 carrier that cannot close, and heavy receipt churn (109 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-18.md) — 2026-09-18 · Audit of 2026-09-18: Three parallel mail paths built in one day, plus a V7 self-measurement chain; one real safety fix (61 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-19.md) — 2026-09-19 · Audit of 2026-09-19: Jev/UberLit Oracle activation lane and a 170-commit recovery archive dump (185 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-20.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-20.md) — 2026-09-20 · Audit of 2026-09-20: A ~246-commit research-canon day: real 890-idea corpus recovery and a 28-domain outreach fleet inventory, wrapped in self-scored "moonshot realization" canaries (246 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md) — 2026-09-21 · Audit of 2026-09-21: to 2026-09-27 — UberWatt and GENESIS infra by day 21-22, then outreach fleet and consent gates 25-26, docs-only 27; 09-23 empty (5 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-28.md) — 2026-09-28 · Audit of 2026-09-28: (UTC day) — APEX "cognition" burst plus outreach V5 wiring; the product-facing part is small (2026 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-29.md) — 2026-09-29 · Audit of 2026-09-29: Frontier-cognition day: one OpenRouter/cognition stack built, then re-sealed and re-budgeted more than twenty times (411 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-30.md) — 2026-09-30 · Audit of 2026-09-30: (window 03:00 2026-09-30 to 03:00 2026-10-01, Africa/Cairo +0300) — Infinite Opus / UberMind cognition-economics day: real perimeter and one tiny paid canary, plus a 33,333x "frontier" that is an artifact of its own benchmark constants (51 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-01.md) — 2026-10-01 · Audit of 2026-10-01: Overnight Crown paid-benchmark recovery plus Winnr email-provider integration; code is better than the product signal (103 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-02.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-02.md) — 2026-10-02 · Audit of 2026-10-02: to 2026-10-03 — Winnr live-canary hardening and the outreach/revenue-console build-out, heavy on receipts (93 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-04.md) — 2026-10-04 · Audit of 2026-10-04: Revenue Singularity build-out, Winnr IMAP/SMTP repair, and one unresolved live customer send (108 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-05.md) — 2026-10-05 · Audit of 2026-10-05: to 2026-10-07 — two docs-only handoff days, then a heavy code week on Infinite Opus, JEV, Contra and PHOENIX (67 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-08.md) — 2026-10-08 · Audit of 2026-10-08: to 2026-10-11 — Heavy UberMind/Jev cost-and-evidence machinery with many labelled "waves"; real but unmonetized progress, one paid canary, and a large docs/archive push (, commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-17.md) — 2026-10-17 · Audit of 2026-10-17: UberWarm2 send-safety and infra hardening, plus a large PHOENIX research intake with inflated counts (60 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-18.md) — 2026-10-18 · Audit of 2026-10-18: PHOENIX research intake, Winnr/UberWarm sender-safety gates, and Deep Atlas streaming repair; no live send or customer effect (68 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md) — 2026-10-24 · Audit of 2026-10-24: Canon and prompt-startup day: PHOENIX local operator plus a large Ω42–Ω52 "Opus doctrine" layer; little product progress (122 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-25.md) — 2026-10-25 · Audit of 2026-10-25: , 2026-11-04, 2026-11-14, 2026-11-15 — One real code day (repo index tool), the rest is docs, handoffs and self-scored checklists (9 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/IDEAS_890.md`](../audits/2026-12-02-full-history-audit/money-sweep/IDEAS_890.md) — Reading of all 890 founder ideas for ones that could become automated income in December 2026. · **Use:** Find a founder idea with a commercial angle.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/LEDGER.md`](../audits/2026-12-02-full-history-audit/money-sweep/LEDGER.md) — Findings from the first sweep over the day reports: assets, prior results and dead ends. · **Use:** Trace where an opportunity on the final list came from.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/VERIFIED.md`](../audits/2026-12-02-full-history-audit/money-sweep/VERIFIED.md) — Checks run directly on 2 December 2026, with commands and results. · **Use:** Separate verified facts from agent reports.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/README.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/README.md) — How to hand the research briefs to another AI. · **Use:** Reuse the sweep on a second account.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md) — Brief for reading the 890 ideas and extracting automatable income. · **Use:** Repeat the idea sweep.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/role.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/role.md) — Brief for mining day reports for money-making assets. · **Use:** Repeat the report sweep.
 
 ## checkpoints
 
@@ -146,81 +224,81 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 **History and forensics**
 
-- [`docs/forensics/2026-10-10/890-original-ideas-complete-index.md`](../forensics/2026-10-10/890-original-ideas-complete-index.md) — Founder idea universe: complete 890-idea original-title and source locator index _(matched by name only)_
-- [`docs/forensics/2026-10-10/CALENDAR_ALL_88_DAYS.md`](../forensics/2026-10-10/CALENDAR_ALL_88_DAYS.md) — UberBond: every UTC calendar day from repo inception to latest frozen main
-- [`docs/forensics/2026-10-10/DAILY_ANALYST_READOUT_SOURCE_BOUND.md`](../forensics/2026-10-10/DAILY_ANALYST_READOUT_SOURCE_BOUND.md) — UberBond day-by-day source-bound interpretation, July 14–October 9 2026
-- [`docs/forensics/2026-10-10/MAIN_DELTA_6229_6245_FULL_EXACT_MESSAGES.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6229_6245_FULL_EXACT_MESSAGES.jsonl.md) — UberBond immutable main-history full exact messages: 17-post-baseline delta
-- [`docs/forensics/2026-10-10/MAIN_DELTA_6246_6249_FULL_EXACT_MESSAGES.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6246_6249_FULL_EXACT_MESSAGES.jsonl.md) — UberBond latest four main commits: exact multiline messages and changed-file metadata (6246–6249)
-- [`docs/forensics/2026-10-10/MAIN_DELTA_6250_FULL_EXACT_MESSAGE.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6250_FULL_EXACT_MESSAGE.jsonl.md) — Live main post-6,249 continuation: exact commit 6,250
-- [`docs/forensics/2026-10-10/MAIN_DELTA_6251_6252_FULL_EXACT_MESSAGES.md`](../forensics/2026-10-10/MAIN_DELTA_6251_6252_FULL_EXACT_MESSAGES.md) — UberBond October 10 Cairo: complete exact main commit messages 6,251–6,252
-- [`docs/forensics/2026-10-10/README.md`](../forensics/2026-10-10/README.md) — UBERBOND FORENSIC ARCHAEOLOGY: ORIGINAL REPOSITORY THROUGH OCTOBER 10, 2026
-- [`docs/forensics/2026-10-10/days-JUL-AUG.md`](../forensics/2026-10-10/days-JUL-AUG.md) — UberBond forensic DAY-BY-DAY: 2026-07-14 to 2026-08-31
-- [`docs/forensics/2026-10-10/days-OCT01-09.md`](../forensics/2026-10-10/days-OCT01-09.md) — UberBond 2026-10-01 to 2026-10-09: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/days-SEP01-05.md`](../forensics/2026-10-10/days-SEP01-05.md) — UberBond Sep 1–5: day-by-day exact commit reference ledger
-- [`docs/forensics/2026-10-10/days-SEP06-10.md`](../forensics/2026-10-10/days-SEP06-10.md) — UberBond 2026-09-06 to 2026-09-10: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/days-SEP11-15.md`](../forensics/2026-10-10/days-SEP11-15.md) — UberBond 2026-09-11 to 2026-09-15: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/days-SEP16-20.md`](../forensics/2026-10-10/days-SEP16-20.md) — UberBond 2026-09-16 to 2026-09-20: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/days-SEP21-25.md`](../forensics/2026-10-10/days-SEP21-25.md) — UberBond 2026-09-21 to 2026-09-25: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/days-SEP26-30.md`](../forensics/2026-10-10/days-SEP26-30.md) — UberBond 2026-09-26 to 2026-09-30: day-by-day exact commit-reference ledger
-- [`docs/forensics/2026-10-10/frozen-tree-4687.tsv.md`](../forensics/2026-10-10/frozen-tree-4687.tsv.md) — Exact frozen Git tree inventory, October 9 2026
-- [`docs/forensics/2026-10-10/live-branches-01-08.md`](../forensics/2026-10-10/live-branches-01-08.md) — Live branches, pages 01–08 (October 10, 2026)
-- [`docs/forensics/2026-10-10/live-branches-09-16.md`](../forensics/2026-10-10/live-branches-09-16.md) — Live branches, pages 09–16 (October 10, 2026)
-- [`docs/forensics/2026-10-10/main-commits-01-05.md`](../forensics/2026-10-10/main-commits-01-05.md) — Main commit metadata, pages 01–05 (frozen Oct 9, 2026)
-- [`docs/forensics/2026-10-10/main-commits-06-10.md`](../forensics/2026-10-10/main-commits-06-10.md) — Commit history pages 6–10 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-11-15.md`](../forensics/2026-10-10/main-commits-11-15.md) — Commit history pages 11–15 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-16-20.md`](../forensics/2026-10-10/main-commits-16-20.md) — Commit history pages 16–20 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-21-25.md`](../forensics/2026-10-10/main-commits-21-25.md) — Commit history pages 21–25 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-26-30.md`](../forensics/2026-10-10/main-commits-26-30.md) — Commit history pages 26–30 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-31-35.md`](../forensics/2026-10-10/main-commits-31-35.md) — Commit history pages 31–35 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-36-40.md`](../forensics/2026-10-10/main-commits-36-40.md) — Commit history pages 36–40 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-41-45.md`](../forensics/2026-10-10/main-commits-41-45.md) — Commit history pages 41–45 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-46-50.md`](../forensics/2026-10-10/main-commits-46-50.md) — Commit history pages 46–50 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-51-55.md`](../forensics/2026-10-10/main-commits-51-55.md) — Commit history pages 51–55 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-56-60.md`](../forensics/2026-10-10/main-commits-56-60.md) — Commit history pages 56–60 (frozen head)
-- [`docs/forensics/2026-10-10/main-commits-61-63.md`](../forensics/2026-10-10/main-commits-61-63.md) — Commit history pages 61–63 (frozen head)
-- [`docs/forensics/2026-10-10/pull-requests-01-08.md`](../forensics/2026-10-10/pull-requests-01-08.md) — Pull request archive pages 01–08, live October 10 2026
-- [`docs/forensics/2026-10-10/pull-requests-09-16.md`](../forensics/2026-10-10/pull-requests-09-16.md) — Pull request archive pages 09–16, live October 10 2026
-- [`docs/forensics/2026-10-10/pull-requests-17-24.md`](../forensics/2026-10-10/pull-requests-17-24.md) — Pull request archive pages 17–24, live October 10 2026
-- [`docs/forensics/2026-10-10/pull-requests-25-32.md`](../forensics/2026-10-10/pull-requests-25-32.md) — Pull request reference index pages 25–32
-- [`docs/forensics/2026-10-10/pull-requests-33-40.md`](../forensics/2026-10-10/pull-requests-33-40.md) — Pull request reference index pages 33–40
-- [`docs/forensics/2026-10-10/true-issues-01-07.md`](../forensics/2026-10-10/true-issues-01-07.md) — GitHub true-issue index, timeline pages 01–07
-- [`docs/forensics/2026-10-10/true-issues-08-14.md`](../forensics/2026-10-10/true-issues-08-14.md) — GitHub true-issue index, timeline pages 08–14
-- [`BRANCH_TIPS_2026-10-09.jsonl`](../forensics/BRANCH_TIPS_2026-10-09.jsonl) — 2026-10-09
-- [`FOUNDER_890_ORIGINAL_IDEAS_VERBATIM_2026-10-09.md`](../forensics/FOUNDER_890_ORIGINAL_IDEAS_VERBATIM_2026-10-09.md) — 2026-10-09 · Exact original founder moonshot ideas #0001–#0890 _(matched by name only)_
-- [`FOUNDING_JULY_14_17_FULL_CHANGED_FILE_LEDGER.md`](../forensics/FOUNDING_JULY_14_17_FULL_CHANGED_FILE_LEDGER.md) — UberBond founding commit forensic review / July 14–17, 2026
-- [`README_DAY1_TO_20261009.md`](../forensics/README_DAY1_TO_20261009.md) — 2026-10-09 · UBERBOND total repository archaeology / DAY 1 (2026-07-14) → 2026-10-09
-- [`UBERBOND_DAY_BY_DAY_PR_ISSUE_ATLAS_2026-10-09.md`](../forensics/UBERBOND_DAY_BY_DAY_PR_ISSUE_ATLAS_2026-10-09.md) — 2026-10-09 · UberBond founder-visible day-by-day activity atlas / 2026-07-14 to 2026-10-09
-- [`VERIFICATION_RECEIPT_2026-10-09.json`](../forensics/VERIFICATION_RECEIPT_2026-10-09.json) — 2026-10-09 · uberbond.day1.forensics.verification.v1
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_01_09.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_01_09.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_10_18.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_10_18.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_19_27.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_19_27.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_28_36.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_28_36.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_37_45.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_37_45.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_46_54.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_46_54.jsonl) — 2026-10-09
-- [`docs/forensics/chronology/MAIN_20261009_PAGES_55_63.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_55_63.jsonl) — 2026-10-09
-- [`docs/forensics/daily/DAILY_JUL_AUG_2026.md`](../forensics/daily/DAILY_JUL_AUG_2026.md) — UberBond daily main chronology 2026-07-14 to 2026-08-31
-- [`docs/forensics/daily/DAILY_OCT_01_09_2026.md`](../forensics/daily/DAILY_OCT_01_09_2026.md) — UberBond daily main chronology 2026-10-01 to 2026-10-09
-- [`docs/forensics/daily/DAILY_SEP_01_05_2026.md`](../forensics/daily/DAILY_SEP_01_05_2026.md) — UberBond daily main chronology 2026-09-01 to 2026-09-05
-- [`docs/forensics/daily/DAILY_SEP_06_10_2026.md`](../forensics/daily/DAILY_SEP_06_10_2026.md) — UberBond daily main chronology 2026-09-06 to 2026-09-10
-- [`docs/forensics/daily/DAILY_SEP_11_15_2026.md`](../forensics/daily/DAILY_SEP_11_15_2026.md) — UberBond daily main chronology 2026-09-11 to 2026-09-15
-- [`docs/forensics/daily/DAILY_SEP_16_20_2026.md`](../forensics/daily/DAILY_SEP_16_20_2026.md) — UberBond daily main chronology 2026-09-16 to 2026-09-20
-- [`docs/forensics/daily/DAILY_SEP_21_25_2026.md`](../forensics/daily/DAILY_SEP_21_25_2026.md) — UberBond daily main chronology 2026-09-21 to 2026-09-25
-- [`docs/forensics/daily/DAILY_SEP_26_30_2026.md`](../forensics/daily/DAILY_SEP_26_30_2026.md) — UberBond daily main chronology 2026-09-26 to 2026-09-30
-- [`docs/forensics/issues/ISSUES_PAGES_01_07.jsonl`](../forensics/issues/ISSUES_PAGES_01_07.jsonl)
-- [`docs/forensics/issues/ISSUES_PAGES_08_14.jsonl`](../forensics/issues/ISSUES_PAGES_08_14.jsonl)
-- [`docs/forensics/pull_requests/PRS_01_02.jsonl`](../forensics/pull_requests/PRS_01_02.jsonl)
-- [`docs/forensics/pull_requests/PRS_03_04.jsonl`](../forensics/pull_requests/PRS_03_04.jsonl)
-- [`docs/forensics/pull_requests/PRS_05_06.jsonl`](../forensics/pull_requests/PRS_05_06.jsonl)
-- [`docs/forensics/pull_requests/PRS_07_08.jsonl`](../forensics/pull_requests/PRS_07_08.jsonl)
-- [`docs/forensics/pull_requests/PRS_09_10.jsonl`](../forensics/pull_requests/PRS_09_10.jsonl)
-- [`docs/forensics/pull_requests/PRS_11_12.jsonl`](../forensics/pull_requests/PRS_11_12.jsonl)
-- [`docs/forensics/pull_requests/PRS_PAGES_01_02.jsonl`](../forensics/pull_requests/PRS_PAGES_01_02.jsonl)
-- [`docs/forensics/pull_requests/PRS_PAGES_03_04.jsonl`](../forensics/pull_requests/PRS_PAGES_03_04.jsonl)
-- [`docs/forensics/pull_requests/PRS_PAGES_05_06.jsonl`](../forensics/pull_requests/PRS_PAGES_05_06.jsonl)
-- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_0001_1500.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_0001_1500.jsonl)
-- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_1501_3000.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_1501_3000.jsonl)
-- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_3001_4500.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_3001_4500.jsonl)
-- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_4501_4599.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_4501_4599.jsonl)
+- [`docs/forensics/2026-10-10/890-original-ideas-complete-index.md`](../forensics/2026-10-10/890-original-ideas-complete-index.md) — Title and source location for each of the 890 founder ideas. · **Use:** Find an idea by title, then open its body in the literal corpus.
+- [`docs/forensics/2026-10-10/CALENDAR_ALL_88_DAYS.md`](../forensics/2026-10-10/CALENDAR_ALL_88_DAYS.md) — Every calendar day from the first commit to 9 October 2026 with commit counts, including silent days. · **Use:** See when work happened and when it stopped.
+- [`docs/forensics/2026-10-10/DAILY_ANALYST_READOUT_SOURCE_BOUND.md`](../forensics/2026-10-10/DAILY_ANALYST_READOUT_SOURCE_BOUND.md) — Plain-language reading of each active day from 14 July to 9 October 2026, tied to commits. · **Use:** Fast narrative of the first three months.
+- [`docs/forensics/2026-10-10/MAIN_DELTA_6229_6245_FULL_EXACT_MESSAGES.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6229_6245_FULL_EXACT_MESSAGES.jsonl.md) — Complete commit messages for main commits 6229-6245. · **Use:** Read the full message where the summary list is cut.
+- [`docs/forensics/2026-10-10/MAIN_DELTA_6246_6249_FULL_EXACT_MESSAGES.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6246_6249_FULL_EXACT_MESSAGES.jsonl.md) — Complete commit messages for main commits 6246-6249. · **Use:** Read the full message where the summary list is cut.
+- [`docs/forensics/2026-10-10/MAIN_DELTA_6250_FULL_EXACT_MESSAGE.jsonl.md`](../forensics/2026-10-10/MAIN_DELTA_6250_FULL_EXACT_MESSAGE.jsonl.md) — Complete commit messages for main commits 6250. · **Use:** Read the full message where the summary list is cut.
+- [`docs/forensics/2026-10-10/MAIN_DELTA_6251_6252_FULL_EXACT_MESSAGES.md`](../forensics/2026-10-10/MAIN_DELTA_6251_6252_FULL_EXACT_MESSAGES.md) — Complete commit messages for main commits 6251-6252. · **Use:** Read the full message where the summary list is cut.
+- [`docs/forensics/2026-10-10/README.md`](../forensics/2026-10-10/README.md) — Guide to the 10 October archaeology folder: scope, method, file list and limits. · **Use:** Open first for docs/forensics/2026-10-10.
+- [`docs/forensics/2026-10-10/days-JUL-AUG.md`](../forensics/2026-10-10/days-JUL-AUG.md) — Commit-by-commit ledger for JUL-AUG 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-OCT01-09.md`](../forensics/2026-10-10/days-OCT01-09.md) — Commit-by-commit ledger for OCT01-09 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP01-05.md`](../forensics/2026-10-10/days-SEP01-05.md) — Commit-by-commit ledger for SEP01-05 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP06-10.md`](../forensics/2026-10-10/days-SEP06-10.md) — Commit-by-commit ledger for SEP06-10 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP11-15.md`](../forensics/2026-10-10/days-SEP11-15.md) — Commit-by-commit ledger for SEP11-15 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP16-20.md`](../forensics/2026-10-10/days-SEP16-20.md) — Commit-by-commit ledger for SEP16-20 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP21-25.md`](../forensics/2026-10-10/days-SEP21-25.md) — Commit-by-commit ledger for SEP21-25 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/days-SEP26-30.md`](../forensics/2026-10-10/days-SEP26-30.md) — Commit-by-commit ledger for SEP26-30 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/2026-10-10/frozen-tree-4687.tsv.md`](../forensics/2026-10-10/frozen-tree-4687.tsv.md) — Exact list of the 4,687 files on main on 9 October 2026 with blob hashes. · **Use:** Prove whether a file or version existed on that date.
+- [`docs/forensics/2026-10-10/live-branches-01-08.md`](../forensics/2026-10-10/live-branches-01-08.md) — Remote branches as listed on 10 October 2026, full set. · **Use:** Historical branch list; docs/index/branches is current.
+- [`docs/forensics/2026-10-10/live-branches-09-16.md`](../forensics/2026-10-10/live-branches-09-16.md) — Remote branches as listed on 10 October 2026, full set. · **Use:** Historical branch list; docs/index/branches is current.
+- [`docs/forensics/2026-10-10/main-commits-01-05.md`](../forensics/2026-10-10/main-commits-01-05.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-06-10.md`](../forensics/2026-10-10/main-commits-06-10.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-11-15.md`](../forensics/2026-10-10/main-commits-11-15.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-16-20.md`](../forensics/2026-10-10/main-commits-16-20.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-21-25.md`](../forensics/2026-10-10/main-commits-21-25.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-26-30.md`](../forensics/2026-10-10/main-commits-26-30.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-31-35.md`](../forensics/2026-10-10/main-commits-31-35.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-36-40.md`](../forensics/2026-10-10/main-commits-36-40.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-41-45.md`](../forensics/2026-10-10/main-commits-41-45.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-46-50.md`](../forensics/2026-10-10/main-commits-46-50.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-51-55.md`](../forensics/2026-10-10/main-commits-51-55.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-56-60.md`](../forensics/2026-10-10/main-commits-56-60.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/main-commits-61-63.md`](../forensics/2026-10-10/main-commits-61-63.md) — Main commit metadata frozen on 9 October 2026, full set. · **Use:** Look up a commit by SHA, date or subject.
+- [`docs/forensics/2026-10-10/pull-requests-01-08.md`](../forensics/2026-10-10/pull-requests-01-08.md) — Pull requests as of 10 October 2026, full set. · **Use:** Look up a PR title and state at that date.
+- [`docs/forensics/2026-10-10/pull-requests-09-16.md`](../forensics/2026-10-10/pull-requests-09-16.md) — Pull requests as of 10 October 2026, full set. · **Use:** Look up a PR title and state at that date.
+- [`docs/forensics/2026-10-10/pull-requests-17-24.md`](../forensics/2026-10-10/pull-requests-17-24.md) — Pull requests as of 10 October 2026, full set. · **Use:** Look up a PR title and state at that date.
+- [`docs/forensics/2026-10-10/pull-requests-25-32.md`](../forensics/2026-10-10/pull-requests-25-32.md) — Pull requests as of 10 October 2026, full set. · **Use:** Look up a PR title and state at that date.
+- [`docs/forensics/2026-10-10/pull-requests-33-40.md`](../forensics/2026-10-10/pull-requests-33-40.md) — Pull requests as of 10 October 2026, full set. · **Use:** Look up a PR title and state at that date.
+- [`docs/forensics/2026-10-10/true-issues-01-07.md`](../forensics/2026-10-10/true-issues-01-07.md) — GitHub issues (pull requests removed) as of October 2026, full set. · **Use:** Look up an issue title and state at that date.
+- [`docs/forensics/2026-10-10/true-issues-08-14.md`](../forensics/2026-10-10/true-issues-08-14.md) — GitHub issues (pull requests removed) as of October 2026, full set. · **Use:** Look up an issue title and state at that date.
+- [`BRANCH_TIPS_2026-10-09.jsonl`](../forensics/BRANCH_TIPS_2026-10-09.jsonl) — 2026-10-09 · One row per remote branch with its head commit on 9 October 2026. · **Use:** Compare with docs/index/branches to spot deleted or moved branches.
+- [`FOUNDER_890_ORIGINAL_IDEAS_VERBATIM_2026-10-09.md`](../forensics/FOUNDER_890_ORIGINAL_IDEAS_VERBATIM_2026-10-09.md) — 2026-10-09 · Full original text of all 890 founder ideas, in order. · **Use:** Quote or search an idea in the founder's own words.
+- [`FOUNDING_JULY_14_17_FULL_CHANGED_FILE_LEDGER.md`](../forensics/FOUNDING_JULY_14_17_FULL_CHANGED_FILE_LEDGER.md) — Every file changed by the founding commits of 14-17 July 2026. · **Use:** See what the project started from.
+- [`README_DAY1_TO_20261009.md`](../forensics/README_DAY1_TO_20261009.md) — 2026-10-09 · Guide to the day-1 to 9 October archaeology: sources, coverage and gaps. · **Use:** Open first for docs/forensics top level.
+- [`UBERBOND_DAY_BY_DAY_PR_ISSUE_ATLAS_2026-10-09.md`](../forensics/UBERBOND_DAY_BY_DAY_PR_ISSUE_ATLAS_2026-10-09.md) — 2026-10-09 · Pull requests and issues grouped by day, 14 July to 9 October 2026. · **Use:** See what was opened or merged on a date.
+- [`VERIFICATION_RECEIPT_2026-10-09.json`](../forensics/VERIFICATION_RECEIPT_2026-10-09.json) — 2026-10-09 · Counts and hashes that check the 9 October forensic export. · **Use:** Verify the export is complete and unchanged.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_01_09.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_01_09.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 1-9. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_10_18.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_10_18.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 10-18. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_19_27.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_19_27.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 19-27. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_28_36.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_28_36.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 28-36. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_37_45.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_37_45.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 37-45. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_46_54.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_46_54.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 46-54. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/chronology/MAIN_20261009_PAGES_55_63.jsonl`](../forensics/chronology/MAIN_20261009_PAGES_55_63.jsonl) — 2026-10-09 · Main commit chronology as machine rows, API pages 55-63. · **Use:** Machine-readable commit history to 9 October 2026.
+- [`docs/forensics/daily/DAILY_JUL_AUG_2026.md`](../forensics/daily/DAILY_JUL_AUG_2026.md) — Daily list of main commits for JUL AUG 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_OCT_01_09_2026.md`](../forensics/daily/DAILY_OCT_01_09_2026.md) — Daily list of main commits for OCT 01 09 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_01_05_2026.md`](../forensics/daily/DAILY_SEP_01_05_2026.md) — Daily list of main commits for SEP 01 05 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_06_10_2026.md`](../forensics/daily/DAILY_SEP_06_10_2026.md) — Daily list of main commits for SEP 06 10 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_11_15_2026.md`](../forensics/daily/DAILY_SEP_11_15_2026.md) — Daily list of main commits for SEP 11 15 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_16_20_2026.md`](../forensics/daily/DAILY_SEP_16_20_2026.md) — Daily list of main commits for SEP 16 20 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_21_25_2026.md`](../forensics/daily/DAILY_SEP_21_25_2026.md) — Daily list of main commits for SEP 21 25 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/daily/DAILY_SEP_26_30_2026.md`](../forensics/daily/DAILY_SEP_26_30_2026.md) — Daily list of main commits for SEP 26 30 2026. · **Use:** Look up what was committed on a day in that range.
+- [`docs/forensics/issues/ISSUES_PAGES_01_07.jsonl`](../forensics/issues/ISSUES_PAGES_01_07.jsonl) — Issue records as machine rows, API pages 1-7. · **Use:** Machine-readable issue history to 9 October 2026.
+- [`docs/forensics/issues/ISSUES_PAGES_08_14.jsonl`](../forensics/issues/ISSUES_PAGES_08_14.jsonl) — Issue records as machine rows, API pages 8-14. · **Use:** Machine-readable issue history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_01_02.jsonl`](../forensics/pull_requests/PRS_01_02.jsonl) — Pull-request records as machine rows, API pages 1-2. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_03_04.jsonl`](../forensics/pull_requests/PRS_03_04.jsonl) — Pull-request records as machine rows, API pages 3-4. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_05_06.jsonl`](../forensics/pull_requests/PRS_05_06.jsonl) — Pull-request records as machine rows, API pages 5-6. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_07_08.jsonl`](../forensics/pull_requests/PRS_07_08.jsonl) — Pull-request records as machine rows, API pages 7-8. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_09_10.jsonl`](../forensics/pull_requests/PRS_09_10.jsonl) — Pull-request records as machine rows, API pages 9-10. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_11_12.jsonl`](../forensics/pull_requests/PRS_11_12.jsonl) — Pull-request records as machine rows, API pages 11-12. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_PAGES_01_02.jsonl`](../forensics/pull_requests/PRS_PAGES_01_02.jsonl) — Pull-request records as machine rows, API pages 1-2. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_PAGES_03_04.jsonl`](../forensics/pull_requests/PRS_PAGES_03_04.jsonl) — Pull-request records as machine rows, API pages 3-4. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/pull_requests/PRS_PAGES_05_06.jsonl`](../forensics/pull_requests/PRS_PAGES_05_06.jsonl) — Pull-request records as machine rows, API pages 5-6. · **Use:** Machine-readable PR history to 9 October 2026.
+- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_0001_1500.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_0001_1500.jsonl) — File tree of main at c042938a02f5, rows 1-1500. · **Use:** Check whether a path existed on 9 October 2026.
+- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_1501_3000.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_1501_3000.jsonl) — File tree of main at c042938a02f5, rows 1501-3000. · **Use:** Check whether a path existed on 9 October 2026.
+- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_3001_4500.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_3001_4500.jsonl) — File tree of main at c042938a02f5, rows 3001-4500. · **Use:** Check whether a path existed on 9 October 2026.
+- [`docs/forensics/tree/MAIN_c042938a02f5_FILES_4501_4599.jsonl`](../forensics/tree/MAIN_c042938a02f5_FILES_4501_4599.jsonl) — File tree of main at c042938a02f5, rows 4501-4599. · **Use:** Check whether a path existed on 9 October 2026.
 
 ## handoffs
 
@@ -302,44 +380,44 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 **History and forensics**
 
-- [`CURRENT_HANDOFF_2026-09-04.json`](../history/CURRENT_HANDOFF_2026-09-04.json) — 2026-09-04 · uberbond-handoff-1.6.0 _(matched by name only)_
-- [`CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md`](../history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md) — 2026-09-17 · UberBond Current Checkpoint — Lead Generation and Four-Offer Revenue Cell _(matched by name only)_
-- [`CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md`](../history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md) — 2026-09-17 · UberBond Outreach Readiness Checkpoint — 2026-09-17 _(matched by name only)_
-- [`README_REVENUE_ENGINE_1_4_2026-07.md`](../history/README_REVENUE_ENGINE_1_4_2026-07.md) — UberBond Revenue Engine 1.4 _(matched by name only)_
-- [`docs/history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md`](../history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md) — Activate Outbound on iPad _(matched by name only)_
-- [`docs/history/root-legacy/BEGINNER_SETUP.md`](../history/root-legacy/BEGINNER_SETUP.md) — Beginner Setup
-- [`docs/history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md`](../history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md) — UBERBOND Mission 1 — Final Independent Review _(matched by name only)_
-- [`docs/history/root-legacy/CLAUDE_REVIEW_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_MISSION_1.md) — Claude Independent Review Mission _(matched by name only)_
-- [`docs/history/root-legacy/CLAUDE_REVIEW_REPORT_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_REPORT_MISSION_1.md) — Claude Independent Review — Mission 1 (v1.1 Discovery) _(matched by name only)_
-- [`docs/history/root-legacy/CONNECT_POSTGRES_IPAD.md`](../history/root-legacy/CONNECT_POSTGRES_IPAD.md) — Connect PostgreSQL from iPad _(matched by name only)_
-- [`docs/history/root-legacy/DEPLOY_CASH_ENGINE_LITE_IPAD.md`](../history/root-legacy/DEPLOY_CASH_ENGINE_LITE_IPAD.md) — Deploy Cash Engine Lite (iPad-friendly, no laptop needed) _(matched by name only)_
-- [`docs/history/root-legacy/DEPLOY_CHECKLIST.md`](../history/root-legacy/DEPLOY_CHECKLIST.md) — Deployment Checklist: Version 1.4 _(matched by name only)_
-- [`docs/history/root-legacy/DEPLOY_WEB_WORKER_IPAD.md`](../history/root-legacy/DEPLOY_WEB_WORKER_IPAD.md) — Deploy the web app and worker from an iPad _(matched by name only)_
-- [`docs/history/root-legacy/ENVIRONMENT_VARIABLES.md`](../history/root-legacy/ENVIRONMENT_VARIABLES.md) — Environment Variables
-- [`docs/history/root-legacy/FINAL_AUDIT.md`](../history/root-legacy/FINAL_AUDIT.md) — UberBond Revenue Engine 1.4: Final Audit
-- [`docs/history/root-legacy/FIRST_CUSTOMER_PLAYBOOK.md`](../history/root-legacy/FIRST_CUSTOMER_PLAYBOOK.md) — First Customer Playbook _(matched by name only)_
-- [`docs/history/root-legacy/LAUNCH_STATUS.md`](../history/root-legacy/LAUNCH_STATUS.md) — UberBond Launch Status
-- [`docs/history/root-legacy/LITE_ENV_CHECKLIST.md`](../history/root-legacy/LITE_ENV_CHECKLIST.md) — Cash Engine Lite — Environment Variable Checklist _(matched by name only)_
-- [`docs/history/root-legacy/MIGRATE_JSON_IPAD.md`](../history/root-legacy/MIGRATE_JSON_IPAD.md) — Move Existing Data to PostgreSQL on iPad
-- [`docs/history/root-legacy/MISSION_1_REPORT.md`](../history/root-legacy/MISSION_1_REPORT.md) — Mission 1 Report: Automatic Public Business Discovery
-- [`docs/history/root-legacy/MISSION_2A_REPORT.md`](../history/root-legacy/MISSION_2A_REPORT.md) — UberBond Mission 2A Report
-- [`docs/history/root-legacy/MISSION_2B_REPORT.md`](../history/root-legacy/MISSION_2B_REPORT.md) — UberBond Mission 2B Report
-- [`docs/history/root-legacy/MISSION_3_REPORT.md`](../history/root-legacy/MISSION_3_REPORT.md) — Mission 3 Report: Unattended Send Safety Gate
-- [`docs/history/root-legacy/ONE_AGENT_TONIGHT_LAUNCH_MISSION.md`](../history/root-legacy/ONE_AGENT_TONIGHT_LAUNCH_MISSION.md) — UBERBOND: ONE-AGENT TONIGHT LAUNCH MISSION _(matched by name only)_
-- [`docs/history/root-legacy/OWNER_TAKEOVER_CARD.md`](../history/root-legacy/OWNER_TAKEOVER_CARD.md) — Owner Takeover Card
-- [`docs/history/root-legacy/P0_1_ACCEPTANCE_REPAIR_REPORT.md`](../history/root-legacy/P0_1_ACCEPTANCE_REPAIR_REPORT.md) — UberBond P0.1 Acceptance Repair Report
-- [`docs/history/root-legacy/P0_IMPLEMENTATION_REPORT.md`](../history/root-legacy/P0_IMPLEMENTATION_REPORT.md) — UberBond P0 Implementation Report
-- [`docs/history/root-legacy/POLICY_BOUNDARIES.md`](../history/root-legacy/POLICY_BOUNDARIES.md) — Social automation boundary _(matched by name only)_
-- [`docs/history/root-legacy/PROJECT_STATE.md`](../history/root-legacy/PROJECT_STATE.md) — UberBond Project State
-- [`docs/history/root-legacy/QA_REPORT.md`](../history/root-legacy/QA_REPORT.md) — QA Report: Version 1.4 Mission 3
-- [`docs/history/root-legacy/README.md`](../history/root-legacy/README.md) — Legacy root documents — Truth class: historical donor context. They describe the original website-audit / Revenue Engine wedge, which is a subordinate economic capability, not the project i…
-- [`docs/history/root-legacy/REPOSITORY_HEALTH_REPORT.md`](../history/root-legacy/REPOSITORY_HEALTH_REPORT.md) — Repository Health Report
-- [`docs/history/root-legacy/ROLLBACK_IPAD.md`](../history/root-legacy/ROLLBACK_IPAD.md) — Rollback Plan on iPad
-- [`docs/history/root-legacy/START_HERE_IPAD.md`](../history/root-legacy/START_HERE_IPAD.md) — Start Here on iPad: Mission 3 _(matched by name only)_
-- [`docs/history/root-legacy/START_HERE_ZERO_CASH_IPAD.md`](../history/root-legacy/START_HERE_ZERO_CASH_IPAD.md) — Start Here: Cash Engine Lite on iPad for Zero Cash _(matched by name only)_
-- [`docs/history/root-legacy/TESTING.md`](../history/root-legacy/TESTING.md) — Testing
-- [`docs/history/root-legacy/TONIGHT_LAUNCH_STATUS.md`](../history/root-legacy/TONIGHT_LAUNCH_STATUS.md) — UBERBOND Tonight Launch Status _(matched by name only)_
-- [`docs/history/root-legacy/WORKER_RECOVERY_IPAD.md`](../history/root-legacy/WORKER_RECOVERY_IPAD.md) — Worker recovery from an iPad _(matched by name only)_
+- [`CURRENT_HANDOFF_2026-09-04.json`](../history/CURRENT_HANDOFF_2026-09-04.json) — 2026-09-04 · Machine handoff frozen on 4 September 2026. · **Use:** Historical mission state.
+- [`CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md`](../history/CURRENT_HANDOFF_2026-09-17_LEADGEN_OFFERS_DEPLOYED.md) — 2026-09-17 · Checkpoint of 17 September: lead generation and four offers live on Render, with no payment or customer claimed. · **Use:** Origin of the four-offer revenue cell.
+- [`CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md`](../history/CURRENT_HANDOFF_2026-09-17_OUTREACH_READINESS.md) — 2026-09-17 · Checkpoint of 17 September on what outreach still needed before sending. · **Use:** History of the outreach blockers.
+- [`README_REVENUE_ENGINE_1_4_2026-07.md`](../history/README_REVENUE_ENGINE_1_4_2026-07.md) — Original root README for the website-audit Revenue Engine 1.4. · **Use:** What the product was in July; not the current identity.
+- [`docs/history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md`](../history/root-legacy/ACTIVATE_OUTBOUND_IPAD.md) — Staged guide for turning on email sending in Revenue Engine 1.4 from an iPad, with every send flag off until the last stage. · **Use:** July activation order; superseded by the Winnr fleet docs.
+- [`docs/history/root-legacy/BEGINNER_SETUP.md`](../history/root-legacy/BEGINNER_SETUP.md) — Simplest local setup in rules mode: Node, Chromium and a CSV, with no AI cost. · **Use:** Run the original engine locally.
+- [`docs/history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md`](../history/root-legacy/CHATGPT_FINAL_REVIEW_MISSION_1.md) — Independent ChatGPT review approving the OpenStreetMap discovery release as the Mission 1 baseline. · **Use:** Evidence of what v1.1 was approved for.
+- [`docs/history/root-legacy/CLAUDE_REVIEW_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_MISSION_1.md) — Instructions asking Claude to review the v1.1 discovery code against ten claims. · **Use:** Shows the review scope behind the Mission 1 report.
+- [`docs/history/root-legacy/CLAUDE_REVIEW_REPORT_MISSION_1.md`](../history/root-legacy/CLAUDE_REVIEW_REPORT_MISSION_1.md) — Claude's review of v1.1 discovery: pass with fixes, listing each defect patched. · **Use:** See which discovery bugs were fixed in July.
+- [`docs/history/root-legacy/CONNECT_POSTGRES_IPAD.md`](../history/root-legacy/CONNECT_POSTGRES_IPAD.md) — Which database settings the host needs and how to enter them without pasting secrets in chat. · **Use:** Connect PostgreSQL in the 1.4 deployment.
+- [`docs/history/root-legacy/DEPLOY_CASH_ENGINE_LITE_IPAD.md`](../history/root-legacy/DEPLOY_CASH_ENGINE_LITE_IPAD.md) — Zero-cost deployment of the Lite audit site on Vercel, Neon and GitHub Actions from Safari. · **Use:** Deploy lite/ without a laptop.
+- [`docs/history/root-legacy/DEPLOY_CHECKLIST.md`](../history/root-legacy/DEPLOY_CHECKLIST.md) — Tick-list for deploying 1.4: private repo, database, web and worker services, then checks. · **Use:** Deployment order for the original engine.
+- [`docs/history/root-legacy/DEPLOY_WEB_WORKER_IPAD.md`](../history/root-legacy/DEPLOY_WEB_WORKER_IPAD.md) — How the web service, worker and PostgreSQL fit together and how to deploy them from an iPad. · **Use:** Explains the two-process layout still used by server.mjs and worker.mjs.
+- [`docs/history/root-legacy/ENVIRONMENT_VARIABLES.md`](../history/root-legacy/ENVIRONMENT_VARIABLES.md) — Reference for every 1.4 environment variable with defaults and production rules. · **Use:** Meaning of older variables; docs/index/specialized/ENV.md is the current extracted list.
+- [`docs/history/root-legacy/FINAL_AUDIT.md`](../history/root-legacy/FINAL_AUDIT.md) — Release audit for 1.4: approved for staged deployment with live email off by default. · **Use:** What was and was not proven at 1.4.
+- [`docs/history/root-legacy/FIRST_CUSTOMER_PLAYBOOK.md`](../history/root-legacy/FIRST_CUSTOMER_PLAYBOOK.md) — Step-by-step operating guide from a deployed site to a first paid audit, including the price ladder. · **Use:** Early sales process and prices for the website-audit offer.
+- [`docs/history/root-legacy/LAUNCH_STATUS.md`](../history/root-legacy/LAUNCH_STATUS.md) — Launch status on 15 July 2026: P0 code ready, not deployed. · **Use:** Historical readiness only.
+- [`docs/history/root-legacy/LITE_ENV_CHECKLIST.md`](../history/root-legacy/LITE_ENV_CHECKLIST.md) — Variables that Cash Engine Lite needs in Vercel and, separately, in GitHub. · **Use:** Configure lite/.
+- [`docs/history/root-legacy/MIGRATE_JSON_IPAD.md`](../history/root-legacy/MIGRATE_JSON_IPAD.md) — Two-stage preview and import of the old JSON data into PostgreSQL. · **Use:** Move JSON store data safely.
+- [`docs/history/root-legacy/MISSION_1_REPORT.md`](../history/root-legacy/MISSION_1_REPORT.md) — Report on adding OpenStreetMap business discovery in version 1.1. · **Use:** Origin of src/discovery.mjs.
+- [`docs/history/root-legacy/MISSION_2A_REPORT.md`](../history/root-legacy/MISSION_2A_REPORT.md) — Report on the PostgreSQL repository and first migration. · **Use:** Origin of the Postgres store.
+- [`docs/history/root-legacy/MISSION_2B_REPORT.md`](../history/root-legacy/MISSION_2B_REPORT.md) — Report on the durable job queue and the split into web and worker processes. · **Use:** Origin of the queue in 1.3.
+- [`docs/history/root-legacy/MISSION_3_REPORT.md`](../history/root-legacy/MISSION_3_REPORT.md) — Report on the unattended send-safety gate: contact checks, caps, timing and idempotent sends. · **Use:** Origin of the send-safety rules still used by the pipeline.
+- [`docs/history/root-legacy/ONE_AGENT_TONIGHT_LAUNCH_MISSION.md`](../history/root-legacy/ONE_AGENT_TONIGHT_LAUNCH_MISSION.md) — Prompt telling one agent to take 1.4 from local build to live production in a single session. · **Use:** Historical launch prompt. Do not run it as current instructions.
+- [`docs/history/root-legacy/OWNER_TAKEOVER_CARD.md`](../history/root-legacy/OWNER_TAKEOVER_CARD.md) — Short list of logins and approvals only the founder can do during launch. · **Use:** Owner-only steps for the July launch.
+- [`docs/history/root-legacy/P0_1_ACCEPTANCE_REPAIR_REPORT.md`](../history/root-legacy/P0_1_ACCEPTANCE_REPAIR_REPORT.md) — Report on the P0.1 acceptance fixes to Cash Engine Lite on 15 July 2026. · **Use:** See what changed in lite/ before launch.
+- [`docs/history/root-legacy/P0_IMPLEMENTATION_REPORT.md`](../history/root-legacy/P0_IMPLEMENTATION_REPORT.md) — Report on the P0 launch-quality work on Cash Engine Lite. · **Use:** See what P0 delivered and tested.
+- [`docs/history/root-legacy/POLICY_BOUNDARIES.md`](../history/root-legacy/POLICY_BOUNDARIES.md) — What social automation will not do: no logged-in scraping, no CAPTCHA bypass, no automated cold DMs. · **Use:** Early policy limits that later canon keeps.
+- [`docs/history/root-legacy/PROJECT_STATE.md`](../history/root-legacy/PROJECT_STATE.md) — Project state on 15 July 2026 with the Lite architecture diagram. · **Use:** Historical architecture snapshot.
+- [`docs/history/root-legacy/QA_REPORT.md`](../history/root-legacy/QA_REPORT.md) — Test report for 1.4 Mission 3: 51 automated tests and what they covered. · **Use:** Historical test evidence.
+- [`docs/history/root-legacy/README.md`](../history/root-legacy/README.md) — Explains why these July documents were moved out of the repository root, with old and new names. · **Use:** Find a legacy root document by its old path.
+- [`docs/history/root-legacy/REPOSITORY_HEALTH_REPORT.md`](../history/root-legacy/REPOSITORY_HEALTH_REPORT.md) — Engineering review of 14 July 2026: defects found and fixed before a first customer. · **Use:** Baseline code health at the start of the project.
+- [`docs/history/root-legacy/ROLLBACK_IPAD.md`](../history/root-legacy/ROLLBACK_IPAD.md) — What to do if a production migration fails: keep the old version live and stop retrying. · **Use:** Rollback steps for the 1.4 deployment.
+- [`docs/history/root-legacy/START_HERE_IPAD.md`](../history/root-legacy/START_HERE_IPAD.md) — Mission 3 overview of what the autonomous engine can and cannot do. · **Use:** July orientation page.
+- [`docs/history/root-legacy/START_HERE_ZERO_CASH_IPAD.md`](../history/root-legacy/START_HERE_ZERO_CASH_IPAD.md) — Full beginner guide to deploying Lite on free tiers only. · **Use:** Most detailed lite/ deployment guide.
+- [`docs/history/root-legacy/TESTING.md`](../history/root-legacy/TESTING.md) — How to run the 1.4 test suite and which failure to expect without Chromium. · **Use:** Historical test instructions.
+- [`docs/history/root-legacy/TONIGHT_LAUNCH_STATUS.md`](../history/root-legacy/TONIGHT_LAUNCH_STATUS.md) — Split of deployed software from owner-only activation steps, last reconciled 17 September 2026. · **Use:** September activation state.
+- [`docs/history/root-legacy/WORKER_RECOVERY_IPAD.md`](../history/root-legacy/WORKER_RECOVERY_IPAD.md) — How to read /api/health and bring an offline worker back from an iPad. · **Use:** Worker troubleshooting steps.
 
 ## lead-generation
 
@@ -669,6 +747,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`UBERBOND_MASTER_MEMORY.md`](../UBERBOND_MASTER_MEMORY.md) — Human-readable long-horizon memory: final goal, product families, recurring ladder, named-program lineage, later Open Router and Infinite Opus addenda. · **Use:** anti-forgetting memory for new sessions
 - [`UBERBOND_MASTER_MEMORY_RECONCILIATION_2026-08-29.md`](../UBERBOND_MASTER_MEMORY_RECONCILIATION_2026-08-29.md) — 2026-08-29 · Correction that Everest is a receipted program, mapping Everest->SUMMIT 100->BLACK SKY->Reality Activation verdicts. · **Use:** fix stale memory on historical lineage
 - [`UBERBOND_OVERNIGHT_UPGRADE_20260825.md`](../UBERBOND_OVERNIGHT_UPGRADE_20260825.md) — 2026-08-25 · 2026-08-25 overnight market capability upgrade plan with five workstreams (reliability, intent enrichment, journey assurance, partners, capability registry). · **Use:** brief for overnight capability integration
+- [`UBERBOND_SESSION_CONSTITUTION.md`](../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy. · **Use:** Binding startup order, laws and limits for every agent.
 - [`UBERBOND_SOL_CLAUDE_CODE_5MB_EXTERNAL_EXECUTION_PACK.md`](../UBERBOND_SOL_CLAUDE_CODE_5MB_EXTERNAL_EXECUTION_PACK.md) — 5 MB Sol/Claude Code execution pack: controlling mission first, then paged just-in-time blueprint atlas to read selectively by index. · **Use:** bulk mission context handed from Sol to Claude Code
 - [`UBERBOND_SOL_CLAUDE_CODE_GO_LIVE_MEGA_MISSION.md`](../UBERBOND_SOL_CLAUDE_CODE_GO_LIVE_MEGA_MISSION.md) — Project ARGUS mega-prompt instructing Claude Code to make the ChatGPT-UberBond-Claude task bridge cloud-durable and live-ready. · **Use:** execute relay go-live mission
 - [`UBERBOND_SUMMIT_100_FINAL_RECEIPT.md`](../UBERBOND_SUMMIT_100_FINAL_RECEIPT.md) — SUMMIT 100 final receipt: start/final SHA, PRs #112-#120 merged, 8 P1 findings reproduced and mutation-pinned. · **Use:** evidence of SUMMIT 100 closure

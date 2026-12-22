@@ -8,7 +8,7 @@ Source modules that no running entry point statically imports, grouped by projec
 
 [All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**534 modules** are not statically imported by the server, worker, any API route or any npm command; **218** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**531 modules** are not statically imported by the server, worker, any API route or any npm command; **216** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 
@@ -585,9 +585,8 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/uberreach-objective-substitution.mjs`](../../../src/uberreach-objective-substitution.mjs) — Compiles objective substitution toward an economic reach target using universal transport. _(tests: 1; imported by 1 other module)_
 - [`src/uberreach-scale-frontier.mjs`](../../../src/uberreach-scale-frontier.mjs) — Plans horizontal outreach scale treating provider capacity as planning envelope and operational capacity as the minimum of observed constraints. _(tests: 1; imported by 0 other modules)_
 
-### UberReply, replies and async closing (4)
+### UberReply, replies and async closing (3)
 
-- [`src/inbound-classify.mjs`](../../../src/inbound-classify.mjs) — Pure network-free helpers bounding headers, parsing inbound MIME and classifying inbound email events; no send or mutate capability. _(tests: 1; imported by 1 other module)_
 - [`src/inbound-feedback-kernel.mjs`](../../../src/inbound-feedback-kernel.mjs) — Compiles classified inbound events into feedback events with evidence classes and local intents. _(tests: 1; imported by 0 other modules)_
 - [`src/proposal-acceptance-engine.mjs`](../../../src/proposal-acceptance-engine.mjs) — Inspects proposal evidence, audits human writing, scores readiness and requires external payment references before 'cleared' may appear _(tests: 1; imported by 0 other modules)_
 - [`src/uberreply-tournament.mjs`](../../../src/uberreply-tournament.mjs) — Experiment library and tournament assigning arms, applying them to message candidates and proposing economic weights and offer portfolio state. _(tests: 1; imported by 1 other module)_
@@ -619,14 +618,13 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) — Receivables command compiler, provider event normalization and folding, retry planning and unconfigured provider adapter _(tests: 1; imported by 0 other modules)_
 - [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) — Hash-chained ledger separating simulated, paper, realized trading, collected receipts and cleared contribution profit; rewrites money claims to the supported tier _(tests: 1; imported by 1 other module)_
 
-### Offers, services and fulfilment (8)
+### Offers, services and fulfilment (7)
 
 - [`src/booking-calendar-contract.mjs`](../../../src/booking-calendar-contract.mjs) — Booking/calendar provider contract: availability observations, booking commands and events folding, retries, unconfigured adapter, no raw attendee data _(tests: 1; imported by 0 other modules)_
 - [`src/commercial-signature-contract.mjs`](../../../src/commercial-signature-contract.mjs) — E-signature provider contract: commands, events (viewed, signed, declined), folding and unconfigured adapter _(tests: 1; imported by 0 other modules)_
 - [`src/creator-ai-automation-service-bundle.mjs`](../../../src/creator-ai-automation-service-bundle.mjs) — Structured capture of a creator social post listing ten AI automation services totalling 14,750 dollars per month as creator claims only _(tests: 1; imported by 0 other modules)_
 - [`src/delivery-transport-contract.mjs`](../../../src/delivery-transport-contract.mjs) — Contract for attempting fulfillment delivery, compiling delivery events, evaluating acceptance windows and late customer events. _(tests: 1; imported by 1 other module)_
 - [`src/programmatic-fulfillment-router.mjs`](../../../src/programmatic-fulfillment-router.mjs) — Compiles programmatic fulfilment plans and normalizes provisioning receipts _(tests: 1; imported by 0 other modules)_
-- [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) — Data product where findings are re-verified at sale and only reproducing findings are charged; tied to founder moonshots 0058/0146/0306/0513 _(tests: 1; imported by 2 other modules)_
 - [`src/service-sku.mjs`](../../../src/service-sku.mjs) — Compiles service SKUs with pricing evidence classes and derives fulfilment plans _(tests: 2; imported by 0 other modules)_
 - [`src/staging-content-repository.mjs`](../../../src/staging-content-repository.mjs) — Postgres staging content schema and repository with claim/consume lifecycle states _(tests: 1; imported by 0 other modules)_
 
@@ -647,10 +645,6 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/economic-route-dependency.mjs`](../../../src/economic-route-dependency.mjs) — Compiles and validates dependency receipts for routes and detects routes sharing a critical dependency, so redundancy is not counted falsely. _(tests: 5; imported by 2 other modules)_
 - [`src/revenue-decision-desk.mjs`](../../../src/revenue-decision-desk.mjs) — Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions _(tests: 1; imported by 3 other modules)_
 - [`src/revenue-method-exchange.mjs`](../../../src/revenue-method-exchange.mjs) — Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning _(tests: 1; imported by 1 other module)_
-
-### Inquiry-path audits and verified defects (1)
-
-- [`src/inquiry-findings.mjs`](../../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. _(tests: 1; imported by 1 other module)_
 
 ### Quant research lab (5)
 

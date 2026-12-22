@@ -6,7 +6,7 @@ Coverage matrices, reachability classification, organ callability, readiness con
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**268 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**276 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -61,13 +61,16 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run absence:doctor` · `npm run brain` · `npm run brain:features` · `npm run capabilities:genome:doctor` · `npm run constitution:doctor` · `npm run genesis:evolution:doctor` · `npm run manifest:kilimanjaro` · `npm run memory:doctor` · `npm run moonshots:doctor` · `npm run nullstar:branch-debt` · `npm run nullstar:completion-debt` · `npm run nullstar:reconcile` · `npm run organism:doctor` · `npm run outreach:reachability-audit` · `npm run providers:doctor` · `npm run readiness` · `npm run sovereign:coverage` · `npm run sovereignty:doctor` · `npm run test:mutation-war` · `npm run test:nullstar` · `npm run test:sovereign-coverage` · `npm run ubercel:doctor`
 
-## Standing documents (8)
+## Standing documents (11)
 
 - [`docs/NULLSTAR_TERMINAL_SUMMARY.md`](../NULLSTAR_TERMINAL_SUMMARY.md) — Summary of NULLSTAR terminal completion war: CD001-CD013 closed by computed checks, branch debt measured, 101 stranded modules placed. · **Use:** record what NULLSTAR software-side completion means
 - [`docs/PROMETHEUS_EXTERNAL_GATES.md`](../PROMETHEUS_EXTERNAL_GATES.md) — Table of external gates blocking Prometheus progress: checkout URLs, V9 decision, Vercel target, GitHub Actions billing. · **Use:** list of owner actions needed
 - [`docs/REALITY_ACTIVATION_REGISTER.md`](../REALITY_ACTIVATION_REGISTER.md) — Register of every external gate (domains/mailboxes, etc.) with status, missing evidence, owner action and automatic follow-up once opened. · **Use:** owner action list to reach real business
 - [`docs/UBERBOND_ULTIMATE_GRAPH.md`](../UBERBOND_ULTIMATE_GRAPH.md) — Spec of repository-complete self-map: feature genome, atom atlas, synaptic map and deep atlas compiled from checkout. · **Use:** let brain reason over whole repository
 - [`.claude/skills/phoenix-swarm-pr-auditor/SKILL.md`](../../.claude/skills/phoenix-swarm-pr-auditor/SKILL.md) — Skill running a read-only script that compares changed paths across given PRs to flag substantive vs generated-canon overlaps. · **Use:** detect multi-agent PR collisions before merging
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md`](../audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md) — Grades for about 57 Uber-named families after reading code and running tests. · **Use:** See what each Uber system is worth now.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/VERIFIED.md`](../audits/2026-12-02-full-history-audit/money-sweep/VERIFIED.md) — Checks run directly on 2 December 2026, with commands and results. · **Use:** Separate verified facts from agent reports.
+- [`docs/audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md`](../audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md) — Verdict per system from the day reports: finish, freeze or leave. · **Use:** Decide where to spend effort.
 - [`docs/overnight/agent-1-reliability-receipt.md`](../overnight/agent-1-reliability-receipt.md) — Agent 1 reliability lane receipt of 2026-08-25: one review receipt, no code, explains missing hosted CI and PostgreSQL evidence. · **Use:** Honest record that reliability lane added no tests.
 - [`skill-observations/observation-log/0001-new-tests-can-stale-canon-artifacts.md`](../../skill-observations/observation-log/0001-new-tests-can-stale-canon-artifacts.md) — Observation 2026-09-25: adding a test can stale readiness and constitution artifacts; proposes running readiness and constitution doctor after source commits · **Use:** proposed improvement to engineering closure checklist
 - [`skill-observations/observation-log/0002-importing-a-constant-wires-a-gated-module.md`](../../skill-observations/observation-log/0002-importing-a-constant-wires-a-gated-module.md) — Observation 2026-09-25: importing a constant made a deliberately unwired module reachable; proposes moving constants to neutral modules · **Use:** proposed rule for reachability classification hygiene
@@ -256,5 +259,5 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 ## Frozen history
 
-1 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
+6 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

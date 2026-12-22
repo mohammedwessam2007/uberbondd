@@ -64,8 +64,9 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/SOVEREIGN_INFRASTRUCTURE_INDEPENDENCE_ADDENDUM.md`](../SOVEREIGN_INFRASTRUCTURE_INDEPENDENCE_ADDENDUM.md) — Addendum requiring removal of single-vendor dependency; defines Sovereign Survival Kernel questions per critical dependency. · **Use:** goals for infrastructure independence
 - [`README.md`](../../README.md) — Repository entrypoint with hot pointers to outreach autoload, private ASI status, project pages, repository index and terminal North Star. · **Use:** first orientation for humans and agents opening the repo
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (4)
 
+- [`docs/UBERBOND_SESSION_CONSTITUTION.md`](../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy. · **Use:** Binding startup order, laws and limits for every agent. _(5 mentions)_
 - [`AI_START_HERE.md`](../../AI_START_HERE.md) — Universal AI entry point indexing V10 constitution, project context pages, repository index and historical hot pointers. · **Use:** first file any AI reads to locate context _(3 mentions)_
 - [`docs/prompts/CLAUDE_OPUS55_WINNR_FIRST_CASH_OPEN_ENDED_MEGA_MISSION_2026-10-02.md`](../prompts/CLAUDE_OPUS55_WINNR_FIRST_CASH_OPEN_ENDED_MEGA_MISSION_2026-10-02.md) — 2026-10-02 · Open-ended extension of the Winnr first-cash mission embedding the full base and adding reality-loop through recurring revenue and successor missions. · **Use:** Active Claude autoload mission for commercial execution. _(3 mentions)_
 - [`UBERBOND_ORCHESTRATION_CHECKPOINTS.md`](../../UBERBOND_ORCHESTRATION_CHECKPOINTS.md) — Orchestration-only handoff dated 2026-09-12 preserving founder packets P00-P42, dependency corrections, evidence gates and continuation rules; unverified implementation. · **Use:** plan source for packetized implementation after canon startup _(3 mentions)_

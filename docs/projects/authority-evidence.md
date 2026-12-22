@@ -6,7 +6,7 @@ Consent bridge and receipts, proof factory and proof DAG, evidence integrity, ef
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**270 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**271 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -46,10 +46,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/PROMETHEUS_ADAPTER_CAPITAL_WAVE.md`](../PROMETHEUS_ADAPTER_CAPITAL_WAVE.md) — 2026-08-18 wave adding lawful source adapter manifest contract (dry-run only) and proof-gated capital planning contract. · **Use:** record of Prometheus adapter and capital sockets
 - [`docs/RECOVERY_MATRIX.md`](../RECOVERY_MATRIX.md) — Wave 18 matrix of crash points per persistence boundary classified IDEMPOTENT_REPLAY/SAFE_RETRY/UNCERTAIN etc. with holding tests. · **Use:** ensure crashes never repeat irreversible effects
 - [`docs/SOVEREIGN_INSTITUTIONAL_HARNESS_HARDENING.md`](../SOVEREIGN_INSTITUTIONAL_HARNESS_HARDENING.md) — V2 hardening requiring observed Proof DAG-bound gate evidence and pairwise reviewer isolation from builder. · **Use:** prevent fake review/test evidence
+- [`docs/UBERBOND_SESSION_CONSTITUTION.md`](../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy. · **Use:** Binding startup order, laws and limits for every agent.
 - [`docs/opportunities/SOLICITED_OPPORTUNITY_FACTORY.md`](../opportunities/SOLICITED_OPPORTUNITY_FACTORY.md) — Design of the Solicited Opportunity Factory: offline compiler from official invitation to owner-review packet with hard requirements, tombstones and scoring. · **Use:** Specification for the offline acquisition compiler before the V9 gate.
 - [`docs/outreach/BOUNDED_OUTREACH_CANARY_RUNBOOK.md`](../outreach/BOUNDED_OUTREACH_CANARY_RUNBOOK.md) — Runbook activating at most one bounded outreach canary via Gmail API with env settings, caps, reconciliation and approval secrets. · **Use:** Steps for a one-message canary while generic cold email stays blocked.
 - [`docs/outreach/PROVIDER_POLICY_BOUNDARY.md`](../outreach/PROVIDER_POLICY_BOUNDARY.md) — Gmail API provider-policy boundary: only solicited, consented or requested messages admitted; public business contact denied; CASL pointer. · **Use:** Policy gate explaining why cold email cannot use Gmail API.
-- [`docs/overnight/agent-1-reliability-receipt.md`](../overnight/agent-1-reliability-receipt.md) — Agent 1 reliability lane receipt of 2026-08-25: one review receipt, no code, explains missing hosted CI and PostgreSQL evidence. · **Use:** Honest record that reliability lane added no tests.
 - [`docs/reports/UBERWARM_PROTECTED_ONE_SHOT_COMPOSITION_20261019.md`](../reports/UBERWARM_PROTECTED_ONE_SHOT_COMPOSITION_20261019.md) — 2026-10-19 · Assembles existing primitives into inert-by-default authorized one-shot UberWarm runtime requiring six trusted readers · **Use:** single callable operation for one approved probe
 - [`docs/reports/UBERWARM_SCOPED_EVIDENCE_CUSTODY_20261019.md`](../reports/UBERWARM_SCOPED_EVIDENCE_CUSTODY_20261019.md) — 2026-10-19 · Optional owner-delegated single-key evidence custody mode for one-shot launcher replacing six signer keys · **Use:** simplify signed evidence for approved probe
 - [`docs/reports/UBERWARM_SIX_SIGNER_MANUAL_ONE_SHOT_LAUNCHER_20261019.md`](../reports/UBERWARM_SIX_SIGNER_MANUAL_ONE_SHOT_LAUNCHER_20261019.md) — 2026-10-19 · Separate manual one-shot launcher script and Dockerfile for an approved probe, not used by cron · **Use:** execute exactly one owner-approved warm-up send
@@ -61,8 +61,9 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run infinite-opus:activate:owner-gate` · `npm run infinite-opus:runtime-auth:mint` · `npm run jev:uberlit:secret` · `npm run outreach:bridge-attribute` · `npm run outreach:bridge-plan` · `npm run outreach:eligibility` · `npm run outreach:green-lane:doctor` · `npm run outreach:green-lane:record` · `npm run probes:outbound` · `npm run test:mutation-war`
 
-## Standing documents (2)
+## Standing documents (3)
 
+- [`docs/overnight/agent-1-reliability-receipt.md`](../overnight/agent-1-reliability-receipt.md) — Agent 1 reliability lane receipt of 2026-08-25: one review receipt, no code, explains missing hosted CI and PostgreSQL evidence. · **Use:** Honest record that reliability lane added no tests.
 - [`mind activation/PRIVACY_AND_AUTHORITY.md`](../../mind%20activation/PRIVACY_AND_AUTHORITY.md) — Privacy/authority note: repo is public exposing 890 transcript; containment policy, Actions lock, PR 1377 state · **Use:** risk record and decisions needing owner approval
 - [`winnr/SECURITY_BOUNDARIES.md`](../../winnr/SECURITY_BOUNDARIES.md) — Lists secrets never stored in the Winnr vault, credential custody rules, blind-tunnel restrictions and that transport grants no outreach authority. · **Use:** Security rules for Winnr work
 

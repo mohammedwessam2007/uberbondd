@@ -6,7 +6,7 @@ Current handoff and system state, dated handoffs, session checkpoints and cross-
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**138 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**132 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -190,5 +190,5 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 ## Frozen history
 
-8 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
+2 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

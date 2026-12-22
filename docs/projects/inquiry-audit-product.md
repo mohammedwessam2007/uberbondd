@@ -6,7 +6,7 @@ The website lead-path audit product: inquiry path probe, coherence and runtime w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**88 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**93 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -20,11 +20,11 @@ Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CU
 
 | | |
 |---|---|
-| Wiring | 11 source modules: 7 reachable from the server/worker, 3 only from CLI commands, 1 from no entry point. |
-| Tests and commands | 28 test files, 6 npm commands |
+| Wiring | 12 source modules: 11 reachable from the server/worker, 1 only from CLI commands, 0 from no entry point. |
+| Tests and commands | 30 test files, 6 npm commands |
 | Dated activity | 2026-08 to 2026-10 |
 | Builds on | [Server core, shared utilities and test harness](core-platform.md) (12), [Consent, authority, proof and effect ledgers](authority-evidence.md) (2), [Offers, services and fulfilment](offers-fulfilment.md) (2), [Postgres, stores and migrations](data-stores.md) (1), [Outreach (umbrella)](outreach.md) (1), [Revenue and payments (umbrella)](revenue-payments.md) (1) |
-| Relied on by | [Server core, shared utilities and test harness](core-platform.md) (4), [Outreach (umbrella)](outreach.md) (3), [Distribution OS and channels](distribution-os.md) (2), [Cash Engine Lite](lite-cash-engine.md) (2), [Capability Genome](capability-genome.md) (1), [Command center and founder console](command-center.md) (1) |
+| Relied on by | [Outreach (umbrella)](outreach.md) (5), [Server core, shared utilities and test harness](core-platform.md) (4), [Distribution OS and channels](distribution-os.md) (2), [Cash Engine Lite](lite-cash-engine.md) (2), [Capability Genome](capability-genome.md) (1), [Command center and founder console](command-center.md) (1) |
 
 _Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
 
@@ -32,7 +32,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 | | |
 |---|---|
-| Exported symbols | 49 — see [symbols for this family](../index/specialized/SYMBOLS-revenue-and-commerce.md) |
+| Exported symbols | 51 — see [symbols for this family](../index/specialized/SYMBOLS-revenue-and-commerce.md) |
 | Environment variables read | `APIFY_USER_ID` · `CHROMIUM_PATH` · `PROCESS_ROLE` — [all variables](../index/specialized/ENV.md) |
 | Collections and tables touched | `accounts` · `auditLog` · `campaigns` · `leads` · `messages` · `monitoringRuns` · `notifications` · `orders` · `prospects` · `revenueEvents` · `subscriptions` — [data stores](../index/specialized/DATA.md) |
 | Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
@@ -60,9 +60,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run inquiry:probe` · `npm run seed` · `npm run smoke` · `npm run test:browser` · `npm run test:inquiry-path` · `npm run visual`
 
-## Standing documents (2)
+## Standing documents (3)
 
 - [`artifacts/outreach/SYLVESTER_EMERGENCY_AVAILABILITY_RECONCILIATION_DRAFT.md`](../../artifacts/outreach/SYLVESTER_EMERGENCY_AVAILABILITY_RECONCILIATION_DRAFT.md) — Draft evidence note on contradictory 24/7 emergency claims on one public electrician site, a client of Powerhouse; fetches not performed by this session. · **Use:** Proof-before-pitch material for Powerhouse engagement.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md`](../audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md) — Resumable build plan for the first money line, with step status. · **Use:** Continue the money-line build after a cutoff.
 - [`docs/opportunities/qa-diagnostic-demo/FICTIONAL_WEBSITE_QA_DEMONSTRATION_REPORT.md`](../opportunities/qa-diagnostic-demo/FICTIONAL_WEBSITE_QA_DEMONSTRATION_REPORT.md) — Fictional sample website QA report for a made-up health studio, showing format with P0-P3 priorities; not customer work. · **Use:** Demonstrates report structure to prospects with explicit disclaimer.
 
 ## Documents that discuss this project without naming it in the filename (2)
@@ -70,7 +71,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md`](../research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md) — 2026-08-31 · Event Horizon economic genome decision: $450 lead-path sprint stays champion, GCC e-invoice challenger, Partner Evidence Rail invention · **Use:** commercial allocation decision before changing the champion _(3 mentions)_
 - [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice _(3 mentions)_
 
-## Source modules (20)
+## Source modules (21)
 
 - [`src/ai.mjs`](../../src/ai.mjs) — Enhances audits and classifies replies using the reply taxonomy behind the cognition transport guard · **Use:** model-assisted audit text and reply classification _(imported by 1)_
 - [`src/artifacts.mjs`](../../src/artifacts.mjs) — Persists crawl artifacts to disk · **Use:** save site crawl outputs for audits _(imported by 1)_
@@ -79,9 +80,9 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`src/browser-runtime-pool.mjs`](../../src/browser-runtime-pool.mjs) — Shared browser runtime pool with acquire and close · **Use:** reuse browser instances across crawls _(tested; imported by 2)_
 - [`src/dossier.mjs`](../../src/dossier.mjs) — Builds a prospect dossier from findings, keeping only outreach-safe items above a confidence threshold. · **Use:** Summarize safe findings for a prospect _(imported by 1)_
 - [`src/evidence-beacon.mjs`](../../src/evidence-beacon.mjs) — Compiles a private packet of recent, excerpted findings from the prospect's own domain as proof-of-value; no revenue figures, else NO_QUALIFYING_FINDINGS. · **Use:** Evidence-first pitch content for outreach _(tested; imported by 1)_
-- [`src/inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 1)_
+- [`src/inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 2)_
 - [`src/inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 2)_
-- [`src/inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 3)_
+- [`src/inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 4)_
 - [`src/inquiry-path-runtime-witness.mjs`](../../src/inquiry-path-runtime-witness.mjs) — Headless Chromium witness reading tel links after scripts run, confirming static mismatches without clicking or submitting. · **Use:** Second witness for call-tracking phone mismatches _(imported by 2)_
 - [`src/lead-path-sprint-fulfillment.mjs`](../../src/lead-path-sprint-fulfillment.mjs) — Lead-path sprint SKU, price and states with canonical payment truth validation before advancing fulfillment. · **Use:** Fulfil paid lead-path sprints only after payment truth _(imported by 6)_
 - [`src/offer-compiler.mjs`](../../src/offer-compiler.mjs) — Compiles offer packets from config revenue settings with deliverables, exclusions and timeline; unconfigured prices reported, never invented. · **Use:** Build evidence-backed audit offer packets _(tested; imported by 2)_
@@ -92,6 +93,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`src/revenue-offers.mjs`](../../src/revenue-offers.mjs) — Public revenue ladder catalog: free snapshot lead generator plus four paid audit/implementation routes, presentation metadata only · **Use:** define offers shown on the public site _(tested; imported by 2)_
 - [`src/revenue.mjs`](../../src/revenue.mjs) — RevenueEngine: public audit intake leads, consent receipts, payments witnesses, automatic report emails gated by its own kill switch · **Use:** run the website-audit lead intake and paid report flow _(tested; imported by 3)_
 - [`src/robots.mjs`](../../src/robots.mjs) — Parses robots.txt and stops crawling when robots fetch fails or is malformed · **Use:** lawful public crawling gate _(imported by 1)_
+- [`src/verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_
 
 ## Scripts (5)
 
@@ -124,7 +126,11 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`public/storefront.html`](../../public/storefront.html) — Public storefront page marketing the UberBond Opportunity Audit of websites for positioning, conversion, trust, mobile and global-market issues. · **Use:** public landing page for the website audit offer
 - [`public/styles.css`](../../public/styles.css) — Main public site stylesheet (gold/blue dark theme) for storefront, report and nav components. · **Use:** styling for public storefront and report pages
 
-## Tests (28)
+## Tests (30)
 
-[`browser-runtime-pool`](../../tests/browser-runtime-pool.test.mjs) · [`browser`](../../tests/browser.test.mjs) · [`consent-bridge-letter`](../../tests/consent-bridge-letter.test.mjs) · [`core`](../../tests/core.test.mjs) · [`evidence-beacon`](../../tests/evidence-beacon.test.mjs) · [`first-cash-prospect-completion`](../../tests/first-cash-prospect-completion.test.mjs) · [`founder-command-center`](../../tests/founder-command-center.test.mjs) · [`founder-ops-view`](../../tests/founder-ops-view.test.mjs) · [`inquiry-path-coherence`](../../tests/inquiry-path-coherence.test.mjs) · [`lite-p0`](../../tests/lite-p0.test.mjs) · [`night-payment-customer-binding`](../../tests/night-payment-customer-binding.test.mjs) · [`night-payment-truth`](../../tests/night-payment-truth.test.mjs) · [`offer-compiler`](../../tests/offer-compiler.test.mjs) · [`diagnosis`](../../tests/overnight-journey/diagnosis.test.mjs) · [`fixtures.mjs`](../../tests/overnight-journey/fixtures.mjs) · [`observation`](../../tests/overnight-journey/observation.test.mjs) · [`offer-compiler`](../../tests/overnight-journey/offer-compiler.test.mjs) · [`paid-amount-buys-what-it-paid-for`](../../tests/paid-amount-buys-what-it-paid-for.test.mjs) · [`payment-receipt-witnesses-money`](../../tests/payment-receipt-witnesses-money.test.mjs) · [`payment-truth`](../../tests/payment-truth.test.mjs) · [`payment-webhook-object-state`](../../tests/payment-webhook-object-state.test.mjs) · [`payment-webhook-recovery`](../../tests/payment-webhook-recovery.test.mjs) · [`pipeline-deliverability-guard`](../../tests/pipeline-deliverability-guard.test.mjs) · [`provider-payload-minimization`](../../tests/provider-payload-minimization.test.mjs) · [`revenue-offers`](../../tests/revenue-offers.test.mjs) · [`revenue-report-email-audit`](../../tests/revenue-report-email-audit.test.mjs) · [`revenue-report-email-recovery`](../../tests/revenue-report-email-recovery.test.mjs) · [`self-verifying-findings`](../../tests/self-verifying-findings.test.mjs)
+[`browser-runtime-pool`](../../tests/browser-runtime-pool.test.mjs) · [`browser`](../../tests/browser.test.mjs) · [`consent-bridge-letter`](../../tests/consent-bridge-letter.test.mjs) · [`core`](../../tests/core.test.mjs) · [`evidence-beacon`](../../tests/evidence-beacon.test.mjs) · [`first-cash-prospect-completion`](../../tests/first-cash-prospect-completion.test.mjs) · [`founder-command-center`](../../tests/founder-command-center.test.mjs) · [`founder-ops-view`](../../tests/founder-ops-view.test.mjs) · [`inquiry-path-coherence`](../../tests/inquiry-path-coherence.test.mjs) · [`lite-p0`](../../tests/lite-p0.test.mjs) · [`night-payment-customer-binding`](../../tests/night-payment-customer-binding.test.mjs) · [`night-payment-truth`](../../tests/night-payment-truth.test.mjs) · [`offer-compiler`](../../tests/offer-compiler.test.mjs) · [`diagnosis`](../../tests/overnight-journey/diagnosis.test.mjs) · [`fixtures.mjs`](../../tests/overnight-journey/fixtures.mjs) · [`observation`](../../tests/overnight-journey/observation.test.mjs) · [`offer-compiler`](../../tests/overnight-journey/offer-compiler.test.mjs) · [`paid-amount-buys-what-it-paid-for`](../../tests/paid-amount-buys-what-it-paid-for.test.mjs) · [`payment-receipt-witnesses-money`](../../tests/payment-receipt-witnesses-money.test.mjs) · [`payment-truth`](../../tests/payment-truth.test.mjs) · [`payment-webhook-object-state`](../../tests/payment-webhook-object-state.test.mjs) · [`payment-webhook-recovery`](../../tests/payment-webhook-recovery.test.mjs) · [`pipeline-deliverability-guard`](../../tests/pipeline-deliverability-guard.test.mjs) · [`provider-payload-minimization`](../../tests/provider-payload-minimization.test.mjs) · [`revenue-offers`](../../tests/revenue-offers.test.mjs) · [`revenue-report-email-audit`](../../tests/revenue-report-email-audit.test.mjs) · [`revenue-report-email-recovery`](../../tests/revenue-report-email-recovery.test.mjs) · [`self-verifying-findings`](../../tests/self-verifying-findings.test.mjs) · [`uberreply-taxonomy-live-path`](../../tests/uberreply-taxonomy-live-path.test.mjs) · [`verified-defect-evidence`](../../tests/verified-defect-evidence.test.mjs)
+
+## Frozen history
+
+1 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

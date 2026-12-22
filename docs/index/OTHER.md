@@ -6,13 +6,14 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**105 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**127 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [.cache](#-cache) — 1
-- [.codex](#-codex) — 1
+- [.codex](#-codex) — 7
 - [.cursor](#-cursor) — 1
+- [.nous](#-nous) — 16
 - [actors](#actors) — 5
 - [apps](#apps) — 7
 - [data](#data) — 9
@@ -37,11 +38,44 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 ## .codex
 
+- [`.codex/agents/astra_architect.toml`](../../.codex/agents/astra_architect.toml) — Codex profile for the architect role: laws and kill tests first, then a small plan of typed steps. · **Use:** Design step of the ASTRA-HYPERION loop.
+- [`.codex/agents/astra_court.toml`](../../.codex/agents/astra_court.toml) — Codex profile for the reviewer role: accepts one bounded packet and challenges the fix. · **Use:** Review step of the ASTRA-HYPERION loop.
+- [`.codex/agents/luna_builder.toml`](../../.codex/agents/luna_builder.toml) — Codex profile for a low-risk builder that fixes one small typed step. · **Use:** Cheap implementation step.
+- [`.codex/agents/sol_builder.toml`](../../.codex/agents/sol_builder.toml) — Codex profile for the deep builder that handles one hard step per turn. · **Use:** Main implementation step.
+- [`config.toml`](../../.codex/config.toml) — Codex defaults for this repo: model, reasoning effort, context window, hooks and a three-thread limit. · **Use:** Loaded by Codex when opened here.
+- [`hooks.json`](../../.codex/hooks.json) — Codex hooks that build a code slice on each prompt and run the gauntlet after edits. · **Use:** Connects Codex to the .nous tools.
 - [`.codex/skills/uberbond-orchestrator/SKILL.md`](../../.codex/skills/uberbond-orchestrator/SKILL.md) — Codex variant of the orchestrator skill: Codex validates planner graphs, node ownership and verification before dispatch. · **Use:** multi-agent coding orchestration under Codex
 
 ## .cursor
 
 - [`.cursor/rules/uberbond-context.mdc`](../../.cursor/rules/uberbond-context.mdc) — Always-apply Cursor rule pointing to AI_START_HERE, AGENTS and context-universe script before work. · **Use:** bootstrap Cursor sessions into canonical context
+
+## .nous
+
+**Self-maintenance and verification**
+
+- [`syntax.cjs`](../../.nous/syntax.cjs) — Parses JavaScript files with Node's bundled parser, without importing them. · **Use:** Safe code inspection for the harness.
+- [`test_engine.py`](../../.nous/test_engine.py) — Unit tests for the harness; also keeps AGENTS.md under 16,384 bytes. · **Use:** Run after touching .nous or AGENTS.md.
+
+**Sovereign infrastructure and runtime**
+
+- [`oracle.py`](../../.nous/oracle.py) — Makes typed routing decisions; network use needs an explicit provider flag. · **Use:** Radar step of the harness.
+
+**Core and uncategorised**
+
+- [`ERROR_GENOME.json`](../../.nous/ERROR_GENOME.json) — Store of learned error patterns; empty lists when merged. · **Use:** Read by the gauntlet.
+- [`README.md`](../../.nous/README.md) — How to run the ASTRA-HYPERION harness offline, what each tool does and what stays unproven. · **Use:** Open first for .nous.
+- [`budget.mjs`](../../.nous/budget.mjs) — Randomised exercise of src/ai-compute-budget.mjs reservations, releases and commits. · **Use:** Checks the local compute ledger with no spending.
+- [`causal_kernel.py`](../../.nous/causal_kernel.py) — Builds a hashed map of the code, cuts small context slices and applies reviewed rewrites; also writes NOUS.lock. · **Use:** Core command: shadow, slice, replay, distill.
+- [`gauntlet.py`](../../.nous/gauntlet.py) — Checks changed code for lazy edits, then runs algebraic, schedule and mutation tests. · **Use:** Post-edit gate for the harness.
+- [`hole_compiler.py`](../../.nous/hole_compiler.py) — Turns a small decision plan into checked JavaScript with safe-integer types. · **Use:** Generates typed code steps.
+- [`offline.py`](../../.nous/offline.py) — Runs native test suites on Linux with network sockets blocked. · **Use:** Proves tests need no network.
+- [`reflex.cjs`](../../.nous/reflex.cjs) — Matches and applies stored code rewrites on JavaScript syntax trees. · **Use:** Helper for the causal kernel.
+- [`.nous/reflexes/9985910da9ae292fc23ec516769d4a588b7b12cac6b84b25f972072792b552da.json`](../../.nous/reflexes/9985910da9ae292fc23ec516769d4a588b7b12cac6b84b25f972072792b552da.json) — One stored code rewrite for the harness, named by the hash of the code it replaces. · **Use:** Replayed by the causal kernel when the same code appears.
+- [`.nous/reflexes/a28ce78295df73f2b548d5c69c15076efaca795d50175129c18d6a2d33347e1c.json`](../../.nous/reflexes/a28ce78295df73f2b548d5c69c15076efaca795d50175129c18d6a2d33347e1c.json) — One stored code rewrite for the harness, named by the hash of the code it replaces. · **Use:** Replayed by the causal kernel when the same code appears.
+- [`requirements.txt`](../../.nous/requirements.txt) — Optional Python packages: openai, google-genai, z3-solver, hypothesis. · **Use:** Install only for live or proof features.
+- [`vault_axioms.json`](../../.nous/vault_axioms.json) — Short prompts drawn from the founder concept cards, used to vary designs. · **Use:** Input to the architect role.
+- [`worktree_dialectic.py`](../../.nous/worktree_dialectic.py) — Races two candidate plans in separate worktrees and checks their union. · **Use:** Compare two designs safely.
 
 ## actors
 
@@ -84,9 +118,9 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 ## historical-archive
 
-- [`README.md`](../../historical-archive/README.md) — Historical Archive — NOT part of the canonical codebase
-- [`UBERBOND_LEAD_INTELLIGENCE_OUTREACH_COMPLETE_20260813.zip`](../../historical-archive/UBERBOND_LEAD_INTELLIGENCE_OUTREACH_COMPLETE_20260813.zip) — 2026-08-13 _(matched by name only)_
-- [`UBERBOND_OUTREACH_INSTANTLY_PARITY_COMPLETE_20260813_FINAL.zip`](../../historical-archive/UBERBOND_OUTREACH_INSTANTLY_PARITY_COMPLETE_20260813_FINAL.zip) — 2026-08-13 _(matched by name only)_
+- [`README.md`](../../historical-archive/README.md) — Explains the two archived ZIP files and that they are not part of the live code. · **Use:** Read before opening the ZIPs.
+- [`UBERBOND_LEAD_INTELLIGENCE_OUTREACH_COMPLETE_20260813.zip`](../../historical-archive/UBERBOND_LEAD_INTELLIGENCE_OUTREACH_COMPLETE_20260813.zip) — 2026-08-13 · Archived 13 August 2026 package of the lead-intelligence and outreach code. · **Use:** Donor code only; compare before reusing.
+- [`UBERBOND_OUTREACH_INSTANTLY_PARITY_COMPLETE_20260813_FINAL.zip`](../../historical-archive/UBERBOND_OUTREACH_INSTANTLY_PARITY_COMPLETE_20260813_FINAL.zip) — 2026-08-13 · Archived 13 August 2026 package aiming at Instantly-style sending features. · **Use:** Donor code only; compare before reusing.
 
 ## integrations
 

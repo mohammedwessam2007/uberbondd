@@ -462,7 +462,9 @@ function renderMaster(index) {
   L.push('', '## 3. Understand, then look up', '',
     `- **Whole system on one page:** ${link(`${PROJECT_DIR}/ATLAS.md`, 'docs/projects/ATLAS.md')} — every project explained, dependencies, wiring, timeline.`,
     `- **One project:** ${link(`${PROJECT_DIR}/README.md`, 'docs/projects/README.md')} — ${PROJECTS.length} context pages.`,
-    `- **Exact lookups:** ${link('docs/index/specialized/README.md')} — a function, URL, environment variable, table, job, external host, founder idea by number, canon concept or date.`);
+    `- **Exact lookups:** ${link('docs/index/specialized/README.md')} — a function, URL, environment variable, table, job, external host, founder idea by number, canon concept or date.`,
+    `- **Outside main:** ${link(`${OUT_DIR}/branches/README.md`, 'docs/index/branches/README.md')} — every remote branch, projects that were never merged, pull requests and issues.`,
+    '- **Search all of it at once:** `npm run repo:find -- <words>` covers files, code symbols, file text, unmerged branches, pull requests and issues. It reads files live, so it is never stale.');
   L.push('', '## 3b. Browse by subject', '', `Full detail with key documents, hub modules and commands: ${link(`${OUT_DIR}/DOMAINS.md`, 'docs/index/DOMAINS.md')}`, '',
     '| Domain | Files | Scope |', '|---|---:|---|');
   for (const d of DOMAINS) if (t.byDomain[d[0]]) L.push(`| [${d[1]}](${rel(out, `${OUT_DIR}/DOMAINS.md`)}#${slug(d[1].toLowerCase())}) | ${t.byDomain[d[0]]} | ${d[2]} |`);
@@ -473,7 +475,7 @@ function renderMaster(index) {
     `- Legacy root documents moved on 2026-11-14 are listed with their old names in ${link(`${LEGACY_DIR}README.md`)}.`,
     '- Source, tests and scripts were deliberately **not** moved into subfolders: about 3,000 import paths, 249 npm scripts, CI workflows, Docker images and startup pointers depend on the current paths.', '',
     '## 5. Keeping this current', '',
-    '`npm run repo:index` rewrites this page, `docs/index/*.md` and `artifacts/repository-index/index.json` (machine-readable, one record per file). `npm run repo:index:check` exits non-zero when they are stale. New name prefixes land in "Core and uncategorised" until a rule is added to `NAME_RULES`.', '');
+    '`npm run repo:index` rewrites this page, `docs/index/*.md` and `artifacts/repository-index/index.json` (machine-readable, one record per file). `npm run repo:index:check` exits non-zero when they are stale. `npm run repo:index:branches -- --github` rebuilds the branch, pull-request and issue pages; run it after branches move. New name prefixes land in "Core and uncategorised" until a rule is added to `NAME_RULES`.', '');
   return [out, `${L.join('\n')}\n`];
 }
 

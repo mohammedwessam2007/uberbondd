@@ -1195,7 +1195,7 @@ Compute budget with reserve/commit/release semantics; refuses re-reservation of 
 
 - **Functions (6):** `createComputeBudget({ totalCostCents = 0, totalTokens = 0, allowedP…)` · `validateComputeBudget(budget)` · `reserveCompute({ budget, taskId, provider, model = '', costCei…)` · `commitCompute({ budget, taskId, actualCostCents = 0, actualTo…)` · `releaseCompute({ budget, taskId, reason = 'unused', date = new…)` · `computeBudgetSummary(budget)`
 - **Constants and re-exports (1):** `AI_COMPUTE_BUDGET_POLICY_VERSION`
-- **Imported by (4):** [`agent-compute-store`](../../../src/agent-compute-store.mjs), [`agent-provider-execution`](../../../src/agent-provider-execution.mjs), [`agent-worker-runtime`](../../../src/agent-worker-runtime.mjs), [`frontier-quality-market-compiler`](../../../src/frontier-quality-market-compiler.mjs)
+- **Imported by (5):** [`budget`](../../../.nous/budget.mjs), [`agent-compute-store`](../../../src/agent-compute-store.mjs), [`agent-provider-execution`](../../../src/agent-provider-execution.mjs), [`agent-worker-runtime`](../../../src/agent-worker-runtime.mjs), [`frontier-quality-market-compiler`](../../../src/frontier-quality-market-compiler.mjs)
 - **Tests (13):** [`agent-compute-store-corruption`](../../../tests/agent-compute-store-corruption.test.mjs), [`agent-compute-store`](../../../tests/agent-compute-store.test.mjs), [`agent-mesh-adversarial-sweep`](../../../tests/agent-mesh-adversarial-sweep.test.mjs), [`agent-mesh-soak`](../../../tests/agent-mesh-soak.test.mjs), [`agent-model-failover`](../../../tests/agent-model-failover.test.mjs), [`agent-worker-consequence-gate`](../../../tests/agent-worker-consequence-gate.test.mjs), …
 
 ### [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs)

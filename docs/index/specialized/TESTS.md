@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1145 source modules; 1092 are imported directly by at least one test, 53 are not** (they may still be exercised indirectly). **1409 test files**; 128 import no repository module directly.
+**1147 source modules; 1094 are imported directly by at least one test, 53 are not** (they may still be exercised indirectly). **1414 test files**; 128 import no repository module directly.
 
 ## By project
 
@@ -57,19 +57,19 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | UberWarm and UberWarm2 | 38 | 38 | 0 | 49 |
 | Winnr | 14 | 14 | 0 | 31 |
 | UberMail and UberDoso | 17 | 17 | 0 | 38 |
-| Inboxes, placement and reputation | 15 | 15 | 0 | 40 |
+| Inboxes, placement and reputation | 15 | 15 | 0 | 41 |
 | DNS, domains and fleet | 19 | 19 | 0 | 43 |
-| Outreach (umbrella) | 40 | 40 | 0 | 123 |
+| Outreach (umbrella) | 40 | 40 | 0 | 124 |
 | Prospecting and lead generation | 40 | 37 | 3 | 69 |
 | UberReach, UberOutbound and UberLaunch | 14 | 14 | 0 | 42 |
-| UberReply, replies and async closing | 12 | 12 | 0 | 29 |
+| UberReply, replies and async closing | 12 | 12 | 0 | 32 |
 | Distribution OS and channels | 15 | 14 | 1 | 17 |
-| Revenue and payments (umbrella) | 24 | 22 | 2 | 63 |
+| Revenue and payments (umbrella) | 25 | 23 | 2 | 64 |
 | Revenue Singularity, Constellation and G-SPOT | 9 | 9 | 0 | 14 |
 | First cash and first customer | 7 | 5 | 2 | 23 |
-| Offers, services and fulfilment | 13 | 13 | 0 | 27 |
+| Offers, services and fulfilment | 13 | 13 | 0 | 28 |
 | Economic reliability and wealth engines | 29 | 28 | 1 | 41 |
-| Inquiry-path audits and verified defects | 11 | 10 | 1 | 28 |
+| Inquiry-path audits and verified defects | 12 | 11 | 1 | 30 |
 | Client engagements (Powerhouse, Contra, Halfteck) | 1 | 1 | 0 | 4 |
 | Quant research lab | 5 | 5 | 0 | 2 |
 | Prometheus | 10 | 10 | 0 | 25 |
@@ -81,9 +81,9 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | UberCel, UberCloud and UberOcean | 15 | 14 | 1 | 22 |
 | UBER/OS | 6 | 6 | 0 | 1 |
 | UberWatt and energy-compute mesh | 1 | 1 | 0 | 3 |
-| Postgres, stores and migrations | 11 | 10 | 1 | 110 |
+| Postgres, stores and migrations | 11 | 10 | 1 | 111 |
 | Platform deployment and providers | 7 | 7 | 0 | 41 |
-| Server core, shared utilities and test harness | 10 | 9 | 1 | 95 |
+| Server core, shared utilities and test harness | 10 | 9 | 1 | 96 |
 
 ## Modules no test imports directly (53)
 
@@ -141,7 +141,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 | Module | Test files importing it |
 |---|---:|
-| [`src/store.mjs`](../../../src/store.mjs) | 63 |
+| [`src/store.mjs`](../../../src/store.mjs) | 64 |
 | [`tests/helpers/uberskills-atom-contract.mjs`](../../../tests/helpers/uberskills-atom-contract.mjs) | 25 |
 | [`src/agent-code-change-contract.mjs`](../../../src/agent-code-change-contract.mjs) | 24 |
 | [`src/omnia-v9/canonical.mjs`](../../../src/omnia-v9/canonical.mjs) | 22 |
@@ -173,6 +173,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`src/agent-model-executor-factory.mjs`](../../../src/agent-model-executor-factory.mjs) | 8 |
 | [`src/frontier-cognitive-admission.mjs`](../../../src/frontier-cognitive-admission.mjs) | 8 |
 | [`server.mjs`](../../../server.mjs) | 8 |
+| [`src/pipeline.mjs`](../../../src/pipeline.mjs) | 8 |
 | [`src/agent-mesh-control-plane.mjs`](../../../src/agent-mesh-control-plane.mjs) | 7 |
 | [`src/queue.mjs`](../../../src/queue.mjs) | 7 |
 | [`scripts/mutation-war.mjs`](../../../scripts/mutation-war.mjs) | 7 |
@@ -180,4 +181,3 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`src/crypto.mjs`](../../../src/crypto.mjs) | 7 |
 | [`scripts/disposable-postgres.mjs`](../../../scripts/disposable-postgres.mjs) | 7 |
 | [`src/outreach-governance.mjs`](../../../src/outreach-governance.mjs) | 7 |
-| [`src/secret-patterns.mjs`](../../../src/secret-patterns.mjs) | 7 |

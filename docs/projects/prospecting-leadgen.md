@@ -6,7 +6,7 @@ Prospect identity, qualification, enrichment and preflight; lead generation and 
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**180 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**184 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -71,8 +71,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`docs/lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md`](../lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md) — 2026-08-13 · Design doc for Lead Intelligence V3: first-party intake, account-level visitor activity, typed local enrichment, owner action queue and outcome attribution, no provider calls. · **Use:** Spec for the local privacy-safe lead intelligence loop.
 - [`docs/lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md`](../lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md) — 2026-08-13 · Doc comparing market lead-ops patterns to UberBond's Lead Operations V2 control tower: targeting profiles, enrichment waterfalls, owner boundaries. · **Use:** Explains what V2 lead operations adopted from Apollo, Clay and others.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (3)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-17.md) — 2026-09-17 · Audit of 2026-09-17: Constitution compiler, outreach canary wiring, a 146 MB V9 carrier that cannot close, and heavy receipt churn (109 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(4 mentions)_
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier. _(3 mentions)_
 
 ## Source modules (55)
@@ -95,7 +97,7 @@ _Wiring is static import reachability, not proof that code runs in production. "
 - [`src/global-green-lane-router.mjs`](../../src/global-green-lane-router.mjs) — Routes a prospect through jurisdiction, legal form, recipient type, consent, provider policy and cost to the best lawful contact route; GREEN is not send authority. · **Use:** Find lawful lowest-friction cold contact route or abstain _(tested; imported by 4)_
 - [`src/green-lane-discovery.mjs`](../../src/green-lane-discovery.mjs) — Ranks corpus prospects by value including green-lane route fitness, reporting exact blockers and zero route factor for unsupported routes. · **Use:** Lead ranking that respects lawful routes _(tested; imported by 2)_
 - [`src/host-family.mjs`](../../src/host-family.mjs) — Shared helpers returning https host and testing same-domain family, used by intake, source verifier, inbox and legal-form classifiers. · **Use:** Single rule for domain family matching in prospect checks _(imported by 9)_
-- [`src/inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 3)_
+- [`src/inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 4)_
 - [`src/invited-contact-classifier.mjs`](../../src/invited-contact-classifier.mjs) — Decides from dated verbatim https evidence whether a public invitation to pitch exists and its scope; no-solicitation statements override. · **Use:** Classify invited vs cold first contact _(tested; imported by 3)_
 - [`src/lead-generation-benchmark.mjs`](../../src/lead-generation-benchmark.mjs) — Benchmark references of lead-generation platform patterns per aspect (outbound platform, identity context, intent, account prioritization). · **Use:** Compare UberBond lead gen against known platforms _(tested; no static importers)_
 - [`src/lead-generation.mjs`](../../src/lead-generation.mjs) — Lead query/signal normalization, signal stacking, scoring, local corpus search, enrichment plans and handoff with suppression handling and GREEN_LANE_ONLY. · **Use:** Core lead generation and qualification _(tested; imported by 6)_
@@ -178,5 +180,5 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 ## Frozen history
 
-2 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
+6 further matching files sit in frozen records (forensics, recovery, archives). See [history index](../index/DOCS.md).
 

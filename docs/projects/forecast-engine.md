@@ -50,9 +50,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run omega:reality`
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (2)
 
 - [`docs/prompts/CLAUDE_CODE_SOVEREIGN_CONTINUUM_LIVE_MISSION_2026-09-07.md`](../prompts/CLAUDE_CODE_SOVEREIGN_CONTINUUM_LIVE_MISSION_2026-09-07.md) — 2026-09-07 · Master mission for Claude Code to execute the Sovereign Continuum live: startup reads, role, branches and continue until blocker. · **Use:** Mission prompt for implementing the terminal North Star work. _(5 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md`](../audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md) — Verdict per system from the day reports: finish, freeze or leave. · **Use:** Decide where to spend effort. _(3 mentions)_
 
 ## Source modules (24)
 

@@ -8,7 +8,7 @@ Every document classified as canon or plan, grouped by project, with what each o
 
 [All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**343 standing documents**: 229 canon and 114 plans. Canon states intent and rules; it is not evidence of implementation.
+**348 standing documents**: 231 canon and 117 plans. Canon states intent and rules; it is not evidence of implementation.
 
 ## 1. North Star and life
 
@@ -114,7 +114,7 @@ Every document classified as canon or plan, grouped by project, with what each o
 - _canon_ [`docs/PHOENIX_CONTEXT_SURVIVAL_PROTOCOL.md`](../../PHOENIX_CONTEXT_SURVIVAL_PROTOCOL.md) — Protocol making chat checkpoints source-labeled events with stable IDs and a recovery challenge for the next chat; 890 donor synthesis.
 - _canon_ [`docs/PHOENIX_COS_CAPABILITY_OPERATOR.md`](../../PHOENIX_COS_CAPABILITY_OPERATOR.md) — Doc of phoenix-cos-operator CLI: browse waves, compile mission contracts per design, status and catalog of 15 native atoms.
 
-### Brain, Total Brain and Master Memory (19)
+### Brain, Total Brain and Master Memory (20)
 
 - _canon_ [`artifacts/uberbond-memory-index.json`](../../../artifacts/uberbond-memory-index.json) — Machine-readable Master Memory index: final goal, corpus snapshots, named initiatives, product families, platforms, stages, unresolved names.
 - _canon_ [`artifacts/uberbond-memory-reconciliation.json`](../../../artifacts/uberbond-memory-reconciliation.json) — Memory reconciliation overlay: lineage entries like SUMMIT 100 and BLACK SKY, replaced/appended initiatives, owner-recalled unresolved program names.
@@ -130,6 +130,7 @@ Every document classified as canon or plan, grouped by project, with what each o
 - _canon_ [`docs/UBERBOND_COGNITIVE_MAP.md`](../../UBERBOND_COGNITIVE_MAP.md) — Draft map linking cognitive-graph, cognitive-bus, adapters and lineage config into one organ diagram from world sensing to opportunities.
 - _canon_ [`docs/UBERBOND_MASTER_MEMORY_RECONCILIATION_2026-08-29.md`](../../UBERBOND_MASTER_MEMORY_RECONCILIATION_2026-08-29.md) — Correction that Everest is a receipted program, mapping Everest->SUMMIT 100->BLACK SKY->Reality Activation verdicts.
 - _canon_ [`docs/UBERBOND_MASTER_MEMORY.md`](../../UBERBOND_MASTER_MEMORY.md) — Human-readable long-horizon memory: final goal, product families, recurring ladder, named-program lineage, later Open Router and Infinite Opus addenda.
+- _canon_ [`docs/UBERBOND_SESSION_CONSTITUTION.md`](../../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy.
 - _canon_ [`docs/UBERBOND_TOTAL_BRAIN_FRONTIER_ADDENDUM.md`](../../UBERBOND_TOTAL_BRAIN_FRONTIER_ADDENDUM.md) — Overlay pointing to Perpetual Frontier canon, GENESIS module, tick script, hourly workflow, doctor and tests.
 - _canon_ [`docs/UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md`](../../UBERBOND_TOTAL_BRAIN_ORCHESTRATION_ADDENDUM.md) — 2026-09-04 overlay preserving Fable-derived provider-neutral orchestration pattern from packet to DAG to verification.
 - _canon_ [`docs/UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md`](../../UBERBOND_TOTAL_BRAIN_RECOVERY_ADDENDUM.md) — Overlay recording recovered lineages such as Growth Graph and owner laws from the 2026-09-03 anti-amputation sweep.
@@ -158,8 +159,9 @@ Every document classified as canon or plan, grouped by project, with what each o
 - _plan_ [`docs/prompts/UBERBOND_RAGNAROK_EXECUTION_PACKET.md`](../../prompts/UBERBOND_RAGNAROK_EXECUTION_PACKET.md) — Ragnarok closure execution packet: dependency-ordered self-contained instructions with defects, tests and verification commands, partially executed.
 - _plan_ [`docs/REALITY_ACTIVATION_REGISTER.md`](../../REALITY_ACTIVATION_REGISTER.md) — Register of every external gate (domains/mailboxes, etc.) with status, missing evidence, owner action and automatic follow-up once opened.
 
-### Work, Astra and Sol sessions (2)
+### Work, Astra and Sol sessions (3)
 
+- _canon_ [`.nous/README.md`](../../../.nous/README.md) — How to run the ASTRA-HYPERION harness offline, what each tool does and what stays unproven.
 - _plan_ [`artifacts/claude-implementation-queue.json`](../../../artifacts/claude-implementation-queue.json) — Queue of Claude implementation packets with statuses (claimed by PR, deferred, blocked on provider/budget) and no-build decisions.
 - _plan_ [`artifacts/work-session-progress-baseline-2026-09-07.json`](../../../artifacts/work-session-progress-baseline-2026-09-07.json) — Provisional progress baseline for a Work session: progress dimensions, reporting footer and recalibration requirement.
 
@@ -397,6 +399,10 @@ Every document classified as canon or plan, grouped by project, with what each o
 - _canon_ [`docs/DATA_MINIMIZATION_MATRIX.md`](../../DATA_MINIMIZATION_MATRIX.md) — Matrix of what each consequential ingress may retain, verified by hostile payload probes, starting with the Lemon Squeezy webhook.
 - _canon_ [`docs/RECOVERY_MATRIX.md`](../../RECOVERY_MATRIX.md) — Wave 18 matrix of crash points per persistence boundary classified IDEMPOTENT_REPLAY/SAFE_RETRY/UNCERTAIN etc. with holding tests.
 
+### Readiness, reachability and coverage audits (1)
+
+- _plan_ [`docs/audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md`](../../audits/2026-12-02-full-history-audit/WHAT_TO_FINISH.md) — Verdict per system from the day reports: finish, freeze or leave.
+
 ## 9. Email infrastructure
 
 ### UberWarm and UberWarm2 (3)
@@ -484,10 +490,12 @@ Every document classified as canon or plan, grouped by project, with what each o
 
 ## 11. Revenue and commerce
 
-### Revenue and payments (umbrella) (2)
+### Revenue and payments (umbrella) (4)
 
 - _canon_ [`docs/KILIMANJARO_PAYMENT_TO_RENEWAL_TRUTH_2026-08-28.md`](../../KILIMANJARO_PAYMENT_TO_RENEWAL_TRUTH_2026-08-28.md) — Issue #79 economic ladder from offer to renewal with required durable evidence per transition; states zero customers/revenue.
 - _canon_ [`docs/PAYMENTS_LEMONSQUEEZY.md`](../../PAYMENTS_LEMONSQUEEZY.md) — Setup guide for Lemon Squeezy checkout products and HMAC-verified webhook with Railway env vars and test-mode unlock.
+- _plan_ [`docs/audits/2026-12-02-full-history-audit/MONEY_FLEET.md`](../../audits/2026-12-02-full-history-audit/MONEY_FLEET.md) — Plan for running several automated income lines on code that already exists.
+- _plan_ [`docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md`](../../audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md) — Resumable build plan for the first money line, with step status.
 
 ### First cash and first customer (2)
 

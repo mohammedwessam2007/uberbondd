@@ -1,6 +1,9 @@
 import test from 'node:test';
 import { extractSymbols } from '../scripts/repository-index-specialized.mjs';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { classifyUnmerged } from '../scripts/repository-index-branches.mjs';
+import { score, search } from '../scripts/repository-find.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AREAS, DOMAINS, PROJECTS, projectsFor, buildIndex, classifyArea, classifyDomain, dateFromName, describe, normaliseName, renderAll } from '../scripts/repository-index.mjs';
@@ -83,4 +86,30 @@ test('specialized indexes: symbols are extracted and every lookup page is produc
   assert.match(ideas, /founder-moonshot-0625[\s\S]*founder-moonshot-0683/);
   assert.equal((outputs.get('docs/index/specialized/FOUNDER-52.md').match(/^\| \d+ \| `/gm) ?? []).length, 52);
   assert.doesNotMatch(outputs.get('docs/index/specialized/ENV.md'), /=\S*(sk-|ghp_|-----BEGIN)/, 'no credential-shaped values');
+});
+
+test('every file has a description, so an agent never meets a bare filename', () => {
+  const bare = buildIndex(root).files.filter(f => !f.what && !f.title).map(f => f.path);
+  assert.deepEqual(bare, []);
+});
+
+test('branch catalogue: new paths, changed files and content already in main are told apart', () => {
+  const r = classifyUnmerged([['src/a.mjs', 'x1'], ['src/new.mjs', 'x2'], ['src/b.mjs', 'x3']], new Set(['x1']), new Set(['src/a.mjs', 'src/b.mjs']));
+  assert.deepEqual(r, { only: ['src/new.mjs'], changed: ['src/b.mjs'] });
+});
+
+test('find: every word must match, names beat descriptions, and files already here are not shown as branch-only', () => {
+  assert.equal(score(['uberwarm', 'missing'], [['src/uberwarm.mjs', 5]]), 0);
+  assert.ok(score(['uberwarm'], [['uberwarm.mjs', 6]]) > score(['uberwarm'], [['about uberwarm', 3]]));
+  const res = search(['payment'], { files: [{ path: 'src/payment.mjs', what: 'x' }, { path: 'docs/z.md', what: 'payment notes' }], branchProjects: [], branchFiles: [{ p: 'src/payment.mjs', b: 'old', d: '2026-01-01' }, { p: 'src/payment-two.mjs', b: 'old', d: '2026-01-01' }], branches: [], pulls: [{ n: 7, t: 'Payment truth', s: 'open', c: '2026-01-01', h: 'b' }], issues: [] });
+  assert.deepEqual(res.files.map(x => x.r.path), ['src/payment.mjs', 'docs/z.md']);
+  assert.deepEqual(res.branchFiles.map(x => x.r.p), ['src/payment-two.mjs']);
+  assert.equal(res.pulls[0].r.n, 7);
+});
+
+test('branch projects: every summary names a branch and the paths it covers', () => {
+  const { projects } = JSON.parse(fs.readFileSync(path.join(root, 'config/repository-branch-projects.json'), 'utf8'));
+  assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
+  const known = new Set(fs.readFileSync(path.join(root, 'artifacts/repository-index/branches.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).b));
+  for (const p of projects) { assert.ok(p.what && p.status && p.prefixes.length, p.id); assert.ok(known.has(p.branch), `${p.id}: ${p.branch}`); }
 });

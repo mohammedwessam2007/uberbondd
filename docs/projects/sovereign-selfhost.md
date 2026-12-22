@@ -65,8 +65,10 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`docs/handoffs/SOVEREIGN_AIR_FABRIC_CURRENT.md`](../handoffs/SOVEREIGN_AIR_FABRIC_CURRENT.md) — Architectural law that heavy workload must not run on the founder's iPad, with sovereign air fabric topology and source context. · **Use:** Topology rule for where UberBond runs.
 
-## Documents that discuss this project without naming it in the filename (1)
+## Documents that discuss this project without naming it in the filename (3)
 
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-14.md) — 2026-09-14 · Audit of 2026-09-14: Red-main repair, then a large outreach-capacity and "NULLSTAR OMEGA" build-out in one day (156 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(3 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(3 mentions)_
 - [`docs/OMEGA_COGNITIVE_TRANSCOMPILER_2026-09-15.md`](../OMEGA_COGNITIVE_TRANSCOMPILER_2026-09-15.md) — 2026-09-15 · Research architecture for a self-hosting transcompiler mapping problems through constraint IR, equivalence search and substrate tournament to verified execution. · **Use:** research target for cheaper verified cognition _(3 mentions)_
 
 ## Source modules (24)

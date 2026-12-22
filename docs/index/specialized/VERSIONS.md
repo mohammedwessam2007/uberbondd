@@ -8,7 +8,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 
 [All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**993 identifiers.**
+**995 identifiers.**
 
 | Value | Constant | Module | Project |
 |---|---|---|---|
@@ -330,6 +330,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.context-source-ancestry.v1` | `CONTEXT_SOURCE_ANCESTRY_SCHEMA` | [`context-source-ancestry.mjs`](../../../src/context-source-ancestry.mjs) | PHOENIX |
 | `uberbond.context-task-binding.v1` | `CONTEXT_TASK_BINDING_SCHEMA_VERSION` | [`context-task-binding.mjs`](../../../src/context-task-binding.mjs) | PHOENIX |
 | `uberbond.contra-collection-readiness.v1` | `CONTRA_COLLECTION_READINESS_VERSION` | [`contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `uberbond.contra-payment-step-1.0.0` | `CONTRA_PAYMENT_STEP_VERSION` | [`contra-payment-step.mjs`](../../../src/contra-payment-step.mjs) | Revenue and payments (umbrella) |
 | `uberbond.corporate-legal-form-verifier.v1` | `LEGAL_FORM_VERIFIER_VERSION` | [`corporate-legal-form-verifier.mjs`](../../../src/corporate-legal-form-verifier.mjs) | Prospecting and lead generation |
 | `uberbond.cost-tiered-enrichment-composer.v1` | `COST_TIERED_ENRICHMENT_COMPOSER_VERSION` | [`enrichment-cost-tier-composer.mjs`](../../../src/enrichment-cost-tier-composer.mjs) | Prospecting and lead generation |
 | `uberbond.coverage-state-evidence-integrity.v1.1` | `COVERAGE_STATE_EVIDENCE_INTEGRITY_VERSION` | [`coverage-state-evidence-integrity.mjs`](../../../src/coverage-state-evidence-integrity.mjs) | Readiness, reachability and coverage audits |
@@ -977,6 +978,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.value-of-information-governor.v1` | `VALUE_OF_INFORMATION_GOVERNOR_VERSION` | [`value-of-information-governor.mjs`](../../../src/value-of-information-governor.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `uberbond.vercel-sandbox-client-1.0.0` | `VERCEL_SANDBOX_CLIENT_POLICY_VERSION` | [`vercel-sandbox-client.mjs`](../../../.github/workflows/runtime/vercel-sandbox-client.mjs) | Self-maintainer, constitution and recursive governance |
 | `uberbond.vercel-sandbox-worker-1.0.0` | `VERCEL_SANDBOX_WORKER_POLICY_VERSION` | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs) | Self-maintainer, constitution and recursive governance |
+| `uberbond.verified-defect-evidence-1.0.0` | `VERIFIED_DEFECT_EVIDENCE_VERSION` | [`verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
 | `uberbond.volitional-integrity.v1` | `VOLITIONAL_INTEGRITY_VERSION` | [`volitional-integrity.mjs`](../../../src/volitional-integrity.mjs) | Sovereign Cognitive Continuum |
 | `uberbond.web-runtime-host.v1` | `WEB_RUNTIME_HOST_RECEIPT_VERSION` | [`web-runtime-host-receipt.mjs`](../../../src/web-runtime-host-receipt.mjs) | Platform deployment and providers |
 | `uberbond.whole-brain-cognitive-adapters-1.1.0` | `WHOLE_BRAIN_COGNITIVE_ADAPTER_VERSION` | [`whole-brain-cognitive-adapters.mjs`](../../../src/whole-brain-cognitive-adapters.mjs) | Brain, Total Brain and Master Memory |

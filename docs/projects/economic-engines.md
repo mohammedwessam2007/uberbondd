@@ -6,7 +6,7 @@ Economic reliability engine and control loop, metabolism, universal wealth engin
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**102 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**105 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -40,18 +40,23 @@ _Wiring is static import reachability, not proof that code runs in production. "
 | Founder 890 ideas cited by ID | #0001 #0002 #0003 #0004 #0005 #0006 #0007 #0008 #0009 #0010 #0011 #0012 #0013 #0014 #0015 #0016 … (890 total) — [all 890](../index/specialized/MOONSHOTS-890.md) |
 | Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
 
-## Read first (6)
+## Read first (9)
 
 - [`docs/ECONOMIC_INTELLIGENCE_EXPLOSION_LAW.md`](../ECONOMIC_INTELLIGENCE_EXPLOSION_LAW.md) — Defines how a command like make as much money as possible expands to a broad lawful economic search space rather than a single tactic. · **Use:** Interpret high-level money commands.
 - [`docs/MACHIAVELLI_WEALTH_ENGINE.md`](../MACHIAVELLI_WEALTH_ENGINE.md) — Status of MACHIAVELLI program: wealth mechanism atlas over 890 ideas, profit tournament, quant research lab files; cleared profit $0. · **Use:** index of wealth-invention deliverables and their state
+- [`docs/audits/2026-12-02-full-history-audit/GEM_REPORT.md`](../audits/2026-12-02-full-history-audit/GEM_REPORT.md) — Shortlist of existing code that could earn money, with what blocks each item. · **Use:** Start here for monetisation candidates already built.
+- [`docs/audits/2026-12-02-full-history-audit/MONEY_FLEET.md`](../audits/2026-12-02-full-history-audit/MONEY_FLEET.md) — Plan for running several automated income lines on code that already exists. · **Use:** Portfolio view behind the build plan.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md`](../audits/2026-12-02-full-history-audit/money-sweep/UBER_APPRAISAL.md) — Grades for about 57 Uber-named families after reading code and running tests. · **Use:** See what each Uber system is worth now.
 - [`docs/architecture/UBERMIND_OMEGA47_STRATEGIC_PHILOSOPHY_CORPUS_2026-10-24.md`](../architecture/UBERMIND_OMEGA47_STRATEGIC_PHILOSOPHY_CORPUS_2026-10-24.md) — 2026-10-24 · Founder's nine-thinker strategic philosophy and economic doctrine donor corpus companion to Machiavelli index. · **Use:** broader strategy doctrine for UberMind
 - [`docs/AGENT_NATIVE_REVENUE_ARCHITECTURE_2026-09-12.md`](../AGENT_NATIVE_REVENUE_ARCHITECTURE_2026-09-12.md) — 2026-09-12 · Defines a Revenue Decision Desk tournament (PROBE, PRISM, SCALE, LIMIT, ARCHIVE, EINSTEIN) and an agent-operable commerce surface with delegated identity. · **Use:** Design basis for candidate tournaments and agent-native product access.
 - [`docs/memory/UBERBOND_OWNER_GOALS_2026-09-02.md`](../memory/UBERBOND_OWNER_GOALS_2026-09-02.md) — 2026-09-02 · Owner goals and operating doctrine dated 2026-09-02: economic north star, autonomous company goal and loop, kept as anti-forgetting memory. · **Use:** Durable statement of founder goals when chats reset.
 - [`docs/research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md`](../research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md) — 2026-08-31 · Event Horizon economic genome decision: $450 lead-path sprint stays champion, GCC e-invoice challenger, Partner Evidence Rail invention · **Use:** commercial allocation decision before changing the champion
 
-## Documents that discuss this project without naming it in the filename (8)
+## Documents that discuss this project without naming it in the filename (10)
 
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(10 mentions)_
 - [`docs/architecture/UBERMIND_OMEGA47_MACHIAVELLI_COMPLETE_SOURCE_INDEX_2026-10-24.md`](../architecture/UBERMIND_OMEGA47_MACHIAVELLI_COMPLETE_SOURCE_INDEX_2026-10-24.md) — 2026-10-24 · Address index of four Machiavelli works from Gutenberg editions (chapters/books) with curated interpretations. · **Use:** cite Machiavelli by address in strategy _(9 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(6 mentions)_
 - [`.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md`](../../.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md) — Addendum pointing to Machiavelli source index (183 source slots, 106 principles) retrieved via machiavelli-canon search/get. · **Use:** Machiavelli-informed negotiation and power analysis on demand _(5 mentions)_
 - [`docs/architecture/UBERMIND_OMEGA48_FRONTIER_MICROBRIEF_2026-10-24.md`](../architecture/UBERMIND_OMEGA48_FRONTIER_MICROBRIEF_2026-10-24.md) — 2026-10-24 · Omega48 microbrief: local lexical classifier script returns at most three domains and four thinkers with source pointers, no model calls. · **Use:** cheap retrieval of relevant strategy sources _(5 mentions)_
 - [`.claude/skills/ubermind-strategic-realism/SKILL.md`](../../.claude/skills/ubermind-strategic-realism/SKILL.md) — Omega47/49 skill for lawful negotiation, contracts, tax, jurisdiction and competitive intelligence with Luttwak/Boyd sources, using strategy-brief CLI. · **Use:** lawful competitive strategy research _(4 mentions)_

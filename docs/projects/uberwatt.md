@@ -50,6 +50,11 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run moonshots:substrate-mesh`
 
+## Documents that discuss this project without naming it in the filename (2)
+
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(6 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-09-21.md) — 2026-09-21 · Audit of 2026-09-21: to 2026-09-27 — UberWatt and GENESIS infra by day 21-22, then outreach fleet and consent gates 25-26, docs-only 27; 09-23 empty (5 commits) · **Use:** What changed on main that day, with commit hashes and a verdict. _(5 mentions)_
+
 ## Source modules (3)
 
 - [`src/moonshot-substrate-mesh.mjs`](../../src/moonshot-substrate-mesh.mjs) — Compiles moonshot substrate mesh and execution waves. · **Use:** Route 890 ideas to execution substrates _(tested; imported by 2)_

@@ -6,7 +6,7 @@ Immutable 890 founder idea corpus and everything compiled from it: realization s
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**148 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
+**150 files** match this project by name. [All projects](README.md) · [Master index](../../REPOSITORY_INDEX.md)
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
@@ -60,9 +60,11 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 `npm run genesis:candidate-mesh:doctor` · `npm run moonshots:closure` · `npm run moonshots:corpus:doctor` · `npm run moonshots:doctor` · `npm run moonshots:plan` · `npm run moonshots:replication-network` · `npm run moonshots:simulation-ecology` · `npm run moonshots:substrate-mesh` · `npm run test:genesis:candidate-mesh` · `npm run test:moonshot-corpus`
 
-## Standing documents (4)
+## Standing documents (6)
 
 - [`docs/MACHIAVELLI_WEALTH_ENGINE.md`](../MACHIAVELLI_WEALTH_ENGINE.md) — Status of MACHIAVELLI program: wealth mechanism atlas over 890 ideas, profit tournament, quant research lab files; cleared profit $0. · **Use:** index of wealth-invention deliverables and their state
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md) — Brief for reading the 890 ideas and extracting automatable income. · **Use:** Repeat the idea sweep.
+- [`docs/audits/2026-12-02-full-history-audit/money-sweep/IDEAS_890.md`](../audits/2026-12-02-full-history-audit/money-sweep/IDEAS_890.md) — Reading of all 890 founder ideas for ones that could become automated income in December 2026. · **Use:** Find a founder idea with a commercial angle.
 - [`library/ubermind/LIBRARY_BOOTSTRAP.md`](../../library/ubermind/LIBRARY_BOOTSTRAP.md) — Grand Library recovery protocol: reading order, four archive ZIPs (890 canon, classics, philosophy, research), rights limits · **Use:** recover library sources in any new session
 - [`library/ubermind/MASTER_SEARCH_INDEX_890_AND_OMEGA46_52.md`](../../library/ubermind/MASTER_SEARCH_INDEX_890_AND_OMEGA46_52.md) — Searchable index of all 890 founder idea titles with shard pointers plus Omega46-52 doctrine entries · **Use:** search companion for ChatGPT projects lacking ZIP indexing
 - [`mind activation/CONTINUITY_AND_LINEAGE.md`](../../mind%20activation/CONTINUITY_AND_LINEAGE.md) — Continuity ledger pointing to 890 corpus, founder direction and PHOENIX sources, with recovery order · **Use:** pointer layer for resuming UberMind work
@@ -71,11 +73,13 @@ _Wiring is static import reachability, not proof that code runs in production. "
 
 - [`artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt`](../../artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt) — Immutable raw founder transcript containing the 890 moonshot ideas (Causal Compiler, New Constant Hunter, etc.) with fictional IQ markers. · **Use:** literal source of truth for the 890 founder ideas
 
-## Documents that discuss this project without naming it in the filename (3)
+## Documents that discuss this project without naming it in the filename (5)
 
 - [`AI_START_HERE.md`](../../AI_START_HERE.md) — Universal AI entry point indexing V10 constitution, project context pages, repository index and historical hot pointers. · **Use:** first file any AI reads to locate context _(7 mentions)_
+- [`docs/audits/2026-12-02-full-history-audit/FULL_AUDIT.md`](../audits/2026-12-02-full-history-audit/FULL_AUDIT.md) — All 41 day reports joined into one file: every active day from 14 July to 15 November 2026. · **Use:** Search one file for anything that happened on main. _(7 mentions)_
 - [`docs/handoffs/WORK_CURRENT.md`](../handoffs/WORK_CURRENT.md) — Main ChatGPT Work hot checkpoint dated 2026-10-11: first-cash progress, PR #1388 draft, Render at older SHA, Winnr pilot mailboxes, no outreach or cash yet. · **Use:** Primary recovery file for ChatGPT Work sessions on the first-cash frontier. _(3 mentions)_
 - [`docs/INQUIRY_PATH_COHERENCE_ENGINE.md`](../INQUIRY_PATH_COHERENCE_ENGINE.md) — Doc of engine detecting home-service websites that contradict themselves on phone/contact channels, field-calibrated on public sites 2026-10-21, as prospect evidence. · **Use:** produce verified problem evidence for first-touch outreach artifacts _(3 mentions)_
+- [`docs/UBERBOND_SESSION_CONSTITUTION.md`](../UBERBOND_SESSION_CONSTITUTION.md) — Full session constitution; AGENTS.md is its compact copy. · **Use:** Binding startup order, laws and limits for every agent. _(3 mentions)_
 
 ## Source modules (22)
 

@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2027 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2029 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -438,6 +438,7 @@ Alphabetical lookup: exported name → defining module (2027 entries). Use it to
 | `buildConstellation` | function | [`src/revenue-constellation.mjs`](../../../src/revenue-constellation.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `buildConstitutionalContinuity` | function | [`src/personal-civilization-kernel.mjs`](../../../src/personal-civilization-kernel.mjs) | Personal Civilization Engine |
 | `buildContextPlan` | function | [`src/frontier-context-spine.mjs`](../../../src/frontier-context-spine.mjs) | Frontier intelligence runtime |
+| `buildContraPaymentStep` | function | [`src/contra-payment-step.mjs`](../../../src/contra-payment-step.mjs) | Revenue and payments (umbrella) |
 | `buildCounterfactualUniverse` | function | [`src/personal-civilization-kernel.mjs`](../../../src/personal-civilization-kernel.mjs) | Personal Civilization Engine |
 | `buildCounterfactualWorlds` | function | [`src/genesis-scientist.mjs`](../../../src/genesis-scientist.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `buildCoverageReceipt` | function | [`src/gamechanger-mesh.mjs`](../../../src/gamechanger-mesh.mjs) | Gamechanger mesh and frontier sensing |
@@ -1769,6 +1770,7 @@ Alphabetical lookup: exported name → defining module (2027 entries). Use it to
 | `continuityPosture` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `CONTRA_COLLECTION_READINESS_VERSION` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
 | `CONTRA_COLLECTION_STATES` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `CONTRA_PAYMENT_STEP_VERSION` | const | [`src/contra-payment-step.mjs`](../../../src/contra-payment-step.mjs) | Revenue and payments (umbrella) |
 | `contraCurrentCollectionRoute` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `contradictionCandidates` | function | [`src/constitution-compiler.mjs`](../../../src/constitution-compiler.mjs) | Self-maintainer, constitution and recursive governance |
 | `contradictions` | function | [`src/life-knowledge-graph.mjs`](../../../src/life-knowledge-graph.mjs) | Personal Civilization Engine |

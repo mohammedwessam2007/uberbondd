@@ -10,6 +10,36 @@ Project NULLSTAR Omega: generations GA1-GA8, baselines, holdouts, calibration la
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** A self-evaluation program: seeded task generators across planning, science, causality, tool use, research, invention and forecasting, a harness that strips ground truth before solving, sealed holdouts, out-of-pattern probes, and pre-registered improvement declarations across generations G1 to G8.
+
+**What you use it for.** Measuring whether the system genuinely improves between generations rather than memorizing its tests. Every module is reachable from a command.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 26 source modules: 2 reachable from the server/worker, 24 only from CLI commands, 0 from no entry point. |
+| Tests and commands | 29 test files, 29 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (4), [Readiness, reachability and coverage audits](readiness-audits.md) (2), [Sovereign Option and Outcome Forecast Engine](forecast-engine.md) (1), [Reasoning architecture and evaluation](reasoning-lab.md) (1), [Sovereign Cognitive Continuum](sovereign-continuum.md) (1) |
+| Relied on by | [APEX campaigns](apex.md) (2), [Command center and founder console](command-center.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 144 — see [symbols for this family](../index/specialized/SYMBOLS-asi-research-and-evidence.md) |
+| Environment variables read | `NULLSTAR_ABLATION_OUT` · `NULLSTAR_ATTRIBUTION_OUT` · `NULLSTAR_BRANCH_DEBT_OUT` · `NULLSTAR_COMPLETION_OUT` · `NULLSTAR_FINAL_OUT` · `NULLSTAR_GENERALIZATION_OUT` · `NULLSTAR_GENERATION_OUT` · `NULLSTAR_META_OUT` · `NULLSTAR_SATURATION_OUT` · `NULLSTAR_SUPERSESSION_OUT` · `NULLSTAR_TRANSFER_OUT` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | `jobs` — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (6)
 
 - [`CLAUDE_START_V9.md`](../../CLAUDE_START_V9.md) — Instruction to materialize the V9 Inevitability Engine via a Python script, require LOSSLESS_VERIFIED hash, and treat it as immutable canon. · **Use:** start a Claude session on the V9 carrier

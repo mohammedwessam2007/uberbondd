@@ -10,6 +10,36 @@ Everything outreach: cold email system, 100K corpus, governance, launch gates, w
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The outreach core: route policy and approval governance, canonical send eligibility with time zones, volume windows and suppression, a launch gate requiring adverse provider events reconciled first, Gmail transport, and invitation codes that turn an offline first touch into permissioned email.
+
+**What you use it for.** Deciding whether a specific contact may be messaged, and sending only through that gate. The most server-wired commercial project.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 40 source modules: 30 reachable from the server/worker, 4 only from CLI commands, 6 from no entry point. |
+| Tests and commands | 123 test files, 8 npm commands |
+| Dated activity | 2026-08 to 2026-10 |
+| Builds on | [Prospecting and lead generation](prospecting-leadgen.md) (11), [Global green lane and free routing](green-lane.md) (10), [DNS, domains and fleet](dns-domains.md) (9), [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) (8), [OMNIA](omnia.md) (6), [Consent, authority, proof and effect ledgers](authority-evidence.md) (5), [Server core, shared utilities and test harness](core-platform.md) (5), [UberReply, replies and async closing](reply-closing.md) (5) |
+| Relied on by | [Server core, shared utilities and test harness](core-platform.md) (16), [Distribution OS and channels](distribution-os.md) (4), [Global green lane and free routing](green-lane.md) (4), [OMNIA](omnia.md) (3), [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) (3), [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md) (2), [Agent mesh and autonomy loop](agent-mesh.md) (1), [Command center and founder console](command-center.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 236 — see [symbols for this family](../index/specialized/SYMBOLS-outreach-and-distribution.md) |
+| Environment variables read | `OUTREACH_100K_BUNDLE_PATH` · `OUTREACH_100K_CANDIDATES_PATH` · `OUTREACH_100K_CORPUS_PATH` · `OUTREACH_100K_EVIDENCE_PATH` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | `accounts` · `auditLog` · `campaigns` · `leads` · `messages` · `orders` · `outboundEvents` · `outboundReservations` · `prospects` · `replies` · `senderHealth` · `socialTasks` · `suppressions` — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `accounts.google.com` · `gmail.googleapis.com` · `oauth2.googleapis.com` · `www.googleapis.com` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (14)
 
 - [`docs/OUTREACH_OS_ARCHITECTURE.md`](../OUTREACH_OS_ARCHITECTURE.md) — Pipeline diagram of outreach OS from sending domain to provider, mailbox, DNS, warmup, prospects, verification, campaign, personalization with module names. · **Use:** map of outreach modules

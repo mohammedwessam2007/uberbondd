@@ -10,6 +10,36 @@ Named counterparties and their receipts: Powerhouse EG scope and proof, Contra c
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** Records about specific counterparties: Powerhouse proof rechecks and scope, a drafted Contra project and collection readiness, and a Halfteck supplier packet.
+
+**What you use it for.** The exact state of each real prospect or supplier conversation. The Contra project is a draft, not created or sent.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 1 source modules: 1 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. |
+| Tests and commands | 4 test files, 0 npm commands |
+| Dated activity | 2026-10 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (1), [Server core, shared utilities and test harness](core-platform.md) (1) |
+| Relied on by | [Revenue Singularity, Constellation and G-SPOT](revenue-constellation.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 5 — see [symbols for this family](../index/specialized/SYMBOLS-revenue-and-commerce.md) |
+| Environment variables read | none — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (9)
 
 - [`artifacts/outreach/SYLVESTER_EMERGENCY_AVAILABILITY_RECONCILIATION_DRAFT.md`](../../artifacts/outreach/SYLVESTER_EMERGENCY_AVAILABILITY_RECONCILIATION_DRAFT.md) — Draft evidence note on contradictory 24/7 emergency claims on one public electrician site, a client of Powerhouse; fetches not performed by this session. · **Use:** Proof-before-pitch material for Powerhouse engagement.

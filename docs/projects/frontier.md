@@ -10,6 +10,36 @@ Frontier VM, cognitive fabric, council and reasoning runtimes, absorption, tourn
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The multi-model reasoning runtime: plans cognition across reasoning tiers with a context spine, proves a frontier model is actually callable before use, admits models only with sealed benchmark evidence, and harvests frontier AI mechanisms from public sources.
+
+**What you use it for.** Getting frontier-grade answers by composing models instead of trusting one, and absorbing new techniques as they appear.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 31 source modules: 6 reachable from the server/worker, 6 only from CLI commands, 19 from no entry point. |
+| Tests and commands | 46 test files, 3 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (15), [Infinite Opus and Frontier-Max](infinite-opus.md) (4), [Server core, shared utilities and test harness](core-platform.md) (3), [Gamechanger mesh and frontier sensing](gamechanger.md) (3), [OpenRouter and Open Model Universe](model-routing.md) (3), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (2), [APEX campaigns](apex.md) (1), [APOTHEOSIS and orchestration checkpoints](apotheosis-orchestration.md) (1) |
+| Relied on by | [AI employees and Avengers](ai-employees.md) (5), [Agent mesh and autonomy loop](agent-mesh.md) (2), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (2), [Crown](crown.md) (1), [Neural Exocortex and Connectome](neural-exocortex.md) (1), [Readiness, reachability and coverage audits](readiness-audits.md) (1), [Sovereign self-host stack](sovereign-selfhost.md) (1), [UberMind](ubermind.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 127 — see [symbols for this family](../index/specialized/SYMBOLS-invention-and-frontier.md) |
+| Environment variables read | `OPENROUTER_API_KEY` · `UBERMIND_ACTIVATION_MODE` · `UBERMIND_FRESH_TASK_SOURCE_REF` · `UBERMIND_LIVE_CROWN_SNAPSHOT_REF` · `UBERMIND_TYPINGMIND_OPENROUTER_CONNECTED_REF` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `arxiv.org` · `docs.anthropic.com` · `openai.com` · `platform.claude.com` · `vercel.com` · `www.youtube.com` · `x.com` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (7)
 
 - [`docs/FRONTIER_OPERATOR_OPEN_MODEL_AUTOMATION_CANON.md`](../FRONTIER_OPERATOR_OPEN_MODEL_AUTOMATION_CANON.md) — Canon for Frontier Operator, Open Model Foundry and automation harvest: absorb frontier mechanisms into provider-neutral primitives. · **Use:** Governs frontier operator and open-model absorption.

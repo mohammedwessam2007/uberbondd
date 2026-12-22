@@ -10,6 +10,36 @@ APEX frontier-quality-compression campaign, Jev reasoning hypercompiler, sealed 
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The experiment that tests the cost-compression claim: sealed architecture trials with committed digests and NULLSTAR holdouts, identity-blind packets, fresh campaigns under the zero-loss quality rule, and a handoff for an external custodian to supply unseen tasks.
+
+**What you use it for.** Finding out, falsifiably, whether a cheaper architecture really matches the strongest model.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 4 source modules: 0 reachable from the server/worker, 4 only from CLI commands, 0 from no entry point. |
+| Tests and commands | 15 test files, 4 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (4), [Infinite Opus and Frontier-Max](infinite-opus.md) (4), [NULLSTAR Omega](nullstar.md) (2), [Jev and UberLit](jev-uberlit.md) (1) |
+| Relied on by | [Infinite Opus and Frontier-Max](infinite-opus.md) (2), [Frontier intelligence runtime](frontier.md) (1), [Reasoning architecture and evaluation](reasoning-lab.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 24 — see [symbols for this family](../index/specialized/SYMBOLS-invention-and-frontier.md) |
+| Environment variables read | none — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `aclanthology.org` · `arxiv.org` · `developers.openai.com` · `github.com` · `platform.claude.com` · `proceedings.iclr.cc` · `www.anthropic.com` · `www.microsoft.com` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (6)
 
 - [`docs/APEX_FQC_EXTERNAL_EVIDENCE_HANDOFF_2026-09-29.md`](../APEX_FQC_EXTERNAL_EVIDENCE_HANDOFF_2026-09-29.md) — 2026-09-29 · Secret-free handoff for an external custodian to supply sealed fresh-task manifests for the Frontier Quality Compression campaign; evidence not yet observed. · **Use:** Instructions for obtaining external evidence for the APEX FQC campaign.

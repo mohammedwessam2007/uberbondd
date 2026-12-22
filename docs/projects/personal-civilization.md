@@ -10,6 +10,36 @@ Life-system organs: personal civilization kernel, life knowledge graph, possibil
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The life-system layer. A private life record with provable export and deletion, a provenance-carrying life knowledge graph, an options scorer that compares life choices per dimension without collapsing them into one number, a futures inventory showing which branches a decision opens or closes, and a human capability graph that searches for your binding bottleneck.
+
+**What you use it for.** Seeing your life options, capabilities and consequences clearly while you remain the chooser. About half its modules are not yet wired to any entry point.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 27 source modules: 8 reachable from the server/worker, 6 only from CLI commands, 13 from no entry point. |
+| Tests and commands | 41 test files, 2 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Sovereign Option and Outcome Forecast Engine](forecast-engine.md) (4), [Consent, authority, proof and effect ledgers](authority-evidence.md) (2), [Sovereign Cognitive Continuum](sovereign-continuum.md) (2), [Server core, shared utilities and test harness](core-platform.md) (1) |
+| Relied on by | [Sovereign Cognitive Continuum](sovereign-continuum.md) (7), [Agent mesh and autonomy loop](agent-mesh.md) (1), [Brain, Total Brain and Master Memory](brain-memory.md) (1), [Founder 890 moonshots](moonshot-890.md) (1), [Readiness, reachability and coverage audits](readiness-audits.md) (1), [Reasoning architecture and evaluation](reasoning-lab.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 239 — see [symbols for this family](../index/specialized/SYMBOLS-north-star-and-life.md) |
+| Environment variables read | `UBERBOND_PRIVATE_LIFE_STORE` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (2)
 
 - [`docs/PERSONAL_CIVILIZATION_ENGINE_NORTH_STAR.md`](../PERSONAL_CIVILIZATION_ENGINE_NORTH_STAR.md) — Personal Civilization Engine North Star: life knowledge graph, ten life systems, conceptual donors and human sovereignty laws. · **Use:** contained life-system canon beneath terminal North Star

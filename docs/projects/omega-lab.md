@@ -10,6 +10,36 @@ Omega private lab, policy meta-learner, intent superposition, lawspace, and the 
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** A private evidence lab of controlled mathematical and causal canaries (cube-free, power-free, multiplicity-depth, causal compilers), with independent replications and a standard that reserves top marks for adversarial hidden-holdout results.
+
+**What you use it for.** Held-out probes of reasoning capability. It is self-contained research: 34 of 35 modules are not connected to anything else.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 35 source modules: 0 reachable from the server/worker, 1 only from CLI commands, 34 from no entry point. |
+| Tests and commands | 30 test files, 1 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (26), [Reasoning architecture and evaluation](reasoning-lab.md) (1) |
+| Relied on by | nothing |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 137 — see [symbols for this family](../index/specialized/SYMBOLS-asi-research-and-evidence.md) |
+| Environment variables read | none — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | #0001 — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (4)
 
 - [`docs/OMEGA_PRIVATE_EVIDENCE_STANDARD.md`](../OMEGA_PRIVATE_EVIDENCE_STANDARD.md) — Governance standard reserving 10/10 evidence for adversarial hidden-holdout results, listing evidence dimensions like semantic compilation and transfer. · **Use:** bar for Omega lab capability claims

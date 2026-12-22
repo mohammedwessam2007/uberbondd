@@ -10,6 +10,36 @@ Uber Socket runtime, connectome runtime, cognitive backplane, project mesh, shar
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** A live bridge between chat apps: a runtime wiring a conversation adapter, project mesh, shared content fabric and cognitive backplane, with persisted state, plus a Chrome extension pairing two ChatGPT tabs over an encrypted channel.
+
+**What you use it for.** Making separate chat sessions share context in real time. All nine modules are wired into the server.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 9 source modules: 9 reachable from the server/worker, 0 only from CLI commands, 0 from no entry point. |
+| Tests and commands | 7 test files, 0 npm commands |
+| Dated activity | undated |
+| Builds on | [Brain, Total Brain and Master Memory](brain-memory.md) (3), [Claude, ChatGPT and assistant integrations](assistant-integrations.md) (1), [Cognition ledger and economics](cognition-ledger.md) (1), [OpenRouter and Open Model Universe](model-routing.md) (1), [Relays (ChatGPT, Claude, cloud, GitHub)](relay.md) (1), [UberMind](ubermind.md) (1) |
+| Relied on by | [Server core, shared utilities and test harness](core-platform.md) (2) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 21 — see [symbols for this family](../index/specialized/SYMBOLS-agents-and-automation.md) |
+| Environment variables read | `OPENAI_API_KEY` · `UBERLIT_ROOT` · `UBER_SOCKET_COGNITIVE_JOURNAL` · `UBER_SOCKET_MODEL` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (2)
 
 - [`docs/UBERAGENT_V2.md`](../UBERAGENT_V2.md) — Spec of private Windows agent controlled via Supabase command table and Edge Function with hashed node token and allow-listed actions. · **Use:** operate founder's HP machine safely remotely

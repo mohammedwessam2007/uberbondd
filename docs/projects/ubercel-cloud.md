@@ -10,6 +10,36 @@ Owned deployment plane: UberCel actuator and doctor, UberCloud Contabo cells, Ub
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** An owned deployment plane: provider-neutral deploy and failover planning, a control plane treating cloud suppliers as replaceable cells, Contabo cell preflight, and a static deployment store with rollback.
+
+**What you use it for.** Deploying and moving services across providers without lock-in. Plans grant no authority; mostly unwired.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 15 source modules: 0 reachable from the server/worker, 4 only from CLI commands, 11 from no entry point. |
+| Tests and commands | 22 test files, 4 npm commands |
+| Dated activity | 2026-09 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (14), [Sovereign self-host stack](sovereign-selfhost.md) (1) |
+| Relied on by | [Readiness, reachability and coverage audits](readiness-audits.md) (2), [UberMail and UberDoso](ubermail-uberdoso.md) (2), [Jev and UberLit](jev-uberlit.md) (1), [Outreach (umbrella)](outreach.md) (1), [Sovereign self-host stack](sovereign-selfhost.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 66 — see [symbols for this family](../index/specialized/SYMBOLS-infrastructure.md) |
+| Environment variables read | `HOST` · `PORT` · `UBERCEL_SIGNALS` · `UBERSTATIC_ROOT` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `api.contabo.com` · `auth.contabo.com` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (3)
 
 - [`.claude/skills/oracle-free-uberlit-jev-activation/SKILL.md`](../../.claude/skills/oracle-free-uberlit-jev-activation/SKILL.md) — Live activation skill walking Oracle Always Free host -> UberCel -> UberLit -> Jev shadow readiness, stopping at owner auth, terms, secrets or spend. · **Use:** finish zero-spend Jev runtime activation

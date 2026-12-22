@@ -10,6 +10,36 @@ Mailbox warmup: seed and receiver evidence, one-shot runtimes, provider observat
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** Mailbox warmup you control: owner-approved seed probes with exact-form validation, one-shot send capabilities bound to a single approved send, a fail-closed check that adverse events are suppressed before sending, and a reputation lab setting conservative ramp caps.
+
+**What you use it for.** Building sender reputation before any cold email, with evidence instead of trust in a vendor's 'warmed' label. Most modules are donor or protected paths not yet wired.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 38 source modules: 7 reachable from the server/worker, 0 only from CLI commands, 31 from no entry point. |
+| Tests and commands | 49 test files, 0 npm commands |
+| Dated activity | 2026-09 to 2026-10 |
+| Builds on | [Winnr](winnr.md) (10), [DNS, domains and fleet](dns-domains.md) (3), [Inboxes, placement and reputation](inboxes-placement.md) (3), [Server core, shared utilities and test harness](core-platform.md) (2), [Postgres, stores and migrations](data-stores.md) (2), [Platform deployment and providers](platform-deploy.md) (2), [Outreach (umbrella)](outreach.md) (1), [UberMail and UberDoso](ubermail-uberdoso.md) (1) |
+| Relied on by | [Agent mesh and autonomy loop](agent-mesh.md) (2), [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound.md) (2), [Winnr](winnr.md) (2), [Server core, shared utilities and test harness](core-platform.md) (1), [Outreach (umbrella)](outreach.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 137 — see [symbols for this family](../index/specialized/SYMBOLS-email-infrastructure.md) |
+| Environment variables read | `BOBWORK_API_KEY` · `DATABASE_URL` · `ORIGIN_SECRET` · `RAILWAY_GIT_COMMIT_SHA` · `UBERWARM_EXPECTED_CANONICAL_DATABASE` · `UBERWARM_NEON_ORIGIN_SECRET` · `UBERWARM_ONE_SHOT_PROBE_ID` · `UBERWARM_OPERATIONAL_RECEIPTS_ENABLED` · `UBERWARM_RECEIVER_AUTH_PROBE_AUTHORIZED` · `UBERWARM_RECEIVER_EMAIL` · `UBERWARM_RECEIVER_ENCRYPTION_KEY` · `UBERWARM_SOURCE_SHA` · `UBERWARM_UNSUBSCRIBE_SECRET` · `WINNR_API_TOKEN` · … (18 total) — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | `public.uberwarm2_operational_receipts` · `public.uberwarm2_receiver_bindings` · `suppressions` · `uberwarm2_seed_probe_claims` · `uberwarm_ingress.signed_events` · `uberwarm_ingress.suppressions` · `winnr_webhook_events` — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `app-emailwarmup.bobwork.ai` · `br-long-glade-at2hwz37-uberwarminbound.compute.c-9.us-east-1.aws.neon.tech` · `br-long-glade-at2hwz37-uberwarmoptout.compute.c-9.us-east-1.aws.neon.tech` · `gmail.googleapis.com` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (11)
 
 - [`docs/WARMUP_POLICY.md`](../WARMUP_POLICY.md) — Warm-up policy: 14-day minimum, 2/day ramp capped 40, distrust of early WARMUP_COMPLETE, and separation of five caps. · **Use:** enforce mailbox warm-up before cold sends

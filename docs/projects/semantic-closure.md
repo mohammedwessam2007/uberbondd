@@ -10,6 +10,36 @@ Semantic closure kernel, requirement tribunal, terminal convergence, canonical e
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The exactness kernel: canonical semantic hashing, a finite opcode executor, a closure checker with circuit certificates, and an execution-leaf graph of remaining work with resumable continuations and tamper-evident digests.
+
+**What you use it for.** Proving a task is actually closed before authority or money is spent on it, and resuming bounded leaves across sessions.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 26 source modules: 6 reachable from the server/worker, 4 only from CLI commands, 16 from no entry point. |
+| Tests and commands | 63 test files, 4 npm commands |
+| Dated activity | 2026-09 to 2026-10 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (8), [Readiness, reachability and coverage audits](readiness-audits.md) (4), [Crown](crown.md) (1), [Infinite Opus and Frontier-Max](infinite-opus.md) (1), [OpenRouter and Open Model Universe](model-routing.md) (1), [Self-maintainer, constitution and recursive governance](self-maintainer.md) (1) |
+| Relied on by | [Infinite Opus and Frontier-Max](infinite-opus.md) (12), [Readiness, reachability and coverage audits](readiness-audits.md) (5), [Cognition ledger and economics](cognition-ledger.md) (4), [Crown](crown.md) (2), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (2), [Jev and UberLit](jev-uberlit.md) (2), [AI employees and Avengers](ai-employees.md) (1), [Kilimanjaro and founder absence](kilimanjaro.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 106 — see [symbols for this family](../index/specialized/SYMBOLS-cognition-economics-and-model-routing.md) |
+| Environment variables read | `UBERBOND_MODEL_PROVIDER_RECEIPT_PATH` · `UBERBOND_RESTART_RECOVERY_RECEIPT_PATH` · `UBERBOND_SOURCE_REPOSITORY_HOST_RECEIPT_PATH` · `UBERBOND_WEB_RUNTIME_HOST_RECEIPT_PATH` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (4)
 
 - [`docs/GENESIS_REALIZATION_BLACKOUT_FIRST_COMPUTE_PLANNER.md`](../GENESIS_REALIZATION_BLACKOUT_FIRST_COMPUTE_PLANNER.md) — Records a blackout-first wrapper over the execution-leaf continuation owner with fault-injection replay; hardware unvalidated. · **Use:** Understand the blackout-first planner realization.

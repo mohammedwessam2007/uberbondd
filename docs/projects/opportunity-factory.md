@@ -10,6 +10,36 @@ Opportunity registry, factory and tournament; Event Horizon economic genome; Wor
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** Opportunity selection: a Business Genome compiler and tournament that caps confidence by evidence class, a catalog of 438 deduplicated opportunities with three buyer-signal finalists, mechanism recombination with red-teaming, and Event Horizon validation.
+
+**What you use it for.** Choosing the single commercial experiment worth running now, from a wide evidence-labelled field.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 11 source modules: 5 reachable from the server/worker, 2 only from CLI commands, 4 from no entry point. |
+| Tests and commands | 26 test files, 6 npm commands |
+| Dated activity | 2026-08 |
+| Builds on | [Consent, authority, proof and effect ledgers](authority-evidence.md) (5), [Agent mesh and autonomy loop](agent-mesh.md) (1), [Brain, Total Brain and Master Memory](brain-memory.md) (1), [OMNIA](omnia.md) (1), [Outreach (umbrella)](outreach.md) (1), [Quant research lab](quant-lab.md) (1), [Readiness, reachability and coverage audits](readiness-audits.md) (1) |
+| Relied on by | [Brain, Total Brain and Master Memory](brain-memory.md) (4), [Prometheus](prometheus.md) (4), [Agent mesh and autonomy loop](agent-mesh.md) (3), [Economic reliability and wealth engines](economic-engines.md) (3), [GENESIS, GENESIS2 and Ontogenesis](genesis.md) (2), [C21 and ASI evidence tribunals](c21-asi-evidence.md) (1), [First cash and first customer](first-cash.md) (1), [Reasoning architecture and evaluation](reasoning-lab.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 100 — see [symbols for this family](../index/specialized/SYMBOLS-opportunity-and-world-intelligence.md) |
+| Environment variables read | `FAC_API_KEY` · `OPPORTUNITY_FACTORY_OUTPUT_DIR` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `ads.tiktok.com` · `ai.google.dev` · `api-docs.deepseek.com` · `aws.amazon.com` · `blog.google` · `cloud.google.com` · `cohere.com` · `console.groq.com` · `developer.amd.com` · `developers.google.com` · … (45 total) — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | #0059 — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (14)
 
 - [`docs/PROMETHEUS_ARCHITECTURE.md`](../PROMETHEUS_ARCHITECTURE.md) — Real-vs-deferred diagram of Prometheus chain from MarketSignal through economic spine, experiment, distribution, learning; V3 notes deletions. · **Use:** map of Prometheus modules as built

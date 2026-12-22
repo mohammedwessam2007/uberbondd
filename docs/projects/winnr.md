@@ -10,6 +10,36 @@ Winnr mailbox/domain provider integration: adapters, procurement, bootstrap, pla
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The Winnr provider integration: an API client under a zero-paid route policy, token scope inspection, credential import, and a post-purchase bootstrap that registers bought domains and mailboxes into the sending fleet.
+
+**What you use it for.** Buying and onboarding pre-warmed mailboxes for first cash. The October 8 evidence shows the 69 dollar purchase awaiting your spend confirmation.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | 14 source modules: 13 reachable from the server/worker, 0 only from CLI commands, 1 from no entry point. |
+| Tests and commands | 31 test files, 1 npm commands |
+| Dated activity | 2026-10 |
+| Builds on | [DNS, domains and fleet](dns-domains.md) (6), [Inboxes, placement and reputation](inboxes-placement.md) (6), [Postgres, stores and migrations](data-stores.md) (5), [UberWarm and UberWarm2](uberwarm.md) (2), [Server core, shared utilities and test harness](core-platform.md) (1) |
+| Relied on by | [Server core, shared utilities and test harness](core-platform.md) (11), [UberWarm and UberWarm2](uberwarm.md) (10), [Platform deployment and providers](platform-deploy.md) (1) |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 44 — see [symbols for this family](../index/specialized/SYMBOLS-email-infrastructure.md) |
+| Environment variables read | `WINNR_API_TOKEN` · `WINNR_EVIDENCE_REF` · `WINNR_EXPECTED_MONTHLY_USD` · `WINNR_MAILBOXES_PER_DOMAIN` · `WINNR_PLACEMENT_QUARANTINE_ORDINALS` · `WINNR_PLACEMENT_QUARANTINE_SLOTS` · `WINNR_PLAN` · `WINNR_PROVIDER_AUTHORIZED` · `WINNR_SMTP_CONFIRMED_ORDINALS` · `WINNR_TERMS_COMPATIBLE` — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | `accounts` · `senderHealth` — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | `api.winnr.app` — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (14)
 
 - [`00_OUTREACH_NOW.md`](../../00_OUTREACH_NOW.md) — Outreach autoload reconciled 2026-10-04 with 2026-10-08 overlay: sender readiness, $69 Winnr purchase gate, 890 first-cash plan pointer. · **Use:** resume outreach/first-cash frontier in a new chat

@@ -10,6 +10,36 @@ Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessio
 
 Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.
 
+## Understanding
+
+**What it is.** The prompts, bootstraps and packet queues that drive GPT Work, Astra and Sol sessions and Claude mega-missions, including the progress baseline and the launch package that splits readiness into purchase, send, collection and delivery.
+
+**What you use it for.** Starting a working session for another assistant with the right mission and reporting format.
+
+## At a glance (measured)
+
+| | |
+|---|---|
+| Wiring | No source modules of its own (doctrine and plans, no source modules). |
+| Tests and commands | 0 test files, 0 npm commands |
+| Dated activity | 2026-08 to 2026-10 |
+| Builds on | nothing |
+| Relied on by | nothing |
+
+_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project's modules into another project's._
+
+## Technical surface (extracted)
+
+| | |
+|---|---|
+| Exported symbols | 0 — see [symbols for this family](../index/specialized/SYMBOLS-doctrine-memory-and-continuity.md) |
+| Environment variables read | none — [all variables](../index/specialized/ENV.md) |
+| Collections and tables touched | none — [data stores](../index/specialized/DATA.md) |
+| Queue job types referenced | none — [jobs and schedules](../index/specialized/JOBS.md) |
+| External hosts in its code | none — [providers](../index/specialized/PROVIDERS.md) |
+| Founder 890 ideas cited by ID | none — [all 890](../index/specialized/MOONSHOTS-890.md) |
+| Also | [unconnected modules](../index/specialized/UNWIRED.md) · [test map](../index/specialized/TESTS.md) · [canon and plans](../index/specialized/CANON.md) · [chronology](../index/specialized/CHRONOLOGY.md) |
+
 ## Read first (10)
 
 - [`docs/AI_EMPLOYEE_COMPANY_CHARTER.md`](../AI_EMPLOYEE_COMPANY_CHARTER.md) — Charter defining AI workers as bounded employees: Sol company brain, Claude Code software factory and ChatGPT mission control roles. · **Use:** Role definitions for AI employees.

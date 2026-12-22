@@ -28,15 +28,17 @@ Keep autopilot off. If the server stays small, switch off the job groups of the 
 
 ## What is in this chapter
 
-50 files: 18 code, 16 tests, 3 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
+52 files: 19 code, 16 tests, 4 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 4.2k |
+| [code-1.md](code-1.md) | every function explained | 4.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
+
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 42 functions and constants, 32 are explained in words, 6 only by facts read from the code (what they answer, refuse and touch) and 4 only by name, so open the source for those.
 
 ## Connections
 
@@ -45,7 +47,7 @@ Keep autopilot off. If the server stays small, switch off the job groups of the 
 
 ## Handles
 
-- **Commands:** `npm run check:syntax`, `npm run seed`, `npm run smoke`, `npm run smoke:services`, `npm run test:deterministic`.
+- **Commands:** `npm run check:syntax`, `npm run repo:depth`, `npm run seed`, `npm run smoke`, `npm run smoke:services`, `npm run test:deterministic`.
 - **Settings it reads:** `DATA_DIR`.
 - **Outside services in its code:** `api.agentmail.to`, `api.maildoso.com`, `api.mailforge.ai`, `api.winnr.app`, `app.clayinbox.ai`, `app.icemail.ai`, `mta.uberbond.cloud`, `overpass-api.de`.
 
@@ -68,6 +70,7 @@ Keep autopilot off. If the server stays small, switch off the job groups of the 
 - ● **worker.mjs** (code-1): Background worker entry: runs scheduler, pipeline, revenue, queue handlers, founder outcome jobs, outreach admission and 100K control, and zero-spend UberMind GitHub-issue evidence monitors.
 - ○ **check-syntax.mjs** (code-1): Walks owned source directories and parse-checks every file, replacing a broken 8,000-char chained node --check script.
 - ○ **integration-smoke.mjs** (code-1): Integration smoke test running the app against a local fixture site with robots.txt to exercise crawl and audit flow.
+- ○ **repository-depth.mjs** (code-1): Shows how deep the book really goes. `npm run repo:depth` lists every chapter; `npm run repo:depth -- <chapter>`.
 - ○ **run-tests.mjs** (code-1): Discovers and runs test files, excluding browser/DB suites, deduping imported test files.
 - ○ **seed.mjs** (code-1): Seeds local JSON database with demo Global Digital Opportunity Scan campaign for audit offer with daily caps.
 - ○ **separate-services-smoke.mjs** (code-1): Smoke script launching embedded Postgres, a web service and a worker as separate processes to check an artifact created by the worker is served by web.

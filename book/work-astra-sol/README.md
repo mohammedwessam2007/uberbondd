@@ -37,6 +37,8 @@ For a new session, a short prompt is enough: "Open BOOK.md in this repository, t
 | [papers-1.md](papers-1.md) | the documents | 1.2k |
 | [data-1.md](data-1.md) | settings, data, assets | 900 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 1 are explained in words and 46 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Cognition ledger and economics](../cognition-ledger/README.md).

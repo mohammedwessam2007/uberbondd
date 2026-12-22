@@ -32,6 +32,8 @@ Nothing to build. Before connecting a paid provider, set the limit and make one 
 | [tests-1.md](tests-1.md) | what the tests promise | 2.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 93 functions and constants, 33 are explained in words, 60 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Semantic closure and execution-leaf kernel](../semantic-closure/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Jev and UberLit](../jev-uberlit/README.md), [UberMind Living and Noetic](../noetic-living/README.md).

@@ -33,6 +33,8 @@ The finish lists in this book use the same shape: what finished means, what is t
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 25 functions and constants, 12 are explained in words, 13 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md).

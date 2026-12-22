@@ -33,6 +33,8 @@ The quick version is one scheduled task that searches a short list of topics and
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 57 functions and constants, 20 are explained in words, 34 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Capability Genome](../capability-genome/README.md).

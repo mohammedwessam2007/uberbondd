@@ -33,6 +33,8 @@ Nothing, unless you start paying per call again. Then the resume logic is the pa
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 62 functions and constants, 33 are explained in words, 29 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Cognition ledger and economics](../cognition-ledger/README.md), [Frontier intelligence runtime](../frontier/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md).

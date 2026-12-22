@@ -36,6 +36,8 @@ Use a scheduled Claude or Codex session for overnight work. Keep two ideas from 
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 166 functions and constants, 82 are explained in words, 84 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Prometheus](../prometheus/README.md), [DNS, domains and fleet](../dns-domains/README.md), [AI employees and Avengers](../ai-employees/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Economic reliability and wealth engines](../economic-engines/README.md).

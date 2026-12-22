@@ -32,6 +32,8 @@ Nothing. Free hosting is enough for all current products.
 | [tests-1.md](tests-1.md) | what the tests promise | 2.0k |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 70 functions and constants, 35 are explained in words, 35 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign self-host stack](../sovereign-selfhost/README.md).

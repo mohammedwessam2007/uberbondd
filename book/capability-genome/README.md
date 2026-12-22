@@ -34,6 +34,8 @@ Do not fill it for its own sake. When a task needs an outside tool, run that one
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.4k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 116 functions and constants, 54 are explained in words, 62 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [OMNIA](../omnia/README.md), [Command center and founder console](../command-center/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Skills, plugins and Task Observer](../skills-plugins/README.md).

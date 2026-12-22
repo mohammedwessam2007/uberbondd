@@ -38,6 +38,8 @@ Send the first ten approved messages before changing a single rule.
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 90 functions and constants, 58 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [OMNIA](../omnia/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Outreach (umbrella)](../outreach/README.md), [DNS, domains and fleet](../dns-domains/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [UberWarm and UberWarm2](../uberwarm/README.md), [Postgres, stores and migrations](../data-stores/README.md).

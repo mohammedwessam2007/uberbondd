@@ -32,6 +32,8 @@ Compare the three versions on the same 40 sites and keep the best rules. That is
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 21 functions and constants, 11 are explained in words, 4 only by facts read from the code (what they answer, refuse and touch) and 6 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md).

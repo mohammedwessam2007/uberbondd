@@ -78,6 +78,7 @@
     "repo:index": "node scripts/repository-index.mjs",
     "repo:index:check": "node scripts/repository-index.mjs --check",
     "repo:index:branches": "node scripts/repository-index-branches.mjs",
+    "repo:depth": "node scripts/repository-depth.mjs",
     "repo:find": "node scripts/repository-find.mjs",
     "brain:features": "node scripts/uberbond-feature-genome.mjs",
     "brain:feature-atlas": "node scripts/uberbond-feature-atom-atlas.mjs",

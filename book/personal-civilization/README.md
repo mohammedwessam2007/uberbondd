@@ -46,6 +46,8 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 234 functions and constants, 175 are explained in words, 59 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).

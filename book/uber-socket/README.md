@@ -37,6 +37,8 @@ Do not use the tab extension. The server part could become the message channel f
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 29 functions and constants, 7 are explained in words, 19 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md), [UberMind](../ubermind/README.md).

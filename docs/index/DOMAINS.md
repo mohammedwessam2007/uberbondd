@@ -54,7 +54,7 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**412 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 37](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 4](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
+**413 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 4](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (2)
 
@@ -69,7 +69,7 @@ Key documents (canon first, then newest):
 - [`docs/commercialization/PHOENIX_OMEGA_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_2026-10-22.md) — 2026-10-22 · PHOENIX checkpoint: Commercial Omega, 22 October 2026 _(matched by name only)_
 - [`docs/commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md) — 2026-10-22 · PHOENIX: verified Docker and Chromium addendum (2026-10-22) _(matched by name only)_
 
-Commands: `npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query` · `npm run memory:doctor` · `npm run repo:find` · `npm run repo:index` · `npm run repo:index:branches` · `npm run repo:index:check`
+Commands: `npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query` · `npm run memory:doctor` · `npm run repo:depth` · `npm run repo:find` · `npm run repo:index` · `npm run repo:index:branches` · `npm run repo:index:check`
 
 ## History and forensics
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**625 files** — [root 9](ROOT.md) · [src 12](SRC.md) · [tests 43](TESTS.md) · [scripts 20](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 12](CONFIG.md) · [other 372](OTHER.md)
+**626 files** — [root 9](ROOT.md) · [src 12](SRC.md) · [tests 43](TESTS.md) · [scripts 20](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 13](CONFIG.md) · [other 372](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
 

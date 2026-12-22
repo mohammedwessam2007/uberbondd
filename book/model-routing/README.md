@@ -34,6 +34,8 @@ When something needs a paid call, start here and add the DeepSeek route you alre
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 113 functions and constants, 63 are explained in words, 49 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).

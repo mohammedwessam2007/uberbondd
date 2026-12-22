@@ -47,6 +47,8 @@ Install it, press "Check this phone", and use it for a week.
 | [papers-1.md](papers-1.md) | the documents | 2.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 2 functions and constants, 0 are explained in words and 2 only by name, so open the source for those.
+
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.

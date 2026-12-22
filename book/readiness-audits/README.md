@@ -39,6 +39,8 @@ Refresh or delete the stale truth files. The measure that matters is on the ship
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 105 functions and constants, 69 are explained in words, 36 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Capability Genome](../capability-genome/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [Self-maintainer, constitution and recursive governance](../self-maintainer/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md), [Sovereign self-host stack](../sovereign-selfhost/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Command center and founder console](../command-center/README.md).

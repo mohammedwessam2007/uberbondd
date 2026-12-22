@@ -4,6 +4,28 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/outreach-reachability-audit.mjs`](../../scripts/outreach-reachability-audit.mjs)
+
+Forensic gap compiler classifying outreach/lead-gen modules by real static import callers. **For:** find unwired outreach modules.
+
+> Phase A forensic gap compiler for the outreach/lead-generation organ. Read-only: walks the real static import graph (the same one the repository reachability ratchet uses) and writes one machine-readable artifact. A file existing is never reported as production wiring; every module gets a class derived from real callers, never from its name or from prose.
+
+_114 lines · runs from a command · `npm run outreach:reachability-audit`_
+
+- `OUTREACH_MODULE_GLOBS` (line 28) is a list: uberlaunch-runtime-evidence, uberlaunch-one-button, uberlaunch-closure, outreach-automation, ubereconomics-outreach, uberreply-taxonomy, uberreply-tournament, uberreply-four-offer-genome, uberreply-prework-artifact, outreach-cold-route-policy, prospect-verification-intake, prospect-contact-history, prospect-message-tournament, prospect-effect-package (+43 more).
+- `auditOutreachReachability()` (line 44): _Answers:_ LIVE_COMPUTED_FROM_IMPORT_GRAPH. _Uses:_ reachableFromEntryPoints, FOUNDER_INTERACTIVE_ENTRY_POINTS. _Touches:_ files (reads).
+- Inner helpers: `walk`.
+
+## [`scripts/outreach-reality-doctor.mjs`](../../scripts/outreach-reality-doctor.mjs)
+
+Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch runtime evidence for outreach reality. **For:** check real outreach infrastructure state.
+
+_24 lines · runs from a command · tested by outreach-reality-doctor.test.mjs_
+
+- `OUTREACH_REALITY_DOCTOR_VERSION` (line 7) = "uberbond.outreach-reality-doctor.v1".
+- `runOutreachRealityDoctor({ paths, resolver, now })` (line 11): Runs outreach reality doctor. _Answers:_ WAIT_EXTERNAL_REALITY, REALITY_INPUTS_PRESENT__RUN_CANONICAL_100K_PREPARER. _Reason codes and errors:_ runtime-evidence-file-missing, precleared-candidates-file-missing. _Uses:_ verifySendingDomainDns, compileUberDosoActivation, compileUberLaunchRuntimeEvidence.
+- Inner helpers: `regular`, `json`.
+
 ## [`scripts/zero-barrier-outreach-doctor.mjs`](../../scripts/zero-barrier-outreach-doctor.mjs)
 
 Checks the zero-barrier outreach fabric combining DePIN gateway, reputation credentials, UberMail JIT provisioning, attention stake ledger and UberZero substitution. **For:** health of zero-spend outreach substitution path.

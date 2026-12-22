@@ -33,6 +33,8 @@ Remove or merge skills that overlap. A good next one would be "ship": open the s
 | [papers-1.md](papers-1.md) | the documents | 2.3k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 93 functions and constants, 34 are explained in words, 57 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Capability Genome](../capability-genome/README.md), [APOTHEOSIS and orchestration checkpoints](../apotheosis-orchestration/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [PHOENIX](../phoenix/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).

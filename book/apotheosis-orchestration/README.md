@@ -33,6 +33,8 @@ Claude Code and Codex now do this natively, so do not build further. The one thi
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 39 functions and constants, 8 are explained in words, 31 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign self-host stack](../sovereign-selfhost/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [PHOENIX](../phoenix/README.md), [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md).

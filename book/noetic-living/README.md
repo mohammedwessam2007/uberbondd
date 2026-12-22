@@ -50,6 +50,8 @@ Log five decisions in the next three weeks. No code is needed for that.
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 216 functions and constants, 191 are explained in words, 22 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Personal Civilization Engine](../personal-civilization/README.md), [Cognition ledger and economics](../cognition-ledger/README.md).

@@ -14,7 +14,7 @@ _1024 lines · nothing starts it yet · tested by outreach-workbench.test.mjs_
 - `MAX_SEQUENCE_STEPS` (line 12) = 12.
 - `MAX_VARIANTS_PER_STEP` (line 13) = 26.
 - `OUTREACH_STAGES` (line 15) is a list: new, researched, contacted, replied, opportunity, meeting, offer, invoice, paid, delivery, accepted, recurring, lost.
-- `defaultSequence(campaign)` (line 54): _Gives back:_ schemaVersion, version, settings, steps.
+- `defaultSequence(campaign)` (line 54): A ready three-step sequence: observation, useful follow-up after 3 days, polite end after 5 more. _Gives back:_ schemaVersion, version, settings, steps.
 - `normalizeSequence(input, options)` (line 165): Cleans and checks sequence. _Gives back:_ schemaVersion, version, steps, settings. _Reason codes and errors:_ A sequence needs at least one step, Duplicate sequence step id:, Unsupported sequence step kind:, Unsupported sequence condition:, A step may contain at most, Duplicate variant id in, Sequence variant (+1 more).
 - `renderMergeTags(template, prospect, campaign, sender, options)` (line 318): Renders merge tags. _Gives back:_ text, usedTags, missingTags, placeholderTags.
 - `nextSendWindowAt(value, sendWindow, timeZone)` (line 393): Next send window at (20 lines, pure calculation).
@@ -53,28 +53,30 @@ Main outbound Pipeline class: crawl, audit rules, dossier, copy, contacts, Gmail
 
 _1150 lines · runs in the server or worker · tested by omnia-v9-outbound-shadow.test.mjs, outreach-live-canary.test.mjs, pipeline-deliverability-guard.test.mjs +5_
 
+The spine of the money machine. `processProspect` turns a website into evidence, a score and a draft; `maybeSend` is the only door to a mailbox and passes eight checks; `pollReplies` turns answers into states. It never throws a send away silently: every refusal is saved on the prospect with its reason.
+
 - `class Pipeline` (line 31): 22 methods.
-  - `selectFleetInbox(prospect, audit)` Picks fleet inbox. _Uses:_ routeInbox, selectFleetMailbox. _Touches:_ the database (list).
-  - `refreshOwnerSender()`  _Touches:_ the database (getSettings).
-  - `isSuppressed(prospect, email)` Tells whether it is suppressed. _Uses:_ suppressionLookup.
-  - `campaignFor(prospect)`  _Touches:_ the database (get).
-  - `processProspect(prospect)`  _Gives back:_ status, finalUrl, headers, html. _Reason codes and errors:_ ai_audit_failed, verified_defect_evidence_failed, owner-recorded-exact-recipient, verification_failed, Campaign is not approved, No usable pages crawled:. _Uses:_ now, deterministicAudit, scoreProspect, chooseIssue, enhanceAudit, discoverContacts, verifyEmail (+13 more). _Touches:_ the network; the database (patch, log).
-  - `outboundThresholds()`  _Gives back:_ hardBouncePauseThreshold, complaintPauseThreshold, failurePauseThreshold.
-  - `markSendSafety(prospect, result)`  _Uses:_ now. _Touches:_ the database (patch).
-  - `logGuardDecision(phase, guardResult, { prospect, campaign, followup, reservationId })`  _Touches:_ the database (log).
-  - `logConsequenceBoundaryDecision(boundaryResult, { prospect, campaign, reservationId })`  _Touches:_ the database (log).
-  - `countOutboundSendsToday(inbox, date)`  _Touches:_ the database (list).
-  - `evaluateDomainMailboxSendGate({ account, inbox, date })` Judges domain mailbox send gate. _Answers:_ DENY. _Reason codes and errors:_ domain-mailbox-registry-linkage-required, sending-workspace-linkage-required, outbound-volume-observation-required. _Uses:_ evaluateDomainMailboxGate, loadSendingDomain, loadSendingMailbox.
-  - `logDomainMailboxGateDecision(gate, { prospect, campaign })`  _Touches:_ the database (log).
-  - `maybeSend(prospect, campaign, options)`  _Answers:_ DENY, NOT_BLOCKED_BY_DOMAIN_MAILBOX_GATE, ALLOW, REJECTED. _Reason codes and errors:_ replay-idempotency-key, already-sent, deliverability-guard-denied, deliverability-guard-review-required, needs-connected-sender, domain-mailbox-gate-denied, uberreply-v5-pre-send-gate-denied (+14 more). _Uses:_ now, sealTokens, evaluateSendEligibility, sendIdempotencyKey, evaluateDeliverabilityGuard, evaluateConsequenceBoundary, buildOutboundActionIntent (+6 more). _Touches:_ the database (patch, findOne, log, reserveOutboundSend, markOutboundReservation (+3 more)).
-  - `processOutboundQueue(limit, options)`  _Gives back:_ attempted, sent. _Touches:_ the database (list).
-  - `createSocialTask(prospect)` Creates social task. _Uses:_ id, now. _Touches:_ the database (findOne, add).
-  - `recoverStaleProspects(maxAgeMs)` Recovers stale prospects. _Uses:_ now. _Touches:_ the database (list, patch).
-  - `runBatch(limit, target)` Runs batch. _Reason codes and errors:_ Worker is paused. _Uses:_ now. _Touches:_ the database (get, claimProspect, claimProspects, patch).
-  - `pause()`
-  - `resume()`
-  - `processFollowups()`  _Uses:_ buildMessage, buildSubject, buildUberReplyV5Message, buildUberReplyV5Subject. _Touches:_ the database (list, patch).
-  - `pollReplies()` Polls replies. _Answers:_ UNKNOWN. _Uses:_ id, now, classifyReply, listMessages, getMessage, parseGmailMessage, sealTokens (+3 more). _Touches:_ the database (list, findOne, add, patch, recordOutboundEvent (+2 more)).
+  - `selectFleetInbox(prospect, audit)` Chooses the sending mailbox. For Gmail it is `A` for health and science companies and `B` for all others; for bought mailboxes it asks the fleet for the healthiest one. _Uses:_ routeInbox, selectFleetMailbox. _Touches:_ the database (list).
+  - `refreshOwnerSender()` Reads your company name and postal address from the saved settings, so a change in the control room is used at once. _Touches:_ the database (getSettings).
+  - `isSuppressed(prospect, email)` True when the website or the address is on the stop list. _Uses:_ suppressionLookup.
+  - `campaignFor(prospect)` Fetches the campaign that a prospect belongs to. _Touches:_ the database (get).
+  - `processProspect(prospect)` The whole research of one company: crawl, audit, contact, score, text, status. Sends at once only when the campaign allows automatic sending. _Gives back:_ status, finalUrl, headers, html. _Reason codes and errors:_ ai_audit_failed, verified_defect_evidence_failed, owner-recorded-exact-recipient, verification_failed, Campaign is not approved, No usable pages crawled:. _Uses:_ now, deterministicAudit, scoreProspect, chooseIssue, enhanceAudit, discoverContacts, verifyEmail (+13 more). _Touches:_ the network; the database (patch, log).
+  - `outboundThresholds()` The three limits that pause a mailbox: bounces, complaints, failures. _Gives back:_ hardBouncePauseThreshold, complaintPauseThreshold, failurePauseThreshold.
+  - `markSendSafety(prospect, result)` Saves on the prospect why a message was or was not sent. _Uses:_ now. _Touches:_ the database (patch).
+  - `logGuardDecision(phase, guardResult, { prospect, campaign, followup, reservationId })` Writes the guard's full answer to the log. _Touches:_ the database (log).
+  - `logConsequenceBoundaryDecision(boundaryResult, { prospect, campaign, reservationId })` Writes the OMNIA answer to the log. _Touches:_ the database (log).
+  - `countOutboundSendsToday(inbox, date)` Counts what one mailbox sent today; answers nothing instead of zero when it cannot read. _Touches:_ the database (list).
+  - `evaluateDomainMailboxSendGate({ account, inbox, date })` Refuses when the mailbox is not linked to a warmed, freshly checked domain. _Answers:_ DENY. _Reason codes and errors:_ domain-mailbox-registry-linkage-required, sending-workspace-linkage-required, outbound-volume-observation-required. _Uses:_ evaluateDomainMailboxGate, loadSendingDomain, loadSendingMailbox.
+  - `logDomainMailboxGateDecision(gate, { prospect, campaign })` Writes the domain and mailbox answer to the log. _Touches:_ the database (log).
+  - `maybeSend(prospect, campaign, options)` The eight checks and the send itself. Asking twice for the same message returns the first result instead of sending again. _Answers:_ DENY, NOT_BLOCKED_BY_DOMAIN_MAILBOX_GATE, ALLOW, REJECTED. _Reason codes and errors:_ replay-idempotency-key, already-sent, deliverability-guard-denied, deliverability-guard-review-required, needs-connected-sender, domain-mailbox-gate-denied, uberreply-v5-pre-send-gate-denied (+14 more). _Uses:_ now, sealTokens, evaluateSendEligibility, sendIdempotencyKey, evaluateDeliverabilityGuard, evaluateConsequenceBoundary, buildOutboundActionIntent (+6 more). _Touches:_ the database (patch, findOne, log, reserveOutboundSend, markOutboundReservation (+3 more)).
+  - `processOutboundQueue(limit, options)` Goes through ready prospects of approved automatic campaigns and tries to send each one. _Gives back:_ attempted, sent. _Touches:_ the database (list).
+  - `createSocialTask(prospect)` Adds one manual task for Instagram, LinkedIn or X, chosen by the type of business. _Uses:_ id, now. _Touches:_ the database (findOne, add).
+  - `recoverStaleProspects(maxAgeMs)` Frees prospects that a crashed worker left half done. _Uses:_ now. _Touches:_ the database (list, patch).
+  - `runBatch(limit, target)` Claims a few prospects so no other worker takes them, and researches each. _Reason codes and errors:_ Worker is paused. _Uses:_ now. _Touches:_ the database (get, claimProspect, claimProspects, patch).
+  - `pause()` Stops the worker before the next prospect.
+  - `resume()` Lets the worker continue.
+  - `processFollowups()` Sends the follow-ups that are due, unless the person answered or is on the stop list. _Uses:_ buildMessage, buildSubject, buildUberReplyV5Message, buildUberReplyV5Subject. _Touches:_ the database (list, patch).
+  - `pollReplies()` Reads new mail, links it to a prospect, labels it, and updates the stop list and next step. _Answers:_ UNKNOWN. _Uses:_ id, now, classifyReply, listMessages, getMessage, parseGmailMessage, sealTokens (+3 more). _Touches:_ the database (list, findOne, add, patch, recordOutboundEvent (+2 more)).
 
 ## [`src/prospect-effect-package.mjs`](../../src/prospect-effect-package.mjs)
 
@@ -87,8 +89,8 @@ _189 lines · runs in the server or worker · tested by invited-business-governa
 - `EFFECT_PACKAGE_VERSION` (line 14) = "uberbond.prospect-effect-package.v1".
 - `EFFECT_PACKAGE_STATES` (line 16) is a table: PREPARED, READY_EXCEPT_IDENTITY, READY_EXCEPT_AUTHORITY, READY_EXCEPT_SENDER, READY_EXCEPT_RUNTIME_HISTORY, READY_EXCEPT_IDENTITY_AND_AUTHORITY, READY_FOR_AUTHORIZATION.
 - `DOWNSTREAM_STATE_OWNERS` (line 34) is a table: APPROVED, DISPATCHED, RECONCILED. Terminal states past READY_FOR_AUTHORIZATION already have canonical owners.
-- `isPlaceholder(value)` (line 48): Tells whether it is placeholder.
-- `compileEffectPackage({ intake, tournament, identity, sender, unsubscribe, senderSide, campaign, provider, routeBinding, invitedBusinessContact, now })` (line 73): @param {object} input @param {object} input.intake prospect verification result @param {object} input.tournament WINNER_SELECTED tournament result @param {object} [input.identity] { legalBusinessSenderName, authorizedPublicPostalAddress, footerUseAuthorized } @param {object} [input.sender] runtime fleet allocation { ok, slot, provider, quarantined } @param {object} [input.unsubscribe] { unsubscribeUrl, oneClickUnsub… _Gives back:_ version, compiledAt, state, blockers, machineResolvableBlockerCount, runtimeAtSendBlockers, ownerOrLegalHolds, finalEffectDigest, finalEffectDigestWithheldBecause (+11 more). _Reason codes and errors:_ effect-expiry-invalid-or-outside-24-hour-bound, route-binding-absent-global-route-not-green, route-binding-malformed, invited-business-effect-evidence-invalid-or-changed, prospect-not-verified-candidate, contact-history-runtime-receipt-missing, message-tournament-winner-missing (+10 more). _Uses:_ verifyInvitedBusinessContact, invitedBusinessSenderSideClear.
+- `isPlaceholder(value)` (line 48): Spots unfinished text such as TBD or [name].
+- `compileEffectPackage({ intake, tournament, identity, sender, unsubscribe, senderSide, campaign, provider, routeBinding, invitedBusinessContact, now })` (line 73): Puts all final facts of one message together and gives it a fingerprint, but only when nothing is missing. _Gives back:_ version, compiledAt, state, blockers, machineResolvableBlockerCount, runtimeAtSendBlockers, ownerOrLegalHolds, finalEffectDigest, finalEffectDigestWithheldBecause (+11 more). _Reason codes and errors:_ effect-expiry-invalid-or-outside-24-hour-bound, route-binding-absent-global-route-not-green, route-binding-malformed, invited-business-effect-evidence-invalid-or-changed, prospect-not-verified-candidate, contact-history-runtime-receipt-missing, message-tournament-winner-missing (+10 more). _Uses:_ verifyInvitedBusinessContact, invitedBusinessSenderSideClear.
 - Inner helpers: `text`, `canonical`, `sha`.
 
 ## [`src/prospect-message-tournament.mjs`](../../src/prospect-message-tournament.mjs)
@@ -120,8 +122,8 @@ _322 lines · runs in the server or worker · tested by egypt-corporate-role-sco
 
 - `PROSPECT_PREFLIGHT_VERSION` (line 43) = "uberbond.prospect-preflight.v1".
 - `PREFLIGHT_STATES` (line 45) is a table: READY_FOR_AUTHORIZATION, DO_NOT_SEND, BLOCKED_EXTERNAL_FACT, BLOCKED_IDENTITY, BLOCKED_LEGAL_AUTHORITY, BLOCKED_SENDER_HEALTH, BLOCKED_CONTACT_HISTORY, BLOCKED_POLICY_REFRESH.
-- `repositoryArtifactExists(ref)` (line 65): Only repository-relative paths under artifacts/ can prove an artifact exists.
-- `runProspectPreflight({ store, record, slots, artifactRef, identity, senderSide, unsubscribe, campaign, provider, now, artifactExists, policyRegistry, registryAdapters, gl…)` (line 133): @param {object} input @param {object} input.store read-only store (list only is called) @param {object} input.record candidate evidence record (see prospect-verification-intake). Optional global fields: record.legalEntity { legalName, companyNumber, formText }, record.recipient.jurisdiction / .namedPersonEvidence / .pageContext, record.invitationEvidence[], record.intakeChannels[]. @param {object} input.slots ground… _Answers:_ NOT_APPLICABLE_SCOPED_INVITED_BUSINESS_CONTACT, NO_GOVERNED_COLD_ROUTE_ENVELOPE_FOR_JURISDICTION, CANDIDATE_RECORD_HQ, CANDIDATE_RECORD_RECIPIENT, FIRST_TOUCH_COLD_B2B, INVITED_BUSINESS_CONTACT, COMMERCIAL_OUTREACH (+2 more). _Reason codes and errors:_ candidate-record-missing, company-only-prework-digest-not-bound, prepared-effect-expiry-required, signed-unsubscribe-urls-not-created, sender-allocation. _Uses:_ checkContactHistory, CONTACT_STATUS, compileProspectVerification, PROSPECT_STATUSES, runProspectMessageTournament, compileEffectPackage, EFFECT_PACKAGE_STATES (+10 more). _Touches:_ files (reads).
+- `repositoryArtifactExists(ref)` (line 65): True only for a real file under `artifacts/`.
+- `runProspectPreflight({ store, record, slots, artifactRef, identity, senderSide, unsubscribe, campaign, provider, now, artifactExists, policyRegistry, registryAdapters, gl…)` (line 133): A full dress rehearsal for one prospect: contact history, evidence, law, mailbox, message, package. Ends in one of ten named states and never sends. _Answers:_ NOT_APPLICABLE_SCOPED_INVITED_BUSINESS_CONTACT, NO_GOVERNED_COLD_ROUTE_ENVELOPE_FOR_JURISDICTION, CANDIDATE_RECORD_HQ, CANDIDATE_RECORD_RECIPIENT, FIRST_TOUCH_COLD_B2B, INVITED_BUSINESS_CONTACT, COMMERCIAL_OUTREACH (+2 more). _Reason codes and errors:_ candidate-record-missing, company-only-prework-digest-not-bound, prepared-effect-expiry-required, signed-unsubscribe-urls-not-created, sender-allocation. _Uses:_ checkContactHistory, CONTACT_STATUS, compileProspectVerification, PROSPECT_STATUSES, runProspectMessageTournament, compileEffectPackage, EFFECT_PACKAGE_STATES (+10 more). _Touches:_ files (reads).
 - Inner helpers: `dedupe`, `readSenderAllocation`, `iso2`, `summarizeRoute`.
 
 ## [`src/reservation-recovery.mjs`](../../src/reservation-recovery.mjs)
@@ -141,20 +143,20 @@ Canonical send eligibility, recipient time zone, outbound volume windows, active
 
 _182 lines · runs in the server or worker · tested by send-safety.test.mjs, volume-quota.test.mjs_
 
-- `normalizeCountry(value)` (line 29): Cleans and checks country.
-- `normalizeCountryList(values)` (line 36): Cleans and checks country list. In code: `const list = Array.isArray(values) ? values : String(values || '').split(','); return [...new Set(list.map(normalizeCountry).filter(Boolean))]`
-- `emailDomain(email)` (line 41): In code: `String(email || '').trim().toLowerCase().split('@')[1] || ''`
-- `resolveRecipientTimeZone(prospect)` (line 51): Works out recipient time zone.
-- `localBusinessTime(timeZone, date)` (line 58): _Gives back:_ valid, weekday, hour, minute.
-- `contactEligibility(contact, prospect)` (line 66): _Gives back:_ ok, mode, email, domain. _Reason codes and errors:_ missing-contact, free-mail-contact, risky-mailbox, contact-domain-mismatch, contact-not-published-or-verified. _Uses:_ normalizeDomain.
-- `evidenceEligibility(prospect, campaign, cfg)` (line 83): _Gives back:_ ok. _Reason codes and errors:_ unsafe-or-missing-evidence, incomplete-evidence, low-evidence-confidence, evidence-domain-mismatch, score-below-campaign-threshold. _Uses:_ normalizeDomain.
-- `evaluateSendEligibility({ prospect, campaign, cfg, date, followup })` (line 95): Judges send eligibility. _Gives back:_ ok, country, timeZone, local, contactMode. _Reason codes and errors:_ campaign-not-enabled, outbound-disabled, outbound-dry-run, business-address-missing, draft-missing, unsubscribe-link-missing, one-click-unsubscribe-missing (+6 more).
+- `normalizeCountry(value)` (line 29): Turns "UK", "England" or "united kingdom" into `GB`; unknown names become empty, which later refuses the send.
+- `normalizeCountryList(values)` (line 36): The same for a list, without doubles.
+- `emailDomain(email)` (line 41): The part after the @.
+- `resolveRecipientTimeZone(prospect)` (line 51): The time zone given for the company, or the usual one for its country. America, Canada and Australia have no default, so they need an explicit one.
+- `localBusinessTime(timeZone, date)` (line 58): Weekday and hour where the person lives. _Gives back:_ valid, weekday, hour, minute.
+- `contactEligibility(contact, prospect)` (line 66): Refuses free mail addresses, addresses like noreply or legal, and addresses on another domain than the company's. Needs proof that it was published or verified. _Gives back:_ ok, mode, email, domain. _Reason codes and errors:_ missing-contact, free-mail-contact, risky-mailbox, contact-domain-mismatch, contact-not-published-or-verified. _Uses:_ normalizeDomain.
+- `evidenceEligibility(prospect, campaign, cfg)` (line 83): Refuses a problem without a page, a quote or enough confidence, or one found on somebody else's website. _Gives back:_ ok. _Reason codes and errors:_ unsafe-or-missing-evidence, incomplete-evidence, low-evidence-confidence, evidence-domain-mismatch, score-below-campaign-threshold. _Uses:_ normalizeDomain.
+- `evaluateSendEligibility({ prospect, campaign, cfg, date, followup })` (line 95): The main yes or no: campaign, switches, postal address, unsubscribe links, country, contact, evidence, working hours. _Gives back:_ ok, country, timeZone, local, contactMode. _Reason codes and errors:_ campaign-not-enabled, outbound-disabled, outbound-dry-run, business-address-missing, draft-missing, unsubscribe-link-missing, one-click-unsubscribe-missing (+6 more).
 - `ACTIVE_OUTBOUND_RESERVATION_STATUSES` (line 134) is a list: reserved, dispatching, sent, uncertain. The single canonical definition of "how many outbound sends currently count against an inbox's daily/hourly ceiling." Both the store's authoritative, race-safe reservation transaction and the Deliverability Guard's read-only precheck call this so they can never drift apart. day/hour are UTC calendar buckets derived from an injected reference timestamp -- never real wall-clock time -- so results are deterministic and…
-- `outboundVolumeWindow(referenceIso)` (line 136): _Gives back:_ day, hour.
-- `countActiveOutboundReservations(reservations, { inbox, day, hour, excludeReservationId })` (line 141): _Gives back:_ daily, hourly, active.
-- `suppressionLookup(store, { website, email })` (line 154): _Gives back:_ suppressed, matchedValue, reason. _Uses:_ normalizeDomain. _Touches:_ the database (list).
-- `sendIdempotencyKey(prospectId, followup)` (line 162): Send idempotency key (3 lines, pure calculation).
-- `classifyDeliverySignal(parsed)` (line 166): Sorts into a class: delivery signal. _Gives back:_ label, confidence, reason.
+- `outboundVolumeWindow(referenceIso)` (line 136): Cuts a time into its day and hour, in world time, for counting. _Gives back:_ day, hour.
+- `countActiveOutboundReservations(reservations, { inbox, day, hour, excludeReservationId })` (line 141): Counts what already uses up a mailbox's limit, including unclear sends. _Gives back:_ daily, hourly, active.
+- `suppressionLookup(store, { website, email })` (line 154): Looks for the exact address or the company's domain on the stop list. _Gives back:_ suppressed, matchedValue, reason. _Uses:_ normalizeDomain. _Touches:_ the database (list).
+- `sendIdempotencyKey(prospectId, followup)` (line 162): One name per message, so the same message cannot be sent twice.
+- `classifyDeliverySignal(parsed)` (line 166): Recognises bounces, spam complaints and automatic replies by their words. _Gives back:_ label, confidence, reason.
 - Inner helpers: `validTimeZone`.
 
 ## [`src/uberbuy-outreach-bom.mjs`](../../src/uberbuy-outreach-bom.mjs)
@@ -254,25 +256,3 @@ Initializes or compiles a private launch facts file (incl. postal address) outsi
 _26 lines · runs from a command · `npm run outreach:launch-facts`_
 
 - When run: accepts `--init`. _Answers:_ LAUNCH_FACTS_COMPLETE. _Reason codes and errors:_ node:fs. _Uses:_ compileOutreachLaunchFacts. _Touches:_ files (writes).
-
-## [`scripts/outreach-reachability-audit.mjs`](../../scripts/outreach-reachability-audit.mjs)
-
-Forensic gap compiler classifying outreach/lead-gen modules by real static import callers. **For:** find unwired outreach modules.
-
-> Phase A forensic gap compiler for the outreach/lead-generation organ. Read-only: walks the real static import graph (the same one the repository reachability ratchet uses) and writes one machine-readable artifact. A file existing is never reported as production wiring; every module gets a class derived from real callers, never from its name or from prose.
-
-_114 lines · runs from a command · `npm run outreach:reachability-audit`_
-
-- `OUTREACH_MODULE_GLOBS` (line 28) is a list: uberlaunch-runtime-evidence, uberlaunch-one-button, uberlaunch-closure, outreach-automation, ubereconomics-outreach, uberreply-taxonomy, uberreply-tournament, uberreply-four-offer-genome, uberreply-prework-artifact, outreach-cold-route-policy, prospect-verification-intake, prospect-contact-history, prospect-message-tournament, prospect-effect-package (+43 more).
-- `auditOutreachReachability()` (line 44): _Answers:_ LIVE_COMPUTED_FROM_IMPORT_GRAPH. _Uses:_ reachableFromEntryPoints, FOUNDER_INTERACTIVE_ENTRY_POINTS. _Touches:_ files (reads).
-- Inner helpers: `walk`.
-
-## [`scripts/outreach-reality-doctor.mjs`](../../scripts/outreach-reality-doctor.mjs)
-
-Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch runtime evidence for outreach reality. **For:** check real outreach infrastructure state.
-
-_24 lines · runs from a command · tested by outreach-reality-doctor.test.mjs_
-
-- `OUTREACH_REALITY_DOCTOR_VERSION` (line 7) = "uberbond.outreach-reality-doctor.v1".
-- `runOutreachRealityDoctor({ paths, resolver, now })` (line 11): Runs outreach reality doctor. _Answers:_ WAIT_EXTERNAL_REALITY, REALITY_INPUTS_PRESENT__RUN_CANONICAL_100K_PREPARER. _Reason codes and errors:_ runtime-evidence-file-missing, precleared-candidates-file-missing. _Uses:_ verifySendingDomainDns, compileUberDosoActivation, compileUberLaunchRuntimeEvidence.
-- Inner helpers: `regular`, `json`.

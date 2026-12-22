@@ -38,6 +38,8 @@ This book now does most of the job PHOENIX was built for. What is still missing 
 | [papers-1.md](papers-1.md) | the documents | 2.4k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.5k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 33 are explained in words, 40 only by facts read from the code (what they answer, refuse and touch) and 19 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Capability Genome](../capability-genome/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [OMNIA](../omnia/README.md), [Command center and founder console](../command-center/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

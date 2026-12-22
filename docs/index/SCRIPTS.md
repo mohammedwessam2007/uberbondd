@@ -6,13 +6,13 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**444 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**445 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [North Star and life systems](#north-star-and-life-systems) — 9
 - [UberMind doctrine and library](#ubermind-doctrine-and-library) — 2
-- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 37
+- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 38
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 27
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 49
 - [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 87
@@ -65,6 +65,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`pr-reconcile.mjs`](../../scripts/pr-reconcile.mjs) — Trial-merges every open PR against main and classifies conflicts as MECHANICAL or SEMANTIC; read-only. · **Use:** triage open PR merge conflicts
 - [`repository-book-code.mjs`](../../scripts/repository-book-code.mjs) — Reads code and says in plain English what each function takes, gives back, refuses, uses and touches. _(matched by name only)_
 - [`repository-book.mjs`](../../scripts/repository-book.mjs) — Writes the book: BOOK.md (contents), one chapter per program under book/<id>/, and the pages behind each chapter _(matched by name only)_
+- [`repository-depth.mjs`](../../scripts/repository-depth.mjs) — Shows how deep the book really goes. `npm run repo:depth` lists every chapter; `npm run repo:depth -- <chapter>` _(npm: `repo:depth`)_
 - [`repository-find.mjs`](../../scripts/repository-find.mjs) — Searches files, code symbols, branches, pull requests and issues from one command. · **Use:** npm run repo:find -- words. _(npm: `repo:find`)_
 - [`repository-index-branches.mjs`](../../scripts/repository-index-branches.mjs) — Catalogues every remote branch, branch-only file, pull request and issue. · **Use:** npm run repo:index:branches. _(npm: `repo:index:branches`)_
 - [`repository-index-describe.mjs`](../../scripts/repository-index-describe.mjs) — Descriptions for files the JavaScript/Markdown reader does not understand: Python, Java, Kotlin, C++, Gradle, _(matched by name only)_

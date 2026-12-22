@@ -33,6 +33,8 @@ The Connectome rule is worth keeping as a question for each change: what does th
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 23 are explained in words, 23 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Capability Genome](../capability-genome/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Frontier intelligence runtime](../frontier/README.md).

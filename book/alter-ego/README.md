@@ -55,6 +55,8 @@ One message channel and two weeks of real use. Before building a channel, try [M
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 24 functions and constants, 14 are explained in words, 10 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Personal Civilization Engine](../personal-civilization/README.md).

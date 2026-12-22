@@ -32,6 +32,8 @@ Nothing on its own. The simple version is in the finish lists: a step counts as 
 | [code-2.md](code-2.md) | every function explained: semantic-test-title-evidence.mjs … terminal-realization.mjs | 2.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.4k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 109 functions and constants, 54 are explained in words, 55 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Crown](../crown/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [Self-maintainer, constitution and recursive governance](../self-maintainer/README.md).

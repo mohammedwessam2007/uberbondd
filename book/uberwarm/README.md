@@ -54,6 +54,8 @@ Nothing until outreach earns. Then join the safety fixes from the October stack,
 | [papers-1.md](papers-1.md) | the documents | 1.8k |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 131 functions and constants, 88 are explained in words, 43 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Winnr](../winnr/README.md), [DNS, domains and fleet](../dns-domains/README.md), [Inboxes, placement and reputation](../inboxes-placement/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Platform deployment and providers](../platform-deploy/README.md), [Outreach (umbrella)](../outreach/README.md), [UberMail and UberDoso](../ubermail-uberdoso/README.md).

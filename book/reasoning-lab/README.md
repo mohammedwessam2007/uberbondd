@@ -33,6 +33,8 @@ Nothing now. The rule to keep: lock the test first.
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 27 functions and constants, 13 are explained in words, 14 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Million-branch ideation and Wormhole](../million-wormhole/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md), [APEX campaigns](../apex/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Personal Civilization Engine](../personal-civilization/README.md).

@@ -43,6 +43,8 @@ The way to bring it alive is the Alter Ego and Living Partner chapters: real dec
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 194 functions and constants, 177 are explained in words, 17 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Personal Civilization Engine](../personal-civilization/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [PHOENIX](../phoenix/README.md).

@@ -38,6 +38,8 @@ The money line replaces this checklist. If you want the automatic start of a del
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 | [history-1.md](history-1.md) | frozen old records | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 41 functions and constants, 36 are explained in words, 5 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Revenue and payments (umbrella)](../revenue-payments/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Outreach (umbrella)](../outreach/README.md), [Platform deployment and providers](../platform-deploy/README.md).

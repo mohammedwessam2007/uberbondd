@@ -33,6 +33,8 @@ When the money line ends, for better or worse, choose the next idea here and in 
 | [papers-1.md](papers-1.md) | the documents | 900 |
 | [data-1.md](data-1.md) | settings, data, assets | 800 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 91 functions and constants, 58 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [OMNIA](../omnia/README.md), [Outreach (umbrella)](../outreach/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md).

@@ -33,6 +33,8 @@ Nothing to build. Call it when something has failed twice.
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 17 functions and constants, 6 are explained in words, 11 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Capability Genome](../capability-genome/README.md).

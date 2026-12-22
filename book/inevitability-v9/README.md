@@ -33,6 +33,8 @@ Nothing.
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.0k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 6 functions and constants, 3 are explained in words and 3 only by name, so open the source for those.
+
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.

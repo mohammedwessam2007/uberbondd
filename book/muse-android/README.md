@@ -58,6 +58,8 @@ Build it, install it and give it one small job. If that works, Muse may be the s
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 2.0k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 463 functions and constants, 138 are explained in words and 325 only by name, so open the source for those.
+
 ## Handles
 
 - **Outside services in its code:** `www.w3.org`.

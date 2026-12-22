@@ -37,6 +37,8 @@ Nothing before the first reply arrives.
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 72 functions and constants, 34 are explained in words, 38 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [Outreach (umbrella)](../outreach/README.md).

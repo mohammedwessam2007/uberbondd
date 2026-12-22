@@ -33,6 +33,8 @@ Nothing. Do not open another tribunal; the evidence it needs comes from real use
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 71 functions and constants, 32 are explained in words, 33 only by facts read from the code (what they answer, refuse and touch) and 6 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Reasoning architecture and evaluation](../reasoning-lab/README.md), [Million-branch ideation and Wormhole](../million-wormhole/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md).

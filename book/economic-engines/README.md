@@ -38,6 +38,8 @@ Leave autopilot off. The shared-weak-point question is worth asking by hand: tod
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 134 functions and constants, 65 are explained in words, 68 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Quant research lab](../quant-lab/README.md), [Wallbreaker](../wallbreaker/README.md).

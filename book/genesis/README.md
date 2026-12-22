@@ -36,6 +36,8 @@ If you want ideas, give a strong model a real problem and use these files as its
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 417 functions and constants, 94 are explained in words, 323 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Million-branch ideation and Wormhole](../million-wormhole/README.md), [Founder 890 moonshots](../moonshot-890/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Frontier intelligence runtime](../frontier/README.md), [Gamechanger mesh and frontier sensing](../gamechanger/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md).

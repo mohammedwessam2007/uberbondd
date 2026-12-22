@@ -37,6 +37,8 @@ Nothing until there are replies to manage. The sign-in and the queue can serve o
 | [papers-1.md](papers-1.md) | the documents | 1.2k |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 65 functions and constants, 45 are explained in words, 19 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Outreach (umbrella)](../outreach/README.md), [Client engagements (Powerhouse, Contra, Halfteck)](../client-engagements/README.md), [Postgres, stores and migrations](../data-stores/README.md).

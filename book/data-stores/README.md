@@ -37,6 +37,8 @@ Join the safer file saving and the Postgres startup check from the October stack
 | [tests-1.md](tests-1.md) | what the tests promise | 5.7k |
 | [history-1.md](history-1.md) | frozen old records | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 176 functions and constants, 25 are explained in words, 76 only by facts read from the code (what they answer, refuse and touch) and 75 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Outreach (umbrella)](../outreach/README.md), [Platform deployment and providers](../platform-deploy/README.md).

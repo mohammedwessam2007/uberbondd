@@ -37,6 +37,8 @@ Wait for the first two or three sales. Until then the choice is simple: one offe
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 45 are explained in words, 47 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Outreach (umbrella)](../outreach/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [UberReply, replies and async closing](../reply-closing/README.md).

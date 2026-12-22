@@ -38,6 +38,8 @@ Choose one host, remove the others from the active list, and turn off scheduled 
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 41 functions and constants, 21 are explained in words, 20 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Inboxes, placement and reputation](../inboxes-placement/README.md), [Command center and founder console](../command-center/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Winnr](../winnr/README.md).

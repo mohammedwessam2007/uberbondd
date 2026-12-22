@@ -37,6 +37,8 @@ Do not build another screen. Alter Ego's page should become the one you open, wi
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 64 functions and constants, 42 are explained in words, 21 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Postgres, stores and migrations](../data-stores/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [First cash and first customer](../first-cash/README.md).

@@ -38,6 +38,8 @@ Test one real payout through Contra. Do not add another provider until money has
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 136 functions and constants, 84 are explained in words, 51 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [Client engagements (Powerhouse, Contra, Halfteck)](../client-engagements/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Distribution OS and channels](../distribution-os/README.md), [First cash and first customer](../first-cash/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md).

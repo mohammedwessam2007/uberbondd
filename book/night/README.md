@@ -34,6 +34,8 @@ Nothing. The day reports in `docs/audits/` say what each night really delivered.
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 3.3k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 104 functions and constants, 80 are explained in words, 23 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [OMNIA](../omnia/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Prometheus](../prometheus/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Self-maintainer, constitution and recursive governance](../self-maintainer/README.md).

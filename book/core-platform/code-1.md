@@ -168,6 +168,14 @@ _38 lines · runs from a command · `npm run smoke`_
 - When run: _Touches:_ the network; another program.
 - Inner helpers: `listen`, `wait`, `assert`.
 
+## [`scripts/repository-depth.mjs`](../../scripts/repository-depth.mjs)
+
+Shows how deep the book really goes. `npm run repo:depth` lists every chapter; `npm run repo:depth -- <chapter>`.
+
+_32 lines · runs from a command · `npm run repo:depth`_
+
+- `depthOf(dir)` (line 10): Counts explained and unexplained functions on the code pages of one chapter. _Uses:_ factsOnly, hollow. _Touches:_ files (reads).
+
 ## [`scripts/run-tests.mjs`](../../scripts/run-tests.mjs)
 
 Discovers and runs test files, excluding browser/DB suites, deduping imported test files. **For:** npm test runner.

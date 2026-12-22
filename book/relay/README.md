@@ -34,6 +34,8 @@ The easy version needs no code: point both assistants at this repository and giv
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 96 functions and constants, 59 are explained in words, 34 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [AI employees and Avengers](../ai-employees/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).

@@ -39,6 +39,8 @@ Close the duplicate issues after your yes, and keep the workflow paused with the
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 143 functions and constants, 96 are explained in words, 47 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md), [Wallbreaker](../wallbreaker/README.md), [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Sandwich Method](../sandwich-method/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Capability Genome](../capability-genome/README.md).

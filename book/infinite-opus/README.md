@@ -35,6 +35,8 @@ Two subscriptions already give you strong models at a fixed price, so this solve
 | [papers-1.md](papers-1.md) | the documents | 4.7k |
 | [data-1.md](data-1.md) | settings, data, assets | 3.2k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 231 functions and constants, 94 are explained in words, 134 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Cognition ledger and economics](../cognition-ledger/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Crown](../crown/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Postgres, stores and migrations](../data-stores/README.md), [UberMind](../ubermind/README.md).

@@ -33,6 +33,8 @@ The missing piece is one message channel to your phone. Alter Ego needs the same
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 51 functions and constants, 39 are explained in words, 12 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md).

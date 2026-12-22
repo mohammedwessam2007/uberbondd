@@ -51,6 +51,8 @@ Refresh the rules for the one country you will write to first. The rule store co
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 800 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 97 functions and constants, 70 are explained in words, 20 only by facts read from the code (what they answer, refuse and touch) and 7 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Outreach (umbrella)](../outreach/README.md), [OMNIA](../omnia/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Distribution OS and channels](../distribution-os/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).

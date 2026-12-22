@@ -37,6 +37,8 @@ Shorten the always-loaded imports, after your yes, so that a session starts with
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 3 functions and constants, 2 are explained in words, 1 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Used by:** [Uber Socket](../uber-socket/README.md).

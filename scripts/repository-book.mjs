@@ -48,6 +48,30 @@ export function ownerOf(e, projectsFor) {
 /** The hand-written top of a page: everything above MARK. */
 export function written(root, file) { try { const t = fs.readFileSync(path.join(root, file), 'utf8'); const i = t.indexOf(MARK); return (i < 0 ? t : t.slice(0, i)).trimEnd(); } catch { return ''; } }
 
+/**
+ * Explanations written after reading the code. One file per program, config/book-notes/<id>.txt:
+ * `# path` names a file (`# *` any file of the program), `> text` says what the file really does, `name: text` explains one function.
+ */
+export function notesOf(text) {
+  const all = new Map(); let cur = null;
+  for (const raw of String(text ?? '').split('\n')) {
+    const l = raw.trim(); if (!l) continue; if (l.startsWith('# ')) { cur = l.slice(2).trim(); if (!all.has(cur)) all.set(cur, { head: '', fn: new Map() }); continue; }
+    if (!cur) continue; const n = all.get(cur); if (l.startsWith('> ')) { n.head = `${n.head} ${l.slice(2)}`.trim(); continue; }
+    const m = l.match(/^([\w$.]+):\s+(.+)$/); if (m) n.fn.set(m[1], m[2]);
+  }
+  return all;
+}
+const ENTRY = /^(\s*- `(?:class |interface |object |enum )?)([\w$]+)((?:\([^`]*\))?`(?: \(line \d+\))?:?) ?(.*)$/;
+const plainName = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Is this entry only the name again, or a verb and the name? */
+export function hollow(line) { const m = line.match(ENTRY); if (!m || /_[A-Z][\w ]*:_|In code:|^(=|is a (list|table)|is worked out)/.test(m[4])) return false; const said = m[4].replace(/_[A-Z][^_]*:_.*/, '').trim(); return !said || plainName(said) === plainName(m[2]) || said.split(/\s+/).length <= 3; }
+/** Has facts read from the code (answers, refusals, what it touches) but no sentence that says what it does. */
+export function factsOnly(line) { const m = line.match(ENTRY); if (!m || hollow(line)) return false; const said = m[4].replace(/_[A-Z][\w ]*:_.*/, '').replace(/^In code:.*/, '').trim(); return /_[A-Z][\w ]*:_/.test(m[4]) && (!said || plainName(said).endsWith(plainName(m[2]).slice(-8)) && said.split(/\s+/).length <= 7); }
+export function applyNote(line, file, notes) {
+  const m = line.match(ENTRY); if (!m) return line; const said = notes.get(file)?.fn.get(m[2]) ?? notes.get('*')?.fn.get(m[2]); if (!said) return line;
+  const labels = m[4].match(/_(?:Answers|Gives back|Reason codes and errors|Uses|Touches):_.*/)?.[0] ?? ''; return `${m[1]}${m[2]}${m[3]} ${said}${labels ? ` ${labels}` : ''}`;
+}
+
 function pages(dir, stem, title, intro, blocks) {
   const out = []; let cur = [], n = 0; const parts = [];
   for (const b of blocks) { const t = tokens(b.text); if (cur.length && n + t > PAGE_TOKENS) { parts.push(cur); cur = []; n = 0; } cur.push(b); n += t; }
@@ -78,6 +102,7 @@ export function renderBook(root, index, PROJECTS, projectsFor, spec) {
     const g = { code: [], test: [], paper: [], data: [] }; for (const e of live) g[kind(e)].push(e);
     const lk = (from, p, label) => `[\`${label ?? p}\`](${rel(from, p)})`;
     const status = e => (reach.server.has(e.path) ? 'runs in the server or worker' : reach.cli.has(e.path) ? 'runs from a command' : /^(src|api)\//.test(e.path) ? 'nothing starts it yet' : '');
+    const notes = notesOf(read(`config/book-notes/${id}.txt`)); const depth = { entries: 0, hollow: 0, facts: 0 }; const deep = written(root, `${dir}/deep.md`);
     const about = e => stop(cap(flat(e.what || e.title || '')));
     const rankOf = e => (/^\.github\//.test(e.path) ? 3 : /\.sql$/.test(e.path) ? 2 : /^scripts\//.test(e.path) ? 1 : 0);
     g.code.sort((a, b) => rankOf(a) - rankOf(b) || path.posix.basename(a.path).localeCompare(path.posix.basename(b.path)) || a.path.localeCompare(b.path));
@@ -86,8 +111,9 @@ export function renderBook(root, index, PROJECTS, projectsFor, spec) {
       const L = [`## ${lk(`${dir}/x.md`, e.path)}`, '', `${about(e)}${e.use ? ` **For:** ${stop(flat(e.use))}` : ''}`, ''];
       if (x.head && !flat(about(e)).startsWith(clip(x.head, 60).replace(/…$/, ''))) L.push(`> ${x.head}`, '');
       L.push(`_${lines} lines${s ? ` · ${s}` : ''}${e.npm?.length ? ` · \`npm run ${e.npm[0]}\`` : ''}${tb.length ? ` · tested by ${tb.slice(0, 3).map(p => path.posix.basename(p)).join(', ')}${tb.length > 3 ? ` +${tb.length - 3}` : ''}` : ''}${x.packs.length ? ` · needs ${x.packs.slice(0, 5).join(', ')}` : ''}_`, '');
+      const said = notes.get(e.path)?.head; if (said) L.push(said, '');
       const nm = path.posix.basename(e.path); const out = []; let cur = [...L];
-      for (const l of x.lines) { if (tokens(cur.join('\n')) + tokens(l) > PAGE_TOKENS - 600) { out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); cur = [`## ${lk(`${dir}/x.md`, e.path)}, continued`, '']; } cur.push(l); }
+      for (const raw of x.lines) { const l = applyNote(raw, e.path, notes); if (ENTRY.test(l)) { depth.entries++; if (hollow(l)) depth.hollow++; else if (factsOnly(l)) depth.facts++; } if (tokens(cur.join('\n')) + tokens(l) > PAGE_TOKENS - 600) { out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); cur = [`## ${lk(`${dir}/x.md`, e.path)}, continued`, '']; } cur.push(l); }
       out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); return out;
     });
     const testBlocks = g.test.map(e => { const tt = testTitles(e.path, read(e.path)); const shown = tt.slice(0, 14); return { name: path.posix.basename(e.path), text: `## ${lk(`${dir}/x.md`, e.path)} (${tt.length || 'helper'})\n\n${shown.length ? shown.map(s => `- ${clip(s, 170)}`).join('\n') : about(e)}${tt.length > 14 ? `\n- and ${tt.length - 14} more` : ''}\n` }; });
@@ -102,17 +128,18 @@ export function renderBook(root, index, PROJECTS, projectsFor, spec) {
     ];
     for (const [, ps] of sets) for (const p of ps) outs.set(p.file, p.body);
     const mods = g.code.filter(e => /^(src|api|lite)\/|^[\w-]+\.mjs$/.test(e.path)); const st = { modules: mods.length, server: mods.filter(e => reach.server.has(e.path)).length, cli: mods.filter(e => !reach.server.has(e.path) && reach.cli.has(e.path)).length };
-    info[id] = { id, name, description, family, files: list.length, st, sets, code: g.code.length, tests: g.test.length };
+    info[id] = { depth, deep: tokens(deep) * (deep ? 1 : 0), id, name, description, family, files: list.length, st, sets, code: g.code.length, tests: g.test.length };
     const dep = (o, n = 8) => Object.entries(o ?? {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n).map(([k]) => `[${title[k]}](../${k}/README.md)`).join(', ');
     const pageOf = new Map(); for (const [k, ps] of sets) if (k === 'code') for (const p of ps) for (const f of p.paths) if (!pageOf.has(f)) pageOf.set(f, path.posix.basename(p.file, '.md'));
     const L = [MARK, ''];
     for (const f of finish.filter(f => f.programs[0] === id)) L.push(...finishBlock(f, home), '');
     const also = finish.filter(f => f.programs[0] !== id && f.programs.includes(id)); if (also.length) L.push('## Part of what is left to ship', '', ...also.map(f => `- **${f.title}** needs this chapter. Steps: [${f.programs[0]}](../${f.programs[0]}/README.md).`), '');
     L.push('## What is in this chapter', '', `${list.length} files: ${[[g.code.length, 'code'], [g.test.length, 'tests'], [g.paper.length, 'papers'], [g.data.length, 'settings and data'], [frozen.length, 'frozen history']].filter(x => x[0]).map(x => `${x[0]} ${x[1]}`).join(', ')}.${mods.length ? ` Of ${mods.length} modules, ${st.server} run in the server or worker, ${st.cli} run from a command and ${mods.length - st.server - st.cli} are not started by anything yet.` : ''}`, '');
-    L.push('| Open this | To see | Size in tokens |', '|---|---|---:|');
+    L.push('| Open this | To see | Size in tokens |', '|---|---|---:|'); if (deep) L.push(`| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | ${size(tokens(deep))} |`);
     const label = { code: 'every function explained', tests: 'what the tests promise', papers: 'the documents', data: 'settings, data, assets', history: 'frozen old records' };
     for (const [k, ps] of sets) for (const p of ps) L.push(`| [${path.posix.basename(p.file)}](${path.posix.basename(p.file)}) | ${label[k]}${ps.length > 1 ? `: ${p.first} … ${p.last}` : ''} | ${size(tokens(p.body))} |`);
     L.push('');
+    if (depth.entries) L.push(`${deep ? '' : 'Nobody has written a deep page for this chapter yet: the text at the top is an overview. '}Of ${depth.entries} functions and constants, ${depth.entries - depth.hollow - depth.facts} are explained in words${depth.facts ? `, ${depth.facts} only by facts read from the code (what they answer, refuse and touch)` : ''}${depth.hollow ? ` and ${depth.hollow} only by name, so open the source for those` : ''}.`, '');
     const u = dep(uses[id]), v = dep(usedBy[id]); if (u || v) L.push('## Connections', '', ...(u ? [`- **Builds on:** ${u}.`] : []), ...(v ? [`- **Used by:** ${v}.`] : []), '');
     const sf = spec?.surface?.[id]; const cmds = [...new Set(live.flatMap(e => e.npm ?? []))].sort(); const codes = (a, n) => `${a.slice(0, n).map(x => `\`${x}\``).join(', ')}${a.length > n ? ` and ${a.length - n} more` : ''}`;
     const facts = [cmds.length ? `- **Commands:** ${codes(cmds.map(c => `npm run ${c}`), 10)}.` : '', sf?.env.length ? `- **Settings it reads:** ${codes(sf.env, 12)}.` : '', sf?.stores.length ? `- **Tables it touches:** ${codes(sf.stores, 12)}.` : '', sf?.hosts.length ? `- **Outside services in its code:** ${codes(sf.hosts, 10)}.` : ''].filter(Boolean);
@@ -152,7 +179,7 @@ export const stateOf = top => { const t = top.match(/^\*\*State:\*\* (.*)$/m)?.[
 const firstLine = top => flat(top.split('\n').slice(1).find(l => l.trim() && !l.startsWith('#')) ?? '');
 function contents(root, index, PROJECTS, info, outs, finish) {
   const L = [MARK, '', '## Contents', '', `${PROJECTS.length} chapters, ${index.totals.files} files. In brackets: the size of the chapter page in tokens, and its state.`, '']; let fam = null;
-  for (const p of PROJECTS) { const i = info[p[0]]; if (p[4] !== fam) { fam = p[4]; L.push('', `### ${fam.replace(/^(\d+)\. /, 'Part $1. ')}`, ''); } const home = `${BOOK_DIR}/${p[0]}/README.md`; L.push(`- [${p[1]}](${home}) (${size(tokens(outs.get(home)))}, ${stateOf(written(root, home))}): ${clip(firstLine(written(root, home)) || p[2], 170)}`); }
+  for (const p of PROJECTS) { const i = info[p[0]]; if (p[4] !== fam) { fam = p[4]; L.push('', `### ${fam.replace(/^(\d+)\. /, 'Part $1. ')}`, ''); } const home = `${BOOK_DIR}/${p[0]}/README.md`; L.push(`- [${p[1]}](${home}) (${size(tokens(outs.get(home)))}, ${stateOf(written(root, home))}${i.deep ? `, [deep](${BOOK_DIR}/${p[0]}/deep.md) ${size(i.deep)}` : ''}): ${clip(firstLine(written(root, home)) || p[2], 170)}`); }
   const sz = f => { try { return size(Math.ceil(fs.statSync(path.join(root, f)).size / 4)); } catch { return '?'; } };
   L.push('', '### Lookup pages', '', 'Big lists for exact questions. Search them; do not read them from top to bottom.', '');
   for (const [f, t] of LOOKUPS) L.push(`- [${t[0]}](${f}) (${sz(f)}): ${t[1]}`);

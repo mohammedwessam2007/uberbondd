@@ -40,6 +40,8 @@ Keep version 9. It could become a product on its own: a receipt that proves an a
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.4k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 257 functions and constants, 145 are explained in words, 82 only by facts read from the code (what they answer, refuse and touch) and 30 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Outreach (umbrella)](../outreach/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Command center and founder console](../command-center/README.md), [Million-branch ideation and Wormhole](../million-wormhole/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

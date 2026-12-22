@@ -33,6 +33,8 @@ Nothing. It would take a team years.
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 22 functions and constants, 10 are explained in words, 12 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

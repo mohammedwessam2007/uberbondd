@@ -38,6 +38,8 @@ Check renewal dates and let the unused ones expire. A DNS check could be sold as
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 113 functions and constants, 70 are explained in words, 40 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [UberMail and UberDoso](../ubermail-uberdoso/README.md), [Outreach (umbrella)](../outreach/README.md).

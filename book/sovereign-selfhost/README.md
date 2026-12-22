@@ -34,6 +34,8 @@ The useful small version is a regular copy of this repository on your own disk. 
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.9k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 89 functions and constants, 32 are explained in words, 33 only by facts read from the code (what they answer, refuse and touch) and 24 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Temporal Foundry and timeline topology](../temporal-foundry/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Frontier intelligence runtime](../frontier/README.md), [OMNIA](../omnia/README.md), [PHOENIX](../phoenix/README.md), [Sandwich Method](../sandwich-method/README.md), [UberCel, UberCloud and UberOcean](../ubercel-cloud/README.md).

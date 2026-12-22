@@ -33,6 +33,8 @@ Nothing until there is a sale to learn from.
 | [papers-1.md](papers-1.md) | the documents | 900 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 40 are explained in words, 7 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Command center and founder console](../command-center/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md).

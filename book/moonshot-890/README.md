@@ -34,6 +34,8 @@ Pick one idea at a time, run its smallest real test, and record the result next 
 | [data-1.md](data-1.md) | settings, data, assets | 4.1k |
 | [history-1.md](history-1.md) | frozen old records | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 31 are explained in words, 61 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [OMNIA](../omnia/README.md), [Personal Civilization Engine](../personal-civilization/README.md).

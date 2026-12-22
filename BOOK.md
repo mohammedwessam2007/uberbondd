@@ -45,59 +45,59 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-87 chapters, 5934 files. In brackets: the size of the chapter page in tokens, and its state.
+87 chapters, 5936 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
 
 - [Wessam Singularity](book/wessam-singularity/README.md) (600, compass): The founder-level goal that sits above UberBond itself: can the machinery that produces Mohamed's future options go through a real change of kind, not just get a bit bet…
-- [Sovereign Cognitive Continuum](book/sovereign-continuum/README.md) (2.2k, compass): The identity of UberBond: Mohamed gives the will, the system gives intelligence, reality gives the feedback.
-- [Personal Civilization Engine](book/personal-civilization/README.md) (2.3k, part of others): The life layer: a private record of your life, a map of what leads to what, and tools that compare choices without boiling them down to one number.
-- [Sovereign Option and Outcome Forecast Engine](book/forecast-engine/README.md) (1.2k, part of others): A way to make forecasts honestly: several methods compete, copies of the same opinion are counted once, and every forecast is sealed and scored later.
+- [Sovereign Cognitive Continuum](book/sovereign-continuum/README.md) (2.3k, compass): The identity of UberBond: Mohamed gives the will, the system gives intelligence, reality gives the feedback.
+- [Personal Civilization Engine](book/personal-civilization/README.md) (2.4k, part of others): The life layer: a private record of your life, a map of what leads to what, and tools that compare choices without boiling them down to one number.
+- [Sovereign Option and Outcome Forecast Engine](book/forecast-engine/README.md) (1.3k, part of others): A way to make forecasts honestly: several methods compete, copies of the same opinion are counted once, and every forecast is sealed and scored later.
 
 ### Part 2. Doctrine, memory and continuity
 
-- [UberMind](book/ubermind/README.md) (2.5k, part of others): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
-- [PHOENIX](book/phoenix/README.md) (2.0k, finish it): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
+- [UberMind](book/ubermind/README.md) (2.6k, part of others): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
+- [PHOENIX](book/phoenix/README.md) (2.1k, finish it): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
 - [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.8k, use it): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
 - [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it): The dated trail of where each session stopped.
 - [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
 - [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
-- [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (600, use it): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
-- [This book, the index and the finish lines](book/repository-book/README.md) (1.3k, use it): This book, the search command, and the list of what is left to ship.
+- [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (700, use it): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
+- [This book, the index and the finish lines](book/repository-book/README.md) (1.4k, use it): This book, the search command, and the list of what is left to ship.
 
 ### Part 3. Invention and frontier
 
 - [GENESIS, GENESIS2 and Ontogenesis](book/genesis/README.md) (3.7k, parked): The invention engine: it takes ideas apart into mechanisms, recombines them, and says which are worth testing.
-- [Founder 890 moonshots](book/moonshot-890/README.md) (1.4k, use it): Your 890 original big ideas, stored word for word and locked with fingerprints.
-- [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.2k, parked): A watcher for news that changes what is possible: new models, tools, rules and markets.
-- [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (900, parked): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
-- [Temporal Foundry and timeline topology](book/temporal-foundry/README.md) (600, parked): Tools that ask which future ability could be pulled into the present, and which missing piece really holds it back.
-- [Neural Exocortex and Connectome](book/neural-exocortex/README.md) (1.1k, parked): A large outside memory of software abilities, meant to show the system what it could borrow or connect.
-- [Sandwich Method](book/sandwich-method/README.md) (800, parked): A way to break down a big ambition: write what exists today, write the better version, then fold the gap into small checkable jobs.
-- [Frontier intelligence runtime](book/frontier/README.md) (2.3k, parked): The runtime for asking several strong models, checking they are really the models they claim to be, and keeping only setups that win a sealed test.
-- [APEX campaigns](book/apex/README.md) (900, parked): The experiment that could prove or kill the claim that a cheaper setup matches the strongest model.
+- [Founder 890 moonshots](book/moonshot-890/README.md) (1.5k, use it): Your 890 original big ideas, stored word for word and locked with fingerprints.
+- [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.3k, parked): A watcher for news that changes what is possible: new models, tools, rules and markets.
+- [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (1.0k, parked): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
+- [Temporal Foundry and timeline topology](book/temporal-foundry/README.md) (700, parked): Tools that ask which future ability could be pulled into the present, and which missing piece really holds it back.
+- [Neural Exocortex and Connectome](book/neural-exocortex/README.md) (1.2k, parked): A large outside memory of software abilities, meant to show the system what it could borrow or connect.
+- [Sandwich Method](book/sandwich-method/README.md) (900, parked): A way to break down a big ambition: write what exists today, write the better version, then fold the gap into small checkable jobs.
+- [Frontier intelligence runtime](book/frontier/README.md) (2.4k, parked): The runtime for asking several strong models, checking they are really the models they claim to be, and keeping only setups that win a sealed test.
+- [APEX campaigns](book/apex/README.md) (1.0k, parked): The experiment that could prove or kill the claim that a cheaper setup matches the strongest model.
 
 ### Part 4. ASI research and evidence
 
-- [NULLSTAR Omega](book/nullstar/README.md) (3.2k, closed): A set of tests that checks whether the system is really improving or only memorising its own exams.
-- [Omega private-evidence lab and canaries](book/omega-lab/README.md) (1.8k, closed): A private lab of small mathematical and causal puzzles used as hidden tests.
+- [NULLSTAR Omega](book/nullstar/README.md) (3.3k, closed): A set of tests that checks whether the system is really improving or only memorising its own exams.
+- [Omega private-evidence lab and canaries](book/omega-lab/README.md) (1.9k, closed): A private lab of small mathematical and causal puzzles used as hidden tests.
 - [C21 and ASI evidence tribunals](book/c21-asi-evidence/README.md) (1.4k, closed): The court that decides whether anyone may claim superintelligence. So far it says no.
-- [Inevitability Engine V9 carrier](book/inevitability-v9/README.md) (300, closed): A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
+- [Inevitability Engine V9 carrier](book/inevitability-v9/README.md) (400, closed): A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
 
 ### Part 5. Cognition economics and model routing
 
 - [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (3.9k, parked): The attempt to get the strongest model's quality for about 30 dollars a month.
-- [Crown](book/crown/README.md) (1.3k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
+- [Crown](book/crown/README.md) (1.4k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
 - [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
-- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.2k, part of others): Picks a model for each job and moves to another when one is full, while recording which model really answered.
-- [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (1.9k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
-- [Cognition ledger and economics](book/cognition-ledger/README.md) (1.3k, use it): The meter and the spending limit on every paid model call.
+- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others): Picks a model for each job and moves to another when one is full, while recording which model really answered.
+- [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
+- [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it): The meter and the spending limit on every paid model call.
 - [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.0k, closed): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?
 
 ### Part 6. Agents and automation
 
-- [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.1k, parked): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
+- [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.2k, parked): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
 - [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.7k, use it): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
 - [Uber Socket](book/uber-socket/README.md) (1.1k, parked): A live bridge meant to let separate chats share context as they work.
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked): Job descriptions for AI workers, and a planner that picks a squad for a mission.
@@ -107,9 +107,9 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 7. Capabilities and skills
 
-- [Capability Genome](book/capability-genome/README.md) (2.2k, parked): A careful catalogue for borrowing skills and tools from the internet: find, clean, check the licence, scan for danger, test, and only then use.
+- [Capability Genome](book/capability-genome/README.md) (2.3k, parked): A careful catalogue for borrowing skills and tools from the internet: find, clean, check the licence, scan for danger, test, and only then use.
 - [Wallbreaker](book/wallbreaker/README.md) (800, use it): What to do when you are stuck: name the wall, list truly different ways past it, and never repeat the same failed move.
-- [Skills, plugins and Task Observer](book/skills-plugins/README.md) (1.6k, use it): Ready-made procedures an assistant can call by name, plus the rules for adding one.
+- [Skills, plugins and Task Observer](book/skills-plugins/README.md) (1.7k, use it): Ready-made procedures an assistant can call by name, plus the rules for adding one.
 
 ### Part 8. Governance, authority and proof
 
@@ -120,65 +120,65 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 9. Email infrastructure
 
 - [UberWarm and UberWarm2](book/uberwarm/README.md) (4.4k, part of others): Your own way to warm up a mailbox, so that mail from a new address is not treated as spam.
-- [Winnr](book/winnr/README.md) (1.4k, use it): The connection to Winnr, the service that rents domains and mailboxes for outreach.
-- [UberMail and UberDoso](book/ubermail-uberdoso/README.md) (1.3k, parked): Your own mail server instead of rented mailboxes.
+- [Winnr](book/winnr/README.md) (1.5k, use it): The connection to Winnr, the service that rents domains and mailboxes for outreach.
+- [UberMail and UberDoso](book/ubermail-uberdoso/README.md) (1.4k, parked): Your own mail server instead of rented mailboxes.
 - [Inboxes, placement and reputation](book/inboxes-placement/README.md) (1.5k, use it): Reads replies, checks where mail lands, and talks to different mailbox providers.
 - [DNS, domains and fleet](book/dns-domains/README.md) (1.7k, use it): The register of your domains and mailboxes: what each is for, whether it is set up correctly, and whether it may send.
 
 ### Part 10. Outreach and distribution
 
-- [Outreach (umbrella)](book/outreach/README.md) (3.3k, finish it): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
-- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.7k, use it): Finds companies to contact, checks the facts and removes anyone you must not contact.
+- [Outreach (umbrella)](book/outreach/README.md) (3.4k, finish it, [deep](book/outreach/deep.md) 1.6k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
+- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.3k, part of others): What happens after somebody answers.
 - [Distribution OS and channels](book/distribution-os/README.md) (1.5k, parked): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
 
 ### Part 11. Revenue and commerce
 
-- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.4k, use it): The truth about money: what was really paid, refunded or renewed.
-- [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.3k, parked): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
+- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.5k, use it): The truth about money: what was really paid, refunded or renewed.
+- [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
 - [First cash and first customer](book/first-cash/README.md) (1.1k, part of others): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.4k, part of others): What is for sale, and how an order becomes a delivery that the customer accepts.
-- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
-- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (2.6k, finish it): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
-- [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (600, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
+- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.4k, parked): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
+- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (2.7k, finish it): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
+- [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.3k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
-- [Quant research lab](book/quant-lab/README.md) (700, closed): A research bench for trading ideas that cannot place a trade.
+- [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed): The searches for a first income in October and November, including the ones that ended in a clear no.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
 
-- [Prometheus](book/prometheus/README.md) (1.0k, parked): Turns news and observations from outside into possible business opportunities, without ever calling a guess a fact.
-- [Opportunity factory, Event Horizon and World Brain](book/opportunity-factory/README.md) (1.3k, use it): A list of hundreds of business ideas, and a contest that ranks them by evidence.
+- [Prometheus](book/prometheus/README.md) (1.1k, parked): Turns news and observations from outside into possible business opportunities, without ever calling a guess a fact.
+- [Opportunity factory, Event Horizon and World Brain](book/opportunity-factory/README.md) (1.4k, use it): A list of hundreds of business ideas, and a contest that ranks them by evidence.
 
 ### Part 13. Founder operations
 
-- [Command center and founder console](book/command-center/README.md) (2.0k, part of others): Your control screen: status, sales, tasks and decisions on an iPad or phone.
-- [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.1k, parked): Measures honestly whether the system could run for days without you.
-- [Global green lane and free routing](book/green-lane/README.md) (1.9k, part of others): Finds a lawful way to contact each prospect, or says stop.
+- [Command center and founder console](book/command-center/README.md) (2.1k, part of others): Your control screen: status, sales, tasks and decisions on an iPad or phone.
+- [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.2k, parked): Measures honestly whether the system could run for days without you.
+- [Global green lane and free routing](book/green-lane/README.md) (2.0k, part of others): Finds a lawful way to contact each prospect, or says stop.
 
 ### Part 14. Infrastructure
 
-- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.5k, parked): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
+- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.6k, parked): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
 - [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked): Your own small version of Vercel: publish, move and roll back a service on any provider.
-- [UBER/OS](book/uberos/README.md) (700, parked): The long dream: an operating system in which permission is built in from the start.
-- [UberWatt and energy-compute mesh](book/uberwatt/README.md) (400, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
+- [UBER/OS](book/uberos/README.md) (800, parked): The long dream: an operating system in which permission is built in from the start.
+- [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
 - [Postgres, stores and migrations](book/data-stores/README.md) (2.0k, part of others): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
 - [Platform deployment and providers](book/platform-deploy/README.md) (1.3k, use it): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
-- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.4k, part of others): The base: the server, the worker, the settings and the small tools everyone uses.
+- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others): The base: the server, the worker, the settings and the small tools everyone uses.
 
 ### Part 16. Personal products
 
 - [NEU205 ONE](book/neu205/README.md) (4.3k, finish it): A study tutor for your neuroscience course that works offline on your phone and answers from your own book, with the page.
 - [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.3k, finish it): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
-- [UberMind Living and Noetic](book/noetic-living/README.md) (1.7k, finish it): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
-- [MedSnap for OnePlus 15](book/medsnap/README.md) (700, finish it): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
+- [UberMind Living and Noetic](book/noetic-living/README.md) (1.8k, finish it): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
+- [MedSnap for OnePlus 15](book/medsnap/README.md) (800, finish it): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
 - [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.
-- [Muse](book/muse-android/README.md) (2.2k, finish it): A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode…
-- [Pocket-Ergo](book/pocket-ergo/README.md) (700, parked): A switch on the phone that sends easy questions to a small local model and hard ones to a big model elsewhere, plus research on running the big one from the phone's stor…
+- [Muse](book/muse-android/README.md) (2.3k, finish it): A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode…
+- [Pocket-Ergo](book/pocket-ergo/README.md) (800, parked): A switch on the phone that sends easy questions to a small local model and hard ones to a big model elsewhere, plus research on running the big one from the phone's stor…
 - [CHIMERA Final Boss](book/chimera-final-boss/README.md) (1.4k, finish it): A chess engine with a character: it wants attacks, sacrifices and chaos, and it still has to win.
-- [ToothLink](book/toothlink/README.md) (600, parked): A study for the smallest possible device that plays sound through the teeth.
+- [ToothLink](book/toothlink/README.md) (700, parked): A study for the smallest possible device that plays sound through the teeth.
 
 ### Lookup pages
 

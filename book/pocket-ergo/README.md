@@ -46,6 +46,8 @@ Run the storage test once. The number decides whether the research continues.
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 26 functions and constants, 1 are explained in words and 25 only by name, so open the source for those.
+
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.

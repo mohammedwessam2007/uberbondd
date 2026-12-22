@@ -34,6 +34,8 @@ Once the defect engine passes its second sample, put that engine behind this pag
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 54 functions and constants, 39 are explained in words, 11 only by facts read from the code (what they answer, refuse and touch) and 4 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md).

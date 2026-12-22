@@ -63,6 +63,8 @@ Make the findings right before anything else. The steps are below.
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 99 functions and constants, 47 are explained in words, 40 only by facts read from the code (what they answer, refuse and touch) and 12 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Money hunts and hindcasts](../money-hunts/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).

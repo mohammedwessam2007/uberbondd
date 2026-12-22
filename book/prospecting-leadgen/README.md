@@ -40,6 +40,8 @@ Only the 40-site sample from the money line. Do not build another lead source fi
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 208 functions and constants, 115 are explained in words, 91 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [OMNIA](../omnia/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md).

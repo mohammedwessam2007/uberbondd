@@ -33,6 +33,8 @@ Nothing. The agents under `.claude/agents` do this job in Claude Code now.
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 45 functions and constants, 16 are explained in words, 29 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Frontier intelligence runtime](../frontier/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [APOTHEOSIS and orchestration checkpoints](../apotheosis-orchestration/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Relays (ChatGPT, Claude, cloud, GitHub)](../relay/README.md), [Semantic closure and execution-leaf kernel](../semantic-closure/README.md).

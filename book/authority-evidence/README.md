@@ -47,6 +47,8 @@ Leave the core alone. The consent receipt and the agent action receipt are the t
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 78 functions and constants, 61 are explained in words, 17 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Inboxes, placement and reputation](../inboxes-placement/README.md), [Platform deployment and providers](../platform-deploy/README.md).

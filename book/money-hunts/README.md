@@ -37,6 +37,8 @@ Nothing here. The surviving idea is the proven defect report.
 | [papers-1.md](papers-1.md) | the documents | 3.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 83 functions and constants, 54 are explained in words, 18 only by facts read from the code (what they answer, refuse and touch) and 11 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Quant research lab](../quant-lab/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md).

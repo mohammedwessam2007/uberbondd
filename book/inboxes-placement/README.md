@@ -37,6 +37,8 @@ Nothing separate. It runs as part of the money line.
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 71 functions and constants, 44 are explained in words, 24 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [DNS, domains and fleet](../dns-domains/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [UberMail and UberDoso](../ubermail-uberdoso/README.md), [Outreach (umbrella)](../outreach/README.md), [Platform deployment and providers](../platform-deploy/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

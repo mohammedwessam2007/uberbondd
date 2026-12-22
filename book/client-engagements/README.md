@@ -37,6 +37,8 @@ Log in to Contra and confirm that a payout reaches your bank. It is a step of th
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 5 functions and constants, 2 are explained in words, 3 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).

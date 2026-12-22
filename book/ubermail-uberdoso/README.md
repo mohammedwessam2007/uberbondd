@@ -33,6 +33,8 @@ Do not do this for the first customer. Renting is cheaper until you send a lot. 
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 53 functions and constants, 28 are explained in words, 24 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [DNS, domains and fleet](../dns-domains/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [UberCel, UberCloud and UberOcean](../ubercel-cloud/README.md), [Inboxes, placement and reputation](../inboxes-placement/README.md).

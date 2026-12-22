@@ -32,6 +32,8 @@ Do not reopen it with real money. The rule "write the test before you look" is u
 | [tests-1.md](tests-1.md) | what the tests promise | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 38 functions and constants, 31 are explained in words, 5 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+
 ## Connections
 
 - **Used by:** [Money hunts and hindcasts](../money-hunts/README.md), [Economic reliability and wealth engines](../economic-engines/README.md).

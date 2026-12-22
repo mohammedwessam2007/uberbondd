@@ -37,6 +37,8 @@ Before any new message, read the current health of the mailboxes and whether the
 | [papers-1.md](papers-1.md) | the documents | 1.5k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 43 functions and constants, 23 are explained in words, 20 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [DNS, domains and fleet](../dns-domains/README.md), [Inboxes, placement and reputation](../inboxes-placement/README.md), [Postgres, stores and migrations](../data-stores/README.md), [UberWarm and UberWarm2](../uberwarm/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).

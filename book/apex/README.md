@@ -33,6 +33,8 @@ If the cost claim ever matters again, run this once with twenty of your own real
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 23 functions and constants, 9 are explained in words, 14 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [UberMind Living and Noetic](../noetic-living/README.md), [NULLSTAR Omega](../nullstar/README.md).

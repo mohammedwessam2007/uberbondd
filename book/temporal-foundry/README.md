@@ -33,6 +33,8 @@ It is a good thinking checklist. Use it by hand on one of the 890 ideas before w
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 18 functions and constants, 9 are explained in words, 9 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Founder 890 moonshots](../moonshot-890/README.md).

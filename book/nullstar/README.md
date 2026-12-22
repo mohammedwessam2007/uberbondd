@@ -35,6 +35,8 @@ Copy the method, not the tasks. NEU205 already did this well with sealed questio
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 4.1k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 145 functions and constants, 137 are explained in words, 8 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Reasoning architecture and evaluation](../reasoning-lab/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

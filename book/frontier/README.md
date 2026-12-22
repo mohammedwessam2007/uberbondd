@@ -34,6 +34,8 @@ Nothing until there is a question worth paying several models for. Then run one 
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 130 functions and constants, 55 are explained in words, 73 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Gamechanger mesh and frontier sensing](../gamechanger/README.md), [OpenRouter and Open Model Universe](../model-routing/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [APEX campaigns](../apex/README.md), [APOTHEOSIS and orchestration checkpoints](../apotheosis-orchestration/README.md).

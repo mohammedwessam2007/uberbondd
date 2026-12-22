@@ -32,15 +32,18 @@ The program is ready. It needs a proven problem to write about, a working payout
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-control.mjs | 8.5k |
-| [code-2.md](code-2.md) | every function explained: outreach-automation.mjs … outreach-upgrades.mjs | 7.8k |
-| [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outreach-reality-doctor.mjs | 8.9k |
-| [code-4.md](code-4.md) | every function explained: zero-barrier-outreach-doctor.mjs … 20261005_preserve_owner_footer_authorization.sql | 500 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-control.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: outreach-automation.mjs … outreach-upgrades.mjs | 7.9k |
+| [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outreach-launch-facts.mjs | 8.9k |
+| [code-4.md](code-4.md) | every function explained: outreach-reachability-audit.mjs … 20261005_preserve_owner_footer_authorization.sql | 1.0k |
 | [tests-1.md](tests-1.md) | what the tests promise: consent-bridge-letter.test.mjs … ubertruth-outreach.test.mjs | 9.0k |
 | [tests-2.md](tests-2.md) | what the tests promise: volume-quota.test.mjs … volume-quota.test.mjs | 300 |
 | [papers-1.md](papers-1.md) | the documents | 2.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 2.0k |
 | [history-1.md](history-1.md) | frozen old records | 300 |
+
+Of 265 functions and constants, 195 are explained in words, 66 only by facts read from the code (what they answer, refuse and touch) and 4 only by name, so open the source for those.
 
 ## Connections
 
@@ -105,7 +108,7 @@ The program is ready. It needs a proven problem to write about, a working payout
 - ○ **outreach-drift-doctor.mjs** (code-3): Prints outreach drift report and exits non-zero on drift.
 - ○ **outreach-launch-doctor.mjs** (code-3): Doctor evaluating outreach launch gate with synthetic genome and domain state, then governed outreach dispatch.
 - ○ **outreach-launch-facts.mjs** (code-3): Initializes or compiles a private launch facts file (incl. postal address) outside repo, reporting what is missing.
-- ○ **outreach-reachability-audit.mjs** (code-3): Forensic gap compiler classifying outreach/lead-gen modules by real static import callers.
-- ○ **outreach-reality-doctor.mjs** (code-3): Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch runtime evidence for outreach reality.
+- ○ **outreach-reachability-audit.mjs** (code-4): Forensic gap compiler classifying outreach/lead-gen modules by real static import callers.
+- ○ **outreach-reality-doctor.mjs** (code-4): Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch runtime evidence for outreach reality.
 - ○ **zero-barrier-outreach-doctor.mjs** (code-4): Checks the zero-barrier outreach fabric combining DePIN gateway, reputation credentials, UberMail JIT provisioning, attention stake ledger and UberZero substitution.
 - **20261005_preserve_owner_footer_authorization.sql** (code-4): Migration recording founder authorization to use stored postal address in email footers.

@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**5934 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**5936 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -20,10 +20,10 @@
 | [Repository root](docs/index/ROOT.md) | 43 | Entry points, constitutions, server/worker processes and platform manifests. |
 | [src/ — source modules](docs/index/SRC.md) | 1175 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
 | [tests/ — test suite](docs/index/TESTS.md) | 1452 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
-| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 444 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
+| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 445 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
 | [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 834 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
-| [config/](docs/index/CONFIG.md) | 73 | Checked-in configuration and registries read by src and scripts. |
+| [config/](docs/index/CONFIG.md) | 74 | Checked-in configuration and registries read by src and scripts. |
 | [api/](docs/index/API.md) | 18 | Serverless route handlers (Vercel-style). |
 | [public/](docs/index/PUBLIC.md) | 47 | Browser assets: command center, admin and constellation UI. |
 | [ops/](docs/index/OPS.md) | 76 | Host installation, systemd units and operator shell scripts for the self-hosted stack. |
@@ -52,7 +52,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 |---|---:|---|
 | [North Star and life systems](docs/index/DOMAINS.md#north-star-and-life-systems) | 167 | Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models. |
 | [UberMind doctrine and library](docs/index/DOMAINS.md#ubermind-doctrine-and-library) | 67 | UberMind constitutions V4-V10, the Omega46-52 resident cards, the founder 52-concept sources and the grand library archives. |
-| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 412 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
+| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 413 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
 | [History and forensics](docs/index/DOMAINS.md#history-and-forensics) | 280 | Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineage, archived ZIPs and legacy root documents. |
 | [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 298 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
 | [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 381 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
@@ -67,7 +67,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 144 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
 | [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 658 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
 | [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 122 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 625 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 626 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

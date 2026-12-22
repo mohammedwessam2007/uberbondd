@@ -42,6 +42,8 @@ Record real decisions with `ubermind-living` and score them. Then see whether th
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 77 functions and constants, 71 are explained in words, 6 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Sovereign Cognitive Continuum](../sovereign-continuum/README.md).

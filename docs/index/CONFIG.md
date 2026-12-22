@@ -6,7 +6,7 @@ Checked-in configuration and registries read by src and scripts.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**73 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**74 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -23,7 +23,7 @@ Checked-in configuration and registries read by src and scripts.
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 2
 - [Commerce, payments and economics](#commerce-payments-and-economics) — 3
 - [Founder operations and command center](#founder-operations-and-command-center) — 1
-- [Core and uncategorised](#core-and-uncategorised) — 12
+- [Core and uncategorised](#core-and-uncategorised) — 13
 
 ## North Star and life systems
 
@@ -127,6 +127,7 @@ Checked-in configuration and registries read by src and scripts.
 
 ## Core and uncategorised
 
+- [`config/book-notes/README.md`](../../config/book-notes/README.md) — How to deepen a chapter of the book
 - [`config/finish-lines/alter-ego.json`](../../config/finish-lines/alter-ego.json) — Alter Ego: your Jarvis _(matched by name only)_
 - [`config/finish-lines/farm-agent.json`](../../config/finish-lines/farm-agent.json) — Adleya mango orchard agent _(matched by name only)_
 - [`config/finish-lines/medsnap.json`](../../config/finish-lines/medsnap.json) — MedSnap on the OnePlus 15 _(matched by name only)_

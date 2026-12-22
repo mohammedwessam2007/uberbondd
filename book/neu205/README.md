@@ -52,6 +52,8 @@ Seven more right answers, then the test on your phone. After that the same machi
 | [papers-1.md](papers-1.md) | the documents | 2.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 523 functions and constants, 117 are explained in words, 5 only by facts read from the code (what they answer, refuse and touch) and 401 only by name, so open the source for those.
+
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.

@@ -33,6 +33,8 @@ Nothing worth building. If you need unusual combinations, take twenty from it an
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 35 functions and constants, 21 are explained in words, 14 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Capability Genome](../capability-genome/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md).

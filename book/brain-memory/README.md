@@ -39,6 +39,8 @@ Keep the documents as history. For "what is here and how does it work", use this
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 164 functions and constants, 96 are explained in words, 68 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [PHOENIX](../phoenix/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Capability Genome](../capability-genome/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Wallbreaker](../wallbreaker/README.md), [Neural Exocortex and Connectome](../neural-exocortex/README.md).

@@ -38,6 +38,8 @@ Pick one offer for the first ten messages: the proven defect report. Everything 
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 73 functions and constants, 41 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch).
+
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).

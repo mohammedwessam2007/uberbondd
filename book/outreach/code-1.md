@@ -43,11 +43,11 @@ Routes inbox and builds outreach subjects and messages including UberReply V5 fo
 
 _85 lines · runs in the server or worker · tested by core.test.mjs, uberreply-v5-copy.test.mjs_
 
-- `routeInbox(prospect, audit)` (line 1): Route inbox (4 lines, pure calculation).
-- `buildMessage({ prospect, issue, contact, sender, offerName, followup, unsubscribeUrl })` (line 5): Builds message.
-- `buildSubject(prospect, issue, followup, offerName)` (line 17): Builds subject.
-- `buildUberReplyV5Subject({ offerId, prospect, issue, followup })` (line 37): Builds uber reply v5 subject.
-- `buildUberReplyV5Message({ offerId, prospect, issue, audit, contact, sender, artifact, followup, unsubscribeUrl })` (line 45): Builds uber reply v5 message.
+- `routeInbox(prospect, audit)` (line 1): Mailbox `A` for medical, health and research companies, `B` for everyone else.
+- `buildMessage({ prospect, issue, contact, sender, offerName, followup, unsubscribeUrl })` (line 5): The old message format: one observation with a quote, an offer to send a short teardown, a way to stop. Has a first and a second follow-up.
+- `buildSubject(prospect, issue, followup, offerName)` (line 17): The old subject line: the company name and one observation.
+- `buildUberReplyV5Subject({ offerId, prospect, issue, followup })` (line 37): A two to four word subject fixed for each of the four offers.
+- `buildUberReplyV5Message({ offerId, prospect, issue, audit, contact, sender, artifact, followup, unsubscribeUrl })` (line 45): The newer format: what was found, what it can mean, what was prepared, and "Want me to send it?". A follow-up needs a second finding or it returns nothing.
 - Inner helpers: `cleanCopy`, `sentence`.
 
 ## [`src/deliverability-guard.mjs`](../../src/deliverability-guard.mjs)
@@ -56,8 +56,10 @@ Fail-closed pre-send guard that re-reads the authorizing campaign from the store
 
 _296 lines · runs in the server or worker · tested by deliverability-guard.test.mjs, outbound-stale-authorization.test.mjs, pipeline-deliverability-guard.test.mjs +1_
 
+A read-only judge that is asked twice for every message. It reads the campaign from the database and not from memory, so taking back an approval stops a send that is already under way.
+
 - `POLICY_VERSION` (line 10) = "deliverability-guard-1.0.0". Bump when the decision logic changes so past receipts stay attributable to the policy version that produced them.
-- `evaluateDeliverabilityGuard({ store, prospect, campaign, cfg, date, followup, body, subject, excludeReservationId })` (line 128): Pure, side-effect-free deterministic gate. Reads existing canonical records (suppressions, outboundReservations, senderHealth, settings, accounts) and never writes, reserves, or calls a provider — even an ALLOW_LOCAL_PREPARATION result only means "safe to draft," not "safe to send." _Answers:_ DENY, REVIEW_REQUIRED, ALLOW_LOCAL_PREPARATION, DURABLE_STORE. _Reason codes and errors:_ malformed-input-prospect, malformed-input-campaign, malformed-input-config, cross-campaign-mismatch, stale-reservation-detected, duplicate-reservation-in-progress, evidence-expired (+16 more). _Uses:_ contactEligibility, evidenceEligibility, suppressionLookup, sendIdempotencyKey, normalizeCountry, normalizeCountryList, resolveRecipientTimeZone (+4 more). _Touches:_ the database (list, getSettings, findOne).
+- `evaluateDeliverabilityGuard({ store, prospect, campaign, cfg, date, followup, body, subject, excludeReservationId })` (line 128): Collects every reason to refuse at once instead of stopping at the first. Its daily limit knows only mailboxes `A` and `B`; every other mailbox has a limit of zero. _Answers:_ DENY, REVIEW_REQUIRED, ALLOW_LOCAL_PREPARATION, DURABLE_STORE. _Reason codes and errors:_ malformed-input-prospect, malformed-input-campaign, malformed-input-config, cross-campaign-mismatch, stale-reservation-detected, duplicate-reservation-in-progress, evidence-expired (+16 more). _Uses:_ contactEligibility, evidenceEligibility, suppressionLookup, sendIdempotencyKey, normalizeCountry, normalizeCountryList, resolveRecipientTimeZone (+4 more). _Touches:_ the database (list, getSettings, findOne).
 - Inner helpers: `detectUnsupportedClaims`, `sameAuthorityValue`, `readDurableAuthority` (Re-read the campaign that authorizes this send. Fails closed on every path where the answer is not knowable: no store, no campaig…), `ownerBurdenDescription`, `reversibleNextStep`, `malformedReceipt`, `computeActionIdentity` (A stable per-logical-send id (idempotencyKey) can and should stay the same across retries. actionIdentity is different on purpose…).
 
 ## [`src/free-first-outreach-router.mjs`](../../src/free-first-outreach-router.mjs)
@@ -87,8 +89,10 @@ Exact-digest one-use dispatch of a frozen prospect send effect with revalidation
 
 _351 lines · nothing starts it yet · tested by frozen-prospect-effect-receipt-durability.test.mjs, frozen-prospect-effect-runtime.test.mjs_
 
-- `verifyFrozenProspectAuthorization({ record, digest, participants, secret, now })` (line 24): Checks frozen prospect authorization. _Gives back:_ ok, authorizationDigest, effectCap. _Reason codes and errors:_ authorization-record-missing-or-invalid, authorization-signature-invalid, authorization-cap-or-approver-invalid, authorization-expired, authorization-outlives-effect.
-- `executeFrozenProspectEffect({ store, digest, secret, approvalSecret, approverId, encryptionKey, validate, dispatch, now, thresholds, canaryMinGapSeconds })` (line 89): Runs frozen prospect effect. _Answers:_ DISPATCHING, UNCERTAIN, ACCEPTED, UNKNOWN, RECEIPT_PERSISTENCE_RECONCILIATION_REQUIRED, SENT, LEDGER_RECONCILIATION_REQUIRED (+8 more). _Reason codes and errors:_ frozen-effect-digest-invalid, frozen-effect-secret-unavailable, canonical-approval-signing-not-configured, smtp-encryption-key-unavailable, canonical-validation-or-provider-adapter-unavailable, frozen-effect-snapshot-unavailable, frozen-effect-digest-does-not-match-snapshot (+23 more). _Uses:_ openSmtpAccountCredential. _Touches:_ the database (getSettings, transaction).
+The one-message path built in October. It is tied to a single recipient and a single sender in the code, so it cannot be reused for anyone else without changing it.
+
+- `verifyFrozenProspectAuthorization({ record, digest, participants, secret, now })` (line 24): Checks the signed permission for that one message. _Gives back:_ ok, authorizationDigest, effectCap. _Reason codes and errors:_ authorization-record-missing-or-invalid, authorization-signature-invalid, authorization-cap-or-approver-invalid, authorization-expired, authorization-outlives-effect.
+- `executeFrozenProspectEffect({ store, digest, secret, approvalSecret, approverId, encryptionKey, validate, dispatch, now, thresholds, canaryMinGapSeconds })` (line 89): Validates again, reserves, sends once, and records the result. Refuses any recipient other than the one written in the code. _Answers:_ DISPATCHING, UNCERTAIN, ACCEPTED, UNKNOWN, RECEIPT_PERSISTENCE_RECONCILIATION_REQUIRED, SENT, LEDGER_RECONCILIATION_REQUIRED (+8 more). _Reason codes and errors:_ frozen-effect-digest-invalid, frozen-effect-secret-unavailable, canonical-approval-signing-not-configured, smtp-encryption-key-unavailable, canonical-validation-or-provider-adapter-unavailable, frozen-effect-snapshot-unavailable, frozen-effect-digest-does-not-match-snapshot (+23 more). _Uses:_ openSmtpAccountCredential. _Touches:_ the database (getSettings, transaction).
 - Inner helpers: `canonical`, `sha`, `authKey`, `executionKey`, `executionClaimed`, `deny`, `exactEmail`, `safeHexEqual`, `deterministicMessageId`, `makeAuthorization`, `checkPreflight`.
 
 ## [`src/frozen-prospect-effect.mjs`](../../src/frozen-prospect-effect.mjs)
@@ -99,8 +103,8 @@ Validates and durably prepares a frozen prospect effect under advisory lock; nev
 
 _74 lines · nothing starts it yet · tested by frozen-prospect-effect.test.mjs_
 
-- `validateFrozenProspectEffect({ store, digest, secret, run, now, identity, campaign, authorizationVerified })` (line 24): Checks frozen prospect effect. _Gives back:_ ok, frozenEffect, validation, readOnly, sendAuthority. _Reason codes and errors:_ frozen-effect-digest-invalid, frozen-effect-snapshot-unavailable-or-tampered, effect-expired, protected-identity-changed, campaign-lineage-changed, provider-route-not-permitted, material-effect-binding-changed (+1 more). _Touches:_ the database (getSettings).
-- `prepareFrozenProspectEffect({ store, input, secret, run, now, identity, campaign })` (line 45): Prepares frozen prospect effect. _Answers:_ SEALED_IMMUTABLE_SNAPSHOT_ONLY. _Reason codes and errors:_ provider-route-not-permitted, frozen-effect-expiry-or-cap-invalid, frozen-effect-secret-unavailable. _Touches:_ the database (getSettings, transaction).
+- `validateFrozenProspectEffect({ store, digest, secret, run, now, identity, campaign, authorizationVerified })` (line 24): Runs the whole rehearsal again and refuses if anything about the frozen message would differ. _Gives back:_ ok, frozenEffect, validation, readOnly, sendAuthority. _Reason codes and errors:_ frozen-effect-digest-invalid, frozen-effect-snapshot-unavailable-or-tampered, effect-expired, protected-identity-changed, campaign-lineage-changed, provider-route-not-permitted, material-effect-binding-changed (+1 more). _Touches:_ the database (getSettings).
+- `prepareFrozenProspectEffect({ store, input, secret, run, now, identity, campaign })` (line 45): Freezes one ready message, sealed and stored once. _Answers:_ SEALED_IMMUTABLE_SNAPSHOT_ONLY. _Reason codes and errors:_ provider-route-not-permitted, frozen-effect-expiry-or-cap-invalid, frozen-effect-secret-unavailable. _Touches:_ the database (getSettings, transaction).
 - Inner helpers: `canonical`, `sha`, `key`, `seal`, `requireSecret`, `deny`, `authentic`.
 
 ## [`src/gmail.mjs`](../../src/gmail.mjs)
@@ -128,7 +132,7 @@ Dispatches outreach only through the outreach launch gate. **For:** Governed sen
 _125 lines · runs in the server or worker · tested by governed-outreach-dispatch.test.mjs_
 
 - `GOVERNED_OUTREACH_DISPATCH_VERSION` (line 4) = "uberbond.governed-outreach-dispatch.v1".
-- `dispatchGovernedOutreach({ launchDecision, authorization, message, transportAdapter, idempotencyKey, now })` (line 33): Sends out governed outreach. _Answers:_ DISPATCH_OUTCOME_UNCERTAIN, PROVIDER_CONFIRMED_SEND. _Reason codes and errors:_ ready-launch-decision-required, launch-decision-id-required, message-recipient-required, message-campaign-required, message-subject-required, message-body-required, authorization-recipient-mismatch (+5 more). _Uses:_ OUTREACH_LAUNCH_STATES.
+- `dispatchGovernedOutreach({ launchDecision, authorization, message, transportAdapter, idempotencyKey, now })` (line 33): Sends one message through a given sender only with a ready launch decision and a matching, unexpired permission. Anything without a clear receipt is called uncertain and never repeated. _Answers:_ DISPATCH_OUTCOME_UNCERTAIN, PROVIDER_CONFIRMED_SEND. _Reason codes and errors:_ ready-launch-decision-required, launch-decision-id-required, message-recipient-required, message-campaign-required, message-subject-required, message-body-required, authorization-recipient-mismatch (+5 more). _Uses:_ OUTREACH_LAUNCH_STATES.
 - Inner helpers: `sha256`, `clean`, `failure`, `authorizationValid`.
 
 ## [`src/outbound-operator-summary.mjs`](../../src/outbound-operator-summary.mjs)
@@ -149,11 +153,11 @@ _327 lines · runs in the server or worker · tested by outbound-route-package.m
 
 - `OUTBOUND_SEND_AUTHORIZATION_VERSION` (line 11) = "uberbond.outbound-send-authorization.v1".
 - `OUTBOUND_EMERGENCY_STOP_ENV` (line 12) = "OUTBOUND_EMERGENCY_STOP".
-- `canonicalRecipientKey(value)` (line 33): Canonical recipient key (16 lines, pure calculation).
-- `outboundMessageDigest(message)` (line 67): Digest over every field the transport receives, minus the authorization block itself. It previously covered only from, to, subject and body, so replyTo, fromName or listUnsubscribe could change after approval. An approval now binds the exact bytes and headers that will leave.
-- `decideOutboundSend(input)` (line 234): _Answers:_ ALLOW, NO_SEND. _Reason codes and errors:_ authorization-evaluation-threw, input-not-object, campaign-id-missing, message-malformed, message-text-body-mismatch, sender-identity-unverified, sender-identity-mismatch (+35 more).
+- `canonicalRecipientKey(value)` (line 33): Makes one key from all spellings of an address, including `name+tag` and dots in Gmail.
+- `outboundMessageDigest(message)` (line 67): Fingerprint of everything the mail server will receive.
+- `decideOutboundSend(input)` (line 234): The last check before a bought mailbox: about thirty separate requirements, all must pass. An emergency switch in the settings beats everything. _Answers:_ ALLOW, NO_SEND. _Reason codes and errors:_ authorization-evaluation-threw, input-not-object, campaign-id-missing, message-malformed, message-text-body-mismatch, sender-identity-unverified, sender-identity-mismatch (+35 more).
 - `OUTBOUND_AUTHORIZATION_PACKAGE_MISSING` (line 262) = "OUTBOUND_AUTHORIZATION_PACKAGE_MISSING". Live-route gate. Every route that can open a credential, build a transport or reach a provider calls one of the helpers below before that boundary. A missing package and an insufficient package both return REFUSED with explicit reason codes and cross no effect boundary. Nothing here creates an approval: a route can only forward one that a caller supplied, and the decision still binds the exact final bytes.
-- `refuseOutboundRoute(reasonCodes, decisionDigest)` (line 264): _Answers:_ REFUSED.
+- `refuseOutboundRoute(reasonCodes, decisionDigest)` (line 264): The standard "refused, nothing was called" answer. _Answers:_ REFUSED.
 - `buildOutboundSendInput({ account, message, consentVerifier })` (line 278): The decision input for one outbound message. It mirrors the builder used by dispatchSmtpFleetAccount: only the fields named in message.authorization are read, the provider flags are true only when the caller and the account's own route both say so, and the whole outbound message minus its authorization block is bound by digest.
 - `gateOutboundRoute({ account, message, consentVerifier, routeProvider })` (line 301): Pre-effect gate for one exact outbound message from one account. Returns null only when decideOutboundSend allows it. routeProvider names the provider branch the caller will actually execute. The package model admits only smtp-relay, so a Gmail or Postal branch refuses even when the package is otherwise complete. Binding the branch stops an SMTP package from authorizing a different provider call. _Answers:_ ALLOW. _Reason codes and errors:_ smtp-relay, provider-not-smtp-relay, authorization-input-threw.
 - `outboundAuthorizationPackageRefusal(authorization)` (line 313): Presence check for a route that cannot yet name its account or message. It reads no field of the package.

@@ -48,10 +48,16 @@ Run `npm run repo:index` after changing files. When a step ships, mark it done i
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 2.6k |
+| [code-1.md](code-1.md) | every function explained | 2.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 4.5k |
 | [data-1.md](data-1.md) | settings, data, assets | 2.6k |
+
+Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 41 are explained in words, 4 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+
+## Connections
+
+- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md).
 
 ## Handles
 

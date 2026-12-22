@@ -1,0 +1,11 @@
+Local speech recognisers, same 44 utterances (app's Supertonic voice + light noise, 16 kHz), sherpa-onnx 2.0.3 (the app's runtime),
+host x86 CPU. Word error after the app's MedTranscript.correct(); numbers counted fairly. Synthetic voice, small sets: +/-5 points.
+
+                         held-out 20   tuning 24   drug-heavy 8   per question (4 thr / 2 thr)   size
+Moonshine tiny (1.2.4)      16.7 %        9.4 %       11.1 %        163 ms / 130 ms              44 MB
+Parakeet TDT 0.6B v2 int8   16.7 %        4.3 %        4.4 %        498 ms / 603 ms             660 MB   <- 1.2.5 final transcript
+Whisper large-v3-turbo int8 12.1 %        9.4 %        4.4 %       2540 ms / -                  1.0 GB   (too slow to feel instant)
+Raw (no correction), drug-heavy 8: Moonshine 42.2 %, Parakeet 17.8 %, Whisper turbo 4.4 %.
+Held-out residuals for Parakeet/Whisper are mostly formatting ("mm" for millimoles, "EGFR" vs "e-G-F-R"), not wrong drugs or doses.
+Phone timing not measured (no OnePlus 15 here). 1.2.5 keeps Moonshine for barge-in/commands and as fallback.
+Run: asr_compare_synth.py <assets> <wavdir> ; asr_compare_run.py <wavdir>/items.json {moonshine|parakeet|whisper-turbo} <threads> <out.json>

@@ -1,0 +1,60 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 38cb90e..9fcaa2f 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 11   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.2-oneplus"
++        versionCode = 12   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.3-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/KeepAliveGuide.kt b/app/src/main/java/com/medsnap/app/KeepAliveGuide.kt
+index 39e5a5d..937c802 100644
+--- a/app/src/main/java/com/medsnap/app/KeepAliveGuide.kt
++++ b/app/src/main/java/com/medsnap/app/KeepAliveGuide.kt
+@@ -86,6 +86,13 @@ object KeepAliveGuide {
+             sp.edit().putBoolean("ka_auto", true).apply()
+             AUTOSTART.any { (p, c) -> openComponent(a, p, c) } || details()
+         }
++        // Android 11+ "Pause app activity if unused" (ColorOS: App info -> same switch): after some weeks without use it
++        // takes back camera + microphone and stops the app, so a hands-free snap would silently do nothing.
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
++            row("Never pause MedSnap if unused", runCatching { a.packageManager.isAutoRevokeWhitelisted }.getOrNull(),
++                "App info → turn OFF \"Pause app activity if unused\" (or \"Manage app if unused\"). Otherwise Android can take back camera and microphone after a few weeks.") {
++                open(a, Intent("android.intent.action.AUTO_REVOKE_PERMISSIONS", Uri.parse("package:${a.packageName}"))) || details()
++            }
+         row("Notifications on", notificationsOn(a), "The lock-screen controls and the answer text live in the notification.") {
+             open(a, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) || details()
+         }
+diff --git a/app/src/main/java/com/medsnap/app/SnapService.kt b/app/src/main/java/com/medsnap/app/SnapService.kt
+index 2993795..92d15eb 100644
+--- a/app/src/main/java/com/medsnap/app/SnapService.kt
++++ b/app/src/main/java/com/medsnap/app/SnapService.kt
+@@ -1224,6 +1224,9 @@ E. Posterior descending artery""".trim()
+         val unrestricted = runCatching { pm.isIgnoringBatteryOptimizations(packageName) }.getOrDefault(false)
+         val bgRestricted = runCatching { getSystemService(android.app.ActivityManager::class.java).isBackgroundRestricted }.getOrDefault(false)
+         line("  battery: ${if (unrestricted && !bgRestricted) "unrestricted ✓" else "RESTRICTED: ColorOS may freeze MedSnap with the screen off (Settings → Keep MedSnap alive)"}")
++        if (Build.VERSION.SDK_INT >= 30) runCatching {
++            line("  pause if unused: ${if (packageManager.isAutoRevokeWhitelisted) "off ✓" else "ON: after weeks unused Android may take back camera/mic (Settings → Keep MedSnap alive)"}")
++        }
+         runCatching {
+             val st = pm.currentThermalStatus
+             val head = if (Build.VERSION.SDK_INT >= 30) pm.getThermalHeadroom(10) else Float.NaN
+diff --git a/app/src/main/res/layout/dialog_settings.xml b/app/src/main/res/layout/dialog_settings.xml
+index 960c0b5..b88b665 100644
+--- a/app/src/main/res/layout/dialog_settings.xml
++++ b/app/src/main/res/layout/dialog_settings.xml
+@@ -10,7 +10,7 @@
+         <Button android:id="@+id/tuneUp" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:text="Tune-up: measure + tune to this phone (~20 s)"/>
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"
+-            android:text="Point the camera at a page and connect your earpiece first: it times your real setup.\nOnePlus Plus Key: in a key-mapper app, map it to the shortcut “MedSnap: Snap” (or action com.medsnap.app.SNAP)."/>
++            android:text="Point the camera at a page and connect your earpiece first: it times your real setup.\nOnePlus 15 Plus Key: ColorOS can\'t send it to other apps by itself. Install the free open-source “Plus Key” app (github.com/hiddemoens/PlusKey, tested on OnePlus 15 / Android 17), and set single press → app shortcut “Snap” (MedSnap Final). Long-press the app icon also shows Snap and Hush."/>
+         <Button android:id="@+id/connectOr" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:layout_marginTop="8dp" android:text="Connect OpenRouter (sign in, no typing)"/>
+         <TextView android:id="@+id/keyStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"/>

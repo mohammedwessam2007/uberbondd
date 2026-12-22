@@ -1,0 +1,98 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 7ab23b0..b733246 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 13   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.4-oneplus"
++        versionCode = 14   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.5-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/medsnap/app/Conversation.kt b/app/src/main/java/com/medsnap/app/Conversation.kt
+index 14f032a..e03c9e6 100644
+--- a/app/src/main/java/com/medsnap/app/Conversation.kt
++++ b/app/src/main/java/com/medsnap/app/Conversation.kt
+@@ -61,6 +61,17 @@ class Conversation(
+ 
+     @Synchronized fun stop() { running = false; thread?.let { runCatching { it.join(1500) } }; thread = null }
+ 
++    /**
++     * NVIDIA Parakeet TDT 0.6B (int8, 660 MB) for the FINAL transcript of each question. Measured on the same audio
++     * (tools/medsnap-bench/asr_compare_1.2.5.txt): drug-heavy questions 11-20 % -> 4-7 % words wrong after correction,
++     * ~0.5 s per question on 2-4 host CPU threads. Moonshine stays for barge-in and commands (0.13 s) and is the
++     * fallback while Parakeet loads (a few seconds, once per app process) or if it ever fails.
++     */
++    private fun precise(): OfflineRecognizer? {
++        Parakeet.rec?.let { return it }
++        Parakeet.load(ctx); return null
++    }
++
+     private fun decode(asr: OfflineRecognizer, samples: FloatArray): String {
+         val pad = FloatArray(4800) { ((Math.random() - 0.5) * 0.008).toFloat() }   // 0.3 s of room noise each side
+         val s = asr.createStream()
+@@ -86,6 +97,7 @@ class Conversation(
+         }.getOrNull()
+         if (vad == null || asr == null) { vad?.release(); asr?.release(); available = false; running = false; return }
+         lexicon.size  // load off the main thread
++        Parakeet.load(ctx)  // starts loading now so it is ready by the first question
+ 
+         val minBuf = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+         val rec = runCatching {
+@@ -137,7 +149,10 @@ class Conversation(
+                     }
+                 } else if (inSpeech) {   // utterance ended (VAD saw 0.35 s of silence)
+                     inSpeech = false
+-                    val raw = decode(asr, utt.copyOf(uttLen))
++                    val samples = utt.copyOf(uttLen)
++                    // final words: the accurate medical recogniser when it is loaded, else (or on any failure) Moonshine
++                    val raw = precise()?.let { pk -> runCatching { decode(pk, samples) }.getOrNull()?.takeIf { it.isNotBlank() } }
++                        ?: decode(asr, samples)
+                     val text = MedTranscript.correct(raw, pageTerms, lexicon)
+                     lastHeard = text
+                     if (text.isNotBlank() && (!heardWhileSpeaking || bargedIn) && !isEcho(raw)) onUtterance(text)
+@@ -165,3 +180,26 @@ class Conversation(
+         return heard.count { it in said } >= (heard.size * 0.6f)
+     }
+ }
++
++/** Loaded once per process on its own thread; never released (re-loading 660 MB per conversation would cost seconds). */
++object Parakeet {
++    @Volatile var rec: OfflineRecognizer? = null; private set
++    @Volatile private var loading = false
++    @Volatile var failed = false; private set
++    @Synchronized fun load(ctx: android.content.Context) {
++        if (rec != null || loading || failed) return
++        loading = true
++        val app = ctx.applicationContext
++        Thread({
++            rec = runCatching {
++                OfflineRecognizer(app.assets, OfflineRecognizerConfig(
++                    featConfig = FeatureConfig(16000, 80),
++                    modelConfig = OfflineModelConfig(
++                        transducer = OfflineTransducerModelConfig(encoder = "asr_pk/encoder.int8.onnx",
++                            decoder = "asr_pk/decoder.int8.onnx", joiner = "asr_pk/joiner.int8.onnx"),
++                        tokens = "asr_pk/tokens.txt", modelType = "nemo_transducer", numThreads = 4, provider = "cpu")))
++            }.getOrNull()
++            failed = rec == null; loading = false
++        }, "parakeet-load").apply { priority = Thread.NORM_PRIORITY - 1; isDaemon = true }.start()
++    }
++}
+diff --git a/app/src/test/java/com/medsnap/app/ManifestTest.kt b/app/src/test/java/com/medsnap/app/ManifestTest.kt
+index 7c4bd37..9bde50e 100644
+--- a/app/src/test/java/com/medsnap/app/ManifestTest.kt
++++ b/app/src/test/java/com/medsnap/app/ManifestTest.kt
+@@ -17,7 +17,8 @@ class ManifestTest {
+         assertEquals("every asset listed, nothing extra", onDisk, man.keys().asSequence().toSet())
+         for (k in man.keys()) {
+             val f = File(base, k)
+-            val h = MessageDigest.getInstance("SHA-256").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
++            val md = MessageDigest.getInstance("SHA-256"); f.inputStream().use { i -> val buf = ByteArray(1 shl 20); while (true) { val n = i.read(buf); if (n < 0) break; md.update(buf, 0, n) } }
++            val h = md.digest().joinToString("") { "%02x".format(it) }
+             assertEquals(k, man.getJSONObject(k).getString("sha256"), h)
+             assertEquals(k, man.getJSONObject(k).getLong("bytes"), f.length())
+         }

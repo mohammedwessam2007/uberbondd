@@ -1,0 +1,448 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 4097ca5..38cb90e 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -19,8 +19,8 @@ android {
+         // ACCESS_LOCAL_NETWORK runtime permission for the Wi-Fi camera (apps below 37 get it implicitly) and (2) need a
+         // while-in-use foreground service for every background sound. Bump only together with both changes.
+         targetSdk = 35
+-        versionCode = 10   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
+-        versionName = "1.2.1-oneplus"
++        versionCode = 11   // above every historical build (2.0 = 5, OMEGA = 7, 1.1-final = 8)
++        versionName = "1.2.2-oneplus"
+         if (!upgradeBuild) applicationIdSuffix = ".sxs"
+         manifestPlaceholders["appLabel"] = if (upgradeBuild) "MedSnap" else "MedSnap Final"
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 485aecf..e0f8697 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -58,6 +58,13 @@
+                 <category android:name="android.intent.category.LAUNCHER" />
+             </intent-filter>
+             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++            <!-- "Back to MedSnap" button on the OpenRouter sign-in success page: only brings the app to the front, reads no data -->
++            <intent-filter>
++                <action android:name="android.intent.action.VIEW" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <category android:name="android.intent.category.BROWSABLE" />
++                <data android:scheme="${applicationId}" android:host="connected" />
++            </intent-filter>
+         </activity>
+ 
+         <!-- Invisible trigger for shortcuts / OnePlus Plus Key mappers / Tasker: snap or hush, no screen -->
+diff --git a/app/src/main/java/com/medsnap/app/DeepSeekClient.kt b/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
+index a548d8a..e3b5ba8 100644
+--- a/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
++++ b/app/src/main/java/com/medsnap/app/DeepSeekClient.kt
+@@ -72,6 +72,11 @@ class AnswerStream(val key: String) {
+ class DeepSeekClient(private val prefs: Prefs) {
+ 
+     companion object {
++        /** The key may only travel encrypted, or to this phone itself (e.g. a local proxy). */
++        fun isKeySafe(base: String): Boolean {
++            val u = base.trim().toHttpUrlOrNull() ?: return true   // malformed: the request builder reports "Bad base URL"
++            return u.isHttps || u.host == "localhost" || u.host == "127.0.0.1" || u.host == "::1"
++        }
+         private val CONVO = """
+ This is a live spoken conversation; the user talks back. Their words come from on-device speech recognition and may
+ be misheard (drug names especially): interpret charitably from context, never comment on the transcription.
+@@ -235,10 +240,7 @@ ${prefs.extra}
+         return stream
+     }
+ 
+-    internal fun keySafe(base: String): Boolean {
+-        val u = base.trim().toHttpUrlOrNull() ?: return true   // malformed: the request builder reports "Bad base URL"
+-        return u.isHttps || u.host == "localhost" || u.host == "127.0.0.1" || u.host == "::1"
+-    }
++    internal fun keySafe(base: String) = isKeySafe(base)
+ 
+     private val timer = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "llm-hedge").apply { isDaemon = true } }
+ 
+diff --git a/app/src/main/java/com/medsnap/app/MainActivity.kt b/app/src/main/java/com/medsnap/app/MainActivity.kt
+index 07dda30..3e75937 100644
+--- a/app/src/main/java/com/medsnap/app/MainActivity.kt
++++ b/app/src/main/java/com/medsnap/app/MainActivity.kt
+@@ -100,6 +100,7 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+ 
+     override fun onNewIntent(intent: Intent) {
+         super.onNewIntent(intent)
++        if (intent.action == Intent.ACTION_VIEW) return     // "Back to MedSnap" from the sign-in page: just come to the front
+         if (intent.getBooleanExtra(EXTRA_TOGGLE, false) && SnapService.running && svc != null) { powerOff(); moveTaskToBack(true) }
+         else if (!SnapService.running) requestAndStart()
+     }
+@@ -177,6 +178,12 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+         v.findViewById<View>(R.id.keepAlive).setOnClickListener { KeepAliveGuide.show(this) }
+         v.findViewById<View>(R.id.phoneCheck).setOnClickListener { DeviceCheck.show(this) }
+         val key = v.findViewById<EditText>(R.id.key).apply { setText(prefs.apiKey) }
++        val keyStatus = v.findViewById<TextView>(R.id.keyStatus).apply {
++            text = if (prefs.apiKey.isBlank()) "No AI key yet: tap Connect OpenRouter." else "AI key saved (not shown)."
++        }
++        v.findViewById<View>(R.id.connectOr).setOnClickListener {
++            connectOpenRouter { k -> key.setText(k); keyStatus.text = "Connected to OpenRouter: key saved and tested." }
++        }
+         val model = v.findViewById<EditText>(R.id.model).apply { setText(prefs.model) }
+         val base = v.findViewById<EditText>(R.id.baseUrl).apply { setText(prefs.baseUrl) }
+         v.findViewById<RadioButton>(if (prefs.arabic) R.id.langAr else R.id.langEn).isChecked = true
+@@ -218,7 +225,10 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+         rate.progress = ((prefs.rate - 0.6f) / 0.07f).toInt().coerceIn(0, 20)
+         rateLbl.text = "Speech speed: %.2fx".format(r2f(rate.progress))
+         fun save() {
+-            prefs.apiKey = key.text.toString(); prefs.model = model.text.toString().ifBlank { Prefs.DEFAULT_MODEL }
++            // trim: a pasted key often carries a space or line break, which the server rejects
++            val typed = key.text.toString().trim().filterNot { it.isWhitespace() }
++            val keyChanged = typed != prefs.apiKey
++            prefs.apiKey = typed; prefs.model = model.text.toString().ifBlank { Prefs.DEFAULT_MODEL }
+             prefs.baseUrl = base.text.toString().ifBlank { Prefs.DEFAULT_BASE }
+             // a key pasted for the "other" provider: follow the key, it's the thing the user just changed
+             val k = prefs.apiKey
+@@ -238,6 +248,7 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+             prefs.wifiCamRotation = rotIds.entries.firstOrNull { v.findViewById<RadioButton>(it.value).isChecked }?.key ?: 0
+             prefs.headsetMic = headsetMic.isChecked
+             prefs.wifiCamSsid = wifiSsid.text.toString(); prefs.wifiCamPass = wifiPass.text.toString()
++            if (keyChanged && typed.isNotEmpty()) testKeyNow()
+         }
+         val dlg = AlertDialog.Builder(this).setTitle("MedSnap settings").setView(v)
+             .setPositiveButton("Save") { _, _ -> save(); applySettings() }
+@@ -284,4 +295,56 @@ class MainActivity : AppCompatActivity(), SnapService.Listener {
+     }
+ 
+     private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
++
++    // ---------------- AI key: OpenRouter sign-in + immediate test ----------------
++
++    @Volatile private var connecting: Thread? = null
++
++    private fun tell(title: String, msg: String) {
++        if (isFinishing || isDestroyed) { Toast.makeText(applicationContext, msg, Toast.LENGTH_LONG).show(); return }
++        AlertDialog.Builder(this).setTitle(title).setMessage(msg).setPositiveButton("OK", null).show()
++    }
++
++    /** A typed / pasted key is tested at once, so a wrong key is never discovered in the middle of studying. */
++    private fun testKeyNow() {
++        val k = prefs.apiKey; val base = prefs.baseUrl
++        Thread {
++            val problem = OpenRouterConnect().test(k, base)
++            runOnUiThread {
++                if (problem == null) toast("AI key tested: it works")
++                else tell("AI key problem", "The key you entered did not work: $problem.\n\nTap Connect OpenRouter in Settings to set it up without typing.")
++            }
++        }.apply { isDaemon = true }.start()
++    }
++
++    /** OpenRouter's official sign-in (OAuth PKCE): the key is created on the user's account and never typed or shown. */
++    private fun connectOpenRouter(onKey: (String) -> Unit) {
++        if (connecting?.isAlive == true) { toast("Waiting for the OpenRouter sign-in in your browser"); return }
++        val c = OpenRouterConnect()
++        val pkce = OpenRouterConnect.newPkce(); val state = OpenRouterConnect.newState()
++        val cb = runCatching { OpenRouterConnect.Callback(state, "$packageName://connected") }
++            .getOrElse { tell("Couldn't start sign-in", "${it.message}"); return }
++        val opened = runCatching {
++            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(c.authUrl(pkce, cb.port, state))).addCategory(Intent.CATEGORY_BROWSABLE))
++        }.isSuccess
++        if (!opened) { cb.close(); tell("No web browser", "Install or enable a web browser (e.g. Chrome), then try again."); return }
++        connecting = Thread {
++            val got = cb.use { it.await() }.mapCatching { code -> c.exchange(code, pkce).getOrThrow() }
++            val k = got.getOrNull()
++            val problem = if (k != null) c.test(k) else got.exceptionOrNull()?.message ?: "unknown error"
++            if (k != null) {               // save even if the test can't run right now: the key came straight from OpenRouter
++                prefs.apiKey = k; prefs.baseUrl = Prefs.DEFAULT_BASE
++                if (!prefs.model.contains('/')) prefs.model = Prefs.DEFAULT_MODEL
++            }
++            runOnUiThread {
++                when {
++                    k != null && problem == null -> { onKey(k); applySettings()
++                        tell("Connected", "MedSnap is connected to your OpenRouter account. The key was saved on this phone and tested: it works.") }
++                    k != null -> { onKey(k); applySettings()
++                        tell("Connected, with a warning", "The key was saved, but the test said: $problem.") }
++                    else -> tell("Not connected", "OpenRouter sign-in did not finish: $problem.\n\nTap Connect OpenRouter to try again.")
++                }
++            }
++        }.apply { isDaemon = true; start() }
++    }
+ }
+diff --git a/app/src/main/java/com/medsnap/app/OpenRouterConnect.kt b/app/src/main/java/com/medsnap/app/OpenRouterConnect.kt
+new file mode 100644
+index 0000000..700a345
+--- /dev/null
++++ b/app/src/main/java/com/medsnap/app/OpenRouterConnect.kt
+@@ -0,0 +1,160 @@
++package com.medsnap.app
++
++import okhttp3.MediaType.Companion.toMediaType
++import okhttp3.OkHttpClient
++import okhttp3.Request
++import okhttp3.RequestBody.Companion.toRequestBody
++import org.json.JSONObject
++import java.net.InetAddress
++import java.net.InetSocketAddress
++import java.net.ServerSocket
++import java.net.Socket
++import java.net.URLDecoder
++import java.net.URLEncoder
++import java.security.MessageDigest
++import java.security.SecureRandom
++import java.util.Base64
++import java.util.concurrent.TimeUnit
++
++/**
++ * "Connect OpenRouter": OpenRouter's official OAuth PKCE sign-in, so the key is created on the user's own account and
++ * handed straight to the app. Nobody types, copies or sees it.
++ *
++ *   app: random verifier -> SHA-256 challenge -> listens on this phone only (localhost) -> opens openrouter.ai/auth
++ *   user: signs in, taps Authorize -> browser is sent to http://localhost:PORT/callback?code=...
++ *   app: checks the state, exchanges code + verifier over HTTPS for the key, then tests the key before saving it.
++ *
++ * If ColorOS freezes MedSnap while the browser is in front, the phone still accepts the browser's connection and
++ * holds the request; MedSnap reads it the moment it is back in front (the code is valid for 10 minutes).
++ */
++class OpenRouterConnect(
++    private val api: String = "https://openrouter.ai/api/v1",
++    private val site: String = "https://openrouter.ai",
++    private val http: OkHttpClient = OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS)
++        .readTimeout(20, TimeUnit.SECONDS).followSslRedirects(false).build(),
++) {
++    class Pkce(val verifier: String, val challenge: String)
++
++    companion object {
++        private val b64 = Base64.getUrlEncoder().withoutPadding()
++        fun challengeOf(verifier: String): String =
++            b64.encodeToString(MessageDigest.getInstance("SHA-256").digest(verifier.toByteArray(Charsets.US_ASCII)))
++        fun newPkce(rnd: SecureRandom = SecureRandom()): Pkce {
++            val v = b64.encodeToString(ByteArray(32).also { rnd.nextBytes(it) })   // 43 chars, RFC 7636 range
++            return Pkce(v, challengeOf(v))
++        }
++        fun newState(rnd: SecureRandom = SecureRandom()): String = b64.encodeToString(ByteArray(16).also { rnd.nextBytes(it) })
++        private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
++        const val TIMEOUT_MS = 10 * 60 * 1000          // OpenRouter codes expire after 10 minutes
++    }
++
++    fun authUrl(p: Pkce, port: Int, state: String) =
++        "$site/auth?callback_url=${enc("http://localhost:$port/callback")}&code_challenge=${p.challenge}" +
++            "&code_challenge_method=S256&key_label=${enc("MedSnap")}&state=${enc(state)}"
++
++    /**
++     * Listens on this phone's loopback only (IPv4 and, when available, IPv6 on the same port: browsers may try either
++     * for "localhost"). Nothing outside the phone can reach it.
++     */
++    class Callback(private val expectedState: String, private val backLink: String? = null) : AutoCloseable {
++        private val v4 = ServerSocket().apply { reuseAddress = true; bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), 0)) }
++        private val v6: ServerSocket? = runCatching {
++            ServerSocket().apply { reuseAddress = true; bind(InetSocketAddress(InetAddress.getByName("::1"), v4.localPort)) }
++        }.getOrNull()
++        val port: Int get() = v4.localPort
++        @Volatile private var result: Result<String>? = null
++        private val lock = Object()
++
++        init { listOfNotNull(v4, v6).forEach { s -> Thread({ acceptLoop(s) }, "or-callback").apply { isDaemon = true }.start() } }
++
++        private fun acceptLoop(server: ServerSocket) {
++            while (!server.isClosed) {
++                val sock = runCatching { server.accept() }.getOrNull() ?: return
++                runCatching { handle(sock) }
++                runCatching { sock.close() }
++            }
++        }
++
++        private fun handle(sock: Socket) {
++            sock.soTimeout = 15_000
++            val line = sock.getInputStream().bufferedReader(Charsets.UTF_8).readLine() ?: return
++            val parsed = parse(line, expectedState)
++            val (status, msg) = when {
++                parsed == null -> "404 Not Found" to "Not a MedSnap sign-in link."
++                parsed.isSuccess -> "200 OK" to "MedSnap is connected. You can go back to MedSnap now."
++                else -> "400 Bad Request" to "MedSnap: ${parsed.exceptionOrNull()?.message}. Go back to MedSnap and try again."
++            }
++            val back = backLink?.let { "<p><a href='$it' style='display:inline-block;padding:16px 24px;background:#1565c0;color:#fff;border-radius:8px;text-decoration:none'>Back to MedSnap</a>" } ?: ""
++            val body = "<!doctype html><meta name=viewport content='width=device-width'><body style='font:20px sans-serif;padding:24px'>$msg$back</body>"
++            val bytes = body.toByteArray(Charsets.UTF_8)
++            sock.getOutputStream().apply {
++                write("HTTP/1.1 $status\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n".toByteArray())
++                write(bytes); flush()
++            }
++            if (parsed != null) synchronized(lock) { if (result == null) { result = parsed; lock.notifyAll() } }
++        }
++
++        /** Blocks until the browser comes back (or the time runs out). */
++        fun await(timeoutMs: Long = TIMEOUT_MS.toLong()): Result<String> {
++            val end = System.currentTimeMillis() + timeoutMs
++            synchronized(lock) {
++                while (result == null) {
++                    val left = end - System.currentTimeMillis()
++                    if (left <= 0) return Result.failure(IllegalStateException("Sign-in timed out"))
++                    lock.wait(left)
++                }
++                return result!!
++            }
++        }
++
++        override fun close() { runCatching { v4.close() }; runCatching { v6?.close() } }
++    }
++
++    /** Exchanges the one-time code for the key (HTTPS only). Never logs the key. */
++    fun exchange(code: String, p: Pkce): Result<String> = runCatching {
++        val body = JSONObject().put("code", code).put("code_verifier", p.verifier).put("code_challenge_method", "S256")
++        val req = Request.Builder().url("$api/auth/keys").post(body.toString().toRequestBody("application/json".toMediaType())).build()
++        http.newCall(req).execute().use { r ->
++            val txt = r.body?.string().orEmpty()
++            if (!r.isSuccessful) error(if (r.code in 400..499) "OpenRouter refused the sign-in code (expired or already used)"
++                else "OpenRouter is not answering properly (error ${r.code})")
++            JSONObject(txt).optString("key").trim().also { require(it.isNotEmpty()) { "OpenRouter sent no key" } }
++        }
++    }
++
++    /**
++     * Tests a key with one free request (OpenRouter /key, or DeepSeek /models). Returns null when it works, otherwise a
++     * short reason. Only sent over https (or to this phone itself).
++     */
++    fun test(key: String, baseUrl: String = api): String? {
++        if (key.isBlank()) return "no key"
++        if (!DeepSeekClient.isKeySafe(baseUrl)) return "AI address must start with https://"
++        val path = if (baseUrl.contains("openrouter.ai") || baseUrl == api) "/key" else "/models"
++        val req = runCatching { Request.Builder().url("${baseUrl.trimEnd('/')}$path").header("Authorization", "Bearer $key").get().build() }
++            .getOrElse { return "bad AI address" }
++        return runCatching {
++            http.newCall(req).execute().use { r ->
++                when {
++                    r.isSuccessful -> null
++                    r.code == 401 || r.code == 403 -> "the key was rejected (wrong or deleted key)"
++                    r.code == 402 -> "the key works but the account has no credit"
++                    else -> "AI service answered ${r.code}"
++                }
++            }
++        }.getOrElse { "no internet connection to the AI service" }
++    }
++}
++
++/** Parses the browser's request line. null = not our callback; failure = our callback but unusable. */
++internal fun parse(requestLine: String, expectedState: String): Result<String>? {
++    val parts = requestLine.split(' ')
++    if (parts.size < 2 || parts[0] != "GET") return null
++    val target = parts[1]
++    if (target.substringBefore('?') != "/callback") return null
++    val q = target.substringAfter('?', "").split('&').filter { it.contains('=') }
++        .associate { URLDecoder.decode(it.substringBefore('='), "UTF-8") to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
++    if (q["state"] != expectedState) return Result.failure(IllegalStateException("sign-in link did not match this request"))
++    val code = q["code"]?.trim().orEmpty()
++    if (code.isEmpty()) return Result.failure(IllegalStateException("sign-in was cancelled"))
++    return Result.success(code)
++}
+diff --git a/app/src/main/res/layout/dialog_settings.xml b/app/src/main/res/layout/dialog_settings.xml
+index 2608ea0..960c0b5 100644
+--- a/app/src/main/res/layout/dialog_settings.xml
++++ b/app/src/main/res/layout/dialog_settings.xml
+@@ -11,6 +11,9 @@
+             android:text="Tune-up: measure + tune to this phone (~20 s)"/>
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"
+             android:text="Point the camera at a page and connect your earpiece first: it times your real setup.\nOnePlus Plus Key: in a key-mapper app, map it to the shortcut “MedSnap: Snap” (or action com.medsnap.app.SNAP)."/>
++        <Button android:id="@+id/connectOr" android:layout_width="match_parent" android:layout_height="wrap_content"
++            android:layout_marginTop="8dp" android:text="Connect OpenRouter (sign in, no typing)"/>
++        <TextView android:id="@+id/keyStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp"/>
+         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="API key (OpenRouter sk-or-… or DeepSeek sk-…)"/>
+         <EditText android:id="@+id/key" android:layout_width="match_parent" android:layout_height="wrap_content"
+             android:inputType="textPassword" android:hint="sk-or-..." android:singleLine="true"/>
+diff --git a/app/src/test/java/com/medsnap/app/OpenRouterConnectTest.kt b/app/src/test/java/com/medsnap/app/OpenRouterConnectTest.kt
+new file mode 100644
+index 0000000..064dab2
+--- /dev/null
++++ b/app/src/test/java/com/medsnap/app/OpenRouterConnectTest.kt
+@@ -0,0 +1,99 @@
++package com.medsnap.app
++
++import okhttp3.mockwebserver.MockResponse
++import okhttp3.mockwebserver.MockWebServer
++import org.json.JSONObject
++import org.junit.Assert.*
++import org.junit.Test
++import java.net.Socket
++
++class OpenRouterConnectTest {
++
++    @Test fun pkceMatchesRfc7636Vector() {
++        assertEquals("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
++            OpenRouterConnect.challengeOf("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"))
++        val p = OpenRouterConnect.newPkce()
++        assertEquals(43, p.verifier.length)
++        assertEquals(OpenRouterConnect.challengeOf(p.verifier), p.challenge)
++        assertNotEquals(p.verifier, OpenRouterConnect.newPkce().verifier)
++    }
++
++    @Test fun authUrlCarriesLocalhostCallbackAndS256() {
++        val p = OpenRouterConnect.newPkce()
++        val u = OpenRouterConnect().authUrl(p, 51423, "st")
++        assertTrue(u, u.startsWith("https://openrouter.ai/auth?"))
++        assertTrue(u, u.contains("callback_url=http%3A%2F%2Flocalhost%3A51423%2Fcallback"))
++        assertTrue(u, u.contains("code_challenge=${p.challenge}") && u.contains("code_challenge_method=S256"))
++        assertTrue(u, u.contains("state=st") && u.contains("key_label=MedSnap"))
++        assertFalse("verifier must never leave the phone before the exchange", u.contains(p.verifier))
++    }
++
++    @Test fun callbackParsing() {
++        assertEquals("abc", parse("GET /callback?code=abc&state=S HTTP/1.1", "S")!!.getOrThrow())
++        assertEquals("a b", parse("GET /callback?state=S&code=a%20b HTTP/1.1", "S")!!.getOrThrow())
++        assertTrue(parse("GET /callback?code=abc&state=X HTTP/1.1", "S")!!.isFailure)   // forged / stale link
++        assertTrue(parse("GET /callback?state=S HTTP/1.1", "S")!!.isFailure)            // user tapped Deny
++        assertNull(parse("GET /favicon.ico HTTP/1.1", "S"))
++        assertNull(parse("POST /callback?code=abc&state=S HTTP/1.1", "S"))
++    }
++
++    private fun hit(port: Int, line: String, host: String = "127.0.0.1"): String = Socket(host, port).use { s ->
++        s.getOutputStream().write("$line\r\nHost: localhost\r\n\r\n".toByteArray()); s.getOutputStream().flush()
++        s.getInputStream().readBytes().toString(Charsets.UTF_8)
++    }
++
++    @Test fun loopbackServerHandsTheCodeToTheApp() {
++        OpenRouterConnect.Callback("S", "com.medsnap.app.sxs://connected").use { cb ->
++            assertTrue(hit(cb.port, "GET /favicon.ico HTTP/1.1").startsWith("HTTP/1.1 404"))
++            val page = hit(cb.port, "GET /callback?code=c0de&state=S HTTP/1.1")
++            assertTrue(page, page.startsWith("HTTP/1.1 200") && page.contains("Back to MedSnap"))
++            assertEquals("c0de", cb.await(2000).getOrThrow())
++        }
++    }
++
++    @Test fun ipv6LoopbackAlsoAnswersWhenAvailable() {
++        OpenRouterConnect.Callback("S").use { cb ->
++            val r = runCatching { hit(cb.port, "GET /callback?code=v6&state=S HTTP/1.1", "::1") }
++            if (r.isSuccess) assertEquals("v6", cb.await(2000).getOrThrow())   // hosts without IPv6 simply skip
++        }
++    }
++
++    @Test fun waitingEndsWithATimeoutNotAHang() {
++        OpenRouterConnect.Callback("S").use { assertTrue(it.await(150).isFailure) }
++    }
++
++    @Test fun exchangeSendsCodeAndVerifierAndReturnsKey() {
++        val server = MockWebServer(); server.start()
++        try {
++            val c = OpenRouterConnect(api = server.url("/api/v1").toString().trimEnd('/'))
++            val p = OpenRouterConnect.newPkce()
++            server.enqueue(MockResponse().setBody("""{"key":"sk-or-v1-test"}"""))
++            assertEquals("sk-or-v1-test", c.exchange("c0de", p).getOrThrow())
++            val req = server.takeRequest()
++            assertEquals("POST", req.method); assertEquals("/api/v1/auth/keys", req.path)
++            val body = JSONObject(req.body.readUtf8())
++            assertEquals("c0de", body.getString("code")); assertEquals(p.verifier, body.getString("code_verifier"))
++            assertEquals("S256", body.getString("code_challenge_method"))
++            server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"Invalid code"}}"""))
++            val e = c.exchange("old", p).exceptionOrNull()!!.message!!
++            assertTrue(e, e.contains("refused"))
++            server.enqueue(MockResponse().setBody("""{}"""))
++            assertTrue(c.exchange("c0de", p).isFailure)                     // no key in the answer: not saved
++        } finally { server.shutdown() }
++    }
++
++    @Test fun keyTestReportsPlainReasons() {
++        val server = MockWebServer(); server.start()
++        try {
++            val c = OpenRouterConnect(api = server.url("/api/v1").toString().trimEnd('/'))
++            server.enqueue(MockResponse().setBody("""{"data":{}}"""))
++            assertNull(c.test("sk-or-good"))
++            val req = server.takeRequest()
++            assertEquals("/api/v1/key", req.path); assertEquals("Bearer sk-or-good", req.getHeader("Authorization"))
++            server.enqueue(MockResponse().setResponseCode(401)); assertTrue(c.test("sk-or-bad")!!.contains("rejected"))
++            server.enqueue(MockResponse().setResponseCode(402)); assertTrue(c.test("sk-or-poor")!!.contains("credit"))
++            assertTrue(c.test("sk-or-x", "http://example.com/v1")!!.contains("https://"))   // never over plain http
++            assertEquals(2 + 1, server.requestCount)                                        // the http one was not sent
++        } finally { server.shutdown() }
++    }
++}

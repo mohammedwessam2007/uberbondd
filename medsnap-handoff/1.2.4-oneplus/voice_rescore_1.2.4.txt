@@ -1,0 +1,16 @@
+Speech -> text after MedTranscript.correct(), re-scored 2026-12-13 (host; same Moonshine recognitions, no new audio).
+Numbers counted fairly ("0.5" == "zero point five"). Synthetic Supertonic voice, not a human voice.
+
+20 held-out medical sentences (voice_result.json)     1.2.3 correct()   1.2.4 correct()
+  raw Moonshine, no correction                           21.7 %            21.7 %
+  + lexicon only (question not about the page)           25.3 %  (worse)   18.7 %
+  + page terms + lexicon (asking about the page)         25.8 %  (worse)   15.7 %
+Tuning set (tools/voice-bench/transcripts.json, 24 utt.)
+  Moonshine + correction                                 19.5 %            16.1 %
+
+Defects fixed: correct() re-tokenised the text, so "0.5 mg" reached the AI as "0 5 mg" and "2-3" as "2 3";
+windows swallowed neighbour words ("allergic to penicillin" -> "allergic penicillin", "Option C: ACE inhibitors" ->
+"option inhibitors"); real words became look-alikes ("intramuscular" -> "intravascular", "metabolic" -> "metabolism").
+Small sets, synthetic voice: treat absolute numbers as +/-5-10 points; the before/after comparison is the point.
+Remaining errors are recognition itself (e.g. "furosemide" -> "who rosemary", "hemoglobin" -> "he moved low been",
+"amoxicillin 500" -> "amoxicillin fired 100"), mostly fixed only when the word is on the page being asked about.

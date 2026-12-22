@@ -1,0 +1,2 @@
+7687702eba4433087dfa7eaba65e8b8aceb8c8113a917d777cc8183486bfa6cf  MedSnap-1.2.1-oneplus.apk
+ad40ec7cc1ebe656ebc6995aa081af640211be9bf9cd9d51437624ed31e1d66f  1.2-to-1.2.1.patch

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/bXybkdC/kEcZqyQuYABsgbSx0p8</id>
+  <title>arXiv Query: search_query=all:"mode collapse" AND all:creativity&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <updated>2026-12-03T17:52:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22mode+collapse%22+AND+all:creativity&amp;start=0&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>22</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01433v1</id>
+    <title>CreativityNeuro: Steering Language Model Weights to Improve Divergent Thinking and Reduce Mode Collapse</title>
+    <updated>2026-07-01T19:54:39Z</updated>
+    <link href="https://arxiv.org/abs/2607.01433v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01433v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Divergent thinking is a crucial aspect of creativity, yet large language models (LLMs) tend to consistently generate similar responses to open-ended questions, in what has been termed the artificial hivemind effect. Here, we introduce CreativityNeuro, a data-free method for enhancing divergent thinking in LLMs via contrastive weight steering. We evaluate our method across multiple creativity assessments and report several main findings. On the Divergent Association Task (DAT), a vocabulary-space creativity test, CreativityNeuro improves performance by up to 14 human percentile points. Next, in a large-scale human evaluation (N=720) on the Alternative Uses Test (AUT) and the Task Task, CreativityNeuro achieves significant improvements in originality, surprise, and creativity, transferring to longer-form and more open-ended tasks. Importantly, we find that across all three tasks, CreativityNeuro demonstrably reduces measures of mode collapse. Moreover, activation steering achieves comparable performance to CreativityNeuro on the DAT, but it does not transfer to the AUT and Task Task, demonstrating the effectiveness of weight-space steering in generalizing to unseen tasks. In conclusion, CreativityNeuro improves divergent thinking and reduces mode collapse without requiring behavioral data, re-training, or gradient-based fine-tuning, providing a straightforward way to enhance LLM performance in creative domains.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T19:54:39Z</published>
+    <arxiv:comment>Accepted at ICML 2026 Workshop on Creativity &amp; Generative AI</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Samuel Schapiro</name>
+    </author>
+    <author>
+      <name>Core Francisco Park</name>
+    </author>
+    <author>
+      <name>Felix Sosa</name>
+    </author>
+    <author>
+      <name>Lav R. Varshney</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.24223v1</id>
+    <title>Language Models are Lazy Poets: Creative Mode Collapse at Scale</title>
+    <updated>2026-10-16T20:45:28Z</updated>
+    <link href="https://arxiv.org/abs/2610.24223v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.24223v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While aligned large language models (LLMs) can successfully complete many creative tasks, their outputs tend to be highly self-similar. Though solutions to this problem of "mode collapse" have been proposed, comprehensive large-scale surveys of the phenomenon in specific textual genres are still lacking. We address this gap through an extensive treatment of LLM mode collapse in poetry. Across 15 poetic forms, 248 subject matter tags, and 16 open-weight models, we generate over 1.1 million poems. To our knowledge, this constitutes the largest corpus of LLM-generated poetry to date. At million-poem scale, we find that LLM poetic vocabularies and rhyming abilities are substantial, but severely underutilized. In other words, LLMs are "lazy" poets: despite possessing large poetic inventories, LLMs over-rely on a small number of words, opening phrases, and rhymes. Further, we find that lexical homogenization differs across models and poetic forms, noting observed rhyming vocabulary is correlated with model size.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T20:45:28Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jacob A. Matthews</name>
+    </author>
+    <author>
+      <name>Sil Hamilton</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.01171v4</id>
+    <title>Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity</title>
+    <updated>2026-07-15T22:07:56Z</updated>
+    <link href="https://arxiv.org/abs/2510.01171v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.01171v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Post-training alignment often reduces LLM diversity, leading to a phenomenon known as mode collapse. Unlike prior work that attributes this effect to algorithmic limitations, we identify a fundamental, pervasive data-level driver: typicality bias in preference data, whereby annotators systematically favor familiar text as a result of well-established findings in cognitive psychology. We formalize this bias theoretically, verify it on preference datasets empirically, and show that it plays a central role in mode collapse. Motivated by this analysis, we introduce Verbalized Sampling, a simple, training-free prompting strategy to circumvent mode collapse. VS prompts the model to verbalize a probability distribution over a set of responses (e.g., "Generate 5 jokes about coffee and their corresponding probabilities"). Comprehensive experiments show that VS significantly improves performance across creative writing (poems, stories, jokes), dialogue simulation, open-ended QA, and synthetic data generation, without sacrificing factual accuracy and safety. For instance, in creative writing, VS increases diversity by 1.6-2.1x over direct prompting. We further observe an emergent trend that more capable models benefit more from VS. In sum, our work provides a new data-centric perspective on mode collapse and a practical inference-time remedy that helps unlock pre-trained generative diversity.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-01T17:55:37Z</published>
+    <arxiv:comment>83 pages, 31 figures, 44 tables. Code is available at https://github.com/CHATS-lab/verbalize-sampling</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jiayi Zhang</name>
+    </author>
+    <author>
+      <name>Simon Yu</name>
+    </author>
+    <author>
+      <name>Derek Chong</name>
+    </author>
+    <author>
+      <name>Anthony Sicilia</name>
+    </author>
+    <author>
+      <name>Michael R. Tomz</name>
+    </author>
+    <author>
+      <name>Christopher D. Manning</name>
+    </author>
+    <author>
+      <name>Weiyan Shi</name>
+    </author>
+  </entry>
+</feed>

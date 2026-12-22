@@ -1,0 +1,60 @@
+{
+  "device": {
+    "name": "OnePlus 15 (ColorOS 17)",
+    "ram_gb": 16,
+    "os_reserved_gb": 5,
+    "flash_read_gbps": null,
+    "flash_read_gbps_assumed": 4.0,
+    "effective_gflops": 300,
+    "storage_free_gb": null
+  },
+  "pocket_ergo": {
+    "comment": "Knobs for the future on-phone Ergo build (Phase 2). budget.py turns these into RAM / storage / speed predictions.",
+    "always_on_bits": 2.5,
+    "hot_expert_bits": 2.5,
+    "cold_expert_bits": 1.5,
+    "hot_expert_fraction": 0.25,
+    "hot_usage_share": 0.6,
+    "keep_experts_per_layer": 128,
+    "experts_per_token": 6,
+    "expert_cache_gb": 3.0,
+    "cache_hit_rate": 0.25,
+    "context_tokens": 32768,
+    "kv_bits": 8,
+    "thermal_derate": 0.6,
+    "typical_thinking_tokens": 3000
+  },
+  "bench": {
+    "dir": "~/pocket-ergo-bench",
+    "file_gb": 8,
+    "chunk_mb": 16,
+    "duration_s": 600,
+    "window_s": 30
+  },
+  "local_model": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    "file": "~/models/local-coder.gguf",
+    "threads": 6,
+    "ctx": 8192,
+    "port": 8080
+  },
+  "router": {
+    "listen_host": "127.0.0.1",
+    "listen_port": 8088,
+    "local_url": "http://127.0.0.1:8080/v1/chat/completions",
+    "remote_url": "https://openrouter.ai/api/v1/chat/completions",
+    "remote_model": "amazon/ergo-1.0",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "price_in_per_m": 1.0,
+    "price_out_per_m": 3.0,
+    "monthly_cap_usd": 5.0,
+    "default_max_tokens_for_estimate": 8000,
+    "escalate_prefix": "/ergo",
+    "force_local_prefix": "/local",
+    "escalate_if_prompt_chars_over": 6000,
+    "escalate_keywords": ["architecture", "refactor the whole", "hard bug", "prove", "design a system"],
+    "fallback_to_local_if_remote_fails": true,
+    "ledger": "~/.pocket-ergo/ledger.jsonl",
+    "timeout_s": 900
+  }
+}

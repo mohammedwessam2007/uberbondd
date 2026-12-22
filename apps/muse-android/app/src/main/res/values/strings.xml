@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_description">Lets the Muse agent read what is on your screen and tap, type and scroll for you when you ask it to do something in another app. Muse only acts while an agent task you started is running. Turn it off here at any time.</string>
+</resources>

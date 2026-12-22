@@ -1,0 +1,5 @@
+maia2_models
+**/chimera_memory.json
+**/chimera_clips.pgn
+__pycache__/
+*.pyc

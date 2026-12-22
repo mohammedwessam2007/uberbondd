@@ -1,0 +1,770 @@
+    CHIMERA  accuracy=80.4% (plain-average 87.1%)  brilliant=0  great=2  best=17  excellent=4  good=3  inaccuracy=3  mistake=2  blunder=1
+    opponent accuracy=84.8% (plain-average 91.2%)  brilliant=0  great=2  best=20  excellent=2  good=3  inaccuracy=1  mistake=2  blunder=1
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: e4 (ply 12)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Nf3 (ply 14)
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: h4 (ply 28)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qxg4 (ply 34)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Rh3 (ply 36)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qc4 (ply 38)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qa2 (ply 40)
+    CLIP ★★★★ POISONED PIECE: Bb2 (ply 50)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kd1 (ply 52)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kd1 (ply 58)
+game 1 chimera=white result=1/2-1/2 plies=63
+    ply 4: skeptic refuted e2e4 (-92)
+    ply 4: a2a3 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -20 (prison)
+    ply 6: d2d4 ['anti_theory', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'pawn_storm', 'specialty_absent', 'trap_ev'] verified -39 (prison)
+    ply 8: d4d5 ['anti_theory', 'blind_side', 'complexity', 'discovered', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'pawn_storm', 'relentless', 'specialty_absent', 'trap_ev'] verified -60 (prison)
+    ply 10: architect plan -> kingside
+    ply 10: f2e3 ['anti_symmetry', 'anti_theory', 'complexity', 'deformed_structure', 'doubled_opener', 'heresy', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'pawn_retention', 'relentless', 'trap_ev'] verified -74 (prison)
+    ply 12: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 14: g1f3 ['anti_theory', 'bait', 'complexity', 'development', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'trap_ev'] verified -67 (prison)
+    ply 14: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 16: GOVERNOR b2d4 spends 10.8 win% (accuracy 94.8% vs target 82.4%) want 16.3 from 43% ratio 0.55
+    ply 18: skeptic refuted e4e5 (-365)
+    ply 18: d4b2 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'loose_pieces', 'mobility', 'relentless', 'retreat_any', 'shuffle'] verified -196 (prison)
+    ply 20: d1d3 ['anti_theory', 'back_rank', 'calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'trap_density', 'trap_ev'] verified -273 (prison)
+    ply 22: b1d2 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'only_move', 'relentless', 'trap_density', 'trap_ev'] verified -321 (prison)
+    ply 28: h2h4 ['blind_side', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'magic', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'plan', 'trap_density', 'trap_ev'] verified -319 (prison)
+    ply 28: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 34: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 36: POINT OF NO RETURN - committed to the kingside
+    ply 36: h1h3 ['back_rank', 'co_author', 'colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'magic', 'mobility', 'novelty', 'only_move', 'plan', 'relentless', 'rook_lift', 'slow_squeeze', 'trap_density', 'trap_ev'] verified +74 (prison)
+    ply 36: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 38: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 40: refused the draw, played c4a2 (-179)
+    ply 40: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 48: skeptic refuted d2d1 (-380)
+    ply 48: b2c1 ['complexity', 'engine_tell', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'retreat_any', 'trap_density', 'trap_ev'] verified -332 (prison)
+    ply 50: c1b2 ['bait', 'complexity', 'escape_cut', 'fianchetto_hole', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'no_threat', 'novelty', 'shuffle', 'trap_ev'] verified -436 (prison)
+    ply 50: CLIP ★★★★ POISONED PIECE
+    ply 52: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 54: skeptic refuted f1g2 (-623)
+    ply 56: skeptic refuted e1d1 (-610)
+    ply 58: d2d1 ['bait', 'calm_move', 'complexity', 'draw_rescue', 'engine_tell', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'trap_density', 'trap_ev'] verified -528 (prison)
+    ply 58: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 60: f1g2 ['calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'plan', 'slow_death', 'trap_density', 'trap_ev'] verified -625 (prison)
+    ply 62: skeptic refuted b2e5 (-675)
+    ply 62: g2f1 ['calm_move', 'complexity', 'draw_rescue', 'engine_tell', 'follow_through', 'gambit_offer', 'initiative', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'retreat_any', 'shuffle', 'slow_death'] verified -622 (prison)
+    CHIMERA  accuracy=89.0% (plain-average 95.1%)  brilliant=0  great=0  best=30  excellent=6  good=3  inaccuracy=0  mistake=3  blunder=0
+    opponent accuracy=98.0% (plain-average 98.6%)  brilliant=0  great=0  best=37  excellent=4  good=2  inaccuracy=0  mistake=0  blunder=0
+    CLIP ★★★★ WARRIOR'S LAST STAND: Qxd1+ (ply 19)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Bd6 (ply 23)
+    CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE: axb5 (ply 27)
+    CLIP ★★★★ POISONED PIECE: O-O (ply 43)
+    CLIP ★★★★ POISONED PIECE: Rc6 (ply 49)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Rf6 (ply 65)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: b6 (ply 71)
+game 2 chimera=black result=1-0 plies=85
+    ply 1: book line Nimzowitsch abandoned (-128)
+    ply 1: h7h6 ['anti_theory', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'no_threat', 'specialty_absent', 'trap_ev'] verified -75 (prison)
+    ply 3: skeptic refuted g7g6 (-118)
+    ply 3: e7e5 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'specialty_absent', 'trap_ev'] verified -66 (prison)
+    ply 7: skeptic refuted e5d4 (-105)
+    ply 7: g8f6 ['anti_theory', 'calm_move', 'complexity', 'development', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent'] verified -71 (prison)
+    ply 9: skeptic refuted e5d4 (-92)
+    ply 9: b8c6 ['anti_theory', 'calm_move', 'complexity', 'development', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -83 (prison)
+    ply 11: architect plan -> kingside
+    ply 13: architect plan -> queenside
+    ply 13: GOVERNOR f6g8 spends 9.1 win% (accuracy 94.4% vs target 85.5%) want 17.5 from 44% ratio 0.63
+    ply 15: GOVERNOR d6d5 spends 15.5 win% (accuracy 89.7% vs target 85.5%) want 14.1 from 36% ratio 0.73
+    ply 17: d5e4 ['anti_theory', 'blind_side', 'complexity', 'discovered', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'novelty', 'relentless', 'tension_hold', 'trap_density', 'trap_ev'] verified -413 (prison)
+    ply 19: architect plan -> kingside
+    ply 19: d8d1 ['anti_theory', 'back_rank', 'bait', 'complexity', 'coordination', 'counter_preempt', 'desperado', 'escape_cut', 'heavy_restrict', 'heresy', 'initiative', 'intuition', 'king_hunt', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'no_trade', 'novelty', 'only_move', 'perpetual_hunt', 'piece_retention', 'queen_trade_veto', 'relentless', 'skewer', 'trap_density', 'trap_ev', 'zwischenzug'] verified -592 (prison)
+    ply 19: CLIP ★★★★ WARRIOR'S LAST STAND
+    ply 23: f8d6 ['anti_theory', 'bait', 'bishop_pair', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'punish_passive', 'relentless', 'slow_death', 'trap_density', 'trap_ev'] verified -689 (prison)
+    ply 23: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 25: skeptic refuted c7c6 (-756)
+    ply 25: skeptic refuted e8e7 (-816)
+    ply 27: CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE
+    ply 29: f7f5 ['blind_side', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_storm', 'plan', 'trap_ev'] verified -786 (prison)
+    ply 33: skeptic refuted d6f4 (-822)
+    ply 33: skeptic refuted d6b4 (-857)
+    ply 33: skeptic refuted d6g3 (-852)
+    ply 33: h6h5 ['calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'plan', 'relentless', 'slow_death'] verified -815 (prison)
+    ply 37: POINT OF NO RETURN - committed to the queenside
+    ply 37: d6d5 ['blind_side', 'colour_complex', 'complexity', 'follow_through', 'heavy_restrict', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm'] verified -857 (prison)
+    ply 41: f5f4 ['complexity', 'coordination', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'net_control', 'novelty', 'pawn_storm', 'plan', 'wedge'] verified -975 (prison)
+    ply 43: e8g8 ['bait', 'colour_complex', 'complexity', 'discovered', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'king_safety_asym', 'mobility', 'net_control', 'novelty', 'slow_death'] verified -1011 (prison)
+    ply 43: CLIP ★★★★ POISONED PIECE
+    ply 45: e4e3 ['complexity', 'initiative', 'intuition', 'pawn_break', 'pawn_storm'] verified -988 (prison)
+    ply 49: f6c6 ['bait', 'blind_side', 'colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'open_file_rook', 'punish_passive'] verified -991 (prison)
+    ply 49: CLIP ★★★★ POISONED PIECE
+    ply 53: h5h4 ['complexity', 'coordination', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'plan', 'punish_passive', 'trap_density', 'trap_ev'] verified -1046 (prison)
+    ply 55: skeptic refuted e6e5 (-1139)
+    ply 55: g8f7 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'slow_death'] verified -1111 (prison)
+    ply 61: skeptic refuted c6c4 (-1490)
+    ply 61: skeptic refuted b7b6 (-1369)
+    ply 61: c6a6 ['complexity', 'follow_through', 'initiative', 'open_file_rook', 'slow_death'] verified -1317 (prison)
+    ply 63: skeptic refuted b7b5 (-3590)
+    ply 65: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 67: f8g7 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'slow_death'] verified -9970 (prison)
+    ply 69: g7h7 ['complexity', 'follow_through', 'slow_death'] verified -9980 (prison)
+    ply 71: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 79: g8h8 ['complexity', 'follow_through', 'king_safety_asym', 'slow_death'] verified -9980 (prison)
+    CHIMERA  accuracy=87.7% (plain-average 91.0%)  brilliant=0  great=1  best=21  excellent=9  good=7  inaccuracy=3  mistake=3  blunder=0
+    opponent accuracy=93.7% (plain-average 94.9%)  brilliant=0  great=0  best=29  excellent=6  good=4  inaccuracy=5  mistake=0  blunder=0
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: a3 (ply 22)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qh2 (ply 44)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Ngh3 (ply 48)
+    CLIP ★★★★ POISONED PIECE: Rhd1 (ply 50)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Qd2 (ply 58)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Nge4 (ply 60)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Ng5 (ply 66)
+    CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER: Ra2 (ply 76)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Re3 (ply 84)
+game 3 chimera=white result=0-1 plies=88
+    ply 4: b1a3 ['anti_theory', 'calm_move', 'complexity', 'development', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified +47 (prison)
+    ply 6: f2f4 ['anti_theory', 'complexity', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_storm', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified +28 (prison)
+    ply 10: architect plan -> kingside
+    ply 10: d1d3 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -3 (prison)
+    ply 12: a3c4 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified +9 (prison)
+    ply 14: GOVERNOR d3b3 spends 6.7 win% (accuracy 85.8% vs target 83.2%) want 12.1 from 52% ratio 0.84
+    ply 16: c4e3 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'initiative', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'retreat_any', 'specialty_absent', 'trap_density', 'trap_ev'] verified -61 (prison)
+    ply 18: GOVERNOR h2h3 spends 17.4 win% (accuracy 85.0% vs target 83.2%) want 15.3 from 45% ratio 0.89
+    ply 20: skeptic refuted g1e2 (-218)
+    ply 22: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 24: skeptic refuted e3c4 (-554)
+    ply 24: e3g4 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'plan', 'specialty_absent'] verified -245 (prison)
+    ply 30: c1d2 ['blind_side', 'calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -286 (prison)
+    ply 34: d2b4 ['bishop_pair', 'blind_side', 'calm_move', 'complexity', 'delayed_castle', 'escape_cut', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_ev'] verified -313 (prison)
+    ply 38: b4a5 ['complexity', 'desperado', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'novelty', 'only_move', 'passed_pawn', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -349 (prison)
+    ply 40: a5a6 ['blind_side', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'loose_pieces', 'mobility', 'net_control', 'passed_pawn', 'relentless', 'specialty_absent', 'trap_ev'] verified -363 (prison)
+    ply 44: architect plan -> queenside
+    ply 44: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 46: c2d3 ['complexity', 'doubled_opener', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'piece_retention', 'specialty_absent', 'trap_ev'] verified -453 (prison)
+    ply 48: architect plan -> kingside
+    ply 48: skeptic refuted h2h3 (-507)
+    ply 48: skeptic refuted h2g3 (-511)
+    ply 48: skeptic refuted h2f4 (-500)
+    ply 48: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 50: skeptic refuted f2e4 (-564)
+    ply 50: h1d1 ['bait', 'complexity', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'specialty_absent', 'trap_ev'] verified -497 (prison)
+    ply 50: CLIP ★★★★ POISONED PIECE
+    ply 52: h3g5 ['blind_side', 'colour_complex', 'complexity', 'escape_cut', 'heavy_restrict', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'plan', 'specialty_absent', 'trap_ev'] verified -508 (prison)
+    ply 54: h2f4 ['calm_move', 'colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'slow_death', 'specialty_absent', 'trap_ev'] verified -521 (prison)
+    ply 58: f4d2 ['alekhine_gun', 'bait', 'calm_move', 'complexity', 'follow_through', 'gambit_offer', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'net_control', 'novelty', 'only_move', 'piece_cage', 'relentless', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -660 (prison)
+    ply 58: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 60: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 64: f2h3 ['colour_complex', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'no_threat', 'plan', 'slow_death', 'specialty_absent', 'trap_ev'] verified -692 (prison)
+    ply 66: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 68: e2f2 ['calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'relentless', 'slow_death', 'specialty_absent'] verified -9960 (prison)
+    ply 70: f2g3 ['colour_complex', 'complexity', 'desperado', 'follow_through', 'initiative', 'intuition', 'piece_retention', 'relentless', 'specialty_absent'] verified -9970 (prison)
+    ply 76: CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER
+    ply 80: d1g1 ['complexity', 'follow_through', 'initiative', 'loose_pieces', 'mobility', 'open_file_rook', 'plan', 'relentless', 'slow_death', 'specialty_absent'] verified -9980 (prison)
+    ply 82: g1g3 ['calm_move', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'novelty', 'plan', 'relentless', 'rook_lift', 'slow_death', 'specialty_absent'] verified -9990 (prison)
+    ply 84: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 86: a6a7 ['colour_complex', 'complexity', 'initiative', 'passed_pawn', 'relentless', 'slow_death', 'specialty_absent'] verified -9990 (prison)
+    CHIMERA  accuracy=90.9% (plain-average 93.1%)  brilliant=1  great=0  best=28  excellent=8  good=11  inaccuracy=3  mistake=1  blunder=0
+    opponent accuracy=95.2% (plain-average 95.9%)  brilliant=0  great=2  best=33  excellent=8  good=6  inaccuracy=3  mistake=0  blunder=0
+    CLIP ★★★★ POISONED PIECE: dxe5 (ply 11)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: f5 (ply 25)
+    CLIP ★★★★ POISONED PIECE: Rxf2 (ply 35)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qf8 (ply 37)
+    CLIP ★★★★ POISONED PIECE: Qxf2 (ply 39)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qxh4 (ply 41)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Bxe5 (ply 43)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Ke7 (ply 59)
+    CLIP ★★★ INTERFERENCE: c4 (ply 91)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kxa4 (ply 93)
+game 4 chimera=black result=1/2-1/2 plies=104
+    ply 1: a7a6 ['anti_theory', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -52 (prison)
+    ply 3: d7d6 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -80 (prison)
+    ply 5: skeptic refuted b8c6 (-99)
+    ply 5: g7g6 ['anti_theory', 'calm_move', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -78 (prison)
+    ply 9: skeptic refuted a6a5 (-104)
+    ply 9: skeptic refuted b8c6 (-104)
+    ply 9: c7c5 ['anti_theory', 'calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -80 (prison)
+    ply 11: architect plan -> kingside
+    ply 11: d6e5 ['anti_symmetry', 'anti_theory', 'bait', 'blind_side', 'complexity', 'deformed_structure', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'odd_structure', 'only_move', 'pawn_retention', 'tension_hold', 'trap_density', 'trap_ev'] verified -71 (prison)
+    ply 11: CLIP ★★★★ POISONED PIECE
+    ply 13: GOVERNOR d8a5 spends 15.6 win% (accuracy 91.6% vs target 86.5%) want 14.4 from 45% ratio 0.92
+    ply 19: skeptic refuted b8c6 (-190)
+    ply 19: skeptic refuted f7f5 (-183)
+    ply 21: GOVERNOR c8g4 spends 11.8 win% (accuracy 88.1% vs target 86.5%) want 16.0 from 37% ratio 1.00
+    ply 23: refused the draw, played g4d7 (-383)
+    ply 25: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 29: architect plan -> queenside
+    ply 29: skeptic refuted d7f5 (-552)
+    ply 29: d7c6 ['bishop_pair', 'complexity', 'discovered', 'initiative', 'intuition', 'inverted_centre', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'plan', 'relentless', 'trap_ev'] verified -468 (prison)
+    ply 31: skeptic refuted h7h6 (-525)
+    ply 33: h7g6 ['complexity', 'deformed_structure', 'doubled_opener', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'relentless', 'trap_density', 'trap_ev'] verified -448 (prison)
+    ply 35: skeptic refuted e7e6 (-595)
+    ply 35: f8f2 ['bait', 'colour_complex', 'complexity', 'cross_fire', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'punish_passive', 'relentless', 'trap_density', 'trap_ev'] verified -526 (prison)
+    ply 35: CLIP ★★★★ POISONED PIECE
+    ply 37: POINT OF NO RETURN - committed to the kingside
+    ply 37: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 39: f8f2 ['back_rank', 'bait', 'blind_side', 'colour_complex', 'complexity', 'escape_cut', 'follow_through', 'imbalance', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'only_move', 'overload', 'piece_retention', 'queen_infiltration', 'relentless', 'trap_density', 'trap_ev'] verified -682 (prison)
+    ply 39: CLIP ★★★★ POISONED PIECE
+    ply 41: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 43: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 45: h5f4 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'relentless', 'slow_death', 'trap_ev'] verified -557 (prison)
+    ply 51: f5c2 ['back_rank', 'blind_side', 'commitment', 'complexity', 'coordination', 'follow_through', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'plan', 'queen_infiltration', 'relentless', 'trap_ev'] verified -544 (prison)
+    ply 55: g8f7 ['complexity', 'engine_tell', 'initiative', 'king_safety_asym', 'loose_pieces', 'only_move', 'relentless', 'slow_death', 'trap_density'] verified -481 (prison)
+    ply 57: e7e6 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'passed_pawn', 'slow_death', 'trap_ev'] verified -582 (prison)
+    ply 59: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 63: g6g5 ['blind_side', 'complexity', 'mobility', 'net_control', 'passed_pawn', 'slow_death'] verified -595 (prison)
+    ply 65: e7f6 ['complexity', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'king_walk', 'loose_pieces', 'quiet_shock', 'trap_ev'] verified -577 (prison)
+    ply 69: a6a5 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'pawn_storm', 'plan', 'trap_ev'] verified -551 (prison)
+    ply 71: a5a4 ['blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'pawn_storm', 'plan', 'trap_ev'] verified -581 (prison)
+    ply 73: f6e5 ['complexity', 'initiative', 'intuition', 'inverted_centre', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'net_control', 'quiet_shock', 'trap_ev'] verified -585 (prison)
+    ply 77: e6e5 ['complexity', 'follow_through', 'initiative', 'intuition', 'mobility', 'passed_pawn', 'pawn_race', 'slow_death', 'trap_ev'] verified -628 (prison)
+    ply 83: b5c6 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'slow_death', 'trap_density', 'trap_ev'] verified -658 (prison)
+    ply 85: e5e4 ['complexity', 'initiative', 'intuition', 'net_control', 'passed_pawn', 'pawn_race', 'quiet_shock', 'trap_density', 'trap_ev'] verified -712 (prison)
+    ply 89: skeptic refuted c5c4 (-907)
+    ply 89: b6a5 ['blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_walk', 'net_control', 'only_move', 'slow_death', 'trap_density', 'trap_ev'] verified -907 (prison)
+    ply 91: c5c4 ['blind_side', 'complexity', 'coordination', 'escape_cut', 'follow_through', 'gambit_offer', 'heavy_restrict', 'initiative', 'interference', 'intuition', 'king_ring', 'king_safety_asym', 'net_control', 'novelty', 'pawn_storm', 'plan', 'trap_density'] verified -1075 (prison)
+    ply 91: CLIP ★★★ INTERFERENCE
+    ply 93: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+FIRST FIVE: +0 =2 -3  CHIMERA accuracy 87.4%  opponent accuracy 93.4%
+    CHIMERA  accuracy=88.8% (plain-average 92.8%)  brilliant=1  great=1  best=26  excellent=10  good=6  inaccuracy=4  mistake=2  blunder=0
+    opponent accuracy=95.5% (plain-average 96.0%)  brilliant=1  great=0  best=34  excellent=7  good=7  inaccuracy=0  mistake=1  blunder=0
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Bb2 (ply 2)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Rc1 (ply 54)
+    CLIP ★★★★ WARRIOR'S LAST STAND: Rc8+ (ply 66)
+    CLIP ★★★ INTERFERENCE: g5 (ply 74)
+    CLIP ★★★★ POISONED PIECE: Kb1 (ply 76)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: gxh6 (ply 80)
+    CLIP ★★★★ POISONED PIECE: Rc2 (ply 82)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kb2 (ply 92)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Ka2 (ply 94)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Nd6 (ply 98)
+game 5 chimera=white result=0-1 plies=100
+    ply 2: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 4: b2c3 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -89 (prison)
+    ply 6: b4b5 ['anti_theory', 'calm_move', 'complexity', 'flank_space', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -135 (prison)
+    ply 8: a2a4 ['anti_theory', 'calm_move', 'complexity', 'flank_space', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -138 (prison)
+    ply 10: architect plan -> kingside
+    ply 14: GOVERNOR a4a5 spends 16.7 win% (accuracy 91.6% vs target 84.4%) want 15.5 from 44% ratio 1.00
+    ply 22: GOVERNOR d1g4 spends 16.8 win% (accuracy 87.6% vs target 84.4%) want 13.0 from 39% ratio 1.00
+    ply 24: skeptic refuted f2f3 (-454)
+    ply 24: skeptic refuted g1f3 (-484)
+    ply 24: g4e2 ['calm_move', 'complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'retreat_any', 'specialty_absent', 'trap_ev'] verified -450 (prison)
+    ply 26: c3b4 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'tidy', 'trap_density', 'trap_ev'] verified -553 (prison)
+    ply 30: skeptic refuted e2f3 (-728)
+    ply 30: g1f3 ['complexity', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'plan', 'slow_death', 'specialty_absent', 'trap_ev'] verified -661 (prison)
+    ply 32: b1a3 ['calm_move', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'no_threat', 'slow_death', 'specialty_absent', 'trap_ev'] verified -756 (prison)
+    ply 36: skeptic refuted f3g5 (-761)
+    ply 36: g2g4 ['blind_side', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'pawn_storm', 'plan', 'relentless', 'specialty_absent'] verified -740 (prison)
+    ply 38: skeptic refuted d4c5 (-943)
+    ply 38: h2h4 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'pawn_storm', 'plan', 'relentless', 'specialty_absent'] verified -703 (prison)
+    ply 42: skeptic refuted h1e1 (-721)
+    ply 42: skeptic refuted e2e1 (-773)
+    ply 42: e2d3 ['blind_side', 'calm_move', 'complexity', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -696 (prison)
+    ply 44: b2c3 ['bishop_pair', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'relentless', 'slow_death', 'specialty_absent', 'trap_ev'] verified -691 (prison)
+    ply 46: skeptic refuted f3g5 (-654)
+    ply 46: c3d4 ['blind_side', 'complexity', 'desperado', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'overload', 'relentless', 'specialty_absent', 'trap_ev'] verified -765 (prison)
+    ply 52: d1e2 ['complexity', 'engine_tell', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'specialty_absent'] verified -685 (prison)
+    ply 54: skeptic refuted h1a1 (-671)
+    ply 54: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 58: skeptic refuted g2e4 (-736)
+    ply 58: skeptic refuted e3e4 (-770)
+    ply 58: g2f1 ['complexity', 'engine_tell', 'initiative', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'retreat_any', 'slow_death', 'specialty_absent'] verified -771 (prison)
+    ply 64: skeptic refuted c1c3 (-812)
+    ply 64: d2d1 ['complexity', 'engine_tell', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'specialty_absent'] verified -763 (prison)
+    ply 66: CLIP ★★★★ WARRIOR'S LAST STAND
+    ply 68: skeptic refuted d4f3 (-796)
+    ply 68: skeptic refuted d4b3 (-843)
+    ply 70: skeptic refuted f1d3 (-688)
+    ply 70: skeptic refuted c8a8 (-807)
+    ply 70: skeptic refuted c8f8 (-746)
+    ply 70: skeptic refuted h4h5 (-750)
+    ply 70: skeptic refuted f1c4 (-9950)
+    ply 72: skeptic refuted f1c4 (-698)
+    ply 72: skeptic refuted c8c4 (-792)
+    ply 72: skeptic refuted c8e8 (-729)
+    ply 72: skeptic refuted c8f8 (-683)
+    ply 72: skeptic refuted b5a7 (-770)
+    ply 74: skeptic refuted b5d4 (-794)
+    ply 74: g4g5 ['complexity', 'follow_through', 'initiative', 'interference', 'intuition', 'loose_pieces', 'minority_attack', 'novelty', 'pawn_storm', 'plan', 'relentless', 'specialty_absent', 'trap_ev', 'zwischenzug'] verified -748 (prison)
+    ply 74: CLIP ★★★ INTERFERENCE
+    ply 76: c2b1 ['bait', 'calm_move', 'complexity', 'engine_tell', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'relentless', 'slow_death', 'specialty_absent', 'trap_ev'] verified -798 (prison)
+    ply 76: CLIP ★★★★ POISONED PIECE
+    ply 80: skeptic refuted b5c3 (-730)
+    ply 80: skeptic refuted c8c7 (-761)
+    ply 80: skeptic refuted g5g6 (-757)
+    ply 80: skeptic refuted c8c1 (-771)
+    ply 80: skeptic refuted c8c2 (-761)
+    ply 80: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 82: c8c2 ['bait', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -747 (prison)
+    ply 82: CLIP ★★★★ POISONED PIECE
+    ply 84: b2a1 ['complexity', 'engine_tell', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'specialty_absent', 'trap_ev'] verified -762 (prison)
+    ply 88: c2g2 ['blind_side', 'complexity', 'cross_fire', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'open_file_rook', 'opposite_bishops', 'perpetual_hunt', 'plan', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -740 (prison)
+    ply 90: g2g7 ['back_rank', 'blind_side', 'colour_complex', 'complexity', 'coordination', 'cross_fire', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'plan', 'punish_passive', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -766 (prison)
+    ply 92: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 94: b2a2 ['bait', 'calm_move', 'complexity', 'engine_tell', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'no_threat', 'slow_death', 'specialty_absent'] verified -9970 (prison)
+    ply 94: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 98: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=89.6% (plain-average 93.2%)  brilliant=1  great=0  best=36  excellent=11  good=5  inaccuracy=4  mistake=3  blunder=0
+    opponent accuracy=92.8% (plain-average 95.5%)  brilliant=0  great=3  best=43  excellent=4  good=7  inaccuracy=3  mistake=1  blunder=0
+    CLIP ★★★★ POISONED PIECE: h6 (ply 21)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: f5 (ply 31)
+    CLIP ★★★★ POISONED PIECE: b4 (ply 41)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: e6 (ply 43)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: e5 (ply 45)
+    CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER: f4 (ply 47)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qh3 (ply 49)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Rf5 (ply 53)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Rxh5 (ply 65)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Rg7 (ply 69)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kxg7 (ply 71)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Bxb2 (ply 73)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Nxc4 (ply 87)
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: Kf6 (ply 103)
+game 6 chimera=black result=1-0 plies=121
+    ply 3: d7d5 ['anti_theory', 'blind_side', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'slow_squeeze', 'specialty_absent', 'trap_density', 'trap_ev'] verified -53 (prison)
+    ply 7: g8f6 ['anti_theory', 'complexity', 'development', 'initiative', 'intuition', 'inverted_centre', 'loose_pieces', 'mobility', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -78 (prison)
+    ply 11: architect plan -> kingside
+    ply 13: d5f5 ['alekhine_gun', 'anti_theory', 'back_rank', 'blind_side', 'calm_move', 'complexity', 'follow_through', 'fork', 'heresy', 'initiative', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -136 (prison)
+    ply 15: GOVERNOR a7a5 spends 7.9 win% (accuracy 95.5% vs target 82.7%) want 17.5 from 45% ratio 1.00
+    ply 17: GOVERNOR f6h5 spends 9.7 win% (accuracy 91.3% vs target 82.7%) want 17.5 from 38% ratio 0.96
+    ply 21: skeptic refuted f7f6 (-279)
+    ply 21: h7h6 ['anti_theory', 'bait', 'calm_move', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -164 (prison)
+    ply 21: CLIP ★★★★ POISONED PIECE
+    ply 25: GOVERNOR c6a7 spends 12.1 win% (accuracy 90.6% vs target 82.7%) want 17.5 from 36% ratio 0.99
+    ply 27: skeptic refuted c7c5 (-365)
+    ply 27: g6g5 ['blind_side', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_storm', 'plan', 'specialty_absent', 'trap_ev'] verified -324 (prison)
+    ply 31: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 33: GOVERNOR g5g4 spends 16.7 win% (accuracy 87.9% vs target 82.7%) want 14.7 from 40% ratio 0.99
+    ply 35: GOVERNOR g4h3 spends 13.6 win% (accuracy 84.4% vs target 82.7%) want 12.1 from 40% ratio 1.00
+    ply 37: h3g2 ['blind_side', 'complexity', 'desperado', 'doubled_opener', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'net_control', 'no_threat', 'novelty', 'passed_pawn', 'plan', 'specialty_absent', 'trap_ev'] verified -339 (prison)
+    ply 41: b5b4 ['bait', 'blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -382 (prison)
+    ply 41: CLIP ★★★★ POISONED PIECE
+    ply 43: e7e6 ['bait', 'calm_move', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'relentless', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -361 (prison)
+    ply 43: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 45: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 47: CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER
+    ply 49: skeptic refuted c8b7 (-461)
+    ply 49: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 53: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 55: a8c8 ['complexity', 'initiative', 'loose_pieces', 'open_file_rook', 'relentless', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -420 (prison)
+    ply 57: skeptic refuted c8e8 (-400)
+    ply 59: g8f7 ['calm_move', 'complexity', 'engine_tell', 'initiative', 'king_safety_asym', 'loose_pieces', 'only_move', 'relentless', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -448 (prison)
+    ply 63: c8g8 ['complexity', 'escape_cut', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -535 (prison)
+    ply 65: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 67: b4b3 ['blind_side', 'colour_complex', 'complexity', 'gambit_offer', 'initiative', 'loose_pieces', 'minority_attack', 'mobility', 'net_control', 'no_threat', 'pawn_break', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -596 (prison)
+    ply 69: g8g7 ['bait', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'only_move', 'plan', 'relentless', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -619 (prison)
+    ply 69: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 71: f7g7 ['bait', 'complexity', 'desperado', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'piece_retention', 'specialty_absent', 'trap_ev'] verified -628 (prison)
+    ply 71: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 73: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 77: g7h7 ['complexity', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'slow_death', 'trap_ev'] verified -651 (prison)
+    ply 79: d4a1 ['complexity', 'loose_pieces', 'mobility', 'net_control', 'slow_death', 'trap_ev'] verified -651 (prison)
+    ply 83: h7g6 ['colour_complex', 'complexity', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'only_move', 'slow_death', 'trap_density', 'trap_ev'] verified -792 (prison)
+    ply 85: g6g7 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'slow_death', 'trap_ev'] verified -714 (prison)
+    ply 87: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 89: g7h7 ['complexity', 'initiative', 'king_safety_asym', 'loose_pieces', 'slow_death', 'trap_ev'] verified -850 (prison)
+    ply 99: skeptic refuted g6f7 (-1635)
+    ply 101: skeptic refuted f6f5 (-9605)
+    ply 101: skeptic refuted f6e7 (-9605)
+    ply 101: skeptic refuted f6e6 (-9605)
+    ply 101: skeptic refuted f6g7 (-9605)
+    ply 101: skeptic refuted f6g6 (-9605)
+    ply 103: f7f6 ['complexity', 'follow_through', 'king_walk', 'loose_pieces', 'magic', 'shuffle', 'slow_death', 'trap_density'] verified -9890 (prison)
+    ply 103: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 105: f6f5 ['blind_side', 'complexity', 'follow_through', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'slow_death', 'trap_density'] verified -9910 (prison)
+    ply 107: f5g4 ['blind_side', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk', 'net_control'] verified -9940 (prison)
+    ply 111: f4g4 ['blind_side', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'shuffle'] verified -9980 (prison)
+    ply 113: g4h4 ['complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'net_control'] verified -9980 (prison)
+    ply 117: h3h2 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_ring'] verified -9980 (prison)
+    ply 119: h2h3 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'shuffle'] verified -9990 (prison)
+    CHIMERA  accuracy=86.4% (plain-average 92.4%)  brilliant=0  great=0  best=29  excellent=11  good=8  inaccuracy=2  mistake=2  blunder=1
+    opponent accuracy=92.5% (plain-average 95.4%)  brilliant=2  great=2  best=36  excellent=6  good=3  inaccuracy=3  mistake=1  blunder=0
+    CLIP ★★★★ POISONED PIECE: Bxd7+ (ply 8)
+    CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE: Bd2 (ply 30)
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Nxd2 (ply 32)
+    CLIP ★★★★ EXCHANGE SACRIFICE: Rxd2 (ply 36)
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: Kd4 (ply 90)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kd5 (ply 104)
+game 7 chimera=white result=0-1 plies=106
+    ply 4: f1b5 ['anti_theory', 'complexity', 'development', 'escape_cut', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -22 (prison)
+    ply 6: a2a4 ['anti_theory', 'complexity', 'flank_space', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'relentless', 'specialty_absent', 'trap_ev'] verified -19 (prison)
+    ply 8: CLIP ★★★★ POISONED PIECE
+    ply 10: architect plan -> kingside
+    ply 12: architect plan -> queenside
+    ply 12: d1e2 ['anti_theory', 'back_rank', 'blind_side', 'colour_complex', 'complexity', 'delayed_castle', 'escape_cut', 'heresy', 'initiative', 'intuition', 'inverted_centre', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'trap_density', 'trap_ev', 'zwischenzug'] verified +106 (prison)
+    ply 18: GOVERNOR e2h5 spends 13.5 win% (accuracy 92.6% vs target 82.1%) want 17.5 from 60% ratio 1.00
+    ply 20: GOVERNOR h5a5 spends 16.3 win% (accuracy 86.4% vs target 82.1%) want 16.9 from 47% ratio 1.00
+    ply 24: d2d4 ['complexity', 'heavy_restrict', 'heresy', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'trap_density', 'trap_ev'] verified -132 (prison)
+    ply 30: skeptic refuted e1e2 (-625)
+    ply 30: CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE
+    ply 32: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 34: e1c1 ['complexity', 'follow_through', 'initiative', 'mobility', 'no_threat', 'slow_death', 'trap_ev'] verified -519 (prison)
+    ply 36: POINT OF NO RETURN - committed to the queenside
+    ply 36: skeptic refuted c1b1 (-657)
+    ply 36: CLIP ★★★★ EXCHANGE SACRIFICE
+    ply 38: c2c3 ['complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'plan', 'slow_death', 'trap_ev'] verified -535 (prison)
+    ply 40: f2f4 ['complexity', 'gambit_offer', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'slow_death', 'trap_ev'] verified -536 (prison)
+    ply 42: f4f5 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'novelty', 'overload', 'pawn_break', 'slow_death', 'trap_ev', 'zwischenzug'] verified -620 (prison)
+    ply 44: c1d2 ['complexity', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'piece_retention', 'punish_passive', 'trap_ev'] verified -550 (prison)
+    ply 46: b2b4 ['blind_side', 'complexity', 'intuition', 'loose_pieces', 'net_control', 'pawn_storm', 'plan', 'trap_ev'] verified -583 (prison)
+    ply 50: d2c3 ['complexity', 'follow_through', 'king_walk', 'loose_pieces', 'slow_death', 'trap_ev'] verified -546 (prison)
+    ply 54: h1b1 ['blind_side', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'open_file_rook', 'perpetual_hunt', 'plan', 'punish_passive', 'trap_ev'] verified -533 (prison)
+    ply 56: c5c6 ['complexity', 'coordination', 'cross_fire', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'pawn_storm', 'plan', 'trap_ev'] verified -557 (prison)
+    ply 58: skeptic refuted b1b5 (-676)
+    ply 58: h2h3 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'slow_death'] verified -555 (explosion)
+    ply 60: skeptic refuted b1b5 (-610)
+    ply 60: b1b2 ['complexity', 'initiative', 'intuition', 'mobility', 'plan', 'slow_death'] verified -601 (prison)
+    ply 62: skeptic refuted b2b5 (-650)
+    ply 62: h3h4 ['complexity', 'initiative', 'net_control', 'slow_death', 'trap_ev'] verified -596 (prison)
+    ply 66: a4a5 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'plan', 'slow_death', 'trap_ev'] verified -567 (prison)
+    ply 72: h1d1 ['complexity', 'follow_through', 'mobility', 'open_file_rook', 'slow_death', 'trap_ev'] verified -589 (prison)
+    ply 78: d3c2 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'trap_ev'] verified -638 (prison)
+    ply 82: d1d5 ['blind_side', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'net_control', 'novelty', 'skewer', 'slow_death'] verified -630 (prison)
+    ply 90: c3d4 ['blind_side', 'complexity', 'inverted_centre', 'king_safety_asym', 'king_walk', 'magic', 'net_control', 'only_move', 'slow_death', 'trap_density'] verified -3543 (prison)
+    ply 90: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 92: d4c4 ['blind_side', 'complexity', 'follow_through', 'king_safety_asym', 'only_move', 'slow_death', 'trap_density'] verified -4564 (prison)
+    ply 96: d5d4 ['complexity', 'follow_through', 'king_ring', 'net_control'] verified -9920 (prison)
+    ply 98: d4c4 ['blind_side', 'complexity', 'follow_through', 'king_safety_asym', 'slow_death'] verified -9960 (prison)
+    ply 100: c4d5 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk', 'net_control'] verified -9970 (prison)
+    ply 104: d4d5 ['bait', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk', 'net_control', 'shuffle'] verified -9990 (prison)
+    ply 104: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    CHIMERA  accuracy=90.8% (plain-average 92.1%)  brilliant=0  great=1  best=21  excellent=5  good=6  inaccuracy=7  mistake=0  blunder=0
+    opponent accuracy=96.3% (plain-average 96.6%)  brilliant=1  great=1  best=31  excellent=4  good=1  inaccuracy=3  mistake=0  blunder=0
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qf4 (ply 35)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qxg5 (ply 39)
+    CLIP ★★★★ WARRIOR'S LAST STAND: Rxd1+ (ply 49)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Nxg3+ (ply 73)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Ng3+ (ply 77)
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: f4 (ply 79)
+game 8 chimera=black result=1-0 plies=81
+    ply 1: book line Nimzowitsch abandoned (-150)
+    ply 1: skeptic refuted b8c6 (-150)
+    ply 1: a7a6 ['anti_theory', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'no_threat', 'specialty_absent', 'trap_ev'] verified -70 (prison)
+    ply 3: skeptic refuted d7d5 (-96)
+    ply 3: skeptic refuted g7g6 (-87)
+    ply 3: c7c5 ['anti_theory', 'complexity', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'novelty', 'specialty_absent', 'trap_ev'] verified -87 (prison)
+    ply 5: skeptic refuted d8a5 (-96)
+    ply 9: skeptic refuted d7d5 (-104)
+    ply 9: skeptic refuted f8e7 (-141)
+    ply 9: skeptic refuted d7d6 (-110)
+    ply 11: architect plan -> kingside
+    ply 11: skeptic refuted e6e5 (-119)
+    ply 11: skeptic refuted h7h6 (-119)
+    ply 15: GOVERNOR g7g6 spends 7.4 win% (accuracy 96.4% vs target 85.4%) want 17.5 from 49% ratio 1.00
+    ply 17: GOVERNOR c5b4 spends 8.1 win% (accuracy 92.9% vs target 85.4%) want 17.5 from 42% ratio 1.00
+    ply 19: f6h5 ['anti_theory', 'blind_side', 'calm_move', 'colour_complex', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'plan', 'specialty_absent', 'trap_ev'] verified -205 (prison)
+    ply 23: d7d6 ['anti_theory', 'calm_move', 'colour_complex', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'pawn_break', 'relentless', 'specialty_absent', 'trap_ev'] verified -322 (prison)
+    ply 25: skeptic refuted b4b3 (-422)
+    ply 29: e6f5 ['blind_side', 'complexity', 'imbalance', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'piece_retention', 'plan', 'specialty_absent', 'trap_density', 'trap_ev'] verified -248 (prison)
+    ply 31: c8e6 ['complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -435 (prison)
+    ply 33: skeptic refuted d6f8 (-535)
+    ply 35: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 39: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 41: f7e6 ['complexity', 'heavy_restrict', 'imbalance', 'intuition', 'inverted_centre', 'king_safety_asym', 'no_threat', 'only_move', 'piece_retention', 'specialty_absent', 'trap_density', 'trap_ev'] verified -646 (prison)
+    ply 43: c6e5 ['complexity', 'fianchetto_hole', 'follow_through', 'initiative', 'intuition', 'mobility', 'net_control', 'no_threat', 'novelty', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -563 (prison)
+    ply 45: skeptic refuted h8c8 (-570)
+    ply 45: a8c8 ['complexity', 'initiative', 'mobility', 'no_threat', 'open_file_rook', 'slow_death', 'specialty_absent', 'trap_ev'] verified -533 (prison)
+    ply 47: c8d8 ['calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'inverted_centre', 'mobility', 'net_control', 'novelty', 'open_file_rook', 'punish_passive', 'relentless', 'skewer', 'slow_death', 'specialty_absent', 'trap_density', 'trap_ev'] verified -502 (prison)
+    ply 49: d8d1 ['blind_side', 'complexity', 'escape_cut', 'follow_through', 'heavy_restrict', 'heresy', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'no_trade', 'novelty', 'only_move', 'perpetual_hunt', 'piece_retention', 'punish_passive', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -488 (prison)
+    ply 49: CLIP ★★★★ WARRIOR'S LAST STAND
+    ply 51: skeptic refuted h5g3 (-560)
+    ply 51: skeptic refuted h5f4 (-571)
+    ply 51: h8c8 ['complexity', 'initiative', 'loose_pieces', 'mobility', 'open_file_rook', 'slow_death', 'specialty_absent', 'trap_ev'] verified -555 (prison)
+    ply 53: e6e7 ['complexity', 'initiative', 'loose_pieces', 'slow_death', 'specialty_absent', 'trap_ev'] verified -568 (prison)
+    ply 59: skeptic refuted h5f4 (-574)
+    ply 59: c8e8 ['complexity', 'initiative', 'inverted_centre', 'loose_pieces', 'mobility', 'net_control', 'open_file_rook', 'slow_death', 'specialty_absent'] verified -624 (prison)
+    ply 61: skeptic refuted h5g3 (-610)
+    ply 61: skeptic refuted e8e4 (-962)
+    ply 61: skeptic refuted h5f4 (-680)
+    ply 61: e8d8 ['complexity', 'follow_through', 'initiative', 'intuition', 'mobility', 'net_control', 'open_file_rook', 'slow_death', 'specialty_absent'] verified -623 (prison)
+    ply 63: c7c8 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'mobility', 'slow_death', 'specialty_absent'] verified -645 (prison)
+    ply 65: skeptic refuted h5g3 (-719)
+    ply 65: skeptic refuted b7b6 (-1009)
+    ply 67: d2d8 ['complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'net_control', 'quiet_shock', 'shuffle', 'specialty_absent'] verified -9910 (prison)
+    ply 69: c8b8 ['complexity', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'slow_death', 'specialty_absent'] verified -9980 (prison)
+    ply 73: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 77: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 79: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    CHIMERA  accuracy=88.4% (plain-average 91.1%)  brilliant=0  great=2  best=35  excellent=13  good=13  inaccuracy=7  mistake=3  blunder=0
+    opponent accuracy=92.0% (plain-average 93.4%)  brilliant=1  great=1  best=40  excellent=9  good=14  inaccuracy=8  mistake=0  blunder=0
+    CLIP ★★★★ POISONED PIECE: g4 (ply 10)
+    CLIP ★★★ SACRIFICE: c4 (ply 24)
+    CLIP ★★★ INTERFERENCE: Qb7 (ply 54)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Rb2 (ply 60)
+    CLIP ★★★ SACRIFICE: h5 (ply 68)
+    CLIP ★★★★ POISONED PIECE: Ra5 (ply 108)
+game 9 chimera=white result=0-1 plies=146
+    ply 2: a2a3 ['anti_theory', 'complexity', 'follow_through', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -23 (prison)
+    ply 4: d2d4 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'specialty_absent', 'trap_ev'] verified -36 (prison)
+    ply 6: b1d2 ['anti_theory', 'calm_move', 'complexity', 'development', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -52 (prison)
+    ply 8: g1f3 ['anti_theory', 'calm_move', 'complexity', 'development', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified +21 (prison)
+    ply 10: architect plan -> kingside
+    ply 10: CLIP ★★★★ POISONED PIECE
+    ply 12: skeptic refuted e2e3 (3)
+    ply 12: skeptic refuted c1b2 (6)
+    ply 12: skeptic refuted c2c4 (2)
+    ply 12: f3e5 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'delayed_castle', 'fork', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'punish_passive', 'quiet_shock', 'relentless', 'specialty_absent'] verified +76 (prison)
+    ply 14: GOVERNOR e2e3 spends 10.2 win% (accuracy 91.3% vs target 83.2%) want 14.5 from 57% ratio 1.00
+    ply 16: refused the draw, played e5d3 (-14)
+    ply 18: d3f4 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -35 (prison)
+    ply 20: f1g2 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified +15 (prison)
+    ply 24: GOVERNOR c2c4 spends 14.6 win% (accuracy 85.4% vs target 83.2%) want 12.2 from 51% ratio 1.00
+    ply 24: CLIP ★★★ SACRIFICE
+    ply 30: d1e2 ['back_rank', 'blind_side', 'complexity', 'escape_cut', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -143 (prison)
+    ply 34: GOVERNOR b4b5 spends 6.6 win% (accuracy 85.0% vs target 83.2%) want 10.5 from 40% ratio 1.00
+    ply 38: GOVERNOR f3e5 spends 12.5 win% (accuracy 85.1% vs target 83.2%) want 12.5 from 39% ratio 1.00
+    ply 44: a1b1 ['alekhine_gun', 'blind_side', 'complexity', 'follow_through', 'initiative', 'mobility', 'net_control', 'no_threat', 'novelty', 'open_file_rook', 'specialty_absent', 'trap_ev'] verified -244 (prison)
+    ply 48: GOVERNOR f2f4 spends 7.8 win% (accuracy 85.5% vs target 83.2%) want 10.3 from 42% ratio 1.00
+    ply 50: GOVERNOR b6a7 spends 6.6 win% (accuracy 84.9% vs target 83.2%) want 11.1 from 37% ratio 1.00
+    ply 52: b1b4 ['complexity', 'follow_through', 'initiative', 'intuition', 'mobility', 'no_threat', 'novelty', 'piece_cage', 'rook_lift', 'specialty_absent', 'trap_ev'] verified -293 (prison)
+    ply 54: b5b7 ['complexity', 'follow_through', 'fork', 'heavy_restrict', 'initiative', 'interference', 'net_control', 'novelty', 'pin', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -254 (prison)
+    ply 54: CLIP ★★★ INTERFERENCE
+    ply 56: h2h4 ['calm_move', 'complexity', 'heresy', 'initiative', 'intuition', 'plan', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -257 (prison)
+    ply 60: b7b2 ['bait', 'complexity', 'follow_through', 'gambit_offer', 'initiative', 'king_ring', 'king_safety_asym', 'net_control', 'relentless', 'retreat', 'retreat_any', 'specialty_absent', 'trap_ev'] verified -291 (prison)
+    ply 60: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 62: f1f3 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'rook_lift', 'specialty_absent', 'trap_ev'] verified -271 (prison)
+    ply 66: GOVERNOR f3g3 spends 11.7 win% (accuracy 86.0% vs target 83.2%) want 14.8 from 38% ratio 1.00
+    ply 68: h4h5 ['complexity', 'coordination', 'follow_through', 'gambit_offer', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'net_control', 'no_threat', 'pawn_break', 'pawn_storm', 'plan', 'sacrifice', 'specialty_absent', 'trap_density', 'trap_ev', 'wedge'] verified -395 (prison)
+    ply 68: CLIP ★★★ SACRIFICE
+    ply 72: h5g6 ['complexity', 'deformed_structure', 'desperado', 'doubled_opener', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'net_control', 'novelty', 'perpetual_hunt', 'plan', 'punish_passive', 'relentless', 'trap_density', 'trap_ev'] verified -521 (prison)
+    ply 76: c3c7 ['blind_side', 'complexity', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'pin', 'relentless', 'trap_ev'] verified -519 (prison)
+    ply 78: skeptic refuted c7e7 (-607)
+    ply 78: a3a4 ['calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'passed_pawn', 'relentless', 'slow_death'] verified -488 (prison)
+    ply 80: skeptic refuted c7e7 (-568)
+    ply 80: c7c2 ['calm_move', 'complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'retreat', 'retreat_any'] verified -511 (prison)
+    ply 82: skeptic refuted c2c4 (-656)
+    ply 82: f1b5 ['calm_move', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'net_control', 'relentless'] verified -549 (prison)
+    ply 86: skeptic refuted c2c6 (-622)
+    ply 86: c2c3 ['calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'relentless', 'rook_lift', 'slow_death'] verified -468 (prison)
+    ply 92: a3b3 ['calm_move', 'complexity', 'follow_through', 'initiative', 'loose_pieces', 'mobility', 'open_file_rook', 'relentless', 'slow_death', 'trap_ev'] verified -504 (prison)
+    ply 94: skeptic refuted b5c4 (-494)
+    ply 94: g3h4 ['blind_side', 'calm_move', 'complexity', 'engine_tell', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'slow_death'] verified -546 (prison)
+    ply 98: b5b6 ['complexity', 'coordination', 'escape_cut', 'follow_through', 'heavy_restrict', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'only_move', 'passed_pawn', 'trap_density', 'trap_ev'] verified -605 (prison)
+    ply 102: e5e6 ['blind_side', 'colour_complex', 'complexity', 'coordination', 'escape_cut', 'gambit_offer', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'net_control', 'passed_pawn', 'pawn_race', 'pawn_storm', 'trap_ev'] verified -651 (prison)
+    ply 108: a2a5 ['bait', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'slow_death', 'trap_ev'] verified -730 (prison)
+    ply 108: CLIP ★★★★ POISONED PIECE
+    ply 112: a8a7 ['complexity', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'perpetual_hunt', 'trap_density', 'trap_ev'] verified -682 (prison)
+    ply 114: skeptic refuted a7a8 (-738)
+    ply 116: h4g3 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'only_move', 'slow_death', 'trap_density', 'trap_ev'] verified -847 (prison)
+    ply 118: skeptic refuted g7g6 (-3474)
+    ply 118: g3h2 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'slow_death'] verified -932 (prison)
+    ply 120: architect plan -> queenside
+    ply 120: h2g2 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_walk', 'loose_pieces', 'slow_death', 'trap_ev'] verified -955 (prison)
+    ply 124: h7h8 ['colour_complex', 'complexity', 'follow_through', 'loose_pieces', 'slow_death', 'trap_ev'] verified -968 (prison)
+    ply 126: h8h3 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'mobility', 'net_control', 'novelty', 'perpetual_hunt', 'skewer', 'trap_density', 'trap_ev'] verified -1045 (prison)
+    ply 130: architect plan -> kingside
+    ply 132: architect plan -> queenside
+    ply 134: skeptic refuted h1c1 (-9960)
+    ply 134: skeptic refuted h1b1 (-9960)
+    ply 134: skeptic refuted h1e1 (-9970)
+    ply 134: skeptic refuted h1d1 (-9950)
+    ply 134: skeptic refuted h1h5 (-9960)
+    ply 136: skeptic refuted f1b1 (-9960)
+    ply 136: skeptic refuted f1d1 (-9960)
+    ply 136: skeptic refuted f1g1 (-9950)
+    ply 136: skeptic refuted f1c1 (-9970)
+    ply 136: skeptic refuted f1f2 (-9950)
+    ply 138: skeptic refuted a1c1 (-9970)
+    ply 138: skeptic refuted a1b1 (-9970)
+    ply 138: skeptic refuted a1a3 (-9970)
+    ply 140: architect plan -> kingside
+    ply 140: g2f3 ['complexity', 'escape_cut', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk'] verified -9970 (prison)
+    ply 142: f3g2 ['complexity', 'follow_through', 'gambit_offer', 'king_ring', 'king_safety_asym', 'shuffle'] verified -9970 (prison)
+    ply 144: g2f1 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk'] verified -9990 (prison)
+    CHIMERA  accuracy=86.5% (plain-average 91.7%)  brilliant=0  great=1  best=33  excellent=6  good=9  inaccuracy=5  mistake=1  blunder=1
+    opponent accuracy=90.6% (plain-average 93.7%)  brilliant=1  great=1  best=40  excellent=2  good=7  inaccuracy=4  mistake=2  blunder=0
+    CLIP ★★★ SACRIFICE: Bxf3 (ply 19)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Nxd4 (ply 25)
+    CLIP ★★★★ POISONED PIECE: dxe4 (ply 35)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: b5 (ply 43)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Rhe8 (ply 45)
+    CLIP ★★★★ POISONED PIECE: Qg2 (ply 55)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kd8 (ply 61)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qxe1+ (ply 65)
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: Ke6 (ply 75)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: g4 (ply 85)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kg6 (ply 91)
+game 10 chimera=black result=1-0 plies=113
+    ply 3: f8g7 ['anti_theory', 'blind_side', 'complexity', 'development', 'follow_through', 'initiative', 'intuition', 'inverted_centre', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'trap_ev'] verified -65 (prison)
+    ply 5: h7h5 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'flank_space', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -72 (prison)
+    ply 7: skeptic refuted h5h4 (-97)
+    ply 7: a7a5 ['anti_theory', 'calm_move', 'complexity', 'flank_space', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -82 (prison)
+    ply 9: skeptic refuted b8c6 (-98)
+    ply 9: skeptic refuted a5a4 (-127)
+    ply 9: skeptic refuted c7c6 (-112)
+    ply 9: d7d6 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -75 (prison)
+    ply 11: architect plan -> kingside
+    ply 11: b8c6 ['anti_theory', 'calm_move', 'complexity', 'development', 'follow_through', 'heresy', 'initiative', 'intuition', 'inverted_centre', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -74 (prison)
+    ply 13: skeptic refuted a5a4 (-92)
+    ply 15: GOVERNOR g7h6 spends 8.9 win% (accuracy 93.4% vs target 84.2%) want 17.3 from 46% ratio 0.98
+    ply 17: GOVERNOR c8g4 spends 9.1 win% (accuracy 89.0% vs target 84.2%) want 12.4 from 39% ratio 1.00
+    ply 19: GOVERNOR g4f3 spends 11.8 win% (accuracy 85.8% vs target 84.2%) want 12.7 from 36% ratio 1.00
+    ply 19: CLIP ★★★ SACRIFICE
+    ply 25: architect plan -> queenside
+    ply 25: c6d4 ['bait', 'blind_side', 'complexity', 'delayed_castle', 'escape_cut', 'follow_through', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_trade', 'only_move', 'piece_retention', 'relentless', 'trap_density', 'trap_ev'] verified -426 (prison)
+    ply 25: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 27: skeptic refuted h4h3 (-504)
+    ply 27: skeptic refuted h6f4 (-574)
+    ply 27: skeptic refuted e8f8 (-506)
+    ply 29: refused the draw, played g8e7 (-347)
+    ply 35: d5e4 ['bait', 'blind_side', 'colour_complex', 'complexity', 'discovered', 'imbalance', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'only_move', 'punish_passive', 'relentless', 'tension_hold', 'trap_density', 'trap_ev'] verified -352 (prison)
+    ply 35: CLIP ★★★★ POISONED PIECE
+    ply 37: architect plan -> kingside
+    ply 37: POINT OF NO RETURN - committed to the kingside
+    ply 39: GOVERNOR e7c6 spends 9.5 win% (accuracy 86.6% vs target 84.2%) want 15.1 from 36% ratio 1.00
+    ply 43: GOVERNOR b7b5 spends 16.5 win% (accuracy 86.0% vs target 84.2%) want 16.2 from 52% ratio 0.95
+    ply 43: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 45: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 51: skeptic refuted h5h4 (-199)
+    ply 51: h2f2 ['back_rank', 'colour_complex', 'complexity', 'coordination', 'counter_preempt', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'plan', 'punish_passive', 'queen_infiltration', 'quiet_shock', 'relentless'] verified -118 (prison)
+    ply 53: GOVERNOR b5a4 spends 13.8 win% (accuracy 85.8% vs target 84.2%) want 13.0 from 41% ratio 0.94
+    ply 55: f2g2 ['back_rank', 'bait', 'blind_side', 'complexity', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'plan', 'queen_infiltration', 'relentless', 'trap_density', 'trap_ev'] verified -317 (prison)
+    ply 55: CLIP ★★★★ POISONED PIECE
+    ply 57: h5h4 ['complexity', 'follow_through', 'initiative', 'loose_pieces', 'passed_pawn', 'plan', 'relentless', 'trap_density', 'trap_ev'] verified -385 (prison)
+    ply 59: d8b7 ['calm_move', 'colour_complex', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'relentless', 'slow_death', 'trap_density', 'trap_ev'] verified -448 (prison)
+    ply 61: c8d8 ['bait', 'calm_move', 'complexity', 'engine_tell', 'initiative', 'loose_pieces', 'magic', 'only_move', 'relentless', 'slow_death', 'trap_density', 'trap_ev'] verified -615 (prison)
+    ply 61: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 63: g2f2 ['back_rank', 'calm_move', 'colour_complex', 'complexity', 'coordination', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'net_control', 'novelty', 'overload', 'plan', 'queen_infiltration', 'relentless', 'trap_density', 'trap_ev'] verified -654 (prison)
+    ply 65: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 69: f7f5 ['blind_side', 'complexity', 'intuition', 'net_control', 'pawn_storm', 'plan', 'trap_ev'] verified -742 (prison)
+    ply 75: e7e6 ['complexity', 'inverted_centre', 'king_safety_asym', 'king_walk', 'magic', 'only_move', 'slow_death', 'trap_density'] verified -3413 (prison)
+    ply 75: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 79: e6f6 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'only_move', 'punish_passive', 'slow_death', 'trap_density'] verified -3792 (prison)
+    ply 81: f6f5 ['blind_side', 'complexity', 'follow_through', 'king_walk', 'net_control', 'slow_death', 'trap_density'] verified -4448 (prison)
+    ply 83: f5g6 ['colour_complex', 'complexity', 'follow_through', 'king_safety_asym', 'net_control', 'slow_death'] verified -9820 (prison)
+    ply 85: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 87: f4f3 ['complexity', 'coordination', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'passed_pawn', 'pawn_race', 'pawn_storm', 'plan', 'trap_density'] verified -9880 (prison)
+    ply 91: h6g6 ['bait', 'colour_complex', 'complexity', 'follow_through', 'king_safety_asym', 'king_walk', 'shuffle', 'slow_death'] verified -9960 (prison)
+    ply 91: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 97: g5h4 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'slow_death'] verified -9980 (prison)
+    ply 99: h4h3 ['blind_side', 'colour_complex', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'net_control'] verified -9990 (prison)
+    ply 103: h2h3 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_ring', 'shuffle'] verified -9990 (prison)
+    ply 107: h2h3 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_ring', 'shuffle'] verified -9990 (prison)
+    ply 111: h2h3 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'shuffle'] verified -9990 (prison)
+    CHIMERA  accuracy=85.1% (plain-average 89.3%)  brilliant=0  great=3  best=13  excellent=4  good=6  inaccuracy=5  mistake=2  blunder=0
+    opponent accuracy=92.0% (plain-average 93.6%)  brilliant=1  great=0  best=21  excellent=0  good=9  inaccuracy=2  mistake=0  blunder=0
+    CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.: Bd3 (ply 54)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kb3 (ply 60)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Rhc1 (ply 62)
+game 11 chimera=white result=0-1 plies=66
+    ply 2: a2a3 ['anti_theory', 'complexity', 'follow_through', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -18 (prison)
+    ply 4: f2f4 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_storm', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -52 (prison)
+    ply 6: skeptic refuted e2e3 (-104)
+    ply 8: d1d3 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev'] verified -55 (prison)
+    ply 10: architect plan -> kingside
+    ply 10: b2b3 ['anti_theory', 'calm_move', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_density', 'trap_ev'] verified -80 (prison)
+    ply 16: GOVERNOR h2h3 spends 13.2 win% (accuracy 88.0% vs target 85.8%) want 12.4 from 47% ratio 0.94
+    ply 18: g1f3 ['anti_theory', 'complexity', 'development', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'plan', 'specialty_absent', 'trap_density', 'trap_ev'] verified -289 (prison)
+    ply 20: f3d4 ['anti_theory', 'blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'specialty_absent', 'tidy', 'trap_ev'] verified -282 (prison)
+    ply 26: e1d1 ['complexity', 'engine_tell', 'heresy', 'initiative', 'king_safety_asym', 'loose_pieces', 'mobility', 'relentless', 'specialty_absent', 'trap_ev'] verified -297 (prison)
+    ply 30: d4a4 ['alekhine_gun', 'complexity', 'escape_cut', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'perpetual_hunt', 'punish_passive', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -275 (prison)
+    ply 32: h3h4 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -331 (prison)
+    ply 36: b2f6 ['calm_move', 'complexity', 'coordination', 'cross_fire', 'escape_cut', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -288 (prison)
+    ply 42: f6f4 ['blind_side', 'complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'retreat_any', 'specialty_absent', 'trap_ev'] verified -339 (prison)
+    ply 44: architect plan -> queenside
+    ply 44: b3b4 ['blind_side', 'colour_complex', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'pawn_storm', 'plan', 'relentless', 'specialty_absent', 'trap_ev'] verified -410 (prison)
+    ply 46: e3d4 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'only_move', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -447 (prison)
+    ply 50: skeptic refuted f1c4 (-683)
+    ply 50: skeptic refuted f1a6 (-602)
+    ply 50: skeptic refuted a1a2 (-682)
+    ply 52: skeptic refuted f4b8 (-1543)
+    ply 52: skeptic refuted a1e1 (-743)
+    ply 52: skeptic refuted f1d3 (-793)
+    ply 52: skeptic refuted f4d4 (-688)
+    ply 52: skeptic refuted f4f3 (-791)
+    ply 54: skeptic refuted f1a6 (-866)
+    ply 54: CLIP ★★★★ LAST STAND: IT LOOKS FREE. IT ISN'T.
+    ply 60: skeptic refuted h1h5 (-9980)
+    ply 60: c3b3 ['bait', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'slow_death', 'specialty_absent'] verified -9960 (prison)
+    ply 60: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 62: skeptic refuted h1h5 (-9990)
+    ply 62: skeptic refuted a1b1 (-9990)
+    ply 62: skeptic refuted h1b1 (-9990)
+    ply 62: h1c1 ['bait', 'blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'mobility', 'open_file_rook', 'pin', 'plan', 'quiet_shock', 'specialty_absent'] verified -9980 (prison)
+    ply 62: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    CHIMERA  accuracy=90.8% (plain-average 93.4%)  brilliant=0  great=0  best=31  excellent=8  good=5  inaccuracy=6  mistake=1  blunder=0
+    opponent accuracy=95.6% (plain-average 96.5%)  brilliant=4  great=2  best=33  excellent=5  good=6  inaccuracy=2  mistake=0  blunder=0
+    CLIP ★★★★ HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING: Bxc3+ (ply 15)
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: h6 (ply 17)
+    CLIP ★★★★ POISONED PIECE: Ne4 (ply 43)
+    CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER: Nb4 (ply 45)
+    CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE: Qxb4+ (ply 47)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Qc5 (ply 51)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Rf8 (ply 57)
+    CLIP ★★★★ POISONED PIECE: Qxd6 (ply 61)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Kf5 (ply 95)
+game 12 chimera=black result=1-0 plies=103
+    ply 1: b8c6 ['anti_theory', 'complexity', 'development', 'heresy', 'intuition', 'inverted_centre', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -52 (prison)
+    ply 3: skeptic refuted g7g6 (-90)
+    ply 3: a7a6 ['anti_theory', 'complexity', 'follow_through', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -89 (prison)
+    ply 5: a6a5 ['anti_theory', 'calm_move', 'complexity', 'flank_space', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'no_threat', 'specialty_absent', 'trap_ev'] verified -128 (prison)
+    ply 7: g7g6 ['anti_theory', 'calm_move', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -125 (prison)
+    ply 9: skeptic refuted c6b4 (-174)
+    ply 11: architect plan -> kingside
+    ply 13: GOVERNOR g6g5 spends 15.3 win% (accuracy 90.2% vs target 84.4%) want 17.5 from 44% ratio 0.95
+    ply 15: architect plan -> queenside
+    ply 15: g7c3 ['anti_theory', 'bishop_pair', 'complexity', 'coordination', 'deformed_structure', 'delayed_castle', 'escape_cut', 'heresy', 'hole', 'imbalance', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'no_trade', 'novelty', 'only_move', 'perpetual_hunt', 'piece_retention', 'plan', 'relentless', 'trap_density'] verified -299 (prison)
+    ply 15: CLIP ★★★★ HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING
+    ply 17: h7h6 ['anti_theory', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'magic', 'relentless', 'trap_density', 'trap_ev'] verified -320 (prison)
+    ply 17: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 23: e7e6 ['anti_theory', 'calm_move', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_break', 'trap_ev'] verified -318 (prison)
+    ply 29: d7d5 ['blind_side', 'complexity', 'follow_through', 'heavy_restrict', 'heresy', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'pawn_break', 'pawn_storm', 'relentless', 'trap_ev'] verified -341 (prison)
+    ply 33: e6d5 ['blind_side', 'complexity', 'deformed_structure', 'discovered', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'punish_passive', 'relentless', 'trap_ev', 'undo_structure'] verified -284 (prison)
+    ply 35: e8d8 ['complexity', 'engine_tell', 'heresy', 'initiative', 'loose_pieces', 'mobility', 'relentless', 'trap_ev'] verified -371 (prison)
+    ply 37: POINT OF NO RETURN - committed to the queenside
+    ply 41: skeptic refuted d7a4 (-530)
+    ply 41: c8b7 ['calm_move', 'complexity', 'discovered', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'only_move', 'relentless', 'slow_death', 'trap_density', 'trap_ev'] verified -450 (prison)
+    ply 43: f6e4 ['bait', 'blind_side', 'calm_move', 'complexity', 'escape_cut', 'initiative', 'intuition', 'king_ring', 'loose_pieces', 'magic', 'mobility', 'net_control', 'only_move', 'relentless', 'trap_density', 'trap_ev'] verified -450 (prison)
+    ply 43: CLIP ★★★★ POISONED PIECE
+    ply 45: CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER
+    ply 47: CLIP ★★★★ LAST STAND: PIECES HANGING EVERYWHERE
+    ply 49: skeptic refuted b4c5 (-617)
+    ply 49: skeptic refuted b4f8 (-651)
+    ply 49: skeptic refuted b4d4 (-607)
+    ply 49: b4d6 ['commitment', 'complexity', 'cross_fire', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'relentless', 'retreat_any', 'trap_density', 'trap_ev'] verified -613 (prison)
+    ply 51: skeptic refuted d7f5 (-706)
+    ply 51: skeptic refuted d7g4 (-701)
+    ply 51: skeptic refuted d7h3 (-789)
+    ply 51: skeptic refuted d5d4 (-710)
+    ply 51: d6c5 ['back_rank', 'bait', 'blind_side', 'complexity', 'cross_fire', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'king_ring', 'loose_pieces', 'mobility', 'net_control', 'plan', 'relentless', 'trap_ev'] verified -660 (prison)
+    ply 51: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 53: d7b5 ['calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'mobility', 'plan', 'relentless', 'trap_ev'] verified -648 (prison)
+    ply 57: skeptic refuted c5d4 (-943)
+    ply 57: skeptic refuted a8g8 (-788)
+    ply 57: skeptic refuted a8b8 (-783)
+    ply 57: a8f8 ['bait', 'calm_move', 'commitment', 'complexity', 'initiative', 'mobility', 'open_file_rook', 'relentless', 'slow_death', 'trap_ev'] verified -738 (prison)
+    ply 57: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 61: skeptic refuted c7d6 (-792)
+    ply 61: CLIP ★★★★ POISONED PIECE
+    ply 65: e4e3 ['complexity', 'coordination', 'cross_fire', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'novelty', 'overload', 'pawn_break', 'pawn_storm', 'trap_density', 'trap_ev', 'undermine'] verified -834 (prison)
+    ply 67: d6d5 ['blind_side', 'colour_complex', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'pawn_storm'] verified -902 (prison)
+    ply 73: skeptic refuted h6h5 (-1144)
+    ply 73: c5c8 ['complexity', 'follow_through', 'initiative', 'iqp_activity', 'king_safety_asym', 'mobility', 'retreat', 'retreat_any', 'shuffle', 'slow_death'] verified -1043 (prison)
+    ply 75: skeptic refuted c8c5 (-1210)
+    ply 75: d5d4 ['complexity', 'coordination', 'cross_fire', 'gambit_offer', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'only_move', 'pawn_storm', 'quiet_shock', 'trap_density'] verified -1129 (prison)
+    ply 77: skeptic refuted c8c6 (-1244)
+    ply 77: skeptic refuted c8c7 (-1405)
+    ply 77: skeptic refuted c8e8 (-1335)
+    ply 77: skeptic refuted b7a7 (-1504)
+    ply 83: skeptic refuted d8a8 (-1800)
+    ply 85: skeptic refuted f8d8 (-4056)
+    ply 85: a5a4 ['colour_complex', 'complexity', 'initiative', 'loose_pieces', 'plan', 'slow_death'] verified -3753 (prison)
+    ply 87: skeptic refuted f8b8 (-9930)
+    ply 87: skeptic refuted f8f3 (-9950)
+    ply 87: skeptic refuted f8f4 (-9940)
+    ply 87: skeptic refuted f8h8 (-9950)
+    ply 87: skeptic refuted f8f6 (-9960)
+    ply 89: d7e8 ['complexity', 'discovered', 'follow_through', 'initiative', 'intuition', 'king_safety_asym', 'mobility', 'slow_death'] verified -9990 (prison)
+    ply 91: e8e7 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'mobility', 'slow_death'] verified -9950 (prison)
+    ply 93: e7e6 ['complexity', 'discovered', 'follow_through', 'initiative', 'intuition', 'inverted_centre', 'king_safety_asym', 'king_walk', 'mobility', 'quiet_shock'] verified -9960 (prison)
+    ply 95: e6f5 ['bait', 'colour_complex', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility'] verified -9970 (prison)
+    ply 95: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 97: skeptic refuted f7f6 (-9990)
+    ply 97: skeptic refuted f7c7 (-9990)
+    ply 97: skeptic refuted f7h7 (-9990)
+    ply 97: skeptic refuted f7g7 (-9990)
+    ply 97: skeptic refuted a4a3 (-9990)
+results {'draw': 2, 'loss': 10}
+sacrifices per game [0, 2, 6, 4, 3, 7, 1, 5, 2, 2, 1, 1]
+openings (book moves played) {'Polish Bxb4': 3, 'Wing Gambit': 1, 'Polish vs d5': 1, 'Modern': 2, 'Heinrichsen': 3}
+clips 101 (49 five-star) -> sim/new_clips.pgn
+score 0.083 vs Stockfish 2400; performance ~1983
+total CHIMERA  accuracy=87.9%   brilliant=3  great=11  best=320  excellent=95  good=82  inaccuracy=49  mistake=23  blunder=3
+total opponent accuracy=93.2%   brilliant=11  great=14  best=397  excellent=57  good=69  inaccuracy=34  mistake=7  blunder=1
+artist moves 46% of CHIMERA's moves; distinct motifs 97
+pgn sim/new.pgn
+move sources {'book': 10, 'artist': 271, 'engine': 249, 'governor': 33, 'only-move': 19, 'no-draw': 4}
+motif families per game (target): {'tal_sacrifice': '2.8 (5.5)', 'panic_trap': '27.8 (4.5)', 'pin_battery': '3.2 (5.1)', 'underpromotion': '0.0 (2.4)'}
+family weight multipliers: {'pin_battery': 2.5, 'underpromotion': 2.5, 'tal_sacrifice': 2.5, 'panic_trap': 0.5}
+motifs {'complexity': 557, 'initiative': 475, 'loose_pieces': 383, 'intuition': 368, 'mobility': 360, 'trap_ev': 301, 'follow_through': 293, 'net_control': 292, 'king_safety_asym': 242, 'specialty_absent': 224, 'relentless': 201, 'slow_death': 160, 'blind_side': 136, 'king_ring': 134, 'no_threat': 127, 'trap_density': 125, 'plan': 123, 'heresy': 116, 'calm_move': 106, 'novelty': 93, 'colour_complex': 79, 'anti_theory': 70, 'quiet_shock': 60, 'heavy_restrict': 55, 'bait': 53, 'pawn_storm': 52, 'escape_cut': 51, 'only_move': 47, 'engine_tell': 38, 'punish_passive': 38, 'king_walk': 37, 'piece_retention': 35, 'inverted_centre': 35, 'shuffle': 34, 'sacrifice': 34, 'back_rank': 32, 'optical_illusion': 31, 'open_file_rook': 31, 'legal_collapse': 29, 'gambit_offer': 28, 'coordination': 26, 'imbalance': 23, 'slow_squeeze': 22, 'perpetual_hunt': 22, 'development': 21, 'desperado': 19, 'passed_pawn': 19, 'cross_fire': 19, 'pawn_break': 17, 'doubled_opener': 16, 'commitment': 15, 'fork': 15, 'retreat': 13, 'delayed_castle': 13, 'deformed_structure': 12, 'alekhine_gun': 12, 'discovered': 11, 'retreat_any': 11, 'zwischenzug': 11, 'bishop_pair': 11, 'flank_space': 11, 'rook_lift': 10, 'magic': 9, 'king_hunt': 9, 'wedge': 9, 'pin': 9, 'skewer': 8, 'no_trade': 8, 'queen_infiltration': 8, 'undo_structure': 8, 'draw_rescue': 7, 'queen_sac': 7, 'counter_preempt': 6, 'ghost_chain': 6, 'overload': 6, 'pawn_retention': 5, 'clearance_sac': 5, 'minority_attack': 5, 'pawn_race': 5, 'interference': 5, 'tidy': 5, 'anti_symmetry': 4, 'tension_hold': 4, 'queen_trade_veto': 4, 'odd_structure': 4, 'piece_cage': 4, 'sac_chain': 4, 'opposite_bishops': 3, 'iqp_activity': 3, 'fianchetto_hole': 2, 'outpost': 2, 'exchange_sac': 2, 'co_author': 1, 'corner_xray': 1, 'prophylaxis_veto': 1, 'hole': 1, 'undermine': 1}

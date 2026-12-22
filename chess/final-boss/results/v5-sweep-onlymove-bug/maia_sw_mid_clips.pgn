@@ -1,0 +1,812 @@
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnbq1k2/pp2pN2/7r/2pp1p1B/3PP2p/2N2Q2/PPP2PP1/R3K3 b Q - 1 13"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "QUEEN SACRIFICE"]
+
+13... Qb6 { ★★★★★ QUEEN SACRIFICE (Qb6, eval -296) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "N1Q5/p3p1k1/8/1p2n2q/4P2p/5p2/PPPR1PP1/2K5 b - - 0 23"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+23... fxg2 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (fxg2, eval 344) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "N7/p3p1k1/8/1p2n2q/4P2p/2Q5/PPPR1Pp1/2K5 b - - 1 24"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+24... g1=R+ { ★★★★★ SWINDLE! FROM LOST TO ALIVE (g1=R+, eval 9980) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "N7/p3p1k1/8/1p2n2q/4P2p/2Q5/PPP2P2/2KR2r1 b - - 1 25"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+25... Qxd1# { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Qxd1#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "3r2k1/p4ppp/2p2b2/8/8/1Q2R1P1/P5KP/8 w - - 2 28"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "QUEEN SACRIFICE"]
+
+28. Qd1 { ★★★★★ QUEEN SACRIFICE (Qd1, eval 509) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "6k1/p4ppp/2p2b2/8/8/4R1P1/P5KP/3r4 w - - 0 29"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "MATE WHILE DOWN MATERIAL"]
+
+29. Re8# { ★★★★★ MATE WHILE DOWN MATERIAL (Re8#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rn1qkbnr/pp1b3p/2pp2p1/4p3/2P1N3/5NP1/PP1P1PBP/R1BQ1RK1 b kq - 2 8"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "BAIT: IT LOOKED LIKE A BLUNDER"]
+
+8... d5 { ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER (d5, eval -312) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3k2r/pp1bn1b1/2n3Qp/q2N2p1/8/2N3P1/PP3PBP/R1B2RK1 b kq - 2 18"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+18... Nxg6 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Nxg6, eval 602) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3k2r/pp1b2b1/2n3np/q2N2p1/8/2N3P1/PP3PBP/R1B1R1K1 b kq - 1 19"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+19... Nge5 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Nge5, eval 614) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3k2r/pp1b2b1/2n4p/q2Nn1p1/5P2/2N3P1/PP4BP/R1B1R1K1 b kq - 0 20"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+20... gxf4 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (gxf4, eval 615) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3k2r/pp1b2b1/2n4p/q2Nn3/5B2/2N3P1/PP4BP/R3R1K1 b kq - 0 21"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+21... Rg8 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Rg8, eval 383) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3k1r1/pp1b2b1/2n4p/q2Nn3/4NB2/6P1/PP4BP/R3R1K1 b q - 2 22"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+22... O-O-O { ★★★★★ SWINDLE! FROM LOST TO ALIVE (O-O-O, eval 634) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "2kr2r1/pp1b2b1/2n4p/q2Nn3/4NB2/6P1/PP4BP/2R1R1K1 b - - 4 23"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+23... Qxd5 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Qxd5, eval 797) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "2kr2r1/pp1b2b1/2n4p/2Rqn3/4NB2/6P1/PP4BP/4R1K1 b - - 1 24"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+24... Rgf8 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Rgf8, eval 257) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "2kr1r2/pp1b2b1/2n4p/3Rn3/4NB2/6P1/PP4BP/4R1K1 b - - 0 25"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+25... Bg4 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Bg4, eval 236) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1r2k2r/1b2ppbp/p2p1np1/1pp5/2P1Pq1P/1PNP4/P2KQ1P1/1RB3NR w k - 0 14"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM"]
+
+14. Kc2 { ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM (Kc2, eval -238) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1r2k2r/1b2pp1p/p2p2p1/2p1b3/1n4QP/1R1P4/P2K2P1/2B3NR w k - 0 20"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "BAIT: IT LOOKED LIKE A BLUNDER"]
+
+20. d4 { ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER (d4, eval 225) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "2Q5/4p1kp/p2pK1p1/1r6/8/7r/Pp2R3/2B5 w - - 2 34"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "QUEEN SACRIFICE"]
+
+34. Qc7 { ★★★★★ QUEEN SACRIFICE (Qc7, eval 150) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "8/4p2p/p2pK1pk/2r5/8/7r/PQ2R3/8 w - - 3 37"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM"]
+
+37. Qd2+ { ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM (Qd2+, eval 363) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3kr2/pQp1n1p1/5p1p/6q1/3B4/8/PPP2PPP/1K5R b q - 0 19"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "QUEEN SACRIFICE"]
+
+19... Qd5 { ★★★★★ QUEEN SACRIFICE (Qd5, eval 437) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r3qk1r/p2bp1bp/2n5/1BPpBpP1/P2Pn3/4PN2/2Q2PP1/1R2K2R b K - 6 18"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "SWINDLE! FROM LOST TO ALIVE"]
+
+18... Bxe5 { ★★★★★ SWINDLE! FROM LOST TO ALIVE (Bxe5, eval 28) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r1bqk1nr/ppp2ppp/2nb4/3p3Q/3P4/2P5/PP3PPP/RNB1KBNR w KQkq - 1 6"]
+[SetUp "1"]
+[Annotator "★★★★★"]
+[ClipTitle "MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM"]
+
+6. Bg5 { ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM (Bg5, eval -60) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "6k1/r1p2pbp/p1n3pB/1pN5/3P2b1/2P5/PP2KP2/1R5R w - - 0 28"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+28. Ke3 { ★★★★ THE KING JOINS THE ATTACK (Ke3, eval 99) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "4r1k1/2p2pbp/p1n3pB/1pN5/3P2b1/2P1KP2/PP6/1R5R w - - 1 30"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+30. Kf4 { ★★★★ THE KING JOINS THE ATTACK (Kf4, eval 125) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "5k2/n2b1p1p/3N2p1/1p6/3P1K2/2P2P2/r7/6RR w - - 5 38"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "IT LOOKS FREE. IT ISN'T."]
+
+38. Nxf7 { ★★★★ IT LOOKS FREE. IT ISN'T. (Nxf7, eval 421) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnbqkb1r/ppppp2p/8/5p1p/3P4/2N2N2/PPP1PPP1/R1BQKB2 b Qkq - 1 6"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "POISONED PIECE"]
+
+6... h4 { ★★★★ POISONED PIECE (h4, eval -228) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnbqkb1r/pp1pp3/8/2p1Np1p/3PP2p/2N5/PPP1BPP1/R1BQK3 b Qkq - 1 9"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "PIECES HANGING EVERYWHERE"]
+
+9... Bh6 { ★★★★ PIECES HANGING EVERYWHERE (Bh6, eval -441) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnbq1k2/pp1pp3/7r/2p1Np1B/3PP2p/2N2Q2/PPP2PP1/R3K3 b Q - 1 12"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "POISONED PIECE"]
+
+12... d5 { ★★★★ POISONED PIECE (d5, eval -281) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnb2k2/p1N1p3/7q/1pp2p1B/3PP2p/5Q2/PPP2PP1/R3K3 b Q - 1 16"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "LAST STAND: PIECES HANGING EVERYWHERE"]
+
+16... f4 { ★★★★ LAST STAND: PIECES HANGING EVERYWHERE (f4, eval -439) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "5rk1/p4ppp/2p2b2/8/8/1Q2R1P1/P6P/7K w - - 0 27"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+27. Kg2 { ★★★★ THE KING JOINS THE ATTACK (Kg2, eval 478) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "2kr1r2/pp4b1/2nN3p/3Rn3/5Bb1/6P1/PP4BP/4R1K1 b - - 2 26"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+26... Kc7 { ★★★★ THE KING JOINS THE ATTACK (Kc7, eval 197) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r1bqkbnr/1p1npppp/p2p4/1Bp4Q/4PP2/8/PPPP2PP/RNB1K1NR w KQkq - 0 5"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING"]
+
+5. Bxd7+ { ★★★★ HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING (Bxd7+, eval -39) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1r3r1k/4p2p/p2p2p1/8/2Q5/1p6/P2K2bR/2B3N1 w - - 2 27"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+27. Kd3 { ★★★★ THE KING JOINS THE ATTACK (Kd3, eval 370) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1r5k/4p2p/p2p2p1/8/2Q1K3/1p5r/P3R3/2B5 w - - 1 31"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+31. Kd5 { ★★★★ THE KING JOINS THE ATTACK (Kd5, eval 492) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "7k/4p2p/p2pK1p1/6Q1/8/6R1/P7/8 w - - 1 41"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+41. Kf7 { ★★★★ THE KING JOINS THE ATTACK (Kf7, eval 9970) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r1b1k1nr/ppp3pp/2n2p2/3q4/1b1B4/2NQ1N2/PPP2PPP/R3KB1R b KQkq - 1 8"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING"]
+
+8... Bxc3+ { ★★★★ HERESY: SAME PIECE TWICE IN THE OPENING, BISHOP FOR KNIGHT, LEFT IT HANGING (Bxc3+, eval -26) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r2q1k2/p3r1p1/2Q2p1p/8/8/8/PPP2PPP/1KR5 b - - 1 26"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+26... Kf7 { ★★★★ THE KING JOINS THE ATTACK (Kf7, eval 464) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r2q4/p3rkp1/5p1p/8/2Q5/8/PPP2PPP/1KR5 b - - 3 27"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+27... Kg6 { ★★★★ THE KING JOINS THE ATTACK (Kg6, eval 519) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "4rk2/4r1p1/5p1p/Q7/8/P3qP2/1PP3PP/1K1R4 b - - 0 34"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+34... Kf7 { ★★★★ THE KING JOINS THE ATTACK (Kf7, eval 403) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "4r3/4rkp1/5p1p/3Q4/8/P3qP2/1PP3PP/1K1R4 b - - 2 35"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+35... Kg6 { ★★★★ THE KING JOINS THE ATTACK (Kg6, eval 371) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "6qk/8/2Q2p1p/P4Pp1/8/KP6/2P4P/6r1 b - - 3 49"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+49... Kg7 { ★★★★ THE KING JOINS THE ATTACK (Kg7, eval 235) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1k6/1r6/5p2/K4P1p/8/8/6p1/8 b - - 1 71"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "UNDERPROMOTION"]
+
+71... g1=R { ★★★★ UNDERPROMOTION (g1=R, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r4k1r/p3p2p/q1b3N1/P1Pp1pP1/3Pn3/4P3/2Q2PP1/1R2K2R b K - 2 22"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "IT LOOKS FREE. IT ISN'T."]
+
+22... hxg6 { ★★★★ IT LOOKS FREE. IT ISN'T. (hxg6, eval 84) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r4k1R/p3p3/q1b3p1/P1Pp1pP1/3Pn3/4P3/2Q2PP1/1R2K3 b - - 0 23"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "THE KING JOINS THE ATTACK"]
+
+23... Kg7 { ★★★★ THE KING JOINS THE ATTACK (Kg7, eval 59) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "rnb1k1nr/ppp1ppbp/6p1/3q4/3P3P/4P3/PP3PP1/RNBQKBNR b KQkq - 0 5"]
+[SetUp "1"]
+[Annotator "★★★★"]
+[ClipTitle "HERESY: SAME PIECE TWICE IN THE OPENING, EARLY QUEEN, ATTACK BEFORE DEVELOPMENT"]
+
+5... Qa5+ { ★★★★ HERESY: SAME PIECE TWICE IN THE OPENING, EARLY QUEEN, ATTACK BEFORE DEVELOPMENT (Qa5+, eval -90) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "8/8/8/1p6/3P4/1k1K1P2/8/R1R5 w - - 5 49"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "QUIET MATE"]
+
+49. Rcb1# { ★★★ QUIET MATE (Rcb1#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "5rk1/pp3ppp/2p5/5P2/8/1Q2R1P1/P5BP/b6K w - - 1 25"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "SACRIFICE"]
+
+25. Bxc6 { ★★★ SACRIFICE (Bxc6, eval 595) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "5rk1/p4ppp/2p5/5P2/8/1Q2R1P1/P6P/b6K w - - 0 26"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "INTERFERENCE"]
+
+26. f6 { ★★★ INTERFERENCE (f6, eval 558) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "8/8/2b3R1/1p5P/k2K3P/2P2r2/P7/8 b - - 6 46"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "SACRIFICE"]
+
+46... Rh3 { ★★★ SACRIFICE (Rh3, eval -75) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1r3rk1/4pp1p/p2p2p1/7P/1p1Q4/8/P2K2b1/2B3NR w - - 0 24"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "SACRIFICE"]
+
+24. hxg6 { ★★★ SACRIFICE (hxg6, eval 410) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "7k/4pK2/p2p2p1/6Qp/8/6R1/P7/8 w - - 0 42"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "QUIET MATE"]
+
+42. Qh6# { ★★★ QUIET MATE (Qh6#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "4r3/4r1pk/5p1p/3Q1P2/8/P6q/1PP4P/1K4R1 b - - 0 40"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "INTERFERENCE"]
+
+40... Re1+ { ★★★ INTERFERENCE (Re1+, eval 527) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "1k6/1r6/K4p2/5P1p/8/8/8/6r1 b - - 1 72"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "QUIET MATE"]
+
+72... Ra1# { ★★★ QUIET MATE (Ra1#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "4r3/7p/1p3k2/r4p2/P1pP1Kb1/2N5/7P/R4R2 w - - 4 32"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "INTERFERENCE"]
+
+32. d5 { ★★★ INTERFERENCE (d5, eval 55) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "8/1Q5p/8/5K1k/8/8/8/2N5 w - - 2 59"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "QUIET MATE"]
+
+59. Qh1# { ★★★ QUIET MATE (Qh1#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "b7/p3p1k1/q5p1/2PpKpn1/1R1P3r/4P3/5PP1/QR6 b - - 1 31"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "QUIET MATE"]
+
+31... Qe6# { ★★★ QUIET MATE (Qe6#, eval 9990) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r1bqk1nr/ppp1bpp1/2n4p/3p2BQ/3P1P2/2P5/PP4PP/RN2KBNR w KQkq - 0 8"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "SACRIFICE"]
+
+8. b3 { ★★★ SACRIFICE (b3, eval -175) } *
+
+[Event "CHIMERA clip"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White ""]
+[Black ""]
+[Result "*"]
+[FEN "r4rk1/4ppb1/2R2npp/pP6/3P3P/N2bP3/P2B1P2/2Q1K1Nq b - - 1 21"]
+[SetUp "1"]
+[Annotator "★★★"]
+[ClipTitle "CHECKMATE"]
+
+21... Qxg1# { ★★★ CHECKMATE (Qxg1#, eval 9990) } *
+

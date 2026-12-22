@@ -1,0 +1,470 @@
+overrides {'BOSS_SAC_CP': 300, 'BOSS_STORM_CP': 200, 'BOSS_REFUTE_P': 0.45, 'BOSS_MAX_DROP': 450, 'BOSS_UNLEASH': (-200, 400)} BOSS True
+Model for rapid games already downloaded.
+Model for rapid games loaded to cpu.
+Model for blitz games already downloaded.
+Model for blitz games loaded to cpu.
+    CHIMERA  accuracy=87.3% (plain-average 88.6%)  brilliant=0  great=2  best=15  excellent=5  good=8  inaccuracy=5  mistake=2  blunder=0
+    opponent accuracy=74.8% (plain-average 86.7%)  brilliant=0  great=1  best=23  excellent=2  good=2  inaccuracy=2  mistake=4  blunder=2
+    CLIP ★★★ SACRIFICE: Ba6 (ply 16)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Qf4 (ply 20)
+    CLIP ★★★ SACRIFICE: Bf4 (ply 42)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nc7+ (ply 44)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nxa6 (ply 46)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Bd2 (ply 48)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Re1 (ply 50)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: b4 (ply 52)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: h4 (ply 54)
+    CLIP ★★★★ OPERA MATE: Rh8# (ply 72)
+game 1 chimera=white result=1-0 plies=73
+    ply 4: c4d5 ['anti_symmetry', 'anti_theory', 'complexity', 'deformed_structure', 'desperado', 'doubled_opener', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'no_threat', 'novelty', 'pawn_retention', 'tension_hold', 'trap_ev'] verified +19 (prison)
+    ply 6: e2e4 ['anti_theory', 'blind_side', 'complexity', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'trap_ev', 'unseen'] verified -65 (prison)
+    ply 8: f1b5 ['anti_theory', 'complexity', 'development', 'escape_cut', 'initiative', 'intuition', 'iqp_activity', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'trap_density', 'trap_ev', 'unseen'] verified -73 (prison)
+    ply 10: architect plan -> kingside
+    ply 10: f2f3 ['anti_theory', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'pawn_break', 'plan', 'relentless', 'trap_ev', 'unseen'] verified -85 (prison)
+    ply 14: architect plan -> queenside
+    ply 16: GOVERNOR b5a6 spends 7.1 win% (accuracy 92.3% vs target 84.0%) want 16.7 from 41% ratio 0.55
+    ply 16: CLIP ★★★ SACRIFICE
+    ply 20: architect plan -> kingside
+    ply 20: f3f4 ['anti_theory', 'back_rank', 'bait', 'complexity', 'fork', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'net_control', 'novelty', 'plan', 'queen_sac', 'queen_trade_veto', 'relentless', 'sacrifice', 'trap_density', 'trap_ev', 'unseen'] verified -269 (prison)
+    ply 20: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 22: c1e3 ['anti_theory', 'bishop_pair', 'blind_side', 'complexity', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'trap_ev', 'unseen'] verified -288 (prison)
+    ply 26: g2g4 ['complexity', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'plan', 'trap_density', 'trap_ev', 'unseen'] verified -395 (prison)
+    ply 28: architect plan -> queenside
+    ply 34: f4c7 ['blind_side', 'complexity', 'coordination', 'cross_fire', 'follow_through', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'perpetual_hunt', 'plan', 'relentless'] verified -341 (prison)
+    ply 36: POINT OF NO RETURN - committed to the queenside
+    ply 36: e1e2 ['complexity', 'engine_tell', 'heresy', 'king_safety_asym', 'loose_pieces', 'mobility', 'no_threat', 'slow_death', 'trap_ev', 'unseen'] verified -453 (prison)
+    ply 42: GOVERNOR c7f4 spends 11.6 win% (accuracy 90.1% vs target 84.0%) want 17.5 from 47% ratio 0.69
+    ply 42: CLIP ★★★ SACRIFICE
+    ply 44: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 46: architect plan -> kingside
+    ply 46: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 48: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 50: GOVERNOR c1e1 spends 6.8 win% (accuracy 89.6% vs target 84.0%) want 27.7 from 85% ratio 0.88
+    ply 50: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 52: GOVERNOR b3b4 spends 12.0 win% (accuracy 89.1% vs target 84.0%) want 17.5 from 80% ratio 0.90
+    ply 52: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 54: h2h4 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'pawn_storm', 'plan', 'trap_ev', 'unseen'] verified +206 (prison)
+    ply 54: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 56: GOVERNOR a2a4 spends 17.9 win% (accuracy 88.1% vs target 84.0%) want 19.3 from 71% ratio 1.00
+    ply 58: GOVERNOR e1f1 spends 11.3 win% (accuracy 85.9% vs target 84.0%) want 11.0 from 56% ratio 1.00
+    ply 62: h5g6 ['colour_complex', 'commitment', 'complexity', 'cross_fire', 'deformed_structure', 'doubled_opener', 'follow_through', 'imbalance', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'late_chaos', 'loose_pieces', 'mobility', 'net_control', 'orthodox', 'pawn_retention', 'plan', 'punish_passive', 'relentless', 'trap_ev'] verified +120 (prison)
+    ply 72: CLIP ★★★★ OPERA MATE
+    CHIMERA  accuracy=90.9% (plain-average 92.9%)  brilliant=1  great=3  best=14  excellent=1  good=4  inaccuracy=1  mistake=2  blunder=0
+    opponent accuracy=78.0% (plain-average 86.8%)  brilliant=0  great=0  best=12  excellent=3  good=5  inaccuracy=4  mistake=1  blunder=1
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Bg3 (ply 25)
+    CLIP ★★★★ GRECO'S MATE: Qxa2# (ply 51)
+game 2 chimera=black result=0-1 plies=52
+    ply 3: e7e6 ['anti_theory', 'complexity', 'follow_through', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -18 (prison)
+    ply 5: f7f5 ['anti_theory', 'blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_storm', 'specialty_absent', 'trap_ev'] verified -71 (prison)
+    ply 7: f8b4 ['anti_theory', 'complexity', 'development', 'escape_cut', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified -54 (prison)
+    ply 11: architect plan -> kingside
+    ply 11: c7c6 ['anti_theory', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'orthodox', 'specialty_absent', 'trap_ev'] verified -47 (prison)
+    ply 13: GOVERNOR h7h5 spends 6.7 win% (accuracy 93.5% vs target 83.7%) want 17.5 from 47% ratio 1.00
+    ply 15: GOVERNOR d8a5 spends 5.5 win% (accuracy 90.7% vs target 83.7%) want 17.5 from 43% ratio 1.00
+    ply 19: GOVERNOR b8a6 spends 6.2 win% (accuracy 90.8% vs target 83.7%) want 17.5 from 38% ratio 1.00
+    ply 25: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 29: architect plan -> queenside
+    ply 31: GOVERNOR b7b6 spends 14.7 win% (accuracy 92.6% vs target 83.7%) want 17.5 from 56% ratio 0.93
+    ply 33: c6d5 ['blind_side', 'complexity', 'deformed_structure', 'doubled_opener', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'orthodox', 'pawn_retention', 'tidy', 'trap_density', 'trap_ev'] verified -80 (prison)
+    ply 35: GOVERNOR f2h4 spends 16.1 win% (accuracy 88.9% vs target 83.7%) want 17.5 from 59% ratio 0.96
+    ply 51: CLIP ★★★★ GRECO'S MATE
+    CHIMERA  accuracy=84.2% (plain-average 87.3%)  brilliant=0  great=3  best=6  excellent=2  good=5  inaccuracy=4  mistake=2  blunder=0
+    opponent accuracy=65.9% (plain-average 83.7%)  brilliant=0  great=0  best=8  excellent=4  good=4  inaccuracy=2  mistake=1  blunder=2
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qxb8+ (ply 36)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qa7+ (ply 38)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Bg5+ (ply 40)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nf4# (ply 42)
+game 3 chimera=white result=1-0 plies=43
+    ply 2: d2d4 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -45 (prison)
+    ply 4: c2c3 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -30 (prison)
+    ply 6: g2g3 ['anti_theory', 'calm_move', 'complexity', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev'] verified -44 (prison)
+    ply 8: d1a4 ['alekhine_gun', 'anti_theory', 'complexity', 'escape_cut', 'heresy', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified -72 (prison)
+    ply 10: architect plan -> kingside
+    ply 14: GOVERNOR h2h4 spends 10.8 win% (accuracy 95.3% vs target 82.7%) want 17.5 from 38% ratio 1.00
+    ply 16: e2e4 ['anti_theory', 'blind_side', 'complexity', 'gambit_offer', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'novelty', 'pawn_break', 'pawn_storm', 'specialty_absent', 'trap_ev', 'unseen'] verified -403 (prison)
+    ply 20: g3g4 ['anti_theory', 'blind_side', 'complexity', 'flank_space', 'gambit_offer', 'initiative', 'intuition', 'iqp_activity', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'plan', 'slow_death', 'specialty_absent', 'trap_ev', 'unseen'] verified -458 (prison)
+    ply 22: skeptic refuted b3a4 (-547)
+    ply 34: GOVERNOR d4d5 spends 14.8 win% (accuracy 91.2% vs target 82.7%) want 17.2 from 47% ratio 1.00
+    ply 36: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 38: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 40: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 42: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    CHIMERA  accuracy=88.2% (plain-average 89.9%)  brilliant=0  great=3  best=21  excellent=4  good=6  inaccuracy=6  mistake=3  blunder=0
+    opponent accuracy=81.3% (plain-average 86.3%)  brilliant=1  great=2  best=16  excellent=9  good=4  inaccuracy=6  mistake=3  blunder=2
+    CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM: Nd7 (ply 43)
+    CLIP ★★★★ EXCHANGE SACRIFICE: Rxb7 (ply 65)
+    CLIP ★★★★ POISONED PIECE: Kxb7 (ply 71)
+    CLIP ★★★★ EXCHANGE SACRIFICE: Rxe5+ (ply 79)
+    CLIP ★★★ QUIET MATE: Be5# (ply 85)
+game 4 chimera=black result=0-1 plies=86
+    ply 1: d7d5 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'repeat_prep', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -25 (prison)
+    ply 3: c7c6 ['anti_theory', 'complexity', 'follow_through', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -17 (prison)
+    ply 5: d8a5 ['alekhine_gun', 'anti_theory', 'back_rank', 'complexity', 'escape_cut', 'follow_through', 'heresy', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'piece_cage', 'relentless', 'specialty_absent', 'trap_ev', 'unseen'] verified -58 (prison)
+    ply 7: skeptic refuted f7f5 (-103)
+    ply 7: g7g6 ['anti_theory', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'unseen'] verified -64 (prison)
+    ply 9: skeptic refuted c6c5 (-88)
+    ply 9: c8g4 ['anti_theory', 'complexity', 'development', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'relentless', 'specialty_absent', 'unseen'] verified -70 (prison)
+    ply 11: architect plan -> kingside
+    ply 13: GOVERNOR h7h6 spends 16.3 win% (accuracy 91.9% vs target 86.0%) want 17.5 from 43% ratio 1.00
+    ply 27: GOVERNOR e8d7 spends 10.8 win% (accuracy 90.5% vs target 86.0%) want 17.5 from 42% ratio 1.00
+    ply 37: GOVERNOR d7g4 spends 8.7 win% (accuracy 90.5% vs target 86.0%) want 14.1 from 41% ratio 1.00
+    ply 43: GOVERNOR f6d7 spends 5.9 win% (accuracy 90.1% vs target 86.0%) want 11.5 from 62% ratio 1.00
+    ply 43: CLIP ★★★★★ MAGIC TRICK: ONLY THE INVISIBLE MOVE SAVES THEM
+    ply 45: GOVERNOR f7f6 spends 8.4 win% (accuracy 90.0% vs target 86.0%) want 11.8 from 56% ratio 1.00
+    ply 47: GOVERNOR a8a7 spends 15.6 win% (accuracy 88.9% vs target 86.0%) want 15.4 from 64% ratio 0.93
+    ply 51: f6f5 ['blind_side', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified +142 (prison)
+    ply 53: g6g5 ['blind_side', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified +127 (prison)
+    ply 55: f5f4 ['complexity', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'no_threat', 'pawn_break', 'pawn_storm', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified +131 (prison)
+    ply 57: f4g3 ['blind_side', 'complexity', 'coordination', 'deformed_structure', 'follow_through', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'no_threat', 'pawn_retention', 'plan', 'trap_density', 'trap_ev'] verified +132 (prison)
+    ply 59: e7e5 ['complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'passed_pawn', 'pawn_storm', 'trap_density', 'trap_ev', 'unseen'] verified +30 (prison)
+    ply 63: skeptic refuted e5e4 (276)
+    ply 63: skeptic refuted e8e7 (309)
+    ply 63: skeptic refuted g5g4 (313)
+    ply 63: skeptic refuted h7f7 (321)
+    ply 65: a7b7 ['complexity', 'exchange_sac', 'heresy', 'intuition', 'king_safety_asym', 'no_threat', 'novelty', 'sacrifice', 'trap_density', 'unseen'] verified +393 (executioner)
+    ply 65: CLIP ★★★★ EXCHANGE SACRIFICE
+    ply 69: skeptic refuted e5e4 (313)
+    ply 69: d7c5 ['colour_complex', 'complexity', 'coordination', 'escape_cut', 'follow_through', 'gambit_offer', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'outpost', 'unseen'] verified +382 (executioner)
+    ply 71: skeptic refuted h7f7 (326)
+    ply 71: CLIP ★★★★ POISONED PIECE
+    ply 79: CLIP ★★★★ EXCHANGE SACRIFICE
+    ply 85: CLIP ★★★ QUIET MATE
+FIRST FIVE: +5 =0 -0  CHIMERA accuracy 87.4%  opponent accuracy 76.2%
+    CHIMERA  accuracy=86.3% (plain-average 88.3%)  brilliant=0  great=6  best=28  excellent=1  good=8  inaccuracy=11  mistake=2  blunder=1
+    opponent accuracy=80.8% (plain-average 86.2%)  brilliant=0  great=3  best=21  excellent=7  good=11  inaccuracy=7  mistake=6  blunder=1
+    CLIP ★★★ CLEARANCE SACRIFICE: Ndf3 (ply 20)
+    CLIP ★★★ SACRIFICE: Ba3 (ply 28)
+    CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER: Rd3 (ply 58)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Rxe7 (ply 86)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ng6 (ply 88)
+    CLIP ★★★★ ANASTASIA'S MATE: Rg8# (ply 112)
+game 5 chimera=white result=1-0 plies=113
+    ply 4: e2e3 ['anti_theory', 'blind_side', 'calm_move', 'complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -40 (prison)
+    ply 6: d2d3 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'relentless', 'slow_squeeze', 'specialty_absent', 'trap_ev', 'unseen'] verified -119 (prison)
+    ply 10: architect plan -> kingside
+    ply 20: GOVERNOR d2f3 spends 14.2 win% (accuracy 93.4% vs target 85.6%) want 17.5 from 43% ratio 1.00
+    ply 20: CLIP ★★★ CLEARANCE SACRIFICE
+    ply 22: f3e5 ['anti_theory', 'blind_side', 'complexity', 'cross_fire', 'delayed_castle', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'trap_ev', 'unseen'] verified -309 (prison)
+    ply 26: skeptic refuted b2a3 (-416)
+    ply 28: b2a3 ['complexity', 'initiative', 'relentless', 'sacrifice', 'trap_ev', 'unseen'] verified -310 (prison)
+    ply 28: CLIP ★★★ SACRIFICE
+    ply 30: skeptic refuted f2f4 (-318)
+    ply 32: g4g5 ['complexity', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'pawn_storm', 'plan', 'relentless', 'trap_density', 'trap_ev'] verified -299 (prison)
+    ply 44: POINT OF NO RETURN - committed to the kingside
+    ply 44: GOVERNOR d1d3 spends 16.5 win% (accuracy 90.9% vs target 85.6%) want 17.5 from 45% ratio 1.00
+    ply 46: GOVERNOR g5g6 spends 12.2 win% (accuracy 88.0% vs target 85.6%) want 12.7 from 41% ratio 1.00
+    ply 50: h3h4 ['complexity', 'initiative', 'intuition', 'mobility', 'pawn_storm', 'plan', 'relentless', 'trap_density', 'unseen'] verified -362 (prison)
+    ply 54: f2f4 ['calm_move', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'king_safety_asym', 'plan', 'relentless', 'trap_ev', 'unseen'] verified -383 (prison)
+    ply 58: d2d3 ['back_rank', 'bait', 'complexity', 'heavy_restrict', 'initiative', 'intuition', 'mobility', 'relentless', 'rook_lift', 'sacrifice', 'shuffle', 'trap_ev', 'unseen'] verified -386 (prison)
+    ply 58: CLIP ★★★★★ LAST STAND: BAIT: IT LOOKED LIKE A BLUNDER
+    ply 60: h4h5 ['colour_complex', 'complexity', 'initiative', 'intuition', 'minority_attack', 'mobility', 'net_control', 'pawn_break', 'pawn_storm', 'plan', 'relentless', 'trap_density', 'trap_ev', 'unseen'] verified -416 (prison)
+    ply 62: skeptic refuted f4f5 (-551)
+    ply 64: h5g6 ['back_rank', 'colour_complex', 'complexity', 'coordination', 'escape_cut', 'follow_through', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'only_move', 'plan', 'queen_infiltration', 'relentless', 'trap_density', 'trap_ev', 'unseen'] verified -505 (prison)
+    ply 68: h1g1 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'open_file_rook', 'plan', 'trap_ev', 'unseen'] verified -373 (prison)
+    ply 70: e2f3 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'slow_death', 'trap_ev'] verified -374 (prison)
+    ply 84: f3g4 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'slow_squeeze', 'trap_density', 'trap_ev', 'unseen'] verified -126 (prison)
+    ply 86: d7e7 ['co_author', 'colour_complex', 'complexity', 'coordination', 'desperado', 'escape_cut', 'heavy_restrict', 'heresy', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'no_trade', 'novelty', 'only_move', 'piece_retention', 'trap_density', 'trap_ev', 'unseen'] verified +11 (prison)
+    ply 86: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 88: f4g6 ['blindspot', 'complexity', 'coordination', 'escape_cut', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'outpost', 'plan', 'trap_density', 'trap_ev', 'unseen'] verified -74 (prison)
+    ply 88: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 92: f5f6 ['complexity', 'coordination', 'follow_through', 'heavy_restrict', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'minority_attack', 'net_control', 'pawn_storm', 'plan', 'trap_ev', 'undermine', 'unseen'] verified -13 (prison)
+    ply 96: g4h5 ['complexity', 'desperado', 'initiative', 'intuition', 'king_walk', 'loose_pieces', 'orthodox', 'trap_density', 'trap_ev', 'undo_structure'] verified -9 (prison)
+    ply 100: g4h5 ['blindspot', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'shuffle', 'trap_ev', 'unseen'] verified -46 (prison)
+    ply 112: CLIP ★★★★ ANASTASIA'S MATE
+    CHIMERA  accuracy=83.0% (plain-average 88.3%)  brilliant=2  great=8  best=33  excellent=6  good=19  inaccuracy=6  mistake=5  blunder=3
+    opponent accuracy=78.9% (plain-average 86.9%)  brilliant=1  great=1  best=31  excellent=15  good=15  inaccuracy=12  mistake=4  blunder=3
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ke8 (ply 21)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qe7 (ply 23)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: b6 (ply 25)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nf6 (ply 27)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ba6 (ply 29)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: c5 (ply 31)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nc6 (ply 33)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nb4 (ply 35)
+    CLIP ★★★★ HERESY: KNIGHT ON THE RIM, LEFT IT HANGING, IGNORED THE ATTACK AND WALKED INTO ANOTHER: Nh2 (ply 53)
+    CLIP ★★★★ POISONED PIECE: Rd6 (ply 75)
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: Rd1+ (ply 113)
+    CLIP ★★★ QUIET MATE: Qf6# (ply 163)
+game 6 chimera=black result=0-1 plies=164
+    ply 5: h7h5 ['anti_theory', 'calm_move', 'complexity', 'flank_space', 'heresy', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev'] verified -73 (prison)
+    ply 9: skeptic refuted d6d5 (-91)
+    ply 9: skeptic refuted c6c5 (-98)
+    ply 11: architect plan -> kingside
+    ply 11: e7e5 ['anti_theory', 'blind_side', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_break', 'pawn_storm', 'specialty_absent', 'trap_ev', 'unseen'] verified -87 (prison)
+    ply 13: architect plan -> queenside
+    ply 15: architect plan -> kingside
+    ply 15: GOVERNOR d8b6 spends 8.4 win% (accuracy 96.0% vs target 84.6%) want 17.5 from 45% ratio 1.00
+    ply 17: GOVERNOR b6c5 spends 15.6 win% (accuracy 91.4% vs target 84.6%) want 15.0 from 37% ratio 0.98
+    ply 21: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 23: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 25: GOVERNOR b7b6 spends 15.7 win% (accuracy 88.1% vs target 84.6%) want 17.5 from 65% ratio 1.00
+    ply 25: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 27: architect plan -> queenside
+    ply 27: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 29: skeptic refuted a7a5 (-83)
+    ply 29: skeptic refuted c6c5 (-96)
+    ply 29: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 31: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 33: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 35: GOVERNOR c6b4 spends 11.6 win% (accuracy 87.5% vs target 84.6%) want 15.6 from 66% ratio 0.99
+    ply 35: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 39: GOVERNOR g7e5 spends 14.8 win% (accuracy 86.2% vs target 84.6%) want 9.4 from 56% ratio 1.00
+    ply 53: GOVERNOR g4h2 spends 31.4 win% (accuracy 87.4% vs target 84.6%) want 30.3 from 85% ratio 1.00
+    ply 53: CLIP ★★★★ HERESY: KNIGHT ON THE RIM, LEFT IT HANGING, IGNORED THE ATTACK AND WALKED INTO ANOTHER
+    ply 59: d6c6 ['complexity', 'engine_tell', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'orthodox', 'perpetual_block', 'relentless', 'specialty_absent', 'trap_ev'] verified +491 (executioner)
+    ply 61: skeptic refuted b6b5 (344)
+    ply 61: f8f1 ['blind_side', 'complexity', 'escape_cut', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'only_move', 'piece_cage', 'specialty_absent', 'trap_ev'] verified +510 (executioner)
+    ply 65: b6b5 ['blind_side', 'complexity', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'pawn_break', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified +427 (executioner)
+    ply 67: architect plan -> kingside
+    ply 67: a6b5 ['blind_side', 'complexity', 'desperado', 'escape_cut', 'follow_through', 'imbalance', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'orthodox', 'specialty_absent', 'trap_ev'] verified +387 (executioner)
+    ply 71: architect plan -> queenside
+    ply 71: d8d4 ['back_rank', 'complexity', 'follow_through', 'initiative', 'intuition', 'mobility', 'net_control', 'punish_passive', 'specialty_absent', 'trap_ev'] verified +414 (executioner)
+    ply 73: c5c4 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'pawn_storm', 'plan', 'specialty_absent', 'unseen'] verified +356 (executioner)
+    ply 75: CLIP ★★★★ POISONED PIECE
+    ply 77: c6c5 ['blind_side', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'mobility', 'net_control', 'perpetual_block', 'specialty_absent', 'unseen'] verified +413 (executioner)
+    ply 79: c5d4 ['complexity', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'specialty_absent', 'trap_ev'] verified +381 (executioner)
+    ply 81: d4e3 ['blind_side', 'complexity', 'cross_fire', 'escape_cut', 'follow_through', 'initiative', 'king_ring', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'net_control', 'specialty_absent', 'trap_ev', 'unseen'] verified +399 (executioner)
+    ply 85: e3e2 ['complexity', 'escape_cut', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'specialty_absent', 'unseen'] verified +375 (executioner)
+    ply 87: b5a4 ['complexity', 'cross_fire', 'escape_cut', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'plan', 'specialty_absent', 'trap_ev'] verified +455 (executioner)
+    ply 93: GOVERNOR b3a2 spends 12.4 win% (accuracy 86.3% vs target 84.6%) want 29.2 from 87% ratio 1.00
+    ply 95: e2e1 ['complexity', 'initiative', 'loose_pieces', 'net_control', 'perpetual_block', 'specialty_absent', 'trap_ev', 'unseen'] verified +358 (executioner)
+    ply 101: GOVERNOR b3a4 spends 11.3 win% (accuracy 86.2% vs target 84.6%) want 29.6 from 88% ratio 0.99
+    ply 103: e5d5 ['back_rank', 'complexity', 'coordination', 'cross_fire', 'initiative', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'open_file_rook', 'specialty_absent'] verified +412 (executioner)
+    ply 107: e1f2 ['complexity', 'cross_fire', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'orthodox', 'perpetual_block', 'specialty_absent', 'trap_ev'] verified +451 (executioner)
+    ply 109: f2e1 ['complexity', 'cross_fire', 'follow_through', 'initiative', 'king_ring', 'king_walk', 'loose_pieces', 'net_control', 'perpetual_block', 'shuffle', 'specialty_absent', 'trap_ev', 'unseen'] verified +421 (executioner)
+    ply 113: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 115: architect plan -> kingside
+    ply 119: GOVERNOR b1h7 spends 15.7 win% (accuracy 86.7% vs target 84.6%) want 30.1 from 89% ratio 1.00
+    ply 125: GOVERNOR h7g7 spends 1.9 win% (accuracy 86.3% vs target 84.6%) want 25.6 from 84% ratio 1.00
+    ply 127: g7h6 ['complexity', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'plan', 'punish_passive', 'specialty_absent', 'trap_density', 'trap_ev'] verified +419 (executioner)
+    ply 129: GOVERNOR g3g2 spends 2.8 win% (accuracy 86.5% vs target 84.6%) want 26.1 from 84% ratio 0.84
+    ply 131: GOVERNOR g2g1 spends 3.6 win% (accuracy 86.5% vs target 84.6%) want 17.0 from 85% ratio 0.87
+    ply 133: GOVERNOR h6h8 spends 2.8 win% (accuracy 86.5% vs target 84.6%) want 25.1 from 85% ratio 0.86
+    ply 135: GOVERNOR g1f1 spends 6.3 win% (accuracy 86.5% vs target 84.6%) want 25.2 from 84% ratio 0.80
+    ply 137: architect plan -> queenside
+    ply 137: GOVERNOR h8g7 spends 5.1 win% (accuracy 86.3% vs target 84.6%) want 24.8 from 84% ratio 0.87
+    ply 139: GOVERNOR f1e1 spends 1.7 win% (accuracy 86.2% vs target 84.6%) want 23.3 from 83% ratio 0.85
+    ply 141: GOVERNOR e1f2 spends 2.9 win% (accuracy 86.4% vs target 84.6%) want 18.0 from 85% ratio 0.79
+    ply 143: architect plan -> kingside
+    ply 143: GOVERNOR g7h6 spends 7.4 win% (accuracy 86.4% vs target 84.6%) want 30.0 from 89% ratio 0.76
+    ply 145: architect plan -> queenside
+    ply 145: GOVERNOR h6h8 spends 5.0 win% (accuracy 86.2% vs target 84.6%) want 21.7 from 86% ratio 0.77
+    ply 149: GOVERNOR f2f1 spends 7.3 win% (accuracy 86.3% vs target 84.6%) want 29.1 from 88% ratio 0.87
+    ply 151: architect plan -> kingside
+    ply 153: GOVERNOR b5b3 spends 2.6 win% (accuracy 86.2% vs target 84.6%) want 25.9 from 85% ratio 0.97
+    ply 155: GOVERNOR f1e1 spends 2.6 win% (accuracy 86.3% vs target 84.6%) want 17.1 from 84% ratio 0.91
+    ply 157: GOVERNOR b3b7 spends 7.9 win% (accuracy 86.3% vs target 84.6%) want 29.0 from 87% ratio 0.87
+    ply 159: b7b2 ['blind_side', 'blindspot', 'complexity', 'cross_fire', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'perpetual_block', 'punish_passive', 'queen_infiltration', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified +407 (executioner)
+    ply 163: CLIP ★★★ QUIET MATE
+    CHIMERA  accuracy=85.0% (plain-average 89.4%)  brilliant=2  great=6  best=32  excellent=10  good=5  inaccuracy=10  mistake=3  blunder=2
+    opponent accuracy=79.6% (plain-average 88.3%)  brilliant=0  great=1  best=36  excellent=8  good=11  inaccuracy=7  mistake=3  blunder=3
+    CLIP ★★★★ IT LOOKS FREE. IT ISN'T.: c3 (ply 14)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nxa3 (ply 28)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Rxf6 (ply 30)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Nc2 (ply 32)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qd5 (ply 34)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ke2 (ply 36)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Kd1 (ply 38)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qg5+ (ply 40)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qd8+ (ply 42)
+    CLIP ★★★ SACRIFICE: Na3 (ply 52)
+    CLIP ★★★★★ QUEEN SACRIFICE: Qxf7 (ply 54)
+    CLIP ★★★ INTERFERENCE: g6+ (ply 68)
+    CLIP ★★★ INTERFERENCE: e4 (ply 82)
+    CLIP ★★★ QUIET MATE: Qg7# (ply 138)
+game 7 chimera=white result=1-0 plies=139
+    ply 10: architect plan -> kingside
+    ply 10: refused the draw, played g2g3 (-98)
+    ply 14: CLIP ★★★★ IT LOOKS FREE. IT ISN'T.
+    ply 20: GOVERNOR h2h4 spends 16.7 win% (accuracy 94.1% vs target 82.6%) want 17.5 from 43% ratio 0.95
+    ply 22: h4h5 ['anti_theory', 'blind_side', 'complexity', 'flank_space', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified -378 (prison)
+    ply 28: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 30: h6f6 ['colour_complex', 'complexity', 'cross_fire', 'exchange_sac', 'heresy', 'initiative', 'intuition', 'mobility', 'net_control', 'no_threat', 'novelty', 'only_move', 'plan', 'sacrifice', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified +377 (executioner)
+    ply 30: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 32: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 34: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 36: GOVERNOR e1e2 spends 21.2 win% (accuracy 90.2% vs target 82.6%) want 34.9 from 87% ratio 0.95
+    ply 36: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 38: GOVERNOR e2d1 spends 14.4 win% (accuracy 85.2% vs target 82.6%) want 16.0 from 68% ratio 0.97
+    ply 38: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 40: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 42: g5d8 ['colour_complex', 'complexity', 'follow_through', 'fork', 'gambit_offer', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'orthodox', 'overload', 'punish_passive', 'queen_infiltration', 'relentless', 'specialty_absent'] verified +198 (prison)
+    ply 42: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 50: GOVERNOR a1b1 spends 3.4 win% (accuracy 86.3% vs target 82.6%) want 38.3 from 90% ratio 1.00
+    ply 52: GOVERNOR c2a3 spends 7.4 win% (accuracy 86.1% vs target 82.6%) want 34.1 from 90% ratio 1.00
+    ply 52: CLIP ★★★ SACRIFICE
+    ply 54: GOVERNOR f1f7 spends 29.7 win% (accuracy 85.8% vs target 82.6%) want 24.8 from 88% ratio 0.97
+    ply 54: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 56: g3g4 ['complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'pawn_storm', 'plan', 'specialty_absent', 'trap_ev', 'unseen'] verified +0 (prison)
+    ply 58: f7f6 ['back_rank', 'colour_complex', 'complexity', 'follow_through', 'fork', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'orthodox', 'punish_passive', 'queen_infiltration', 'specialty_absent'] verified +0 (prison)
+    ply 64: b8e5 ['colour_complex', 'complexity', 'coordination', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'inverted_centre', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'net_control', 'retreat', 'retreat_any', 'specialty_absent', 'trap_ev', 'unseen'] verified +469 (executioner)
+    ply 66: g4g5 ['colour_complex', 'complexity', 'coordination', 'cross_fire', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'loose_pieces', 'mobility', 'pawn_storm', 'perpetual_block', 'plan', 'specialty_absent'] verified +405 (executioner)
+    ply 68: g5g6 ['blind_side', 'complexity', 'cross_fire', 'follow_through', 'gambit_offer', 'initiative', 'interference', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'only_move', 'pawn_break', 'pawn_storm', 'plan', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified +470 (executioner)
+    ply 68: CLIP ★★★ INTERFERENCE
+    ply 70: e5d5 ['complexity', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'specialty_absent'] verified +484 (executioner)
+    ply 72: skeptic refuted d5d8 (346)
+    ply 72: d5e5 ['colour_complex', 'complexity', 'coordination', 'fianchetto_hole', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'net_control', 'novelty', 'punish_passive', 'specialty_absent', 'trap_density', 'trap_ev'] verified +436 (executioner)
+    ply 78: b4f8 ['colour_complex', 'complexity', 'coordination', 'escape_cut', 'fianchetto_hole', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'plan', 'queen_infiltration', 'unseen'] verified +484 (executioner)
+    ply 80: GOVERNOR f8g7 spends 3.2 win% (accuracy 84.2% vs target 82.6%) want 22.5 from 86% ratio 0.98
+    ply 82: GOVERNOR e3e4 spends 4.4 win% (accuracy 84.3% vs target 82.6%) want 27.8 from 86% ratio 0.95
+    ply 82: CLIP ★★★ INTERFERENCE
+    ply 84: GOVERNOR d2d3 spends 6.4 win% (accuracy 84.3% vs target 82.6%) want 24.5 from 83% ratio 0.88
+    ply 88: GOVERNOR d1e1 spends 2.7 win% (accuracy 84.4% vs target 82.6%) want 16.3 from 75% ratio 0.90
+    ply 90: GOVERNOR h8c3 spends 3.4 win% (accuracy 84.5% vs target 82.6%) want 13.2 from 79% ratio 0.95
+    ply 92: GOVERNOR c3d4 spends 8.3 win% (accuracy 84.5% vs target 82.6%) want 23.8 from 87% ratio 1.00
+    ply 94: GOVERNOR d4e3 spends 8.2 win% (accuracy 84.1% vs target 82.6%) want 28.7 from 88% ratio 0.91
+    ply 98: GOVERNOR e2d1 spends 11.0 win% (accuracy 84.1% vs target 82.6%) want 22.9 from 88% ratio 0.86
+    ply 100: skeptic refuted d1d2 (346)
+    ply 100: skeptic refuted d1c1 (347)
+    ply 104: GOVERNOR e1d1 spends 5.7 win% (accuracy 84.1% vs target 82.6%) want 27.9 from 87% ratio 0.87
+    ply 108: GOVERNOR d1e2 spends 10.2 win% (accuracy 84.3% vs target 82.6%) want 28.2 from 87% ratio 0.79
+    ply 112: d4h8 ['complexity', 'follow_through', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'only_move', 'plan', 'punish_passive', 'queen_infiltration', 'trap_density', 'trap_ev'] verified +535 (executioner)
+    ply 124: ARTISTIC FINISH e2f3 (style 4)
+    ply 132: ARTISTIC FINISH g4f5 (style 4)
+    ply 136: ARTISTIC FINISH f5f6 (style 4)
+    ply 138: CLIP ★★★ QUIET MATE
+    CHIMERA  accuracy=86.4% (plain-average 89.7%)  brilliant=1  great=4  best=38  excellent=7  good=19  inaccuracy=7  mistake=6  blunder=1
+    opponent accuracy=82.3% (plain-average 88.6%)  brilliant=0  great=0  best=32  excellent=19  good=19  inaccuracy=5  mistake=5  blunder=3
+    CLIP ★★★★ WARRIOR'S LAST STAND: Nxc3 (ply 23)
+    CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE: Qc7 (ply 25)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qxb8 (ply 29)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qf8 (ply 31)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qa8 (ply 33)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Bc8 (ply 35)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Qb8 (ply 37)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ke8 (ply 39)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Ke7 (ply 41)
+    CLIP ★★★ SACRIFICE: Re8 (ply 53)
+    CLIP ★★★ SACRIFICE: Be2 (ply 67)
+    CLIP ★★★★ LOLLI'S MATE: Qc2# (ply 165)
+game 8 chimera=black result=0-1 plies=166
+    ply 3: d7d5 ['anti_theory', 'blind_side', 'complexity', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'pawn_storm', 'specialty_absent', 'trap_ev', 'unseen'] verified -51 (prison)
+    ply 5: e7e6 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'specialty_absent', 'trap_ev', 'unseen'] verified -88 (prison)
+    ply 9: skeptic refuted c7c5 (-91)
+    ply 9: d5c4 ['anti_symmetry', 'anti_theory', 'complexity', 'deformed_structure', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'odd_structure', 'pawn_retention', 'trap_ev', 'unseen'] verified -63 (prison)
+    ply 11: architect plan -> kingside
+    ply 11: c7c5 ['anti_theory', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'net_control', 'no_threat', 'pawn_break', 'trap_ev', 'unseen'] verified -66 (prison)
+    ply 13: c5d4 ['anti_theory', 'complexity', 'deformed_structure', 'doubled_opener', 'follow_through', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'no_threat', 'orthodox', 'pawn_retention', 'trap_ev'] verified -39 (prison)
+    ply 15: GOVERNOR b7b6 spends 17.2 win% (accuracy 94.2% vs target 84.3%) want 17.5 from 47% ratio 0.84
+    ply 19: skeptic refuted f6g4 (-534)
+    ply 19: skeptic refuted c8a6 (-501)
+    ply 21: e8e7 ['anti_theory', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'piece_retention', 'trap_density', 'trap_ev', 'unseen'] verified -405 (prison)
+    ply 23: d5c3 ['anti_theory', 'complexity', 'deformed_structure', 'discovered', 'heresy', 'initiative', 'intuition', 'inverted_centre', 'king_safety_asym', 'mobility', 'net_control', 'no_trade', 'novelty', 'only_move', 'relentless', 'sacrifice', 'trap_density', 'trap_ev'] verified -457 (prison)
+    ply 23: CLIP ★★★★ WARRIOR'S LAST STAND
+    ply 25: CLIP ★★★★★ LAST STAND: QUEEN SACRIFICE
+    ply 29: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 31: GOVERNOR b8f8 spends 9.2 win% (accuracy 90.1% vs target 84.3%) want 22.8 from 79% ratio 0.93
+    ply 31: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 33: skeptic refuted f7f5 (207)
+    ply 33: skeptic refuted g6g5 (224)
+    ply 33: skeptic refuted e6e5 (217)
+    ply 33: skeptic refuted e7f6 (246)
+    ply 33: skeptic refuted h7h5 (255)
+    ply 33: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 35: GOVERNOR b7c8 spends 5.6 win% (accuracy 89.2% vs target 84.3%) want 15.3 from 79% ratio 1.00
+    ply 35: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 37: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 39: POINT OF NO RETURN - committed to the queenside
+    ply 39: GOVERNOR e7e8 spends 11.8 win% (accuracy 89.0% vs target 84.3%) want 16.1 from 77% ratio 1.00
+    ply 39: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 41: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 43: f7f6 ['calm_move', 'colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'no_threat', 'plan', 'trap_ev', 'unseen'] verified +205 (prison)
+    ply 45: GOVERNOR h7h6 spends 13.7 win% (accuracy 86.7% vs target 84.3%) want 16.1 from 73% ratio 1.00
+    ply 53: GOVERNOR d8e8 spends 6.6 win% (accuracy 86.4% vs target 84.3%) want 38.7 from 91% ratio 1.00
+    ply 53: CLIP ★★★ SACRIFICE
+    ply 55: GOVERNOR e7d8 spends 8.6 win% (accuracy 86.0% vs target 84.3%) want 21.8 from 86% ratio 1.00
+    ply 57: skeptic refuted b8f4 (349)
+    ply 57: skeptic refuted e6e5 (291)
+    ply 63: GOVERNOR e7e8 spends 3.6 win% (accuracy 86.7% vs target 84.3%) want 30.3 from 88% ratio 0.99
+    ply 67: GOVERNOR b5e2 spends 20.4 win% (accuracy 87.0% vs target 84.3%) want 27.5 from 87% ratio 0.90
+    ply 67: CLIP ★★★ SACRIFICE
+    ply 69: architect plan -> queenside
+    ply 69: e8f7 ['complexity', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'trap_ev', 'unseen'] verified +60 (prison)
+    ply 71: f7g6 ['complexity', 'follow_through', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'mobility', 'trap_ev'] verified +35 (prison)
+    ply 73: f4e5 ['complexity', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'orthodox', 'punish_passive', 'trap_ev'] verified +60 (prison)
+    ply 75: e5c3 ['blind_side', 'colour_complex', 'complexity', 'coordination', 'desperado', 'escape_cut', 'follow_through', 'imbalance', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'late_chaos', 'loose_pieces', 'mobility', 'net_control', 'orthodox', 'plan', 'punish_passive', 'queen_infiltration', 'trap_density', 'trap_ev', 'undo_structure'] verified +73 (prison)
+    ply 77: g6g5 ['colour_complex', 'complexity', 'initiative', 'king_safety_asym', 'king_walk', 'loose_pieces', 'net_control', 'perpetual_block', 'trap_ev'] verified +159 (prison)
+    ply 83: g5f6 ['colour_complex', 'complexity', 'follow_through', 'initiative', 'intuition', 'king_walk', 'loose_pieces', 'net_control', 'orthodox', 'perpetual_block', 'trap_ev'] verified +311 (prison)
+    ply 85: h2g1 ['colour_complex', 'complexity', 'coordination', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_hunt', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'punish_passive', 'queen_infiltration'] verified +464 (executioner)
+    ply 87: skeptic refuted b6b5 (316)
+    ply 87: g1d4 ['blind_side', 'colour_complex', 'complexity', 'coordination', 'follow_through', 'fork', 'initiative', 'intuition', 'inverted_centre', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'trap_ev'] verified +468 (executioner)
+    ply 89: skeptic refuted b6b5 (331)
+    ply 89: d4a4 ['blindspot', 'complexity', 'follow_through', 'fork', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'plan', 'punish_passive', 'trap_density', 'trap_ev'] verified +474 (executioner)
+    ply 91: a4a5 ['complexity', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'mobility', 'net_control', 'punish_passive', 'unseen'] verified +458 (executioner)
+    ply 97: GOVERNOR a4c4 spends 15.8 win% (accuracy 86.3% vs target 84.3%) want 17.7 from 89% ratio 0.90
+    ply 103: h5h6 ['blind_side', 'complexity', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'punish_passive', 'trap_ev', 'unseen'] verified +497 (executioner)
+    ply 105: GOVERNOR f6g7 spends 2.3 win% (accuracy 85.9% vs target 84.3%) want 27.9 from 86% ratio 0.92
+    ply 107: GOVERNOR g7h8 spends 3.9 win% (accuracy 86.0% vs target 84.3%) want 27.9 from 86% ratio 0.84
+    ply 109: GOVERNOR h6g7 spends 1.9 win% (accuracy 86.0% vs target 84.3%) want 26.4 from 84% ratio 0.86
+    ply 111: GOVERNOR g7a1 spends 4.4 win% (accuracy 86.0% vs target 84.3%) want 21.9 from 84% ratio 0.85
+    ply 113: GOVERNOR h8h7 spends 7.7 win% (accuracy 86.0% vs target 84.3%) want 26.0 from 84% ratio 0.94
+    ply 117: GOVERNOR g7g8 spends 3.4 win% (accuracy 85.9% vs target 84.3%) want 26.8 from 85% ratio 0.98
+    ply 119: GOVERNOR a7a6 spends 3.7 win% (accuracy 85.9% vs target 84.3%) want 26.3 from 85% ratio 0.91
+    ply 121: GOVERNOR g8h7 spends 3.0 win% (accuracy 85.9% vs target 84.3%) want 25.3 from 84% ratio 0.95
+    ply 129: GOVERNOR a6a5 spends 9.4 win% (accuracy 86.5% vs target 84.3%) want 26.0 from 84% ratio 0.91
+    ply 131: skeptic refuted g8f8 (325)
+    ply 133: GOVERNOR a5a4 spends 6.5 win% (accuracy 86.3% vs target 84.3%) want 20.7 from 84% ratio 0.93
+    ply 139: g6h5 ['blindspot', 'complexity', 'follow_through', 'initiative', 'king_safety_asym', 'loose_pieces', 'net_control', 'trap_ev'] verified +491 (executioner)
+    ply 141: GOVERNOR h5h4 spends 4.4 win% (accuracy 86.6% vs target 84.3%) want 25.6 from 88% ratio 1.00
+    ply 157: ARTISTIC FINISH b6b5 (style 2)
+    ply 159: ARTISTIC FINISH b5b4 (style 2)
+    ply 161: ARTISTIC FINISH b4b3 (style 2)
+    ply 163: ARTISTIC FINISH h4g3 (style 4)
+    ply 165: CLIP ★★★★ LOLLI'S MATE
+    CHIMERA  accuracy=83.4% (plain-average 87.9%)  brilliant=0  great=2  best=7  excellent=0  good=4  inaccuracy=2  mistake=2  blunder=0
+    opponent accuracy=41.4% (plain-average 86.7%)  brilliant=1  great=1  best=8  excellent=0  good=3  inaccuracy=2  mistake=0  blunder=1
+    CLIP ★★★★ PIECES HANGING EVERYWHERE: Bxd7+ (ply 6)
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: Qh5 (ply 14)
+    CLIP ★★★★★ QUEEN SACRIFICE: Qf3 (ply 18)
+    CLIP ★★★ SACRIFICE: Ne2 (ply 20)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Bg5+ (ply 30)
+    CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE: Bxe7# (ply 32)
+game 9 chimera=white result=1-0 plies=33
+    ply 4: f1b5 ['anti_theory', 'complexity', 'development', 'escape_cut', 'follow_through', 'initiative', 'intuition', 'king_hunt', 'king_ring', 'king_safety_asym', 'legal_collapse', 'loose_pieces', 'mobility', 'net_control', 'novelty', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified -54 (prison)
+    ply 6: CLIP ★★★★ PIECES HANGING EVERYWHERE
+    ply 8: e4d5 ['anti_symmetry', 'anti_theory', 'blind_side', 'complexity', 'deformed_structure', 'desperado', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'no_threat', 'orthodox', 'pawn_retention', 'tension_hold', 'trap_density', 'trap_ev'] verified -98 (prison)
+    ply 10: architect plan -> queenside
+    ply 14: architect plan -> kingside
+    ply 14: d1h5 ['alekhine_gun', 'anti_theory', 'bait', 'blind_side', 'complexity', 'cross_fire', 'delayed_castle', 'initiative', 'intuition', 'inverted_centre', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'no_threat', 'novelty', 'pin', 'plan', 'queen_sac', 'sacrifice', 'trap_density', 'trap_ev', 'unseen'] verified -172 (prison)
+    ply 14: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 18: CLIP ★★★★★ QUEEN SACRIFICE
+    ply 20: g1e2 ['anti_theory', 'complexity', 'follow_through', 'initiative', 'intuition', 'iqp_activity', 'mobility', 'no_threat', 'sac_chain', 'sacrifice', 'trap_ev', 'unseen'] verified -268 (prison)
+    ply 20: CLIP ★★★ SACRIFICE
+    ply 24: GOVERNOR d2d4 spends 10.5 win% (accuracy 88.0% vs target 85.1%) want 14.2 from 40% ratio 0.99
+    ply 30: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    ply 32: CLIP ★★★★★ SWINDLE! FROM LOST TO ALIVE
+    CHIMERA  accuracy=78.5% (plain-average 85.0%)  brilliant=0  great=2  best=6  excellent=3  good=3  inaccuracy=2  mistake=3  blunder=0
+    opponent accuracy=51.2% (plain-average 82.1%)  brilliant=0  great=1  best=9  excellent=2  good=2  inaccuracy=3  mistake=0  blunder=2
+    CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER: b3 (ply 33)
+    CLIP ★★★ CHECKMATE: Qxb2# (ply 37)
+game 10 chimera=black result=0-1 plies=38
+    ply 7: c7c6 ['anti_theory', 'calm_move', 'complexity', 'follow_through', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'no_threat', 'specialty_absent', 'trap_ev', 'unseen'] verified -74 (prison)
+    ply 9: skeptic refuted d8a5 (-100)
+    ply 11: architect plan -> kingside
+    ply 13: skeptic refuted c6c5 (-129)
+    ply 15: e7e5 ['anti_theory', 'complexity', 'heresy', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'pawn_break', 'pawn_storm', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev'] verified -81 (prison)
+    ply 17: architect plan -> queenside
+    ply 19: architect plan -> kingside
+    ply 19: GOVERNOR g6g5 spends 13.9 win% (accuracy 96.9% vs target 82.3%) want 17.5 from 42% ratio 1.00
+    ply 21: GOVERNOR e8f8 spends 16.8 win% (accuracy 89.7% vs target 82.3%) want 15.3 from 39% ratio 1.00
+    ply 23: architect plan -> queenside
+    ply 23: b7b5 ['anti_theory', 'blind_side', 'complexity', 'flank_space', 'initiative', 'intuition', 'loose_pieces', 'mobility', 'net_control', 'pawn_storm', 'plan', 'relentless', 'specialty_absent', 'trap_ev', 'unseen'] verified -285 (prison)
+    ply 27: GOVERNOR a8b8 spends 16.0 win% (accuracy 84.1% vs target 82.3%) want 10.3 from 67% ratio 1.00
+    ply 33: b4b3 ['bait', 'clearance_sac', 'co_author', 'complexity', 'coordination', 'cross_fire', 'follow_through', 'initiative', 'intuition', 'king_ring', 'king_safety_asym', 'mobility', 'net_control', 'novelty', 'only_move', 'optical_illusion', 'orthodox', 'pawn_break', 'pawn_storm', 'plan', 'relentless', 'sacrifice', 'specialty_absent', 'trap_density', 'trap_ev'] verified +98 (prison)
+    ply 33: CLIP ★★★★★ BAIT: IT LOOKED LIKE A BLUNDER
+    ply 35: a3b3 ['alekhine_gun', 'back_rank', 'complexity', 'follow_through', 'fork', 'initiative', 'intuition', 'legal_collapse', 'mobility', 'net_control', 'novelty', 'only_move', 'plan', 'queen_infiltration', 'relentless', 'specialty_absent', 'trap_density', 'trap_ev', 'unseen'] verified -36 (prison)
+    ply 37: CLIP ★★★ CHECKMATE
+results {'win': 10}
+sacrifices per game [3, 1, 0, 1, 3, 2, 4, 4, 3, 1]
+openings (book moves played) {'Spike': 1, 'Polish Bxb4': 5, 'Polish vs d5': 2, 'Modern vs d4': 2, 'Wing Gambit': 2, 'Modern': 2}
+clips 73 (46 five-star) -> results/maia_sw_hot_clips.pgn
+score 1.000 vs Maia-2 2400
+total CHIMERA  accuracy=85.3%   brilliant=6  great=39  best=200  excellent=39  good=81  inaccuracy=54  mistake=30  blunder=7
+total opponent accuracy=71.4%   brilliant=3  great=10  best=196  excellent=69  good=76  inaccuracy=50  mistake=27  blunder=20
+artist moves 25% of CHIMERA's moves; distinct motifs 102
+pgn results/maia_sw_hot.pgn
+move sources {'book': 14, 'engine': 104, 'artist': 112, 'governor': 86, 'only-move': 95, 'finisher': 37, 'no-draw': 1, 'finisher-art': 7}
+motif families per game (target): {'tal_sacrifice': '2.2 (5.5)', 'panic_trap': '20.8 (4.5)', 'pin_battery': '2.0 (5.1)', 'underpromotion': '0.0 (2.4)'}
+family weight multipliers: {'pin_battery': 2.5, 'underpromotion': 2.5, 'tal_sacrifice': 2.5, 'panic_trap': 0.5}
+motifs {'complexity': 337, 'initiative': 319, 'loose_pieces': 295, 'mobility': 254, 'intuition': 253, 'net_control': 227, 'trap_ev': 204, 'follow_through': 180, 'king_safety_asym': 180, 'unseen': 156, 'king_ring': 136, 'specialty_absent': 110, 'plan': 103, 'blind_side': 81, 'no_threat': 71, 'trap_density': 64, 'relentless': 61, 'heresy': 58, 'escape_cut': 53, 'colour_complex': 53, 'legal_collapse': 51, 'novelty': 49, 'punish_passive': 49, 'coordination': 47, 'perpetual_block': 47, 'anti_theory': 44, 'cross_fire': 40, 'pawn_storm': 36, 'calm_move': 32, 'king_walk': 30, 'queen_infiltration': 25, 'quiet_shock': 23, 'sacrifice': 22, 'fork': 21, 'back_rank': 21, 'gambit_offer': 18, 'pawn_break': 18, 'only_move': 18, 'inverted_centre': 18, 'king_hunt': 17, 'orthodox': 15, 'slow_squeeze': 15, 'blindspot': 15, 'desperado': 14, 'heavy_restrict': 14, 'delayed_castle': 13, 'deformed_structure': 12, 'pawn_retention': 11, 'development': 11, 'engine_tell': 11, 'piece_retention': 11, 'retreat': 10, 'mate_art': 10, 'discovered': 9, 'imbalance': 9, 'zugzwang': 9, 'iqp_activity': 8, 'slow_death': 8, 'flank_space': 8, 'alekhine_gun': 8, 'shuffle': 8, 'undo_structure': 7, 'bishop_pair': 7, 'bait': 7, 'open_file_rook': 7, 'co_author': 7, 'passed_pawn': 7, 'doubled_opener': 6, 'late_chaos': 6, 'minority_attack': 6, 'pin': 6, 'optical_illusion': 6, 'queen_sac': 5, 'commitment': 5, 'no_trade': 5, 'tension_hold': 4, 'outpost': 4, 'zwischenzug': 4, 'overload': 4, 'anti_symmetry': 3, 'queen_trade_veto': 3, 'perpetual_hunt': 3, 'clearance_sac': 3, 'tidy': 3, 'undermine': 3, 'piece_cage': 3, 'exchange_sac': 3, 'rook_lift': 3, 'pawn_race': 3, 'sac_chain': 3, 'fianchetto_hole': 3, 'odd_structure': 2, 'interference': 2, 'counter_preempt': 1, 'repeat_prep': 1, 'skewer': 1, 'magic': 1, 'hole': 1, 'king_vanguard': 1, 'retreat_any': 1, 'wedge': 1, 'ghost_chain': 1}
+BOSS_GATE played moves: 3 over 10 games

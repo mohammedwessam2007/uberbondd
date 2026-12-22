@@ -14,7 +14,7 @@ A payment link is not money. An invoice is not money. Only a provider's confirme
 
 ## What is true today
 
-Some of the best work in the repository. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only confirmed way to get paid.
+Some of the best work in the repository. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only service that confirmed payouts to Egypt, and no payout has been tested yet.
 
 ## What is left
 

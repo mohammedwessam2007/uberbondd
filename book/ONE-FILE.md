@@ -102,7 +102,7 @@ The audit also found habits to avoid: building a new system beside an old one in
 
 - Customers: none. Cleared income: zero.
 - Three test emails in September got no answer. One email on 4 October has an unknown delivery.
-- Contra is the only confirmed way to be paid. PayPal closed the account for good. Lemon Squeezy shuts down on 31 March 2027.
+- Contra is the only payment service that confirmed payouts to Egypt. No payout to your bank has been tested yet. PayPal closed the account for good. Lemon Squeezy shuts down on 31 March 2027.
 - Tested and stopped: predicting auditor changes, the Single Audit radar, the email verifier on Apify, 17 crypto strategies.
 
 ### What is not in this tree
@@ -1443,7 +1443,7 @@ A payment link is not money. An invoice is not money. Only a provider's confirme
 
 ### What is true today
 
-Some of the best work in the repository. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only confirmed way to get paid.
+Some of the best work in the repository. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only service that confirmed payouts to Egypt, and no payout has been tested yet.
 
 ### What is left
 

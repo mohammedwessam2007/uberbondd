@@ -1,6 +1,6 @@
 {
  "schema": "uberbond.repository-projects.v1",
- "note": "Roster of named programs for docs/projects. `path` is a case-insensitive regex tested against the lower-cased file path with `_` replaced by `-`; `mentions` is a case-sensitive regex counted inside documents. A file may belong to several projects. Add a program here, then run `npm run repo:index`.",
+ "note": "Roster of named programs; each is a chapter of the book. `path` is a case-insensitive regex tested against the lower-cased file path with `_` replaced by `-`; `mentions` is a case-sensitive regex counted inside documents. A file may belong to several projects. Add a program here, then run `npm run repo:index`.",
  "projects": [
   {
    "family": "1. North Star and life",
@@ -88,6 +88,14 @@
    "description": "Prompts, bootstraps and receipts for GPT Work / Astra / Sol company-brain sessions and Claude mega-missions.",
    "path": "(^|[/-])work-|astra|gpt-|(^|[/-])sol-|docs/prompts/|mega-mission|docs/work/|artifacts/work/",
    "mentions": "Astra|GPT-5\\.6 Sol|Work session"
+  },
+  {
+   "family": "2. Doctrine, memory and continuity",
+   "id": "repository-book",
+   "title": "This book, the index and the finish lines",
+   "description": "The generator that explains every file in the repository, the search command, and the list of what is left to ship.",
+   "path": "^book/|^BOOK|^llms\\.txt|^config/finish-lines/|repository-(index|find|book|projects|project-briefs|branch)|^docs/index/|^docs/audits/",
+   "mentions": "repository index"
   },
   {
    "family": "3. Invention and frontier",
@@ -500,6 +508,22 @@
    "mentions": "quant"
   },
   {
+   "family": "11. Revenue and commerce",
+   "id": "money-hunts",
+   "title": "Money hunts and hindcasts",
+   "description": "The October and November searches for a first euro: Project Cash Now, the Machiavelli hunt, Wealth Frontier, Monetization Singularity, and the experiments that killed ideas.",
+   "path": "project-cash-now|absolute-money-hunt|docs/machiavelli/|wealth-frontier|monetization|auditor-change|single-audit|apify-(store|breakage)|definitive-email-verifier|jarvis-publish|declared-number|swarm-(restore|sync)|wealth-swarm|commercialization/swarm|swarm-admission",
+   "mentions": "Machiavelli|Cash Now|Wealth Frontier"
+  },
+  {
+   "family": "11. Revenue and commerce",
+   "id": "agency-leak",
+   "title": "Agency Revenue Leak scanner",
+   "description": "Scans marketing agencies' clients for broken contact paths, proves each defect twice, and drafts one message per agency for approval.",
+   "path": "agency-leak|jarvis-agency",
+   "mentions": "Agency Revenue Leak"
+  },
+  {
    "family": "12. Opportunity and world intelligence",
    "id": "prometheus",
    "title": "Prometheus",
@@ -592,12 +616,76 @@
    "path": "^(server|server-core|worker|portable-server|soak-probe)\\.mjs|^package|^\\.(env|git)|(^|/)(utils|config|crypto|csv|http-retry|input|input-config|pipeline[a-z0-9-]*|artifacts|copy|ai|core|build-wiring|check-syntax|run-tests|seed|migrate|import-json|integration-smoke|separate-services-smoke|json-store[a-z-]*|resolve-chromium|host-family|source-root-identity|source-repository[a-z-]*|resource-efficiency|smtp-canary[a-z-]*)(\\.test)?\\.(mjs|cjs)$|docs/(architecture|limitations|recovery-matrix|external-asset-reality|harness-assurance[a-z0-9-]*)\\.md$|^agents\\.md$|^readme\\.md$|next-steps"
   },
   {
-   "family": "15. Side programs",
+   "family": "16. Personal products",
    "id": "neu205",
    "title": "NEU205 ONE",
    "description": "Separate study-tool engineering continuation (public, source-only navigation; private course material is not in the repo).",
    "path": "neu205",
    "mentions": "NEU205"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "alter-ego",
+   "title": "Alter Ego (your Jarvis)",
+   "description": "A private companion that remembers your own words, keeps your calm-moment promises and writes you a morning message in your voice.",
+   "path": "(^|/)alter-ego|^tests/alter-ego",
+   "mentions": "Alter Ego|JARVIS"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "noetic-living",
+   "title": "UberMind Living and Noetic",
+   "description": "The decision ledger with forecasts and outcomes, the Thought Ocean of your own words, and the Noetic page that shows them.",
+   "path": "noetic|ubermind-living|thought-ocean|chat-export-parsers|ubermind-cortex|ubermind-brain|ubermind-meaning|ubermind-executor|ubermind-hook|ubermind-setup|ubermind-serve|ubermind-understanding|ubermind-vault|ubermind-eq|ubermind-personal-library|ubermind-ask|^phone/",
+   "mentions": "Noetic|Living ledger|Thought Ocean"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "medsnap",
+   "title": "MedSnap for OnePlus 15",
+   "description": "A phone study companion that sees and hears medical questions; this repository holds its handoff, patches and verification, not its source.",
+   "path": "^medsnap-handoff/",
+   "mentions": "MedSnap"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "farm-agent",
+   "title": "Adleya mango orchard agent",
+   "description": "Design and research for a voice-first Egyptian Arabic agent that runs a family mango orchard.",
+   "path": "^farm-agent/",
+   "mentions": "Adleya|mango"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "muse-android",
+   "title": "Muse",
+   "description": "An Android brainstorming app that runs a language model on the phone and searches for ideas no one has had.",
+   "path": "^apps/muse-android/",
+   "mentions": "Muse"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "pocket-ergo",
+   "title": "Pocket-Ergo",
+   "description": "A phone-side router between a small local model and a big rented one, plus research on running the big one from flash storage.",
+   "path": "^pocket-ergo/",
+   "mentions": "Pocket-Ergo|Ergo"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "chimera-final-boss",
+   "title": "CHIMERA Final Boss",
+   "description": "A chess engine with a personality: it wants chaos and sacrifices, and still has to win.",
+   "path": "^chess/",
+   "mentions": "CHIMERA|Final Boss"
+  },
+  {
+   "family": "16. Personal products",
+   "id": "toothlink",
+   "title": "ToothLink",
+   "description": "A bench study for the smallest possible bone-conduction audio puck, with layouts, a 3D viewer and fit checks.",
+   "path": "toothlink",
+   "mentions": "ToothLink"
   }
  ]
 }

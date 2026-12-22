@@ -1,0 +1,60 @@
+{
+  "id": "final-boss",
+  "title": "CHIMERA Final Boss",
+  "rank": 8,
+  "state": "next",
+  "finish": "At least 90% against Maia-2 2400 and 2600, with 4+ sacrifices a game, 18%+ flank pawn moves and queens traded in at most 2 of 12 games. Then a week as a public Lichess bot.",
+  "today": "Win target met: 0.958 against both. Chaos not met: 2.2-2.5 sacrifices, 12.8% flank pawns, queens traded in 7-8 of 12. 153 of 153 engine tests passed on 30 November.",
+  "evidence": [
+    "chess/final-boss/HANDOFF.md",
+    "chess/final-boss/RESULTS.md"
+  ],
+  "kill": "If chaos and win rate cannot both be met after 3 more designs, ship two profiles and let you switch.",
+  "programs": [
+    "chimera-final-boss"
+  ],
+  "home": [
+    "chess/final-boss"
+  ],
+  "steps": [
+    {
+      "id": "c1",
+      "do": "Measure who starts the queen trades. The results file says this was never measured.",
+      "who": "agent"
+    },
+    {
+      "id": "c2",
+      "do": "Steer openings and early moves away from trades, then rerun 12 games.",
+      "who": "agent",
+      "after": [
+        "c1"
+      ]
+    },
+    {
+      "id": "c3",
+      "do": "Raise sacrifices by choosing positions where they are sound, not by raising risk; the risk sweep already failed.",
+      "who": "agent",
+      "after": [
+        "c1"
+      ]
+    },
+    {
+      "id": "c4",
+      "do": "Create a Lichess bot account.",
+      "who": "you",
+      "min": 5,
+      "after": [
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "id": "c5",
+      "do": "Run the bot for a week and read the real games.",
+      "who": "agent",
+      "after": [
+        "c4"
+      ]
+    }
+  ]
+}

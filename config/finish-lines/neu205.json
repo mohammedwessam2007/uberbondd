@@ -1,0 +1,72 @@
+{
+  "id": "neu205",
+  "title": "NEU205 One: offline neurology tutor",
+  "rank": 4,
+  "state": "next",
+  "finish": "At least 303 of 336 supported questions fully correct, at most 6 confidently wrong, running on your phone.",
+  "today": "Sealed test: 296 of 336 correct (88.1%), 4 confidently wrong. That is 7 answers short. Code from all three November branches is now in this tree. The book, answer key, model and signing key are private and not here.",
+  "evidence": [
+    "neu205-one/docs/V12_CLAUDE_SEALED_RESULT_AND_COMBINED_HANDOFF_2026-11-06.md",
+    "neu205-one/docs/C2_IMPLEMENTATION_RECEIPT_2026-11-07.md"
+  ],
+  "kill": "Never tune on the sealed 437 questions; write new ones for the final score.",
+  "programs": [
+    "neu205"
+  ],
+  "home": [
+    "neu205-one"
+  ],
+  "steps": [
+    {
+      "id": "n1",
+      "do": "Merge the v13b, C2 and WARP lines into one tree.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-22",
+        "proof": "merge commits of codex/neu205-v13b-reconcile-20261107 and codex/neu205-c2-parity-20261107"
+      }
+    },
+    {
+      "id": "n2",
+      "do": "Tell me your next neuro exam date. Under 8 weeks moves this to NOW.",
+      "who": "you",
+      "min": 1
+    },
+    {
+      "id": "n3",
+      "do": "Run the Python and Java checks in one place and record what passes without private files.",
+      "who": "agent"
+    },
+    {
+      "id": "n4",
+      "do": "Put the private bundle (book corpus, key, model) where a private session can read it. Not in this repo.",
+      "who": "you",
+      "min": 15
+    },
+    {
+      "id": "n5",
+      "do": "Sort the 40 missed answers by cause and fix the largest group.",
+      "who": "agent",
+      "after": [
+        "n4"
+      ]
+    },
+    {
+      "id": "n6",
+      "do": "Write a fresh sealed set and score once.",
+      "who": "agent",
+      "after": [
+        "n5"
+      ]
+    },
+    {
+      "id": "n7",
+      "do": "Install the app and run the phone acceptance list.",
+      "who": "you",
+      "min": 20,
+      "after": [
+        "n6"
+      ]
+    }
+  ]
+}

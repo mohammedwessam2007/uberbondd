@@ -6,11 +6,11 @@ Claude Code project instructions, skills, agents and settings.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**43 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**65 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
-- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 43
+- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 65
 
 ## Capability Genome, skills and Wallbreaker
 
@@ -18,6 +18,27 @@ Claude Code project instructions, skills, agents and settings.
 - [`.claude/agents/ubermind-haiku-scout.md`](../../.claude/agents/ubermind-haiku-scout.md) — Haiku subagent definition limited to Read/Grep/Glob, omitting CLAUDE.md, returning at most 8 evidence lines for bounded source lookups. · **Use:** cheap read-only source lookup to save main-session context
 - [`.claude/agents/ubermind-opus-frontier-judge.md`](../../.claude/agents/ubermind-opus-frontier-judge.md) — Opus subagent definition invoked only for novel high-consequence reasoning or unresolved contradictions; read-only, no shell, no fan-out. · **Use:** on-demand frontier judgment for hard contradictions
 - [`.claude/agents/ubermind-sonnet-falsifier.md`](../../.claude/agents/ubermind-sonnet-falsifier.md) — Sonnet read-only falsifier subagent that seeks counterexamples to a diff after native tests, returning FALSIFIED/NO_COUNTEREXAMPLE/BLOCKED. · **Use:** independent regression/safety check before acceptance
+- [`.claude/agents/wealth-swarm-a01-strategy-tournament.md`](../../.claude/agents/wealth-swarm-a01-strategy-tournament.md) — A01 / 20: FIRST-CASH WAR ROOM _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a02-buyer-signal-lab.md`](../../.claude/agents/wealth-swarm-a02-buyer-signal-lab.md) — A02 / 20: BUYER PROBLEM FORENSICS _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a03-prospect-evidence.md`](../../.claude/agents/wealth-swarm-a03-prospect-evidence.md) — A03 / 20: LAWFUL PROSPECT INTELLIGENCE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a04-quality-proof.md`](../../.claude/agents/wealth-swarm-a04-quality-proof.md) — A04 / 20: DEFECT PROOF LAB _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a05-delivery-experience.md`](../../.claude/agents/wealth-swarm-a05-delivery-experience.md) — A05 / 20: DELIVERABLE EXPERIENCE ENGINE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a06-outreach-creative.md`](../../.claude/agents/wealth-swarm-a06-outreach-creative.md) — A06 / 20: FOUNDER-APPROVED OUTREACH CREATIVE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a07-distribution-safety.md`](../../.claude/agents/wealth-swarm-a07-distribution-safety.md) — A07 / 20: DISTRIBUTION TRUST & SENDER HEALTH _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a08-partner-commercial.md`](../../.claude/agents/wealth-swarm-a08-partner-commercial.md) — A08 / 20: WHITE-LABEL PARTNER ENGINE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a09-payments-eligibility.md`](../../.claude/agents/wealth-swarm-a09-payments-eligibility.md) — A09 / 20: EGYPT PAYMENT RAIL & LEGAL TRUTH _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a10-money-integrity.md`](../../.claude/agents/wealth-swarm-a10-money-integrity.md) — A10 / 20: REALITY-PROOF MONEY LEDGER _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a11-delivery-operations.md`](../../.claude/agents/wealth-swarm-a11-delivery-operations.md) — A11 / 20: ONE-DAY DELIVERY FACTORY _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a12-apify-readiness.md`](../../.claude/agents/wealth-swarm-a12-apify-readiness.md) — A12 / 20: APIFY STORE COMMERCIAL GATE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a13-inbound-channels.md`](../../.claude/agents/wealth-swarm-a13-inbound-channels.md) — A13 / 20: NON-EMAIL BUYER ROUTES _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a14-profit-calibration.md`](../../.claude/agents/wealth-swarm-a14-profit-calibration.md) — A14 / 20: CASH CONTRIBUTION ECONOMIST _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a15-retention-mechanisms.md`](../../.claude/agents/wealth-swarm-a15-retention-mechanisms.md) — A15 / 20: RENEWAL & COMPOUNDING ENGINE _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a16-economic-invention.md`](../../.claude/agents/wealth-swarm-a16-economic-invention.md) — A16 / 20: BLACK-SWAN COMMERCIAL INVENTION _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a17-vertical-tournament.md`](../../.claude/agents/wealth-swarm-a17-vertical-tournament.md) — A17 / 20: VERTICAL PIVOT TOURNAMENT _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a18-owner-minutes.md`](../../.claude/agents/wealth-swarm-a18-owner-minutes.md) — A18 / 20: FOUNDER MINUTE DESTRUCTION _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a19-independent-redteam.md`](../../.claude/agents/wealth-swarm-a19-independent-redteam.md) — A19 / 20: INDEPENDENT ADVERSARIAL TRIBUNAL _(matched by name only)_
+- [`.claude/agents/wealth-swarm-a20-swarm-integrator.md`](../../.claude/agents/wealth-swarm-a20-swarm-integrator.md) — A20 / 20: SOVEREIGN SWARM INTEGRATOR _(matched by name only)_
+- [`settings.json`](../../.claude/settings.json) — JSON with hooks _(matched by name only)_
 - [`.claude/skills/agent-reach/SKILL.md`](../../.claude/skills/agent-reach/SKILL.md) — Project skill wrapping upstream Agent Reach as a public read-only research router, gated by the external capability control plane; denies login/CAPTCHA bypass. · **Use:** lawful public web/social research for Prometheus world sensing
 - [`.claude/skills/agent-reach/references/career.md`](../../.claude/skills/agent-reach/references/career.md) — Agent Reach reference limiting job/hiring research to public postings; forbids contact inference, messaging or applications. · **Use:** rules for public hiring-signal research
 - [`.claude/skills/agent-reach/references/dev.md`](../../.claude/skills/agent-reach/references/dev.md) — Agent Reach reference: prefer connected GitHub tools; record repo/ref/license/mechanism for any donor repository; no automatic vendoring. · **Use:** rules for public software scouting
@@ -50,6 +71,7 @@ Claude Code project instructions, skills, agents and settings.
 - [`.claude/skills/uberbond-orchestrator/SKILL.md`](../../.claude/skills/uberbond-orchestrator/SKILL.md) — Skill selecting DIRECT, FABLE_GRAPH, SWARM or RECURSIVE_SWARM mode with a node contract (ownership, deps, verification, stop condition). · **Use:** structure complex multi-agent engineering work
 - [`.claude/skills/ubermind-adversarial-resilience/SKILL.md`](../../.claude/skills/ubermind-adversarial-resilience/SKILL.md) — Omega51 skill: plan-falsifier-repair-test loop, owned dependency graph audit via ubermind-omega51-evidence, calibrated organizational forecasts. · **Use:** adversarial review and resilience analysis of strategies
 - [`.claude/skills/ubermind-lean/SKILL.md`](../../.claude/skills/ubermind-lean/SKILL.md) — Omega12 playbook for minimizing actual Claude Pro usage per mission, with Omega20 claude.ai port and Omega42 agent-tree console pointers. · **Use:** quota-efficient Claude Code workflow for UberBond missions
+- [`.claude/skills/ubermind-living/SKILL.md`](../../.claude/skills/ubermind-living/SKILL.md) — UberMind living ledger _(matched by name only)_
 - [`.claude/skills/ubermind-math-invention/SKILL.md`](../../.claude/skills/ubermind-math-invention/SKILL.md) — Omega52 skill for classified invention (fiction/math/science) and research-only quant analysis via omega52 atoms config and strategy-brief script. · **Use:** mathematical invention and survival-quant research tasks
 - [`.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md`](../../.claude/skills/ubermind-social-strategy/OMEGA47_ADDENDUM.md) — Addendum pointing to Machiavelli source index (183 source slots, 106 principles) retrieved via machiavelli-canon search/get. · **Use:** Machiavelli-informed negotiation and power analysis on demand
 - [`.claude/skills/ubermind-social-strategy/SKILL.md`](../../.claude/skills/ubermind-social-strategy/SKILL.md) — Omega46 human-intelligence skill for negotiations, offers, buyer conversations and leadership, layered with Omega47 Machiavelli corpus. · **Use:** Opus-first social/economic strategy lens

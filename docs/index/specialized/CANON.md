@@ -6,7 +6,7 @@ Every document classified as canon or plan, grouped by project, with what each o
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 **348 standing documents**: 231 canon and 117 plans. Canon states intent and rules; it is not evidence of implementation.
 

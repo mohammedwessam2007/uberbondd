@@ -6,7 +6,7 @@ Every exported function, class and constant of each module in this family (697 s
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## Outreach (umbrella)
 
@@ -704,7 +704,7 @@ Classifies a recipient email as role inbox, named person, consumer, system, ambi
 - **Functions (2):** `publicationIsOfficial(publicationType)` · `classifyRecipientInbox({ email = '', company = {}, source = {}, namedP…)`
 - **Constants and re-exports (4):** `RECIPIENT_ADDRESS_CLASSIFIER_VERSION` · `INBOX_CLASSES` · `OFFICIAL_PUBLICATION_TYPES` · `PUBLICATION_TYPES`
 - **Imports (3):** [`uberoutbound-recipient-eligibility`](../../../src/uberoutbound-recipient-eligibility.mjs), [`host-family`](../../../src/host-family.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
-- **Imported by (3):** [`contact-source-verifier`](../../../src/contact-source-verifier.mjs), [`egypt-corporate-role-scope`](../../../src/egypt-corporate-role-scope.mjs), [`global-green-lane-router`](../../../src/global-green-lane-router.mjs)
+- **Imported by (4):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`contact-source-verifier`](../../../src/contact-source-verifier.mjs), [`egypt-corporate-role-scope`](../../../src/egypt-corporate-role-scope.mjs), [`global-green-lane-router`](../../../src/global-green-lane-router.mjs)
 - **Tests (1):** [`recipient-address-classifier`](../../../tests/recipient-address-classifier.test.mjs)
 
 ### [`src/uberbond-native-lead-ops.mjs`](../../../src/uberbond-native-lead-ops.mjs)

@@ -6,7 +6,7 @@ The exact roster of 52 founder concepts with their source lines, for A/C/R/N/X s
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 **52 concepts** from the founder directive [`FOUNDER_DIRECTIVE_OMEGA47_TO_OMEGA52_ORIGINAL_2026-10-24.md`](../../../library/ubermind/FOUNDER_DIRECTIVE_OMEGA47_TO_OMEGA52_ORIGINAL_2026-10-24.md). Counts by group: Ω47 16, Ω49 10, Ω50 6, Ω51 8, Ω52 12. These are founder hypotheses and lenses, not verified laws.
 

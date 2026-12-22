@@ -1,0 +1,88 @@
+{
+  "id": "alter-ego",
+  "title": "Alter Ego: your Jarvis",
+  "rank": 3,
+  "state": "now",
+  "finish": "It sends you a true morning brief 14 days in a row and you answer at least 7 of them.",
+  "today": "The offline core works: capture, encrypted memory, reflection, morning message, commitments. The JARVIS-style page exists. It has no phone channel and has never held real data.",
+  "evidence": [
+    "alter-ego/README.md",
+    "alter-ego/RECOVERY_AND_PLAN.md"
+  ],
+  "kill": "Stop adding features if you ignore 5 briefs in a row; ask why first.",
+  "programs": [
+    "alter-ego",
+    "personal-civilization",
+    "sovereign-continuum",
+    "command-center",
+    "uber-socket"
+  ],
+  "home": [
+    "alter-ego",
+    "src/alter-ego",
+    "scripts/alter-ego.mjs"
+  ],
+  "check": "tests/alter-ego.test.mjs",
+  "steps": [
+    {
+      "id": "a1",
+      "do": "Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you.",
+      "who": "agent"
+    },
+    {
+      "id": "a2",
+      "do": "Choose the channel: Telegram (simplest), WhatsApp or Claude.",
+      "who": "you",
+      "min": 1
+    },
+    {
+      "id": "a3",
+      "do": "Build the channel for one person only: brief out, voice or text in, yes/no buttons.",
+      "who": "agent",
+      "after": [
+        "a2"
+      ]
+    },
+    {
+      "id": "a4",
+      "do": "Create the bot and enter its token in the host settings, never in chat.",
+      "who": "you",
+      "min": 10,
+      "after": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a5",
+      "do": "Choose what it may learn from: founder docs, chat exports, notes, voice notes.",
+      "who": "you",
+      "min": 3
+    },
+    {
+      "id": "a6",
+      "do": "Import the allowed sources into the encrypted store and draft \"you as I understand you\" for correction.",
+      "who": "agent",
+      "after": [
+        "a5"
+      ]
+    },
+    {
+      "id": "a7",
+      "do": "Choose where it runs every morning. Free options first.",
+      "who": "agent",
+      "after": [
+        "a3"
+      ]
+    },
+    {
+      "id": "a8",
+      "do": "Run it for 14 days and record each brief sent and answered.",
+      "who": "agent",
+      "after": [
+        "a4",
+        "a6",
+        "a7"
+      ]
+    }
+  ]
+}

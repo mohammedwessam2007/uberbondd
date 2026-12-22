@@ -6,7 +6,7 @@ Checked-in configuration and registries read by src and scripts.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**59 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**73 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,15 +15,15 @@ Checked-in configuration and registries read by src and scripts.
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 4
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 10
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 3
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 21
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 22
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 2
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 1
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 3
-- [Governance, authority and proof](#governance-authority-and-proof) — 1
+- [Governance, authority and proof](#governance-authority-and-proof) — 2
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 2
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 2
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 3
 - [Founder operations and command center](#founder-operations-and-command-center) — 1
-- [Core and uncategorised](#core-and-uncategorised) — 1
+- [Core and uncategorised](#core-and-uncategorised) — 12
 
 ## North Star and life systems
 
@@ -41,8 +41,8 @@ Checked-in configuration and registries read by src and scripts.
 
 ## Continuity, memory and handoffs
 
+- [`config/finish-lines/final-boss.json`](../../config/finish-lines/final-boss.json) — CHIMERA Final Boss _(matched by name only)_
 - [`repository-branch-projects.json`](../../config/repository-branch-projects.json) — Hand-written summaries of projects that exist only on unmerged branches. · **Use:** Edit here to change docs/index/branches/README.md.
-- [`repository-project-briefs.json`](../../config/repository-project-briefs.json) — Hand-written "what it is" and "what you use it for" text for each project page. · **Use:** Edit here to change the explanations in the atlas.
 - [`repository-projects.json`](../../config/repository-projects.json) — Project roster config: 76 project ids with titles and descriptions spanning North Star to infrastructure. · **Use:** canonical list of repository projects for classification
 - [`uberbond-cognitive-lineage.json`](../../config/uberbond-cognitive-lineage.json) — Mapping of historical program names to living cognitive organs as donors and aliases, not runtime proof. · **Use:** trace cognitive lineage of named programs
 
@@ -69,6 +69,7 @@ Checked-in configuration and registries read by src and scripts.
 
 - [`absolute-frontier-quality-lock.json`](../../config/absolute-frontier-quality-lock.json) — Quality-floor lock policy with digest, zero quality delta, evidence confidence minimum, protected surfaces; weakening fails closed. · **Use:** prevent cost routing from silently lowering quality
 - [`apex-frontier-quality-compression-campaign.json`](../../config/apex-frontier-quality-compression-campaign.json) — Pre-execution APEX campaign template: task class, frozen architectures, quality floor, budget and custodian policies, market watchlist. · **Use:** freeze APEX compression experiment before live run
+- [`config/finish-lines/decision-ledger.json`](../../config/finish-lines/decision-ledger.json) — Decision ledger (UberMind Living and Noetic) _(matched by name only)_
 - [`frontier-learning-autopilot.json`](../../config/frontier-learning-autopilot.json) — Frontier learning autopilot policy: upstream sources, wake policy, high-signal families, pipeline, promotion law. · **Use:** govern automatic learning from frontier observations
 - [`frontier-model-candidates.json`](../../config/frontier-model-candidates.json) — Catalog of frontier model candidates from public official sources with admission law and discovery loop; not runtime proof. · **Use:** candidate list for model admission and Crown
 - [`frontier-vm-v5-longitudinal-campaign.json`](../../config/frontier-vm-v5-longitudinal-campaign.json) — Pre-live Frontier VM V5 campaign: phases, ablations, metrics, Crown quality floor, budget; authorizes no spend. · **Use:** freeze longitudinal compression evidence program
@@ -106,6 +107,7 @@ Checked-in configuration and registries read by src and scripts.
 
 ## Governance, authority and proof
 
+- [`config/finish-lines/evidence-receipts.json`](../../config/finish-lines/evidence-receipts.json) — Signed proof-of-work receipts for agencies _(matched by name only)_
 - [`config/omnia-v9/policy-projection.json`](../../config/omnia-v9/policy-projection.json) — OMNIA V9 policy projection: rules, resolver facts and Cedar runtime contract. · **Use:** project constitution into Cedar admission policy
 
 ## Email infrastructure and warmup
@@ -116,6 +118,7 @@ Checked-in configuration and registries read by src and scripts.
 ## Commerce, payments and economics
 
 - [`contra-account-observation.example.json`](../../config/contra-account-observation.example.json) — Example schema for an owner-attested Contra account observation: wallet, tax profile, payout, blocking requirements. · **Use:** template to record Contra payout readiness
+- [`config/finish-lines/money-line.json`](../../config/finish-lines/money-line.json) — Proof-first website defect reports _(matched by name only)_
 - [`revenue-method-exchange.json`](../../config/revenue-method-exchange.json) — Revenue method exchange config: methods with forecast truth, source inspiration, max canaries, no external effects. · **Use:** compare candidate revenue methods
 
 ## Founder operations and command center
@@ -124,4 +127,15 @@ Checked-in configuration and registries read by src and scripts.
 
 ## Core and uncategorised
 
+- [`config/finish-lines/alter-ego.json`](../../config/finish-lines/alter-ego.json) — Alter Ego: your Jarvis _(matched by name only)_
+- [`config/finish-lines/farm-agent.json`](../../config/finish-lines/farm-agent.json) — Adleya mango orchard agent _(matched by name only)_
+- [`config/finish-lines/medsnap.json`](../../config/finish-lines/medsnap.json) — MedSnap on the OnePlus 15 _(matched by name only)_
+- [`config/finish-lines/muse.json`](../../config/finish-lines/muse.json) — Muse: private brainstorming on the phone _(matched by name only)_
+- [`config/finish-lines/neu205.json`](../../config/finish-lines/neu205.json) — NEU205 One: offline neurology tutor _(matched by name only)_
+- [`config/finish-lines/october-stack.json`](../../config/finish-lines/october-stack.json) — October PHOENIX and UberWarm stack _(matched by name only)_
+- [`config/finish-lines/pocket-ergo.json`](../../config/finish-lines/pocket-ergo.json) — Pocket-Ergo _(matched by name only)_
+- [`config/finish-lines/repo-health.json`](../../config/finish-lines/repo-health.json) — A repository that stays organised _(matched by name only)_
+- [`config/finish-lines/toothlink.json`](../../config/finish-lines/toothlink.json) — ToothLink _(matched by name only)_
+- [`config/finish-lines/wave25-checker.json`](../../config/finish-lines/wave25-checker.json) — JSON with id, title, rank, state, due, finish (+7) _(matched by name only)_
+- [`config/monetization/program-commercial-genome.json`](../../config/monetization/program-commercial-genome.json) — uberbond.program-commercial-genome.v1 _(matched by name only)_
 - [`multidimensional-velocity-gap-registry.json`](../../config/multidimensional-velocity-gap-registry.json) — Audit of velocity gaps: Compounding Velocity Kernel, Global Cognitive Action Cache, Incremental Cognition Engine, Predictive Context Foundry; existing primitives and donors. · **Use:** plan speedup primitives for the system

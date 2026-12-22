@@ -6,27 +6,27 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**406 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**444 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [North Star and life systems](#north-star-and-life-systems) — 9
 - [UberMind doctrine and library](#ubermind-doctrine-and-library) — 2
-- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 34
+- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 37
 - [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 27
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 49
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 74
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 87
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 17
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 19
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 18
 - [Governance, authority and proof](#governance-authority-and-proof) — 10
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 14
 - [Outreach and distribution](#outreach-and-distribution) — 17
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 13
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 18
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
-- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 88
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 89
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 4
+- [Core and uncategorised](#core-and-uncategorised) — 20
 
 ## North Star and life systems
 
@@ -63,8 +63,11 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`phoenix-ten-wave-query.mjs`](../../scripts/phoenix-ten-wave-query.mjs) — Bounded query bridge from Node workflow to source-pinned PHOENIX research index; no network or execution. · **Use:** search PHOENIX research index _(npm: `capabilities:phoenix:query`)_
 - [`phoenix-ten-wave-reconcile.py`](../../scripts/phoenix-ten-wave-reconcile.py) — Validates and reconciles PHOENIX ten-wave research catalogs against expected URL hash, writing receipts only. · **Use:** reconcile PHOENIX research catalogs
 - [`pr-reconcile.mjs`](../../scripts/pr-reconcile.mjs) — Trial-merges every open PR against main and classifies conflicts as MECHANICAL or SEMANTIC; read-only. · **Use:** triage open PR merge conflicts
+- [`repository-book-code.mjs`](../../scripts/repository-book-code.mjs) — Reads code and says in plain English what each function takes, gives back, refuses, uses and touches. _(matched by name only)_
+- [`repository-book.mjs`](../../scripts/repository-book.mjs) — Writes the book: BOOK.md (contents), one chapter per program under book/<id>/, and the pages behind each chapter _(matched by name only)_
 - [`repository-find.mjs`](../../scripts/repository-find.mjs) — Searches files, code symbols, branches, pull requests and issues from one command. · **Use:** npm run repo:find -- words. _(npm: `repo:find`)_
 - [`repository-index-branches.mjs`](../../scripts/repository-index-branches.mjs) — Catalogues every remote branch, branch-only file, pull request and issue. · **Use:** npm run repo:index:branches. _(npm: `repo:index:branches`)_
+- [`repository-index-describe.mjs`](../../scripts/repository-index-describe.mjs) — Descriptions for files the JavaScript/Markdown reader does not understand: Python, Java, Kotlin, C++, Gradle, _(matched by name only)_
 - [`repository-index-specialized.mjs`](../../scripts/repository-index-specialized.mjs) — Extracts the lookup tables: symbols, routes, environment variables, jobs, data stores, the 890 ideas and more. · **Use:** Called by npm run repo:index.
 - [`repository-index.mjs`](../../scripts/repository-index.mjs) — Deterministic card catalog of every tracked file classified into domains, areas and keyword projects; writes docs/index and index JSON. · **Use:** npm run repo:index navigation catalog _(npm: `repo:index`, `repo:index:check`)_
 - [`uberbond-brain-bootstrap.mjs`](../../scripts/uberbond-brain-bootstrap.mjs) — Brain bootstrap loading repository brain packet: memory, capability, event-horizon and world-brain state with a byte budget. · **Use:** Backs npm run brain at session start.
@@ -230,14 +233,27 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`ubermind-55-agent-mesh-doctor.mjs`](../../scripts/ubermind-55-agent-mesh-doctor.mjs) — Doctor with 55-agent mesh total cost illustrations. · **Use:** Cost illustration of agent mesh.
 - [`ubermind-55-family-price-doctor.mjs`](../../scripts/ubermind-55-family-price-doctor.mjs) — Doctor inspecting 55 family tariff scenarios and subscription price proxy. · **Use:** Price scenarios.
 - [`ubermind-890-evidence-cycle.mjs`](../../scripts/ubermind-890-evidence-cycle.mjs) — Cycle running 890 evidence flywheel and sealed reference bridge; 231/231 is an island not independent comparisons. · **Use:** Runs evidence proof cycle.
+- [`ubermind-ai-pack.mjs`](../../scripts/ubermind-ai-pack.mjs) — UberMind for the AI apps on your phone: a small set of files you upload once to a _(matched by name only)_
+- [`ubermind-ask.mjs`](../../scripts/ubermind-ask.mjs) — Ask UberMind and get the answer from YOUR subscriptions, audited and recorded. _(matched by name only)_
+- [`ubermind-bench.mjs`](../../scripts/ubermind-bench.mjs) — Measures situation understanding on tests/fixtures/ubermind-understanding-bench.json. _(matched by name only)_
+- [`ubermind-brain-visuals.mjs`](../../scripts/ubermind-brain-visuals.mjs) — Draw an existing UberMind vault as a brain and spinal cord for Obsidian. _(matched by name only)_
 - [`ubermind-cheapest-reference-doctor.mjs`](../../scripts/ubermind-cheapest-reference-doctor.mjs) — Doctor for cheapest eligible reference. · **Use:** Reference selection doctor.
 - [`ubermind-claude-ai-skill-pack.mjs`](../../scripts/ubermind-claude-ai-skill-pack.mjs) — Validates and zips the ubermind-lean skill for claude.ai upload. · **Use:** Packages the skill.
 - [`ubermind-cloud-market-doctor.mjs`](../../scripts/ubermind-cloud-market-doctor.mjs) — Doctor checking cloud market and OpenRouter catalog with provider readiness, optional live catalog. · **Use:** Checks cloud cognition resources. _(npm: `ubermind:cloud:doctor`, `ubermind:cloud:catalog`)_
 - [`ubermind-conditional-agent-doctor.mjs`](../../scripts/ubermind-conditional-agent-doctor.mjs) — Doctor for conditional agent optimizer (Omega16). · **Use:** Checks Omega16 optimizer.
+- [`ubermind-cortex-data.mjs`](../../scripts/ubermind-cortex-data.mjs) — Build Noetic/data/cortex.js (the compact data the live cortex needs) from Noetic/data/core.js. _(matched by name only)_
+- [`ubermind-eval.mjs`](../../scripts/ubermind-eval.mjs) — UberMind proof kit: does UberMind make answers (and decisions) better? _(matched by name only)_
 - [`ubermind-five-percent-preflight.mjs`](../../scripts/ubermind-five-percent-preflight.mjs) — Offline preflight that runs source-bound E1 proof execution and measures source bytes of startup context against a five-percent compression gate, no model calls · **Use:** check whether UberMind startup context compression target is met without claiming token savings
+- [`ubermind-hook.mjs`](../../scripts/ubermind-hook.mjs) — UberMind enforcement for Claude Code, plus a CLI for any other AI. _(matched by name only)_
+- [`ubermind-living.mjs`](../../scripts/ubermind-living.mjs) — UberMind living ledger CLI (Claude Code, terminal, any AI with a shell). _(matched by name only)_
+- [`ubermind-mcp-server.mjs`](../../scripts/ubermind-mcp-server.mjs) — UberMind as a connector (remote MCP server) for the Claude and ChatGPT apps, on your normal subscriptions. _(matched by name only)_
+- [`ubermind-noetic.mjs`](../../scripts/ubermind-noetic.mjs) — Builds the Noetic Singularity application into <vault>/Noetic from <vault>/brain.json. _(matched by name only)_
 - [`ubermind-public-issue-intake.mjs`](../../scripts/ubermind-public-issue-intake.mjs) — Read-only fetcher of 12 explicitly approved public GitHub issues as a workload, using the existing relay credential, with secret scrubbing and bounded concurrency · **Use:** capture public-issue tasks as untrusted UberMind/Jev evaluation workload
+- [`ubermind-serve.mjs`](../../scripts/ubermind-serve.mjs) — Serves your UberMind vault on your own Wi-Fi so your phone can open and install it. _(matched by name only)_
+- [`ubermind-setup.mjs`](../../scripts/ubermind-setup.mjs) — One command to get UberMind working on this computer, then a checklist of what is ready. _(matched by name only)_
 - [`ubermind-startup-context-audit.mjs`](../../scripts/ubermind-startup-context-audit.mjs) — Parses top-level @path imports in CLAUDE.md and reports their source byte sizes, explicitly not the tokenizer bill · **Use:** audit how much material Claude startup imports load
 - [`ubermind-strategy-brief.mjs`](../../scripts/ubermind-strategy-brief.mjs) — CLI that compiles a strategic brief by combining Omega49 source selection, Omega51 evidence and Omega52 research pointers for a question · **Use:** produce an Opus strategy microbrief from Omega doctrine sources
+- [`ubermind-vault.mjs`](../../scripts/ubermind-vault.mjs) — UberMind vault CLI. Local only: no network, no model call. _(matched by name only)_
 - [`ubermind-w40-route-doctor.mjs`](../../scripts/ubermind-w40-route-doctor.mjs) — Samples routes from the W40 evidence-first task compiler and evaluates contract files against it · **Use:** check UberMind W40 task routing contract health
 - [`ubermind-w41-proof-route-doctor.mjs`](../../scripts/ubermind-w41-proof-route-doctor.mjs) — Runs an illustrative W41 proof-constrained route auction across task kinds such as existing-proven-work, novel architecture and source lookup · **Use:** inspect how W41 auction routes tasks by proof requirements
 
@@ -358,7 +374,10 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 - [`contra-collection-doctor.mjs`](../../scripts/contra-collection-doctor.mjs) — CLI evaluating Contra account observation JSON for collection readiness and default first-cash project plan. · **Use:** check readiness to collect payment via Contra
 - [`delivery-transport-doctor.mjs`](../../scripts/delivery-transport-doctor.mjs) — Doctor attempting a delivery with a fake provider, compiling fulfillment delivery event and evaluating acceptance window. · **Use:** check delivery transport contract
+- [`economic-asset-atlas.mjs`](../../scripts/economic-asset-atlas.mjs) — Economic Asset Atlas: gives every tracked path, every named program and every _(matched by name only)_
 - [`first-cash-canary-packet.mjs`](../../scripts/first-cash-canary-packet.mjs) — Prints the first-cash canary packet: whether UberBond can take its first $450, each gate named, canContact first. · **Use:** answer whether first paid canary may contact anyone _(npm: `firstcash:packet`)_
+- [`inquiry-path-check-sample.mjs`](../../scripts/inquiry-path-check-sample.mjs) — Deterministic sample deliverable for the inquiry-path check, generated by the _(matched by name only)_
+- [`inquiry-path-check.mjs`](../../scripts/inquiry-path-check.mjs) — Buyer-nominated inquiry-path check against the buyer's declared numbers. _(matched by name only)_
 - [`inquiry-path-probe.mjs`](../../scripts/inquiry-path-probe.mjs) — Read-only Inquiry Path Coherence probe for a website or cohort, writing JSON receipt and Markdown snapshot; optional headless browser witness. · **Use:** produce verifiable lead-path defects for prospects _(npm: `inquiry:probe`)_
 - [`machiavelli-scoreboard.mjs`](../../scripts/machiavelli-scoreboard.mjs) — Machiavelli Reality Scoreboard combining quant receipts, profit tournament and paper evidence into per-tier money reality and $0-$25k allocations. · **Use:** capital allocation scenarios without trading
 - [`payment-rail-doctor.mjs`](../../scripts/payment-rail-doctor.mjs) — Reports which payment rail could take money from env presence only; LIVE_READY needs provider receipt and fresh KYC attestation. · **Use:** payment readiness check _(npm: `payment:doctor`)_
@@ -366,9 +385,11 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`revenue-method-exchange.mjs`](../../scripts/revenue-method-exchange.mjs) — Compiles revenue method exchange from config file and optional output. · **Use:** rank revenue methods
 - [`revenue-terminal-webkit-proof.mjs`](../../scripts/revenue-terminal-webkit-proof.mjs) — Local WebKit acceptance test of revenue terminal UI touch pinch handlers across Money, Demand, Proof, Outreach lenses. · **Use:** iPad interaction proof for Revenue Constellation
 - [`review-probes.mjs`](../../scripts/review-probes.mjs) — Independent review probes attacking discovery claims: Overpass QL injection, dry runs, website gating, dedup, attribution, auth errors. · **Use:** adversarial review of prospect discovery _(npm: `probes`)_
+- [`single-audit-hindcast.mjs`](../../scripts/single-audit-hindcast.mjs) — Experiment X1: Single Audit radar hindcast on federal FY2023. _(matched by name only)_
 - [`single-audit-radar.mjs`](../../scripts/single-audit-radar.mjs) — Read-only CLI fetching USAspending awards and Federal Audit Clearinghouse filings to forecast Single Audit obligations by state and year. · **Use:** Generates dated forecasts of audit obligation for an opportunity.
 - [`verified-defects-rehearsal.mjs`](../../scripts/verified-defects-rehearsal.mjs) — Runs the Verified Inquiry-Path Defects sale protocol against real public websites with a recording ledger, re-verifying a first-seen finding registry for decay · **Use:** rehearse defect-audit sale without charging or sending
 - [`visual-qa.mjs`](../../scripts/visual-qa.mjs) — Playwright Chromium script rendering storefront pages at several viewport sizes into previews directory · **Use:** visual QA screenshots of public UI _(npm: `visual`)_
+- [`wealth-swarm-recover-20261024.py`](../../scripts/wealth-swarm-recover-20261024.py) — 2026-10-24 · Recover the 20-lane UberBond Wealth Swarm on its ORIGINAL Codespace. _(matched by name only)_
 
 ## Opportunity and world intelligence
 
@@ -399,6 +420,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`postgres-smoke.mjs`](../../scripts/postgres-smoke.mjs) — Smoke test of PostgresStore on embedded Postgres including JSON import and conflict errors. · **Use:** verify store behavior on Postgres _(npm: `smoke:postgres`)_
 - [`prepare-embedded-postgres-fixture.mjs`](../../scripts/prepare-embedded-postgres-fixture.mjs) — Prepares embedded Postgres fixture for the platform. · **Use:** test database fixture setup
 - [`provider-neutral-backend-doctor.mjs`](../../scripts/provider-neutral-backend-doctor.mjs) — Inspects provider-neutral backend entrypoint ensuring wrappers never bypass canonical external authentication facade. · **Use:** guard portable backend auth regression
+- [`render-inquiry-sample.mjs`](../../scripts/render-inquiry-sample.mjs) — JavaScript: render inquiry sample (scripts) _(matched by name only)_
 - [`render-temp-build-bypass.cjs`](../../scripts/render-temp-build-bypass.cjs) — Preload that exits early when a specific env flag and node -e module invocation indicate a temporary Render build override. · **Use:** skip temporary Render build step
 - [`run-real-postgres-tests.mjs`](../../scripts/run-real-postgres-tests.mjs) — Runs ~42 real-Postgres-requiring suites serially each in its own database. · **Use:** execute crash recovery and race tests _(npm: `test:postgres-real`)_
 - [`runtime-transition-assertion.mjs`](../../scripts/runtime-transition-assertion.mjs) — Compiles durable workload, cutover rollback or provider loss assertions from input files. · **Use:** receipts for runtime migration transitions
@@ -480,7 +502,23 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 ## Core and uncategorised
 
+- [`agency-leak-scan.mjs`](../../scripts/agency-leak-scan.mjs) — Agency Revenue Leak scan: turns a list of web-design/marketing agency websites _(matched by name only)_
+- [`agency-leak-send.py`](../../scripts/agency-leak-send.py) — Send founder-approved first-touch emails from review.csv. _(matched by name only)_
+- [`alter-ego.mjs`](../../scripts/alter-ego.mjs) — Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json _(matched by name only; npm: `alter-ego`)_
+- [`apify-breakage-observatory.mjs`](../../scripts/apify-breakage-observatory.mjs) — Experiment X2: snapshot the public Apify Store listing and test the _(matched by name only)_
+- [`apify-store-observatory.mjs`](../../scripts/apify-store-observatory.mjs) — Apify Store demand observatory. Reads the public, keyless Store listing and _(matched by name only)_
+- [`auditor-change-hindcast.mjs`](../../scripts/auditor-change-hindcast.mjs) — Successor S1: auditor-change early-warning hindcast on keyless FAC bulk data. _(matched by name only)_
+- [`benchmark-verified-inquiry-delivery.mjs`](../../scripts/benchmark-verified-inquiry-delivery.mjs) — JavaScript: benchmark verified inquiry delivery (scripts) _(matched by name only)_
+- [`commercialization-release-gates.mjs`](../../scripts/commercialization-release-gates.mjs) — Local evidence and authorization RELEASE HOLD. Never promotes Store readiness _(matched by name only)_
 - [`compile-founder-outcome-mission.mjs`](../../scripts/compile-founder-outcome-mission.mjs) — CLI compiling the latest founder outcome mission. · **Use:** produce current founder outcome mission packet
+- [`independent-inquiry-html.py`](../../scripts/independent-inquiry-html.py) — Independent stdlib HTMLParser cross-check, separate from UberBond's JS extractor. _(matched by name only)_
+- [`independent-inquiry-quality.mjs`](../../scripts/independent-inquiry-quality.mjs) — JavaScript: independent inquiry quality (scripts) _(matched by name only)_
 - [`materialize-inevitability-v9.py`](../../scripts/materialize-inevitability-v9.py) — Python materializer reconstructing the Inevitability Engine V9 source from base64 carrier, verifying manifest hashes. · **Use:** rebuild hash-locked V9 source from carrier
+- [`measure-inquiry-cohort.mjs`](../../scripts/measure-inquiry-cohort.mjs) — JavaScript: measure inquiry cohort (scripts) _(matched by name only)_
 - [`record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs) — Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. · **Use:** evidence of zero-spend Oracle host activation _(npm: `oracle:record-free-evidence`)_
 - [`sensorium-plan.mjs`](../../scripts/sensorium-plan.mjs) — CLI printing an always-on sensorium plan with per-source lane mode, concurrency and next action from the adaptive source ceiling governor. · **Use:** Shows how world-sensing lanes would be scheduled.
+- [`swarm-restore-worktrees-20261024.py`](../../scripts/swarm-restore-worktrees-20261024.py) — 2026-10-24 · Durably restore 20 independent Wealth Swarm source lanes; NOT 20 live AI sessions. _(matched by name only)_
+- [`swarm-sync-remote-20261024.py`](../../scripts/swarm-sync-remote-20261024.py) — 2026-10-24 · Safely align restored local worktrees to remote isolated startup branches. _(matched by name only)_
+- [`thought-ocean.mjs`](../../scripts/thought-ocean.mjs) — Thought Ocean CLI. Everything runs locally; no network, no model call. _(matched by name only)_
+- [`verified-inquiry-actor-package.mjs`](../../scripts/verified-inquiry-actor-package.mjs) — JavaScript: verified inquiry actor package (scripts) _(matched by name only)_
+- [`verified-inquiry-unit-economics.mjs`](../../scripts/verified-inquiry-unit-economics.mjs) — JavaScript: verified inquiry unit economics (scripts) _(matched by name only)_

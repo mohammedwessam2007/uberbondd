@@ -6,27 +6,27 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1414 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1452 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [North Star and life systems](#north-star-and-life-systems) — 69
 - [UberMind doctrine and library](#ubermind-doctrine-and-library) — 6
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 69
-- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 78
+- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 81
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 212
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 229
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
 - [Governance, authority and proof](#governance-authority-and-proof) — 64
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 93
 - [Outreach and distribution](#outreach-and-distribution) — 127
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 118
-- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 33
-- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 144
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 121
+- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 30
+- [Core and uncategorised](#core-and-uncategorised) — 43
 
 ## North Star and life systems
 
@@ -153,7 +153,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`phoenix-ten-wave-intake.test.mjs`](../../tests/phoenix-ten-wave-intake.test.mjs) — Tests phoenix-ten-wave-intake (6 tests — e.g. "real 243 GitHub observations feed current measured Capability Genome with zero authority")
 - [`phoenix-ten-wave-mission-compiler.test.mjs`](../../tests/phoenix-ten-wave-mission-compiler.test.mjs) — Tests phoenix-ten-wave-mission-compiler, phoenix-cos-operator (4 tests — e.g. "source-backed wave summary preserves 1560 proposals and acknowledges missing 1–2 originals")
 - [`phoenix-ten-wave-query.test.mjs`](../../tests/phoenix-ten-wave-query.test.mjs) — Tests PHOENIX ten-wave query script returns bounded source-pinned pointers deterministically with zero authority. · **Use:** Validate PHOENIX research query CLI
-- [`repository-index.test.mjs`](../../tests/repository-index.test.mjs) — Tests repository-index-specialized, repository-index-branches, repository-find (11 tests — e.g. "names normalise across code and document conventions")
+- [`repository-index.test.mjs`](../../tests/repository-index.test.mjs) — Tests repository-index-specialized, repository-index-branches, repository-find (17 tests — e.g. "names normalise across code and document conventions")
 - [`repository-memory-ingestion-law.test.mjs`](../../tests/repository-memory-ingestion-law.test.mjs) — Tests repository-memory-ingestion-law (3 tests — e.g. "material memory ingestion binds provenance date authority digest decisions contradictions and supersession links")
 - [`uberbond-atlas-stream-writer.test.mjs`](../../tests/uberbond-atlas-stream-writer.test.mjs) — Tests uberbond-atlas-stream-writer (9 tests — e.g. "clean JSON preserves content, order and pretty-print structure")
 - [`uberbond-brain-bootstrap.test.mjs`](../../tests/uberbond-brain-bootstrap.test.mjs) — Tests uberbond-brain-bootstrap, uberbond-brain-context (14 tests — e.g. "one-command loader validates actual bootstrap, reconciled memory, and external capability pack into a zero-effect startup packet")
@@ -238,11 +238,13 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`million-wormhole-early-exit-prior.test.mjs`](../../tests/million-wormhole-early-exit-prior.test.mjs) — Tests million-wormhole-tournament, million-wormhole-compiled-prior (4 tests — e.g. "frozen v2 holdouts exactly match compiled v1 and exhaustive ordering")
 - [`million-wormhole-search.test.mjs`](../../tests/million-wormhole-search.test.mjs) — Tests million-wormhole-universe, million-wormhole-tournament (4 tests — e.g. "exact million-plus universe is bijective")
 - [`moonshot-ancestor-verification.test.mjs`](../../tests/moonshot-ancestor-verification.test.mjs) — Tests moonshot-ancestor-verification (4 tests — e.g. "truth substrate rejects synthetic ancestry as observed truth")
+- [`moonshot-batch-reality-program.test.mjs`](../../tests/moonshot-batch-reality-program.test.mjs) — 4 tests — e.g. "all 890 compile into exactly one execution program without invented claims" _(matched by name only)_
 - [`moonshot-canary-compiler.test.mjs`](../../tests/moonshot-canary-compiler.test.mjs) — Tests moonshot-canary-compiler (3 tests — e.g. "every configured canary compiles into a falsifiable no-authority research packet")
 - [`moonshot-corpus-compiler.test.mjs`](../../tests/moonshot-corpus-compiler.test.mjs) — Tests moonshot-corpus-compiler (5 tests — e.g. "literal corpus preserves source identity and ordinal provenance")
 - [`moonshot-evidence-propagation.test.mjs`](../../tests/moonshot-evidence-propagation.test.mjs) — Tests moonshot-evidence-propagation (4 tests — e.g. "parent state advances only contiguously")
 - [`moonshot-experiment-compiler.test.mjs`](../../tests/moonshot-experiment-compiler.test.mjs) — Tests moonshot-experiment-compiler (3 tests — e.g. "compiler creates a zero-effect preregistration without execution authority")
 - [`moonshot-mechanism-market.test.mjs`](../../tests/moonshot-mechanism-market.test.mjs) — Tests moonshot-mechanism-market (2 tests — e.g. "verified donors compile to primitives but recombinations remain hypotheses")
+- [`moonshot-physical-reality-bridge.test.mjs`](../../tests/moonshot-physical-reality-bridge.test.mjs) — 5 tests — e.g. "external packet becomes a bridge shell without gaining authority" _(matched by name only)_
 - [`moonshot-portfolio-compiler.test.mjs`](../../tests/moonshot-portfolio-compiler.test.mjs) — Tests moonshot-portfolio-compiler (4 tests — e.g. "shared ancestor rewards cross-moonshot cross-domain reuse")
 - [`moonshot-reality-compiler.test.mjs`](../../tests/moonshot-reality-compiler.test.mjs) — Tests moonshot-reality-compiler (12 tests — e.g. "compilation preserves speculation boundary")
 - [`moonshot-reality-doctor.test.mjs`](../../tests/moonshot-reality-doctor.test.mjs) — Tests moonshot-reality-doctor, moonshot-reality-compiler (4 tests — e.g. "doctor accepts coherent compiler program plus independently replicated child state")
@@ -250,6 +252,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`moonshot-realization-factory.test.mjs`](../../tests/moonshot-realization-factory.test.mjs) — Tests moonshot-realization-factory (7 tests — e.g. "triage routes software ideas internally without claiming feasibility")
 - [`moonshot-replication-network.test.mjs`](../../tests/moonshot-replication-network.test.mjs) — Tests moonshot-replication-network (4 tests — e.g. "independent exact reproduction reaches reproduced without granting promotion authority") _(npm: `moonshots:replication-network`)_
 - [`moonshot-simulation-ecology.test.mjs`](../../tests/moonshot-simulation-ecology.test.mjs) — Tests moonshot-simulation-ecology (5 tests — e.g. "simulation is deterministic and zero-effect") _(npm: `moonshots:simulation-ecology`)_
+- [`moonshot-source-atomization.test.mjs`](../../tests/moonshot-source-atomization.test.mjs) — 3 tests — e.g. "literal atomization preserves source text and creates no hypothesis" _(matched by name only)_
 - [`moonshot-substrate-mesh.test.mjs`](../../tests/moonshot-substrate-mesh.test.mjs) — Tests moonshot-substrate-mesh (4 tests — e.g. "all 890 moonshots receive one energy-compute-model-reality route")
 - [`moonshot-technology-tree-compiler.test.mjs`](../../tests/moonshot-technology-tree-compiler.test.mjs) — Tests moonshot-technology-tree-compiler (5 tests — e.g. "ancestor readiness distinguishes executed source from a name in canon")
 - [`noetic-autocompiler.test.mjs`](../../tests/noetic-autocompiler.test.mjs) — Tests apex-sealed-tournament, canonical-zero-loss-certificate, noetic-autocompiler (7 tests — e.g. "semantic program is content-addressed and judgement-only")
@@ -378,6 +381,9 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`finite-closure-tribunal.test.mjs`](../../tests/finite-closure-tribunal.test.mjs) — Tests finite-closure-tribunal, execution-leaf-graph-receipt-digest (9 tests — e.g. "finite engineering may reach 100 while runtime commercial life ASI and frontier remain separate")
 - [`finite-completion-seed.test.mjs`](../../tests/finite-completion-seed.test.mjs) — Tests uberbond-finite-completion-seed, github-relay (5 tests — e.g. "exact canonical finite closure emits no task")
 - [`tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt`](../../tests/fixtures/retired-startup-guards/crown-safe-state-inventory.txt) — Frozen excerpt of server.mjs Infinite Opus admin routes (capital campaigns, franchises, contexts) at the retired Crown inventory guard. · **Use:** Fixture for retired startup-guard regression test
+- [`tests/fixtures/ubermind-chat-export-chatgpt.json`](../../tests/fixtures/ubermind-chat-export-chatgpt.json) — Partner talk _(matched by name only)_
+- [`tests/fixtures/ubermind-chat-note.md`](../../tests/fixtures/ubermind-chat-note.md) — date: 2025-03-01 _(matched by name only)_
+- [`tests/fixtures/ubermind-understanding-bench.json`](../../tests/fixtures/ubermind-understanding-bench.json) — JSON with about, items _(matched by name only)_
 - [`frontier-assimilation-tournament.test.mjs`](../../tests/frontier-assimilation-tournament.test.mjs) — Tests frontier-assimilation-tournament (0 tests — e.g. "Frontier Assimilation Tournament ranks independently judged candidates as research candidates only")
 - [`frontier-capability-closure-router.test.mjs`](../../tests/frontier-capability-closure-router.test.mjs) — Tests frontier-capability-closure-router (8 tests — e.g. "source-only primitive is routed to runtime evidence before any later maturity claim")
 - [`frontier-capability-fusion.test.mjs`](../../tests/frontier-capability-fusion.test.mjs) — Tests frontier-capability-fusion (8 tests — e.g. "effort escalates with risk and uncertainty")
@@ -513,21 +519,33 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-55-agent-mesh-total-cost.test.mjs`](../../tests/ubermind-55-agent-mesh-total-cost.test.mjs) — Tests ubermind-55-agent-mesh-total-cost (13 tests — e.g. "W37 no reuse and no agents reproduces W36 $3.66 mix")
 - [`ubermind-55-family-subscription-price-proxy.test.mjs`](../../tests/ubermind-55-family-subscription-price-proxy.test.mjs) — Tests ubermind-55-family-subscription-price-proxy (13 tests — e.g. "W36 official API tariffs: all Opus reference geometry costs 8 USD")
 - [`ubermind-890-evidence-flywheel.test.mjs`](../../tests/ubermind-890-evidence-flywheel.test.mjs) — Tests ubermind-890-evidence-flywheel, ubermind-890-evidence-cycle (19 tests — e.g. "complete literal universe 890/890 ten SHA-validated shards with material donor lineage")
+- [`ubermind-ai-pack.test.mjs`](../../tests/ubermind-ai-pack.test.mjs) — 2 tests — e.g. "AI-app instructions fit a project/Gem instructions box and keep the UberMind contract" _(matched by name only)_
 - [`ubermind-architecture-atlas.test.mjs`](../../tests/ubermind-architecture-atlas.test.mjs) — Tests UberMind 890/Jev/all-models routing atlas keeps 890 ideas hash-bound, covers registered models, mirrors Mermaid diagrams. · **Use:** Validate UberMind architecture atlas
+- [`ubermind-brain-visuals.test.mjs`](../../tests/ubermind-brain-visuals.test.mjs) — 6 tests — e.g. "svg is deterministic, well formed and the canvas background is static" _(matched by name only)_
 - [`ubermind-certified-work-batch.test.mjs`](../../tests/ubermind-certified-work-batch.test.mjs) — Tests semantic-closure-kernel, decision-franchise (6 tests — e.g. "materializes 1024 bounded distinct responses with just two independently cross-checked states")
 - [`ubermind-cheapest-eligible-reference.test.mjs`](../../tests/ubermind-cheapest-eligible-reference.test.mjs) — Tests ubermind-cheapest-eligible-reference (8 tests — e.g. "same Opus model permits cheaper batch only when workload can wait")
 - [`ubermind-claude-ai-skill-pack.test.mjs`](../../tests/ubermind-claude-ai-skill-pack.test.mjs) — Tests ubermind-claude-ai-skill-pack (3 tests — e.g. "shipped claude.ai skill passes validation")
+- [`ubermind-claude-project-pack.test.mjs`](../../tests/ubermind-claude-project-pack.test.mjs) — 1 test — e.g. "builds instructions, citable founder ideas and line-marked books" _(matched by name only)_
 - [`ubermind-cloud-resource-contract.test.mjs`](../../tests/ubermind-cloud-resource-contract.test.mjs) — Tests UberMind cloud cognition contract is cloud-only, needs one credential, zero quality delta, explicit OpenRouter policies. · **Use:** Guard cloud cognition resource config
 - [`ubermind-cognitive-exchange.test.mjs`](../../tests/ubermind-cognitive-exchange.test.mjs) — Tests ubermind-cognitive-exchange (6 tests — e.g. "UberMind refuses unbounded cognition stakes")
 - [`ubermind-cognitive-residual-economics.test.mjs`](../../tests/ubermind-cognitive-residual-economics.test.mjs) — Tests ubermind-cognitive-residual-economics (8 tests — e.g. "W24 50 percent assumed certified reuse + same Opus batch/cache + $0.20 proof = $1.56")
 - [`ubermind-conditional-agent-optimizer.test.mjs`](../../tests/ubermind-conditional-agent-optimizer.test.mjs) — Tests ubermind-conditional-agent-optimizer (13 tests — e.g. "W38 defaults count precise expected and worst-case scout/reviewer overhead")
+- [`ubermind-cortex.test.mjs`](../../tests/ubermind-cortex.test.mjs) — 3 tests — e.g. "atlas: unique areas, every mapped work lands in a real area" _(matched by name only)_
+- [`ubermind-eval.test.mjs`](../../tests/ubermind-eval.test.mjs) — 2 tests — e.g. "statistics: Wilson interval, exact sign test, Brier calibration" _(matched by name only)_
 - [`ubermind-exact-source-work.test.mjs`](../../tests/ubermind-exact-source-work.test.mjs) — Tests ubermind-exact-source-work (7 tests — e.g. "resolves a bounded actual JSON-source workload with exact output receipts")
+- [`ubermind-executor.test.mjs`](../../tests/ubermind-executor.test.mjs) — 8 tests — e.g. "EQ lenses are well-formed, unique and honest about evidence and rights" _(matched by name only)_
 - [`ubermind-five-hour-quality-budget.test.mjs`](../../tests/ubermind-five-hour-quality-budget.test.mjs) — Tests ubermind-five-hour-quality-budget (10 tests — e.g. "W33 100%-to-30% quality-matched receipts report 70% only as attested")
 - [`ubermind-five-percent-compression-gate.test.mjs`](../../tests/ubermind-five-percent-compression-gate.test.mjs) — Tests ubermind-five-percent-compression-gate (12 tests — e.g. "W35 95% exact reuse with no overhead reaches 5% modeled, not measured")
 - [`ubermind-five-percent-native-preflight.test.mjs`](../../tests/ubermind-five-percent-native-preflight.test.mjs) — Tests ubermind-five-percent-compression-gate (7 tests — e.g. "W35 script executes existing verified source work, not new API tool")
 - [`ubermind-jev-pending-doctor.test.mjs`](../../tests/ubermind-jev-pending-doctor.test.mjs) — Tests ubermind-jev-pending-doctor (6 tests — e.g. "empty work cache reports zero verified unresolved calls with no provider effect")
+- [`ubermind-living-gaps.test.mjs`](../../tests/ubermind-living-gaps.test.mjs) — 6 tests — e.g. "chat import: only the founder\" _(matched by name only)_
+- [`ubermind-living.test.mjs`](../../tests/ubermind-living.test.mjs) — 11 tests — e.g. "a routed question becomes a decision with what was selected and a follow-up date" _(matched by name only)_
+- [`ubermind-mcp-server.test.mjs`](../../tests/ubermind-mcp-server.test.mjs) — 1 test — e.g. "UberMind connector: auth, MCP handshake, route → audit → forecast → outcome, library reads, Obsidian mirror" _(matched by name only)_
+- [`ubermind-meaning.test.mjs`](../../tests/ubermind-meaning.test.mjs) — 8 tests — e.g. "Egyptian and MSA Arabic are understood as English concepts" _(matched by name only)_
+- [`ubermind-noetic.test.mjs`](../../tests/ubermind-noetic.test.mjs) — 7 tests — e.g. "compileNoetic keeps every record, splits passages into one shard per work, ids unique" _(matched by name only)_
 - [`ubermind-operational-work-scoreboard.test.mjs`](../../tests/ubermind-operational-work-scoreboard.test.mjs) — Tests infinite-opus-scoreboard (3 tests — e.g. "never self-promote caller-asserted financial models to an economic result")
 - [`ubermind-opus-quality-cost-floor.test.mjs`](../../tests/ubermind-opus-quality-cost-floor.test.mjs) — Tests ubermind-opus-quality-cost-floor (9 tests — e.g. "W23 same-model price floor includes cache-writing cost and preserves Opus identity")
+- [`ubermind-personal-library.test.mjs`](../../tests/ubermind-personal-library.test.mjs) — 2 tests — e.g. "htmlToText keeps paragraphs and decodes entities" _(matched by name only)_
 - [`ubermind-pro-matched-cost-benchmark.test.mjs`](../../tests/ubermind-pro-matched-cost-benchmark.test.mjs) — Tests ubermind-pro-matched-cost-benchmark (9 tests — e.g. "W32 paired accepted high-quality tasks compute reported Pro quota not monthly cash")
 - [`ubermind-pro20-economics.test.mjs`](../../tests/ubermind-pro20-economics.test.mjs) — Tests ubermind-pro20-economics (6 tests — e.g. "Pro-only, no paid Jev: cash outlay stays exactly $20 regardless of API-equivalent work")
 - [`ubermind-public-issue-backlog.test.mjs`](../../tests/ubermind-public-issue-backlog.test.mjs) — Tests ubermind-public-issue-intake, ubermind-public-issue-backlog (6 tests — e.g. "actual selected 12 public issues become 12 source-bound candidates, not holdouts")
@@ -540,6 +558,8 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) — Tests ubermind-startup-context-audit (5 tests — e.g. "W28 parses unique direct import paths without claiming recursively loaded context")
 - [`ubermind-strategy-brief.test.mjs`](../../tests/ubermind-strategy-brief.test.mjs) — Tests ubermind-strategy-brief (10 tests — e.g. "preserves complete owner nine-thinker, seven-domain inventory")
 - [`ubermind-ultralean-skill.test.mjs`](../../tests/ubermind-ultralean-skill.test.mjs) — Tests ubermind-lean project skill frontmatter, CLAUDE.md imports intact, 890 lineage, Pro-usage minimization, no paid fallback. · **Use:** Guard ubermind-lean skill
+- [`ubermind-vault-intelligence.test.mjs`](../../tests/ubermind-vault-intelligence.test.mjs) — 3 tests — e.g. "installs one agent contract, pointers, tool, skills, eval and review decks" _(matched by name only)_
+- [`ubermind-vault.test.mjs`](../../tests/ubermind-vault.test.mjs) — 7 tests — e.g. "atlas parser keeps every labelled field and its exact line range" _(matched by name only)_
 - [`ubermind-w19-budget-aware-cache.test.mjs`](../../tests/ubermind-w19-budget-aware-cache.test.mjs) — Tests jev-shared-state-tensor (5 tests — e.g. "32 actual distinct states with 31 paid-prior receipts require only one new budget reservation")
 - [`ubermind-w40-evidence-first-task-compiler.test.mjs`](../../tests/ubermind-w40-evidence-first-task-compiler.test.mjs) — Tests ubermind-w40-evidence-first-task-compiler (21 tests — e.g. "W40 ordinary tasks start one capable Sonnet without unnecessary agents")
 - [`ubermind-w41-proof-constrained-route-auction.test.mjs`](../../tests/ubermind-w41-proof-constrained-route-auction.test.mjs) — Tests ubermind-w41-proof-constrained-route-auction (15 tests — e.g. "exact")
@@ -1147,6 +1167,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`delivery-and-partners.test.mjs`](../../tests/delivery-and-partners.test.mjs) — Tests offer-market-maker, payment-compression, delivery-loop (9 tests — e.g. "offer market never invents a fifth offer and proposes one dimension with control preserved")
 - [`delivery-transport-contract.test.mjs`](../../tests/delivery-transport-contract.test.mjs) — Tests delivery-transport-contract (7 tests — e.g. "provider-confirmed delivery compiles DELIVERY_RECORDED but never acceptance")
 - [`economic-anchor-forgery.test.mjs`](../../tests/economic-anchor-forgery.test.mjs) — Tests causal-attribution-spine, commercial-outcome (The CFO question: can somebody type revenue into existence?)
+- [`economic-asset-atlas.test.mjs`](../../tests/economic-asset-atlas.test.mjs) — Economic Asset Atlas: coverage is computed, never asserted by hand. _(matched by name only)_
 - [`economic-inevitability-engine.test.mjs`](../../tests/economic-inevitability-engine.test.mjs) — Tests economic-inevitability-engine (10 tests — e.g. "fully ready path is executable but not money until payment and delivery are observed")
 - [`economic-inevitability-resident.test.mjs`](../../tests/economic-inevitability-resident.test.mjs) — Tests universal-wealth-job-handler (3 tests — e.g. "resident wealth pulse exposes multipath execution readiness without leaking private path identities")
 - [`economic-metabolism.test.mjs`](../../tests/economic-metabolism.test.mjs) — Tests economic-metabolism (4 tests — e.g. "Economic Metabolism rejects malformed or unbounded interventions")
@@ -1238,11 +1259,13 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`service-fulfillment.test.mjs`](../../tests/service-fulfillment.test.mjs) — Tests service-fulfillment (23 tests — e.g. "plan requires requirements and acceptance criteria")
 - [`service-sku.test.mjs`](../../tests/service-sku.test.mjs) — Tests service-sku (12 tests — e.g. "requires explicit delivery obligations and acceptance criteria")
 - [`single-audit-forecast-ledger.test.mjs`](../../tests/single-audit-forecast-ledger.test.mjs) — Tests single-audit-forecast-ledger (5 tests — e.g. "expenditure estimate spreads outlays over the period and the remainder over what is left")
+- [`single-audit-hindcast.test.mjs`](../../tests/single-audit-hindcast.test.mjs) — 6 tests — e.g. "csv reader handles quotes, escaped quotes, embedded newlines and chunk boundaries" _(matched by name only)_
 - [`synthetic-eight-hour-wealth-priors.test.mjs`](../../tests/synthetic-eight-hour-wealth-priors.test.mjs) — Tests eight-hour-wealth-universe-simulator, synthetic-eight-hour-wealth-priors (4 tests — e.g. "synthetic priors are explicitly synthetic and carry no forecast authority")
 - [`technology-to-money-translation.test.mjs`](../../tests/technology-to-money-translation.test.mjs) — Tests technology-to-money-translation (0 tests — e.g. "Technology-to-Money Translation emits testable economic hypotheses without claiming demand or revenue")
 - [`uberbond-total-commercial-genome-offer-universe-and-wealth-engine.test.mjs`](../../tests/uberbond-total-commercial-genome-offer-universe-and-wealth-engine.test.mjs) — Tests uberbond-total-commercial-genome-offer-universe-and-wealth-engine (3 tests — e.g. "whole commercial genome composes into bounded offer hypotheses and wealth search without external authority")
 - [`universal-wealth-minute-heartbeat.test.mjs`](../../tests/universal-wealth-minute-heartbeat.test.mjs) — Tests scheduler (1 test — e.g. "Universal Wealth has exactly one resident one-second scheduler heartbeat")
 - [`universal-wealth.test.mjs`](../../tests/universal-wealth.test.mjs) — Tests universal-wealth-engine, universal-wealth-job-handler, scheduler (12 tests — e.g. "wealth grammar spans economic primitives instead of a fixed method list")
+- [`verified-defects-billing.test.mjs`](../../tests/verified-defects-billing.test.mjs) — Tests inquiry-findings, inquiry-path-coherence, self-verifying-findings (Billing regressions for the verified-inquiry-defects sale, reproduced)
 
 ## Opportunity and world intelligence
 
@@ -1250,7 +1273,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`approved-source-rehearsal.test.mjs`](../../tests/approved-source-rehearsal.test.mjs) — Tests commercial-opportunity-catalog, approved-source-rehearsal, job-handlers (6 tests — e.g. "requires an explicit allowlist entry from the canonical catalog") _(npm: `test:approved-source-rehearsal`, `check:approved-source-rehearsal`)_
 - [`browser-action-contract.test.mjs`](../../tests/browser-action-contract.test.mjs) — Tests browser-action-contract (14 tests — e.g. "read-only browser inspection needs no consequence authority and grants none")
 - [`browser-runtime-pool.test.mjs`](../../tests/browser-runtime-pool.test.mjs) — Tests browser-runtime-pool (8 tests — e.g. "shares one browser process while isolating contexts")
-- [`browser.test.mjs`](../../tests/browser.test.mjs) — Tests browser-crawler, audit-rules (5 tests — e.g. "crawler refuses to collect public-site data when robots access is unavailable") _(npm: `test:browser`)_
+- [`browser.test.mjs`](../../tests/browser.test.mjs) — Tests browser-crawler, audit-rules (6 tests — e.g. "crawler refuses to collect public-site data when robots access is unavailable") _(npm: `test:browser`)_
 - [`companies-house-adapter.test.mjs`](../../tests/companies-house-adapter.test.mjs) — Tests company-registry-adapter, companies-house-adapter (14 tests — e.g. "without the free API key it reports CREDENTIAL_MISSING and makes no request at all")
 - [`competitor-catch-up-radar.test.mjs`](../../tests/competitor-catch-up-radar.test.mjs) — Tests competitor-catch-up-radar (0 tests — e.g. "Competitor Catch-Up Radar ranks public clean-room capability pressure")
 - [`corporate-legal-form-verifier.test.mjs`](../../tests/corporate-legal-form-verifier.test.mjs) — Tests corporate-legal-form-verifier (13 tests — e.g. "a verified active Ltd whose number, name and domain reconcile is the only CORPORATE_VERIFIED outcome")
@@ -1273,6 +1296,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`prometheus-economic-spine.test.mjs`](../../tests/prometheus-economic-spine.test.mjs) — Tests prometheus-economic-spine, job-handlers (13 tests — e.g. "composes signal, genome, opportunity score, offer, and dry-run experiment into one packet")
 - [`prometheus-scheduling.test.mjs`](../../tests/prometheus-scheduling.test.mjs) — Tests store, job-handlers, scheduler (9 tests — e.g. "prometheus.capability_gap.recompute writes a real snapshot receipt and returns real counts")
 - [`public-signal-harvester.test.mjs`](../../tests/public-signal-harvester.test.mjs) — Tests public-signal-harvester (5 tests — e.g. "listening plan batches accounts and topics and keeps read-only authority")
+- [`quant-paper-exit-chronology.test.mjs`](../../tests/quant-paper-exit-chronology.test.mjs) — Tests quant-paper-ledger (1 test — e.g. "paper exit rejects ")
 - [`web-context-extraction-contract.test.mjs`](../../tests/web-context-extraction-contract.test.mjs) — Tests web-context-extraction-contract (14 tests — e.g. "bounded public extraction request has no execution authority by itself")
 - [`web-crawl.test.mjs`](../../tests/web-crawl.test.mjs) — Tests web-crawl (0 tests — e.g. "web.crawl compiles a bounded first-party capability plan without creating authority")
 - [`web-render-js.test.mjs`](../../tests/web-render-js.test.mjs) — Tests web-render-js (0 tests — e.g. "web.render-js compiles a bounded first-party capability plan without creating authority")
@@ -1286,6 +1310,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`artifact-storage-contract.test.mjs`](../../tests/artifact-storage-contract.test.mjs) — Tests artifact-storage-contract (8 tests — e.g. "legacy postgres remains the default storage backend")
 - [`bootstrap-economic-founder-node.test.mjs`](../../tests/bootstrap-economic-founder-node.test.mjs) — Checks the economic founder bootstrap shell script composes founder node, outcome mission install and systemd activation check. · **Use:** Guard sovereign founder node bootstrap
 - [`build-wiring.test.mjs`](../../tests/build-wiring.test.mjs) — Tests check-syntax, run-tests (8 tests — e.g. "every test file on disk actually runs, by name or by import")
+- [`commercialization-runtime-report.test.mjs`](../../tests/commercialization-runtime-report.test.mjs) — Tests inquiry-path-probe, inquiry-path-runtime-witness (8 tests — e.g. "body whose reader never completes cannot escape site deadline or become a paid finding")
 - [`compute-sovereignty-capacity.test.mjs`](../../tests/compute-sovereignty-capacity.test.mjs) — Tests compute-sovereignty-capacity, frontier-callability-provenance (9 tests — e.g. "catalog presence is discovered-only when no canonical profile exists")
 - [`compute-sovereignty.test.mjs`](../../tests/compute-sovereignty.test.mjs) — Tests compute-sovereignty (4 tests — e.g. "trial cycling and quota evasion never become admissible compute supply")
 - [`database-hygiene-postgres-real.test.mjs`](../../tests/database-hygiene-postgres-real.test.mjs) — Tests store, database-hygiene-repository (11 tests — e.g. "the database hygiene deletion proof needs OMNIA_V9_TEST_DATABASE_URL")
@@ -1465,9 +1490,20 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`adaptive-source-ceiling-governor.test.mjs`](../../tests/adaptive-source-ceiling-governor.test.mjs) — Tests adaptive-source-ceiling-governor (5 tests — e.g. "parses provider rate headers")
 - [`admin-ephemeral-client-hostile.test.mjs`](../../tests/admin-ephemeral-client-hostile.test.mjs) — Hostile tests ensuring admin bearer never persists in browser storage or query URLs and server rejects query-token auth. · **Use:** Guard admin authentication against token leakage
 - [`admin-health-route.test.mjs`](../../tests/admin-health-route.test.mjs) — Tests the admin health route bearer check, method restriction, unconfigured refusal and that telemetry carries no addresses. · **Use:** Protect operational health telemetry endpoint
+- [`agency-leak-pipeline.test.mjs`](../../tests/agency-leak-pipeline.test.mjs) — Agency Revenue Leak pipeline: scanner rules (stubbed web) and the Python sender (fake local SMTP). _(matched by name only)_
+- [`alter-ego.test.mjs`](../../tests/alter-ego.test.mjs) — 11 tests — e.g. "capture stores the exact words and dedupes" _(matched by name only; npm: `test:alter-ego`)_
+- [`apify-breakage-observatory.test.mjs`](../../tests/apify-breakage-observatory.test.mjs) — 6 tests — e.g. "fail share counts FAILED and TIMED-OUT but not user ABORTED runs" _(matched by name only)_
+- [`apify-store-observatory.test.mjs`](../../tests/apify-store-observatory.test.mjs) — Apify Store observatory: the analysis is pure; the harvest is read-only and stops on rate limits. _(matched by name only)_
+- [`auditor-change-hindcast.test.mjs`](../../tests/auditor-change-hindcast.test.mjs) — 3 tests — e.g. "rows need four years of valid EINs; tenure and outcome come from EIN sequences" _(matched by name only)_
 - [`c03-transfer-voi.test.mjs`](../../tests/c03-transfer-voi.test.mjs) — Tests cross-domain-transfer-evaluator, value-of-information-governor (14 tests — e.g. "matched-budget multi-domain gains support transfer feasibility but not generality")
 - [`c13-c21-real-integration.test.mjs`](../../tests/c13-c21-real-integration.test.mjs) — Tests compound-intelligence-evaluation, system-level-asi-evidence (2 tests — e.g. "real C13 return authenticates directly in C21 under exact identity")
 - [`client-identity-trust.test.mjs`](../../tests/client-identity-trust.test.mjs) — Tests rate-limit client identity ignores spoofed X-Forwarded-For unless TRUST_PROXY_HOPS declares proxies. · **Use:** Prevent rate-limit bypass on public intake
+- [`commercialization-browser-adversarial.test.mjs`](../../tests/commercialization-browser-adversarial.test.mjs) — Tests inquiry-path-runtime-witness (Hostile-route matrix for the production browser witness's request interceptor.)
+- [`commercialization-economics-policy.test.mjs`](../../tests/commercialization-economics-policy.test.mjs) — 2 tests — e.g. "creator charges ONLY compute usage attributable to Apify paid-plan runs" _(matched by name only)_
+- [`commercialization-money-integrity.test.mjs`](../../tests/commercialization-money-integrity.test.mjs) — Tests revenue-reality-ledger, lead-path-sprint-fulfillment, money-entry-rails (Port of five failing integrity regressions from PR #1532 (no stale branch merge).)
+- [`commercialization-release-gates.test.mjs`](../../tests/commercialization-release-gates.test.mjs) — 3 tests — e.g. "current quality and provider unknowns impose hard Store and money release holds" _(matched by name only)_
+- [`declared-number-reconciliation.test.mjs`](../../tests/declared-number-reconciliation.test.mjs) — Tests inquiry-path-coherence (9 tests — e.g. "declarations normalize and reject unusable numbers; an empty declaration is refused")
+- [`definitive-email-verifier.test.mjs`](../../tests/definitive-email-verifier.test.mjs) — Definitive Email Verifier (actors/definitive-email-verifier): hostile tests. _(matched by name only)_
 - [`e0-e4-coverage-foundry.test.mjs`](../../tests/e0-e4-coverage-foundry.test.mjs) — Tests semantic-closure-kernel, certified-frontier-residual (5 tests — e.g. "live E1 closure mints coverage and unlocks certified residual")
 - [`enforcement-surface-sovereignty-boundary.test.mjs`](../../tests/enforcement-surface-sovereignty-boundary.test.mjs) — Tests agent-code-change-contract (6 tests — e.g. "the whole enforcement surface is inside the boundary, not just the rules")
 - [`experiment-policy-consolidation.test.mjs`](../../tests/experiment-policy-consolidation.test.mjs) — Tests genesis-experiment-feasibility (4 tests — e.g. "no production module may restore the legacy GENESIS experiment compiler as a second policy route")
@@ -1486,6 +1522,8 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`sovereignty-self-modification.test.mjs`](../../tests/sovereignty-self-modification.test.mjs) — Tests agent-code-change-contract (A system may not widen its own authority.)
 - [`subscription-clearing-truth.test.mjs`](../../tests/subscription-clearing-truth.test.mjs) — Tests store, revenue, payments (4 tests — e.g. "a subscription created in a state that has not paid is not cleared revenue")
 - [`superseded-fulfillment-invariants.test.mjs`](../../tests/superseded-fulfillment-invariants.test.mjs) — Tests service-sku, service-fulfillment (Two ServiceSKU compilers and two acceptance state machines arrived within a)
+- [`swarm-admission-gate.test.mjs`](../../tests/swarm-admission-gate.test.mjs) — 14 tests — e.g. "accepts full unique 20-agent registry" _(matched by name only)_
+- [`thought-ocean.test.mjs`](../../tests/thought-ocean.test.mjs) — 9 tests — e.g. "ChatGPT parser follows the visible thread and keeps only founder words" _(matched by name only)_
 - [`tp03-conflict-safe-execution-graph.test.mjs`](../../tests/tp03-conflict-safe-execution-graph.test.mjs) — Tests execution-leaf-graph, canonical-execution-leaf-materializer, execution-leaf-graph-receipt-digest (6 tests — e.g. "conflictless width is proven exactly with a concrete witness")
 - [`ultimate-graph-api.test.mjs`](../../tests/ultimate-graph-api.test.mjs) — Tests Ultimate Graph API owner auth, overview compression, search, bounded neighborhood and anti-amputation summary. · **Use:** Guard repository graph API
 - [`verified-defect-evidence.test.mjs`](../../tests/verified-defect-evidence.test.mjs) — Tests that only a defect reproduced by a second probe becomes pipeline evidence. · **Use:** Guards src/verified-defect-evidence.mjs.

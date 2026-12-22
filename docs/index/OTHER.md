@@ -6,7 +6,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**127 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**680 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -14,21 +14,28 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [.codex](#-codex) — 7
 - [.cursor](#-cursor) — 1
 - [.nous](#-nous) — 16
-- [actors](#actors) — 5
-- [apps](#apps) — 7
+- [actors](#actors) — 24
+- [alter-ego](#alter-ego) — 6
+- [apps](#apps) — 119
+- [chess](#chess) — 97
 - [data](#data) — 9
 - [deploy](#deploy) — 6
+- [farm-agent](#farm-agent) — 8
 - [historical-archive](#historical-archive) — 3
 - [integrations](#integrations) — 4
+- [medsnap-handoff](#medsnap-handoff) — 55
 - [mind activation](#mind-activation) — 7
+- [neu205-one](#neu205-one) — 236
 - [operator-tools](#operator-tools) — 1
+- [phone](#phone) — 2
 - [plugins](#plugins) — 2
+- [pocket-ergo](#pocket-ergo) — 13
 - [policy](#policy) — 3
 - [relay](#relay) — 7
 - [runtime](#runtime) — 9
 - [schemas](#schemas) — 3
-- [skill-observations](#skill-observations) — 7
-- [tools](#tools) — 6
+- [skill-observations](#skill-observations) — 11
+- [tools](#tools) — 7
 - [uberos](#uberos) — 9
 - [winnr](#winnr) — 14
 
@@ -79,21 +86,282 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 ## actors
 
+**Email infrastructure and warmup**
+
+- [`actors/definitive-email-verifier/src/dns.mjs`](../../actors/definitive-email-verifier/src/dns.mjs) — Mail-routing lookup with two independent witnesses. _(matched by name only)_
+
+**Sovereign infrastructure and runtime**
+
+- [`actors/definitive-email-verifier/.actor/actor.json`](../../actors/definitive-email-verifier/.actor/actor.json) — Email Verifier - Pay Only for Proven Results _(matched by name only)_
+- [`actors/definitive-email-verifier/.actor/dataset_schema.json`](../../actors/definitive-email-verifier/.actor/dataset_schema.json) — Results _(matched by name only)_
+- [`actors/definitive-email-verifier/.actor/input_schema.json`](../../actors/definitive-email-verifier/.actor/input_schema.json) — Email Verifier input _(matched by name only)_
+- [`actors/definitive-email-verifier/.actor/pay_per_event.json`](../../actors/definitive-email-verifier/.actor/pay_per_event.json) — JSON with verified-email _(matched by name only)_
+- [`actors/definitive-email-verifier/Dockerfile`](../../actors/definitive-email-verifier/Dockerfile) — Self-contained: built from this directory only. No UberBond source is copied into the image. _(matched by name only)_
+- [`actors/definitive-email-verifier/README.md`](../../actors/definitive-email-verifier/README.md) — Email Verifier: pay only for proven results _(matched by name only)_
+- [`actors/definitive-email-verifier/STATUS.md`](../../actors/definitive-email-verifier/STATUS.md) — Status: KILLED on Apify (2026-11-15) _(matched by name only)_
+- [`actors/definitive-email-verifier/main.mjs`](../../actors/definitive-email-verifier/main.mjs) — Apify shell. Decisions live in src/ (tested in tests/definitive-email-verifier.test.mjs). _(matched by name only)_
+- [`actors/definitive-email-verifier/package.json`](../../actors/definitive-email-verifier/package.json) — definitive-email-verifier _(matched by name only)_
+- [`actors/definitive-email-verifier/src/DISPOSABLE_LIST_NOTICE.md`](../../actors/definitive-email-verifier/src/DISPOSABLE_LIST_NOTICE.md) — disposable-domains.txt is the blocklist published by the _(matched by name only)_
+- [`actors/definitive-email-verifier/src/address.mjs`](../../actors/definitive-email-verifier/src/address.mjs) — Address parsing and offline classification. Pure: no network, no clock. _(matched by name only)_
+- [`actors/definitive-email-verifier/src/disposable-domains.txt`](../../actors/definitive-email-verifier/src/disposable-domains.txt) — 0-mail.com _(matched by name only)_
+- [`actors/definitive-email-verifier/src/sale.mjs`](../../actors/definitive-email-verifier/src/sale.mjs) — Delivery and billing rules, kept apart from the Apify SDK so they can be tested. _(matched by name only)_
+- [`actors/definitive-email-verifier/src/smtp.mjs`](../../actors/definitive-email-verifier/src/smtp.mjs) — SMTP recipient probe: asks a mail server whether it would accept a recipient, _(matched by name only)_
+- [`actors/definitive-email-verifier/src/verify.mjs`](../../actors/definitive-email-verifier/src/verify.mjs) — Turns DNS and SMTP observations into one record per address. _(matched by name only)_
 - [`actors/verified-inquiry-defects/.actor/actor.json`](../../actors/verified-inquiry-defects/.actor/actor.json) — Apify Actor spec for 'Verified Inquiry-Path Defects' with pay-only-for-reverified-findings pricing and Dockerfile reference. · **Use:** publish inquiry-defect checker on Apify Store
 - [`actors/verified-inquiry-defects/.actor/input_schema.json`](../../actors/verified-inquiry-defects/.actor/input_schema.json) — Apify input schema: list of business websites, browser confirmation of call buttons, max pages per site. · **Use:** define Actor run inputs
 - [`actors/verified-inquiry-defects/Dockerfile`](../../actors/verified-inquiry-defects/Dockerfile) — Apify Playwright Chrome image built from repo root copying src and Actor main.mjs. · **Use:** build the inquiry-defect Actor container
+- [`actors/verified-inquiry-defects/Dockerfile.dockerignore`](../../actors/verified-inquiry-defects/Dockerfile.dockerignore) — Files kept out of git or the container image _(matched by name only)_
 - [`actors/verified-inquiry-defects/README.md`](../../actors/verified-inquiry-defects/README.md) — Store listing describing detected defects (wrong dial number, invalid LocalBusiness schema, dead form host) and double-verification pay-per-event pricing. · **Use:** public product description for the Apify Actor
 - [`actors/verified-inquiry-defects/main.mjs`](../../actors/verified-inquiry-defects/main.mjs) — Apify shell connecting inquiry-findings, path probe and runtime witness; charges one event per finding that re-verifies, deduped via named store. · **Use:** run the paid inquiry-defect Actor
+- [`actors/verified-inquiry-defects/package-lock.json`](../../actors/verified-inquiry-defects/package-lock.json) — uberbond-verified-inquiry-defects-actor _(matched by name only)_
+- [`actors/verified-inquiry-defects/package.json`](../../actors/verified-inquiry-defects/package.json) — uberbond-verified-inquiry-defects-actor _(matched by name only)_
+
+## alter-ego
+
+- [`README.md`](../../alter-ego/README.md) — Alter Ego — the heartbeat (v1) _(matched by name only)_
+- [`RECOVERY_AND_PLAN.md`](../../alter-ego/RECOVERY_AND_PLAN.md) — Alter Ego — Recovery Synthesis and Build Plan _(matched by name only)_
+- [`alter-ego/app/index.html`](../../alter-ego/app/index.html) — Alter Ego _(matched by name only)_
+- [`alter-ego/recovery/01_existing_code.md`](../../alter-ego/recovery/01_existing_code.md) — 01 - Existing code audit for the "alter ego" agent _(matched by name only)_
+- [`alter-ego/recovery/02_concept_inventory.md`](../../alter-ego/recovery/02_concept_inventory.md) — Alter-Ego Concept Inventory (recovered from repo canon) _(matched by name only)_
+- [`alter-ego/recovery/03_moonshots_and_history.md`](../../alter-ego/recovery/03_moonshots_and_history.md) — Recovery 03: Moonshot ideas and project history relevant to the alter-ego agent _(matched by name only)_
 
 ## apps
 
+**Frontier cognition and model routing**
+
+- [`apps/phoenix-mcp/test/native-fixtures.mjs`](../../apps/phoenix-mcp/test/native-fixtures.mjs) — Fixture inputs for the fifteen PHOENIX native atoms used by MCP tests. · **Use:** test data for native atom invocation
+
+**Agent mesh, relay and autonomy**
+
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt) — Which pay-as-you-go model does which job. _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/github.json`](../../apps/muse-android/app/src/test/resources/github.json) — React Native binding of llama.cpp _(matched by name only)_
+
+**Opportunity and world intelligence**
+
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Research.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Research.kt) — Muse's own research engine. _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/xml/data_extraction_rules.xml`](../../apps/muse-android/app/src/main/res/xml/data_extraction_rules.xml) — Android resource: xml/data extraction rules _(matched by name only)_
+
+**Sovereign infrastructure and runtime**
+
+- [`apps/muse-android/.gitignore`](../../apps/muse-android/.gitignore) — Files kept out of git or the container image _(matched by name only)_
+- [`apps/muse-android/README.md`](../../apps/muse-android/README.md) — Muse: private, offline, creative brainstorming for Android _(matched by name only)_
+- [`apps/muse-android/app/build.gradle.kts`](../../apps/muse-android/app/build.gradle.kts) — Android app build: SDK levels, dependencies, signing _(matched by name only)_
+- [`apps/muse-android/app/src/main/AndroidManifest.xml`](../../apps/muse-android/app/src/main/AndroidManifest.xml) — Android manifest: permissions, activities and services of the app _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/LICENSE-katex`](../../apps/muse-android/app/src/main/assets/render/LICENSE-katex) — Licence text for bundled katex _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/LICENSE-mermaid`](../../apps/muse-android/app/src/main/assets/render/LICENSE-mermaid) — Licence text for bundled mermaid _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_AMS-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_AMS-Regular.woff2) — Bundled font: KaTeX AMS Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Caligraphic-Bold.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Caligraphic-Bold.woff2) — Bundled font: KaTeX Caligraphic Bold (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Caligraphic-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Caligraphic-Regular.woff2) — Bundled font: KaTeX Caligraphic Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Fraktur-Bold.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Fraktur-Bold.woff2) — Bundled font: KaTeX Fraktur Bold (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Fraktur-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Fraktur-Regular.woff2) — Bundled font: KaTeX Fraktur Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Bold.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Bold.woff2) — Bundled font: KaTeX Main Bold (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-BoldItalic.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-BoldItalic.woff2) — Bundled font: KaTeX Main BoldItalic (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Italic.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Italic.woff2) — Bundled font: KaTeX Main Italic (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Main-Regular.woff2) — Bundled font: KaTeX Main Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Math-BoldItalic.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Math-BoldItalic.woff2) — Bundled font: KaTeX Math BoldItalic (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Math-Italic.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Math-Italic.woff2) — Bundled font: KaTeX Math Italic (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Bold.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Bold.woff2) — Bundled font: KaTeX SansSerif Bold (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Italic.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Italic.woff2) — Bundled font: KaTeX SansSerif Italic (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_SansSerif-Regular.woff2) — Bundled font: KaTeX SansSerif Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Script-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Script-Regular.woff2) — Bundled font: KaTeX Script Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size1-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size1-Regular.woff2) — Bundled font: KaTeX Size1 Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size2-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size2-Regular.woff2) — Bundled font: KaTeX Size2 Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size3-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size3-Regular.woff2) — Bundled font: KaTeX Size3 Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size4-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Size4-Regular.woff2) — Bundled font: KaTeX Size4 Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Typewriter-Regular.woff2`](../../apps/muse-android/app/src/main/assets/render/fonts/KaTeX_Typewriter-Regular.woff2) — Bundled font: KaTeX Typewriter Regular (render/fonts) _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/katex.min.css`](../../apps/muse-android/app/src/main/assets/render/katex.min.css) — Bundled third-party library katex _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/katex.min.js`](../../apps/muse-android/app/src/main/assets/render/katex.min.js) — Bundled third-party library katex _(matched by name only)_
+- [`apps/muse-android/app/src/main/assets/render/mermaid.min.js`](../../apps/muse-android/app/src/main/assets/render/mermaid.min.js) — Bundled third-party library mermaid _(matched by name only)_
+- [`apps/muse-android/app/src/main/cpp/CMakeLists.txt`](../../apps/muse-android/app/src/main/cpp/CMakeLists.txt) — cmake_minimum_required(VERSION 3.22) _(matched by name only)_
+- [`apps/muse-android/app/src/main/cpp/engine.cpp`](../../apps/muse-android/app/src/main/cpp/engine.cpp) — C++ source with muse_utf8_complete_prefix, llama_log_set, word_char, muse_find_banned, lower _(matched by name only)_
+- [`apps/muse-android/app/src/main/cpp/engine.h`](../../apps/muse-android/app/src/main/cpp/engine.h) — Muse on-device engine: thin, stateless wrapper over llama.cpp. _(matched by name only)_
+- [`apps/muse-android/app/src/main/cpp/jni.cpp`](../../apps/muse-android/app/src/main/cpp/jni.cpp) — C++ source with str _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/AccessUi.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AccessUi.kt) — Re-reads permission state whenever the app comes back from system Settings. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/AgentSession.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AgentSession.kt) — Kotlin ChatMode: toJson, fromJson, migrate, shells, stop (+41) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidPhone.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidPhone.kt) — Android implementation of the agent's phone tools. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidTools.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidTools.kt) — Android-only helpers for the agent: offline JavaScript sandbox, PDF text, image shrinking. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Antislop.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Antislop.kt) — Phrases the native sampler is never allowed to produce. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/AppShell.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AppShell.kt) — Kotlin Page: MuseApp, go, PageHeader, chatGroup, MuseDrawer (+1) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/BrainScreen.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/BrainScreen.kt) — What the chat list shows: a message, or a folded group of consecutive tool steps (like the Claude app). _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Characters.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Characters.kt) — A roleplay character in the SillyTavern / Character Card V1-V3 format. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/ClaudeBackend.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/ClaudeBackend.kt) — Claude through Anthropic's official Java SDK. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/CloudClient.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/CloudClient.kt) — Minimal HTTP seam so every network path can be unit-tested with fakes. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Evolve.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Evolve.kt) — Evolve: on-device quality-diversity search for ideas. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Knowledge.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Knowledge.kt) — Your own documents, searchable offline. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/LibraryScreens.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/LibraryScreens.kt) — Kotlin LibraryScreens: Avatar, CharactersContent, CharacterEditor, KnowledgeContent _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/MainActivity.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MainActivity.kt) — Kotlin MainActivity: onResume, onPause, onNewIntent, handleShare, onCreate (+10) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Markdown.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Markdown.kt) — Markdown blocks the chat renders. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Mcp.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Mcp.kt) — Kotlin McpTool: headers, rpc, call, exposedName, parseReply (+6) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/ModelPicker.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/ModelPicker.kt) — One model from a provider's /models list. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseAccessibility.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseAccessibility.kt) — Lets the agent see and operate any app, the way a person does: read the screen as numbered elements, tap, type, scroll and navigate. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseRunService.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseRunService.kt) — Keeps an agent task alive while he leaves the app or turns the screen off (ColorOS otherwise freezes it), with a progress notification. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt) — Kotlin Kind: answerQuery, cycleWebMode, update, saveText, pickCritic (+15) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt) — Callback the native code calls with each complete UTF-8 chunk. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt) — The agent's hands on the phone. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt) — Claude Code-compatible plugins on the phone. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt) — Kotlin PluginsScreen: PluginsScreen, PluginsContent, Header, InstalledPack, n _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt) — One chat turn sent to the on-device model. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt) — A preset API. [model] is filled into every role when you switch to it (blank = keep yours). _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/RichRender.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/RichRender.kt) — Pages for the bundled offline renderers (KaTeX, Mermaid). _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Shell.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Shell.kt) — Runs a shell command and returns "exit N" plus combined output. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Slop.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Slop.kt) — Keeps the agent's writing free of AI slop: hard style rules in every prompt, plus a final pass that removes the stock openers and sign-offs models ad… _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Speech.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Speech.kt) — Read-aloud with the phone's own voices (free, offline when the voice pack is installed). _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Store.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Store.kt) — Kotlin SavedIdea: roles, researchConfig, spentThisMonth, bans, evolveConfig (+6) _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Termux.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Termux.kt) — Real Linux on the phone through Termux (bash, python, node, git, curl, ffmpeg, … whatever he installs there). _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Theme.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Theme.kt) — Kotlin Theme: MuseTheme _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/WebSearch.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/WebSearch.kt) — The ONLY code in Muse that touches the network. _(matched by name only)_
+- [`apps/muse-android/app/src/main/java/com/uberbond/muse/Workspace.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Workspace.kt) — The agent's private folder on the phone: uploads land here, and the agent can list, read, write, edit and search files in it, the way Claude Code wor… _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/drawable/ic_launcher_bg.xml`](../../apps/muse-android/app/src/main/res/drawable/ic_launcher_bg.xml) — Android resource: drawable/ic launcher bg _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/drawable/ic_launcher_fg.xml`](../../apps/muse-android/app/src/main/res/drawable/ic_launcher_fg.xml) — Android resource: drawable/ic launcher fg _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`](../../apps/muse-android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml) — Android resource: mipmap-anydpi-v26/ic launcher _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/values/strings.xml`](../../apps/muse-android/app/src/main/res/values/strings.xml) — Android resource: values/strings _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/xml/accessibility_config.xml`](../../apps/muse-android/app/src/main/res/xml/accessibility_config.xml) — Android resource: xml/accessibility config _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/xml/file_paths.xml`](../../apps/muse-android/app/src/main/res/xml/file_paths.xml) — Android resource: xml/file paths _(matched by name only)_
+- [`apps/muse-android/app/src/main/res/xml/network_security_config.xml`](../../apps/muse-android/app/src/main/res/xml/network_security_config.xml) — Android resource: xml/network security config _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/AccessTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/AccessTest.kt) — 4 Kotlin tests, e.g. "fullAccessReachesAbsolutePathsAndTrashesOutsideDeletes" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/AgentTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/AgentTest.kt) — 16 Kotlin tests, e.g. "clientBuildsVeniceRequestAndParsesRealCitations" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/EvolveBench.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/EvolveBench.kt) — Off-device benchmark: runs the REAL Evolve code with a phone-class model served by OpenRouter (same weights you would put on the phone). _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/EvolveTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/EvolveTest.kt) — 9 Kotlin tests, e.g. "parsesIdeaFormatsAndStripsProbabilities" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/LibraryTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/LibraryTest.kt) — 7 Kotlin tests, e.g. "cardsFromPngAndJson" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/LiveAgentTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/LiveAgentTest.kt) — Real run against Venice with a tiny budget. _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/MarkdownTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/MarkdownTest.kt) — 4 Kotlin tests, e.g. "blocks" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/PhoneTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/PhoneTest.kt) — 8 Kotlin tests, e.g. "agentDrivesThePhone" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/PluginsTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/PluginsTest.kt) — 12 Kotlin tests, e.g. "frontmatterHandlesFoldedAndQuotedValues" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/PromptsTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/PromptsTest.kt) — 7 Kotlin tests, e.g. "everyModeProducesSystemPlusUser" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/SandboxWrapTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/SandboxWrapTest.kt) — Runs AndroidTools.wrap() through Node (when installed) to check the sandbox wrapper and decoder end to end. _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/ScreenshotTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/ScreenshotTest.kt) — Renders the real Brain screen to PNGs (run with -PmuseShots=true). _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/SetupTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/SetupTest.kt) — First-launch setup: one button, every step, and the app opens on it until it's done or skipped. _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/SlopTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/SlopTest.kt) — 2 Kotlin tests, e.g. "stripsStockOpenersAndSignOffsOnly" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/WebSearchTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/WebSearchTest.kt) — 10 Kotlin tests, e.g. "decisionParsing" _(matched by name only)_
+- [`apps/muse-android/app/src/test/java/com/uberbond/muse/WorkspaceTest.kt`](../../apps/muse-android/app/src/test/java/com/uberbond/muse/WorkspaceTest.kt) — 9 Kotlin tests, e.g. "writeReadEditSearchDelete" _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/arxiv.xml`](../../apps/muse-android/app/src/test/resources/arxiv.xml) — XML data: arxiv (test/resources) _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/ddg.html`](../../apps/muse-android/app/src/test/resources/ddg.html) — HTML page: ddg (test/resources) _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/hn.json`](../../apps/muse-android/app/src/test/resources/hn.json) — Amazon Ergo: A fast, cost-effective open-weights model _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/openalex.json`](../../apps/muse-android/app/src/test/resources/openalex.json) — Life Cycle Inventory for EPS and Mycelium Packaging Box Insert _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/venice_models.json`](../../apps/muse-android/app/src/test/resources/venice_models.json) — Venice Uncensored 1.2 _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/venice_search.json`](../../apps/muse-android/app/src/test/resources/venice_search.json) — NASA-ESA Mars Sample Return - Wikipedia _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/venice_stream.txt`](../../apps/muse-android/app/src/test/resources/venice_stream.txt) — data: {"id":"chatcmpl-7a47e1a1a1e5f31d19c363f64d16639d","object":"chat.completion.chunk","created":1796324543,"model":"deepseek-v4-1-flash-1017-uncensored","choices":[{"index":0,"delta":{"r… _(matched by name only)_
+- [`apps/muse-android/app/src/test/resources/wiki_search.json`](../../apps/muse-android/app/src/test/resources/wiki_search.json) — Mistral AI _(matched by name only)_
+- [`apps/muse-android/build.gradle.kts`](../../apps/muse-android/build.gradle.kts) — Gradle build for the whole project _(matched by name only)_
+- [`apps/muse-android/gradle.properties`](../../apps/muse-android/gradle.properties) — Gradle and Android build switches _(matched by name only)_
+- [`apps/muse-android/gradle/wrapper/gradle-wrapper.jar`](../../apps/muse-android/gradle/wrapper/gradle-wrapper.jar) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`apps/muse-android/gradle/wrapper/gradle-wrapper.properties`](../../apps/muse-android/gradle/wrapper/gradle-wrapper.properties) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`apps/muse-android/gradlew`](../../apps/muse-android/gradlew) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`apps/muse-android/gradlew.bat`](../../apps/muse-android/gradlew.bat) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`apps/muse-android/hosttest/CMakeLists.txt`](../../apps/muse-android/hosttest/CMakeLists.txt) — cmake_minimum_required(VERSION 3.22) _(matched by name only)_
+- [`apps/muse-android/hosttest/main.cpp`](../../apps/muse-android/hosttest/main.cpp) — Host-side test of the Muse engine with a tiny real model. _(matched by name only)_
+- [`apps/muse-android/settings.gradle.kts`](../../apps/muse-android/settings.gradle.kts) — Gradle project name and modules _(matched by name only)_
 - [`apps/phoenix-mcp/README.md`](../../apps/phoenix-mcp/README.md) — Docs for a PHOENIX MCP server exposing eight tools (status, waves, catalog, search, mission contract, route, native invoke) over cos-operator. · **Use:** install and use the PHOENIX MCP connector
 - [`apps/phoenix-mcp/package-lock.json`](../../apps/phoenix-mcp/package-lock.json) — npm lockfile for the uberbond-phoenix-mcp package. · **Use:** reproducible MCP server installs
 - [`apps/phoenix-mcp/package.json`](../../apps/phoenix-mcp/package.json) — Package manifest for the guarded first-party PHOENIX capability MCP server. · **Use:** define MCP server scripts and deps
 - [`apps/phoenix-mcp/server.mjs`](../../apps/phoenix-mcp/server.mjs) — Standalone MCP server (stdio and bearer HTTP) wrapping phoenix-cos-operator with no shell forwarding or writes. · **Use:** serve PHOENIX tools to MCP clients
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
-- [`apps/phoenix-mcp/test/native-fixtures.mjs`](../../apps/phoenix-mcp/test/native-fixtures.mjs) — Fixture inputs for the fifteen PHOENIX native atoms used by MCP tests. · **Use:** test data for native atom invocation
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
+
+## chess
+
+**Continuity, memory and handoffs**
+
+- [`chess/final-boss/HANDOFF.md`](../../chess/final-boss/HANDOFF.md) — HANDOFF — CHIMERA "Final Boss" (for the next Claude agent) _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`chess/final-boss/.gitignore`](../../chess/final-boss/.gitignore) — Files kept out of git or the container image _(matched by name only)_
+- [`chess/final-boss/README.md`](../../chess/final-boss/README.md) — CHIMERA — Final Boss ♟️ _(matched by name only)_
+- [`chess/final-boss/RESULTS.md`](../../chess/final-boss/RESULTS.md) — CHIMERA — every version and its results _(matched by name only)_
+- [`chess/final-boss/engine/chimera.py`](../../chess/final-boss/engine/chimera.py) — CHIMERA — a style engine speaking UCI. _(matched by name only)_
+- [`chess/final-boss/engine/chimera_original.py`](../../chess/final-boss/engine/chimera_original.py) — CHIMERA — a style engine speaking UCI. _(matched by name only)_
+- [`chess/final-boss/history/README.md`](../../chess/final-boss/history/README.md) — Development history _(matched by name only)_
+- [`chess/final-boss/history/p1_profile.py`](../../chess/final-boss/history/p1_profile.py) — ─────────────────────────────── immutable style profile ─────────────────────────────── _(matched by name only)_
+- [`chess/final-boss/history/p1_shims.py`](../../chess/final-boss/history/p1_shims.py) — Python script defining apply_trojan _(matched by name only)_
+- [`chess/final-boss/history/p2_blind.py`](../../chess/final-boss/history/p2_blind.py) — Python script in chess/final-boss/history _(matched by name only)_
+- [`chess/final-boss/history/p2_methods.py`](../../chess/final-boss/history/p2_methods.py) — Python script in chess/final-boss/history _(matched by name only)_
+- [`chess/final-boss/history/p2_tail.py`](../../chess/final-boss/history/p2_tail.py) — Python script in chess/final-boss/history _(matched by name only)_
+- [`chess/final-boss/history/p2_winpct.py`](../../chess/final-boss/history/p2_winpct.py) — ─────────────────────────────── root point of view + Win% boundary ─────────────────────────────── _(matched by name only)_
+- [`chess/final-boss/history/p3_decide.py`](../../chess/final-boss/history/p3_decide.py) — Python script in chess/final-boss/history _(matched by name only)_
+- [`chess/final-boss/history/p3_gov.py`](../../chess/final-boss/history/p3_gov.py) — Python script in chess/final-boss/history _(matched by name only)_
+- [`chess/final-boss/history/patch1.py`](../../chess/final-boss/history/patch1.py) — Python script defining once, region, apply_immortal, apply_berserk, apply_master2500 _(matched by name only)_
+- [`chess/final-boss/history/patch10.py`](../../chess/final-boss/history/patch10.py) — Python script defining once, boss_shortlist, boss_utility _(matched by name only)_
+- [`chess/final-boss/history/patch12.py`](../../chess/final-boss/history/patch12.py) — Python script defining once _(matched by name only)_
+- [`chess/final-boss/history/patch2.py`](../../chess/final-boss/history/patch2.py) — Python script defining once, method, _scaled _(matched by name only)_
+- [`chess/final-boss/history/patch3.py`](../../chess/final-boss/history/patch3.py) — Python script defining once, region, progress_filter _(matched by name only)_
+- [`chess/final-boss/history/patch5.py`](../../chess/final-boss/history/patch5.py) — Python script defining once, apply_master2500, bloodbath_bonus, _test_finalboss_profile, _test_finalboss_violence_and_guardrails _(matched by name only)_
+- [`chess/final-boss/history/patch6.py`](../../chess/final-boss/history/patch6.py) — Python script defining once _(matched by name only)_
+- [`chess/final-boss/history/patch7.py`](../../chess/final-boss/history/patch7.py) — Python script defining once _(matched by name only)_
+- [`chess/final-boss/history/patch8.py`](../../chess/final-boss/history/patch8.py) — Python script defining once, _BossBackend, _test_finalboss_pipeline _(matched by name only)_
+- [`chess/final-boss/history/patch9.py`](../../chess/final-boss/history/patch9.py) — Python script defining once, boss_utility, _test_finalboss_practical_gate _(matched by name only)_
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400.log`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400.log) — Run log: maia bloodbath2400 (results/bloodbath) _(matched by name only)_
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400.pgn`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400.pgn) — Chess games (PGN): maia bloodbath2400 (results/bloodbath) _(matched by name only)_
+- [`chess/final-boss/results/bloodbath/maia_bloodbath2400_clips.pgn`](../../chess/final-boss/results/bloodbath/maia_bloodbath2400_clips.pgn) — Chess games (PGN): maia bloodbath2400 clips (results/bloodbath) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/maia_orig.log`](../../chess/final-boss/results/v0-original/maia_orig.log) — Run log: maia orig (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/maia_orig.pgn`](../../chess/final-boss/results/v0-original/maia_orig.pgn) — Chess games (PGN): maia orig (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/maia_orig_clips.pgn`](../../chess/final-boss/results/v0-original/maia_orig_clips.pgn) — Chess games (PGN): maia orig clips (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/orig.log`](../../chess/final-boss/results/v0-original/orig.log) — Run log: orig (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/orig.pgn`](../../chess/final-boss/results/v0-original/orig.pgn) — Chess games (PGN): orig (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v0-original/orig_clips.pgn`](../../chess/final-boss/results/v0-original/orig_clips.pgn) — Chess games (PGN): orig clips (results/v0-original) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new.log`](../../chess/final-boss/results/v1-refactor-trojan/maia_new.log) — Run log: maia new (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_new.pgn) — Chess games (PGN): maia new (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_new_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_new_clips.pgn) — Chess games (PGN): maia new clips (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600.log`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600.log) — Run log: maia troj2600 (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600.pgn) — Chess games (PGN): maia troj2600 (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/maia_troj2600_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/maia_troj2600_clips.pgn) — Chess games (PGN): maia troj2600 clips (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/new.log`](../../chess/final-boss/results/v1-refactor-trojan/new.log) — Run log: new (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/new.pgn`](../../chess/final-boss/results/v1-refactor-trojan/new.pgn) — Chess games (PGN): new (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v1-refactor-trojan/new_clips.pgn`](../../chess/final-boss/results/v1-refactor-trojan/new_clips.pgn) — Chess games (PGN): new clips (results/v1-refactor-trojan) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.log) — Run log: maia boss2400 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400.pgn) — Chess games (PGN): maia boss2400 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2400_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2400_clips.pgn) — Chess games (PGN): maia boss2400 clips (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.log) — Run log: maia boss2600 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600.pgn) — Chess games (PGN): maia boss2600 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss2600_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss2600_clips.pgn) — Chess games (PGN): maia boss2600 clips (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.log) — Run log: maia boss4 2400 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400.pgn) — Chess games (PGN): maia boss4 2400 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2400_clips.pgn) — Chess games (PGN): maia boss4 2400 clips (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.log`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.log) — Run log: maia boss4 2600 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600.pgn) — Chess games (PGN): maia boss4 2600 (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600_clips.pgn`](../../chess/final-boss/results/v2-boss-soft-terms/maia_boss4_2600_clips.pgn) — Chess games (PGN): maia boss4 2600 clips (results/v2-boss-soft-terms) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.log`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.log) — Run log: maia hyb2400 (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400.pgn) — Chess games (PGN): maia hyb2400 (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400_clips.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2400_clips.pgn) — Chess games (PGN): maia hyb2400 clips (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.log`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.log) — Run log: maia hyb2600 (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600.pgn) — Chess games (PGN): maia hyb2600 (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600_clips.pgn`](../../chess/final-boss/results/v3-boss-bloodbath-frontend/maia_hyb2600_clips.pgn) — Chess games (PGN): maia hyb2600 clips (results/v3-boss-bloodbath-frontend) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400.log`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400.log) — Run log: maia unl2400 (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400.pgn) — Chess games (PGN): maia unl2400 (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2400_clips.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2400_clips.pgn) — Chess games (PGN): maia unl2400 clips (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600.log`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600.log) — Run log: maia unl2600 (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600.pgn) — Chess games (PGN): maia unl2600 (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v4-boss-unleashed/maia_unl2600_clips.pgn`](../../chess/final-boss/results/v4-boss-unleashed/maia_unl2600_clips.pgn) — Chess games (PGN): maia unl2600 clips (results/v4-boss-unleashed) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.log) — Run log: maia sw hot (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot.pgn) — Chess games (PGN): maia sw hot (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_hot_clips.pgn) — Chess games (PGN): maia sw hot clips (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.log) — Run log: maia sw max (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max.pgn) — Chess games (PGN): maia sw max (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_max_clips.pgn) — Chess games (PGN): maia sw max clips (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.log`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.log) — Run log: maia sw mid (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid.pgn) — Chess games (PGN): maia sw mid (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid_clips.pgn`](../../chess/final-boss/results/v5-sweep-onlymove-bug/maia_sw_mid_clips.pgn) — Chess games (PGN): maia sw mid clips (results/v5-sweep-onlymove-bug) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.log) — Run log: maia f hot (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot.pgn) — Chess games (PGN): maia f hot (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_hot_clips.pgn) — Chess games (PGN): maia f hot clips (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.log) — Run log: maia f max (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max.pgn) — Chess games (PGN): maia f max (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_max_clips.pgn) — Chess games (PGN): maia f max clips (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.log) — Run log: maia f mid (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid.pgn) — Chess games (PGN): maia f mid (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid_clips.pgn`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/maia_f_mid_clips.pgn) — Chess games (PGN): maia f mid clips (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v6-sweep-onlymove-fixed/position_gain_sweep.log`](../../chess/final-boss/results/v6-sweep-onlymove-fixed/position_gain_sweep.log) — Run log: position gain sweep (results/v6-sweep-onlymove-fixed) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.log) — Run log: maia k2400 (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400.pgn) — Chess games (PGN): maia k2400 (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2400_clips.pgn) — Chess games (PGN): maia k2400 clips (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.log) — Run log: maia k2600 (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600.pgn) — Chess games (PGN): maia k2600 (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn`](../../chess/final-boss/results/v7-FINAL-BOSS/maia_k2600_clips.pgn) — Chess games (PGN): maia k2600 clips (results/v7-FINAL-BOSS) _(matched by name only)_
+- [`chess/final-boss/tools/bench_calls.py`](../../chess/final-boss/tools/bench_calls.py) — Count backend analyse() calls per move for an engine file (real Stockfish). _(matched by name only)_
+- [`chess/final-boss/tools/diag_violence.py`](../../chess/final-boss/tools/diag_violence.py) — Run from final-boss/: same positions with the boss on vs off; shows which moves change and why. _(matched by name only)_
+- [`chess/final-boss/tools/gain_sweep.py`](../../chess/final-boss/tools/gain_sweep.py) — Run from final-boss/: positions from real games, Trojan vs final boss, violence of the chosen move relative to the sound candidate pool, for several… _(matched by name only)_
+- [`chess/final-boss/tools/report.py`](../../chess/final-boss/tools/report.py) — Summarise match runs: score, accuracy, sacrifices and style metrics. _(matched by name only)_
+- [`chess/final-boss/tools/run_match.py`](../../chess/final-boss/tools/run_match.py) — Play a CHIMERA match and save log-ready output + PGNs under ../results/<tag>*.pgn. _(matched by name only)_
 
 ## data
 
@@ -116,6 +384,17 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`deploy/cloudflare-free-runtime/test/policy.test.mjs`](../../deploy/cloudflare-free-runtime/test/policy.test.mjs) — Tests that a one-second eight-hour clock is accepted, sub-second and over-eight-hour requests are refused, and malformed inputs fail closed. · **Use:** Regression guard for mission clock policy.
 - [`deploy/cloudflare-free-runtime/wrangler.jsonc`](../../deploy/cloudflare-free-runtime/wrangler.jsonc) — Wrangler config naming the Worker, binding the RUNTIME_CLOCK Durable Object, migrations and observability. · **Use:** Deploy configuration for the Cloudflare free runtime.
 
+## farm-agent
+
+- [`FEATURES.md`](../../farm-agent/FEATURES.md) — وكيل جنينة المانجا — العدلية · قايمة المميزات (مبنية على البحث) _(matched by name only)_
+- [`SYSTEM_DESIGN.md`](../../farm-agent/SYSTEM_DESIGN.md) — Adleya Mango Orchard Agent — System Design v1 _(matched by name only)_
+- [`farm-agent/research/01_frontier_ai_farm_agents.md`](../../farm-agent/research/01_frontier_ai_farm_agents.md) — Frontier AI farm agents, orchards and tree crops (research scout, 2026-12-20) _(matched by name only)_
+- [`farm-agent/research/02_egypt_mango_agronomy.md`](../../farm-agent/research/02_egypt_mango_agronomy.md) — Egypt mango agronomy scouting report (Sharqia / El-Adleya belt) _(matched by name only)_
+- [`farm-agent/research/03_egypt_mango_market.md`](../../farm-agent/research/03_egypt_mango_market.md) — Egypt mango market and value chain (research scout, 2026-12-20) _(matched by name only)_
+- [`farm-agent/research/04_dec2026_prices.md`](../../farm-agent/research/04_dec2026_prices.md) — Price scout: late-2026 prices for the farm agent (seen 2026-12-20) _(matched by name only)_
+- [`farm-agent/research/05_live_model_lineup_2026-12-20.md`](../../farm-agent/research/05_live_model_lineup_2026-12-20.md) — 2026-12-20 · Live model lineup for the farm agent — 2026-12-20 _(matched by name only)_
+- [`farm-agent/research/06_benchmarks_2026-12.md`](../../farm-agent/research/06_benchmarks_2026-12.md) — Benchmark scout, 2026-12-20 _(matched by name only)_
+
 ## historical-archive
 
 - [`README.md`](../../historical-archive/README.md) — Explains the two archived ZIP files and that they are not part of the live code. · **Use:** Read before opening the ZIPs.
@@ -129,6 +408,75 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`integrations/claude-ai/dist/ubermind-lean.zip`](../../integrations/claude-ai/dist/ubermind-lean.zip) — Packaged ubermind-lean skill ZIP for upload to claude.ai Capabilities · **Use:** upload artifact for the claude.ai UberMind skill
 - [`integrations/claude-ai/ubermind-lean/SKILL.md`](../../integrations/claude-ai/ubermind-lean/SKILL.md) — Portable claude.ai version of the ubermind-lean skill: environment limits, recovery order, 890 corpus usage · **Use:** skill text loaded in claude.ai for UberBond work
 
+## medsnap-handoff
+
+**Frontier cognition and model routing**
+
+- [`OPUS_MISSION.md`](../../medsnap-handoff/OPUS_MISSION.md) — Final Opus mission: reconcile, verify, freeze _(matched by name only)_
+
+**Outreach and distribution**
+
+- [`medsnap-handoff/1.2-oneplus/voice_score.txt`](../../medsnap-handoff/1.2-oneplus/voice_score.txt) — normalized WER 0.192 (38/198) / numbers heard exactly 18/19 / negations/minus kept 5/5 / TTS RTF 0.202 (host x86, 4 threads) _(matched by name only)_
+- [`medsnap-handoff/1.2.4-oneplus/voice_rescore_1.2.4.txt`](../../medsnap-handoff/1.2.4-oneplus/voice_rescore_1.2.4.txt) — Speech -> text after MedTranscript.correct(), re-scored 2026-12-13 (host; same Moonshine recognitions, no new audio). _(matched by name only)_
+
+**Sovereign infrastructure and runtime**
+
+- [`medsnap-handoff/1.2-oneplus/INSTALL.md`](../../medsnap-handoff/1.2-oneplus/INSTALL.md) — Install MedSnap 1.2-oneplus (side by side — your current MedSnap stays) _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`medsnap-handoff/1.2-oneplus/MedSnap-1.2-vs-1.1-final.patch`](../../medsnap-handoff/1.2-oneplus/MedSnap-1.2-vs-1.1-final.patch) — Source patch: MedSnap 1.2 vs 1.1 final (medsnap-handoff/1.2-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2-oneplus/PARTS-SHA256SUMS.txt) — 5c9fbdd6689a3f8aeebc61ebe0e5d2169d99c82e73ec9d285a386bb1924a92bf MedSnap-1.2-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/README.md`](../../medsnap-handoff/1.2-oneplus/README.md) — MedSnap 1.2-oneplus — handoff _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/REASSEMBLE.txt`](../../medsnap-handoff/1.2-oneplus/REASSEMBLE.txt) — MedSnap 1.2-oneplus — putting the parts back together _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2-oneplus/SHA256SUMS.txt) — e564d022cdc97ee2d70eff8226dc653a32016fea027634bd8486dcbfeaa40928 MedSnap-1.2-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/VERIFICATION.md`](../../medsnap-handoff/1.2-oneplus/VERIFICATION.md) — MedSnap 1.2-oneplus — verification report _(matched by name only)_
+- [`medsnap-handoff/1.2-oneplus/ocr_score.txt`](../../medsnap-handoff/1.2-oneplus/ocr_score.txt) — condition CER numbers exact wrong numbers negations _(matched by name only)_
+- [`medsnap-handoff/1.2.1-oneplus/1.2-to-1.2.1.patch`](../../medsnap-handoff/1.2.1-oneplus/1.2-to-1.2.1.patch) — Source patch: 1.2 to 1.2.1 (medsnap-handoff/1.2.1-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.1-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.1-oneplus/PARTS-SHA256SUMS.txt) — af7ec8d2ba72c3c368cafef583b38881c0997cdca11af35d3c413697fa2dbd10 MedSnap-1.2.1-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.1-oneplus/README.txt`](../../medsnap-handoff/1.2.1-oneplus/README.txt) — MedSnap 1.2.1-oneplus — final defect-closure build (supersedes 1.2-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.1-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.1-oneplus/SHA256SUMS.txt) — 7687702eba4433087dfa7eaba65e8b8aceb8c8113a917d777cc8183486bfa6cf MedSnap-1.2.1-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.2-oneplus/1.2.1-to-1.2.2.patch`](../../medsnap-handoff/1.2.2-oneplus/1.2.1-to-1.2.2.patch) — Source patch: 1.2.1 to 1.2.2 (medsnap-handoff/1.2.2-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.2-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.2-oneplus/PARTS-SHA256SUMS.txt) — 93cd53abff0b2c31456c99d85eba21e11611cfbece1d9f8564e3dbc21e1d04a9 MedSnap-1.2.2-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.2-oneplus/README.txt`](../../medsnap-handoff/1.2.2-oneplus/README.txt) — MedSnap 1.2.2-oneplus — connect the AI without typing a key (supersedes 1.2.1) _(matched by name only)_
+- [`medsnap-handoff/1.2.2-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.2-oneplus/SHA256SUMS.txt) — 98375b6d44098ee2400c07bed01124ba0e4016d4d09d1eaa6b7860a6b53ac52a MedSnap-1.2.2-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.3-oneplus/1.2.2-to-1.2.3.patch`](../../medsnap-handoff/1.2.3-oneplus/1.2.2-to-1.2.3.patch) — Source patch: 1.2.2 to 1.2.3 (medsnap-handoff/1.2.3-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.3-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.3-oneplus/PARTS-SHA256SUMS.txt) — 3d01af71219551d804a5ee926b867838400b7b0c55973614ea3987059cbb86ba MedSnap-1.2.3-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.3-oneplus/README.txt`](../../medsnap-handoff/1.2.3-oneplus/README.txt) — MedSnap 1.2.3-oneplus — tailored to OnePlus 15 / ColorOS 17 (supersedes 1.2.2; includes everything from it) _(matched by name only)_
+- [`medsnap-handoff/1.2.3-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.3-oneplus/SHA256SUMS.txt) — d7e74baa47776fb448cfd531e0448ac7515e53fa79b35941151e5df2106c96b3 MedSnap-1.2.3-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.4-oneplus/1.2.3-to-1.2.4.patch`](../../medsnap-handoff/1.2.4-oneplus/1.2.3-to-1.2.4.patch) — Source patch: 1.2.3 to 1.2.4 (medsnap-handoff/1.2.4-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.4-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.4-oneplus/PARTS-SHA256SUMS.txt) — 8fb74a2c0859e8684ef370065bba9ca1054c31241e0ed286a496d52e4a559bfc MedSnap-1.2.4-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.4-oneplus/README.txt`](../../medsnap-handoff/1.2.4-oneplus/README.txt) — MedSnap 1.2.4-oneplus (supersedes 1.2.3; includes everything from it) _(matched by name only)_
+- [`medsnap-handoff/1.2.4-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.4-oneplus/SHA256SUMS.txt) — 3eb9c15cc891857637559e9ba86d2a7f531304625c40d08496c78372243dcb26 MedSnap-1.2.4-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.5-oneplus/1.2.4-to-1.2.5.patch`](../../medsnap-handoff/1.2.5-oneplus/1.2.4-to-1.2.5.patch) — Source patch: 1.2.4 to 1.2.5 (medsnap-handoff/1.2.5-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.5-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.5-oneplus/PARTS-SHA256SUMS.txt) — cff52b23af6c2e969c161f1f921ca236b5a058084503e3a57d51f516cc7bd092 MedSnap-1.2.5-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.5-oneplus/README.txt`](../../medsnap-handoff/1.2.5-oneplus/README.txt) — MedSnap 1.2.5-oneplus (supersedes 1.2.4; includes everything from it) _(matched by name only)_
+- [`medsnap-handoff/1.2.5-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.5-oneplus/SHA256SUMS.txt) — 6682112f17a49ee54ee9d5b9841b1e8f414de15a2c352180189f700b402ffa9c MedSnap-1.2.5-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.5-oneplus/asr_compare_1.2.5.txt`](../../medsnap-handoff/1.2.5-oneplus/asr_compare_1.2.5.txt) — Local speech recognisers, same 44 utterances (app's Supertonic voice + light noise, 16 kHz), sherpa-onnx 2.0.3 (the app's runtime), _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/1.2.5-to-1.2.6.patch`](../../medsnap-handoff/1.2.6-oneplus/1.2.5-to-1.2.6.patch) — Source patch: 1.2.5 to 1.2.6 (medsnap-handoff/1.2.6-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.6-oneplus/PARTS-SHA256SUMS.txt) — 46bc2bd357e5bf60c117dd804a308cf8d6c065559c85b0dc1d4acb757973160a MedSnap-1.2.6-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/README.txt`](../../medsnap-handoff/1.2.6-oneplus/README.txt) — MedSnap 1.2.6-oneplus (supersedes 1.2.5; includes everything from it) _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.6-oneplus/SHA256SUMS.txt) — 14aa8e31674a907579f416742a07f388b86ac734ce292cc1105908f170fb9a3b MedSnap-1.2.6-oneplus.apk _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/parakeet_latency_bench.py`](../../medsnap-handoff/1.2.6-oneplus/parakeet_latency_bench.py) — Python script defining rec, dec _(matched by name only)_
+- [`medsnap-handoff/1.2.6-oneplus/phone_latency_estimate.txt`](../../medsnap-handoff/1.2.6-oneplus/phone_latency_estimate.txt) — Parakeet TDT 0.6B v2 int8 (sherpa-onnx 2.0.3), OnePlus 15 latency estimate. ESTIMATE, not a phone measurement. _(matched by name only)_
+- [`medsnap-handoff/1.2.7-oneplus/1.2.6-to-1.2.7.patch`](../../medsnap-handoff/1.2.7-oneplus/1.2.6-to-1.2.7.patch) — Source patch: 1.2.6 to 1.2.7 (medsnap-handoff/1.2.7-oneplus) _(matched by name only)_
+- [`medsnap-handoff/1.2.7-oneplus/DRIVE.txt`](../../medsnap-handoff/1.2.7-oneplus/DRIVE.txt) — Drive folder: MedSnap-1.2.7-oneplus (139 parts + docs, 947264916 B total) _(matched by name only)_
+- [`medsnap-handoff/1.2.7-oneplus/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/1.2.7-oneplus/PARTS-SHA256SUMS.txt) — 6e557edeeed8a58c12fd922cf4fd4d64dde639c0fcfb783afa87b2831e1f03f1 MedSnap-1.2.7-oneplus.apk.part000 _(matched by name only)_
+- [`medsnap-handoff/1.2.7-oneplus/README.txt`](../../medsnap-handoff/1.2.7-oneplus/README.txt) — MedSnap 1.2.7-oneplus (supersedes 1.2.6; includes everything from it) _(matched by name only)_
+- [`medsnap-handoff/1.2.7-oneplus/SHA256SUMS.txt`](../../medsnap-handoff/1.2.7-oneplus/SHA256SUMS.txt) — 4656f5ba17bf99d1700bd787d53eb1b59eae6c60e593e36f155dbbf0c7382e93 MedSnap-1.2.7-oneplus.apk _(matched by name only)_
+- [`README.md`](../../medsnap-handoff/README.md) — MedSnap / AUGMENT handoff for Opus _(matched by name only)_
+- [`SHA256SUMS.txt`](../../medsnap-handoff/SHA256SUMS.txt) — 40a384ae88cda0b62f3364ccab9bac1a308826bb2866b342748ea13b7f4756ca MedSnap-source.zip _(matched by name only)_
+- [`medsnap-handoff/final/MedSnap-FINAL-AI-READABLE.txt`](../../medsnap-handoff/final/MedSnap-FINAL-AI-READABLE.txt) — MEDSNAP 1.1-final — AI-READABLE SOURCE BUNDLE _(matched by name only)_
+- [`medsnap-handoff/final/MedSnap-FINAL.patch`](../../medsnap-handoff/final/MedSnap-FINAL.patch) — Source patch: MedSnap FINAL (medsnap-handoff/final) _(matched by name only)_
+- [`medsnap-handoff/final/PARTS-SHA256SUMS.txt`](../../medsnap-handoff/final/PARTS-SHA256SUMS.txt) — c2a83fd814469b97e24d2be239b036b297619212105440b4cf59e88690da70e5 MedSnap-FINAL-source.zip.part001 _(matched by name only)_
+- [`medsnap-handoff/final/README.md`](../../medsnap-handoff/final/README.md) — MedSnap 1.1-final — delivered _(matched by name only)_
+- [`medsnap-handoff/final/REASSEMBLE.txt`](../../medsnap-handoff/final/REASSEMBLE.txt) — MedSnap-FINAL — how to rebuild the two large files from their parts _(matched by name only)_
+- [`medsnap-handoff/final/SHA256SUMS.txt`](../../medsnap-handoff/final/SHA256SUMS.txt) — eac375b05f5e8a98ce7c018e4e5714b997bb20264e4a3b3c01b9d4926a138f7d MedSnap-FINAL.apk _(matched by name only)_
+- [`medsnap-handoff/final/UPGRADE-AND-INSTALL.md`](../../medsnap-handoff/final/UPGRADE-AND-INSTALL.md) — MedSnap 1.1-final — upgrade compatibility and install _(matched by name only)_
+- [`medsnap-handoff/final/VERIFICATION.md`](../../medsnap-handoff/final/VERIFICATION.md) — MedSnap 1.1-final — verification evidence _(matched by name only)_
+- [`medsnap-handoff/references/AUGMENT-AI-2.0.txt`](../../medsnap-handoff/references/AUGMENT-AI-2.0.txt) — MedSnap Study 2.0 • OnePlus 15 development build _(matched by name only)_
+- [`medsnap-handoff/references/AUGMENT-OMEGA-AI-READABLE.txt`](../../medsnap-handoff/references/AUGMENT-OMEGA-AI-READABLE.txt) — AUGMENT OMEGA / original MedSnap, private Android build / indexed UTF-8 continuation _(matched by name only)_
+
 ## mind activation
 
 - [`ACTIVATION_STATUS_2026-10-10.md`](../../mind%20activation/ACTIVATION_STATUS_2026-10-10.md) — 2026-10-10 · Activation status table for UberMind/Claude Pro setup classifying facts as verified, reported or unknown · **Use:** honest record of Claude Project activation
@@ -139,14 +487,308 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`README.md`](../../mind%20activation/README.md) — README for the mind activation folder: checkpoint purpose, main SHA anchor, file index · **Use:** entrypoint to the Oct 10 UberMind checkpoint
 - [`SOURCE_AND_RECEIPT_INDEX.json`](../../mind%20activation/SOURCE_AND_RECEIPT_INDEX.json) — JSON index of sources, hashes, PR and issue state at the mind activation checkpoint · **Use:** machine pointers for the Oct 10 checkpoint
 
+## neu205-one
+
+**Continuity, memory and handoffs**
+
+- [`neu205-one/backend/memory_tools_v11.py`](../../neu205-one/backend/memory_tools_v11.py) — Bounded Qwen-driven memory paging. _(matched by name only)_
+- [`neu205-one/docs/HANDOFF_TO_CODEX_v1.md`](../../neu205-one/docs/HANDOFF_TO_CODEX_v1.md) — Handoff to Codex (Android track) — intelligence deliverables v1, 2026-11-03 _(matched by name only)_
+- [`neu205-one/docs/PHOENIX_CHECKPOINT.md`](../../neu205-one/docs/PHOENIX_CHECKPOINT.md) — Subsequent speech-stream repair _(matched by name only)_
+
+**Self-maintenance and verification**
+
+- [`neu205-one/backend/tests/test_active_memory_v11.py`](../../neu205-one/backend/tests/test_active_memory_v11.py) — Synthetic source-integrity/retention tests, not medical accuracy or donor-suite results. _(matched by name only)_
+- [`neu205-one/backend/tests/test_bridge.py`](../../neu205-one/backend/tests/test_bridge.py) — Synthetic protocol tests. _(matched by name only)_
+- [`neu205-one/evaluation/test_sealed_source_eval.py`](../../neu205-one/evaluation/test_sealed_source_eval.py) — Synthetic integrity/arithmetic tests; never medical answer evaluation. _(matched by name only)_
+- [`neu205-one/retrieval/tests/test_gguf_identity.py`](../../neu205-one/retrieval/tests/test_gguf_identity.py) — 2 Python tests, e.g. "synthetic header" _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/CODE_ONLY_SHA256_MANIFEST.json`](../../neu205-one/tools/omega_atlas/CODE_ONLY_SHA256_MANIFEST.json) — neu205.atlas.experimental-v0.1.1 _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/test_atlas.py`](../../neu205-one/tools/omega_atlas/test_atlas.py) — 18 Python tests, e.g. "hash of source rows" _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/test_warp2_offline_page_index.py`](../../neu205-one/tools/omega_atlas/test_warp2_offline_page_index.py) — 14 Python tests, e.g. "both sparse indices" _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/test_warp3_adversarial_quotes.py`](../../neu205-one/tools/omega_atlas/test_warp3_adversarial_quotes.py) — Synthetic hostile cases for WARP3's *literal* quote boundary. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/test_warp3_evidence_packets.py`](../../neu205-one/tools/omega_atlas/test_warp3_evidence_packets.py) — 18 Python tests, e.g. "index all pages" _(matched by name only)_
+- [`neu205-one/tools/omega_lab/test_triage_results.py`](../../neu205-one/tools/omega_lab/test_triage_results.py) — 10 Python tests, e.g. "exact v12 arithmetic" _(matched by name only)_
+- [`neu205-one/tools/test_benchmark_qwen.py`](../../neu205-one/tools/test_benchmark_qwen.py) — Privacy regression tests for the host-only Qwen benchmark receipts. _(matched by name only)_
+- [`neu205-one/tools/test_ci_failure_class.py`](../../neu205-one/tools/test_ci_failure_class.py) — 1 Python test, e.g. "no arbitrary payload can be emitted" _(matched by name only)_
+- [`neu205-one/tools/test_core.sh`](../../neu205-one/tools/test_core.sh) — Host tests for the pure-Java core. Usage: tools/test_core.sh [private/kb.json private/kb_expectations.tsv] _(matched by name only)_
+- [`neu205-one/tools/test_evidence_gate_parity.py`](../../neu205-one/tools/test_evidence_gate_parity.py) — Cross-language routing tests on synthetic source only; no medical accuracy claim. _(matched by name only)_
+- [`neu205-one/tools/test_fetch_verified_qwen.py`](../../neu205-one/tools/test_fetch_verified_qwen.py) — 6 Python tests, e.g. "only authorized https destinations" _(matched by name only)_
+- [`neu205-one/tools/test_fetch_verified_whisper.py`](../../neu205-one/tools/test_fetch_verified_whisper.py) — Integrity boundary tests; no models or network needed. _(matched by name only)_
+- [`neu205-one/tools/test_frozen_predictions.py`](../../neu205-one/tools/test_frozen_predictions.py) — 4 Python tests, e.g. "sealed answers refused before solver" _(matched by name only)_
+- [`neu205-one/tools/test_measure_session.py`](../../neu205-one/tools/test_measure_session.py) — 3 Python tests, e.g. "callbacks are not acoustic evidence" _(matched by name only)_
+- [`neu205-one/tools/test_normalize_apk.py`](../../neu205-one/tools/test_normalize_apk.py) — 2 Python tests, e.g. "bytes are identical despite input order and timestamp" _(matched by name only)_
+- [`neu205-one/tools/test_omega_atlas.py`](../../neu205-one/tools/test_omega_atlas.py) — Bridge the optional code-only Atlas Python tests into existing NEU205 CI discovery. _(matched by name only)_
+- [`neu205-one/tools/test_publication_scan.py`](../../neu205-one/tools/test_publication_scan.py) — 2 Python tests, e.g. "private artifact and secret not emitted" _(matched by name only)_
+- [`neu205-one/tools/test_study_pack_provenance.py`](../../neu205-one/tools/test_study_pack_provenance.py) — 1 Python test, e.g. "wrong pdf refuses before signing or output" _(matched by name only)_
+- [`neu205-one/tools/test_warp2_index.py`](../../neu205-one/tools/test_warp2_index.py) — Import the synthetic v0.2 WARP2 checks from ordinary unittest discovery. _(matched by name only)_
+- [`neu205-one/tools/test_warp3_index.py`](../../neu205-one/tools/test_warp3_index.py) — Re-export local WARP3 synthetic tests for the repository's tools/ discovery. _(matched by name only)_
+
+**Governance, authority and proof**
+
+- [`neu205-one/backend/evidence_adapter.py`](../../neu205-one/backend/evidence_adapter.py) — HTTP companion adapter to Claude's frozen Evidence API v1. _(matched by name only)_
+
+**Outreach and distribution**
+
+- [`neu205-one/backend/frozen_bm25.py`](../../neu205-one/backend/frozen_bm25.py) — Dependency-free BM25 with a deterministic light stemmer (mirrored by the Java port). _(matched by name only)_
+- [`neu205-one/backend/frozen_gguf_identity.py`](../../neu205-one/backend/frozen_gguf_identity.py) — Read a GGUF file's identity without loading weights (stdlib only). _(matched by name only)_
+
+**Opportunity and world intelligence**
+
+- [`neu205-one/android/app/src/main/res/xml/data_extraction_rules.xml`](../../neu205-one/android/app/src/main/res/xml/data_extraction_rules.xml) — Android resource: xml/data extraction rules _(matched by name only)_
+
+**Sovereign infrastructure and runtime**
+
+- [`neu205-one/android/app/build.gradle`](../../neu205-one/android/app/build.gradle) — Android app build: SDK levels, dependencies, signing _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/RuntimePolicy.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/RuntimePolicy.java) — Conservative runtime exit policy; does not change system battery/thermal settings. _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/RuntimePolicyTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/RuntimePolicyTest.java) — 3 Java tests, e.g. "severeThermalStopsEvenWhenCharging" _(matched by name only)_
+- [`neu205-one/android/build.gradle`](../../neu205-one/android/build.gradle) — Gradle build for the whole project _(matched by name only)_
+- [`neu205-one/backend/prepare_model_identity.py`](../../neu205-one/backend/prepare_model_identity.py) — Read-only actual GGUF verification; writes a new owner-only deployment receipt. _(matched by name only)_
+- [`neu205-one/evaluation/build_blind_packet.py`](../../neu205-one/evaluation/build_blind_packet.py) — Build a blinded grading packet from one or two prediction runs (owner-private). _(matched by name only)_
+- [`neu205-one/tools/build-android.sh`](../../neu205-one/tools/build-android.sh) — A replacement signer would break the installed app's identity and pack trust. _(matched by name only)_
+- [`neu205-one/tools/build-instrumentation.sh`](../../neu205-one/tools/build-instrumentation.sh) — Shell script: build instrumentation (neu205-one/tools) _(matched by name only)_
+- [`neu205-one/tools/build-qwen-cpu.sh`](../../neu205-one/tools/build-qwen-cpu.sh) — Cross-build only. Does not install, use ADB, launch inference, or alter a model. _(matched by name only)_
+- [`neu205-one/tools/build-qwen-jni.sh`](../../neu205-one/tools/build-qwen-jni.sh) — Private build products only; no model, signing key, phone or private book is modified. _(matched by name only)_
+- [`neu205-one/tools/build-study-pack.py`](../../neu205-one/tools/build-study-pack.py) — Prepare a private signed Android import ZIP. _(matched by name only)_
+- [`neu205-one/tools/build_apk.sh`](../../neu205-one/tools/build_apk.sh) — Reproducible NEU205 ONE APK build without Gradle. _(matched by name only)_
+- [`neu205-one/tools/build_kb.py`](../../neu205-one/tools/build_kb.py) — Build the NEU205 knowledge pack from the owner's text-only department book. _(matched by name only)_
+- [`neu205-one/tools/probe_eval.py`](../../neu205-one/tools/probe_eval.py) — Score the NEU205 engine on independently written book probes. _(matched by name only)_
+
+**Founder operations and command center**
+
+- [`neu205-one/backend/launch_local.py`](../../neu205-one/backend/launch_local.py) — Fixed owner-opted Termux companion entrypoint. _(matched by name only)_
+- [`neu205-one/docs/RECOVERY_MATRIX.md`](../../neu205-one/docs/RECOVERY_MATRIX.md) — G0 — Source recovery and reconciliation matrix (2026-11-03) _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`.gitignore`](../../neu205-one/.gitignore) — Files kept out of git or the container image _(matched by name only)_
+- [`README.md`](../../neu205-one/README.md) — NEU205 ONE — v12 reconstructed engineering candidate _(matched by name only)_
+- [`neu205-one/android/.gitattributes`](../../neu205-one/android/.gitattributes) — Git line-ending and diff rules _(matched by name only)_
+- [`neu205-one/android/app/src/main/AndroidManifest.xml`](../../neu205-one/android/app/src/main/AndroidManifest.xml) — Android manifest: permissions, activities and services of the app _(matched by name only)_
+- [`neu205-one/android/app/src/main/assets/third-party-licenses/llama.cpp.txt`](../../neu205-one/android/app/src/main/assets/third-party-licenses/llama.cpp.txt) — MIT License _(matched by name only)_
+- [`neu205-one/android/app/src/main/cpp/CMakeLists.txt`](../../neu205-one/android/app/src/main/cpp/CMakeLists.txt) — cmake_minimum_required(VERSION 3.22) _(matched by name only)_
+- [`neu205-one/android/app/src/main/cpp/qwen_jni.cpp`](../../neu205-one/android/app/src/main/cpp/qwen_jni.cpp) — C++ source with micros, stopped, engine, LoadProgress, loading _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/AssetRepository.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/AssetRepository.java) — App-private imports use this APK's signing certificate, never a key supplied by the imported ZIP. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/ConversationService.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/ConversationService.java) — Foreground half-duplex companion. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/ConversationState.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/ConversationState.java) — Shared generation clock: stopping invalidates every asynchronous callback. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/CorpusAssets.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/CorpusAssets.java) — Source-derived corpus pinned by the signed candidate, distinct from the original PDF hash. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/ImportController.java) — Owner-initiated SAF imports only. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/LocalTransport.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/LocalTransport.java) — Endpoint is deliberately not configurable: redirects, DNS, and remote hosts are forbidden. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/MainActivity.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/MainActivity.java) — Phone-speaker first, one session control; setup and metadata stay tucked away. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/NativeAsr.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/NativeAsr.java) — Verified private APK assets; atomic one-time extraction into private app storage. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/NativeBrain.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/NativeBrain.java) — Reconstructed v12 candidate, not Claude's unavailable frozen evaluation implementation. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/NativeQwen.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/NativeQwen.java) — One model/context. Callers must verify the exact open GGUF before construction. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/SpeechClauses.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/SpeechClauses.java) — Incremental reasoning filter; markup can span tokens or share a token with speech. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/StreamingUtf8.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/StreamingUtf8.java) — Strict incremental decoder for model byte pieces, which may split a UTF-8 code point. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/TurnMemory.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/TurnMemory.java) — Six bounded history messages matches the frozen companion contract. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/UtteranceSegmenter.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/UtteranceSegmenter.java) — Experimental adaptive energy endpointing. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/WhisperOnnx.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/WhisperOnnx.java) — On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java) — Reads an owner-selected stream once. _(matched by name only)_
+- [`neu205-one/android/app/src/main/java/ai/neu205/one/imports/VerifiedPackStore.java`](../../neu205-one/android/app/src/main/java/ai/neu205/one/imports/VerifiedPackStore.java) — Signed, size-bounded, versioned private assets. _(matched by name only)_
+- [`neu205-one/android/app/src/main/res/drawable/ic_neu205.xml`](../../neu205-one/android/app/src/main/res/drawable/ic_neu205.xml) — Android resource: drawable/ic neu205 _(matched by name only)_
+- [`neu205-one/android/app/src/main/res/values/strings.xml`](../../neu205-one/android/app/src/main/res/values/strings.xml) — Android resource: values/strings _(matched by name only)_
+- [`neu205-one/android/app/src/main/res/xml/network_security_config.xml`](../../neu205-one/android/app/src/main/res/xml/network_security_config.xml) — Android resource: xml/network security config _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/ActivityTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/ActivityTest.java) — 2 Java tests, e.g. "firstLaunchNeverStartsMicOrRequestsPermission" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/ConversationStateTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/ConversationStateTest.java) — 3 Java tests, e.g. "stopInvalidatesAllPendingStages" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/GgufReferenceValidatorTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/GgufReferenceValidatorTest.java) — 5 Java tests, e.g. "validSyntheticHeaderAndHashRetainsNoWeights" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/LocalTransportTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/LocalTransportTest.java) — 2 Java tests, e.g. "transportCannotAcceptRemoteHostOrRedirects" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/NativeAsrImportTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/NativeAsrImportTest.java) — 2 Java tests, e.g. "rejectedReplacementPreservesExistingBytes" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/NativeBrainPromptTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/NativeBrainPromptTest.java) — 3 Java tests, e.g. "dataCannotCreateChatRoles" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/NativeBrainRealModelTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/NativeBrainRealModelTest.java) — Opt-in real inference with a synthetic passage. _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/ServiceRoutingTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/ServiceRoutingTest.java) — 1 Java test, e.g. "stopOrStartupFailureRestoresPreviousAudioMode" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/SpeechClausesTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/SpeechClausesTest.java) — 8 Java tests, e.g. "waitsForSentenceNotFirstFragment" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/StreamingUtf8Test.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/StreamingUtf8Test.java) — 2 Java tests, e.g. "preservesEveryByteBoundaryIncludingSupplementaryCharacters" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/TurnMemoryTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/TurnMemoryTest.java) — 3 Java tests, e.g. "thirtyFollowupsStayInsideFrozenSixMessageContract" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/UtteranceSegmenterTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/UtteranceSegmenterTest.java) — Synthetic PCM regression tests, not whisper recognition measurements. _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/VerifiedPackStoreTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/VerifiedPackStoreTest.java) — 11 Java tests, e.g. "signedImportAndRollbackPreserveExactCorpus" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/WaveTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/WaveTest.java) — 1 Java test, e.g. "wavPreservesPcmAndMedicalFinalQualifier" _(matched by name only)_
+- [`neu205-one/android/app/src/test/java/ai/neu205/one/evidence/AtlasRerankerJUnitTest.java`](../../neu205-one/android/app/src/test/java/ai/neu205/one/evidence/AtlasRerankerJUnitTest.java) — Android framework code-only checks. _(matched by name only)_
+- [`neu205-one/android/gradle.properties`](../../neu205-one/android/gradle.properties) — Gradle and Android build switches _(matched by name only)_
+- [`neu205-one/android/gradle/verification-metadata.xml`](../../neu205-one/android/gradle/verification-metadata.xml) — Gradle checksums that pin every downloaded dependency _(matched by name only)_
+- [`neu205-one/android/gradle/wrapper/gradle-wrapper.jar`](../../neu205-one/android/gradle/wrapper/gradle-wrapper.jar) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`neu205-one/android/gradle/wrapper/gradle-wrapper.properties`](../../neu205-one/android/gradle/wrapper/gradle-wrapper.properties) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`neu205-one/android/gradlew`](../../neu205-one/android/gradlew) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`neu205-one/android/gradlew.bat`](../../neu205-one/android/gradlew.bat) — Gradle wrapper: builds without installing Gradle _(matched by name only)_
+- [`neu205-one/android/instrumentation/AndroidManifest.xml`](../../neu205-one/android/instrumentation/AndroidManifest.xml) — Android manifest: permissions, activities and services of the app _(matched by name only)_
+- [`neu205-one/android/instrumentation/src/ai/neu205/one/tests/AcceptanceInstrumentation.java`](../../neu205-one/android/instrumentation/src/ai/neu205/one/tests/AcceptanceInstrumentation.java) — Runs only on an explicitly selected emulator/device; does not grant any permission. _(matched by name only)_
+- [`neu205-one/android/settings.gradle`](../../neu205-one/android/settings.gradle) — Gradle project name and modules _(matched by name only)_
+- [`neu205-one/app/src/main/AndroidManifest.xml`](../../neu205-one/app/src/main/AndroidManifest.xml) — Android manifest: permissions, activities and services of the app _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/AudioMic.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/AudioMic.java) — Phone-microphone capture at 16 kHz mono. _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/Engine.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/Engine.java) — Process-wide warm engine: study pack + Whisper sessions are loaded once (first launch shows "Preparing") and stay warm across Start/Stop so later Sta… _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java) — In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained). _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/MainActivity.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/MainActivity.java) — One calm screen: a single Start/Stop orb, an honest state line, the last answer and its source. _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/PhoneSpeaker.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/PhoneSpeaker.java) — Speech output through the platform TTS engine using ONLY an installed, offline English voice (voice-selection rule reused from the v8 donor, relaxed… _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/VoiceService.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/VoiceService.java) — Microphone foreground service started only from a visible user tap (Android 14+ while-in-use rule; no boot/background starts). _(matched by name only)_
+- [`neu205-one/app/src/main/java/ai/neu205/one/app/WhisperOnnx.java`](../../neu205-one/app/src/main/java/ai/neu205/one/app/WhisperOnnx.java) — On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU. _(matched by name only)_
+- [`neu205-one/app/src/main/res/drawable/ic_neu205.xml`](../../neu205-one/app/src/main/res/drawable/ic_neu205.xml) — Android resource: drawable/ic neu205 _(matched by name only)_
+- [`neu205-one/backend/README.md`](../../neu205-one/backend/README.md) — NEU205 local companion _(matched by name only)_
+- [`neu205-one/backend/active_memory_v11.py`](../../neu205-one/backend/active_memory_v11.py) — NEU205 v11 optional, source-anchored active memory. _(matched by name only)_
+- [`neu205-one/backend/bridge.py`](../../neu205-one/backend/bridge.py) — Owner-private, loopback-only NEU205 companion. _(matched by name only)_
+- [`neu205-one/backend/start-companion.sh`](../../neu205-one/backend/start-companion.sh) — Owner-opted, fixed-path RUN_COMMAND target. No arguments and no arbitrary shell extras. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/Conversation.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/Conversation.java) — One-tap conversation controller. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/Dialogue.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/Dialogue.java) — Source-grounded conversational answerer. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/KnowledgeBase.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/KnowledgeBase.java) — Owner-private study pack: verbatim book units grouped by topic, with an inverted index. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/McqSolver.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/McqSolver.java) — Book-grounded multiple-choice adapter. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/MiniJson.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/MiniJson.java) — Minimal strict JSON reader (objects, arrays, strings, numbers, booleans, null). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/Text.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/Text.java) — Tokenisation, light stemming, relation-intent detection and speech shaping. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/audio/LogMel.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/audio/LogMel.java) — Whisper log-mel front end (n_fft=400, hop=160, 80 Slaney mels, periodic Hann, reflect padding, last frame dropped, log10 clamp to max-8, (x+4)/4). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/audio/UtteranceSegmenter.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/audio/UtteranceSegmenter.java) — Adaptive energy endpointing, ported from the v8 donor (ai.neu205.pocket.UtteranceSegmenter, whose synthetic low-amplitude endpoint fix is preserved). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/audio/WhisperTokens.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/audio/WhisperTokens.java) — Byte-level BPE *decoding* for Whisper (ids -> text). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/tools/AskCli.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/tools/AskCli.java) — Host CLI: AskCli kb.json "question 1" "question 2" ... _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/tools/BatchAnswer.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/tools/BatchAnswer.java) — BatchAnswer kb.json transcripts.txt : one fresh conversation per line; prints kind<TAB>citation<TAB>speech. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/tools/EvalCli.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/tools/EvalCli.java) — EvalCli kb.json questions.tsv -> per-question kind and whether the cited chapter matches. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/core/tools/ExamRunner.java`](../../neu205-one/core/src/main/java/ai/neu205/one/core/tools/ExamRunner.java) — ExamRunner kb.json blind_items.json out_prefix Runs the actual NEU205 core on answer-free items, one fresh isolated conversation per item. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/AtlasReranker.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/AtlasReranker.java) — Optional, source-only lexical proximity reranker for the verified NEU205 corpus. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/Bm25.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/Bm25.java) — Exact Java port of retrieval/bm25.py (tokeniser, stemmer, BM25). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/ByteBpe.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/ByteBpe.java) — Byte-level BPE (GPT-2 style pre-tokenisation) for mxbai-edge-colbert (ModernBERT) — port of retrieval/colbert.py ByteBPE, which matches the reference… _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/ColbertIndex.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/ColbertIndex.java) — Late-interaction (MaxSim) index for mxbai-edge-colbert-v0-17m: per-chunk L2-normalised 48-d token vectors stored as float16 little-endian, concatenat… _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/DenseIndex.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/DenseIndex.java) — Precomputed L2-normalised passage vectors (float32 little-endian, row-major, rows aligned with corpus.jsonl order) + exact dot-product search. _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/EvidenceIndex.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/EvidenceIndex.java) — In-process implementation of neu205.evidence.v1 (docs/NEU205_EVIDENCE_API_V1.md). _(matched by name only)_
+- [`neu205-one/core/src/main/java/ai/neu205/one/evidence/WordPiece.java`](../../neu205-one/core/src/main/java/ai/neu205/one/evidence/WordPiece.java) — BERT-uncased WordPiece tokenizer (port of retrieval/encoders.py WordPiece; ids parity-tested). _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/core/AudioTests.java`](../../neu205-one/core/src/test/java/ai/neu205/one/core/AudioTests.java) — AudioTests mel <wav> <out.f32> / seg <wav...> / tok <tokens.txt> <id,id,...> _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/core/CoreTests.java`](../../neu205-one/core/src/test/java/ai/neu205/one/core/CoreTests.java) — Dependency-free host tests. _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/core/McqNegativeSafetyTests.java`](../../neu205-one/core/src/test/java/ai/neu205/one/core/McqNegativeSafetyTests.java) — Synthetic host regressions; no textbook or exam material. _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/AtlasDevDiagnostics.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/AtlasDevDiagnostics.java) — Code-only runner; reads owner-private historical DEV probes and corpus locally. _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/AtlasRerankerTests.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/AtlasRerankerTests.java) — Java AtlasRerankerTests: check, main _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/ColbertParity.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/ColbertParity.java) — ColbertParity tokenizer.json docs.f16 counts.txt questions.txt q.f32 qcounts.txt -> per question "ids/top10rows" _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/CompactParity.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/CompactParity.java) — CompactParity cases.json -> prints "same/total" comparing Java compactSentences with Python output. _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/EvidenceApiTests.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/EvidenceApiTests.java) — Host tests for neu205.evidence.v1 on SYNTHETIC fixtures (no book text). _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/GateParityProbe.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/GateParityProbe.java) — Synthetic/public or owner-private source input only. _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/HybridParity.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/HybridParity.java) — HybridParity corpus manifest vectors.bin vectors_sha dim tokenizer.json questions.txt qvecs.bin -> per question: "ids/top10" _(matched by name only)_
+- [`neu205-one/core/src/test/java/ai/neu205/one/evidence/ParityDump.java`](../../neu205-one/core/src/test/java/ai/neu205/one/evidence/ParityDump.java) — ParityDump corpus.jsonl manifest.json questions.txt -> one line per question: top-10 chunk ids. _(matched by name only)_
+- [`neu205-one/core/src/test/resources/evidence/corpus.jsonl`](../../neu205-one/core/src/test/resources/evidence/corpus.jsonl) — 4 JSON records, one per line _(matched by name only)_
+- [`neu205-one/core/src/test/resources/evidence/corpus.manifest.json`](../../neu205-one/core/src/test/resources/evidence/corpus.manifest.json) — neu205.corpus.v1 _(matched by name only)_
+- [`neu205-one/core/src/test/resources/evidence/golden_fixtures.json`](../../neu205-one/core/src/test/resources/evidence/golden_fixtures.json) — neu205.evidence.v1 _(matched by name only)_
+- [`neu205-one/docs/ACTIVE_MEMORY_V11.md`](../../neu205-one/docs/ACTIVE_MEMORY_V11.md) — Optional v11 source memory _(matched by name only)_
+- [`neu205-one/docs/ANDROID_IMPLEMENTATION.md`](../../neu205-one/docs/ANDROID_IMPLEMENTATION.md) — Android candidate implementation _(matched by name only)_
+- [`neu205-one/docs/C2_IMPLEMENTATION_RECEIPT_2026-11-07.md`](../../neu205-one/docs/C2_IMPLEMENTATION_RECEIPT_2026-11-07.md) — 2026-11-07 · C2 implementation receipt and continuation — Status: tested code and measured host experiment; release HOLD. _(matched by name only)_
+- [`neu205-one/docs/CODEX_V12_AUTONOMOUS_FINISH_2026-11-05.md`](../../neu205-one/docs/CODEX_V12_AUTONOMOUS_FINISH_2026-11-05.md) — 2026-11-05 · NEU205 ONE / CODEX V12 AUTONOMOUS FINISH-LINE _(matched by name only)_
+- [`neu205-one/docs/DEPENDENCIES_AND_CUSTODY.md`](../../neu205-one/docs/DEPENDENCIES_AND_CUSTODY.md) — Dependencies, provenance and private custody _(matched by name only)_
+- [`neu205-one/docs/EXAM_RESULTS_v1.md`](../../neu205-one/docs/EXAM_RESULTS_v1.md) — NEU205 EOM historical paper — results (aggregate only; per-item data owner-private) _(matched by name only)_
+- [`neu205-one/docs/NEU205_ATLAS_V01_EXPERIMENT_2026-11-06.md`](../../neu205-one/docs/NEU205_ATLAS_V01_EXPERIMENT_2026-11-06.md) — 2026-11-06 · NEU205 Atlas v0.1 / opt-in lexical-proximity retrieval experiment — Status: experimental, NOT default, NOT release-ready. This is a strict code-only experiment built atop the owner's hash-v… _(matched by name only)_
+- [`neu205-one/docs/NEU205_EVIDENCE_API_V1.md`](../../neu205-one/docs/NEU205_EVIDENCE_API_V1.md) — NEU205 Evidence API v1 (neu205.evidence.v1) — frozen interface, 2026-11-03 _(matched by name only)_
+- [`neu205-one/docs/NEU205_OMEGA_FINISHLINE_MISSION_2026-11-06.md`](../../neu205-one/docs/NEU205_OMEGA_FINISHLINE_MISSION_2026-11-06.md) — 2026-11-06 · NEU205 ONE / Ω∞ Finish-Line Alternative / 2026-11-06 — Status: source-grounded investigation + one implemented zero-dependency aggregate triage tool, 10 locally passing unit tests; no model… _(matched by name only)_
+- [`neu205-one/docs/NEU205_OVERNIGHT_PHOENIX_2026-11-06.md`](../../neu205-one/docs/NEU205_OVERNIGHT_PHOENIX_2026-11-06.md) — 2026-11-06 · NEU205 overnight checkpoint — 2026-11-06 _(matched by name only)_
+- [`neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v03.md`](../../neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v03.md) — NEU205 ONE — PHOENIX checkpoint v0.3 (2026-11-03) _(matched by name only)_
+- [`neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v04_INTELLIGENCE.md`](../../neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v04_INTELLIGENCE.md) — NEU205 PHOENIX checkpoint v04 — intelligence track (2026-11-03) _(matched by name only)_
+- [`neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v05_INTELLIGENCE.md`](../../neu205-one/docs/NEU205_PHOENIX_CHECKPOINT_v05_INTELLIGENCE.md) — NEU205 PHOENIX checkpoint v05 — intelligence track (2026-11-03) — Status: SOURCE BUILT · HOST TESTED (retrieval, Evidence API, Qwen answer layer, exam). _(matched by name only)_
+- [`neu205-one/docs/PHONE_ACCEPTANCE.md`](../../neu205-one/docs/PHONE_ACCEPTANCE.md) — Owner acceptance and rollback — not performed _(matched by name only)_
+- [`neu205-one/docs/PHONE_ACCEPTANCE_v03.md`](../../neu205-one/docs/PHONE_ACCEPTANCE_v03.md) — Phone acceptance script — NEU205 ONE 0.3.0-native (G9/G10) _(matched by name only)_
+- [`neu205-one/docs/PREREGISTRATION_RETRIEVAL_v1.md`](../../neu205-one/docs/PREREGISTRATION_RETRIEVAL_v1.md) — Pre-registration — NEU205 evidence retrieval tournament v1 (2026-11-03) _(matched by name only)_
+- [`neu205-one/docs/QWEN_ANSWER_LAYER_v1.md`](../../neu205-one/docs/QWEN_ANSWER_LAYER_v1.md) — Qwen answer layer v1 — model, evidence budget and latency (host evidence, 2026-11-03) _(matched by name only)_
+- [`neu205-one/docs/QWEN_TEST_RESULT_v1.md`](../../neu205-one/docs/QWEN_TEST_RESULT_v1.md) — Qwen answer layer — held-out TEST result (run once, frozen f89d3e2) _(matched by name only)_
+- [`neu205-one/docs/RETRIEVAL_TOURNAMENT_v1.md`](../../neu205-one/docs/RETRIEVAL_TOURNAMENT_v1.md) — Retrieval tournament v1 — results (2026-11-03, host x86 4-core, onnxruntime CPU) _(matched by name only)_
+- [`neu205-one/docs/SNAPDRAGON_ACCELERATION.md`](../../neu205-one/docs/SNAPDRAGON_ACCELERATION.md) — Snapdragon investigation and compatibility gate _(matched by name only)_
+- [`neu205-one/docs/V11_EXECUTION_RECEIPT.md`](../../neu205-one/docs/V11_EXECUTION_RECEIPT.md) — V11 execution scope and evidence _(matched by name only)_
+- [`neu205-one/docs/V11_MEMORY_AGGREGATE_RECEIPT.json`](../../neu205-one/docs/V11_MEMORY_AGGREGATE_RECEIPT.json) — JSON with scope, dev_digital_pages, questions_contain_source_terms, candidate_model_calls, phone_tested, real_tokenizer_used (+12) _(matched by name only)_
+- [`neu205-one/docs/V12_CLAUDE_QUOTA_RECOVERY_2026-11-05.md`](../../neu205-one/docs/V12_CLAUDE_QUOTA_RECOVERY_2026-11-05.md) — 2026-11-05 · NEU205 v12 / Claude weekly-limit PHOENIX recovery _(matched by name only)_
+- [`neu205-one/docs/V12_CLAUDE_SEALED_RESULT_AND_COMBINED_HANDOFF_2026-11-06.md`](../../neu205-one/docs/V12_CLAUDE_SEALED_RESULT_AND_COMBINED_HANDOFF_2026-11-06.md) — 2026-11-06 · NEU205 v12 — Claude sealed result + combined Claude/Codex handoff (2026-11-06) _(matched by name only)_
+- [`neu205-one/docs/V12_CODEX_EXECUTION_RECEIPT_2026-11-05.md`](../../neu205-one/docs/V12_CODEX_EXECUTION_RECEIPT_2026-11-05.md) — 2026-11-05 · Codex v12 execution receipt — 2026-11-05 _(matched by name only)_
+- [`neu205-one/docs/V12_NATIVE_BUILD.md`](../../neu205-one/docs/V12_NATIVE_BUILD.md) — Reconstructed native Qwen candidate _(matched by name only)_
+- [`neu205-one/docs/V12_NEW_437_EVALUATION_RESULT_2026-11-06.md`](../../neu205-one/docs/V12_NEW_437_EVALUATION_RESULT_2026-11-06.md) — 2026-11-06 · New 437-question native evaluation: provisional result _(matched by name only)_
+- [`neu205-one/docs/V12_STARTUP_AND_ANDROID_FOLLOWUP_2026-11-05.md`](../../neu205-one/docs/V12_STARTUP_AND_ANDROID_FOLLOWUP_2026-11-05.md) — 2026-11-05 · V12 autonomous continuation — startup cancellation and Android qualification _(matched by name only)_
+- [`neu205-one/docs/V12_VERIFIED_BOOK_AND_NATIVE_EVALUATION_2026-11-05.md`](../../neu205-one/docs/V12_VERIFIED_BOOK_AND_NATIVE_EVALUATION_2026-11-05.md) — 2026-11-05 · Verified private book recovery and native evaluation _(matched by name only)_
+- [`neu205-one/docs/WARP_BOUNDED_LOOKUP_2026-11-06.md`](../../neu205-one/docs/WARP_BOUNDED_LOOKUP_2026-11-06.md) — 2026-11-06 · WARP3 bounded window scoring: research receipt _(matched by name only)_
+- [`neu205-one/docs/WARP_V02_150_OF_150_RESEARCH_RECEIPT_2026-11-06.md`](../../neu205-one/docs/WARP_V02_150_OF_150_RESEARCH_RECEIPT_2026-11-06.md) — 2026-11-06 · NEU205 WARP v0.2 / High-recall source rescue / 2026-11-06 _(matched by name only)_
+- [`neu205-one/docs/WARP_V03_RESEARCH_RECEIPT_2026-11-06.md`](../../neu205-one/docs/WARP_V03_RESEARCH_RECEIPT_2026-11-06.md) — 2026-11-06 · NEU205 WARP v0.3 / Evidence-packet compiler, private development-only receipt _(matched by name only)_
+- [`neu205-one/evaluation/README.md`](../../neu205-one/evaluation/README.md) — Independent sealed source evaluation _(matched by name only)_
+- [`neu205-one/evaluation/compile_sealed_drafts.py`](../../neu205-one/evaluation/compile_sealed_drafts.py) — Compile independent author drafts into sealed_source_eval.py gold + question-only files. _(matched by name only)_
+- [`neu205-one/evaluation/sealed_source_eval.py`](../../neu205-one/evaluation/sealed_source_eval.py) — Source-only integrity and human-grade arithmetic. _(matched by name only)_
+- [`neu205-one/receipts/v11-validation-summary.json`](../../neu205-one/receipts/v11-validation-summary.json) — JSON with scope, android_tests, android_lint_issues, backend_tests, helper_tests, evaluation_protocol_tests (+13) _(matched by name only)_
+- [`neu205-one/retrieval/bm25.py`](../../neu205-one/retrieval/bm25.py) — Dependency-free BM25 with a deterministic light stemmer (mirrored by the Java port). _(matched by name only)_
+- [`neu205-one/retrieval/colbert.py`](../../neu205-one/retrieval/colbert.py) — Genuine pretrained late-interaction retrieval: mixedbread-ai/mxbai-edge-colbert-v0-17m (Apache-2.0). _(matched by name only)_
+- [`neu205-one/retrieval/corpus.py`](../../neu205-one/retrieval/corpus.py) — Structure-aware evidence chunks for the NEU205 book (owner-private output). _(matched by name only)_
+- [`neu205-one/retrieval/encoders.py`](../../neu205-one/retrieval/encoders.py) — Pretrained ONNX text encoders for evidence ranking (never for answering). _(matched by name only)_
+- [`neu205-one/retrieval/exam_qwen.py`](../../neu205-one/retrieval/exam_qwen.py) — Qwen + book-evidence MCQ solver for the sealed exam (solver side; never reads any key). _(matched by name only)_
+- [`neu205-one/retrieval/gguf_identity.py`](../../neu205-one/retrieval/gguf_identity.py) — Read a GGUF file's identity without loading weights (stdlib only). _(matched by name only)_
+- [`neu205-one/retrieval/qwen_eval.py`](../../neu205-one/retrieval/qwen_eval.py) — Qwen grounded-answer benchmark (host). _(matched by name only)_
+- [`neu205-one/retrieval/rescore.py`](../../neu205-one/retrieval/rescore.py) — Re-score qwen_eval outputs with a stem-level lenient matcher alongside the strict phrase scorer. _(matched by name only)_
+- [`neu205-one/retrieval/tournament.py`](../../neu205-one/retrieval/tournament.py) — Retrieval tournament over independently authored book probes (see docs/PREREGISTRATION_RETRIEVAL_v1.md). _(matched by name only)_
+- [`neu205-one/tools/ANDROID_PRIVATE_IMPORTS.md`](../../neu205-one/tools/ANDROID_PRIVATE_IMPORTS.md) — The Android candidate accepts only neu205.android-pack.v1 ZIPs signed by the same certificate as the installed APK. Trust is obtained from Android's installed-package signing identity, neve… _(matched by name only)_
+- [`neu205-one/tools/ANDROID_TEST_SCOPES.md`](../../neu205-one/tools/ANDROID_TEST_SCOPES.md) — Android CI intentionally has no private book or speech-model assets. It must not download or publish those fixtures. _(matched by name only)_
+- [`neu205-one/tools/AsrHostProbe.java`](../../neu205-one/tools/AsrHostProbe.java) — Runs the actual application ASR decoder with Linux ONNX Runtime, not an Android/phone claim. _(matched by name only)_
+- [`neu205-one/tools/NativeFrozenEvaluation.java`](../../neu205-one/tools/NativeFrozenEvaluation.java) — Private question-only, resumable host runner for the actual Android NativeBrain path. _(matched by name only)_
+- [`neu205-one/tools/NativeQwenSmoke.java`](../../neu205-one/tools/NativeQwenSmoke.java) — Real model plumbing probe on synthetic passages. _(matched by name only)_
+- [`neu205-one/tools/PackSigner.java`](../../neu205-one/tools/PackSigner.java) — Signs manifest in place using the existing private keystore. _(matched by name only)_
+- [`neu205-one/tools/asr_bench.py`](../../neu205-one/tools/asr_bench.py) — Host ASR benchmark: Whisper tiny/base/small (q8 ONNX) x prompt x encoder window. _(matched by name only)_
+- [`neu205-one/tools/benchmark_memory_v11.py`](../../neu205-one/tools/benchmark_memory_v11.py) — DEV-only source-location/quote-retention and memory stress; NOT answer accuracy. _(matched by name only)_
+- [`neu205-one/tools/benchmark_qwen.py`](../../neu205-one/tools/benchmark_qwen.py) — Run llama-bench locally against an explicit checksum-pinned Qwen asset. _(matched by name only)_
+- [`neu205-one/tools/ci-neu205-v11.yml`](../../neu205-one/tools/ci-neu205-v11.yml) — NEU205 code-only validation _(matched by name only)_
+- [`neu205-one/tools/ci_failure_class.py`](../../neu205-one/tools/ci_failure_class.py) — Emit ONLY fixed public error categories; never export log text, paths or identifiers. _(matched by name only)_
+- [`neu205-one/tools/compile_memory_v11.py`](../../neu205-one/tools/compile_memory_v11.py) — Compile a new private active-memory version, preserving all existing source/index files. _(matched by name only)_
+- [`neu205-one/tools/e2e_host.py`](../../neu205-one/tools/e2e_host.py) — Host G2: WAV -> Whisper-small (device config: window max(8s, len+1s), no prompt) -> Java dialogue. _(matched by name only)_
+- [`neu205-one/tools/export_tokens.py`](../../neu205-one/tools/export_tokens.py) — vocab.json + added_tokens.json -> tokens.txt (line i = token string of id i). _(matched by name only)_
+- [`neu205-one/tools/fetch_verified_qwen.py`](../../neu205-one/tools/fetch_verified_qwen.py) — Fetch baseline Qwen only through authorized HTTPS; independently pin Hub LFS metadata. _(matched by name only)_
+- [`neu205-one/tools/fetch_verified_whisper.py`](../../neu205-one/tools/fetch_verified_whisper.py) — Recover public Whisper assets from the custody-pinned npm archive. _(matched by name only)_
+- [`neu205-one/tools/gate_diagnostics.py`](../../neu205-one/tools/gate_diagnostics.py) — Ungraded fixed diagnostic queries: source/routing parity, never medical accuracy. _(matched by name only)_
+- [`neu205-one/tools/grade_probe_eval.py`](../../neu205-one/tools/grade_probe_eval.py) — Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection). _(matched by name only)_
+- [`neu205-one/tools/ilo_questions.py`](../../neu205-one/tools/ilo_questions.py) — Turn the book's printed ILO bullets into spoken-style questions (held-out evaluation). _(matched by name only)_
+- [`neu205-one/tools/measure_session.py`](../../neu205-one/tools/measure_session.py) — Summarize owner-observed acoustic measurements; never infer sound from TTS callbacks. _(matched by name only)_
+- [`neu205-one/tools/native-probe/C2_STAGE_RECEIPT_2026-11-07.md`](../../neu205-one/tools/native-probe/C2_STAGE_RECEIPT_2026-11-07.md) — 2026-11-07 · C2 native stage experiment, 2026-11-07 _(matched by name only)_
+- [`neu205-one/tools/native-probe/NativeTimingProbe.java`](../../neu205-one/tools/native-probe/NativeTimingProbe.java) — Synthetic host-only stage probe; never loads textbook or evaluation questions. _(matched by name only)_
+- [`neu205-one/tools/native-probe/README.md`](../../neu205-one/tools/native-probe/README.md) — Native stage timing probe _(matched by name only)_
+- [`neu205-one/tools/normalize_apk.py`](../../neu205-one/tools/normalize_apk.py) — Normalize an unsigned APK before zipalign/signing. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/WARP_V02_CODE_ONLY_MANIFEST.json`](../../neu205-one/tools/omega_atlas/WARP_V02_CODE_ONLY_MANIFEST.json) — NEU205_WARP_V02_SOURCE_ONLY _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/WARP_V03_CODE_ONLY_MANIFEST.json`](../../neu205-one/tools/omega_atlas/WARP_V03_CODE_ONLY_MANIFEST.json) — JSON with release_qualified, scope, source_items _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/atlas.py`](../../neu205-one/tools/omega_atlas/atlas.py) — NEU205 Atlas v0.1: optional diagnostic lexical proximity index. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/benchmark_bounded_warp3.py`](../../neu205-one/tools/omega_atlas/benchmark_bounded_warp3.py) — Reproduce the exposed 150-question DEV WARP3 experiment; write aggregates only. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/benchmark_private_warp3.py`](../../neu205-one/tools/omega_atlas/benchmark_private_warp3.py) — Private historical DEV benchmark: aggregates only, no questions or quotes persisted. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/benchmark_warp2_private.py`](../../neu205-one/tools/omega_atlas/benchmark_warp2_private.py) — PRIVATE source-only historical DEV evaluation. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/benchmark_warp3_coverage.py`](../../neu205-one/tools/omega_atlas/benchmark_warp3_coverage.py) — Exposed DEV-only, bounded term-coverage rerank experiment; aggregate output only. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/benchmark_warp3_packing.py`](../../neu205-one/tools/omega_atlas/benchmark_warp3_packing.py) — Exposed DEV-only alternatives to WARP3 ranking and packing, aggregate output only. _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/warp2_benchmark_aggregate.json`](../../neu205-one/tools/omega_atlas/warp2_benchmark_aggregate.json) — JSON with gold_normalized_present_in_original_pdf, independent_clinical_review, index_build_ms_host, not_a_medical_answer_result, not_fresh_blind_tes… _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/warp2_offline_page_index.py`](../../neu205-one/tools/omega_atlas/warp2_offline_page_index.py) — WARP v0.2, reproducible offline source-page candidate index (SOURCE CODE ONLY). _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/warp3_benchmark_aggregate.json`](../../neu205-one/tools/omega_atlas/warp3_benchmark_aggregate.json) — JSON with evaluation_class, independent_clinician_scoring, method, new_437_run_not_accessed, number_of_questions, phone_test (+3) _(matched by name only)_
+- [`neu205-one/tools/omega_atlas/warp3_evidence_packets.py`](../../neu205-one/tools/omega_atlas/warp3_evidence_packets.py) — NEU205 WARP v0.3 opt-in proof packet, code only. _(matched by name only)_
+- [`neu205-one/tools/omega_lab/triage_results.py`](../../neu205-one/tools/omega_lab/triage_results.py) — Strict, offline aggregate triage of an already-reviewed NEU205 evaluation. _(matched by name only)_
+- [`neu205-one/tools/omega_lab/v12_aggregate.json`](../../neu205-one/tools/omega_lab/v12_aggregate.json) — JSON with source_commit, scope, evaluation_class, review_class, supported, unsupported (+2) _(matched by name only)_
+- [`neu205-one/tools/patch_encoder_dynamic_ctx.py`](../../neu205-one/tools/patch_encoder_dynamic_ctx.py) — Make a Whisper ONNX encoder accept < 3000 mel frames (whisper.cpp 'audio_ctx' idea). _(matched by name only)_
+- [`neu205-one/tools/publication_scan.py`](../../neu205-one/tools/publication_scan.py) — Conservative code-publication guard; emits filenames/reasons, never secret values. _(matched by name only)_
+- [`neu205-one/tools/real_book_eval.py`](../../neu205-one/tools/real_book_eval.py) — Run questions through the PRODUCTION Brain (real PDF hash, real 299-page corpus, real Qwen). _(matched by name only)_
+- [`neu205-one/tools/register_visual_evidence.py`](../../neu205-one/tools/register_visual_evidence.py) — Register owner-approved visual source custody; never invent diagram interpretation. _(matched by name only)_
+- [`neu205-one/tools/run_frozen_predictions.py`](../../neu205-one/tools/run_frozen_predictions.py) — Freeze real local Qwen predictions without opening an evaluation key or assigning grades. _(matched by name only)_
+- [`neu205-one/tools/whisper_host.py`](../../neu205-one/tools/whisper_host.py) — Reference Whisper (HF/transformers.js ONNX export) runner for host benchmarking. _(matched by name only)_
+- [`neu205-one/tools/window_sweep.py`](../../neu205-one/tools/window_sweep.py) — Python script in neu205-one/tools _(matched by name only)_
+- [`neu205-one/tools/zipalign.py`](../../neu205-one/tools/zipalign.py) — Minimal zipalign: rewrite an APK so every STORED entry's data starts on a 4-byte boundary (16 KiB for .so, Android 15+ page-size safe). _(matched by name only)_
+
 ## operator-tools
 
 - [`uberwarm2-execute-approved-once.mjs`](../../operator-tools/uberwarm2-execute-approved-once.mjs) — Manual single-run CLI executing one approved UberWarm2 seed probe, requiring signed evidence readers, recipient consent, owner-HMAC batch and atomic Postgres claim. · **Use:** Only sanctioned path to send one placement probe; denies by default.
+
+## phone
+
+- [`README-PHONE.md`](../../phone/README-PHONE.md) — UberMind on your OnePlus: one connector for Claude and ChatGPT, written into Obsidian _(matched by name only)_
+- [`start-ubermind.sh`](../../phone/start-ubermind.sh) — Starts the UberMind connector on this phone (Termux). Run: bash ~/ubermind/start-ubermind.sh _(matched by name only)_
 
 ## plugins
 
 - [`plugins/phoenix-capability-bridge/plugin.json`](../../plugins/phoenix-capability-bridge/plugin.json) — Plugin manifest for phoenix-capability-bridge describing 1,560 source-backed PHOENIX designs reached through Chat On Steroids Core. · **Use:** Registers the PHOENIX capability bridge plugin.
 - [`plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md`](../../plugins/phoenix-capability-bridge/skills/phoenix-operator/SKILL.md) — Skill document for the PHOENIX operator: verify repo and main, check the cos operator status, page waves, zero-effect search and mission contracts. · **Use:** Guides an agent on operating PHOENIX capabilities.
+
+## pocket-ergo
+
+**Continuity, memory and handoffs**
+
+- [`stop.sh`](../../pocket-ergo/stop.sh) — Shell script: stop (pocket-ergo) _(matched by name only)_
+
+**Self-maintenance and verification**
+
+- [`pocket-ergo/tests/test_pocket.py`](../../pocket-ergo/tests/test_pocket.py) — 10 Python tests, e.g. "reproduces published ergo size" _(matched by name only)_
+
+**Sovereign infrastructure and runtime**
+
+- [`install.sh`](../../pocket-ergo/install.sh) — Pocket-Ergo installer for Termux on Android (built for OnePlus 15 / ColorOS 17). _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`README.md`](../../pocket-ergo/README.md) — Pocket-Ergo — Amazon Ergo on a OnePlus 15 (ColorOS 17) — Truth class: WORKING TOOLKIT + UNMEASURED RESEARCH TARGET. The router, benchmark and budget _(matched by name only)_
+- [`bench_flash.py`](../../pocket-ergo/bench_flash.py) — Sustained random-read test of the phone's storage, the make-or-break number for Pocket-Ergo. _(matched by name only)_
+- [`budget.py`](../../pocket-ergo/budget.py) — Pocket-Ergo budget: will Ergo fit and how fast would it run on this phone? _(matched by name only)_
+- [`ergo-config.json`](../../pocket-ergo/ergo-config.json) — JSON with architectures, bos_token_id, eos_token_id, first_dense_intermediate_size, global_attention_every_n_layers, global_attention_scale (+28) _(matched by name only)_
+- [`pocket.config.json`](../../pocket-ergo/pocket.config.json) — OnePlus 15 (ColorOS 17) _(matched by name only)_
+- [`pocket-ergo/research/ERGO_EXPERT_STRUCTURE_2026-12-02.md`](../../pocket-ergo/research/ERGO_EXPERT_STRUCTURE_2026-12-02.md) — 2026-12-02 · Ergo expert-weight structure: is there hidden redundancy to compress? _(matched by name only)_
+- [`pocket-ergo/research/analyze.py`](../../pocket-ergo/research/analyze.py) — Python script defining load _(matched by name only)_
+- [`pocket-ergo/research/fetch.py`](../../pocket-ergo/research/fetch.py) — Python script defining get _(matched by name only)_
+- [`router.py`](../../pocket-ergo/router.py) — Pocket-Ergo router: one OpenAI-compatible endpoint on the phone. _(matched by name only)_
+- [`start.sh`](../../pocket-ergo/start.sh) — Starts the local model server and the Pocket-Ergo router in the background. _(matched by name only)_
 
 ## policy
 
@@ -189,6 +831,10 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`skill-observations/observation-log/.gitkeep`](../../skill-observations/observation-log/.gitkeep) — Empty placeholder keeping observation-log directory in git · **Use:** preserve Task Observer log directory
 - [`skill-observations/observation-log/0001-new-tests-can-stale-canon-artifacts.md`](../../skill-observations/observation-log/0001-new-tests-can-stale-canon-artifacts.md) — Observation 2026-09-25: adding a test can stale readiness and constitution artifacts; proposes running readiness and constitution doctor after source commits · **Use:** proposed improvement to engineering closure checklist
 - [`skill-observations/observation-log/0002-importing-a-constant-wires-a-gated-module.md`](../../skill-observations/observation-log/0002-importing-a-constant-wires-a-gated-module.md) — Observation 2026-09-25: importing a constant made a deliberately unwired module reachable; proposes moving constants to neutral modules · **Use:** proposed rule for reachability classification hygiene
+- [`skill-observations/observation-log/0004-preregistration-times-come-from-commits.md`](../../skill-observations/observation-log/0004-preregistration-times-come-from-commits.md) — id: 4 — status: open _(matched by name only)_
+- [`skill-observations/observation-log/0005-probe-pagination-ceiling-before-preregistering.md`](../../skill-observations/observation-log/0005-probe-pagination-ceiling-before-preregistering.md) — id: 5 — status: open _(matched by name only)_
+- [`skill-observations/observation-log/0006-measure-channel-entrant-traction-before-building.md`](../../skill-observations/observation-log/0006-measure-channel-entrant-traction-before-building.md) — id: 6 — status: open _(matched by name only)_
+- [`skill-observations/observation-log/0007-check-platform-limits-and-population-denominators.md`](../../skill-observations/observation-log/0007-check-platform-limits-and-population-denominators.md) — id: 7 — status: open _(matched by name only)_
 - [`skill-observations/observation-log/archive/.gitkeep`](../../skill-observations/observation-log/archive/.gitkeep) — Empty placeholder for archived observations directory · **Use:** preserve archive directory
 - [`skill-observations/observation-log/archive/.id-floor`](../../skill-observations/observation-log/archive/.id-floor) — Tiny file holding the minimum observation ID counter · **Use:** keep observation IDs monotonic after archiving
 
@@ -200,6 +846,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`tools/uber-socket-extension/manifest.json`](../../tools/uber-socket-extension/manifest.json) — Chrome extension manifest for UberSocket Chat Bridge: permissions, host permissions, background worker, popup and content scripts. · **Use:** Package the UberSocket browser extension
 - [`tools/uber-socket-extension/popup.html`](../../tools/uber-socket-extension/popup.html) — Popup markup and styles for creating or pasting a pair code, choosing chat side, max turns and arming a tab. · **Use:** User control panel of the extension
 - [`tools/uber-socket-extension/popup.js`](../../tools/uber-socket-extension/popup.js) — Popup logic encoding/decoding pair codes and applying chat-side and turn settings to the active tab. · **Use:** Pair and arm ChatGPT tabs
+- [`ubermind-vault-tool.mjs`](../../tools/ubermind-vault-tool.mjs) — UberMind vault tool. Zero dependencies, offline, read-only except `log`, `feedback` and `review grade`. _(matched by name only)_
 
 ## uberos
 

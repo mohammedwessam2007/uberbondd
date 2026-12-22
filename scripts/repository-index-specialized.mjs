@@ -33,7 +33,7 @@ export function extractSymbols(text) {
 
 export function renderSpecialized(root, index, PROJECTS) {
   const outs = [];
-  const emit = (name, title, intro, lines) => { const f = `${DIR}/${name}`; outs.push([f, `${[HEADER, `# ${title}`, '', intro, '', NOTE, `[All specialized indexes](${rel(f, `${DIR}/README.md`)}) · [Atlas](${rel(f, 'docs/projects/ATLAS.md')}) · [Master index](${rel(f, 'REPOSITORY_INDEX.md')})`, '', ...lines].join('\n').replace(/\n{3,}/g, '\n\n')}\n`]); return f; };
+  const emit = (name, title, intro, lines) => { const f = `${DIR}/${name}`; outs.push([f, `${[HEADER, `# ${title}`, '', intro, '', NOTE, `[All specialized indexes](${rel(f, `${DIR}/README.md`)}) · [The book](${rel(f, 'BOOK.md')}) · [Master index](${rel(f, 'REPOSITORY_INDEX.md')})`, '', ...lines].join('\n').replace(/\n{3,}/g, '\n\n')}\n`]); return f; };
   const byPath = new Map(index.files.map(e => [e.path, e]));
   const live = index.files.filter(e => !FROZEN.test(e.path));
   const pTitle = Object.fromEntries(PROJECTS.map(p => [p[0], p[1]]));
@@ -217,7 +217,7 @@ export function renderSpecialized(root, index, PROJECTS) {
     const dir = 'artifacts/research/founder-moonshot-literal-corpus'; const f = `${DIR}/MOONSHOTS-890.md`;
     const shards = fs.readdirSync(path.join(root, dir)).filter(x => /^founder-moonshots-\d+-\d+\.json$/.test(x)).sort();
     const refs = new Map();
-    for (const [p, t] of text) { if (p.startsWith(dir) || p.startsWith('docs/index/') || p.startsWith('docs/projects/') || p.startsWith('artifacts/repository-index/')) continue; const ids = uniq([...t.matchAll(/founder-moonshot-(\d{4})/g)].map(m => Number(m[1]))).filter(n => n >= 1 && n <= 890); for (const n of ids) push(refs, n, p); const e = byPath.get(p); if (e && ids.length) for (const n of ids) credit(e, 'ideas', n); }
+    for (const [p, t] of text) { if (p.startsWith(dir) || p.startsWith('docs/index/') || p.startsWith('book/')||p==='BOOK.md' || p.startsWith('artifacts/repository-index/')) continue; const ids = uniq([...t.matchAll(/founder-moonshot-(\d{4})/g)].map(m => Number(m[1]))).filter(n => n >= 1 && n <= 890); for (const n of ids) push(refs, n, p); const e = byPath.get(p); if (e && ids.length) for (const n of ids) credit(e, 'ideas', n); }
     const L = []; let total = 0; const titles = new Map();
     for (const s of shards) {
       const j = JSON.parse(fs.readFileSync(path.join(root, dir, s), 'utf8'));
@@ -328,7 +328,7 @@ export function renderSpecialized(root, index, PROJECTS) {
   {
     const f = `${DIR}/README.md`; const have = new Set(outs.map(o => base(o[0])));
     const row = (file, q, what) => (have.has(file) ? `| [${file.replace(/\.md$/, '')}](${file}) | ${q} | ${what} |` : null);
-    const L = [HEADER, '# Specialized indexes', '', NOTE, `Lookup tables extracted directly from the source and corpus. Each answers one kind of question. [Atlas](${rel(f, 'docs/projects/ATLAS.md')}) · [Projects](${rel(f, 'docs/projects/README.md')}) · [Master index](${rel(f, 'REPOSITORY_INDEX.md')})`, '',
+    const L = [HEADER, '# Specialized indexes', '', NOTE, `Lookup tables extracted directly from the source and corpus. Each answers one kind of question. [The book](${rel(f, 'BOOK.md')}) · [Master index](${rel(f, 'REPOSITORY_INDEX.md')})`, '',
       '| Index | Question it answers | Contents |', '|---|---|---|',
       row('SYMBOLS-AZ-A-C.md', 'Where is function or constant X defined?', `${sortedSyms.length} exported names A–Z in six pages: ${azGroups.map(([l]) => `[${l}](SYMBOLS-AZ-${l}.md)`).join(' ')}`),
       `| Symbols by family | What does module X export, import, and who uses it? | ${fams.filter(x => have.has(base(symFile(x)))).map(x => `[${x.replace(/^\d+\. /, '')}](${base(symFile(x))})`).join(' · ')} |`,

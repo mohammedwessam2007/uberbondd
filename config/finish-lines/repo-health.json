@@ -1,0 +1,107 @@
+{
+  "id": "repo-health",
+  "title": "A repository that stays organised",
+  "rank": 9,
+  "state": "next",
+  "finish": "Main is green, no zombie pull requests or robot issues, a new chat starts from one short page, and the repo is private.",
+  "today": "Every file is explained in this book, every branch is listed, and 14 stranded branches were brought home. Still open: 119 pull requests, 128 issues, two failing startup tests, and startup files that load about 25 documents into every chat.",
+  "evidence": [
+    "docs/index/branches/README.md",
+    "docs/audits/LOOSE_ENDS_2026-12-22.md"
+  ],
+  "kill": "Do not move source files into folders. About 3,000 import paths and 518 unmerged branches depend on where they are.",
+  "programs": [
+    "repository-book",
+    "brain-memory",
+    "handoffs-checkpoints",
+    "phoenix",
+    "readiness-audits",
+    "self-maintainer",
+    "assistant-integrations",
+    "platform-deploy",
+    "core-platform",
+    "data-stores"
+  ],
+  "home": [
+    "scripts/repository-book.mjs",
+    "scripts/repository-index.mjs",
+    "scripts/repository-find.mjs",
+    "config/finish-lines"
+  ],
+  "check": "tests/repository-index.test.mjs",
+  "steps": [
+    {
+      "id": "r1",
+      "do": "Index every file, branch, pull request and issue.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-22",
+        "proof": "commit 64f1388de; docs/index/branches/README.md"
+      }
+    },
+    {
+      "id": "r2",
+      "do": "Merge stranded projects that fit without a fight.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-22",
+        "proof": "14 merge commits on ccr-f573ab66-v7c374"
+      }
+    },
+    {
+      "id": "r3",
+      "do": "Say yes to merging this branch into main.",
+      "who": "you",
+      "min": 2,
+      "needs": "merge to main"
+    },
+    {
+      "id": "r4",
+      "do": "Make the repository private.",
+      "who": "you",
+      "min": 2
+    },
+    {
+      "id": "r5",
+      "do": "Say yes to closing the pull requests and issues listed in docs/audits/LOOSE_ENDS_2026-12-22.md.",
+      "who": "you",
+      "min": 5,
+      "needs": "closing on GitHub"
+    },
+    {
+      "id": "r6",
+      "do": "Close them with a one-line reason each.",
+      "who": "agent",
+      "after": [
+        "r3",
+        "r5"
+      ]
+    },
+    {
+      "id": "r7",
+      "do": "Cut the startup imports to the 18 the tests expect; keep the rest one click away.",
+      "who": "agent",
+      "after": [
+        "r3"
+      ],
+      "needs": "your yes, it edits CLAUDE.md"
+    },
+    {
+      "id": "r8",
+      "do": "Take the small safety fixes out of the October stack, one tested change at a time.",
+      "who": "agent",
+      "after": [
+        "r3"
+      ]
+    },
+    {
+      "id": "r9",
+      "do": "Pause the robot that opens a new \"finite completion\" issue on every push.",
+      "who": "agent",
+      "after": [
+        "r5"
+      ],
+      "needs": "label on issue 604"
+    }
+  ]
+}

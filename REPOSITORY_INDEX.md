@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**5084 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**5934 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -18,28 +18,28 @@
 | Folder | Files | What it holds |
 |---|---:|---|
 | [Repository root](docs/index/ROOT.md) | 43 | Entry points, constitutions, server/worker processes and platform manifests. |
-| [src/ — source modules](docs/index/SRC.md) | 1147 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
-| [tests/ — test suite](docs/index/TESTS.md) | 1414 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
-| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 406 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
-| [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 763 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
-| [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 710 | JSON registries, receipts, research corpora and recovered history. |
-| [config/](docs/index/CONFIG.md) | 59 | Checked-in configuration and registries read by src and scripts. |
+| [src/ — source modules](docs/index/SRC.md) | 1175 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
+| [tests/ — test suite](docs/index/TESTS.md) | 1452 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
+| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 444 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
+| [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 834 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
+| [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
+| [config/](docs/index/CONFIG.md) | 73 | Checked-in configuration and registries read by src and scripts. |
 | [api/](docs/index/API.md) | 18 | Serverless route handlers (Vercel-style). |
-| [public/](docs/index/PUBLIC.md) | 36 | Browser assets: command center, admin and constellation UI. |
+| [public/](docs/index/PUBLIC.md) | 47 | Browser assets: command center, admin and constellation UI. |
 | [ops/](docs/index/OPS.md) | 76 | Host installation, systemd units and operator shell scripts for the self-hosted stack. |
 | [open router/](docs/index/OPEN-ROUTER.md) | 108 | Frontier-Max / Infinite Opus canon folder (numbered documents and reference code). |
 | [library/](docs/index/LIBRARY.md) | 18 | UberMind grand library: manifests, founder 52-concept sources, project-instruction copies. |
 | [lite/](docs/index/LITE.md) | 35 | Standalone "cash engine lite" app. Do not touch without a separately justified mission. |
-| [.github/](docs/index/GITHUB.md) | 35 | CI workflows and their runtime helpers. |
-| [.claude/](docs/index/CLAUDE.md) | 43 | Claude Code project instructions, skills, agents and settings. |
+| [.github/](docs/index/GITHUB.md) | 56 | CI workflows and their runtime helpers. |
+| [.claude/](docs/index/CLAUDE.md) | 65 | Claude Code project instructions, skills, agents and settings. |
 | [services/](docs/index/SERVICES.md) | 23 | Separately deployed small services (UberWarm callbacks, Neon functions). |
 | [migrations/](docs/index/MIGRATIONS.md) | 23 | SQL schema migrations. |
-| [Other top-level directories](docs/index/OTHER.md) | 127 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
+| [Other top-level directories](docs/index/OTHER.md) | 680 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
 
 ## 3. Understand, then look up
 
-- **Whole system on one page:** [`docs/projects/ATLAS.md`](docs/projects/ATLAS.md) — every project explained, dependencies, wiring, timeline.
-- **One project:** [`docs/projects/README.md`](docs/projects/README.md) — 76 context pages.
+- **The book:** [`BOOK.md`](BOOK.md) — start here. 87 chapters: what each program is, how it works, every function explained, and what is left to ship.
+- **How the programs connect:** [`book/CONNECTIONS.md`](book/CONNECTIONS.md) — dependencies, wiring, timeline.
 - **Exact lookups:** [`docs/index/specialized/README.md`](docs/index/specialized/README.md) — a function, URL, environment variable, table, job, external host, founder idea by number, canon concept or date.
 - **Outside main:** [`docs/index/branches/README.md`](docs/index/branches/README.md) — every remote branch, projects that were never merged, pull requests and issues.
 - **Search all of it at once:** `npm run repo:find -- <words>` covers files, code symbols, file text, unmerged branches, pull requests and issues. It reads files live, so it is never stale.
@@ -50,24 +50,24 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 
 | Domain | Files | Scope |
 |---|---:|---|
-| [North Star and life systems](docs/index/DOMAINS.md#north-star-and-life-systems) | 166 | Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models. |
+| [North Star and life systems](docs/index/DOMAINS.md#north-star-and-life-systems) | 167 | Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models. |
 | [UberMind doctrine and library](docs/index/DOMAINS.md#ubermind-doctrine-and-library) | 67 | UberMind constitutions V4-V10, the Omega46-52 resident cards, the founder 52-concept sources and the grand library archives. |
-| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 389 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
+| [Continuity, memory and handoffs](docs/index/DOMAINS.md#continuity-memory-and-handoffs) | 412 | Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery. |
 | [History and forensics](docs/index/DOMAINS.md#history-and-forensics) | 280 | Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineage, archived ZIPs and legacy root documents. |
-| [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 274 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
-| [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 380 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
-| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 755 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
-| [Capability Genome, skills and Wallbreaker](docs/index/DOMAINS.md#capability-genome-skills-and-wallbreaker) | 207 | World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner. |
-| [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 372 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
-| [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 158 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |
-| [Governance, authority and proof](docs/index/DOMAINS.md#governance-authority-and-proof) | 172 | OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law. |
-| [Email infrastructure and warmup](docs/index/DOMAINS.md#email-infrastructure-and-warmup) | 296 | UberWarm/UberWarm2, Winnr, UberMail, UberDoso, DNS and domain/mailbox fleet, placement and reputation. |
-| [Outreach and distribution](docs/index/DOMAINS.md#outreach-and-distribution) | 326 | Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS. |
-| [Commerce, payments and economics](docs/index/DOMAINS.md#commerce-payments-and-economics) | 329 | Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine. |
-| [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 130 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
-| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 512 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
-| [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 107 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 164 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 298 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
+| [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 381 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
+| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 809 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
+| [Capability Genome, skills and Wallbreaker](docs/index/DOMAINS.md#capability-genome-skills-and-wallbreaker) | 233 | World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner. |
+| [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 374 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
+| [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 186 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |
+| [Governance, authority and proof](docs/index/DOMAINS.md#governance-authority-and-proof) | 174 | OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law. |
+| [Email infrastructure and warmup](docs/index/DOMAINS.md#email-infrastructure-and-warmup) | 297 | UberWarm/UberWarm2, Winnr, UberMail, UberDoso, DNS and domain/mailbox fleet, placement and reputation. |
+| [Outreach and distribution](docs/index/DOMAINS.md#outreach-and-distribution) | 334 | Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS. |
+| [Commerce, payments and economics](docs/index/DOMAINS.md#commerce-payments-and-economics) | 373 | Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine. |
+| [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 144 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
+| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 658 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
+| [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 122 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 625 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

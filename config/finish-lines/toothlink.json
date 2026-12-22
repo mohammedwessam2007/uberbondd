@@ -1,0 +1,34 @@
+{
+  "id": "toothlink",
+  "title": "ToothLink",
+  "rank": 14,
+  "state": "later",
+  "finish": "Layout E or D chosen from measurements of the real parts.",
+  "today": "Paper study and 3D viewer done. The only confirmed fact about the real unit is working audio at about 20 mm thick.",
+  "evidence": [
+    "docs/research/toothlink/README.md"
+  ],
+  "kill": "Use the fallback layout B if the driver stack does not fit.",
+  "programs": [
+    "toothlink"
+  ],
+  "home": [
+    "docs/research/toothlink"
+  ],
+  "steps": [
+    {
+      "id": "t1",
+      "do": "Print the full-size plan, place the real parts on it, and measure the charger column.",
+      "who": "you",
+      "min": 30
+    },
+    {
+      "id": "t2",
+      "do": "Update the height model with those numbers and name the winner.",
+      "who": "agent",
+      "after": [
+        "t1"
+      ]
+    }
+  ]
+}

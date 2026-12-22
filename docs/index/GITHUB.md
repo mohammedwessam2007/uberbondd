@@ -6,7 +6,7 @@ CI workflows and their runtime helpers.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**35 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**56 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -17,8 +17,8 @@ CI workflows and their runtime helpers.
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 11
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 2
 - [Outreach and distribution](#outreach-and-distribution) — 1
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 1
-- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 7
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 21
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 8
 
 ## UberMind doctrine and library
 
@@ -70,6 +70,26 @@ CI workflows and their runtime helpers.
 
 ## Commerce, payments and economics
 
+- [`.github/agents/wealth-swarm-a01-strategy-tournament.agent.md`](../../.github/agents/wealth-swarm-a01-strategy-tournament.agent.md) — A01 / 20: FIRST-CASH WAR ROOM _(matched by name only)_
+- [`.github/agents/wealth-swarm-a02-buyer-signal-lab.agent.md`](../../.github/agents/wealth-swarm-a02-buyer-signal-lab.agent.md) — A02 / 20: BUYER PROBLEM FORENSICS _(matched by name only)_
+- [`.github/agents/wealth-swarm-a03-prospect-evidence.agent.md`](../../.github/agents/wealth-swarm-a03-prospect-evidence.agent.md) — A03 / 20: LAWFUL PROSPECT INTELLIGENCE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a04-quality-proof.agent.md`](../../.github/agents/wealth-swarm-a04-quality-proof.agent.md) — A04 / 20: DEFECT PROOF LAB _(matched by name only)_
+- [`.github/agents/wealth-swarm-a05-delivery-experience.agent.md`](../../.github/agents/wealth-swarm-a05-delivery-experience.agent.md) — A05 / 20: DELIVERABLE EXPERIENCE ENGINE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a06-outreach-creative.agent.md`](../../.github/agents/wealth-swarm-a06-outreach-creative.agent.md) — A06 / 20: FOUNDER-APPROVED OUTREACH CREATIVE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a07-distribution-safety.agent.md`](../../.github/agents/wealth-swarm-a07-distribution-safety.agent.md) — A07 / 20: DISTRIBUTION TRUST & SENDER HEALTH _(matched by name only)_
+- [`.github/agents/wealth-swarm-a08-partner-commercial.agent.md`](../../.github/agents/wealth-swarm-a08-partner-commercial.agent.md) — A08 / 20: WHITE-LABEL PARTNER ENGINE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a09-payments-eligibility.agent.md`](../../.github/agents/wealth-swarm-a09-payments-eligibility.agent.md) — A09 / 20: EGYPT PAYMENT RAIL & LEGAL TRUTH _(matched by name only)_
+- [`.github/agents/wealth-swarm-a10-money-integrity.agent.md`](../../.github/agents/wealth-swarm-a10-money-integrity.agent.md) — A10 / 20: REALITY-PROOF MONEY LEDGER _(matched by name only)_
+- [`.github/agents/wealth-swarm-a11-delivery-operations.agent.md`](../../.github/agents/wealth-swarm-a11-delivery-operations.agent.md) — A11 / 20: ONE-DAY DELIVERY FACTORY _(matched by name only)_
+- [`.github/agents/wealth-swarm-a12-apify-readiness.agent.md`](../../.github/agents/wealth-swarm-a12-apify-readiness.agent.md) — A12 / 20: APIFY STORE COMMERCIAL GATE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a13-inbound-channels.agent.md`](../../.github/agents/wealth-swarm-a13-inbound-channels.agent.md) — A13 / 20: NON-EMAIL BUYER ROUTES _(matched by name only)_
+- [`.github/agents/wealth-swarm-a14-profit-calibration.agent.md`](../../.github/agents/wealth-swarm-a14-profit-calibration.agent.md) — A14 / 20: CASH CONTRIBUTION ECONOMIST _(matched by name only)_
+- [`.github/agents/wealth-swarm-a15-retention-mechanisms.agent.md`](../../.github/agents/wealth-swarm-a15-retention-mechanisms.agent.md) — A15 / 20: RENEWAL & COMPOUNDING ENGINE _(matched by name only)_
+- [`.github/agents/wealth-swarm-a16-economic-invention.agent.md`](../../.github/agents/wealth-swarm-a16-economic-invention.agent.md) — A16 / 20: BLACK-SWAN COMMERCIAL INVENTION _(matched by name only)_
+- [`.github/agents/wealth-swarm-a17-vertical-tournament.agent.md`](../../.github/agents/wealth-swarm-a17-vertical-tournament.agent.md) — A17 / 20: VERTICAL PIVOT TOURNAMENT _(matched by name only)_
+- [`.github/agents/wealth-swarm-a18-owner-minutes.agent.md`](../../.github/agents/wealth-swarm-a18-owner-minutes.agent.md) — A18 / 20: FOUNDER MINUTE DESTRUCTION _(matched by name only)_
+- [`.github/agents/wealth-swarm-a19-independent-redteam.agent.md`](../../.github/agents/wealth-swarm-a19-independent-redteam.agent.md) — A19 / 20: INDEPENDENT ADVERSARIAL TRIBUNAL _(matched by name only)_
+- [`.github/agents/wealth-swarm-a20-swarm-integrator.agent.md`](../../.github/agents/wealth-swarm-a20-swarm-integrator.agent.md) — A20 / 20: SOVEREIGN SWARM INTEGRATOR _(matched by name only)_
 - [`.github/workflows/lite-audits.yml`](../../.github/workflows/lite-audits.yml) — 30-minute scheduled workflow for Cash Engine Lite audits that also pulses a Supabase heartbeat continuity function. · **Use:** keep lite audit loop and continuity heartbeat running
 
 ## Sovereign infrastructure and runtime
@@ -77,6 +97,7 @@ CI workflows and their runtime helpers.
 - [`copilot-instructions.md`](../../.github/copilot-instructions.md) — Copilot compatibility pointer to AI_START_HERE, AGENTS, universal context protocol and brain/context-universe commands. · **Use:** bootstrap GitHub Copilot into canonical context
 - [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) — CI workflow on main and PRs running npm run check and a browser job with Playwright download skipped. · **Use:** baseline deterministic and browser test gate
 - [`.github/workflows/free-runtime-burst.yml`](../../.github/workflows/free-runtime-burst.yml) — Dispatch workflow running a bounded number of logical jobs and posting to a one-run callback URL/nonce from the free runtime coordinator. · **Use:** burst compute on free GitHub runners
+- [`.github/workflows/neu205-codex-v11.yml`](../../.github/workflows/neu205-codex-v11.yml) — NEU205 code-only validation _(matched by name only)_
 - [`.github/workflows/runtime/vercel-sandbox-client.mjs`](../../.github/workflows/runtime/vercel-sandbox-client.mjs) — REST client for Vercel Sandbox with OIDC claim decoding. · **Use:** run candidate verification inside Vercel sandboxes
 - [`.github/workflows/runtime/vercel-sandbox-worker.mjs`](../../.github/workflows/runtime/vercel-sandbox-worker.mjs) — Sandbox worker applying a code change set and running the sandbox verifier with sanitized PATH/HOME and no forwarded credentials. · **Use:** verify autonomous changes in isolation
 - [`.github/workflows/uberlit-free-runtime.yml`](../../.github/workflows/uberlit-free-runtime.yml) — Five-minute and dispatch-triggered workflow running the free runtime witness script. · **Use:** witness UberLit free runtime mesh liveness

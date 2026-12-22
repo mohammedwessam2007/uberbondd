@@ -1,0 +1,82 @@
+{
+  "id": "wave25-checker",
+  "title": "\"Am I in Wave 25?\" Arabic checker",
+  "rank": 15,
+  "state": "idea",
+  "due": "2027-02-01",
+  "finish": "The page is live, 30 accounting firms have seen it, and at least 3 have asked for the paid follow-up.",
+  "today": "Nothing is built. The threshold and deadline are confirmed on zatca.gov.sa: VAT revenue above SAR 187,500 in any year 2022-2025, integration by 1 Feb 2027. No Arabic change-monitor was found in a shallow search.",
+  "evidence": [
+    "docs/audits/2026-12-02-full-history-audit/money-sweep/FINAL_LIST.md",
+    "docs/audits/2026-12-02-full-history-audit/money-sweep/VERIFIED.md"
+  ],
+  "kill": "Stop if fewer than 100 people use it or fewer than 3 firms show interest by 1 Feb 2027.",
+  "programs": [
+    "green-lane",
+    "economic-engines"
+  ],
+  "home": [
+    "src/global-policy-evidence.mjs"
+  ],
+  "check": "tests/global-policy-evidence.test.mjs",
+  "steps": [
+    {
+      "id": "w1",
+      "do": "Re-read the official ZATCA Wave 25 page and store the rule, date and quote as a dated evidence file.",
+      "who": "agent"
+    },
+    {
+      "id": "w2",
+      "do": "Build the one-page Arabic/English checker: four yearly revenue inputs, answer, deadline countdown, plain next steps, source link. No data leaves the phone.",
+      "who": "agent",
+      "after": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w3",
+      "do": "Test the rule at the exact threshold, with missing years and with Arabic digits.",
+      "who": "agent",
+      "after": [
+        "w2"
+      ]
+    },
+    {
+      "id": "w4",
+      "do": "Prepare the paid follow-up: what a firm gets, price, and the Contra project text.",
+      "who": "agent",
+      "after": [
+        "w1"
+      ]
+    },
+    {
+      "id": "w5",
+      "do": "Say yes to publishing the page on a free host.",
+      "who": "you",
+      "min": 3,
+      "after": [
+        "w3"
+      ],
+      "needs": "publishing"
+    },
+    {
+      "id": "w6",
+      "do": "Pick 30 Saudi accounting firms from public directories and draft one short Arabic message each, for approval. Check Saudi PDPL limits on cold contact first.",
+      "who": "agent",
+      "after": [
+        "w4"
+      ]
+    },
+    {
+      "id": "w7",
+      "do": "Approve, edit or reject the 30 drafts.",
+      "who": "you",
+      "min": 20,
+      "after": [
+        "w5",
+        "w6"
+      ],
+      "needs": "outreach"
+    }
+  ]
+}

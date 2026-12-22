@@ -1,0 +1,124 @@
+{
+  "id": "money-line",
+  "title": "Proof-first website defect reports",
+  "rank": 2,
+  "state": "now",
+  "finish": "One stranger pays through Contra and accepts the delivered report.",
+  "today": "The full chain is connected and tested without sending: crawl, second probe, eligibility, send gates, reply handling, opt-out, payment step. Since the defect engine was joined, nothing has been sent. Earlier, three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.",
+  "evidence": [
+    "docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md",
+    "docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md",
+    "tests/pipeline-verified-defect-e2e.test.mjs"
+  ],
+  "kill": "Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.",
+  "programs": [
+    "inquiry-audit-product",
+    "outreach",
+    "winnr",
+    "uberwarm",
+    "uberreach-uberoutbound",
+    "reply-closing",
+    "offers-fulfilment",
+    "revenue-payments",
+    "revenue-constellation",
+    "first-cash",
+    "prospecting-leadgen",
+    "inboxes-placement",
+    "dns-domains",
+    "client-engagements",
+    "distribution-os",
+    "money-hunts"
+  ],
+  "home": [
+    "src/pipeline.mjs",
+    "src/verified-defect-evidence.mjs",
+    "src/contra-payment-step.mjs",
+    "actors/verified-inquiry-defects",
+    "scripts/agency-leak-scan.mjs"
+  ],
+  "check": "tests/pipeline-verified-defect-e2e.test.mjs",
+  "steps": [
+    {
+      "id": "m1",
+      "do": "Feed the second-probe defect engine into the outreach pipeline.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-03",
+        "proof": "commit 89616d8; tests/pipeline-verified-defect-e2e.test.mjs"
+      }
+    },
+    {
+      "id": "m2",
+      "do": "Attach a ready Contra payment step after a yes or a price question.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-03",
+        "proof": "tests/contra-payment-step.test.mjs"
+      }
+    },
+    {
+      "id": "m3",
+      "do": "Fix opt-out handling in English and Arabic.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-03",
+        "proof": "tests/inbound-classify-optout.test.mjs"
+      }
+    },
+    {
+      "id": "m4",
+      "do": "Say yes to a read-only check of 40 public business sites, robots rules respected.",
+      "who": "you",
+      "min": 2,
+      "needs": "probing third-party sites"
+    },
+    {
+      "id": "m5",
+      "do": "Run the 40-site sample and put every claimed defect on one page with a 30-second way to check each.",
+      "who": "agent",
+      "after": [
+        "m4"
+      ]
+    },
+    {
+      "id": "m6",
+      "do": "Mark each defect real or not real.",
+      "who": "you",
+      "min": 20,
+      "after": [
+        "m5"
+      ]
+    },
+    {
+      "id": "m7",
+      "do": "Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep the best rules and retire the rest.",
+      "who": "agent"
+    },
+    {
+      "id": "m8",
+      "do": "Log in to Contra and confirm payout to your bank works.",
+      "who": "you",
+      "min": 15
+    },
+    {
+      "id": "m9",
+      "do": "Recheck Winnr mailbox health and warm-up.",
+      "who": "agent",
+      "after": [
+        "m6"
+      ]
+    },
+    {
+      "id": "m10",
+      "do": "Approve the first 10 messages.",
+      "who": "you",
+      "min": 15,
+      "after": [
+        "m6",
+        "m8",
+        "m9"
+      ],
+      "needs": "outreach"
+    }
+  ]
+}

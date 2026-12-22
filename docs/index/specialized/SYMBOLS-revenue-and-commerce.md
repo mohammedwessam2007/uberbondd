@@ -2,11 +2,11 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (588 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (648 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## Revenue and payments (umbrella)
 
@@ -68,6 +68,13 @@ Compiles accounting journal proposals and export batches classified by source tr
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (0):** no non-test file
 - **Tests (1):** [`accounting-ledger-export-contract`](../../../tests/accounting-ledger-export-contract.test.mjs)
+
+### [`src/apify-ppe-billing.mjs`](../../../src/apify-ppe-billing.mjs)
+
+- **Functions (1):** `apifyPayPerEventBilling({ pricingInfo, charge, maxChargeableWithinLimit…)`
+- **Constants and re-exports (2):** `APIFY_PPE_BILLING_VERSION` · `VERIFIED_FINDING_EVENT`
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/billing-webhook-boundary.mjs`](../../../src/billing-webhook-boundary.mjs)
 
@@ -142,7 +149,7 @@ Registry of payment rails with dated status for an Egypt-resident founder; class
 - **Functions (1):** `classifyRail(text)`
 - **Constants and re-exports (3):** `MONEY_ENTRY_RAILS_VERSION` · `RAIL_STATUSES` · `RAILS`
 - **Imported by (1):** [`machiavelli-scoreboard`](../../../scripts/machiavelli-scoreboard.mjs)
-- **Tests (1):** [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
+- **Tests (2):** [`commercialization-money-integrity`](../../../tests/commercialization-money-integrity.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
 
 ### [`src/payment-compression.mjs`](../../../src/payment-compression.mjs)
 
@@ -290,11 +297,11 @@ Receivables command compiler, provider event normalization and folding, retry pl
 
 Hash-chained ledger separating simulated, paper, realized trading, collected receipts and cleared contribution profit; rewrites money claims to the supported tier **Use:** stop confusion between simulated and cleared money
 
-- **Functions (5):** `evidenceProblems(tier, evidence = {}, { amountCents = null } = {})` · `appendRealityEntry(ledger = [], { tier, mechanismId, amountCents, …)` · `verifyRealityChain(ledger = [])` · `summarizeReality(ledger = [])` · `checkMoneyClaim(ledger, { mechanismId, claimedTier = 'CLEARED_C…)`
+- **Functions (5):** `evidenceProblems(tier, evidence = {}, { amountCents = null, veri…)` · `appendRealityEntry(ledger = [], { tier, mechanismId, amountCents, …)` · `verifyRealityChain(ledger = [], providerAuthority = {})` · `summarizeReality(ledger = [], providerAuthority = {})` · `checkMoneyClaim(ledger, { mechanismId, claimedTier = 'CLEARED_C…)`
 - **Constants and re-exports (2):** `REVENUE_REALITY_LEDGER_VERSION` · `REALITY_TIERS`
 - **Imports (2):** [`lead-path-sprint-fulfillment`](../../../src/lead-path-sprint-fulfillment.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (1):** [`machiavelli-scoreboard`](../../../scripts/machiavelli-scoreboard.mjs)
-- **Tests (1):** [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
+- **Tests (2):** [`commercialization-money-integrity`](../../../tests/commercialization-money-integrity.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
 
 ## Revenue Singularity, Constellation and G-SPOT
 
@@ -514,7 +521,7 @@ Lead-path sprint SKU, price and states with canonical payment truth validation b
 - **Constants and re-exports (4):** `LEAD_PATH_SPRINT_FULFILLMENT_VERSION` · `LEAD_PATH_SPRINT_PRICE` · `LEAD_PATH_SPRINT_SKU` · `LEAD_PATH_SPRINT_STATES`
 - **Imports (2):** [`service-fulfillment`](../../../src/service-fulfillment.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (6):** [`frontier-surface-doctor`](../../../scripts/frontier-surface-doctor.mjs), [`first-cash-canary-packet-core`](../../../src/first-cash-canary-packet-core.mjs), [`first-cash-fulfillment-runtime`](../../../src/first-cash-fulfillment-runtime.mjs), [`first-cash-prospect-completion`](../../../src/first-cash-prospect-completion.mjs), [`founder-command-center`](../../../src/founder-command-center.mjs), [`revenue-reality-ledger`](../../../src/revenue-reality-ledger.mjs)
-- **Tests (9):** [`first-cash-canary-packet`](../../../tests/first-cash-canary-packet.test.mjs), [`first-cash-prospect-completion`](../../../tests/first-cash-prospect-completion.test.mjs), [`founder-command-center`](../../../tests/founder-command-center.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs), [`night-convergence-runtime`](../../../tests/night-convergence-runtime.test.mjs), [`night-payment-customer-binding`](../../../tests/night-payment-customer-binding.test.mjs), …
+- **Tests (10):** [`commercialization-money-integrity`](../../../tests/commercialization-money-integrity.test.mjs), [`first-cash-canary-packet`](../../../tests/first-cash-canary-packet.test.mjs), [`first-cash-prospect-completion`](../../../tests/first-cash-prospect-completion.test.mjs), [`founder-command-center`](../../../tests/founder-command-center.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs), [`night-convergence-runtime`](../../../tests/night-convergence-runtime.test.mjs), …
 
 ### [`src/offer-compiler.mjs`](../../../src/offer-compiler.mjs)
 
@@ -550,8 +557,9 @@ Data product where findings are re-verified at sale and only reproducing finding
 
 - **Functions (4):** `makeFinding({ subject, subjectKey = subject, code, claimKey…)` · `reverifyFinding(finding, verifier, { now = ()` · `settleFindingsSale({ buyerId, findings, verifier, pricePerVerified…)` · `defectSurvival(observations, { bucketsDays = [0, 7, 30, 90] } …)`
 - **Constants and re-exports (2):** `SELF_VERIFYING_FINDINGS_VERSION` · `VERIFICATION_OUTCOMES`
+- **Imports (1):** [`charge-reservations`](../../../src/charge-reservations.mjs)
 - **Imported by (2):** [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs)
-- **Tests (1):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs)
+- **Tests (2):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/service-fulfillment.mjs`](../../../src/service-fulfillment.mjs)
 
@@ -610,7 +618,7 @@ Per capital level, picks portfolio of profit engines maximizing risk-adjusted mo
 - **Functions (2):** `riskAdjustedMonthly(candidate, { probabilityWeight = true } = {})` · `allocateCapital({ candidates, levels = CAPITAL_LEVELS, founderH…)`
 - **Constants and re-exports (2):** `CAPITAL_ALLOCATION_VERSION` · `CAPITAL_LEVELS`
 - **Imported by (1):** [`machiavelli-scoreboard`](../../../scripts/machiavelli-scoreboard.mjs)
-- **Tests (1):** [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
+- **Tests (2):** [`commercialization-money-integrity`](../../../tests/commercialization-money-integrity.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
 
 ### [`src/capital-allocator.mjs`](../../../src/capital-allocator.mjs)
 
@@ -621,6 +629,13 @@ Ranks measured opportunities for allocation but returns DO_NOT_ALLOCATE without 
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (1):** [`job-handlers`](../../../src/job-handlers.mjs)
 - **Tests (1):** [`adapter-capital`](../../../tests/adapter-capital.test.mjs)
+
+### [`src/commercialization/swarm-admission-gate.mjs`](../../../src/commercialization/swarm-admission-gate.mjs)
+
+- **Functions (2):** `validateSwarmManifest(manifest)` · `evaluateSwarmAdmission({manifest,receipts={},redTeamVerdict=null,opera…)`
+- **Constants and re-exports (1):** `SWARM_ID_PREFIX`
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`swarm-admission-gate`](../../../tests/swarm-admission-gate.test.mjs)
 
 ### [`src/economic-feedback-allocator.mjs`](../../../src/economic-feedback-allocator.mjs)
 
@@ -906,8 +921,8 @@ Bridges inquiry coherence findings to self-verifying sellable findings with clai
 - **Functions (5):** `claimKeyOf(finding)` · `canonicalSiteKey(website)` · `sellableFindingsFromProbe(receipt)` · `inquiryReprobeVerifier({ probe })` · `runVerifiedDefectsSale({ buyerId, websites, probe, verifyProbe = probe…)`
 - **Constants and re-exports (1):** `INQUIRY_FINDINGS_VERSION`
 - **Imports (1):** [`self-verifying-findings`](../../../src/self-verifying-findings.mjs)
-- **Imported by (2):** [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`verified-defect-evidence`](../../../src/verified-defect-evidence.mjs)
-- **Tests (1):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs)
+- **Imported by (4):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`verified-defect-evidence`](../../../src/verified-defect-evidence.mjs)
+- **Tests (2):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs)
 
@@ -916,8 +931,8 @@ Analyzes fetched HTML for contradictions between header phones, tel links, JSON-
 - **Functions (11):** `decodeEntities(value)` · `visibleText(html)` · `normalizeTelHref(href)` · `phonesInText(text)` · `diagnoseJsonLd(body, error)` · `schemaDeclaresAlwaysOpen(entities)` · `extractInquirySurface({ url, html, fetchedAt = null, status = null } …)` · `nearMissTypo(a, b)` · `analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne…)` · `compileCoherenceSnapshot({ analysis, observedAt, preparedFor = null } = …)` · `formatNanp(key)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_COHERENCE_VERSION` · `FINDING_CLASSES`
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
-- **Imported by (2):** [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
-- **Tests (2):** [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs), [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs)
+- **Imported by (6):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`declared-number-reconciliation`](../../../src/declared-number-reconciliation.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Tests (4):** [`declared-number-reconciliation`](../../../tests/declared-number-reconciliation.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs), [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs)
 
@@ -925,19 +940,32 @@ Read-only public fetcher: GET only, robots.txt honored, public-address guard, sa
 
 - **Functions (3):** `robotsDisallows(robotsText, path)` · `inquiryLinks(html, baseUrl, limit)` · `probeInquiryPath({ website, business = null, maxPages = 5, witne…)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_PROBE_VERSION` · `PROBE_USER_AGENT`
-- **Imports (2):** [`security`](../../../src/security.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs)
-- **Imported by (4):** [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`pipeline`](../../../src/pipeline.mjs)
-- **Tests (1):** [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
+- **Imports (4):** [`security`](../../../src/security.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs)
+- **Imported by (8):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`measure-inquiry-cohort`](../../../scripts/measure-inquiry-cohort.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`pipeline`](../../../src/pipeline.mjs)
+- **Tests (2):** [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
 
 ### [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs)
 
 Headless Chromium witness reading tel links after scripts run, confirming static mismatches without clicking or submitting. **Use:** Second witness for call-tracking phone mismatches
 
-- **Functions (2):** `normalizeRuntimeTelLinks(anchors = [])` · `witnessRuntimeTelLinks({ urls = [], settleMs = 4000, launch = options …)`
-- **Constants and re-exports (1):** `INQUIRY_PATH_RUNTIME_WITNESS_VERSION`
-- **Imports (4):** [`resolve-chromium`](../../../src/resolve-chromium.mjs), [`security`](../../../src/security.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs)
-- **Imported by (2):** [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs)
-- **Tests (1):** [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
+- **Functions (2):** `normalizeRuntimeTelLinks(anchors = [])` · `witnessRuntimeTelLinks({ urls = [], settleMs = 1250, signal = null, ma…)`
+- **Constants and re-exports (4):** `INQUIRY_PATH_RUNTIME_WITNESS_VERSION` · `MAX_WITNESS_REQUESTS` · `MAX_WITNESS_INFLIGHT_REQUESTS` · `MAX_WITNESS_RESPONSE_BYTES`
+- **Imports (6):** [`resolve-chromium`](../../../src/resolve-chromium.mjs), [`security`](../../../src/security.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs)
+- **Imported by (3):** [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs)
+- **Tests (4):** [`browser`](../../../tests/browser.test.mjs), [`commercialization-browser-adversarial`](../../../tests/commercialization-browser-adversarial.test.mjs), [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
+
+### [`src/inquiry-probe-budget.mjs`](../../../src/inquiry-probe-budget.mjs)
+
+- **Functions (3):** `boundedSignal(parent, milliseconds)` · `abortable(promise, signal)` · `unobservableProbe(website, reason, elapsedMs = 0)`
+- **Imported by (3):** [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs)
+- **Tests (0):** none import it directly
+
+### [`src/inquiry-public-http.mjs`](../../../src/inquiry-public-http.mjs)
+
+- **Functions (1):** `fetchPublicPinned(input, { method = 'GET', signal, headers = {} }…)`
+- **Imports (2):** [`security`](../../../src/security.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs)
+- **Imported by (3):** [`independent-inquiry-quality`](../../../scripts/independent-inquiry-quality.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Tests (0):** none import it directly
 
 ### [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs)
 
@@ -976,6 +1004,13 @@ Bridge that lets a defect reach the outreach pipeline only if a second independe
 - **Imports (1):** [`inquiry-findings`](../../../src/inquiry-findings.mjs)
 - **Imported by (1):** [`pipeline`](../../../src/pipeline.mjs)
 - **Tests (1):** [`verified-defect-evidence`](../../../tests/verified-defect-evidence.test.mjs)
+
+### [`src/verified-inquiry-report.mjs`](../../../src/verified-inquiry-report.mjs)
+
+- **Functions (1):** `renderInquiryAudit(input = {})`
+- **Constants and re-exports (1):** `AUDIT_REPORT_VERSION`
+- **Imported by (1):** [`render-inquiry-sample`](../../../scripts/render-inquiry-sample.mjs)
+- **Tests (1):** [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs)
 
 ## Client engagements (Powerhouse, Contra, Halfteck)
 
@@ -1158,8 +1193,8 @@ Hash-chained forward paper-trading ledger of committed decisions and marks with 
 
 - **Functions (4):** `verifyPaperChain(chain = [])` · `recordPaperDecision(chain, { strategy, params, positions, quotes, d…)` · `markPaperDecision(chain, { strategy, quotes, markedAt, costBps = …)` · `paperSummary(chain = [])`
 - **Constants and re-exports (1):** `QUANT_PAPER_LEDGER_VERSION`
-- **Imported by (1):** [`machiavelli-scoreboard`](../../../scripts/machiavelli-scoreboard.mjs)
-- **Tests (1):** [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
+- **Imported by (2):** [`quant-paper-ledger-red`](../../../artifacts/wealth-frontier-omega-20261023/quant-paper-ledger-red.mjs), [`machiavelli-scoreboard`](../../../scripts/machiavelli-scoreboard.mjs)
+- **Tests (3):** [`commercialization-money-integrity`](../../../tests/commercialization-money-integrity.test.mjs), [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs), [`quant-paper-exit-chronology`](../../../tests/quant-paper-exit-chronology.test.mjs)
 
 ### [`src/quant-research-protocol.mjs`](../../../src/quant-research-protocol.mjs)
 
@@ -1179,4 +1214,64 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Constants and re-exports (3):** `QUANT_STRATEGIES_VERSION` · `COST_PROFILES` · `HYPOTHESES`
 - **Imported by (1):** [`quant-lab`](../../../scripts/quant-lab.mjs)
 - **Tests (1):** [`machiavelli-quant-lab`](../../../tests/machiavelli-quant-lab.test.mjs)
+
+## Money hunts and hindcasts
+
+### [`actors/definitive-email-verifier/src/address.mjs`](../../../actors/definitive-email-verifier/src/address.mjs)
+
+- **Functions (5):** `loadDisposableDomains(file = new URL('./disposable-domains.txt', impo…)` · `isDisposableDomain(domain, list = loadDisposableDomains()` · `parseAddress(raw)` · `classifyOffline(parsed)` · `dedupeKey(parsed)`
+- **Constants and re-exports (2):** `ROLE_LOCALS` · `FREE_PROVIDERS`
+- **Imported by (1):** [`verify`](../../../actors/definitive-email-verifier/src/verify.mjs)
+- **Tests (1):** [`definitive-email-verifier`](../../../tests/definitive-email-verifier.test.mjs)
+
+### [`actors/definitive-email-verifier/src/sale.mjs`](../../../actors/definitive-email-verifier/src/sale.mjs)
+
+- **Functions (2):** `runVerificationSale({ rows, verifyOptions, pushCharged, pushFree, v…)` · `extractEmails(item, field)`
+- **Imports (1):** [`verify`](../../../actors/definitive-email-verifier/src/verify.mjs)
+- **Imported by (1):** [`main`](../../../actors/definitive-email-verifier/main.mjs)
+- **Tests (1):** [`definitive-email-verifier`](../../../tests/definitive-email-verifier.test.mjs)
+
+### [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs)
+
+- **Functions (4):** `classifyRcptReply({ code, enhanced = '', text = '' })` · `parseReply(lines)` · `smtpProbe({ host, port = 25, heloName, mailFrom, recipien…)` · `smtpReachable(hosts, { port = 25, timeoutMs = 7000, connect =…)`
+- **Constants and re-exports (1):** `RCPT`
+- **Imported by (2):** [`main`](../../../actors/definitive-email-verifier/main.mjs), [`verify`](../../../actors/definitive-email-verifier/src/verify.mjs)
+- **Tests (1):** [`definitive-email-verifier`](../../../tests/definitive-email-verifier.test.mjs)
+
+### [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs)
+
+- **Functions (2):** `verifyRows(rows, { lookupMail, smtpAvailable = true, probe…)` · `summarize(records)`
+- **Constants and re-exports (2):** `VERIFIER_VERSION` · `BILLABLE`
+- **Imports (3):** [`address`](../../../actors/definitive-email-verifier/src/address.mjs), [`dns`](../../../actors/definitive-email-verifier/src/dns.mjs), [`smtp`](../../../actors/definitive-email-verifier/src/smtp.mjs)
+- **Imported by (1):** [`sale`](../../../actors/definitive-email-verifier/src/sale.mjs)
+- **Tests (1):** [`definitive-email-verifier`](../../../tests/definitive-email-verifier.test.mjs)
+
+### [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs)
+
+- **Functions (7):** `titleTokens(title = '')` · `compactActor(item)` · `failShare(actor)` · `dedupeActors(actors)` · `completeness(partitions, defs = DEFINITIONS)` · `enumerationCompleteness(partitions, { minCalibrationTotal = 1000, toler…)` · `analyzeStore(actors, defs = DEFINITIONS, { complete = true }…)`
+- **Constants and re-exports (2):** `DEFINITIONS` · `STORE_OFFSET_CAP`
+- **Imported by (1):** [`apify-breakage-observatory`](../../../scripts/apify-breakage-observatory.mjs)
+- **Tests (1):** [`apify-breakage-observatory`](../../../tests/apify-breakage-observatory.test.mjs)
+
+### [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs)
+
+- **Functions (4):** `buildAuditorChangeRows(rows)` · `fitBackoff(train)` · `evaluate(test, model, { minSkill = 0.05, minLift = 2 } =…)` · `isTrain(uei)`
+- **Imports (1):** [`single-audit-hindcast`](../../../src/single-audit-hindcast.mjs)
+- **Imported by (1):** [`auditor-change-hindcast`](../../../scripts/auditor-change-hindcast.mjs)
+- **Tests (1):** [`auditor-change-hindcast`](../../../tests/auditor-change-hindcast.test.mjs)
+
+### [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs)
+
+- **Functions (3):** `normalizeDeclaration(entries = [])` · `reconcileDeclaredNumbers({ pages = [], declared = [] } = {})` · `renderDeclaredNumberReport(result, { site, checkedAt, label = '', pathDefe…)`
+- **Constants and re-exports (1):** `PATH_DEFECT_CODES`
+- **Imports (1):** [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs)
+- **Imported by (2):** [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs)
+- **Tests (1):** [`declared-number-reconciliation`](../../../tests/declared-number-reconciliation.test.mjs)
+
+### [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs)
+
+- **Functions (8):** `csvRecords(chunks)` · `csvObjects(chunks, columns)` · `normalizeEntityName(name = '')` · `buildFacIndex(generalRows, additionalRows = [])` · `runHindcast({ recipients, index, thresholdUsd = PRE_2024_TH…)` · `summarizeHindcast(flagged, { states, killPrecision = 0.35, thinYi…)` · `facMarketFacts(generalRows, additionalUeis = new Set()` · `nameStateKey(name, state)`
+- **Constants and re-exports (2):** `PRE_2024_THRESHOLD_USD` · `PLACEHOLDER_UEIS`
+- **Imported by (3):** [`auditor-change-hindcast`](../../../scripts/auditor-change-hindcast.mjs), [`single-audit-hindcast`](../../../scripts/single-audit-hindcast.mjs), [`auditor-change-hindcast`](../../../src/auditor-change-hindcast.mjs)
+- **Tests (1):** [`single-audit-hindcast`](../../../tests/single-audit-hindcast.test.mjs)
 

@@ -1,0 +1,63 @@
+{
+  "id": "farm-agent",
+  "title": "Adleya mango orchard agent",
+  "rank": 7,
+  "state": "next",
+  "due": "2027-01-31",
+  "finish": "The guard and one relative send voice notes for 14 days, and the owner gets a correct daily summary each evening.",
+  "today": "Design and research only. The key growth stage for panicles is January to March, so a small first version is worth more in January than a full one in summer.",
+  "evidence": [
+    "farm-agent/SYSTEM_DESIGN.md",
+    "farm-agent/FEATURES.md",
+    "farm-agent/research/02_egypt_mango_agronomy.md"
+  ],
+  "kill": "If the guard sends fewer than 5 notes in the first week, change the channel before writing more code.",
+  "programs": [
+    "farm-agent"
+  ],
+  "home": [
+    "farm-agent"
+  ],
+  "steps": [
+    {
+      "id": "f1",
+      "do": "Ask the family who will record and who receives the summary.",
+      "who": "you",
+      "min": 10
+    },
+    {
+      "id": "f2",
+      "do": "Collect 10 real Egyptian voice notes from the orchard.",
+      "who": "you",
+      "min": 15,
+      "after": [
+        "f1"
+      ]
+    },
+    {
+      "id": "f3",
+      "do": "Test free speech-to-text on those notes and measure word errors on farm vocabulary.",
+      "who": "agent",
+      "after": [
+        "f2"
+      ]
+    },
+    {
+      "id": "f4",
+      "do": "Build version 0: voice note to typed record to one evening summary. No advice on spraying.",
+      "who": "agent",
+      "after": [
+        "f3"
+      ]
+    },
+    {
+      "id": "f5",
+      "do": "Have an agronomist check every spray and harvest-interval rule before any advice is switched on.",
+      "who": "you",
+      "min": 30,
+      "after": [
+        "f4"
+      ]
+    }
+  ]
+}

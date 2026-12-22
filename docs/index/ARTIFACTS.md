@@ -6,7 +6,7 @@ JSON registries, receipts, research corpora and recovered history.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**710 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**764 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -15,6 +15,7 @@ JSON registries, receipts, research corpora and recovered history.
 - [capability-reality](#capability-reality) — 2
 - [closure](#closure) — 1
 - [commercial](#commercial) — 1
+- [commercialization](#commercialization) — 16
 - [constitution](#constitution) — 3
 - [cowork-jev-live](#cowork-jev-live) — 1
 - [event-horizon](#event-horizon) — 1
@@ -23,7 +24,8 @@ JSON registries, receipts, research corpora and recovered history.
 - [inevitability-v9-carrier](#inevitability-v9-carrier) — 20
 - [jev-noetic-autocompiler](#jev-noetic-autocompiler) — 1
 - [jev-uberlit](#jev-uberlit) — 1
-- [machiavelli](#machiavelli) — 5
+- [machiavelli](#machiavelli) — 10
+- [monetization-singularity](#monetization-singularity) — 6
 - [night](#night) — 3
 - [night-frontier](#night-frontier) — 8
 - [night-genome](#night-genome) — 6
@@ -43,12 +45,13 @@ JSON registries, receipts, research corpora and recovered history.
 - [outreach](#outreach) — 54
 - [overnight](#overnight) — 4
 - [phoenix-activation-verification](#phoenix-activation-verification) — 1
+- [project-cash-now](#project-cash-now) — 2
 - [quant-lab](#quant-lab) — 1
 - [ragnarok](#ragnarok) — 1
 - [receipts](#receipts) — 4
 - [recovery](#recovery) — 161
 - [repository-index](#repository-index) — 40
-- [research](#research) — 105
+- [research](#research) — 121
 - [revenue-singularity](#revenue-singularity) — 4
 - [sovereign](#sovereign) — 5
 - [strategy](#strategy) — 1
@@ -57,6 +60,7 @@ JSON registries, receipts, research corpora and recovered history.
 - [v7](#v7) — 11
 - [v9](#v9) — 1
 - [verification](#verification) — 1
+- [wealth-frontier-omega-20261023](#wealth-frontier-omega-20261023) — 9
 - [work](#work) — 7
 - [world-brain-field-mission-2026-09-01](#world-brain-field-mission-2026-09-01) — 14
 - [(top level)](#-top-level-) — 94
@@ -112,6 +116,36 @@ JSON registries, receipts, research corpora and recovered history.
 ## commercial
 
 - [`artifacts/commercial/first-money-partner-canary-2026-09-04.json`](../../artifacts/commercial/first-money-partner-canary-2026-09-04.json) — 2026-09-04 · First-money partner canary record for the white-label Lead-Path Revenue Leak Evidence Sprint: offer, messages, observed outcome, next evidence. · **Use:** track first commercial canary experiment
+
+## commercialization
+
+**Outreach and distribution**
+
+- [`frozen-40-home-service-sites-2026-10.json`](../../artifacts/commercialization/frozen-40-home-service-sites-2026-10.json) — uberbond.commercialization.preregistered-public-cohort.v1 _(matched by name only)_
+
+**Commerce, payments and economics**
+
+- [`billing-defects-reproduced-before-fix-2026-10-22.txt`](../../artifacts/commercialization/billing-defects-reproduced-before-fix-2026-10-22.txt) — 2026-10-22 · Reproduced on main 3a7a0b7a5ece796e617c0c363118d4b1618bf9c1 before any fix (node v22.22.0, 2026-10-22). _(matched by name only)_
+- [`billing-repair-test-receipt-2026-10-22.txt`](../../artifacts/commercialization/billing-repair-test-receipt-2026-10-22.txt) — 2026-10-22 · Billing repair receipt — branch feat/commercialization-verified-inquiry-audit-20261022, base main 3a7a0b7, node v22.22.0, PostgreSQL 16.15 local disposable server, 2026-10-22T14:49:56Z _(matched by name only)_
+- [`delivery-only-benchmark-2026-10.json`](../../artifacts/commercialization/delivery-only-benchmark-2026-10.json) — uberbond.delivery-only-reverification-benchmark.v1 _(matched by name only)_
+- [`first-buyer-pipeline-2026-10.json`](../../artifacts/commercialization/first-buyer-pipeline-2026-10.json) — Reliant Plumbing · AWAIT_FOUNDER_REVIEW · uberbond.first-buyer-readiness.v1 _(matched by name only)_
+
+**Founder operations and command center**
+
+- [`artifacts/commercialization/swarm/COORDINATOR/RECOVERY_PREFLIGHT_20261024.json`](../../artifacts/commercialization/swarm/COORDINATOR/RECOVERY_PREFLIGHT_20261024.json) — 2026-10-24 · REMOTE_GITHUB_API_PREFLIGHT_ONLY _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`actor-container-smoke-2026-10.json`](../../artifacts/commercialization/actor-container-smoke-2026-10.json) — uberbond.actor-container-verification.2026-10.v1 _(matched by name only)_
+- [`engineering-verification-2026-10.json`](../../artifacts/commercialization/engineering-verification-2026-10.json) — uberbond.commercial.omega-verification.v1 _(matched by name only)_
+- [`field-cohort-40-node2gb-2026-10.json`](../../artifacts/commercialization/field-cohort-40-node2gb-2026-10.json) — Roto-Rooter® / Plumbing, Drains & Water Cleanup · uberbond.field-cohort-40.readonly.v1 _(matched by name only)_
+- [`field-cohort-40-node4gb-2026-10.json`](../../artifacts/commercialization/field-cohort-40-node4gb-2026-10.json) — Roto-Rooter® / Plumbing, Drains & Water Cleanup · uberbond.field-cohort-40.readonly.v1 _(matched by name only)_
+- [`quality-eval-2026-10.json`](../../artifacts/commercialization/quality-eval-2026-10.json) — uberbond.quality-eval.2026-10.v1 _(matched by name only)_
+- [`artifacts/commercialization/swarm/COORDINATOR/LIVE_EXECUTION_RECEIPT_20261024.json`](../../artifacts/commercialization/swarm/COORDINATOR/LIVE_EXECUTION_RECEIPT_20261024.json) — 2026-10-24 · ACTUAL_CODESPACE_COMMAND_RECEIPT_AND_GITHUB_REF_VERIFICATION_NOT_MISSION_COMPLETION _(matched by name only)_
+- [`artifacts/commercialization/swarm/COORDINATOR/MAIN_DRIFT_20261024.json`](../../artifacts/commercialization/swarm/COORDINATOR/MAIN_DRIFT_20261024.json) — 2026-10-24 · EXACT_REMOTE_MAIN_FETCH_WITH_PATH_DIFF_SCREEN _(matched by name only)_
+- [`artifacts/commercialization/swarm/COORDINATOR/SWARM_START_RECEIPT_20261023.json`](../../artifacts/commercialization/swarm/COORDINATOR/SWARM_START_RECEIPT_20261023.json) — 2026-10-23 · JSON with schemaVersion, receiptType, recordedAt, sourceBaseline, remoteMainAtLaunch, bootstrapCommit (+16) _(matched by name only)_
+- [`artifacts/commercialization/swarm/COORDINATOR/swarm_manifest.json`](../../artifacts/commercialization/swarm/COORDINATOR/swarm_manifest.json) — FIRST-CASH WAR ROOM · CONFIGURED_NOT_RUNNING _(matched by name only)_
+- [`unit-economics-2026-10.json`](../../artifacts/commercialization/unit-economics-2026-10.json) — uberbond.verified-inquiry-unit-economics.2026-10.v1 _(matched by name only)_
 
 ## constitution
 
@@ -192,11 +226,25 @@ JSON registries, receipts, research corpora and recovered history.
 
 ## machiavelli
 
+- [`artifacts/machiavelli/absolute-money-hunt/preregistration-2026-10-22.json`](../../artifacts/machiavelli/absolute-money-hunt/preregistration-2026-10-22.json) — 2026-10-22 · uberbond.machiavelli.preregistration.v1 _(matched by name only)_
+- [`artifacts/machiavelli/absolute-money-hunt/s1-auditor-change-hindcast-result.json`](../../artifacts/machiavelli/absolute-money-hunt/s1-auditor-change-hindcast-result.json) — uberbond.machiavelli.s1-auditor-change-hindcast.v1 _(matched by name only)_
+- [`artifacts/machiavelli/absolute-money-hunt/x1-single-audit-hindcast-result.json`](../../artifacts/machiavelli/absolute-money-hunt/x1-single-audit-hindcast-result.json) — GEORGIA MINORITY OUTREACH NETWORK, CORP. · uberbond.machiavelli.x1-single-audit-hindcast.v1 _(matched by name only)_
+- [`artifacts/machiavelli/absolute-money-hunt/x2-apify-store-observatory-a1-incomplete.json`](../../artifacts/machiavelli/absolute-money-hunt/x2-apify-store-observatory-a1-incomplete.json) — global · uberbond.machiavelli.x2-apify-store-observatory.v2 _(matched by name only)_
+- [`artifacts/machiavelli/absolute-money-hunt/x2-apify-store-observatory-result.json`](../../artifacts/machiavelli/absolute-money-hunt/x2-apify-store-observatory-result.json) — global · uberbond.machiavelli.x2-apify-store-observatory.v3 _(matched by name only)_
 - [`artifacts/machiavelli/profit-tournament.json`](../../artifacts/machiavelli/profit-tournament.json) — Large tournament over profit mechanisms (EGP T-bill carry, EGX flows, audit radar, SLA credit recovery) with verdicts, ranking and build-now list. · **Use:** choose research-only wealth mechanisms to pursue
 - [`artifacts/machiavelli/scoreboard.json`](../../artifacts/machiavelli/scoreboard.json) — Machiavelli scoreboard: reality refusals, paper results, research verdicts, capital allocation; no strategy has earned paper trading. · **Use:** honest status of wealth-engine strategies
 - [`artifacts/machiavelli/verified-defects-rehearsal-2026-10-22.json`](../../artifacts/machiavelli/verified-defects-rehearsal-2026-10-22.json) — 2026-10-22 · Sale rehearsal ledger with no payment provider: 5 verified findings delivered and charged at 50 cents each with idempotency keys. · **Use:** rehearse verified-defects pay-per-finding sale
 - [`artifacts/machiavelli/verified-defects-rehearsal-gated-2026-10-22.json`](../../artifacts/machiavelli/verified-defects-rehearsal-gated-2026-10-22.json) — 2026-10-22 · Gated variant of the verified-defects sale rehearsal recording delivered items, charge events and revenue tier. · **Use:** rehearse gated pay-per-finding sale
 - [`artifacts/machiavelli/wealth-mechanism-atlas.json`](../../artifacts/machiavelli/wealth-mechanism-atlas.json) — Atlas of wealth/invention mechanism records with families, potent primitives and reality catalogue built from a source corpus. · **Use:** search space for Machiavelli wealth engine
+
+## monetization-singularity
+
+- [`artifacts/monetization-singularity/apify-live-test-2026-11-15.json`](../../artifacts/monetization-singularity/apify-live-test-2026-11-15.json) — 2026-11-15 · definitive-email-verifier · SUCCEEDED · uberbond.apify-live-test.v1 _(matched by name only)_
+- [`artifacts/monetization-singularity/apify-niche-full-search-2026-11-15.json`](../../artifacts/monetization-singularity/apify-niche-full-search-2026-11-15.json) — 2026-11-15 · uberbond.apify-store-observatory.v1.full-search _(matched by name only)_
+- [`artifacts/monetization-singularity/apify-store-observatory-2026-11-15.json`](../../artifacts/monetization-singularity/apify-store-observatory-2026-11-15.json) — 2026-11-15 · Instagram Hashtag Scraper · uberbond.apify-store-observatory.v1 _(matched by name only)_
+- [`artifacts/monetization-singularity/coverage.json`](../../artifacts/monetization-singularity/coverage.json) — uberbond.economic-asset-atlas.v1 _(matched by name only)_
+- [`artifacts/monetization-singularity/economic-asset-atlas.jsonl`](../../artifacts/monetization-singularity/economic-asset-atlas.jsonl) — 5124 JSON records, one per line _(matched by name only)_
+- [`artifacts/monetization-singularity/founder-idea-economic-atlas.json`](../../artifacts/monetization-singularity/founder-idea-economic-atlas.json) — THE CAUSAL COMPILER · uberbond.economic-asset-atlas.v1 _(matched by name only)_
 
 ## night
 
@@ -469,6 +517,11 @@ JSON registries, receipts, research corpora and recovered history.
 
 - [`artifacts/phoenix-activation-verification/native-mcp-receipts.json`](../../artifacts/phoenix-activation-verification/native-mcp-receipts.json) — Receipts of native MCP tool calls through the Chat On Steroids gateway with classifications active zero-effect, registry-only or research-only. · **Use:** evidence of which PHOENIX MCP capabilities are callable
 
+## project-cash-now
+
+- [`artifacts/project-cash-now/context-manifest.json`](../../artifacts/project-cash-now/context-manifest.json) — Project Cash Now · uberbond.project-cash-now.phoenix-reconstruction.v1 _(matched by name only)_
+- [`artifacts/project-cash-now/world-cash-window-500-20261022.json`](../../artifacts/project-cash-now/world-cash-window-500-20261022.json) — 2026-10-22 · uberbond.cash-now.24h-decision.v1 _(matched by name only)_
+
 ## quant-lab
 
 - [`artifacts/quant-lab/experiments-2021-01_2026-09.json`](../../artifacts/quant-lab/experiments-2021-01_2026-09.json) — Backtest experiment results 2021-01 to 2026-09 with cost profiles (fees, spread, slippage), capital assumption; no real-money authority. · **Use:** research evidence for quant strategy evaluation
@@ -733,6 +786,22 @@ JSON registries, receipts, research corpora and recovered history.
 - [`MOONSHOT_TECHNOLOGY_TREE_STATE_20260920.json`](../../artifacts/research/MOONSHOT_TECHNOLOGY_TREE_STATE_20260920.json) — 2026-09-20 · Recomputed dependency routing state of the 890 technology tree: node states, internal and external frontiers, recompile trigger. · **Use:** route moonshot work along dependency ancestors
 - [`artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt`](../../artifacts/research/founder-moonshot-literal-corpus/RAW_SOURCE_Branch_Branch_New_chat.txt) — Immutable raw founder transcript containing the 890 moonshot ideas (Causal Compiler, New Constant Hunter, etc.) with fictional IQ markers. · **Use:** literal source of truth for the 890 founder ideas
 - [`artifacts/research/founder-moonshot-literal-corpus/manifest.json`](../../artifacts/research/founder-moonshot-literal-corpus/manifest.json) — Manifest of the 890 literal corpus: source transcript, corpus hash, ten shard list, supersessions and no-drop law. · **Use:** verify 890/890 corpus integrity at startup
+- [`artifacts/research/moonshot-execution-programs/manifest.json`](../../artifacts/research/moonshot-execution-programs/manifest.json) — MOONSHOT_890_EXECUTION_PROGRAM_LAYER_READY · uberbond.moonshot-execution-program-manifest.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-001-089.json`](../../artifacts/research/moonshot-execution-programs/programs-001-089.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-090-178.json`](../../artifacts/research/moonshot-execution-programs/programs-090-178.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-179-267.json`](../../artifacts/research/moonshot-execution-programs/programs-179-267.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-268-356.json`](../../artifacts/research/moonshot-execution-programs/programs-268-356.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-357-445.json`](../../artifacts/research/moonshot-execution-programs/programs-357-445.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-446-534.json`](../../artifacts/research/moonshot-execution-programs/programs-446-534.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-535-623.json`](../../artifacts/research/moonshot-execution-programs/programs-535-623.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-624-712.json`](../../artifacts/research/moonshot-execution-programs/programs-624-712.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-713-801.json`](../../artifacts/research/moonshot-execution-programs/programs-713-801.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-execution-programs/programs-802-890.json`](../../artifacts/research/moonshot-execution-programs/programs-802-890.json) — EXTERNAL_OR_OWNER_ONLY · uberbond.moonshot-execution-program-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-internal-atomization/atomization-001-089.json`](../../artifacts/research/moonshot-internal-atomization/atomization-001-089.json) — MOONSHOT_LITERAL_SOURCE_ATOMIZED · uberbond.internal-moonshot-atomization-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-internal-atomization/atomization-090-178.json`](../../artifacts/research/moonshot-internal-atomization/atomization-090-178.json) — MOONSHOT_LITERAL_SOURCE_ATOMIZED · uberbond.internal-moonshot-atomization-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-internal-atomization/atomization-179-267.json`](../../artifacts/research/moonshot-internal-atomization/atomization-179-267.json) — MOONSHOT_LITERAL_SOURCE_ATOMIZED · uberbond.internal-moonshot-atomization-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-internal-atomization/atomization-268-356.json`](../../artifacts/research/moonshot-internal-atomization/atomization-268-356.json) — MOONSHOT_LITERAL_SOURCE_ATOMIZED · uberbond.internal-moonshot-atomization-shard.v1 _(matched by name only)_
+- [`artifacts/research/moonshot-internal-atomization/atomization-357-445.json`](../../artifacts/research/moonshot-internal-atomization/atomization-357-445.json) — MOONSHOT_LITERAL_SOURCE_ATOMIZED · uberbond.internal-moonshot-atomization-shard.v1 _(matched by name only)_
 - [`artifacts/research/phoenix-ten-wave-intake/README.md`](../../artifacts/research/phoenix-ten-wave-intake/README.md) — README for PHOENIX waves 3-10 intake: 1,560 research proposals across eight genomes, 243 repo URLs head-snapshotted without execution. · **Use:** orient readers to the PHOENIX capability wave research corpus
 - [`artifacts/research/phoenix-ten-wave-intake/identity-010-019.json`](../../artifacts/research/phoenix-ten-wave-intake/identity-010-019.json) — Identity metadata rows 10-19 for donor repositories with license and no source execution. · **Use:** provenance of PHOENIX donor repositories
 - [`artifacts/research/phoenix-ten-wave-intake/metadata-000-007.json`](../../artifacts/research/phoenix-ten-wave-intake/metadata-000-007.json) — Public metadata records 0-7 for donor repositories, no source executed. · **Use:** provenance of PHOENIX donor repositories
@@ -874,6 +943,18 @@ JSON registries, receipts, research corpora and recovered history.
 ## verification
 
 - [`artifacts/verification/self-maintainer-verification-monotonicity-20260910.json`](../../artifacts/verification/self-maintainer-verification-monotonicity-20260910.json) — 2026-09-10 · Exact-byte focused execution receipt verifying monotonicity of self-maintainer verification with hostile test blobs. · **Use:** evidence self-maintainer cannot weaken its verification
+
+## wealth-frontier-omega-20261023
+
+- [`artifacts/wealth-frontier-omega-20261023/hypotheses.json`](../../artifacts/wealth-frontier-omega-20261023/hypotheses.json) — Crypto perpetual funding-rate / cash-and-carry basis (BTC/ETH; delta-neutral) · uberbond.wealth-frontier-omega-hypotheses.v1 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/opportunities.json`](../../artifacts/wealth-frontier-omega-20261023/opportunities.json) — 1.0.0 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-execution-receipt.json`](../../artifacts/wealth-frontier-omega-20261023/quant-execution-receipt.json) — uberbond.quant-frontier-execution-receipt.v1 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-paper-ledger-red.mjs`](../../artifacts/wealth-frontier-omega-20261023/quant-paper-ledger-red.mjs) — Synthetic hostile regression. This is not a trade, return observation or income. _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-prospective-protocol.json`](../../artifacts/wealth-frontier-omega-20261023/quant-prospective-protocol.json) — PROTOCOL_ONLY__NO_TRADING_AUTHORITY · uberbond.wealth-frontier.quant-prospective-protocol.v1 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-public-snapshot.json`](../../artifacts/wealth-frontier-omega-20261023/quant-public-snapshot.json) — uberbond.quant-read-only-feasibility-snapshot.v1 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-recovery-check.json`](../../artifacts/wealth-frontier-omega-20261023/quant-recovery-check.json) — JSON with sourceHead, sourceFile, sourceSha256, experimentCount, distinctFamilies, labels (+8) _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/quant-snapshot-evaluation.json`](../../artifacts/wealth-frontier-omega-20261023/quant-snapshot-evaluation.json) — uberbond.quant-snapshot-evaluation.v1 _(matched by name only)_
+- [`artifacts/wealth-frontier-omega-20261023/state.json`](../../artifacts/wealth-frontier-omega-20261023/state.json) — uberbond.wealth-frontier.execution.v1 _(matched by name only)_
 
 ## work
 

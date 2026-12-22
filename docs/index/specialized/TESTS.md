@@ -6,9 +6,9 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1147 source modules; 1094 are imported directly by at least one test, 53 are not** (they may still be exercised indirectly). **1414 test files**; 128 import no repository module directly.
+**1175 source modules; 1120 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1449 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -16,14 +16,14 @@ Which modules are loaded by which tests, and which are not loaded by any.
 |---|---:|---:|---:|---:|
 | Wessam Singularity | 1 | 1 | 0 | 1 |
 | Sovereign Cognitive Continuum | 22 | 22 | 0 | 56 |
-| Personal Civilization Engine | 27 | 27 | 0 | 41 |
+| Personal Civilization Engine | 27 | 27 | 0 | 42 |
 | Sovereign Option and Outcome Forecast Engine | 9 | 9 | 0 | 29 |
-| UberMind | 21 | 21 | 0 | 34 |
+| UberMind | 32 | 32 | 0 | 51 |
 | PHOENIX | 17 | 17 | 0 | 45 |
-| Brain, Total Brain and Master Memory | 24 | 24 | 0 | 69 |
+| Brain, Total Brain and Master Memory | 24 | 24 | 0 | 70 |
 | APOTHEOSIS and orchestration checkpoints | 5 | 5 | 0 | 9 |
 | GENESIS, GENESIS2 and Ontogenesis | 43 | 34 | 9 | 61 |
-| Founder 890 moonshots | 16 | 16 | 0 | 26 |
+| Founder 890 moonshots | 19 | 19 | 0 | 30 |
 | Gamechanger mesh and frontier sensing | 11 | 11 | 0 | 26 |
 | Million-branch ideation and Wormhole | 8 | 5 | 3 | 13 |
 | Temporal Foundry and timeline topology | 4 | 4 | 0 | 4 |
@@ -36,8 +36,8 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | C21 and ASI evidence tribunals | 7 | 5 | 2 | 23 |
 | Infinite Opus and Frontier-Max | 31 | 31 | 0 | 85 |
 | Crown | 13 | 13 | 0 | 36 |
-| Jev and UberLit | 17 | 17 | 0 | 41 |
-| OpenRouter and Open Model Universe | 22 | 21 | 1 | 82 |
+| Jev and UberLit | 17 | 17 | 0 | 42 |
+| OpenRouter and Open Model Universe | 22 | 21 | 1 | 83 |
 | Semantic closure and execution-leaf kernel | 26 | 26 | 0 | 63 |
 | Cognition ledger and economics | 13 | 13 | 0 | 56 |
 | Reasoning architecture and evaluation | 6 | 5 | 1 | 15 |
@@ -47,12 +47,12 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | AI employees and Avengers | 11 | 11 | 0 | 28 |
 | Night Shift, Nightfall and overnight lanes | 17 | 14 | 3 | 16 |
 | Self-maintainer, constitution and recursive governance | 20 | 19 | 1 | 84 |
-| Claude, ChatGPT and assistant integrations | 1 | 0 | 1 | 13 |
+| Claude, ChatGPT and assistant integrations | 1 | 0 | 1 | 16 |
 | Capability Genome | 27 | 24 | 3 | 49 |
 | Wallbreaker | 4 | 4 | 0 | 11 |
 | Skills, plugins and Task Observer | 28 | 26 | 2 | 36 |
 | OMNIA | 52 | 50 | 2 | 60 |
-| Consent, authority, proof and effect ledgers | 15 | 14 | 1 | 105 |
+| Consent, authority, proof and effect ledgers | 16 | 15 | 1 | 106 |
 | Readiness, reachability and coverage audits | 14 | 13 | 1 | 82 |
 | UberWarm and UberWarm2 | 38 | 38 | 0 | 49 |
 | Winnr | 14 | 14 | 0 | 31 |
@@ -60,20 +60,21 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Inboxes, placement and reputation | 15 | 15 | 0 | 41 |
 | DNS, domains and fleet | 19 | 19 | 0 | 43 |
 | Outreach (umbrella) | 40 | 40 | 0 | 124 |
-| Prospecting and lead generation | 40 | 37 | 3 | 69 |
+| Prospecting and lead generation | 40 | 37 | 3 | 70 |
 | UberReach, UberOutbound and UberLaunch | 14 | 14 | 0 | 42 |
 | UberReply, replies and async closing | 12 | 12 | 0 | 32 |
 | Distribution OS and channels | 15 | 14 | 1 | 17 |
-| Revenue and payments (umbrella) | 25 | 23 | 2 | 64 |
+| Revenue and payments (umbrella) | 26 | 24 | 2 | 65 |
 | Revenue Singularity, Constellation and G-SPOT | 9 | 9 | 0 | 14 |
 | First cash and first customer | 7 | 5 | 2 | 23 |
-| Offers, services and fulfilment | 13 | 13 | 0 | 28 |
-| Economic reliability and wealth engines | 29 | 28 | 1 | 41 |
-| Inquiry-path audits and verified defects | 12 | 11 | 1 | 30 |
+| Offers, services and fulfilment | 13 | 13 | 0 | 30 |
+| Economic reliability and wealth engines | 30 | 29 | 1 | 44 |
+| Inquiry-path audits and verified defects | 15 | 12 | 3 | 34 |
 | Client engagements (Powerhouse, Contra, Halfteck) | 1 | 1 | 0 | 4 |
-| Quant research lab | 5 | 5 | 0 | 2 |
+| Quant research lab | 5 | 5 | 0 | 4 |
+| Money hunts and hindcasts | 4 | 4 | 0 | 6 |
 | Prometheus | 10 | 10 | 0 | 25 |
-| Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 26 |
+| Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |
 | Kilimanjaro and founder absence | 8 | 8 | 0 | 31 |
 | Global green lane and free routing | 13 | 13 | 0 | 28 |
@@ -82,10 +83,12 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | UBER/OS | 6 | 6 | 0 | 1 |
 | UberWatt and energy-compute mesh | 1 | 1 | 0 | 3 |
 | Postgres, stores and migrations | 11 | 10 | 1 | 111 |
-| Platform deployment and providers | 7 | 7 | 0 | 41 |
+| Platform deployment and providers | 7 | 7 | 0 | 42 |
 | Server core, shared utilities and test harness | 10 | 9 | 1 | 96 |
+| Alter Ego (your Jarvis) | 2 | 2 | 0 | 1 |
+| UberMind Living and Noetic | 2 | 2 | 0 | 12 |
 
-## Modules no test imports directly (53)
+## Modules no test imports directly (55)
 
 **GENESIS, GENESIS2 and Ontogenesis:** [`genesis-economic-physics-evidence`](../../../src/genesis-economic-physics-evidence.mjs), [`genesis-final-frontier-evidence`](../../../src/genesis-final-frontier-evidence.mjs), [`genesis-frontier-deepening-evidence`](../../../src/genesis-frontier-deepening-evidence.mjs), [`genesis-mechanism-compiler-core`](../../../src/genesis-mechanism-compiler-core.mjs), [`genesis-sensing-cognition-evidence`](../../../src/genesis-sensing-cognition-evidence.mjs), [`genesis-venture-organism-evidence`](../../../src/genesis-venture-organism-evidence.mjs), [`genesis-world-resilience-evidence`](../../../src/genesis-world-resilience-evidence.mjs), [`uber-genesis-foundry`](../../../src/uber-genesis-foundry.mjs), [`uber-genesis-orchestrator`](../../../src/uber-genesis-orchestrator.mjs)
 
@@ -129,7 +132,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 **Economic reliability and wealth engines:** [`economic-reliability-preparation-memory`](../../../src/economic-reliability-preparation-memory.mjs)
 
-**Inquiry-path audits and verified defects:** [`artifacts`](../../../src/artifacts.mjs)
+**Inquiry-path audits and verified defects:** [`artifacts`](../../../src/artifacts.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs)
 
 **UberCel, UberCloud and UberOcean:** [`ubercloud-contabo-preflight-operator`](../../../src/ubercloud-contabo-preflight-operator.mjs)
 
@@ -163,12 +166,12 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`src/frontier-callability-provenance.mjs`](../../../src/frontier-callability-provenance.mjs) | 11 |
 | [`tests/fixtures/outreach/global-green-lane.fixture.mjs`](../../../tests/fixtures/outreach/global-green-lane.fixture.mjs) | 11 |
 | [`src/prospect-evidence-reconciliation.mjs`](../../../src/prospect-evidence-reconciliation.mjs) | 11 |
+| [`src/lead-path-sprint-fulfillment.mjs`](../../../src/lead-path-sprint-fulfillment.mjs) | 10 |
 | [`tests/fixtures/outreach/powerhouse.fixture.mjs`](../../../tests/fixtures/outreach/powerhouse.fixture.mjs) | 10 |
 | [`src/uberfleet.mjs`](../../../src/uberfleet.mjs) | 10 |
 | [`src/omnia-v9/proof-store.mjs`](../../../src/omnia-v9/proof-store.mjs) | 10 |
 | [`src/omnia-v9/integrations/reality-shadow-cedar.mjs`](../../../src/omnia-v9/integrations/reality-shadow-cedar.mjs) | 10 |
 | [`src/infinite-opus-native-runtime.mjs`](../../../src/infinite-opus-native-runtime.mjs) | 9 |
-| [`src/lead-path-sprint-fulfillment.mjs`](../../../src/lead-path-sprint-fulfillment.mjs) | 9 |
 | [`src/founder-absence-readiness.mjs`](../../../src/founder-absence-readiness.mjs) | 8 |
 | [`src/agent-model-executor-factory.mjs`](../../../src/agent-model-executor-factory.mjs) | 8 |
 | [`src/frontier-cognitive-admission.mjs`](../../../src/frontier-cognitive-admission.mjs) | 8 |

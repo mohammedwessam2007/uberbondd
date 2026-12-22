@@ -2,11 +2,11 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (957 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1015 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 | Symbol | Kind | Module | Project |
 |---|---|---|---|
@@ -30,6 +30,8 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `QUESTION_STATES` | const | [`src/assumption-escape.mjs`](../../../src/assumption-escape.mjs) | Sovereign Cognitive Continuum |
 | `QUESTION_STATUSES` | const | [`src/first-cash-canary-packet-core.mjs`](../../../src/first-cash-canary-packet-core.mjs) | First cash and first customer |
 | `QUEUE_RECONCILIATION_RECEIPT_VERSION` | const | [`src/queue.mjs`](../../../src/queue.mjs) | Postgres, stores and migrations |
+| `quotesRequired` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
+| `quoteVerifier` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `r1RecencyOnly` | function | [`src/nullstar-ga2-candidates.mjs`](../../../src/nullstar-ga2-candidates.mjs) | NULLSTAR Omega |
 | `r2TwoAxis` | function | [`src/nullstar-ga2-candidates.mjs`](../../../src/nullstar-ga2-candidates.mjs) | NULLSTAR Omega |
 | `r3Corroboration` | function | [`src/nullstar-ga2-candidates.mjs`](../../../src/nullstar-ga2-candidates.mjs) | NULLSTAR Omega |
@@ -57,6 +59,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `rankSources` | function | [`src/source-genesis.mjs`](../../../src/source-genesis.mjs) | Gamechanger mesh and frontier sensing |
 | `rankSubstitutionMechanisms` | function | [`src/uberzero-substitution-engine.mjs`](../../../src/uberzero-substitution-engine.mjs) | Global green lane and free routing |
 | `rankUberLookalikes` | function | [`src/uberlookalike-account-expander.mjs`](../../../src/uberlookalike-account-expander.mjs) | Prospecting and lead generation |
+| `RCPT` | const | [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs) | Money hunts and hindcasts |
 | `REACHABILITY` | re-export | [`src/gamechanger-for-life.mjs`](../../../src/gamechanger-for-life.mjs) | Personal Civilization Engine |
 | `REACHABILITY` | const | [`src/life-possibility-engine.mjs`](../../../src/life-possibility-engine.mjs) | Personal Civilization Engine |
 | `REACHABLE_FUTURES_VERSION` | const | [`src/reachable-futures.mjs`](../../../src/reachable-futures.mjs) | Personal Civilization Engine |
@@ -70,12 +73,14 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `readEscalationDeliveryState` | function | [`src/operator-escalation.mjs`](../../../src/operator-escalation.mjs) | Kilimanjaro and founder absence |
 | `readExactResponse` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |
 | `readExactResponse` | function | [`src/cognition-ledger.mjs`](../../../src/cognition-ledger.mjs) | Cognition ledger and economics |
+| `readExtensions` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `readGithubRelayTask` | function | [`src/github-relay.mjs`](../../../src/github-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `READINESS_REACHABILITY_CONSERVATION_VERSION` | const | [`src/readiness-reachability-conservation.mjs`](../../../src/readiness-reachability-conservation.mjs) | Readiness, reachability and coverage audits |
 | `readIngressHealth` | function | [`src/uberwarm-ingress-fence.mjs`](../../../src/uberwarm-ingress-fence.mjs) | UberWarm and UberWarm2 |
 | `readJevCalibrationSummary` | function | [`src/jev-calibration-vault.mjs`](../../../src/jev-calibration-vault.mjs) | Jev and UberLit |
 | `readJevPromotionFoundry` | function | [`src/jev-promotion-foundry.mjs`](../../../src/jev-promotion-foundry.mjs) | Jev and UberLit |
 | `readJson` | function | [`lite/lib/http.mjs`](../../../lite/lib/http.mjs) | Cash Engine Lite |
+| `readMedia` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `readNeuralFinalManifest` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `readNeuralHarvestState` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
@@ -92,7 +97,9 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `REAL_ISSUE_JEV_SHADOW_SCHEMA` | const | [`src/ubermind-real-issue-jev-shadow.mjs`](../../../src/ubermind-real-issue-jev-shadow.mjs) | Jev and UberLit |
 | `REAL_OPERATIONAL_SAMPLE_COUNT` | const | [`src/omnia-v9/integrations/reality-shadow-dataset.mjs`](../../../src/omnia-v9/integrations/reality-shadow-dataset.mjs) | OMNIA |
 | `RealCedarBindingError` | class | [`src/omnia-v9/integrations/reality-shadow-cedar.mjs`](../../../src/omnia-v9/integrations/reality-shadow-cedar.mjs) | OMNIA |
+| `REALITY_ADAPTER_CLASSES` | const | [`src/moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs) | Founder 890 moonshots |
 | `REALITY_CALIBRATION_LEDGER_VERSION` | const | [`src/reality-calibration-ledger.mjs`](../../../src/reality-calibration-ledger.mjs) | Sovereign Option and Outcome Forecast Engine |
+| `REALITY_RISK_CLASSES` | const | [`src/moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs) | Founder 890 moonshots |
 | `REALITY_STAGES` | const | [`src/free-will-amplification.mjs`](../../../src/free-will-amplification.mjs) | Sovereign Cognitive Continuum |
 | `REALITY_STATES` | const | [`src/moonshot-reality-compiler.mjs`](../../../src/moonshot-reality-compiler.mjs) | Founder 890 moonshots |
 | `REALITY_TIERS` | const | [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) | Revenue and payments (umbrella) |
@@ -105,6 +112,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `reallocateWealthCapital` | function | [`src/universal-wealth-engine.mjs`](../../../src/universal-wealth-engine.mjs) | Economic reliability and wealth engines |
 | `REASONING_ARCHITECTURE_LAB_VERSION` | const | [`src/reasoning-architecture-lab.mjs`](../../../src/reasoning-architecture-lab.mjs) | Reasoning architecture and evaluation |
 | `REASONING_METHODS` | const | [`src/meta-rational-boundary.mjs`](../../../src/meta-rational-boundary.mjs) | Sovereign Cognitive Continuum |
+| `recall` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `RECEIPT_STATES` | const | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `RECEIVABLE_EVENT_TYPES` | const | [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) | Revenue and payments (umbrella) |
 | `RECEIVABLE_OPERATIONS` | const | [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) | Revenue and payments (umbrella) |
@@ -128,6 +136,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `reconcileChannels` | function | [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
 | `reconcileCommercialEvidence` | function | [`src/commercial-reconciliation.mjs`](../../../src/commercial-reconciliation.mjs) | Prometheus |
 | `reconcileContaboMailCell` | function | [`src/ubercloud-contabo-cell-actuator.mjs`](../../../src/ubercloud-contabo-cell-actuator.mjs) | UberCel, UberCloud and UberOcean |
+| `reconcileDeclaredNumbers` | function | [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs) | Money hunts and hindcasts |
 | `reconcileDnsRecord` | function | [`src/uberdns-godaddy-adapter.mjs`](../../../src/uberdns-godaddy-adapter.mjs) | DNS, domains and fleet |
 | `reconcileFieldObservations` | function | [`src/prospect-evidence-reconciliation.mjs`](../../../src/prospect-evidence-reconciliation.mjs) | Prospecting and lead generation |
 | `reconcileFounderDirective` | function | [`src/founder-directive-reconciler.mjs`](../../../src/founder-directive-reconciler.mjs) | Readiness, reachability and coverage audits |
@@ -149,6 +158,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `reconcileUberOutboundResearchAssets` | function | [`src/uberoutbound-research-import.mjs`](../../../src/uberoutbound-research-import.mjs) | UberReach, UberOutbound and UberLaunch |
 | `reconstructCounterfactualSelf` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `RECORD_BLOCKED_REASON` | const | [`src/domain-purpose-plan.mjs`](../../../src/domain-purpose-plan.mjs) | DNS, domains and fleet |
+| `recordAnswer` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `recordBaseline` | function | [`src/nullstar-omega-baselines.mjs`](../../../src/nullstar-omega-baselines.mjs) | NULLSTAR Omega |
 | `recordBrowserActionOutcome` | function | [`src/browser-action-contract.mjs`](../../../src/browser-action-contract.mjs) | Distribution OS and channels |
 | `recordCommercialMemory` | function | [`src/commercial-memory.mjs`](../../../src/commercial-memory.mjs) | Prometheus |
@@ -174,6 +184,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `recordMailboxResume` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `recordMailboxSignal` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `recordMailboxWarmupStatus` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
+| `recordOutcome` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `recordOutreachAuthorized` | function | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
 | `recordPacketOutcomeForecast` | function | [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs) | Personal Civilization Engine |
 | `recordPaperDecision` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
@@ -212,11 +223,13 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `REFERRAL_EVIDENCE_CLASSES` | const | [`src/overnight/distribution/referral-ledger.mjs`](../../../src/overnight/distribution/referral-ledger.mjs) | Night Shift, Nightfall and overnight lanes |
 | `REFERRAL_LEDGER_POLICY_VERSION` | const | [`src/overnight/distribution/referral-ledger.mjs`](../../../src/overnight/distribution/referral-ledger.mjs) | Night Shift, Nightfall and overnight lanes |
 | `refineNeuralGithubPartition` | function | [`src/neural-github-harvest.mjs`](../../../src/neural-github-harvest.mjs) | Neural Exocortex and Connectome |
+| `reflect` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `reflexivity` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
 | `refresh` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
 | `REFUSED_ECONOMIC_DECIDERS` | const | [`src/nullstar-omega-transfer-bindings.mjs`](../../../src/nullstar-omega-transfer-bindings.mjs) | NULLSTAR Omega |
 | `refuseOutboundRoute` | function | [`src/outbound-send-authorization.mjs`](../../../src/outbound-send-authorization.mjs) | Outreach (umbrella) |
 | `REGIME_CAUSES` | const | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
+| `REGIONS` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `registerCognitiveCapitalAsset` | function | [`src/cognitive-capital-ledger.mjs`](../../../src/cognitive-capital-ledger.mjs) | Cognition ledger and economics |
 | `registerHypothesis` | function | [`src/personal-civilization-model-graph.mjs`](../../../src/personal-civilization-model-graph.mjs) | Personal Civilization Engine |
 | `registerProspectIdentity` | function | [`src/prospect-identity-repository.mjs`](../../../src/prospect-identity-repository.mjs) | Prospecting and lead generation |
@@ -231,6 +244,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `regretGeometry` | re-export | [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `regretGeometry` | function | [`src/forecast-stack.mjs`](../../../src/forecast-stack.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `rehearseApprovedCommercialEvidence` | function | [`src/approved-source-rehearsal.mjs`](../../../src/approved-source-rehearsal.mjs) | Prometheus |
+| `rejectHypothesis` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `RELATIONSHIP_OPPORTUNITY_GRAPH_VERSION` | const | [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) | Personal Civilization Engine |
 | `relationshipEdge` | function | [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) | Personal Civilization Engine |
 | `RELATIONSHIPS` | const | [`src/uberoutbound-recipient-eligibility.mjs`](../../../src/uberoutbound-recipient-eligibility.mjs) | UberReach, UberOutbound and UberLaunch |
@@ -267,9 +281,14 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `renderBridgeLetterBatch` | function | [`src/consent-bridge-letter.mjs`](../../../src/consent-bridge-letter.mjs) | Outreach (umbrella) |
 | `renderClosedClaims` | function | [`open router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs`](../../../open%20router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs) | Semantic closure and execution-leaf kernel |
 | `renderClosedClaims` | function | [`src/semantic-closure-kernel.mjs`](../../../src/semantic-closure-kernel.mjs) | Semantic closure and execution-leaf kernel |
+| `renderDeclaredNumberReport` | function | [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs) | Money hunts and hindcasts |
+| `renderInquiryAudit` | function | [`src/verified-inquiry-report.mjs`](../../../src/verified-inquiry-report.mjs) | Inquiry-path audits and verified defects |
 | `renderMergeTags` | function | [`src/outreach-workbench.mjs`](../../../src/outreach-workbench.mjs) | Outreach (umbrella) |
 | `renderMillionWormholeCandidate` | function | [`src/million-wormhole-universe.mjs`](../../../src/million-wormhole-universe.mjs) | Million-branch ideation and Wormhole |
+| `renderMorning` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `renderOmega42AgentTreeHtml` | function | [`src/ubermind-omega42-agent-tree-console.mjs`](../../../src/ubermind-omega42-agent-tree-console.mjs) | UberMind |
+| `renderVault` | function | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
+| `repairInstruction` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `REPLACEMENT_KEY` | const | [`src/crown-replacement-authority.mjs`](../../../src/crown-replacement-authority.mjs) | Crown |
 | `replayHistoricalReality` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `replayTemporalCausality` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -306,6 +325,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `requirePolicyEvidence` | function | [`src/global-policy-evidence.mjs`](../../../src/global-policy-evidence.mjs) | Global green lane and free routing |
 | `requiresMemoryV2` | function | [`src/uberbond-brain-context.mjs`](../../../src/uberbond-brain-context.mjs) | Brain, Total Brain and Master Memory |
 | `RESEARCH_LABELS` | const | [`src/quant-research-protocol.mjs`](../../../src/quant-research-protocol.mjs) | Quant research lab |
+| `RESERVATION_GUARANTEES` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `reserveCognitionCall` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |
 | `reserveCognitionCall` | function | [`src/cognition-ledger.mjs`](../../../src/cognition-ledger.mjs) | Cognition ledger and economics |
 | `reserveCompute` | function | [`src/ai-compute-budget.mjs`](../../../src/ai-compute-budget.mjs) | Cognition ledger and economics |
@@ -352,11 +372,13 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `restoreLosslessContext` | function | [`src/native-runtime-substitutes.mjs`](../../../src/native-runtime-substitutes.mjs) | Skills, plugins and Task Observer |
 | `restoreUberSocketState` | function | [`src/uber-socket-durable-state.mjs`](../../../src/uber-socket-durable-state.mjs) | Uber Socket |
 | `RESULT_STATUS` | const | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
+| `RESULTS` | const | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `RESUME_KEY` | const | [`src/crown-resume-checkpoint.mjs`](../../../src/crown-resume-checkpoint.mjs) | Crown |
 | `resumeAgentWorkerSubmission` | function | [`src/agent-worker-runtime.mjs`](../../../src/agent-worker-runtime.mjs) | Agent mesh and autonomy loop |
 | `resumeExecutionLeafContinuation` | function | [`src/execution-leaf-continuation.mjs`](../../../src/execution-leaf-continuation.mjs) | Semantic closure and execution-leaf kernel |
 | `retain` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `retireSuite` | function | [`src/nullstar-omega-independent-suite.mjs`](../../../src/nullstar-omega-independent-suite.mjs) | NULLSTAR Omega |
+| `retrieve` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `retrieveCapabilities` | function | [`src/capability-genome-runtime.mjs`](../../../src/capability-genome-runtime.mjs) | Capability Genome |
 | `retrieveNativeCapabilities` | function | [`src/native-capability-market.mjs`](../../../src/native-capability-market.mjs) | Capability Genome |
 | `retrieveNeuralReferenceBundle` | function | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
@@ -393,8 +415,10 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `riskAdjustedMonthly` | function | [`src/capital-allocation-intelligence.mjs`](../../../src/capital-allocation-intelligence.mjs) | Economic reliability and wealth engines |
 | `riskFreeOver` | function | [`src/quant-research-protocol.mjs`](../../../src/quant-research-protocol.mjs) | Quant research lab |
 | `riskFreePerPeriod` | function | [`src/quant-backtest.mjs`](../../../src/quant-backtest.mjs) | Quant research lab |
+| `rng` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `robotsDisallows` | function | [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs) | Inquiry-path audits and verified defects |
 | `ROBUST_MINIMAX_STRATEGY_VERSION` | const | [`src/robust-minimax-strategy.mjs`](../../../src/robust-minimax-strategy.mjs) | OMNIA |
+| `ROLE_LOCALS` | const | [`actors/definitive-email-verifier/src/address.mjs`](../../../actors/definitive-email-verifier/src/address.mjs) | Money hunts and hindcasts |
 | `ROLES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |
 | `rollbackUberLitRelease` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `rollbackUberStaticDeployment` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
@@ -412,6 +436,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `routeCognitiveEvent` | function | [`src/uberbond-cognitive-bus.mjs`](../../../src/uberbond-cognitive-bus.mjs) | Brain, Total Brain and Master Memory |
 | `routeCognitiveOpportunityCost` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `routeCohort` | function | [`src/lawful-channel-router.mjs`](../../../src/lawful-channel-router.mjs) | Distribution OS and channels |
+| `routeExecution` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `routeFrontierCapabilityClosures` | function | [`src/frontier-capability-closure-router.mjs`](../../../src/frontier-capability-closure-router.mjs) | Frontier intelligence runtime |
 | `routeGlobalGreenLane` | function | [`src/global-green-lane-router.mjs`](../../../src/global-green-lane-router.mjs) | Global green lane and free routing |
 | `routeInbox` | function | [`src/copy.mjs`](../../../src/copy.mjs) | Outreach (umbrella) |
@@ -458,6 +483,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `runFrontierTaskTournament` | function | [`src/frontier-task-tournament.mjs`](../../../src/frontier-task-tournament.mjs) | Frontier intelligence runtime |
 | `runFutureForkTournament` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `rungOf` | function | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
+| `runHindcast` | function | [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs) | Money hunts and hindcasts |
 | `runHistoricalBlindSpotTournament` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `runInformationGainMarket` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `runInventionMarket` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -520,6 +546,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `runUberMindLiveSourceWork` | function | [`src/ubermind-exact-source-work.mjs`](../../../src/ubermind-exact-source-work.mjs) | UberMind |
 | `runUniversalWealthJob` | function | [`src/universal-wealth-job-handler.mjs`](../../../src/universal-wealth-job-handler.mjs) | Economic reliability and wealth engines |
 | `runUniversalWealthOverdeterminationJob` | function | [`src/universal-wealth-overdetermination-job-handler.mjs`](../../../src/universal-wealth-overdetermination-job-handler.mjs) | Economic reliability and wealth engines |
+| `runVerificationSale` | function | [`actors/definitive-email-verifier/src/sale.mjs`](../../../actors/definitive-email-verifier/src/sale.mjs) | Money hunts and hindcasts |
 | `runVerifiedDefectsSale` | function | [`src/inquiry-findings.mjs`](../../../src/inquiry-findings.mjs) | Inquiry-path audits and verified defects |
 | `runWinnrPersonalInboxCanary` | function | [`src/winnr-placement-phenotype-canary.mjs`](../../../src/winnr-placement-phenotype-canary.mjs) | Winnr |
 | `runWinnrPlacementPhenotypeCanary` | function | [`src/winnr-placement-phenotype-canary.mjs`](../../../src/winnr-placement-phenotype-canary.mjs) | Winnr |
@@ -537,6 +564,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `sameDomainFamily` | function | [`src/host-family.mjs`](../../../src/host-family.mjs) | Prospecting and lead generation |
 | `sameJson` | function | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `sameMechanism` | function | [`src/capability-mechanism-identity.mjs`](../../../src/capability-mechanism-identity.mjs) | Capability Genome |
+| `sampleSpline` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `SANDBOX_EXTERNAL_BLOCK` | const | [`src/claude-code-sandbox-provisioner.mjs`](../../../src/claude-code-sandbox-provisioner.mjs) | Agent mesh and autonomy loop |
 | `SANDBOX_REQUIRED_CREDENTIALS` | const | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
 | `SANDBOX_REQUIRED_CREDENTIALS` | const | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
@@ -635,6 +663,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `sealForecast` | function | [`src/reality-calibration-ledger.mjs`](../../../src/reality-calibration-ledger.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `sealInboundTokens` | function | [`src/gmail-inbound.mjs`](../../../src/gmail-inbound.mjs) | Inboxes, placement and reputation |
 | `sealTokens` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
+| `search` | re-export | [`tools/ubermind-vault-tool.mjs`](../../../tools/ubermind-vault-tool.mjs) | UberMind |
 | `searchCapabilityChimeras` | function | [`src/capability-chimera-compiler.mjs`](../../../src/capability-chimera-compiler.mjs) | Capability Genome |
 | `searchConceptualWormholes` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `searchLocalLeadCorpus` | function | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
@@ -646,9 +675,13 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `SECRET_KEY_PATTERN` | const | [`src/secret-patterns.mjs`](../../../src/secret-patterns.mjs) | Server core, shared utilities and test harness |
 | `SECRET_VALUE_PATTERNS` | const | [`src/secret-patterns.mjs`](../../../src/secret-patterns.mjs) | Server core, shared utilities and test harness |
 | `SECURITY_TIERS` | const | [`src/capability-scaled-security.mjs`](../../../src/capability-scaled-security.mjs) | Capability Genome |
+| `seed` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
+| `seedChunks` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
+| `seededPick` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `seededRandom` | function | [`src/nullstar-cognitive-tasks.mjs`](../../../src/nullstar-cognitive-tasks.mjs) | NULLSTAR Omega |
 | `seedInitiativeCycle` | function | [`src/north-star-initiative-dispatch.mjs`](../../../src/north-star-initiative-dispatch.mjs) | Agent mesh and autonomy loop |
 | `seedScheduledMission` | function | [`src/agent-mesh-mission-seed.mjs`](../../../src/agent-mesh-mission-seed.mjs) | Agent mesh and autonomy loop |
+| `SEGMENTS` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `segmentSeries` | function | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
 | `selectActiveBoundaryCases` | function | [`src/semantic-reuse-foundry.mjs`](../../../src/semantic-reuse-foundry.mjs) | Semantic closure and execution-leaf kernel |
 | `selectActiveNeuralCortex` | function | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
@@ -674,6 +707,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `selectMinimaxRegretStrategy` | function | [`src/robust-minimax-strategy.mjs`](../../../src/robust-minimax-strategy.mjs) | OMNIA |
 | `selectMinimumCapabilityBundle` | function | [`src/capability-genome-runtime.mjs`](../../../src/capability-genome-runtime.mjs) | Capability Genome |
 | `selectMoneyCapabilityTournament` | function | [`src/capability-genome-money-atlas.mjs`](../../../src/capability-genome-money-atlas.mjs) | Capability Genome |
+| `selectNextExecutableProgram` | function | [`src/moonshot-batch-reality-program.mjs`](../../../src/moonshot-batch-reality-program.mjs) | Founder 890 moonshots |
 | `selectOmega51` | function | [`src/ubermind-omega51-evidence.mjs`](../../../src/ubermind-omega51-evidence.mjs) | UberMind |
 | `selectOmega52` | function | [`src/ubermind-omega52-research.mjs`](../../../src/ubermind-omega52-research.mjs) | UberMind |
 | `selectOutreachApproval` | function | [`src/outreach-governance.mjs`](../../../src/outreach-governance.mjs) | Outreach (umbrella) |
@@ -748,13 +782,16 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `serendipitySurface` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
 | `SERVICE_FULFILLMENT_VERSION` | const | [`src/service-fulfillment.mjs`](../../../src/service-fulfillment.mjs) | Offers, services and fulfilment |
 | `SERVICE_SKU_POLICY_VERSION` | const | [`src/service-sku.mjs`](../../../src/service-sku.mjs) | Offers, services and fulfilment |
+| `setExpectation` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `settleAttentionStakeProposal` | function | [`src/uberattention-stake-ledger.mjs`](../../../src/uberattention-stake-ledger.mjs) | Inboxes, placement and reputation |
 | `settleCognitionCall` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |
 | `settleCognitionCall` | function | [`src/cognition-ledger.mjs`](../../../src/cognition-ledger.mjs) | Cognition ledger and economics |
+| `SETTLED_STATES` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `settleFindingsSale` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
 | `settleFrontierResidualCut` | function | [`src/frontier-residual-cut.mjs`](../../../src/frontier-residual-cut.mjs) | Semantic closure and execution-leaf kernel |
 | `SEVERITIES` | const | [`src/nullstar-failure-debt.mjs`](../../../src/nullstar-failure-debt.mjs) | NULLSTAR Omega |
 | `sha256` | function | [`src/omnia-v9/canonical.mjs`](../../../src/omnia-v9/canonical.mjs) | OMNIA |
+| `sha256` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `sha256Hex` | function | [`lite/lib/tokens.mjs`](../../../lite/lib/tokens.mjs) | Cash Engine Lite |
 | `SHADOW_APPROVAL_PURPOSE` | const | [`src/omnia-v9/integrations/shadow-approval.mjs`](../../../src/omnia-v9/integrations/shadow-approval.mjs) | OMNIA |
 | `SHADOW_CANARY_CONTRACT_POLICY_VERSION` | const | [`src/shadow-canary-contract.mjs`](../../../src/shadow-canary-contract.mjs) | Consent, authority, proof and effect ledgers |
@@ -793,12 +830,20 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `SIMULATION_MODES` | const | [`src/omnia-v9/integrations/null-sink-v2.mjs`](../../../src/omnia-v9/integrations/null-sink-v2.mjs) | OMNIA |
 | `SINGLE_AUDIT_FORECAST_VERSION` | const | [`src/single-audit-forecast-ledger.mjs`](../../../src/single-audit-forecast-ledger.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `SINGLE_AUDIT_THRESHOLD_USD` | const | [`src/single-audit-forecast-ledger.mjs`](../../../src/single-audit-forecast-ledger.mjs) | Opportunity factory, Event Horizon and World Brain |
+| `SITUATIONS` | const | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
+| `SIZE` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `SKILL_BODY_CORPUS_SCHEMA` | const | [`src/capability-genome-body-import.mjs`](../../../src/capability-genome-body-import.mjs) | Capability Genome |
 | `sleep` | function | [`src/utils.mjs`](../../../src/utils.mjs) | Server core, shared utilities and test harness |
+| `slice` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `slugify` | function | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
+| `smoothPath` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `SMTP_PROBE_FAILURE_PAUSE_REASON` | const | [`src/winnr-smtp-readiness.mjs`](../../../src/winnr-smtp-readiness.mjs) | Winnr |
+| `smtpProbe` | function | [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs) | Money hunts and hindcasts |
+| `smtpReachable` | function | [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs) | Money hunts and hindcasts |
 | `snapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `snapshotUberSocketState` | function | [`src/uber-socket-durable-state.mjs`](../../../src/uber-socket-durable-state.mjs) | Uber Socket |
+| `SNIPPET` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `snooze` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `SOCIAL_PUBLICATION_SCHEDULE_POLICY_VERSION` | const | [`src/social-publication-schedule-contract.mjs`](../../../src/social-publication-schedule-contract.mjs) | Distribution OS and channels |
 | `socialCalibration` | function | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
 | `SOL_CANONICAL_REVISION` | const | [`src/crown-model-identity.mjs`](../../../src/crown-model-identity.mjs) | Crown |
@@ -810,6 +855,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `solveTask` | function | [`src/omega-private-evidence-lab.mjs`](../../../src/omega-private-evidence-lab.mjs) | Omega private-evidence lab and canaries |
 | `solveWithCrystallizedDynamics` | function | [`src/omega-lawspace-canary.mjs`](../../../src/omega-lawspace-canary.mjs) | Omega private-evidence lab and canaries |
 | `soulArchive` | function | [`src/embodied-reality.mjs`](../../../src/embodied-reality.mjs) | Sovereign Cognitive Continuum |
+| `SOURCE` | const | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `SOURCE_AUTHORITY` | const | [`src/geographic-sovereignty-engine.mjs`](../../../src/geographic-sovereignty-engine.mjs) | Personal Civilization Engine |
 | `SOURCE_CEILING_GOVERNOR_VERSION` | const | [`src/adaptive-source-ceiling-governor.mjs`](../../../src/adaptive-source-ceiling-governor.mjs) | Gamechanger mesh and frontier sensing |
 | `SOURCE_FAMILIES` | const | [`src/capability-source-atlas.mjs`](../../../src/capability-source-atlas.mjs) | Capability Genome |
@@ -866,6 +912,8 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `spawnRevenueDerivatives` | function | [`src/revenue-method-exchange.mjs`](../../../src/revenue-method-exchange.mjs) | Economic reliability and wealth engines |
 | `speciateCognition` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `speciateConcept` | function | [`src/genesis-ontology.mjs`](../../../src/genesis-ontology.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `SPINE_LINE` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `spineX` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `splitHumanCapitalAutonomy` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `stableForComparison` | function | [`src/constitution-artifact-freshness.mjs`](../../../src/constitution-artifact-freshness.mjs) | Self-maintainer, constitution and recursive governance |
 | `stableModelSessionId` | function | [`open router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs`](../../../open%20router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs) | Infinite Opus and Frontier-Max |
@@ -890,10 +938,15 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `STATEMENT_CLASSES` | const | [`src/winnr-expansion-planner.mjs`](../../../src/winnr-expansion-planner.mjs) | Winnr |
 | `STATES` | const | [`src/delivery-loop.mjs`](../../../src/delivery-loop.mjs) | Offers, services and fulfilment |
 | `STATES` | const | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
+| `stats` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `statusMarkdown` | function | [`src/autonomy-command-center-control.mjs`](../../../src/autonomy-command-center-control.mjs) | Command center and founder console |
+| `stem` | function | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
+| `stemWord` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `stopReason` | function | [`src/outreach-workbench.mjs`](../../../src/outreach-workbench.mjs) | Outreach (umbrella) |
 | `stopUberLitProcess` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
+| `STOPWORDS` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
 | `Store` | class | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
+| `STORE_OFFSET_CAP` | const | [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs) | Money hunts and hindcasts |
 | `StoreError` | class | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
 | `storeUberLitTypeSafeKey` | function | [`src/uberlit-typesafe-secret.mjs`](../../../src/uberlit-typesafe-secret.mjs) | Jev and UberLit |
 | `storeUberSocketOpenAIKey` | function | [`src/uber-socket-openai-secret.mjs`](../../../src/uber-socket-openai-secret.mjs) | Uber Socket |
@@ -911,6 +964,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `substrateIndependence` | function | [`src/world-intelligence.mjs`](../../../src/world-intelligence.mjs) | Sovereign Cognitive Continuum |
 | `SUBSTRATES` | const | [`src/world-intelligence.mjs`](../../../src/world-intelligence.mjs) | Sovereign Cognitive Continuum |
 | `SUITE_FAMILIES` | const | [`src/nullstar-omega-independent-suite.mjs`](../../../src/nullstar-omega-independent-suite.mjs) | NULLSTAR Omega |
+| `summarize` | function | [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `summarizeActivationReceipts` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `summarizeBenchmarkEvidence` | function | [`src/benchmark-evidence-ledger.mjs`](../../../src/benchmark-evidence-ledger.mjs) | C21 and ASI evidence tribunals |
 | `summarizeCommercialLearning` | function | [`src/commercial-learning.mjs`](../../../src/commercial-learning.mjs) | Prometheus |
@@ -921,6 +975,7 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `summarizeFulfillment` | function | [`src/service-fulfillment.mjs`](../../../src/service-fulfillment.mjs) | Offers, services and fulfilment |
 | `summarizeGaps` | function | [`src/v7-gap-ledger.mjs`](../../../src/v7-gap-ledger.mjs) | OMNIA |
 | `summarizeHarvestProgress` | function | [`src/billion-capability-universe.mjs`](../../../src/billion-capability-universe.mjs) | Million-branch ideation and Wormhole |
+| `summarizeHindcast` | function | [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs) | Money hunts and hindcasts |
 | `summarizeHistoricalSealedReference` | function | [`src/ubermind-sealed-reference-bridge.mjs`](../../../src/ubermind-sealed-reference-bridge.mjs) | Infinite Opus and Frontier-Max |
 | `summarizeJevCalibration` | function | [`src/jev-calibration-vault.mjs`](../../../src/jev-calibration-vault.mjs) | Jev and UberLit |
 | `summarizeLatencyMs` | function | [`src/omnia-v9/integrations/metrics.mjs`](../../../src/omnia-v9/integrations/metrics.mjs) | OMNIA |
@@ -948,6 +1003,9 @@ Alphabetical lookup: exported name → defining module (957 entries). Use it to 
 | `suppressionSet` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
 | `surpriseLedger` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
 | `survivalPosture` | function | [`src/supplier-exit-drill.mjs`](../../../src/supplier-exit-drill.mjs) | Consent, authority, proof and effect ledgers |
+| `SVG_CANVAS` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `SVG_LABELED` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `SWARM_ID_PREFIX` | const | [`src/commercialization/swarm-admission-gate.mjs`](../../../src/commercialization/swarm-admission-gate.mjs) | Economic reliability and wealth engines |
 | `sweepConnectedComponents` | function | [`src/ubermind-omega52-research.mjs`](../../../src/ubermind-omega52-research.mjs) | UberMind |
 | `sweepStaleRequests` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `SYMPTOM_KINDS` | const | [`src/nullstar-omega-meta-improvement.mjs`](../../../src/nullstar-omega-meta-improvement.mjs) | NULLSTAR Omega |

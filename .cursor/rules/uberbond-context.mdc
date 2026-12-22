@@ -15,4 +15,4 @@ Before substantive work in UberBond:
 
 This rule is a pointer to canonical context, not a competing source of truth.
 
-To find anything, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.
+**Open `BOOK.md` first:** it is the table of contents of the whole repository, one short chapter per program, with page sizes in tokens. For "ship X", open `book/SHIPPING.md`. To find anything else, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.

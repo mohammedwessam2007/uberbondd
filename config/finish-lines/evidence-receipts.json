@@ -1,0 +1,47 @@
+{
+  "id": "evidence-receipts",
+  "title": "Signed proof-of-work receipts for agencies",
+  "rank": 11,
+  "state": "later",
+  "finish": "15 agencies offered a free receipt, at least 3 reply, 1 pays.",
+  "today": "The parts exist and pass tests: effect ledger, consent receipt, proof graph, attribution. No receipt has been made for a real client, and no seller of this exact thing was found.",
+  "evidence": [
+    "docs/audits/2026-12-02-full-history-audit/money-sweep/FINAL_LIST.md"
+  ],
+  "kill": "Stop if fewer than 3 of 15 agencies reply.",
+  "programs": [
+    "authority-evidence",
+    "omnia"
+  ],
+  "home": [
+    "src/effect-ledgers.mjs",
+    "src/consent-receipt.mjs",
+    "src/content-addressed-proof-dag.mjs"
+  ],
+  "steps": [
+    {
+      "id": "e1",
+      "do": "Make one real receipt from the money line's first delivered report.",
+      "who": "agent"
+    },
+    {
+      "id": "e2",
+      "do": "Turn it into a one-page Arabic/English sample a client could read.",
+      "who": "agent",
+      "after": [
+        "e1"
+      ]
+    },
+    {
+      "id": "e3",
+      "do": "Approve the 15 offers.",
+      "who": "you",
+      "min": 15,
+      "after": [
+        "e2"
+      ],
+      "needs": "outreach"
+    }
+  ],
+  "waits_for": "money-line"
+}

@@ -2,11 +2,11 @@
 
 # Symbols — Invention and frontier
 
-Every exported function, class and constant of each module in this family (818 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (831 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## GENESIS, GENESIS2 and Ontogenesis
 
@@ -447,6 +447,14 @@ Verifies internal ancestor donors for moonshots: truth substrate, adversarial tr
 - **Imported by (0):** no non-test file
 - **Tests (1):** [`moonshot-ancestor-verification`](../../../tests/moonshot-ancestor-verification.test.mjs)
 
+### [`src/moonshot-batch-reality-program.mjs`](../../../src/moonshot-batch-reality-program.mjs)
+
+- **Functions (2):** `compileAllMoonshotExecutionPrograms({ closureState }={})` · `selectNextExecutableProgram({ programs=[], excludeStableIds=[] }={})`
+- **Constants and re-exports (1):** `MOONSHOT_BATCH_REALITY_PROGRAM_VERSION`
+- **Imports (2):** [`effect-ledgers`](../../../src/effect-ledgers.mjs), [`moonshot-physical-reality-bridge`](../../../src/moonshot-physical-reality-bridge.mjs)
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`moonshot-batch-reality-program`](../../../tests/moonshot-batch-reality-program.test.mjs)
+
 ### [`src/moonshot-canary-compiler.mjs`](../../../src/moonshot-canary-compiler.mjs)
 
 Compiles moonshot canary programs and waves. **Use:** Plan small canary probes for moonshots
@@ -496,6 +504,14 @@ Compiles a moonshot mechanism market and selects mechanism hypothesis frontier. 
 - **Imports (2):** [`effect-ledgers`](../../../src/effect-ledgers.mjs), [`genesis-mechanism-compiler`](../../../src/genesis-mechanism-compiler.mjs)
 - **Imported by (0):** no non-test file
 - **Tests (1):** [`moonshot-mechanism-market`](../../../tests/moonshot-mechanism-market.test.mjs)
+
+### [`src/moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs)
+
+- **Functions (3):** `compileRealityBridgeShellFromPacket(packet={})` · `compileRealityProbeContract({ stableId, title, realizationSurface='MIXED', …)` · `ingestRealityProbeResult({ contract, observationRef, verifierRef, observ…)`
+- **Constants and re-exports (3):** `MOONSHOT_PHYSICAL_REALITY_BRIDGE_VERSION` · `REALITY_ADAPTER_CLASSES` · `REALITY_RISK_CLASSES`
+- **Imports (3):** [`effect-ledgers`](../../../src/effect-ledgers.mjs), [`external-proof-router`](../../../src/external-proof-router.mjs), [`content-addressed-proof-dag`](../../../src/content-addressed-proof-dag.mjs)
+- **Imported by (1):** [`moonshot-batch-reality-program`](../../../src/moonshot-batch-reality-program.mjs)
+- **Tests (1):** [`moonshot-physical-reality-bridge`](../../../tests/moonshot-physical-reality-bridge.test.mjs)
 
 ### [`src/moonshot-portfolio-compiler.mjs`](../../../src/moonshot-portfolio-compiler.mjs)
 
@@ -566,6 +582,14 @@ Declarative world and policy compilation, simulation runs, ecology and perturbat
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (0):** no non-test file
 - **Tests (1):** [`moonshot-simulation-ecology`](../../../tests/moonshot-simulation-ecology.test.mjs)
+
+### [`src/moonshot-source-atomization.mjs`](../../../src/moonshot-source-atomization.mjs)
+
+- **Functions (3):** `atomizeMoonshotLiteralSource({ stableId,ordinal,literalTitle,literalBodyMark…)` · `compileInternalMoonshotAtomizationLayer({literalEntries=[],executionPrograms=[]}={})` · `admitDerivedClaim({ atomization,claimId,statement,sourceAtomIds=[…)`
+- **Constants and re-exports (1):** `MOONSHOT_SOURCE_ATOMIZATION_VERSION`
+- **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`moonshot-source-atomization`](../../../tests/moonshot-source-atomization.test.mjs)
 
 ### [`src/moonshot-substrate-mesh.mjs`](../../../src/moonshot-substrate-mesh.mjs)
 

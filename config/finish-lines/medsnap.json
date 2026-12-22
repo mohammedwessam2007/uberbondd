@@ -1,0 +1,54 @@
+{
+  "id": "medsnap",
+  "title": "MedSnap on the OnePlus 15",
+  "rank": 5,
+  "state": "next",
+  "finish": "\"Check this phone\" passes on your OnePlus and you use it for one study week without a blocking bug.",
+  "today": "Version 1.2.7 is built and hands off cleanly. Speech errors on drug-heavy questions fell from 20% to 7% on a test computer. Nothing has been measured on the phone. Source and APK are in your private Drive.",
+  "evidence": [
+    "medsnap-handoff/1.2.7-oneplus/README.txt",
+    "medsnap-handoff/1.2-oneplus/VERIFICATION.md"
+  ],
+  "kill": "If the phone check fails twice, drop back to the smaller speech model.",
+  "programs": [
+    "medsnap"
+  ],
+  "home": [
+    "medsnap-handoff"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "do": "Install 1.2.7 from Drive, tap \"Check this phone\" in Settings and paste the report here.",
+      "who": "you",
+      "min": 15
+    },
+    {
+      "id": "s2",
+      "do": "Fix whatever the report shows.",
+      "who": "agent",
+      "after": [
+        "s1"
+      ]
+    },
+    {
+      "id": "s3",
+      "do": "Use it for a study week and note every annoyance.",
+      "who": "you",
+      "min": 5,
+      "after": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s4",
+      "do": "Decide whether to pay for a test of the answer model.",
+      "who": "you",
+      "min": 2,
+      "after": [
+        "s3"
+      ],
+      "needs": "spending"
+    }
+  ]
+}

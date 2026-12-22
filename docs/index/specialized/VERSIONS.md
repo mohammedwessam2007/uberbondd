@@ -6,9 +6,9 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**995 identifiers.**
+**1014 identifiers.**
 
 | Value | Constant | Module | Project |
 |---|---|---|---|
@@ -105,6 +105,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `context-source-ancestry-1.0.0` | `CONTEXT_SOURCE_ANCESTRY_POLICY_VERSION` | [`context-source-ancestry.mjs`](../../../src/context-source-ancestry.mjs) | PHOENIX |
 | `context-task-binding-1.0.0` | `CONTEXT_TASK_BINDING_POLICY_VERSION` | [`context-task-binding.mjs`](../../../src/context-task-binding.mjs) | PHOENIX |
 | `creator-ai-automation-bundle-1.0.0` | `CREATOR_AI_AUTOMATION_BUNDLE_POLICY_VERSION` | [`creator-ai-automation-service-bundle.mjs`](../../../src/creator-ai-automation-service-bundle.mjs) | Offers, services and fulfilment |
+| `definitive-email-verifier/1.0.0` | `VERIFIER_VERSION` | [`verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `deliverability-guard-1.0.0` | `POLICY_VERSION` | [`deliverability-guard.mjs`](../../../src/deliverability-guard.mjs) | Outreach (umbrella) |
 | `distribution-channel-1.0.0` | `DISTRIBUTION_CHANNEL_POLICY_VERSION` | [`distribution-channel.mjs`](../../../src/distribution-channel.mjs) | Distribution OS and channels |
 | `distribution-control-plane-1.0.0` | `DISTRIBUTION_CONTROL_PLANE_POLICY_VERSION` | [`distribution-control-plane.mjs`](../../../src/distribution-control-plane.mjs) | Distribution OS and channels |
@@ -236,11 +237,13 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.adaptive-mastery-engine.v1` | `ADAPTIVE_MASTERY_ENGINE_VERSION` | [`adaptive-mastery-engine.mjs`](../../../src/adaptive-mastery-engine.mjs) | Personal Civilization Engine |
 | `uberbond.agent-native-commerce.v1.1` | `AGENT_NATIVE_COMMERCE_VERSION` | [`agent-native-commerce.mjs`](../../../src/agent-native-commerce.mjs) | Distribution OS and channels |
 | `uberbond.ai-creator-revenue-cell.v1` | `AI_CREATOR_REVENUE_CELL_VERSION` | [`ai-creator-revenue-cell.mjs`](../../../src/ai-creator-revenue-cell.mjs) | Economic reliability and wealth engines |
+| `uberbond.alter-ego.heartbeat.v1` | `ALTER_EGO_VERSION` | [`heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `uberbond.anti-fragility-map.v1` | `ANTI_FRAGILITY_MAP_VERSION` | [`anti-fragility-map.mjs`](../../../src/anti-fragility-map.mjs) | Sovereign Cognitive Continuum |
 | `uberbond.apex-fqc-external-evidence.v1` | `APEX_FQC_EXTERNAL_EVIDENCE_VERSION` | [`apex-fqc-external-evidence-packet.mjs`](../../../src/apex-fqc-external-evidence-packet.mjs) | APEX campaigns |
 | `uberbond.apex-fresh-campaign.v1` | `APEX_FRESH_CAMPAIGN_VERSION` | [`apex-fresh-campaign.mjs`](../../../src/apex-fresh-campaign.mjs) | APEX campaigns |
 | `uberbond.apex-reasoning-hypercompiler.v1` | `APEX_REASONING_HYPERCOMPILER_VERSION` | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | APEX campaigns |
 | `uberbond.apex-sealed-tournament.v1.1` | `APEX_SEALED_TOURNAMENT_VERSION` | [`apex-sealed-tournament.mjs`](../../../src/apex-sealed-tournament.mjs) | APEX campaigns |
+| `uberbond.apify-ppe-billing-1.0.0` | `APIFY_PPE_BILLING_VERSION` | [`apify-ppe-billing.mjs`](../../../src/apify-ppe-billing.mjs) | Revenue and payments (umbrella) |
 | `uberbond.apotheosis-agent-mesh-runtime.v1` | `APOTHEOSIS_AGENT_MESH_RUNTIME_VERSION` | [`apotheosis-agent-mesh-runtime.mjs`](../../../src/apotheosis-agent-mesh-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `uberbond.apotheosis-final-orchestrator.v1` | `APOTHEOSIS_FINAL_ORCHESTRATOR_VERSION` | [`apotheosis-final-orchestrator.mjs`](../../../src/apotheosis-final-orchestrator.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `uberbond.apotheosis-orchestration-runtime.v1` | `APOTHEOSIS_ORCHESTRATION_RUNTIME_VERSION` | [`apotheosis-orchestration-runtime.mjs`](../../../src/apotheosis-orchestration-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
@@ -286,6 +289,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.causal-compiler-canary.v2` | `CAUSAL_COMPILER_CANARY_V2_VERSION` | [`causal-compiler-canary-v2.mjs`](../../../src/causal-compiler-canary-v2.mjs) | Omega private-evidence lab and canaries |
 | `uberbond.causal-semantic-crystallizer.v1` | `CAUSAL_SEMANTIC_CRYSTALLIZER_VERSION` | [`causal-semantic-crystallizer-v1.mjs`](../../../src/causal-semantic-crystallizer-v1.mjs) | Omega private-evidence lab and canaries |
 | `uberbond.century-grade-continuity.v1` | `CENTURY_GRADE_CONTINUITY_VERSION` | [`century-grade-continuity.mjs`](../../../src/century-grade-continuity.mjs) | Sovereign Cognitive Continuum |
+| `uberbond.charge-reservations-1.0.0` | `CHARGE_RESERVATIONS_VERSION` | [`charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `uberbond.chatgpt-project-importer.v1` | `CHATGPT_PROJECT_IMPORTER_VERSION` | [`chatgpt-project-importer.mjs`](../../../src/chatgpt-project-importer.mjs) | Claude, ChatGPT and assistant integrations |
 | `uberbond.claude-pro.matched-quality-usage.v1` | `UBERMIND_PAIRED_METER_SCHEMA` | [`ubermind-pro-matched-cost-benchmark.mjs`](../../../src/ubermind-pro-matched-cost-benchmark.mjs) | UberMind |
 | `uberbond.cognition-economic-perimeter.v1` | `ECONOMIC_PERIMETER_SCHEMA` | [`cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
@@ -541,11 +545,13 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.money-entry-rails-1.0.0` | `MONEY_ENTRY_RAILS_VERSION` | [`money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |
 | `uberbond.money-queue.v1` | `MONEY_QUEUE_VERSION` | [`money-queue.mjs`](../../../src/money-queue.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `uberbond.moonshot-ancestor-verification.v1` | `MOONSHOT_ANCESTOR_VERIFICATION_VERSION` | [`moonshot-ancestor-verification.mjs`](../../../src/moonshot-ancestor-verification.mjs) | Founder 890 moonshots |
+| `uberbond.moonshot-batch-reality-program.v1` | `MOONSHOT_BATCH_REALITY_PROGRAM_VERSION` | [`moonshot-batch-reality-program.mjs`](../../../src/moonshot-batch-reality-program.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-canary-compiler.v1` | `MOONSHOT_CANARY_COMPILER_VERSION` | [`moonshot-canary-compiler.mjs`](../../../src/moonshot-canary-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-corpus-compiler.v2` | `MOONSHOT_CORPUS_COMPILER_VERSION` | [`moonshot-corpus-compiler.mjs`](../../../src/moonshot-corpus-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-evidence-propagation.v1` | `MOONSHOT_EVIDENCE_PROPAGATION_VERSION` | [`moonshot-evidence-propagation.mjs`](../../../src/moonshot-evidence-propagation.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-experiment-compiler.v1` | `MOONSHOT_EXPERIMENT_COMPILER_VERSION` | [`moonshot-experiment-compiler.mjs`](../../../src/moonshot-experiment-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-mechanism-market.v1` | `MOONSHOT_MECHANISM_MARKET_VERSION` | [`moonshot-mechanism-market.mjs`](../../../src/moonshot-mechanism-market.mjs) | Founder 890 moonshots |
+| `uberbond.moonshot-physical-reality-bridge.v1` | `MOONSHOT_PHYSICAL_REALITY_BRIDGE_VERSION` | [`moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-portfolio-compiler.v1` | `MOONSHOT_PORTFOLIO_COMPILER_VERSION` | [`moonshot-portfolio-compiler.mjs`](../../../src/moonshot-portfolio-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-reality-compiler.v1` | `MOONSHOT_REALITY_COMPILER_VERSION` | [`moonshot-reality-compiler.mjs`](../../../src/moonshot-reality-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-reality-doctor.v3` | `MOONSHOT_REALITY_DOCTOR_VERSION` | [`moonshot-reality-doctor.mjs`](../../../src/moonshot-reality-doctor.mjs) | Founder 890 moonshots |
@@ -553,6 +559,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.moonshot-realization-factory.v1` | `MOONSHOT_REALIZATION_FACTORY_VERSION` | [`moonshot-realization-factory.mjs`](../../../src/moonshot-realization-factory.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-replication-network.v1` | `MOONSHOT_REPLICATION_NETWORK_VERSION` | [`moonshot-replication-network.mjs`](../../../src/moonshot-replication-network.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-simulation-ecology.v1` | `MOONSHOT_SIMULATION_ECOLOGY_VERSION` | [`moonshot-simulation-ecology.mjs`](../../../src/moonshot-simulation-ecology.mjs) | Founder 890 moonshots |
+| `uberbond.moonshot-source-atomization.v1` | `MOONSHOT_SOURCE_ATOMIZATION_VERSION` | [`moonshot-source-atomization.mjs`](../../../src/moonshot-source-atomization.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-substrate-mesh.v1` | `MOONSHOT_SUBSTRATE_MESH_VERSION` | [`moonshot-substrate-mesh.mjs`](../../../src/moonshot-substrate-mesh.mjs) | Founder 890 moonshots |
 | `uberbond.moonshot-technology-tree-compiler.v1` | `MOONSHOT_TECHNOLOGY_TREE_COMPILER_VERSION` | [`moonshot-technology-tree-compiler.mjs`](../../../src/moonshot-technology-tree-compiler.mjs) | Founder 890 moonshots |
 | `uberbond.multiplicity-depth-memory.v8` | `MULTIPLICITY_DEPTH_MEMORY_V8_VERSION` | [`multiplicity-depth-memory-v8.mjs`](../../../src/multiplicity-depth-memory-v8.mjs) | Omega private-evidence lab and canaries |
@@ -775,7 +782,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.sealed-measured-reference-bridge.v1` | `SEALED_MEASURED_BRIDGE_SCHEMA` | [`ubermind-sealed-reference-bridge.mjs`](../../../src/ubermind-sealed-reference-bridge.mjs) | Infinite Opus and Frontier-Max |
 | `uberbond.self-improvement-causal-admission.v1.1` | `SELF_IMPROVEMENT_CAUSAL_ADMISSION_VERSION` | [`self-improvement-causal-admission.mjs`](../../../src/self-improvement-causal-admission.mjs) | Self-maintainer, constitution and recursive governance |
 | `uberbond.self-maintainer-merge-governor.v1.2` | `SELF_MAINTAINER_MERGE_GOVERNOR_VERSION` | [`self-maintainer-merge-governor.mjs`](../../../.github/workflows/runtime/self-maintainer-merge-governor.mjs) | Self-maintainer, constitution and recursive governance |
-| `uberbond.self-verifying-findings-1.0.0` | `SELF_VERIFYING_FINDINGS_VERSION` | [`self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
+| `uberbond.self-verifying-findings-1.1.0` | `SELF_VERIFYING_FINDINGS_VERSION` | [`self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
 | `uberbond.semantic-closure.v1` | `SEMANTIC_CLOSURE_VERSION` | [`63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs`](../../../open%20router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs) | Semantic closure and execution-leaf kernel |
 | `uberbond.semantic-closure.v1` | `SEMANTIC_CLOSURE_VERSION` | [`semantic-closure-kernel.mjs`](../../../src/semantic-closure-kernel.mjs) | Semantic closure and execution-leaf kernel |
 | `uberbond.semantic-enforcement-evidence.v1.1` | `SEMANTIC_ENFORCEMENT_EVIDENCE_VERSION` | [`semantic-enforcement-evidence.mjs`](../../../src/semantic-enforcement-evidence.mjs) | Semantic closure and execution-leaf kernel |
@@ -828,6 +835,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.temporal-foundry.v1` | `TEMPORAL_FOUNDRY_VERSION` | [`temporal-foundry.mjs`](../../../src/temporal-foundry.mjs) | Temporal Foundry and timeline topology |
 | `uberbond.terminal-convergence-engine.v1` | `TERMINAL_CONVERGENCE_ENGINE_VERSION` | [`terminal-convergence-engine.mjs`](../../../src/terminal-convergence-engine.mjs) | Semantic closure and execution-leaf kernel |
 | `uberbond.terminal-semantic-refusal-handoff.v1` | `TERMINAL_SEMANTIC_REFUSAL_HANDOFF_VERSION` | [`terminal-semantic-refusal-handoff.mjs`](../../../src/terminal-semantic-refusal-handoff.mjs) | Semantic closure and execution-leaf kernel |
+| `uberbond.thought-ocean.v1` | `THOUGHT_OCEAN_VERSION` | [`thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
 | `uberbond.timeline-topology-challenge.v1` | `TIMELINE_TOPOLOGY_CHALLENGE_VERSION` | [`timeline-topology-challenge.mjs`](../../../src/timeline-topology-challenge.mjs) | Temporal Foundry and timeline topology |
 | `uberbond.timeline-topology-engine.v1` | `TIMELINE_TOPOLOGY_ENGINE_VERSION` | [`timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
 | `uberbond.total-commercial-genome-offer-universe-wealth.v1` | `TOTAL_COMMERCIAL_GENOME_OFFER_UNIVERSE_WEALTH_VERSION` | [`uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs`](../../../src/uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs) | Economic reliability and wealth engines |
@@ -894,13 +902,19 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.ubermind-55-all-in-agent-mesh-cost.v1` | `UBERMIND_W37_MESH_SCHEMA` | [`ubermind-55-agent-mesh-total-cost.mjs`](../../../src/ubermind-55-agent-mesh-total-cost.mjs) | UberMind |
 | `uberbond.ubermind-55-price-proxy.v1` | `UBERMIND_55_TARIFF_SCHEMA` | [`ubermind-55-family-subscription-price-proxy.mjs`](../../../src/ubermind-55-family-subscription-price-proxy.mjs) | UberMind |
 | `uberbond.ubermind-cognitive-exchange.v1` | `UBERMIND_COGNITIVE_EXCHANGE_VERSION` | [`ubermind-cognitive-exchange.mjs`](../../../src/ubermind-cognitive-exchange.mjs) | UberMind |
+| `uberbond.ubermind-eq.v1` | `EQ_VERSION` | [`ubermind-eq.mjs`](../../../src/ubermind-eq.mjs) | UberMind |
 | `uberbond.ubermind-evidence-flywheel.v1` | `UBERMIND_FLYWHEEL_SCHEMA` | [`ubermind-890-evidence-flywheel.mjs`](../../../src/ubermind-890-evidence-flywheel.mjs) | UberMind |
+| `uberbond.ubermind-executor.v2` | `EXECUTOR_VERSION` | [`ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `uberbond.ubermind-fair-frontier-route.v1` | `FAIR_FRONTIER_ROUTE_SCHEMA` | [`ubermind-cheapest-eligible-reference.mjs`](../../../src/ubermind-cheapest-eligible-reference.mjs) | UberMind |
 | `uberbond.ubermind-jev-pending-doctor.v1` | `UBERMIND_JEV_PENDING_DOCTOR_SCHEMA` | [`ubermind-jev-pending-doctor.mjs`](../../../src/ubermind-jev-pending-doctor.mjs) | Jev and UberLit |
+| `uberbond.ubermind-living.v1` | `LIVING_VERSION` | [`ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
+| `uberbond.ubermind-meaning.v2` | `MEANING_VERSION` | [`ubermind-meaning.mjs`](../../../src/ubermind-meaning.mjs) | UberMind |
+| `uberbond.ubermind-noetic.v1` | `NOETIC_VERSION` | [`ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
 | `uberbond.ubermind-public-issue-backlog.v1` | `PUBLIC_ISSUE_BACKLOG_SCHEMA` | [`ubermind-public-issue-backlog.mjs`](../../../src/ubermind-public-issue-backlog.mjs) | UberMind |
 | `uberbond.ubermind-public-workload-precommit.v1` | `WORKLOAD_INTAKE_SCHEMA` | [`ubermind-public-workload-precommit.mjs`](../../../src/ubermind-public-workload-precommit.mjs) | Infinite Opus and Frontier-Max |
 | `uberbond.ubermind-real-work-counter.v1` | `UBERMIND_REAL_WORK_COUNTER_SCHEMA` | [`ubermind-real-work-counter.mjs`](../../../src/ubermind-real-work-counter.mjs) | Infinite Opus and Frontier-Max |
 | `uberbond.ubermind-source-work.v1` | `UBERMIND_SOURCE_WORK_SCHEMA` | [`ubermind-exact-source-work.mjs`](../../../src/ubermind-exact-source-work.mjs) | UberMind |
+| `uberbond.ubermind-vault.v1` | `UBERMIND_VAULT_VERSION` | [`ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `uberbond.ubermind-w38.event-gated-55-mesh.v1` | `UBERMIND_EVENT_MESH_SCHEMA` | [`ubermind-conditional-agent-optimizer.mjs`](../../../src/ubermind-conditional-agent-optimizer.mjs) | UberMind |
 | `uberbond.ubermind.evidence-first-task-compiler.v1` | `W40_ROUTER_SCHEMA` | [`ubermind-w40-evidence-first-task-compiler.mjs`](../../../src/ubermind-w40-evidence-first-task-compiler.mjs) | UberMind |
 | `uberbond.ubermind.fidelity-first-residual.v1` | `UBERMIND_COGNITIVE_RESIDUAL_SCHEMA` | [`ubermind-cognitive-residual-economics.mjs`](../../../src/ubermind-cognitive-residual-economics.mjs) | UberMind |
@@ -979,6 +993,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.vercel-sandbox-client-1.0.0` | `VERCEL_SANDBOX_CLIENT_POLICY_VERSION` | [`vercel-sandbox-client.mjs`](../../../.github/workflows/runtime/vercel-sandbox-client.mjs) | Self-maintainer, constitution and recursive governance |
 | `uberbond.vercel-sandbox-worker-1.0.0` | `VERCEL_SANDBOX_WORKER_POLICY_VERSION` | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs) | Self-maintainer, constitution and recursive governance |
 | `uberbond.verified-defect-evidence-1.0.0` | `VERIFIED_DEFECT_EVIDENCE_VERSION` | [`verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
+| `uberbond.verified-inquiry-report-1.0.0` | `AUDIT_REPORT_VERSION` | [`verified-inquiry-report.mjs`](../../../src/verified-inquiry-report.mjs) | Inquiry-path audits and verified defects |
 | `uberbond.volitional-integrity.v1` | `VOLITIONAL_INTEGRITY_VERSION` | [`volitional-integrity.mjs`](../../../src/volitional-integrity.mjs) | Sovereign Cognitive Continuum |
 | `uberbond.web-runtime-host.v1` | `WEB_RUNTIME_HOST_RECEIPT_VERSION` | [`web-runtime-host-receipt.mjs`](../../../src/web-runtime-host-receipt.mjs) | Platform deployment and providers |
 | `uberbond.whole-brain-cognitive-adapters-1.1.0` | `WHOLE_BRAIN_COGNITIVE_ADAPTER_VERSION` | [`whole-brain-cognitive-adapters.mjs`](../../../src/whole-brain-cognitive-adapters.mjs) | Brain, Total Brain and Master Memory |
@@ -990,6 +1005,10 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberdoso-sovereign-mail-1.0.0` | `UBERDOSO_POLICY_VERSION` | [`uberdoso-kernel.mjs`](../../../src/uberdoso-kernel.mjs) | UberMail and UberDoso |
 | `uberlit-1.2.0` | `UBERLIT_POLICY` | [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `ubermail.agent-api.state.v1` | `UBERMAIL_AGENT_API_SCHEMA` | [`ubermail-agent-api.mjs`](../../../src/ubermail-agent-api.mjs) | UberMail and UberDoso |
+| `ubermind-brain-visuals-1` | `BRAIN_VISUALS_VERSION` | [`ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `ubermind-claude-project-pack-1` | `CLAUDE_PROJECT_PACK_VERSION` | [`ubermind-claude-project-pack.mjs`](../../../src/ubermind-claude-project-pack.mjs) | UberMind |
+| `ubermind-cortex-atlas-1` | `ATLAS_VERSION` | [`ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
+| `ubermind-vault-intelligence-1` | `VAULT_INTELLIGENCE_VERSION` | [`ubermind-vault-intelligence.mjs`](../../../src/ubermind-vault-intelligence.mjs) | UberMind |
 | `uberos.authority.v1` | `UBEROS_AUTHORITY_VERSION` | [`authority.mjs`](../../../src/uberos/authority.mjs) | UBER/OS |
 | `uberos.kernel-adapter.v1` | `UBEROS_KERNEL_ADAPTER_VERSION` | [`kernel-adapter.mjs`](../../../src/uberos/kernel-adapter.mjs) | UBER/OS |
 | `uberos.package-provenance.v1` | `UBEROS_PACKAGE_PROVENANCE_VERSION` | [`package-provenance.mjs`](../../../src/uberos/package-provenance.mjs) | UBER/OS |

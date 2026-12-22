@@ -6,7 +6,7 @@ Every exported function, class and constant of each module in this family (521 s
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## Wessam Singularity
 
@@ -371,7 +371,7 @@ Captures raw founder utterances as typed Will Events with consent flags; promoti
 - **Functions (10):** `normalizeCaptureConsent(consent)` · `captureDestinationAllowed(destination)` · `captureWillEvent({ store = [], utterance = null, willEventType =…)` · `capturedWillEvents(store = [])` · `capturedCommitments(store = [])` · `promoteCapture({ store = [], captureId = null, target = null, …)` · `recordsEligibleFor(store = [], purpose = null)` · `recordsWithheldFrom(store = [], purpose = null)` · `deriveLivingModelFromCaptures({ store = [], claims = [], authorization = null…)` · `partitionFindingsForFounder({ store = [], findings = [] } = {})`
 - **Constants and re-exports (5):** `PERSONAL_CIVILIZATION_CAPTURE_VERSION` · `WILL_EVENT_TYPES` · `CAPTURE_CONSENT_FLAGS` · `CAPTURE_PURPOSES` · `PROMOTION_TARGETS`
 - **Imports (1):** [`personal-civilization-core`](../../../src/personal-civilization-core.mjs)
-- **Imported by (1):** [`personal-civilization-private-operator`](../../../src/personal-civilization-private-operator.mjs)
+- **Imported by (2):** [`personal-civilization-private-operator`](../../../src/personal-civilization-private-operator.mjs), [`thought-ocean`](../../../src/thought-ocean.mjs)
 - **Tests (1):** [`personal-civilization-capture`](../../../tests/personal-civilization-capture.test.mjs)
 
 ### [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs)
@@ -380,7 +380,7 @@ Private life-record core: append, derive living model, export and delete with de
 
 - **Functions (9):** `founderAuthorized(authorization)` · `privateDestinationAllowed(destination)` · `privateRecordId(record)` · `normalizePrivateRecord(input = {})` · `appendPrivateRecord({ store = [], input = {}, authorization = null,…)` · `derivedClosure(store, rootIds)` · `deletePrivateRecords({ store = [], ids = [], authorization = null, n…)` · `exportPrivateState({ store = [], authorization = null, destination…)` · `deriveLivingModel({ store = [], claims = [], authorization = null…)`
 - **Constants and re-exports (3):** `PERSONAL_CIVILIZATION_CORE_VERSION` · `PRIVATE_RECORD_KINDS` · `PRIVACY_CLASSES`
-- **Imported by (5):** [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs), [`personal-civilization-capture`](../../../src/personal-civilization-capture.mjs), [`personal-civilization-decision-loop`](../../../src/personal-civilization-decision-loop.mjs), [`personal-civilization-model-graph`](../../../src/personal-civilization-model-graph.mjs), [`personal-civilization-private-operator`](../../../src/personal-civilization-private-operator.mjs)
+- **Imported by (6):** [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs), [`personal-civilization-capture`](../../../src/personal-civilization-capture.mjs), [`personal-civilization-decision-loop`](../../../src/personal-civilization-decision-loop.mjs), [`personal-civilization-model-graph`](../../../src/personal-civilization-model-graph.mjs), [`personal-civilization-private-operator`](../../../src/personal-civilization-private-operator.mjs), [`thought-ocean`](../../../src/thought-ocean.mjs)
 - **Tests (6):** [`personal-civilization-core`](../../../tests/personal-civilization-core.test.mjs), [`personal-civilization-decision-loop`](../../../tests/personal-civilization-decision-loop.test.mjs), [`personal-civilization-model-graph`](../../../tests/personal-civilization-model-graph.test.mjs), [`personal-civilization-private-reality-cycle`](../../../tests/personal-civilization-private-reality-cycle.test.mjs), [`personal-civilization-private-reality-forecast-v2`](../../../tests/personal-civilization-private-reality-forecast-v2.test.mjs), [`personal-civilization-private-reality-runtime`](../../../tests/personal-civilization-private-reality-runtime.test.mjs)
 
 ### [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs)
@@ -439,7 +439,7 @@ Executes founder-authorized private commands on encrypted state stored only at a
 - **Functions (8):** `defaultPrivateState()` · `validatePrivateStatePath(filePath = DEFAULT_FILE, { repoRoot = MODULE_RE…)` · `loadPrivateState({ filePath = DEFAULT_FILE, authorization = null…)` · `savePrivateState({ state = null, filePath = DEFAULT_FILE, author…)` · `executePrivateCommand({ state = defaultPrivateState()` · `runPrivateCommand({ command = {}, authorization = null, privateKe…)` · `founderAuthorization(now = new Date()` · `decryptPrivateEnvelopeForOwner({ envelope = null, privateKey = null, purpose =…)`
 - **Constants and re-exports (6):** `PERSONAL_CIVILIZATION_PRIVATE_OPERATOR_VERSION` · `PRIVATE_STATE_SCHEMA` · `PRIVATE_ENVELOPE_SCHEMA` · `PRIVATE_EXPORT_SCHEMA` · `PRIVATE_LIFE_KEY_ENV` · `DEFAULT_PRIVATE_STATE_FILE`
 - **Imports (5):** [`personal-civilization-core`](../../../src/personal-civilization-core.mjs), [`personal-civilization-capture`](../../../src/personal-civilization-capture.mjs), [`personal-civilization-model-graph`](../../../src/personal-civilization-model-graph.mjs), [`personal-civilization-decision-loop`](../../../src/personal-civilization-decision-loop.mjs), [`crypto`](../../../src/crypto.mjs)
-- **Imported by (1):** [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs)
+- **Imported by (2):** [`alter-ego`](../../../scripts/alter-ego.mjs), [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs)
 - **Tests (5):** [`personal-civilization-private-crypto-hostile`](../../../tests/personal-civilization-private-crypto-hostile.test.mjs), [`personal-civilization-private-operator`](../../../tests/personal-civilization-private-operator.test.mjs), [`personal-civilization-private-path-hostile`](../../../tests/personal-civilization-private-path-hostile.test.mjs), [`personal-civilization-private-reality-runtime`](../../../tests/personal-civilization-private-reality-runtime.test.mjs), [`personal-civilization-private-sovereignty`](../../../tests/personal-civilization-private-sovereignty.test.mjs)
 
 ### [`src/personal-civilization-scientific-experiment.mjs`](../../../src/personal-civilization-scientific-experiment.mjs)

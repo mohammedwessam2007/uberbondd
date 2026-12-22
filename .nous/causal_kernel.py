@@ -112,7 +112,11 @@ def shadow():
     for path in paths:
         if path.suffix != ".py":
             continue
-        tree = ast.parse(path.read_bytes())
+        try:
+            tree = ast.parse(path.read_bytes())
+        except SyntaxError:
+            hashes.pop(str(path), None)
+            continue
         rows = {}
         for n in ast.walk(tree):
             if isinstance(n, ast.ClassDef):

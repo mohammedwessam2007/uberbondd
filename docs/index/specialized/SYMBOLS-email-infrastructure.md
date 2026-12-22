@@ -2,11 +2,11 @@
 
 # Symbols — Email infrastructure
 
-Every exported function, class and constant of each module in this family (415 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (420 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## UberWarm and UberWarm2
 
@@ -920,6 +920,13 @@ Validates queued commands for the laptop node: action allowlist, id shape, six-h
 - **Tests (1):** [`uberworm-policy`](../../../tests/uberworm-policy.test.mjs)
 
 ## DNS, domains and fleet
+
+### [`actors/definitive-email-verifier/src/dns.mjs`](../../../actors/definitive-email-verifier/src/dns.mjs)
+
+- **Functions (4):** `nativeResolver({ dns = dnsNative.promises, timeoutMs = 6000 } …)` · `dohResolver({ endpoint = 'https://dns.google/resolve', name…)` · `trustedResolvers(candidates, canary = 'gmail.com')` · `witnessedMailLookup(resolvers)`
+- **Constants and re-exports (1):** `MAIL_STATUS`
+- **Imported by (2):** [`main`](../../../actors/definitive-email-verifier/main.mjs), [`verify`](../../../actors/definitive-email-verifier/src/verify.mjs)
+- **Tests (1):** [`definitive-email-verifier`](../../../tests/definitive-email-verifier.test.mjs)
 
 ### [`src/dns-verification.mjs`](../../../src/dns-verification.mjs)
 

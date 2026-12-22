@@ -6,7 +6,7 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 **114 distinct paths** matched in the Node server, plus serverless and edge handlers below. Methods are those tested on the same source line; blank means the method is checked elsewhere or any method is accepted.
 
@@ -301,6 +301,8 @@ Every URL path the server matches, with the source line, plus serverless functio
 | [`api/webhooks/paypal.mjs`](../../../api/webhooks/paypal.mjs) | PayPal webhook handler updating payment truth and first-cash fulfilment; acknowledges unresolved disputes while recording retention risk. | Revenue and payments (umbrella) |
 | [`api/webhooks/postal.mjs`](../../../api/webhooks/postal.mjs) | Postal webhook verifier (SHA-256 header only) recording evidence and pausing sender slots on authenticated DNS errors. | UberReach, UberOutbound and UberLaunch |
 | [`api/webhooks/winnr.mjs`](../../../api/webhooks/winnr.mjs) | Winnr webhook handler verifying raw HMAC, inserting and suppressing adverse events, returning 503 on failure. | Winnr |
+| [`apps/muse-android/app/src/main/assets/render/katex.min.js`](../../../apps/muse-android/app/src/main/assets/render/katex.min.js) | Bundled third-party library katex | Muse |
+| [`apps/muse-android/app/src/main/assets/render/mermaid.min.js`](../../../apps/muse-android/app/src/main/assets/render/mermaid.min.js) | Bundled third-party library mermaid | Muse |
 | [`apps/phoenix-mcp/server.mjs`](../../../apps/phoenix-mcp/server.mjs) | Standalone MCP server (stdio and bearer HTTP) wrapping phoenix-cos-operator with no shell forwarding or writes. | PHOENIX |
 | [`deploy/cloudflare-free-runtime/src/index.js`](../../../deploy/cloudflare-free-runtime/src/index.js) | Worker entry exporting the RuntimeClock Durable Object that persists tick state and schedules alarms using the policy module. | Global green lane and free routing |
 | [`deploy/cloudflare-free-runtime/src/policy.js`](../../../deploy/cloudflare-free-runtime/src/policy.js) | Compiles mission clock requests, enforcing minimum interval, 8-hour maximum window and tick cap, failing closed on bad input. | Global green lane and free routing |

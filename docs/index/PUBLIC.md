@@ -6,13 +6,15 @@ Browser assets: command center, admin and constellation UI.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**36 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**47 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 10
+- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 2
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 1
 - [Outreach and distribution](#outreach-and-distribution) — 2
-- [Founder operations and command center](#founder-operations-and-command-center) — 24
+- [Founder operations and command center](#founder-operations-and-command-center) — 32
 
 ## Continuity, memory and handoffs
 
@@ -26,6 +28,15 @@ Browser assets: command center, admin and constellation UI.
 - [`uberbond.css`](../../public/uberbond.css) — Stylesheet for Wessam Command Center with goal/donor color tokens and ambient background. · **Use:** style the main founder command center page
 - [`uberbond.html`](../../public/uberbond.html) — Wessam Command Center main HTML page loading uberbond.css and graph styles, ambient layout with graph stage. · **Use:** founder's primary command center web page
 - [`uberbond.js`](../../public/uberbond.js) — Command center client script holding bearer only in page memory, never in storage, URLs, caches or DOM. · **Use:** authenticated data loading for the command center
+
+## GENESIS, moonshots and Perpetual Frontier
+
+- [`public/noetic/noetic.css`](../../public/noetic/noetic.css) — Noetic Singularity — design tokens. _(matched by name only)_
+- [`public/noetic/noetic.js`](../../public/noetic/noetic.js) — UberMind · Noetic Singularity — the application. _(matched by name only)_
+
+## Frontier cognition and model routing
+
+- [`ubermind-brain.html`](../../public/ubermind-brain.html) — UberMind Brain _(matched by name only)_
 
 ## Outreach and distribution
 
@@ -49,6 +60,13 @@ Browser assets: command center, admin and constellation UI.
 - [`icon.svg`](../../public/icon.svg) — SVG app icon with gold gradient used by pages and manifests. · **Use:** Icon asset.
 - [`index.html`](../../public/index.html) — Public index HTML page of the revenue engine site. · **Use:** Landing page.
 - [`manifest.webmanifest`](../../public/manifest.webmanifest) — Web app manifest for the public UberBond site enabling install-to-home-screen as a progressive web app. · **Use:** lets founder add the web console to iPad home screen
+- [`public/noetic/cortex.html`](../../public/noetic/cortex.html) — UberMind Cortex _(matched by name only)_
+- [`public/noetic/icon-192.png`](../../public/noetic/icon-192.png) — Image: icon 192 (public/noetic) _(matched by name only)_
+- [`public/noetic/icon-512.png`](../../public/noetic/icon-512.png) — Image: icon 512 (public/noetic) _(matched by name only)_
+- [`public/noetic/icon.svg`](../../public/noetic/icon.svg) — Vector image: icon (public/noetic) _(matched by name only)_
+- [`public/noetic/index.html`](../../public/noetic/index.html) — UberMind · Noetic _(matched by name only)_
+- [`public/noetic/manifest.webmanifest`](../../public/noetic/manifest.webmanifest) — Web app manifest: name, icons and install behaviour _(matched by name only)_
+- [`public/noetic/sw.js`](../../public/noetic/sw.js) — Offline support when the vault is served over http(s) (phone home-screen install). _(matched by name only)_
 - [`ops.css`](../../public/ops.css) — Dark-theme stylesheet for the Founder Ops page with status tone colors (cyan, green, amber, red). · **Use:** styles the founder ops readiness dashboard
 - [`ops.html`](../../public/ops.html) — Founder Ops HTML page (mobile web-app capable) showing UberBond operational readiness panels, loads ops.css and ops.js. · **Use:** founder view of system readiness on phone or iPad
 - [`ops.js`](../../public/ops.js) — Client script for Founder Ops page: polls API with an in-memory token and tones fields READY/NO/warn by status strings. · **Use:** render live readiness states in the founder ops page
@@ -58,3 +76,4 @@ Browser assets: command center, admin and constellation UI.
 - [`site.js`](../../public/site.js) — Public site form script: consent checkboxes are the consent; a printed consent-bridge code typed or from URL only attributes the request. · **Use:** capture inbound audit requests with consent and letter attribution
 - [`storefront.html`](../../public/storefront.html) — Public storefront page marketing the UberBond Opportunity Audit of websites for positioning, conversion, trust, mobile and global-market issues. · **Use:** public landing page for the website audit offer
 - [`styles.css`](../../public/styles.css) — Main public site stylesheet (gold/blue dark theme) for storefront, report and nav components. · **Use:** styling for public storefront and report pages
+- [`thought-ocean.html`](../../public/thought-ocean.html) — Thought Ocean _(matched by name only)_

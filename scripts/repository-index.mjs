@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderSpecialized } from './repository-index-specialized.mjs';
+import { EXTRA_TEXT_RE, describeOther } from './repository-index-describe.mjs';
+import { BOOK_DIR, renderBook } from './repository-book.mjs';
 
 export const REPOSITORY_INDEX_SCHEMA = 'uberbond.repository-index.v1';
 const OUT_DIR = 'docs/index';
@@ -108,13 +110,13 @@ export function classifyDomain(file) {
 // ---------------------------------------------------------------- projects
 // Named programs. Unlike domains, membership is by keyword anywhere in the path and a file may
 // belong to several projects. Each project gets one self-contained context page.
-const PROJECT_DIR = 'docs/projects';
+const PROJECT_DIR = 'book';
 const FROZEN_RE = /^(docs\/forensics|artifacts\/recovery|historical-archive|docs\/history|docs\/archive)\//;
 const PROJECT_CONFIG = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'config', 'repository-projects.json'), 'utf8'));
 // Tuple shape: [id, title, description, pathRegex, family, mentionsRegex|null]
 export const PROJECTS = PROJECT_CONFIG.projects.map(p => [p.id, p.title, p.description, new RegExp(p.path), p.family, p.mentions ? new RegExp(p.mentions, 'g') : null]);
 const MENTION_MIN = 3;
-// Content-based judgements written by a reading pass (see docs/projects/README.md). One JSON object per line:
+// Content-based judgements written by a reading pass (see book/README). One JSON object per line:
 // {p, what, use, projects[], kind, conf}. They override name matching; files without a record fall back to names.
 const SEMANTICS_DIR = 'artifacts/repository-index/semantics';
 export function loadSemantics(root) {
@@ -244,7 +246,7 @@ export function describe(file, text) {
 
 // ---------------------------------------------------------------- build
 function git(root, args) { return execFileSync('git', args, { cwd: root, maxBuffer: 256 * 1024 * 1024, encoding: 'utf8' }); }
-const isGenerated = f => f.startsWith(`${OUT_DIR}/`) || f === OUT_JSON || f === 'REPOSITORY_INDEX.md' || f.startsWith(`${PROJECT_DIR}/`);
+const isGenerated = f => f.startsWith(`${OUT_DIR}/`) || f === OUT_JSON || f === 'REPOSITORY_INDEX.md' || f === 'BOOK.md' || f.startsWith(`${BOOK_DIR}/`);
 const TEXT_RE = /\.(mjs|js|cjs|ts|tsx|json|md|mdc|txt|yml|yaml|sql|sh|service|html)$|(^|\/)Dockerfile/i;
 
 export function buildIndex(root) {
@@ -269,7 +271,7 @@ export function buildIndex(root) {
   for (const file of files) {
     const abs = path.join(root, file);
     const bytes = fs.statSync(abs).size;
-    const text = TEXT_RE.test(file) && bytes <= MAX_READ ? fs.readFileSync(abs, 'utf8') : null;
+    const text = (TEXT_RE.test(file) || EXTRA_TEXT_RE.test(file)) && bytes <= MAX_READ ? fs.readFileSync(abs, 'utf8') : null;
     if (text && file.startsWith('tests/')) {
       const t = [...new Set([...text.matchAll(/from\s+['"]\.\.\/(src\/[^'"]+|scripts\/[^'"]+|[a-z-]+\.mjs)['"]/g)].map(m => m[1]))];
       if (t.length) testTargets.set(file, t);
@@ -297,7 +299,7 @@ export function buildIndex(root) {
       for (const p of PROJECTS) if (p[5] && !projects.includes(p[0])) { const n = (text.match(p[5]) ?? []).length; if (n >= MENTION_MIN) mentions[p[0]] = n; }
       if (Object.keys(mentions).length) e.mentions = mentions;
     }
-    const desc = e.area === 'root' && ROOT_ROLES[file] ? ROOT_ROLES[file] : describe(file, text);
+    const desc = e.area === 'root' && ROOT_ROLES[file] ? ROOT_ROLES[file] : describe(file, text) || (sem?.what ? '' : clip(describeOther(file, text)));
     if (desc) e.title = desc;
     const date = dateFromName(file); if (date) e.date = date;
     if (npmByScript.has(file)) e.npm = npmByScript.get(file).slice(0, 4);
@@ -460,8 +462,8 @@ function renderMaster(index) {
     '## 2. Browse by folder', '', '| Folder | Files | What it holds |', '|---|---:|---|'];
   for (const a of AREAS) if (t.byArea[a[0]]) L.push(`| [${a[1]}](${rel(out, areaFile(a[0]))}) | ${t.byArea[a[0]]} | ${a[2]} |`);
   L.push('', '## 3. Understand, then look up', '',
-    `- **Whole system on one page:** ${link(`${PROJECT_DIR}/ATLAS.md`, 'docs/projects/ATLAS.md')} — every project explained, dependencies, wiring, timeline.`,
-    `- **One project:** ${link(`${PROJECT_DIR}/README.md`, 'docs/projects/README.md')} — ${PROJECTS.length} context pages.`,
+    `- **The book:** ${link('BOOK.md')} — start here. ${PROJECTS.length} chapters: what each program is, how it works, every function explained, and what is left to ship.`,
+    `- **How the programs connect:** ${link(`${PROJECT_DIR}/CONNECTIONS.md`)} — dependencies, wiring, timeline.`,
     `- **Exact lookups:** ${link('docs/index/specialized/README.md')} — a function, URL, environment variable, table, job, external host, founder idea by number, canon concept or date.`,
     `- **Outside main:** ${link(`${OUT_DIR}/branches/README.md`, 'docs/index/branches/README.md')} — every remote branch, projects that were never merged, pull requests and issues.`,
     '- **Search all of it at once:** `npm run repo:find -- <words>` covers files, code symbols, file text, unmerged branches, pull requests and issues. It reads files live, so it is never stale.');
@@ -479,7 +481,6 @@ function renderMaster(index) {
   return [out, `${L.join('\n')}\n`];
 }
 
-const BRIEFS = (() => { try { return JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'config', 'repository-project-briefs.json'), 'utf8')).briefs; } catch { return {}; } })();
 const projectTitle = Object.fromEntries(PROJECTS.map(p => [p[0], p[1]]));
 const projectFamily = Object.fromEntries(PROJECTS.map(p => [p[0], p[4]]));
 const usedBy = (index, id) => Object.entries(index.projectDeps).filter(([, v]) => v[id]).map(([k, v]) => [k, v[id]]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -489,21 +490,8 @@ function wiringSentence(st) {
   if (!st.modules) return `No source modules of its own (${st.shape}).`;
   return `${st.modules} source modules: ${st.wiredServer} reachable from the server/worker, ${st.wiredCli} only from CLI commands, ${st.unwired} from no entry point.`;
 }
-function understanding(index, id, from) {
-  const st = index.projectStats[id], b = BRIEFS[id], L = [];
-  const links = list => list.slice(0, 8).map(([k, n]) => `[${projectTitle[k]}](${rel(from, `${PROJECT_DIR}/${k}.md`)}) (${n})`).join(', ') || 'nothing';
-  if (b) L.push('## Understanding', '', `**What it is.** ${b.what}`, '', `**What you use it for.** ${b.use}`, '');
-  L.push('## At a glance (measured)', '', '| | |', '|---|---|',
-    `| Wiring | ${wiringSentence(st)} |`,
-    `| Tests and commands | ${st.tests} test files, ${st.commands} npm commands |`,
-    `| Dated activity | ${period(st)} |`,
-    `| Builds on | ${links(dependsOn(index, id))} |`,
-    `| Relied on by | ${links(usedBy(index, id))} |`, '',
-    '_Wiring is static import reachability, not proof that code runs in production. "Builds on" counts imports from this project\'s modules into another project\'s._', '');
-  return L;
-}
 function renderAtlas(index) {
-  const out = `${PROJECT_DIR}/ATLAS.md`;
+  const out = `${PROJECT_DIR}/CONNECTIONS.md`;
   const fams = [...new Set(PROJECTS.map(p => p[4]))];
   const famId = f => `F${f.split('.')[0]}`;
   const famDeps = {};
@@ -513,8 +501,8 @@ function renderAtlas(index) {
   }
   const t = index.totals;
   const tot = Object.values(index.projectStats).reduce((m, st) => ({ m: m.m + st.modules, s: m.s + st.wiredServer, c: m.c + st.wiredCli, u: m.u + st.unwired }), { m: 0, s: 0, c: 0, u: 0 });
-  const L = [HEADER, '# UberBond atlas — the whole system in one page', '', BOUNDARY,
-    `This page is the model of the repository: what each of the ${PROJECTS.length} projects is, what it is for, how the projects depend on each other, how much of each is wired to a running entry point, and when each was active. It is built from ${t.classifiedByContent} per-file content judgements, the import graph and dated filenames. Open a project's own page for its files, or the [specialized indexes](../index/specialized/README.md) to look up a function, route, variable, table, job, founder idea or concept.`, '',
+  const L = [HEADER, '# How the programs connect', '', BOUNDARY,
+    `How the ${PROJECTS.length} programs depend on each other, how much of each is started by something, and when each was active. Measured from the import graph and dated filenames. [Contents](../BOOK.md).`, '',
     '## 1. The shape of the whole', '',
     'UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.', '',
     `Across all projects there are **${tot.m} source modules: ${tot.s} reachable from the server/worker, ${tot.c} only from CLI commands, and ${tot.u} from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.`, '',
@@ -524,110 +512,24 @@ function renderAtlas(index) {
   for (const [k, n] of Object.entries(famDeps).sort((a, b) => b[1] - a[1])) if (n >= 8) { const [A, B] = k.split('|'); L.push(`  ${famId(A)} -->|${n}| ${famId(B)}`); }
   L.push('```', '', '## 3. Foundations: what the most other projects rely on', '', '| Project | Relied on by (projects) | Incoming imports |', '|---|---:|---:|');
   const found = PROJECTS.map(p => [p[0], usedBy(index, p[0])]).map(([id, u]) => [id, u.length, u.reduce((a, x) => a + x[1], 0)]).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 12);
-  for (const [id, n, w] of found) L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}.md`)}) | ${n} | ${w} |`);
+  for (const [id, n, w] of found) L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}/README.md`)}) | ${n} | ${w} |`);
   L.push('', '## 4. Wiring: built versus connected', '', 'Projects with source modules, ordered by the share reachable from the server/worker. A low share means the code exists and is tested but no running entry point statically imports it.', '',
     '| Project | Modules | Server/worker | CLI only | Unconnected | Tests |', '|---|---:|---:|---:|---:|---:|');
   for (const [id] of [...PROJECTS].filter(p => index.projectStats[p[0]].modules).sort((a, b) => { const A = index.projectStats[a[0]], B = index.projectStats[b[0]]; return B.wiredServer / B.modules - A.wiredServer / A.modules || B.modules - A.modules; })) {
-    const st = index.projectStats[id]; L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}.md`)}) | ${st.modules} | ${st.wiredServer} | ${st.wiredCli} | ${st.unwired} | ${st.tests} |`);
+    const st = index.projectStats[id]; L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}/README.md`)}) | ${st.modules} | ${st.wiredServer} | ${st.wiredCli} | ${st.unwired} | ${st.tests} |`);
   }
   const months = [...new Set(Object.values(index.projectStats).flatMap(st => Object.keys(st.months)))].sort();
   L.push('', '## 5. Timeline: when each project was active', '', 'Count of dated files per month (dates come from filenames). Blank means no dated file that month.', '',
     `| Project | ${months.map(m => m.slice(2)).join(' | ')} |`, `|---|${months.map(() => '---:').join('|')}|`);
   for (const [id] of [...PROJECTS].filter(p => index.projectStats[p[0]].firstDate).sort((a, b) => index.projectStats[a[0]].firstDate.localeCompare(index.projectStats[b[0]].firstDate) || a[0].localeCompare(b[0])))
-    L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}.md`)}) | ${months.map(m => index.projectStats[id].months[m] ?? '').join(' | ')} |`);
-  L.push('', '## 6. Every project, explained', '');
-  for (const f of fams) {
-    L.push(`### ${f}`, '');
-    for (const [id, title] of PROJECTS.filter(p => p[4] === f)) {
-      const st = index.projectStats[id], b = BRIEFS[id];
-      L.push(`#### [${title}](${rel(out, `${PROJECT_DIR}/${id}.md`)})`, '');
-      if (b) L.push(b.what, '', `**Used for:** ${b.use}`, '');
-      const d = dependsOn(index, id).slice(0, 5).map(x => projectTitle[x[0]]).join(', '), u = usedBy(index, id).slice(0, 5).map(x => projectTitle[x[0]]).join(', ');
-      L.push(`_${st.files} files · ${wiringSentence(st)} ${st.tests} tests · active ${period(st)}${d ? ` · builds on: ${d}` : ''}${u ? ` · relied on by: ${u}` : ''}_`, '');
-    }
-  }
+    L.push(`| [${projectTitle[id]}](${rel(out, `${PROJECT_DIR}/${id}/README.md`)}) | ${months.map(m => index.projectStats[id].months[m] ?? '').join(' | ')} |`);
   return [out, `${L.join('\n')}\n`];
-}
-
-function renderProjects(index, spec) {
-  const outs = [];
-  const readme = `${PROJECT_DIR}/README.md`;
-  const R = [HEADER, '# Projects — one context page per program', '', BOUNDARY,
-    `**Start with [ATLAS.md](ATLAS.md)**: the whole system on one page — what every project is and is for, how they depend on each other, what is wired to a running entry point, and when each was active.`, '',
-    'Each page below gathers everything that belongs to one named program: what it is, what to read first, the latest dated documents, then every source module, script, test and data file. A file can appear on several pages.', '',
-    '## For ChatGPT and other assistants', '',
-    'When asked about a specific UberBond project, open its page here first and follow its "Read first" list before answering. Paste this line into Project instructions:', '',
-    '> For any question about a specific UberBond project (Outreach, UberMind, PHOENIX, UberWarm, GENESIS, ...), first open `docs/projects/ATLAS.md` in `mohammedwessam2007/uberbondd` for the whole-system picture, then the matching `docs/projects/<project>.md`, and read its "Read first" documents before answering. Treat the page as navigation; verify present-tense claims against current code and receipts.', '',
-    `**${PROJECTS.length} projects** in ${new Set(PROJECTS.map(p => p[4])).size} families. The roster lives in \`config/repository-projects.json\`; add a program there and run \`npm run repo:index\`.`, ''];
-  let family = null;
-  for (const [id, title, description, , fam] of PROJECTS) {
-    const out = `${PROJECT_DIR}/${id}.md`;
-    const all = index.files.filter(e => e.projects?.includes(id));
-    if (!all.length) continue;
-    if (fam !== family) { family = fam; R.push('', `### ${fam}`, '', '| Project | Files | What it is |', '|---|---:|---|'); }
-    R.push(`| [${title}](${rel(readme, out)}) | ${all.length} | ${description} |`);
-    const live = all.filter(e => !FROZEN_RE.test(e.path));
-    const isDoc = e => /\.(md|txt)$/.test(e.path);
-    const docs = live.filter(isDoc);
-    const rank = e => (/CANON|NORTH_STAR|PROTOCOL|ARCHITECTURE/.test(e.path) ? 0 : /^(docs\/[^/]+|[^/]+)$/.test(e.path) ? 1 : /README/.test(e.path) ? 2 : 3);
-    const canon = docs.filter(e => /\.md$/.test(e.path) && !e.date && !/\/(receipts|prompts|handoffs|memory)\//.test(e.path))
-      .sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
-    const dated = docs.filter(e => e.date).sort((a, b) => b.date.localeCompare(a.date) || a.path.localeCompare(b.path));
-    const first = [...canon.slice(0, 8), ...dated.slice(0, 6)];
-    const firstSet = new Set(first);
-    const src = live.filter(e => e.area === 'src' || (e.area === 'root' && /\.mjs$/.test(e.path)));
-    const scripts = live.filter(e => e.area === 'scripts');
-    const tests = live.filter(e => e.area === 'tests');
-    const taken = new Set([...docs, ...src, ...scripts, ...tests]);
-    const rest = live.filter(e => !taken.has(e));
-    const cmds = [...new Set(live.flatMap(e => e.npm ?? []))].sort();
-    const L = [HEADER, `# ${title}`, '', description, '', BOUNDARY,
-      `**${all.length} files** match this project by name. [All projects](${rel(out, readme)}) · [Master index](${rel(out, 'REPOSITORY_INDEX.md')})`, '',
-      'Before present-tense claims, also check `docs/CURRENT_HANDOFF.json` and `docs/CURRENT_SYSTEM_STATE.md`; dated documents describe their date, not today.', ''];
-    const section = (h, items, opts = {}) => { if (items.length) { L.push(`## ${h} (${items.length})`, ''); for (const e of items) L.push(line(e, out, { showDir: true, ...opts })); L.push(''); } };
-    L.push(...understanding(index, id, out));
-    const sf = spec?.surface?.[id];
-    if (sf) {
-      const sd = 'docs/index/specialized'; const lk = (file, label) => `[${label}](${rel(out, `${sd}/${file}`)})`;
-      const codes = (arr, n) => (arr.length ? `${arr.slice(0, n).map(x => `\`${x}\``).join(' · ')}${arr.length > n ? ` · … (${arr.length} total)` : ''}` : 'none');
-      const fam = PROJECTS.find(p => p[0] === id)[4];
-      L.push('## Technical surface (extracted)', '', '| | |', '|---|---|',
-        `| Exported symbols | ${sf.symbols} — see [symbols for this family](${rel(out, spec.symFileByFamily[fam])}) |`,
-        `| Environment variables read | ${codes(sf.env, 14)} — ${lk('ENV.md', 'all variables')} |`,
-        `| Collections and tables touched | ${codes(sf.stores, 14)} — ${lk('DATA.md', 'data stores')} |`,
-        `| Queue job types referenced | ${codes(sf.jobs, 10)} — ${lk('JOBS.md', 'jobs and schedules')} |`,
-        `| External hosts in its code | ${codes(sf.hosts, 10)} — ${lk('PROVIDERS.md', 'providers')} |`,
-        `| Founder 890 ideas cited by ID | ${sf.ideas.length ? `${sf.ideas.slice(0, 16).map(n => `#${String(n).padStart(4, '0')}`).join(' ')}${sf.ideas.length > 16 ? ` … (${sf.ideas.length} total)` : ''}` : 'none'} — ${lk('MOONSHOTS-890.md', 'all 890')} |`,
-        `| Also | ${lk('UNWIRED.md', 'unconnected modules')} · ${lk('TESTS.md', 'test map')} · ${lk('CANON.md', 'canon and plans')} · ${lk('CHRONOLOGY.md', 'chronology')} |`, '');
-    }
-    section('Read first', first);
-    if (cmds.length) L.push(`## Commands (${cmds.length})`, '', cmds.map(c => `\`npm run ${c}\``).join(' · '), '');
-    section('Standing documents', canon.filter(e => !firstSet.has(e)));
-    section('Dated documents, newest first', dated.filter(e => !firstSet.has(e)));
-    section('Other documents', docs.filter(e => !firstSet.has(e) && !canon.includes(e) && !dated.includes(e)));
-    const discuss = index.files.filter(e => e.mentions?.[id]).sort((a, b) => b.mentions[id] - a.mentions[id] || a.path.localeCompare(b.path)).slice(0, 40);
-    if (discuss.length) { L.push(`## Documents that discuss this project without naming it in the filename (${discuss.length})`, ''); for (const e of discuss) L.push(`${line(e, out, { showDir: true })} _(${e.mentions[id]} mentions)_`); L.push(''); }
-    section('Source modules', src);
-    section('Scripts', scripts);
-    section('Config, data, artifacts and services', rest);
-    if (tests.length) L.push(`## Tests (${tests.length})`, '', tests.map(e => `[\`${path.posix.basename(e.path, '.test.mjs')}\`](${rel(out, e.path)})`).join(' · '), '');
-    const frozen = all.length - live.length;
-    if (frozen) L.push(`## Frozen history`, '', `${frozen} further matching files sit in frozen records (forensics, recovery, archives). See [history index](${rel(out, areaFile('docs'))}).`, '');
-    outs.push([out, `${L.join('\n')}\n`]);
-  }
-  const none = index.files.filter(e => !e.projects && !FROZEN_RE.test(e.path)).length;
-  const tt = index.totals;
-  R.push('', '## How files were assigned', '', `- **${tt.classifiedByContent}** files by reading their content (purpose and use written per file; records in \`${SEMANTICS_DIR}/\`).`, `- **${tt.classifiedByImports}** tests by the modules they import.`, `- **${tt.classifiedByNameOnly}** by filename only: frozen history, plus anything added since the last reading pass. These are marked "matched by name only" on the pages.`);
-  R.push('', `${none} live files match no project keyword; find them through the [folder and domain index](${rel(readme, 'REPOSITORY_INDEX.md')}).`, '');
-  outs.push(renderAtlas(index));
-  outs.push([readme, `${R.join('\n')}\n`]);
-  return outs;
 }
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function renderAll(index, root = REPO_ROOT) {
   const spec = renderSpecialized(root, index, PROJECTS);
-  const outputs = new Map([renderMaster(index), renderDomains(index), ...AREAS.filter(a => index.totals.byArea[a[0]]).map(a => renderArea(index, a)), ...renderProjects(index, spec), ...spec.outputs]);
+  const outputs = new Map([renderMaster(index), renderDomains(index), ...AREAS.filter(a => index.totals.byArea[a[0]]).map(a => renderArea(index, a)), renderAtlas(index), ...renderBook(root, index, PROJECTS, projectsFor, spec).outputs, ...spec.outputs]);
   outputs.set(OUT_JSON, `${JSON.stringify(index)}\n`);
   return outputs;
 }

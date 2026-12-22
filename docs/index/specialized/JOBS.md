@@ -6,7 +6,7 @@ Everything that runs on a queue or a clock: job types, Vercel crons, GitHub work
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## Queue job types (42)
 
@@ -64,7 +64,7 @@ Keys of the handler map in `src/job-handlers.mjs`. "Referenced in" lists other n
 | `/api/agent-mesh-cron` | `17 12 * * *` |
 | `/api/database-maintenance` | `37 2 * * 0` |
 
-## GitHub workflows (22)
+## GitHub workflows (23)
 
 | Workflow | Name | Triggers | Schedules |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Keys of the handler map in `src/job-handlers.mjs`. "Referenced in" lists other n
 | [`free-runtime-burst.yml`](../../../.github/workflows/free-runtime-burst.yml) | UberBond Free Runtime Burst | workflow_dispatch |  |
 | [`gamechanger-mesh-hourly.yml`](../../../.github/workflows/gamechanger-mesh-hourly.yml) | UberBond Gamechanger Mesh | schedule, workflow_dispatch | `17 * * * *` |
 | [`lite-audits.yml`](../../../.github/workflows/lite-audits.yml) | Cash Engine Lite Audits | schedule, workflow_dispatch | `*/30 * * * *` |
+| [`neu205-codex-v11.yml`](../../../.github/workflows/neu205-codex-v11.yml) | NEU205 code-only validation | pull_request, push |  |
 | [`night-postal-focused.yml`](../../../.github/workflows/night-postal-focused.yml) | Night Postal Focused Verification | pull_request, workflow_dispatch |  |
 | [`night-verification.yml`](../../../.github/workflows/night-verification.yml) | Night Verification War | pull_request, workflow_dispatch |  |
 | [`phoenix-mcp.yml`](../../../.github/workflows/phoenix-mcp.yml) | PHOENIX MCP verification | pull_request |  |

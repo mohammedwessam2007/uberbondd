@@ -6,14 +6,15 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**763 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**834 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
 - [architecture](#architecture) — 58
 - [archive](#archive) — 3
-- [audits](#audits) — 60
+- [audits](#audits) — 61
 - [checkpoints](#checkpoints) — 3
+- [commercialization](#commercialization) — 19
 - [constitution](#constitution) — 4
 - [contracts](#contracts) — 2
 - [distribution](#distribution) — 4
@@ -23,17 +24,24 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [handoffs](#handoffs) — 56
 - [history](#history) — 38
 - [lead-generation](#lead-generation) — 4
+- [machiavelli](#machiavelli) — 3
 - [memory](#memory) — 40
 - [migrations-pending](#migrations-pending) — 4
 - [missions](#missions) — 2
+- [monetization](#monetization) — 3
 - [neu205](#neu205) — 1
 - [opportunities](#opportunities) — 7
 - [outreach](#outreach) — 6
 - [overnight](#overnight) — 2
+- [project-cash-now](#project-cash-now) — 6
+- [projects](#projects) — 1
 - [prompts](#prompts) — 28
 - [receipts](#receipts) — 73
 - [reports](#reports) — 17
-- [research](#research) — 5
+- [research](#research) — 23
+- [ubermind-cortex](#ubermind-cortex) — 4
+- [ubermind-noetic](#ubermind-noetic) — 11
+- [wealth-frontier-omega-20261023](#wealth-frontier-omega-20261023) — 5
 - [work](#work) — 1
 - [(top level)](#-top-level-) — 267
 
@@ -185,12 +193,49 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/README.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/README.md) — How to hand the research briefs to another AI. · **Use:** Reuse the sweep on a second account.
 - [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/alchemist.md) — Brief for reading the 890 ideas and extracting automatable income. · **Use:** Repeat the idea sweep.
 - [`docs/audits/2026-12-02-full-history-audit/money-sweep/briefs/role.md`](../audits/2026-12-02-full-history-audit/money-sweep/briefs/role.md) — Brief for mining day reports for money-making assets. · **Use:** Repeat the report sweep.
+- [`LOOSE_ENDS_2026-12-22.md`](../audits/LOOSE_ENDS_2026-12-22.md) — 2026-12-22 · Loose ends on GitHub, 2026-12-22 _(matched by name only)_
 
 ## checkpoints
 
 - [`docs/checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.json`](../checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.json) — 2026-09-30 · Crash-safe checkpoint of the Infinite Opus, OpenRouter, TypingMind and Jev frontier with lineage, multiplier state, blockers and recovery steps. · **Use:** Recover Infinite Opus state after a chat crash.
 - [`docs/checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.md`](../checkpoints/UBERMIND_INFINITE_OPUS_CHECKPOINT_2026-09-30_2008_EGYPT.md) — 2026-09-30 · Human-readable version of the 2026-09-30 Infinite Opus checkpoint: why it exists and the verified frontier at that time. · **Use:** Read-first recovery pointer for Infinite Opus.
 - [`docs/checkpoints/UBERMIND_INFINITE_OPUS_LATEST.json`](../checkpoints/UBERMIND_INFINITE_OPUS_LATEST.json) — Small pointer file naming the latest checkpoint files, main at checkpoint, latest merged PR and multiplier figures. · **Use:** Find the newest Infinite Opus checkpoint.
+
+## commercialization
+
+**Continuity, memory and handoffs**
+
+- [`PHOENIX_OMEGA_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_2026-10-22.md) — 2026-10-22 · PHOENIX checkpoint: Commercial Omega, 22 October 2026 _(matched by name only)_
+- [`PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md) — 2026-10-22 · PHOENIX: verified Docker and Chromium addendum (2026-10-22) _(matched by name only)_
+- [`PHOENIX_OMEGA_CONTINUATION_2026-10-23.md`](../commercialization/PHOENIX_OMEGA_CONTINUATION_2026-10-23.md) — 2026-10-23 · PHOENIX Commercial Omega continuation, 2026-10-23 _(matched by name only)_
+- [`docs/commercialization/samples/HISTORICAL_INQUIRY_AUDIT_SAMPLE.html`](../commercialization/samples/HISTORICAL_INQUIRY_AUDIT_SAMPLE.html) — UberBond Website Inquiry Audit / Historical Sample Only _(matched by name only)_
+- [`docs/commercialization/samples/HISTORICAL_INQUIRY_AUDIT_SAMPLE.md`](../commercialization/samples/HISTORICAL_INQUIRY_AUDIT_SAMPLE.md) — UberBond Website Inquiry Audit \/ Historical Sample Only _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md) — 2026-10-24 · PHOENIX: 20-lane Wealth Swarm live Codespace restoration (October 24, 2026) _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md) — 2026-10-24 · PHOENIX main-drift reconciliation, 2026-10-24 10:04 UTC _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md) — 2026-10-24 · PHOENIX Wealth Swarm Ω: remote-only recovery and independent preflight (2026-10-24) — Status: INCOMPLETE, HOLD_ADMISSION. Evidence grade: repository API reads and a failed live Codespace co… _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md`](../commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md) — 2026-10-23 · PHOENIX: Wealth Swarm Ω launch checkpoint (2026-10-23) _(matched by name only)_
+
+**ASI research and evidence programs**
+
+- [`OMEGA_REVIEW_DELTA_2026-10-23.md`](../commercialization/OMEGA_REVIEW_DELTA_2026-10-23.md) — 2026-10-23 · Commercial Omega review delta, 23 October 2026 _(matched by name only)_
+
+**Frontier cognition and model routing**
+
+- [`CLAUDE_REVIEW_OMEGA_2026-10-22.md`](../commercialization/CLAUDE_REVIEW_OMEGA_2026-10-22.md) — 2026-10-22 · Independent Claude review packet: MACHIAVELLI Commercial Omega — Status: DRAFT ENGINEERING HANDOFF ONLY. Claude has not reviewed this implementation. Owner has not authorized merge, publica… _(matched by name only)_
+
+**Commerce, payments and economics**
+
+- [`FIRST_BUYER_PIPELINE.md`](../commercialization/FIRST_BUYER_PIPELINE.md) — First-buyer readiness, not outreach authorization _(matched by name only)_
+
+**Core and uncategorised**
+
+- [`APIFY_STORE_READINESS.md`](../commercialization/APIFY_STORE_READINESS.md) — Apify Store release package: prepared, not published _(matched by name only)_
+- [`QUALITY_EVALUATION.md`](../commercialization/QUALITY_EVALUATION.md) — Independent quality evaluation: 22 October 2026 _(matched by name only)_
+- [`STATUS_AND_PHOENIX_2026-10-22.md`](../commercialization/STATUS_AND_PHOENIX_2026-10-22.md) — 2026-10-22 · Commercialization status and PHOENIX checkpoint: Verified Website Inquiry Audit _(matched by name only)_
+- [`UNIT_ECONOMICS.md`](../commercialization/UNIT_ECONOMICS.md) — Verified Website Inquiry Audit: unit economics (2026-10-22) _(matched by name only)_
+- [`VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — 2026-10-22 · Work packet CP-01: Verified Website Inquiry Audit _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/ADVERSARIAL_PREFLIGHT_20261024.md`](../commercialization/swarm/COORDINATOR/ADVERSARIAL_PREFLIGHT_20261024.md) — 2026-10-24 · Wealth Swarm Ω: adversarial preflight, NOT independent A19 tribunal _(matched by name only)_
+- [`docs/commercialization/swarm/COORDINATOR/SWARM_OPERATOR.md`](../commercialization/swarm/COORDINATOR/SWARM_OPERATOR.md) — UberBond Wealth Swarm Ω · 20 distinct specialist agents _(matched by name only)_
 
 ## constitution
 
@@ -426,6 +471,12 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md`](../lead-generation/LEAD_INTELLIGENCE_V3_2026-08-13.md) — 2026-08-13 · Design doc for Lead Intelligence V3: first-party intake, account-level visitor activity, typed local enrichment, owner action queue and outcome attribution, no provider calls. · **Use:** Spec for the local privacy-safe lead intelligence loop.
 - [`docs/lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md`](../lead-generation/LEAD_OPERATIONS_V2_UPGRADE_2026-08-13.md) — 2026-08-13 · Doc comparing market lead-ops patterns to UberBond's Lead Operations V2 control tower: targeting profiles, enrichment waterfalls, owner boundaries. · **Use:** Explains what V2 lead operations adopted from Apollo, Clay and others.
 
+## machiavelli
+
+- [`docs/machiavelli/ABSOLUTE_MONEY_HUNT_2026-10-22.md`](../machiavelli/ABSOLUTE_MONEY_HUNT_2026-10-22.md) — 2026-10-22 · MACHIAVELLI Ω∞: The Absolute Money Hunt — execution receipt — Truth class: EXPERIMENT RECEIPTS (read-only, public data). No buyer validated, no money moved, nothing sent, deployed, traded o… _(matched by name only)_
+- [`docs/machiavelli/BUYER_PACKET_INQUIRY_PATH_CHECK.md`](../machiavelli/BUYER_PACKET_INQUIRY_PATH_CHECK.md) — Buyer packet: Inquiry-Path Check (inbound, fixed price) — Status: BUYER-READY FOR INBOUND LISTING. Unpublished. Nothing is listed, sent or charged. Publishing a listing is public and needs… _(matched by name only)_
+- [`docs/machiavelli/samples/INQUIRY_PATH_CHECK_SAMPLE.md`](../machiavelli/samples/INQUIRY_PATH_CHECK_SAMPLE.md) — Inquiry-path check: lakeside-hvac.example _(matched by name only)_
+
 ## memory
 
 **Continuity, memory and handoffs**
@@ -492,6 +543,12 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [`docs/missions/PHOENIX_UBERWARM_OMEGA_OTHER_ENGINE_LAUNCHER_20261018.txt`](../missions/PHOENIX_UBERWARM_OMEGA_OTHER_ENGINE_LAUNCHER_20261018.txt) — 2026-10-18 · Launcher text telling a new engine to read the full PHOENIX UberWarm closure spec and execute it under no-new-subscription constraints. · **Use:** Paste-in prompt to start the UberWarm total closure mission.
 - [`docs/missions/PHOENIX_UBERWARM_TOTAL_CLOSURE_AND_SOVEREIGN_BACKUP_ACTIVATOR_20261018_R1.md`](../missions/PHOENIX_UBERWARM_TOTAL_CLOSURE_AND_SOVEREIGN_BACKUP_ACTIVATOR_20261018_R1.md) — 2026-10-18 · 44 KB mission spec PHOENIX-UBERWARM-OMEGA-20261018-R1: finish UberWarm placement observation, scheduler, disaster recovery and sovereign backup. · **Use:** Complete task specification for the UberWarm closure and backup mission.
 
+## monetization
+
+- [`docs/monetization/JARVIS_AGENCY_OUTREACH_PROMPT.md`](../monetization/JARVIS_AGENCY_OUTREACH_PROMPT.md) — Prompt for Jarvis: first-cash outreach with the Agency Revenue Leak scanner _(matched by name only)_
+- [`docs/monetization/JARVIS_PUBLISH_EMAIL_VERIFIER_PROMPT.md`](../monetization/JARVIS_PUBLISH_EMAIL_VERIFIER_PROMPT.md) — Prompt for Jarvis: publish the email verifier on the Apify Store _(matched by name only)_
+- [`docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md`](../monetization/MONETIZATION_SINGULARITY_2026-11-15.md) — 2026-11-15 · UberBond Ω∞: Monetization Singularity, first execution _(matched by name only)_
+
 ## neu205
 
 - [`docs/neu205/CLAUDE_CODE_PUBLIC_RESUME.md`](../neu205/CLAUDE_CODE_PUBLIC_RESUME.md) — Public source-only Claude Code recovery guide for NEU205 ONE study tool: branch, draft PR #1605, exclusions of private material. · **Use:** Zero-context resume doc for the NEU205 continuation.
@@ -519,6 +576,19 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 - [`docs/overnight/UBERBOND_OVERNIGHT_UPGRADE_RECEIPT_20260825.md`](../overnight/UBERBOND_OVERNIGHT_UPGRADE_RECEIPT_20260825.md) — 2026-08-25 · Receipt of draft overnight 2026-08-25 branch adding non-provider capability slices: intent scoring, journey assurance, partner fit. · **Use:** Records what the overnight upgrade branch added with zero external effects.
 - [`docs/overnight/agent-1-reliability-receipt.md`](../overnight/agent-1-reliability-receipt.md) — Agent 1 reliability lane receipt of 2026-08-25: one review receipt, no code, explains missing hosted CI and PostgreSQL evidence. · **Use:** Honest record that reliability lane added no tests.
+
+## project-cash-now
+
+- [`docs/project-cash-now/CHAT_RECONSTRUCTION.md`](../project-cash-now/CHAT_RECONSTRUCTION.md) — RECOVERABLE CHAT THREAD: VERBATIM EXCERPTS + EVENT CHRONICLE _(matched by name only)_
+- [`docs/project-cash-now/CLAUDE_CONTINUATION.md`](../project-cash-now/CLAUDE_CONTINUATION.md) — CLAUDE CODE RESUME: PROJECT CASH NOW _(matched by name only)_
+- [`docs/project-cash-now/DECISIONS_AND_REALITY.md`](../project-cash-now/DECISIONS_AND_REALITY.md) — PROJECT CASH NOW: DURABLE DECISIONS, PROOF, UNCERTAINTIES _(matched by name only)_
+- [`docs/project-cash-now/HISTORICAL_ARTIFACTS_AND_POINTERS.md`](../project-cash-now/HISTORICAL_ARTIFACTS_AND_POINTERS.md) — PROJECT CASH NOW — OTHER PROJECT EXHIBITS REFERENCED IN THIS CHAT _(matched by name only)_
+- [`docs/project-cash-now/START_HERE.md`](../project-cash-now/START_HERE.md) — PROJECT CASH NOW — PHOENIX RECOVERY START HERE — Status: authorized backup of the accessible ChatGPT conversation state, NOT a verbatim export of the complete native chat, nor a profitable… _(matched by name only)_
+- [`docs/project-cash-now/WORLD_CASH_WINDOW_500_20261022.md`](../project-cash-now/WORLD_CASH_WINDOW_500_20261022.md) — 2026-10-22 · PROJECT CASH NOW: $500 WORLD CASH WINDOW (October 22–23, 2026) — Status: independently reviewed, actionable $0-spend experimental strategy; not a buyer commitment, executed outreach, actual… _(matched by name only)_
+
+## projects
+
+- [`docs/projects/README.md`](../projects/README.md) — Moved
 
 ## prompts
 
@@ -688,11 +758,75 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 ## research
 
-- [`docs/research/CAPABILITY_GENOME_ECOSYSTEM_2026-08-31.md`](../research/CAPABILITY_GENOME_ECOSYSTEM_2026-08-31.md) — 2026-08-31 · Research package on the public agent-skill ecosystem: overlapping corpus counts, exact-copy rates, registry and retrieval limits, attack surface · **Use:** evidence base for the Capability Genome foundation architecture
-- [`docs/research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md`](../research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md) — 2026-08-31 · Event Horizon economic genome decision: $450 lead-path sprint stays champion, GCC e-invoice challenger, Partner Evidence Rail invention · **Use:** commercial allocation decision before changing the champion
-- [`docs/research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md`](../research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md) — 2026-09-02 · Research basis for a proposal acceptance engine: short buyer-specific proposals, discovery first, pricing after value, stakeholders · **Use:** design inputs for improving proposal win rate
-- [`docs/research/UBERBOND_RESEARCH_SINGULARITY.md`](../research/UBERBOND_RESEARCH_SINGULARITY.md) — Research Singularity decision record 2026-08-28: one canary (white-label lead-path sprint), one fallback (AI acceptance sprint) · **Use:** commercial allocation decision from Sol research mission
-- [`docs/research/report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
+**Continuity, memory and handoffs**
+
+- [`UBERBOND_RESEARCH_SINGULARITY.md`](../research/UBERBOND_RESEARCH_SINGULARITY.md) — Research Singularity decision record 2026-08-28: one canary (white-label lead-path sprint), one fallback (AI acceptance sprint) · **Use:** commercial allocation decision from Sol research mission
+
+**Capability Genome, skills and Wallbreaker**
+
+- [`CAPABILITY_GENOME_ECOSYSTEM_2026-08-31.md`](../research/CAPABILITY_GENOME_ECOSYSTEM_2026-08-31.md) — 2026-08-31 · Research package on the public agent-skill ecosystem: overlapping corpus counts, exact-copy rates, registry and retrieval limits, attack surface · **Use:** evidence base for the Capability Genome foundation architecture
+
+**Self-maintenance and verification**
+
+- [`docs/research/toothlink/check.py`](../research/toothlink/check.py) — Verify saved packing bounds, the D drawing and test audio without external packages. _(matched by name only)_
+- [`docs/research/toothlink/check_viewer.py`](../research/toothlink/check_viewer.py) — Check that the offline viewer still uses the E bench model's envelopes. _(matched by name only)_
+
+**Commerce, payments and economics**
+
+- [`PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md`](../research/PROPOSAL_ACCEPTANCE_ENGINE_2026-09-02.md) — 2026-09-02 · Research basis for a proposal acceptance engine: short buyer-specific proposals, discovery first, pricing after value, stakeholders · **Use:** design inputs for improving proposal win rate
+
+**Opportunity and world intelligence**
+
+- [`EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md`](../research/EVENT_HORIZON_ECONOMIC_GENOME_2026-08-31.md) — 2026-08-31 · Event Horizon economic genome decision: $450 lead-path sprint stays champion, GCC e-invoice challenger, Partner Evidence Rail invention · **Use:** commercial allocation decision before changing the champion
+
+**Core and uncategorised**
+
+- [`report-source.md`](../research/report-source.md) — Nightfall research, distribution and economic command report recommending one canary at $450 and fallback at $900 · **Use:** full evidence report behind the canary choice
+- [`docs/research/toothlink/README.md`](../research/toothlink/README.md) — ToothLink external bench study · 2026-12-13 _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_3D.html`](../research/toothlink/ToothLink_3D.html) — ToothLink E • 3D _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_Bench_AR.pdf`](../research/toothlink/ToothLink_Bench_AR.pdf) — PDF document: ToothLink Bench AR (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_D.pdf`](../research/toothlink/ToothLink_D.pdf) — PDF document: ToothLink D (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_Decision.pdf`](../research/toothlink/ToothLink_Decision.pdf) — PDF document: ToothLink Decision (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_E.pdf`](../research/toothlink/ToothLink_E.pdf) — PDF document: ToothLink E (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_E.scad`](../research/toothlink/ToothLink_E.scad) — ToothLink E / external bench envelopes in mm. Set explode=0 for fit. _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_E_preview.png`](../research/toothlink/ToothLink_E_preview.png) — Image: ToothLink E preview (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/ToothLink_Fit_Trials.pdf`](../research/toothlink/ToothLink_Fit_Trials.pdf) — PDF document: ToothLink Fit Trials (research/toothlink) _(matched by name only)_
+- [`docs/research/toothlink/final/REPORT_TEXT.md`](../research/toothlink/final/REPORT_TEXT.md) — Astra final external bench engineering report _(matched by name only)_
+- [`docs/research/toothlink/final/ToothLink_Decision_Final.pdf`](../research/toothlink/final/ToothLink_Decision_Final.pdf) — PDF document: ToothLink Decision Final (toothlink/final) _(matched by name only)_
+- [`docs/research/toothlink/final/ToothLink_Final_Gate.html`](../research/toothlink/final/ToothLink_Final_Gate.html) — ToothLink / Gate _(matched by name only)_
+- [`docs/research/toothlink/fit_e.py`](../research/toothlink/fit_e.py) — Unpowered bench envelope study, millimetres. _(matched by name only)_
+- [`docs/research/toothlink/search-results.txt`](../research/toothlink/search-results.txt) — 0 1 3036 66x46 BT:2,2,23,16 USB:26,2,17,26 Amp:44,2,18,21 SW:2,19,10,14 Sp:44,24,20,20 Pz:13,19,12,12 Pack:2,34,29,10 R:26,29,8,3 _(matched by name only)_
+- [`docs/research/toothlink/search.cpp`](../research/toothlink/search.cpp) — Deterministic replay with libstdc++. _(matched by name only)_
+- [`docs/research/toothlink/toothlink_wiring_test.wav`](../research/toothlink/toothlink_wiring_test.wav) — Audio sample: toothlink wiring test (research/toothlink) _(matched by name only)_
+
+## ubermind-cortex
+
+- [`docs/ubermind-cortex/UberMind Cortex canvas.jpg`](../ubermind-cortex/UberMind%20Cortex%20canvas.jpg) — Image: UberMind Cortex canvas (docs/ubermind-cortex) _(matched by name only)_
+- [`docs/ubermind-cortex/UberMind Cortex.jpg`](../ubermind-cortex/UberMind%20Cortex.jpg) — Image: UberMind Cortex (docs/ubermind-cortex) _(matched by name only)_
+- [`docs/ubermind-cortex/UberMind Cortex.mp4`](../ubermind-cortex/UberMind%20Cortex.mp4) — Screen recording: UberMind Cortex (docs/ubermind-cortex) _(matched by name only)_
+- [`docs/ubermind-cortex/anchors.json`](../ubermind-cortex/anchors.json) — JSON with view, size, areas, spine _(matched by name only)_
+
+## ubermind-noetic
+
+- [`docs/ubermind-noetic/ARCHITECTURE.md`](../ubermind-noetic/ARCHITECTURE.md) — Noetic architecture _(matched by name only)_
+- [`docs/ubermind-noetic/DESIGN_TOURNAMENT.md`](../ubermind-noetic/DESIGN_TOURNAMENT.md) — Noetic Singularity — design tournament _(matched by name only)_
+- [`docs/ubermind-noetic/KNOWN_LIMITATIONS.md`](../ubermind-noetic/KNOWN_LIMITATIONS.md) — Known limitations (stated, not hidden) _(matched by name only)_
+- [`docs/ubermind-noetic/LIVING.md`](../ubermind-noetic/LIVING.md) — UberMind as a living organism: how to use it every day _(matched by name only)_
+- [`docs/ubermind-noetic/PHOENIX_CHECKPOINT.md`](../ubermind-noetic/PHOENIX_CHECKPOINT.md) — PHOENIX recovery checkpoint: UberMind Noetic Singularity _(matched by name only)_
+- [`docs/ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md`](../ubermind-noetic/PHONE_OBSIDIAN_AI_APPS.md) — UberMind on an Android phone: Obsidian plus your Claude, ChatGPT and Gemini apps _(matched by name only)_
+- [`docs/ubermind-noetic/QUALITY_RUBRIC.md`](../ubermind-noetic/QUALITY_RUBRIC.md) — Final quality tournament: 20 targets, scored against the built application _(matched by name only)_
+- [`docs/ubermind-noetic/ROLLBACK.md`](../ubermind-noetic/ROLLBACK.md) — Rollback _(matched by name only)_
+- [`docs/ubermind-noetic/STARTUP_OFFLINE_MOBILE.md`](../ubermind-noetic/STARTUP_OFFLINE_MOBILE.md) — Startup, offline use and mobile _(matched by name only)_
+- [`docs/ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md`](../ubermind-noetic/VERIFICATION_AND_PERFORMANCE.md) — Verification and performance (measured 2026-12-04) _(matched by name only)_
+- [`docs/ubermind-noetic/VISUAL_GRAMMAR.md`](../ubermind-noetic/VISUAL_GRAMMAR.md) — Noetic visual-semantic grammar _(matched by name only)_
+
+## wealth-frontier-omega-20261023
+
+- [`docs/wealth-frontier-omega-20261023/BUYER_HUNT.md`](../wealth-frontier-omega-20261023/BUYER_HUNT.md) — Wealth Frontier Ω — funded buyer hunt _(matched by name only)_
+- [`docs/wealth-frontier-omega-20261023/EXECUTION_REPORT.md`](../wealth-frontier-omega-20261023/EXECUTION_REPORT.md) — UberBond Wealth Frontier Ω — execution result _(matched by name only)_
+- [`docs/wealth-frontier-omega-20261023/IMPLEMENTATION_AND_CONTINUATION.md`](../wealth-frontier-omega-20261023/IMPLEMENTATION_AND_CONTINUATION.md) — Implementation receipt and PHOENIX continuation _(matched by name only)_
+- [`docs/wealth-frontier-omega-20261023/MECHANISMS.md`](../wealth-frontier-omega-20261023/MECHANISMS.md) — Wealth Frontier Omega: mechanism recovery and invention pass _(matched by name only)_
+- [`docs/wealth-frontier-omega-20261023/QUANT_REVIEW.md`](../wealth-frontier-omega-20261023/QUANT_REVIEW.md) — Wealth Frontier Ω — financial research, 23 October 2026 _(matched by name only)_
 
 ## work
 

@@ -6,7 +6,7 @@ Each North Star and canon concept, the state the repository assigns it, and the 
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 **1040 canon concepts**, each with the state the repository's own coverage matrix assigns it (`artifacts/sovereign/implementation-coverage-matrix.json`, generated 2026-09-14 at commit `97eafdb`). The matrix states its own boundary: file and test presence is internal evidence, not proof of behaviour or external outcome. It may be older than the current tree.
 

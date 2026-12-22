@@ -8,4 +8,4 @@ When shell access exists, run `npm run brain` and `node scripts/context-universe
 
 This file is only a compatibility pointer. `AGENTS.md`, canonical repo memory, current exact source, and durable external evidence remain authoritative.
 
-To find anything, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.
+**Open `BOOK.md` first:** it is the table of contents of the whole repository, one short chapter per program, with page sizes in tokens. For "ship X", open `book/SHIPPING.md`. To find anything else, run `npm run repo:find -- <words>` or open `REPOSITORY_INDEX.md`. Work that never reached main is catalogued in `docs/index/branches/README.md`.

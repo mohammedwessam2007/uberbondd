@@ -640,7 +640,95 @@
    "externalEvidence": "NONE",
    "buyer": "UNKNOWN",
    "nextTest": "none"
+  },
+  "repository-book": {
+   "assetClass": "COST_REDUCTION_INFRA",
+   "disposition": "INTERNAL_LEVERAGE",
+   "role": "The book and index of this repository. Saves retelling and context.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "money-hunts": {
+   "assetClass": "ECONOMIC_INTELLIGENCE",
+   "disposition": "INTERNAL_LEVERAGE",
+   "role": "Records of the income searches, including the ideas that were stopped.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "agency-leak": {
+   "assetClass": "PRODUCT_COMPONENT",
+   "disposition": "UNKNOWN_NEEDS_EVIDENCE",
+   "role": "Scans the client sites of one agency for proven contact defects. Sends nothing.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "Compare its rules with the other two defect checks on the same 40 sites."
+  },
+  "alter-ego": {
+   "assetClass": "PRIVATE_NONCOMMERCIAL",
+   "disposition": "KEEP_PRIVATE",
+   "role": "Private companion for one person. Out of commercial scope.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "noetic-living": {
+   "assetClass": "PRIVATE_NONCOMMERCIAL",
+   "disposition": "KEEP_PRIVATE",
+   "role": "Private decision notebook and archive of the founder's own words.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "medsnap": {
+   "assetClass": "PRIVATE_NONCOMMERCIAL",
+   "disposition": "KEEP_PRIVATE",
+   "role": "Personal study and accessibility app. Out of commercial scope.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "farm-agent": {
+   "assetClass": "RESEARCH_OPTION",
+   "disposition": "UNKNOWN_NEEDS_EVIDENCE",
+   "role": "Design for a family orchard helper. Nothing built.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "Two weeks of voice notes from the real guard."
+  },
+  "muse-android": {
+   "assetClass": "PRIVATE_NONCOMMERCIAL",
+   "disposition": "KEEP_PRIVATE",
+   "role": "Private brainstorming app. Never run on a real phone.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "pocket-ergo": {
+   "assetClass": "COST_REDUCTION_INFRA",
+   "disposition": "RESEARCH_OPTION",
+   "role": "Phone-side model router plus storage research.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "chimera-final-boss": {
+   "assetClass": "PRIVATE_NONCOMMERCIAL",
+   "disposition": "KEEP_PRIVATE",
+   "role": "Style chess engine. A hobby project with measured results.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "toothlink": {
+   "assetClass": "RESEARCH_OPTION",
+   "disposition": "RESEARCH_OPTION",
+   "role": "Paper bench study of a bone-conduction audio puck.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
   }
  },
- "revisedOn": "2026-11-15 (after the Apify live test)"
+ "revisedOn": "2026-12-22"
 }

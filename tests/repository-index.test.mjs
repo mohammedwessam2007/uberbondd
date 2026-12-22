@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { classifyUnmerged } from '../scripts/repository-index-branches.mjs';
 import { score, search } from '../scripts/repository-find.mjs';
+import { stateOf, tokens, written } from '../scripts/repository-book.mjs';
+import { explain, testTitles } from '../scripts/repository-book-code.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AREAS, DOMAINS, PROJECTS, projectsFor, buildIndex, classifyArea, classifyDomain, dateFromName, describe, normaliseName, renderAll } from '../scripts/repository-index.mjs';
@@ -71,8 +73,7 @@ test('project pages: a file joins every project its path names', () => {
   const outputs = renderAll(buildIndex(root));
   assert.ok(PROJECTS.length >= 70);
   assert.equal(new Set(PROJECTS.map(p => p[0])).size, PROJECTS.length, 'project ids are unique');
-  for (const [id] of PROJECTS) assert.ok(outputs.has(`docs/projects/${id}.md`), id);
-  assert.match(outputs.get('docs/projects/phoenix.md'), /## Read first[\s\S]*PHOENIX_CONTEXT_SURVIVAL_PROTOCOL\.md/);
+  for (const [id] of PROJECTS) assert.ok(outputs.has(`book/${id}/README.md`), id);
 });
 
 test('specialized indexes: symbols are extracted and every lookup page is produced', () => {
@@ -112,4 +113,67 @@ test('branch projects: every summary names a branch and the paths it covers', ()
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   const known = new Set(fs.readFileSync(path.join(root, 'artifacts/repository-index/branches.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).b));
   for (const p of projects) { assert.ok(p.what && p.status && p.prefixes.length, p.id); assert.ok(known.has(p.branch), `${p.id}: ${p.branch}`); }
+});
+
+// ---------------------------------------------------------------- the book
+const book = (() => { const index = buildIndex(root); const outputs = renderAll(index); return { index, outputs, pages: [...outputs].filter(([f]) => f === 'BOOK.md' || f.startsWith('book/')) }; })();
+const HAND = ['book/STORY.md', 'book/HOW-IT-RUNS.md', 'book/WORDS.md'];
+
+test('the book lists every tracked file exactly once', () => {
+  const seen = new Map();
+  for (const [f, body] of book.pages) if (/\/(code|tests|papers|data|history)-\d+\.md$/.test(f)) {
+    for (const m of body.matchAll(/^(?:## |- )\[`([^`]+)`\]\([^)]*\)(, continued)?/gm)) if (!m[2]) seen.set(m[1], (seen.get(m[1]) ?? 0) + 1);
+  }
+  const missing = book.index.files.filter(e => !seen.has(e.path)).map(e => e.path);
+  assert.deepEqual(missing.slice(0, 10), [], `${missing.length} files are not in the book`);
+  assert.deepEqual(book.index.files.filter(e => seen.get(e.path) !== 1).map(e => e.path).slice(0, 10), [], 'listed more than once');
+});
+
+test('every chapter is explained by hand: a state, the idea, how it works, what is true, what is left', () => {
+  for (const [id, title] of PROJECTS) {
+    const top = written(root, `book/${id}/README.md`);
+    assert.ok(top.startsWith(`# ${title}\n`), `${id}: heading`);
+    for (const h of ['The idea', 'How it works', 'What is true today', 'What is left']) assert.ok(top.includes(`\n## ${h}\n`), `${id}: ${h}`);
+    assert.ok(stateOf(top), `${id}: state`);
+    for (const m of top.matchAll(/`((?:src|scripts|docs|config|api|apps|actors|lite|public|ops|chess|medsnap-handoff|neu205-one)\/[^`\s*<]+)`/g)) assert.ok(fs.existsSync(path.join(root, m[1])), `${id} names a file that does not exist: ${m[1]}`);
+  }
+});
+
+test('no page is too big to open: chapters and pages stay near 9,000 tokens', () => {
+  for (const [f, body] of book.pages) if (f !== 'book/ONE-FILE.md') assert.ok(tokens(body) < 10_500, `${f} is ${tokens(body)} tokens`);
+  assert.ok(tokens(book.outputs.get('BOOK.md')) < 8_500, 'the contents page must stay short');
+});
+
+test('every link in the book leads somewhere', () => {
+  const have = new Set([...book.outputs.keys()]);
+  const all = [...book.pages, ...HAND.map(f => [f, fs.readFileSync(path.join(root, f), 'utf8')])];
+  const broken = [];
+  for (const [f, body] of all) for (const m of body.matchAll(/\]\((?!https?:|#|mailto:)([^)#\s]+)(?:#[^)]*)?\)/g)) {
+    const t = path.posix.normalize(path.posix.join(path.posix.dirname(f), decodeURIComponent(m[1])));
+    if (!have.has(t) && !fs.existsSync(path.join(root, t))) broken.push(`${f} -> ${t}`);
+  }
+  assert.deepEqual(broken.slice(0, 10), [], `${broken.length} broken links`);
+});
+
+test('what is left to ship: every product has steps, evidence that exists, and names real chapters', () => {
+  const ids = new Set(PROJECTS.map(p => p[0]));
+  const dir = path.join(root, 'config/finish-lines');
+  for (const f of fs.readdirSync(dir)) {
+    const p = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    assert.equal(`${p.id}.json`, f); assert.ok(p.finish && p.today && p.kill && p.steps.length, p.id);
+    for (const x of p.programs) assert.ok(ids.has(x), `${p.id}: unknown chapter ${x}`);
+    for (const x of [...p.evidence, ...p.home, ...(p.check ? [p.check] : [])]) assert.ok(fs.existsSync(path.join(root, x)), `${p.id}: ${x}`);
+    const steps = new Set(p.steps.map(s => s.id));
+    for (const s of p.steps) { assert.ok(['agent', 'you'].includes(s.who), `${p.id}/${s.id}`); for (const a of s.after ?? []) assert.ok(steps.has(a), `${p.id}/${s.id} waits for ${a}`); if (s.done) assert.ok(s.done.on && s.done.proof, `${p.id}/${s.id} needs proof`); }
+  }
+});
+
+test('the reader explains what code takes, answers, refuses and touches', () => {
+  const src = "import { store } from './s.mjs';\n// Sends one letter.\nexport async function send({ to, body = '{' }, now) {\n  if (!to) return { ok: false, reasonCodes: ['recipient-missing'] };\n  await fetch('https://x.test');\n  return { status: 'LETTER_SENT', to };\n}\nexport const LIMITS = Object.freeze({ day: 5, hour: 2 });\nconst inner = x => x / 2;\n";
+  const { lines } = explain('a.mjs', src);
+  assert.match(lines[0], /^- `send\(\{ to, body \}, now\)` \(line 3\): Sends one letter\. _Answers:_ LETTER_SENT\. _Reason codes and errors:_ recipient-missing\. _Touches:_ the network\.$/);
+  assert.match(lines[1], /^- `LIMITS` \(line 8\) is a table: day, hour\.$/);
+  assert.match(lines[2], /Inner helpers: `inner`/);
+  assert.match(explain('a.py', 'def add(a, b=1):\n    """Adds two numbers."""\n    return a + b\n').lines[0], /`add\(a, b\)` \(line 1\): Adds two numbers\./);
+  assert.deepEqual(testTitles('t.test.mjs', "test('a \\'quoted\\' promise', () => {});\nit(`second`, () => {});"), ["a 'quoted' promise", 'second']);
 });

@@ -2,11 +2,11 @@
 
 # Chronology — 2026-10
 
-Every dated live file from 2026-10, newest day first (263 files). Dates come from filenames.
+Every dated live file from 2026-10, newest day first (288 files). Dates come from filenames.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## 2026-10-25
 
@@ -14,6 +14,9 @@ Every dated live file from 2026-10, newest day first (263 files). Dates come fro
 
 ## 2026-10-24
 
+- [`artifacts/commercialization/swarm/COORDINATOR/LIVE_EXECUTION_RECEIPT_20261024.json`](../../../artifacts/commercialization/swarm/COORDINATOR/LIVE_EXECUTION_RECEIPT_20261024.json) — ACTUAL_CODESPACE_COMMAND_RECEIPT_AND_GITHUB_REF_VERIFICATION_NOT_MISSION_COMPLETION · Economic reliability and wealth engines, Money hunts and hindcasts
+- [`artifacts/commercialization/swarm/COORDINATOR/MAIN_DRIFT_20261024.json`](../../../artifacts/commercialization/swarm/COORDINATOR/MAIN_DRIFT_20261024.json) — EXACT_REMOTE_MAIN_FETCH_WITH_PATH_DIFF_SCREEN · Economic reliability and wealth engines, Money hunts and hindcasts
+- [`artifacts/commercialization/swarm/COORDINATOR/RECOVERY_PREFLIGHT_20261024.json`](../../../artifacts/commercialization/swarm/COORDINATOR/RECOVERY_PREFLIGHT_20261024.json) — REMOTE_GITHUB_API_PREFLIGHT_ONLY · Economic reliability and wealth engines, Money hunts and hindcasts
 - [`docs/architecture/UBERMIND_OMEGA42_AGENT_TREE_COMMAND_CENTER_2026-10-24.md`](../../architecture/UBERMIND_OMEGA42_AGENT_TREE_COMMAND_CENTER_2026-10-24.md) — _canon_ · Omega42 local agent-tree command center design from founder screenshots: Opus advisor, Sonnet lead, Haiku workers, JEV forks, falsifier. · UberMind, Agent mesh and autonomy loop
 - [`docs/architecture/UBERMIND_OMEGA46_HUMAN_STRATEGY_SOURCEBOOK_2026-10-24.md`](../../architecture/UBERMIND_OMEGA46_HUMAN_STRATEGY_SOURCEBOOK_2026-10-24.md) — _research_ · Curated source index (Machiavelli, emotional intelligence research, Harvard BATNA...) with distilled applications for human/commercial strategy. · UberMind, UberReply, replies and async closing
 - [`docs/architecture/UBERMIND_OMEGA47_MACHIAVELLI_COMPLETE_SOURCE_INDEX_2026-10-24.md`](../../architecture/UBERMIND_OMEGA47_MACHIAVELLI_COMPLETE_SOURCE_INDEX_2026-10-24.md) — _research_ · Address index of four Machiavelli works from Gutenberg editions (chapters/books) with curated interpretations. · UberMind
@@ -29,16 +32,41 @@ Every dated live file from 2026-10, newest day first (263 files). Dates come fro
 - [`docs/architecture/UBERMIND_V6_CROSS_CHAT_RECOVERY_AND_AUDIT_2026-10-24.md`](../../architecture/UBERMIND_V6_CROSS_CHAT_RECOVERY_AND_AUDIT_2026-10-24.md) — _canon_ · V6 cross-chat startup doctrine: refresh main, check authority and sources, and verify full-spectrum adoption without claiming account setting changes. · UberMind, Handoffs and checkpoints
 - [`docs/architecture/UBERMIND_V7_PROVEN_CROSS_CHAT_CONTINUITY_2026-10-24.md`](../../architecture/UBERMIND_V7_PROVEN_CROSS_CHAT_CONTINUITY_2026-10-24.md) — _canon_ · V7 gate stating what exists in the repo versus what is not automatic, with live source and donor preservation above prompt claims. · UberMind, PHOENIX
 - [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md`](../../audits/2026-12-02-full-history-audit/day-reports/2026-10-24.md) — _research_ · Audit of 2026-10-24: Canon and prompt-startup day: PHOENIX local operator plus a large Ω42–Ω52 "Opus doctrine" layer; little product progress (122 commits) · Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage
+- [`docs/commercialization/swarm/COORDINATOR/ADVERSARIAL_PREFLIGHT_20261024.md`](../../commercialization/swarm/COORDINATOR/ADVERSARIAL_PREFLIGHT_20261024.md) — Wealth Swarm Ω: adversarial preflight, NOT independent A19 tribunal · Economic reliability and wealth engines, Money hunts and hindcasts
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md`](../../commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md) — PHOENIX: 20-lane Wealth Swarm live Codespace restoration (October 24, 2026) · PHOENIX, Economic reliability and wealth engines
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md`](../../commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md) — PHOENIX main-drift reconciliation, 2026-10-24 10:04 UTC · PHOENIX, Economic reliability and wealth engines
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md`](../../commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md) — PHOENIX Wealth Swarm Ω: remote-only recovery and independent preflight (2026-10-24) — Status: INCOMPLETE, HOLD_ADMISSION. Evidence grade: repository API reads and a failed live Codespace co… · PHOENIX, Economic reliability and wealth engines
 - [`docs/receipts/PHOENIX_ACTIVATION_CHECKPOINT_2026-10-24.md`](../../receipts/PHOENIX_ACTIVATION_CHECKPOINT_2026-10-24.md) — _receipt_ · PHOENIX activation checkpoint 2026-10-24: MCP tests pass, ChatGPT registration unverified, verdict partially working · PHOENIX, Handoffs and checkpoints
 - [`docs/receipts/PHOENIX_CHAT_FIRST_SETUP_2026-10-24.md`](../../receipts/PHOENIX_CHAT_FIRST_SETUP_2026-10-24.md) — _receipt_ · Setup receipt making ChatGPT the preferred PHOENIX cloud brain front end; live connector status and native invocation checked · PHOENIX, Claude, ChatGPT and assistant integrations
 - [`docs/receipts/PHOENIX_COS_ACTIVATION_2026-10-24.md`](../../receipts/PHOENIX_COS_ACTIVATION_2026-10-24.md) — _receipt_ · PHOENIX CoS activation receipt: 15 native zero-effect atoms via operator CLI, research waves catalogued, tests pass · PHOENIX, Capability Genome
 - [`docs/receipts/PHOENIX_DIRECT_MCP_SERVER_2026-10-24.md`](../../receipts/PHOENIX_DIRECT_MCP_SERVER_2026-10-24.md) — _receipt_ · Receipt for apps/phoenix-mcp server exposing 8 PHOENIX MCP tools over stdio and bearer-protected HTTP · PHOENIX, Claude, ChatGPT and assistant integrations
 - [`library/ubermind/FOUNDER_DIRECTIVE_OMEGA47_TO_OMEGA52_ORIGINAL_2026-10-24.md`](../../../library/ubermind/FOUNDER_DIRECTIVE_OMEGA47_TO_OMEGA52_ORIGINAL_2026-10-24.md) — _canon_ · Verbatim founder directive text for Omega47-Omega52 concepts (pataphysics, strategy authors, quant ideas) with provenance header · UberMind
+- [`scripts/swarm-restore-worktrees-20261024.py`](../../../scripts/swarm-restore-worktrees-20261024.py) — Durably restore 20 independent Wealth Swarm source lanes; NOT 20 live AI sessions. · Money hunts and hindcasts
+- [`scripts/swarm-sync-remote-20261024.py`](../../../scripts/swarm-sync-remote-20261024.py) — Safely align restored local worktrees to remote isolated startup branches. · Money hunts and hindcasts
+- [`scripts/wealth-swarm-recover-20261024.py`](../../../scripts/wealth-swarm-recover-20261024.py) — Recover the 20-lane UberBond Wealth Swarm on its ORIGINAL Codespace. · Economic reliability and wealth engines, Money hunts and hindcasts
+
+## 2026-10-23
+
+- [`artifacts/commercialization/swarm/COORDINATOR/SWARM_START_RECEIPT_20261023.json`](../../../artifacts/commercialization/swarm/COORDINATOR/SWARM_START_RECEIPT_20261023.json) — JSON with schemaVersion, receiptType, recordedAt, sourceBaseline, remoteMainAtLaunch, bootstrapCommit (+16) · Economic reliability and wealth engines, Money hunts and hindcasts
+- [`docs/commercialization/OMEGA_REVIEW_DELTA_2026-10-23.md`](../../commercialization/OMEGA_REVIEW_DELTA_2026-10-23.md) — Commercial Omega review delta, 23 October 2026 · Omega private-evidence lab and canaries, Economic reliability and wealth engines
+- [`docs/commercialization/PHOENIX_OMEGA_CONTINUATION_2026-10-23.md`](../../commercialization/PHOENIX_OMEGA_CONTINUATION_2026-10-23.md) — PHOENIX Commercial Omega continuation, 2026-10-23 · PHOENIX, Omega private-evidence lab and canaries
+- [`docs/commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md`](../../commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md) — PHOENIX: Wealth Swarm Ω launch checkpoint (2026-10-23) · PHOENIX, Economic reliability and wealth engines
 
 ## 2026-10-22
 
+- [`artifacts/commercialization/billing-defects-reproduced-before-fix-2026-10-22.txt`](../../../artifacts/commercialization/billing-defects-reproduced-before-fix-2026-10-22.txt) — Reproduced on main 3a7a0b7a5ece796e617c0c363118d4b1618bf9c1 before any fix (node v22.22.0, 2026-10-22). · Revenue and payments (umbrella), Economic reliability and wealth engines
+- [`artifacts/commercialization/billing-repair-test-receipt-2026-10-22.txt`](../../../artifacts/commercialization/billing-repair-test-receipt-2026-10-22.txt) — Billing repair receipt — branch feat/commercialization-verified-inquiry-audit-20261022, base main 3a7a0b7, node v22.22.0, PostgreSQL 16.15 local disposable server, 2026-10-22T14:49:56Z · Revenue and payments (umbrella), Economic reliability and wealth engines
+- [`artifacts/machiavelli/absolute-money-hunt/preregistration-2026-10-22.json`](../../../artifacts/machiavelli/absolute-money-hunt/preregistration-2026-10-22.json) — uberbond.machiavelli.preregistration.v1 · Revenue and payments (umbrella), Economic reliability and wealth engines
 - [`artifacts/machiavelli/verified-defects-rehearsal-2026-10-22.json`](../../../artifacts/machiavelli/verified-defects-rehearsal-2026-10-22.json) — _receipt_ · Sale rehearsal ledger with no payment provider: 5 verified findings delivered and charged at 50 cents each with idempotency keys. · Inquiry-path audits and verified defects, Economic reliability and wealth engines
 - [`artifacts/machiavelli/verified-defects-rehearsal-gated-2026-10-22.json`](../../../artifacts/machiavelli/verified-defects-rehearsal-gated-2026-10-22.json) — _receipt_ · Gated variant of the verified-defects sale rehearsal recording delivered items, charge events and revenue tier. · Inquiry-path audits and verified defects, Economic reliability and wealth engines
+- [`artifacts/project-cash-now/world-cash-window-500-20261022.json`](../../../artifacts/project-cash-now/world-cash-window-500-20261022.json) — uberbond.cash-now.24h-decision.v1 · Money hunts and hindcasts
+- [`docs/commercialization/CLAUDE_REVIEW_OMEGA_2026-10-22.md`](../../commercialization/CLAUDE_REVIEW_OMEGA_2026-10-22.md) — Independent Claude review packet: MACHIAVELLI Commercial Omega — Status: DRAFT ENGINEERING HANDOFF ONLY. Claude has not reviewed this implementation. Owner has not authorized merge, publica… · Omega private-evidence lab and canaries, Claude, ChatGPT and assistant integrations
+- [`docs/commercialization/PHOENIX_OMEGA_2026-10-22.md`](../../commercialization/PHOENIX_OMEGA_2026-10-22.md) — PHOENIX checkpoint: Commercial Omega, 22 October 2026 · PHOENIX, Omega private-evidence lab and canaries
+- [`docs/commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md`](../../commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md) — PHOENIX: verified Docker and Chromium addendum (2026-10-22) · PHOENIX, Omega private-evidence lab and canaries
+- [`docs/commercialization/STATUS_AND_PHOENIX_2026-10-22.md`](../../commercialization/STATUS_AND_PHOENIX_2026-10-22.md) — Commercialization status and PHOENIX checkpoint: Verified Website Inquiry Audit · PHOENIX, Economic reliability and wealth engines
+- [`docs/commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — Work packet CP-01: Verified Website Inquiry Audit · Work, Astra and Sol sessions, Economic reliability and wealth engines
+- [`docs/machiavelli/ABSOLUTE_MONEY_HUNT_2026-10-22.md`](../../machiavelli/ABSOLUTE_MONEY_HUNT_2026-10-22.md) — MACHIAVELLI Ω∞: The Absolute Money Hunt — execution receipt — Truth class: EXPERIMENT RECEIPTS (read-only, public data). No buyer validated, no money moved, nothing sent, deployed, traded o… · Revenue and payments (umbrella), Economic reliability and wealth engines
+- [`docs/project-cash-now/WORLD_CASH_WINDOW_500_20261022.md`](../../project-cash-now/WORLD_CASH_WINDOW_500_20261022.md) — PROJECT CASH NOW: $500 WORLD CASH WINDOW (October 22–23, 2026) — Status: independently reviewed, actionable $0-spend experimental strategy; not a buyer commitment, executed outreach, actual… · Money hunts and hindcasts
 
 ## 2026-10-21
 

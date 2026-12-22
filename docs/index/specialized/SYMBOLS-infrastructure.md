@@ -6,7 +6,7 @@ Every exported function, class and constant of each module in this family (271 s
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## Sovereign self-host stack
 
@@ -638,7 +638,7 @@ Single shared vocabulary of credential value patterns (GitHub tokens, PEM, AWS, 
 Blocks private/reserved IPs, embedded credentials and bad schemes for public URLs and redirects **Use:** SSRF protection for crawling and redirects
 
 - **Functions (3):** `isPrivateIp(ip)` · `assertPublicUrl(input, {allowLocal=false} = {})` · `safeRedirectTarget(input, options={})`
-- **Imported by (3):** [`browser-crawler`](../../../src/browser-crawler.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Imported by (5):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`browser-crawler`](../../../src/browser-crawler.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs)
 - **Tests (1):** [`core`](../../../tests/core.test.mjs)
 
 ### [`src/utils.mjs`](../../../src/utils.mjs)

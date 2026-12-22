@@ -2,11 +2,11 @@
 
 # Symbols — Governance, authority and proof
 
-Every exported function, class and constant of each module in this family (352 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (360 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## OMNIA
 
@@ -487,6 +487,13 @@ Gap ledger where each open gap owns an executable check (filesystem, doctor, git
 
 ## Consent, authority, proof and effect ledgers
 
+### [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs)
+
+- **Functions (3):** `guaranteeSatisfies(declared, required)` · `createProcessChargeReservations()` · `createSqlChargeReservations({ query })`
+- **Constants and re-exports (5):** `CHARGE_RESERVATIONS_VERSION` · `RESERVATION_GUARANTEES` · `SETTLED_STATES` · `CHARGE_RESERVATION_TABLE` · `CHARGE_RESERVATION_DDL`
+- **Imported by (2):** [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`self-verifying-findings`](../../../src/self-verifying-findings.mjs)
+- **Tests (2):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
+
 ### [`src/composed-effect-authority-audit.mjs`](../../../src/composed-effect-authority-audit.mjs)
 
 Audits composed effect authority across named compositions **Use:** check combined modules do not widen effect authority
@@ -513,7 +520,7 @@ Compiles content-addressed proof DAG with origin classes and inspects ancestry, 
 
 - **Functions (3):** `compileProofDag({proofs=[]}={})` · `inspectProofAncestry({dag,proofId}={})` · `assertObservedProof({dag,proofId}={})`
 - **Constants and re-exports (1):** `CONTENT_ADDRESSED_PROOF_DAG_VERSION`
-- **Imported by (6):** [`constitutional-market-status`](../../../scripts/constitutional-market-status.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), [`moonshot-ancestor-verification`](../../../src/moonshot-ancestor-verification.mjs), [`native-capability-market`](../../../src/native-capability-market.mjs), [`sovereign-institutional-harness-hardening`](../../../src/sovereign-institutional-harness-hardening.mjs), [`sovereign-institutional-harness`](../../../src/sovereign-institutional-harness.mjs)
+- **Imported by (7):** [`constitutional-market-status`](../../../scripts/constitutional-market-status.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), [`moonshot-ancestor-verification`](../../../src/moonshot-ancestor-verification.mjs), [`moonshot-physical-reality-bridge`](../../../src/moonshot-physical-reality-bridge.mjs), [`native-capability-market`](../../../src/native-capability-market.mjs), [`sovereign-institutional-harness-hardening`](../../../src/sovereign-institutional-harness-hardening.mjs), [`sovereign-institutional-harness`](../../../src/sovereign-institutional-harness.mjs)
 - **Tests (3):** [`content-addressed-proof-dag`](../../../tests/content-addressed-proof-dag.test.mjs), [`sovereign-institutional-harness-hardening`](../../../tests/sovereign-institutional-harness-hardening.test.mjs), [`sovereign-institutional-harness`](../../../tests/sovereign-institutional-harness.test.mjs)
 
 ### [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs)
@@ -522,7 +529,7 @@ Canonical vocabulary and normalizer for external-effect ledgers, mapping legacy 
 
 - **Functions (8):** `isKnownEffectLedgerField(key, value)` · `normalizeEffectLedger(fieldName, value)` · `toLegacyBusinessEffectLedger(canonical)` · `isCanonicalZeroEffectLedger(value)` · `classifyEffectLedger(fieldName, value)` · `isProvenZeroEffect(fieldName, value)` · `unknownEffectLedger(keys = CANONICAL_EFFECT_KEYS)` · `notObservedEffectLedger(keys = CANONICAL_EFFECT_KEYS)`
 - **Constants and re-exports (9):** `CANONICAL_EFFECT_KEYS` · `ZERO_CANONICAL_EFFECTS` · `ZERO_EXTERNAL_EFFECTS` · `CONSEQUENCE_EFFECT_KEYS` · `ZERO_CONSEQUENCE_EFFECTS` · `ZERO_BUSINESS_EFFECTS` · `EFFECT_LEDGER_FIELDS` · `EFFECT_OBSERVATION` · `EFFECT_STATES`
-- **Imported by (376):** [`self-maintainer-context-selector`](../../../.github/workflows/runtime/self-maintainer-context-selector.mjs), [`self-maintainer-proposal-api`](../../../.github/workflows/runtime/self-maintainer-proposal-api.mjs), [`self-maintainer-proposal-contract`](../../../.github/workflows/runtime/self-maintainer-proposal-contract.mjs), [`self-maintainer-proposal-model-wrapper`](../../../.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs), [`self-maintainer-source-bound-compiler`](../../../.github/workflows/runtime/self-maintainer-source-bound-compiler.mjs), [`bootstrap-external-capabilities`](../../../scripts/bootstrap-external-capabilities.mjs), [`external-capability-doctor`](../../../scripts/external-capability-doctor.mjs), [`free-first-outreach-doctor`](../../../scripts/free-first-outreach-doctor.mjs), [`organism-foundations-doctor`](../../../scripts/organism-foundations-doctor.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), …
+- **Imported by (379):** [`self-maintainer-context-selector`](../../../.github/workflows/runtime/self-maintainer-context-selector.mjs), [`self-maintainer-proposal-api`](../../../.github/workflows/runtime/self-maintainer-proposal-api.mjs), [`self-maintainer-proposal-contract`](../../../.github/workflows/runtime/self-maintainer-proposal-contract.mjs), [`self-maintainer-proposal-model-wrapper`](../../../.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs), [`self-maintainer-source-bound-compiler`](../../../.github/workflows/runtime/self-maintainer-source-bound-compiler.mjs), [`bootstrap-external-capabilities`](../../../scripts/bootstrap-external-capabilities.mjs), [`external-capability-doctor`](../../../scripts/external-capability-doctor.mjs), [`free-first-outreach-doctor`](../../../scripts/free-first-outreach-doctor.mjs), [`organism-foundations-doctor`](../../../scripts/organism-foundations-doctor.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), …
 - **Tests (21):** [`effect-ledger-canonicalization`](../../../tests/effect-ledger-canonicalization.test.mjs), [`effect-ledger-vocabulary`](../../../tests/effect-ledger-vocabulary.test.mjs), [`effect-state-vocabulary`](../../../tests/effect-state-vocabulary.test.mjs), [`founder-outcome-job-handlers`](../../../tests/founder-outcome-job-handlers.test.mjs), [`genesis-metabolism-tick`](../../../tests/genesis-metabolism-tick.test.mjs), [`genesis-metabolism`](../../../tests/genesis-metabolism.test.mjs), …
 
 ### [`src/evidence-reference-integrity.mjs`](../../../src/evidence-reference-integrity.mjs)
@@ -540,7 +547,7 @@ Routes missing proofs to external proof classes and decides whether internal eng
 
 - **Functions (2):** `routeMissingProofs({requirements=[]}={})` · `canInternalEngineeringClose(requirement={})`
 - **Constants and re-exports (2):** `EXTERNAL_PROOF_ROUTER_VERSION` · `EXTERNAL_PROOF_CLASSES`
-- **Imported by (3):** [`constitutional-market-status`](../../../scripts/constitutional-market-status.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), [`native-capability-market`](../../../src/native-capability-market.mjs)
+- **Imported by (4):** [`constitutional-market-status`](../../../scripts/constitutional-market-status.mjs), [`phoenix-cos-operator`](../../../scripts/phoenix-cos-operator.mjs), [`moonshot-physical-reality-bridge`](../../../src/moonshot-physical-reality-bridge.mjs), [`native-capability-market`](../../../src/native-capability-market.mjs)
 - **Tests (1):** [`external-proof-router`](../../../tests/external-proof-router.test.mjs)
 
 ### [`src/external-reality-action-law.mjs`](../../../src/external-reality-action-law.mjs)

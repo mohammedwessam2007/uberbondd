@@ -1,0 +1,51 @@
+{
+  "id": "october-stack",
+  "title": "October PHOENIX and UberWarm stack",
+  "rank": 10,
+  "state": "later",
+  "finish": "Every fix in the stack is either in main with a test or closed with a reason.",
+  "today": "About 47 open pull requests (#1377 to #1453) are layers of one stack. The top layer still differs from main in roughly 300 files, 23 of them in real conflict.",
+  "evidence": [
+    "docs/index/branches/UNMERGED.md",
+    "docs/audits/LOOSE_ENDS_2026-12-22.md"
+  ],
+  "kill": "Do not merge the stack whole. It edits live sending and storage code.",
+  "programs": [
+    "uberwarm",
+    "phoenix",
+    "work-astra-sol"
+  ],
+  "home": [],
+  "steps": [
+    {
+      "id": "o1",
+      "do": "List the stack by behaviour: storage safety, bounce handling, opt-outs, warm-up, hosting.",
+      "who": "agent"
+    },
+    {
+      "id": "o2",
+      "do": "Port storage safety first: atomic JSON saves and the Postgres startup guard (#1393, #1590, #1600, #1601).",
+      "who": "agent",
+      "after": [
+        "o1"
+      ]
+    },
+    {
+      "id": "o3",
+      "do": "Port reply safety: automated replies must not trigger opt-outs, duplicate bounce fields rejected (#1430-#1436).",
+      "who": "agent",
+      "after": [
+        "o1"
+      ]
+    },
+    {
+      "id": "o4",
+      "do": "Decide on the remaining warm-up work after the money line shows whether outreach earns.",
+      "who": "agent",
+      "after": [
+        "o2",
+        "o3"
+      ]
+    }
+  ]
+}

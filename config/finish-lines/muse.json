@@ -1,0 +1,42 @@
+{
+  "id": "muse",
+  "title": "Muse: private brainstorming on the phone",
+  "rank": 12,
+  "state": "later",
+  "finish": "You use it for one real idea session and keep at least one idea.",
+  "today": "Version 5.5 builds and has 24 passing unit tests. It has never run on a real phone.",
+  "evidence": [
+    "apps/muse-android/README.md"
+  ],
+  "kill": "If replies take over 10 seconds on the OnePlus, use a smaller model or stop.",
+  "programs": [
+    "muse-android"
+  ],
+  "home": [
+    "apps/muse-android"
+  ],
+  "steps": [
+    {
+      "id": "u1",
+      "do": "Build a fresh APK and hand it over with a checksum.",
+      "who": "agent"
+    },
+    {
+      "id": "u2",
+      "do": "Install it, pick a model file, and time three answers.",
+      "who": "you",
+      "min": 20,
+      "after": [
+        "u1"
+      ]
+    },
+    {
+      "id": "u3",
+      "do": "Tune the model choice and speed from those numbers.",
+      "who": "agent",
+      "after": [
+        "u2"
+      ]
+    }
+  ]
+}

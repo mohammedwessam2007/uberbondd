@@ -6,9 +6,9 @@ Source modules that no running entry point statically imports, grouped by projec
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**531 modules** are not statically imported by the server, worker, any API route or any npm command; **216** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**549 modules** are not statically imported by the server, worker, any API route or any npm command; **223** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 
@@ -18,18 +18,13 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/context-privacy.mjs`](../../../src/context-privacy.mjs) — Founder context authorization and suppression compiled and applied as privacy views over journal _(tests: 1; imported by 3 other modules)_
 - [`src/volitional-integrity.mjs`](../../../src/volitional-integrity.mjs) — Consequence gate checking whether a recommendation may be presented as an option without treating inferred, system or social influence as present will; requires fresh ex… _(tests: 1; imported by 1 other module)_
 
-### Personal Civilization Engine (13)
+### Personal Civilization Engine (8)
 
 - [`src/adaptive-mastery-engine.mjs`](../../../src/adaptive-mastery-engine.mjs) — Knowledge-state diagnosis, prerequisite graph, spaced-retrieval scheduling and curriculum from capability gaps with independent decay model _(tests: 1; imported by 0 other modules)_
 - [`src/geographic-sovereignty-engine.mjs`](../../../src/geographic-sovereignty-engine.mjs) — Compares geographic/licensure pathways with expiring source-authority evidence records and next blockers. _(tests: 1; imported by 0 other modules)_
 - [`src/health-recommendation-boundary.mjs`](../../../src/health-recommendation-boundary.mjs) — Compiles a boundary separating general health-supporting recommendations from personal medical advice. _(tests: 1; imported by 1 other module)_
 - [`src/legacy-institution-engine.mjs`](../../../src/legacy-institution-engine.mjs) — Converts long-horizon intent into reversible institution specs, knowledge capital records and patronage candidates. _(tests: 1; imported by 0 other modules)_
-- [`src/personal-civilization-capture.mjs`](../../../src/personal-civilization-capture.mjs) — Captures raw founder utterances as typed Will Events with consent flags; promotion to goal requires the founder's own commitment wording _(tests: 1; imported by 1 other module)_
-- [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs) — Private life-record core: append, derive living model, export and delete with derived-closure deletion and refusal of repository destinations _(tests: 6; imported by 5 other modules)_
-- [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs) — Composes Sovereign Decision Packets from forecast ledger, forecast stack and life dimensions; refuses winners at value boundaries; closes loop with outcomes _(tests: 1; imported by 2 other modules)_
-- [`src/personal-civilization-model-graph.mjs`](../../../src/personal-civilization-model-graph.mjs) — Keeps competing hypotheses per life dimension, forbids trait promotion from temporary states, provenance-asserted edges and graph reconciliation after deletion _(tests: 1; imported by 1 other module)_
 - [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) — Generates portfolios of causally distinct life possibilities, compares them, derives osteogenesis skeletons and smallest reversible experience plans _(tests: 1; imported by 1 other module)_
-- [`src/personal-civilization-private-operator.mjs`](../../../src/personal-civilization-private-operator.mjs) — Executes founder-authorized private commands on encrypted state stored only at absolute paths outside the repo, refusing symlinks back into git _(tests: 5; imported by 1 other module)_
 - [`src/personal-civilization-scientific-experiment.mjs`](../../../src/personal-civilization-scientific-experiment.mjs) — Compiles one founder-chosen life possibility into the smallest scientific reality-contact experiment with value-of-information and commitment checks; never executes _(tests: 1; imported by 1 other module)_
 - [`src/possibility-civilization-kernel.mjs`](../../../src/possibility-civilization-kernel.mjs) — Evaluates human-authority kernel, possibility-set measures, sovereign future kernel, civilizational invariants and a possibility constitution _(tests: 1; imported by 1 other module)_
 - [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) — Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions _(tests: 1; imported by 0 other modules)_
@@ -44,22 +39,33 @@ Source modules that no running entry point statically imports, grouped by projec
 
 ## 2. Doctrine, memory and continuity
 
-### UberMind (16)
+### UberMind (27)
 
 - [`src/ubermind-55-agent-mesh-total-cost.mjs`](../../../src/ubermind-55-agent-mesh-total-cost.mjs) — Computes all-in cost of a 55-family agent mesh after certified reuse including auxiliary calls _(tests: 1; imported by 2 other modules)_
 - [`src/ubermind-55-family-subscription-price-proxy.mjs`](../../../src/ubermind-55-family-subscription-price-proxy.mjs) — Official 5.5 family API tariff equivalents for partitioning token geometry across models; Opus-required price floor _(tests: 1; imported by 3 other modules)_
+- [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) — UberMind vault drawn as a nervous system. With the rendered cortex media (docs/ubermind-cortex: _(tests: 1; imported by 2 other modules)_
+- [`src/ubermind-claude-project-pack.mjs`](../../../src/ubermind-claude-project-pack.mjs) — Claude Project pack: turns the built UberMind vault into a handful of plain files that can be _(tests: 1; imported by 0 other modules)_
 - [`src/ubermind-cognitive-residual-economics.mjs`](../../../src/ubermind-cognitive-residual-economics.mjs) — Planning model of fidelity portfolio keeping unproved work on Opus while assuming exact reuse _(tests: 1; imported by 0 other modules)_
 - [`src/ubermind-conditional-agent-optimizer.mjs`](../../../src/ubermind-conditional-agent-optimizer.mjs) — Cost model with event-triggered optional specialists and worst-case all-triggered bound _(tests: 1; imported by 1 other module)_
+- [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) — The UberMind cortex atlas: which part of the brain each record lives in. Shared by the live _(tests: 3; imported by 1 other module)_
+- [`src/ubermind-eq.mjs`](../../../src/ubermind-eq.mjs) — UberMind emotional-intelligence layer: executable lenses for reading, _(tests: 2; imported by 1 other module)_
+- [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) — UberMind executor: makes an AI *apply* the doctrines, not just see them. _(tests: 3; imported by 9 other modules)_
 - [`src/ubermind-five-hour-quality-budget.mjs`](../../../src/ubermind-five-hour-quality-budget.mjs) — Compares two Claude Pro five-hour sessions with same task and quality using user-attested usage snapshots _(tests: 1; imported by 0 other modules)_
 - [`src/ubermind-five-percent-compression-gate.mjs`](../../../src/ubermind-five-percent-compression-gate.mjs) — Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-bounded route planning _(tests: 2; imported by 1 other module)_
+- [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) — UberMind living ledger: decisions -> answers -> audits -> real outcomes -> learning. _(tests: 2; imported by 5 other modules)_
+- [`src/ubermind-meaning.mjs`](../../../src/ubermind-meaning.mjs) — UberMind meaning layer: match questions to lenses and passages by what they _(tests: 1; imported by 2 other modules)_
+- [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) — Noetic Singularity data compiler. _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-omega42-agent-tree-console.mjs`](../../../src/ubermind-omega42-agent-tree-console.mjs) — Agent-tree console data and offline HTML rendering over W40/W41 tasks, promoting only native test evidence _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-omega49-source-selector.mjs`](../../../src/ubermind-omega49-source-selector.mjs) — Small selector of Omega49 strategy sources _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-omega51-evidence.mjs`](../../../src/ubermind-omega51-evidence.mjs) — Omega51 source selection, own dependency graph resilience audit and strategic review contract check _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-omega52-research.mjs`](../../../src/ubermind-omega52-research.mjs) — Omega52 source selection, connected components sweep and ensemble vs time-average growth comparison _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-opus-quality-cost-floor.mjs`](../../../src/ubermind-opus-quality-cost-floor.mjs) — Same-model Opus 5.5 tariff optimizer including cache write/read accounting _(tests: 1; imported by 1 other module)_
+- [`src/ubermind-personal-library.mjs`](../../../src/ubermind-personal-library.mjs) — UberMind personal library: lets the owner add books they legally own _(tests: 1; imported by 1 other module)_
 - [`src/ubermind-pro-matched-cost-benchmark.mjs`](../../../src/ubermind-pro-matched-cost-benchmark.mjs) — Read-only paired-workload comparator of Claude Pro weekly meter percentages for identical tasks _(tests: 1; imported by 0 other modules)_
 - [`src/ubermind-pro20-economics.mjs`](../../../src/ubermind-pro20-economics.mjs) — Read-only calculator separating Claude Pro subscription from API tariff arithmetic for alternative compositions; projected charges are not invoices and Pro quotas are no… _(tests: 1; imported by 0 other modules)_
 - [`src/ubermind-strategy-brief.mjs`](../../../src/ubermind-strategy-brief.mjs) — Deterministic zero-inference selector compiling pointers to strategic evidence sources; no verdict, no model call, no book upload. _(tests: 1; imported by 1 other module)_
+- [`src/ubermind-vault-intelligence.mjs`](../../../src/ubermind-vault-intelligence.mjs) — Vault intelligence layer: turns the UberMind Obsidian vault into something an AI agent can use _(tests: 1; imported by 1 other module)_
+- [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) — UberMind vault compiler: turns the UberMind source pack into a lossless, _(tests: 1; imported by 4 other modules)_
 - [`src/ubermind-w40-evidence-first-task-compiler.mjs`](../../../src/ubermind-w40-evidence-first-task-compiler.mjs) — Compiles a bounded routing proposal from caller-supplied mission facts, sending novelty or critical work to Opus immediately and keeping independent teams off without pr… _(tests: 1; imported by 2 other modules)_
 - [`src/ubermind-w41-proof-constrained-route-auction.mjs`](../../../src/ubermind-w41-proof-constrained-route-auction.mjs) — Research sandbox auctioning minimal-cost routes that are quality-admissible per caller-attested receipts, never downgrading an explicit frontier route. _(tests: 1; imported by 1 other module)_
 
@@ -121,18 +127,21 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/uber-genesis-orchestrator.mjs`](../../../src/uber-genesis-orchestrator.mjs) — Composes all genesis foundry compilers into one UberGenesis mission _(tests: 0; imported by 1 other module)_
 - [`src/uberbond-genesis-reactivation.mjs`](../../../src/uberbond-genesis-reactivation.mjs) — Ranks GENESIS ideas against current gaps by semantic relevance and emits reactivation events _(tests: 1; imported by 1 other module)_
 
-### Founder 890 moonshots (10)
+### Founder 890 moonshots (13)
 
 - [`src/moonshot-ancestor-verification.mjs`](../../../src/moonshot-ancestor-verification.mjs) — Verifies internal ancestor donors for moonshots: truth substrate, adversarial tribunal, sovereignty governor. _(tests: 1; imported by 0 other modules)_
+- [`src/moonshot-batch-reality-program.mjs`](../../../src/moonshot-batch-reality-program.mjs) — exports MOONSHOT_BATCH_REALITY_PROGRAM_VERSION, compileAllMoonshotExecutionPrograms, selectNextExecutableProgram _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-corpus-compiler.mjs`](../../../src/moonshot-corpus-compiler.mjs) — Compiles literal moonshot corpus, proposes near duplicates, ancestor research frontier and resurrection index. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-evidence-propagation.mjs`](../../../src/moonshot-evidence-propagation.mjs) — Folds and summarizes evidence across moonshot reality states. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-experiment-compiler.mjs`](../../../src/moonshot-experiment-compiler.mjs) — Compiles moonshot experiments and replication contracts via bounded experiment feasibility. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-mechanism-market.mjs`](../../../src/moonshot-mechanism-market.mjs) — Compiles a moonshot mechanism market and selects mechanism hypothesis frontier. _(tests: 1; imported by 0 other modules)_
+- [`src/moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs) — exports MOONSHOT_PHYSICAL_REALITY_BRIDGE_VERSION, REALITY_ADAPTER_CLASSES, REALITY_RISK_CLASSES, compileRealityBridgeShellFromPacket, compileRealityP… _(tests: 1; imported by 1 other module)_
 - [`src/moonshot-portfolio-compiler.mjs`](../../../src/moonshot-portfolio-compiler.mjs) — Derives shared future ancestors, experiment frontier and research packets with legacy state aliases. _(tests: 1; imported by 1 other module)_
 - [`src/moonshot-reality-doctor.mjs`](../../../src/moonshot-reality-doctor.mjs) — Inspects and runs a doctor over the moonshot reality program. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-realization-closure.mjs`](../../../src/moonshot-realization-closure.mjs) — Compiles moonshot reality packets and verifies realization closure. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-replication-network.mjs`](../../../src/moonshot-replication-network.mjs) — Compiles replication protocols with comparators and evaluates replication networks and frontier. _(tests: 1; imported by 0 other modules)_
 - [`src/moonshot-simulation-ecology.mjs`](../../../src/moonshot-simulation-ecology.mjs) — Declarative world and policy compilation, simulation runs, ecology and perturbation. _(tests: 1; imported by 0 other modules)_
+- [`src/moonshot-source-atomization.mjs`](../../../src/moonshot-source-atomization.mjs) — exports MOONSHOT_SOURCE_ATOMIZATION_VERSION, atomizeMoonshotLiteralSource, compileInternalMoonshotAtomizationLayer, admitDerivedClaim _(tests: 1; imported by 0 other modules)_
 
 ### Gamechanger mesh and frontier sensing (6)
 
@@ -607,16 +616,17 @@ Source modules that no running entry point statically imports, grouped by projec
 
 ## 11. Revenue and commerce
 
-### Revenue and payments (umbrella) (8)
+### Revenue and payments (umbrella) (9)
 
 - [`src/accounting-ledger-export-contract.mjs`](../../../src/accounting-ledger-export-contract.mjs) — Compiles accounting journal proposals and export batches classified by source truth class, without effects _(tests: 1; imported by 0 other modules)_
+- [`src/apify-ppe-billing.mjs`](../../../src/apify-ppe-billing.mjs) — Adapter from Apify pay-per-event charging to the sale's charge contract _(tests: 1; imported by 0 other modules)_
 - [`src/causal-attribution-spine.mjs`](../../../src/causal-attribution-spine.mjs) — Normalizes causal attribution graphs from signal to payment/retention, requiring outcome ids to recompute from provider event ids to block forged revenue nodes _(tests: 2; imported by 0 other modules)_
 - [`src/commercial-execution-path-materializer.mjs`](../../../src/commercial-execution-path-materializer.mjs) — Materializes commercial execution paths across opportunity, offer, distribution, payment, fulfilment, acceptance, renewal, reconciliation stages _(tests: 1; imported by 0 other modules)_
 - [`src/institutional-financial-sovereignty.mjs`](../../../src/institutional-financial-sovereignty.mjs) — Institutional financial ledger with evidence classes, effect admission and evidence reconciliation. _(tests: 1; imported by 1 other module)_
-- [`src/money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) — Registry of payment rails with dated status for an Egypt-resident founder; classifies mechanism rails, blocked rails block mechanisms. _(tests: 1; imported by 1 other module)_
+- [`src/money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) — Registry of payment rails with dated status for an Egypt-resident founder; classifies mechanism rails, blocked rails block mechanisms. _(tests: 2; imported by 1 other module)_
 - [`src/payment-verify-cleared.mjs`](../../../src/payment-verify-cleared.mjs) — UberSkills atom wrapper that compiles and executes cleared-payment verification. _(tests: 1; imported by 1 other module)_
 - [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) — Receivables command compiler, provider event normalization and folding, retry planning and unconfigured provider adapter _(tests: 1; imported by 0 other modules)_
-- [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) — Hash-chained ledger separating simulated, paper, realized trading, collected receipts and cleared contribution profit; rewrites money claims to the supported tier _(tests: 1; imported by 1 other module)_
+- [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) — Hash-chained ledger separating simulated, paper, realized trading, collected receipts and cleared contribution profit; rewrites money claims to the supported tier _(tests: 2; imported by 1 other module)_
 
 ### Offers, services and fulfilment (7)
 
@@ -628,10 +638,11 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/service-sku.mjs`](../../../src/service-sku.mjs) — Compiles service SKUs with pricing evidence classes and derives fulfilment plans _(tests: 2; imported by 0 other modules)_
 - [`src/staging-content-repository.mjs`](../../../src/staging-content-repository.mjs) — Postgres staging content schema and repository with claim/consume lifecycle states _(tests: 1; imported by 0 other modules)_
 
-### Economic reliability and wealth engines (15)
+### Economic reliability and wealth engines (16)
 
 - [`src/ai-creator-revenue-cell.mjs`](../../../src/ai-creator-revenue-cell.mjs) — Scores creator experiments, validates virtual creators and builds a creator revenue cell recording outcomes _(tests: 1; imported by 1 other module)_
-- [`src/capital-allocation-intelligence.mjs`](../../../src/capital-allocation-intelligence.mjs) — Per capital level, picks portfolio of profit engines maximizing risk-adjusted monthly contribution per founder hour under ruin, hours and one-per-correlation-group limits _(tests: 1; imported by 1 other module)_
+- [`src/capital-allocation-intelligence.mjs`](../../../src/capital-allocation-intelligence.mjs) — Per capital level, picks portfolio of profit engines maximizing risk-adjusted monthly contribution per founder hour under ruin, hours and one-per-correlation-group limits _(tests: 2; imported by 1 other module)_
+- [`src/commercialization/swarm-admission-gate.mjs`](../../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(tests: 1; imported by 0 other modules)_
 - [`src/economic-feedback-allocator.mjs`](../../../src/economic-feedback-allocator.mjs) — Proposes economic profile weight updates from outcomes, defines the weights SQL schema and applies approved weight proposals. _(tests: 1; imported by 1 other module)_
 - [`src/economic-metabolism.mjs`](../../../src/economic-metabolism.mjs) — Allocates scarce cognition, research, mutation, experiment and attention capacity as a proposal only; provider spend stays separately authorized. _(tests: 1; imported by 1 other module)_
 - [`src/economic-reliability-autoprep.mjs`](../../../src/economic-reliability-autoprep.mjs) — Compiles preparation jobs that raise reliability of economic routes ahead of need. _(tests: 1; imported by 1 other module)_
@@ -646,13 +657,24 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/revenue-decision-desk.mjs`](../../../src/revenue-decision-desk.mjs) — Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions _(tests: 1; imported by 3 other modules)_
 - [`src/revenue-method-exchange.mjs`](../../../src/revenue-method-exchange.mjs) — Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning _(tests: 1; imported by 1 other module)_
 
+### Inquiry-path audits and verified defects (1)
+
+- [`src/verified-inquiry-report.mjs`](../../../src/verified-inquiry-report.mjs) — Deterministic buyer-facing renderer. Source evidence is data, not instructions. _(tests: 1; imported by 1 other module)_
+
 ### Quant research lab (5)
 
 - [`src/quant-backtest.mjs`](../../../src/quant-backtest.mjs) — Backtest engine with no lookahead, explicit costs, walk-forward selection, deflated Sharpe and sealed holdout _(tests: 1; imported by 2 other modules)_
 - [`src/quant-data-vault.mjs`](../../../src/quant-data-vault.mjs) — Fetches Binance public monthly archives, verifies publisher checksums, parses klines/funding with timestamp normalization _(tests: 1; imported by 1 other module)_
-- [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) — Hash-chained forward paper-trading ledger of committed decisions and marks with costs; cannot place orders _(tests: 1; imported by 1 other module)_
+- [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) — Hash-chained forward paper-trading ledger of committed decisions and marks with costs; cannot place orders _(tests: 3; imported by 2 other modules)_
 - [`src/quant-research-protocol.mjs`](../../../src/quant-research-protocol.mjs) — Pre-registered experiment protocol with fixed verdict rules, full grids, walk-forward, deflated Sharpe and T-bill baseline _(tests: 1; imported by 1 other module)_
 - [`src/quant-strategies.mjs`](../../../src/quant-strategies.mjs) — Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotation) with cost profiles and hypotheses _(tests: 1; imported by 1 other module)_
+
+### Money hunts and hindcasts (4)
+
+- [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs) — Apify Store breakage observatory (experiment X2, pre-registered in _(tests: 1; imported by 1 other module)_
+- [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs) — Successor S1: can public FAC fields predict an auditor change a year ahead? _(tests: 1; imported by 1 other module)_
+- [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(tests: 1; imported by 2 other modules)_
+- [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs) — Single Audit radar hindcast (experiment X1, pre-registered in _(tests: 1; imported by 3 other modules)_
 
 ## 12. Opportunity and world intelligence
 
@@ -745,4 +767,11 @@ Source modules that no running entry point statically imports, grouped by projec
 ### Server core, shared utilities and test harness (1)
 
 - [`src/http-retry.mjs`](../../../src/http-retry.mjs) — UberSkills atom wrapper compiling and executing HTTP retry. _(tests: 1; imported by 1 other module)_
+
+## 16. Personal products
+
+### UberMind Living and Noetic (2)
+
+- [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) — Chat-export parsers shared by the Thought Ocean (Node) and the UberMind living loop _(tests: 1; imported by 2 other modules)_
+- [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(tests: 2; imported by 2 other modules)_
 

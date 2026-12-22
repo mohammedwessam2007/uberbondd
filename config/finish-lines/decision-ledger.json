@@ -1,0 +1,65 @@
+{
+  "id": "decision-ledger",
+  "title": "Decision ledger (UberMind Living and Noetic)",
+  "rank": 6,
+  "state": "next",
+  "finish": "30 of your real decisions logged with a forecast, at least 15 resolved, and a calibration curve you have looked at.",
+  "today": "Built: the ledger, forecasts, Brier score, follow-up questions, chat import and the Noetic page. It has 0 real decisions. It works in Claude Code when a message starts with \"um:\".",
+  "evidence": [
+    "docs/ubermind-noetic/LIVING.md",
+    "docs/ubermind-noetic/KNOWN_LIMITATIONS.md"
+  ],
+  "kill": "If you have not logged 5 decisions in 3 weeks, fold it into Alter Ego as one question a day.",
+  "programs": [
+    "noetic-living",
+    "ubermind",
+    "forecast-engine",
+    "personal-civilization"
+  ],
+  "home": [
+    "src/ubermind-living.mjs",
+    "scripts/ubermind-living.mjs",
+    "public/noetic",
+    "docs/ubermind-noetic"
+  ],
+  "check": "tests/ubermind-living.test.mjs",
+  "steps": [
+    {
+      "id": "d1",
+      "do": "Make the ledger work without the big UberMind vault, so logging a decision needs no setup.",
+      "who": "agent"
+    },
+    {
+      "id": "d2",
+      "do": "Log your first real decision with a percentage.",
+      "who": "you",
+      "min": 3,
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "d3",
+      "do": "Let Alter Ego ask for outcomes when they fall due.",
+      "who": "agent",
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "d4",
+      "do": "Export your ChatGPT and Claude chats for import.",
+      "who": "you",
+      "min": 10
+    },
+    {
+      "id": "d5",
+      "do": "Draw the calibration curve once 15 decisions are resolved.",
+      "who": "agent",
+      "after": [
+        "d2",
+        "d3"
+      ]
+    }
+  ]
+}

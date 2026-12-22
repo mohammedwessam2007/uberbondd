@@ -2,15 +2,17 @@
 
 # Chronology — every dated file
 
-All 732 dated live files, one page per month.
+All 779 dated live files, one page per month.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 | Month | Files | Active days | Mostly |
 |---|---:|---:|---|
-| [2026-10](CHRONOLOGY-2026-10.md) | 263 | 20 | receipt 119, handoff 44, research 40, plan 26, infra 10 |
+| [2026-12](CHRONOLOGY-2026-12.md) | 3 | 3 | other 3 |
+| [2026-11](CHRONOLOGY-2026-11.md) | 19 | 4 | other 19 |
+| [2026-10](CHRONOLOGY-2026-10.md) | 288 | 21 | receipt 119, handoff 44, research 40, plan 26, other 25 |
 | [2026-09](CHRONOLOGY-2026-09.md) | 398 | 28 | receipt 169, research 85, handoff 37, canon 30, runtime-code 18 |
 | [2026-08](CHRONOLOGY-2026-08.md) | 70 | 12 | research 23, receipt 21, handoff 8, plan 8, prompt 5 |
 | [2026-07](CHRONOLOGY-2026-07.md) | 1 | 1 | research 1 |

@@ -1,0 +1,34 @@
+{
+  "id": "pocket-ergo",
+  "title": "Pocket-Ergo",
+  "rank": 13,
+  "state": "later",
+  "finish": "A yes or no, from your phone's real storage speed, on whether the big model can ever run there.",
+  "today": "The router, benchmark and calculator are tested. The model itself does not exist on the phone.",
+  "evidence": [
+    "pocket-ergo/README.md"
+  ],
+  "kill": "If the storage test falls below what budget.py needs, close the research and keep the router.",
+  "programs": [
+    "pocket-ergo"
+  ],
+  "home": [
+    "pocket-ergo"
+  ],
+  "steps": [
+    {
+      "id": "p1",
+      "do": "Run the 10-minute storage test in Termux and paste the numbers.",
+      "who": "you",
+      "min": 15
+    },
+    {
+      "id": "p2",
+      "do": "Put the numbers through budget.py and write the verdict.",
+      "who": "agent",
+      "after": [
+        "p1"
+      ]
+    }
+  ]
+}

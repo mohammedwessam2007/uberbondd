@@ -6,9 +6,9 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**253 commands** in 51 groups.
+**255 commands** in 51 groups.
 
 ## (single-word commands)
 
@@ -27,6 +27,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run readiness` | [`scripts/system-readiness.mjs`](../../../scripts/system-readiness.mjs) | Script producing artifacts/system-readiness.json from measured facts with proof levels 0-7. | Readiness, reachability and coverage audits |
 | `npm run wallbreaker` | [`scripts/wallbreaker-plan.mjs`](../../../scripts/wallbreaker-plan.mjs) | Reads a problem JSON from file or stdin and runs planWallbreakerCycle | Wallbreaker |
 | `npm run postinstall` | `PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js instal…` | PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js install chromium |  |
+| `npm run alter-ego` | [`scripts/alter-ego.mjs`](../../../scripts/alter-ego.mjs) | Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json | Alter Ego (your Jarvis) |
 
 ## absence
 
@@ -428,7 +429,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run test:approved-source-rehearsal` | [`tests/approved-source-rehearsal.test.mjs`](../../../tests/approved-source-rehearsal.test.mjs) | Tests commercial-opportunity-catalog, approved-source-rehearsal, job-handlers (6 tests — e.g. "requires an explicit allowlist entry from the canonica… | Prometheus |
 | `npm run test:deterministic` | [`scripts/run-tests.mjs`](../../../scripts/run-tests.mjs) | Discovers and runs test files, excluding browser/DB suites, deduping imported test files. | Server core, shared utilities and test harness |
 | `npm run test:relay-safety` | [`tests/pending-relay-reconciliation.test.mjs`](../../../tests/pending-relay-reconciliation.test.mjs) | Tests pending-relay-reconciliation (12 tests — e.g. "fresh unresolved task remains pending") | Relays (ChatGPT, Claude, cloud, GitHub) |
-| `npm run test:browser` | [`tests/browser.test.mjs`](../../../tests/browser.test.mjs) | Tests browser-crawler, audit-rules (5 tests — e.g. "crawler refuses to collect public-site data when robots access is unavailable") | Inquiry-path audits and verified defects |
+| `npm run test:browser` | [`tests/browser.test.mjs`](../../../tests/browser.test.mjs) | Tests browser-crawler, audit-rules (6 tests — e.g. "crawler refuses to collect public-site data when robots access is unavailable") | Inquiry-path audits and verified defects |
 | `npm run test:postgres-live` | [`tests/postgres-store-live.test.mjs`](../../../tests/postgres-store-live.test.mjs) | Tests store (Live proof that the PostgresStore class (src/store.mjs) — not just the) | Postgres, stores and migrations |
 | `npm run test:postgres-real` | [`scripts/run-real-postgres-tests.mjs`](../../../scripts/run-real-postgres-tests.mjs) | Runs ~42 real-Postgres-requiring suites serially each in its own database. | Postgres, stores and migrations |
 | `npm run test:postgres-real:embedded` | [`scripts/with-real-postgres.mjs`](../../../scripts/with-real-postgres.mjs) | Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping | Postgres, stores and migrations |
@@ -486,6 +487,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run test:infinite-opus:ghost-runtime` | [`tests/native-runtime-decision-franchise.test.mjs`](../../../tests/native-runtime-decision-franchise.test.mjs) | Tests infinite-opus-native-runtime, semantic-closure-kernel (4 tests — e.g. "native runtime closes franchise task before any model and records E3 pro… | Cognition ledger and economics |
 | `npm run test:open-router:canon` | [`tests/open-router-canon-doctor.test.mjs`](../../../tests/open-router-canon-doctor.test.mjs) | Tests open-router-canon-doctor (2 tests — e.g. "Open Router vault is current, complete and source-bound") | Infinite Opus and Frontier-Max |
 | `npm run test:infinite-opus:equivalence` | [`tests/achieved-opus-equivalence-island.test.mjs`](../../../tests/achieved-opus-equivalence-island.test.mjs) | Tests achieved-opus-equivalence-island (4 tests — e.g. "exact source-grounded workload achieves zero-model-cost equality on every admitted leaf") | Infinite Opus and Frontier-Max |
+| `npm run test:alter-ego` | [`tests/alter-ego.test.mjs`](../../../tests/alter-ego.test.mjs) | 11 tests — e.g. "capture stores the exact words and dedupes" | Alter Ego (your Jarvis) |
 
 ## ubercel
 

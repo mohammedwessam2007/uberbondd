@@ -2,11 +2,11 @@
 
 # Symbols — Doctrine, memory and continuity
 
-Every exported function, class and constant of each module in this family (283 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (447 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
 ## UberMind
 
@@ -38,6 +38,13 @@ Recovers the 890 founder idea universe and compiles an evidence flywheel with in
 - **Imported by (1):** [`ubermind-890-evidence-cycle`](../../../scripts/ubermind-890-evidence-cycle.mjs)
 - **Tests (1):** [`ubermind-890-evidence-flywheel`](../../../tests/ubermind-890-evidence-flywheel.test.mjs)
 
+### [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs)
+
+- **Functions (17):** `readMedia(dir)` · `rng(seed)` · `smoothPath(pts, closed = false)` · `sampleSpline(pts, closed = false, per = 10)` · `inPoly([x, y], poly)` · `brainSvg({ labels = true, animate = true, seed = 52890 }…)` · `labelRows(placed = null)` · `placedItems(anchors)` · `brainCanvas(media = null)` · `hubNote(item, members, books = [])` · `heroNote(counts, media = null)` · `graphColorGroups()` · `neuralCss()` · `installBrainVisuals(vault, { media: mediaDir = DEFAULT_MEDIA, corte…)` · `lobeAt(p)` · `spineX(y)` · `hubPath(item)`
+- **Constants and re-exports (22):** `BRAIN_VISUALS_VERSION` · `SIZE` · `HOME` · `BRAIN_DIR` · `SVG_LABELED` · `SVG_CANVAS` · `CANVAS` · `HERO` · `SNIPPET` · `VIDEO` · `POSTER` · `CANVAS_IMG` · `LIVE_URL` · `DEFAULT_MEDIA` · `REGIONS` · `SEGMENTS` · `PATHWAYS` · `CEREBRUM` · `CEREBELLUM` · `BRAINSTEM` · `SPINE_LINE` · `LOBES`
+- **Imported by (2):** [`ubermind-brain-visuals`](../../../scripts/ubermind-brain-visuals.mjs), [`ubermind-vault`](../../../scripts/ubermind-vault.mjs)
+- **Tests (1):** [`ubermind-brain-visuals`](../../../tests/ubermind-brain-visuals.test.mjs)
+
 ### [`src/ubermind-cheapest-eligible-reference.mjs`](../../../src/ubermind-cheapest-eligible-reference.mjs)
 
 Compares task token geometry against multiple provider prices and a batch counterfactual; planning only **Use:** find fair cheapest frontier route
@@ -46,6 +53,13 @@ Compares task token geometry against multiple provider prices and a batch counte
 - **Constants and re-exports (1):** `FAIR_FRONTIER_ROUTE_SCHEMA`
 - **Imported by (1):** [`ubermind-cheapest-reference-doctor`](../../../scripts/ubermind-cheapest-reference-doctor.mjs)
 - **Tests (1):** [`ubermind-cheapest-eligible-reference`](../../../tests/ubermind-cheapest-eligible-reference.test.mjs)
+
+### [`src/ubermind-claude-project-pack.mjs`](../../../src/ubermind-claude-project-pack.mjs)
+
+- **Functions (1):** `buildClaudeProjectPack(vault, out)`
+- **Constants and re-exports (2):** `CLAUDE_PROJECT_PACK_VERSION` · `PROJECT_INSTRUCTIONS`
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`ubermind-claude-project-pack`](../../../tests/ubermind-claude-project-pack.test.mjs)
 
 ### [`src/ubermind-cognitive-exchange.mjs`](../../../src/ubermind-cognitive-exchange.mjs)
 
@@ -77,6 +91,19 @@ Cost model with event-triggered optional specialists and worst-case all-triggere
 - **Imported by (1):** [`ubermind-conditional-agent-doctor`](../../../scripts/ubermind-conditional-agent-doctor.mjs)
 - **Tests (1):** [`ubermind-conditional-agent-optimizer`](../../../tests/ubermind-conditional-agent-optimizer.test.mjs)
 
+### [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs)
+
+- **Functions (4):** `workTopics(texts, keep = 400)` · `areaOfWork(id)` · `stem(w)` · `toks(t)`
+- **Constants and re-exports (7):** `ATLAS_VERSION` · `AREAS` · `WORK_AREA` · `KIND_AREA` · `DEFAULT_AREA` · `IDEA_COLORS` · `STOPWORDS`
+- **Imported by (1):** [`ubermind-cortex-data`](../../../scripts/ubermind-cortex-data.mjs)
+- **Tests (3):** [`ubermind-brain-visuals`](../../../tests/ubermind-brain-visuals.test.mjs), [`ubermind-cortex`](../../../tests/ubermind-cortex.test.mjs), [`ubermind-vault-intelligence`](../../../tests/ubermind-vault-intelligence.test.mjs)
+
+### [`src/ubermind-eq.mjs`](../../../src/ubermind-eq.mjs)
+
+- **Constants and re-exports (2):** `EQ_VERSION` · `EQ_LENSES`
+- **Imported by (1):** [`ubermind-vault`](../../../src/ubermind-vault.mjs)
+- **Tests (2):** [`ubermind-executor`](../../../tests/ubermind-executor.test.mjs), [`ubermind-vault`](../../../tests/ubermind-vault.test.mjs)
+
 ### [`src/ubermind-exact-source-work.mjs`](../../../src/ubermind-exact-source-work.mjs)
 
 Materializes and re-hashes exact JSON-pointer answers from currently read sources, append-only lineage, no duplicate inflation **Use:** deterministic source-verification work accounting
@@ -86,6 +113,13 @@ Materializes and re-hashes exact JSON-pointer answers from currently read source
 - **Imports (1):** [`achieved-opus-equivalence-island`](../../../src/achieved-opus-equivalence-island.mjs)
 - **Imported by (3):** [`ubermind-five-percent-preflight`](../../../scripts/ubermind-five-percent-preflight.mjs), [`server`](../../../server.mjs), [`worker`](../../../worker.mjs)
 - **Tests (1):** [`ubermind-exact-source-work`](../../../tests/ubermind-exact-source-work.test.mjs)
+
+### [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs)
+
+- **Functions (13):** `detectSituations(question)` · `routeExecution({ question, understood = '', cards, greene, o46…)` · `buildProtocol(route)` · `extractQuotes(text)` · `auditEmotionalRead(text)` · `auditUnderstanding(text, route = {})` · `auditAnswer(answer, route, { verifyQuote = null } = {})` · `quoteVerifier(passageTexts)` · `repairInstruction(report)` · `stemWord(w)` · `words(t)` · `quotesRequired(route)` · `focusTerms(question)`
+- **Constants and re-exports (4):** `EXECUTOR_VERSION` · `SITUATIONS` · `PARTY_FIELDS` · `BOILERPLATE_JACCARD`
+- **Imported by (9):** [`ubermind-ai-pack`](../../../scripts/ubermind-ai-pack.mjs), [`ubermind-ask`](../../../scripts/ubermind-ask.mjs), [`ubermind-bench`](../../../scripts/ubermind-bench.mjs), [`ubermind-eval`](../../../scripts/ubermind-eval.mjs), [`ubermind-hook`](../../../scripts/ubermind-hook.mjs), [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`ubermind-mcp-server`](../../../scripts/ubermind-mcp-server.mjs), [`ubermind-noetic-build`](../../../src/ubermind-noetic-build.mjs), [`ubermind-vault`](../../../src/ubermind-vault.mjs)
+- **Tests (3):** [`ubermind-ai-pack`](../../../tests/ubermind-ai-pack.test.mjs), [`ubermind-executor`](../../../tests/ubermind-executor.test.mjs), [`ubermind-meaning`](../../../tests/ubermind-meaning.test.mjs)
 
 ### [`src/ubermind-five-hour-quality-budget.mjs`](../../../src/ubermind-five-hour-quality-budget.mjs)
 
@@ -104,6 +138,28 @@ Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-b
 - **Constants and re-exports (1):** `UBERMIND_5PCT_SCHEMA`
 - **Imported by (1):** [`ubermind-five-percent-preflight`](../../../scripts/ubermind-five-percent-preflight.mjs)
 - **Tests (2):** [`ubermind-five-percent-compression-gate`](../../../tests/ubermind-five-percent-compression-gate.test.mjs), [`ubermind-five-percent-native-preflight`](../../../tests/ubermind-five-percent-native-preflight.test.mjs)
+
+### [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs)
+
+- **Functions (19):** `emptyLedger()` · `normalizeLedger(x)` · `createDecision(ledger, { question, route, source = 'unknown', …)` · `recordAnswer(ledger, id, { answer, audit, model = null, now …)` · `recordOutcome(ledger, id, { result, rating = null, helped = […)` · `snooze(ledger, id, days = 7, now = Date.now()` · `addNote(ledger, { text, tags = [], links = [], source =…)` · `learnedLenses(ledger)` · `historyForRoute(ledger, route, { max = 6 } = {})` · `mergeLedgers(a, b)` · `importThoughts(ledger, utterances, { link = null, minChars = 4…)` · `setExpectation(ledger, id, { result, confidence, now = Date.no…)` · `calibration(ledger)` · `dailyBrief(ledger, { now = Date.now()` · `briefText(b)` · `seededPick(items, scoreFn, dayKey)` · `answerMessages(protocol, history)` · `findDecision(ledger, id)` · `calibrationText(c)`
+- **Constants and re-exports (4):** `LIVING_VERSION` · `FOLLOW_UP_DAYS` · `RESULTS` · `dueFollowUps`
+- **Imported by (5):** [`ubermind-ask`](../../../scripts/ubermind-ask.mjs), [`ubermind-hook`](../../../scripts/ubermind-hook.mjs), [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`ubermind-mcp-server`](../../../scripts/ubermind-mcp-server.mjs), [`ubermind-serve`](../../../scripts/ubermind-serve.mjs)
+- **Tests (2):** [`ubermind-living-gaps`](../../../tests/ubermind-living-gaps.test.mjs), [`ubermind-living`](../../../tests/ubermind-living.test.mjs)
+
+### [`src/ubermind-meaning.mjs`](../../../src/ubermind-meaning.mjs)
+
+- **Functions (12):** `normalizeArabic(t)` · `arabicStems(tok)` · `arabicToConcepts(text)` · `expandConcepts(text)` · `englishToConcepts(text)` · `arabicSkeleton(w)` · `arabiziSkeleton(w)` · `arabiziToConcepts(text)` · `maskNegatedEmotions(text)` · `understandQuestion(question)` · `hasArabic(t)` · `hasArabizi(t)`
+- **Constants and re-exports (4):** `MEANING_VERSION` · `AR_CONCEPTS` · `CONCEPT_EXPANSIONS` · `EN_LEXICON`
+- **Imported by (2):** [`ubermind-bench`](../../../scripts/ubermind-bench.mjs), [`ubermind-hook`](../../../scripts/ubermind-hook.mjs)
+- **Tests (1):** [`ubermind-meaning`](../../../tests/ubermind-meaning.test.mjs)
+
+### [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs)
+
+- **Functions (4):** `epistemicClass(n)` · `lexicalPCA(texts, { vocab = 2500, iters = 60 } = {})` · `compileNoetic(brain)` · `asLoader(kind, key, json)`
+- **Constants and re-exports (3):** `NOETIC_VERSION` · `EPISTEMIC` · `LINK_ORIGIN`
+- **Imports (1):** [`ubermind-executor`](../../../src/ubermind-executor.mjs)
+- **Imported by (1):** [`ubermind-noetic`](../../../scripts/ubermind-noetic.mjs)
+- **Tests (1):** [`ubermind-noetic`](../../../tests/ubermind-noetic.test.mjs)
 
 ### [`src/ubermind-omega42-agent-tree-console.mjs`](../../../src/ubermind-omega42-agent-tree-console.mjs)
 
@@ -148,6 +204,13 @@ Same-model Opus 5.5 tariff optimizer including cache write/read accounting **Use
 - **Imported by (1):** [`ubermind-cognitive-residual-economics`](../../../src/ubermind-cognitive-residual-economics.mjs)
 - **Tests (1):** [`ubermind-opus-quality-cost-floor`](../../../tests/ubermind-opus-quality-cost-floor.test.mjs)
 
+### [`src/ubermind-personal-library.mjs`](../../../src/ubermind-personal-library.mjs)
+
+- **Functions (4):** `htmlToText(html)` · `epubToText(file)` · `pdfToText(file)` · `loadPersonalLibrary(dir, { log = ()`
+- **Constants and re-exports (1):** `PERSONAL_RIGHTS`
+- **Imported by (1):** [`ubermind-vault`](../../../scripts/ubermind-vault.mjs)
+- **Tests (1):** [`ubermind-personal-library`](../../../tests/ubermind-personal-library.test.mjs)
+
 ### [`src/ubermind-pro-matched-cost-benchmark.mjs`](../../../src/ubermind-pro-matched-cost-benchmark.mjs)
 
 Read-only paired-workload comparator of Claude Pro weekly meter percentages for identical tasks **Use:** compare Pro usage across methods
@@ -183,6 +246,21 @@ Deterministic zero-inference selector compiling pointers to strategic evidence s
 - **Imported by (1):** [`ubermind-strategy-brief`](../../../scripts/ubermind-strategy-brief.mjs)
 - **Tests (1):** [`ubermind-strategy-brief`](../../../tests/ubermind-strategy-brief.test.mjs)
 
+### [`src/ubermind-vault-intelligence.mjs`](../../../src/ubermind-vault-intelligence.mjs)
+
+- **Functions (2):** `vaultToolSource()` · `installVaultIntelligence(vault)`
+- **Constants and re-exports (1):** `VAULT_INTELLIGENCE_VERSION`
+- **Imported by (1):** [`ubermind-vault`](../../../scripts/ubermind-vault.mjs)
+- **Tests (1):** [`ubermind-vault-intelligence`](../../../tests/ubermind-vault-intelligence.test.mjs)
+
+### [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs)
+
+- **Functions (21):** `parseAtlas(text)` · `parseCardIndex(v7)` · `parseIdeas(v7)` · `parseGreene(text)` · `parseEditions(text, file)` · `parseResearch(text)` · `locateFounderPassages(v7, cards)` · `readExtensions(read)` · `buildVault({ read, inventory, builtAt, personal = [] })` · `validateVault({ model, files, inventory, readPack, readOut })` · `retrieve(router, query, { cards = 6, ideas = 4, greene =…)` · `buildBrainData(model, { read = null, passageChars = [160, 340]…)` · `libraryWorks(model, read)` · `chunkPassages(text, firstLine, [min, max] = [220, 460])` · `sha256(data)` · `slice(text, a, b)` · `originalBlock(file, a, b, text)` · `cardName(c)` · `ideaName(i)` · `greeneName(g)` · `editionName(e)`
+- **Constants and re-exports (12):** `UBERMIND_VAULT_VERSION` · `OMEGA_GROUPS` · `EVIDENCE_LEVELS` · `SOURCE` · `THINKERS` · `CARD_EDITIONS` · `THINKER_EDITIONS` · `INDEX_ONLY_EDITIONS` · `CARD_TRIGGERS` · `OMEGA46_TRIGGERS` · `TENSIONS` · `BRAIN_REGIONS`
+- **Imports (3):** [`thought-ocean`](../../../src/thought-ocean.mjs), [`ubermind-eq`](../../../src/ubermind-eq.mjs), [`ubermind-executor`](../../../src/ubermind-executor.mjs)
+- **Imported by (4):** [`ubermind-hook`](../../../scripts/ubermind-hook.mjs), [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`ubermind-mcp-server`](../../../scripts/ubermind-mcp-server.mjs), [`ubermind-vault`](../../../scripts/ubermind-vault.mjs)
+- **Tests (1):** [`ubermind-vault`](../../../tests/ubermind-vault.test.mjs)
+
 ### [`src/ubermind-w40-evidence-first-task-compiler.mjs`](../../../src/ubermind-w40-evidence-first-task-compiler.mjs)
 
 Compiles a bounded routing proposal from caller-supplied mission facts, sending novelty or critical work to Opus immediately and keeping independent teams off without proof. **Use:** Route tasks to models in Claude Code usage
@@ -201,6 +279,12 @@ Research sandbox auctioning minimal-cost routes that are quality-admissible per 
 - **Imports (1):** [`ubermind-55-family-subscription-price-proxy`](../../../src/ubermind-55-family-subscription-price-proxy.mjs)
 - **Imported by (1):** [`ubermind-w41-proof-route-doctor`](../../../scripts/ubermind-w41-proof-route-doctor.mjs)
 - **Tests (1):** [`ubermind-w41-proof-constrained-route-auction`](../../../tests/ubermind-w41-proof-constrained-route-auction.test.mjs)
+
+### [`tools/ubermind-vault-tool.mjs`](../../../tools/ubermind-vault-tool.mjs)
+
+- **Constants and re-exports (5):** `search` · `index` · `due` · `cards` · `cmdEval`
+- **Imported by (0):** no non-test file
+- **Tests (0):** none import it directly
 
 ## PHOENIX
 

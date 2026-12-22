@@ -6,9 +6,9 @@ Every environment variable the code reads, whether it is documented, and where i
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
-[All specialized indexes](README.md) · [Atlas](../../projects/ATLAS.md) · [Master index](../../../REPOSITORY_INDEX.md)
+[All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**278 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
+**291 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
 
 ## AGENT_*
 
@@ -98,7 +98,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | Variable | In .env.example | Code files | Test files | Read in | Projects |
 |---|---|---:|---:|---|---|
 | `OPENROUTER_ALLOW_PROVIDER_FALLBACKS` | yes | 1 | 0 | [`ubermind-cloud-market-doctor.mjs`](../../../scripts/ubermind-cloud-market-doctor.mjs) | OpenRouter and Open Model Universe |
-| `OPENROUTER_API_KEY` | yes | 8 | 0 | [`56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs`](../../../open%20router/56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs), [`69_OPENROUTER_CANARY_2026-09-30.mjs`](../../../open%20router/69_OPENROUTER_CANARY_2026-09-30.mjs), [`70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs`](../../../open%20router/70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs), [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs), … | Infinite Opus and Frontier-Max, Frontier intelligence runtime, OpenRouter and Open Model Universe |
+| `OPENROUTER_API_KEY` | yes | 9 | 0 | [`56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs`](../../../open%20router/56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs), [`69_OPENROUTER_CANARY_2026-09-30.mjs`](../../../open%20router/69_OPENROUTER_CANARY_2026-09-30.mjs), [`70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs`](../../../open%20router/70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs), [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs), … | Infinite Opus and Frontier-Max, Frontier intelligence runtime, OpenRouter and Open Model Universe |
 | `OPENROUTER_MANAGEMENT_KEY` | yes | 3 | 0 | [`56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs`](../../../open%20router/56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs), [`infinite-opus-openrouter-budget-reconcile.mjs`](../../../scripts/infinite-opus-openrouter-budget-reconcile.mjs), [`infinite-opus-owner-gate-launcher.mjs`](../../../scripts/infinite-opus-owner-gate-launcher.mjs) | Infinite Opus and Frontier-Max |
 | `OPENROUTER_MEMBER_ID` | yes | 3 | 0 | [`56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs`](../../../open%20router/56_INFINITE_OPUS_OWNER_GATE_LAUNCHER_2026-09-30.mjs), [`infinite-opus-openrouter-budget-reconcile.mjs`](../../../scripts/infinite-opus-openrouter-budget-reconcile.mjs), [`infinite-opus-owner-gate-launcher.mjs`](../../../scripts/infinite-opus-owner-gate-launcher.mjs) | Infinite Opus and Frontier-Max |
 | `OPENROUTER_PLATFORM_FEE_RATE` | yes | 1 | 0 | [`ubermind-cloud-market-doctor.mjs`](../../../scripts/ubermind-cloud-market-doctor.mjs) | OpenRouter and Open Model Universe |
@@ -195,6 +195,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBERBOND_FREE_RUNTIME_REASON` |  | 1 | 0 | [`free-runtime-burst.mjs`](../../../scripts/free-runtime-burst.mjs) | Economic reliability and wealth engines |
 | `UBERBOND_FREE_RUNTIME_REQUESTED_JOBS` |  | 1 | 0 | [`free-runtime-burst.mjs`](../../../scripts/free-runtime-burst.mjs) | Economic reliability and wealth engines |
 | `UBERBOND_INVITATION_SECRET` |  | 1 | 0 | [`consent-bridge-letters.mjs`](../../../scripts/consent-bridge-letters.mjs) | Distribution OS and channels |
+| `UBERBOND_MEMORY_PROFILE` |  | 1 | 0 | [`measure-inquiry-cohort.mjs`](../../../scripts/measure-inquiry-cohort.mjs) | Inquiry-path audits and verified defects |
 | `UBERBOND_MODEL_PROVIDER_PROBE_COST_CEILING_CENTS` |  | 1 | 0 | [`model-provider-runtime-probe.mjs`](../../../scripts/model-provider-runtime-probe.mjs) | OpenRouter and Open Model Universe |
 | `UBERBOND_MODEL_PROVIDER_PROBE_OBJECTIVE` |  | 1 | 0 | [`model-provider-runtime-probe.mjs`](../../../scripts/model-provider-runtime-probe.mjs) | OpenRouter and Open Model Universe |
 | `UBERBOND_MODEL_PROVIDER_RECEIPT_PATH` |  | 1 | 0 | [`terminal-realization.mjs`](../../../scripts/terminal-realization.mjs) | Semantic closure and execution-leaf kernel |
@@ -230,6 +231,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBERBOND_SOURCE_SHA` |  | 4 | 0 | [`capability-total-doctor.mjs`](../../../scripts/capability-total-doctor.mjs), [`native-capability-market-doctor.mjs`](../../../scripts/native-capability-market-doctor.mjs), [`phoenix-cos-operator.mjs`](../../../scripts/phoenix-cos-operator.mjs), [`uberbond-brain-safe.mjs`](../../../scripts/uberbond-brain-safe.mjs) | Readiness, reachability and coverage audits, Capability Genome, PHOENIX |
 | `UBERBOND_STATUS_REEXEC` |  | 1 | 0 | [`relay-status.mjs`](../../../scripts/relay-status.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `UBERBOND_TASK_PATH` |  | 1 | 0 | [`sovereign-native-local-model-worker.mjs`](../../../scripts/sovereign-native-local-model-worker.mjs) | Agent mesh and autonomy loop |
+| `UBERBOND_TEST_POSTGRES_URL` |  | 0 | 1 |  |  |
 | `UBERBOND_WEB_PRIMARY_HOST` |  | 1 | 0 | [`web-runtime-host-drill.mjs`](../../../scripts/web-runtime-host-drill.mjs) | Platform deployment and providers |
 | `UBERBOND_WEB_RUNTIME_HOST_RECEIPT_PATH` |  | 1 | 0 | [`terminal-realization.mjs`](../../../scripts/terminal-realization.mjs) | Semantic closure and execution-leaf kernel |
 | `UBERBOND_WORKER_CONTEXT_PATH` |  | 2 | 0 | [`sovereign-context-project-worker.mjs`](../../../scripts/sovereign-context-project-worker.mjs), [`sovereign-native-local-model-worker.mjs`](../../../scripts/sovereign-native-local-model-worker.mjs) | Brain, Total Brain and Master Memory, Agent mesh and autonomy loop |
@@ -271,8 +273,13 @@ Every environment variable the code reads, whether it is documented, and where i
 |---|---|---:|---:|---|---|
 | `UBERMIND_ACTIVATION_MODE` |  | 1 | 0 | [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs) | Frontier intelligence runtime |
 | `UBERMIND_FRESH_TASK_SOURCE_REF` | yes | 1 | 0 | [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs) | Frontier intelligence runtime |
+| `UBERMIND_HOOK_OFF` |  | 1 | 0 | [`ubermind-hook.mjs`](../../../scripts/ubermind-hook.mjs) | UberMind |
 | `UBERMIND_LIVE_CROWN_SNAPSHOT_REF` | yes | 1 | 0 | [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs) | Frontier intelligence runtime |
+| `UBERMIND_LIVING` |  | 3 | 0 | [`ubermind-living.mjs`](../../../scripts/ubermind-living.mjs), [`ubermind-mcp-server.mjs`](../../../scripts/ubermind-mcp-server.mjs), [`ubermind-setup.mjs`](../../../scripts/ubermind-setup.mjs) | UberMind |
+| `UBERMIND_MCP_TOKEN` |  | 1 | 0 | [`ubermind-mcp-server.mjs`](../../../scripts/ubermind-mcp-server.mjs) | UberMind |
 | `UBERMIND_MONTHLY_COGNITION_BUDGET_USD` | yes | 1 | 0 | [`ubermind-cloud-market-doctor.mjs`](../../../scripts/ubermind-cloud-market-doctor.mjs) | OpenRouter and Open Model Universe |
+| `UBERMIND_OBSIDIAN_DIR` |  | 1 | 0 | [`ubermind-mcp-server.mjs`](../../../scripts/ubermind-mcp-server.mjs) | UberMind |
+| `UBERMIND_PACK` |  | 0 | 1 |  |  |
 | `UBERMIND_PROTECTED_CROWN_ESCROW_USD` | yes | 1 | 0 | [`ubermind-cloud-market-doctor.mjs`](../../../scripts/ubermind-cloud-market-doctor.mjs) | OpenRouter and Open Model Universe |
 | `UBERMIND_REPLAY_MEASURED_DOMINANCE` |  | 1 | 0 | [`server.mjs`](../../../server.mjs) | Server core, shared utilities and test harness |
 | `UBERMIND_SKIP_TEMP_RENDER_BUILD_OVERRIDE` |  | 1 | 0 | [`render-temp-build-bypass.cjs`](../../../scripts/render-temp-build-bypass.cjs) | Platform deployment and providers |
@@ -280,6 +287,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBERMIND_TYPINGMIND_GATEWAY_TOKEN` | yes | 2 | 0 | [`70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs`](../../../open%20router/70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs), [`server.mjs`](../../../server.mjs) | Infinite Opus and Frontier-Max, Server core, shared utilities and test harness |
 | `UBERMIND_TYPINGMIND_OPENROUTER_CONNECTED_REF` | yes | 1 | 0 | [`frontier-vm-v5-doctor.mjs`](../../../scripts/frontier-vm-v5-doctor.mjs) | Frontier intelligence runtime |
 | `UBERMIND_TYPINGMIND_RATE_LIMIT_PER_MINUTE` | yes | 2 | 0 | [`70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs`](../../../open%20router/70_SERVER_GATEWAY_SNAPSHOT_2026-09-30.mjs), [`server.mjs`](../../../server.mjs) | Infinite Opus and Frontier-Max, Server core, shared utilities and test harness |
+| `UBERMIND_VAULT` |  | 7 | 4 | [`ubermind-ai-pack.mjs`](../../../scripts/ubermind-ai-pack.mjs), [`ubermind-brain-visuals.mjs`](../../../scripts/ubermind-brain-visuals.mjs), [`ubermind-eval.mjs`](../../../scripts/ubermind-eval.mjs), [`ubermind-hook.mjs`](../../../scripts/ubermind-hook.mjs), … | UberMind |
 
 ## UBERSMTP_*
 
@@ -340,10 +348,14 @@ Every environment variable the code reads, whether it is documented, and where i
 
 | Variable | In .env.example | Code files | Test files | Read in | Projects |
 |---|---|---:|---:|---|---|
+| `ACTOR_RUN_ID` |  | 1 | 0 | [`main.mjs`](../../../actors/verified-inquiry-defects/main.mjs) | Inquiry-path audits and verified defects |
 | `ADMIN_TOKEN` | yes | 4 | 7 | [`founder-ops-runtime-probe.mjs`](../../../scripts/founder-ops-runtime-probe.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-worker-supervisor.mjs`](../../../scripts/uberlit-worker-supervisor.mjs), [`contact-verification-trust.mjs`](../../../src/contact-verification-trust.mjs) | Command center and founder console, Jev and UberLit, Prospecting and lead generation |
+| `ALTER_EGO_MODEL` |  | 1 | 0 | [`model.mjs`](../../../src/alter-ego/model.mjs) | Alter Ego (your Jarvis) |
+| `ALTER_EGO_STATE_FILE` |  | 1 | 0 | [`alter-ego.mjs`](../../../scripts/alter-ego.mjs) | Alter Ego (your Jarvis) |
 | `APIFY_USER_ID` |  | 1 | 0 | [`main.mjs`](../../../actors/verified-inquiry-defects/main.mjs) | Inquiry-path audits and verified defects |
 | `APP_BASE_URL` | yes | 3 | 3 | [`consent-bridge-letters.mjs`](../../../scripts/consent-bridge-letters.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-worker-supervisor.mjs`](../../../scripts/uberlit-worker-supervisor.mjs) | Distribution OS and channels, Jev and UberLit |
 | `BOBWORK_API_KEY` |  | 1 | 0 | [`uberwarm2-railway-read-monitor.mjs`](../../../scripts/uberwarm2-railway-read-monitor.mjs) | UberWarm and UberWarm2 |
+| `CHARGE_RESERVATION_DATABASE_URL` |  | 1 | 0 | [`main.mjs`](../../../actors/verified-inquiry-defects/main.mjs) | Inquiry-path audits and verified defects |
 | `CHROMIUM_PATH` | yes | 3 | 0 | [`mutation-war.mjs`](../../../scripts/mutation-war.mjs), [`browser-crawler.mjs`](../../../src/browser-crawler.mjs), [`inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs) | Self-maintainer, constitution and recursive governance, Inquiry-path audits and verified defects |
 | `CLAUDE_CODE_SANDBOX_ISOLATION_FILE` |  | 1 | 0 | [`agent-mesh-tick.mjs`](../../../scripts/agent-mesh-tick.mjs) | Agent mesh and autonomy loop |
 | `CLAUDE_PROJECT_DIR` |  | 2 | 0 | [`github-relay-worker.mjs`](../../../scripts/github-relay-worker.mjs), [`uberbond-mcp.mjs`](../../../scripts/uberbond-mcp.mjs) | Relays (ChatGPT, Claude, cloud, GitHub), Claude, ChatGPT and assistant integrations |
@@ -356,7 +368,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `DISCOVERY_ENABLED` | yes | 2 | 0 | [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-worker-supervisor.mjs`](../../../scripts/uberlit-worker-supervisor.mjs) | Jev and UberLit |
 | `FAC_API_KEY` |  | 1 | 0 | [`single-audit-radar.mjs`](../../../scripts/single-audit-radar.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `GODADDY_PAT` |  | 1 | 0 | [`uberdoso-dns-publish.mjs`](../../../scripts/uberdoso-dns-publish.mjs) | UberMail and UberDoso |
-| `HOME` |  | 2 | 0 | [`sovereign-initiative-selection-runtime.mjs`](../../../scripts/sovereign-initiative-selection-runtime.mjs), [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Sovereign Cognitive Continuum, Jev and UberLit |
+| `HOME` |  | 3 | 0 | [`sovereign-initiative-selection-runtime.mjs`](../../../scripts/sovereign-initiative-selection-runtime.mjs), [`ubermind-eval.mjs`](../../../scripts/ubermind-eval.mjs), [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Sovereign Cognitive Continuum, UberMind, Jev and UberLit |
 | `HOST` |  | 1 | 0 | [`uberstatic.mjs`](../../../scripts/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
 | `HTTPS_PROXY` |  | 4 | 0 | [`github-relay-roundtrip.mjs`](../../../scripts/github-relay-roundtrip.mjs), [`github-relay-worker.mjs`](../../../scripts/github-relay-worker.mjs), [`pr-reconcile.mjs`](../../../scripts/pr-reconcile.mjs), [`relay-status.mjs`](../../../scripts/relay-status.mjs) | Relays (ChatGPT, Claude, cloud, GitHub), Handoffs and checkpoints |
 | `LANG` |  | 3 | 0 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Self-maintainer, constitution and recursive governance, Jev and UberLit |
@@ -374,9 +386,9 @@ Every environment variable the code reads, whether it is documented, and where i
 | `ORIGIN_SECRET` |  | 1 | 0 | [`neon-private-entry.mjs`](../../../services/uberwarm-callback/neon-private-entry.mjs) | UberWarm and UberWarm2 |
 | `OUTBOUND_EMERGENCY_STOP` |  | 0 | 1 |  |  |
 | `OUTBOUND_ENABLED` | yes | 2 | 0 | [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-worker-supervisor.mjs`](../../../scripts/uberlit-worker-supervisor.mjs) | Jev and UberLit |
-| `PATH` |  | 13 | 5 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs`](../../../open%20router/55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs), [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs), [`infinite-opus-preowner-doctor.mjs`](../../../scripts/infinite-opus-preowner-doctor.mjs), … | Self-maintainer, constitution and recursive governance, Infinite Opus and Frontier-Max, Skills, plugins and Task Observer |
+| `PATH` |  | 13 | 6 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs`](../../../open%20router/55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs), [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs), [`infinite-opus-preowner-doctor.mjs`](../../../scripts/infinite-opus-preowner-doctor.mjs), … | Self-maintainer, constitution and recursive governance, Infinite Opus and Frontier-Max, Skills, plugins and Task Observer |
 | `PATHEXT` |  | 1 | 0 | [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs) | Skills, plugins and Task Observer |
-| `PORT` | yes | 4 | 1 | [`uberlit-run-uberbond.mjs`](../../../scripts/uberlit-run-uberbond.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit.mjs`](../../../scripts/uberlit.mjs), [`uberstatic.mjs`](../../../scripts/uberstatic.mjs) | Jev and UberLit, UberCel, UberCloud and UberOcean |
+| `PORT` | yes | 5 | 1 | [`uberlit-run-uberbond.mjs`](../../../scripts/uberlit-run-uberbond.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit.mjs`](../../../scripts/uberlit.mjs), [`ubermind-mcp-server.mjs`](../../../scripts/ubermind-mcp-server.mjs), … | Jev and UberLit, UberMind, UberCel, UberCloud and UberOcean |
 | `PROCESS_ROLE` | yes | 1 | 4 | [`browser-runtime-pool.mjs`](../../../src/browser-runtime-pool.mjs) | Inquiry-path audits and verified defects |
 | `RAILWAY_GIT_COMMIT_SHA` |  | 2 | 0 | [`uberwarm2-migrate-operational-journal.mjs`](../../../scripts/uberwarm2-migrate-operational-journal.mjs), [`uberwarm2-railway-read-monitor.mjs`](../../../scripts/uberwarm2-railway-read-monitor.mjs) | UberWarm and UberWarm2 |
 | `RECONCILE_BASE` |  | 1 | 0 | [`pr-reconcile.mjs`](../../../scripts/pr-reconcile.mjs) | Handoffs and checkpoints |
@@ -397,6 +409,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBER_SOCKET_MODEL` |  | 1 | 0 | [`uber-socket-runtime.mjs`](../../../src/uber-socket-runtime.mjs) | Uber Socket |
 | `UNSUBSCRIBE_SECRET` | yes | 0 | 1 |  |  |
 | `V7_GAP_LEDGER_OUT` |  | 1 | 0 | [`v7-gap-ledger.mjs`](../../../scripts/v7-gap-ledger.mjs) | Readiness, reachability and coverage audits |
+| `VERIFIER_HELO_DOMAIN` |  | 1 | 0 | [`main.mjs`](../../../actors/definitive-email-verifier/main.mjs) | Money hunts and hindcasts |
 
 ## Listed in .env.example but not read by code
 

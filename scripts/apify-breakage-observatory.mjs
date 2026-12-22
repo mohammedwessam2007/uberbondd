@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Experiment X2: snapshot the public Apify Store listing and test the
 // pre-registered breakage hypotheses. No account, no key, read-only.
-//   node scripts/apify-store-observatory.mjs --out <result.json> --snapshot <compact-snapshot.jsonl outside git>
+//   node scripts/apify-breakage-observatory.mjs --out <result.json> --snapshot <compact-snapshot.jsonl outside git>
 // Amendment X2-A1: the Store returns nothing at offset >= 15,000, so the
 // listing is the union of a global and per-category popularity-sorted crawl.
 // Amendment X2-A2: capped partitions are also crawled by newest, lastUpdate and

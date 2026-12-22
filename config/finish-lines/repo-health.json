@@ -4,7 +4,7 @@
   "rank": 9,
   "state": "next",
   "finish": "Main is green, no zombie pull requests or robot issues, a new chat starts from one short page, and the repo is private.",
-  "today": "Every file is explained in this book, every branch is listed, and 14 stranded branches were brought home. Still open: 119 pull requests, 128 issues, two failing startup tests, and startup files that load about 25 documents into every chat.",
+  "today": "Every file is explained in this book, every branch is listed, and 14 stranded branches were brought home. Still open: 119 pull requests, 128 issues, 8 failing test files (listed with their causes in book/HOW-IT-RUNS.md), and startup files that load about 25 documents into every chat.",
   "evidence": [
     "docs/index/branches/README.md",
     "docs/audits/LOOSE_ENDS_2026-12-22.md"

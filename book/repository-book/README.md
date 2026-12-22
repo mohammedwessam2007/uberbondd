@@ -26,7 +26,7 @@ Run `npm run repo:index` after changing files. When a step ships, mark it done i
 
 **Finished means:** Main is green, no zombie pull requests or robot issues, a new chat starts from one short page, and the repo is private.
 
-**Today:** Every file is explained in this book, every branch is listed, and 14 stranded branches were brought home. Still open: 119 pull requests, 128 issues, two failing startup tests, and startup files that load about 25 documents into every chat.
+**Today:** Every file is explained in this book, every branch is listed, and 14 stranded branches were brought home. Still open: 119 pull requests, 128 issues, 8 failing test files (listed with their causes in book/HOW-IT-RUNS.md), and startup files that load about 25 documents into every chat.
 
 - [x] `r1` Index every file, branch, pull request and issue. Done 2026-12-22: commit 64f1388de; docs/index/branches/README.md.
 - [x] `r2` Merge stranded projects that fit without a fight. Done 2026-12-22: 14 merge commits on ccr-f573ab66-v7c374.

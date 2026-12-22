@@ -175,7 +175,12 @@ It checks the settings, opens the store, deletes expired files and runs one smal
 
 ### Running it yourself
 
-- `npm test` runs all tests. On 22 December 2026, 10,897 tests passed and 31 of 1,432 test files had a failure. The same 31 failed before the December merges; the causes were not all investigated. One of them now also reports a privacy decision about Alter Ego, explained in its chapter.
+- `npm test` runs all tests. On 22 December 2026, 8 of 1,432 test files failed. The same 8 failed before the December merges, so nothing new is broken:
+  - `capability-genome`, `neural-exocortex-admission` and `frozen-prospect-effect-route` fail because dates written in them have expired. With the clock set to 15 October they pass.
+  - `ubermind-startup-context-audit` and `ubermind-ultralean-skill` say that `CLAUDE.md` loads too many files into every chat: 25 instead of 18.
+  - `canon-freshness` says that `docs/CURRENT_SYSTEM_STATE.md` describes an older version. `npm run readiness` rewrites it.
+  - `crown-financial-replacement` expects one reason for refusing a paid call and gets another. The call is still refused.
+  - `reachability-ratchet` reports the open privacy decision about Alter Ego.
 - `node --test tests/<name>.test.mjs` runs one file.
 - `npm run brain` prints a starting packet. `npm run repo:find -- <words>` searches.
 - `npm run repo:index` rebuilds this book. `npm run repo:index:check` says whether it is current.

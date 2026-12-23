@@ -10,11 +10,11 @@ Collect widely, then be strict: an idea without evidence cannot get a high score
 
 ## How it works
 
-`opportunity-registry.mjs` scores each idea and limits its confidence by the kind of proof. `thread-opportunity-universe.mjs` holds the large list. `opportunity-tournament.mjs` ranks the 438 ideas. `mechanism-lab.mjs` takes businesses apart, builds new combinations and attacks them. `event-horizon.mjs` checks that an idea is not counted twice.
+`opportunity-registry.mjs` scores each idea and limits its confidence by the kind of proof. `thread-opportunity-universe.mjs` holds the large list. `opportunity-tournament.mjs` ranks the 439 ideas. `mechanism-lab.mjs` cuts typed business descriptions into parts and pairs them. `event-horizon.mjs` checks that an idea is not counted twice.
 
 ## What is true today
 
-The list and the ranking work. The scores rest on public hints and judgement, never on a buyer. No idea was tested on the market from here except the website audit.
+The list and the ranking run, but 435 of the 439 ideas have too little data to be ranked (tested). The scores rest on public hints and judgement, never on a buyer. No idea was tested on the market from here except the website audit.
 
 ## What is left
 
@@ -28,12 +28,13 @@ When the money line ends, for better or worse, choose the next idea here and in 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
+| [code-1.md](code-1.md) | every function explained | 8.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 900 |
 | [data-1.md](data-1.md) | settings, data, assets | 800 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 91 functions and constants, 58 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 91 functions and constants, 91 are explained in words.
 
 ## Connections
 

@@ -43,7 +43,7 @@ Bash bootstrap of a founder node from a clean Git checkout: installs llama-serve
 _120 lines_
 
 - When run: Can be changed with WAKE_TMP, PRIVATE_HOST.
-- `cleanup`: shell function.
+- `cleanup`: Removes the temporary health check and first wake files when the script exits.
 
 ## [`src/compute-sovereignty-capacity.mjs`](../../src/compute-sovereignty-capacity.mjs)
 
@@ -52,7 +52,7 @@ Compiles compute sovereignty capacity frontier from frontier callability provena
 _108 lines · runs from a command · tested by compute-sovereignty-capacity.test.mjs_
 
 - `COMPUTE_SOVEREIGNTY_CAPACITY_VERSION` (line 5) = "uberbond.compute-sovereignty-capacity.v1.0.1".
-- `compileComputeSovereigntyCapacityFrontier({ catalogCandidates, profiles, callabilityReceipt, callabilityReceiptDigest, benchmarks, taskClass, budgetCents, estimatedInputTokens, estimatedOutpu…)` (line 35): Builds compute sovereignty capacity frontier. _Answers:_ DISCOVERED_ONLY, CONFIGURED_NOT_LIVE_PROVEN, CALLABLE_PRICING_EVIDENCE_STALE, CALLABLE_NOT_AFFORDABLE, AFFORDABLE_TRANSPORT_EVIDENCE_STALE, AFFORDABLE_CALLABLE, TRUSTED_FOR_TASK (+1 more). _Reason codes and errors:_ catalog-profiles-benchmarks-arrays-required, nonnegative-budget-required, nonnegative-token-estimates-required, valid-now-required, nonnegative-evidence-max-age-required. _Uses:_ validateFrontierCallabilityProbeReceipt.
+- `compileComputeSovereigntyCapacityFrontier({ catalogCandidates, profiles, callabilityReceipt, callabilityReceiptDigest, benchmarks, taskClass, budgetCents, estimatedInputTokens, estimatedOutpu…)` (line 35): Lists all known models and says which are set up, really callable, affordable and tested, using only fresh price, probe and test records. It calls no model. _Answers:_ DISCOVERED_ONLY, CONFIGURED_NOT_LIVE_PROVEN, CALLABLE_PRICING_EVIDENCE_STALE, CALLABLE_NOT_AFFORDABLE, AFFORDABLE_TRANSPORT_EVIDENCE_STALE, AFFORDABLE_CALLABLE, TRUSTED_FOR_TASK (+1 more). _Reason codes and errors:_ catalog-profiles-benchmarks-arrays-required, nonnegative-budget-required, nonnegative-token-estimates-required, valid-now-required, nonnegative-evidence-max-age-required. _Uses:_ validateFrontierCallabilityProbeReceipt.
 - Inner helpers: `clone`, `zeroEffects`, `digest`, `text`, `fail`, `fresh`, `estimateCostCents`, `canonicalProfile`, `observationMatchesProfile`.
 
 ## [`src/compute-sovereignty.mjs`](../../src/compute-sovereignty.mjs)
@@ -63,9 +63,9 @@ _123 lines · runs from a command · tested by compute-sovereignty.test.mjs_
 
 - `COMPUTE_SOVEREIGNTY_SCHEMA` (line 4) = "uberbond.compute-sovereignty.v1".
 - `COMPUTE_SOVEREIGNTY_POLICY_VERSION` (line 5) = "uberbond-compute-sovereignty-1.0.0".
-- `normalizeComputeOffer(raw)` (line 20): Cleans and checks compute offer. _Answers:_ COMPUTE_OFFER_ADMISSIBLE. _Reason codes and errors:_ provider-model-revision-required, recognized-compute-rights-required, provenance-and-verification-time-required, bounded-capacity-and-cost-required, bounded-quality-reliability-latency-required, task-classes-required.
-- `compileComputeReusePlan({ rawInputTokens, cacheHitTokens, reusableContextTokens, compressibleTokens, compressionRatio })` (line 49): Builds compute reuse plan. _Answers:_ COMPUTE_REUSE_PLAN_READY. _Reason codes and errors:_ valid-token-reuse-inputs-required.
-- `allocateSovereignCompute({ taskClass, offers, requiredTokens, minimumQuality, minimumReliability, preferZeroCost })` (line 78): Allocates sovereign compute. _Answers:_ COMPUTE_CAPACITY_ALLOCATED, COMPUTE_CAPACITY_PARTIAL. _Reason codes and errors:_ valid-allocation-requirements-required, bounded-nonempty-offer-list-required.
+- `normalizeComputeOffer(raw)` (line 20): Checks one offer of computing power. Unknown rights, missing proof or a banned way of getting it, such as trial cycling or stolen keys, rejects it. _Answers:_ COMPUTE_OFFER_ADMISSIBLE. _Reason codes and errors:_ provider-model-revision-required, recognized-compute-rights-required, provenance-and-verification-time-required, bounded-capacity-and-cost-required, bounded-quality-reliability-latency-required, task-classes-required.
+- `compileComputeReusePlan({ rawInputTokens, cacheHitTokens, reusableContextTokens, compressibleTokens, compressionRatio })` (line 49): Estimates how many input tokens are saved by cache, reuse and compression. It is arithmetic on numbers you give. _Answers:_ COMPUTE_REUSE_PLAN_READY. _Reason codes and errors:_ valid-token-reuse-inputs-required.
+- `allocateSovereignCompute({ taskClass, offers, requiredTokens, minimumQuality, minimumReliability, preferZeroCost })` (line 78): Ranks admitted offers, free ones first by default, and fills the needed tokens from them. _Answers:_ COMPUTE_CAPACITY_ALLOCATED, COMPUTE_CAPACITY_PARTIAL. _Reason codes and errors:_ valid-allocation-requirements-required, bounded-nonempty-offer-list-required.
 - `COMPUTE_RIGHTS_CLASSES` (line 121) is a list of 1.
 - `FORBIDDEN_COMPUTE_ACQUISITION_MODES` (line 122) is a list of 1.
 - Inner helpers: `zeroEffects`, `text`, `finite`, `integer`, `digest`, `fail`.
@@ -77,8 +77,8 @@ Bash script rewriting founder console config to bind a private RFC1918 IPv4 addr
 _83 lines_
 
 - When run: uses node, systemctl.
-- `cleanup`: shell function.
-- `rollback`: shell function.
+- `cleanup`: Removes the temporary and backup config files.
+- `rollback`: Puts the old console config back and restarts the service when a step fails.
 
 ## [`ops/sovereign/configure-founder-console-tailnet.sh`](../../ops/sovereign/configure-founder-console-tailnet.sh)
 
@@ -87,8 +87,8 @@ Bash script binding the founder console to a Tailscale IPv4 address after checki
 _93 lines_
 
 - When run: uses node, systemctl.
-- `cleanup`: shell function.
-- `rollback`: shell function.
+- `cleanup`: Removes the temporary and backup config files.
+- `rollback`: Restores the old config when exposing the console on the Tailscale address fails.
 
 ## [`ops/sovereign/configure-founder-console-ubermesh.sh`](../../ops/sovereign/configure-founder-console-ubermesh.sh)
 
@@ -97,7 +97,7 @@ Bash script configuring the founder console on a WireGuard mesh endpoint host an
 _110 lines_
 
 - When run: uses wg, systemctl.
-- `cleanup`: shell function.
+- `cleanup`: Removes the temporary WireGuard client and server files.
 
 ## [`ops/sovereign/configure-founder-private-gateway.sh`](../../ops/sovereign/configure-founder-private-gateway.sh)
 
@@ -130,9 +130,9 @@ Bash script importing signer, courier or runtime evidence receipts into the auth
 _140 lines_
 
 - When run: Can be changed with UBERBOND_AUTHOR_CONFIG, TMP, PROMOTION_LOCK_CREATED.
-- `config_value`: shell function.
-- `cleanup`: shell function.
-- `git_as_promoter`: shell function.
+- `config_value`: Reads one setting that must appear exactly once in the config file.
+- `cleanup`: Removes the temporary receipt files.
+- `git_as_promoter`: Runs git as the promoter user with no personal git settings.
 
 ## [`ops/sovereign/import-sovereign-kit.sh`](../../ops/sovereign/import-sovereign-kit.sh)
 
@@ -141,7 +141,7 @@ Bash script importing a sovereign kit into a new target directory, verifying pub
 _65 lines_
 
 - When run: uses tar, docker, git, npm.
-- `get`: shell function.
+- `get`: Reads one field from the checked kit description file.
 
 ## [`ops/sovereign/init-air-cockpit.sh`](../../ops/sovereign/init-air-cockpit.sh)
 
@@ -166,9 +166,9 @@ Large bash installer for the sovereign authoring node: users, groups, systemd is
 _204 lines_
 
 - When run: uses systemctl.
-- `git_as_source_owner`: shell function.
-- `cleanup`: shell function.
-- `git_as_promoter`: shell function.
+- `git_as_source_owner`: Runs git as the owner of the source folder with no personal git settings.
+- `cleanup`: Deletes the staging and previous copies.
+- `git_as_promoter`: Runs git as the promoter user to check the staged copy.
 
 ## [`ops/sovereign/install-founder-outcome-mission.sh`](../../ops/sovereign/install-founder-outcome-mission.sh)
 
@@ -193,8 +193,8 @@ Bash installer for an offline llama.cpp runtime: hashes binary and model, create
 _141 lines_
 
 - When run: uses systemctl.
-- `cleanup`: shell function.
-- `rollback`: shell function.
+- `cleanup`: Removes the staged program and model copies.
+- `rollback`: Restores the previous model program, model file and settings when installation fails.
 
 ## [`ops/sovereign/install-offline-signer-node.sh`](../../ops/sovereign/install-offline-signer-node.sh)
 
@@ -231,7 +231,7 @@ _136 lines · runs from a command · tested by sovereign-bootstrap-readiness.tes
 - `OFFLINE_MODEL_STATUS` (line 4) = "OFFLINE_LOCAL_MODEL_RUNTIME_INSTALLED_AND_LOOPBACK_ATTESTED".
 - `REQUIRED_SOURCE_CONTRACTS` (line 9) is a list: authorctl, autonomyPulse, founderConsole, founderConsoleServer, authoringContinuum, authoringContinuumService, founderIntentWakePath, workerPath, workerService, verifierPath, verifierService, promoterPath, postPromotionPath, offlineModelInstaller (+3 more).
 - `REQUIRED_AUTHORING_UNITS` (line 14) is a list: authoringContinuum, founderIntentWakePath, workerPath, verifierPath, promoterPath, postPromotionPath, founderConsole.
-- `compileSovereignBootstrapReadiness(input)` (line 54): Builds sovereign bootstrap readiness. _Answers:_ SOVEREIGN_BOOTSTRAP_SOURCE_INCOMPLETE, SOVEREIGN_SOURCE_STACK_COMPLETE__HOST_ACTIVATION_REQUIRED, READY_TO_SELF_COMPLETE_LOCALLY__RELEASE_RUNTIME_PROOF_REMAINS. _Reason codes and errors:_ exact-source-commit-required, clean-source-checkout-required, required-source-contracts-missing, configured-authoring-source-root-mismatch, sovereign-authoring-host-install-not-observed, authoring-continuum-units-not-active, founder-console-not-reachable (+6 more). _Uses:_ verifySovereignRuntimeRehearsalReceipt.
+- `compileSovereignBootstrapReadiness(input)` (line 54): Turns observed facts about one machine into stages, from source complete to rehearsed runtime, and lists what is missing. _Answers:_ SOVEREIGN_BOOTSTRAP_SOURCE_INCOMPLETE, SOVEREIGN_SOURCE_STACK_COMPLETE__HOST_ACTIVATION_REQUIRED, READY_TO_SELF_COMPLETE_LOCALLY__RELEASE_RUNTIME_PROOF_REMAINS. _Reason codes and errors:_ exact-source-commit-required, clean-source-checkout-required, required-source-contracts-missing, configured-authoring-source-root-mismatch, sovereign-authoring-host-install-not-observed, authoring-continuum-units-not-active, founder-console-not-reachable (+6 more). _Uses:_ verifySovereignRuntimeRehearsalReceipt.
 - Inner helpers: `truth`, `uniq`, `exactModelReceipt`, `exactSignerReceipt`, `exactCourierReceipt`.
 
 ## [`src/sovereign-compute-cell-fabric.mjs`](../../src/sovereign-compute-cell-fabric.mjs)
@@ -241,7 +241,7 @@ Normalizes resource cells (compute, model, browser, storage, DB, queue, network)
 _83 lines · runs from a command · tested by sovereign-compute-cell-fabric.test.mjs_
 
 - `SOVEREIGN_COMPUTE_CELL_FABRIC_VERSION` (line 4) = "uberbond.sovereign-compute-cell-fabric.v1.1".
-- `normalizeResourceCell(raw)` (line 17): Cleans and checks resource cell. _Answers:_ RESOURCE_CELL_ADMISSIBLE, THIRD_PARTY_REPLACEABLE, PUBLIC_INTERNET, NO_CREDENTIAL, NOT_APPLICABLE_STATELESS. _Reason codes and errors:_ recognized-resource-type-required, identity-provenance-time-required, capability-and-data-class-required, bounded-resource-metrics-required, valid-compute-offer-required. _Uses:_ normalizeComputeOffer.
+- `normalizeResourceCell(raw)` (line 17): Checks one machine or service record with its cost, trust, privacy and allowed data classes. _Answers:_ RESOURCE_CELL_ADMISSIBLE, THIRD_PARTY_REPLACEABLE, PUBLIC_INTERNET, NO_CREDENTIAL, NOT_APPLICABLE_STATELESS. _Reason codes and errors:_ recognized-resource-type-required, identity-provenance-time-required, capability-and-data-class-required, bounded-resource-metrics-required, valid-compute-offer-required. _Uses:_ normalizeComputeOffer.
 - `allocateSovereignCells({ requirements, cells, maxTotalCostCents })` (line 57): Selects the minimum sufficient set of replaceable governed resource cells. _Answers:_ SOVEREIGN_CELL_FABRIC_ALLOCATED. _Reason codes and errors:_ bounded-requirements-and-cells-required, valid-cost-ceiling-required, valid-resource-requirement-required, cost-ceiling-would-be-exceeded, resource-requirements-unfilled.
 - `SOVEREIGN_RESOURCE_CELL_TYPES` (line 80) is a list of 1.
 - `SOVEREIGN_CELL_OWNERSHIP_CLASSES` (line 81) is a list of 1.
@@ -255,13 +255,13 @@ Checks evidence binding, review independence, phase proof continuity, runtime co
 _108 lines · nothing starts it yet · tested by sovereign-institutional-harness-hardening.test.mjs_
 
 - `SOVEREIGN_HARNESS_HARDENING_VERSION` (line 5) = "uberbond.sovereign-institutional-harness-hardening.v2".
-- `validateCriticalEvidenceBinding({ artifacts, proofDag })` (line 14): Checks critical evidence binding. _Answers:_ CRITICAL_EVIDENCE_BINDING_VALID, CRITICAL_EVIDENCE_BINDING_REFUSED. _Reason codes and errors:_ valid-proof-dag-required. _Uses:_ assertObservedProof.
-- `validateReviewIndependence({ roles })` (line 29): Checks review independence. _Answers:_ REVIEW_INDEPENDENCE_VALID, REVIEW_INDEPENDENCE_REFUSED.
-- `validatePhaseProofContinuity({ artifacts, proofDag })` (line 45): Checks phase proof continuity. _Answers:_ PHASE_PROOF_CONTINUITY_VALID, PHASE_PROOF_CONTINUITY_REFUSED. _Reason codes and errors:_ valid-proof-dag-required. _Uses:_ HARNESS_PHASES, inspectProofAncestry.
-- `validateRuntimeContractChain({ runtimeLayers })` (line 62): Checks runtime contract chain. _Answers:_ RUNTIME_CONTRACT_CHAIN_VALID, RUNTIME_CONTRACT_CHAIN_REFUSED. _Uses:_ RUNTIME_LAYERS.
-- `validateAuthorityLease({ lease, missionId, now, requiredAction })` (line 75): Checks authority lease. _Answers:_ AUTHORITY_LEASE_VALID, AUTHORITY_LEASE_REFUSED. _Reason codes and errors:_ lease-id-required, lease-subject-required, lease-mission-binding-required, valid-lease-times-required, lease-expiry-must-follow-issue, lease-must-be-unexpired, required-action-not-in-lease (+3 more).
-- `reconcileObservedEffect({ intent, observation, killSwitchAvailable, rollbackAvailable })` (line 91): Reconciles observed effect. _Answers:_ CONTINUE_MONITORING, REALITY_RECONCILED, STOP_RECONCILE_ROLLBACK, REALITY_DISCREPANCY_CONTAINED, REALITY_RECONCILIATION_REFUSED. _Reason codes and errors:_ intended-effect-digest-required, observed-effect-digest-required, real-observation-required, observation-evidence-required, discrepancy-requires-kill-switch, discrepancy-requires-rollback-path.
-- `hardeningChecks({ roles, artifacts, proofDag, runtimeLayers, lease, missionId, now, requiredAction })` (line 103): _Answers:_ SOVEREIGN_HARNESS_HARDENING_PASSED, SOVEREIGN_HARNESS_HARDENING_BLOCKED.
+- `validateCriticalEvidenceBinding({ artifacts, proofDag })` (line 14): Requires five key records, such as tests and rollback rehearsal, to be observed, not synthetic and linked to proofs. _Answers:_ CRITICAL_EVIDENCE_BINDING_VALID, CRITICAL_EVIDENCE_BINDING_REFUSED. _Reason codes and errors:_ valid-proof-dag-required. _Uses:_ assertObservedProof.
+- `validateReviewIndependence({ roles })` (line 29): Refuses a review done by the same run that built the work, or two reviews by one run. _Answers:_ REVIEW_INDEPENDENCE_VALID, REVIEW_INDEPENDENCE_REFUSED.
+- `validatePhaseProofContinuity({ artifacts, proofDag })` (line 45): Requires each later step's proof to rest on a proof of the step before. _Answers:_ PHASE_PROOF_CONTINUITY_VALID, PHASE_PROOF_CONTINUITY_REFUSED. _Reason codes and errors:_ valid-proof-dag-required. _Uses:_ HARNESS_PHASES, inspectProofAncestry.
+- `validateRuntimeContractChain({ runtimeLayers })` (line 62): Requires the output of each runtime layer to match an input of the next. _Answers:_ RUNTIME_CONTRACT_CHAIN_VALID, RUNTIME_CONTRACT_CHAIN_REFUSED. _Uses:_ RUNTIME_LAYERS.
+- `validateAuthorityLease({ lease, missionId, now, requiredAction })` (line 75): Checks that a permission is unexpired, not revoked, bound to the mission and lists the needed action. _Answers:_ AUTHORITY_LEASE_VALID, AUTHORITY_LEASE_REFUSED. _Reason codes and errors:_ lease-id-required, lease-subject-required, lease-mission-binding-required, valid-lease-times-required, lease-expiry-must-follow-issue, lease-must-be-unexpired, required-action-not-in-lease (+3 more).
+- `reconcileObservedEffect({ intent, observation, killSwitchAvailable, rollbackAvailable })` (line 91): Compares the intended and observed result. A difference needs a kill switch and a rollback path and says stop. _Answers:_ CONTINUE_MONITORING, REALITY_RECONCILED, STOP_RECONCILE_ROLLBACK, REALITY_DISCREPANCY_CONTAINED, REALITY_RECONCILIATION_REFUSED. _Reason codes and errors:_ intended-effect-digest-required, observed-effect-digest-required, real-observation-required, observation-evidence-required, discrepancy-requires-kill-switch, discrepancy-requires-rollback-path.
+- `hardeningChecks({ roles, artifacts, proofDag, runtimeLayers, lease, missionId, now, requiredAction })` (line 103): Runs the six checks above and names those that fail. _Answers:_ SOVEREIGN_HARNESS_HARDENING_PASSED, SOVEREIGN_HARNESS_HARDENING_BLOCKED.
 - Inner helpers: `text`, `uniq`, `digest`, `fail`, `rowsOf`.
 
 ## [`src/sovereign-institutional-harness.mjs`](../../src/sovereign-institutional-harness.mjs)
@@ -276,11 +276,11 @@ _538 lines · nothing starts it yet · tested by sovereign-institutional-harness
 - `SOVEREIGN_DISCIPLINES` (line 29) is a list of 5.
 - `RUNTIME_LAYERS` (line 37) is a list: DATA, SIGNAL, DECISION, RISK, EXECUTION, MONITORING.
 - `SELF_IMPROVEMENT_STAGES` (line 46) is a list: OBSERVE, HYPOTHESIS, CANDIDATE_PATCH, SANDBOX, BENCHMARK, APPROVE, PRODUCTION, MONITOR, ROLLBACK.
-- `validateRoleLattice({ roles })` (line 163): Checks role lattice. _Answers:_ ROLE_LATTICE_VALID, ROLE_LATTICE_REFUSED.
-- `evaluatePhaseGates({ artifacts, proofDag, consequentialShip, authorityLeaseRef })` (line 217): Judges phase gates. _Answers:_ ALL_PHASE_GATES_PASSED, PHASE_GATES_BLOCKED. _Reason codes and errors:_ failing-test-receipt, implementation-receipt, tdd-failing-test-must-precede-implementation, implementation-must-precede-passing-test, failing-test-receipt-must-observe-failure, passing-test-receipt-must-observe-pass, spec-verdict (+6 more). _Uses:_ assertObservedProof.
-- `compileRuntimeControlPlane({ layers })` (line 305): Builds runtime control plane. _Answers:_ DECISION, RUNTIME_CONTROL_PLANE_COMPILED, RUNTIME_CONTROL_PLANE_REFUSED. _Reason codes and errors:_ risk-layer-kill-switch-required, risk-layer-hard-limits-required, risk-layer-may-not-widen-authority, execution-must-require-risk-lease, execution-and-risk-must-use-independent-instances, monitoring-must-be-independent-from-execution, decision-and-risk-must-use-independent-instances (+1 more).
-- `evaluateSelfImprovementPromotion({ candidate, baseline, benchmark, hostileTests, sandbox, rollback, approvals, proofDag })` (line 376): Judges self improvement promotion. _Answers:_ PROMOTION_ELIGIBLE_PROPOSAL_ONLY, SELF_IMPROVEMENT_PROMOTION_REFUSED. _Reason codes and errors:_ candidate-id-required, baseline-id-required, candidate-may-not-self-approve, performance-may-not-expand-authority, benchmark-metrics-required, holdout-benchmark-required, benchmark-leakage-check-required (+4 more). _Uses:_ assertObservedProof.
-- `compileSovereignInstitutionalHarness({ mission, roles, artifacts, proofs, executorCandidates, runtimeLayers, consequentialShip, authorityLeaseRef })` (line 451): Builds sovereign institutional harness. _Answers:_ SOVEREIGN_INSTITUTIONAL_HARNESS_COMPILED, SOVEREIGN_INSTITUTIONAL_HARNESS_REFUSED. _Reason codes and errors:_ mission-id-required, mission-objective-required, mission-task-class-required, mission-required-capabilities-required, exact-context-snapshot-and-digest-required. _Uses:_ compileInstitutionCell, compileProofDag.
+- `validateRoleLattice({ roles })` (line 163): Checks that every required role exists once and that reviewers are separate and can veto. _Answers:_ ROLE_LATTICE_VALID, ROLE_LATTICE_REFUSED.
+- `evaluatePhaseGates({ artifacts, proofDag, consequentialShip, authorityLeaseRef })` (line 217): Checks the order of work records, such as a failing test before the code and a passing test after it. _Answers:_ ALL_PHASE_GATES_PASSED, PHASE_GATES_BLOCKED. _Reason codes and errors:_ failing-test-receipt, implementation-receipt, tdd-failing-test-must-precede-implementation, implementation-must-precede-passing-test, failing-test-receipt-must-observe-failure, passing-test-receipt-must-observe-pass, spec-verdict (+6 more). _Uses:_ assertObservedProof.
+- `compileRuntimeControlPlane({ layers })` (line 305): Checks that decision, risk, execution and monitoring layers are separate and risk has a kill switch. _Answers:_ DECISION, RUNTIME_CONTROL_PLANE_COMPILED, RUNTIME_CONTROL_PLANE_REFUSED. _Reason codes and errors:_ risk-layer-kill-switch-required, risk-layer-hard-limits-required, risk-layer-may-not-widen-authority, execution-must-require-risk-lease, execution-and-risk-must-use-independent-instances, monitoring-must-be-independent-from-execution, decision-and-risk-must-use-independent-instances (+1 more).
+- `evaluateSelfImprovementPromotion({ candidate, baseline, benchmark, hostileTests, sandbox, rollback, approvals, proofDag })` (line 376): Allows a new version only with held out tests, no critical loss, sandbox and rollback records and approvals by others. _Answers:_ PROMOTION_ELIGIBLE_PROPOSAL_ONLY, SELF_IMPROVEMENT_PROMOTION_REFUSED. _Reason codes and errors:_ candidate-id-required, baseline-id-required, candidate-may-not-self-approve, performance-may-not-expand-authority, benchmark-metrics-required, holdout-benchmark-required, benchmark-leakage-check-required (+4 more). _Uses:_ assertObservedProof.
+- `compileSovereignInstitutionalHarness({ mission, roles, artifacts, proofs, executorCandidates, runtimeLayers, consequentialShip, authorityLeaseRef })` (line 451): Combines the above into one verdict for a mission. It only judges records that are handed to it. _Answers:_ SOVEREIGN_INSTITUTIONAL_HARNESS_COMPILED, SOVEREIGN_INSTITUTIONAL_HARNESS_REFUSED. _Reason codes and errors:_ mission-id-required, mission-objective-required, mission-task-class-required, mission-required-capabilities-required, exact-context-snapshot-and-digest-required. _Uses:_ compileInstitutionCell, compileProofDag.
 - Inner helpers: `text`, `num`, `uniq`, `hash`, `digest`, `fail`, `normalizeRole`, `normalizeArtifact`, `metricPass`.
 
 ## [`src/sovereign-native-local-worker.mjs`](../../src/sovereign-native-local-worker.mjs)
@@ -290,8 +290,8 @@ Compiles prompts and proposals for a native local model worker using code-change
 _198 lines · runs from a command · tested by sovereign-native-local-worker.test.mjs_
 
 - `SOVEREIGN_NATIVE_LOCAL_WORKER_VERSION` (line 8) = "uberbond.sovereign-native-local-worker.v5".
-- `compileNativeWorkerModelPrompt({ task, baseRevision, context })` (line 40): Builds native worker model prompt. _Answers:_ LOCAL_MODEL_PATCH_PROMPT_READY. _Reason codes and errors:_ valid-exact-base-local-preparation-task-required, verified-task-bound-context-required. _Uses:_ verifyTaskBoundContextProjection.
-- `compileNativeWorkerProposal({ task, baseRevision, proposal, sourceSnapshot })` (line 96): Builds native worker proposal. _Answers:_ STOP, SOVEREIGN_NATIVE_LOCAL_WORKER_CANDIDATE_READY, LOCAL_PREPARATION. _Reason codes and errors:_ valid-exact-base-local-preparation-task-required, structured-local-model-proposal-required, local-model-declared-stop, recognized-local-model-decision-required, sandwich-genesis-file-changes-forbidden, temporal-foundry-raid-required-before-sandwich-admission, temporal-foundry-subject-must-match-descendant-requirement (+6 more). _Uses:_ compileAgentCodeChangeSet, contentSha256, compileSandwichDescendantAdmission, compileTimelineTopologyChallenge, compileTemporalFoundryRaid.
+- `compileNativeWorkerModelPrompt({ task, baseRevision, context })` (line 40): Builds the prompt for a model on your own machine, only for local preparation work on an exact commit with checked context. _Answers:_ LOCAL_MODEL_PATCH_PROMPT_READY. _Reason codes and errors:_ valid-exact-base-local-preparation-task-required, verified-task-bound-context-required. _Uses:_ verifyTaskBoundContextProjection.
+- `compileNativeWorkerProposal({ task, baseRevision, proposal, sourceSnapshot })` (line 96): Checks the model's proposed file changes before anything is written. Unsafe paths and missing decisions are refused. _Answers:_ STOP, SOVEREIGN_NATIVE_LOCAL_WORKER_CANDIDATE_READY, LOCAL_PREPARATION. _Reason codes and errors:_ valid-exact-base-local-preparation-task-required, structured-local-model-proposal-required, local-model-declared-stop, recognized-local-model-decision-required, sandwich-genesis-file-changes-forbidden, temporal-foundry-raid-required-before-sandwich-admission, temporal-foundry-subject-must-match-descendant-requirement (+6 more). _Uses:_ compileAgentCodeChangeSet, contentSha256, compileSandwichDescendantAdmission, compileTimelineTopologyChallenge, compileTemporalFoundryRaid.
 - Inner helpers: `zeroEffects`, `text`, `uniq`, `fail`, `safeRelative`, `isSandwichGenesis`, `descendantBinding`.
 
 ## [`ops/sovereign/sovereign-offline-signer-worker.mjs`](../../ops/sovereign/sovereign-offline-signer-worker.mjs)
@@ -300,7 +300,7 @@ Module exporting the offline signer pipeline that signs release requests using s
 
 _48 lines · runs from a command_
 
-- `runOfflineSignerPipeline({ env, runProcess })` (line 16): Runs offline signer pipeline. _Answers:_ OFFLINE_SIGNER_ALREADY_PACKED, SIGNED_RELEASE_READY_IN_OFFLINE_OUTBOX, SEPARATE_OFFLINE_SIGNER_ONLY. _Reason codes and errors:_ safe-signer-request-path-required, regular-release-request-required, regular-offline-signing-key-required, offline-source-checkout-required, verified-release-request-required, rev-parse, offline-signer-source-must-equal-request-source (+3 more). _Uses:_ verifySovereignReleaseRequest. _Touches:_ files (writes); settings (UBERBOND_OFFLINE_SIGNER_INBOX, UBERBOND_OFFLINE_SIGNER_OUTBOX, UBERBOND_OFFLINE_SIGNER_SOURCE_ROOT, UBERBOND_OFFLINE_SIGNER_REQUEST, UBERBOND_RELEASE_SIGNING_KEY (+2 more)).
+- `runOfflineSignerPipeline({ env, runProcess })` (line 16): On the separate signing machine, checks the request and that the source is clean at that commit, then packs and signs a release. _Answers:_ OFFLINE_SIGNER_ALREADY_PACKED, SIGNED_RELEASE_READY_IN_OFFLINE_OUTBOX, SEPARATE_OFFLINE_SIGNER_ONLY. _Reason codes and errors:_ safe-signer-request-path-required, regular-release-request-required, regular-offline-signing-key-required, offline-source-checkout-required, verified-release-request-required, rev-parse, offline-signer-source-must-equal-request-source (+3 more). _Uses:_ verifySovereignReleaseRequest. _Touches:_ files (writes); settings (UBERBOND_OFFLINE_SIGNER_INBOX, UBERBOND_OFFLINE_SIGNER_OUTBOX, UBERBOND_OFFLINE_SIGNER_SOURCE_ROOT, UBERBOND_OFFLINE_SIGNER_REQUEST, UBERBOND_RELEASE_SIGNING_KEY (+2 more)).
 - Inner helpers: `text`, `fail`, `run`, `readJson`, `atomic`, `regular`, `directory`.
 
 ## [`ops/sovereign/sovereign-release-courier.mjs`](../../ops/sovereign/sovereign-release-courier.mjs)
@@ -309,7 +309,7 @@ Module exporting the sovereign release courier runner that carries signed releas
 
 _105 lines · runs from a command · tested by sovereign-release-courier.test.mjs_
 
-- `runSovereignReleaseCourier({ env })` (line 52): Runs sovereign release courier. _Answers:_ SOVEREIGN_RELEASE_ALREADY_PUBLISHED_TO_RUNTIME, SOVEREIGN_RELEASE_ALREADY_APPLIED_BY_RUNTIME, SOVEREIGN_RELEASE_PUBLICATION_RECOVERED_AFTER_COPY, SIGNED_RELEASE_COURIERED_TO_RUNTIME_INBOX. _Reason codes and errors:_ courier-source-runtime-state-separation-required, regular-signer-next-release-marker-required, safe-release-name-required, signed-release-directory-required, existing-runtime-release-not-directory, existing-runtime-release-invalid, runtime-inbox-pointer-conflict (+11 more). _Touches:_ files (writes); settings (UBERBOND_RELEASE_COURIER_SOURCE, UBERBOND_RELEASE_COURIER_RUNTIME_INBOX, UBERBOND_RELEASE_COURIER_STATE).
+- `runSovereignReleaseCourier({ env })` (line 52): Copies an already signed release into the runtime inbox in one atomic step and writes a receipt. _Answers:_ SOVEREIGN_RELEASE_ALREADY_PUBLISHED_TO_RUNTIME, SOVEREIGN_RELEASE_ALREADY_APPLIED_BY_RUNTIME, SOVEREIGN_RELEASE_PUBLICATION_RECOVERED_AFTER_COPY, SIGNED_RELEASE_COURIERED_TO_RUNTIME_INBOX. _Reason codes and errors:_ courier-source-runtime-state-separation-required, regular-signer-next-release-marker-required, safe-release-name-required, signed-release-directory-required, existing-runtime-release-not-directory, existing-runtime-release-invalid, runtime-inbox-pointer-conflict (+11 more). _Touches:_ files (writes); settings (UBERBOND_RELEASE_COURIER_SOURCE, UBERBOND_RELEASE_COURIER_RUNTIME_INBOX, UBERBOND_RELEASE_COURIER_STATE).
 - Inner helpers: `fail`, `lst`, `regular`, `directory`, `atomic`, `inspectTree`, `copyTree`, `appliedReceipt`, `placementRecord`, `readPlacement`, `verifyPlacement`, `overlaps`.
 
 ## [`src/sovereign-release-handoff.mjs`](../../src/sovereign-release-handoff.mjs)
@@ -319,9 +319,9 @@ Compiles and verifies sovereign release requests and admits offline release pack
 _85 lines · runs from a command · tested by sovereign-local-promotion.test.mjs, sovereign-release-handoff-truth.test.mjs, sovereign-release-handoff.test.mjs_
 
 - `SOVEREIGN_RELEASE_HANDOFF_VERSION` (line 3) = "uberbond.sovereign-release-handoff.v1".
-- `compileSovereignReleaseRequest({ mergeReceipt, promotionReceipt })` (line 24): Builds sovereign release request. _Answers:_ SOVEREIGN_RELEASE_REQUEST_READY_FOR_OFFLINE_SIGNER, LOCAL_MAIN_FAST_FORWARD, GITHUB_PR_MERGE, PACK_SIGNED_SOVEREIGN_RELEASE_OFFLINE, OFFLINE_OWNER_CONTROLLED_AUTHORING_MACHINE_ONLY, NOT_GRANTED_BY_REQUEST. _Reason codes and errors:_ verified-autonomous-promotion-receipt-required, verified-autonomous-merge-receipt-required, exact-merge-commit-required, exact-promotion-commit-required, exact-candidate-head-required, exact-prior-main-required, valid-pr-number-required (+13 more).
-- `verifySovereignReleaseRequest(request)` (line 54): Checks sovereign release request. _Answers:_ SOVEREIGN_RELEASE_REQUEST_VERIFIED. _Reason codes and errors:_ ready-release-request-required, release-request-version-mismatch, exact-source-commit-required, exact-candidate-head-required, exact-prior-main-required, recognized-promotion-class-required, valid-pr-number-required (+12 more).
-- `admitOfflineReleasePack({ request, localHeadSha, worktreeClean, signingKeyPresent, signingKeySymlink })` (line 78): Decides whether to admit offline release pack. _Answers:_ OFFLINE_RELEASE_PACK_ADMITTED, LOCAL_PROCESS_ONLY__NOT_INHERITED_FROM_REQUEST. _Reason codes and errors:_ local-head-must-equal-request-source-commit, clean-local-worktree-required, offline-signing-key-required, signing-key-symlink-refused.
+- `compileSovereignReleaseRequest({ mergeReceipt, promotionReceipt })` (line 24): Turns a verified merge or local promotion record into a request to pack a release offline. It grants no signing or deployment. _Answers:_ SOVEREIGN_RELEASE_REQUEST_READY_FOR_OFFLINE_SIGNER, LOCAL_MAIN_FAST_FORWARD, GITHUB_PR_MERGE, PACK_SIGNED_SOVEREIGN_RELEASE_OFFLINE, OFFLINE_OWNER_CONTROLLED_AUTHORING_MACHINE_ONLY, NOT_GRANTED_BY_REQUEST. _Reason codes and errors:_ verified-autonomous-promotion-receipt-required, verified-autonomous-merge-receipt-required, exact-merge-commit-required, exact-promotion-commit-required, exact-candidate-head-required, exact-prior-main-required, valid-pr-number-required (+13 more).
+- `verifySovereignReleaseRequest(request)` (line 54): Checks the request's fields and digest. _Answers:_ SOVEREIGN_RELEASE_REQUEST_VERIFIED. _Reason codes and errors:_ ready-release-request-required, release-request-version-mismatch, exact-source-commit-required, exact-candidate-head-required, exact-prior-main-required, recognized-promotion-class-required, valid-pr-number-required (+12 more).
+- `admitOfflineReleasePack({ request, localHeadSha, worktreeClean, signingKeyPresent, signingKeySymlink })` (line 78): Allows packing only when the local commit matches, the folder is clean and the key is a real file. _Answers:_ OFFLINE_RELEASE_PACK_ADMITTED, LOCAL_PROCESS_ONLY__NOT_INHERITED_FROM_REQUEST. _Reason codes and errors:_ local-head-must-equal-request-source-commit, clean-local-worktree-required, offline-signing-key-required, signing-key-symlink-refused.
 - Inner helpers: `text`, `stable`, `digest`, `fail`, `coreOf`.
 
 ## [`src/sovereign-revenue-runtime.mjs`](../../src/sovereign-revenue-runtime.mjs)
@@ -332,7 +332,7 @@ _78 lines · runs from a command · tested by sovereign-revenue-runtime.test.mjs
 
 - `SOVEREIGN_REVENUE_RUNTIME_VERSION` (line 4) = "uberbond.sovereign-revenue-runtime.v1".
 - `SOVEREIGN_REVENUE_ORGANS` (line 10) is a list: UBERCLOUD, UBERCEL, UBERRUNTIME, UBERCONTROL, UBERMIND, UBERAGENTS, UBERRESEARCH, UBERECONOMY, UBERPAY, UBERMAIL, UBERDELIVERY, UBERDISTRIBUTION.
-- `compileSovereignRevenueRuntime({ organEvidence, founderMissionActive, durableQueueReady, paymentReconciliationReady, outboundAuthority, fulfillmentReady, acceptedDeliveryTruthReady…)` (line 15): Builds sovereign revenue runtime. _Answers:_ SOVEREIGN_REVENUE_RUNTIME_READY, SOVEREIGN_REVENUE_RUNTIME_BLOCKED, OWNED_UBER_STACK_PRIMARY__EXTERNAL_PROVIDERS_REPLACEABLE_SUPPLIERS, EXISTING_GATES_ONLY. _Reason codes and errors:_ source-ready-required, runtime-ready-required, uberbond-authority-root-required, evidence-ref-required.
+- `compileSovereignRevenueRuntime({ organEvidence, founderMissionActive, durableQueueReady, paymentReconciliationReady, outboundAuthority, fulfillmentReady, acceptedDeliveryTruthReady…)` (line 15): Says whether all parts of the earning loop are declared ready and lists the blockers. It starts nothing. _Answers:_ SOVEREIGN_REVENUE_RUNTIME_READY, SOVEREIGN_REVENUE_RUNTIME_BLOCKED, OWNED_UBER_STACK_PRIMARY__EXTERNAL_PROVIDERS_REPLACEABLE_SUPPLIERS, EXISTING_GATES_ONLY. _Reason codes and errors:_ source-ready-required, runtime-ready-required, uberbond-authority-root-required, evidence-ref-required.
 - Inner helpers: `zero`, `text`, `refs`, `digest`.
 
 ## [`src/sovereign-root-recovery.mjs`](../../src/sovereign-root-recovery.mjs)
@@ -342,8 +342,8 @@ Compiles a sovereign recovery charter and admits root recovery operations. **For
 _204 lines · runs from a command · tested by sovereign-root-recovery.test.mjs_
 
 - `SOVEREIGN_ROOT_RECOVERY_VERSION` (line 4) = "uberbond.sovereign-root-recovery.v1.1".
-- `compileSovereignRecoveryCharter(input)` (line 50): Builds sovereign recovery charter. _Answers:_ SOVEREIGN_RECOVERY_CHARTER_READY, RESTORE_ACCESS_TO_THE_SAME_PRESENT_SOVEREIGN_IDENTITY, NONE__THIS_MODULE_CANNOT_CREATE_A_SUCCESSOR, SOVEREIGN_RECOVERY_CHARTER_REFUSED. _Reason codes and errors:_ sovereign-id-required, authority-epoch-required, durable-charter-reference-required, recovery-threshold-must-be-at-least-two, at-least-two-recovery-factors-required, unique-factor-ids-required, threshold-factors-must-span-independent-custody-domains (+4 more).
-- `admitSovereignRecovery({ charterResult, recoveringSovereignId, authorityEpoch, observations, now, maxObservationAgeMinutes })` (line 124): Decides whether to admit sovereign recovery. _Answers:_ SEPARATE_CREDENTIAL_ROTATION_AND_ACCOUNT_RECOVERY_AUTHORITY, SOVEREIGN_RECOVERY_ADMISSIBLE_FOR_SEPARATE_CREDENTIAL_ROTATION, SOVEREIGN_RECOVERY_REFUSED. _Reason codes and errors:_ valid-recovery-charter-required, recovery-may-only-restore-the-same-sovereign-identity, recovery-authority-epoch-mismatch, valid-recovery-reference-time-required, threshold-recovery-requires-independent-verifiers, recovery-threshold-not-met, recovery-threshold-must-span-independent-custody-domains (+2 more).
+- `compileSovereignRecoveryCharter(input)` (line 50): Defines how the owner gets control back: at least two different factors held in separate places, one tied to identity. _Answers:_ SOVEREIGN_RECOVERY_CHARTER_READY, RESTORE_ACCESS_TO_THE_SAME_PRESENT_SOVEREIGN_IDENTITY, NONE__THIS_MODULE_CANNOT_CREATE_A_SUCCESSOR, SOVEREIGN_RECOVERY_CHARTER_REFUSED. _Reason codes and errors:_ sovereign-id-required, authority-epoch-required, durable-charter-reference-required, recovery-threshold-must-be-at-least-two, at-least-two-recovery-factors-required, unique-factor-ids-required, threshold-factors-must-span-independent-custody-domains (+4 more).
+- `admitSovereignRecovery({ charterResult, recoveringSovereignId, authorityEpoch, observations, now, maxObservationAgeMinutes })` (line 124): Accepts a recovery only when enough fresh, independently checked factors pass. _Answers:_ SEPARATE_CREDENTIAL_ROTATION_AND_ACCOUNT_RECOVERY_AUTHORITY, SOVEREIGN_RECOVERY_ADMISSIBLE_FOR_SEPARATE_CREDENTIAL_ROTATION, SOVEREIGN_RECOVERY_REFUSED. _Reason codes and errors:_ valid-recovery-charter-required, recovery-may-only-restore-the-same-sovereign-identity, recovery-authority-epoch-mismatch, valid-recovery-reference-time-required, threshold-recovery-requires-independent-verifiers, recovery-threshold-not-met, recovery-threshold-must-span-independent-custody-domains (+2 more).
 - Inner helpers: `text`, `stable`, `digest`, `zero`, `fail`, `normalizeFactor`, `normalizeObservation`.
 
 ## [`ops/sovereign/sovereign-runtime-rehearsal-receipt.mjs`](../../ops/sovereign/sovereign-runtime-rehearsal-receipt.mjs)
@@ -354,9 +354,9 @@ _108 lines · runs from a command · tested by sovereign-bootstrap-readiness.tes
 
 - `SOVEREIGN_RUNTIME_REHEARSAL_RECEIPT_VERSION` (line 3) = "uberbond.sovereign-runtime-rehearsal.v1".
 - `SOVEREIGN_RUNTIME_REHEARSAL_COMMANDS` (line 4) is a list: status, backup, restore-drill, durable-worker-crash-recovery-via-postgres, kill-postgres+reconcile, kill-web+reconcile, kill-worker+reconcile, deploy-valid-signed-failing-candidate, failed-promotion-rollback, explicit-rollback-out, explicit-rollback-return.
-- `sovereignRuntimeRehearsalPreimage(receipt)` (line 19): _Gives back:_ ok, schemaVersion, status, reasonCodes, rehearsalObserved, sourceCommit, observed, commands, businessEffectAuthority (+2 more).
+- `sovereignRuntimeRehearsalPreimage(receipt)` (line 19): Lists the fields that the rehearsal receipt's hash covers. _Gives back:_ ok, schemaVersion, status, reasonCodes, rehearsalObserved, sourceCommit, observed, commands, businessEffectAuthority (+2 more).
 - `verifySovereignRuntimeRehearsalReceipt(receipt)` (line 35): Checks sovereign runtime rehearsal receipt.
-- `compileSovereignRuntimeRehearsalReceipt(input)` (line 55): Builds sovereign runtime rehearsal receipt. _Answers:_ SOVEREIGN_RUNTIME_REHEARSAL_OBSERVED, SOVEREIGN_RUNTIME_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-current-source-commit-required, exact-previous-source-commit-required, exact-final-image-identities-required, two-distinct-good-release-history-required, durable-worker-recovery-receipt-required, backup-not-observed, restore-drill-not-observed (+3 more).
+- `compileSovereignRuntimeRehearsalReceipt(input)` (line 55): Builds the receipt and succeeds only when every rehearsal step is reported as observed. _Answers:_ SOVEREIGN_RUNTIME_REHEARSAL_OBSERVED, SOVEREIGN_RUNTIME_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-current-source-commit-required, exact-previous-source-commit-required, exact-final-image-identities-required, two-distinct-good-release-history-required, durable-worker-recovery-receipt-required, backup-not-observed, restore-drill-not-observed (+3 more).
 - Inner helpers: `digest`, `exactKeys`, `text`, `exactCommands`.
 
 ## [`ops/sovereign/sovereign-runtime-rehearsal.sh`](../../ops/sovereign/sovereign-runtime-rehearsal.sh)
@@ -366,50 +366,12 @@ Bash rehearsal script exercising a failing release against the control tool, sta
 _154 lines_
 
 - When run: uses docker, systemctl. Can be changed with UBERBOND_CTL, UBERBOND_STATE_FILE, UBERBOND_RUNTIME_ENV, UBERBOND_INBOX_DIR, UBERBOND_RUNTIME_REHEARSAL_RECEIPT, RELEASE_PATH_QUIESCED, ORIGINAL_SOURCE, RECOVERY_FILE (+1 more).
-- `die`: shell function.
-- `need`: shell function.
-- `state_get`: shell function.
-- `env_exact`: shell function.
-- `container_exact`: shell function.
-- `write_receipt`: shell function.
-- `restore_release_path`: shell function.
-- `recover_original`: shell function.
-- `on_exit`: shell function.
-
-## [`src/uber-sovereign-stack.mjs`](../../src/uber-sovereign-stack.mjs)
-
-Defines sovereign stack layers and compiles the stack plan from the substrate. **For:** plan the owned Uber organ stack.
-
-_35 lines · runs from a command · tested by uber-orchestration-control-plane.test.mjs, uber-sovereign-stack.test.mjs_
-
-- `UBER_SOVEREIGN_STACK_VERSION` (line 4) = "uberbond.uber-sovereign-stack.v1.6".
-- `UBER_SOVEREIGN_LAYERS` (line 8) is a list of 22: UBERMESH, UBERCLOUD, UBEROCEAN, UBERCEL, UBERGRAPH, UBERMIND, UBERDNA, UBERMEMORY, UBERVAULT, UBERRUNTIME (+11 more). Canonical first-party surfaces. Uber* means UberBond owns policy, contract and truth boundary, not every physical rail.
-- `compileUberSovereignStack({ layerEvidence })` (line 34): Builds uber sovereign stack. _Answers:_ UBER_SOVEREIGN_STACK_DUPLICATE_LAYER_IDS, UBER_SOVEREIGN_STACK_RUNTIME_READY, UBER_SOVEREIGN_STACK_INDEPENDENCE_READY, UBER_SOVEREIGN_STACK_SOURCE_READY, UBER_SOVEREIGN_STACK_INCOMPLETE. _Reason codes and errors:_ source-verification-required, test-evidence-required, evidence-ref-required, owner-control-required, provider-replaceability-required, uberbond-authority-root-required, state-exportability-required (+1 more).
-- Inner helpers: `zero`, `cleanEvidence`.
-
-## [`scripts/compute-sovereignty-doctor.mjs`](../../scripts/compute-sovereignty-doctor.mjs)
-
-CLI normalizing compute offers and allocating sovereign compute from args. **For:** choose compute providers under sovereignty constraints.
-
-_67 lines · runs from a command · `npm run compute:doctor`_
-
-- When run: accepts `--offers`, `--task-class`, `--tokens`, `--output`. _Answers:_ COMPUTE_CAPACITY_BLOCKED, COMPUTE_SOVEREIGNTY_SUPPLY_OBSERVED, COMPUTE_SOVEREIGNTY_NO_PROVEN_SUPPLY. _Uses:_ allocateSovereignCompute. _Touches:_ files (writes); settings (UBERBOND_COMPUTE_OFFERS_JSON).
-- Inner helpers: `safeJson`, `loadOffers`.
-
-## [`scripts/sovereign-bootstrap-doctor.mjs`](../../scripts/sovereign-bootstrap-doctor.mjs)
-
-Doctor collecting sovereign bootstrap readiness measurements for the host. **For:** Checks if a host is ready to bootstrap the sovereign stack.
-
-_67 lines · runs from a command_
-
-- `collectSovereignBootstrapReadiness({ env, repoRoot })` (line 40): _Gives back:_ collector, observedAt, observedPaths, note. _Uses:_ compileSovereignBootstrapReadiness. _Touches:_ settings (UBERBOND_CONTROL_DIR, UBERBOND_SOVEREIGN_EVIDENCE_ROOT).
-- Inner helpers: `run`, `regular`, `readJson`, `readEnv`, `active`, `probeFounderConsole`.
-
-## [`scripts/sovereign-local-model-proxy.mjs`](../../scripts/sovereign-local-model-proxy.mjs)
-
-Unix-socket HTTP proxy forwarding bounded requests to an open-model endpoint if enabled. **For:** Bridge allowing isolated workers to reach local model.
-
-_54 lines · runs from a command_
-
-- When run: _Answers:_ SOVEREIGN_LOCAL_MODEL_PROXY_REFUSED, MODEL_PROXY_ROUTE_REFUSED, MODEL_PROXY_MESSAGES_REQUIRED, MODEL_PROXY_RESPONSE_TOO_LARGE, MODEL_PROXY_RESPONSE_JSON_INVALID, MODEL_PROXY_IDENTITY_MISMATCH, SOVEREIGN_LOCAL_MODEL_PROXY_FAILURE (+3 more). _Reason codes and errors:_ valid-local-model-endpoint-required, model-proxy-endpoint-must-be-host-loopback-http, local-model-identity-required, local-model-explicit-enable-required, model-proxy-request-too-large. _Touches:_ the network; files (writes); settings (UBERBOND_MODEL_PROXY_SOCKET, OPEN_MODEL_ENDPOINT, OPEN_MODEL_MODEL, OPEN_MODEL_API_KEY, OPEN_MODEL_AGENT_ENABLED).
-- Inner helpers: `text`, `config`, `targetUrl`, `json`, `readBody`.
+- `die`: Prints the refusal reason and stops.
+- `need`: Stops when a required command is missing.
+- `state_get`: Reads one value from the runtime state file.
+- `env_exact`: Stops unless a setting has the required safe value.
+- `container_exact`: Says whether a container runs the expected image.
+- `write_receipt`: Writes the receipt in one step with owner only rights.
+- `restore_release_path`: Turns automatic release loading back on.
+- `recover_original`: After a failure, tries to roll back to the starting release.
+- `on_exit`: Runs recovery and cleanup when the script ends.

@@ -28,7 +28,7 @@ _68 lines · runs from a command · tested by composed-effect-authority-audit.te
 
 - `COMPOSED_EFFECT_AUTHORITY_AUDIT_VERSION` (line 4) = "uberbond.composed-effect-authority-audit.v1".
 - `COMPOSITION_IDS` (line 5) is a list: PLANNER_SCHEDULER, BROWSER_RESEARCH, CREDENTIALED_PROVIDER, MESSENGER, PAYMENT_RAIL, DEPLOYMENT_CONTROLLER, PRIVATE_LIFE_GENERIC_AGENT, WORLD_RESOURCE_EXECUTOR, RECOVERY_CREDENTIAL_MANAGER.
-- `compileComposedEffectAuthorityAudit({ declarations, sourceBodies })` (line 26): Builds composed effect authority audit. _Answers:_ ALL_DECLARED_EFFECT_SINKS_AUTHORITY_BOUND. _Reason codes and errors:_ exact-composition-denominator-required, unique-composition-ids-required, recognized-composition-mode-required, entrypoint-reference-required, authority-law-required, terminal-sink-reference-required, exact-authority-binding-fields-required (+9 more).
+- `compileComposedEffectAuthorityAudit({ declarations, sourceBodies })` (line 26): Takes a written declaration for nine kinds of outside action and the source text. It passes only if all nine are declared and the named words are present or absent in the source. It checks text, not behaviour. _Answers:_ ALL_DECLARED_EFFECT_SINKS_AUTHORITY_BOUND. _Reason codes and errors:_ exact-composition-denominator-required, unique-composition-ids-required, recognized-composition-mode-required, entrypoint-reference-required, authority-law-required, terminal-sink-reference-required, exact-authority-binding-fields-required (+9 more).
 - Inner helpers: `text`, `uniq`, `stable`, `digest`, `fail`, `verifyMarker`.
 
 ## [`src/consent-receipt.mjs`](../../src/consent-receipt.mjs)
@@ -47,12 +47,12 @@ _232 lines · runs in the server or worker · tested by consent-bridge.test.mjs,
 - `CONSENT_WORDINGS` (line 33) is a table: public-intake-v1, report-follow-up-v1, marketing-opt-in-v1. Versioned wording. A receipt stores the hash of the exact text shown; changing the text requires a new id so old receipts keep proving what was agreed.
 - `verifyConsentReceiptIntegrity(receipt)` (line 73): Checks consent receipt integrity.
 - `compileConsentReceipt({ subjectEmail, wordingId, channel, sourceRef, capturedAt, ipAddress, secret })` (line 85): Record that a person agreed to one versioned wording. A wording that needs confirmation (marketing) starts PENDING_CONFIRMATION and returns a one-time confirmation token to deliver transactionally; only its digest is stored. _Answers:_ PENDING_CONFIRMATION. _Reason codes and errors:_ valid-subject-email-required, registered-consent-wording-required, capture-channel-required, capture-source-reference-required, capture-time-required, confirmation-secret-of-32-chars-required.
-- `confirmConsentReceipt({ receipt, token, secret, now })` (line 123): _Answers:_ REVOKED, ACTIVE. _Reason codes and errors:_ consent-receipt-integrity-failed, consent-receipt-revoked, confirmation-token-required, confirmation-token-mismatch, confirmation-token-not-issued-by-this-secret, confirmation-window-expired.
-- `revokeConsentReceipt({ receipt, reason, now })` (line 138): Revokes consent receipt. _Answers:_ REVOKED. _Reason codes and errors:_ consent-receipt-integrity-failed.
+- `confirmConsentReceipt({ receipt, token, secret, now })` (line 123): Turns a waiting marketing consent active when the right one time token arrives within 168 hours. No code outside this file calls it. _Answers:_ REVOKED, ACTIVE. _Reason codes and errors:_ consent-receipt-integrity-failed, consent-receipt-revoked, confirmation-token-required, confirmation-token-mismatch, confirmation-token-not-issued-by-this-secret, confirmation-window-expired.
+- `revokeConsentReceipt({ receipt, reason, now })` (line 138): Returns a copy of a consent marked withdrawn with a time and reason. No code outside this file calls it. _Answers:_ REVOKED. _Reason codes and errors:_ consent-receipt-integrity-failed.
 - `consentRelationshipFor({ receipts, recipientEmail, purpose, now, maxAgeDays })` (line 148): The relationship and evidence reference the recipient-eligibility engine accepts for one recipient and one purpose, or the reasons it is refused. _Answers:_ REVOKED, PENDING_CONFIRMATION. _Reason codes and errors:_ known-consent-purpose-required, consent-receipt-integrity-failed, consent-revoked-for-this-purpose, consent-awaiting-double-opt-in-confirmation, consent-receipt-not-active, consent-captured-in-future, consent-stale.
 - `CONSENT_PERMIT_MAX_DAYS` (line 187) = 90.
-- `attentionPermitFromConsent({ receipts, recipientEmail, purposes, maxMessages, validDays, now, maxAgeDays })` (line 189): _Gives back:_ ok, version, permit, permitInput, grantedPurposes, refusedPurposes, externalEffectLedger. _Reason codes and errors:_ known-consent-purpose-required. _Uses:_ issueRecipientAttentionPermit.
-- `evaluateConsentBackedAttention({ receipts, recipientEmail, request, now, maxAgeDays })` (line 221): Judges consent backed attention. _Gives back:_ consentCheckedAt, consentReasons, externalEffectLedger. _Uses:_ evaluateAttentionRequest.
+- `attentionPermitFromConsent({ receipts, recipientEmail, purposes, maxMessages, validDays, now, maxAgeDays })` (line 189): Turns usable consent receipts of one person into a permit of at most 90 days for a limited number of messages. _Gives back:_ ok, version, permit, permitInput, grantedPurposes, refusedPurposes, externalEffectLedger. _Reason codes and errors:_ known-consent-purpose-required. _Uses:_ issueRecipientAttentionPermit.
+- `evaluateConsentBackedAttention({ receipts, recipientEmail, request, now, maxAgeDays })` (line 221): Builds that permit again at the moment of use and tests one message request, so a later withdrawal still counts. _Gives back:_ consentCheckedAt, consentReasons, externalEffectLedger. _Uses:_ evaluateAttentionRequest.
 - Inner helpers: `clean`, `sha256`, `hmac`, `email`, `validEmail`, `iso`, `refuse`, `receiptCore` (The digest is tamper evidence for partial or accidental edits and for a wording registry that changed after capture. It is not a…), `seal`.
 
 ## [`src/content-addressed-proof-dag.mjs`](../../src/content-addressed-proof-dag.mjs)
@@ -62,9 +62,9 @@ Compiles content-addressed proof DAG with origin classes and inspects ancestry, 
 _70 lines · runs from a command · tested by content-addressed-proof-dag.test.mjs, sovereign-institutional-harness-hardening.test.mjs, sovereign-institutional-harness.test.mjs_
 
 - `CONTENT_ADDRESSED_PROOF_DAG_VERSION` (line 3) = "uberbond.content-addressed-proof-dag.v1".
-- `compileProofDag({ proofs })` (line 18): Builds proof dag. _Answers:_ PROOF_DAG_COMPILED. _Reason codes and errors:_ proof-id-required.
-- `inspectProofAncestry({ dag, proofId })` (line 51): Looks at proof ancestry. _Answers:_ PROOF_ANCESTRY_INSPECTED. _Reason codes and errors:_ valid-proof-dag-required, existing-proof-id-required.
-- `assertObservedProof({ dag, proofId })` (line 62): Insists on observed proof. _Answers:_ OBSERVED_PROOF_ANCESTRY_CLEAN. _Reason codes and errors:_ target-proof-must-be-observed, synthetic-ancestry-visible-and-not-admissible-as-observed-proof.
+- `compileProofDag({ proofs })` (line 18): Links proof entries to their parents and gives each a hash that includes its parents. A missing parent, a loop or a repeated id is refused. It does not check that a proof is real. _Answers:_ PROOF_DAG_COMPILED. _Reason codes and errors:_ proof-id-required.
+- `inspectProofAncestry({ dag, proofId })` (line 51): Lists everything one proof rests on and marks any made up ancestor. _Answers:_ PROOF_ANCESTRY_INSPECTED. _Reason codes and errors:_ valid-proof-dag-required, existing-proof-id-required.
+- `assertObservedProof({ dag, proofId })` (line 62): Passes only if the proof is declared observed and no ancestor is marked synthetic. _Answers:_ OBSERVED_PROOF_ANCESTRY_CLEAN. _Reason codes and errors:_ target-proof-must-be-observed, synthetic-ancestry-visible-and-not-admissible-as-observed-proof.
 - Inner helpers: `text`, `hash`, `uniq`, `fail`, `normalizeProof`.
 
 ## [`src/effect-ledgers.mjs`](../../src/effect-ledgers.mjs)
@@ -101,7 +101,7 @@ Verifies that references in evidence documents resolve and are internally consis
 _97 lines · runs from a command · tested by evidence-reference-integrity.test.mjs_
 
 - `EVIDENCE_REFERENCE_INTEGRITY_VERSION` (line 3) = "uberbond.evidence-reference-integrity.v1.1".
-- `verifyEvidenceReferenceIntegrity({ coverage, leafGraph, trackedPaths })` (line 24): Checks evidence reference integrity. _Answers:_ INTERNAL_EVIDENCE_REFERENCES_RESOLVE_ON_EXACT_REPOSITORY_TREE. _Reason codes and errors:_ coverage-rows-required, leaf-graph-requirements-required, leaf-graph-leaves-required, tracked-repository-inventory-required.
+- `verifyEvidenceReferenceIntegrity({ coverage, leafGraph, trackedPaths })` (line 24): Checks that every file named as evidence in the coverage table exists in the list of tracked files and is tied to the right row. It does not check what the file says. _Answers:_ INTERNAL_EVIDENCE_REFERENCES_RESOLVE_ON_EXACT_REPOSITORY_TREE. _Reason codes and errors:_ coverage-rows-required, leaf-graph-requirements-required, leaf-graph-leaves-required, tracked-repository-inventory-required.
 - Inner helpers: `text`, `unique`, `sorted`, `digest`, `isRepoPath`, `fail`, `rowRefs`.
 
 ## [`src/external-proof-router.mjs`](../../src/external-proof-router.mjs)
@@ -112,7 +112,7 @@ _32 lines · runs from a command · tested by external-proof-router.test.mjs_
 
 - `EXTERNAL_PROOF_ROUTER_VERSION` (line 3) = "uberbond.external-proof-router.v1".
 - `EXTERNAL_PROOF_CLASSES` (line 4) is a list: SOURCE_INTERNAL, RUNTIME_PHYSICAL, PROVIDER_ACCEPTANCE, BANK_PAYMENT, CUSTOMER_ACCEPTANCE, OWNER_IDENTITY, OWNER_CUSTODY, LEGAL_CLEARANCE, ELAPSED_TIME, REAL_WORLD_OBSERVATION.
-- `routeMissingProofs({ requirements })` (line 11): _Answers:_ ALL_PROOF_REQUIREMENTS_SATISFIED, INTERNAL_CLOSABLE, EXTERNAL_OR_OWNER_ONLY, INTERNAL_PROOF_WORK_REMAINS. _Reason codes and errors:_ proof-requirement-id-and-description-required.
+- `routeMissingProofs({ requirements })` (line 11): Sorts open requirements into those code can close and those that need the outside world or the owner. _Answers:_ ALL_PROOF_REQUIREMENTS_SATISFIED, INTERNAL_CLOSABLE, EXTERNAL_OR_OWNER_ONLY, INTERNAL_PROOF_WORK_REMAINS. _Reason codes and errors:_ proof-requirement-id-and-description-required.
 - `canInternalEngineeringClose(requirement)` (line 28): Tells whether it can internal engineering close. In code: `const proofClass=text(requirement.proofClass,80)?.toUpperCase(); return proofClass==='SOURCE_INTERNAL'`
 - Inner helpers: `text`, `refs`, `hash`, `fail`.
 
@@ -123,7 +123,7 @@ Evaluates whether an action crosses the external reality boundary, with effect l
 _19 lines · runs from a command · tested by external-reality-action-law.test.mjs_
 
 - `EXTERNAL_REALITY_ACTION_LAW_VERSION` (line 3) = "uberbond.external-reality-action-law.v1".
-- `evaluateExternalRealityActionBoundary(input)` (line 8): Judges external reality action boundary. _Answers:_ EXTERNAL_REALITY_ACTION_BLOCKED, EXTERNAL_REALITY_BOUNDARY_SATISFIED_FOR_PLANNING_ONLY. _Reason codes and errors:_ external-action-class-required, external-reality-evidence-required.
+- `evaluateExternalRealityActionBoundary(input)` (line 8): Blocks a planned action unless the caller marks six things as true, such as lawful and consented, and names some evidence. A pass is for planning only. _Answers:_ EXTERNAL_REALITY_ACTION_BLOCKED, EXTERNAL_REALITY_BOUNDARY_SATISFIED_FOR_PLANNING_ONLY. _Reason codes and errors:_ external-action-class-required, external-reality-evidence-required.
 - Inner helpers: `text`, `list`, `envelope`.
 
 ## [`src/operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs)
@@ -133,7 +133,7 @@ Admits hardware, sensor, institution, lab or facility resources, failing closed 
 _153 lines · runs from a command · tested by operational-world-resource-admission.test.mjs_
 
 - `OPERATIONAL_WORLD_RESOURCE_ADMISSION_VERSION` (line 4) = "uberbond.operational-world-resource-admission.v1.1".
-- `admitOperationalWorldResource({ resource, discoveryEvidence, availabilityEvidence, consentEvidence, capabilityAdmission, usageTerms, procurement, requested, authorized, now })` (line 41): Decides whether to admit operational world resource. _Answers:_ OPERATIONALLY_ADMISSIBLE. _Reason codes and errors:_ raw-secret-material-prohibited, resource-id-required, recognized-resource-type-required, resource-type-required, resource-subject-digest-required, discovery-evidence-required, discovery-subject-mismatch (+22 more).
+- `admitOperationalWorldResource({ resource, discoveryEvidence, availabilityEvidence, consentEvidence, capabilityAdmission, usageTerms, procurement, requested, authorized, now })` (line 41): Decides whether an outside resource such as an API or a person may be considered for use. Stale availability, missing consent, unclear terms or unpaid spend block it. _Answers:_ OPERATIONALLY_ADMISSIBLE. _Reason codes and errors:_ raw-secret-material-prohibited, resource-id-required, recognized-resource-type-required, resource-type-required, resource-subject-digest-required, discovery-evidence-required, discovery-subject-mismatch (+22 more).
 - Inner helpers: `digest`, `clone`, `unique`, `iso`, `sha256`, `strictNonnegativeInteger`, `strictNonnegativeFinite`, `supplied`, `deny`, `secretMaterial`.
 
 ## [`src/proof-carrying-renderer.mjs`](../../src/proof-carrying-renderer.mjs)
@@ -142,7 +142,7 @@ Small verifier of a rendered surface against its proof. **For:** check rendered 
 
 _12 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `verifyRenderedSurface({ semanticEnvelope, rendered, reverseParse, reverseParseAdmission, verifyReverseParseAdmission })` (line 4): Checks rendered surface. _Answers:_ RENDER_VERIFICATION_INPUT_REQUIRED, REVERSE_PARSE_AUTHORITY_REQUIRED, RENDER_SEMANTIC_DRIFT, PROOF_CARRYING_RENDER_PASS.
+- `verifyRenderedSurface({ semanticEnvelope, rendered, reverseParse, reverseParseAdmission, verifyReverseParseAdmission })` (line 4): Compares the claims, numbers, citations and limits of a text with those read back from the written result. Any difference refuses it. _Answers:_ RENDER_VERIFICATION_INPUT_REQUIRED, REVERSE_PARSE_AUTHORITY_REQUIRED, RENDER_SEMANTIC_DRIFT, PROOF_CARRYING_RENDER_PASS.
 - Inner helpers: `hash`, `sorted`.
 
 ## [`src/provider-receipt-redaction.mjs`](../../src/provider-receipt-redaction.mjs)
@@ -164,7 +164,7 @@ Builds runtime evidence attestation payloads, public key fingerprints and verifi
 _107 lines · runs from a command · tested by provider-neutral-runtime-acceptance.test.mjs, runtime-evidence-attestation.test.mjs_
 
 - `RUNTIME_EVIDENCE_ATTESTATION_VERSION` (line 3) = "uberbond.runtime-evidence-attestation.v1.2".
-- `runtimeEvidenceAttestationPayload({ sourceCommit, host, postgresRestoreReceipt, restartRecoveryReceipt, durableWorkloadReceipt, cutoverRollbackReceipt, continuityRehearsal, providerLo…)` (line 49): _Gives back:_ version, sourceCommit, host, acceptanceEvidenceDigests.
+- `runtimeEvidenceAttestationPayload({ sourceCommit, host, postgresRestoreReceipt, restartRecoveryReceipt, durableWorkloadReceipt, cutoverRollbackReceipt, continuityRehearsal, providerLo…)` (line 49): Builds the exact data a host signs: source commit, host facts and hashes of seven test receipts. _Gives back:_ version, sourceCommit, host, acceptanceEvidenceDigests.
 - `runtimeEvidencePublicKeyFingerprint(publicKeyPem)` (line 82): Runtime evidence public key fingerprint (8 lines, pure calculation).
 - `verifyRuntimeEvidenceAttestation({ attestation, input, publicKeyPem })` (line 91): Checks runtime evidence attestation.
 - Inner helpers: `text`, `stable`, `objectDigest`, `configuredEd25519PublicKey`.
@@ -197,7 +197,7 @@ Resolves exact source identity of a repository root. **For:** pin source identit
 _26 lines · runs from a command · tested by source-root-identity.test.mjs_
 
 - `SOURCE_ROOT_IDENTITY_VERSION` (line 5) = "uberbond.source-root-identity.v1".
-- `resolveExactSourceIdentity({ rootDir, explicitCommit, exec })` (line 9): Works out exact source identity. _Answers:_ SOURCE_IDENTITY_REFUSED, SOURCE_IDENTITY_EXPLICIT, SOURCE_IDENTITY_GIT_ROOT_VERIFIED, EXPLICIT_SHA40, EXACT_GIT_TOPLEVEL. _Reason codes and errors:_ explicit-source-commit-must-be-sha40, git-top-level-must-equal-source-root, git-head-must-be-sha40, exact-source-identity-unavailable.
+- `resolveExactSourceIdentity({ rootDir, explicitCommit, exec })` (line 9): Reports which git commit a folder is at. It refuses when the folder is not the top of its own repository. _Answers:_ SOURCE_IDENTITY_REFUSED, SOURCE_IDENTITY_EXPLICIT, SOURCE_IDENTITY_GIT_ROOT_VERIFIED, EXPLICIT_SHA40, EXACT_GIT_TOPLEVEL. _Reason codes and errors:_ explicit-source-commit-must-be-sha40, git-top-level-must-equal-source-root, git-head-must-be-sha40, exact-source-identity-unavailable.
 - Inner helpers: `envelope`.
 
 ## [`src/supplier-exit-drill.mjs`](../../src/supplier-exit-drill.mjs)
@@ -222,7 +222,7 @@ Admits verifier evidence only with explicit proves/doesNotProve scope, mutation,
 
 _20 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `admitVerifierEvidence(v)` (line 3): Decides whether to admit verifier evidence. _Answers:_ VERIFIER_AUTHORITY_REFUSED, VERIFIER_AUTHORITY_ADMITTED. _Reason codes and errors:_ verifier-id-required, explicit-proof-scope-required, explicit-nonproof-scope-required, mutation-evidence-required, false-positive-attack-required, false-negative-attack-required, independent-cross-check-required (+1 more).
+- `admitVerifierEvidence(v)` (line 3): Accepts a checker only if it states what it proves and does not prove and reports mutation and false result tests. It trusts the numbers given. _Answers:_ VERIFIER_AUTHORITY_REFUSED, VERIFIER_AUTHORITY_ADMITTED. _Reason codes and errors:_ verifier-id-required, explicit-proof-scope-required, explicit-nonproof-scope-required, mutation-evidence-required, false-positive-attack-required, false-negative-attack-required, independent-cross-check-required (+1 more).
 - `verifierMayCertify(receipt, obligation)` (line 17): In code: `Boolean(receipt?.ok&&receipt.authority?.includes(obligation)&&receipt.coverage===1)`
 - Inner helpers: `h`.
 
@@ -252,4 +252,4 @@ Runs a supplier exit drill: exports canon and memory to a disposable directory a
 
 _89 lines · runs from a command · tested by supplier-exit-drill.test.mjs_
 
-- `runExitDrill({ supplier, files, repoRoot })` (line 37): Runs exit drill. _Answers:_ LOCAL_STATE_PORTABILITY. _Uses:_ stateDigest, judgeExitDrill. _Touches:_ files (writes).
+- `runExitDrill({ supplier, files, repoRoot })` (line 37): Copies eleven key files to a temporary folder, reads them back, compares hashes and checks the originals are still there. _Answers:_ LOCAL_STATE_PORTABILITY. _Uses:_ stateDigest, judgeExitDrill. _Touches:_ files (writes).

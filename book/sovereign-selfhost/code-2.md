@@ -4,6 +4,44 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/uber-sovereign-stack.mjs`](../../src/uber-sovereign-stack.mjs)
+
+Defines sovereign stack layers and compiles the stack plan from the substrate. **For:** plan the owned Uber organ stack.
+
+_35 lines · runs from a command · tested by uber-orchestration-control-plane.test.mjs, uber-sovereign-stack.test.mjs_
+
+- `UBER_SOVEREIGN_STACK_VERSION` (line 4) = "uberbond.uber-sovereign-stack.v1.6".
+- `UBER_SOVEREIGN_LAYERS` (line 8) is a list of 22: UBERMESH, UBERCLOUD, UBEROCEAN, UBERCEL, UBERGRAPH, UBERMIND, UBERDNA, UBERMEMORY, UBERVAULT, UBERRUNTIME (+11 more). Canonical first-party surfaces. Uber* means UberBond owns policy, contract and truth boundary, not every physical rail.
+- `compileUberSovereignStack({ layerEvidence })` (line 34): Takes yes or no evidence for each named layer and reports which are source ready and runtime proven. _Answers:_ UBER_SOVEREIGN_STACK_DUPLICATE_LAYER_IDS, UBER_SOVEREIGN_STACK_RUNTIME_READY, UBER_SOVEREIGN_STACK_INDEPENDENCE_READY, UBER_SOVEREIGN_STACK_SOURCE_READY, UBER_SOVEREIGN_STACK_INCOMPLETE. _Reason codes and errors:_ source-verification-required, test-evidence-required, evidence-ref-required, owner-control-required, provider-replaceability-required, uberbond-authority-root-required, state-exportability-required (+1 more).
+- Inner helpers: `zero`, `cleanEvidence`.
+
+## [`scripts/compute-sovereignty-doctor.mjs`](../../scripts/compute-sovereignty-doctor.mjs)
+
+CLI normalizing compute offers and allocating sovereign compute from args. **For:** choose compute providers under sovereignty constraints.
+
+_67 lines · runs from a command · `npm run compute:doctor`_
+
+- When run: accepts `--offers`, `--task-class`, `--tokens`, `--output`. _Answers:_ COMPUTE_CAPACITY_BLOCKED, COMPUTE_SOVEREIGNTY_SUPPLY_OBSERVED, COMPUTE_SOVEREIGNTY_NO_PROVEN_SUPPLY. _Uses:_ allocateSovereignCompute. _Touches:_ files (writes); settings (UBERBOND_COMPUTE_OFFERS_JSON).
+- Inner helpers: `safeJson`, `loadOffers`.
+
+## [`scripts/sovereign-bootstrap-doctor.mjs`](../../scripts/sovereign-bootstrap-doctor.mjs)
+
+Doctor collecting sovereign bootstrap readiness measurements for the host. **For:** Checks if a host is ready to bootstrap the sovereign stack.
+
+_67 lines · runs from a command_
+
+- `collectSovereignBootstrapReadiness({ env, repoRoot })` (line 40): Reads files, services and receipts on this machine and passes them to the readiness check. _Gives back:_ collector, observedAt, observedPaths, note. _Uses:_ compileSovereignBootstrapReadiness. _Touches:_ settings (UBERBOND_CONTROL_DIR, UBERBOND_SOVEREIGN_EVIDENCE_ROOT).
+- Inner helpers: `run`, `regular`, `readJson`, `readEnv`, `active`, `probeFounderConsole`.
+
+## [`scripts/sovereign-local-model-proxy.mjs`](../../scripts/sovereign-local-model-proxy.mjs)
+
+Unix-socket HTTP proxy forwarding bounded requests to an open-model endpoint if enabled. **For:** Bridge allowing isolated workers to reach local model.
+
+_54 lines · runs from a command_
+
+- When run: _Answers:_ SOVEREIGN_LOCAL_MODEL_PROXY_REFUSED, MODEL_PROXY_ROUTE_REFUSED, MODEL_PROXY_MESSAGES_REQUIRED, MODEL_PROXY_RESPONSE_TOO_LARGE, MODEL_PROXY_RESPONSE_JSON_INVALID, MODEL_PROXY_IDENTITY_MISMATCH, SOVEREIGN_LOCAL_MODEL_PROXY_FAILURE (+3 more). _Reason codes and errors:_ valid-local-model-endpoint-required, model-proxy-endpoint-must-be-host-loopback-http, local-model-identity-required, local-model-explicit-enable-required, model-proxy-request-too-large. _Touches:_ the network; files (writes); settings (UBERBOND_MODEL_PROXY_SOCKET, OPEN_MODEL_ENDPOINT, OPEN_MODEL_MODEL, OPEN_MODEL_API_KEY, OPEN_MODEL_AGENT_ENABLED).
+- Inner helpers: `text`, `config`, `targetUrl`, `json`, `readBody`.
+
 ## [`scripts/sovereign-release-request.mjs`](../../scripts/sovereign-release-request.mjs)
 
 CLI compiling a sovereign release request from a merge receipt, with zero authorities. **For:** First step of the release handoff.
@@ -27,4 +65,4 @@ Doctor inspecting whether a host satisfies sovereign self-host requirements. **F
 _148 lines · runs from a command · tested by sovereign-self-host-control-plane.test.mjs_
 
 - `SOVEREIGN_SELF_HOST_DOCTOR_VERSION` (line 6) = "uberbond.sovereign-self-host-doctor.v4".
-- `inspectSovereignSelfHost({ repoRoot })` (line 27): Looks at sovereign self host. _Answers:_ SOVEREIGN_SELF_HOST_SOURCE_REFUSED, SOVEREIGN_SELF_HOST_SOURCE_COMPLETE_RUNTIME_UNPROVEN. _Reason codes and errors:_ required-sovereign-host-files-missing, runtime-compose-must-not-build, every-runtime-image-must-have-pull-policy-never, backup_db, restore_db, recreate_database_empty, restore_drill (+9 more). _Touches:_ files (reads).
+- `inspectSovereignSelfHost({ repoRoot })` (line 27): Reads the Docker, service and control files and checks that they never download at run time. It does not run them. _Answers:_ SOVEREIGN_SELF_HOST_SOURCE_REFUSED, SOVEREIGN_SELF_HOST_SOURCE_COMPLETE_RUNTIME_UNPROVEN. _Reason codes and errors:_ required-sovereign-host-files-missing, runtime-compose-must-not-build, every-runtime-image-must-have-pull-policy-never, backup_db, restore_db, recreate_database_empty, restore_drill (+9 more). _Touches:_ files (reads).

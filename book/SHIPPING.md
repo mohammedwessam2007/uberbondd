@@ -36,15 +36,17 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 - [ ] `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep the best rules and retire the rest.
 - [ ] `m8` Log in to Contra and confirm payout to your bank works. **Mohamed, about 15 min.**
 - [ ] `m9` Recheck Winnr mailbox health and warm-up. After m6, m11.
-- [ ] `m10` Approve the first 10 messages. **Mohamed, about 15 min.** After m6, m8, m9, m12, m13, m14. Needs a yes for: outreach.
+- [ ] `m10` Approve the first 10 messages. **Mohamed, about 15 min.** After m6, m8, m9, m12, m13, m14, m16. Needs a yes for: outreach.
 - [ ] `m11` Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.
 - [ ] `m12` Let the payment records accept a Contra payment that you enter with proof. Today only Lemon Squeezy and PayPal count, so the first real sale would show as zero. Also stop counting a new monthly customer twice.
 - [ ] `m13` Make every stop request count. In a test of 21 stop messages, 9 were missed, including "Please stop", "Don't email me again" and "توقف". "لست مهتما" was read as a yes. Also read encoded Arabic emails correctly, and check for a stop before an absence note.
 - [ ] `m14` Choose one price for each of the four offers. The admin screen says $450, $900, $950 and $750; the code writes $1,500, $3,000, $2,500 and $1,750 into the Contra project. **Mohamed, about 5 min.**
+- [ ] `m15` Give the main server a database again. It has crashed at every start since October because its free Render database ended. Prepare and test the app on a copy of the rescued data (Neon project uberbond-render-rescue-20261013) with outreach off and no paid key.
+- [ ] `m16` Say yes to pointing the Render server at the tested database. **Mohamed.** After m15.
 
 **Stop rule:** Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.
 
-**Where the code is:** [`src/pipeline.mjs`](../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../tests/pipeline-verified-defect-e2e.test.mjs), [`deep.md`](outreach/deep.md), [`deep.md`](revenue-payments/deep.md), [`deep.md`](reply-closing/deep.md). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
+**Where the code is:** [`src/pipeline.mjs`](../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../tests/pipeline-verified-defect-e2e.test.mjs), [`deep.md`](outreach/deep.md), [`deep.md`](revenue-payments/deep.md), [`deep.md`](reply-closing/deep.md), [`HOW-IT-RUNS.md`](HOW-IT-RUNS.md). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
 
 Chapters: [inquiry-audit-product](inquiry-audit-product/README.md), [outreach](outreach/README.md), [winnr](winnr/README.md), [uberwarm](uberwarm/README.md), [uberreach-uberoutbound](uberreach-uberoutbound/README.md), [reply-closing](reply-closing/README.md), [offers-fulfilment](offers-fulfilment/README.md), [revenue-payments](revenue-payments/README.md), [revenue-constellation](revenue-constellation/README.md), [first-cash](first-cash/README.md), [prospecting-leadgen](prospecting-leadgen/README.md), [inboxes-placement](inboxes-placement/README.md), [dns-domains](dns-domains/README.md), [client-engagements](client-engagements/README.md), [distribution-os](distribution-os/README.md), [money-hunts](money-hunts/README.md).
 
@@ -194,7 +196,8 @@ Chapters: [chimera-final-boss](chimera-final-boss/README.md).
 - [ ] `r6` Close them with a one-line reason each. After r3, r5.
 - [ ] `r7` Cut the startup imports to the 18 the tests expect; keep the rest one click away. After r3. Needs a yes for: your yes, it edits CLAUDE.md.
 - [ ] `r8` Take the small safety fixes out of the October stack, one tested change at a time. After r3.
-- [ ] `r9` Pause the robot that opens a new "finite completion" issue on every push. After r5. Needs a yes for: label on issue 604.
+- [ ] `r9` Stop the robot that opens a new "finite completion" issue on every push: remove the push start from .github/workflows/uberbond-self-maintainer.yml. The pause label does not stop it. After r5.
+- [ ] `r10` Bring the two stopped GitHub programs back to life, or switch them off: let Cash Engine Lite Audits accept every healthy heartbeat answer, and give the relay worker a key it can use. Causes and proof are in book/HOW-IT-RUNS.md. After r5.
 
 **Stop rule:** Do not move source files into folders. About 3,000 import paths and 518 unmerged branches depend on where they are.
 

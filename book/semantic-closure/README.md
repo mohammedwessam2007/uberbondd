@@ -2,7 +2,7 @@
 
 A strict checker that answers one question: is this job really complete, down to its smallest part?
 
-**State:** parked as a program, used by Infinite Opus and Crown.
+**State:** parked as a program. The checker is used by Infinite Opus admin routes, and the main completion check runs in the Vercel build.
 
 ## The idea
 
@@ -10,11 +10,11 @@ A strict checker that answers one question: is this job really complete, down to
 
 ## How it works
 
-`semantic-closure-kernel.mjs` turns meaning into a stable fingerprint, runs a small fixed set of operations and checks the certificate. `canonical-execution-leaf-graph.mjs` lists the remaining pieces. `execution-leaf-continuation.mjs` lets a later session resume one piece. The digest files notice any tampering.
+`semantic-closure-kernel.mjs` turns meaning into a stable fingerprint, runs a small fixed set of operations and checks the certificate. `canonical-execution-leaf-graph.mjs` lists the remaining pieces. `execution-leaf-continuation.mjs` lets a later session resume one piece. The fingerprints notice a changed record. They have no secret key, and the checker does not know if a record is true.
 
 ## What is true today
 
-This is precise engineering with strong tests. It proves that the bookkeeping is complete, not that the work is useful.
+This is precise engineering. It proves that the bookkeeping agrees with itself, not that the records are true or the work is useful. The tests were not read.
 
 ## What is left
 
@@ -28,11 +28,12 @@ Nothing on its own. The simple version is in the finish lists: a step counts as 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs … semantic-reuse-foundry.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: semantic-test-title-evidence.mjs … terminal-realization.mjs | 2.4k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained: 63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs … semantic-recovery-surface.mjs | 8.9k |
+| [code-2.md](code-2.md) | every function explained: semantic-requirement-tribunal.mjs … terminal-realization.mjs | 3.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.4k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 109 functions and constants, 54 are explained in words, 55 only by facts read from the code (what they answer, refuse and touch).
+Of 109 functions and constants, 109 are explained in words.
 
 ## Connections
 
@@ -67,8 +68,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **semantic-enforcement-evidence.mjs** (code-1): Binds reviewed exact equivalences between law phrasings so enforcement evidence carries to semantic rows.
 - ● **semantic-isa-v2.mjs** (code-1): Defines semantic instruction set v2 and validates semantic programs.
 - ○ **semantic-recovery-surface.mjs** (code-1): Detects concrete recovery surfaces in semantic requirements.
-- ○ **semantic-requirement-tribunal.mjs** (code-1): Infers semantic requirement classes and compiles the requirement tribunal.
-- ● **semantic-reuse-foundry.mjs** (code-1): Partial evaluation, specialization verification, verified semantic e-graph with order-independent canonical identity and microcode verdicts.
+- ○ **semantic-requirement-tribunal.mjs** (code-2): Infers semantic requirement classes and compiles the requirement tribunal.
+- ● **semantic-reuse-foundry.mjs** (code-2): Partial evaluation, specialization verification, verified semantic e-graph with order-independent canonical identity and microcode verdicts.
 - ○ **semantic-test-title-evidence.mjs** (code-2): Recognizes hostile and recovery test titles already bound to requirement rows.
 - ○ **sovereign-cut-set-audit.mjs** (code-2): Compiles audit of sovereign cut IDs by cut class.
 - ○ **terminal-convergence-adjudicator.mjs** (code-2): Selects verified survivors and adjudicates a frozen gate.

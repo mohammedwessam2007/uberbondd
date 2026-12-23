@@ -48,7 +48,7 @@ The relay only passes text. It calls no model and no customer. The GitHub routes
 
 ## What starts by itself
 
-The workflow `agent-relay-worker.yml` runs every hour and when an issue gets the relay label. It runs tests only. It cannot push or merge.
+The workflow `agent-relay-worker.yml` runs every hour and when an issue gets the relay label. It runs tests only. It cannot push or merge. **GitHub's history shows no good run at all** (checked 23 December 2026): the automatic GitHub key may not ask "who am I", so the worker refuses to take a task.
 
 ## Watch out
 

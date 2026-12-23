@@ -10,11 +10,11 @@ A model may suggest anything. Before something is sent, paid or deleted, a small
 
 ## How it works
 
-`kernel.mjs` checks an action together with its evidence and approvals and issues a signed receipt. `canonical.mjs` turns data into one exact form so a signature can be trusted. `recursive-revocation-graph.mjs` cancels a permission and everything that was derived from it. `external-effect-adapter.mjs` defines how any provider is called: prepare, send, reconcile. `outbound-admission.mjs` uses the gate for email.
+`kernel.mjs` checks an action together with its evidence and approvals. Its receipts carry a hash, not a signature. `canonical.mjs` turns data into one exact form so a signature can be trusted. `recursive-revocation-graph.mjs` cancels a permission and everything that was derived from it. `external-effect-adapter.mjs` defines how any provider is called: prepare, send, reconcile. `outbound-admission.mjs` only observes email sends; the gate that can allow one is `outreach-consequence-admission.mjs`. [deep.md](deep.md) explains the three gates.
 
 ## What is true today
 
-Version 9 is real and wired into the email path as a last gate. It is switched off by default (`OUTBOUND_V9_ADMISSION_REQUIRED`); switched on without a policy, it blocks every send. Around two thirds of the modules are earlier experiments with names such as "institution cells" and "mission markets", and nothing starts them.
+Version 9 is real and wired into the email path, but with the default settings it stops nothing. One setting (`OUTBOUND_V9_ADMISSION_REQUIRED`) turns on the kernel check; the running app gives it no policy, so it then blocks every send. Another (`OUTBOUND_USE_EFFECT_ADAPTER`) turns on a separate outreach approval gate. Around two thirds of the modules are earlier experiments with names such as "institution cells" and "mission markets", and nothing starts them.
 
 ## What is left
 
@@ -32,15 +32,17 @@ Keep version 9. It could become a product on its own: a receipt that proves an a
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: authority-transition-ledger.mjs … external-effect-execution-store.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: external-effect-recovery.mjs … postal-sender-evidence-consumer.mjs | 8.9k |
-| [code-3.md](code-3.md) | every function explained: postal-webhook-evidence.mjs … 011_omnia_v9_external_effect_executions.sql | 8.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
+| [code-1.md](code-1.md) | every function explained: authority-transition-ledger.mjs … external-effect-dispatcher.mjs | 8.7k |
+| [code-2.md](code-2.md) | every function explained: external-effect-evidence-store.mjs … outreach-consequence-admission.mjs | 8.3k |
+| [code-3.md](code-3.md) | every function explained: owner-review.mjs … shadow-approval.mjs | 8.3k |
+| [code-4.md](code-4.md) | every function explained: v7-frontier-state.mjs … 011_omnia_v9_external_effect_executions.sql | 3.0k |
 | [tests-1.md](tests-1.md) | what the tests promise: consequence-boundary.test.mjs … postal-effect-adapter.test.mjs | 9.0k |
 | [tests-2.md](tests-2.md) | what the tests promise: postal-ragnarok-hardening.test.mjs … v7-generator-falsification.test.mjs | 1.5k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.4k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 257 functions and constants, 145 are explained in words, 82 only by facts read from the code (what they answer, refuse and touch) and 30 only by name, so open the source for those.
+Of 257 functions and constants, 257 are explained in words.
 
 ## Connections
 
@@ -72,8 +74,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **execution-receipt-store.mjs** (code-1): Store for OMNIA V9 execution receipts.
 - ● **external-effect-adapter.mjs** (code-1): Provider-neutral external effect adapter contract: prepare, dispatch, reconcile, classifyOutcome.
 - ● **external-effect-dispatcher.mjs** (code-1): Safe dispatch: persist PREPARED intent, commit DISPATCHING before I/O, dispatch, classify; kill switch and crash points; uncertainty never retries.
-- **external-effect-evidence-store.mjs** (code-1): Append-only provider evidence store keeping contradictions for owner review.
-- **external-effect-execution-store.mjs** (code-1): Postgres execution store with business-key uniqueness, trigger-guarded transitions and optimistic concurrency.
+- **external-effect-evidence-store.mjs** (code-2): Append-only provider evidence store keeping contradictions for owner review.
+- **external-effect-execution-store.mjs** (code-2): Postgres execution store with business-key uniqueness, trigger-guarded transitions and optimistic concurrency.
 - **external-effect-recovery.mjs** (code-2): Reconciles RECONCILING executions into one of six recovery actions using provider evidence.
 - **external-effect-state-machine.mjs** (code-2): Execution state model and legal transitions mirrored by a migration trigger.
 - ● **final-admission-shadow.mjs** (code-2): Builds outbound shadow context and observes V9 final admission in compare mode only.
@@ -87,11 +89,11 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **outbound-consequence-gate.mjs** (code-2): Builds immutable hashed outbound payload envelope and fail-closed enforcement of authoritative hook before Gmail call.
 - **outbound-shadow.mjs** (code-2): Builds shadow artifacts for an outbound send and evaluates them through the V9 kernel.
 - ● **outreach-consequence-admission.mjs** (code-2): Final outreach consequence gate limiting Gmail/Postal to solicited or consented contacts with HMAC approval over exact payload digest.
-- **owner-review.mjs** (code-2): Builds compact owner exception packets for unresolved V9 cases and applies owner responses with expiry.
-- **persistent-admission.mjs** (code-2): Persists an admission decision and reserves it via the proof store before an effect.
-- **policy-bundle.mjs** (code-2): Builds a canonical policy bundle with PolicyBundleError for V9 policy evaluation.
-- ● **postal-effect-adapter.mjs** (code-2): Postal mail server effect adapter mapping Postal statuses, HTTPS-only config and provider effect identity.
-- ● **postal-sender-evidence-consumer.mjs** (code-2): Consumes Postal DNS error evidence to pause sender inboxes; cannot establish readiness or unpause.
+- **owner-review.mjs** (code-3): Builds compact owner exception packets for unresolved V9 cases and applies owner responses with expiry.
+- **persistent-admission.mjs** (code-3): Persists an admission decision and reserves it via the proof store before an effect.
+- **policy-bundle.mjs** (code-3): Builds a canonical policy bundle with PolicyBundleError for V9 policy evaluation.
+- ● **postal-effect-adapter.mjs** (code-3): Postal mail server effect adapter mapping Postal statuses, HTTPS-only config and provider effect identity.
+- ● **postal-sender-evidence-consumer.mjs** (code-3): Consumes Postal DNS error evidence to pause sender inboxes; cannot establish readiness or unpause.
 - ● **postal-webhook-evidence.mjs** (code-3): Verifies Postal webhook signatures, normalizes events and derives monotonic current state.
 - ● **postal-webhook-ledger.mjs** (code-3): Memory and Postgres Postal webhook ledgers plus reconciliation lookup.
 - **pre-effect-authority-reconciler.mjs** (code-3): Reconciles authority just before an effect using kernel, execution-receipt shadow, authorization-bound receipt and authority transition ledger.
@@ -105,13 +107,13 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **robust-minimax-strategy.mjs** (code-3): Selects a strategy minimizing maximum regret across scenarios.
 - ● **schema.mjs** (code-3): Closed-record validators and enumerations for V9 intents, approvals, evidence origins, epistemic relations, lifecycle flags and receipts.
 - **shadow-approval.mjs** (code-3): Issues, revokes and resolves shadow approvals; guarantee that they never become production authority is that only reality-shadow evaluation calls the resolver.
-- ○ **v7-frontier-state.mjs** (code-3): Computation for frontier artifacts: baselines marked LIVE or RECORDED with contradictions surfaced, mission DAG and effort allocation.
-- ○ **v7-gap-ledger.mjs** (code-3): Gap ledger where each open gap owns an executable check (filesystem, doctor, git) that decides its status; classifies gaps as SOFTWARE vs named external facts.
-- ○ **constitutional-market-status.mjs** (code-3): Exercises OMNIA constitutional primitives: authority attenuation, recursive revocation, proof DAG, institution cells, founder exception market, minimax strategy.
-- **005_omnia_v9_proof_store.sql** (code-3): Migration creating OMNIA V9 content-addressed object and revocation tables.
-- **006_omnia_v9_execution_receipt_uniqueness.sql** (code-3): Migration binding one execution receipt per reservation with pre-effect digests.
-- **007_omnia_v9_authorization_bound_receipts.sql** (code-3): Migration linking execution receipts to authorization decisions, policy and constitution digests.
-- **008_omnia_v9_authority_transition_ledger.sql** (code-3): Migration creating hash-chained OMNIA V9 authority transition event ledger.
-- **009_omnia_v9_shadow_approval_registry.sql** (code-3): Migration for shadow-only approval registry that structurally cannot grant authority.
-- **010_omnia_v9_canary_null_receipts.sql** (code-3): Migration for null-sink canary receipts with one receipt per reservation.
-- **011_omnia_v9_external_effect_executions.sql** (code-3): Migration for OMNIA V9 external-effect execution objects and hash-chained transitions for crash recovery.
+- ○ **v7-frontier-state.mjs** (code-4): Computation for frontier artifacts: baselines marked LIVE or RECORDED with contradictions surfaced, mission DAG and effort allocation.
+- ○ **v7-gap-ledger.mjs** (code-4): Gap ledger where each open gap owns an executable check (filesystem, doctor, git) that decides its status; classifies gaps as SOFTWARE vs named external facts.
+- ○ **constitutional-market-status.mjs** (code-4): Exercises OMNIA constitutional primitives: authority attenuation, recursive revocation, proof DAG, institution cells, founder exception market, minimax strategy.
+- **005_omnia_v9_proof_store.sql** (code-4): Migration creating OMNIA V9 content-addressed object and revocation tables.
+- **006_omnia_v9_execution_receipt_uniqueness.sql** (code-4): Migration binding one execution receipt per reservation with pre-effect digests.
+- **007_omnia_v9_authorization_bound_receipts.sql** (code-4): Migration linking execution receipts to authorization decisions, policy and constitution digests.
+- **008_omnia_v9_authority_transition_ledger.sql** (code-4): Migration creating hash-chained OMNIA V9 authority transition event ledger.
+- **009_omnia_v9_shadow_approval_registry.sql** (code-4): Migration for shadow-only approval registry that structurally cannot grant authority.
+- **010_omnia_v9_canary_null_receipts.sql** (code-4): Migration for null-sink canary receipts with one receipt per reservation.
+- **011_omnia_v9_external_effect_executions.sql** (code-4): Migration for OMNIA V9 external-effect execution objects and hash-chained transitions for crash recovery.

@@ -13,10 +13,10 @@ Provider/source adapter manifests recording purpose, terms, rate limits, retenti
 _162 lines · runs in the server or worker · tested by adapter-capital.test.mjs, commercial-first-payment-packet.test.mjs_
 
 - `ADAPTER_CONTRACT_POLICY_VERSION` (line 9) = "adapter-contract-1.0.0".
-- `compileAdapterManifest({ adapterId, sourceKind, termsUrl, purpose, allowedFields, capabilities, rateLimit, creditModel, retentionDays, authStatus, killSwitch, date })` (line 55): Builds adapter manifest. _Answers:_ MANIFEST_ONLY. _Reason codes and errors:_ adapter-id-required, source-kind-required, terms-url-required, purpose-required, allowed-fields-required, kill-switch-must-default-on.
-- `evaluateAdapterAccess({ manifest, authorizationReceipt, date })` (line 96): Judges adapter access. _Answers:_ DRY_RUN_ONLY, OWNER_AUTHORIZED_REVIEW_REQUIRED, EXTERNAL_PROOF_REQUIRED. _Reason codes and errors:_ valid-adapter-manifest-required, adapter-kill-switch-required, owner-authorized-access-required, authorization-receipt-required.
-- `prepareAdapterDryRun({ manifest, candidates, maxCandidates, date })` (line 119): Prepares adapter dry run. _Answers:_ NOT_FETCHED, DRY_RUN_PREPARED. _Reason codes and errors:_ valid-adapter-manifest-required, candidates-array-required.
-- `logAdapterContractReceipt(store, type, detail)` (line 146): _Touches:_ the database (log).
+- `compileAdapterManifest({ adapterId, sourceKind, termsUrl, purpose, allowedFields, capabilities, rateLimit, creditModel, retentionDays, authStatus, killSwitch, date })` (line 55): Records a data source's terms, purpose, allowed fields and kill switch. It connects to nothing. _Answers:_ MANIFEST_ONLY. _Reason codes and errors:_ adapter-id-required, source-kind-required, terms-url-required, purpose-required, allowed-fields-required, kill-switch-must-default-on.
+- `evaluateAdapterAccess({ manifest, authorizationReceipt, date })` (line 96): Says dry run only unless an owner authorization is recorded. Even then it asks for review. _Answers:_ DRY_RUN_ONLY, OWNER_AUTHORIZED_REVIEW_REQUIRED, EXTERNAL_PROOF_REQUIRED. _Reason codes and errors:_ valid-adapter-manifest-required, adapter-kill-switch-required, owner-authorized-access-required, authorization-receipt-required.
+- `prepareAdapterDryRun({ manifest, candidates, maxCandidates, date })` (line 119): Lists up to 100 candidates as not fetched, with a hash of each. _Answers:_ NOT_FETCHED, DRY_RUN_PREPARED. _Reason codes and errors:_ valid-adapter-manifest-required, candidates-array-required.
+- `logAdapterContractReceipt(store, type, detail)` (line 146): Saves a short record of the above in the store. _Touches:_ the database (log).
 - Inner helpers: `atDate`, `digest`, `text`, `strings`, `failed`, `validHttpUrl`.
 
 ## [`src/deploy-restart-recovery-receipt.mjs`](../../src/deploy-restart-recovery-receipt.mjs)
@@ -26,9 +26,9 @@ Compiles and integrity-verifies a receipt recording a deployment restart and rec
 _87 lines · runs from a command · tested by deploy-restart-recovery-receipt.test.mjs, provider-neutral-runtime-acceptance.test.mjs, runtime-proof-ingestion.test.mjs_
 
 - `DEPLOY_RESTART_RECOVERY_RECEIPT_VERSION` (line 3) = "uberbond.deploy-restart-recovery.v1.2".
-- `restartRecoveryReceiptPreimage(receipt)` (line 15): _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, environment, observed, commands, noDuplicateEffectClaim (+2 more).
+- `restartRecoveryReceiptPreimage(receipt)` (line 15): Lists the fields that the restart receipt's hash covers. _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, environment, observed, commands, noDuplicateEffectClaim (+2 more).
 - `verifyRestartRecoveryReceiptIntegrity(receipt)` (line 31): Checks restart recovery receipt integrity.
-- `compileRestartRecoveryReceipt(input)` (line 50): Builds restart recovery receipt. _Answers:_ RESTART_RECOVERY_REHEARSAL_PASSED, RESTART_RECOVERY_REHEARSAL_REFUSED, NOT_PROVEN. _Reason codes and errors:_ exact-source-commit-required, real-postgres-environment-required, abrupt-worker-termination-not-observed, exactly-one-replay-safe-recovery-required, exactly-one-replacement-claim-required, uncertain-reconcile-work-must-dead-letter, uncertain-reconcile-work-must-not-replay (+2 more).
+- `compileRestartRecoveryReceipt(input)` (line 50): Builds a passed receipt only when the reported crash and recovery results show safe work redone once and doubtful work not repeated. _Answers:_ RESTART_RECOVERY_REHEARSAL_PASSED, RESTART_RECOVERY_REHEARSAL_REFUSED, NOT_PROVEN. _Reason codes and errors:_ exact-source-commit-required, real-postgres-environment-required, abrupt-worker-termination-not-observed, exactly-one-replay-safe-recovery-required, exactly-one-replacement-claim-required, uncertain-reconcile-work-must-dead-letter, uncertain-reconcile-work-must-not-replay (+2 more).
 - Inner helpers: `text`, `bool`, `int`, `digest`, `exactKeys`.
 
 ## [`src/provider-adapter-contract.mjs`](../../src/provider-adapter-contract.mjs)
@@ -55,7 +55,7 @@ Verifies provider-neutral runtime acceptance from transition receipts, attestati
 _75 lines · runs from a command · tested by provider-neutral-runtime-acceptance.test.mjs_
 
 - `PROVIDER_NEUTRAL_RUNTIME_ACCEPTANCE_VERSION` (line 6) = "uberbond.provider-neutral-runtime-acceptance.v1.4".
-- `verifyProviderNeutralRuntimeAcceptance(input)` (line 14): Checks provider neutral runtime acceptance. _Answers:_ NAMED_RUNTIME_VERIFIED_WITHIN_REHEARSED_SCOPE, BACKUP_RESTORE_AND_RESTART_REHEARSED, AUTHENTICATED_READ_ONLY__PRIVATE_LIFE_STATE_NOT_EXPOSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ exact-source-commit-required, host-image-digest-must-be-sha256, host-config-digest-must-be-sha256, host-data-schema-digest-must-be-sha256, host-source-commit-mismatch, authenticated-host-health-required, independently-verified-postgres-restore-required (+30 more). _Uses:_ verifyRuntimeTransitionReceiptIntegrity, runtimeTransitionIdentityEquivalent, verifyRuntimeEvidenceAttestation, verifyFounderOpsRuntimeProbeReceiptIntegrity, verifyRestartRecoveryReceiptIntegrity. _Touches:_ settings (UBERBOND_RUNTIME_EVIDENCE_PUBLIC_KEY_PEM).
+- `verifyProviderNeutralRuntimeAcceptance(input)` (line 14): Accepts a host only with matching restore, restart, cutover, provider loss and health records plus a signed attestation from a trusted key. _Answers:_ NAMED_RUNTIME_VERIFIED_WITHIN_REHEARSED_SCOPE, BACKUP_RESTORE_AND_RESTART_REHEARSED, AUTHENTICATED_READ_ONLY__PRIVATE_LIFE_STATE_NOT_EXPOSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ exact-source-commit-required, host-image-digest-must-be-sha256, host-config-digest-must-be-sha256, host-data-schema-digest-must-be-sha256, host-source-commit-mismatch, authenticated-host-health-required, independently-verified-postgres-restore-required (+30 more). _Uses:_ verifyRuntimeTransitionReceiptIntegrity, runtimeTransitionIdentityEquivalent, verifyRuntimeEvidenceAttestation, verifyFounderOpsRuntimeProbeReceiptIntegrity, verifyRestartRecoveryReceiptIntegrity. _Touches:_ settings (UBERBOND_RUNTIME_EVIDENCE_PUBLIC_KEY_PEM).
 - Inner helpers: `text`, `uniq`, `fail`.
 
 ## [`src/runtime-transition-receipts.mjs`](../../src/runtime-transition-receipts.mjs)
@@ -66,12 +66,12 @@ _220 lines · runs from a command · tested by provider-neutral-runtime-acceptan
 
 - `RUNTIME_TRANSITION_RECEIPTS_VERSION` (line 3) = "uberbond.runtime-transition-receipts.v2".
 - `RUNTIME_TRANSITION_OBSERVER_VERSION` (line 4) = "uberbond.runtime-transition-observer-receipt.v1".
-- `compileDurableWorkloadAssertion(input)` (line 51): Builds durable workload assertion. _Answers:_ DURABLE_WORKLOAD. _Reason codes and errors:_ workload-id-required, sha256-state-digests-required, workload-state-must-survive-restart, restart-must-be-asserted, replacement-worker-must-be-asserted, persisted-across-restart-required, zero-duplicate-external-effects-required (+5 more).
-- `compileCutoverRollbackAssertion(input)` (line 69): Builds cutover rollback assertion. _Answers:_ CUTOVER_ROLLBACK. _Reason codes and errors:_ distinct-cutover-runtime-identities-required, asserted-runtime-must-be-cutover-target, successful-cutover-must-be-asserted, bounded-workload-on-target-required, successful-rollback-rehearsal-required, rollback-must-return-to-source-runtime, zero-duplicate-external-effects-required (+5 more).
-- `compileProviderLossAssertion(input)` (line 86): Builds provider loss assertion. _Answers:_ PROVIDER_LOSS. _Reason codes and errors:_ distinct-provider-boundary-required, continuity-manifest-digest-required, primary-provider-unavailability-must-be-asserted, alternate-provider-restore-required, bounded-workload-on-alternate-required, recovery-must-not-use-failed-provider, zero-duplicate-external-effects-required (+5 more).
-- `runtimeTransitionObserverReceiptPreimage(receipt)` (line 104): _Answers:_ RUNTIME_TRANSITION_OBSERVER_EXECUTED.
+- `compileDurableWorkloadAssertion(input)` (line 51): Turns a claim that work survived a restart into a record marked as unverified. _Answers:_ DURABLE_WORKLOAD. _Reason codes and errors:_ workload-id-required, sha256-state-digests-required, workload-state-must-survive-restart, restart-must-be-asserted, replacement-worker-must-be-asserted, persisted-across-restart-required, zero-duplicate-external-effects-required (+5 more).
+- `compileCutoverRollbackAssertion(input)` (line 69): Turns a claim that a move and a move back worked into a record marked as unverified. _Answers:_ CUTOVER_ROLLBACK. _Reason codes and errors:_ distinct-cutover-runtime-identities-required, asserted-runtime-must-be-cutover-target, successful-cutover-must-be-asserted, bounded-workload-on-target-required, successful-rollback-rehearsal-required, rollback-must-return-to-source-runtime, zero-duplicate-external-effects-required (+5 more).
+- `compileProviderLossAssertion(input)` (line 86): Turns a claim that work recovered at a second provider into a record marked as unverified. _Answers:_ PROVIDER_LOSS. _Reason codes and errors:_ distinct-provider-boundary-required, continuity-manifest-digest-required, primary-provider-unavailability-must-be-asserted, alternate-provider-restore-required, bounded-workload-on-alternate-required, recovery-must-not-use-failed-provider, zero-duplicate-external-effects-required (+5 more).
+- `runtimeTransitionObserverReceiptPreimage(receipt)` (line 104): Lists the fields hashed in the observer's receipt. _Answers:_ RUNTIME_TRANSITION_OBSERVER_EXECUTED.
 - `verifyRuntimeTransitionObserverReceipt(receipt, assertion)` (line 124): Checks runtime transition observer receipt.
-- `runtimeTransitionObservedReceiptPreimage(receipt, kind)` (line 155): _Gives back:_ manifestDigest, failedProvider, alternateProvider, primaryUnavailable, alternateRestoreSucceeded, boundedWorkloadSucceeded, recoveryUsedPrimaryProvider, duplicateExternalEffects, uncertainEffectBlindReplayObserved.
+- `runtimeTransitionObservedReceiptPreimage(receipt, kind)` (line 155): Lists the fields hashed in an observed receipt, by kind. _Gives back:_ manifestDigest, failedProvider, alternateProvider, primaryUnavailable, alternateRestoreSucceeded, boundedWorkloadSucceeded, recoveryUsedPrimaryProvider, duplicateExternalEffects, uncertainEffectBlindReplayObserved.
 - `verifyRuntimeTransitionReceiptIntegrity(receipt, kind)` (line 199): Checks runtime transition receipt integrity.
 - `runtimeTransitionIdentityEquivalent(a, b)` (line 219): In code: `Boolean(identityKey(a)&&identityKey(a)===identityKey(b))`
 - Inner helpers: `text`, `uniq`, `digest`, `fail`, `identityKey`, `distinctIdentity`, `validDate`, `commonAssertion`, `assertionBase`, `finalizeAssertion`, `observedCore`, `observedSemanticsMatchAssertion`.
@@ -83,9 +83,9 @@ Compiles and verifies integrity of source repository host receipts. **For:** evi
 _61 lines · runs from a command · tested by runtime-proof-ingestion.test.mjs_
 
 - `SOURCE_REPOSITORY_HOST_RECEIPT_VERSION` (line 3) = "uberbond.source-repository-host.v1".
-- `sourceRepositoryHostReceiptPreimage(receipt)` (line 15): _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, commands, businessEffectAuthority, externalEffectAuthority (+1 more).
+- `sourceRepositoryHostReceiptPreimage(receipt)` (line 15): Lists the fields that the source copy receipt's hash covers. _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, commands, businessEffectAuthority, externalEffectAuthority (+1 more).
 - `verifySourceRepositoryHostReceiptIntegrity(receipt)` (line 19): Checks source repository host receipt integrity.
-- `compileSourceRepositoryHostReceipt(input)` (line 33): Builds source repository host receipt. _Answers:_ SOURCE_REPOSITORY_HOST_REHEARSAL_PASSED, SOURCE_REPOSITORY_HOST_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-source-commit-required, named-primary-and-independent-hosts-required, independent-host-must-differ-from-primary-host, git-bundle-digest-required, byte-identical-git-tree-restore-required, restored-commit-must-match-exact-source, source-export-must-succeed (+7 more).
+- `compileSourceRepositoryHostReceipt(input)` (line 33): Passes when the reported copy of the code on a second host has the same file tree and runs. _Answers:_ SOURCE_REPOSITORY_HOST_REHEARSAL_PASSED, SOURCE_REPOSITORY_HOST_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-source-commit-required, named-primary-and-independent-hosts-required, independent-host-must-differ-from-primary-host, git-bundle-digest-required, byte-identical-git-tree-restore-required, restored-commit-must-match-exact-source, source-export-must-succeed (+7 more).
 - Inner helpers: `digest`, `exactKeys`, `text`, `int`.
 
 ## [`src/web-runtime-host-receipt.mjs`](../../src/web-runtime-host-receipt.mjs)
@@ -95,9 +95,9 @@ Compiles and integrity-checks a receipt that an exact source release booted heal
 _49 lines · runs from a command · tested by runtime-proof-ingestion.test.mjs_
 
 - `WEB_RUNTIME_HOST_RECEIPT_VERSION` (line 3) = "uberbond.web-runtime-host.v1".
-- `webRuntimeHostReceiptPreimage(receipt)` (line 13): _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, command, businessEffectAuthority, externalEffectAuthority (+1 more).
+- `webRuntimeHostReceiptPreimage(receipt)` (line 13): Lists the fields that the web host receipt's hash covers. _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, command, businessEffectAuthority, externalEffectAuthority (+1 more).
 - `verifyWebRuntimeHostReceiptIntegrity(receipt)` (line 15): Checks web runtime host receipt integrity.
-- `compileWebRuntimeHostReceipt(input)` (line 27): Builds web runtime host receipt. _Answers:_ WEB_RUNTIME_HOST_REHEARSAL_PASSED, WEB_RUNTIME_HOST_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-source-commit-required, named-primary-and-independent-hosts-required, independent-host-must-differ-from-primary-host, healthy-http-runtime-required, web-process-role-required, health-state-binding-required, external-distribution-must-remain-disabled (+5 more).
+- `compileWebRuntimeHostReceipt(input)` (line 27): Passes when the reported second web host was healthy, isolated, sent nothing and shut down. _Answers:_ WEB_RUNTIME_HOST_REHEARSAL_PASSED, WEB_RUNTIME_HOST_REHEARSAL_REFUSED. _Reason codes and errors:_ exact-source-commit-required, named-primary-and-independent-hosts-required, independent-host-must-differ-from-primary-host, healthy-http-runtime-required, web-process-role-required, health-state-binding-required, external-distribution-must-remain-disabled (+5 more).
 - Inner helpers: `digest`, `exactKeys`, `text`.
 
 ## [`scripts/provider-neutral-backend-doctor.mjs`](../../scripts/provider-neutral-backend-doctor.mjs)
@@ -106,7 +106,7 @@ Inspects provider-neutral backend entrypoint ensuring wrappers never bypass cano
 
 _105 lines · runs from a command · tested by provider-neutral-backend-doctor.test.mjs_
 
-- `inspectPortableBackend({ repoRoot, env })` (line 48): Looks at portable backend. _Answers:_ REFUSED, READY_FOR_HOST_REHEARSAL. _Reason codes and errors:_ required-runtime-file-missing, compose-contract-incomplete, portable-service-contract-incomplete, deployment-environment-incomplete, canonical-server-facade-not-composed, server-core-direct-entrypoint-bypass, portable-auth-boundary-bypassed (+1 more). _Uses:_ validateStartupConfig. _Touches:_ files (reads); settings (APP_BASE_URL, POSTGRES_PASSWORD, ADMIN_TOKEN).
+- `inspectPortableBackend({ repoRoot, env })` (line 48): Reads the Compose file and four required settings and checks startup rules. It starts no server. _Answers:_ REFUSED, READY_FOR_HOST_REHEARSAL. _Reason codes and errors:_ required-runtime-file-missing, compose-contract-incomplete, portable-service-contract-incomplete, deployment-environment-incomplete, canonical-server-facade-not-composed, server-core-direct-entrypoint-bypass, portable-auth-boundary-bypassed (+1 more). _Uses:_ validateStartupConfig. _Touches:_ files (reads); settings (APP_BASE_URL, POSTGRES_PASSWORD, ADMIN_TOKEN).
 - Inner helpers: `serviceBlock`, `inspectServiceContracts`.
 
 ## [`scripts/render-temp-build-bypass.cjs`](../../scripts/render-temp-build-bypass.cjs)
@@ -133,9 +133,9 @@ _133 lines · runs from a command · tested by vercel-immutable-install-contract
 
 - `VERCEL_IMMUTABLE_INSTALL_VERSION` (line 6) = "uberbond.vercel-immutable-install.v1".
 - `parsePorcelainPaths(output)` (line 10): Parses porcelain paths. In code: `String(output) .split(/\r?\n/) .filter(Boolean) .map(line => line.slice(3).trim()) .filter(Boolean) .sort()`
-- `packageTruthDirt({ cwd })` (line 19): _Touches:_ another program.
-- `compileVercelImmutableInstallPlan({ cwd })` (line 35): Builds vercel immutable install plan. _Answers:_ TRACKED_PACKAGE_TRUTH_MUST_BE_CLEAN_BEFORE_AND_AFTER_INSTALL.
-- `executeVercelImmutableInstall({ cwd })` (line 45): Runs vercel immutable install. _Answers:_ VERCEL_IMMUTABLE_INSTALL_REFUSED, VERCEL_IMMUTABLE_INSTALL_FAILED, VERCEL_IMMUTABLE_INSTALL_PASSED, DEPENDENCY_INSTALL_ONLY. _Reason codes and errors:_ git-package-truth-status-required, package-truth-dirty-before-install, npm-ci-failed-to-start, npm-ci-nonzero, git-package-truth-status-required-after-install, package-truth-mutated-by-install. _Touches:_ another program.
+- `packageTruthDirt({ cwd })` (line 19): Lists whether the two package files differ from git. _Touches:_ another program.
+- `compileVercelImmutableInstallPlan({ cwd })` (line 35): States the install command and that the package files must stay unchanged. _Answers:_ TRACKED_PACKAGE_TRUTH_MUST_BE_CLEAN_BEFORE_AND_AFTER_INSTALL.
+- `executeVercelImmutableInstall({ cwd })` (line 45): Runs npm ci on Vercel and fails when the package files change. _Answers:_ VERCEL_IMMUTABLE_INSTALL_REFUSED, VERCEL_IMMUTABLE_INSTALL_FAILED, VERCEL_IMMUTABLE_INSTALL_PASSED, DEPENDENCY_INSTALL_ONLY. _Reason codes and errors:_ git-package-truth-status-required, package-truth-dirty-before-install, npm-ci-failed-to-start, npm-ci-nonzero, git-package-truth-status-required-after-install, package-truth-mutated-by-install. _Touches:_ another program.
 
 ## [`scripts/web-runtime-host-drill.mjs`](../../scripts/web-runtime-host-drill.mjs)
 

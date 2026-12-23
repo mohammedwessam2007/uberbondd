@@ -4,6 +4,30 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/jev-tensor-one-shot-live-canary.mjs`](../../scripts/jev-tensor-one-shot-live-canary.mjs)
+
+One-shot live Jev tensor canary with max USD and synthetic routine/moderate/exceptional requests; unknown cost requires reconciliation not retry. **For:** one bounded paid Jev tensor test.
+
+_148 lines · runs in the server or worker · tested by jev-tensor-one-shot-live-canary.test.mjs, jev-tensor-provider-metadata-readback.test.mjs_
+
+- `JEV_TENSOR_CANARY_KEY` (line 4) = "ubermindJevTensorOneShotCanary20261008V1".
+- `JEV_TENSOR_CANARY_MAX_USD` (line 5) is worked out when the module loads.
+- `JEV_TENSOR_CANARY_SCHEMA` (line 6) = "uberbond.jev-tensor-one-shot-provider-proof.v1".
+- `JEV_TENSOR_SYNTHETIC_CANARY_REQUESTS` (line 21) is a list of 2.
+- `runJevTensorOneShotCanary({ store, apiKey, paidAuthorization, marketSnapshot, serviceFactory, fetchImpl, clock })` (line 71): Exactly one invoice-bearing tensor canary attempt. Persist claim before crossing provider boundary; unknown response or cost requires reconciliation, NEVER a silent retry. Optional injected serviceFactory is for mock-only tests. _Answers:_ JEV_TENSOR_CANARY_NOT_AUTHORIZED_NO_DISPATCH, JEV_TENSOR_CANARY_COMPILER_REFUSED, CLAIMED_NO_AUTOMATIC_RETRY, JEV_TENSOR_CANARY_DISPATCH_UNCERTAIN_NO_RETRY, JEV_TENSOR_LIVE_PROVIDER_FANOUT_CONFIRMED_SHADOW_ONLY, JEV_TENSOR_CANARY_RECONCILIATION_REQUIRED_NO_RETRY. _Reason codes and errors:_ jev-tensor-canary-durable-store-required. _Uses:_ redactSecrets. _Touches:_ the database (transaction).
+- Inner helpers: `safeView`.
+
+## [`scripts/jev-tensor-provider-metadata-readback.mjs`](../../scripts/jev-tensor-provider-metadata-readback.mjs)
+
+Reads provider billing metadata for the Jev tensor canary at integer microdollar precision. **For:** reconcile Jev canary billing.
+
+_76 lines · runs in the server or worker · tested by jev-tensor-provider-metadata-readback.test.mjs_
+
+- `JEV_TENSOR_METADATA_KEY` (line 3) = "ubermindJevTensorProviderMetadata20261008V1".
+- `JEV_TENSOR_METADATA_SCHEMA` (line 4) = "uberbond.jev-tensor-generation-readback.v1".
+- `readJevTensorProviderBilling({ store, apiKey, fetchImpl, clock })` (line 26): Asks OpenRouter for the billing record of the earlier test call and compares the cost. No model call. _Answers:_ JEV_TENSOR_PROVIDER_BILLING_METADATA_CONFIRMED, JEV_TENSOR_METADATA_ORIGINAL_PROVIDER_ID_UNAVAILABLE, JEV_TENSOR_METADATA_CREDENTIAL_REQUIRED, JEV_TENSOR_PROVIDER_METADATA_HTTP_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_NETWORK_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_IDENTITY_OR_COST_REFUSED, JEV_TENSOR_PROVIDER_METADATA_COST_MISMATCH. _Reason codes and errors:_ jev-metadata-durable-store-required. _Touches:_ the network; the database (transaction).
+- Inner helpers: `view`.
+
 ## [`scripts/record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs)
 
 Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. **For:** evidence of zero-spend Oracle host activation.

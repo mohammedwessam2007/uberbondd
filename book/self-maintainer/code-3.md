@@ -4,6 +4,46 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`.github/workflows/runtime/self-maintainer-proposal-api.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-api.mjs)
+
+OIDC-verified HTTP handler combining context selector, model wrapper, free profile and proposal contract to produce change proposals. **For:** serve self-maintainer proposal requests.
+
+_256 lines · runs in the server or worker · tested by self-maintainer-free-proposal-api.test.mjs, self-maintainer-proposal-api.test.mjs_
+
+The web endpoint that asks a model for a change.
+
+- `SELF_MAINTAINER_PROPOSAL_API_POLICY_VERSION` (line 16) = "self-maintainer-proposal-api-1.3.0".
+- `createSelfMaintainerProposalApiHandler({ env, fetchImpl, verifyOidc, executorFactory, providerReadiness, date })` (line 118): Accepts only a signed workflow identity, then lets the model choose files or propose edits. _Answers:_ PROPOSE, FACTORY_REFUSED, SELECT_CONTEXT, COMPLETED, UNCERTAIN, CONTEXT_NOT_SELECTED, PROPOSAL_NOT_PRODUCED. _Reason codes and errors:_ post-required, request-body-too-large, proposal-stage-invalid, exact-request-sha-required, task-request-sha-mismatch, valid-task-compute-budget-required, self-maintainer-zero-cent-budget-required (+8 more). _Uses:_ createModelExecutorFactory, describeProviderReadiness, createSelfMaintainerProposalModelWrapper, createSelfMaintainerContextSelector, selfMaintainerProposalTaskReasons, SELF_MAINTAINER_FREE_AI_GATEWAY_PROFILE, selfMaintainerFreeAiRuntimeEnv (+2 more).
+- Inner helpers: `zeroEffects`, `text`, `failure`, `sendJson`, `bearer`, `readBody`, `budgetFor`, `readyProviderNames`, `workerFor`, `publicReadiness`.
+
+## [`.github/workflows/runtime/self-maintainer-proposal-contract.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-contract.mjs)
+
+Defines proposal task eligibility, raw proposal schema and compiler turning worker output into a contract-checked result. **For:** validate self-maintainer proposal shape.
+
+_295 lines · runs in the server or worker · tested by self-maintainer-proposal-contract.test.mjs, self-maintainer-proposal-self-protection.test.mjs_
+
+The fixed shape of a model proposal.
+
+- `SELF_MAINTAINER_PROPOSAL_POLICY_VERSION` (line 5) = "self-maintainer-proposal-1.2.0".
+- `SELF_MAINTAINER_PROPOSAL_PROFILE` (line 6) = "SELF_MAINTAINER_PROPOSAL".
+- `selfMaintainerProposalTaskReasons(task)` (line 65): Lists why a task is not a valid self-maintenance task. _Reason codes and errors:_ self-maintainer-task-identity-required, uberbond-max-council-controller, self-maintainer-origin-required, claude-code, self-maintainer-target-agent-required, self-maintainer-local-preparation-only, self-maintainer-exact-base-binding-required (+1 more).
+- `isSelfMaintainerProposalTask(task)` (line 83): Tells whether it is self maintainer proposal task. In code: `selfMaintainerProposalTaskReasons(task).length === 0`
+- `SELF_MAINTAINER_RAW_PROPOSAL_SCHEMA` (line 87) is a table: type, additionalProperties, properties, required.
+- `compileSelfMaintainerProposalWorkerResult({ task, proposal })` (line 208): Turns raw proposed edits into a checked change set, computing hashes and authority itself. _Answers:_ STOP, VERIFIED, UNRESOLVED, PROCEED, ENGINEERING_REQUIRED, CANONICAL_CHANGESET_PROPOSED, LOCAL_PREPARATION. _Reason codes and errors:_ proposal-base-revision-mismatch, proposal-decision-invalid, proceed-proposal-requires-changes, proposal-canonical-compilation-failed, proposal-canonical-validation-failed, proposal-decision-string-required, proposal-summary-string-required (+10 more). _Uses:_ compileAgentCodeChangeSet, validateAgentCodeChangeSet.
+- Inner helpers: `text`, `unique`, `fail`, `exactTaskBase`, `normalizedProposalPath`, `selfProtectedPath`, `closedRawProposalReasons`, `normalizeModelChange`, `stopResult`.
+
+## [`.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs)
+
+Dispatches proposal tasks via GitHub relay and cloud relay with OIDC verification and source context. **For:** route self-maintainer tasks to proposal runtime.
+
+_330 lines · tested by self-maintainer-proposal-dispatch.test.mjs_
+
+Carries a waiting task to the endpoint and posts the answer.
+
+- `SELF_MAINTAINER_PROPOSAL_DISPATCH_POLICY_VERSION` (line 16) = "self-maintainer-proposal-dispatch-1.3.0".
+- `runSelfMaintainerProposalDispatch({ env, fetchImpl, githubClient, oidcRequester, initialReceipt, date, repoRoot, buildInventory, buildSourceContext })` (line 139): Claims the issue, sends file names and then chosen file contents, and submits the result to the issue. _Answers:_ RESULT_ALREADY_PRESENT, SELECT_CONTEXT, PROPOSE, COMPLETED, CANONICAL_SOURCE_GROUNDED_PROPOSAL_SUBMITTED. _Reason codes and errors:_ fetch-implementation-required, github-actions-runtime-required, github-repository-required, github-token-required, exact-main-base-revision-required, self-maintainer-issue-number-required, source-context-runtime-required (+16 more). _Uses:_ claimGithubRelayTask, readGithubRelayTask, submitGithubRelayResult, validResult. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, UBERBOND_SELF_MAINTAINER_ISSUE_NUMBER, UBERBOND_SELF_MAINTAINER_PROPOSAL_URL (+2 more)).
+- Inner helpers: `zeroEffects`, `text`, `failure`, `parseRepository`, `exactSha`, `githubRestClient`, `boundedJsonResponse`, `callProposalEndpoint`, `relayCost`, `main`.
+
 ## [`.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-model-wrapper.mjs)
 
 Wraps a model executor so raw model edits are rebound to exact local source bytes before the protected compiler builds a change set. **For:** prevent model-forged source hashes in proposals.
@@ -30,13 +70,15 @@ Builds and validates local source inventory and context envelopes with normalize
 
 _253 lines · runs in the server or worker · tested by self-maintainer-source-context.test.mjs_
 
+Reads the exact source a model may see.
+
 - `SELF_MAINTAINER_SOURCE_CONTEXT_VERSION` (line 7) = "self-maintainer-source-context-1.1.0".
 - `normalizeSourcePath(value)` (line 40): Cleans and checks source path.
-- `buildLocalSourceInventory({ repoRoot, expectedSha, runGit })` (line 70): Builds local source inventory. _Answers:_ SOURCE_INVENTORY_READY. _Reason codes and errors:_ git-runner-required, git-ls-files-failed, source-inventory-empty, source-inventory-path-limit, source-inventory-byte-limit, exact-source-sha-required, rev-parse (+2 more).
-- `validateSourceInventoryEnvelope(inventory, expectedSha)` (line 98): Checks source inventory envelope. _Answers:_ SOURCE_INVENTORY_VALID. _Reason codes and errors:_ source-inventory-object-required, source-inventory-ready-envelope-required, source-inventory-sha-mismatch, source-inventory-path-count-invalid, source-inventory-path-order-invalid, source-inventory-byte-limit, source-inventory-digest-mismatch (+2 more).
-- `validateContextSelection({ inventory, selectedPaths })` (line 139): Checks context selection. _Answers:_ SOURCE_SELECTION_VALID. _Reason codes and errors:_ valid-source-inventory-required, selected-source-path-count-invalid.
-- `buildLocalSourceContext({ repoRoot, expectedSha, inventory, selectedPaths, runGit, readFile })` (line 161): Builds local source context. _Answers:_ EXACT_SOURCE_CONTEXT_READY. _Reason codes and errors:_ source-reader-required, inventory-source-sha-mismatch, source-context-path-escaped-root, source-context-total-byte-limit, exact-source-sha-required, rev-parse, git-head-read-failed (+1 more). _Touches:_ files (reads).
-- `validateSourceContextEnvelope(sourceContext, expectedSha)` (line 217): Checks source context envelope. _Answers:_ SOURCE_CONTEXT_VALID. _Reason codes and errors:_ source-context-object-required, exact-source-context-required, source-context-sha-mismatch, source-context-file-count-invalid, source-context-total-byte-limit.
+- `buildLocalSourceInventory({ repoRoot, expectedSha, runGit })` (line 70): Lists tracked files of the exact commit. _Answers:_ SOURCE_INVENTORY_READY. _Reason codes and errors:_ git-runner-required, git-ls-files-failed, source-inventory-empty, source-inventory-path-limit, source-inventory-byte-limit, exact-source-sha-required, rev-parse (+2 more).
+- `validateSourceInventoryEnvelope(inventory, expectedSha)` (line 98): Checks that the list belongs to the expected commit. _Answers:_ SOURCE_INVENTORY_VALID. _Reason codes and errors:_ source-inventory-object-required, source-inventory-ready-envelope-required, source-inventory-sha-mismatch, source-inventory-path-count-invalid, source-inventory-path-order-invalid, source-inventory-byte-limit, source-inventory-digest-mismatch (+2 more).
+- `validateContextSelection({ inventory, selectedPaths })` (line 139): Allows only a limited number of chosen paths from that list. _Answers:_ SOURCE_SELECTION_VALID. _Reason codes and errors:_ valid-source-inventory-required, selected-source-path-count-invalid.
+- `buildLocalSourceContext({ repoRoot, expectedSha, inventory, selectedPaths, runGit, readFile })` (line 161): Reads the chosen files and records their hashes. _Answers:_ EXACT_SOURCE_CONTEXT_READY. _Reason codes and errors:_ source-reader-required, inventory-source-sha-mismatch, source-context-path-escaped-root, source-context-total-byte-limit, exact-source-sha-required, rev-parse, git-head-read-failed (+1 more). _Touches:_ files (reads).
+- `validateSourceContextEnvelope(sourceContext, expectedSha)` (line 217): Checks that the file contents belong to the expected commit. _Answers:_ SOURCE_CONTEXT_VALID. _Reason codes and errors:_ source-context-object-required, exact-source-context-required, source-context-sha-mismatch, source-context-file-count-invalid, source-context-total-byte-limit.
 - Inner helpers: `text`, `digest`, `failure`, `defaultRunGit`, `exactCheckout`.
 
 ## [`.github/workflows/uberbond-self-maintainer-merge-governor.yml`](../../.github/workflows/uberbond-self-maintainer-merge-governor.yml)
@@ -63,9 +105,11 @@ REST client for Vercel Sandbox with OIDC claim decoding. **For:** run candidate 
 
 _132 lines_
 
+Client for a remote sandbox service.
+
 - `VERCEL_SANDBOX_CLIENT_POLICY_VERSION` (line 3) = "uberbond.vercel-sandbox-client-1.0.0".
 - `decodeVercelOidcClaims(token)` (line 14): Decode vercel oidc claims (9 lines, pure calculation).
-- `createVercelSandboxRestClient({ env, fetchImpl, baseUrl })` (line 29): Creates vercel sandbox rest client. _Answers:_ SANDBOX_CREATED, COMMAND_STARTED, COMMAND_FINISHED, FILE_READ, NETWORK_POLICY_UPDATED, SANDBOX_STOPPED, COMMAND_RUNNING. _Reason codes and errors:_ vercel-oidc-token-required, vercel-project-id-required, vercel-team-id-required, fetch-implementation-required, valid-public-repository-required, exact-base-revision-required, vercel-sandbox-create-response-invalid (+12 more). _Touches:_ the network; files (reads); settings (VERCEL_OIDC_TOKEN, VERCEL_PROJECT_ID, VERCEL_TEAM_ID).
+- `createVercelSandboxRestClient({ env, fetchImpl, baseUrl })` (line 29): Builds the client from a token and ids, or reports what is missing. _Answers:_ SANDBOX_CREATED, COMMAND_STARTED, COMMAND_FINISHED, FILE_READ, NETWORK_POLICY_UPDATED, SANDBOX_STOPPED, COMMAND_RUNNING. _Reason codes and errors:_ vercel-oidc-token-required, vercel-project-id-required, vercel-team-id-required, fetch-implementation-required, valid-public-repository-required, exact-base-revision-required, vercel-sandbox-create-response-invalid (+12 more). _Touches:_ the network; files (reads); settings (VERCEL_OIDC_TOKEN, VERCEL_PROJECT_ID, VERCEL_TEAM_ID).
 - Inner helpers: `text`, `digest`, `fail`, `boundedJson`.
 
 ## [`.github/workflows/runtime/vercel-sandbox-worker.mjs`](../../.github/workflows/runtime/vercel-sandbox-worker.mjs)
@@ -74,7 +118,9 @@ Sandbox worker applying a code change set and running the sandbox verifier with 
 
 _83 lines_
 
+Program that runs inside that sandbox.
+
 - `VERCEL_SANDBOX_WORKER_POLICY_VERSION` (line 11) = "uberbond.vercel-sandbox-worker-1.0.0".
-- `decodeWorkerPayload(encoded)` (line 20): _Gives back:_ ok, payload. _Reason codes and errors:_ bounded-compressed-payload-required, bounded-worker-payload-required, valid-gzip-json-payload-required.
-- `runSandboxWorkerOperation({ operation, payload, sandboxRoot, date })` (line 31): Runs sandbox worker operation. _Reason codes and errors:_ safe-sandbox-root-required, worker-payload-object-required, valid-change-set-required, supported-sandbox-operation-required. _Uses:_ applyAgentCodeChangeSet, runSandboxVerification, collectAgentGitSandboxChanges, validateAgentCodeChangeSet. _Touches:_ settings (PATH, LANG).
+- `decodeWorkerPayload(encoded)` (line 20): Unpacks a small compressed job and refuses large or broken input. _Gives back:_ ok, payload. _Reason codes and errors:_ bounded-compressed-payload-required, bounded-worker-payload-required, valid-gzip-json-payload-required.
+- `runSandboxWorkerOperation({ operation, payload, sandboxRoot, date })` (line 31): Applies or verifies a validated change inside the sandbox folder. _Reason codes and errors:_ safe-sandbox-root-required, worker-payload-object-required, valid-change-set-required, supported-sandbox-operation-required. _Uses:_ applyAgentCodeChangeSet, runSandboxVerification, collectAgentGitSandboxChanges, validateAgentCodeChangeSet. _Touches:_ settings (PATH, LANG).
 - Inner helpers: `text`, `fail`, `main`.

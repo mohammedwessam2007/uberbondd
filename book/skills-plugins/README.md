@@ -14,7 +14,7 @@ If you explained something twice, it should be a skill.
 
 ## What is true today
 
-The skills load in Claude Code. The UberSkills wrappers are tested, and nothing calls them outside their own commands. One UberMind skill test fails on main because of its size.
+The skills load in Claude Code. The UberSkills wrappers are tested, and only their tests and one doctor script use them. One UberMind skill test fails because the root `CLAUDE.md` now imports 25 files and the test expects 18.
 
 ## What is left
 
@@ -28,12 +28,13 @@ Remove or merge skills that overlap. A good next one would be "ship": open the s
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 7.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.3k |
 | [papers-1.md](papers-1.md) | the documents | 2.3k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 93 functions and constants, 34 are explained in words, 57 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+Of 93 functions and constants, 93 are explained in words.
 
 ## Connections
 

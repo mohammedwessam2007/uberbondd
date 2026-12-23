@@ -10,11 +10,11 @@ Ask which action raises the chance of earning anything at all, not which one sou
 
 ## How it works
 
-`economic-reliability-engine.mjs` ranks actions by that chance. `economic-route-dependency.mjs` finds a shared weak point, such as two routes that both need the same payment account. `revenue-decision-desk.mjs` marks each idea as test, grow, limit or archive. `universal-wealth-engine.mjs` lists ways to create value and forbids the harmful ones. `eight-hour-wealth-universe-simulator.mjs` plays with imagined markets.
+`economic-reliability-engine.mjs` ranks actions by that chance. `economic-route-dependency.mjs` finds a shared weak point, such as two routes that both need the same payment account. `revenue-decision-desk.mjs` gives each idea a green or a red light and picks the best green one. `universal-wealth-engine.mjs` lists ways to create value and forbids the harmful ones. `eight-hour-wealth-universe-simulator.mjs` plays with imagined markets.
 
 ## What is true today
 
-Tested, and fed only with estimates. When the server's autopilot is on, one of these engines wakes up every second to plan, which costs effort and produces nothing.
+Tested, and fed only with estimates. When autopilot is on, one of these engines is queued every second on the background worker to plan. With no input file it selects nothing.
 
 ## What is left
 
@@ -32,13 +32,14 @@ Leave autopilot off. The shared-weak-point question is worth asking by hand: tod
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: ai-creator-revenue-cell.mjs … synthetic-eight-hour-wealth-priors.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs … revenue-method-exchange.mjs | 2.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained: ai-creator-revenue-cell.mjs … founder-outcome-mission.mjs | 8.5k |
+| [code-2.md](code-2.md) | every function explained: organism-metabolism.mjs … revenue-method-exchange.mjs | 4.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.0k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 134 functions and constants, 65 are explained in words, 68 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 134 functions and constants, 134 are explained in words.
 
 ## Connections
 
@@ -75,10 +76,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **eight-hour-wealth-universe-simulator.mjs** (code-1): Simulates an open-world space of economic mechanisms (value sources, revenue models) with seeded runs to explore eight-hour wealth routes.
 - ● **founder-outcome-mission-supervisor.mjs** (code-1): Loads a founder outcome mission, observes cleared cash from payment truth and runs the supervisor.
 - ● **founder-outcome-mission.mjs** (code-1): Classifies founder outcome intent, compiles and evaluates an outcome mission and plans an economic pulse.
-- ○ **organism-metabolism.mjs** (code-1): Compiles objective metabolism, plans metabolism cycles and learning receipts using Wallbreaker and perpetual frontier genesis.
-- ○ **revenue-decision-desk.mjs** (code-1): Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions.
-- ○ **revenue-method-exchange.mjs** (code-1): Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning.
-- ● **synthetic-eight-hour-wealth-priors.mjs** (code-1): Synthetic eight-hour scenarios and mechanism priors fed into the wealth universe simulator.
+- ○ **organism-metabolism.mjs** (code-2): Compiles objective metabolism, plans metabolism cycles and learning receipts using Wallbreaker and perpetual frontier genesis.
+- ○ **revenue-decision-desk.mjs** (code-2): Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions.
+- ○ **revenue-method-exchange.mjs** (code-2): Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning.
+- ● **synthetic-eight-hour-wealth-priors.mjs** (code-2): Synthetic eight-hour scenarios and mechanism priors fed into the wealth universe simulator.
 - ● **uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs** (code-2): Composes opportunity registry, mechanism lab and universal wealth engine into total commercial genome output.
 - ● **universal-wealth-engine.mjs** (code-2): Wealth mechanism grammar with prohibited patterns, validation, scoring, search lattice, portfolio, outcome recording, capital reallocation and sleep cycle.
 - ● **universal-wealth-job-handler.mjs** (code-2): Job runner combining the wealth engine, eight-hour simulator, synthetic priors, inevitability engine and commercial genome.

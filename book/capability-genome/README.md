@@ -14,7 +14,7 @@ A tool climbs one step at a time: found, cleaned, duplicate-checked, security-ch
 
 ## What is true today
 
-The gate works. The catalogue is almost empty: 30 repositories seen, 2 skill texts read, none approved, none active.
+The gate checks the order of steps, but it takes the caller's word for security tests, and no code here runs a sandbox. The catalogue is almost empty: 30 repositories seen, 2 skill texts read, none approved, none active.
 
 ## What is left
 
@@ -28,13 +28,14 @@ Do not fill it for its own sake. When a task needs an outside tool, run that one
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: capability-chimera-compiler.mjs … capability-total-state.mjs | 8.6k |
-| [code-2.md](code-2.md) | every function explained: capability-world-harvester.mjs … native-capability-market-doctor.mjs | 4.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained: capability-chimera-compiler.mjs … capability-receipt-loader.mjs | 8.1k |
+| [code-2.md](code-2.md) | every function explained: capability-scaled-security.mjs … native-capability-market-doctor.mjs | 6.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.6k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.4k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 116 functions and constants, 54 are explained in words, 62 only by facts read from the code (what they answer, refuse and touch).
+Of 116 functions and constants, 116 are explained in words.
 
 ## Connections
 
@@ -66,9 +67,9 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **capability-genome-schema.mjs** (code-1): Capability genome schema: source types, promotion states, side-effect and data classes, atom and capability normalization, canonical identity.
 - ○ **capability-mechanism-identity.mjs** (code-1): Canonical mechanism identity and sameMechanism comparison.
 - ○ **capability-receipt-loader.mjs** (code-1): Loads capability receipts.
-- ○ **capability-scaled-security.mjs** (code-1): Security tiers, C26 evidence classes and threat families, composition authority boundary, scaled admission, rehearsal and recursive governance chain verification.
-- ● **capability-source-atlas.mjs** (code-1): Builds capability source atlas with source families, high-priority domains and object target.
-- ○ **capability-total-state.mjs** (code-1): Inspects total capability state combining native capability universe, runtime substitutes, research/security adapters and external capability reality.
+- ○ **capability-scaled-security.mjs** (code-2): Security tiers, C26 evidence classes and threat families, composition authority boundary, scaled admission, rehearsal and recursive governance chain verification.
+- ● **capability-source-atlas.mjs** (code-2): Builds capability source atlas with source families, high-priority domains and object target.
+- ○ **capability-total-state.mjs** (code-2): Inspects total capability state combining native capability universe, runtime substitutes, research/security adapters and external capability reality.
 - ○ **capability-world-harvester.mjs** (code-2): Compiles world source adapter plans, normalizes world capability observations and builds assimilation batches via discovery and admission.
 - ○ **elite-capability-reserve.mjs** (code-2): Determines elite eligibility and builds a reserve of top capabilities toward a target size.
 - ○ **external-capability-control-plane.mjs** (code-2): Validates the external capability registry, summarizes it and plans use of a capability per task under policy.

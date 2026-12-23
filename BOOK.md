@@ -64,7 +64,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
 - [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
 - [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (700, use it): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
-- [This book, the index and the finish lines](book/repository-book/README.md) (1.4k, use it): This book, the search command, and the list of what is left to ship.
+- [This book, the index and the finish lines](book/repository-book/README.md) (1.5k, use it): This book, the search command, and the list of what is left to ship.
 
 ### Part 3. Invention and frontier
 
@@ -89,9 +89,9 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (4.0k, parked, [deep](book/infinite-opus/deep.md) 1.6k): The attempt to get the strongest model's quality for about 30 dollars a month.
 - [Crown](book/crown/README.md) (1.4k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
-- [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
+- [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked, [deep](book/jev-uberlit/deep.md) 900): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
 - [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others, [deep](book/model-routing/deep.md) 1.3k): Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the deep page).
-- [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
+- [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked, [deep](book/semantic-closure/deep.md) 1.3k): A strict checker that answers one question: is this job really complete, down to its smallest part?
 - [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it): The meter and the spending limit on every paid model call.
 - [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.0k, closed): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?
 
@@ -102,19 +102,19 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Uber Socket](book/uber-socket/README.md) (1.2k, parked, [deep](book/uber-socket/deep.md) 1.2k): A live bridge meant to let separate chats share context as they work.
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked, [deep](book/ai-employees/deep.md) 900): Job descriptions for AI workers, and a planner that picks a squad for a mission.
 - [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed, [deep](book/night/deep.md) 900): The overnight build campaigns from August, and the small distribution tools they produced.
-- [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
+- [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked, [deep](book/self-maintainer/deep.md) 1.2k): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
 - [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (600, use it): How each assistant finds its way into this repository.
 
 ### Part 7. Capabilities and skills
 
-- [Capability Genome](book/capability-genome/README.md) (2.3k, parked): A careful catalogue for borrowing skills and tools from the internet: find, clean, check the licence, scan for danger, test, and only then use.
+- [Capability Genome](book/capability-genome/README.md) (2.3k, parked, [deep](book/capability-genome/deep.md) 1.2k): A careful catalogue for borrowing skills and tools from the internet: find, clean, check the licence, scan for danger, test, and only then use.
 - [Wallbreaker](book/wallbreaker/README.md) (800, use it): What to do when you are stuck: name the wall, list truly different ways past it, and never repeat the same failed move.
-- [Skills, plugins and Task Observer](book/skills-plugins/README.md) (1.7k, use it): Ready-made procedures an assistant can call by name, plus the rules for adding one.
+- [Skills, plugins and Task Observer](book/skills-plugins/README.md) (1.6k, use it, [deep](book/skills-plugins/deep.md) 800): Ready-made procedures an assistant can call by name, plus the rules for adding one.
 
 ### Part 8. Governance, authority and proof
 
-- [OMNIA](book/omnia/README.md) (3.3k, part of others): The gate in front of any action with consequences. It answers allow, review or deny, and says why.
-- [Consent, authority, proof and effect ledgers](book/authority-evidence/README.md) (1.7k, part of others): The shared records of trust: who agreed to what, what was done outside, and what proves it.
+- [OMNIA](book/omnia/README.md) (3.4k, part of others, [deep](book/omnia/deep.md) 1.5k): The gate in front of any action with consequences. It answers allow, review or deny, and says why.
+- [Consent, authority, proof and effect ledgers](book/authority-evidence/README.md) (1.7k, part of others, [deep](book/authority-evidence/deep.md) 1.1k): The shared records of trust: who agreed to what, what was done outside, and what proves it.
 - [Readiness, reachability and coverage audits](book/readiness-audits/README.md) (2.4k, use it): Tools that check the repository's claims about itself.
 
 ### Part 9. Email infrastructure
@@ -139,18 +139,18 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
 - [First cash and first customer](book/first-cash/README.md) (1.1k, part of others): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
-- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.4k, parked): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
-- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.0k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
+- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
+- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.1k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
 - [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
-- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.3k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
+- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.4k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
 
-- [Prometheus](book/prometheus/README.md) (1.1k, parked): Turns news and observations from outside into possible business opportunities, without ever calling a guess a fact.
-- [Opportunity factory, Event Horizon and World Brain](book/opportunity-factory/README.md) (1.4k, use it): A list of hundreds of business ideas, and a contest that ranks them by evidence.
+- [Prometheus](book/prometheus/README.md) (1.1k, parked, [deep](book/prometheus/deep.md) 900): Turns news and observations from outside into possible business opportunities, without ever calling a guess a fact.
+- [Opportunity factory, Event Horizon and World Brain](book/opportunity-factory/README.md) (1.4k, use it, [deep](book/opportunity-factory/deep.md) 1.5k): A list of hundreds of business ideas, and a contest that ranks them by evidence.
 
 ### Part 13. Founder operations
 
@@ -160,12 +160,12 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 14. Infrastructure
 
-- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.6k, parked): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
-- [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked): Your own small version of Vercel: publish, move and roll back a service on any provider.
+- [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.6k, parked, [deep](book/sovereign-selfhost/deep.md) 1.0k): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
+- [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked, [deep](book/ubercel-cloud/deep.md) 900): Your own small version of Vercel: publish, move and roll back a service on any provider.
 - [UBER/OS](book/uberos/README.md) (800, parked): The long dream: an operating system in which permission is built in from the start.
 - [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
 - [Postgres, stores and migrations](book/data-stores/README.md) (2.1k, part of others, [deep](book/data-stores/deep.md) 1.6k): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
-- [Platform deployment and providers](book/platform-deploy/README.md) (1.3k, use it): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
+- [Platform deployment and providers](book/platform-deploy/README.md) (1.4k, use it, [deep](book/platform-deploy/deep.md) 1.0k): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
 - [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others, [deep](book/core-platform/deep.md) 1.8k): The base: the server, the worker, the settings and the small tools everyone uses.
 
 ### Part 16. Personal products

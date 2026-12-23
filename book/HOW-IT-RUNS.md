@@ -13,6 +13,33 @@ What actually happens when UberBond is switched on. Read this before changing th
 
 Everything else is a library, a command or a separate app. The phone apps, the chess engine, Alter Ego and the lite website do not need the server.
 
+## What is alive right now
+
+Checked on 23 December 2026 in Render, Neon, Vercel and GitHub, by reading only.
+
+**The main server is down.** `uberbond-control-plane` on Render is meant to run the web service and the worker together. It crashes at every start with `getaddrinfo ENOTFOUND`: the database it was given no longer exists. Render lists no Postgres database at all in the account. The old one was a free database with an end date of 16 October 2026, and the crashes in the record start on 17 October. The code on it is from 9 October, and it does not update by itself.
+
+**The data was copied first.** An October session copied the database to a Neon project named `uberbond-render-rescue-20261013`. Its receipts, on October branches that never reached this one, say that 57 tables and 1,259 rows matched the snapshot of 14 October. The project still exists and holds four databases, and tables with content were seen in a restored copy today. Anything written after 14 October may be lost. Two things were never proven: that the saved account keys can still be read with the old `TOKEN_ENCRYPTION_KEY`, and that the app starts on the copy.
+
+**To bring it back:** test the app against a copy first, then set `DATABASE_URL` on Render to that database. Before any start, keep outreach off and read "paid calls at boot" in [Infinite Opus](infinite-opus/deep.md), because a start can make small paid test calls. This changes a live setting, so it needs Mohamed's yes.
+
+**Vercel:** the connected Vercel account shows no project and no deployment. The website may be in another account; that is unknown.
+
+**GitHub:** four programs start by a clock there.
+
+| Program | Set to run | What the history shows | What it does for you |
+|---|---|---|---|
+| UberLit Free Runtime Mesh | every 5 minutes | the last 20 runs passed, but only about five a day really start | writes a note that says "I ran". Nothing else |
+| Gamechanger Mesh | every hour | the last 20 runs passed | collects public signals and reports, kept as a download for 14 days |
+| Cash Engine Lite Audits | every 30 minutes | 74 good runs, the last on 20 July. The last 300 all failed | **nothing: it stops before it looks for a customer request** |
+| Agent relay worker | every hour | no good run has ever been recorded | nothing: its GitHub key is refused |
+
+**Why the lite audits stop.** Their first step calls a small heartbeat service on Supabase. That service is alive (166,288 pulses). The step accepts only the exact answer `CONTINUITY_ACTIVE`. The service now answers `CONTINUITY_ACTIVE_SOURCE_DRIFT` or `DEDUPED_RECENT_PULSE`, both with `ok: true`. So a healthy answer counts as a failure and the real work is skipped. The failed runs sampled from October, November and December all stopped at this step. The step was added on 14 September; runs were already failing in August for another reason that is no longer recorded.
+
+**To bring it back:** in `.github/workflows/lite-audits.yml`, accept every answer with `ok: true`, or remove the first step. Then see what fails next: the database and email keys were not tested. The source of the heartbeat service is not in this repository.
+
+**Why the relay worker stops.** `scripts/github-relay-worker.mjs` asks GitHub "who am I". The automatic GitHub key may not ask that, so it refuses to take any task. It needs a personal key saved as a secret, or a different check.
+
 ## A prospect, from start to finish
 
 All of this is in `src/pipeline.mjs`.

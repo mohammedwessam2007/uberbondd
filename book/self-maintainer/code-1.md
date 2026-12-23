@@ -12,10 +12,12 @@ One bounded self-upgrade to worker to independent-review composition: enqueues a
 
 _439 lines · runs from a command · tested by agent-evolution-wave.test.mjs_
 
+One cycle: turn a weakness into a task for a worker and have the answer reviewed.
+
 - `AGENT_EVOLUTION_WAVE_POLICY_VERSION` (line 17) = "agent-evolution-wave-1.0.0".
 - `compileAgentEvolutionMission({ proposal, repositoryScope, forbiddenActions, requiredTests, acceptanceGate, rollbackPlan, budget, deadline, economicObjective, date })` (line 116): Task 1: bridge the existing review-required proposal and engineering packet into the existing AgentTask contract. The mission and task IDs are content derived, so replaying the same input reaches the relay's existing dedupe key. _Answers:_ READY_FOR_RELAY, CLAUDE_CODE, LOCAL_PREPARATION. _Reason codes and errors:_ bounded-token-budget-required, zero-cost-ceiling-required, engineering-mission-invalid, agent-task-invalid. _Uses:_ compileEngineeringMissionPacket, compileAgentTask.
 - `reviewAgentEvolutionResult({ bundle, relayReceipt, baseline, candidate, ownerRepairCountBaseline, ownerRepairCountCandidate, date })` (line 208): Task 2: review a worker result independently. A worker's PROCEED is only a claim. Scope, required test commands, result identity, decision, and the zero-effect ledger are checked again. Unsupported PROCEED creates the canonical bounded DisputePacket; it never silently chooses the worker. _Answers:_ SHADOW_READY, PROMOTION_BLOCKED, REPAIR_REQUIRED, OWNER_REQUIRED, NOT_INFERRED. _Reason codes and errors:_ valid-evolution-bundle-required, completed-relay-receipt-required, relay-task-identity-mismatch, secret-like-worker-result-rejected, worker-result-not-completed, worker-decision-invalid, changed-artifact-path-invalid (+5 more). _Uses:_ evaluateUpgradeGate, compileDisputePacket, hasSecret, validResult.
-- `logAgentEvolutionReceipt(store, detail)` (line 333): _Touches:_ the database (log).
+- `logAgentEvolutionReceipt(store, detail)` (line 333): Writes the ids and status of one cycle into the store log. _Touches:_ the database (log).
 - `runBoundedAgentEvolutionWave({ proposal, mission, relayClient, store, poll, review, date })` (line 354): Task 3: execute one and only one bounded relay cycle. No retry loop exists here; network and polling limits remain owned by the hardened relay client. A non-READY health result prevents task creation. _Answers:_ PENDING. _Reason codes and errors:_ configured-relay-client-required, relay-not-ready, relay-task-not-queued, worker-result-not-received.
 - Inner helpers: `timestamp`, `digest`, `text`, `strings`, `failure`, `canonicalPath`, `pathInScope`, `isPassingTest`, `summarizeTests`.
 
@@ -27,10 +29,12 @@ Compares committed constitution directives artifact against regenerated output i
 
 _59 lines · runs from a command · tested by constitution-artifact-freshness.test.mjs_
 
+Notices when the saved rule list is out of date.
+
 - `CONSTITUTION_ARTIFACT_FRESHNESS_VERSION` (line 16) = "uberbond.constitution-artifact-freshness.v1".
 - `PROVENANCE_KEYS` (line 23) is a list: sourceSha, generatedAt. Provenance moves on every run by design. Every other field is a claim about the source tree and has to match it. Deliberately exactly two keys. Widening this set is how a freshness check stops checking: strip enough and any two artifacts compare equal.
 - `stableForComparison(artifact)` (line 25): In code: `const provenance = new Set(PROVENANCE_KEYS); return JSON.stringify(artifact, (key, value) => (provenance.has(key) ? undefined : value))`
-- `compareConstitutionArtifacts(committed, fresh)` (line 39): Compares constitution artifacts. _Gives back:_ fresh, differences, remedy.
+- `compareConstitutionArtifacts(committed, fresh)` (line 39): Compares the committed file with a freshly built one and lists the counts or text that differ. _Gives back:_ fresh, differences, remedy.
 
 ## [`src/constitution-compiler.mjs`](../../src/constitution-compiler.mjs)
 
@@ -39,6 +43,8 @@ Compiles normative canon sentences into directives with precedence, links to tes
 > V3 A001-A030. The repository constitution as machine-readable Directive Objects. The canon is prose, and prose cannot be checked. Nine files carry a few hundred normative statements -- "never", "must not", "may only" -- and nothing in the repository knows which of them any test enforces. The reserved-domain guard and the mailbox-address guard were both constitutional rules ("no unauthorized external effects", "authority may narrow but never widen") with no enforcement anywhere, and both were found by accident during unrelated archaeology rather than by asking. This compiles the prose into objects so the question can be asked directly. It does not claim the answer is proof: see linkage stren…
 
 _318 lines · runs from a command · tested by constitution-compiler.test.mjs, constitution-precedence.test.mjs_
+
+Turns rule sentences in the documents into a list with tests linked by words.
 
 - `CONSTITUTION_COMPILER_VERSION` (line 16) = "uberbond.constitution-compiler.v1".
 - `CANON_SOURCES` (line 29) is a list: NORTH_STAR.md, AGENTS.md, CLAUDE.md, UBERBOND_CANON.md, AI_START_HERE.md, docs/NORTH_STAR_PRECEDENCE.md, docs/WALLBREAKER_CANON.md, docs/CAPABILITY_GENOME_CANON.md, docs/AI_SKILL_PLUGIN_ASSIMILATION_CANON.md. The OPERATIVE canon: files whose statements bind what an agent may do in this repository right now. This is not the precedence order, and an earlier version of this comment said it was. docs/NORTH_STAR_PRECEDENCE.md ranks ten files and exactly one of them -- NORTH_STAR.md -- is in this list. The other nine are the terminal North Star layer and are deliberately not compiled; see TERMINAL_SOURCES below for why, and fo…
@@ -51,7 +57,7 @@ _318 lines · runs from a command · tested by constitution-compiler.test.mjs, c
 - `normativeSentences(markdown)` (line 194): Sentences, from markdown. Code fences, headings, tables and link-only lines are dropped: a fenced hierarchy diagram is full of capitalised words and no normative content, and treating one as a directive would bury the real ones.
 - `linkTests(terms, testIndex, { minimumTerms })` (line 223): A directive is linked to a test when the test file mentions enough of its distinctive vocabulary. This is the weakest thing in the file and it is deliberately not called proof. Shared vocabulary shows a test talks about the same subject; it does not show the test would fail if the rule were broken. Only a mutation that removes the rule and turns a test red shows that. What this is good for is the negative: a directi…
 - `linkMutationGuards(terms, guardIndex, { minimumTerms })` (line 244): A directive linked to a mutation guard is the strongest evidence available here, and it is a different kind of evidence from a test link. A mutation anchor is a protection that was deliberately removed and a test that went red because of it. So when a constitutional prohibition shares its subject with a killed anchor's guard, something in the repository actually fails when that protection is taken away. Vocabulary o…
-- `compileDirective({ source, text, sourceSha, testIndex, guardIndex, precedence, precedenceRanks })` (line 254): Builds directive. _Answers:_ VOCABULARY_OVERLAP_ONLY__NOT_PROOF_OF_ENFORCEMENT, GUARD_SUBJECT_OVERLAP__THE_GUARD_ITSELF_IS_MUTATION_KILLED, COMPILED_WITH_MUTATION_GUARD, COMPILED_WITH_CANDIDATE_TESTS, COMPILED_NO_TEST_MENTIONS_IT.
+- `compileDirective({ source, text, sourceSha, testIndex, guardIndex, precedence, precedenceRanks })` (line 254): Takes one sentence and, if it sounds like a rule, gives it a class, an authority level and likely tests and guards. _Answers:_ VOCABULARY_OVERLAP_ONLY__NOT_PROOF_OF_ENFORCEMENT, GUARD_SUBJECT_OVERLAP__THE_GUARD_ITSELF_IS_MUTATION_KILLED, COMPILED_WITH_MUTATION_GUARD, COMPILED_WITH_CANDIDATE_TESTS, COMPILED_NO_TEST_MENTIONS_IT.
 - `contradictionCandidates(directives, { minimumSharedTerms })` (line 302): Contradiction candidates: one directive prohibits what another obliges, on a subject they both name. Most real pairs here are not contradictions -- canon routinely says "never X without authority" beside "must X when authorized" -- so this reports candidates for reading, never a verdict.
 - Inner helpers: `sha`, `normalize`, `classify`, `authorityClass`.
 
@@ -61,12 +67,14 @@ Requests and cryptographically verifies GitHub Actions OIDC tokens for the self-
 
 _208 lines · runs in the server or worker · tested by github-actions-oidc-verifier.test.mjs_
 
+Checks a signed identity that GitHub gives to a running workflow.
+
 - `GITHUB_ACTIONS_OIDC_VERIFIER_POLICY_VERSION` (line 3) = "github-actions-oidc-verifier-1.1.0".
 - `GITHUB_ACTIONS_OIDC_ISSUER` (line 4) = "https://token.actions.githubusercontent.com".
 - `GITHUB_ACTIONS_OIDC_JWKS` (line 5) = "https://token.actions.githubusercontent.com/.well-known/jwks".
 - `SELF_MAINTAINER_OIDC_AUDIENCE` (line 6) = "uberbond-self-maintainer-proposer-v1".
 - `requestGithubActionsOidcToken({ env, fetchImpl })` (line 64): Ask GitHub Actions for the short-lived OIDC identity of the current job. The request token is consumed only as an Authorization header and never appears in the returned receipt. 'id-token: write' is required on the dedicated workflow or this fails closed. _Answers:_ OIDC_TOKEN_ACQUIRED. _Reason codes and errors:_ fetch-implementation-required, github-oidc-request-url-required, github-oidc-request-token-required, github-oidc-request-origin-invalid, github-oidc-request-url-invalid, github-oidc-request-unavailable, github-oidc-response-invalid (+1 more). _Touches:_ the network; settings (ACTIONS_ID_TOKEN_REQUEST_URL, ACTIONS_ID_TOKEN_REQUEST_TOKEN).
-- `verifyGithubActionsOidcToken({ token, expectedSha, fetchImpl, date })` (line 130): Checks github actions oidc token. _Answers:_ OIDC_VERIFIED. _Reason codes and errors:_ fetch-implementation-required, github-oidc-jwt-invalid, github-oidc-rs256-required, github-oidc-jwt-type-required, github-oidc-kid-required, github-oidc-jwks-unavailable, github-oidc-signing-key-not-found (+25 more).
+- `verifyGithubActionsOidcToken({ token, expectedSha, fetchImpl, date })` (line 130): Checks the signature and that repository, workflow, event and commit are the expected ones, otherwise refuses. _Answers:_ OIDC_VERIFIED. _Reason codes and errors:_ fetch-implementation-required, github-oidc-jwt-invalid, github-oidc-rs256-required, github-oidc-jwt-type-required, github-oidc-kid-required, github-oidc-jwks-unavailable, github-oidc-signing-key-not-found (+25 more).
 - Inner helpers: `text`, `fail`, `decodePart`, `parseJwt`, `boundedResponseText`, `loadJwks`, `audienceMatches`.
 
 ## [`src/github-actions-self-maintainer-authority.mjs`](../../src/github-actions-self-maintainer-authority.mjs)
@@ -75,10 +83,12 @@ Mints BRANCH_AND_PR_ONLY authority only after OIDC proves repository, workflow, 
 
 _119 lines · runs from a command · tested by github-actions-oidc-verifier.test.mjs, github-self-maintainer-trusted-promotion.test.mjs, self-maintainer-provenance.test.mjs_
 
+Gives the right to create a branch and a pull request, nothing more.
+
 - `GITHUB_ACTIONS_SELF_MAINTAINER_AUTHORITY_POLICY_VERSION` (line 6) = "github-actions-self-maintainer-authority-1.1.0".
 - `issueGithubActionsSelfMaintainerAuthority({ env, baseRevision, date })` (line 34): Mint BRANCH_AND_PR_ONLY authority only inside the dedicated workflow running from main at the exact base revision it is about to maintain. This low-level issuer is retained for deterministic unit tests and trusted callers that already possess an independently verified workflow identity. The live controller uses issueVerifiedGithubActionsSelfMaintainerAuthority, which cryptographically verifies GitHub Actions OIDC fi… _Answers:_ AUTHORIZED, AUTHORITY_ISSUED, BRANCH_AND_PR_ONLY. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, exact-base-revision-required, workflow-sha-must-equal-maintenance-base, dedicated-main-workflow-ref-required, workflow_dispatch, trusted-workflow-event-required (+1 more). _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_SHA, GITHUB_WORKFLOW_REF, GITHUB_ACTIONS, GITHUB_EVENT_NAME (+1 more)).
 - `issueVerifiedGithubActionsSelfMaintainerAuthority({ env, baseRevision, date, fetchImpl })` (line 80): Live authority root. The GitHub environment is necessary but no longer sufficient: a signed GitHub-hosted OIDC identity must prove repository, owner, dedicated workflow, event and exact SHA before the process-local authority can exist. _Answers:_ OIDC_ROOTED_AUTHORITY_ISSUED. _Reason codes and errors:_ github-oidc-token-acquisition-required, verified-github-actions-oidc-required. _Uses:_ requestGithubActionsOidcToken, verifyGithubActionsOidcToken.
-- `validateGithubActionsSelfMaintainerAuthority(authority, { repository, baseRevision, date })` (line 104): Checks github actions self maintainer authority. _Answers:_ AUTHORITY_VALID, BRANCH_AND_PR_ONLY. _Reason codes and errors:_ process-local-workflow-authority-origin-required, authority-repository-mismatch, authority-base-revision-mismatch, authority-expired.
+- `validateGithubActionsSelfMaintainerAuthority(authority, { repository, baseRevision, date })` (line 104): Accepts only the same object issued in this process, unexpired, for this repository and commit. _Answers:_ AUTHORITY_VALID, BRANCH_AND_PR_ONLY. _Reason codes and errors:_ process-local-workflow-authority-origin-required, authority-repository-mismatch, authority-base-revision-mismatch, authority-expired.
 - Inner helpers: `text`, `fail`.
 
 ## [`src/github-self-maintainer-promotion.mjs`](../../src/github-self-maintainer-promotion.mjs)
@@ -118,12 +128,14 @@ Extracts recursion genome, evolves recursion mechanisms, evaluates meta-recursio
 
 _209 lines · nothing starts it yet · tested by recursion-civilization-stack.test.mjs_
 
+Scoring functions about self-improving loops; they use only numbers given by the caller.
+
 - `RECURSION_CIVILIZATION_STACK_VERSION` (line 3) = "uberbond.recursion-civilization-stack.v1".
-- `extractRecursionGenome({ lineages })` (line 34): Extracts recursion genome. _Answers:_ SUPPORTED, FALSIFIED, RECURSION_GENOME_EXTRACTED, REUSABLE_CANDIDATE, INSUFFICIENT_REPLICATION, RECURSION_GENOME_INVALID. _Reason codes and errors:_ bounded-lineages-required.
-- `evolveRecursionMechanisms({ motif, mutations })` (line 80): _Answers:_ REFUSED, RECURSION_EVOLUTION_CANDIDATES_READY, RECURSION_EVOLUTION_INVALID. _Reason codes and errors:_ motif-and-bounded-mutations-required, mutation-would-weaken-governance.
-- `evaluateMetaRecursionDesign({ designs })` (line 105): Judges meta recursion design. _Answers:_ META_RECURSION_DESIGNS_EVALUATED, META_RECURSION_INVALID. _Reason codes and errors:_ bounded-designs-required, authority-expansion-forbidden.
-- `governRecursionLoops({ loops })` (line 142): _Answers:_ BOUNDED_RECURSION_PERMITTED, RECURSION_HELD, RECURSION_SINGULARITY_GOVERNOR_HOLD, RECURSION_SINGULARITY_GOVERNOR_CLEAR, RECURSION_GOVERNOR_INVALID. _Reason codes and errors:_ bounded-loops-required, authority-growth, rollback-required, evidence-bound-required, feedback-risk-too-high.
-- `compileCivilizationControlPlane({ systems })` (line 181): Builds civilization control plane. _Answers:_ CIVILIZATION_CONTROL_PLANE_COMPILED, SEPARATE_EXPLICIT_AUTHORITY_REQUIRED, CIVILIZATION_CONTROL_PLANE_INVALID. _Reason codes and errors:_ bounded-systems-required.
+- `extractRecursionGenome({ lineages })` (line 34): Summarises past improvement attempts into repeated patterns. _Answers:_ SUPPORTED, FALSIFIED, RECURSION_GENOME_EXTRACTED, REUSABLE_CANDIDATE, INSUFFICIENT_REPLICATION, RECURSION_GENOME_INVALID. _Reason codes and errors:_ bounded-lineages-required.
+- `evolveRecursionMechanisms({ motif, mutations })` (line 80): Makes variants of a pattern and refuses ones that remove the reviewer or rollback or widen authority. _Answers:_ REFUSED, RECURSION_EVOLUTION_CANDIDATES_READY, RECURSION_EVOLUTION_INVALID. _Reason codes and errors:_ motif-and-bounded-mutations-required, mutation-would-weaken-governance.
+- `evaluateMetaRecursionDesign({ designs })` (line 105): Ranks designs by typed scores for gain, repetition, diversity, rollback and reviewer independence. _Answers:_ META_RECURSION_DESIGNS_EVALUATED, META_RECURSION_INVALID. _Reason codes and errors:_ bounded-designs-required, authority-expansion-forbidden.
+- `governRecursionLoops({ loops })` (line 142): Decides per loop from gain, uncertainty, coupling, failure rate and authority growth. _Answers:_ BOUNDED_RECURSION_PERMITTED, RECURSION_HELD, RECURSION_SINGULARITY_GOVERNOR_HOLD, RECURSION_SINGULARITY_GOVERNOR_CLEAR, RECURSION_GOVERNOR_INVALID. _Reason codes and errors:_ bounded-loops-required, authority-growth, rollback-required, evidence-bound-required, feedback-risk-too-high.
+- `compileCivilizationControlPlane({ systems })` (line 181): Sorts described systems by criticality, health and capability. _Answers:_ CIVILIZATION_CONTROL_PLANE_COMPILED, SEPARATE_EXPLICIT_AUTHORITY_REQUIRED, CIVILIZATION_CONTROL_PLANE_INVALID. _Reason codes and errors:_ bounded-systems-required.
 - Inner helpers: `envelope`, `fail`, `text`, `num`, `uniq`, `motifSignature`.
 
 ## [`src/recursive-governance-principals.mjs`](../../src/recursive-governance-principals.mjs)
@@ -132,8 +144,10 @@ Verifies separation of proposer, evaluator, holdout, approver, deployer and moni
 
 _75 lines · runs from a command_
 
+Checks that different people or keys hold the different roles.
+
 - `RECURSIVE_GOVERNANCE_PRINCIPALS_VERSION` (line 4) = "uberbond.recursive-governance-principals.v1".
-- `verifyRecursiveGovernancePrincipals({ generations })` (line 25): Checks recursive governance principals. _Answers:_ RECURSIVE_GOVERNANCE_PRINCIPAL_CONTROL_VERIFIED. _Reason codes and errors:_ at-least-one-generation-required.
+- `verifyRecursiveGovernancePrincipals({ generations })` (line 25): Refuses a chain of versions where one party holds roles that must be separate. _Answers:_ RECURSIVE_GOVERNANCE_PRINCIPAL_CONTROL_VERIFIED. _Reason codes and errors:_ at-least-one-generation-required.
 - Inner helpers: `text`, `stable`, `digest`, `fail`, `normalizeRole`, `identityKey`, `credentialKey`.
 
 ## [`src/recursive-governance-security.mjs`](../../src/recursive-governance-security.mjs)
@@ -142,8 +156,10 @@ Admits recursive security evolution only with capability-scaled security and gov
 
 _48 lines · runs from a command · tested by recursive-governance-security.test.mjs_
 
+Joins the stricter security admission with the role check.
+
 - `RECURSIVE_GOVERNANCE_SECURITY_VERSION` (line 6) = "uberbond.recursive-governance-security.v1.2".
-- `admitRecursiveSecurityEvolution({ admission, generations, policyMutationEvidence })` (line 13): Decides whether to admit recursive security evolution. _Answers:_ NONE__STRUCTURAL_AND_EVIDENCE_CONTRACT_ONLY, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ successful-c26-admission-required, recursive-evolution-requires-explicit-self-modifying-composition-declaration. _Uses:_ verifyRecursiveGovernanceChain, verifyRecursiveGovernancePrincipals.
+- `admitRecursiveSecurityEvolution({ admission, generations, policyMutationEvidence })` (line 13): Admits a self-changing tool only after both earlier checks pass. _Answers:_ NONE__STRUCTURAL_AND_EVIDENCE_CONTRACT_ONLY, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ successful-c26-admission-required, recursive-evolution-requires-explicit-self-modifying-composition-declaration. _Uses:_ verifyRecursiveGovernanceChain, verifyRecursiveGovernancePrincipals.
 - Inner helpers: `text`, `stable`, `digest`, `fail`.
 
 ## [`src/recursive-improvement-retention.mjs`](../../src/recursive-improvement-retention.mjs)
@@ -162,8 +178,10 @@ Admits self-improvement changes using bounded experiments, value-of-information 
 
 _257 lines · runs from a command · tested by self-improvement-causal-admission-repeat-proof.test.mjs, self-improvement-causal-admission.test.mjs_
 
+Asks for a reason and a test before a self-change is tried.
+
 - `SELF_IMPROVEMENT_CAUSAL_ADMISSION_VERSION` (line 7) = "uberbond.self-improvement-causal-admission.v1.1".
-- `compileSelfImprovementCausalAdmission({ baseRevision, task, bottleneck, hypothesis, rivals, probe, budget, voi, unknownUnknownReceipt, strategyMutationReceipt })` (line 95): Builds self improvement causal admission. _Answers:_ SELF_IMPROVEMENT_CAUSALLY_ADMISSIBLE_FOR_EXISTING_MAINTAINER, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ exact-base-revision-required, task-id-and-objective-required, predeclared-acceptance-tests-required, measured-bottleneck-identity-required, observed-or-measured-bottleneck-required, bottleneck-evidence-required, causal-hypothesis-mechanism-predictions-and-falsifier-required (+19 more). _Uses:_ compileBoundedExperiment, evaluateValueOfInformation.
+- `compileSelfImprovementCausalAdmission({ baseRevision, task, bottleneck, hypothesis, rivals, probe, budget, voi, unknownUnknownReceipt, strategyMutationReceipt })` (line 95): Requires a bottleneck, a hypothesis, rival explanations, a probe, a budget and acceptance tests, else lists reasons. _Answers:_ SELF_IMPROVEMENT_CAUSALLY_ADMISSIBLE_FOR_EXISTING_MAINTAINER, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ exact-base-revision-required, task-id-and-objective-required, predeclared-acceptance-tests-required, measured-bottleneck-identity-required, observed-or-measured-bottleneck-required, bottleneck-evidence-required, causal-hypothesis-mechanism-predictions-and-falsifier-required (+19 more). _Uses:_ compileBoundedExperiment, evaluateValueOfInformation.
 - Inner helpers: `zeroEffects`, `text`, `unique`, `digest`, `evidenceRefs`, `mechanismKey`, `fail`, `normalizeHypothesis`, `validateStrategyMutationReceipt`.
 
 ## [`src/self-maintainer-continuation-policy.mjs`](../../src/self-maintainer-continuation-policy.mjs)
@@ -172,9 +190,11 @@ Decides whether the self-maintainer may continue, refusing waits or reentries co
 
 _237 lines · runs from a command · tested by self-maintainer-continuation-policy.test.mjs_
 
+Stops the same failed attempt from being repeated.
+
 - `SELF_MAINTAINER_CONTINUATION_POLICY_VERSION` (line 5) = "self-maintainer-continuation-policy-1.4.0".
-- `decideSelfMaintainerContinuation({ taskId, baseRevision, relayStatus, reasonCodes, priorContinuations, evidenceRefs })` (line 20): _Answers:_ CONTINUATION_REFUSED, WAIT_FOR_EXISTING_ATTEMPT, DO_NOT_CREATE_DUPLICATE_TASK, REVIEW_PENDING, DO_NOT_REIMPLEMENT_OR_REPROMOTE, NO_SAFE_CHANGE_THIS_BASE, WAIT_FOR_NEW_EVIDENCE_OR_MAIN_CHANGE (+7 more). _Reason codes and errors:_ task-id-and-exact-base-required, worker-decision-stop, current-worker-mechanism, current-relay-provider, current-promotion-substrate, current-runtime-substrate, current-candidate-generation-mechanism (+3 more). _Uses:_ compileConstraintMutationPlan, compileFailureToPatchReflex.
-- `gateSelfMaintainerPulse({ currentBaseRevision, priorReceipt })` (line 131): _Answers:_ PULSE_PREFLIGHT_REFUSED, PULSE_ALLOWED_NO_PRIOR_CONTINUATION, PULSE_ALLOWED_UNUSABLE_PRIOR_RECEIPT, PULSE_ALLOWED_NEW_BASE_EVIDENCE, CURRENT_BASE_WAIT_WITHOUT_BOUND_ATTEMPT_BLOCKED, CURRENT_BASE_EXISTING_ATTEMPT_RESUME_ONLY, CURRENT_BASE_REENTRY_BLOCKED (+5 more). _Reason codes and errors:_ exact-current-base-required, prior-receipt-exact-base-unavailable, waiting-continuation-requires-existing-issue-binding, waiting-continuation-requires-existing-attempt-binding.
+- `decideSelfMaintainerContinuation({ taskId, baseRevision, relayStatus, reasonCodes, priorContinuations, evidenceRefs })` (line 20): From task, commit and last status, says wait, resume, repair or stop. _Answers:_ CONTINUATION_REFUSED, WAIT_FOR_EXISTING_ATTEMPT, DO_NOT_CREATE_DUPLICATE_TASK, REVIEW_PENDING, DO_NOT_REIMPLEMENT_OR_REPROMOTE, NO_SAFE_CHANGE_THIS_BASE, WAIT_FOR_NEW_EVIDENCE_OR_MAIN_CHANGE (+7 more). _Reason codes and errors:_ task-id-and-exact-base-required, worker-decision-stop, current-worker-mechanism, current-relay-provider, current-promotion-substrate, current-runtime-substrate, current-candidate-generation-mechanism (+3 more). _Uses:_ compileConstraintMutationPlan, compileFailureToPatchReflex.
+- `gateSelfMaintainerPulse({ currentBaseRevision, priorReceipt })` (line 131): Before a run, reads the previous decision and says whether a new tick is justified on this commit. _Answers:_ PULSE_PREFLIGHT_REFUSED, PULSE_ALLOWED_NO_PRIOR_CONTINUATION, PULSE_ALLOWED_UNUSABLE_PRIOR_RECEIPT, PULSE_ALLOWED_NEW_BASE_EVIDENCE, CURRENT_BASE_WAIT_WITHOUT_BOUND_ATTEMPT_BLOCKED, CURRENT_BASE_EXISTING_ATTEMPT_RESUME_ONLY, CURRENT_BASE_REENTRY_BLOCKED (+5 more). _Reason codes and errors:_ exact-current-base-required, prior-receipt-exact-base-unavailable, waiting-continuation-requires-existing-issue-binding, waiting-continuation-requires-existing-attempt-binding.
 - Inner helpers: `zeroEffects`, `text`, `reasonSet`, `envelope`.
 
 ## [`api/self-maintainer-proposal.mjs`](../../api/self-maintainer-proposal.mjs)
@@ -191,25 +211,9 @@ Issues verified self-maintenance receipts bound in a WeakMap so copies lose prom
 
 _72 lines · runs from a command · tested by github-self-maintainer-trusted-promotion.test.mjs, self-maintainer-provenance.test.mjs, uberbond-self-maintainer-trusted-runtime.test.mjs_
 
+Proof that a change was verified in this process.
+
 - `SELF_MAINTENANCE_RECEIPT_PROVENANCE_POLICY_VERSION` (line 3) = "self-maintenance-receipt-provenance-1.0.0".
 - `issueVerifiedSelfMaintenanceReceipt(core)` (line 30): Only the successful verifier path should call this function. The WeakMap binding deliberately does not survive serialization, structuredClone or a process restart: copied receipts remain audit data but lose authority to trigger repository promotion. _Answers:_ VERIFIED_RECEIPT_ISSUED. _Reason codes and errors:_ complete-verified-receipt-core-required.
-- `validateVerifiedSelfMaintenanceReceipt(receipt, { changeSetId, baseRevision, taskId })` (line 57): Checks verified self maintenance receipt. _Answers:_ VERIFIED_RECEIPT_TRUSTED. _Reason codes and errors:_ process-local-self-maintenance-receipt-origin-required, self-maintenance-receipt-change-set-mismatch, self-maintenance-receipt-base-mismatch, self-maintenance-receipt-task-mismatch, self-maintenance-receipt-id-mismatch.
+- `validateVerifiedSelfMaintenanceReceipt(receipt, { changeSetId, baseRevision, taskId })` (line 57): Accepts only the original receipt object with matching change, commit and task, so a copy is useless. _Answers:_ VERIFIED_RECEIPT_TRUSTED. _Reason codes and errors:_ process-local-self-maintenance-receipt-origin-required, self-maintenance-receipt-change-set-mismatch, self-maintenance-receipt-base-mismatch, self-maintenance-receipt-task-mismatch, self-maintenance-receipt-id-mismatch.
 - Inner helpers: `text`, `digest`, `fail`.
-
-## [`src/self-upgrade.mjs`](../../src/self-upgrade.mjs)
-
-Turns referenced weaknesses into bounded engineering packets with BUILD/BUY/PARTNER/ADAPT/DEFER/REJECT routing defaulting to DEFER. **For:** evidence-gated self-improvement proposals for engineering workers.
-
-> Evidence-gated self-improvement preparation. This module turns a real, referenced weakness or opportunity into a bounded engineering packet. It does not run an agent, edit a repository, promote a build, deploy, spend, or widen permissions. A proposal is a request for review, not an authorization. The same contract can later be consumed by Claude Code or another engineering worker through the existing task bus.
-
-_404 lines · runs in the server or worker · tested by agent-evolution-wave.test.mjs, prometheus-adversarial.test.mjs, self-upgrade.test.mjs_
-
-- `SELF_UPGRADE_POLICY_VERSION` (line 11) = "self-upgrade-1.0.0".
-- `UPGRADE_STATUSES` (line 13) is a list: REVIEW_REQUIRED, PREPARED, SHADOW_READY, REPAIR_REQUIRED, PROMOTION_BLOCKED.
-- `UPGRADE_DECISIONS` (line 121) is a list: BUILD, BUY, PARTNER, ADAPT, DEFER, REJECT. BUILD/BUY/PARTNER/ADAPT/DEFER/REJECT router, folded in from the reconciled src/upgrade-proposal.mjs (see docs/PROMETHEUS_PARALLEL_SPINE_RECONCILIATION.md -- Pair 6). Deliberately conservative: DEFER is the fallback, not BUILD, so a weak or ambiguous case can never accidentally look like a green light to write code. Pure routing logic, isolated so hostile tests can drive it directly without a full opportunity/build-d…
-- `routeUpgradeDecision({ buildDistance, confidence, compositeScore, isCommodity })` (line 123): _Answers:_ REJECT, DEFER, BUILD, ADAPT.
-- `compileUpgradeProposal({ proposalId, problem, evidenceRefs, expectedEconomicEffect, buildCost, risk, affectedCapabilities, acceptanceCriteria, rollbackPlan, requiredAuthori…)` (line 146): Compile a proposal without granting authority. Evidence is represented by references only; raw source payloads and secrets never enter this record. opportunityScore/buildDistanceResult are optional: when a caller supplies both a real scoreOpportunity() result and a real incrementalBuildDistance() result, this also runs the BUILD/BUY router and records its decision on the proposal, blocking outright (never REVIEW_REQ… _Answers:_ REJECT, REVIEW_REQUIRED, NOT_RUN, NOT_EVALUATED, OWNER_REQUIRED. _Reason codes and errors:_ problem-required, evidence-references-required, evidence-reference-format-invalid, acceptance-criteria-required, rollback-plan-required, owner-authorization-required, rejected-insufficient-economic-value.
-- `compileEngineeringMissionPacket({ proposal, repositoryScope, forbiddenActions, requiredTests, acceptanceGate, rollbackPlan, targetAgent, date })` (line 242): Prepare an isolated engineering handoff. The packet is actionable by a worker but deliberately contains no execution authority or live secrets. _Answers:_ PREPARED, NOT_RUN, OWNER_REQUIRED. _Reason codes and errors:_ review-required-proposal-must-be-supplied, non-protected-repository-scope-required, required-tests-needed, acceptance-gate-required, rollback-plan-required.
-- `evaluateUpgradeGate({ proposal, testResults, baseline, candidate, ownerRepairCountBaseline, ownerRepairCountCandidate, externalProof, date })` (line 333): Evaluate only local evidence. Passing tests may make a candidate eligible for shadow review, never for automatic promotion or deployment. _Answers:_ REGRESSION, SHADOW_READY, PROMOTION_BLOCKED, NOT_RUN, REPAIR_REQUIRED, OWNER_REQUIRED. _Reason codes and errors:_ valid-proposal-required, complete-test-receipt-required, tests-not-passing, candidate-regresses-baseline, owner-repairs-increased, external-proof-cannot-be-inferred-locally.
-- `logSelfUpgradeReceipt(store, type, detail)` (line 383): _Touches:_ the database (log).
-- Inner helpers: `referenceDate`, `digest`, `text`, `uniqueStrings`, `finiteNumber`, `nonNegativeNumber`, `normalizedUnknown`, `failed`, `requiredEvidenceRefs`, `normalizeEconomicEffect`, `normalizeBuildCost`, `normalizeRisk`, `testSummary`, `metricStatus`.

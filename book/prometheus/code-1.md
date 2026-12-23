@@ -12,9 +12,11 @@ Runs explicitly selected catalog buyer signals through commercial reconciliation
 
 _211 lines · runs in the server or worker · `npm run check:approved-source-rehearsal` · tested by approved-source-rehearsal.test.mjs_
 
+Replays chosen catalog sources through the evidence chain on request; nothing queues it by itself.
+
 - `APPROVED_SOURCE_REHEARSAL_POLICY_VERSION` (line 12) = "approved-source-rehearsal-1.0.0".
-- `rehearseApprovedCommercialEvidence({ store, opportunityId, approvedSourceUrls, verificationByUrl, date, persist, tournamentLimit })` (line 91): _Answers:_ REHEARSED_REVIEW_REQUIRED, BUYER_SIGNAL, REVIEW_REQUIRED, LOCAL_REHEARSAL_ONLY, IMPLEMENTED_LOCAL, CALLER_RECEIPT_REFERENCED. _Reason codes and errors:_ canonical-opportunity-required, canonical-buyer-signal-required, approved-catalog-source-required. _Uses:_ compileCommercialOpportunity, reconcileCommercialEvidence.
-- `logApprovedSourceRehearsal(store, result)` (line 191): _Touches:_ the database (log).
+- `rehearseApprovedCommercialEvidence({ store, opportunityId, approvedSourceUrls, verificationByUrl, date, persist, tournamentLimit })` (line 91): Takes an idea and listed source addresses, builds signals only from catalog entries in that list, and reconciles them as a dry run unless asked to save. _Answers:_ REHEARSED_REVIEW_REQUIRED, BUYER_SIGNAL, REVIEW_REQUIRED, LOCAL_REHEARSAL_ONLY, IMPLEMENTED_LOCAL, CALLER_RECEIPT_REFERENCED. _Reason codes and errors:_ canonical-opportunity-required, canonical-buyer-signal-required, approved-catalog-source-required. _Uses:_ compileCommercialOpportunity, reconcileCommercialEvidence.
+- `logApprovedSourceRehearsal(store, result)` (line 191): Writes a compact receipt of the rehearsal to the log. _Touches:_ the database (log).
 - `APPROVED_SOURCE_REHEARSAL_EXTERNAL_EFFECTS` (line 210) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `digest`, `approvedUrls`, `sourceVerification`, `toMarketSignal`, `blockedResult`.
 
@@ -29,7 +31,7 @@ _179 lines · runs in the server or worker · tested by commercial-experiment.te
 - `COMMERCIAL_EXPERIMENT_POLICY_VERSION` (line 12) = "commercial-experiment-1.0.0".
 - `COMMERCIAL_EXPERIMENT_STAGES` (line 14) is a list: DISCOVER, SCREEN, PROBE, VALIDATE, EXPAND, SCALE, HARVEST, KILL.
 - `compileCommercialExperiment({ spineDecision, channels, budgetCents, maxOwnerMinutes, date, experimentId })` (line 70): Pure and deterministic for a supplied reference date. A PREPARED spine decision is still only a preparation result; it is not a payment or a live distribution authorization. _Answers:_ INVALID, READY_FOR_OWNER_REVIEW, PROBE, REVIEW_REQUIRED, LOCAL_PREPARATION_ONLY, CLEARED_PAYMENT, OWNER_REQUIRED (+1 more). _Reason codes and errors:_ economic-spine-decision-required, invalid-budget, economic-spine-not-prepared, signal-lineage-required, opportunity-lineage-required, offer-lineage-required, unknown-stage (+1 more). _Uses:_ nextPromotionStage, PROMOTION_LADDER_STAGES.
-- `logCommercialExperiment(store, experiment)` (line 161): _Touches:_ the database (log).
+- `logCommercialExperiment(store, experiment)` (line 161): Writes a prepared experiment to the log; preparing it authorises no send or spend. _Touches:_ the database (log).
 - `COMMERCIAL_EXPERIMENT_EXTERNAL_EFFECTS` (line 178) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `digest`, `unique`, `failed`, `normalizedChannelIds`, `budgetState`.
 
@@ -44,7 +46,7 @@ _358 lines · runs in the server or worker · tested by commercial-learning.test
 - `COMMERCIAL_LEARNING_POLICY_VERSION` (line 11) = "commercial-learning-1.0.0".
 - `summarizeCommercialLearning({ outcomes, scope, date, maxOutcomes })` (line 239): Pure, deterministic aggregation. It consumes normalized outcome receipts; it does not call providers, infer private data, create revenue, advance a promotion stage, or authorize allocation/spend. _Answers:_ LOCAL_OUTCOME_SUMMARY, NO_VERIFIED_OUTCOMES, OWNER_REQUIRED. _Reason codes and errors:_ outcomes-array-required.
 - `loadCommercialOutcomeReceipts(store, { limit, orderBy })` (line 318): Read only the existing commercial_outcome audit receipts. This is the durable-memory bridge; it deliberately does not create a new collection. _Touches:_ the database (list).
-- `logCommercialLearning(store, summary)` (line 342): _Touches:_ the database (log).
+- `logCommercialLearning(store, summary)` (line 342): Writes a summary of payment receipts to the log. _Touches:_ the database (log).
 - `COMMERCIAL_LEARNING_EXTERNAL_EFFECTS` (line 357) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `digest`, `unique`, `finiteNumber`, `integerCents`, `lineageOf`, `outcomeKey`, `comparableOutcome`, `isVerifiedReceipt`, `matchesScope`, `groupKey`, `blankAccumulator`, `finalizeAccumulator`, `addReceipt`, `publicMetrics`, `failed`.
 
@@ -57,8 +59,8 @@ Records and queries experiment memory in audit log and flags hypotheses with bot
 _62 lines · runs in the server or worker · tested by commercial-memory.test.mjs, prometheus-adversarial.test.mjs, prometheus-scheduling.test.mjs_
 
 - `COMMERCIAL_MEMORY_POLICY_VERSION` (line 5) = "commercial-memory-1.0.0". Durable experiment/learning memory. Reuses the existing auditLog writer -- no new collection. A query layer over what was already being recorded, plus contradiction detection so one lucky outcome can never silently become universal doctrine.
-- `recordCommercialMemory(store, { hypothesis, context, action, outcomeType, isSynthetic, confidence, sampleSize, conditions, date })` (line 8): Records commercial memory. _Gives back:_ ok, policyVersion, receipt. _Reason codes and errors:_ malformed-input. _Touches:_ the database (log).
-- `queryCommercialMemory(store, { hypothesis, segment, channel, limit })` (line 22): _Touches:_ the database (list).
+- `recordCommercialMemory(store, { hypothesis, context, action, outcomeType, isSynthetic, confidence, sampleSize, conditions, date })` (line 8): Saves a hypothesis and its outcome to the log; no file in src, the server or scripts calls it. _Gives back:_ ok, policyVersion, receipt. _Reason codes and errors:_ malformed-input. _Touches:_ the database (log).
+- `queryCommercialMemory(store, { hypothesis, segment, channel, limit })` (line 22): Reads saved entries and filters them by hypothesis, segment or channel. _Touches:_ the database (list).
 - `detectContradictions(records)` (line 44): Groups memory records by identical hypothesis text and flags any group containing both a positive and a negative outcome as contradictory -- these must be surfaced, never silently resolved by picking the newer or more numerous side.
 
 ## [`src/commercial-reconciliation.mjs`](../../src/commercial-reconciliation.mjs)
@@ -132,7 +134,7 @@ _193 lines · runs in the server or worker · tested by prometheus-control-tower
 
 - `PROMETHEUS_CONTROL_TOWER_POLICY_VERSION` (line 15) = "prometheus-control-tower-1.0.0".
 - `buildPrometheusControlTower({ store, cfg, revenueEngine, date, auditLimit, verification })` (line 48): Build one bounded founder-facing report. It composes canonical summaries; it does not create a second revenue, opportunity, or task ledger. _Answers:_ VERIFIED_LOCAL_PAYMENT_RECEIPTS, NOT_SUPPLIED, LOCAL_FACTS_ONLY, NO_VERIFIED_CLEARED_PAYMENTS, DISABLED_OR_OWNER_REQUIRED, CALLER_SUPPLIED_OR_AUDIT_REFERENCED_ONLY, NOT_RUN (+2 more). _Reason codes and errors:_ command-center-unavailable. _Uses:_ buildFounderCommandCenter, loadCommercialOutcomeReceipts, summarizeCommercialLearning, capabilityGraphSummary. _Touches:_ the database (list).
-- `logPrometheusControlTower(store, report)` (line 175): _Touches:_ the database (log).
+- `logPrometheusControlTower(store, report)` (line 175): Writes the founder report to the log. _Touches:_ the database (log).
 - Inner helpers: `referenceDate`, `boundedLimit`, `countEvents`, `eventStatus`, `ownerActions`.
 
 ## [`src/prometheus-economic-spine.mjs`](../../src/prometheus-economic-spine.mjs)

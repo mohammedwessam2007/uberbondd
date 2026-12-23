@@ -96,12 +96,19 @@
     },
     {
       "id": "r9",
-      "do": "Pause the robot that opens a new \"finite completion\" issue on every push.",
+      "do": "Stop the robot that opens a new \"finite completion\" issue on every push: remove the push start from .github/workflows/uberbond-self-maintainer.yml. The pause label does not stop it.",
       "who": "agent",
       "after": [
         "r5"
-      ],
-      "needs": "label on issue 604"
+      ]
+    },
+    {
+      "id": "r10",
+      "do": "Bring the two stopped GitHub programs back to life, or switch them off: let Cash Engine Lite Audits accept every healthy heartbeat answer, and give the relay worker a key it can use. Causes and proof are in book/HOW-IT-RUNS.md.",
+      "who": "agent",
+      "after": [
+        "r5"
+      ]
     }
   ]
 }

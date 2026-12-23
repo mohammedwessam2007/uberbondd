@@ -10,7 +10,7 @@ Governed OpenRouter adapter for Jev decisions with key-policy checks and served 
 
 _52 lines_
 
-- `createOpenRouterJevGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset })` (line 8): Creates open router jev governed adapter. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, OPENROUTER_JEV_DECISION_FAILED, OPENROUTER_JEV_USAGE_OR_IDENTITY_MISSING, POST_CALL_KEY_RECONCILIATION_REQUIRED, OPENROUTER_JEV_SHADOW_OBSERVED, OPENROUTER_KEY_POLICY_VERIFIED (+1 more). _Reason codes and errors:_ governed-jev-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, pinned-jev-1-13-required, jev-state-and-questions-required, jev-32k-input-ceiling-required (+6 more). _Touches:_ the network.
+- `createOpenRouterJevGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset })` (line 8): Older copy of the adapter in src. It checks the key's limit, asks Jev through OpenRouter and checks the key again. Nothing imports this copy. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, OPENROUTER_JEV_DECISION_FAILED, OPENROUTER_JEV_USAGE_OR_IDENTITY_MISSING, POST_CALL_KEY_RECONCILIATION_REQUIRED, OPENROUTER_JEV_SHADOW_OBSERVED, OPENROUTER_KEY_POLICY_VERIFIED (+1 more). _Reason codes and errors:_ governed-jev-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, pinned-jev-1-13-required, jev-state-and-questions-required, jev-32k-input-ceiling-required (+6 more). _Touches:_ the network.
 - Inner helpers: `finite`, `text`, `safe`, `bearer`, `keyData`.
 
 ## [`open router/52_OPENROUTER_JEV_GOVERNED_ADAPTER_TESTS_2026-09-30.mjs`](../../open%20router/52_OPENROUTER_JEV_GOVERNED_ADAPTER_TESTS_2026-09-30.mjs)
@@ -36,8 +36,8 @@ Bash script completing live Jev activation on the UberLit host, requiring author
 _143 lines_
 
 - When run: uses node, systemctl. Can be changed with TYPESAFE_JEV_ENABLED.
-- `ensure_env_value`: shell function.
-- `rollback_enable`: shell function.
+- `ensure_env_value`: Sets one line in the host settings file, replacing or adding it.
+- `rollback_enable`: If activation did not finish, turns Jev off again and restarts the services.
 
 ## [`ops/sovereign/install-uberlit.sh`](../../ops/sovereign/install-uberlit.sh)
 
@@ -46,7 +46,7 @@ Bash installer for UberLit from a clean git checkout, optionally starting the se
 _77 lines_
 
 - When run: uses git, systemctl.
-- `ensure_env_default`: shell function.
+- `ensure_env_default`: Adds one setting only when it is missing.
 
 ## [`src/jev-calibration-vault.mjs`](../../src/jev-calibration-vault.mjs)
 
@@ -56,9 +56,9 @@ _139 lines · runs in the server or worker · tested by jev-calibration-vault.te
 
 - `JEV_CALIBRATION_SETTING` (line 3) = "infiniteOpusJevCalibrationV1".
 - `JEV_CALIBRATION_SCHEMA` (line 4) = "uberbond.jev-calibration-vault.v1".
-- `recordJevCalibrationObservation(store, input, now)` (line 28): Records jev calibration observation. _Answers:_ JEV_CALIBRATION_IDEMPOTENT, JEV_CALIBRATION_OBSERVED. _Reason codes and errors:_ jev-calibration-durable-store-required, jev-calibration-current-crown-outcome-required, jev-calibration-request-fingerprint-required, jev-calibration-writer-model-required, jev-calibration-schema-drift. _Touches:_ the database (transaction).
-- `summarizeJevCalibration(state)` (line 92): Sums up jev calibration. _Answers:_ JEV_SHADOW_CALIBRATION. _Reason codes and errors:_ independent-zero-loss-certificate-required, stable-calibration-windows-required, explicit-certified-bounded-domain-required.
-- `readJevCalibrationSummary(store)` (line 132): Reads jev calibration summary. _Reason codes and errors:_ jev-calibration-durable-store-required. _Touches:_ the database (transaction).
+- `recordJevCalibrationObservation(store, input, now)` (line 28): Stores one comparison of Jev's answers with what the strong model then did to the draft, without any text. _Answers:_ JEV_CALIBRATION_IDEMPOTENT, JEV_CALIBRATION_OBSERVED. _Reason codes and errors:_ jev-calibration-durable-store-required, jev-calibration-current-crown-outcome-required, jev-calibration-request-fingerprint-required, jev-calibration-writer-model-required, jev-calibration-schema-drift. _Touches:_ the database (transaction).
+- `summarizeJevCalibration(state)` (line 92): Counts drafts accepted, patched and rewritten. It never allows promotion. _Answers:_ JEV_SHADOW_CALIBRATION. _Reason codes and errors:_ independent-zero-loss-certificate-required, stable-calibration-windows-required, explicit-certified-bounded-domain-required.
+- `readJevCalibrationSummary(store)` (line 132): Reads the stored comparisons and returns those counts. _Reason codes and errors:_ jev-calibration-durable-store-required. _Touches:_ the database (transaction).
 - Inner helpers: `h`, `finite`, `safeAnswers`, `empty`.
 
 ## [`src/jev-governed-runtime-service.mjs`](../../src/jev-governed-runtime-service.mjs)
@@ -68,7 +68,7 @@ Explicit opt-in governed paid Jev service applying account, credential, price an
 _111 lines · runs in the server or worker · tested by jev-governed-runtime-service.test.mjs, jev-native-pagefault-triage.test.mjs_
 
 - `GOVERNED_JEV_SERVICE_SCHEMA` (line 11) = "uberbond.governed-jev-runtime-service.v1".
-- `createGovernedJevRuntimeService({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock })` (line 16): Creates governed jev runtime service. _Answers:_ JEV_DECISION_ESTIMATE_EXCEEDS_BOUND, JEV_DECISION_RESERVATION_EXCEEDS_BOUND, JEV_PAGE_FAULT_NOT_PENDING_OR_ALREADY_TRIAGED, Q_SHADOW_CONTROL, MISS_OR_UNKNOWN. _Reason codes and errors:_ governed-jev-store-required, governed-jev-openrouter-key-required, governed-jev-paid-authorization-required, governed-jev-openrouter-route-required, governed-jev-decision-request-required, governed-jev-operation-id-required, governed-jev-state-required (+4 more). _Uses:_ createInfiniteOpusRuntime, createOpenRouterJevGovernedAdapter, selectCurrentPrice, estimateCognitionCeiling, compileJevSharedStateTensor, executeGovernedJevTensor, createJevPublicAnswerReuse (+1 more).
+- `createGovernedJevRuntimeService({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock })` (line 16): Builds a Jev caller that needs a key, a paid authorization and a current price, and caps one decision at a tenth of a cent. _Answers:_ JEV_DECISION_ESTIMATE_EXCEEDS_BOUND, JEV_DECISION_RESERVATION_EXCEEDS_BOUND, JEV_PAGE_FAULT_NOT_PENDING_OR_ALREADY_TRIAGED, Q_SHADOW_CONTROL, MISS_OR_UNKNOWN. _Reason codes and errors:_ governed-jev-store-required, governed-jev-openrouter-key-required, governed-jev-paid-authorization-required, governed-jev-openrouter-route-required, governed-jev-decision-request-required, governed-jev-operation-id-required, governed-jev-state-required (+4 more). _Uses:_ createInfiniteOpusRuntime, createOpenRouterJevGovernedAdapter, selectCurrentPrice, estimateCognitionCeiling, compileJevSharedStateTensor, executeGovernedJevTensor, createJevPublicAnswerReuse (+1 more).
 - Inner helpers: `validId`, `hash`.
 
 ## [`src/jev-promotion-foundry.mjs`](../../src/jev-promotion-foundry.mjs)
@@ -78,8 +78,8 @@ Compiles Jev promotion candidates from calibration vault data. **For:** Promote 
 _212 lines · runs in the server or worker · tested by jev-promotion-foundry.test.mjs_
 
 - `JEV_PROMOTION_FOUNDRY_SCHEMA` (line 4) = "uberbond.jev-promotion-foundry.v1".
-- `compileJevPromotionCandidates(state, { minimumOutcomes, stableWindowCount, minimumWindowOutcomes, minimumTemporalSpanMs })` (line 80): Builds jev promotion candidates. _Answers:_ JEV_PROMOTION_FOUNDRY_REFUSED, READY_FOR_CANONICAL_SEALED_CERTIFICATION, FROZEN_OBSERVED_REGRESSION, ACCUMULATING_CROWN_SUPERVISION, JEV_ZERO_LOSS_DOMAIN_READY_FOR_CANONICAL_CERTIFICATION, JEV_PROMOTION_EVIDENCE_ACCUMULATING. _Reason codes and errors:_ jev-calibration-schema-drift, valid-zero-loss-promotion-bounds-required, minimum-distinct-crown-supervised-outcomes-not-met, minimum-temporal-coverage-not-met, observed-crown-mutation-regression-present, jev-model-revision-unbound, crown-model-revision-unbound (+6 more).
-- `readJevPromotionFoundry(store, options)` (line 201): Reads jev promotion foundry. _Reason codes and errors:_ jev-promotion-foundry-durable-store-required. _Touches:_ the database (transaction).
+- `compileJevPromotionCandidates(state, { minimumOutcomes, stableWindowCount, minimumWindowOutcomes, minimumTemporalSpanMs })` (line 80): Finds question types with at least 100 outcomes over a day and no strong model changes, as candidates for later certification. _Answers:_ JEV_PROMOTION_FOUNDRY_REFUSED, READY_FOR_CANONICAL_SEALED_CERTIFICATION, FROZEN_OBSERVED_REGRESSION, ACCUMULATING_CROWN_SUPERVISION, JEV_ZERO_LOSS_DOMAIN_READY_FOR_CANONICAL_CERTIFICATION, JEV_PROMOTION_EVIDENCE_ACCUMULATING. _Reason codes and errors:_ jev-calibration-schema-drift, valid-zero-loss-promotion-bounds-required, minimum-distinct-crown-supervised-outcomes-not-met, minimum-temporal-coverage-not-met, observed-crown-mutation-regression-present, jev-model-revision-unbound, crown-model-revision-unbound (+6 more).
+- `readJevPromotionFoundry(store, options)` (line 201): Runs that search on the stored comparisons. _Reason codes and errors:_ jev-promotion-foundry-durable-store-required. _Touches:_ the database (transaction).
 - Inner helpers: `stable`, `h`, `finite`, `band`, `int`, `sum`, `signatureFor`, `independentObservations`, `stableWindows`.
 
 ## [`src/jev-public-answer-reuse.mjs`](../../src/jev-public-answer-reuse.mjs)
@@ -121,7 +121,7 @@ Compiles a native Jev page-fault plan using the OpenRouter processor auction v5.
 _50 lines · runs in the server or worker · tested by jev-native-hyperreflex.test.mjs_
 
 - `NATIVE_JEV_PAGE_FAULT_SCHEMA` (line 4) = "uberbond.native-jev-page-fault-plan.v1".
-- `compileNativeJevPageFaultPlan({ task, context, closureReasons })` (line 9): Builds native jev page fault plan. _Answers:_ NATIVE_JEV_PLAN_INPUT_REFUSED, NATIVE_JEV_PAGE_FAULT_PLAN_COMPILED, PLAN_ONLY. _Uses:_ buildGenericJevControlQuestions.
+- `compileNativeJevPageFaultPlan({ task, context, closureReasons })` (line 9): Prepares questions about an unsolved task using hashes and flags, without the task text. It sends nothing. _Answers:_ NATIVE_JEV_PLAN_INPUT_REFUSED, NATIVE_JEV_PAGE_FAULT_PLAN_COMPILED, PLAN_ONLY. _Uses:_ buildGenericJevControlQuestions.
 - Inner helpers: `h`, `uniq`.
 
 ## [`src/openrouter-jev-governed-adapter.mjs`](../../src/openrouter-jev-governed-adapter.mjs)
@@ -130,7 +130,7 @@ Governed OpenRouter adapter specialized for the Jev model. **For:** Governed Jev
 
 _52 lines · runs in the server or worker · tested by openrouter-jev-governed-adapter.test.mjs_
 
-- `createOpenRouterJevGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset })` (line 8): Creates open router jev governed adapter. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, OPENROUTER_JEV_DECISION_FAILED, OPENROUTER_JEV_USAGE_OR_IDENTITY_MISSING, POST_CALL_KEY_RECONCILIATION_REQUIRED, OPENROUTER_JEV_SHADOW_OBSERVED, OPENROUTER_KEY_POLICY_VERIFIED (+1 more). _Reason codes and errors:_ governed-jev-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, pinned-jev-1-13-required, jev-state-and-questions-required, jev-32k-input-ceiling-required (+6 more). _Touches:_ the network.
+- `createOpenRouterJevGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset })` (line 8): Checks the OpenRouter key's limit, sends the questions to Jev 1.13 and accepts the answer only with cost and model version. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, OPENROUTER_JEV_DECISION_FAILED, OPENROUTER_JEV_USAGE_OR_IDENTITY_MISSING, POST_CALL_KEY_RECONCILIATION_REQUIRED, OPENROUTER_JEV_SHADOW_OBSERVED, OPENROUTER_KEY_POLICY_VERIFIED (+1 more). _Reason codes and errors:_ governed-jev-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, pinned-jev-1-13-required, jev-state-and-questions-required, jev-32k-input-ceiling-required (+6 more). _Touches:_ the network.
 - Inner helpers: `finite`, `text`, `safe`, `bearer`, `keyData`.
 
 ## [`src/oracle-free-host-admission.mjs`](../../src/oracle-free-host-admission.mjs)
@@ -140,7 +140,7 @@ Compiles admission of an Oracle free-tier host into the UberOcean compute fabric
 _81 lines · runs from a command · tested by oracle-free-host-admission.test.mjs_
 
 - `ORACLE_FREE_HOST_ADMISSION_VERSION` (line 4) = "uberbond.oracle-free-host-admission.v1".
-- `compileOracleFreeHostAdmission({ ownerEvidence, instance, shapeConfig, tailscaleIp, diskGb, uberlitHttpsHealthy, architecture, now })` (line 12): Builds oracle free host admission. _Answers:_ ORACLE_FREE_HOST_ADMISSION_BLOCKED, ORACLE_FREE_UBEROCEAN_HOST_ADMITTED, ORACLE_ALWAYS_FREE, INDEPENDENT_FAILURE_DOMAIN_FALLBACK_NOT_YET_OBSERVED. _Reason codes and errors:_ oracle-always-free-zero-cost-owner-evidence-required, fresh-oracle-owner-evidence-required, oracle-console-source-ref-required, oracle-a1-flex-shape-required, oracle-free-host-must-have-2-ocpus, oracle-free-host-must-have-12gb-memory, oracle-free-host-must-be-arm64 (+5 more). _Uses:_ compileUberOceanSubstrate.
+- `compileOracleFreeHostAdmission({ ownerEvidence, instance, shapeConfig, tailscaleIp, diskGb, uberlitHttpsHealthy, architecture, now })` (line 12): Admits a free Oracle ARM server only with fresh owner evidence, the right size, a Tailscale address and a healthy service. _Answers:_ ORACLE_FREE_HOST_ADMISSION_BLOCKED, ORACLE_FREE_UBEROCEAN_HOST_ADMITTED, ORACLE_ALWAYS_FREE, INDEPENDENT_FAILURE_DOMAIN_FALLBACK_NOT_YET_OBSERVED. _Reason codes and errors:_ oracle-always-free-zero-cost-owner-evidence-required, fresh-oracle-owner-evidence-required, oracle-console-source-ref-required, oracle-a1-flex-shape-required, oracle-free-host-must-have-2-ocpus, oracle-free-host-must-have-12gb-memory, oracle-free-host-must-be-arm64 (+5 more). _Uses:_ compileUberOceanSubstrate.
 - Inner helpers: `hash`, `tailscaleIpValid`.
 
 ## [`ops/sovereign/rollback-uberlit.sh`](../../ops/sovereign/rollback-uberlit.sh)
@@ -158,9 +158,9 @@ Records semantic shadow observations and outcomes and summarizes calibration. **
 _129 lines · runs from a command · tested by system-one-routing-shadow.test.mjs_
 
 - `SEMANTIC_SHADOW_LEDGER_VERSION` (line 5) = "uberbond.semantic-shadow-ledger.v1".
-- `recordSemanticShadowObservation({ runtimeRoot, programId, programDigest, stateDigest, registers, escalations, providerEvidence, taskClass, observedAt })` (line 21): Records semantic shadow observation. _Answers:_ SEMANTIC_SHADOW_OBSERVATION_RECORDED. _Reason codes and errors:_ semantic-shadow-observation-invalid.
-- `recordSemanticOutcome({ runtimeRoot, observationId, correct, realizedValue, evidenceRefs, observedAt })` (line 71): Records semantic outcome. _Answers:_ SEMANTIC_OUTCOME_RECORDED. _Reason codes and errors:_ semantic-observation-id-invalid, semantic-outcome-correct-boolean-required, semantic-outcome-time-invalid.
-- `summarizeSemanticCalibration({ runtimeRoot, taskClass })` (line 105): Sums up semantic calibration. _Answers:_ NO_CALIBRATED_OUTCOMES, SEMANTIC_CALIBRATION_SUMMARY.
+- `recordSemanticShadowObservation({ runtimeRoot, programId, programDigest, stateDigest, registers, escalations, providerEvidence, taskClass, observedAt })` (line 21): Appends what Jev answered to a local file, without the input text. _Answers:_ SEMANTIC_SHADOW_OBSERVATION_RECORDED. _Reason codes and errors:_ semantic-shadow-observation-invalid.
+- `recordSemanticOutcome({ runtimeRoot, observationId, correct, realizedValue, evidenceRefs, observedAt })` (line 71): Appends later whether that answer was right. _Answers:_ SEMANTIC_OUTCOME_RECORDED. _Reason codes and errors:_ semantic-observation-id-invalid, semantic-outcome-correct-boolean-required, semantic-outcome-time-invalid.
+- `summarizeSemanticCalibration({ runtimeRoot, taskClass })` (line 105): Works out accuracy and how well confidence matched it. _Answers:_ NO_CALIBRATED_OUTCOMES, SEMANTIC_CALIBRATION_SUMMARY.
 - Inner helpers: `hash`, `finite`, `root`, `ledgerFile`, `outcomeFile`, `append`, `readJsonl`.
 
 ## [`ops/sovereign/store-typesafe-key-interactive.sh`](../../ops/sovereign/store-typesafe-key-interactive.sh)
@@ -170,7 +170,7 @@ Bash script prompting for the TypeSafe API key on a hidden TTY and storing it vi
 _27 lines_
 
 - When run: uses node.
-- `restore_tty`: shell function.
+- `restore_tty`: Turns typed text visibility back on.
 
 ## [`src/uberlit-runtime-doctor.mjs`](../../src/uberlit-runtime-doctor.mjs)
 
@@ -179,7 +179,7 @@ Diagnoses UberLit runtime state. **For:** check UberLit host health.
 _66 lines · runs from a command · tested by uberlit-runtime-doctor.test.mjs_
 
 - `UBERLIT_RUNTIME_DOCTOR_SCHEMA` (line 1) = "uberbond.uberlit-runtime-doctor.v1".
-- `diagnoseUberLitRuntime({ nowMs, expectedSourceCommit, pointer, liveness, wealthReceiptMtimeMs, maxLivenessAgeMs, maxWealthAgeMs })` (line 6): _Answers:_ UBERLIT_WEALTH_RUNTIME_UNHEALTHY, UBERLIT_WEALTH_RUNTIME_HEALTHY, READ_ONLY_RUNTIME_DIAGNOSTIC. _Reason codes and errors:_ pointer-missing, pointer-release-invalid, pointer-source-invalid, source-commit-mismatch, liveness-missing, liveness-restart-requested, autopilot-not-proven (+9 more).
+- `diagnoseUberLitRuntime({ nowMs, expectedSourceCommit, pointer, liveness, wealthReceiptMtimeMs, maxLivenessAgeMs, maxWealthAgeMs })` (line 6): Says healthy only when the running release, commit, worker heartbeat and newest work receipt agree and are fresh. _Answers:_ UBERLIT_WEALTH_RUNTIME_UNHEALTHY, UBERLIT_WEALTH_RUNTIME_HEALTHY, READ_ONLY_RUNTIME_DIAGNOSTIC. _Reason codes and errors:_ pointer-missing, pointer-release-invalid, pointer-source-invalid, source-commit-mismatch, liveness-missing, liveness-restart-requested, autopilot-not-proven (+9 more).
 - Inner helpers: `finite`.
 
 ## [`src/uberlit-runtime.mjs`](../../src/uberlit-runtime.mjs)
@@ -193,19 +193,19 @@ _49 lines · runs from a command · tested by uberlit-runtime.test.mjs_
 - `UBERLIT_PROCESS_SCHEMA` (line 9) = "uberbond.uberlit.process.v1".
 - `UBERLIT_BUILD_SCHEMA` (line 10) = "uberbond.uberlit.build-receipt.v1".
 - `UBERLIT_POLICY` (line 11) = "uberlit-1.2.0".
-- `compileUberLitRelease({ sourceCommit, buildArgv, startArgv, healthPath, envAllowlist, processRole })` (line 30): Builds uber lit release. _Gives back:_ releaseId, releaseDigest. _Reason codes and errors:_ uberlit-process-role-required, uberlit-argv-invalid, uberlit-argv-item-invalid, uberlit-env-allowlist-invalid, uberlit-env-name-invalid, uberlit-health-path-invalid, uberlit-source-commit-invalid.
-- `verifyUberLitReleaseManifest(m)` (line 31): Checks uber lit release manifest. _Reason codes and errors:_ uberlit-argv-invalid, uberlit-argv-item-invalid, uberlit-env-allowlist-invalid, uberlit-env-name-invalid, uberlit-health-path-invalid.
-- `stageUberLitRelease({ rootDir, repoDir, manifest })` (line 32): _Answers:_ UBERLIT_RELEASE_ALREADY_STAGED, UBERLIT_RELEASE_STAGED. _Reason codes and errors:_ uberlit-valid-release-manifest-required, uberlit-exact-source-commit-required, uberlit-existing-release-corrupt, uberlit-stage-postverify-failed:, uberlit-release-id-invalid, uberlit-source-extract-failed:. _Touches:_ files (writes); another program.
-- `verifyStagedUberLitRelease({ rootDir, releaseId })` (line 33): Checks staged uber lit release. _Answers:_ UBERLIT_RELEASE_REFUSED, UBERLIT_RELEASE_VERIFIED. _Reason codes and errors:_ release-manifest-integrity-failed, source-binding-invalid, source-archive-digest-drift, archive-inventory-binding-invalid, uberlit-unsafe-json, uberlit-release-id-invalid. _Touches:_ files (reads).
-- `buildUberLitRelease({ rootDir, releaseId, env, port })` (line 37): Builds uber lit release. _Answers:_ UBERLIT_RELEASE_BUILT. _Reason codes and errors:_ uberlit-build-release-invalid, uberlit-build-failed, uberlit-build-mutated-source:, uberlit-port-invalid, uberlit-release-id-invalid. _Touches:_ files (writes).
-- `verifyUberLitBuild({ rootDir, releaseId })` (line 38): Checks uber lit build. _Answers:_ UBERLIT_BUILD_VERIFIED. _Reason codes and errors:_ release-invalid-before-build-check, build-receipt-integrity-failed, built-filesystem-drift, uberlit-unsafe-json, uberlit-release-id-invalid.
-- `readUberLitPointer({ rootDir })` (line 39): Reads uber lit pointer. _Reason codes and errors:_ uberlit-pointer-integrity-failed, uberlit-unsafe-json.
-- `readUberLitProcess({ rootDir })` (line 42): Reads uber lit process. _Gives back:_ alive. _Reason codes and errors:_ uberlit-process-state-integrity-failed, uberlit-unsafe-json.
-- `waitForUberLitHealth({ port, healthPath, timeoutMs, fetchImpl })` (line 43): Waits for for uber lit health. _Gives back:_ ok, last, url. _Reason codes and errors:_ uberlit-health-path-invalid, uberlit-port-invalid. _Touches:_ the network.
-- `startUberLitRelease({ rootDir, releaseId, port, env })` (line 44): Starts uber lit release. _Answers:_ UBERLIT_PROCESS_STARTED, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-process-already-running, uberlit-start-release-invalid, uberlit-verified-build-required:, uberlit-port-invalid, uberlit-release-id-invalid. _Touches:_ files (writes); another program.
-- `stopUberLitProcess({ rootDir, graceMs })` (line 45): _Answers:_ UBERLIT_PROCESS_ABSENT, UBERLIT_PROCESS_STOPPED. _Touches:_ files (writes).
-- `promoteUberLitRelease({ rootDir, releaseId, port, env, healthTimeoutMs })` (line 46): Promotes uber lit release. _Answers:_ UBERLIT_RELEASE_PROMOTED, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-promotion-release-or-build-invalid, uberlit-health-admission-failed.
-- `rollbackUberLitRelease({ rootDir, env, healthTimeoutMs })` (line 47): _Answers:_ UBERLIT_RELEASE_ROLLED_BACK, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-no-rollback-target, uberlit-rollback-target-invalid, uberlit-rollback-health-failed.
+- `compileUberLitRelease({ sourceCommit, buildArgv, startArgv, healthPath, envAllowlist, processRole })` (line 30): Describes a release: commit, build command, start command and health path. _Gives back:_ releaseId, releaseDigest. _Reason codes and errors:_ uberlit-process-role-required, uberlit-argv-invalid, uberlit-argv-item-invalid, uberlit-env-allowlist-invalid, uberlit-env-name-invalid, uberlit-health-path-invalid, uberlit-source-commit-invalid.
+- `verifyUberLitReleaseManifest(m)` (line 31): Checks that description has not changed. _Reason codes and errors:_ uberlit-argv-invalid, uberlit-argv-item-invalid, uberlit-env-allowlist-invalid, uberlit-env-name-invalid, uberlit-health-path-invalid.
+- `stageUberLitRelease({ rootDir, repoDir, manifest })` (line 32): Unpacks the code of that commit into its own folder. _Answers:_ UBERLIT_RELEASE_ALREADY_STAGED, UBERLIT_RELEASE_STAGED. _Reason codes and errors:_ uberlit-valid-release-manifest-required, uberlit-exact-source-commit-required, uberlit-existing-release-corrupt, uberlit-stage-postverify-failed:, uberlit-release-id-invalid, uberlit-source-extract-failed:. _Touches:_ files (writes); another program.
+- `verifyStagedUberLitRelease({ rootDir, releaseId })` (line 33): Checks the folder still matches the commit's files. _Answers:_ UBERLIT_RELEASE_REFUSED, UBERLIT_RELEASE_VERIFIED. _Reason codes and errors:_ release-manifest-integrity-failed, source-binding-invalid, source-archive-digest-drift, archive-inventory-binding-invalid, uberlit-unsafe-json, uberlit-release-id-invalid. _Touches:_ files (reads).
+- `buildUberLitRelease({ rootDir, releaseId, env, port })` (line 37): Runs the build command and writes a build receipt. _Answers:_ UBERLIT_RELEASE_BUILT. _Reason codes and errors:_ uberlit-build-release-invalid, uberlit-build-failed, uberlit-build-mutated-source:, uberlit-port-invalid, uberlit-release-id-invalid. _Touches:_ files (writes).
+- `verifyUberLitBuild({ rootDir, releaseId })` (line 38): Checks the build receipt. _Answers:_ UBERLIT_BUILD_VERIFIED. _Reason codes and errors:_ release-invalid-before-build-check, build-receipt-integrity-failed, built-filesystem-drift, uberlit-unsafe-json, uberlit-release-id-invalid.
+- `readUberLitPointer({ rootDir })` (line 39): Reads which release is current. _Reason codes and errors:_ uberlit-pointer-integrity-failed, uberlit-unsafe-json.
+- `readUberLitProcess({ rootDir })` (line 42): Reads the recorded process and whether it is running. _Gives back:_ alive. _Reason codes and errors:_ uberlit-process-state-integrity-failed, uberlit-unsafe-json.
+- `waitForUberLitHealth({ port, healthPath, timeoutMs, fetchImpl })` (line 43): Asks the local health route until it answers or time runs out. _Gives back:_ ok, last, url. _Reason codes and errors:_ uberlit-health-path-invalid, uberlit-port-invalid. _Touches:_ the network.
+- `startUberLitRelease({ rootDir, releaseId, port, env })` (line 44): Starts a built release as a background process with only allowed settings. _Answers:_ UBERLIT_PROCESS_STARTED, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-process-already-running, uberlit-start-release-invalid, uberlit-verified-build-required:, uberlit-port-invalid, uberlit-release-id-invalid. _Touches:_ files (writes); another program.
+- `stopUberLitProcess({ rootDir, graceMs })` (line 45): Asks the process to stop, then forces it. _Answers:_ UBERLIT_PROCESS_ABSENT, UBERLIT_PROCESS_STOPPED. _Touches:_ files (writes).
+- `promoteUberLitRelease({ rootDir, releaseId, port, env, healthTimeoutMs })` (line 46): Stops the old release, starts the new one and returns to the old one if health fails. _Answers:_ UBERLIT_RELEASE_PROMOTED, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-promotion-release-or-build-invalid, uberlit-health-admission-failed.
+- `rollbackUberLitRelease({ rootDir, env, healthTimeoutMs })` (line 47): Goes back to the previous release. _Answers:_ UBERLIT_RELEASE_ROLLED_BACK, LOCAL_RUNTIME_ONLY. _Reason codes and errors:_ uberlit-no-rollback-target, uberlit-rollback-target-invalid, uberlit-rollback-health-failed.
 - `tailUberLitLog({ rootDir, releaseId, maxBytes })` (line 48): Tail uber lit log (one long line, pure calculation).
 - Inner helpers: `canonical`, `hash`, `exact`, `atomic`, `readJson`, `args`, `envNames`, `healthPath`, `port`, `commit`, `releaseDir`, `strip`, `releaseDigest`, `pointerDigest`, `processDigest`, `buildDigest` (+11 more).
 
@@ -216,10 +216,10 @@ Reads, inspects, stores and clears the TypeSafe API key for UberLit. **For:** ma
 _70 lines · runs from a command · tested by uberlit-typesafe-secret.test.mjs_
 
 - `UBERLIT_TYPESAFE_SECRET_VERSION` (line 5) = "uberbond.uberlit-typesafe-secret.v1".
-- `readUberLitTypeSafeKey({ runtimeRoot })` (line 16): Reads uber lit type safe key. _Touches:_ files (reads); settings (TYPESAFE_API_KEY).
-- `inspectUberLitTypeSafeKey({ runtimeRoot })` (line 29): Looks at uber lit type safe key. _Answers:_ UBERLIT_TYPESAFE_KEY_PRESENT, UBERLIT_TYPESAFE_KEY_ABSENT, UBERLIT_PROTECTED_RUNTIME_SECRET. _Touches:_ settings (TYPESAFE_API_KEY).
-- `storeUberLitTypeSafeKey({ apiKey, runtimeRoot })` (line 42): _Answers:_ UBERLIT_TYPESAFE_KEY_STORED, UBERLIT_PROTECTED_RUNTIME_SECRET. _Reason codes and errors:_ typesafe-api-key-invalid. _Touches:_ files (writes).
-- `clearUberLitTypeSafeKey({ runtimeRoot })` (line 66): _Answers:_ UBERLIT_TYPESAFE_KEY_CLEARED. _Touches:_ files (writes).
+- `readUberLitTypeSafeKey({ runtimeRoot })` (line 16): Reads the TypeSafe key from the environment or an owner only file. _Touches:_ files (reads); settings (TYPESAFE_API_KEY).
+- `inspectUberLitTypeSafeKey({ runtimeRoot })` (line 29): Says whether a key exists and shows a short fingerprint, never the key. _Answers:_ UBERLIT_TYPESAFE_KEY_PRESENT, UBERLIT_TYPESAFE_KEY_ABSENT, UBERLIT_PROTECTED_RUNTIME_SECRET. _Touches:_ settings (TYPESAFE_API_KEY).
+- `storeUberLitTypeSafeKey({ apiKey, runtimeRoot })` (line 42): Saves the key in a file only its owner can read. _Answers:_ UBERLIT_TYPESAFE_KEY_STORED, UBERLIT_PROTECTED_RUNTIME_SECRET. _Reason codes and errors:_ typesafe-api-key-invalid. _Touches:_ files (writes).
+- `clearUberLitTypeSafeKey({ runtimeRoot })` (line 66): Deletes that file. _Answers:_ UBERLIT_TYPESAFE_KEY_CLEARED. _Touches:_ files (writes).
 - Inner helpers: `secretPath`, `validKey`.
 
 ## [`src/uberlit-worker-liveness.mjs`](../../src/uberlit-worker-liveness.mjs)
@@ -229,8 +229,8 @@ Assesses UberLit worker liveness and builds receipts. **For:** prove UberLit wor
 _72 lines · runs from a command · tested by uberlit-worker-liveness.test.mjs_
 
 - `UBERLIT_WORKER_LIVENESS_SCHEMA` (line 1) = "uberbond.uberlit-worker-liveness.v1".
-- `assessUberLitWorkerLiveness({ nowMs, startedAtMs, childAlive, wealthReceiptMtimeMs, startupGraceMs, wealthStaleMs })` (line 6): Judges uber lit worker liveness. _Answers:_ DEAD_CHILD, STARTING, DEGRADED_NO_WEALTH_RECEIPT, DEGRADED_STALE_WEALTH_RECEIPT, LIVE_WEALTH_ADVANCING.
-- `buildUberLitWorkerLivenessReceipt({ nowMs, startedAtMs, sourceCommit, releaseId, supervisorPid, childPid, childAlive, wealthReceiptMtimeMs, startupGraceMs, wealthStaleMs, externalEffe…)` (line 37): Builds uber lit worker liveness receipt. _Answers:_ LOCAL_RUNTIME_LIVENESS_ONLY.
+- `assessUberLitWorkerLiveness({ nowMs, startedAtMs, childAlive, wealthReceiptMtimeMs, startupGraceMs, wealthStaleMs })` (line 6): Says whether the worker is dead, starting, stuck or producing fresh receipts, and whether to restart it. _Answers:_ DEAD_CHILD, STARTING, DEGRADED_NO_WEALTH_RECEIPT, DEGRADED_STALE_WEALTH_RECEIPT, LIVE_WEALTH_ADVANCING.
+- `buildUberLitWorkerLivenessReceipt({ nowMs, startedAtMs, sourceCommit, releaseId, supervisorPid, childPid, childAlive, wealthReceiptMtimeMs, startupGraceMs, wealthStaleMs, externalEffe…)` (line 37): Writes that judgement with process and release details. _Answers:_ LOCAL_RUNTIME_LIVENESS_ONLY.
 - Inner helpers: `finite`, `nonnegative`.
 
 ## [`src/ubermind-jev-pending-doctor.mjs`](../../src/ubermind-jev-pending-doctor.mjs)
@@ -261,7 +261,7 @@ _80 lines · runs in the server or worker · tested by jev-governed-runtime-serv
 
 - `JEV_LIVE_CANARY_SETTING` (line 3) = "infiniteOpusJevLiveCanary20261007V1".
 - `JEV_LIVE_CANARY_MAX_USD` (line 4) is worked out when the module loads.
-- `runGovernedJevLiveCanary({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock })` (line 29): Runs governed jev live canary. _Answers:_ CLAIMED_NO_AUTOMATIC_RETRY, SYNTHETIC_CALLABILITY_CANARY, FAILED_RECONCILIATION_REQUIRED_NO_RETRY, JEV_LIVE_CANARY_FAILED_NO_RETRY, JEV_LIVE_PROVIDER_CALLABILITY_PROVEN_SHADOW_ONLY. _Reason codes and errors:_ jev-live-canary-store-required, jev-live-canary-observed-cost-outside-bound. _Uses:_ createGovernedJevRuntimeService. _Touches:_ the database (transaction).
+- `runGovernedJevLiveCanary({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock })` (line 29): Makes one paid test call to Jev with made-up data, once per store, and never retries. _Answers:_ CLAIMED_NO_AUTOMATIC_RETRY, SYNTHETIC_CALLABILITY_CANARY, FAILED_RECONCILIATION_REQUIRED_NO_RETRY, JEV_LIVE_CANARY_FAILED_NO_RETRY, JEV_LIVE_PROVIDER_CALLABILITY_PROVEN_SHADOW_ONLY. _Reason codes and errors:_ jev-live-canary-store-required, jev-live-canary-observed-cost-outside-bound. _Uses:_ createGovernedJevRuntimeService. _Touches:_ the database (transaction).
 - Inner helpers: `safeReceipt`.
 
 ## [`scripts/infinite-opus-jev-pagefault-triage.mjs`](../../scripts/infinite-opus-jev-pagefault-triage.mjs)
@@ -272,7 +272,7 @@ _96 lines · runs in the server or worker · tested by jev-native-pagefault-tria
 
 - `NATIVE_JEV_TRIAGE_MAX_CALLS` (line 4) = 16.
 - `NATIVE_JEV_TRIAGE_MAX_TOTAL_USD` (line 5) is worked out when the module loads.
-- `runPendingNativeJevTriage({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock, maxCalls, maxTotalUsd })` (line 7): Runs pending native jev triage. _Answers:_ NO_UNTRIAGED_NATIVE_PAGE_FAULTS, NATIVE_JEV_PAGE_FAULT_ROUTE_OR_AUTH_UNAVAILABLE_HOLD, JEV_PAGE_FAULT_TRIAGE_OBSERVED_NONAUTHORITATIVE, NATIVE_JEV_TRIAGE_DISPATCH_OR_COST_UNKNOWN_HOLD, NATIVE_JEV_PAGE_FAULT_TRIAGE_BATCH_OBSERVED. _Reason codes and errors:_ bounded-native-jev-triage-call-count-required, bounded-native-jev-triage-total-spend-required. _Uses:_ createGovernedJevRuntimeService, createInfiniteOpusRuntime.
+- `runPendingNativeJevTriage({ store, apiKey, paidAuthorization, marketSnapshot, fetchImpl, clock, maxCalls, maxTotalUsd })` (line 7): Sends up to 16 unsolved tasks to Jev within half a cent. Jev only suggests; every task stays unsolved. _Answers:_ NO_UNTRIAGED_NATIVE_PAGE_FAULTS, NATIVE_JEV_PAGE_FAULT_ROUTE_OR_AUTH_UNAVAILABLE_HOLD, JEV_PAGE_FAULT_TRIAGE_OBSERVED_NONAUTHORITATIVE, NATIVE_JEV_TRIAGE_DISPATCH_OR_COST_UNKNOWN_HOLD, NATIVE_JEV_PAGE_FAULT_TRIAGE_BATCH_OBSERVED. _Reason codes and errors:_ bounded-native-jev-triage-call-count-required, bounded-native-jev-triage-total-spend-required. _Uses:_ createGovernedJevRuntimeService, createInfiniteOpusRuntime.
 
 ## [`scripts/jev-calibration-doctor.mjs`](../../scripts/jev-calibration-doctor.mjs)
 
@@ -307,7 +307,7 @@ Doctor running Jev scaled preflight checks. **For:** preflight before scaled Jev
 
 _25 lines · runs in the server or worker_
 
-- `runJevScaledPreflightDoctor()` (line 2): Runs jev scaled preflight doctor. _Answers:_ JEV_SCALED_EXACT_PREFLIGHT_READY, JEV_SCALED_EXACT_PREFLIGHT_UNVERIFIED. _Uses:_ compileScaledJevPreflight.
+- `runJevScaledPreflightDoctor()` (line 2): Checks on made-up data that 512 identical questions become one. No model call. _Answers:_ JEV_SCALED_EXACT_PREFLIGHT_READY, JEV_SCALED_EXACT_PREFLIGHT_UNVERIFIED. _Uses:_ compileScaledJevPreflight.
 
 ## [`scripts/jev-shadow-route.mjs`](../../scripts/jev-shadow-route.mjs)
 
@@ -325,28 +325,4 @@ Startup doctor for the Jev shared state tensor. **For:** check Jev shared state 
 _32 lines · runs in the server or worker_
 
 - `JEV_TENSOR_DOCTOR_SCHEMA` (line 3) = "uberbond.jev-tensor-startup-doctor.v1".
-- `runJevTensorStartupDoctor()` (line 5): Runs jev tensor startup doctor. _Answers:_ JEV_TENSOR_SYNTHETIC_COMPILER_READY, JEV_TENSOR_COMPILER_PROOF_INCOMPLETE. _Uses:_ compileJevSharedStateTensor.
-
-## [`scripts/jev-tensor-one-shot-live-canary.mjs`](../../scripts/jev-tensor-one-shot-live-canary.mjs)
-
-One-shot live Jev tensor canary with max USD and synthetic routine/moderate/exceptional requests; unknown cost requires reconciliation not retry. **For:** one bounded paid Jev tensor test.
-
-_148 lines · runs in the server or worker · tested by jev-tensor-one-shot-live-canary.test.mjs, jev-tensor-provider-metadata-readback.test.mjs_
-
-- `JEV_TENSOR_CANARY_KEY` (line 4) = "ubermindJevTensorOneShotCanary20261008V1".
-- `JEV_TENSOR_CANARY_MAX_USD` (line 5) is worked out when the module loads.
-- `JEV_TENSOR_CANARY_SCHEMA` (line 6) = "uberbond.jev-tensor-one-shot-provider-proof.v1".
-- `JEV_TENSOR_SYNTHETIC_CANARY_REQUESTS` (line 21) is a list of 2.
-- `runJevTensorOneShotCanary({ store, apiKey, paidAuthorization, marketSnapshot, serviceFactory, fetchImpl, clock })` (line 71): Exactly one invoice-bearing tensor canary attempt. Persist claim before crossing provider boundary; unknown response or cost requires reconciliation, NEVER a silent retry. Optional injected serviceFactory is for mock-only tests. _Answers:_ JEV_TENSOR_CANARY_NOT_AUTHORIZED_NO_DISPATCH, JEV_TENSOR_CANARY_COMPILER_REFUSED, CLAIMED_NO_AUTOMATIC_RETRY, JEV_TENSOR_CANARY_DISPATCH_UNCERTAIN_NO_RETRY, JEV_TENSOR_LIVE_PROVIDER_FANOUT_CONFIRMED_SHADOW_ONLY, JEV_TENSOR_CANARY_RECONCILIATION_REQUIRED_NO_RETRY. _Reason codes and errors:_ jev-tensor-canary-durable-store-required. _Uses:_ redactSecrets. _Touches:_ the database (transaction).
-- Inner helpers: `safeView`.
-
-## [`scripts/jev-tensor-provider-metadata-readback.mjs`](../../scripts/jev-tensor-provider-metadata-readback.mjs)
-
-Reads provider billing metadata for the Jev tensor canary at integer microdollar precision. **For:** reconcile Jev canary billing.
-
-_76 lines · runs in the server or worker · tested by jev-tensor-provider-metadata-readback.test.mjs_
-
-- `JEV_TENSOR_METADATA_KEY` (line 3) = "ubermindJevTensorProviderMetadata20261008V1".
-- `JEV_TENSOR_METADATA_SCHEMA` (line 4) = "uberbond.jev-tensor-generation-readback.v1".
-- `readJevTensorProviderBilling({ store, apiKey, fetchImpl, clock })` (line 26): Reads jev tensor provider billing. _Answers:_ JEV_TENSOR_PROVIDER_BILLING_METADATA_CONFIRMED, JEV_TENSOR_METADATA_ORIGINAL_PROVIDER_ID_UNAVAILABLE, JEV_TENSOR_METADATA_CREDENTIAL_REQUIRED, JEV_TENSOR_PROVIDER_METADATA_HTTP_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_NETWORK_UNAVAILABLE, JEV_TENSOR_PROVIDER_METADATA_IDENTITY_OR_COST_REFUSED, JEV_TENSOR_PROVIDER_METADATA_COST_MISMATCH. _Reason codes and errors:_ jev-metadata-durable-store-required. _Touches:_ the network; the database (transaction).
-- Inner helpers: `view`.
+- `runJevTensorStartupDoctor()` (line 5): Checks on made-up data that 200 identical questions become one. No model call. _Answers:_ JEV_TENSOR_SYNTHETIC_COMPILER_READY, JEV_TENSOR_COMPILER_PROOF_INCOMPLETE. _Uses:_ compileJevSharedStateTensor.

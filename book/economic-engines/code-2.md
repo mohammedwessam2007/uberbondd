@@ -4,6 +4,61 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/organism-metabolism.mjs`](../../src/organism-metabolism.mjs)
+
+Compiles objective metabolism, plans metabolism cycles and learning receipts using Wallbreaker and perpetual frontier genesis. **For:** Plan resource cycles of the organism.
+
+_70 lines · runs from a command · tested by organism-metabolism.test.mjs_
+
+A problem-solving wrapper around the wall-breaking planner. No job or route runs it.
+
+- `ORGANISM_METABOLISM_VERSION` (line 6) = "uberbond.organism-metabolism.v1".
+- `compileObjectiveMetabolism({ objective, successCriteria, hardConstraints, assumptions, unknowns, anomalies, contradictions, blindSpots, disagreements, requiredCapabilities, req…)` (line 13): Turns an objective and its success tests into a problem record with a list of unknowns to research. _Answers:_ UNTESTED, OBJECTIVE_METABOLISM_COMPILED, PROPOSE_ONLY. _Reason codes and errors:_ objective-required, success-criteria-required, bounded-objective-metadata-required, unknown-unknown-agenda-invalid, wall-problem-invalid. _Uses:_ compileWallProblem, buildUnknownUnknownAgenda.
+- `planMetabolismCycle({ metabolism, candidates, failures, genome })` (line 32): Asks the planner to choose a candidate and reports which required strategy families are missing. _Answers:_ METABOLISM_CANDIDATE_READY, METABOLISM_SEARCH_REQUIRED, PROPOSE_ONLY. _Reason codes and errors:_ compiled-objective-metabolism-required, candidate-and-failure-arrays-required, wallbreaker-plan-rejected. _Uses:_ planWallbreakerCycle.
+- `compileMetabolismLearningReceipt({ metabolism, plan, outcome })` (line 43): Records the outcome of the chosen candidate, only with evidence and a matching candidate signature. _Answers:_ METABOLISM_LEARNING_RECEIPT_COMPILED, PRESERVE_MECHANISM_AND_UPDATE_MEASURED_OUTCOMES, ESCALATE_OR_REFRAME_WITH_PROOF, REPLAN_WITH_FAILURE_EVIDENCE. _Reason codes and errors:_ compiled-metabolism-and-plan-required, outcome-object-required, selected-candidate-required, outcome-candidate-id-required, outcome-candidate-id-mismatch, outcome-candidate-signature-required, outcome-candidate-signature-mismatch (+2 more). _Uses:_ classifyWallFailure.
+- Inner helpers: `zero`, `digest`, `text`, `list`, `fail`.
+
+## [`src/revenue-decision-desk.mjs`](../../src/revenue-decision-desk.mjs)
+
+Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions. **For:** decide what to do next with each revenue candidate.
+
+_80 lines · runs from a command · tested by agent-native-revenue-desk.test.mjs_
+
+- `REVENUE_DECISION_DESK_VERSION` (line 1) = "uberbond.revenue-decision-desk.v1".
+- `scoreRevenueCandidate(candidate)` (line 30): Computes expected money times probability minus downside, per founder minute, discounted for weak evidence and hard-to-reverse moves. _Gives back:_ score, riskAdjustedClearedContribution, profitPerFounderMinute, evidenceQuality, reversibility.
+- `evaluateRevenueCandidate(candidate, { archive })` (line 43): Gives a red light if evidence, authority, stop conditions or positive expected value are missing. _Answers:_ RED_LIGHT, GREEN_LIGHT. _Reason codes and errors:_ missing-id, missing-evidence, missing-authority, missing-stop-conditions, archive-rejection-not-superseded, non-positive-risk-adjusted-contribution.
+- `runRevenueDecisionDesk(candidates, { archive, maxActions })` (line 64): Evaluates all candidates and selects the best green ones, one by default. _Answers:_ GREEN_LIGHT, DO_NOTHING.
+- Inner helpers: `num`, `hasEvidence`, `authorityOk`, `stopConditionsOk`, `archiveBlocked`.
+
+## [`src/revenue-method-exchange.mjs`](../../src/revenue-method-exchange.mjs)
+
+Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning. **For:** allocate effort among competing revenue methods.
+
+_112 lines · runs from a command · tested by revenue-method-exchange.test.mjs_
+
+- `REVENUE_METHOD_EXCHANGE_VERSION` (line 3) = "uberbond.revenue-method-exchange.v1.1".
+- `REVENUE_METHOD_SEEDS` (line 5) is a list of 10: voice-receptionist, workflow-template, dfy-setup, freelance-automation, lead-generation-service, reputation-management, content-production, build-guide, automation-output-subscription, productized-saas.
+- `validateRevenueMethod(method)` (line 22): Refuses a way of earning that lacks buyer, model, asset, capabilities, evidence, authority or stop conditions. _Answers:_ METHOD_REJECTED, METHOD_ELIGIBLE. _Reason codes and errors:_ method-id-required, buyer-required, monetization-model-required, delivery-asset-required, capability-refs-required, evidence-refs-required, authority-required (+3 more).
+- `compileRevenueMethodExchange({ methods, archive, maxCanaries })` (line 56): Fills known methods from ten built-in seeds and picks up to three trial candidates through the decision desk. _Answers:_ CANARY, REVENUE_CANARIES_SELECTED, NO_REVENUE_CANARY_SELECTED. _Uses:_ runRevenueDecisionDesk.
+- `recordRevenueMethodOutcome({ methodId, attempts, acceptedDeliveries, clearedRevenue, cashCost, founderMinutes, refunds, disputes })` (line 85): Computes profit from typed revenue, costs, refunds and disputes and says whether the method may be promoted. _Answers:_ CLEARED_PAYMENT_PLUS_ACCEPTED_DELIVERY_REQUIRED.
+- `reallocateRevenueMethods({ methods, outcomes, maxLive, zeroSignalKillAttempts })` (line 93): Keeps promoted methods live and retires ones with 20 attempts and nothing to show. _Answers:_ PORTFOLIO_REALLOCATED.
+- `spawnRevenueDerivatives({ methodId, outcome, availableMethods })` (line 105): Suggests related methods for paper testing only after the source method has a promotable outcome. _Answers:_ UNKNOWN_METHOD, PROVEN_OUTCOME_REQUIRED_BEFORE_SPAWN, DERIVATIVES_AVAILABLE, PAPER_TEST.
+- Inner helpers: `n`, `text`, `uniq`, `toDeskCandidate`, `seedById`.
+
+## [`src/synthetic-eight-hour-wealth-priors.mjs`](../../src/synthetic-eight-hour-wealth-priors.mjs)
+
+Synthetic eight-hour scenarios and mechanism priors fed into the wealth universe simulator. **For:** simulate wealth engine behavior over eight hours.
+
+_86 lines · runs in the server or worker · tested by synthetic-eight-hour-wealth-priors.test.mjs_
+
+Invents prices and success rates for sampled ideas. Its dollar totals are thought experiments.
+
+- `SYNTHETIC_WEALTH_PRIOR_VERSION` (line 4) = "uberbond.synthetic-eight-hour-wealth-priors.v1".
+- `SYNTHETIC_EIGHT_HOUR_SCENARIOS` (line 6) is a table: CONSERVATIVE, BASE, AGGRESSIVE.
+- `compileSyntheticUniverseMechanisms({ universe, scenario, maxMechanisms, seed, assumeRegulatoryClearance })` (line 23): Gives each sampled idea hash-derived numbers within a low, middle or high range, assumes authority, and sets evidence quality to zero. _Answers:_ SYNTHETIC_EIGHT_HOUR_PRIORS_COMPILED. _Reason codes and errors:_ unknown-synthetic-wealth-scenario.
+- `simulateSyntheticEightHourUniverse({ domains, materializedSamples, scenario, sleepHours, iterations, seed, maxConcurrentMechanisms, maxCapitalAtRisk, assumeRegulatoryClearance })` (line 71): Builds the sample, invents its numbers and runs the night simulation on them. _Answers:_ SYNTHETIC_EIGHT_HOUR_UNIVERSE_SIMULATED. _Uses:_ compileOpenWorldMoneyUniverse, simulateEightHourWealthUniverse.
+- Inner helpers: `n`, `c`, `round`, `hash`, `unit`, `between`, `logBetween`.
+
 ## [`src/uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs`](../../src/uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs)
 
 Composes opportunity registry, mechanism lab and universal wealth engine into total commercial genome output. **For:** unified commercial genome and wealth view.
@@ -11,7 +66,7 @@ Composes opportunity registry, mechanism lab and universal wealth engine into to
 _84 lines · runs in the server or worker · tested by uberbond-total-commercial-genome-offer-universe-and-wealth-engine.test.mjs_
 
 - `TOTAL_COMMERCIAL_GENOME_OFFER_UNIVERSE_WEALTH_VERSION` (line 6) = "uberbond.total-commercial-genome-offer-universe-wealth.v1".
-- `compileTotalCommercialGenomeOfferUniverseWealth({ candidate, evidenceRefs, buyer, objective, signals, wealthCandidates, constraints, maxOfferHypotheses, maxSearchCells, maxCanaries, maxCapitalAtRis…)` (line 23): Builds total commercial genome offer universe wealth. _Answers:_ NO_COMMERCIAL_GENOME_INPUT, NO_INPUT, COMMERCIAL_GENOME_REFUSED, TOTAL_COMMERCIAL_GENOME_OFFER_UNIVERSE_WEALTH_COMPILED. _Reason codes and errors:_ commercial-genome-refused. _Uses:_ compileBusinessGenome, extractMechanismAtoms, recombineMechanismAtoms, compileEconomicSearchLattice, compileUniversalWealthPortfolio.
+- `compileTotalCommercialGenomeOfferUniverseWealth({ candidate, evidenceRefs, buyer, objective, signals, wealthCandidates, constraints, maxOfferHypotheses, maxSearchCells, maxCanaries, maxCapitalAtRis…)` (line 23): With a typed business description, cuts it into parts and recombines them into offer hypotheses; without one it reports no input. _Answers:_ NO_COMMERCIAL_GENOME_INPUT, NO_INPUT, COMMERCIAL_GENOME_REFUSED, TOTAL_COMMERCIAL_GENOME_OFFER_UNIVERSE_WEALTH_COMPILED. _Reason codes and errors:_ commercial-genome-refused. _Uses:_ compileBusinessGenome, extractMechanismAtoms, recombineMechanismAtoms, compileEconomicSearchLattice, compileUniversalWealthPortfolio.
 - Inner helpers: `zero`, `text`, `mechanismGenome`.
 
 ## [`src/universal-wealth-engine.mjs`](../../src/universal-wealth-engine.mjs)
@@ -23,13 +78,13 @@ _146 lines · runs in the server or worker · tested by universal-wealth.test.mj
 - `UNIVERSAL_WEALTH_ENGINE_VERSION` (line 3) = "uberbond.universal-wealth-engine.v1".
 - `WEALTH_GRAMMAR` (line 5) is a table: valueSources, assetForms, captureModels, distribution, buyerClasses, horizons.
 - `PROHIBITED_WEALTH_PATTERNS` (line 14) is a list: FRAUD, DECEPTION, THEFT, UNAUTHORIZED_ACCESS, MARKET_MANIPULATION, TAX_EVASION, COUNTERFEIT, IP_INFRINGEMENT, GAMBLING, COERCION, SPAM_ABUSE.
-- `validateWealthMechanism(candidate)` (line 33): Checks wealth mechanism. _Answers:_ WEALTH_MECHANISM_REJECTED, WEALTH_MECHANISM_ELIGIBLE. _Reason codes and errors:_ id-required, value-source-required, asset-form-required, capture-model-required, distribution-required, buyer-class-required, evidence-required (+4 more).
-- `scoreWealthMechanism(candidate)` (line 52): Scores wealth mechanism. _Gives back:_ score, riskAdjustedClearedContribution, founderMinutes, cashAtRisk, timeToCashDays, repeatability, defensibility, reversibility, evidenceQuality (+1 more).
-- `compileEconomicSearchLattice({ signals, constraints, maxCells })` (line 71): Builds economic search lattice. _Answers:_ SEARCH_CELL_NOT_BUSINESS, ECONOMIC_SEARCH_LATTICE_COMPILED, SEARCH_CELLS_ARE_HYPOTHESES_NOT_INCOME.
-- `compileUniversalWealthPortfolio({ candidates, maxCanaries, maxCapitalAtRisk })` (line 91): Builds universal wealth portfolio. _Answers:_ WEALTH_CANARIES_SELECTED, NO_WEALTH_CANARY_SELECTED.
-- `recordWealthOutcome({ mechanismId, clearedCash, cashCost, refunds, disputes, acceptedDeliveries, realizedAssetSale, founderMinutes, capitalLoss })` (line 103): Records wealth outcome. _Gives back:_ schema, mechanismId, clearedCash, costs, acceptedDeliveries, contribution, founderMinutes, contributionPerFounderMinute, wealthEvidence (+2 more).
-- `reallocateWealthCapital({ candidates, outcomes, maxActive, maxCapitalAtRisk })` (line 111): _Answers:_ WEALTH_PORTFOLIO_REALLOCATED, OBSERVED_REALIZED_CONTRIBUTION_DRIVES_REALLOCATION.
-- `compileSleepWealthCycle({ signals, candidates, constraints, maxSearchCells, maxCanaries, maxCapitalAtRisk })` (line 123): Builds sleep wealth cycle. _Answers:_ SLEEP_WEALTH_CYCLE_COMPILED.
+- `validateWealthMechanism(candidate)` (line 33): Refuses an idea with missing parts, no evidence, no clearance, or a prohibited pattern such as fraud or spam. _Answers:_ WEALTH_MECHANISM_REJECTED, WEALTH_MECHANISM_ELIGIBLE. _Reason codes and errors:_ id-required, value-source-required, asset-form-required, capture-model-required, distribution-required, buyer-class-required, evidence-required (+4 more).
+- `scoreWealthMechanism(candidate)` (line 52): Scores typed expected money against downside, founder time, waiting days and quality ratings. _Gives back:_ score, riskAdjustedClearedContribution, founderMinutes, cashAtRisk, timeToCashDays, repeatability, defensibility, reversibility, evidenceQuality (+1 more).
+- `compileEconomicSearchLattice({ signals, constraints, maxCells })` (line 71): Lists combinations of buyer, asset, payment and channel words, marked as search cells and not businesses. _Answers:_ SEARCH_CELL_NOT_BUSINESS, ECONOMIC_SEARCH_LATTICE_COMPILED, SEARCH_CELLS_ARE_HYPOTHESES_NOT_INCOME.
+- `compileUniversalWealthPortfolio({ candidates, maxCanaries, maxCapitalAtRisk })` (line 91): Validates and scores typed ideas and picks up to five within the capital limit. _Answers:_ WEALTH_CANARIES_SELECTED, NO_WEALTH_CANARY_SELECTED.
+- `recordWealthOutcome({ mechanismId, clearedCash, cashCost, refunds, disputes, acceptedDeliveries, realizedAssetSale, founderMinutes, capitalLoss })` (line 103): Turns typed cash and costs into a result and says whether it counts as wealth evidence. _Gives back:_ schema, mechanismId, clearedCash, costs, acceptedDeliveries, contribution, founderMinutes, contributionPerFounderMinute, wealthEvidence (+2 more).
+- `reallocateWealthCapital({ candidates, outcomes, maxActive, maxCapitalAtRisk })` (line 111): Keeps only ideas with observed evidence and allowed risk, ordered by profit per founder minute. _Answers:_ WEALTH_PORTFOLIO_REALLOCATED, OBSERVED_REALIZED_CONTRIBUTION_DRIVES_REALLOCATION.
+- `compileSleepWealthCycle({ signals, candidates, constraints, maxSearchCells, maxCanaries, maxCapitalAtRisk })` (line 123): Combines the search cells and the portfolio with a fixed list of allowed and forbidden unattended tasks. _Answers:_ SLEEP_WEALTH_CYCLE_COMPILED.
 - Inner helpers: `n`, `c`, `t`, `a`, `u`, `h`, `explicitRiskClass`.
 
 ## [`src/universal-wealth-job-handler.mjs`](../../src/universal-wealth-job-handler.mjs)
@@ -39,7 +94,7 @@ Job runner combining the wealth engine, eight-hour simulator, synthetic priors, 
 _194 lines · runs in the server or worker · tested by economic-inevitability-resident.test.mjs, eight-hour-wealth-resident.test.mjs, universal-wealth.test.mjs_
 
 - `UNIVERSAL_WEALTH_JOB_VERSION` (line 10) = "uberbond.universal-wealth-job.v1".
-- `runUniversalWealthJob({ root, inputPath, outputPath, maxSearchCells, maxCanaries, maxCapitalAtRisk, sleepHours, simulationIterations, maxConcurrentMechanisms, syntheticSam…)` (line 19): Runs universal wealth job. _Reason codes and errors:_ wealth-input-path-must-stay-under-root, wealth-output-path-must-stay-under-root. _Uses:_ compileSleepWealthCycle, compileOpenWorldMoneyUniverse, simulateEightHourWealthUniverse, simulateSyntheticEightHourUniverse, compileEconomicInevitabilityPlan, compileTotalCommercialGenomeOfferUniverseWealth. _Touches:_ files (writes).
+- `runUniversalWealthJob({ root, inputPath, outputPath, maxSearchCells, maxCanaries, maxCapitalAtRisk, sleepHours, simulationIterations, maxConcurrentMechanisms, syntheticSam…)` (line 19): Reads the private input file, runs the search, simulations and path checks, and writes a summary report without moving money. _Reason codes and errors:_ wealth-input-path-must-stay-under-root, wealth-output-path-must-stay-under-root. _Uses:_ compileSleepWealthCycle, compileOpenWorldMoneyUniverse, simulateEightHourWealthUniverse, simulateSyntheticEightHourUniverse, compileEconomicInevitabilityPlan, compileTotalCommercialGenomeOfferUniverseWealth. _Touches:_ files (writes).
 - Inner helpers: `digest`, `hashId`, `readJson`.
 
 ## [`src/universal-wealth-overdetermination-job-handler.mjs`](../../src/universal-wealth-overdetermination-job-handler.mjs)
@@ -49,7 +104,7 @@ Job runner extending the wealth job with eight-hour overdetermination. **For:** 
 _93 lines · runs in the server or worker · tested by eight-hour-overdetermination-resident.test.mjs_
 
 - `UNIVERSAL_WEALTH_OVERDETERMINATION_JOB_VERSION` (line 7) = "uberbond.universal-wealth-overdetermination-job.v1".
-- `runUniversalWealthOverdeterminationJob({ root, inputPath, outputPath, enqueueJob, maximumRepairTasks, ...baseOptions })` (line 16): Runs universal wealth overdetermination job. _Reason codes and errors:_ wealth-input-path-must-stay-under-root, wealth-output-path-must-stay-under-root. _Uses:_ runUniversalWealthJob, compileEightHourOverdetermination. _Touches:_ files (writes).
+- `runUniversalWealthOverdeterminationJob({ root, inputPath, outputPath, enqueueJob, maximumRepairTasks, ...baseOptions })` (line 16): Runs the wealth job, adds the eight-hour attempt check and queues a repair batch if any attempt is blocked. _Reason codes and errors:_ wealth-input-path-must-stay-under-root, wealth-output-path-must-stay-under-root. _Uses:_ runUniversalWealthJob, compileEightHourOverdetermination. _Touches:_ files (writes).
 - Inner helpers: `digest`, `hashId`, `readJson`.
 
 ## [`scripts/commercialization-release-gates.mjs`](../../scripts/commercialization-release-gates.mjs)
@@ -59,7 +114,7 @@ Local evidence and authorization RELEASE HOLD. Never promotes Store readiness.
 _41 lines · runs from a command · tested by commercialization-release-gates.test.mjs_
 
 - `EVIDENCE_POLICY` (line 9) = "uberbond.commercial-omega-release-gate.2026-10.v1".
-- `evaluateCommercialRelease({ quality, economics })` (line 10): Judges commercial release. _Answers:_ HOLD_NOT_READY, REQUIRES_EXTERNAL_SOURCE_VALIDATION, NOT_VERIFIED, REQUIRES_PROVIDER_RECEIPT, ENGINEERING_CAN_BE_TESTED__STORE_AND_BUYER_RELEASE_NOT_AUTHORIZED, HUMAN_ACCEPTED_FINDINGS_SHORTFALL, HUMAN_PROVENANCE_INDEPENDENCE_NOT_YET_AUTHENTICATED.
+- `evaluateCommercialRelease({ quality, economics })` (line 10): Reads two evidence files and lists the gates, but always returns a hold status. _Answers:_ HOLD_NOT_READY, REQUIRES_EXTERNAL_SOURCE_VALIDATION, NOT_VERIFIED, REQUIRES_PROVIDER_RECEIPT, ENGINEERING_CAN_BE_TESTED__STORE_AND_BUYER_RELEASE_NOT_AUTHORIZED, HUMAN_ACCEPTED_FINDINGS_SHORTFALL, HUMAN_PROVENANCE_INDEPENDENCE_NOT_YET_AUTHENTICATED.
 - Inner helpers: `load`.
 
 ## [`scripts/economic-asset-atlas.mjs`](../../scripts/economic-asset-atlas.mjs)
@@ -83,8 +138,8 @@ Runs founder outcome mission with economic reliability control loop, input build
 
 _220 lines · runs from a command_
 
-- `compileReliabilityPulse({ mission, input, now })` (line 61): Builds reliability pulse. _Gives back:_ ok, schemaVersion, status, missionId, observedAt, inputSource, inputDigest, catalogRouteCount, targetReached (+12 more). _Uses:_ runEconomicReliabilityControlLoop.
-- `runFounderEconomicMissionPulse({ now })` (line 112): Runs founder economic mission pulse. _Answers:_ NO_ACTIVE_FOUNDER_OUTCOME_MISSION, TERMINAL, FOUNDER_ECONOMIC_MISSION_PULSE_DISPATCHED, FOUNDER_ECONOMIC_MISSION_ACTIVE_EXECUTION_BLOCKED. _Reason codes and errors:_ queue-bootstrap. _Uses:_ createStore, DurableQueue, compileFounderEconomicPulsePlan, evaluateFounderOutcomeMission, compileEconomicReliabilityPreparationJobs. _Touches:_ the database (init); settings (UBERBOND_ZERO_MARGINAL_DISCOVERY).
+- `compileReliabilityPulse({ mission, input, now })` (line 61): Runs the reliability loop for an active mission and keeps the first 64 next actions in a report. _Gives back:_ ok, schemaVersion, status, missionId, observedAt, inputSource, inputDigest, catalogRouteCount, targetReached (+12 more). _Uses:_ runEconomicReliabilityControlLoop.
+- `runFounderEconomicMissionPulse({ now })` (line 112): Reads the mission files on the machine, computes reliability, queues mission and preparation jobs and writes receipts. _Answers:_ NO_ACTIVE_FOUNDER_OUTCOME_MISSION, TERMINAL, FOUNDER_ECONOMIC_MISSION_PULSE_DISPATCHED, FOUNDER_ECONOMIC_MISSION_ACTIVE_EXECUTION_BLOCKED. _Reason codes and errors:_ queue-bootstrap. _Uses:_ createStore, DurableQueue, compileFounderEconomicPulsePlan, evaluateFounderOutcomeMission, compileEconomicReliabilityPreparationJobs. _Touches:_ the database (init); settings (UBERBOND_ZERO_MARGINAL_DISCOVERY).
 - Inner helpers: `readJson`, `atomicJson`, `authorityForPulse`, `arrayField`, `resolveReliabilityInput`.
 
 ## [`scripts/free-runtime-burst.mjs`](../../scripts/free-runtime-burst.mjs)

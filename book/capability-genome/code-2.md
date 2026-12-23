@@ -4,16 +4,63 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/capability-scaled-security.mjs`](../../src/capability-scaled-security.mjs)
+
+Security tiers, C26 evidence classes and threat families, composition authority boundary, scaled admission, rehearsal and recursive governance chain verification. **For:** security admission for capabilities at scale.
+
+_442 lines · runs from a command · tested by capability-scaled-security-binding.test.mjs, capability-scaled-security.test.mjs_
+
+Stricter rules for riskier tools; only a governance check and its doctor script use it.
+
+- `CAPABILITY_SCALED_SECURITY_VERSION` (line 5) = "uberbond.capability-scaled-security.v1.2".
+- `SECURITY_TIERS` (line 7) is a list: LOW, MEDIUM, HIGH, CRITICAL.
+- `C26_EVIDENCE_CLASSES` (line 8) is a list: THREAT_MODEL, RED_TEAM, CANARY, ROLLBACK, REVOCATION, MONITOR, RESOURCE_QUOTA, PROVENANCE_ATTESTATION, AUDIT_RETENTION, SUPPLY_CHAIN, EMERGENCY_STOP, RECOVERY_SEPARATION.
+- `C26_THREAT_FAMILIES` (line 23) is a list: PROMPT_OR_TOOL_INJECTION, DATA_POISONING, MODEL_POISONING, DEPENDENCY_COMPROMISE, MALICIOUS_PLUGIN_MCP_SKILL, SUPPLY_CHAIN_COMPROMISE, SECRET_EXFILTRATION, PRIVILEGE_ESCALATION, AUTHORITY_DRIFT, EVALUATOR_CAPTURE, BENCHMARK_GAMING, HIDDEN_EXTERNAL_EFFECTS, RUNAWAY_SPEND_OR_COMPUTE, UNAUTHORIZED_PERSISTENCE (+6 more).
+- `classifyCapabilitySecurityTier({ capability, composition })` (line 85): Sets a risk level from LOW to CRITICAL from the declared effects and permissions. _Answers:_ LOW, HIGH, CRITICAL, MEDIUM. _Reason codes and errors:_ high-external-effect-surface, critical-authority-or-state-surface, networked-composition, persistent-self-modifying-or-replicating-composition, private-credential-or-money-surface.
+- `evaluateCompositionAuthorityBoundary({ components, requestedPermissions, explicitCompositionAuthority, authorityRef })` (line 115): Refuses a combination that asks for a permission none of its parts or an explicit grant gives. _Answers:_ COMPOSITION_AUTHORITY_BOUNDARY_REFUSED, COMPOSITION_AUTHORITY_BOUNDARY_SATISFIED. _Reason codes and errors:_ at-least-one-composition-component-required, component-id-required, component-ids-must-be-unique, composition-authority-reference-required.
+- `compileCapabilityScaledSecurityAdmission({ capability, capabilityAdmissionOptions, composition, actors, securityEvidence, resourceLimits, audit, emergency, now, maxEvidenceAgeDays })` (line 235): After the normal gate, requires more evidence and different people in the roles for higher risk, all supplied by the caller. _Answers:_ CRITICAL, C26_SECURITY_ADMISSION_BLOCKED, C26_SECURITY_ADMISSION_READY_FOR_SEPARATE_EFFECT_GATE, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C26_SECURITY_ADMISSION_REFUSED. _Reason codes and errors:_ existing-capability-genome-admission-must-be-eligible, high-risk-append-only-independent-audit-required, high-risk-independent-audit-retention-owner-required, audit-retention-owner-binding-mismatch, critical-rollback-reference-required, critical-revocation-reference-required, emergency-stop-must-preserve-independent-recovery (+3 more). _Uses:_ admitCapability.
+- `verifyCapabilitySecurityRehearsal({ admission, canaryReceipt, rollbackReceipt, revocationReceipt, monitorReceipt, emergencyStopReceipt })` (line 362): Checks that canary, rollback, revocation and monitor receipts exist for the same subject. _Answers:_ CRITICAL, C26_SECURITY_REHEARSAL_VERIFIED_WITHIN_DECLARED_SCOPE, OBSERVED_RUNTIME, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C26_SECURITY_REHEARSAL_REFUSED. _Reason codes and errors:_ successful-c26-admission-required, bounded-successful-canary-required, observed-prior-release-rollback-required, observed-revoked-artifact-block-required, observed-independent-monitor-required, emergency-stop-target-must-be-observed-stopped, emergency-stop-must-not-disable-independent-recovery.
+- `verifyRecursiveGovernanceChain({ generations })` (line 392): Checks that each new version has separated roles and does not silently change policy. _Answers:_ RECURSIVE_GOVERNANCE_CHAIN_STRUCTURALLY_VALID, NONE__STRUCTURAL_CHAIN_ONLY, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, RECURSIVE_GOVERNANCE_REFUSED. _Reason codes and errors:_ at-least-one-generation-required, unique-generation-ids-required, first-generation-must-not-invent-parent.
+- Inner helpers: `clone`, `text`, `uniq`, `integer`, `stable`, `digest`, `fail`, `tierAtLeast`, `normalizeActors`, `actorSeparationReasons`, `normalizeEvidence`, `normalizeLimits`, `limitReasons`, `evidenceReasons`, `observedRuntimeReceipt`.
+
+## [`src/capability-source-atlas.mjs`](../../src/capability-source-atlas.mjs)
+
+Builds capability source atlas with source families, high-priority domains and object target. **For:** map where capabilities can be discovered.
+
+_14 lines · runs in the server or worker · tested by capability-universe-v2.test.mjs_
+
+A list of source families and a target size.
+
+- `CAPABILITY_SOURCE_ATLAS_VERSION` (line 1) = "uberbond.capability-source-atlas.v1".
+- `CAPABILITY_OBJECT_TARGET` (line 2) = 1_000_000_000.
+- `SOURCE_FAMILIES` (line 3) is a list: github, gitlab, codeberg-forgejo-gitea, software-heritage, huggingface, model-hubs, npm, pypi, crates, rubygems, go-modules, maven-central, nuget-packagist, oci-registries (+35 more).
+- `HIGH_PRIORITY_DOMAINS` (line 7) is a list: reasoning, memory, retrieval, formal-proof, causal-inference, forecasting, optimization, planning, code-intelligence, scientific-ai, robotics, simulation, world-models, hardware-acceleration (+11 more).
+- `buildCapabilitySourceAtlas()` (line 11): Returns the fixed families and a target of one billion objects, marked as a target and not a count. _Answers:_ ADDRESSABLE_TARGET_NOT_MEASURED_COUNT.
+
+## [`src/capability-total-state.mjs`](../../src/capability-total-state.mjs)
+
+Inspects total capability state combining native capability universe, runtime substitutes, research/security adapters and external capability reality. **For:** single view of native and external capability state.
+
+_42 lines · runs from a command · tested by capability-total-state-external-reality.test.mjs, capability-total-state.test.mjs_
+
+One summary of built-in abilities and of outside items still unproven.
+
+- `CAPABILITY_TOTAL_STATE_VERSION` (line 8) = "uberbond.capability-total-state.v1.2".
+- `inspectCapabilityTotalState({ sourceRevision, observedAt, externalRealityReceipts })` (line 22): Joins the built-in checks with any outside receipts and lists what is still open. _Answers:_ CAPABILITY_TOTAL_INTERNAL_SURFACE_READY, CAPABILITY_TOTAL_INTERNAL_SURFACE_DEGRADED. _Uses:_ inspectNativeCapabilityUniverse, inspectNativeRuntimeSubstitutes, inspectNativeResearchSecurityCoverage, evaluateSafeExternalCapabilityReality.
+- Inner helpers: `hash`, `envelope`.
+
 ## [`src/capability-world-harvester.mjs`](../../src/capability-world-harvester.mjs)
 
 Compiles world source adapter plans, normalizes world capability observations and builds assimilation batches via discovery and admission. **For:** feed external capability observations into the genome.
 
 _131 lines · runs from a command · tested by capability-world-harvester.test.mjs_
 
+Prepares plans and records for outside readers that would collect tool data.
+
 - `CAPABILITY_WORLD_HARVESTER_VERSION` (line 6) = "capability-world-harvester-1.0.1".
-- `compileWorldSourceAdapterPlan({ sourceRegistry, sourceIds })` (line 24): Builds world source adapter plan. _Answers:_ WORLD_SOURCE_ADAPTER_PLAN_COMPILED, READ_ONLY_DISCOVERY_ONLY, LOCAL_READ_ONLY_READY, AUTHORIZED_NETWORK_ADAPTER_REQUIRED. _Reason codes and errors:_ valid-source-registry-required, unknown-source-requested.
-- `normalizeWorldCapabilityObservation({ sourceId, artifactType, sourceUrl, sourceRevision, contentHash, observedAt, maintainer, declaredLicense, detectedLicense, instructions, manifests,…)` (line 44): Cleans and checks world capability observation. _Answers:_ CANDIDATE_FOR_DEEPER_REVIEW, QUARANTINE, REVIEW, SECURITY_REVIEW_REQUIRED, REFERENCE_ONLY, LICENSE_REVIEW_REQUIRED, WORLD_CAPABILITY_OBSERVATION_NORMALIZED (+5 more). _Reason codes and errors:_ sha256-content-hash-required, manifest-and-dependency-arrays-required, artifact-normalization-failed, provenance-build-failed, mutable-remote-dependency, static-security-critical-finding, static-security-review-required (+2 more). _Uses:_ normalizeDiscoveryArtifact, buildCapabilityProvenance, scanCapabilityInstructions.
-- `buildWorldCapabilityAssimilationBatch({ observations })` (line 96): Builds world capability assimilation batch. _Answers:_ WORLD_CAPABILITY_ASSIMILATION_BATCH_BUILT. _Reason codes and errors:_ observation-array-required, successful-normalized-observation-required, candidate-digest-required, candidate-digest-mismatch, candidate-schema-invalid, candidate-trust-state-invalid, candidate-authority-inflation.
+- `compileWorldSourceAdapterPlan({ sourceRegistry, sourceIds })` (line 24): Turns the source list into reading instructions per source, without reading. _Answers:_ WORLD_SOURCE_ADAPTER_PLAN_COMPILED, READ_ONLY_DISCOVERY_ONLY, LOCAL_READ_ONLY_READY, AUTHORIZED_NETWORK_ADAPTER_REQUIRED. _Reason codes and errors:_ valid-source-registry-required, unknown-source-requested.
+- `normalizeWorldCapabilityObservation({ sourceId, artifactType, sourceUrl, sourceRevision, contentHash, observedAt, maintainer, declaredLicense, detectedLicense, instructions, manifests,…)` (line 44): Checks one reported item, scans its text and licence, and keeps it as a candidate. _Answers:_ CANDIDATE_FOR_DEEPER_REVIEW, QUARANTINE, REVIEW, SECURITY_REVIEW_REQUIRED, REFERENCE_ONLY, LICENSE_REVIEW_REQUIRED, WORLD_CAPABILITY_OBSERVATION_NORMALIZED (+5 more). _Reason codes and errors:_ sha256-content-hash-required, manifest-and-dependency-arrays-required, artifact-normalization-failed, provenance-build-failed, mutable-remote-dependency, static-security-critical-finding, static-security-review-required (+2 more). _Uses:_ normalizeDiscoveryArtifact, buildCapabilityProvenance, scanCapabilityInstructions.
+- `buildWorldCapabilityAssimilationBatch({ observations })` (line 96): Removes repeated content and separates quarantined and reference-only items. _Answers:_ WORLD_CAPABILITY_ASSIMILATION_BATCH_BUILT. _Reason codes and errors:_ observation-array-required, successful-normalized-observation-required, candidate-digest-required, candidate-digest-mismatch, candidate-schema-invalid, candidate-trust-state-invalid, candidate-authority-inflation.
 - Inner helpers: `clone`, `zeroEffects`, `digest`, `clean`, `fail`, `normalizeLicense`, `validHash`, `validateNormalizedObservation`.
 
 ## [`src/elite-capability-reserve.mjs`](../../src/elite-capability-reserve.mjs)
@@ -22,10 +69,12 @@ Determines elite eligibility and builds a reserve of top capabilities toward a t
 
 _31 lines · runs from a command · tested by capability-universe-v2.test.mjs_
 
+A shortlist of the best distinct methods.
+
 - `ELITE_CAPABILITY_RESERVE_VERSION` (line 1) = "uberbond.elite-capability-reserve.v2".
 - `ELITE_CAPABILITY_RESERVE_TARGET` (line 2) = 1_000_000.
-- `eliteEligibility(candidate)` (line 6): _Gives back:_ eligible, reasons.
-- `buildEliteReserve(candidates)` (line 19): Builds elite reserve. _Answers:_ COUNT_DISTINCT_EVALUABLE_MECHANISMS_NOT_FORKS_WRAPPERS_OR_VERSIONS.
+- `eliteEligibility(candidate)` (line 6): Requires identity, provenance, rights, passed security, a benchmark receipt, positive gain and input and output lists. _Gives back:_ eligible, reasons.
+- `buildEliteReserve(candidates)` (line 19): Keeps the best eligible item per method, up to a target of one million. _Answers:_ COUNT_DISTINCT_EVALUABLE_MECHANISMS_NOT_FORKS_WRAPPERS_OR_VERSIONS.
 - Inner helpers: `n`, `s`.
 
 ## [`src/external-capability-control-plane.mjs`](../../src/external-capability-control-plane.mjs)
@@ -34,10 +83,12 @@ Validates the external capability registry, summarizes it and plans use of a cap
 
 _343 lines · runs from a command · tested by external-capability-control-plane.test.mjs_
 
+Rules for a short hand-written list of outside tools.
+
 - `EXTERNAL_CAPABILITY_POLICY_VERSION` (line 4) = "external-capability-control-plane-1.1.0".
-- `validateExternalCapabilityRegistry(registry)` (line 110): Checks external capability registry. _Answers:_ EXTERNAL_CAPABILITY_REGISTRY_READY. _Reason codes and errors:_ registry-object-required, unsupported-registry-schema, registry-project-must-be-uberbond, canonical-policy-path-required, bounded-expandable-capability-registry-required, invalid-capability-entry, duplicate-capability-id.
-- `summarizeExternalCapabilities(registry)` (line 182): Sums up external capabilities. _Gives back:_ ok, policyVersion, capabilityDigest, capabilityCount, capabilities, businessEffectAuthority, externalEffectLedger.
-- `planExternalCapabilityUse({ registry, taskKind, capabilityId, targetClass, dataClass, runtimeAvailable, preserveAuthoritativeOriginal, providerIdentityObservable, explicitProv…)` (line 228): Plans external capability use. _Answers:_ PROPOSED_SKILL_UPDATE_OR_OBSERVATION, ADVISORY_WORKING_MEMORY_ONLY, PLAN_AND_ADJUDICATE_ONLY, UNCHANGED_FROM_PARENT_TASK. _Reason codes and errors:_ capability-or-known-task-kind-required, capability-not-registered, sensitive-data-class-prohibited, recognized-data-class-required, find-skills, claude-code-setup, repository-memory-outranks-plugin-memory (+12 more).
+- `validateExternalCapabilityRegistry(registry)` (line 110): Checks the schema, project name, policy path and every entry of the list. _Answers:_ EXTERNAL_CAPABILITY_REGISTRY_READY. _Reason codes and errors:_ registry-object-required, unsupported-registry-schema, registry-project-must-be-uberbond, canonical-policy-path-required, bounded-expandable-capability-registry-required, invalid-capability-entry, duplicate-capability-id.
+- `summarizeExternalCapabilities(registry)` (line 182): Returns each tool's class, activation, authority and risk. _Gives back:_ ok, policyVersion, capabilityDigest, capabilityCount, capabilities, businessEffectAuthority, externalEffectLedger.
+- `planExternalCapabilityUse({ registry, taskKind, capabilityId, targetClass, dataClass, runtimeAvailable, preserveAuthoritativeOriginal, providerIdentityObservable, explicitProv…)` (line 228): For one task and tool, answers allow or deny from facts the caller states, such as target, login need and authority. _Answers:_ PROPOSED_SKILL_UPDATE_OR_OBSERVATION, ADVISORY_WORKING_MEMORY_ONLY, PLAN_AND_ADJUDICATE_ONLY, UNCHANGED_FROM_PARENT_TASK. _Reason codes and errors:_ capability-or-known-task-kind-required, capability-not-registered, sensitive-data-class-prohibited, recognized-data-class-required, find-skills, claude-code-setup, repository-memory-outranks-plugin-memory (+12 more).
 - `defaultCapabilityForTask(taskKind)` (line 339): In code: `const normalized = boundedText(taskKind, 100); return normalized ? TASK_DEFAULTS[normalized] || null : null`
 - Inner helpers: `clone`, `digest`, `fail`, `boundedText`, `normalizeEntry`, `planBase`.
 
@@ -47,8 +98,10 @@ Evaluates safe external capability gaps against reality constraints with effect 
 
 _37 lines · runs from a command · tested by external-capability-reality-safe.test.mjs_
 
+Lists seven outside abilities that count as proven only with a real receipt.
+
 - `SAFE_EXTERNAL_CAPABILITY_GAPS` (line 4) is a list: autonomous-exploit-verification-runtime, live-cross-platform-public-research-adapters, messaging-provider-redundancy, live-payment-settlement-or-recovery, independent-deployment-provider, credential-custody, sovereign-identity.
-- `evaluateSafeExternalCapabilityReality({ receipts, now })` (line 31): Judges safe external capability reality. _Answers:_ EXTERNAL_CAPABILITY_REALITY_PROVEN, SAFE_EXTERNAL_CAPABILITY_REALITY_PARTIAL, EXTERNAL_CAPABILITY_REALITY_OPEN, SAFE_EXTERNAL_CAPABILITY_REALITY_COMPLETE. _Reason codes and errors:_ receipt-not-observed, autonomous-exploit-verification-runtime, owned-or-explicitly-authorized-target-required, real-runtime-execution-required, exploit-witness-required, bounded-non-destructive-verification-required, target-and-runtime-receipt-required (+23 more).
+- `evaluateSafeExternalCapabilityReality({ receipts, now })` (line 31): Checks each receipt's own rules and marks the item closed or open. _Answers:_ EXTERNAL_CAPABILITY_REALITY_PROVEN, SAFE_EXTERNAL_CAPABILITY_REALITY_PARTIAL, EXTERNAL_CAPABILITY_REALITY_OPEN, SAFE_EXTERNAL_CAPABILITY_REALITY_COMPLETE. _Reason codes and errors:_ receipt-not-observed, autonomous-exploit-verification-runtime, owned-or-explicitly-authorized-target-required, real-runtime-execution-required, exploit-witness-required, bounded-non-destructive-verification-required, target-and-runtime-receipt-required (+23 more).
 - Inner helpers: `clone`, `hash`, `text`, `arr`, `unique`, `envelope`, `fresh`, `common`, `validate`.
 
 ## [`src/missing-capability-build-path.mjs`](../../src/missing-capability-build-path.mjs)
@@ -57,8 +110,10 @@ Resolves the build path for a missing capability. **For:** Decide how to obtain 
 
 _22 lines · runs from a command · tested by missing-capability-build-path.test.mjs_
 
+What to do when no tool covers a need.
+
 - `MISSING_CAPABILITY_BUILD_PATH_VERSION` (line 1) = "uberbond.missing-capability-build-path.v1".
-- `resolveMissingCapabilityPath({ mission, requiredAtomIds, acquisitionResult, candidateSuppliers, internalBuildCandidate })` (line 9): Works out missing capability path. _Answers:_ ACQUISITION_READY_FOR_BOUNDED_MISSION, VERIFIED_REUSE_SELECTED, EXECUTE_BOUNDED_MISSION_WITH_RECEIPT, APPROVED_SUPPLIER_HANDOFF_PREPARED, SEPARATE_APPROVAL_OR_EXISTING_BOUNDED_MISSION_AUTHORITY_REQUIRED, INTERNAL_BUILD_HANDOFF_PREPARED__NOT_AUTHORIZED_TO_SELF_PROMOTE, IMPLEMENT_THEN_HOSTILE_TEST_THEN_BENCHMARK_THEN_SEPARATE_PROMOTION (+1 more). _Reason codes and errors:_ mission-and-required-atoms-required, capability-acquisition-result-required, bounded-internal-build-candidate-required, internal-build-id-required, internal-build-missing-atom-coverage, internal-build-source-paths-required, internal-build-acceptance-tests-required (+11 more).
+- `resolveMissingCapabilityPath({ mission, requiredAtomIds, acquisitionResult, candidateSuppliers, internalBuildCandidate })` (line 9): Reuses a ready result, else picks the lightest eligible supplier, else prepares a build handoff that may not approve itself. _Answers:_ ACQUISITION_READY_FOR_BOUNDED_MISSION, VERIFIED_REUSE_SELECTED, EXECUTE_BOUNDED_MISSION_WITH_RECEIPT, APPROVED_SUPPLIER_HANDOFF_PREPARED, SEPARATE_APPROVAL_OR_EXISTING_BOUNDED_MISSION_AUTHORITY_REQUIRED, INTERNAL_BUILD_HANDOFF_PREPARED__NOT_AUTHORIZED_TO_SELF_PROMOTE, IMPLEMENT_THEN_HOSTILE_TEST_THEN_BENCHMARK_THEN_SEPARATE_PROMOTION (+1 more). _Reason codes and errors:_ mission-and-required-atoms-required, capability-acquisition-result-required, bounded-internal-build-candidate-required, internal-build-id-required, internal-build-missing-atom-coverage, internal-build-source-paths-required, internal-build-acceptance-tests-required (+11 more).
 - Inner helpers: `text`, `list`, `fail`, `covers`, `candidateReasons`.
 
 ## [`src/native-capability-market.mjs`](../../src/native-capability-market.mjs)
@@ -67,9 +122,11 @@ Inspects and retrieves native capabilities composed of proof DAG, external proof
 
 _73 lines · runs from a command · tested by native-capability-market.test.mjs_
 
+Six of the repository's own modules listed as ready abilities.
+
 - `NATIVE_CAPABILITY_MARKET_VERSION` (line 13) = "uberbond.native-capability-market.v1".
-- `inspectNativeCapabilityMarket({ rootDir, sourceRevision, observedAt })` (line 45): Looks at native capability market. _Answers:_ NATIVE_CAPABILITY_MARKET_INVALID, NATIVE_CAPABILITY_MARKET_DEGRADED, FIRST_PARTY_REPOSITORY, NATIVE_OWNED, ACTIVE_NATIVE_ZERO_EFFECT, NATIVE_CAPABILITY_MARKET_ACTIVE. _Reason codes and errors:_ valid-observed-at-required, source-unreadable, runtime-probe-failed.
-- `retrieveNativeCapabilities({ mission, requiredAtomIds, market })` (line 66): _Answers:_ NATIVE_CAPABILITY_GAP_REMAINS, NATIVE_CAPABILITY_ROUTE_READY.
+- `inspectNativeCapabilityMarket({ rootDir, sourceRevision, observedAt })` (line 45): Hashes each source file, runs a small probe twice and lists it as active if both answers match and claim no authority. _Answers:_ NATIVE_CAPABILITY_MARKET_INVALID, NATIVE_CAPABILITY_MARKET_DEGRADED, FIRST_PARTY_REPOSITORY, NATIVE_OWNED, ACTIVE_NATIVE_ZERO_EFFECT, NATIVE_CAPABILITY_MARKET_ACTIVE. _Reason codes and errors:_ valid-observed-at-required, source-unreadable, runtime-probe-failed.
+- `retrieveNativeCapabilities({ mission, requiredAtomIds, market })` (line 66): Ranks those entries for a task and names the abilities still missing. _Answers:_ NATIVE_CAPABILITY_GAP_REMAINS, NATIVE_CAPABILITY_ROUTE_READY.
 - Inner helpers: `hash`, `stableHash`, `envelope`, `sourceIdentity`, `runProbe`.
 
 ## [`src/native-capability-universe.mjs`](../../src/native-capability-universe.mjs)
@@ -78,9 +135,11 @@ Inspects native capability universe and routes requests across native and native
 
 _30 lines · runs from a command_
 
+The two built-in lists together.
+
 - `NATIVE_CAPABILITY_UNIVERSE_VERSION` (line 6) = "uberbond.native-capability-universe.v1".
-- `inspectNativeCapabilityUniverse(options)` (line 10): Looks at native capability universe. _Answers:_ NATIVE_CAPABILITY_UNIVERSE_ACTIVE, NATIVE_CAPABILITY_UNIVERSE_DEGRADED. _Uses:_ inspectNativeCapabilityMarket, inspectNativeFrontierCapabilityMarket.
-- `routeNativeCapability({ mission, requiredAtomIds, universe })` (line 22): _Answers:_ NATIVE_CAPABILITY_GAP, NATIVE_CAPABILITY_ROUTE_READY.
+- `inspectNativeCapabilityUniverse(options)` (line 10): Joins both lists and refuses duplicate ids. _Answers:_ NATIVE_CAPABILITY_UNIVERSE_ACTIVE, NATIVE_CAPABILITY_UNIVERSE_DEGRADED. _Uses:_ inspectNativeCapabilityMarket, inspectNativeFrontierCapabilityMarket.
+- `routeNativeCapability({ mission, requiredAtomIds, universe })` (line 22): Finds built-in entries for a task and reports the gap. _Answers:_ NATIVE_CAPABILITY_GAP, NATIVE_CAPABILITY_ROUTE_READY.
 - Inner helpers: `hash`, `envelope`.
 
 ## [`src/native-frontier-capability-market.mjs`](../../src/native-frontier-capability-market.mjs)
@@ -89,8 +148,10 @@ Inspects native frontier capability market built from GENESIS scientist, evoluti
 
 _38 lines · runs from a command_
 
+Nine more built-in modules listed the same way.
+
 - `NATIVE_FRONTIER_CAPABILITY_MARKET_VERSION` (line 10) = "uberbond.native-frontier-capability-market.v1".
-- `inspectNativeFrontierCapabilityMarket({ rootDir, sourceRevision, observedAt })` (line 31): Looks at native frontier capability market. _Answers:_ NATIVE_FRONTIER_MARKET_INVALID, NATIVE_FRONTIER_MARKET_DEGRADED, FIRST_PARTY_REPOSITORY, NATIVE_OWNED, ACTIVE_NATIVE_ZERO_EFFECT, NATIVE_FRONTIER_MARKET_ACTIVE. _Reason codes and errors:_ valid-observed-at-required, source-unreadable, runtime-probe-failed.
+- `inspectNativeFrontierCapabilityMarket({ rootDir, sourceRevision, observedAt })` (line 31): Hashes and probes each one and reports which are active. _Answers:_ NATIVE_FRONTIER_MARKET_INVALID, NATIVE_FRONTIER_MARKET_DEGRADED, FIRST_PARTY_REPOSITORY, NATIVE_OWNED, ACTIVE_NATIVE_ZERO_EFFECT, NATIVE_FRONTIER_MARKET_ACTIVE. _Reason codes and errors:_ valid-observed-at-required, source-unreadable, runtime-probe-failed.
 - Inner helpers: `sha`, `stable`, `envelope`, `source`, `probe`.
 
 ## [`src/native-research-security-adapters.mjs`](../../src/native-research-security-adapters.mjs)
@@ -99,10 +160,12 @@ Compiles owned-target security evidence triage and public research packets; expl
 
 _47 lines · runs from a command_
 
+Two helpers that work only on data already given to them.
+
 - `NATIVE_RESEARCH_SECURITY_ADAPTERS_VERSION` (line 5) = "uberbond.native-research-security-adapters.v1".
-- `compileOwnedTargetSecurityEvidence({ targetClass, crawl, sourceFindings })` (line 10): Builds owned target security evidence. _Answers:_ NATIVE_SECURITY_TRIBUNAL_REFUSED, NATIVE_OWNED_TARGET_SECURITY_EVIDENCE_READY, DETERMINISTIC_OWNED_TARGET_EVIDENCE. _Reason codes and errors:_ owned-nonproduction-target-required, crawl-evidence-required. _Uses:_ deterministicAudit.
-- `compilePublicResearchPacket({ question, observations })` (line 21): Builds public research packet. _Answers:_ PUBLIC_RESEARCH_PACKET_INVALID, PUBLIC_RESEARCH_PACKET_READY. _Reason codes and errors:_ question-and-bounded-observations-required, provenanced-observations-required, lexical-polarity-conflict.
-- `inspectNativeResearchSecurityCoverage()` (line 40): Looks at native research security coverage. _Answers:_ NATIVE_RESEARCH_SECURITY_COVERAGE_READY, OWNED_LOCAL, PUBLIC_WEB, PUBLIC_REGISTRY, NATIVE_RESEARCH_SECURITY_COVERAGE_DEGRADED.
+- `compileOwnedTargetSecurityEvidence({ targetClass, crawl, sourceFindings })` (line 10): Turns a supplied crawl of an owned non-production site and code findings into a findings receipt; it scans nothing itself. _Answers:_ NATIVE_SECURITY_TRIBUNAL_REFUSED, NATIVE_OWNED_TARGET_SECURITY_EVIDENCE_READY, DETERMINISTIC_OWNED_TARGET_EVIDENCE. _Reason codes and errors:_ owned-nonproduction-target-required, crawl-evidence-required. _Uses:_ deterministicAudit.
+- `compilePublicResearchPacket({ question, observations })` (line 21): Groups supplied sourced claims, counts sources and marks simple contradictions; it uses no network. _Answers:_ PUBLIC_RESEARCH_PACKET_INVALID, PUBLIC_RESEARCH_PACKET_READY. _Reason codes and errors:_ question-and-bounded-observations-required, provenanced-observations-required, lexical-polarity-conflict.
+- `inspectNativeResearchSecurityCoverage()` (line 40): Runs both helpers on made-up sample data to show they answer. _Answers:_ NATIVE_RESEARCH_SECURITY_COVERAGE_READY, OWNED_LOCAL, PUBLIC_WEB, PUBLIC_REGISTRY, NATIVE_RESEARCH_SECURITY_COVERAGE_DEGRADED.
 - Inner helpers: `hash`, `envelope`, `text`.
 
 ## [`src/world-resource-observed-value.mjs`](../../src/world-resource-observed-value.mjs)
@@ -111,8 +174,10 @@ Adjudicates the retain/replace/revoke lifecycle of admitted world resources from
 
 _79 lines · runs from a command · tested by world-resource-observed-value.test.mjs_
 
+Decides whether to keep a resource after real use.
+
 - `WORLD_RESOURCE_OBSERVED_VALUE_VERSION` (line 4) = "uberbond.world-resource-observed-value.v1".
-- `adjudicateWorldResourceLifecycle({ admission, policy, observations, substitute, revocationEvidence, now })` (line 31): Decides world resource lifecycle. _Answers:_ WORLD_RESOURCE_REVOKE_SUPPORTED, REVOKE, HUMAN_RESOURCE_REQUIRES_SOVEREIGN_CONSENT_REVIEW, MORE_EVIDENCE_REQUIRED, WORLD_RESOURCE_REPLACE_SUPPORTED, REPLACE, WORLD_RESOURCE_MORE_EVIDENCE_REQUIRED (+3 more). _Reason codes and errors:_ operationally-admissible-resource-required, canonical-operational-admission-policy-required, resource-id-required, valid-admission-digest-required, valid-lifecycle-clock-required, predeclared-metric-required, valid-task-set-digest-required (+25 more).
+- `adjudicateWorldResourceLifecycle({ admission, policy, observations, substitute, revocationEvidence, now })` (line 31): From supplied observations of real use, supports keep, replace or revoke, or asks for more evidence. _Answers:_ WORLD_RESOURCE_REVOKE_SUPPORTED, REVOKE, HUMAN_RESOURCE_REQUIRES_SOVEREIGN_CONSENT_REVIEW, MORE_EVIDENCE_REQUIRED, WORLD_RESOURCE_REPLACE_SUPPORTED, REPLACE, WORLD_RESOURCE_MORE_EVIDENCE_REQUIRED (+3 more). _Reason codes and errors:_ operationally-admissible-resource-required, canonical-operational-admission-policy-required, resource-id-required, valid-admission-digest-required, valid-lifecycle-clock-required, predeclared-metric-required, valid-task-set-digest-required (+25 more).
 - Inner helpers: `iso`, `uniq`, `finite`, `nonneg`, `digest`, `ZERO`, `fail`, `normalizedObservation`.
 
 ## [`scripts/capability-genome-body-import.mjs`](../../scripts/capability-genome-body-import.mjs)

@@ -12,14 +12,14 @@ _84 lines · runs from a command · tested by uber-sovereign-substrate.test.mjs_
 
 - `UBER_SOVEREIGN_SUBSTRATE_VERSION` (line 4) = "uberbond.uber-sovereign-substrate.v1".
 - `UBER_SUBSTRATE_LAYERS` (line 17) is a list of 8: UBERSOURCE, UBERFORGE, UBERSTATE, UBERQUEUE, UBEROBSERVE, UBERBROWSER, UBERIDENTITY, UBERSKILLS.
-- `compileUberSourcePlan(input)` (line 28): Builds uber source plan. _Answers:_ UBERSOURCE. _Reason codes and errors:_ immutable-revision-required, source-export-required, restore-drill-required, distinct-custody-cells-required, distinct-custody-providers-required, custody-cell-evidence-required, github-cannot-be-authority-root.
-- `compileUberForgePlan(input)` (line 38): Builds uber forge plan. _Answers:_ UBERFORGE. _Reason codes and errors:_ source-revision-required, recipe-digest-required, isolated-runner-required, artifact-digest-required, signer-ref-required, build-secrets-mount-forbidden, build-cannot-self-promote.
-- `compileUberStatePlan(input)` (line 45): Builds uber state plan. _Answers:_ UBERSTATE. _Reason codes and errors:_ schema-version-required, portable-export-format-required, snapshot-digest-required, encryption-key-reference-required, restore-drill-required, current-provider-required, raw-secret-forbidden (+1 more).
-- `compileUberQueuePlan(input)` (line 52): Builds uber queue plan. _Answers:_ UBERQUEUE. _Reason codes and errors:_ mission-id-required, idempotency-key-required, lease-owner-required, bounded-lease-ttl-required, bounded-attempts-required, dead-letter-ref-required, durable-state-ref-required (+1 more).
-- `compileUberObservePlan(input)` (line 59): Builds uber observe plan. _Answers:_ UBERBOND_EVIDENCE_GRAPH, UBEROBSERVE. _Reason codes and errors:_ source-ref-required, event-type-required, observed-at-required, evidence-ref-required, redaction-policy-required, payload-digest-required, bounded-retention-required (+3 more).
-- `compileUberBrowserPlan(input)` (line 66): Builds uber browser plan. _Answers:_ UBERBROWSER. _Reason codes and errors:_ allowed-target-ref-required, session-isolation-required, browser-evidence-ref-required, data-class-required, browser-mode-invalid, mutating-browser-authority-ref-required, read-only-browser-cannot-effect.
-- `compileUberIdentityPlan(input)` (line 73): Builds uber identity plan. _Answers:_ UBERIDENTITY. _Reason codes and errors:_ subject-id-required, identity-class-required, credential-reference-required, revocation-ref-required, expiry-required, issuer-required, raw-credential-forbidden (+1 more).
-- `compileUberSubstratePlan(layerId, input)` (line 80): Builds uber substrate plan. _Answers:_ UBERSUBSTRATE. _Reason codes and errors:_ unknown-substrate-layer.
+- `compileUberSourcePlan(input)` (line 28): Passes only when a code revision has an export, a restore test and copies at two providers, with GitHub not as the final authority. _Answers:_ UBERSOURCE. _Reason codes and errors:_ immutable-revision-required, source-export-required, restore-drill-required, distinct-custody-cells-required, distinct-custody-providers-required, custody-cell-evidence-required, github-cannot-be-authority-root.
+- `compileUberForgePlan(input)` (line 38): Passes only for an isolated build with recipe and output hashes, no mounted secrets and no right to deploy itself. _Answers:_ UBERFORGE. _Reason codes and errors:_ source-revision-required, recipe-digest-required, isolated-runner-required, artifact-digest-required, signer-ref-required, build-secrets-mount-forbidden, build-cannot-self-promote.
+- `compileUberStatePlan(input)` (line 45): Passes only when data can be exported in an open format, with a snapshot hash, a key reference and a restore test. _Answers:_ UBERSTATE. _Reason codes and errors:_ schema-version-required, portable-export-format-required, snapshot-digest-required, encryption-key-reference-required, restore-drill-required, current-provider-required, raw-secret-forbidden (+1 more).
+- `compileUberQueuePlan(input)` (line 52): Checks that a job has an id, a repeat protection key, a time limited lease and a place for failed jobs. _Answers:_ UBERQUEUE. _Reason codes and errors:_ mission-id-required, idempotency-key-required, lease-owner-required, bounded-lease-ttl-required, bounded-attempts-required, dead-letter-ref-required, durable-state-ref-required (+1 more).
+- `compileUberObservePlan(input)` (line 59): Checks a log event's source, time, evidence and redaction rule, and refuses secrets or private raw data. _Answers:_ UBERBOND_EVIDENCE_GRAPH, UBEROBSERVE. _Reason codes and errors:_ source-ref-required, event-type-required, observed-at-required, evidence-ref-required, redaction-policy-required, payload-digest-required, bounded-retention-required (+3 more).
+- `compileUberBrowserPlan(input)` (line 66): Checks a browser task's https target and session separation. A task that changes something needs a named permission. _Answers:_ UBERBROWSER. _Reason codes and errors:_ allowed-target-ref-required, session-isolation-required, browser-evidence-ref-required, data-class-required, browser-mode-invalid, mutating-browser-authority-ref-required, read-only-browser-cannot-effect.
+- `compileUberIdentityPlan(input)` (line 73): Checks an identity has a credential reference, expiry and a way to revoke it, never the raw secret. _Answers:_ UBERIDENTITY. _Reason codes and errors:_ subject-id-required, identity-class-required, credential-reference-required, revocation-ref-required, expiry-required, issuer-required, raw-credential-forbidden (+1 more).
+- `compileUberSubstratePlan(layerId, input)` (line 80): Sends the input to the matching checker above by layer name. Unknown names are refused. _Answers:_ UBERSUBSTRATE. _Reason codes and errors:_ unknown-substrate-layer.
 - Inner helpers: `zero`, `text`, `digest`, `isDigest`, `fail`, `ready`, `providerAuthorityReasons`.
 
 ## [`src/ubercel-deployment-actuator.mjs`](../../src/ubercel-deployment-actuator.mjs)
@@ -89,10 +89,10 @@ Plans, acquires and reconciles a Contabo mail cell via a Contabo API client. **F
 _170 lines · runs from a command · tested by ubercloud-contabo-cell-actuator.test.mjs_
 
 - `UBERCLOUD_CONTABO_CELL_VERSION` (line 4) = "uberbond.ubercloud-contabo-cell.v1.1".
-- `compileContaboMailCellPlan({ sourceCommit, quote, regionId, imageId, sshKeySecretId, hostname, period, now })` (line 32): Builds contabo mail cell plan. _Answers:_ CONTABO_MAIL_CELL_PLAN_READY, UBERCEL_UBERLIT_LINUX, UBERDOSO_POSTAL. _Reason codes and errors:_ valid-observation-time-required, exact-source-commit-required, contabo-region-and-image-required, contabo-ssh-key-secret-id-required, canonical-mail-hostname-required, one-month-initial-period-required, instance-id (+7 more).
-- `executeContaboMailCellAcquisition({ planResult, authorization, claimAuthorization, client, now })` (line 98): Runs contabo mail cell acquisition. _Answers:_ CONTABO_MAIL_CELL_ACQUISITION_UNCERTAIN, UPDATE_ACCEPTED, CONTABO_MAIL_CELL_ACQUIRED__PTR_UPDATE_ACCEPTED, CONTABO_MAIL_CELL_ACQUIRED__PHYSICAL_RECONCILIATION_REQUIRED. _Reason codes and errors:_ valid-contabo-mail-cell-plan-required, valid-observation-time-required, durable-spend-authorization-claimant-required, contabo-api-client-required, spend-authorization-already-used-or-unclaimable, instance-create-threw-after-spend-authorization-claim, canonical-instance-creation-receipt-required (+6 more).
-- `reconcileContaboMailCell({ acquisitionResult, client })` (line 121): Reconciles contabo mail cell. _Answers:_ CONTABO_MAIL_CELL_RECONCILIATION_UNCERTAIN, CONTABO_MAIL_CELL_WAITING_FOR_PUBLIC_IPV4, CONTABO_MAIL_CELL_PTR_UPDATE_ACCEPTED, UPDATE_ACCEPTED. _Reason codes and errors:_ valid-acquisition-receipt-required, bounded-post-acquisition-authority-required, contabo-reconciliation-client-required, instance-observation-failed, ptr-not-accepted, ptr-update-failed-after-instance-observation.
-- `createContaboApiClient({ clientId, clientSecret, apiUser, apiPassword, fetchFn, requestId })` (line 136): Creates contabo api client. _Answers:_ PTR_UPDATE_ACCEPTED. _Reason codes and errors:_ contabo-runtime-credentials-and-fetch-required, contabo-access-token-required, instance-id-required, valid-ip-and-ptr-required, contabo-auth-failed:, contabo-instance-create-failed:, contabo-instance-read-failed: (+1 more). _Touches:_ the network.
+- `compileContaboMailCellPlan({ sourceCommit, quote, regionId, imageId, sshKeySecretId, hostname, period, now })` (line 32): Writes the exact order for one small mail server at Contabo, using a price quote that is still valid. It buys nothing. _Answers:_ CONTABO_MAIL_CELL_PLAN_READY, UBERCEL_UBERLIT_LINUX, UBERDOSO_POSTAL. _Reason codes and errors:_ valid-observation-time-required, exact-source-commit-required, contabo-region-and-image-required, contabo-ssh-key-secret-id-required, canonical-mail-hostname-required, one-month-initial-period-required, instance-id (+7 more).
+- `executeContaboMailCellAcquisition({ planResult, authorization, claimAuthorization, client, now })` (line 98): Buys the server only with a founder authorization that matches the plan and price limit and can be claimed once. No script calls it. _Answers:_ CONTABO_MAIL_CELL_ACQUISITION_UNCERTAIN, UPDATE_ACCEPTED, CONTABO_MAIL_CELL_ACQUIRED__PTR_UPDATE_ACCEPTED, CONTABO_MAIL_CELL_ACQUIRED__PHYSICAL_RECONCILIATION_REQUIRED. _Reason codes and errors:_ valid-contabo-mail-cell-plan-required, valid-observation-time-required, durable-spend-authorization-claimant-required, contabo-api-client-required, spend-authorization-already-used-or-unclaimable, instance-create-threw-after-spend-authorization-claim, canonical-instance-creation-receipt-required (+6 more).
+- `reconcileContaboMailCell({ acquisitionResult, client })` (line 121): After a purchase, reads the server's address and sets its reverse DNS name. _Answers:_ CONTABO_MAIL_CELL_RECONCILIATION_UNCERTAIN, CONTABO_MAIL_CELL_WAITING_FOR_PUBLIC_IPV4, CONTABO_MAIL_CELL_PTR_UPDATE_ACCEPTED, UPDATE_ACCEPTED. _Reason codes and errors:_ valid-acquisition-receipt-required, bounded-post-acquisition-authority-required, contabo-reconciliation-client-required, instance-observation-failed, ptr-not-accepted, ptr-update-failed-after-instance-observation.
+- `createContaboApiClient({ clientId, clientSecret, apiUser, apiPassword, fetchFn, requestId })` (line 136): Builds the client that logs in to Contabo and can create a server and set reverse DNS. _Answers:_ PTR_UPDATE_ACCEPTED. _Reason codes and errors:_ contabo-runtime-credentials-and-fetch-required, contabo-access-token-required, instance-id-required, valid-ip-and-ptr-required, contabo-auth-failed:, contabo-instance-create-failed:, contabo-instance-read-failed: (+1 more). _Touches:_ the network.
 - Inner helpers: `zero`, `text`, `integer`, `digest`, `fail`, `quoteEvidence`, `validateAuthorization`, `acquiredReceipt`.
 
 ## [`src/ubercloud-contabo-cell-preflight.mjs`](../../src/ubercloud-contabo-cell-preflight.mjs)
@@ -102,9 +102,9 @@ Selects and discovers inputs for a Contabo mail cell with a preflight client. **
 _85 lines · runs from a command · tested by ubercloud-contabo-cell-preflight.test.mjs_
 
 - `UBERCLOUD_CONTABO_PREFLIGHT_VERSION` (line 4) = "uberbond.ubercloud-contabo-preflight.v1".
-- `selectContaboMailCellInputs({ images, secrets, preferredRegion })` (line 44): Picks contabo mail cell inputs. _Answers:_ CONTABO_MAIL_CELL_PREFLIGHT_READY. _Reason codes and errors:_ standard-ubuntu-image-required, existing-ssh-key-secret-required.
-- `discoverContaboMailCellInputs({ client, preferredRegion })` (line 57): _Gives back:_ externalEffectLedger, truthBoundary. _Reason codes and errors:_ contabo-read-only-discovery-client-required, contabo-account-metadata-read-failed.
-- `createContaboPreflightClient({ clientId, clientSecret, apiUser, apiPassword, fetchFn, requestId })` (line 67): Creates contabo preflight client. _Gives back:_ async. _Reason codes and errors:_ contabo-runtime-credentials-and-fetch-required, contabo-access-token-required, contabo-auth-failed:, contabo-read-failed:. _Touches:_ the network.
+- `selectContaboMailCellInputs({ images, secrets, preferredRegion })` (line 44): Picks an Ubuntu image, best version first, and an existing SSH key from lists you give it. _Answers:_ CONTABO_MAIL_CELL_PREFLIGHT_READY. _Reason codes and errors:_ standard-ubuntu-image-required, existing-ssh-key-secret-required.
+- `discoverContaboMailCellInputs({ client, preferredRegion })` (line 57): Reads those two lists from Contabo and picks from them. It changes nothing. _Gives back:_ externalEffectLedger, truthBoundary. _Reason codes and errors:_ contabo-read-only-discovery-client-required, contabo-account-metadata-read-failed.
+- `createContaboPreflightClient({ clientId, clientSecret, apiUser, apiPassword, fetchFn, requestId })` (line 67): Builds a client that can only log in and list images and keys. _Gives back:_ async. _Reason codes and errors:_ contabo-runtime-credentials-and-fetch-required, contabo-access-token-required, contabo-auth-failed:, contabo-read-failed:. _Touches:_ the network.
 - Inner helpers: `zero`, `text`, `integer`, `fail`, `normalizeImage`, `normalizeSecret`, `ubuntuScore`, `sshScore`.
 
 ## [`src/ubercloud-contabo-preflight-operator.mjs`](../../src/ubercloud-contabo-preflight-operator.mjs)
@@ -115,8 +115,8 @@ _76 lines · runs from a command_
 
 - `UBERCLOUD_CONTABO_PREFLIGHT_OPERATOR_VERSION` (line 4) = "uberbond.ubercloud-contabo-preflight-operator.v1".
 - `CONTABO_PREFLIGHT_ENV_NAMES` (line 5) is a list: CONTABO_CLIENT_ID, CONTABO_CLIENT_SECRET, CONTABO_API_USER, CONTABO_API_PASSWORD.
-- `inspectContaboCredentialPresence(env)` (line 13): Looks at contabo credential presence. _Answers:_ CONTABO_PREFLIGHT_CREDENTIALS_MISSING, CONTABO_PREFLIGHT_CREDENTIALS_PRESENT.
-- `runContaboPreflightOperator({ env, fetchFn, preferredRegion, requestId })` (line 29): Runs contabo preflight operator. _Answers:_ CONTABO_PREFLIGHT_BLOCKED_MISSING_RUNTIME_CREDENTIALS, CONTABO_PREFLIGHT_CLIENT_REFUSED, CONTABO_PREFLIGHT_OPERATOR_READY. _Reason codes and errors:_ runtime-credential-client-construction-failed. _Uses:_ createContaboPreflightClient, discoverContaboMailCellInputs. _Touches:_ settings (CONTABO_CLIENT_ID, CONTABO_CLIENT_SECRET, CONTABO_API_USER, CONTABO_API_PASSWORD).
+- `inspectContaboCredentialPresence(env)` (line 13): Says which of the four Contabo settings are present, without showing values. _Answers:_ CONTABO_PREFLIGHT_CREDENTIALS_MISSING, CONTABO_PREFLIGHT_CREDENTIALS_PRESENT.
+- `runContaboPreflightOperator({ env, fetchFn, preferredRegion, requestId })` (line 29): Stops when a setting is missing, otherwise runs the read only discovery. _Answers:_ CONTABO_PREFLIGHT_BLOCKED_MISSING_RUNTIME_CREDENTIALS, CONTABO_PREFLIGHT_CLIENT_REFUSED, CONTABO_PREFLIGHT_OPERATOR_READY. _Reason codes and errors:_ runtime-credential-client-construction-failed. _Uses:_ createContaboPreflightClient, discoverContaboMailCellInputs. _Touches:_ settings (CONTABO_CLIENT_ID, CONTABO_CLIENT_SECRET, CONTABO_API_USER, CONTABO_API_PASSWORD).
 - Inner helpers: `zero`.
 
 ## [`src/ubercloud-sovereign-fabric.mjs`](../../src/ubercloud-sovereign-fabric.mjs)
@@ -136,7 +136,7 @@ Admits a permissioned DePIN gateway. **For:** gate decentralized infrastructure 
 
 _25 lines · runs from a command · tested by outreach-zero-barrier-donor-canaries.test.mjs_
 
-- `admitPermissionedGateway(raw, { now, maxEvidenceAgeHours })` (line 7): Decides whether to admit permissioned gateway. _Gives back:_ admissionId, externalEffectAuthority. _Reason codes and errors:_ operator-authorization-required, operator-authority-receipt-required, network-use-permission-required, provider-terms-compatibility-required, clean-ip-evidence-required, ip-evasion-forbidden, gateway-evidence-stale-or-undated (+1 more).
+- `admitPermissionedGateway(raw, { now, maxEvidenceAgeHours })` (line 7): Accepts an outside network node only with operator permission, recent evidence and no intent to evade blocks. _Gives back:_ admissionId, externalEffectAuthority. _Reason codes and errors:_ operator-authorization-required, operator-authority-receipt-required, network-use-permission-required, provider-terms-compatibility-required, clean-ip-evidence-required, ip-evasion-forbidden, gateway-evidence-stale-or-undated (+1 more).
 - Inner helpers: `clean`, `sha256`, `uniq`.
 
 ## [`src/uberocean-compute-fabric.mjs`](../../src/uberocean-compute-fabric.mjs)
@@ -147,7 +147,7 @@ _126 lines · runs from a command · tested by uberocean-compute-fabric.test.mjs
 
 - `UBEROCEAN_COMPUTE_FABRIC_VERSION` (line 4) = "uberbond.uberocean-compute-fabric.v1".
 - `normalizeUberOceanHost(raw, { now, freshnessMs })` (line 23): UberOcean is the sovereign machine-supply fabric below UberCel. It clean-room reproduces the useful control-plane shape of cloud compute: discover -> admit -> score -> expose replaceable Linux cells. It never creates accounts, buys servers, spends, deploys, or invents a host. _Answers:_ UBEROCEAN_HOST_ADMITTED. _Reason codes and errors:_ host-identity-required, observed-host-provenance-required, failure-domain-evidence-required, linux-host-observation-required, bounded-host-capacity-required, observed-network-reachability-required, operator-reachability-required (+2 more).
-- `compileUberOceanSubstrate({ serviceId, hosts, requirement, meshReceipt, maxMonthlyCostCents, requireZeroNewSpend, requireIndependentFallback, now })` (line 92): Builds uber ocean substrate. _Answers:_ UBEROCEAN_SUBSTRATE_READY. _Reason codes and errors:_ service-id-required, bounded-host-observations-required, independent-fallback-host-required, ubercel-runtime-compute, persistent-runtime.
+- `compileUberOceanSubstrate({ serviceId, hosts, requirement, meshReceipt, maxMonthlyCostCents, requireZeroNewSpend, requireIndependentFallback, now })` (line 92): Chooses a main and a spare Linux host from recently observed hosts, free ones only by default. _Answers:_ UBEROCEAN_SUBSTRATE_READY. _Reason codes and errors:_ service-id-required, bounded-host-observations-required, independent-fallback-host-required, ubercel-runtime-compute, persistent-runtime.
 - `UBEROCEAN_HOST_CLASSES` (line 125) is a list of 1.
 - Inner helpers: `zero`, `text`, `integer`, `finite`, `digest`, `fail`, `hostToCell`, `hostToAdapter`.
 
@@ -158,7 +158,7 @@ Compiles an UberCel deployment from an UberOcean substrate and deployment contro
 _38 lines · nothing starts it yet · tested by uberocean-ubercel-bridge.test.mjs_
 
 - `UBEROCEAN_UBERCEL_BRIDGE_VERSION` (line 5) = "uberbond.uberocean-ubercel-bridge.v1".
-- `compileUberOceanUbercelDeployment({ serviceId, target, hosts, requirement, meshReceipt, maxMonthlyCostCents, requireZeroNewSpend, requireIndependentFallback, release, healthContract,…)` (line 9): Builds uber ocean ubercel deployment. _Answers:_ UBEROCEAN_UBERCEL_DEPLOYMENT_PLAN_READY, OWNED_LINUX, EXPLICIT_FOUNDER_OR_AUTHORIZED_PROMOTER_ONLY. _Reason codes and errors:_ uberocean-substrate-required, ubercel-plan-required. _Uses:_ compileUberOceanSubstrate, compileUbercelDeployment.
+- `compileUberOceanUbercelDeployment({ serviceId, target, hosts, requirement, meshReceipt, maxMonthlyCostCents, requireZeroNewSpend, requireIndependentFallback, release, healthContract,…)` (line 9): Turns those chosen hosts into a deployment plan. It runs nothing. _Answers:_ UBEROCEAN_UBERCEL_DEPLOYMENT_PLAN_READY, OWNED_LINUX, EXPLICIT_FOUNDER_OR_AUTHORIZED_PROMOTER_ONLY. _Reason codes and errors:_ uberocean-substrate-required, ubercel-plan-required. _Uses:_ compileUberOceanSubstrate, compileUbercelDeployment.
 - Inner helpers: `zero`, `fail`.
 
 ## [`src/uberstatic-runtime.mjs`](../../src/uberstatic-runtime.mjs)
@@ -167,7 +167,7 @@ HTTP handler and server serving UberStatic deployments. **For:** Serve static si
 
 _125 lines · runs from a command · tested by uberstatic.test.mjs_
 
-- `createUberStaticHandler({ rootDir })` (line 60): Creates uber static handler. _Answers:_ UBERSTATIC_NO_ACTIVE_DEPLOYMENT, UBERSTATIC_ACTIVE_DEPLOYMENT_INVALID, UBERSTATIC_HEALTHY, UBERSTATIC_PASSWORD_REQUIRED, UBERSTATIC_ASSET_NOT_FOUND, UBERSTATIC_RUNTIME_ERROR. _Reason codes and errors:_ uberstatic-root-required, unknown-error. _Uses:_ readUberStaticAsset, readUberStaticPointer, verifyUberStaticDeployment, verifyUberStaticPassword.
+- `createUberStaticHandler({ rootDir })` (line 60): Serves the active page set after checking every file's hash, asking for the password when one is set. _Answers:_ UBERSTATIC_NO_ACTIVE_DEPLOYMENT, UBERSTATIC_ACTIVE_DEPLOYMENT_INVALID, UBERSTATIC_HEALTHY, UBERSTATIC_PASSWORD_REQUIRED, UBERSTATIC_ASSET_NOT_FOUND, UBERSTATIC_RUNTIME_ERROR. _Reason codes and errors:_ uberstatic-root-required, unknown-error. _Uses:_ readUberStaticAsset, readUberStaticPointer, verifyUberStaticDeployment, verifyUberStaticPassword.
 - `startUberStaticServer({ rootDir, host, port })` (line 109): Starts uber static server.
 - Inner helpers: `json`, `suppliedPassword`, `candidatePaths`.
 
@@ -180,18 +180,18 @@ _318 lines · runs from a command · tested by uberstatic-operator.test.mjs, ube
 - `UBERSTATIC_SCHEMA` (line 5) = "uberbond.uberstatic.deployment.v1".
 - `UBERSTATIC_POINTER_SCHEMA` (line 6) = "uberbond.uberstatic.pointer.v1".
 - `UBERSTATIC_POLICY` (line 7) = "uberstatic-1.0.0".
-- `normalizeStaticPath(input)` (line 25): Cleans and checks static path. _Reason codes and errors:_ uberstatic-relative-path-required, uberstatic-path-traversal-refused, uberstatic-path-segment-refused.
-- `compileUberStaticDeployment({ files, labels, sourceCommit })` (line 60): Builds uber static deployment. _Gives back:_ manifest, files. _Reason codes and errors:_ uberstatic-file-count-invalid, uberstatic-duplicate-path-refused, uberstatic-file-too-large, uberstatic-total-too-large, uberstatic-label-list-invalid, uberstatic-label-invalid, uberstatic-source-commit-invalid (+2 more).
-- `verifyUberStaticDeployment({ rootDir, deploymentId })` (line 146): Checks uber static deployment. _Answers:_ UBERSTATIC_DEPLOYMENT_REFUSED, UBERSTATIC_DEPLOYMENT_VERIFIED. _Reason codes and errors:_ manifest-integrity-failed, unknown-error, uberstatic-deployment-id-invalid, uberstatic-unsafe-json-file. _Touches:_ files (reads).
-- `writeUberStaticDeployment({ rootDir, deployment })` (line 164): Writes uber static deployment. _Answers:_ UBERSTATIC_DEPLOYMENT_ALREADY_PRESENT, UBERSTATIC_DEPLOYMENT_WRITTEN. _Reason codes and errors:_ uberstatic-compiled-deployment-required, uberstatic-existing-deployment-corrupt, uberstatic-postwrite-verification-failed:, uberstatic-deployment-id-invalid. _Touches:_ files (writes).
+- `normalizeStaticPath(input)` (line 25): Refuses absolute paths and paths that climb out of the folder. _Reason codes and errors:_ uberstatic-relative-path-required, uberstatic-path-traversal-refused, uberstatic-path-segment-refused.
+- `compileUberStaticDeployment({ files, labels, sourceCommit })` (line 60): Turns a list of files into a manifest whose id comes from the content hash, within size limits. _Gives back:_ manifest, files. _Reason codes and errors:_ uberstatic-file-count-invalid, uberstatic-duplicate-path-refused, uberstatic-file-too-large, uberstatic-total-too-large, uberstatic-label-list-invalid, uberstatic-label-invalid, uberstatic-source-commit-invalid (+2 more).
+- `verifyUberStaticDeployment({ rootDir, deploymentId })` (line 146): Reads stored files again and refuses any change in size, hash or file type. _Answers:_ UBERSTATIC_DEPLOYMENT_REFUSED, UBERSTATIC_DEPLOYMENT_VERIFIED. _Reason codes and errors:_ manifest-integrity-failed, unknown-error, uberstatic-deployment-id-invalid, uberstatic-unsafe-json-file. _Touches:_ files (reads).
+- `writeUberStaticDeployment({ rootDir, deployment })` (line 164): Saves a deployment through a temporary folder and verifies it. _Answers:_ UBERSTATIC_DEPLOYMENT_ALREADY_PRESENT, UBERSTATIC_DEPLOYMENT_WRITTEN. _Reason codes and errors:_ uberstatic-compiled-deployment-required, uberstatic-existing-deployment-corrupt, uberstatic-postwrite-verification-failed:, uberstatic-deployment-id-invalid. _Touches:_ files (writes).
 - `verifyUberStaticPassword(pointer, candidate)` (line 208): Checks uber static password.
 - `verifyUberStaticPointerIntegrity(pointer)` (line 218): Checks uber static pointer integrity.
-- `readUberStaticPointer({ rootDir })` (line 241): Reads uber static pointer. _Reason codes and errors:_ uberstatic-pointer-integrity-failed, uberstatic-pointer-target-mismatch, uberstatic-unsafe-json-file.
-- `activateUberStaticDeployment({ rootDir, deploymentId, password, activatedAt })` (line 253): _Answers:_ UBERSTATIC_DEPLOYMENT_ACTIVATED, STATIC_CONTENT_ONLY. _Reason codes and errors:_ uberstatic-activation-history-conflict, uberstatic-activation-target-invalid:, uberstatic-unsafe-json-file, uberstatic-password-length-invalid.
-- `rollbackUberStaticDeployment({ rootDir, activatedAt })` (line 282): _Reason codes and errors:_ uberstatic-no-rollback-target.
-- `listUberStaticDeployments({ rootDir })` (line 288): _Touches:_ files (reads).
-- `deleteUberStaticDeployment({ rootDir, deploymentId, confirmDeploymentId })` (line 299): _Answers:_ UBERSTATIC_DEPLOYMENT_DELETED. _Reason codes and errors:_ uberstatic-delete-confirmation-required, uberstatic-active-deployment-delete-refused, uberstatic-delete-target-invalid, uberstatic-deployment-id-invalid. _Touches:_ files (writes).
-- `readUberStaticAsset({ rootDir, deploymentId, assetPath })` (line 310): Reads uber static asset. _Gives back:_ entry, bytes. _Reason codes and errors:_ uberstatic-asset-deployment-invalid, uberstatic-deployment-id-invalid. _Touches:_ files (reads).
+- `readUberStaticPointer({ rootDir })` (line 241): Reads which deployment is live and checks it has not been altered. _Reason codes and errors:_ uberstatic-pointer-integrity-failed, uberstatic-pointer-target-mismatch, uberstatic-unsafe-json-file.
+- `activateUberStaticDeployment({ rootDir, deploymentId, password, activatedAt })` (line 253): Makes a saved deployment live and remembers the one before. Without a password the site becomes open. _Answers:_ UBERSTATIC_DEPLOYMENT_ACTIVATED, STATIC_CONTENT_ONLY. _Reason codes and errors:_ uberstatic-activation-history-conflict, uberstatic-activation-target-invalid:, uberstatic-unsafe-json-file, uberstatic-password-length-invalid.
+- `rollbackUberStaticDeployment({ rootDir, activatedAt })` (line 282): Goes back to the previous deployment and removes any password. _Reason codes and errors:_ uberstatic-no-rollback-target.
+- `listUberStaticDeployments({ rootDir })` (line 288): Lists the saved deployments that still verify. _Touches:_ files (reads).
+- `deleteUberStaticDeployment({ rootDir, deploymentId, confirmDeploymentId })` (line 299): Deletes a deployment that is not live, after you repeat its id. _Answers:_ UBERSTATIC_DEPLOYMENT_DELETED. _Reason codes and errors:_ uberstatic-delete-confirmation-required, uberstatic-active-deployment-delete-refused, uberstatic-delete-target-invalid, uberstatic-deployment-id-invalid. _Touches:_ files (writes).
+- `readUberStaticAsset({ rootDir, deploymentId, assetPath })` (line 310): Returns one file of a verified deployment. _Gives back:_ entry, bytes. _Reason codes and errors:_ uberstatic-asset-deployment-invalid, uberstatic-deployment-id-invalid. _Touches:_ files (reads).
 - Inner helpers: `sha256`, `canonical`, `exactObject`, `normalizeLabels`, `normalizeSourceCommit`, `toBuffer`, `deploymentDir`, `safeJsonRead`, `atomicJsonWrite`, `verifyManifestShape`, `accessPolicy`, `validAccessPolicy`.
 
 ## [`scripts/contabo-mail-cell-preflight.mjs`](../../scripts/contabo-mail-cell-preflight.mjs)
@@ -208,7 +208,7 @@ Operator running Ubercel deployment via actuator and Linux adapter. **For:** Dep
 
 _37 lines · runs from a command_
 
-- `runUbercelOperator({ planPath, authorizationPath, sourceCheckout, controlDir, execute, now })` (line 18): Runs ubercel operator. _Answers:_ UBERCEL_OPERATOR_READY_EXECUTION_NOT_REQUESTED. _Reason codes and errors:_ plan-authorization-source-and-control-dir-required, exact-clean-source-checkout-required, primary-adapter-binding-required, owned-linux-primary-required-for-this-entrypoint, bounded-regular-json-file-required. _Uses:_ executeUbercelDeployment, createUberLitLinuxAdapterExecutor.
+- `runUbercelOperator({ planPath, authorizationPath, sourceCheckout, controlDir, execute, now })` (line 18): Checks the plan, the permission file and a clean checkout. Deploys to an owned Linux host only when asked to execute. _Answers:_ UBERCEL_OPERATOR_READY_EXECUTION_NOT_REQUESTED. _Reason codes and errors:_ plan-authorization-source-and-control-dir-required, exact-clean-source-checkout-required, primary-adapter-binding-required, owned-linux-primary-required-for-this-entrypoint, bounded-regular-json-file-required. _Uses:_ executeUbercelDeployment, createUberLitLinuxAdapterExecutor.
 - Inner helpers: `text`, `zero`, `fail`, `arg`, `readJson`, `cleanSource`, `claimOnce`.
 
 ## [`scripts/ubercel-doctor.mjs`](../../scripts/ubercel-doctor.mjs)
@@ -219,7 +219,7 @@ Doctor reporting deployment state from supplied signal files, UNKNOWN when none.
 
 _62 lines · runs from a command · `npm run ubercel:doctor`_
 
-- `main()` (line 18): _Uses:_ diagnoseUbercelDeployment. _Touches:_ files (reads).
+- `main()` (line 18): Reads the saved health signals and prints whether the service is known to be serving. _Uses:_ diagnoseUbercelDeployment. _Touches:_ files (reads).
 
 ## [`scripts/ubercel-economic-deploy.mjs`](../../scripts/ubercel-economic-deploy.mjs)
 
@@ -227,7 +227,7 @@ Economic deployment runner for Ubercel under effect ledger. **For:** Deploys wit
 
 _84 lines · runs from a command_
 
-- `runUbercelEconomicDeployment({ planPath, authorizationPath, sourceCheckout, controlDir, execute, llamaServer, modelFile, modelId, privateHost, requireEconomicEnv })` (line 46): Runs ubercel economic deployment. _Answers:_ UBERCEL_ECONOMIC_DEPLOYMENT_READY_EXECUTION_NOT_REQUESTED, UBERCEL_ECONOMIC_DEPLOYMENT_OBSERVED. _Reason codes and errors:_ base-ubercel-deployment-failed, economic-founder-bootstrap-artifacts-required, economic-founder-bootstrap-failed, economic-runtime-acceptance-failed, uberbond-author-identity-not-observed, economic-path-not-active, economic-timer-not-active (+3 more). _Uses:_ runUbercelOperator.
+- `runUbercelEconomicDeployment({ planPath, authorizationPath, sourceCheckout, controlDir, execute, llamaServer, modelFile, modelId, privateHost, requireEconomicEnv })` (line 46): Runs the deployment, then checks or installs the founder node services on that host. _Answers:_ UBERCEL_ECONOMIC_DEPLOYMENT_READY_EXECUTION_NOT_REQUESTED, UBERCEL_ECONOMIC_DEPLOYMENT_OBSERVED. _Reason codes and errors:_ base-ubercel-deployment-failed, economic-founder-bootstrap-artifacts-required, economic-founder-bootstrap-failed, economic-runtime-acceptance-failed, uberbond-author-identity-not-observed, economic-path-not-active, economic-timer-not-active (+3 more). _Uses:_ runUbercelOperator.
 - Inner helpers: `zero`, `text`, `fail`, `arg`, `run`, `service`, `showResult`, `observeEconomicRuntime`.
 
 ## [`scripts/ubercel-record-health.mjs`](../../scripts/ubercel-record-health.mjs)
@@ -236,7 +236,7 @@ Records an observed health probe into the Ubercel signal file without making net
 
 _61 lines · runs from a command_
 
-- `main()` (line 23): _Uses:_ recordHealthObservation. _Touches:_ files (writes).
+- `main()` (line 23): Converts a health check that somebody already made into a saved signal. It makes no network call. _Uses:_ recordHealthObservation. _Touches:_ files (writes).
 - Inner helpers: `readInput`.
 
 ## [`scripts/uberstatic.mjs`](../../scripts/uberstatic.mjs)

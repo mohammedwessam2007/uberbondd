@@ -11,7 +11,8 @@
     "tests/pipeline-verified-defect-e2e.test.mjs",
     "book/outreach/deep.md",
     "book/revenue-payments/deep.md",
-    "book/reply-closing/deep.md"
+    "book/reply-closing/deep.md",
+    "book/HOW-IT-RUNS.md"
   ],
   "kill": "Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.",
   "programs": [
@@ -123,7 +124,8 @@
         "m9",
         "m12",
         "m13",
-        "m14"
+        "m14",
+        "m16"
       ],
       "needs": "outreach"
     },
@@ -147,6 +149,19 @@
       "do": "Choose one price for each of the four offers. The admin screen says $450, $900, $950 and $750; the code writes $1,500, $3,000, $2,500 and $1,750 into the Contra project.",
       "who": "you",
       "min": 5
+    },
+    {
+      "id": "m15",
+      "do": "Give the main server a database again. It has crashed at every start since October because its free Render database ended. Prepare and test the app on a copy of the rescued data (Neon project uberbond-render-rescue-20261013) with outreach off and no paid key.",
+      "who": "agent"
+    },
+    {
+      "id": "m16",
+      "do": "Say yes to pointing the Render server at the tested database.",
+      "who": "you",
+      "after": [
+        "m15"
+      ]
     }
   ]
 }

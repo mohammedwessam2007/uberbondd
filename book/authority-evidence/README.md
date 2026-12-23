@@ -10,7 +10,7 @@ Everyone claims "no email was sent" or "the client agreed". Here such a claim ne
 
 ## How it works
 
-`effect-ledgers.mjs` counts outside effects in one vocabulary; almost 400 files use it. `consent-receipt.mjs` stores the exact words, place and time of a consent, and its withdrawal. `content-addressed-proof-dag.mjs` links proofs so that one cannot be swapped. `external-proof-router.mjs` says when only the outside world can finish a job. `charge-reservations.mjs` stops the same finding from being charged twice.
+`effect-ledgers.mjs` counts outside effects in one vocabulary; almost 400 files use it. `consent-receipt.mjs` records the exact words, place and time of a consent. It can also record a withdrawal, but no code calls that yet. `content-addressed-proof-dag.mjs` links proofs so that one cannot be swapped. `external-proof-router.mjs` says when only the outside world can finish a job. `charge-reservations.mjs` stops the same finding from being charged twice. [deep.md](deep.md) says which records can be made by hand.
 
 ## What is true today
 
@@ -42,12 +42,13 @@ Leave the core alone. The consent receipt and the agent action receipt are the t
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
+| [code-1.md](code-1.md) | every function explained | 8.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.2k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 78 functions and constants, 61 are explained in words, 17 only by facts read from the code (what they answer, refuse and touch).
+Of 78 functions and constants, 78 are explained in words.
 
 ## Connections
 

@@ -4,16 +4,38 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/self-upgrade.mjs`](../../src/self-upgrade.mjs)
+
+Turns referenced weaknesses into bounded engineering packets with BUILD/BUY/PARTNER/ADAPT/DEFER/REJECT routing defaulting to DEFER. **For:** evidence-gated self-improvement proposals for engineering workers.
+
+> Evidence-gated self-improvement preparation. This module turns a real, referenced weakness or opportunity into a bounded engineering packet. It does not run an agent, edit a repository, promote a build, deploy, spend, or widen permissions. A proposal is a request for review, not an authorization. The same contract can later be consumed by Claude Code or another engineering worker through the existing task bus.
+
+_404 lines · runs in the server or worker · tested by agent-evolution-wave.test.mjs, prometheus-adversarial.test.mjs, self-upgrade.test.mjs_
+
+Turns a referenced weakness into a small work packet; it changes no code.
+
+- `SELF_UPGRADE_POLICY_VERSION` (line 11) = "self-upgrade-1.0.0".
+- `UPGRADE_STATUSES` (line 13) is a list: REVIEW_REQUIRED, PREPARED, SHADOW_READY, REPAIR_REQUIRED, PROMOTION_BLOCKED.
+- `UPGRADE_DECISIONS` (line 121) is a list: BUILD, BUY, PARTNER, ADAPT, DEFER, REJECT. BUILD/BUY/PARTNER/ADAPT/DEFER/REJECT router, folded in from the reconciled src/upgrade-proposal.mjs (see docs/PROMETHEUS_PARALLEL_SPINE_RECONCILIATION.md -- Pair 6). Deliberately conservative: DEFER is the fallback, not BUILD, so a weak or ambiguous case can never accidentally look like a green light to write code. Pure routing logic, isolated so hostile tests can drive it directly without a full opportunity/build-d…
+- `routeUpgradeDecision({ buildDistance, confidence, compositeScore, isCommodity })` (line 123): Picks reject, buy, partner, defer or another route from score, confidence and distance to build. _Answers:_ REJECT, DEFER, BUILD, ADAPT.
+- `compileUpgradeProposal({ proposalId, problem, evidenceRefs, expectedEconomicEffect, buildCost, risk, affectedCapabilities, acceptanceCriteria, rollbackPlan, requiredAuthori…)` (line 146): Compile a proposal without granting authority. Evidence is represented by references only; raw source payloads and secrets never enter this record. opportunityScore/buildDistanceResult are optional: when a caller supplies both a real scoreOpportunity() result and a real incrementalBuildDistance() result, this also runs the BUILD/BUY router and records its decision on the proposal, blocking outright (never REVIEW_REQ… _Answers:_ REJECT, REVIEW_REQUIRED, NOT_RUN, NOT_EVALUATED, OWNER_REQUIRED. _Reason codes and errors:_ problem-required, evidence-references-required, evidence-reference-format-invalid, acceptance-criteria-required, rollback-plan-required, owner-authorization-required, rejected-insufficient-economic-value.
+- `compileEngineeringMissionPacket({ proposal, repositoryScope, forbiddenActions, requiredTests, acceptanceGate, rollbackPlan, targetAgent, date })` (line 242): Prepare an isolated engineering handoff. The packet is actionable by a worker but deliberately contains no execution authority or live secrets. _Answers:_ PREPARED, NOT_RUN, OWNER_REQUIRED. _Reason codes and errors:_ review-required-proposal-must-be-supplied, non-protected-repository-scope-required, required-tests-needed, acceptance-gate-required, rollback-plan-required.
+- `evaluateUpgradeGate({ proposal, testResults, baseline, candidate, ownerRepairCountBaseline, ownerRepairCountCandidate, externalProof, date })` (line 333): Evaluate only local evidence. Passing tests may make a candidate eligible for shadow review, never for automatic promotion or deployment. _Answers:_ REGRESSION, SHADOW_READY, PROMOTION_BLOCKED, NOT_RUN, REPAIR_REQUIRED, OWNER_REQUIRED. _Reason codes and errors:_ valid-proposal-required, complete-test-receipt-required, tests-not-passing, candidate-regresses-baseline, owner-repairs-increased, external-proof-cannot-be-inferred-locally.
+- `logSelfUpgradeReceipt(store, type, detail)` (line 383): Writes a successful proposal or gate result into the store log. _Touches:_ the database (log).
+- Inner helpers: `referenceDate`, `digest`, `text`, `uniqueStrings`, `finiteNumber`, `nonNegativeNumber`, `normalizedUnknown`, `failed`, `requiredEvidenceRefs`, `normalizeEconomicEffect`, `normalizeBuildCost`, `normalizeRisk`, `testSummary`, `metricStatus`.
+
 ## [`src/sovereign-local-promotion.mjs`](../../src/sovereign-local-promotion.mjs)
 
 Fingerprints local changes and compiles promotion admission and receipts via code-change contract. **For:** promote locally authored changes.
 
 _106 lines · runs from a command · tested by sovereign-local-promotion.test.mjs_
 
+Rules for adding a verified change to the main branch of a private host.
+
 - `SOVEREIGN_LOCAL_PROMOTION_VERSION` (line 10) = "uberbond.sovereign-local-promotion.v1.2".
 - `sovereignChangeFingerprint(changeSet)` (line 64): Sovereign change fingerprint (one long line, pure calculation).
-- `compileSovereignLocalPromotionAdmission({ verifiedChange, currentHead, branchName, worktreeClean })` (line 66): Builds sovereign local promotion admission. _Answers:_ LOCAL_PROMOTION_ADMITTED_FOR_ISOLATED_STAGE_AND_FIXED_GATES, LOCAL_REFS_HEADS_MAIN. _Reason codes and errors:_ exact-current-head-required, local-promotion-main-branch-required, clean-local-main-required, independent-sovereign-verifier-receipt-required, unpromoted-verified-change-required, verified-change-cannot-carry-signing-authority, verified-change-cannot-carry-deployment-authority (+15 more). _Uses:_ validateAgentCodeChangeSet.
-- `compileSovereignLocalPromotionReceipt({ admission, promotionCommitSha, parentSha, verification })` (line 99): Builds sovereign local promotion receipt. _Answers:_ PASS, LOCAL_MAIN_FAST_FORWARD. _Reason codes and errors:_ admitted-local-promotion-required, exact-promotion-commit-required, promotion-parent-must-equal-admitted-base.
+- `compileSovereignLocalPromotionAdmission({ verifiedChange, currentHead, branchName, worktreeClean })` (line 66): Requires a clean main, a matching verifier receipt, at most 20 files, no protected path and no edit of an existing test. _Answers:_ LOCAL_PROMOTION_ADMITTED_FOR_ISOLATED_STAGE_AND_FIXED_GATES, LOCAL_REFS_HEADS_MAIN. _Reason codes and errors:_ exact-current-head-required, local-promotion-main-branch-required, clean-local-main-required, independent-sovereign-verifier-receipt-required, unpromoted-verified-change-required, verified-change-cannot-carry-signing-authority, verified-change-cannot-carry-deployment-authority (+15 more). _Uses:_ validateAgentCodeChangeSet.
+- `compileSovereignLocalPromotionReceipt({ admission, promotionCommitSha, parentSha, verification })` (line 99): Records the new commit, its parent and the passed checks. _Answers:_ PASS, LOCAL_MAIN_FAST_FORWARD. _Reason codes and errors:_ admitted-local-promotion-required, exact-promotion-commit-required, promotion-parent-must-equal-admitted-base.
 - Inner helpers: `text`, `zeroEffects`, `unique`, `fail`, `sha`, `normalizedPath`, `matchesPrefix`, `protectedReason`, `exactSandwichTask`, `sandwichAdmissionShape`.
 
 ## [`src/uberbond-self-maintainer-trusted-runtime.mjs`](../../src/uberbond-self-maintainer-trusted-runtime.mjs)
@@ -56,10 +78,12 @@ Operator CLI composing self-upgrade proposals with agent-evolution wave and rela
 
 _223 lines · runs from a command · `npm run agent-evolution:doctor` · tested by agent-evolution-operator.test.mjs_
 
+Command for one local preparation cycle; by default it only reports.
+
 - `AGENT_EVOLUTION_OPERATOR_POLICY_VERSION` (line 24) = "agent-evolution-operator-1.1.0".
-- `compileAgentEvolutionOperatorBundle({ date })` (line 61): Builds agent evolution operator bundle. _Answers:_ PROPOSAL_INVALID. _Reason codes and errors:_ upgrade-proposal-invalid. _Uses:_ compileAgentEvolutionMission.
-- `describeAgentEvolutionOperator({ env, date })` (line 89): _Answers:_ OPERATOR_INVALID, READY_FOR_BOUNDED_RELAY, BLOCKED_EXTERNAL_RELAY_CONFIG. _Reason codes and errors:_ operator-bundle-invalid. _Uses:_ describeRelayReadiness, describeGithubIssuesRelayReadiness. _Touches:_ settings (CLAUDE_CODE_SANDBOX_ISOLATION_FILE).
-- `executeAgentEvolutionOperator({ env, fetchImpl, relayClient, date, poll })` (line 145): Runs agent evolution operator. _Answers:_ BLOCKED_EXTERNAL_RELAY_CONFIG, SHADOW_READY, INJECTED_TEST_OR_OPERATOR_CLIENT, GITHUB_ISSUES_RELAY_CONFIG, HTTP_RELAY_CONFIG, BOUNDED_REVIEW_COMPLETE__PROMOTION_STILL_BLOCKED, BOUNDED_WAVE_NOT_SHADOW_READY. _Reason codes and errors:_ relay-adapter-not-configured. _Uses:_ runBoundedAgentEvolutionWave, createRelayAdapterFactory, createGithubIssuesRelayClient.
+- `compileAgentEvolutionOperatorBundle({ date })` (line 61): Builds the fixed example proposal and its mission. _Answers:_ PROPOSAL_INVALID. _Reason codes and errors:_ upgrade-proposal-invalid. _Uses:_ compileAgentEvolutionMission.
+- `describeAgentEvolutionOperator({ env, date })` (line 89): Reports which relay transport is configured and what blocks a run. _Answers:_ OPERATOR_INVALID, READY_FOR_BOUNDED_RELAY, BLOCKED_EXTERNAL_RELAY_CONFIG. _Reason codes and errors:_ operator-bundle-invalid. _Uses:_ describeRelayReadiness, describeGithubIssuesRelayReadiness. _Touches:_ settings (CLAUDE_CODE_SANDBOX_ISOLATION_FILE).
+- `executeAgentEvolutionOperator({ env, fetchImpl, relayClient, date, poll })` (line 145): With the execute flag, sends one task to the relay, polls a few times and reviews the answer. _Answers:_ BLOCKED_EXTERNAL_RELAY_CONFIG, SHADOW_READY, INJECTED_TEST_OR_OPERATOR_CLIENT, GITHUB_ISSUES_RELAY_CONFIG, HTTP_RELAY_CONFIG, BOUNDED_REVIEW_COMPLETE__PROMOTION_STILL_BLOCKED, BOUNDED_WAVE_NOT_SHADOW_READY. _Reason codes and errors:_ relay-adapter-not-configured. _Uses:_ runBoundedAgentEvolutionWave, createRelayAdapterFactory, createGithubIssuesRelayClient.
 - Inner helpers: `timestamp`, `buildProposal`, `selectRelayTransport`, `main`.
 
 ## [`scripts/constitution-doctor.mjs`](../../scripts/constitution-doctor.mjs)
@@ -70,7 +94,9 @@ Compiles canon into Directive Objects and reports uncompiled, untested and exter
 
 _213 lines · runs from a command · `npm run constitution:doctor` · tested by constitution-artifact-freshness.test.mjs_
 
-- `main()` (line 68): _Uses:_ CANON_SOURCES, TERMINAL_SOURCES, normativeSentences, compileDirective, contradictionCandidates, precedenceOrder, resolveByPrecedence (+2 more). _Touches:_ files (writes); another program.
+Report on which written rules have tests.
+
+- `main()` (line 68): Compiles the documents into rules and reports those with no linked test. _Uses:_ CANON_SOURCES, TERMINAL_SOURCES, normativeSentences, compileDirective, contradictionCandidates, precedenceOrder, resolveByPrecedence (+2 more). _Touches:_ files (writes); another program.
 - Inner helpers: `reviewState` (The unguarded count is a queue, not a defect count: a compound sentence, a keyword false positive and a real hole all land in it…), `testIndex`, `guardIndex`.
 
 ## [`scripts/genesis-failure-to-patch-doctor.mjs`](../../scripts/genesis-failure-to-patch-doctor.mjs)
@@ -101,8 +127,10 @@ Applies a mutation to a tree copy and classifies the suite run as killed or surv
 
 _110 lines · runs from a command_
 
+Breaks one guard in a copy of the code and judges the tests.
+
 - `classifySuiteRun({ status, output, timedOut })` (line 39): What the exit status alone cannot tell you. The verdict used to be 'status 0 ? 'SURVIVED' : 'KILLED''. Both halves of that are wrong in a way that matters, and in opposite directions. A green run is only evidence of survival if the suite actually ran its assertions. MONEY-17's only killing suite needs a real PostgreSQL; without one it skips itself and exits 0, and the war printed "a guard nothing kills" about a guar… _Answers:_ ERR_ASSERTION, SUITE_TIMED_OUT, KILLED, SUITE_DID_NOT_RUN, NO_ASSERTIONS_RAN, SURVIVED.
-- `applyMutation(root, mutation)` (line 86): Applies mutation. _Gives back:_ applied. _Reason codes and errors:_ anchor-outside-sandbox, anchor-not-found, anchor-ambiguous. _Touches:_ files (writes).
+- `applyMutation(root, mutation)` (line 86): Replaces one exact piece of text in the copy and refuses a target inside node_modules. _Gives back:_ applied. _Reason codes and errors:_ anchor-outside-sandbox, anchor-not-found, anchor-ambiguous. _Touches:_ files (writes).
 - Inner helpers: `tapCount`.
 
 ## [`scripts/mutation-war.mjs`](../../scripts/mutation-war.mjs)
@@ -140,9 +168,11 @@ Local autonomy pulse compiling state and running a finite-completion seed with s
 
 _153 lines · runs from a command · tested by sovereign-autonomy-authoring.test.mjs_
 
+Writes the next task file on a private host.
+
 - `SOVEREIGN_AUTONOMY_PULSE_VERSION` (line 14) = "uberbond.sovereign-autonomy-pulse.v6".
-- `compileLocalAutonomyState({ paused, baseRevision, directive, isolatedWorkerEnabled })` (line 56): Builds local autonomy state. _Answers:_ FOUNDER_PAUSED, FINITE_ENGINEERING_ALREADY_CLOSED, TASK_READY_FOR_ISOLATED_WORKER, TASK_READY_NO_LOCAL_WORKER. _Reason codes and errors:_ exact-source-commit-required, completion-directive-required.
-- `runSovereignAutonomyPulse({ env, repoRoot, runProcess })` (line 95): Runs sovereign autonomy pulse. _Answers:_ EXISTING_ATTEMPT_HANDOFF_RECOVERED, SAME_BASE_REENTRY_BLOCKED_BY_CONTINUATION_POLICY, TASK_DISPATCHED_TO_ISOLATED_WORKER, EXISTING_ATTEMPT_RESUME_ONLY. _Reason codes and errors:_ real-source-repository-required, exact-source-commit-required, clean-source-checkout-required, continuation-preflight-refused, digest-bound-existing-attempt-state-required, safe-worker-task-and-bound-context-required, worker-inbox-bound-to-different-attempt (+10 more). _Uses:_ compileFiniteCompletionDirective, gateSelfMaintainerPulse, compileTaskBoundContextProjection. _Touches:_ settings (UBERBOND_CONTROL_DIR, PATH, UBERBOND_ISOLATED_WORKER_ENABLED).
+- `compileLocalAutonomyState({ paused, baseRevision, directive, isolatedWorkerEnabled })` (line 56): Says paused, closed or task required from the pause file and the open work. _Answers:_ FOUNDER_PAUSED, FINITE_ENGINEERING_ALREADY_CLOSED, TASK_READY_FOR_ISOLATED_WORKER, TASK_READY_NO_LOCAL_WORKER. _Reason codes and errors:_ exact-source-commit-required, completion-directive-required.
+- `runSovereignAutonomyPulse({ env, repoRoot, runProcess })` (line 95): Reads the host files and source and writes status and the next task. _Answers:_ EXISTING_ATTEMPT_HANDOFF_RECOVERED, SAME_BASE_REENTRY_BLOCKED_BY_CONTINUATION_POLICY, TASK_DISPATCHED_TO_ISOLATED_WORKER, EXISTING_ATTEMPT_RESUME_ONLY. _Reason codes and errors:_ real-source-repository-required, exact-source-commit-required, clean-source-checkout-required, continuation-preflight-refused, digest-bound-existing-attempt-state-required, safe-worker-task-and-bound-context-required, worker-inbox-bound-to-different-attempt (+10 more). _Uses:_ compileFiniteCompletionDirective, gateSelfMaintainerPulse, compileTaskBoundContextProjection. _Touches:_ settings (UBERBOND_CONTROL_DIR, PATH, UBERBOND_ISOLATED_WORKER_ENABLED).
 - Inner helpers: `zeroEffects`, `text`, `fail`, `run`, `readJson`, `atomicJson`, `safeWorkerInboxPath`, `safeWorkerTaskPath`, `safeWorkerContextPath`, `stable`, `localAttemptId`, `waitingReceipt`, `regenerateTerminalInEphemeralClone`, `compileNextLocalTask`.
 
 ## [`scripts/sovereign-autonomy-verify.mjs`](../../scripts/sovereign-autonomy-verify.mjs)
@@ -151,8 +181,10 @@ Verification step running the self-maintainer in a Linux sandbox to independentl
 
 _102 lines · runs from a command_
 
+Tests a proposed change on the private host.
+
 - `SOVEREIGN_AUTONOMY_VERIFY_VERSION` (line 11) = "uberbond.sovereign-autonomy-verify.v4".
-- `runSovereignAutonomyVerification({ env, repoRoot, runProcess })` (line 46): Runs sovereign autonomy verification. _Answers:_ VERIFIED_CHANGESET_READY_FOR_SEPARATE_PROMOTION_AUTHORITY, CANDIDATE_REJECTED, NOT_PERFORMED. _Reason codes and errors:_ linux-authoring-host-required, real-source-repository-required, safe-isolated-worker-result-path-required, safe-governance-inbox-path-required, rev-parse, exact-source-commit-required, clean-source-checkout-required (+4 more). _Uses:_ runUberBondSelfMaintenance, createLinuxSelfMaintainerSandboxHost. _Touches:_ settings (UBERBOND_CONTROL_DIR, UBERBOND_WORKER_OUTBOX_ROOT, UBERBOND_WORKER_RESULT_PATH, UBERBOND_GOVERNANCE_INBOX_ROOT, UBERBOND_GOVERNANCE_VERIFIED_PATH (+2 more)).
+- `runSovereignAutonomyVerification({ env, repoRoot, runProcess })` (line 46): Runs the change in a Linux sandbox and writes a verified receipt, without promoting it. _Answers:_ VERIFIED_CHANGESET_READY_FOR_SEPARATE_PROMOTION_AUTHORITY, CANDIDATE_REJECTED, NOT_PERFORMED. _Reason codes and errors:_ linux-authoring-host-required, real-source-repository-required, safe-isolated-worker-result-path-required, safe-governance-inbox-path-required, rev-parse, exact-source-commit-required, clean-source-checkout-required (+4 more). _Uses:_ runUberBondSelfMaintenance, createLinuxSelfMaintainerSandboxHost. _Touches:_ settings (UBERBOND_CONTROL_DIR, UBERBOND_WORKER_OUTBOX_ROOT, UBERBOND_WORKER_RESULT_PATH, UBERBOND_GOVERNANCE_INBOX_ROOT, UBERBOND_GOVERNANCE_VERIFIED_PATH (+2 more)).
 - Inner helpers: `zeroEffects`, `text`, `fail`, `run`, `readJson`, `atomicJson`, `safeChild`, `writeContinuation`.
 
 ## [`scripts/sovereign-forever-mission-renewer.mjs`](../../scripts/sovereign-forever-mission-renewer.mjs)
@@ -161,9 +193,11 @@ Module renewing a sovereign forever mission intent. **For:** Keeps a long missio
 
 _95 lines · runs from a command · tested by sovereign-forever-mission.test.mjs_
 
+Keeps one long-running mission present on the host.
+
 - `SOVEREIGN_FOREVER_MISSION_VERSION` (line 6) = "uberbond.sovereign-forever-mission.v1".
 - `SOVEREIGN_FOREVER_INTENT` (line 7) = "Operate continuously for the next 168 hours as UberBond's sovereign resident autonomy. Maximize real cleared…".
-- `renewSovereignForeverMission({ controlDir, now, randomBytes })` (line 40): _Answers:_ SOVEREIGN_FOREVER_MISSION_REFUSED, SOVEREIGN_FOREVER_MISSION_LEASE_ACTIVE, TERMINAL, SOVEREIGN_FOREVER_MISSION_RENEWAL_PENDING, QUEUED, SOVEREIGN_FOREVER_MISSION_SEEDED, FOUNDER_CONTEXT_ONLY. _Reason codes and errors:_ valid-now-required, founder-intents.
+- `renewSovereignForeverMission({ controlDir, now, randomBytes })` (line 40): Creates a new mission intent file when none is active. _Answers:_ SOVEREIGN_FOREVER_MISSION_REFUSED, SOVEREIGN_FOREVER_MISSION_LEASE_ACTIVE, TERMINAL, SOVEREIGN_FOREVER_MISSION_RENEWAL_PENDING, QUEUED, SOVEREIGN_FOREVER_MISSION_SEEDED, FOUNDER_CONTEXT_ONLY. _Reason codes and errors:_ valid-now-required, founder-intents.
 - Inner helpers: `text`, `digest`, `readJson`, `atomicJson`, `latestIntent`.
 
 ## [`scripts/sovereign-local-promote.mjs`](../../scripts/sovereign-local-promote.mjs)
@@ -172,7 +206,9 @@ Script running sovereign local promotion applying verified code changes via rele
 
 _127 lines · runs from a command_
 
-- `runSovereignLocalPromotion({ env, runProcess })` (line 37): Runs sovereign local promotion. _Answers:_ PASS. _Reason codes and errors:_ linux-local-promotion-host-required, real-source-repository-required, trusted-real-git-executable-required, trusted-real-npm-executable-required, node_modules, prepared-node-modules-required, local-promotion-already-running (+21 more). _Uses:_ applyAgentCodeChangeSet, compileSovereignLocalPromotionAdmission, compileSovereignLocalPromotionReceipt, compileSovereignReleaseRequest. _Touches:_ files (writes); settings (UBERBOND_SOURCE_ROOT, UBERBOND_PROMOTION_DIR, UBERBOND_GOVERNANCE_VERIFIED_PATH, UBERBOND_GIT_EXECUTABLE, UBERBOND_NPM_EXECUTABLE).
+Puts a verified change on the host's local main without a person.
+
+- `runSovereignLocalPromotion({ env, runProcess })` (line 37): Applies the change in a copy, runs the syntax and deterministic tests, commits and fast-forwards local main; it does not push. _Answers:_ PASS. _Reason codes and errors:_ linux-local-promotion-host-required, real-source-repository-required, trusted-real-git-executable-required, trusted-real-npm-executable-required, node_modules, prepared-node-modules-required, local-promotion-already-running (+21 more). _Uses:_ applyAgentCodeChangeSet, compileSovereignLocalPromotionAdmission, compileSovereignLocalPromotionReceipt, compileSovereignReleaseRequest. _Touches:_ files (writes); settings (UBERBOND_SOURCE_ROOT, UBERBOND_PROMOTION_DIR, UBERBOND_GOVERNANCE_VERIFIED_PATH, UBERBOND_GIT_EXECUTABLE, UBERBOND_NPM_EXECUTABLE).
 - Inner helpers: `zeroEffects`, `text`, `fail`, `run`, `readJson`, `atomicJson`, `realExecutable`, `lines`, `sameSet`, `acquireLock`.
 
 ## [`scripts/uberbond-self-maintainer-tick.mjs`](../../scripts/uberbond-self-maintainer-tick.mjs)
@@ -181,12 +217,14 @@ Self-maintainer tick compiling relay tasks, validating candidates, sandboxing an
 
 _413 lines · runs from a command · tested by uberbond-self-maintainer-tick.test.mjs_
 
+The controller the GitHub workflow runs.
+
 - `UBERBOND_SELF_MAINTAINER_TICK_POLICY_VERSION` (line 14) = "uberbond-self-maintainer-tick-1.2.0".
-- `loadCognitiveMaintenanceContext({ repoRoot, env })` (line 66): Loads cognitive maintenance context. _Answers:_ COGNITIVE_CONTEXT_PATH_MISSING, COGNITIVE_CONTEXT_PATH_REJECTED, ENOENT, COGNITIVE_CONTEXT_TOO_LARGE, COGNITIVE_CONTEXT_JSON_INVALID, COGNITIVE_CONTEXT_SCHEMA_OR_AUTHORITY_INVALID, COGNITIVE_CONTEXT_GRAPH_DIGEST_INVALID (+3 more). _Touches:_ files (reads); settings (UBERBOND_COGNITIVE_CYCLE_PATH).
+- `loadCognitiveMaintenanceContext({ repoRoot, env })` (line 66): Reads the saved summary file if it is inside the repository, small and valid. _Answers:_ COGNITIVE_CONTEXT_PATH_MISSING, COGNITIVE_CONTEXT_PATH_REJECTED, ENOENT, COGNITIVE_CONTEXT_TOO_LARGE, COGNITIVE_CONTEXT_JSON_INVALID, COGNITIVE_CONTEXT_SCHEMA_OR_AUTHORITY_INVALID, COGNITIVE_CONTEXT_GRAPH_DIGEST_INVALID (+3 more). _Touches:_ files (reads); settings (UBERBOND_COGNITIVE_CYCLE_PATH).
 - `selfMaintenanceTaskId(baseRevision)` (line 126): Self maintenance task id (4 lines, pure calculation).
-- `compileSelfMaintenanceRelayTask({ baseRevision, date, cognitiveContext })` (line 131): Builds self maintenance relay task. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ exact-main-base-revision-required.
-- `validateRelayCandidate({ result, task, baseRevision })` (line 190): Checks relay candidate. _Answers:_ CANDIDATE_ADMITTED. _Reason codes and errors:_ worker-result-required, valid-agent-code-change-set-required, candidate-task-identity-mismatch, candidate-base-revision-mismatch, candidate-local-preparation-only, candidate-business-effect-authority-must-be-none. _Uses:_ validateAgentCodeChangeSet.
-- `runSelfMaintainerTick({ env, repoRoot, date })` (line 288): Runs self maintainer tick. _Answers:_ ALREADY_QUEUED, WAITING_FOR_WORKER_RESULT, ALREADY_PROMOTED_REVIEW_PENDING, RELAY_TASK_ALREADY_QUEUED, RELAY_TASK_QUEUED, BATTERY_CYCLE_COMPLETE_REVIEW_REQUIRED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, workflow_dispatch, trusted-workflow-event-required, relay-task-create-failed (+5 more). _Uses:_ createGithubIssuesRelayClient, createLinuxSelfMaintainerSandboxHost, issueVerifiedGithubActionsSelfMaintainerAuthority, createTrustedGithubSelfMaintainerPromotionAdapter, runTrustedUberBondSelfMaintenance. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS, GITHUB_EVENT_NAME (+1 more)).
+- `compileSelfMaintenanceRelayTask({ baseRevision, date, cognitiveContext })` (line 131): Writes the task for a worker, bound to one commit, with forbidden actions and required tests. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ exact-main-base-revision-required.
+- `validateRelayCandidate({ result, task, baseRevision })` (line 190): Rejects a proposed change with the wrong task, commit, authority or missing tests. _Answers:_ CANDIDATE_ADMITTED. _Reason codes and errors:_ worker-result-required, valid-agent-code-change-set-required, candidate-task-identity-mismatch, candidate-base-revision-mismatch, candidate-local-preparation-only, candidate-business-effect-authority-must-be-none. _Uses:_ validateAgentCodeChangeSet.
+- `runSelfMaintainerTick({ env, repoRoot, date })` (line 288): Creates or reads the task issue, then verifies and promotes a good change to a pull request; it refuses push events. _Answers:_ ALREADY_QUEUED, WAITING_FOR_WORKER_RESULT, ALREADY_PROMOTED_REVIEW_PENDING, RELAY_TASK_ALREADY_QUEUED, RELAY_TASK_QUEUED, BATTERY_CYCLE_COMPLETE_REVIEW_REQUIRED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, workflow_dispatch, trusted-workflow-event-required, relay-task-create-failed (+5 more). _Uses:_ createGithubIssuesRelayClient, createLinuxSelfMaintainerSandboxHost, issueVerifiedGithubActionsSelfMaintainerAuthority, createTrustedGithubSelfMaintainerPromotionAdapter, runTrustedUberBondSelfMaintenance. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS, GITHUB_EVENT_NAME (+1 more)).
 - Inner helpers: `zeroEffects`, `text`, `fail`, `parseRepository`, `exactSha`, `boundedCount`, `sortedCounts`, `cognitivePrioritySummary`, `githubJson`, `findTaskIssue`, `promotionMarker`, `writePromotionMarker`, `main`.
 
 ## [`.github/workflows/runtime/self-maintainer-context-selector.mjs`](../../.github/workflows/runtime/self-maintainer-context-selector.mjs)
@@ -215,41 +253,9 @@ Admits or rejects self-maintainer PRs against the agent code-change contract bef
 
 _227 lines · tested by self-maintainer-merge-governor.test.mjs_
 
+Decides whether a self-made pull request may be merged.
+
 - `SELF_MAINTAINER_MERGE_GOVERNOR_VERSION` (line 8) = "uberbond.self-maintainer-merge-governor.v1.2".
 - `admitSelfMaintainerPullRequest({ pullRequest, changedFiles, currentMainSha, repository, headParents })` (line 51): Decides whether to admit self maintainer pull request. _Answers:_ ADMITTED_FOR_READ_ONLY_EXACT_HEAD_VERIFICATION, CONDITIONAL_AFTER_INDEPENDENT_READ_ONLY_VERIFICATION. _Reason codes and errors:_ exact-current-main-sha-required, open-pull-request-required, draft-pull-request-refused, main-base-required, pull-request-base-must-equal-current-main, exact-head-sha-required, self-maintainer-branch-prefix-required (+10 more).
-- `runMergeGovernor({ env })` (line 162): Runs merge governor. _Answers:_ SELF_MAINTAINER_PR_MERGED_AFTER_INDEPENDENT_VERIFICATION. _Reason codes and errors:_ runtime-inputs-required, merge-governor-mode-invalid, independent-verification-job-not-successful, verified-head-sha-mismatch, github-merge-not-confirmed, github-repository-required, exact-head-sha-required. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, UBERBOND_PR_NUMBER, UBERBOND_MERGE_GOVERNOR_MODE, UBERBOND_VERIFY_JOB_CONCLUSION (+1 more)).
+- `runMergeGovernor({ env })` (line 162): Admits one single-commit pull request on the expected branch and, after tests pass, merges it into main. _Answers:_ SELF_MAINTAINER_PR_MERGED_AFTER_INDEPENDENT_VERIFICATION. _Reason codes and errors:_ runtime-inputs-required, merge-governor-mode-invalid, independent-verification-job-not-successful, verified-head-sha-mismatch, github-merge-not-confirmed, github-repository-required, exact-head-sha-required. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, UBERBOND_PR_NUMBER, UBERBOND_MERGE_GOVERNOR_MODE, UBERBOND_VERIFY_JOB_CONCLUSION (+1 more)).
 - Inner helpers: `text`, `unique`, `fail`, `normalizedPath`, `matchesPrefix`, `protectedReason`, `bodyMarker`, `parseRepository`, `boundedJson`, `github`, `loadLiveAdmission`, `writeOutput`.
-
-## [`.github/workflows/runtime/self-maintainer-proposal-api.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-api.mjs)
-
-OIDC-verified HTTP handler combining context selector, model wrapper, free profile and proposal contract to produce change proposals. **For:** serve self-maintainer proposal requests.
-
-_256 lines · runs in the server or worker · tested by self-maintainer-free-proposal-api.test.mjs, self-maintainer-proposal-api.test.mjs_
-
-- `SELF_MAINTAINER_PROPOSAL_API_POLICY_VERSION` (line 16) = "self-maintainer-proposal-api-1.3.0".
-- `createSelfMaintainerProposalApiHandler({ env, fetchImpl, verifyOidc, executorFactory, providerReadiness, date })` (line 118): Creates self maintainer proposal api handler. _Answers:_ PROPOSE, FACTORY_REFUSED, SELECT_CONTEXT, COMPLETED, UNCERTAIN, CONTEXT_NOT_SELECTED, PROPOSAL_NOT_PRODUCED. _Reason codes and errors:_ post-required, request-body-too-large, proposal-stage-invalid, exact-request-sha-required, task-request-sha-mismatch, valid-task-compute-budget-required, self-maintainer-zero-cent-budget-required (+8 more). _Uses:_ createModelExecutorFactory, describeProviderReadiness, createSelfMaintainerProposalModelWrapper, createSelfMaintainerContextSelector, selfMaintainerProposalTaskReasons, SELF_MAINTAINER_FREE_AI_GATEWAY_PROFILE, selfMaintainerFreeAiRuntimeEnv (+2 more).
-- Inner helpers: `zeroEffects`, `text`, `failure`, `sendJson`, `bearer`, `readBody`, `budgetFor`, `readyProviderNames`, `workerFor`, `publicReadiness`.
-
-## [`.github/workflows/runtime/self-maintainer-proposal-contract.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-contract.mjs)
-
-Defines proposal task eligibility, raw proposal schema and compiler turning worker output into a contract-checked result. **For:** validate self-maintainer proposal shape.
-
-_295 lines · runs in the server or worker · tested by self-maintainer-proposal-contract.test.mjs, self-maintainer-proposal-self-protection.test.mjs_
-
-- `SELF_MAINTAINER_PROPOSAL_POLICY_VERSION` (line 5) = "self-maintainer-proposal-1.2.0".
-- `SELF_MAINTAINER_PROPOSAL_PROFILE` (line 6) = "SELF_MAINTAINER_PROPOSAL".
-- `selfMaintainerProposalTaskReasons(task)` (line 65): _Reason codes and errors:_ self-maintainer-task-identity-required, uberbond-max-council-controller, self-maintainer-origin-required, claude-code, self-maintainer-target-agent-required, self-maintainer-local-preparation-only, self-maintainer-exact-base-binding-required (+1 more).
-- `isSelfMaintainerProposalTask(task)` (line 83): Tells whether it is self maintainer proposal task. In code: `selfMaintainerProposalTaskReasons(task).length === 0`
-- `SELF_MAINTAINER_RAW_PROPOSAL_SCHEMA` (line 87) is a table: type, additionalProperties, properties, required.
-- `compileSelfMaintainerProposalWorkerResult({ task, proposal })` (line 208): Builds self maintainer proposal worker result. _Answers:_ STOP, VERIFIED, UNRESOLVED, PROCEED, ENGINEERING_REQUIRED, CANONICAL_CHANGESET_PROPOSED, LOCAL_PREPARATION. _Reason codes and errors:_ proposal-base-revision-mismatch, proposal-decision-invalid, proceed-proposal-requires-changes, proposal-canonical-compilation-failed, proposal-canonical-validation-failed, proposal-decision-string-required, proposal-summary-string-required (+10 more). _Uses:_ compileAgentCodeChangeSet, validateAgentCodeChangeSet.
-- Inner helpers: `text`, `unique`, `fail`, `exactTaskBase`, `normalizedProposalPath`, `selfProtectedPath`, `closedRawProposalReasons`, `normalizeModelChange`, `stopResult`.
-
-## [`.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs`](../../.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs)
-
-Dispatches proposal tasks via GitHub relay and cloud relay with OIDC verification and source context. **For:** route self-maintainer tasks to proposal runtime.
-
-_330 lines · tested by self-maintainer-proposal-dispatch.test.mjs_
-
-- `SELF_MAINTAINER_PROPOSAL_DISPATCH_POLICY_VERSION` (line 16) = "self-maintainer-proposal-dispatch-1.3.0".
-- `runSelfMaintainerProposalDispatch({ env, fetchImpl, githubClient, oidcRequester, initialReceipt, date, repoRoot, buildInventory, buildSourceContext })` (line 139): Runs self maintainer proposal dispatch. _Answers:_ RESULT_ALREADY_PRESENT, SELECT_CONTEXT, PROPOSE, COMPLETED, CANONICAL_SOURCE_GROUNDED_PROPOSAL_SUBMITTED. _Reason codes and errors:_ fetch-implementation-required, github-actions-runtime-required, github-repository-required, github-token-required, exact-main-base-revision-required, self-maintainer-issue-number-required, source-context-runtime-required (+16 more). _Uses:_ claimGithubRelayTask, readGithubRelayTask, submitGithubRelayResult, validResult. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, UBERBOND_SELF_MAINTAINER_ISSUE_NUMBER, UBERBOND_SELF_MAINTAINER_PROPOSAL_URL (+2 more)).
-- Inner helpers: `zeroEffects`, `text`, `failure`, `parseRepository`, `exactSha`, `githubRestClient`, `boundedJsonResponse`, `callProposalEndpoint`, `relayCost`, `main`.

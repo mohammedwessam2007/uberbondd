@@ -10,9 +10,11 @@ UberSkill atom wrapper compiling and executing buyer intent classification. **Fo
 
 _5 lines · runs from a command · tested by buyer-classify-intent.test.mjs_
 
+A thin wrapper for classifying what a buyer means; it contains no code that does it.
+
 - `BUYER_CLASSIFY_INTENT_ATOM_ID` (line 2) = "buyer.classify-intent".
-- `compileBuyerClassifyIntent(input)` (line 3): Builds buyer classify intent. _Uses:_ compileUberSkillAtomPlan.
-- `executeBuyerClassifyIntent(input)` (line 4): Runs buyer classify intent. _Uses:_ executeUberSkillAtom.
+- `compileBuyerClassifyIntent(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeBuyerClassifyIntent(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-benchmark.mjs`](../../src/capability-benchmark.mjs)
 
@@ -20,9 +22,11 @@ UberSkill atom wrapper for capability benchmarking. **For:** skill atom for benc
 
 _5 lines · runs from a command · tested by capability-benchmark.test.mjs_
 
+A thin wrapper for benchmarking a tool; it contains no code that does it.
+
 - `CAPABILITY_BENCHMARK_ATOM_ID` (line 2) = "capability.benchmark".
-- `compileCapabilityBenchmark(input)` (line 3): Builds capability benchmark. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilityBenchmark(input)` (line 4): Runs capability benchmark. _Uses:_ executeUberSkillAtom.
+- `compileCapabilityBenchmark(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilityBenchmark(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-dedupe.mjs`](../../src/capability-dedupe.mjs)
 
@@ -30,9 +34,11 @@ UberSkill atom wrapper for capability dedupe. **For:** skill atom for deduping c
 
 _5 lines · runs from a command · tested by capability-dedupe.test.mjs_
 
+A thin wrapper for finding duplicate tools; it contains no code that does it.
+
 - `CAPABILITY_DEDUPE_ATOM_ID` (line 2) = "capability.dedupe".
-- `compileCapabilityDedupe(input)` (line 3): Builds capability dedupe. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilityDedupe(input)` (line 4): Runs capability dedupe. _Uses:_ executeUberSkillAtom.
+- `compileCapabilityDedupe(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilityDedupe(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-discover.mjs`](../../src/capability-discover.mjs)
 
@@ -40,9 +46,11 @@ UberSkill atom wrapper for capability discovery. **For:** skill atom for discove
 
 _5 lines · runs from a command · tested by capability-discover.test.mjs_
 
+A thin wrapper for finding tools; it contains no code that does it.
+
 - `CAPABILITY_DISCOVER_ATOM_ID` (line 2) = "capability.discover".
-- `compileCapabilityDiscover(input)` (line 3): Builds capability discover. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilityDiscover(input)` (line 4): Runs capability discover. _Uses:_ executeUberSkillAtom.
+- `compileCapabilityDiscover(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilityDiscover(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-retrieve.mjs`](../../src/capability-retrieve.mjs)
 
@@ -50,9 +58,11 @@ UberSkill atom wrapper for capability retrieval. **For:** skill atom for retriev
 
 _5 lines · runs from a command · tested by capability-retrieve.test.mjs_
 
+A thin wrapper for picking tools; it contains no code that does it.
+
 - `CAPABILITY_RETRIEVE_ATOM_ID` (line 2) = "capability.retrieve".
-- `compileCapabilityRetrieve(input)` (line 3): Builds capability retrieve. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilityRetrieve(input)` (line 4): Runs capability retrieve. _Uses:_ executeUberSkillAtom.
+- `compileCapabilityRetrieve(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilityRetrieve(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-revoke.mjs`](../../src/capability-revoke.mjs)
 
@@ -60,9 +70,11 @@ UberSkill atom wrapper for capability revocation. **For:** skill atom for revoki
 
 _5 lines · runs from a command · tested by capability-revoke.test.mjs_
 
+A thin wrapper for withdrawing a tool; it contains no code that does it.
+
 - `CAPABILITY_REVOKE_ATOM_ID` (line 2) = "capability.revoke".
-- `compileCapabilityRevoke(input)` (line 3): Builds capability revoke. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilityRevoke(input)` (line 4): Runs capability revoke. _Uses:_ executeUberSkillAtom.
+- `compileCapabilityRevoke(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilityRevoke(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/capability-security-admit.mjs`](../../src/capability-security-admit.mjs)
 
@@ -70,9 +82,11 @@ UberSkill atom wrapper for capability security admission. **For:** skill atom fo
 
 _5 lines · runs from a command · tested by capability-security-admit.test.mjs_
 
+A thin wrapper for a security admission; it contains no code that does it.
+
 - `CAPABILITY_SECURITY_ADMIT_ATOM_ID` (line 2) = "capability.security-admit".
-- `compileCapabilitySecurityAdmit(input)` (line 3): Builds capability security admit. _Uses:_ compileUberSkillAtomPlan.
-- `executeCapabilitySecurityAdmit(input)` (line 4): Runs capability security admit. _Uses:_ executeUberSkillAtom.
+- `compileCapabilitySecurityAdmit(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCapabilitySecurityAdmit(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/cloud-inspect-deployment.mjs`](../../src/cloud-inspect-deployment.mjs)
 
@@ -80,9 +94,11 @@ UberSkill atom wrapper for inspecting a cloud deployment. **For:** skill atom fo
 
 _5 lines · runs from a command · tested by cloud-inspect-deployment.test.mjs_
 
+A thin wrapper for looking at a cloud deployment; it contains no code that does it.
+
 - `CLOUD_INSPECT_DEPLOYMENT_ATOM_ID` (line 2) = "cloud.inspect-deployment".
-- `compileCloudInspectDeployment(input)` (line 3): Builds cloud inspect deployment. _Uses:_ compileUberSkillAtomPlan.
-- `executeCloudInspectDeployment(input)` (line 4): Runs cloud inspect deployment. _Uses:_ executeUberSkillAtom.
+- `compileCloudInspectDeployment(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCloudInspectDeployment(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/code-evaluate-generated.mjs`](../../src/code-evaluate-generated.mjs)
 
@@ -90,9 +106,11 @@ UberSkill atom wrapper for evaluating generated code. **For:** skill atom for co
 
 _5 lines · runs from a command · tested by code-evaluate-generated.test.mjs_
 
+A thin wrapper for judging generated code; it contains no code that does it.
+
 - `CODE_EVALUATE_GENERATED_ATOM_ID` (line 2) = "code.evaluate-generated".
-- `compileCodeEvaluateGenerated(input)` (line 3): Builds code evaluate generated. _Uses:_ compileUberSkillAtomPlan.
-- `executeCodeEvaluateGenerated(input)` (line 4): Runs code evaluate generated. _Uses:_ executeUberSkillAtom.
+- `compileCodeEvaluateGenerated(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCodeEvaluateGenerated(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/code-search.mjs`](../../src/code-search.mjs)
 
@@ -100,9 +118,11 @@ UberSkill atom wrapper for code search. **For:** skill atom for searching code.
 
 _5 lines · runs from a command · tested by code-search.test.mjs_
 
+A thin wrapper for searching code; it contains no code that does it.
+
 - `CODE_SEARCH_ATOM_ID` (line 2) = "code.search".
-- `compileCodeSearch(input)` (line 3): Builds code search. _Uses:_ compileUberSkillAtomPlan.
-- `executeCodeSearch(input)` (line 4): Runs code search. _Uses:_ executeUberSkillAtom.
+- `compileCodeSearch(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeCodeSearch(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/contact-validate-email.mjs`](../../src/contact-validate-email.mjs)
 
@@ -110,9 +130,11 @@ UberSkill atom wrapper for email validation. **For:** skill atom for validating 
 
 _5 lines · runs from a command · tested by contact-validate-email.test.mjs_
 
+A thin wrapper for checking an email address; it contains no code that does it.
+
 - `CONTACT_VALIDATE_EMAIL_ATOM_ID` (line 2) = "contact.validate-email".
-- `compileContactValidateEmail(input)` (line 3): Builds contact validate email. _Uses:_ compileUberSkillAtomPlan.
-- `executeContactValidateEmail(input)` (line 4): Runs contact validate email. _Uses:_ executeUberSkillAtom.
+- `compileContactValidateEmail(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeContactValidateEmail(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/context-compress-reversible.mjs`](../../src/context-compress-reversible.mjs)
 
@@ -120,9 +142,11 @@ UberSkill atom wrapper for reversible context compression. **For:** skill atom f
 
 _5 lines · runs from a command · tested by context-compress-reversible.test.mjs_
 
+A thin wrapper for reversible compression; it contains no code that does it.
+
 - `CONTEXT_COMPRESS_REVERSIBLE_ATOM_ID` (line 2) = "context.compress-reversible".
-- `compileContextCompressReversible(input)` (line 3): Builds context compress reversible. _Uses:_ compileUberSkillAtomPlan.
-- `executeContextCompressReversible(input)` (line 4): Runs context compress reversible. _Uses:_ executeUberSkillAtom.
+- `compileContextCompressReversible(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeContextCompressReversible(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/data-extract-structured.mjs`](../../src/data-extract-structured.mjs)
 
@@ -130,9 +154,11 @@ UberSkill atom wrapper for structured data extraction. **For:** skill atom for e
 
 _5 lines · runs from a command · tested by data-extract-structured.test.mjs_
 
+A thin wrapper for extracting structured data; it contains no code that does it.
+
 - `DATA_EXTRACT_STRUCTURED_ATOM_ID` (line 2) = "data.extract-structured".
-- `compileDataExtractStructured(input)` (line 3): Builds data extract structured. _Uses:_ compileUberSkillAtomPlan.
-- `executeDataExtractStructured(input)` (line 4): Runs data extract structured. _Uses:_ executeUberSkillAtom.
+- `compileDataExtractStructured(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeDataExtractStructured(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/database-query-postgres.mjs`](../../src/database-query-postgres.mjs)
 
@@ -140,9 +166,11 @@ UberSkill atom wrapper for Postgres queries. **For:** skill atom for querying Po
 
 _5 lines · runs from a command · tested by database-query-postgres.test.mjs_
 
+A thin wrapper for a read-only database query; it contains no code that does it.
+
 - `DATABASE_QUERY_POSTGRES_ATOM_ID` (line 2) = "database.query-postgres".
-- `compileDatabaseQueryPostgres(input)` (line 3): Builds database query postgres. _Uses:_ compileUberSkillAtomPlan.
-- `executeDatabaseQueryPostgres(input)` (line 4): Runs database query postgres. _Uses:_ executeUberSkillAtom.
+- `compileDatabaseQueryPostgres(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeDatabaseQueryPostgres(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/document-generate-spreadsheet.mjs`](../../src/document-generate-spreadsheet.mjs)
 
@@ -150,9 +178,11 @@ Tiny UberSkills atom wrapper that compiles and executes a spreadsheet-generation
 
 _5 lines · runs from a command · tested by document-generate-spreadsheet.test.mjs_
 
+A thin wrapper for making a spreadsheet; it contains no code that does it.
+
 - `DOCUMENT_GENERATE_SPREADSHEET_ATOM_ID` (line 2) = "document.generate-spreadsheet".
-- `compileDocumentGenerateSpreadsheet(input)` (line 3): Builds document generate spreadsheet. _Uses:_ compileUberSkillAtomPlan.
-- `executeDocumentGenerateSpreadsheet(input)` (line 4): Runs document generate spreadsheet. _Uses:_ executeUberSkillAtom.
+- `compileDocumentGenerateSpreadsheet(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeDocumentGenerateSpreadsheet(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/document-summarize.mjs`](../../src/document-summarize.mjs)
 
@@ -160,9 +190,11 @@ Tiny UberSkills atom wrapper that compiles and executes a document-summarize ski
 
 _5 lines · runs from a command · tested by document-summarize.test.mjs_
 
+A thin wrapper for summarising a document; it contains no code that does it.
+
 - `DOCUMENT_SUMMARIZE_ATOM_ID` (line 2) = "document.summarize".
-- `compileDocumentSummarize(input)` (line 3): Builds document summarize. _Uses:_ compileUberSkillAtomPlan.
-- `executeDocumentSummarize(input)` (line 4): Runs document summarize. _Uses:_ executeUberSkillAtom.
+- `compileDocumentSummarize(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeDocumentSummarize(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/external-capability-bootstrap-plan.mjs`](../../src/external-capability-bootstrap-plan.mjs)
 
@@ -172,9 +204,11 @@ Declares host bootstrap steps for external capabilities and audits the plan to r
 
 _113 lines · runs from a command · tested by constitution-unguarded-external-effect.test.mjs_
 
+The six host install commands and the check on them.
+
 - `BOOTSTRAP_PLAN_VERSION` (line 14) = "uberbond.external-capability-bootstrap-plan.v1".
 - `BOOTSTRAP_STEPS` (line 16) is a list of 6: claude-mem, headroom, omniroute, strix, agent-reach-package, agent-reach-safe-check.
-- `auditBootstrapPlan(steps)` (line 84): _Answers:_ PLAN_INSTALLS_PACKAGES_ONLY, PLAN_EXCEEDS_INSTALL_ONLY_BOUNDARY. _Reason codes and errors:_ empty-plan, not-an-install-command, shell-invocation, expects-provider-call.
+- `auditBootstrapPlan(steps)` (line 84): Refuses a step that is not an install or that looks like login, service start, scan, private channel, spend or contact. _Answers:_ PLAN_INSTALLS_PACKAGES_ONLY, PLAN_EXCEEDS_INSTALL_ONLY_BOUNDARY. _Reason codes and errors:_ empty-plan, not-an-install-command, shell-invocation, expects-provider-call.
 
 ## [`src/invoice-parse.mjs`](../../src/invoice-parse.mjs)
 
@@ -182,9 +216,11 @@ UberSkills atom wrapper for invoice parsing. **For:** Invoice parsing capability
 
 _5 lines · runs from a command · tested by invoice-parse.test.mjs_
 
+A thin wrapper for reading an invoice; it contains no code that does it.
+
 - `INVOICE_PARSE_ATOM_ID` (line 2) = "invoice.parse".
-- `compileInvoiceParse(input)` (line 3): Builds invoice parse. _Uses:_ compileUberSkillAtomPlan.
-- `executeInvoiceParse(input)` (line 4): Runs invoice parse. _Uses:_ executeUberSkillAtom.
+- `compileInvoiceParse(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeInvoiceParse(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/memory-recover-session.mjs`](../../src/memory-recover-session.mjs)
 
@@ -192,9 +228,11 @@ UberSkills atom wrapper for session memory recovery. **For:** Session recovery c
 
 _5 lines · runs from a command · tested by memory-recover-session.test.mjs_
 
+A thin wrapper for recovering a session; it contains no code that does it.
+
 - `MEMORY_RECOVER_SESSION_ATOM_ID` (line 2) = "memory.recover-session".
-- `compileMemoryRecoverSession(input)` (line 3): Builds memory recover session. _Uses:_ compileUberSkillAtomPlan.
-- `executeMemoryRecoverSession(input)` (line 4): Runs memory recover session. _Uses:_ executeUberSkillAtom.
+- `compileMemoryRecoverSession(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeMemoryRecoverSession(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/messaging-send-authorized-email.mjs`](../../src/messaging-send-authorized-email.mjs)
 
@@ -202,9 +240,11 @@ UberSkills atom wrapper for sending an authorized email. **For:** Authorized ema
 
 _5 lines · runs from a command · tested by messaging-send-authorized-email.test.mjs_
 
+A thin wrapper for sending an authorized email; it contains no code that does it.
+
 - `MESSAGING_SEND_AUTHORIZED_EMAIL_ATOM_ID` (line 2) = "messaging.send-authorized-email".
-- `compileMessagingSendAuthorizedEmail(input)` (line 3): Builds messaging send authorized email. _Uses:_ compileUberSkillAtomPlan.
-- `executeMessagingSendAuthorizedEmail(input)` (line 4): Runs messaging send authorized email. _Uses:_ executeUberSkillAtom.
+- `compileMessagingSendAuthorizedEmail(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeMessagingSendAuthorizedEmail(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`.claude/skills/task-observer/scripts/migrate-log.py`](../../.claude/skills/task-observer/scripts/migrate-log.py)
 
@@ -214,9 +254,11 @@ Python script segmenting a legacy observation log by headings into per-observati
 
 _51 lines_
 
+Looks at an old observation log; it never changes it.
+
 - When run: accepts legacy, --check-only. Uses argparse.
-- `split_sections(raw)` (line 16): split sections
-- `main()` (line 29): main
+- `split_sections(raw)` (line 16): Cuts the text at numbered level-two headings.
+- `main()` (line 29): Prints how many observations it found, or stops if the format is unknown.
 
 ## [`src/model-route-request.mjs`](../../src/model-route-request.mjs)
 
@@ -224,9 +266,11 @@ UberSkills atom wrapper for model route requests. **For:** Model routing capabil
 
 _5 lines · runs from a command · tested by model-route-request.test.mjs_
 
+A thin wrapper for routing a model request; it contains no code that does it.
+
 - `MODEL_ROUTE_REQUEST_ATOM_ID` (line 2) = "model.route-request".
-- `compileModelRouteRequest(input)` (line 3): Builds model route request. _Uses:_ compileUberSkillAtomPlan.
-- `executeModelRouteRequest(input)` (line 4): Runs model route request. _Uses:_ executeUberSkillAtom.
+- `compileModelRouteRequest(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeModelRouteRequest(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/native-runtime-substitutes.mjs`](../../src/native-runtime-substitutes.mjs)
 
@@ -234,13 +278,15 @@ Lossless context compression/restore and probes for native substitutes of Claude
 
 _64 lines · runs from a command_
 
+Small built-in stand-ins for four optional outside runtimes, with probes.
+
 - `NATIVE_RUNTIME_SUBSTITUTES_VERSION` (line 8) = "uberbond.native-runtime-substitutes.v1".
-- `compressLosslessContext({ value, encoding, quality })` (line 13): _Answers:_ CONTEXT_COMPRESSION_INVALID, LOSSLESS_CONTEXT_COMPRESSED. _Reason codes and errors:_ serializable-value-required, bounded-input-required, brotli-quality-0-11-required.
-- `restoreLosslessContext(packet)` (line 23): Restores lossless context. _Answers:_ CONTEXT_RESTORE_REFUSED, LOSSLESS_CONTEXT_RESTORED. _Reason codes and errors:_ valid-lossless-packet-required, brotli-decompression-failed, restored-length-mismatch, restored-digest-mismatch, restored-json-invalid.
-- `probeClaudeMemSubstitute()` (line 37): _Answers:_ NATIVE_MEMORY_SUBSTITUTE_FAILED, NATIVE_MEMORY_SUBSTITUTE_READY. _Reason codes and errors:_ isolated-worker. _Uses:_ compileContextProjection, verifyContextProjection.
-- `probeOmniRouteSubstitute()` (line 44): _Answers:_ NATIVE_MODEL_ROUTER_READY, NATIVE_MODEL_ROUTER_FAILED. _Uses:_ routeCapabilityModel.
-- `probeFableSubstitute()` (line 50): _Answers:_ NATIVE_FABLE_SUBSTITUTE_READY, FABLE_GRAPH, INTERNAL_NON_SECRET, NATIVE_FABLE_SUBSTITUTE_FAILED. _Uses:_ validateOrchestrationGraph.
-- `inspectNativeRuntimeSubstitutes()` (line 55): Looks at native runtime substitutes. _Answers:_ NATIVE_HEADROOM_SUBSTITUTE, NATIVE_OPTIONAL_RUNTIME_SUBSTITUTES_READY, NATIVE_OPTIONAL_RUNTIME_SUBSTITUTES_DEGRADED.
+- `compressLosslessContext({ value, encoding, quality })` (line 13): Compresses a value with Brotli into a base64 packet with its hash; it saves storage, not model reading. _Answers:_ CONTEXT_COMPRESSION_INVALID, LOSSLESS_CONTEXT_COMPRESSED. _Reason codes and errors:_ serializable-value-required, bounded-input-required, brotli-quality-0-11-required.
+- `restoreLosslessContext(packet)` (line 23): Unpacks a packet and refuses it if length or hash differ. _Answers:_ CONTEXT_RESTORE_REFUSED, LOSSLESS_CONTEXT_RESTORED. _Reason codes and errors:_ valid-lossless-packet-required, brotli-decompression-failed, restored-length-mismatch, restored-digest-mismatch, restored-json-invalid.
+- `probeClaudeMemSubstitute()` (line 37): Runs the built-in context projection on sample data. _Answers:_ NATIVE_MEMORY_SUBSTITUTE_FAILED, NATIVE_MEMORY_SUBSTITUTE_READY. _Reason codes and errors:_ isolated-worker. _Uses:_ compileContextProjection, verifyContextProjection.
+- `probeOmniRouteSubstitute()` (line 44): Runs the model route choice on two made-up models. _Answers:_ NATIVE_MODEL_ROUTER_READY, NATIVE_MODEL_ROUTER_FAILED. _Uses:_ routeCapabilityModel.
+- `probeFableSubstitute()` (line 50): Validates a small sample work graph. _Answers:_ NATIVE_FABLE_SUBSTITUTE_READY, FABLE_GRAPH, INTERNAL_NON_SECRET, NATIVE_FABLE_SUBSTITUTE_FAILED. _Uses:_ validateOrchestrationGraph.
+- `inspectNativeRuntimeSubstitutes()` (line 55): Runs all four probes and reports which answer. _Answers:_ NATIVE_HEADROOM_SUBSTITUTE, NATIVE_OPTIONAL_RUNTIME_SUBSTITUTES_READY, NATIVE_OPTIONAL_RUNTIME_SUBSTITUTES_DEGRADED.
 - Inner helpers: `hash`, `envelope`, `sampleMount`.
 
 ## [`src/owned-target-security-verifier.mjs`](../../src/owned-target-security-verifier.mjs)
@@ -249,8 +295,10 @@ Verifies a target is owned before security testing, with effect ledger. **For:**
 
 _50 lines · nothing starts it yet · tested by native-live-research-security.test.mjs, owned-target-security-local-runtime.test.mjs_
 
+A read-only header check; only tests call it.
+
 - `OWNED_TARGET_SECURITY_VERIFIER_VERSION` (line 4) = "uberbond.owned-target-security-verifier.v1".
-- `verifyOwnedTarget({ url, targetClass, fetchImpl, timeoutMs })` (line 32): Checks owned target. _Answers:_ OWNED_SECURITY_VERIFICATION_REFUSED, OWNED_SECURITY_VERIFICATION_FAILED, OWNED_SECURITY_VERIFICATION_COMPLETE. _Reason codes and errors:_ fetch-implementation-required, bounded-timeout-required, unsafe-method, read-only-security-probe-failed, valid-url-required, owned-nonproduction-target-required, owned-local-must-be-loopback (+3 more). _Touches:_ the network.
+- `verifyOwnedTarget({ url, targetClass, fetchImpl, timeoutMs })` (line 32): Sends HEAD, OPTIONS and GET to a target the caller declares as its own non-production site and lists missing security headers. _Answers:_ OWNED_SECURITY_VERIFICATION_REFUSED, OWNED_SECURITY_VERIFICATION_FAILED, OWNED_SECURITY_VERIFICATION_COMPLETE. _Reason codes and errors:_ fetch-implementation-required, bounded-timeout-required, unsafe-method, read-only-security-probe-failed, valid-url-required, owned-nonproduction-target-required, owned-local-must-be-loopback (+3 more). _Touches:_ the network.
 - Inner helpers: `hash`, `envelope`, `normalizeTarget`, `headerMap`, `assessHeaders`.
 
 ## [`src/sandbox-run-test.mjs`](../../src/sandbox-run-test.mjs)
@@ -259,9 +307,11 @@ Tiny UberSkills atom wrapper for compiling and executing a sandbox test run. **F
 
 _5 lines · runs from a command · tested by sandbox-run-test.test.mjs_
 
+A thin wrapper for running a test in a sandbox; it contains no code that does it.
+
 - `SANDBOX_RUN_TEST_ATOM_ID` (line 2) = "sandbox.run-test".
-- `compileSandboxRunTest(input)` (line 3): Builds sandbox run test. _Uses:_ compileUberSkillAtomPlan.
-- `executeSandboxRunTest(input)` (line 4): Runs sandbox run test. _Uses:_ executeUberSkillAtom.
+- `compileSandboxRunTest(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeSandboxRunTest(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/uberskills-core.mjs`](../../src/uberskills-core.mjs)
 
@@ -269,11 +319,13 @@ Core of UberSkills atoms: atom specs, plan compilation and execution with a trut
 
 _91 lines · runs from a command · tested by uberskills-atom-contract.mjs_
 
+The one place that decides whether an action may be planned and recorded.
+
 - `UBERSKILLS_CORE_VERSION` (line 4) = "uberbond.uberskills-core.v1".
 - `UBERSKILL_ATOMS` (line 13) is a table: web.crawl, web.render-js, data.extract-structured, http.retry, contact.validate-email, buyer.classify-intent, code.search, cloud.inspect-deployment, database.query-postgres, document.generate-spreadsheet, messaging.send-authorized-email, payment.verify-cleared, invoice.parse, document.summarize (+11 more).
 - `getUberSkillAtomSpec(atomId)` (line 17): Gets uber skill atom spec. In code: `const id=text(atomId,120);const spec=id&&UBERSKILL_ATOMS[id];return spec?{id,effect:spec.effect}:null`
-- `compileUberSkillAtomPlan({ atomId, inputRef, input, dataClass, adapters, authority })` (line 58): Builds uber skill atom plan. _Answers:_ UBERSKILL_ATOM_PLAN_READY, UBERBOND_NATIVE_PURE, ADMITTED_REPLACEABLE_ADAPTER, EXPLICIT_MESSAGE_AUTHORITY_REQUIRED, NO_EXTERNAL_EFFECT_AUTHORITY_CREATED_BY_PLAN. _Reason codes and errors:_ recognized-capability-atom-required, input-ref-and-recognized-data-class-required, recognized-effect-class-required, invalid-adapter-profile, admitted-callable-adapter-required, adapter-identity-provenance-required, adapter-callability-required (+16 more).
-- `executeUberSkillAtom({ planResult, executor })` (line 76): Runs uber skill atom. _Answers:_ UBERSKILL_ATOM_EXECUTED_WITH_BOUND_RECEIPT. _Reason codes and errors:_ verified-uberskill-plan-required, executor-required, executor-adapter-identity-mismatch, successful-result-ref-required, executor-authority-escalation-prohibited, observed-effect-class-mismatch.
+- `compileUberSkillAtomPlan({ atomId, inputRef, input, dataClass, adapters, authority })` (line 58): Checks the action, data class, adapter and context, and for a message requires fresh authority with consent and suppression references. _Answers:_ UBERSKILL_ATOM_PLAN_READY, UBERBOND_NATIVE_PURE, ADMITTED_REPLACEABLE_ADAPTER, EXPLICIT_MESSAGE_AUTHORITY_REQUIRED, NO_EXTERNAL_EFFECT_AUTHORITY_CREATED_BY_PLAN. _Reason codes and errors:_ recognized-capability-atom-required, input-ref-and-recognized-data-class-required, recognized-effect-class-required, invalid-adapter-profile, admitted-callable-adapter-required, adapter-identity-provenance-required, adapter-callability-required (+16 more).
+- `executeUberSkillAtom({ planResult, executor })` (line 76): Calls the caller's function only if the plan hash and adapter id match, and refuses a different effect class or claimed authority. _Answers:_ UBERSKILL_ATOM_EXECUTED_WITH_BOUND_RECEIPT. _Reason codes and errors:_ verified-uberskill-plan-required, executor-required, executor-adapter-identity-mismatch, successful-result-ref-required, executor-authority-escalation-prohibited, observed-effect-class-mismatch.
 - `UBERSKILL_ATOM_IDS` (line 89) is worked out when the module loads.
 - `UBERSKILL_TRUTH_BOUNDARY` (line 90) = "UBERSKILLS OWNS CAPABILITY SEMANTICS, ADMISSION, AUTHORITY ATTENUATION AND RECEIPTS. PROVIDERS ARE REPLACEABL…".
 - Inner helpers: `zero`, `text`, `integer`, `sha`, `fail`, `normalizeAdapter`, `validateEffectContext`.
@@ -284,9 +336,11 @@ Registry mapping skill atoms (web crawl, email validation, payment verification,
 
 _5 lines · runs from a command_
 
+A table from action name to wrapper.
+
 - `UBERSKILLS_REGISTRY_VERSION` (line 2) = "uberbond.uberskills-registry.v1".
 - `UBERSKILL_COMPILERS` (line 3) is a table: web.crawl, web.render-js, data.extract-structured, http.retry, contact.validate-email, buyer.classify-intent, code.search, cloud.inspect-deployment, database.query-postgres, document.generate-spreadsheet, messaging.send-authorized-email, payment.verify-cleared, invoice.parse, document.summarize (+11 more).
-- `compileRegisteredUberSkill(atomId, input)` (line 4): Builds registered uber skill. _Answers:_ UBERSKILL_REGISTRY_BLOCKED. _Reason codes and errors:_ registered-atom-required.
+- `compileRegisteredUberSkill(atomId, input)` (line 4): Looks up the wrapper by name and builds its plan, or refuses an unknown name. _Answers:_ UBERSKILL_REGISTRY_BLOCKED. _Reason codes and errors:_ registered-atom-required.
 
 ## [`src/web-crawl.mjs`](../../src/web-crawl.mjs)
 
@@ -294,9 +348,11 @@ Thin UberSkills atom wrapper exposing web-crawl compile and execute functions vi
 
 _5 lines · runs from a command · tested by web-crawl.test.mjs_
 
+A thin wrapper for crawling pages; it contains no code that does it.
+
 - `WEB_CRAWL_ATOM_ID` (line 2) = "web.crawl".
-- `compileWebCrawl(input)` (line 3): Builds web crawl. _Uses:_ compileUberSkillAtomPlan.
-- `executeWebCrawl(input)` (line 4): Runs web crawl. _Uses:_ executeUberSkillAtom.
+- `compileWebCrawl(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeWebCrawl(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`src/web-render-js.mjs`](../../src/web-render-js.mjs)
 
@@ -304,9 +360,11 @@ Thin UberSkills atom wrapper for JavaScript-rendered web page fetching via ubers
 
 _5 lines · runs from a command · tested by web-render-js.test.mjs_
 
+A thin wrapper for reading a page that needs JavaScript; it contains no code that does it.
+
 - `WEB_RENDER_JS_ATOM_ID` (line 2) = "web.render-js".
-- `compileWebRenderJs(input)` (line 3): Builds web render js. _Uses:_ compileUberSkillAtomPlan.
-- `executeWebRenderJs(input)` (line 4): Runs web render js. _Uses:_ executeUberSkillAtom.
+- `compileWebRenderJs(input)` (line 3): Takes a request and admitted adapters and returns a plan or the reasons for refusal. _Uses:_ compileUberSkillAtomPlan.
+- `executeWebRenderJs(input)` (line 4): Runs the plan only through a function the caller passes in, then records a receipt. _Uses:_ executeUberSkillAtom.
 
 ## [`scripts/bootstrap-external-capabilities.mjs`](../../scripts/bootstrap-external-capabilities.mjs)
 

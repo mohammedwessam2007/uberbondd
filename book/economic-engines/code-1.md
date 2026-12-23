@@ -10,11 +10,13 @@ Scores creator experiments, validates virtual creators and builds a creator reve
 
 _53 lines · runs from a command · tested by ai-creator-revenue-cell.test.mjs_
 
+Scores and picks content experiments for a made-up online creator. Only a diagnostic script uses it.
+
 - `AI_CREATOR_REVENUE_CELL_VERSION` (line 1) = "uberbond.ai-creator-revenue-cell.v1".
-- `scoreCreatorExperiment(x)` (line 5): Scores creator experiment.
-- `validateVirtualCreator(candidate)` (line 11): Checks virtual creator. _Answers:_ CREATOR_REJECTED, CREATOR_ELIGIBLE. _Reason codes and errors:_ real-person-impersonation-prohibited, adult-content-not-supported-by-this-cell, synthetic-origin-disclosure-required, creator-identity-required, monetization-route-required.
-- `buildCreatorRevenueCell({ creator, experiments, maxLive })` (line 21): Builds creator revenue cell. _Answers:_ CREATOR_EXPERIMENTS_SELECTED, NO_CREATOR_EXPERIMENT_SELECTED, NO_REVENUE_CLAIM_WITHOUT_CLEARED_PAYMENT_RECEIPT.
-- `recordCreatorOutcome({ experimentId, views, watchSeconds, clicks, clearedRevenue, cost, founderMinutes })` (line 38): Records creator outcome. _Answers:_ CLEARED_REVENUE_ONLY.
+- `scoreCreatorExperiment(x)` (line 5): Weights five typed ratings of a content idea, divides by founder minutes and subtracts a small cost penalty.
+- `validateVirtualCreator(candidate)` (line 11): Refuses a virtual creator that copies a real person, is adult content, hides that it is synthetic, or has no identity or way to earn. _Answers:_ CREATOR_REJECTED, CREATOR_ELIGIBLE. _Reason codes and errors:_ real-person-impersonation-prohibited, adult-content-not-supported-by-this-cell, synthetic-origin-disclosure-required, creator-identity-required, monetization-route-required.
+- `buildCreatorRevenueCell({ creator, experiments, maxLive })` (line 21): After the creator passes, ranks the experiments by score and picks at most three to run; it publishes nothing. _Answers:_ CREATOR_EXPERIMENTS_SELECTED, NO_CREATOR_EXPERIMENT_SELECTED, NO_REVENUE_CLAIM_WITHOUT_CLEARED_PAYMENT_RECEIPT.
+- `recordCreatorOutcome({ experimentId, views, watchSeconds, clicks, clearedRevenue, cost, founderMinutes })` (line 38): Turns typed views, clicks, money and cost into averages, and marks the experiment worth repeating only if money came in and covered the cost. _Answers:_ CLEARED_REVENUE_ONLY.
 - Inner helpers: `safeNumber`.
 
 ## [`src/business-model-fitness.mjs`](../../src/business-model-fitness.mjs)
@@ -25,10 +27,12 @@ Evidence-gated business model fitness review recommending HOLD, EXPAND or SHRINK
 
 _153 lines · runs in the server or worker · tested by business-model-fitness.test.mjs_
 
+Reviews a business model from a summary of its sales results. Its jobs are registered but nothing queues them.
+
 - `BUSINESS_FITNESS_POLICY_VERSION` (line 10) = "business-fitness-1.0.0".
-- `evaluateBusinessModelFitness({ modelId, learningSummary, sampleSizeMin, thresholds, date })` (line 51): Judges business model fitness. _Answers:_ NOT_MEASURED, HOLD_FOR_EVIDENCE, NOT_ELIGIBLE, MEASURED_LOCAL_OUTCOMES, KILL_CANDIDATE_REQUIRES_OWNER_REVIEW, SHRINK_OR_KILL_REVIEW, EXPAND_REVIEW (+2 more). _Reason codes and errors:_ model-id-required, learning-summary-required, negative-net-cash-impact, negative-known-contribution-margin, below-owner-efficiency-threshold.
-- `compilePortfolioReview({ fitnessResults, date })` (line 118): Builds portfolio review. _Answers:_ REVIEW_READY, NO_MEASURED_MODELS, REQUIRED_FOR_EXPAND_SHRINK_KILL. _Reason codes and errors:_ fitness-results-array-required.
-- `logBusinessFitnessReceipt(store, type, detail)` (line 135): _Touches:_ the database (log).
+- `evaluateBusinessModelFitness({ modelId, learningSummary, sampleSizeMin, thresholds, date })` (line 51): With fewer than three verified payments it says hold for evidence; otherwise it suggests review to grow or to shrink, never acting on it. _Answers:_ NOT_MEASURED, HOLD_FOR_EVIDENCE, NOT_ELIGIBLE, MEASURED_LOCAL_OUTCOMES, KILL_CANDIDATE_REQUIRES_OWNER_REVIEW, SHRINK_OR_KILL_REVIEW, EXPAND_REVIEW (+2 more). _Reason codes and errors:_ model-id-required, learning-summary-required, negative-net-cash-impact, negative-known-contribution-margin, below-owner-efficiency-threshold.
+- `compilePortfolioReview({ fitnessResults, date })` (line 118): Lists up to 100 earlier fitness results in one review where every action is left to the owner. _Answers:_ REVIEW_READY, NO_MEASURED_MODELS, REQUIRED_FOR_EXPAND_SHRINK_KILL. _Reason codes and errors:_ fitness-results-array-required.
+- `logBusinessFitnessReceipt(store, type, detail)` (line 135): Writes a successful fitness result or review into the store's audit log. _Touches:_ the database (log).
 - Inner helpers: `atDate`, `digest`, `text`, `number`, `integer`, `failed`.
 
 ## [`src/capital-allocation-intelligence.mjs`](../../src/capital-allocation-intelligence.mjs)
@@ -53,9 +57,11 @@ Ranks measured opportunities for allocation but returns DO_NOT_ALLOCATE without 
 
 _110 lines · runs in the server or worker · tested by adapter-capital.test.mjs_
 
+Proposes how to split a budget between models that already have payments. It never spends.
+
 - `CAPITAL_ALLOCATOR_POLICY_VERSION` (line 10) = "capital-allocator-1.0.0".
-- `planCapitalAllocation({ candidates, availableBudgetCents, reserveCents, maxAllocationCents, minimumVerifiedPayments, date })` (line 45): Plans capital allocation. _Answers:_ DO_NOT_ALLOCATE, PLAN_ONLY_OWNER_REVIEW, OWNER_REQUIRED, NOT_RUN. _Reason codes and errors:_ candidates-array-required, available-budget-or-reserve-unknown.
-- `logCapitalAllocation(store, result)` (line 96): _Touches:_ the database (log).
+- `planCapitalAllocation({ candidates, availableBudgetCents, reserveCents, maxAllocationCents, minimumVerifiedPayments, date })` (line 45): Ranks models with at least three payments and a positive margin by margin per build cost, and proposes amounts for the owner; otherwise answers do not allocate. _Answers:_ DO_NOT_ALLOCATE, PLAN_ONLY_OWNER_REVIEW, OWNER_REQUIRED, NOT_RUN. _Reason codes and errors:_ candidates-array-required, available-budget-or-reserve-unknown.
+- `logCapitalAllocation(store, result)` (line 96): Writes the plan's status, remaining budget and candidate count into the audit log. _Touches:_ the database (log).
 - Inner helpers: `atDate`, `digest`, `text`, `cents`, `failed`.
 
 ## [`src/economic-feedback-allocator.mjs`](../../src/economic-feedback-allocator.mjs)
@@ -64,10 +70,12 @@ Proposes economic profile weight updates from outcomes, defines the weights SQL 
 
 _46 lines · runs from a command · tested by cost-stage-fulfill-learn-spine.test.mjs_
 
+Adjusts how much attention each buyer profile gets, from typed outcome counts.
+
 - `ECONOMIC_FEEDBACK_ALLOCATOR_POLICY_VERSION` (line 3) = "uberbond.economic-feedback-allocator.v1".
-- `proposeProfileWeightUpdates({ segments, policy })` (line 10): Proposes profile weight updates. _Answers:_ ALLOCATION_PROPOSAL_READY, HOLD_FOR_MORE_EVIDENCE, BOUNDED_REALLOCATION_PROPOSED, INSUFFICIENT_ECONOMIC_EVIDENCE. _Reason codes and errors:_ profile-key-required, protected-or-sensitive-profile-dimension-prohibited, invalid-outcome-counts, invalid-segment-observation.
+- `proposeProfileWeightUpdates({ segments, policy })` (line 10): For profiles with at least 10 exposures and 3 payments, proposes a small bounded weight change by money per founder minute; others are held. _Answers:_ ALLOCATION_PROPOSAL_READY, HOLD_FOR_MORE_EVIDENCE, BOUNDED_REALLOCATION_PROPOSED, INSUFFICIENT_ECONOMIC_EVIDENCE. _Reason codes and errors:_ profile-key-required, protected-or-sensitive-profile-dimension-prohibited, invalid-outcome-counts, invalid-segment-observation.
 - `economicProfileWeightsSchemaSql()` (line 31): Economic profile weights schema sql (3 lines, pure calculation).
-- `applyWeightProposal(pool, proposal)` (line 35): Applies weight proposal. _Answers:_ PARTIAL_CONCURRENT_CONFLICT, WEIGHTS_APPLIED. _Reason codes and errors:_ concurrent-weight-change-requires-recompute, PostgreSQL pool with query() required, valid allocation proposal required. _Touches:_ the database.
+- `applyWeightProposal(pool, proposal)` (line 35): Writes proposed weights into a Postgres table, reporting rows changed by someone else meanwhile; nothing calls it. _Answers:_ PARTIAL_CONCURRENT_CONFLICT, WEIGHTS_APPLIED. _Reason codes and errors:_ concurrent-weight-change-requires-recompute, PostgreSQL pool with query() required, valid allocation proposal required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `clamp`, `fail`.
 
 ## [`src/economic-inevitability-engine.mjs`](../../src/economic-inevitability-engine.mjs)
@@ -80,8 +88,8 @@ _84 lines · runs in the server or worker · tested by economic-inevitability-en
 - `ECONOMIC_STAGES` (line 4) is a list: OPPORTUNITY, OFFER, DISTRIBUTION, PAYMENT, FULFILLMENT, ACCEPTANCE, RENEWAL, RECONCILIATION.
 - `STAGE_STATUSES` (line 5) is a list: READY, BLOCKED_INTERNAL, BLOCKED_AUTHORITY, BLOCKED_EXTERNAL, BLOCKED_EVIDENCE, PROHIBITED, UNKNOWN.
 - `PUBLIC_SUCCESS_DONOR_ATOMS` (line 7) is a list of 10: instant-self-serve-monetization, subscription-plus-usage-billing, internal-tool-to-product, programmatic-demand-capture, free-tool-flywheel, partner-affiliate-distribution, borrowed-marketplace-demand, productized-fulfillment, recurring-reengagement-referral, asset-exit-optionality.
-- `compileEconomicExecutionPath(input)` (line 44): Builds economic execution path. _Answers:_ RECURRING_OBSERVED, MONEY_LOOP_OBSERVED, EXECUTABLE_UNPROVEN. _Reason codes and errors:_ verify-live-callability, run-smallest-reversible-canary, prepare-owner-authority-packet, find-lawful-zero-authority-substitute, kill-path, preserve-reason, search-lawful-mechanism-family.
-- `compileEconomicInevitabilityPlan({ paths, policyClearedDonorDigests, minimumIndependentPaths })` (line 68): Builds economic inevitability plan. _Gives back:_ version, status, inevitabilityIndex, pathCount, executablePathCount, realizedPathCount, recurringPathCount, independentExecutionClassCount, executableMechanismFamilyCount (+13 more).
+- `compileEconomicExecutionPath(input)` (line 44): Checks one money path through eight stages from offer to reconciliation and lists each stage that is not ready, with fixed suggestions for unblocking it. _Answers:_ RECURRING_OBSERVED, MONEY_LOOP_OBSERVED, EXECUTABLE_UNPROVEN. _Reason codes and errors:_ verify-live-callability, run-smallest-reversible-canary, prepare-owner-authority-packet, find-lawful-zero-authority-substitute, kill-path, preserve-reason, search-lawful-mechanism-family.
+- `compileEconomicInevitabilityPlan({ paths, policyClearedDonorDigests, minimumIndependentPaths })` (line 68): Scores a set of paths from readiness, backup routes and observed sales, names rails that all paths share, and lists repair tasks. _Gives back:_ version, status, inevitabilityIndex, pathCount, executablePathCount, realizedPathCount, recurringPathCount, independentExecutionClassCount, executableMechanismFamilyCount (+13 more).
 - Inner helpers: `hash`, `clamp`, `uniq`, `status`, `normalizeStage`, `blockerClass`, `resolutionFor`, `sharedRail`, `donorMatches`.
 
 ## [`src/economic-metabolism.mjs`](../../src/economic-metabolism.mjs)
@@ -102,7 +110,7 @@ Compiles preparation jobs that raise reliability of economic routes ahead of nee
 _108 lines · runs from a command · tested by economic-reliability-autoprep.test.mjs_
 
 - `ECONOMIC_RELIABILITY_AUTOPREP_VERSION` (line 1) = "uberbond.economic-reliability-autoprep.v1.2".
-- `compileEconomicReliabilityPreparationJobs({ reliabilityReceipt, maxJobs, date, excludeRouteIds })` (line 61): Builds economic reliability preparation jobs. _Answers:_ ECONOMIC_RELIABILITY_PREPARATION_JOBS_READY, LOCAL_PREPARATION, NO_SAFE_RELIABILITY_PREPARATION_JOBS, DISTINCT_OBSERVED_FAILURE_DOMAIN_FIRST_THEN_ORIGINAL_PRIORITY_FILL. _Reason codes and errors:_ fresh-preparation-evidence-already-present, action-not-local-preparation-safe, commercial-route-required.
+- `compileEconomicReliabilityPreparationJobs({ reliabilityReceipt, maxJobs, date, excludeRouteIds })` (line 61): Picks up to 8 safe local preparation jobs from the reliability actions, spreading them over different categories first. _Answers:_ ECONOMIC_RELIABILITY_PREPARATION_JOBS_READY, LOCAL_PREPARATION, NO_SAFE_RELIABILITY_PREPARATION_JOBS, DISTINCT_OBSERVED_FAILURE_DOMAIN_FIRST_THEN_ORIGINAL_PRIORITY_FILL. _Reason codes and errors:_ fresh-preparation-evidence-already-present, action-not-local-preparation-safe, commercial-route-required.
 - Inner helpers: `arr`, `text`, `commercialOpportunityId`, `candidateFromAction`, `selectDiversified`.
 
 ## [`src/economic-reliability-control-loop.mjs`](../../src/economic-reliability-control-loop.mjs)
@@ -113,7 +121,7 @@ _98 lines · runs from a command · tested by economic-reliability-control-loop.
 
 - `ECONOMIC_RELIABILITY_CONTROL_LOOP_VERSION` (line 6) = "uberbond.economic-reliability-control-loop.v1.3".
 - `domainsNeededAtProbability({ currentResidual, p, target })` (line 54): Domains needed at probability (8 lines, pure calculation).
-- `runEconomicReliabilityControlLoop({ activeRoutes, candidateRoutes, trials, maxAdditions, now })` (line 63): Runs economic reliability control loop. _Answers:_ ECONOMIC_RELIABILITY_MODEL_THRESHOLD_REACHED, ACTIVATE_SELECTED_ORTHOGONAL_ROUTE, ECONOMIC_RELIABILITY_WORK_REMAINS. _Reason codes and errors:_ highest-marginal-evidence-backed-zero-money-risk-reduction, route-id-failure-domain-and-regime-required, structured-dependency-receipt-required, policy-clearance-required, route-not-executable-now, fresh-current-regime-calibration-insufficient, reliability-target-not-yet-reached (+1 more). _Uses:_ compileReliabilityRouteFromCalibration, evaluateEconomicReliability, planEconomicReliabilityExpansion.
+- `runEconomicReliabilityControlLoop({ activeRoutes, candidateRoutes, trials, maxAdditions, now })` (line 63): Calibrates every route from its trials, evaluates the active ones, plans additions and lists the next missing thing for each route. _Answers:_ ECONOMIC_RELIABILITY_MODEL_THRESHOLD_REACHED, ACTIVATE_SELECTED_ORTHOGONAL_ROUTE, ECONOMIC_RELIABILITY_WORK_REMAINS. _Reason codes and errors:_ highest-marginal-evidence-backed-zero-money-risk-reduction, route-id-failure-domain-and-regime-required, structured-dependency-receipt-required, policy-clearance-required, route-not-executable-now, fresh-current-regime-calibration-insufficient, reliability-target-not-yet-reached (+1 more). _Uses:_ compileReliabilityRouteFromCalibration, evaluateEconomicReliability, planEconomicReliabilityExpansion.
 - Inner helpers: `arr`, `text`, `finite`, `routeShell`, `calibrationFor`, `evidenceRequestFor`.
 
 ## [`src/economic-reliability-engine.mjs`](../../src/economic-reliability-engine.mjs)
@@ -125,8 +133,8 @@ _97 lines · runs from a command · tested by economic-reliability-engine.test.m
 - `ECONOMIC_RELIABILITY_VERSION` (line 4) = "uberbond.economic-reliability.v1.2".
 - `TARGET_SUCCESS_PROBABILITY` (line 5) = 0.99999999999.
 - `TARGET_ZERO_MONEY_PROBABILITY` (line 6) = 1-TARGET_SUCCESS_PROBABILITY.
-- `evaluateEconomicReliability({ routes })` (line 39): Judges economic reliability. _Answers:_ ECONOMIC_RELIABILITY_11_NINES_EVIDENCE_THRESHOLD_REACHED, ECONOMIC_RELIABILITY_TARGET_NOT_YET_PROVEN. _Reason codes and errors:_ route-id-required, failure-domain-required, valid-probability-lower-bound-required, route-evidence-required, probability-calibration-evidence-required, policy-clearance-required, route-not-executable-now (+1 more). _Uses:_ buildEconomicDependencyComponents.
-- `rankReliabilityActions({ routes })` (line 88): Ranks reliability actions. _Gives back:_ routeId, failureDomain, reliabilityGain, burden, gainPerBurden.
+- `evaluateEconomicReliability({ routes })` (line 39): Counts only routes with probability, references, policy clearance and a dependency record, merges routes sharing any dependency, and computes the chance that something earns. _Answers:_ ECONOMIC_RELIABILITY_11_NINES_EVIDENCE_THRESHOLD_REACHED, ECONOMIC_RELIABILITY_TARGET_NOT_YET_PROVEN. _Reason codes and errors:_ route-id-required, failure-domain-required, valid-probability-lower-bound-required, route-evidence-required, probability-calibration-evidence-required, policy-clearance-required, route-not-executable-now (+1 more). _Uses:_ buildEconomicDependencyComponents.
+- `rankReliabilityActions({ routes })` (line 88): Orders counted routes by how much each lowers the chance of earning nothing per founder minute and waiting hour. _Gives back:_ routeId, failureDomain, reliabilityGain, burden, gainPerBurden.
 - Inner helpers: `arr`, `text`, `prob`, `num`, `hash`, `normalizeRoute`, `conservativeGroupProbability`.
 
 ## [`src/economic-reliability-expansion-planner.mjs`](../../src/economic-reliability-expansion-planner.mjs)
@@ -136,7 +144,7 @@ Plans additional routes to expand economic reliability based on the reliability 
 _96 lines · runs from a command · tested by economic-reliability-expansion-planner.test.mjs_
 
 - `ECONOMIC_RELIABILITY_EXPANSION_PLANNER_VERSION` (line 3) = "uberbond.economic-reliability-expansion-planner.v1".
-- `planEconomicReliabilityExpansion({ activeRoutes, candidateRoutes, maxAdditions })` (line 35): Plans economic reliability expansion. _Answers:_ ECONOMIC_RELIABILITY_TARGET_REACHED, ECONOMIC_RELIABILITY_EXPANSION_REQUIRED. _Uses:_ evaluateEconomicReliability.
+- `planEconomicReliabilityExpansion({ activeRoutes, candidateRoutes, maxAdditions })` (line 35): Adds candidate routes one at a time, choosing the biggest reliability gain per effort, until the target is met or nothing helps. _Answers:_ ECONOMIC_RELIABILITY_TARGET_REACHED, ECONOMIC_RELIABILITY_EXPANSION_REQUIRED. _Uses:_ evaluateEconomicReliability.
 - Inner helpers: `arr`, `finite`, `text`, `routeBurden`, `marginalGain`.
 
 ## [`src/economic-reliability-input-builder.mjs`](../../src/economic-reliability-input-builder.mjs)
@@ -146,7 +154,7 @@ Compiles reliability engine input from the commercial opportunity catalog. **For
 _98 lines · runs from a command · tested by economic-reliability-input-builder.test.mjs_
 
 - `ECONOMIC_RELIABILITY_INPUT_BUILDER_VERSION` (line 4) = "uberbond.economic-reliability-input-builder.v1".
-- `compileEconomicReliabilityInput({ date, routeStates, trials, maxAdditions })` (line 62): Builds economic reliability input. _Gives back:_ ok, inputDigest, activeRoutes, candidateRoutes, trials, maxAdditions, externalEffectAuthority, moneyAuthority, truthBoundary. _Uses:_ listCommercialOpportunityCatalog.
+- `compileEconomicReliabilityInput({ date, routeStates, trials, maxAdditions })` (line 62): Turns every catalog idea into a route that is not cleared, not ready and not active unless a state file says so; the default regime name is today's date. _Gives back:_ ok, inputDigest, activeRoutes, candidateRoutes, trials, maxAdditions, externalEffectAuthority, moneyAuthority, truthBoundary. _Uses:_ listCommercialOpportunityCatalog.
 - Inner helpers: `arr`, `text`, `digest`, `stateByRoute`, `evidenceRefsFor`, `defaultRegimeId`, `shellFromCatalog`.
 
 ## [`src/economic-reliability-preparation-memory.mjs`](../../src/economic-reliability-preparation-memory.mjs)
@@ -155,14 +163,16 @@ Creates, validates and indexes preparation evidence records and filters prepared
 
 _137 lines · nothing starts it yet_
 
+Would remember which routes were already prepared. Nothing imports it.
+
 - `ECONOMIC_RELIABILITY_PREPARATION_MEMORY_VERSION` (line 3) = "uberbond.economic-reliability-preparation-memory.v1.1".
 - `PREPARATION_AUDIT_TYPE` (line 4) = "commercial_opportunity_preparation".
 - `DEFAULT_PREPARATION_MEMORY_MAX_AGE_MS` (line 5) = 7*24*60*60*1000.
-- `compilePreparationEvidenceRecord({ result, actionContext, observedAt })` (line 25): Builds preparation evidence record. _Answers:_ PREPARATION_EVIDENCE_REJECTED, PREPARATION_EVIDENCE_COMPILED, LOCAL_PREPARATION_ONLY. _Reason codes and errors:_ successful-local-preparation-result-required, opportunity-route-and-observed-at-required.
-- `validatePreparationEvidenceRecord(record, { maxAgeMs, now })` (line 80): Checks preparation evidence record. _Gives back:_ ok, reasonCodes, ageMs. _Reason codes and errors:_ record-required, schema-version-mismatch, local-preparation-observed-required, local-preparation-mode-required, authority-must-remain-none, preparation-must-not-promote-runtime-or-probability-truth, commercial-route-required (+2 more).
+- `compilePreparationEvidenceRecord({ result, actionContext, observedAt })` (line 25): Makes a signed record that one local preparation ran, stating that it proves no probability, clearance or payment. _Answers:_ PREPARATION_EVIDENCE_REJECTED, PREPARATION_EVIDENCE_COMPILED, LOCAL_PREPARATION_ONLY. _Reason codes and errors:_ successful-local-preparation-result-required, opportunity-route-and-observed-at-required.
+- `validatePreparationEvidenceRecord(record, { maxAgeMs, now })` (line 80): Refuses a preparation record that is older than 7 days, altered, or claims more than local preparation. _Gives back:_ ok, reasonCodes, ageMs. _Reason codes and errors:_ record-required, schema-version-mismatch, local-preparation-observed-required, local-preparation-mode-required, authority-must-remain-none, preparation-must-not-promote-runtime-or-probability-truth, commercial-route-required (+2 more).
 - `indexPreparationRecords(records, options)` (line 99): Index preparation records (10 lines, pure calculation).
 - `indexPreparationEvidence(auditRows, options)` (line 110): Index preparation evidence (9 lines, pure calculation).
-- `filterFreshPreparedActions(actions, records, options)` (line 120): _Gives back:_ kept, suppressed, freshPreparedRouteCount, suppressedCount, truthBoundary.
+- `filterFreshPreparedActions(actions, records, options)` (line 120): Splits actions into those still needed and those whose route has a fresh preparation record. _Gives back:_ kept, suppressed, freshPreparedRouteCount, suppressedCount, truthBoundary.
 - Inner helpers: `arr`, `text`, `iso`, `digest`, `provenanceRefs`.
 
 ## [`src/economic-reliability-wealth-bridge.mjs`](../../src/economic-reliability-wealth-bridge.mjs)
@@ -172,7 +182,7 @@ Bridges the universal wealth engine and reliability engine into a reliability-fi
 _49 lines · nothing starts it yet · tested by economic-reliability-wealth-bridge.test.mjs_
 
 - `ECONOMIC_RELIABILITY_WEALTH_BRIDGE_VERSION` (line 4) = "uberbond.economic-reliability-wealth-bridge.v1.1".
-- `compileReliabilityFirstWealthPortfolio({ candidates, maxCanaries, maxCapitalAtRisk })` (line 26): Builds reliability first wealth portfolio. _Answers:_ WEALTH_RELIABILITY_TARGET_REACHED, WEALTH_RELIABILITY_TARGET_NOT_PROVEN. _Uses:_ compileUniversalWealthPortfolio, evaluateEconomicReliability, rankReliabilityActions.
+- `compileReliabilityFirstWealthPortfolio({ candidates, maxCanaries, maxCapitalAtRisk })` (line 26): Ranks eligible wealth ideas by reliability gain instead of expected money; no other file calls it. _Answers:_ WEALTH_RELIABILITY_TARGET_REACHED, WEALTH_RELIABILITY_TARGET_NOT_PROVEN. _Uses:_ compileUniversalWealthPortfolio, evaluateEconomicReliability, rankReliabilityActions.
 - Inner helpers: `arr`, `num`, `reliabilityRouteFromCandidate`.
 
 ## [`src/economic-repair-job-handler.mjs`](../../src/economic-repair-job-handler.mjs)
@@ -182,8 +192,8 @@ Compiles an economic repair problem and runs it as a job, repairing failing mone
 _161 lines · runs in the server or worker · tested by economic-repair-job-handler.test.mjs_
 
 - `ECONOMIC_REPAIR_JOB_VERSION` (line 3) = "uberbond.economic-repair-job.v1".
-- `compileEconomicRepairProblem(task)` (line 19): Builds economic repair problem. _Answers:_ REPAIR_REFUSED, REPAIR_PROBLEM_READY. _Reason codes and errors:_ authority-or-prohibited-blocker, unsupported-blocker-class, unknown-path, founder-only-actions-remain-founder-only.
-- `runEconomicRepairJob({ tasks, wallbreakerPlanner, enqueueJob, maxRepairs, genome })` (line 126): Runs economic repair job. _Answers:_ ECONOMIC_REPAIR_REFUSED, ECONOMIC_REPAIR_DISPATCHED, NO_AUTONOMOUS_REPAIRS_DISPATCHED. _Reason codes and errors:_ wallbreaker-planner-required, durable-enqueue-required.
+- `compileEconomicRepairProblem(task)` (line 19): Turns one blocked stage into a problem for the wall-breaking planner, refusing blocks that need the owner's authority or are prohibited. _Answers:_ REPAIR_REFUSED, REPAIR_PROBLEM_READY. _Reason codes and errors:_ authority-or-prohibited-blocker, unsupported-blocker-class, unknown-path, founder-only-actions-remain-founder-only.
+- `runEconomicRepairJob({ tasks, wallbreakerPlanner, enqueueJob, maxRepairs, genome })` (line 126): Plans up to 8 repairs and queues an internal follow-up job for each; it performs no repair itself. _Answers:_ ECONOMIC_REPAIR_REFUSED, ECONOMIC_REPAIR_DISPATCHED, NO_AUTONOMOUS_REPAIRS_DISPATCHED. _Reason codes and errors:_ wallbreaker-planner-required, durable-enqueue-required.
 - Inner helpers: `text`, `uniq`, `digest`, `wallFailureClass`, `dispatchFor`.
 
 ## [`src/economic-route-calibration.mjs`](../../src/economic-route-calibration.mjs)
@@ -198,8 +208,8 @@ _103 lines · runs from a command · tested by economic-route-calibration.test.m
 - `DEFAULT_MAX_TRIAL_AGE_MS` (line 6) = 30*24*60*60*1000.
 - `MAX_FUTURE_SKEW_MS` (line 7) = 60_000.
 - `wilsonLowerBound(successes, trials, { z })` (line 14): Wilson lower bound (10 lines, pure calculation).
-- `calibrateEconomicRoute({ routeId, failureDomain, regimeId, trials, minTrials, z, maxTrialAgeMs, now })` (line 39): _Answers:_ ECONOMIC_ROUTE_CALIBRATED, ECONOMIC_ROUTE_CALIBRATION_INSUFFICIENT_EVIDENCE.
-- `compileReliabilityRouteFromCalibration({ calibration, routeEvidenceRefs, independenceEvidenceRefs, dependencyReceipt, policyCleared, executableNow, founderMinutes, timeToCashMinutes })` (line 79): Builds reliability route from calibration. _Answers:_ RELIABILITY_ROUTE_NOT_ADMISSIBLE, RELIABILITY_ROUTE_CALIBRATION_BOUND. _Reason codes and errors:_ valid-fresh-calibration-required.
+- `calibrateEconomicRoute({ routeId, failureDomain, regimeId, trials, minTrials, z, maxTrialAgeMs, now })` (line 39): Gives a cautious success rate from at least 20 completed, provider-read trials of the same route and regime from the last 30 days. _Answers:_ ECONOMIC_ROUTE_CALIBRATED, ECONOMIC_ROUTE_CALIBRATION_INSUFFICIENT_EVIDENCE.
+- `compileReliabilityRouteFromCalibration({ calibration, routeEvidenceRefs, independenceEvidenceRefs, dependencyReceipt, policyCleared, executableNow, founderMinutes, timeToCashMinutes })` (line 79): Attaches that rate and its reference to a route record; without a valid calibration it refuses. _Answers:_ RELIABILITY_ROUTE_NOT_ADMISSIBLE, RELIABILITY_ROUTE_CALIBRATION_BOUND. _Reason codes and errors:_ valid-fresh-calibration-required.
 - Inner helpers: `arr`, `text`, `int`, `digest`, `normalizeTrial`.
 
 ## [`src/economic-route-dependency.mjs`](../../src/economic-route-dependency.mjs)
@@ -210,10 +220,10 @@ _71 lines · runs from a command · tested by economic-reliability-control-loop.
 
 - `ECONOMIC_ROUTE_DEPENDENCY_VERSION` (line 3) = "uberbond.economic-route-dependency.v1".
 - `REQUIRED_DEPENDENCY_FACTORS` (line 4) is a list: demandSource, buyerPool, distributionRail, paymentRail, fulfillmentRail, platformDependency, providerDependency.
-- `compileEconomicRouteDependencyReceipt({ routeId, factors, factorEvidence, observedAt })` (line 12): Builds economic route dependency receipt. _Answers:_ ECONOMIC_ROUTE_DEPENDENCY_RECEIPT_REFUSED, ECONOMIC_ROUTE_DEPENDENCY_RECEIPT_READY. _Reason codes and errors:_ route-id-required, valid-observation-time-required.
-- `validateEconomicRouteDependencyReceipt(receipt, routeId)` (line 33): Checks economic route dependency receipt. _Gives back:_ ok, receipt. _Reason codes and errors:_ dependency-receipt-version-required, dependency-route-id-mismatch, dependency-receipt-digest-mismatch, dependency-observation-time-invalid.
-- `routesShareCriticalDependency(a, b)` (line 45): _Gives back:_ shared, factor, value.
-- `buildEconomicDependencyComponents(routes)` (line 53): Builds economic dependency components. _Gives back:_ components, sharedEdges.
+- `compileEconomicRouteDependencyReceipt({ routeId, factors, factorEvidence, observedAt })` (line 12): Records the seven things a route depends on, each needing at least one reference string, and fingerprints the record. _Answers:_ ECONOMIC_ROUTE_DEPENDENCY_RECEIPT_REFUSED, ECONOMIC_ROUTE_DEPENDENCY_RECEIPT_READY. _Reason codes and errors:_ route-id-required, valid-observation-time-required.
+- `validateEconomicRouteDependencyReceipt(receipt, routeId)` (line 33): Rejects a dependency record for another route, with a missing factor, or changed after it was made. _Gives back:_ ok, receipt. _Reason codes and errors:_ dependency-receipt-version-required, dependency-route-id-mismatch, dependency-receipt-digest-mismatch, dependency-observation-time-invalid.
+- `routesShareCriticalDependency(a, b)` (line 45): Says whether two routes have the same value in any of the seven dependencies, and which one. _Gives back:_ shared, factor, value.
+- `buildEconomicDependencyComponents(routes)` (line 53): Groups routes that are linked directly or indirectly by a shared dependency. _Gives back:_ components, sharedEdges.
 - Inner helpers: `text`, `refs`, `digest`.
 
 ## [`src/eight-hour-overdetermination-engine.mjs`](../../src/eight-hour-overdetermination-engine.mjs)
@@ -224,8 +234,8 @@ _308 lines · runs in the server or worker · tested by eight-hour-overdetermina
 
 - `EIGHT_HOUR_OVERDETERMINATION_VERSION` (line 3) = "uberbond.eight-hour-overdetermination.v1".
 - `MONEY_ROUTE_AXES` (line 5) is a table: monetizationSpecies, buyerPools, acquisitionChannels, offerTypes, paymentRailTypes, fulfillmentModes, geographies, urgencyTiers, pricingModels.
-- `compileMoneyAttempt(input, index)` (line 85): Builds money attempt. _Gives back:_ id, stages, blockers, prohibited, authorityBlocked, ready, realized, dimensions, failureDomainKey (+8 more).
-- `compileEightHourOverdetermination({ attempts, horizonHours, maxParallelCanaries, minimumOperationallyIndependentAttempts, targetBoundedClearanceModel, maxCapitalAtRisk, externalAddres…)` (line 203): Builds eight hour overdetermination. _Answers:_ SATURATION_SEARCH_REQUIRED, PORTFOLIO_EXECUTION_READY, OVERDETERMINED_EXECUTION_READY, ECONOMIC_INEVITABILITY_TARGET_READY, ECONOMIC_INEVITABILITY_WITH_OBSERVED_MONEY_LOOP. _Reason codes and errors:_ spawn-independent-rail-variants, run-smallest-reversible-evidence-canary, dispatch-wallbreaker-repair, instrument-and-classify, do-not-autorepair.
+- `compileMoneyAttempt(input, index)` (line 85): Checks one typed money attempt for blocked stages, capital at risk and launch time, and caps its probability when it has little history. _Gives back:_ id, stages, blockers, prohibited, authorityBlocked, ready, realized, dimensions, failureDomainKey (+8 more).
+- `compileEightHourOverdetermination({ attempts, horizonHours, maxParallelCanaries, minimumOperationallyIndependentAttempts, targetBoundedClearanceModel, maxCapitalAtRisk, externalAddres…)` (line 203): Picks up to 32 ready attempts that differ from each other, reports shared weak points and queues repair ideas for the blocked ones. _Answers:_ SATURATION_SEARCH_REQUIRED, PORTFOLIO_EXECUTION_READY, OVERDETERMINED_EXECUTION_READY, ECONOMIC_INEVITABILITY_TARGET_READY, ECONOMIC_INEVITABILITY_WITH_OBSERVED_MONEY_LOOP. _Reason codes and errors:_ spawn-independent-rail-variants, run-smallest-reversible-evidence-canary, dispatch-wallbreaker-repair, instrument-and-classify, do-not-autorepair.
 - Inner helpers: `hash`, `clamp`, `text`, `uniq`, `cartesianCount`, `wilsonLower`, `normalizeStages`, `blockerClass`, `attemptProbability`, `diversityGain`, `selectPortfolio`, `countDistinct`, `onlyValue`, `replacementIntent`.
 
 ## [`src/eight-hour-wealth-universe-simulator.mjs`](../../src/eight-hour-wealth-universe-simulator.mjs)
@@ -236,9 +246,9 @@ _216 lines · runs in the server or worker · tested by eight-hour-wealth-univer
 
 - `EIGHT_HOUR_WEALTH_SIM_VERSION` (line 3) = "uberbond.eight-hour-wealth-universe-simulator.v1".
 - `OPEN_WORLD_ECONOMIC_AXES` (line 5) is a table: valueSources, assetForms, captureModels, distribution, buyerClasses, horizons, productionModes.
-- `compileOpenWorldMoneyUniverse({ domains, materializedSamples, seed })` (line 71): Builds open world money universe. _Answers:_ HYPOTHESIS_SPACE_CELL, OPEN_WORLD_MONEY_UNIVERSE_COMPILED.
-- `normalizeEightHourMechanism(candidate, sleepHours)` (line 104): Cleans and checks eight hour mechanism. _Gives back:_ id, valid, reasons, attempts, activeHours, grossIfSuccess, combinedSuccessProbability, netMargin, fixedCost (+9 more). _Reason codes and errors:_ id-required, policy-clearance-required, authority-required-for-executable-simulation.
-- `simulateEightHourWealthUniverse({ mechanisms, sleepHours, iterations, seed, maxConcurrentMechanisms, maxCapitalAtRisk })` (line 153): Simulates eight hour wealth universe. _Answers:_ EIGHT_HOUR_WEALTH_SIMULATED, NO_EXECUTABLE_MECHANISMS_TO_SIMULATE. _Reason codes and errors:_ capital-at-risk-limit.
+- `compileOpenWorldMoneyUniverse({ domains, materializedSamples, seed })` (line 71): Samples combinations of value, asset, payment, channel and buyer words; each sample is only a hypothesis. _Answers:_ HYPOTHESIS_SPACE_CELL, OPEN_WORLD_MONEY_UNIVERSE_COMPILED.
+- `normalizeEightHourMechanism(candidate, sleepHours)` (line 104): Computes attempts, expected cleared money and net for one idea from typed assumptions, and marks it unusable without clearance and authority. _Gives back:_ id, valid, reasons, attempts, activeHours, grossIfSuccess, combinedSuccessProbability, netMargin, fixedCost (+9 more). _Reason codes and errors:_ id-required, policy-clearance-required, authority-required-for-executable-simulation.
+- `simulateEightHourWealthUniverse({ mechanisms, sleepHours, iterations, seed, maxConcurrentMechanisms, maxCapitalAtRisk })` (line 153): Repeats random trials over the usable ideas to give a spread of possible net results for one night. _Answers:_ EIGHT_HOUR_WEALTH_SIMULATED, NO_EXECUTABLE_MECHANISMS_TO_SIMULATE. _Reason codes and errors:_ capital-at-risk-limit.
 - Inner helpers: `n`, `c`, `arr`, `round`, `hash`, `safeId`, `productBigInt`, `deterministicUnit`, `mulberry32`, `seedInt`, `quantile`, `sampleBinomial`.
 
 ## [`src/founder-outcome-mission-supervisor.mjs`](../../src/founder-outcome-mission-supervisor.mjs)
@@ -248,9 +258,9 @@ Loads a founder outcome mission, observes cleared cash from payment truth and ru
 _171 lines · runs in the server or worker · tested by founder-outcome-supervisor.test.mjs_
 
 - `FOUNDER_OUTCOME_MISSION_SUPERVISOR_VERSION` (line 5) = "uberbond.founder-outcome-mission-supervisor.v1".
-- `loadFounderOutcomeMission(store, missionId)` (line 24): Loads founder outcome mission. _Answers:_ ACTIVE.
-- `observeFounderOutcomeClearedCash(store, mission, { now })` (line 34): Observes founder outcome cleared cash. _Answers:_ PROVIDER_CLEARED_PAYMENT_PROVEN. _Reason codes and errors:_ store-and-mission-required, valid-mission-window-required, mission-window-provider-cleared-money-not-proven. _Uses:_ reconcilePaymentRenewalTruth. _Touches:_ the database (list).
-- `runFounderOutcomeMissionSupervisor({ store, enqueueJob, missionId, now, zeroMarginalDiscoveryConfigured, outboundAuthorization, paymentReconciliationAvailable })` (line 98): Runs founder outcome mission supervisor. _Answers:_ FOUNDER_OUTCOME_MISSION_SUPERVISOR_REFUSED, NO_ACTIVE_FOUNDER_OUTCOME_MISSION, FOUNDER_OUTCOME_MISSION_SUPERVISOR_CONTINUING, FOUNDER_OUTCOME_MISSION_SUPERVISOR_DEGRADED. _Reason codes and errors:_ store-and-enqueue-required, enqueue-failed, next-pulse-enqueue-failed. _Uses:_ compileFounderEconomicPulsePlan. _Touches:_ the database (log).
+- `loadFounderOutcomeMission(store, missionId)` (line 24): Reads the newest stored record of a mission from the audit log. _Answers:_ ACTIVE.
+- `observeFounderOutcomeClearedCash(store, mission, { now })` (line 34): Counts provider-cleared money inside the mission window; anything unproven stays unknown, not zero. _Answers:_ PROVIDER_CLEARED_PAYMENT_PROVEN. _Reason codes and errors:_ store-and-mission-required, valid-mission-window-required, mission-window-provider-cleared-money-not-proven. _Uses:_ reconcilePaymentRenewalTruth. _Touches:_ the database (list).
+- `runFounderOutcomeMissionSupervisor({ store, enqueueJob, missionId, now, zeroMarginalDiscoveryConfigured, outboundAuthorization, paymentReconciliationAvailable })` (line 98): Queues the mission's jobs, queues itself again 60 seconds later and writes a pulse record. _Answers:_ FOUNDER_OUTCOME_MISSION_SUPERVISOR_REFUSED, NO_ACTIVE_FOUNDER_OUTCOME_MISSION, FOUNDER_OUTCOME_MISSION_SUPERVISOR_CONTINUING, FOUNDER_OUTCOME_MISSION_SUPERVISOR_DEGRADED. _Reason codes and errors:_ store-and-enqueue-required, enqueue-failed, next-pulse-enqueue-failed. _Uses:_ compileFounderEconomicPulsePlan. _Touches:_ the database (log).
 - Inner helpers: `cloneZero`, `text`, `rowTime`, `auditRows`.
 
 ## [`src/founder-outcome-mission.mjs`](../../src/founder-outcome-mission.mjs)
@@ -260,59 +270,8 @@ Classifies founder outcome intent, compiles and evaluates an outcome mission and
 _373 lines · runs in the server or worker · tested by founder-outcome-mission.test.mjs, sovereign-forever-mission.test.mjs_
 
 - `FOUNDER_OUTCOME_MISSION_VERSION` (line 4) = "uberbond.founder-outcome-mission.v1.1".
-- `classifyFounderOutcomeIntent(founderIntent)` (line 55): Sorts into a class: founder outcome intent. _Answers:_ ECONOMIC_OUTCOME, MAXIMIZE_CLEARED_CONTRIBUTION_PROFIT.
-- `compileFounderOutcomeMission({ founderIntent, now, deadline, timezone, timezoneOffsetMinutes, sourceRevision, spendCeilingCents })` (line 67): Builds founder outcome mission. _Answers:_ FOUNDER_OUTCOME_MISSION_ACTIVE, ACTIVE, PROVIDER_ORIGIN_CLEARED_CONTRIBUTION_PROFIT_BEFORE_DEADLINE, MISSION_SCOPED_EXISTING_GATES_ONLY. _Reason codes and errors:_ founder-intent-and-valid-now-required, recognized-outcome-mission-required, future-mission-deadline-required, valid-nonnegative-spend-ceiling-required.
-- `evaluateFounderOutcomeMission({ mission, now, clearedContributionProfitCents, providerEvidenceRefs, paymentObservationComplete, exhaustionProof, cancelled })` (line 134): Judges founder outcome mission. _Answers:_ FOUNDER_OUTCOME_MISSION_CANCELLED, TERMINAL, FOUNDER_OUTCOME_MISSION_ACTIVE, ACTIVE, FOUNDER_OUTCOME_MISSION_EXHAUSTED_RECONCILIATION_REQUIRED, RECONCILIATION_REQUIRED, FOUNDER_OUTCOME_MISSION_EXHAUSTED_BEFORE_DEADLINE (+3 more). _Reason codes and errors:_ active-founder-outcome-mission-required, valid-observation-and-deadline-required, valid-cleared-profit-cents-required.
-- `compileFounderEconomicPulsePlan({ mission, now, zeroMarginalDiscoveryConfigured, outboundAuthorization, paymentReconciliationAvailable })` (line 301): Builds founder economic pulse plan. _Answers:_ FOUNDER_ECONOMIC_PULSE_NOT_REQUIRED, FOUNDER_ECONOMIC_RECONCILIATION_PULSE_PLAN_READY, FOUNDER_ECONOMIC_PULSE_PLAN_READY, READ_ONLY_EXTERNAL, LOCAL_PREPARATION, CONFIGURED_EXTERNAL_READ, AUTHORIZED_BUSINESS_OUTBOUND.
+- `classifyFounderOutcomeIntent(founderIntent)` (line 55): Treats a message as a money mission when it holds both a money word and a verb such as make or earn. _Answers:_ ECONOMIC_OUTCOME, MAXIMIZE_CLEARED_CONTRIBUTION_PROFIT.
+- `compileFounderOutcomeMission({ founderIntent, now, deadline, timezone, timezoneOffsetMinutes, sourceRevision, spendCeilingCents })` (line 67): Builds a mission with a deadline read from the text and no new authority to spend or contact anyone. _Answers:_ FOUNDER_OUTCOME_MISSION_ACTIVE, ACTIVE, PROVIDER_ORIGIN_CLEARED_CONTRIBUTION_PROFIT_BEFORE_DEADLINE, MISSION_SCOPED_EXISTING_GATES_ONLY. _Reason codes and errors:_ founder-intent-and-valid-now-required, recognized-outcome-mission-required, future-mission-deadline-required, valid-nonnegative-spend-ceiling-required.
+- `evaluateFounderOutcomeMission({ mission, now, clearedContributionProfitCents, providerEvidenceRefs, paymentObservationComplete, exhaustionProof, cancelled })` (line 134): Keeps a mission open until the deadline, then asks for payment reconciliation until a provider-backed amount is known. _Answers:_ FOUNDER_OUTCOME_MISSION_CANCELLED, TERMINAL, FOUNDER_OUTCOME_MISSION_ACTIVE, ACTIVE, FOUNDER_OUTCOME_MISSION_EXHAUSTED_RECONCILIATION_REQUIRED, RECONCILIATION_REQUIRED, FOUNDER_OUTCOME_MISSION_EXHAUSTED_BEFORE_DEADLINE (+3 more). _Reason codes and errors:_ active-founder-outcome-mission-required, valid-observation-and-deadline-required, valid-cleared-profit-cents-required.
+- `compileFounderEconomicPulsePlan({ mission, now, zeroMarginalDiscoveryConfigured, outboundAuthorization, paymentReconciliationAvailable })` (line 301): Lists the jobs for one pulse; outbound is included only with a current authorisation, and after the deadline only the payment check remains. _Answers:_ FOUNDER_ECONOMIC_PULSE_NOT_REQUIRED, FOUNDER_ECONOMIC_RECONCILIATION_PULSE_PLAN_READY, FOUNDER_ECONOMIC_PULSE_PLAN_READY, READ_ONLY_EXTERNAL, LOCAL_PREPARATION, CONFIGURED_EXTERNAL_READ, AUTHORIZED_BUSINESS_OUTBOUND.
 - Inner helpers: `zeroEffects`, `text`, `uniq`, `digest`, `fail`, `asDate`, `parseClockDeadline`.
-
-## [`src/organism-metabolism.mjs`](../../src/organism-metabolism.mjs)
-
-Compiles objective metabolism, plans metabolism cycles and learning receipts using Wallbreaker and perpetual frontier genesis. **For:** Plan resource cycles of the organism.
-
-_70 lines · runs from a command · tested by organism-metabolism.test.mjs_
-
-- `ORGANISM_METABOLISM_VERSION` (line 6) = "uberbond.organism-metabolism.v1".
-- `compileObjectiveMetabolism({ objective, successCriteria, hardConstraints, assumptions, unknowns, anomalies, contradictions, blindSpots, disagreements, requiredCapabilities, req…)` (line 13): Builds objective metabolism. _Answers:_ UNTESTED, OBJECTIVE_METABOLISM_COMPILED, PROPOSE_ONLY. _Reason codes and errors:_ objective-required, success-criteria-required, bounded-objective-metadata-required, unknown-unknown-agenda-invalid, wall-problem-invalid. _Uses:_ compileWallProblem, buildUnknownUnknownAgenda.
-- `planMetabolismCycle({ metabolism, candidates, failures, genome })` (line 32): Plans metabolism cycle. _Answers:_ METABOLISM_CANDIDATE_READY, METABOLISM_SEARCH_REQUIRED, PROPOSE_ONLY. _Reason codes and errors:_ compiled-objective-metabolism-required, candidate-and-failure-arrays-required, wallbreaker-plan-rejected. _Uses:_ planWallbreakerCycle.
-- `compileMetabolismLearningReceipt({ metabolism, plan, outcome })` (line 43): Builds metabolism learning receipt. _Answers:_ METABOLISM_LEARNING_RECEIPT_COMPILED, PRESERVE_MECHANISM_AND_UPDATE_MEASURED_OUTCOMES, ESCALATE_OR_REFRAME_WITH_PROOF, REPLAN_WITH_FAILURE_EVIDENCE. _Reason codes and errors:_ compiled-metabolism-and-plan-required, outcome-object-required, selected-candidate-required, outcome-candidate-id-required, outcome-candidate-id-mismatch, outcome-candidate-signature-required, outcome-candidate-signature-mismatch (+2 more). _Uses:_ classifyWallFailure.
-- Inner helpers: `zero`, `digest`, `text`, `list`, `fail`.
-
-## [`src/revenue-decision-desk.mjs`](../../src/revenue-decision-desk.mjs)
-
-Scores revenue candidates and assigns PROBE/PRISM/SCALE/LIMIT/ARCHIVE/EINSTEIN dispositions. **For:** decide what to do next with each revenue candidate.
-
-_80 lines · runs from a command · tested by agent-native-revenue-desk.test.mjs_
-
-- `REVENUE_DECISION_DESK_VERSION` (line 1) = "uberbond.revenue-decision-desk.v1".
-- `scoreRevenueCandidate(candidate)` (line 30): Scores revenue candidate. _Gives back:_ score, riskAdjustedClearedContribution, profitPerFounderMinute, evidenceQuality, reversibility.
-- `evaluateRevenueCandidate(candidate, { archive })` (line 43): Judges revenue candidate. _Answers:_ RED_LIGHT, GREEN_LIGHT. _Reason codes and errors:_ missing-id, missing-evidence, missing-authority, missing-stop-conditions, archive-rejection-not-superseded, non-positive-risk-adjusted-contribution.
-- `runRevenueDecisionDesk(candidates, { archive, maxActions })` (line 64): Runs revenue decision desk. _Answers:_ GREEN_LIGHT, DO_NOTHING.
-- Inner helpers: `num`, `hasEvidence`, `authorityOk`, `stopConditionsOk`, `archiveBlocked`.
-
-## [`src/revenue-method-exchange.mjs`](../../src/revenue-method-exchange.mjs)
-
-Seeded revenue methods with validation, outcome recording, reallocation across CANARY/LIVE/SCALE/CLONE/DEGRADE/RETIRE and derivative spawning. **For:** allocate effort among competing revenue methods.
-
-_112 lines · runs from a command · tested by revenue-method-exchange.test.mjs_
-
-- `REVENUE_METHOD_EXCHANGE_VERSION` (line 3) = "uberbond.revenue-method-exchange.v1.1".
-- `REVENUE_METHOD_SEEDS` (line 5) is a list of 10: voice-receptionist, workflow-template, dfy-setup, freelance-automation, lead-generation-service, reputation-management, content-production, build-guide, automation-output-subscription, productized-saas.
-- `validateRevenueMethod(method)` (line 22): Checks revenue method. _Answers:_ METHOD_REJECTED, METHOD_ELIGIBLE. _Reason codes and errors:_ method-id-required, buyer-required, monetization-model-required, delivery-asset-required, capability-refs-required, evidence-refs-required, authority-required (+3 more).
-- `compileRevenueMethodExchange({ methods, archive, maxCanaries })` (line 56): Builds revenue method exchange. _Answers:_ CANARY, REVENUE_CANARIES_SELECTED, NO_REVENUE_CANARY_SELECTED. _Uses:_ runRevenueDecisionDesk.
-- `recordRevenueMethodOutcome({ methodId, attempts, acceptedDeliveries, clearedRevenue, cashCost, founderMinutes, refunds, disputes })` (line 85): Records revenue method outcome. _Answers:_ CLEARED_PAYMENT_PLUS_ACCEPTED_DELIVERY_REQUIRED.
-- `reallocateRevenueMethods({ methods, outcomes, maxLive, zeroSignalKillAttempts })` (line 93): _Answers:_ PORTFOLIO_REALLOCATED.
-- `spawnRevenueDerivatives({ methodId, outcome, availableMethods })` (line 105): _Answers:_ UNKNOWN_METHOD, PROVEN_OUTCOME_REQUIRED_BEFORE_SPAWN, DERIVATIVES_AVAILABLE, PAPER_TEST.
-- Inner helpers: `n`, `text`, `uniq`, `toDeskCandidate`, `seedById`.
-
-## [`src/synthetic-eight-hour-wealth-priors.mjs`](../../src/synthetic-eight-hour-wealth-priors.mjs)
-
-Synthetic eight-hour scenarios and mechanism priors fed into the wealth universe simulator. **For:** simulate wealth engine behavior over eight hours.
-
-_86 lines · runs in the server or worker · tested by synthetic-eight-hour-wealth-priors.test.mjs_
-
-- `SYNTHETIC_WEALTH_PRIOR_VERSION` (line 4) = "uberbond.synthetic-eight-hour-wealth-priors.v1".
-- `SYNTHETIC_EIGHT_HOUR_SCENARIOS` (line 6) is a table: CONSERVATIVE, BASE, AGGRESSIVE.
-- `compileSyntheticUniverseMechanisms({ universe, scenario, maxMechanisms, seed, assumeRegulatoryClearance })` (line 23): Builds synthetic universe mechanisms. _Answers:_ SYNTHETIC_EIGHT_HOUR_PRIORS_COMPILED. _Reason codes and errors:_ unknown-synthetic-wealth-scenario.
-- `simulateSyntheticEightHourUniverse({ domains, materializedSamples, scenario, sleepHours, iterations, seed, maxConcurrentMechanisms, maxCapitalAtRisk, assumeRegulatoryClearance })` (line 71): Simulates synthetic eight hour universe. _Answers:_ SYNTHETIC_EIGHT_HOUR_UNIVERSE_SIMULATED. _Uses:_ compileOpenWorldMoneyUniverse, simulateEightHourWealthUniverse.
-- Inner helpers: `n`, `c`, `round`, `hash`, `unit`, `between`, `logBetween`.

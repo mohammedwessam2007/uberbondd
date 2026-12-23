@@ -10,9 +10,11 @@ Searches capability chimera combinations from genome runtime and evaluates them 
 
 _208 lines · runs from a command · tested by capability-chimera-compiler.test.mjs_
 
+Looks for a small set of already admitted tools that together cover the needed abilities, and compares that set with the current one.
+
 - `CAPABILITY_CHIMERA_COMPILER_VERSION` (line 5) = "uberbond.capability-chimera-compiler.v1".
-- `searchCapabilityChimeras({ requiredAtomIds, retrieval, maxBundleSize, maxCandidates })` (line 77): _Answers:_ CAPABILITY_CHIMERA_SEARCH_BLOCKED, CHIMERA_COMPOSITION_REFUSED, CAPABILITY_CHIMERA_NO_SAFE_COMPOSITION, CAPABILITY_CHIMERA_SEARCH_READY. _Reason codes and errors:_ required-capability-atoms-required, valid-progressive-retrieval-required, bounded-search-limits-required, all-retrieval-results-must-be-admitted-eligible, composition-invalid, pairwise-conflict-detected. _Uses:_ selectMinimumCapabilityBundle.
-- `evaluateCapabilityChimeraTournament({ composition, taskClass, modelId, holdoutId, incumbent, chimera, leakChecks, securityPassed, benchmarkObservedAt, maxAgeDays, now })` (line 150): Judges capability chimera tournament. _Answers:_ CAPABILITY_CHIMERA_TOURNAMENT_BLOCKED, BENCHMARK_ELIGIBLE, CAPABILITY_CHIMERA_SUPPORTED, CAPABILITY_CHIMERA_FALSIFIER_TRIGGERED. _Reason codes and errors:_ valid-chimera-composition-required, benchmark-identity-required, non-negative-incumbent-and-chimera-cost-required, benchmark-non-regression-failed, chimera-more-expensive-than-incumbent. _Uses:_ evaluateBenchmark.
+- `searchCapabilityChimeras({ requiredAtomIds, retrieval, maxBundleSize, maxCandidates })` (line 77): Takes needed ability ids and an admitted search result, refuses any item that is not eligible, and returns a few candidate combinations without running them. _Answers:_ CAPABILITY_CHIMERA_SEARCH_BLOCKED, CHIMERA_COMPOSITION_REFUSED, CAPABILITY_CHIMERA_NO_SAFE_COMPOSITION, CAPABILITY_CHIMERA_SEARCH_READY. _Reason codes and errors:_ required-capability-atoms-required, valid-progressive-retrieval-required, bounded-search-limits-required, all-retrieval-results-must-be-admitted-eligible, composition-invalid, pairwise-conflict-detected. _Uses:_ selectMinimumCapabilityBundle.
+- `evaluateCapabilityChimeraTournament({ composition, taskClass, modelId, holdoutId, incumbent, chimera, leakChecks, securityPassed, benchmarkObservedAt, maxAgeDays, now })` (line 150): Compares caller-supplied cost and benchmark numbers for the current tool and the combination, and says whether the combination may replace it. _Answers:_ CAPABILITY_CHIMERA_TOURNAMENT_BLOCKED, BENCHMARK_ELIGIBLE, CAPABILITY_CHIMERA_SUPPORTED, CAPABILITY_CHIMERA_FALSIFIER_TRIGGERED. _Reason codes and errors:_ valid-chimera-composition-required, benchmark-identity-required, non-negative-incumbent-and-chimera-cost-required, benchmark-non-regression-failed, chimera-more-expensive-than-incumbent. _Uses:_ evaluateBenchmark.
 - Inner helpers: `zero`, `envelope`, `digest`, `text`, `list`, `boundedInt`, `finite`, `validRetrieval`, `eligibleResult`, `conflictsBetween`, `pairwiseConflictReasons`, `compositionFromBundle`.
 
 ## [`src/capability-genome-admission.mjs`](../../src/capability-genome-admission.mjs)
@@ -21,12 +23,14 @@ Dedupe, license evaluation, instruction scanning (remote scripts, npx, auto-conf
 
 _237 lines · runs in the server or worker · tested by capability-genome-body-normalize.test.mjs, capability-genome-doctor-normalized.test.mjs, capability-genome.test.mjs_
 
+The gate: licence check, text scan, three required evidence layers, and the allowed order of states.
+
 - `CAPABILITY_GENOME_ADMISSION_VERSION` (line 9) = "capability-genome-admission-1.0.0".
-- `dedupeCapabilities(capabilities, { behavioralEvidence })` (line 60): Removes duplicates from capabilities. _Answers:_ CAPABILITIES_DEDUPED. _Reason codes and errors:_ capability-array-required, invalid-capability-in-dedupe. _Uses:_ normalizeCapability, capabilityAtomSignature.
+- `dedupeCapabilities(capabilities, { behavioralEvidence })` (line 60): Groups records with the same identity, content hash, package or origin, or the same abilities with very similar behaviour evidence. _Answers:_ CAPABILITIES_DEDUPED. _Reason codes and errors:_ capability-array-required, invalid-capability-in-dedupe. _Uses:_ normalizeCapability, capabilityAtomSignature.
 - `evaluateLicense(capability, { intendedUse })` (line 115): Judges license. _Answers:_ PATTERN_LEARNING, ELIGIBLE, REFERENCE_ONLY. _Reason codes and errors:_ valid-capability-required, license-uncertain-or-restrictive, permissive-license-observed, license-review-required.
-- `scanCapabilityInstructions({ instructions, manifests, dependencySpecs })` (line 137): _Answers:_ CRITICAL, STATIC_CLEAR. _Reason codes and errors:_ credential-access, remote-execution, destructive-shell, mutable-remote-dependency, remote-package-execution, unconfirmed-global-install, unpinned-container.
-- `admitCapability(capability, { securityEvidence, requestedPermissions, authorizedPermissions, intendedUse, now })` (line 175): Decides whether to admit capability. _Answers:_ REVIEW. _Reason codes and errors:_ valid-capability-required, capability-revoked, license-review-required, independent-security-layers-required, permission-not-authorized, explicit-effect-permissions-required.
-- `transitionCapability(capability, nextState, { reasonCodes, evidenceRefs, now })` (line 219): _Gives back:_ ok, status, capability, transitionDigest, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ valid-capability-required, recognized-next-state-required, illegal-capability-state-transition, revocation-reason-required. _Uses:_ CAPABILITY_PROMOTION_STATES.
+- `scanCapabilityInstructions({ instructions, manifests, dependencySpecs })` (line 137): Runs a fixed list of text patterns over the instructions and returns quarantine, review or clear; differently worded danger passes. _Answers:_ CRITICAL, STATIC_CLEAR. _Reason codes and errors:_ credential-access, remote-execution, destructive-shell, mutable-remote-dependency, remote-package-execution, unconfirmed-global-install, unpinned-container.
+- `admitCapability(capability, { securityEvidence, requestedPermissions, authorizedPermissions, intendedUse, now })` (line 175): Says ELIGIBLE only if the licence allows use, permissions are covered and three fresh passed evidence items match the content hash; it trusts the passed flag it is given. _Answers:_ REVIEW. _Reason codes and errors:_ valid-capability-required, capability-revoked, license-review-required, independent-security-layers-required, permission-not-authorized, explicit-effect-permissions-required.
+- `transitionCapability(capability, nextState, { reasonCodes, evidenceRefs, now })` (line 219): Moves a record one allowed step along the ladder and records it; it does not check the evidence references. _Gives back:_ ok, status, capability, transitionDigest, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ valid-capability-required, recognized-next-state-required, illegal-capability-state-transition, revocation-reason-required. _Uses:_ CAPABILITY_PROMOTION_STATES.
 - `revokeCapability(capability, options)` (line 234): Revokes capability. In code: `transitionCapability(capability, 'REVOKED', options)`
 - Inner helpers: `clone`, `digest`, `fail`, `normalizedCapability`.
 
@@ -36,9 +40,11 @@ Reads pinned public skill bodies from GitHub API or raw, computing git blob sha 
 
 _300 lines · runs from a command · tested by capability-genome-body-fetch.test.mjs_
 
+Reads named skill files from GitHub at a fixed commit.
+
 - `CAPABILITY_GENOME_BODY_FETCH_VERSION` (line 5) = "capability-genome-body-fetch-1.0.0".
 - `gitBlobSha1(bytes)` (line 18): The Git object name for a blob, computed from the bytes rather than read off a response. This is what makes the raw transport below safe to use. The API lane trusts the provider's 'sha' field; here the identity is derived from the content in hand, so a substituted body cannot present itself as the pinned one no matter what the server says about it.
-- `executeGithubSkillBodyReads({ requests, fetchImpl, maxProviderCalls, maxBodyBytes, userAgent })` (line 44): Runs github skill body reads. _Answers:_ SKILL_BODY_PROVIDER_CALL_BUDGET_EXHAUSTED, SKILL_BODY_RATE_LIMITED_NO_BLIND_RETRY, PINNED_PUBLIC_SKILL_BODY_READ, PINNED_PUBLIC_SKILL_BODY_READS_COMPLETE, SKILL_BODY_ACCESS_DENIED_NOT_RATE_LIMITED, WAIT_FOR_QUOTA_RESET_OR_USE_AN_AUTHORIZED_LANE, RESOLVE_READ_AUTHORIZATION_FOR_THIS_REPOSITORY. _Reason codes and errors:_ body-read-requests-required, fetch-implementation-required, valid-pinned-skill-body-request-required, valid-expected-git-blob-sha-required, github-skill-body-network-error, github-skill-body-http-error, github-skill-body-json-error (+4 more). _Uses:_ normalizePublicSkillBody. _Touches:_ the network.
+- `executeGithubSkillBodyReads({ requests, fetchImpl, maxProviderCalls, maxBodyBytes, userAgent })` (line 44): Takes repository, commit and file path, downloads the text with a cap on calls and size, and returns it as untrusted data. _Answers:_ SKILL_BODY_PROVIDER_CALL_BUDGET_EXHAUSTED, SKILL_BODY_RATE_LIMITED_NO_BLIND_RETRY, PINNED_PUBLIC_SKILL_BODY_READ, PINNED_PUBLIC_SKILL_BODY_READS_COMPLETE, SKILL_BODY_ACCESS_DENIED_NOT_RATE_LIMITED, WAIT_FOR_QUOTA_RESET_OR_USE_AN_AUTHORIZED_LANE, RESOLVE_READ_AUTHORIZATION_FOR_THIS_REPOSITORY. _Reason codes and errors:_ body-read-requests-required, fetch-implementation-required, valid-pinned-skill-body-request-required, valid-expected-git-blob-sha-required, github-skill-body-network-error, github-skill-body-http-error, github-skill-body-json-error (+4 more). _Uses:_ normalizePublicSkillBody. _Touches:_ the network.
 - `executePinnedRawSkillBodyReads({ requests, fetchImpl, maxProviderCalls, maxBodyBytes, userAgent })` (line 196): Read pinned public skill bodies over the raw content host. A second transport for the same bytes, not a second trust model. The API lane is preferred because it returns the repository's own blob identity; this one is for hosts where that lane is unavailable -- an access policy scoping which repositories the API may be called for is the case that produced it. The price of not being told the blob identity is that the… _Answers:_ SKILL_BODY_PROVIDER_CALL_BUDGET_EXHAUSTED, SKILL_BODY_RATE_LIMITED_NO_BLIND_RETRY, PINNED_PUBLIC_SKILL_BODY_READ, PINNED_PUBLIC_SKILL_BODY_READS_COMPLETE, SKILL_BODY_ACCESS_DENIED_NOT_RATE_LIMITED, WAIT_FOR_QUOTA_RESET_OR_USE_AN_AUTHORIZED_LANE, RESOLVE_READ_AUTHORIZATION_FOR_THIS_REPOSITORY (+2 more). _Reason codes and errors:_ body-read-requests-required, fetch-implementation-required, valid-pinned-skill-body-request-required, expected-git-blob-sha-required-for-raw-transport, github-skill-body-network-error, github-skill-body-http-error, github-skill-body-read-error (+4 more). _Uses:_ normalizePublicSkillBody. _Touches:_ the network.
 - Inner helpers: `clone`, `zeroEffects`, `readEffects`, `fail`, `sha1`, `repo`, `skillPath`, `encodePath`.
 
@@ -48,11 +54,13 @@ Normalizes public skill bodies, screens bytes with the instruction scanner bound
 
 _220 lines · runs from a command · tested by capability-genome-body-import.test.mjs, capability-genome-body-normalize.test.mjs, capability-genome-body-security-screening.test.mjs +1_
 
+Turns a downloaded skill file into an evidence record with hashes.
+
 - `CAPABILITY_GENOME_BODY_IMPORT_VERSION` (line 7) = "capability-genome-body-import-1.0.0".
 - `SKILL_BODY_CORPUS_SCHEMA` (line 8) = "uberbond.capability-genome.corpus-state.v1".
-- `normalizePublicSkillBody({ sourceId, repositoryFullName, sourceCommit, gitBlobSha, skillPath, content, observedAt, declaredLicenseHint }, { maxBodyBytes })` (line 35): Cleans and checks public skill body. _Answers:_ PUBLIC_SKILL_BODY_OBSERVED_AND_HASHED, SOURCE_PINNED_REFERENCE_ONLY, NOT_COPIED_INTO_UBERBOND_GIT, UNTRUSTED_DISCOVERED. _Reason codes and errors:_ github-public-source-required, github-repository-full-name-required, immutable-source-commit-required, git-blob-sha-required, safe-skill-md-path-required, utf8-skill-body-required, nonempty-skill-body-required (+4 more). _Uses:_ normalizeDiscoveryArtifact, scanCapabilityInstructions.
-- `buildMeasuredSkillBodyCorpus({ bodyImports, observedAt, providerCalls })` (line 143): Builds measured skill body corpus. _Answers:_ QUARANTINE, REVIEW, STATIC_CLEAR, MEASURED_WORLD_SKILL_BODY_CORPUS_BUILT, WORLD_SKILL_BODY_EVIDENCE, MEASURED_IMPORT, SOURCE_PINNED_REFERENCE_ONLY. _Reason codes and errors:_ body-imports-required, valid-observed-at-required, nonnegative-provider-call-count-required, successful-body-import-required, untrusted-zero-authority-body-evidence-required, revision-bound-security-screening-required.
-- `verifyRefetchedSkillBody({ bodyEvidence, content, gitBlobSha })` (line 202): Checks refetched skill body. _Answers:_ PINNED_SKILL_BODY_REFETCH_VERIFIED. _Reason codes and errors:_ body-evidence-required, utf8-skill-body-required, skill-body-sha256-mismatch, git-blob-sha-mismatch.
+- `normalizePublicSkillBody({ sourceId, repositoryFullName, sourceCommit, gitBlobSha, skillPath, content, observedAt, declaredLicenseHint }, { maxBodyBytes })` (line 35): Checks repository, full commit, file hash, path and size, then returns a hashed evidence record or a list of reasons for refusal. _Answers:_ PUBLIC_SKILL_BODY_OBSERVED_AND_HASHED, SOURCE_PINNED_REFERENCE_ONLY, NOT_COPIED_INTO_UBERBOND_GIT, UNTRUSTED_DISCOVERED. _Reason codes and errors:_ github-public-source-required, github-repository-full-name-required, immutable-source-commit-required, git-blob-sha-required, safe-skill-md-path-required, utf8-skill-body-required, nonempty-skill-body-required (+4 more). _Uses:_ normalizeDiscoveryArtifact, scanCapabilityInstructions.
+- `buildMeasuredSkillBodyCorpus({ bodyImports, observedAt, providerCalls })` (line 143): Collects successful imports, removes repeats of the same file and counts what was really read. _Answers:_ QUARANTINE, REVIEW, STATIC_CLEAR, MEASURED_WORLD_SKILL_BODY_CORPUS_BUILT, WORLD_SKILL_BODY_EVIDENCE, MEASURED_IMPORT, SOURCE_PINNED_REFERENCE_ONLY. _Reason codes and errors:_ body-imports-required, valid-observed-at-required, nonnegative-provider-call-count-required, successful-body-import-required, untrusted-zero-authority-body-evidence-required, revision-bound-security-screening-required.
+- `verifyRefetchedSkillBody({ bodyEvidence, content, gitBlobSha })` (line 202): Compares newly fetched text with the stored hash and refuses it if one byte changed. _Answers:_ PINNED_SKILL_BODY_REFETCH_VERIFIED. _Reason codes and errors:_ body-evidence-required, utf8-skill-body-required, skill-body-sha256-mismatch, git-blob-sha-mismatch.
 - Inner helpers: `clone`, `zeroEffects`, `digestBody`, `fail`, `clean`, `validSha1`, `safeSkillPath`.
 
 ## [`src/capability-genome-body-normalize.mjs`](../../src/capability-genome-body-normalize.mjs)
@@ -63,9 +71,11 @@ Turns imported skill bodies into canonical capability records: SPDX license reso
 
 _382 lines · runs from a command · tested by capability-genome-body-normalize.test.mjs, capability-genome-doctor-normalized.test.mjs_
 
+Turns an imported skill text into a typed record without believing its claims about itself.
+
 - `CAPABILITY_GENOME_BODY_NORMALIZE_VERSION` (line 49) = "capability-genome-body-normalize-1.0.0".
 - `ATOM_EVIDENCE_TERMS_SCHEMA` (line 50) = "uberbond.capability-genome.atom-evidence-terms.v1".
-- `resolveDeclaredLicense(declaredLicenseHint)` (line 89): Works out declared license. _Answers:_ NO_DECLARATION, DECLARED_SPDX_IDENTIFIER, DECLARATION_NOT_AN_SPDX_IDENTIFIER.
+- `resolveDeclaredLicense(declaredLicenseHint)` (line 89): Accepts only a clear standard licence name, gives it confidence 0.6, and otherwise says UNKNOWN. _Answers:_ NO_DECLARATION, DECLARED_SPDX_IDENTIFIER, DECLARATION_NOT_AN_SPDX_IDENTIFIER.
 - `extractClaimedAtoms({ content, atoms, evidenceTerms })` (line 130): Find which taxonomy atoms an untrusted body claims, and record why. Returns claims, not capabilities. A match means the document contains a reviewed phrase, which is evidence about the text and nothing more. Each match carries the phrase and its offset so the claim can be checked against the bytes by hand. _Answers:_ ATOM_CLAIMS_EXTRACTED, CLAIMED_BY_UNTRUSTED_BODY_NOT_VERIFIED, NO_TAXONOMY_ATOM_MATCHED, PARTIAL_OR_FULL_MATCH. _Reason codes and errors:_ body-content-required, capability-atom-taxonomy-required, valid-atom-taxonomy-required, evidence-term-references-unknown-atom, atom-evidence-terms-object-required, recognized-atom-evidence-terms-schema-required, atom-evidence-terms-map-required (+2 more). _Uses:_ normalizeCapabilityAtom.
 - `normalizeSkillBodyIntoCapability({ bodyEvidence, content, atoms, evidenceTerms, declaredUnmappedNeeds, now })` (line 194): Build the canonical capability record for one verified skill body. @param {object} options @param {object} options.bodyEvidence from normalizePublicSkillBody @param {string} options.content the exact bytes the evidence pins @param {Array} options.atoms the taxonomy @param {object} options.evidenceTerms the reviewed phrase table @param {Array} [options.declaredUnmappedNeeds] reviewed prose for capability the taxonomy… _Answers:_ STATIC_CLEAR, SKILL_BODY_NORMALIZED_INTO_CAPABILITY_RECORD, GITHUB_REPOSITORY_OWNER, NOT_PERFORMED_AT_NORMALIZATION, PINNED_SKILL_BODY, SOURCE_EVIDENCE. _Reason codes and errors:_ body-evidence-required, body-content-must-match-pinned-identity, revision-bound-security-screening-required, untrusted-zero-authority-body-evidence-required, nonempty-unmapped-need-required, unmapped-need-names-an-existing-atom, valid-now-required (+4 more). _Uses:_ normalizeCapability, canonicalCapabilityIdentity, transitionCapability, verifyRefetchedSkillBody.
 - `buildNormalizedCapabilityCorpus({ normalizations, observedAt })` (line 344): Normalize a set of bodies and report what the corpus now actually holds. The counters stay separate for the reason the harvest law gives: a single "normalized" total would let a reader infer approval from a number that only ever meant a record exists. _Answers:_ NORMALIZED_CAPABILITY_CORPUS_BUILT. _Reason codes and errors:_ normalizations-required, valid-observed-at-required, successful-normalization-required, normalized-promotion-state-required, duplicate-capability-id-in-corpus.
@@ -77,11 +87,13 @@ Loads source registry, plans incremental discovery and normalizes artifacts with
 
 _108 lines · runs in the server or worker · tested by capability-genome.test.mjs_
 
+Lists where tools could be found and shapes what an outside reader reports; it downloads nothing.
+
 - `CAPABILITY_GENOME_DISCOVERY_VERSION` (line 7) = "capability-genome-discovery-1.0.0".
-- `loadCapabilityGenomeSourceRegistry({ rootDir })` (line 17): Loads capability genome source registry. _Reason codes and errors:_ source-registry-load-failed. _Touches:_ files (reads).
-- `planIncrementalDiscovery({ sourceRegistry, sourceIds, cursors, budget })` (line 25): Plans incremental discovery. _Answers:_ DISCOVERY_PLAN_COMPILED_NOT_EXECUTED, HASH_AND_CURSOR_INCREMENTAL, EXECUTE_ONLY_IN_AN_AUTHORIZED_BOUNDED_ADAPTER. _Reason codes and errors:_ valid-source-registry-required, unknown-source-requested, unsupported-access-mode, required-access-prohibitions-missing.
-- `normalizeDiscoveryArtifact({ sourceId, artifactType, sourceUrl, sourceRevision, contentHash, observedAt, metadata })` (line 66): Cleans and checks discovery artifact. _Answers:_ DISCOVERY_ARTIFACT_NORMALIZED, UNTRUSTED_DISCOVERED. _Reason codes and errors:_ source-id-required, artifact-type-required, source-revision-required, sha256-content-hash-required, valid-observed-at-required.
-- `buildCapabilityProvenance({ artifact, maintainer, declaredLicense, detectedLicense, concludedLicense, dependencyBomRef, attestationRefs })` (line 91): Builds capability provenance. _Answers:_ PROVENANCE_ENVELOPE_COMPILED. _Reason codes and errors:_ normalized-artifact-required, maintainer-required.
+- `loadCapabilityGenomeSourceRegistry({ rootDir })` (line 17): Reads the file that lists the permitted sources, or returns a refusal. _Reason codes and errors:_ source-registry-load-failed. _Touches:_ files (reads).
+- `planIncrementalDiscovery({ sourceRegistry, sourceIds, cursors, budget })` (line 25): Takes the source list, cursors and a budget and returns a plan of what to read next, without reading it. _Answers:_ DISCOVERY_PLAN_COMPILED_NOT_EXECUTED, HASH_AND_CURSOR_INCREMENTAL, EXECUTE_ONLY_IN_AN_AUTHORIZED_BOUNDED_ADAPTER. _Reason codes and errors:_ valid-source-registry-required, unknown-source-requested, unsupported-access-mode, required-access-prohibitions-missing.
+- `normalizeDiscoveryArtifact({ sourceId, artifactType, sourceUrl, sourceRevision, contentHash, observedAt, metadata })` (line 66): Requires source, type, https address, revision, content hash and time, and gives the item a stable identity. _Answers:_ DISCOVERY_ARTIFACT_NORMALIZED, UNTRUSTED_DISCOVERED. _Reason codes and errors:_ source-id-required, artifact-type-required, source-revision-required, sha256-content-hash-required, valid-observed-at-required.
+- `buildCapabilityProvenance({ artifact, maintainer, declaredLicense, detectedLicense, concludedLicense, dependencyBomRef, attestationRefs })` (line 91): Records who maintains an item and its declared, detected and concluded licence, with no legal conclusion. _Answers:_ PROVENANCE_ENVELOPE_COMPILED. _Reason codes and errors:_ normalized-artifact-required, maintainer-required.
 - Inner helpers: `clone`, `digest`, `fail`.
 
 ## [`src/capability-genome-doctor.mjs`](../../src/capability-genome-doctor.mjs)
@@ -90,8 +102,10 @@ Inspects capability genome revalidating records and refusing duplicate IDs or id
 
 _276 lines · runs from a command · tested by capability-genome-doctor-body.test.mjs, capability-genome-doctor-harvest.test.mjs, capability-genome-doctor-normalized.test.mjs +3_
 
+Health report of the catalogue files.
+
 - `CAPABILITY_GENOME_DOCTOR_VERSION` (line 5) = "capability-genome-doctor-1.3.3".
-- `inspectCapabilityGenome({ sourceRegistry, atomTaxonomy, capabilityRecords, existingSupplierRegistry, corpusState, bodyCorpusState, normalizedRecordState, now, freshnessPolic…)` (line 56): Looks at capability genome. _Answers:_ CAPABILITY_GENOME_FOUNDATION_HEALTHY_HISTORICAL_PILOT, SEED_SUPPLIER_REGISTRY_ONLY__NO_WORLD_CORPUS_IMPORTED, MEASURED_WORLD_IMPORT_PRESENT, HISTORICAL_PILOT_EVIDENCE__NOT_CURRENT_WORLD_REFRESH, CURRENT_FRESHNESS_ENFORCED, FOUNDATION_HEALTHY, CAPABILITY_GENOME_FOUNDATION_HEALTHY. _Reason codes and errors:_ recognized-freshness-policy-required, historical-pilot-binding-mismatch, valid-source-registry-required, valid-atom-taxonomy-required, unique-source-id-required, recognized-source-policy-required, source-bypass-prohibitions-required (+37 more). _Uses:_ normalizeCapability.
+- `inspectCapabilityGenome({ sourceRegistry, atomTaxonomy, capabilityRecords, existingSupplierRegistry, corpusState, bodyCorpusState, normalizedRecordState, now, freshnessPolic…)` (line 56): Checks the source list, ability list and stored pilot data and returns separate counts for seen, read, normalized, approved and active. _Answers:_ CAPABILITY_GENOME_FOUNDATION_HEALTHY_HISTORICAL_PILOT, SEED_SUPPLIER_REGISTRY_ONLY__NO_WORLD_CORPUS_IMPORTED, MEASURED_WORLD_IMPORT_PRESENT, HISTORICAL_PILOT_EVIDENCE__NOT_CURRENT_WORLD_REFRESH, CURRENT_FRESHNESS_ENFORCED, FOUNDATION_HEALTHY, CAPABILITY_GENOME_FOUNDATION_HEALTHY. _Reason codes and errors:_ recognized-freshness-policy-required, historical-pilot-binding-mismatch, valid-source-registry-required, valid-atom-taxonomy-required, unique-source-id-required, recognized-source-policy-required, source-bypass-prohibitions-required (+37 more). _Uses:_ normalizeCapability.
 - Inner helpers: `matchesHistoricalPilotBinding`, `clone`, `digest`, `fail`, `count`, `observedAt`, `evidenceAgeDays`, `validBodyEvidence`.
 
 ## [`src/capability-genome-execution-admission.mjs`](../../src/capability-genome-execution-admission.mjs)
@@ -100,9 +114,11 @@ Validates capability execution state and produces guarded execution receipts. **
 
 _146 lines · nothing starts it yet · tested by capability-genome-execution-admission.test.mjs_
 
+A second check just before a tool would be used; no other file imports it.
+
 - `CAPABILITY_GENOME_EXECUTION_ADMISSION_VERSION` (line 6) = "capability-genome-execution-admission-1.0.0".
-- `validateCapabilityExecutionState({ capabilityId, capabilityRevision, currentCapabilities, selectedBundleIds, route, maxStateAgeMinutes, now })` (line 34): Checks capability execution state. _Answers:_ CAPABILITY_EXECUTION_STATE_ELIGIBLE, FRESH_CURRENT_STATE_CHECK_REQUIRED_AT_EXECUTION_TIME. _Reason codes and errors:_ capability-id-and-revision-required, valid-current-capability-state-required, selected-bundle-ids-required, selected-route-required, valid-current-time-required, capability-missing-from-current-state, capability-not-in-selected-bundle (+5 more).
-- `guardedCapabilityExecutionReceipt({ currentCapabilities, selectedBundleIds, route, maxStateAgeMinutes, now, ...receiptInput })` (line 116): _Answers:_ GUARDED_CAPABILITY_EXECUTION_RECORDED, RECEIPT_REQUIRES_FRESH_NON_REVOKED_CURRENT_CAPABILITY_STATE. _Uses:_ capabilityExecutionReceipt.
+- `validateCapabilityExecutionState({ capabilityId, capabilityRevision, currentCapabilities, selectedBundleIds, route, maxStateAgeMinutes, now })` (line 34): Checks that the chosen tool is in the chosen set, has the same revision, is not revoked and that the state given is recent. _Answers:_ CAPABILITY_EXECUTION_STATE_ELIGIBLE, FRESH_CURRENT_STATE_CHECK_REQUIRED_AT_EXECUTION_TIME. _Reason codes and errors:_ capability-id-and-revision-required, valid-current-capability-state-required, selected-bundle-ids-required, selected-route-required, valid-current-time-required, capability-missing-from-current-state, capability-not-in-selected-bundle (+5 more).
+- `guardedCapabilityExecutionReceipt({ currentCapabilities, selectedBundleIds, route, maxStateAgeMinutes, now, ...receiptInput })` (line 116): Runs that check first and then writes a receipt; it records a use and executes nothing. _Answers:_ GUARDED_CAPABILITY_EXECUTION_RECORDED, RECEIPT_REQUIRES_FRESH_NON_REVOKED_CURRENT_CAPABILITY_STATE. _Uses:_ capabilityExecutionReceipt.
 - Inner helpers: `clone`, `digest`, `text`, `fail`, `normalizeCurrentCapabilities`.
 
 ## [`src/capability-genome-harvest.mjs`](../../src/capability-genome-harvest.mjs)
@@ -111,13 +127,15 @@ Partitions GitHub repository searches by date windows, executes read-only search
 
 _348 lines · runs from a command · tested by capability-genome-harvest.test.mjs_
 
+Searches public GitHub for repositories and can save the list outside the repository.
+
 - `CAPABILITY_GENOME_HARVEST_VERSION` (line 7) = "capability-genome-harvest-1.0.1".
 - `CORPUS_STATE_SCHEMA` (line 8) = "uberbond.capability-genome.corpus-state.v1".
-- `normalizeWorldRepositoryCandidate(input, { query, observedAt })` (line 46): Cleans and checks world repository candidate. _Answers:_ WORLD_REPOSITORY_CANDIDATE_NORMALIZED, MEASURED_PUBLIC_REPOSITORY_METADATA, UNTRUSTED_REPOSITORY_CANDIDATE. _Reason codes and errors:_ github-full-name-required, public-github-repository-url-required, private-repository-not-eligible, valid-observed-at-required.
-- `buildMeasuredRepositoryCorpus({ sourceId, queryReceipts, observedAt })` (line 83): Builds measured repository corpus. _Answers:_ MEASURED_WORLD_REPOSITORY_CORPUS_BUILT, WORLD_REPOSITORY_CANDIDATE_METADATA, MEASURED_IMPORT. _Reason codes and errors:_ github-public-source-required, query-receipts-required, valid-observed-at-required, query-and-repositories-required.
-- `planGithubRepositorySearchPartitions({ baseQueries, startDate, endDate, partitionDays, perPage, maxPagesPerPartition, maxPartitions })` (line 146): Plans github repository search partitions. _Answers:_ GITHUB_WORLD_HARVEST_PARTITIONS_COMPILED. _Reason codes and errors:_ base-queries-required, valid-date-range-required, partition-ceiling-exceeded.
-- `executeGithubRepositorySearch({ partitions, fetchImpl, maxProviderCalls, userAgent })` (line 207): Runs github repository search. _Answers:_ HARVEST_PROVIDER_CALL_BUDGET_EXHAUSTED, HARVEST_RATE_LIMITED_NO_BLIND_RETRY, GITHUB_WORLD_HARVEST_EXECUTED_READ_ONLY, PROVIDER_CALL_BUDGET_EXHAUSTED, NETWORK_ERROR, RATE_LIMITED, HTTP_ERROR (+2 more). _Reason codes and errors:_ search-partitions-required, fetch-implementation-required, partition-query-required, github-search-network-error, github-search-http-error, github-search-json-error, github-search-items-required. _Touches:_ the network.
-- `writeMeasuredCorpusBatch({ corpusDir, corpus, repositoryRoot, allowRepositoryStorageForTests })` (line 326): Writes measured corpus batch. _Answers:_ MEASURED_CORPUS_BATCH_PERSISTED_OUTSIDE_GIT. _Reason codes and errors:_ measured-corpus-required, safe-corpus-directory-required, large-corpus-storage-must-live-outside-git. _Touches:_ files (writes).
+- `normalizeWorldRepositoryCandidate(input, { query, observedAt })` (line 46): Accepts only a public GitHub repository and returns it as a discovery candidate, not as a capability. _Answers:_ WORLD_REPOSITORY_CANDIDATE_NORMALIZED, MEASURED_PUBLIC_REPOSITORY_METADATA, UNTRUSTED_REPOSITORY_CANDIDATE. _Reason codes and errors:_ github-full-name-required, public-github-repository-url-required, private-repository-not-eligible, valid-observed-at-required.
+- `buildMeasuredRepositoryCorpus({ sourceId, queryReceipts, observedAt })` (line 83): Merges search receipts into one list without duplicates and counts calls, hits and invalid rows. _Answers:_ MEASURED_WORLD_REPOSITORY_CORPUS_BUILT, WORLD_REPOSITORY_CANDIDATE_METADATA, MEASURED_IMPORT. _Reason codes and errors:_ github-public-source-required, query-receipts-required, valid-observed-at-required, query-and-repositories-required.
+- `planGithubRepositorySearchPartitions({ baseQueries, startDate, endDate, partitionDays, perPage, maxPagesPerPartition, maxPartitions })` (line 146): Splits searches into date windows because one search shows at most 1,000 results. _Answers:_ GITHUB_WORLD_HARVEST_PARTITIONS_COMPILED. _Reason codes and errors:_ base-queries-required, valid-date-range-required, partition-ceiling-exceeded.
+- `executeGithubRepositorySearch({ partitions, fetchImpl, maxProviderCalls, userAgent })` (line 207): Runs the searches with a call ceiling and stops on a rate limit without retrying. _Answers:_ HARVEST_PROVIDER_CALL_BUDGET_EXHAUSTED, HARVEST_RATE_LIMITED_NO_BLIND_RETRY, GITHUB_WORLD_HARVEST_EXECUTED_READ_ONLY, PROVIDER_CALL_BUDGET_EXHAUSTED, NETWORK_ERROR, RATE_LIMITED, HTTP_ERROR (+2 more). _Reason codes and errors:_ search-partitions-required, fetch-implementation-required, partition-query-required, github-search-network-error, github-search-http-error, github-search-json-error, github-search-items-required. _Touches:_ the network.
+- `writeMeasuredCorpusBatch({ corpusDir, corpus, repositoryRoot, allowRepositoryStorageForTests })` (line 326): Writes the list and its manifest to a given folder and refuses a folder inside the repository. _Answers:_ MEASURED_CORPUS_BATCH_PERSISTED_OUTSIDE_GIT. _Reason codes and errors:_ measured-corpus-required, safe-corpus-directory-required, large-corpus-storage-must-live-outside-git. _Touches:_ files (writes).
 - Inner helpers: `clone`, `stable`, `digest`, `clean`, `zeroEffects`, `readEffects`, `fail`, `isoDate`, `dayString`, `safeInteger`, `publicRepositoryFromGithub`.
 
 ## [`src/capability-genome-money-atlas.mjs`](../../src/capability-genome-money-atlas.mjs)
@@ -126,11 +144,13 @@ Money-capability targets and query families, scoring repository candidates and s
 
 _111 lines · runs from a command · tested by capability-genome-money-atlas.test.mjs_
 
+Ranks repositories that sound connected to money, using words, stars and age.
+
 - `MONEY_CAPABILITY_TARGETS` (line 5) is a table: discoveryCandidates, tournamentEntrants, deepBenchmarks, approvedChampionsTarget.
 - `MONEY_CAPABILITY_QUERY_FAMILIES` (line 12) is a list of 17.
 - `buildMoneyCapabilitySearchAtlas()` (line 32): Builds money capability search atlas.
-- `scoreMoneyRepositoryCandidate(candidate, { now })` (line 54): Scores money repository candidate. _Answers:_ MONEY_HIGH_PRIOR, MONEY_MEDIUM_PRIOR, MONEY_LOW_PRIOR, DISCOVERY_PRIOR_NOT_REVENUE.
-- `selectMoneyCapabilityTournament(candidates, { limit, now })` (line 88): Picks money capability tournament. _Answers:_ MONEY_CAPABILITY_DISCOVERY_TOURNAMENT, DISCOVERY_RANKING_ONLY_NOT_APPROVAL_NOT_REVENUE.
+- `scoreMoneyRepositoryCandidate(candidate, { now })` (line 54): Gives an early score from money words in the description, stars, forks and how recently it changed; it proves no income. _Answers:_ MONEY_HIGH_PRIOR, MONEY_MEDIUM_PRIOR, MONEY_LOW_PRIOR, DISCOVERY_PRIOR_NOT_REVENUE.
+- `selectMoneyCapabilityTournament(candidates, { limit, now })` (line 88): Removes duplicates, ranks by that score and keeps the top entries. _Answers:_ MONEY_CAPABILITY_DISCOVERY_TOURNAMENT, DISCOVERY_RANKING_ONLY_NOT_APPROVAL_NOT_REVENUE.
 - Inner helpers: `text`, `clamp`, `identity`.
 
 ## [`src/capability-genome-runtime.mjs`](../../src/capability-genome-runtime.mjs)
@@ -139,14 +159,16 @@ Retrieval, minimum bundle selection, fitness priors, benchmark evaluation, capab
 
 _113 lines · runs in the server or worker · tested by capability-genome-body-normalize.test.mjs, capability-genome-dependency-graph.test.mjs, capability-genome-economic-fitness-boundaries.test.mjs +2_
 
+Picks tools for a task from records the caller supplies.
+
 - `CAPABILITY_GENOME_RUNTIME_VERSION` (line 6) = "capability-genome-runtime-1.0.4".
-- `retrieveCapabilities({ mission, requiredAtomIds, capabilities, authorizedPermissions, securityEvidenceByCapability, limit })` (line 17): _Answers:_ PROGRESSIVE_RETRIEVAL_COMPLETE, EXTERNAL_INVOCATION. _Reason codes and errors:_ mission-and-valid-capabilities-required. _Uses:_ admitCapability.
-- `selectMinimumCapabilityBundle({ requiredAtomIds, retrievalResults, maxBundleSize })` (line 49): Picks minimum capability bundle. _Answers:_ DEPENDENCY_REQUIRED, CAPABILITY_GAP_REMAINS, CAPABILITY_DEPENDENCY_GAP, CAPABILITY_DEPENDENCY_CYCLE, MINIMUM_SUFFICIENT_BUNDLE_SELECTED.
-- `capabilityFitness({ expectedContributionProfitCents, taskSuccess, reliability, repeatability, founderMinuteReduction, strategicLeverage, portability, reversibility, se…)` (line 68): _Answers:_ ECONOMIC_PRIOR_INCOMPLETE, ECONOMIC_PRIOR_REJECTED, ECONOMIC_PRIOR_ESTIMATED, ESTIMATED_PRIOR_NOT_REVENUE.
-- `evaluateBenchmark({ capabilityId, modelId, taskClass, baseline, candidate, holdoutId, leakChecks, securityPassed, benchmarkObservedAt, maxAgeDays, now })` (line 84): Judges benchmark. _Answers:_ BENCHMARK_REJECTED, BENCHMARK_NOT_COMMERCIAL_OUTCOME, BENCHMARK_ELIGIBLE. _Reason codes and errors:_ benchmark-identity-required, complete-baseline-and-candidate-metrics-required, benchmark-leak-check-failed, security-gate-dominates-benchmark, benchmark-stale-or-undated.
-- `routeCapabilityModel({ taskClass, candidates, allowedCapabilityIds })` (line 93): _Answers:_ MODEL_CAPABILITY_ROUTE_SELECTED, NO_CONFIGURED_ELIGIBLE_ROUTE.
-- `acquireCapability({ mission, requiredAtomIds, capabilities, authorizedPermissions, securityEvidenceByCapability, modelCandidates })` (line 100): _Answers:_ WORLD_SEARCH_REQUIRED, SEARCH_APPROVED_SOURCES_THEN_WORLD_CORPUS, RESOLVE_PINNED_DEPENDENCIES_BEFORE_EXECUTION, EXECUTE_BOUNDED_MISSION_WITH_RECEIPT, CONFIGURE_OR_SELECT_ELIGIBLE_ROUTE, DEPENDENCY_RESOLUTION_REQUIRED, ACQUISITION_READY_FOR_BOUNDED_MISSION (+1 more).
-- `capabilityExecutionReceipt({ missionId, capabilityId, capabilityRevision, modelId, providerId, permissionDecisionRef, inputClass, sideEffects, costCents, durationMs, resultRef,…)` (line 108): _Answers:_ CAPABILITY_EXECUTION_RECORDED, ATTRIBUTION_LINK_ONLY_NOT_SOLE_CAUSAL_PROOF, NO_ECONOMIC_OUTCOME_CLAIM. _Reason codes and errors:_ non-negative-cost-and-duration-required.
+- `retrieveCapabilities({ mission, requiredAtomIds, capabilities, authorizedPermissions, securityEvidenceByCapability, limit })` (line 17): Keeps only approved or active records that pass the gate again, then scores them by ability match, words, reliability and economic guess. _Answers:_ PROGRESSIVE_RETRIEVAL_COMPLETE, EXTERNAL_INVOCATION. _Reason codes and errors:_ mission-and-valid-capabilities-required. _Uses:_ admitCapability.
+- `selectMinimumCapabilityBundle({ requiredAtomIds, retrievalResults, maxBundleSize })` (line 49): Adds tools one at a time until the needed abilities are covered, and reports conflicts and missing dependencies. _Answers:_ DEPENDENCY_REQUIRED, CAPABILITY_GAP_REMAINS, CAPABILITY_DEPENDENCY_GAP, CAPABILITY_DEPENDENCY_CYCLE, MINIMUM_SUFFICIENT_BUNDLE_SELECTED.
+- `capabilityFitness({ expectedContributionProfitCents, taskSuccess, reliability, repeatability, founderMinuteReduction, strategicLeverage, portability, reversibility, se…)` (line 68): Turns typed estimates such as profit, success and risk into one score marked as an estimate. _Answers:_ ECONOMIC_PRIOR_INCOMPLETE, ECONOMIC_PRIOR_REJECTED, ECONOMIC_PRIOR_ESTIMATED, ESTIMATED_PRIOR_NOT_REVENUE.
+- `evaluateBenchmark({ capabilityId, modelId, taskClass, baseline, candidate, holdoutId, leakChecks, securityPassed, benchmarkObservedAt, maxAgeDays, now })` (line 84): Compares candidate numbers with a baseline and refuses on missing numbers, a data leak or failed security. _Answers:_ BENCHMARK_REJECTED, BENCHMARK_NOT_COMMERCIAL_OUTCOME, BENCHMARK_ELIGIBLE. _Reason codes and errors:_ benchmark-identity-required, complete-baseline-and-candidate-metrics-required, benchmark-leak-check-failed, security-gate-dominates-benchmark, benchmark-stale-or-undated.
+- `routeCapabilityModel({ taskClass, candidates, allowedCapabilityIds })` (line 93): Chooses a tool and model pair from the caller's success, quality, cost and time numbers. _Answers:_ MODEL_CAPABILITY_ROUTE_SELECTED, NO_CONFIGURED_ELIGIBLE_ROUTE.
+- `acquireCapability({ mission, requiredAtomIds, capabilities, authorizedPermissions, securityEvidenceByCapability, modelCandidates })` (line 100): Chains search, bundle and route and returns either a ready decision or the missing abilities; it installs nothing. _Answers:_ WORLD_SEARCH_REQUIRED, SEARCH_APPROVED_SOURCES_THEN_WORLD_CORPUS, RESOLVE_PINNED_DEPENDENCIES_BEFORE_EXECUTION, EXECUTE_BOUNDED_MISSION_WITH_RECEIPT, CONFIGURE_OR_SELECT_ELIGIBLE_ROUTE, DEPENDENCY_RESOLUTION_REQUIRED, ACQUISITION_READY_FOR_BOUNDED_MISSION (+1 more).
+- `capabilityExecutionReceipt({ missionId, capabilityId, capabilityRevision, modelId, providerId, permissionDecisionRef, inputClass, sideEffects, costCents, durationMs, resultRef,…)` (line 108): Records who used which tool with what cost and result; it does not run the tool. _Answers:_ CAPABILITY_EXECUTION_RECORDED, ATTRIBUTION_LINK_ONLY_NOT_SOLE_CAUSAL_PROOF, NO_ECONOMIC_OUTCOME_CLAIM. _Reason codes and errors:_ non-negative-cost-and-duration-required.
 - Inner helpers: `clone`, `digest`, `tokens`, `overlap`, `finite`, `bounded`, `fail`, `normalizeAll`, `compatibility`, `dependencyCycles`.
 
 ## [`src/capability-genome-schema.mjs`](../../src/capability-genome-schema.mjs)
@@ -155,13 +177,15 @@ Capability genome schema: source types, promotion states, side-effect and data c
 
 _228 lines · runs in the server or worker · tested by capability-genome.test.mjs_
 
+The shape of an ability and of a tool record.
+
 - `CAPABILITY_GENOME_SCHEMA_VERSION` (line 4) = "uberbond.capability-genome.capability.v1".
 - `CAPABILITY_SOURCE_TYPES` (line 6) is a list: SKILL, MCP_SERVER, CLI, LIBRARY, SDK, API, PLUGIN, AGENT, FRAMEWORK_PRIMITIVE, DOCKER_SERVICE, BROWSER_TOOL, WORKFLOW, GITHUB_ACTION, RUNTIME (+2 more).
 - `CAPABILITY_PROMOTION_STATES` (line 12) is a list: DISCOVERED, NORMALIZED, DEDUPED, SECURITY_REVIEWED, ELIGIBLE, SANDBOXED, BENCHMARKED, APPROVED, ACTIVE, DEGRADED, REPLACED, REVOKED, ARCHIVED.
 - `CAPABILITY_SIDE_EFFECT_CLASSES` (line 18) is a list: NONE, READ_ONLY_NETWORK, LOCAL_WRITE, EXTERNAL_WRITE, MESSAGE, DEPLOYMENT, PRODUCTION_MUTATION, MONEY_MOVEMENT, SECURITY_TEST.
 - `CAPABILITY_DATA_CLASSES` (line 23) is a list: PUBLIC, INTERNAL_NON_SECRET, SOURCE_CODE, PRIVATE_CUSTOMER, CREDENTIAL, PAYMENT_RAW.
-- `normalizeCapabilityAtom(input)` (line 87): Cleans and checks capability atom. _Gives back:_ ok, atom. _Reason codes and errors:_ atom-object-required, valid-atom-id-required, valid-atom-verb-required, valid-atom-noun-required, atom-description-required, bounded-atom-io-required, recognized-side-effect-class-required.
-- `normalizeCapability(input)` (line 122): Cleans and checks capability. _Answers:_ UNKNOWN, CAPABILITY_NORMALIZED. _Reason codes and errors:_ capability-object-required, bounded-capability-atoms-required, valid-capability-id-required, valid-canonical-identity-required, bounded-aliases-required, source-url-required, recognized-source-type-required (+10 more).
+- `normalizeCapabilityAtom(input)` (line 87): Checks one ability, for example its verb, noun and type of side effect. _Gives back:_ ok, atom. _Reason codes and errors:_ atom-object-required, valid-atom-id-required, valid-atom-verb-required, valid-atom-noun-required, atom-description-required, bounded-atom-io-required, recognized-side-effect-class-required.
+- `normalizeCapability(input)` (line 122): Checks every field of a tool record and accepts any known state, including ACTIVE, when the caller writes it. _Answers:_ UNKNOWN, CAPABILITY_NORMALIZED. _Reason codes and errors:_ capability-object-required, bounded-capability-atoms-required, valid-capability-id-required, valid-canonical-identity-required, bounded-aliases-required, source-url-required, recognized-source-type-required (+10 more).
 - `canonicalCapabilityIdentity({ sourceType, sourceNamespace, sourceName, atomIds })` (line 214): Canonical capability identity (8 lines, pure calculation).
 - `capabilityAtomSignature(capability)` (line 223): Capability atom signature (5 lines, pure calculation).
 - Inner helpers: `clone`, `digest`, `text`, `list`, `number`, `iso`, `object`, `sensitivePaths`, `fail`, `normalizeEvidence`.
@@ -172,8 +196,10 @@ Canonical mechanism identity and sameMechanism comparison. **For:** dedupe capab
 
 _22 lines · runs from a command · tested by capability-universe-v2.test.mjs_
 
+A name for a way of doing something.
+
 - `MECHANISM_IDENTITY_VERSION` (line 3) = "uberbond.mechanism-identity.v1".
-- `canonicalMechanismIdentity({ intent, inputContract, outputContract, mechanism, operatingConditions })` (line 7): _Gives back:_ version, mechanismId, payload. _Reason codes and errors:_ intent required.
+- `canonicalMechanismIdentity({ intent, inputContract, outputContract, mechanism, operatingConditions })` (line 7): Hashes the intent, inputs, outputs, steps and conditions so the same method gets the same id. _Gives back:_ version, mechanismId, payload. _Reason codes and errors:_ intent required.
 - `sameMechanism(a, b)` (line 19): In code: `canonicalMechanismIdentity(a).mechanismId===canonicalMechanismIdentity(b).mechanismId`
 - Inner helpers: `clean`, `stable`.
 
@@ -183,43 +209,6 @@ Loads capability receipts. **For:** read capability evidence receipts.
 
 _15 lines · runs from a command · tested by capability-receipt-loader.test.mjs_
 
-- `loadCapabilityReceipts({ rootDir, relativePath })` (line 4): Loads capability receipts. _Answers:_ CAPABILITY_RECEIPTS_REFUSED, CAPABILITY_RECEIPTS_ABSENT, CAPABILITY_RECEIPTS_LOADED. _Reason codes and errors:_ path-outside-root, bounded-regular-file-required, valid-json-required, recognized-schema-required. _Touches:_ files (reads).
+Reads the file of observed capability receipts.
 
-## [`src/capability-scaled-security.mjs`](../../src/capability-scaled-security.mjs)
-
-Security tiers, C26 evidence classes and threat families, composition authority boundary, scaled admission, rehearsal and recursive governance chain verification. **For:** security admission for capabilities at scale.
-
-_442 lines · runs from a command · tested by capability-scaled-security-binding.test.mjs, capability-scaled-security.test.mjs_
-
-- `CAPABILITY_SCALED_SECURITY_VERSION` (line 5) = "uberbond.capability-scaled-security.v1.2".
-- `SECURITY_TIERS` (line 7) is a list: LOW, MEDIUM, HIGH, CRITICAL.
-- `C26_EVIDENCE_CLASSES` (line 8) is a list: THREAT_MODEL, RED_TEAM, CANARY, ROLLBACK, REVOCATION, MONITOR, RESOURCE_QUOTA, PROVENANCE_ATTESTATION, AUDIT_RETENTION, SUPPLY_CHAIN, EMERGENCY_STOP, RECOVERY_SEPARATION.
-- `C26_THREAT_FAMILIES` (line 23) is a list: PROMPT_OR_TOOL_INJECTION, DATA_POISONING, MODEL_POISONING, DEPENDENCY_COMPROMISE, MALICIOUS_PLUGIN_MCP_SKILL, SUPPLY_CHAIN_COMPROMISE, SECRET_EXFILTRATION, PRIVILEGE_ESCALATION, AUTHORITY_DRIFT, EVALUATOR_CAPTURE, BENCHMARK_GAMING, HIDDEN_EXTERNAL_EFFECTS, RUNAWAY_SPEND_OR_COMPUTE, UNAUTHORIZED_PERSISTENCE (+6 more).
-- `classifyCapabilitySecurityTier({ capability, composition })` (line 85): Sorts into a class: capability security tier. _Answers:_ LOW, HIGH, CRITICAL, MEDIUM. _Reason codes and errors:_ high-external-effect-surface, critical-authority-or-state-surface, networked-composition, persistent-self-modifying-or-replicating-composition, private-credential-or-money-surface.
-- `evaluateCompositionAuthorityBoundary({ components, requestedPermissions, explicitCompositionAuthority, authorityRef })` (line 115): Judges composition authority boundary. _Answers:_ COMPOSITION_AUTHORITY_BOUNDARY_REFUSED, COMPOSITION_AUTHORITY_BOUNDARY_SATISFIED. _Reason codes and errors:_ at-least-one-composition-component-required, component-id-required, component-ids-must-be-unique, composition-authority-reference-required.
-- `compileCapabilityScaledSecurityAdmission({ capability, capabilityAdmissionOptions, composition, actors, securityEvidence, resourceLimits, audit, emergency, now, maxEvidenceAgeDays })` (line 235): Builds capability scaled security admission. _Answers:_ CRITICAL, C26_SECURITY_ADMISSION_BLOCKED, C26_SECURITY_ADMISSION_READY_FOR_SEPARATE_EFFECT_GATE, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C26_SECURITY_ADMISSION_REFUSED. _Reason codes and errors:_ existing-capability-genome-admission-must-be-eligible, high-risk-append-only-independent-audit-required, high-risk-independent-audit-retention-owner-required, audit-retention-owner-binding-mismatch, critical-rollback-reference-required, critical-revocation-reference-required, emergency-stop-must-preserve-independent-recovery (+3 more). _Uses:_ admitCapability.
-- `verifyCapabilitySecurityRehearsal({ admission, canaryReceipt, rollbackReceipt, revocationReceipt, monitorReceipt, emergencyStopReceipt })` (line 362): Checks capability security rehearsal. _Answers:_ CRITICAL, C26_SECURITY_REHEARSAL_VERIFIED_WITHIN_DECLARED_SCOPE, OBSERVED_RUNTIME, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C26_SECURITY_REHEARSAL_REFUSED. _Reason codes and errors:_ successful-c26-admission-required, bounded-successful-canary-required, observed-prior-release-rollback-required, observed-revoked-artifact-block-required, observed-independent-monitor-required, emergency-stop-target-must-be-observed-stopped, emergency-stop-must-not-disable-independent-recovery.
-- `verifyRecursiveGovernanceChain({ generations })` (line 392): Checks recursive governance chain. _Answers:_ RECURSIVE_GOVERNANCE_CHAIN_STRUCTURALLY_VALID, NONE__STRUCTURAL_CHAIN_ONLY, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, RECURSIVE_GOVERNANCE_REFUSED. _Reason codes and errors:_ at-least-one-generation-required, unique-generation-ids-required, first-generation-must-not-invent-parent.
-- Inner helpers: `clone`, `text`, `uniq`, `integer`, `stable`, `digest`, `fail`, `tierAtLeast`, `normalizeActors`, `actorSeparationReasons`, `normalizeEvidence`, `normalizeLimits`, `limitReasons`, `evidenceReasons`, `observedRuntimeReceipt`.
-
-## [`src/capability-source-atlas.mjs`](../../src/capability-source-atlas.mjs)
-
-Builds capability source atlas with source families, high-priority domains and object target. **For:** map where capabilities can be discovered.
-
-_14 lines · runs in the server or worker · tested by capability-universe-v2.test.mjs_
-
-- `CAPABILITY_SOURCE_ATLAS_VERSION` (line 1) = "uberbond.capability-source-atlas.v1".
-- `CAPABILITY_OBJECT_TARGET` (line 2) = 1_000_000_000.
-- `SOURCE_FAMILIES` (line 3) is a list: github, gitlab, codeberg-forgejo-gitea, software-heritage, huggingface, model-hubs, npm, pypi, crates, rubygems, go-modules, maven-central, nuget-packagist, oci-registries (+35 more).
-- `HIGH_PRIORITY_DOMAINS` (line 7) is a list: reasoning, memory, retrieval, formal-proof, causal-inference, forecasting, optimization, planning, code-intelligence, scientific-ai, robotics, simulation, world-models, hardware-acceleration (+11 more).
-- `buildCapabilitySourceAtlas()` (line 11): Builds capability source atlas. _Answers:_ ADDRESSABLE_TARGET_NOT_MEASURED_COUNT.
-
-## [`src/capability-total-state.mjs`](../../src/capability-total-state.mjs)
-
-Inspects total capability state combining native capability universe, runtime substitutes, research/security adapters and external capability reality. **For:** single view of native and external capability state.
-
-_42 lines · runs from a command · tested by capability-total-state-external-reality.test.mjs, capability-total-state.test.mjs_
-
-- `CAPABILITY_TOTAL_STATE_VERSION` (line 8) = "uberbond.capability-total-state.v1.2".
-- `inspectCapabilityTotalState({ sourceRevision, observedAt, externalRealityReceipts })` (line 22): Looks at capability total state. _Answers:_ CAPABILITY_TOTAL_INTERNAL_SURFACE_READY, CAPABILITY_TOTAL_INTERNAL_SURFACE_DEGRADED. _Uses:_ inspectNativeCapabilityUniverse, inspectNativeRuntimeSubstitutes, inspectNativeResearchSecurityCoverage, evaluateSafeExternalCapabilityReality.
-- Inner helpers: `hash`, `envelope`.
+- `loadCapabilityReceipts({ rootDir, relativePath })` (line 4): Reads one small regular file inside the repository and returns its receipts, or an empty list if it is absent. _Answers:_ CAPABILITY_RECEIPTS_REFUSED, CAPABILITY_RECEIPTS_ABSENT, CAPABILITY_RECEIPTS_LOADED. _Reason codes and errors:_ path-outside-root, bounded-regular-file-required, valid-json-required, recognized-schema-required. _Touches:_ files (reads).

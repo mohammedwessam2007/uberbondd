@@ -4,6 +4,22 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/v7-frontier-state.mjs`](../../src/v7-frontier-state.mjs)
+
+Computation for frontier artifacts: baselines marked LIVE or RECORDED with contradictions surfaced, mission DAG and effort allocation. **For:** Measured baselines for the V7 frontier.
+
+> The computation behind the frontier artifacts: baselines, epochs, the mission DAG, allocation, and the checkpoint. It lives in src/ rather than inside the generators because logic only a generator performs is logic no mutation can be pointed at -- a lesson this repository has now learned twice. One idea runs through all of it. A baseline read from a record somebody wrote weeks ago is not a measurement of this tree, and treating it as one is how a system reports 3,683 tests while running 7,717. So every number carries how it was obtained, and a recorded number that disagrees with a live one is surfaced rather than averaged away.
+
+_170 lines · runs from a command · tested by v7-frontier-state.test.mjs_
+
+- `V7_FRONTIER_STATE_VERSION` (line 14) = "uberbond.v7-frontier-state.v1".
+- `MEASUREMENT_MODES` (line 19) is a list: LIVE, RECORDED, UNAVAILABLE. How a number got here. The distinction is the whole point: LIVE was measured by the run that produced the artifact, RECORDED was copied from something somebody else wrote down.
+- `baselineEntry({ metric, value, mode, ranAt, staleAfterDays, now })` (line 30): A baseline entry, with its provenance attached rather than implied. 'staleAfterDays' is per-metric because the metrics decay at different rates. A syntax file count is stale the moment a file is added; a browser-suite result can reasonably stand for a week. _Gives back:_ metric, value, mode, ranAt, ageDays, stale, staleReason.
+- `baselineContradictions(entries)` (line 62): Where a recorded baseline and a live one disagree. Not reconciled here. Overwriting the record would destroy the evidence that it was wrong, and averaging them would produce a number describing no tree at all.
+- `EXTERNAL_STATUSES` (line 93) is a list: EXTERNAL_BLOCKED, FOUNDER_ONLY, ELAPSED_TIME, PHYSICAL_ACTION, LEGAL_FACT, CUSTOMER_RESPONSE, PROVIDER_ACCEPTANCE, PAYMENT_OR_SPEND. Missions derived from open gaps. A mission is actionable when nothing external stands in front of it. That is the only distinction that matters for what to do next, and it is computed from the gap's own status rather than from an opinion about difficulty.
+- `buildMissionDag(gaps)` (line 98): Turns a list of open gaps into tasks, marking which wait for another task and which wait for something outside. _Answers:_ DEPENDS_ON.
+- `allocateEffort(missionDag)` (line 148): Allocation across missions. Deliberately not an expected-value ranking. No economic prior exists for any of this work, and inventing one would dress a guess as arithmetic. What can be said honestly is which missions are actionable now, and that is what is allocated; everything else is listed as waiting, with what it waits on. _Answers:_ ACTIONABILITY_ONLY.
+
 ## [`src/v7-gap-ledger.mjs`](../../src/v7-gap-ledger.mjs)
 
 Gap ledger where each open gap owns an executable check (filesystem, doctor, git) that decides its status; classifies gaps as SOFTWARE vs named external facts. **For:** Measure what remains open in OMNIA V7 without letting labels or stale artifacts close gaps.
@@ -18,3 +34,92 @@ _147 lines · runs from a command · tested by v7-gap-ledger.test.mjs_
 - `evaluateGap(definition, context)` (line 59): Runs one gap's check and returns the row the ledger will carry. A check that throws is recorded as CHECK_FAILED rather than silently becoming OPEN or CLOSED. An unmeasurable gap is a third thing, and collapsing it into either of the other two is how a ledger starts lying. _Answers:_ OPEN, UBERBOND_SOFTWARE_FACTORY, CHECK_FAILED, CHECK_RETURNED_UNKNOWN_STATUS, EXTERNAL_CLAIM_WITHOUT_UNBLOCK_CONDITION.
 - `validateGapRow(row)` (line 123): Every required field present, so a partially-filled gap fails loudly. _Gives back:_ ok, missing.
 - `summarizeGaps(rows)` (line 128): Sums up gaps. _Answers:_ OPEN.
+
+## [`scripts/constitutional-market-status.mjs`](../../scripts/constitutional-market-status.mjs)
+
+Exercises OMNIA constitutional primitives: authority attenuation, recursive revocation, proof DAG, institution cells, founder exception market, minimax strategy. **For:** status check of constitutional market mechanisms.
+
+_44 lines · runs from a command_
+
+- When run: _Answers:_ READ, ESTIMATED, CONSTITUTIONAL_MARKET_OPERATOR_READY, DETERMINISTIC_CODE, SOURCE_INTERNAL, EXISTING_GATED_FRONTIER_TASK_TOURNAMENT. _Uses:_ authorityFor, attenuate, compileDelegationGraph, revokeDelegationSubtree, compileProofDag, inspectProofAncestry, compileInstitutionCell (+4 more).
+
+## [`migrations/005_omnia_v9_proof_store.sql`](../../migrations/005_omnia_v9_proof_store.sql)
+
+Migration creating OMNIA V9 content-addressed object and revocation tables. **For:** proof store for OMNIA V9 kernel.
+
+_62 lines_
+
+- Creates table `omnia_v9_objects` with object_type, object_id, tenant_id, digest, data, created_at.
+- Creates table `omnia_v9_revocations` with target_type, target_id, revocation_id, tenant_id, reason, evidence_digest, revoked_at.
+- Creates table `omnia_v9_approval_usage` with approval_id, tenant_id, uses, cost_usd, updated_at.
+- Creates table `omnia_v9_authority_reservations` with idempotency_key, intent_digest, approval_id, tenant_id, use_delta, cost_delta_usd, blast_radius, status, reason, created_at, updated_at.
+- Creates table `schema_migrations` with version, applied_at.
+
+## [`migrations/006_omnia_v9_execution_receipt_uniqueness.sql`](../../migrations/006_omnia_v9_execution_receipt_uniqueness.sql)
+
+Migration binding one execution receipt per reservation with pre-effect digests. **For:** enforce receipt uniqueness in OMNIA V9.
+
+_20 lines_
+
+- Creates table `omnia_v9_execution_receipt_bindings` with reservation_id, receipt_digest, tenant_id, outcome, pre_effect_context_digest, pre_effect_observation_digest, receipt, created_at.
+- Creates table `schema_migrations` with version, applied_at.
+
+## [`migrations/007_omnia_v9_authorization_bound_receipts.sql`](../../migrations/007_omnia_v9_authorization_bound_receipts.sql)
+
+Migration linking execution receipts to authorization decisions, policy and constitution digests. **For:** authorization-bound receipts for OMNIA V9.
+
+_26 lines_
+
+- Creates table `omnia_v9_execution_authorization_bindings` with reservation_id, receipt_digest, binding_digest, tenant_id, intent_digest, authorization_decision_digest, approval_id, policy_version, policy_digest, constitution_digest, binding, created_at.
+- Creates table `schema_migrations` with version, applied_at.
+
+## [`migrations/008_omnia_v9_authority_transition_ledger.sql`](../../migrations/008_omnia_v9_authority_transition_ledger.sql)
+
+Migration creating hash-chained OMNIA V9 authority transition event ledger. **For:** append-only authority state history.
+
+_108 lines_
+
+- Creates table `omnia_v9_authority_transition_events` with event_digest, idempotency_key, sequence_no, tenant_id, intent_digest, approval_id, from_status, to_status, reason, previous_event_digest, occurred_at, event, created_at.
+- Creates function `omnia_v9_capture_authority_transition`.
+- Creates trigger `omnia_v9_authority_transition_capture`.
+- Creates function `omnia_v9_reject_authority_transition_mutation`.
+
+## [`migrations/009_omnia_v9_shadow_approval_registry.sql`](../../migrations/009_omnia_v9_shadow_approval_registry.sql)
+
+Migration for shadow-only approval registry that structurally cannot grant authority. **For:** restrict approvals to reality-shadow validation.
+
+> Reality-shadow-only registry. This table grants nothing: it carries no operation, resource, effect-class, cost, or blast-radius columns, so it structurally cannot be read as an authority grant by any real admission path. It only records that a given OWNER_APPROVAL object (already stored, content-bound and immutable, in the frozen omnia_v9_objects table) is restricted to reality-shadow validation…
+
+_29 lines_
+
+- Creates table `omnia_v9_shadow_approval_registry` with approval_id, tenant_id, shadow_only, purpose_restriction, registered_at.
+- Creates table `schema_migrations` with version, applied_at.
+
+## [`migrations/010_omnia_v9_canary_null_receipts.sql`](../../migrations/010_omnia_v9_canary_null_receipts.sql)
+
+Migration for null-sink canary receipts with one receipt per reservation. **For:** support zero-consequence canary drills.
+
+> Durable receipts for the zero-consequence canary's null sink. Deliberately separate from the frozen P5-P9 execution-receipt machinery (which is shaped around a real Gmail pre/post-effect boundary with preEffectContextDigest/preEffectObservationDigest fields that do not naturally exist for a null-sink action) -- this is a smaller, additive, non-frozen table providing exactly the properties this mi…
+
+_31 lines_
+
+- Creates table `omnia_v9_canary_null_receipts` with reservation_id, intent_digest, authorization_digest, tenant_id, action_class, result, receipt_digest, attempted_at, created_at.
+- Creates table `schema_migrations` with version, applied_at.
+
+## [`migrations/011_omnia_v9_external_effect_executions.sql`](../../migrations/011_omnia_v9_external_effect_executions.sql)
+
+Migration for OMNIA V9 external-effect execution objects and hash-chained transitions for crash recovery. **For:** durable external effect execution tracking.
+
+> OMNIA V9 external-effect crash-recovery mission (Mission 6). Composes with, rather than duplicates, the existing P9 authority-transition-ledger pattern (008_omnia_v9_authority_transition_ledger.sql): the same append-only, hash-chained, trigger-captured design is reused here for execution transitions, keyed by execution_id instead of idempotency_key. This is a separate, additive, non-frozen set of…
+
+_272 lines_
+
+- Creates table `omnia_v9_external_effect_executions` with execution_id, action_intent_digest, authorization_digest, tenant_id, operation, resource, business_key, provider, provider_effect_identity, attempt_number, status.
+- Creates function `omnia_v9_check_execution_transition`.
+- Creates trigger `omnia_v9_execution_transition_guard`.
+- Creates table `omnia_v9_execution_transition_events` with event_digest, execution_id, sequence_no, tenant_id, business_key, from_status, to_status, reason, previous_event_digest, occurred_at, event, created_at.
+- Creates function `omnia_v9_capture_execution_transition`.
+- Creates trigger `omnia_v9_execution_transition_capture`.
+- Creates function `omnia_v9_reject_execution_transition_mutation`.
+- Creates function `omnia_v9_reject_provider_evidence_mutation`.
+- Creates table `schema_migrations` with version, applied_at.

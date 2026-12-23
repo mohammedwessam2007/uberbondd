@@ -10,11 +10,11 @@ Treat clouds as replaceable cells. If one fails, move to the next.
 
 ## How it works
 
-`ubercel-deployment-control-plane.mjs` plans a release and the move to another host. `ubercel-deployment-actuator.mjs` carries it out and uses each permission once. `ubercloud-sovereign-fabric.mjs` places services and evacuates them. `uberstatic.mjs` publishes simple pages and can go back to the previous version.
+`ubercel-deployment-control-plane.mjs` plans a release and the move to another host. `ubercel-deployment-actuator.mjs` carries it out and uses each permission once. `ubercloud-sovereign-fabric.mjs` plans where services go and only proposes moves. `uberstatic.mjs` publishes simple pages and can go back to the previous version.
 
 ## What is true today
 
-Tested with fake providers. It bought no server and moved no real service. `uberstatic.mjs` is the part that works by itself.
+Tested with fake providers. It bought no server and moved no real service. `uberstatic.mjs` is the part that works by itself, but a rollback removes its password ([deep.md](deep.md)).
 
 ## What is left
 
@@ -28,11 +28,12 @@ Nothing. Free hosting is enough for all current products.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.0k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained | 8.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.0k |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 70 functions and constants, 35 are explained in words, 35 only by facts read from the code (what they answer, refuse and touch).
+Of 70 functions and constants, 70 are explained in words.
 
 ## Connections
 

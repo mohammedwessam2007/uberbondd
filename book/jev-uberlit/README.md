@@ -14,7 +14,7 @@ Most questions are small: is this reply positive, are these two the same? Send t
 
 ## What is true today
 
-Tested without live calls. It was meant to run on a free Oracle server, which needs your login and was never finished.
+The web server has a Jev path through OpenRouter that can make paid calls when a key and a paid authorization are set. The UberLit path was meant for a free Oracle server, and the repository does not show it was finished. [deep.md](deep.md) explains both.
 
 ## What is left
 
@@ -28,13 +28,14 @@ Only worth it once there are hundreds of small judgements a day. Outreach replie
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 51_OPENROUTER_JEV_GOVERNED_ADAPTER_2026-09-30.mjs … jev-tensor-provider-metadata-readback.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: record-oracle-free-owner-evidence.mjs … uberlit-free-runtime.yml | 2.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: 51_OPENROUTER_JEV_GOVERNED_ADAPTER_2026-09-30.mjs … jev-shared-state-tensor-doctor.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: jev-tensor-one-shot-live-canary.mjs … uberlit-free-runtime.yml | 3.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.2k |
 | [papers-1.md](papers-1.md) | the documents | 1.3k |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 84 functions and constants, 42 are explained in words, 38 only by facts read from the code (what they answer, refuse and touch) and 4 only by name, so open the source for those.
+Of 84 functions and constants, 84 are explained in words.
 
 ## Connections
 
@@ -82,8 +83,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **jev-scaled-preflight-doctor.mjs** (code-1): Doctor running Jev scaled preflight checks.
 - ○ **jev-shadow-route.mjs** (code-1): Shadow-routes a mechanism through System One decision adapter using UberLit TypeSafe key.
 - ● **jev-shared-state-tensor-doctor.mjs** (code-1): Startup doctor for the Jev shared state tensor.
-- ● **jev-tensor-one-shot-live-canary.mjs** (code-1): One-shot live Jev tensor canary with max USD and synthetic routine/moderate/exceptional requests; unknown cost requires reconciliation not retry.
-- ● **jev-tensor-provider-metadata-readback.mjs** (code-1): Reads provider billing metadata for the Jev tensor canary at integer microdollar precision.
+- ● **jev-tensor-one-shot-live-canary.mjs** (code-2): One-shot live Jev tensor canary with max USD and synthetic routine/moderate/exceptional requests; unknown cost requires reconciliation not retry.
+- ● **jev-tensor-provider-metadata-readback.mjs** (code-2): Reads provider billing metadata for the Jev tensor canary at integer microdollar precision.
 - ○ **record-oracle-free-owner-evidence.mjs** (code-2): Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts.
 - ○ **sovereign-24x7-acceptance.mjs** (code-2): Acceptance script observing the three UberLit systemd services over a time window and checking they stay running.
 - ○ **uberlit-24x7-smoke.mjs** (code-2): 24x7 smoke of UberLit runtime using doctor and pointer.

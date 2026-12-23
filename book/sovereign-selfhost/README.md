@@ -14,7 +14,7 @@ If a provider closes your account, the work must go on.
 
 ## What is true today
 
-Plans, scripts and tests. It was never installed on a real machine of yours. It took 237 commits.
+Plans, scripts and tests. The repository holds no proof that it was installed on a real machine. The plain application does run on Linux with Node and a JSON file. [deep.md](deep.md) lists what the full setup still needs.
 
 ## What is left
 
@@ -28,13 +28,14 @@ The useful small version is a regular copy of this repository on your own disk. 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: activate-air-node.sh … sovereign-local-model-proxy.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: sovereign-release-request.mjs … sovereign-self-host-doctor.mjs | 500 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.0k |
+| [code-1.md](code-1.md) | every function explained: activate-air-node.sh … sovereign-runtime-rehearsal.sh | 8.9k |
+| [code-2.md](code-2.md) | every function explained: uber-sovereign-stack.mjs … sovereign-self-host-doctor.mjs | 1.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.9k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 89 functions and constants, 32 are explained in words, 33 only by facts read from the code (what they answer, refuse and touch) and 24 only by name, so open the source for those.
+Of 89 functions and constants, 89 are explained in words.
 
 ## Connections
 
@@ -86,10 +87,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **sovereign-root-recovery.mjs** (code-1): Compiles a sovereign recovery charter and admits root recovery operations.
 - ○ **sovereign-runtime-rehearsal-receipt.mjs** (code-1): Module defining, verifying and compiling a sovereign runtime rehearsal receipt with command list and preimage.
 - **sovereign-runtime-rehearsal.sh** (code-1): Bash rehearsal script exercising a failing release against the control tool, state file and inbox, then writing a rehearsal receipt.
-- ○ **uber-sovereign-stack.mjs** (code-1): Defines sovereign stack layers and compiles the stack plan from the substrate.
-- ○ **compute-sovereignty-doctor.mjs** (code-1): CLI normalizing compute offers and allocating sovereign compute from args.
-- ○ **sovereign-bootstrap-doctor.mjs** (code-1): Doctor collecting sovereign bootstrap readiness measurements for the host.
-- ○ **sovereign-local-model-proxy.mjs** (code-1): Unix-socket HTTP proxy forwarding bounded requests to an open-model endpoint if enabled.
+- ○ **uber-sovereign-stack.mjs** (code-2): Defines sovereign stack layers and compiles the stack plan from the substrate.
+- ○ **compute-sovereignty-doctor.mjs** (code-2): CLI normalizing compute offers and allocating sovereign compute from args.
+- ○ **sovereign-bootstrap-doctor.mjs** (code-2): Doctor collecting sovereign bootstrap readiness measurements for the host.
+- ○ **sovereign-local-model-proxy.mjs** (code-2): Unix-socket HTTP proxy forwarding bounded requests to an open-model endpoint if enabled.
 - ○ **sovereign-release-request.mjs** (code-2): CLI compiling a sovereign release request from a merge receipt, with zero authorities.
 - ○ **sovereign-root-recovery-doctor.mjs** (code-2): Doctor compiling a sovereign recovery charter and admitting recovery on synthetic multi-factor data.
 - ○ **sovereign-self-host-doctor.mjs** (code-2): Doctor inspecting whether a host satisfies sovereign self-host requirements.

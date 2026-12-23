@@ -126,6 +126,33 @@ What actually happens when UberBond is switched on. Read this before changing th
 
 Everything else is a library, a command or a separate app. The phone apps, the chess engine, Alter Ego and the lite website do not need the server.
 
+### What is alive right now
+
+Checked on 23 December 2026 in Render, Neon, Vercel and GitHub, by reading only.
+
+**The main server is down.** `uberbond-control-plane` on Render is meant to run the web service and the worker together. It crashes at every start with `getaddrinfo ENOTFOUND`: the database it was given no longer exists. Render lists no Postgres database at all in the account. The old one was a free database with an end date of 16 October 2026, and the crashes in the record start on 17 October. The code on it is from 9 October, and it does not update by itself.
+
+**The data was copied first.** An October session copied the database to a Neon project named `uberbond-render-rescue-20261013`. Its receipts, on October branches that never reached this one, say that 57 tables and 1,259 rows matched the snapshot of 14 October. The project still exists and holds four databases, and tables with content were seen in a restored copy today. Anything written after 14 October may be lost. Two things were never proven: that the saved account keys can still be read with the old `TOKEN_ENCRYPTION_KEY`, and that the app starts on the copy.
+
+**To bring it back:** test the app against a copy first, then set `DATABASE_URL` on Render to that database. Before any start, keep outreach off and read "paid calls at boot" in Infinite Opus, because a start can make small paid test calls. This changes a live setting, so it needs Mohamed's yes.
+
+**Vercel:** the connected Vercel account shows no project and no deployment. The website may be in another account; that is unknown.
+
+**GitHub:** four programs start by a clock there.
+
+| Program | Set to run | What the history shows | What it does for you |
+|---|---|---|---|
+| UberLit Free Runtime Mesh | every 5 minutes | the last 20 runs passed, but only about five a day really start | writes a note that says "I ran". Nothing else |
+| Gamechanger Mesh | every hour | the last 20 runs passed | collects public signals and reports, kept as a download for 14 days |
+| Cash Engine Lite Audits | every 30 minutes | 74 good runs, the last on 20 July. The last 300 all failed | **nothing: it stops before it looks for a customer request** |
+| Agent relay worker | every hour | no good run has ever been recorded | nothing: its GitHub key is refused |
+
+**Why the lite audits stop.** Their first step calls a small heartbeat service on Supabase. That service is alive (166,288 pulses). The step accepts only the exact answer `CONTINUITY_ACTIVE`. The service now answers `CONTINUITY_ACTIVE_SOURCE_DRIFT` or `DEDUPED_RECENT_PULSE`, both with `ok: true`. So a healthy answer counts as a failure and the real work is skipped. The failed runs sampled from October, November and December all stopped at this step. The step was added on 14 September; runs were already failing in August for another reason that is no longer recorded.
+
+**To bring it back:** in `.github/workflows/lite-audits.yml`, accept every answer with `ok: true`, or remove the first step. Then see what fails next: the database and email keys were not tested. The source of the heartbeat service is not in this repository.
+
+**Why the relay worker stops.** `scripts/github-relay-worker.mjs` asks GitHub "who am I". The automatic GitHub key may not ask that, so it refuses to take any task. It needs a personal key saved as a secret, or a different check.
+
 ### A prospect, from start to finish
 
 All of this is in `src/pipeline.mjs`.
@@ -820,7 +847,7 @@ Most questions are small: is this reply positive, are these two the same? Send t
 
 ### What is true today
 
-Tested without live calls. It was meant to run on a free Oracle server, which needs your login and was never finished.
+The web server has a Jev path through OpenRouter that can make paid calls when a key and a paid authorization are set. The UberLit path was meant for a free Oracle server, and the repository does not show it was finished. deep.md explains both.
 
 ### What is left
 
@@ -852,7 +879,7 @@ When something needs a paid call, start here and add the DeepSeek route you alre
 
 A strict checker that answers one question: is this job really complete, down to its smallest part?
 
-**State:** parked as a program, used by Infinite Opus and Crown.
+**State:** parked as a program. The checker is used by Infinite Opus admin routes, and the main completion check runs in the Vercel build.
 
 ### The idea
 
@@ -860,11 +887,11 @@ A strict checker that answers one question: is this job really complete, down to
 
 ### How it works
 
-`semantic-closure-kernel.mjs` turns meaning into a stable fingerprint, runs a small fixed set of operations and checks the certificate. `canonical-execution-leaf-graph.mjs` lists the remaining pieces. `execution-leaf-continuation.mjs` lets a later session resume one piece. The digest files notice any tampering.
+`semantic-closure-kernel.mjs` turns meaning into a stable fingerprint, runs a small fixed set of operations and checks the certificate. `canonical-execution-leaf-graph.mjs` lists the remaining pieces. `execution-leaf-continuation.mjs` lets a later session resume one piece. The fingerprints notice a changed record. They have no secret key, and the checker does not know if a record is true.
 
 ### What is true today
 
-This is precise engineering with strong tests. It proves that the bookkeeping is complete, not that the work is useful.
+This is precise engineering. It proves that the bookkeeping agrees with itself, not that the records are true or the work is useful. The tests were not read.
 
 ### What is left
 
@@ -958,7 +985,7 @@ Tested. The connector's tools appear in this project's settings; they can take a
 
 ### What is left
 
-The easy version needs no code: point both assistants at this repository and give each a chapter. Use the GitHub route when you want a queue.
+The easy version needs no code: point both assistants at this repository and give each a chapter. The GitHub route has never worked by the clock: its hourly worker has no good run on record (checked 23 December 2026), because its key is refused. See How it runs.
 
 ## Uber Socket
 
@@ -1038,15 +1065,15 @@ Software should repair itself, but the part that proposes a change must never be
 
 ### How it works
 
-`self-upgrade.mjs` turns a weakness into a small work packet and defaults to "later". `github-actions-oidc-verifier.mjs` proves which workflow is running before it receives any rights. `github-actions-self-maintainer-authority.mjs` limits those rights to a branch and a pull request. `recursive-governance-principals.mjs` keeps proposer, judge and approver apart. The Mutation War breaks 58 safety guards on purpose and checks that the tests notice.
+`self-upgrade.mjs` turns a weakness into a small work packet and defaults to "later". `github-actions-oidc-verifier.mjs` proves which workflow is running before it receives any rights. `github-actions-self-maintainer-authority.mjs` limits those rights to a branch and a pull request. `recursive-governance-principals.mjs` keeps proposer, judge and approver apart. The Mutation War breaks safety guards on purpose (568 breaks are registered) and checks that the tests notice.
 
 ### What is true today
 
-The safety design is strong. In practice it produced a lot of noise: around 62 of the 128 open issues are near-duplicates written by its own automation.
+The safety design is strong. On a push the controller refuses to run, but an earlier step can still open a task issue. In practice it produced a lot of noise: around 62 of the 128 open issues are near-duplicates written by its own automation.
 
 ### What is left
 
-Close the duplicate issues after your yes, and keep the workflow paused with the label it already checks. Keep the Mutation War; it is a real test of the tests.
+Close the duplicate issues after your yes, and disable the main workflow or remove its `push` trigger; it does not check the pause label. Keep the Mutation War; it is a real test of the tests.
 
 ## Claude, ChatGPT and assistant integrations
 
@@ -1088,7 +1115,7 @@ A tool climbs one step at a time: found, cleaned, duplicate-checked, security-ch
 
 ### What is true today
 
-The gate works. The catalogue is almost empty: 30 repositories seen, 2 skill texts read, none approved, none active.
+The gate checks the order of steps, but it takes the caller's word for security tests, and no code here runs a sandbox. The catalogue is almost empty: 30 repositories seen, 2 skill texts read, none approved, none active.
 
 ### What is left
 
@@ -1132,7 +1159,7 @@ If you explained something twice, it should be a skill.
 
 ### What is true today
 
-The skills load in Claude Code. The UberSkills wrappers are tested, and nothing calls them outside their own commands. One UberMind skill test fails on main because of its size.
+The skills load in Claude Code. The UberSkills wrappers are tested, and only their tests and one doctor script use them. One UberMind skill test fails because the root `CLAUDE.md` now imports 25 files and the test expects 18.
 
 ### What is left
 
@@ -1152,11 +1179,11 @@ A model may suggest anything. Before something is sent, paid or deleted, a small
 
 ### How it works
 
-`kernel.mjs` checks an action together with its evidence and approvals and issues a signed receipt. `canonical.mjs` turns data into one exact form so a signature can be trusted. `recursive-revocation-graph.mjs` cancels a permission and everything that was derived from it. `external-effect-adapter.mjs` defines how any provider is called: prepare, send, reconcile. `outbound-admission.mjs` uses the gate for email.
+`kernel.mjs` checks an action together with its evidence and approvals. Its receipts carry a hash, not a signature. `canonical.mjs` turns data into one exact form so a signature can be trusted. `recursive-revocation-graph.mjs` cancels a permission and everything that was derived from it. `external-effect-adapter.mjs` defines how any provider is called: prepare, send, reconcile. `outbound-admission.mjs` only observes email sends; the gate that can allow one is `outreach-consequence-admission.mjs`. deep.md explains the three gates.
 
 ### What is true today
 
-Version 9 is real and wired into the email path as a last gate. It is switched off by default (`OUTBOUND_V9_ADMISSION_REQUIRED`); switched on without a policy, it blocks every send. Around two thirds of the modules are earlier experiments with names such as "institution cells" and "mission markets", and nothing starts them.
+Version 9 is real and wired into the email path, but with the default settings it stops nothing. One setting (`OUTBOUND_V9_ADMISSION_REQUIRED`) turns on the kernel check; the running app gives it no policy, so it then blocks every send. Another (`OUTBOUND_USE_EFFECT_ADAPTER`) turns on a separate outreach approval gate. Around two thirds of the modules are earlier experiments with names such as "institution cells" and "mission markets", and nothing starts them.
 
 ### What is left
 
@@ -1174,7 +1201,7 @@ Everyone claims "no email was sent" or "the client agreed". Here such a claim ne
 
 ### How it works
 
-`effect-ledgers.mjs` counts outside effects in one vocabulary; almost 400 files use it. `consent-receipt.mjs` stores the exact words, place and time of a consent, and its withdrawal. `content-addressed-proof-dag.mjs` links proofs so that one cannot be swapped. `external-proof-router.mjs` says when only the outside world can finish a job. `charge-reservations.mjs` stops the same finding from being charged twice.
+`effect-ledgers.mjs` counts outside effects in one vocabulary; almost 400 files use it. `consent-receipt.mjs` records the exact words, place and time of a consent. It can also record a withdrawal, but no code calls that yet. `content-addressed-proof-dag.mjs` links proofs so that one cannot be swapped. `external-proof-router.mjs` says when only the outside world can finish a job. `charge-reservations.mjs` stops the same finding from being charged twice. deep.md says which records can be made by hand.
 
 ### What is true today
 
@@ -1532,11 +1559,11 @@ Ask which action raises the chance of earning anything at all, not which one sou
 
 ### How it works
 
-`economic-reliability-engine.mjs` ranks actions by that chance. `economic-route-dependency.mjs` finds a shared weak point, such as two routes that both need the same payment account. `revenue-decision-desk.mjs` marks each idea as test, grow, limit or archive. `universal-wealth-engine.mjs` lists ways to create value and forbids the harmful ones. `eight-hour-wealth-universe-simulator.mjs` plays with imagined markets.
+`economic-reliability-engine.mjs` ranks actions by that chance. `economic-route-dependency.mjs` finds a shared weak point, such as two routes that both need the same payment account. `revenue-decision-desk.mjs` gives each idea a green or a red light and picks the best green one. `universal-wealth-engine.mjs` lists ways to create value and forbids the harmful ones. `eight-hour-wealth-universe-simulator.mjs` plays with imagined markets.
 
 ### What is true today
 
-Tested, and fed only with estimates. When the server's autopilot is on, one of these engines wakes up every second to plan, which costs effort and produces nothing.
+Tested, and fed only with estimates. When autopilot is on, one of these engines is queued every second on the background worker to plan. With no input file it selects nothing.
 
 ### What is left
 
@@ -1612,9 +1639,11 @@ Everything is under `lite/`; the page is in `lite/public/`. `lite/api/request-au
 
 Complete as a separate app. Its audit uses the older rules, not the newer engine that checks a defect twice. It was not redeployed or tested in December.
 
+**Its worker is stopped.** GitHub's history shows 74 good runs, the last on 20 July 2026. Since then no run has passed. Since the middle of September the first step, a heartbeat check, refuses a healthy answer, so a request from a visitor would wait forever. The repair is in How it runs.
+
 ### What is left
 
-Once the defect engine passes its second sample, put that engine behind this page. Then the page can sell without cold email.
+First repair the worker (see above). Once the defect engine passes its second sample, put that engine behind this page. Then the page can sell without cold email.
 
 ## Quant research lab
 
@@ -1700,7 +1729,7 @@ Opportunities show up as small signals: a complaint, a new rule, a price change.
 
 ### What is true today
 
-All ten modules are connected to the server. It has no regular source of signals, so it has little to say.
+All ten modules are connected to the server. It has no source of signals, and a signal does not change the opportunity ranking yet.
 
 ### What is left
 
@@ -1718,11 +1747,11 @@ Collect widely, then be strict: an idea without evidence cannot get a high score
 
 ### How it works
 
-`opportunity-registry.mjs` scores each idea and limits its confidence by the kind of proof. `thread-opportunity-universe.mjs` holds the large list. `opportunity-tournament.mjs` ranks the 438 ideas. `mechanism-lab.mjs` takes businesses apart, builds new combinations and attacks them. `event-horizon.mjs` checks that an idea is not counted twice.
+`opportunity-registry.mjs` scores each idea and limits its confidence by the kind of proof. `thread-opportunity-universe.mjs` holds the large list. `opportunity-tournament.mjs` ranks the 439 ideas. `mechanism-lab.mjs` cuts typed business descriptions into parts and pairs them. `event-horizon.mjs` checks that an idea is not counted twice.
 
 ### What is true today
 
-The list and the ranking work. The scores rest on public hints and judgement, never on a buyer. No idea was tested on the market from here except the website audit.
+The list and the ranking run, but 435 of the 439 ideas have too little data to be ranked (tested). The scores rest on public hints and judgement, never on a buyer. No idea was tested on the market from here except the website audit.
 
 ### What is left
 
@@ -1814,7 +1843,7 @@ If a provider closes your account, the work must go on.
 
 ### What is true today
 
-Plans, scripts and tests. It was never installed on a real machine of yours. It took 237 commits.
+Plans, scripts and tests. The repository holds no proof that it was installed on a real machine. The plain application does run on Linux with Node and a JSON file. deep.md lists what the full setup still needs.
 
 ### What is left
 
@@ -1832,11 +1861,11 @@ Treat clouds as replaceable cells. If one fails, move to the next.
 
 ### How it works
 
-`ubercel-deployment-control-plane.mjs` plans a release and the move to another host. `ubercel-deployment-actuator.mjs` carries it out and uses each permission once. `ubercloud-sovereign-fabric.mjs` places services and evacuates them. `uberstatic.mjs` publishes simple pages and can go back to the previous version.
+`ubercel-deployment-control-plane.mjs` plans a release and the move to another host. `ubercel-deployment-actuator.mjs` carries it out and uses each permission once. `ubercloud-sovereign-fabric.mjs` plans where services go and only proposes moves. `uberstatic.mjs` publishes simple pages and can go back to the previous version.
 
 ### What is true today
 
-Tested with fake providers. It bought no server and moved no real service. `uberstatic.mjs` is the part that works by itself.
+Tested with fake providers. It bought no server and moved no real service. `uberstatic.mjs` is the part that works by itself, but a rollback removes its password (deep.md).
 
 ### What is left
 
@@ -1920,15 +1949,15 @@ It should start anywhere, come back after a crash, and prove which version is ru
 
 ### How it works
 
-Each provider has its own settings file. The workflows in `.github/workflows/` test, build and run scheduled jobs. The receipt modules, such as `deploy-restart-recovery-receipt.mjs` and `web-runtime-host-receipt.mjs`, prove that a restart or a move really worked. `provider-adapter-contract.mjs` defines how a new provider plugs in.
+Each provider has its own settings file. The workflows in `.github/workflows/` test, build and run scheduled jobs. The receipt modules, such as `deploy-restart-recovery-receipt.mjs` and `web-runtime-host-receipt.mjs`, check the reported results of a restart or a move. They cannot prove by themselves that it happened. `provider-adapter-contract.mjs` defines how a new provider plugs in.
 
 ### What is true today
 
-There are more providers than you need. One October change skips a check in the Render build, and that should be reversed. The current state of the live services was not checked for this book.
+There are more providers than you need. One October file can skip a check in the Render build if the Render dashboard loads it, and that should be checked and removed. The main Render server is down since October because its free database ended; see How it runs. Vercel was not confirmed for this book.
 
 ### What is left
 
-Choose one host, remove the others from the active list, and turn off scheduled workflows that create issues.
+Choose one host, remove the others from the active list, and turn off the scheduled workflows you do not use. deep.md lists them.
 
 ## Server core, shared utilities and test harness
 

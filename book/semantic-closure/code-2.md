@@ -4,6 +4,33 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/semantic-requirement-tribunal.mjs`](../../src/semantic-requirement-tribunal.mjs)
+
+Infers semantic requirement classes and compiles the requirement tribunal. **For:** judge requirement coverage semantically.
+
+_122 lines · runs from a command · tested by semantic-requirement-tribunal.test.mjs, semantic-structural-axioms-classifier.test.mjs_
+
+- `SEMANTIC_REQUIREMENT_TRIBUNAL_VERSION` (line 4) = "uberbond.semantic-requirement-tribunal.v1.3".
+- `SEMANTIC_REQUIREMENT_CLASSES` (line 5) is a list: FINITE_BEHAVIOR, STRUCTURAL_CONSTITUTION, EXTERNAL, ELAPSED, OPEN_ENDED_FRONTIER.
+- `inferSemanticRequirementClass(row, explicit)` (line 24): Infer semantic requirement class (9 lines, pure calculation).
+- `compileSemanticRequirementTribunal({ coverage, contracts })` (line 80): Checks that every requirement has a contract with a source, tests, a falsifier and other fields suited to its class, and refuses with a list of what is missing. _Answers:_ SEMANTIC_ZERO_ORPHAN_REQUIREMENTS_VERIFIED. _Reason codes and errors:_ exact-canonical-coverage-required, exact-source-commit-required, canonical-requirements-required, unique-canonical-requirement-ids-required, unique-semantic-contract-ids-required, semantic-orphan-requirements-remain, floating-semantic-contracts-remain (+1 more).
+- Inner helpers: `text`, `uniq`, `stable`, `digest`, `fail`, `meaningReasons`, `finiteReasons`, `structuralReasons`, `boundaryReasons`.
+
+## [`src/semantic-reuse-foundry.mjs`](../../src/semantic-reuse-foundry.mjs)
+
+Partial evaluation, specialization verification, verified semantic e-graph with order-independent canonical identity and microcode verdicts. **For:** reuse verified semantic computations.
+
+_123 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs, semantic-egraph-franchise-hotpath.test.mjs_
+
+- `partialEvaluateSemanticProgram(program, stableBindings)` (line 5): Computes in advance the parts of a program whose inputs are pinned and stable. _Answers:_ PINNED_STABLE_BINDING. _Reason codes and errors:_ typed-program-and-bindings-required, obligation-id-required.
+- `verifySpecialization({ program, specialized, stableBindings })` (line 18): Rebuilds the shortened program and accepts it only when the result is the same. _Answers:_ SPECIALIZATION_EXACT, SPECIALIZATION_REFUSED.
+- `buildVerifiedSemanticEGraph({ expressions, rewriteReceipts })` (line 23): Groups expressions as equal only when an accepted receipt says so. _Answers:_ VERIFIED_EGRAPH_BUILT.
+- `selectActiveBoundaryCases(cases, { maxCases })` (line 37): Ranks the cases that are not yet certified so the next test can be chosen. _Answers:_ ACTIVE_BOUNDARY_BATCH. _Reason codes and errors:_ bounded-cases-required.
+- `SEMANTIC_MICROCODE` (line 45) is a table: LOAD_FACT, CHECK_FRESHNESS, CHECK_CONSTRAINT, APPLY_POLICY, INVALIDATE, EMIT_CLAIM.
+- `microcodeVerdict(program)` (line 50): Returns the verdict of a small bounded check over the given inputs. _Answers:_ MICROCODE_PAGE_FAULT, MICROCODE_EXACT_SUBSET, BOUNDED_ONLY.
+- `compileVerifiedSemanticCanonicalizer({ expressions, rewriteReceipts, rewriteTrustPins, qualityContractHash, crownRevision, sourceDependencies, invalidators, now })` (line 56): Builds a rewriter from pinned, unexpired receipts that refuses to run when the context has changed. _Answers:_ SEMANTIC_CANONICALIZER_REFUSED, VERIFIED_SEMANTIC_CANONICALIZER_COMPILED, NO_VERIFIED_REWRITE_IDENTITY, ALREADY_CANONICAL, E2_VERIFIED_TRANSFORMATION_ONLY, E2_CANONICALIZED. _Reason codes and errors:_ bounded-expressions-and-trust-pins-required, quality-and-crown-binding-required, current-dependency-and-invalidator-state-required, unique-valued-expression-required, duplicate-exact-value-expression, known-rewrite-endpoints-required, trusted-rewrite-receipt-required (+6 more).
+- Inner helpers: `hash`, `exact`.
+
 ## [`src/semantic-test-title-evidence.mjs`](../../src/semantic-test-title-evidence.mjs)
 
 Recognizes hostile and recovery test titles already bound to requirement rows. **For:** classify tests as falsifiers for coverage.
@@ -23,7 +50,7 @@ _79 lines · runs from a command · tested by sovereign-cut-set-audit.test.mjs_
 - `SOVEREIGN_CUT_SET_AUDIT_VERSION` (line 4) = "uberbond.sovereign-cut-set-audit.v1".
 - `SOVEREIGN_CUT_IDS` (line 5) is a list: SOURCE_REPOSITORY_HOST, DATABASE_STATE, WEB_RUNTIME_HOST, WORKER_SCHEDULER_PROCESS, MODEL_PROVIDER, MESSAGING_PROVIDER, PAYMENT_PROVIDER, DEPLOYMENT_PROVIDER, CREDENTIAL_CUSTODY, SOVEREIGN_IDENTITY.
 - `CUT_CLASSES` (line 10) is a list: INTERNAL_ENGINEERING, RUNTIME_PROOF, EXTERNAL_PROVIDER, OWNER_CUSTODY.
-- `compileSovereignCutSetAudit({ cuts, sourceBodies })` (line 28): Builds sovereign cut set audit. _Answers:_ SOVEREIGN_CUT_SET_AUDIT_CURRENT. _Reason codes and errors:_ exact-sovereign-cut-denominator-required, unique-cut-ids-required, recognized-cut-class-required, failure-mode-required, truth-boundary-required, resume-trigger-required, internal-cut-mitigation-required (+12 more).
+- `compileSovereignCutSetAudit({ cuts, sourceBodies })` (line 28): Takes exactly ten single points of failure and checks that each has the fields its class needs, then lists which still lack proof. _Answers:_ SOVEREIGN_CUT_SET_AUDIT_CURRENT. _Reason codes and errors:_ exact-sovereign-cut-denominator-required, unique-cut-ids-required, recognized-cut-class-required, failure-mode-required, truth-boundary-required, resume-trigger-required, internal-cut-mitigation-required (+12 more).
 - Inner helpers: `text`, `uniq`, `stable`, `digest`, `fail`, `sourceMarkerReasons`.
 
 ## [`src/terminal-convergence-adjudicator.mjs`](../../src/terminal-convergence-adjudicator.mjs)
@@ -32,8 +59,8 @@ Selects verified survivors and adjudicates a frozen gate. **For:** decide conver
 
 _16 lines · runs from a command · tested by terminal-convergence-adjudicator.test.mjs_
 
-- `selectVerifiedSurvivors({ planResult, results })` (line 5): Picks verified survivors. _Answers:_ TERMINAL_SURVIVORS_SELECTED, VERIFIED_POSITIVE_BEHAVIORAL_GAIN_REQUIRED. _Reason codes and errors:_ untampered-plan-required.
-- `adjudicateFrozenGate({ gate, observations })` (line 11): Decides frozen gate. _Answers:_ TERMINAL_GATE_NOT_YET_SATISFIED, TERMINAL_GATE_SATISFIED, FROZEN_GATE_ONLY. _Reason codes and errors:_ frozen-gate-required.
+- `selectVerifiedSurvivors({ planResult, results })` (line 5): Keeps attack results that report a gain with observed evidence and an independent verifier, as declared in the input. _Answers:_ TERMINAL_SURVIVORS_SELECTED, VERIFIED_POSITIVE_BEHAVIORAL_GAIN_REQUIRED. _Reason codes and errors:_ untampered-plan-required.
+- `adjudicateFrozenGate({ gate, observations })` (line 11): Marks a gate satisfied only when every dimension has a passed observation labelled as observed behaviour. _Answers:_ TERMINAL_GATE_NOT_YET_SATISFIED, TERMINAL_GATE_SATISFIED, FROZEN_GATE_ONLY. _Reason codes and errors:_ frozen-gate-required.
 - Inner helpers: `zero`, `hash`, `fail`.
 
 ## [`src/terminal-convergence-engine.mjs`](../../src/terminal-convergence-engine.mjs)
@@ -43,7 +70,7 @@ Compiles terminal convergence plan across Uber organs. **For:** plan convergence
 _18 lines · runs from a command · tested by terminal-convergence-adjudicator.test.mjs, terminal-convergence-plan.test.mjs_
 
 - `TERMINAL_CONVERGENCE_ENGINE_VERSION` (line 3) = "uberbond.terminal-convergence-engine.v1".
-- `compileTerminalConvergencePlan({ gate, observations, availableOrgans, branchesPerFailure, maxParallel, generation })` (line 9): Builds terminal convergence plan. _Answers:_ TERMINAL_CONVERGENCE_PLAN_READY, PROPOSAL_ONLY, FAN_OUT, OBSERVED_BEHAVIORAL, VERIFIED_GAIN_ONLY, FROZEN_DENOMINATOR, TERMINAL_GATE_ALREADY_SATISFIED. _Reason codes and errors:_ frozen-gate-required, required-organs-unavailable.
+- `compileTerminalConvergencePlan({ gate, observations, availableOrgans, branchesPerFailure, maxParallel, generation })` (line 9): Lays out attack, check and recombine steps in waves for each unsolved part of a gate, without running any of them. _Answers:_ TERMINAL_CONVERGENCE_PLAN_READY, PROPOSAL_ONLY, FAN_OUT, OBSERVED_BEHAVIORAL, VERIFIED_GAIN_ONLY, FROZEN_DENOMINATOR, TERMINAL_GATE_ALREADY_SATISFIED. _Reason codes and errors:_ frozen-gate-required, required-organs-unavailable.
 - Inner helpers: `zero`, `hash`, `fail`.
 
 ## [`src/terminal-semantic-refusal-handoff.mjs`](../../src/terminal-semantic-refusal-handoff.mjs)
@@ -53,7 +80,7 @@ Compiles a handoff when semantic closure refuses at the terminal. **For:** escal
 _63 lines · runs from a command · tested by terminal-semantic-refusal-handoff.test.mjs_
 
 - `TERMINAL_SEMANTIC_REFUSAL_HANDOFF_VERSION` (line 3) = "uberbond.terminal-semantic-refusal-handoff.v1".
-- `compileTerminalSemanticRefusalHandoff({ truthReceipt, semanticTribunal, runs, sinkAuthorityReport, cutSetReport })` (line 24): Builds terminal semantic refusal handoff. _Answers:_ TERMINAL_REALIZATION_REFUSED. _Reason codes and errors:_ exact-current-truth-receipt-required, semantic-refusal-must-bind-exact-current-head, semantic-tribunal-must-be-refused-for-refusal-handoff, semantic-requirement-tribunal-refused.
+- `compileTerminalSemanticRefusalHandoff({ truthReceipt, semanticTribunal, runs, sinkAuthorityReport, cutSetReport })` (line 24): Turns a failed requirement check for the current commit into a repair list that still says refused. _Answers:_ TERMINAL_REALIZATION_REFUSED. _Reason codes and errors:_ exact-current-truth-receipt-required, semantic-refusal-must-bind-exact-current-head, semantic-tribunal-must-be-refused-for-refusal-handoff, semantic-requirement-tribunal-refused.
 - Inner helpers: `text`, `uniq`, `zero`, `fail`, `samplesByReasonFamily`.
 
 ## [`scripts/canonical-execution-leaf-materializer.mjs`](../../scripts/canonical-execution-leaf-materializer.mjs)
@@ -62,7 +89,7 @@ CLI wrapper generating the canonical execution-leaf graph via the materializer m
 
 _16 lines · runs from a command_
 
-- `generateCanonicalExecutionLeafGraph()` (line 8): Generates canonical execution leaf graph. _Answers:_ CANONICAL_EXECUTION_LEAF_GRAPH_WRITTEN. _Uses:_ materializeCanonicalExecutionLeaves. _Touches:_ files (writes).
+- `generateCanonicalExecutionLeafGraph()` (line 8): Reads the coverage file, builds the leaf graph and writes it to the artifacts folder. _Answers:_ CANONICAL_EXECUTION_LEAF_GRAPH_WRITTEN. _Uses:_ materializeCanonicalExecutionLeaves. _Touches:_ files (writes).
 - Inner helpers: `readJson`.
 
 ## [`scripts/execution-leaf-continuation-plan.mjs`](../../scripts/execution-leaf-continuation-plan.mjs)
@@ -105,6 +132,6 @@ Executes terminal realization combining truth regeneration, execution-leaf conti
 
 _57 lines · runs from a command_
 
-- `truthFailureSummary(result)` (line 25): _Answers:_ UNKNOWN.
-- `executeTerminalRealization()` (line 46): Runs terminal realization. _Answers:_ TERMINAL_REALIZATION_REFUSED, NOT_MEASURED, ELAPSED_EVIDENCE_PENDING, NO_REAL_CUSTOMERS_OR_CLEARED_REVENUE, LONGITUDINAL_EVIDENCE_PENDING, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ current-truth-regeneration-failed, terminal-source-tribunal-generator-failed, terminal-source-tribunal-artifact-missing. _Uses:_ executeCurrentTruthRegeneration, compileExecutionLeafContinuation, verifyRecursiveGovernancePrincipals, compileFiniteClosureTribunal, compileTerminalSemanticRefusalHandoff, loadRestartRecoveryRuntimeEvidence, loadSourceRepositoryHostRuntimeEvidence (+5 more). _Touches:_ settings (UBERBOND_SOURCE_REPOSITORY_HOST_RECEIPT_PATH, UBERBOND_RESTART_RECOVERY_RECEIPT_PATH, UBERBOND_WEB_RUNTIME_HOST_RECEIPT_PATH, UBERBOND_MODEL_PROVIDER_RECEIPT_PATH).
+- `truthFailureSummary(result)` (line 25): Takes a failed result and returns a short list of why the current-source check failed, or nothing when it passed. _Answers:_ UNKNOWN.
+- `executeTerminalRealization()` (line 46): Regenerates the truth files, runs three checks and the final tribunal, writes the report and returns pass or refused. _Answers:_ TERMINAL_REALIZATION_REFUSED, NOT_MEASURED, ELAPSED_EVIDENCE_PENDING, NO_REAL_CUSTOMERS_OR_CLEARED_REVENUE, LONGITUDINAL_EVIDENCE_PENDING, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ current-truth-regeneration-failed, terminal-source-tribunal-generator-failed, terminal-source-tribunal-artifact-missing. _Uses:_ executeCurrentTruthRegeneration, compileExecutionLeafContinuation, verifyRecursiveGovernancePrincipals, compileFiniteClosureTribunal, compileTerminalSemanticRefusalHandoff, loadRestartRecoveryRuntimeEvidence, loadSourceRepositoryHostRuntimeEvidence (+5 more). _Touches:_ settings (UBERBOND_SOURCE_REPOSITORY_HOST_RECEIPT_PATH, UBERBOND_RESTART_RECOVERY_RECEIPT_PATH, UBERBOND_WEB_RUNTIME_HOST_RECEIPT_PATH, UBERBOND_MODEL_PROVIDER_RECEIPT_PATH).
 - Inner helpers: `readJson`, `readJsonMaybe`, `run`, `refuse`, `persist`, `bounded`, `remainingEvidence`.

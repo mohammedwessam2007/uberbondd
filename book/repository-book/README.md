@@ -36,7 +36,8 @@ Run `npm run repo:index` after changing files. When a step ships, mark it done i
 - [ ] `r6` Close them with a one-line reason each. After r3, r5.
 - [ ] `r7` Cut the startup imports to the 18 the tests expect; keep the rest one click away. After r3. Needs a yes for: your yes, it edits CLAUDE.md.
 - [ ] `r8` Take the small safety fixes out of the October stack, one tested change at a time. After r3.
-- [ ] `r9` Pause the robot that opens a new "finite completion" issue on every push. After r5. Needs a yes for: label on issue 604.
+- [ ] `r9` Stop the robot that opens a new "finite completion" issue on every push: remove the push start from .github/workflows/uberbond-self-maintainer.yml. The pause label does not stop it. After r5.
+- [ ] `r10` Bring the two stopped GitHub programs back to life, or switch them off: let Cash Engine Lite Audits accept every healthy heartbeat answer, and give the relay worker a key it can use. Causes and proof are in book/HOW-IT-RUNS.md. After r5.
 
 **Stop rule:** Do not move source files into folders. About 3,000 import paths and 518 unmerged branches depend on where they are.
 

@@ -90,7 +90,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (4.0k, parked, [deep](book/infinite-opus/deep.md) 1.6k): The attempt to get the strongest model's quality for about 30 dollars a month.
 - [Crown](book/crown/README.md) (1.4k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
 - [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
-- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others, [deep](book/model-routing/deep.md) 1.3k): Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the [deep page](deep.md)).
+- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others, [deep](book/model-routing/deep.md) 1.3k): Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the deep page).
 - [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
 - [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it): The meter and the spending limit on every paid model call.
 - [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.0k, closed): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?

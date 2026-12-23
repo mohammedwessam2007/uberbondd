@@ -181,7 +181,7 @@ export const stateOf = top => { const t = top.match(/^\*\*State:\*\* (.*)$/m)?.[
 const firstLine = top => flat(top.split('\n').slice(1).find(l => l.trim() && !l.startsWith('#')) ?? '');
 function contents(root, index, PROJECTS, info, outs, finish) {
   const L = [MARK, '', '## Contents', '', `${PROJECTS.length} chapters, ${index.totals.files} files. In brackets: the size of the chapter page in tokens, and its state.`, '']; let fam = null;
-  for (const p of PROJECTS) { const i = info[p[0]]; if (p[4] !== fam) { fam = p[4]; L.push('', `### ${fam.replace(/^(\d+)\. /, 'Part $1. ')}`, ''); } const home = `${BOOK_DIR}/${p[0]}/README.md`; L.push(`- [${p[1]}](${home}) (${size(tokens(outs.get(home)))}, ${stateOf(written(root, home))}${i.deep ? `, [deep](${BOOK_DIR}/${p[0]}/deep.md) ${size(i.deep)}` : ''}): ${clip(firstLine(written(root, home)) || p[2], 170)}`); }
+  for (const p of PROJECTS) { const i = info[p[0]]; if (p[4] !== fam) { fam = p[4]; L.push('', `### ${fam.replace(/^(\d+)\. /, 'Part $1. ')}`, ''); } const home = `${BOOK_DIR}/${p[0]}/README.md`; L.push(`- [${p[1]}](${home}) (${size(tokens(outs.get(home)))}, ${stateOf(written(root, home))}${i.deep ? `, [deep](${BOOK_DIR}/${p[0]}/deep.md) ${size(i.deep)}` : ''}): ${clip((firstLine(written(root, home)) || p[2]).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'), 170)}`); }
   const sz = f => { try { return size(Math.ceil(fs.statSync(path.join(root, f)).size / 4)); } catch { return '?'; } };
   L.push('', '### Lookup pages', '', 'Big lists for exact questions. Search them; do not read them from top to bottom.', '');
   for (const [f, t] of LOOKUPS) L.push(`- [${t[0]}](${f}) (${sz(f)}): ${t[1]}`);

@@ -1223,7 +1223,7 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `compileContextSchemaCompatibility` | function | [`src/context-schema-compatibility.mjs`](../../../src/context-schema-compatibility.mjs) | PHOENIX |
 | `compileContextSourceAncestryReceipt` | function | [`src/context-source-ancestry.mjs`](../../../src/context-source-ancestry.mjs) | PHOENIX |
 | `compileContinuousPowerBudget` | function | [`src/uberwatt.mjs`](../../../src/uberwatt.mjs) | UberWatt and energy-compute mesh |
-| `compileContraCollectionReadiness` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `compileContraCollectionReadiness` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
 | `compileContractGenome` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `compileContractLattice` | function | [`src/omega-contract-lattice-core.mjs`](../../../src/omega-contract-lattice-core.mjs) | Omega private-evidence lab and canaries |
 | `compileControlledIntent` | function | [`src/omega-controlled-semantic-compiler.mjs`](../../../src/omega-controlled-semantic-compiler.mjs) | Omega private-evidence lab and canaries |
@@ -1840,8 +1840,8 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `CONTEXT_TASK_BINDING_SCHEMA_VERSION` | const | [`src/context-task-binding.mjs`](../../../src/context-task-binding.mjs) | PHOENIX |
 | `contextLayeredRequiredPath` | function | [`src/context-journal-runtime.mjs`](../../../src/context-journal-runtime.mjs) | PHOENIX |
 | `continuityPosture` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
-| `CONTRA_COLLECTION_READINESS_VERSION` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
-| `CONTRA_COLLECTION_STATES` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `CONTRA_COLLECTION_READINESS_VERSION` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
+| `CONTRA_COLLECTION_STATES` | const | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
 | `CONTRA_PAYMENT_STEP_VERSION` | const | [`src/contra-payment-step.mjs`](../../../src/contra-payment-step.mjs) | Revenue and payments (umbrella) |
 | `contraCurrentCollectionRoute` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `contradictionCandidates` | function | [`src/constitution-compiler.mjs`](../../../src/constitution-compiler.mjs) | Self-maintainer, constitution and recursive governance |

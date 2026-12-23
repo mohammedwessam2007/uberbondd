@@ -127,7 +127,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 10. Outreach and distribution
 
-- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.7k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
+- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.8k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
 - [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others, [deep](book/uberreach-uberoutbound/deep.md) 1.1k): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.4k, part of others, [deep](book/reply-closing/deep.md) 1.5k): What happens after somebody answers.
@@ -135,14 +135,14 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 11. Revenue and commerce
 
-- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.5k, use it, [deep](book/revenue-payments/deep.md) 1.7k): The truth about money: what was really paid, refunded or renewed.
+- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.6k, use it, [deep](book/revenue-payments/deep.md) 1.7k): The truth about money: what was really paid, refunded or renewed.
 - [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked, [deep](book/revenue-constellation/deep.md) 800): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
 - [First cash and first customer](book/first-cash/README.md) (1.2k, part of others, [deep](book/first-cash/deep.md) 700): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
 - [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
-- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.1k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
-- [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
-- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.2k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
+- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.2k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
+- [Client engagements (first client, Contra project, supplier)](book/client-engagements/README.md) (700, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
+- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.3k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.

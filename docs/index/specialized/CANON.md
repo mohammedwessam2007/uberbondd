@@ -521,7 +521,7 @@ Every document classified as canon or plan, grouped by project, with what each o
 - _plan_ [`docs/REVENUE_MODEL.md`](../../REVENUE_MODEL.md) — Original revenue ladder for website audit product: free snapshot, $49 audit, $299 strategy audit, sprints, Watch subscription to $6k/month.
 - _plan_ [`START_HERE.md`](../../../START_HERE.md) — Legacy start page for Revenue Engine 1.4 Mission 3 listing completed layers, verification commands and web/worker deployment shape with outbound disabled.
 
-### Client engagements (Powerhouse, Contra, Halfteck) (3)
+### Client engagements (first client, Contra project, supplier) (3)
 
 - _plan_ [`artifacts/outreach/powerhouse-followup-request-20261002.json`](../../../artifacts/outreach/powerhouse-followup-request-20261002.json) — Read-only follow-up request listing evidence asks for the Powerhouse candidate, secret handling and post-return steps; closed by mission control.
 - _plan_ [`docs/contracts/POWERHOUSE_CONTRA_PROJECT_DRAFT.md`](../../contracts/POWERHOUSE_CONTRA_PROJECT_DRAFT.md) — Internal draft of a Contra project listing for Powerhouse's Revenue Proof and Renewal Pack; not created, sent or accepted.

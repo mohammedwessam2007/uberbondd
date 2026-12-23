@@ -32,7 +32,7 @@ Repair the points above first (step m11 of the money line). After that it needs 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.8k |
 | [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-control.mjs | 8.8k |
 | [code-2.md](code-2.md) | every function explained: outreach-automation.mjs … outreach-upgrades.mjs | 7.9k |
 | [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outreach-launch-facts.mjs | 8.9k |

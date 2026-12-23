@@ -12,7 +12,9 @@
     "book/outreach/deep.md",
     "book/revenue-payments/deep.md",
     "book/reply-closing/deep.md",
-    "book/HOW-IT-RUNS.md"
+    "book/HOW-IT-RUNS.md",
+    "book/dns-domains/deep.md",
+    "book/ubermail-uberdoso/deep.md"
   ],
   "kill": "Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.",
   "programs": [
@@ -131,7 +133,7 @@
     },
     {
       "id": "m11",
-      "do": "Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.",
+      "do": "Repair what stops a send: give bought mailboxes a real daily limit, let the owner record \"this domain is authorised\" and \"this mailbox is authenticated\" (nothing can save them today), attach the permission package that the bought-mailbox sender demands, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.",
       "who": "agent"
     },
     {

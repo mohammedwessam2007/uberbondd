@@ -42,7 +42,7 @@ Of 65 functions and constants, 65 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Outreach (umbrella)](../outreach/README.md), [Client engagements (Powerhouse, Contra, Halfteck)](../client-engagements/README.md), [Postgres, stores and migrations](../data-stores/README.md).
+- **Builds on:** [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Outreach (umbrella)](../outreach/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Postgres, stores and migrations](../data-stores/README.md).
 - **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md).
 
 ## Handles

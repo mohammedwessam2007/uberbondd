@@ -43,7 +43,7 @@ The build is also heavy. `scripts/build-visual-cortex.mjs` runs map generators, 
 - Schema changes run on the first request (`ensureSchema`), against whatever `DATABASE_URL` points to.
 - `createLead` and `createAuditRequest` in `lib/db.mjs` are old versions that the live forms do not use.
 - The heartbeat key in the workflow is written in the file. It is a public-type key, but it is in a public repository.
-- Whether Vercel or the Lite database still exist was not checked here.
+- The Lite database exists on Neon and was active on 23 December 2026. No Vercel project was found in the connected account. Whether any visitor is waiting in the queue was not checked.
 
 ## If you want to change something
 

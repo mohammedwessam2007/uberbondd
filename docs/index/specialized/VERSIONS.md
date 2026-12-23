@@ -333,7 +333,7 @@ Every exported policy-version and schema identifier, sorted by value, so a strin
 | `uberbond.context-schema-compatibility.v1` | `CONTEXT_SCHEMA_COMPATIBILITY_RECEIPT_SCHEMA` | [`context-schema-compatibility.mjs`](../../../src/context-schema-compatibility.mjs) | PHOENIX |
 | `uberbond.context-source-ancestry.v1` | `CONTEXT_SOURCE_ANCESTRY_SCHEMA` | [`context-source-ancestry.mjs`](../../../src/context-source-ancestry.mjs) | PHOENIX |
 | `uberbond.context-task-binding.v1` | `CONTEXT_TASK_BINDING_SCHEMA_VERSION` | [`context-task-binding.mjs`](../../../src/context-task-binding.mjs) | PHOENIX |
-| `uberbond.contra-collection-readiness.v1` | `CONTRA_COLLECTION_READINESS_VERSION` | [`contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `uberbond.contra-collection-readiness.v1` | `CONTRA_COLLECTION_READINESS_VERSION` | [`contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
 | `uberbond.contra-payment-step-1.0.0` | `CONTRA_PAYMENT_STEP_VERSION` | [`contra-payment-step.mjs`](../../../src/contra-payment-step.mjs) | Revenue and payments (umbrella) |
 | `uberbond.corporate-legal-form-verifier.v1` | `LEGAL_FORM_VERIFIER_VERSION` | [`corporate-legal-form-verifier.mjs`](../../../src/corporate-legal-form-verifier.mjs) | Prospecting and lead generation |
 | `uberbond.cost-tiered-enrichment-composer.v1` | `COST_TIERED_ENRICHMENT_COMPOSER_VERSION` | [`enrichment-cost-tier-composer.mjs`](../../../src/enrichment-cost-tier-composer.mjs) | Prospecting and lead generation |

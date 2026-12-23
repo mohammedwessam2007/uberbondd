@@ -487,8 +487,8 @@
   {
    "family": "11. Revenue and commerce",
    "id": "client-engagements",
-   "title": "Client engagements (Powerhouse, Contra, Halfteck)",
-   "description": "Named counterparties and their receipts: Powerhouse EG scope and proof, Contra collection readiness and project draft, Halfteck supplier packet.",
+   "title": "Client engagements (first client, Contra project, supplier)",
+   "description": "Papers about one possible client, the Contra payment check and project draft, and one supplier.",
    "path": "powerhouse|contra|halfteck|forward-first",
    "mentions": "Powerhouse|Halfteck"
   },

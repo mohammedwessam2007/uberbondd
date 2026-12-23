@@ -968,7 +968,7 @@ Alphabetical lookup: exported name → defining module (1015 entries). Use it to
 | `summarizeActivationReceipts` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `summarizeBenchmarkEvidence` | function | [`src/benchmark-evidence-ledger.mjs`](../../../src/benchmark-evidence-ledger.mjs) | C21 and ASI evidence tribunals |
 | `summarizeCommercialLearning` | function | [`src/commercial-learning.mjs`](../../../src/commercial-learning.mjs) | Prometheus |
-| `summarizeContraCollectionReadiness` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `summarizeContraCollectionReadiness` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
 | `summarizeCreatorAiAutomationBundle` | function | [`src/creator-ai-automation-service-bundle.mjs`](../../../src/creator-ai-automation-service-bundle.mjs) | Offers, services and fulfilment |
 | `summarizeEventHorizon` | function | [`src/event-horizon.mjs`](../../../src/event-horizon.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `summarizeExternalCapabilities` | function | [`src/external-capability-control-plane.mjs`](../../../src/external-capability-control-plane.mjs) | Capability Genome |

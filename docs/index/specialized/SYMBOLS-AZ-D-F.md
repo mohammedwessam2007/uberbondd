@@ -89,7 +89,7 @@ Alphabetical lookup: exported name → defining module (892 entries). Use it to 
 | `DEFAULT_UBERINBOXES_LOCAL_PARTS` | const | [`src/uberinboxes.mjs`](../../../src/uberinboxes.mjs) | Inboxes, placement and reputation |
 | `DEFAULT_UBERWARM_POLICY` | const | [`src/uberwarm-reputation-lab.mjs`](../../../src/uberwarm-reputation-lab.mjs) | UberWarm and UberWarm2 |
 | `defaultCapabilityForTask` | function | [`src/external-capability-control-plane.mjs`](../../../src/external-capability-control-plane.mjs) | Capability Genome |
-| `defaultContraFirstCashProjectPlan` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (Powerhouse, Contra, Halfteck) |
+| `defaultContraFirstCashProjectPlan` | function | [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs) | Client engagements (first client, Contra project, supplier) |
 | `defaultDnsResolver` | const | [`src/dns-verification.mjs`](../../../src/dns-verification.mjs) | DNS, domains and fleet |
 | `defaultFailClosedPolicyAuthorizer` | function | [`src/consequence-boundary.mjs`](../../../src/consequence-boundary.mjs) | OMNIA |
 | `defaultOsAssumptionPortfolio` | function | [`src/uberos/unknown-unknown-lab.mjs`](../../../src/uberos/unknown-unknown-lab.mjs) | UBER/OS |

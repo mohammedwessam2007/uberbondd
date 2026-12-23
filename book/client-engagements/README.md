@@ -1,4 +1,4 @@
-# Client engagements (Powerhouse, Contra, Halfteck)
+# Client engagements (first client, Contra project, supplier)
 
 Notes about real people and companies: an agency, a Contra project, a supplier.
 

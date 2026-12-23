@@ -105,7 +105,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Uber Socket](uber-socket/README.md) | 9 | 9 | 0 | 0 | 7 |
 | [Revenue Singularity, Constellation and G-SPOT](revenue-constellation/README.md) | 9 | 9 | 0 | 0 | 14 |
 | [Claude, ChatGPT and assistant integrations](assistant-integrations/README.md) | 1 | 1 | 0 | 0 | 16 |
-| [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements/README.md) | 1 | 1 | 0 | 0 | 4 |
+| [Client engagements (first client, Contra project, supplier)](client-engagements/README.md) | 1 | 1 | 0 | 0 | 4 |
 | [Winnr](winnr/README.md) | 14 | 13 | 0 | 1 | 31 |
 | [Crown](crown/README.md) | 13 | 12 | 0 | 1 | 36 |
 | [Server core, shared utilities and test harness](core-platform/README.md) | 10 | 9 | 0 | 1 | 96 |
@@ -248,7 +248,7 @@ Count of dated files per month (dates come from filenames). Blank means no dated
 | [Wessam Singularity](wessam-singularity/README.md) |  |  | 2 |  |  |  |
 | [Server core, shared utilities and test harness](core-platform/README.md) |  |  | 2 | 2 |  |  |
 | [Winnr](winnr/README.md) |  |  |  | 32 |  |  |
-| [Client engagements (Powerhouse, Contra, Halfteck)](client-engagements/README.md) |  |  |  | 25 |  |  |
+| [Client engagements (first client, Contra project, supplier)](client-engagements/README.md) |  |  |  | 25 |  |  |
 | [PHOENIX](phoenix/README.md) |  |  |  | 48 | 1 |  |
 | [Money hunts and hindcasts](money-hunts/README.md) |  |  |  | 16 | 4 |  |
 | [Quant research lab](quant-lab/README.md) |  |  |  | 1 |  |  |

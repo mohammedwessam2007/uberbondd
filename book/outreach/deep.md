@@ -10,6 +10,11 @@ Written on 22 December 2026 after reading the source. Read in full: `pipeline.mj
 2. In the only live phase, `canary`, `outreach-governance.mjs` accepts four kinds of contact: an application you were invited to make, explicit consent, information they asked for, and a business that publicly invites proposals. A normal published address is refused.
 3. The October path for one exact message is hard-wired to one recipient and one sender. See lines 111 and 114 of `frozen-prospect-effect-runtime.mjs`.
 
+Two more locks were found later the same day. Both were confirmed in the source:
+
+- **The domain check cannot pass.** It is on by default and covers Gmail too. It wants a saved "owner authorised this domain" and "mailbox authenticated". The two functions that save them (`recordOutreachAuthorized`, `recordMailboxAuthentication`) are called only by tests. See [DNS and domains](../dns-domains/deep.md).
+- **Bought mailboxes are refused a second time.** `pipeline.mjs` builds the message without the permission package that `dispatchSmtpFleetAccount` in `uberfleet.mjs` demands first. The answer is always "refused", and the pipeline then marks the prospect as unclear. See [UberMail and UberDoso](../ubermail-uberdoso/deep.md).
+
 ## What happens to one prospect
 
 `Pipeline.processProspect` does this in order:

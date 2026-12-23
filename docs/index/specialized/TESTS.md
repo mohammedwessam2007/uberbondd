@@ -70,7 +70,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Offers, services and fulfilment | 13 | 13 | 0 | 30 |
 | Economic reliability and wealth engines | 30 | 29 | 1 | 44 |
 | Inquiry-path audits and verified defects | 15 | 12 | 3 | 34 |
-| Client engagements (Powerhouse, Contra, Halfteck) | 1 | 1 | 0 | 4 |
+| Client engagements (first client, Contra project, supplier) | 1 | 1 | 0 | 4 |
 | Quant research lab | 5 | 5 | 0 | 4 |
 | Money hunts and hindcasts | 4 | 4 | 0 | 6 |
 | Prometheus | 10 | 10 | 0 | 25 |

@@ -1012,7 +1012,7 @@ Bridge that lets a defect reach the outreach pipeline only if a second independe
 - **Imported by (1):** [`render-inquiry-sample`](../../../scripts/render-inquiry-sample.mjs)
 - **Tests (1):** [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs)
 
-## Client engagements (Powerhouse, Contra, Halfteck)
+## Client engagements (first client, Contra project, supplier)
 
 ### [`src/contra-collection-readiness.mjs`](../../../src/contra-collection-readiness.mjs)
 

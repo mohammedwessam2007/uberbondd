@@ -30,7 +30,7 @@ First repair the worker (see above). Once the defect engine passes its second sa
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
 | [code-1.md](code-1.md) | every function explained | 5.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 500 |
 | [papers-1.md](papers-1.md) | the documents | 100 |

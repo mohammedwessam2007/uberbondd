@@ -9,7 +9,8 @@
     "docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md",
     "docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md",
     "tests/pipeline-verified-defect-e2e.test.mjs",
-    "book/outreach/deep.md"
+    "book/outreach/deep.md",
+    "book/revenue-payments/deep.md"
   ],
   "kill": "Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.",
   "programs": [
@@ -118,13 +119,19 @@
       "after": [
         "m6",
         "m8",
-        "m9"
+        "m9",
+        "m12"
       ],
       "needs": "outreach"
     },
     {
       "id": "m11",
       "do": "Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.",
+      "who": "agent"
+    },
+    {
+      "id": "m12",
+      "do": "Let the payment records accept a Contra payment that you enter with proof. Today only Lemon Squeezy and PayPal count, so the first real sale would show as zero. Also stop counting a new monthly customer twice.",
       "who": "agent"
     }
   ]

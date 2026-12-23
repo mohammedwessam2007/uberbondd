@@ -4,6 +4,25 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/agent-mesh-cycle-receipts.mjs`](../../src/agent-mesh-cycle-receipts.mjs)
+
+Begin/finish cycle receipts with redacted reason codes, detection and reconciliation of abandoned cycles that started but never finished. **For:** make crashed mesh cycles visible to absence readiness.
+
+_463 lines · runs in the server or worker · tested by agent-mesh-abandoned-cycle-reconciliation.test.mjs, agent-mesh-control-plane.test.mjs, agent-mesh-cycle-receipt-concurrency.test.mjs +11_
+
+- `AGENT_MESH_CYCLE_RECEIPT_VERSION` (line 5) = "agent-mesh-cycle-receipt-1.6.0".
+- `supportsAgentMeshCycleReceipts(store)` (line 145): Supports agent mesh cycle receipts (5 lines, pure calculation).
+- `deriveAgentMeshCycleId(occurrenceKey)` (line 155): Makes a fixed cycle number from the time-slot key. _Reason codes and errors:_ scheduler-occurrence-key-required, scheduler-occurrence-key-too-long.
+- `beginAgentMeshCycleReceipt({ store, occurrenceKey, startedAt, sourceCommit, policyVersions, workers, configuration })` (line 208): Records that a cycle started; a repeat of the same slot is reported as a duplicate and a different setup under the same slot is refused. _Answers:_ CONFIGURED. _Reason codes and errors:_ invalid-cycle-receipt-timestamp, scheduler-occurrence-identity-conflict, durable-cycle-receipt-store-required.
+- `finishAgentMeshCycleReceipt({ store, cycleId, startedAt, finishedAt, sourceCommit, policyVersions, status, reasonCodes, firstSweep, workers, secondSweep })` (line 254): Records how a started cycle ended and refuses a second ending that says something different. _Gives back:_ duplicate, receipt. _Reason codes and errors:_ valid-cycle-id-required, terminal-cycle-status-required, cycle-start-receipt-required-before-terminal, scheduler-occurrence-identity-conflict, scheduler-occurrence-start-time-conflict, scheduler-occurrence-finished-before-start, invalid-cycle-receipt-timestamp (+2 more).
+- `getAgentMeshCycleReceipt({ store, occurrenceKey, sourceCommit, policyVersions, workers, configuration })` (line 335): Says whether a time slot's cycle is absent, started or finished. _Answers:_ TERMINAL, STARTED, ABSENT. _Reason codes and errors:_ scheduler-occurrence-identity-conflict, durable-cycle-receipt-store-required.
+- `listTerminalAgentMeshCycleReceipts({ store, limit })` (line 365): Lists finished cycle receipts in time order. _Reason codes and errors:_ cycle-receipt-history-list-required, durable-cycle-receipt-store-required. _Touches:_ the database (list).
+- `listStartedAgentMeshCycleReceipts({ store, limit })` (line 389): Lists cycle start receipts in time order. _Reason codes and errors:_ cycle-receipt-history-list-required, durable-cycle-receipt-store-required. _Touches:_ the database (list).
+- `findAbandonedAgentMeshCycles({ store, now, abandonedAfterMs, limit })` (line 400): Finds cycles that started more than one hour ago and never ended. _Reason codes and errors:_ invalid-cycle-receipt-timestamp, durable-cycle-receipt-store-required.
+- `reconcileAbandonedAgentMeshCycles({ store, now, abandonedAfterMs, limit })` (line 422): Closes each abandoned cycle as degraded, with the reason written down. _Answers:_ DEGRADED. _Reason codes and errors:_ cycle-abandoned-before-terminal.
+- `countTerminalAgentMeshCycles({ store, occurrenceKeys })` (line 453): Counts how many of the given time slots have a finished cycle. _Answers:_ TERMINAL. _Reason codes and errors:_ scheduler-occurrence-key-required, scheduler-occurrence-key-too-long, durable-cycle-receipt-store-required.
+- Inner helpers: `text`, `reasonText` (Reason codes are the one field in a receipt that carries free text a worker or a provider wrote, and receipts are durable forever…), `strictOccurrenceKey`, `iso`, `safeSummary`, `safeWorkers`, `normalizedPolicyVersions`, `normalizedConfiguredWorkers`, `normalizedConfiguration`, `cycleIdentity`, `assertSameCycleIdentity`, `normalizedTerminalWorkers`, `terminalTruth`, `terminalTruthHash`, `assertSameTerminalTruth`, `requireStore` (+4 more).
+
 ## [`src/agent-mesh-mission-seed.mjs`](../../src/agent-mesh-mission-seed.mjs)
 
 Parses mission specs and seeds scheduled autonomy runs with occurrence identity, the missing production caller of compileScheduledAutonomyRun. **For:** create recurring missions for the mesh to pump.
@@ -24,7 +43,7 @@ Zero external I/O canary runner recording liveness cycles after reconciling prio
 _186 lines · runs in the server or worker · tested by agent-mesh-zero-io-canary.test.mjs_
 
 - `AGENT_MESH_ZERO_IO_CANARY_POLICY_VERSION` (line 1) = "agent-mesh-zero-io-canary-1.0.0".
-- `createZeroExternalIoCanaryRunner(receiptApi)` (line 44): Creates zero external io canary runner. _Answers:_ TERMINAL, STARTED, SKIPPED_ZERO_EXTERNAL_IO_CANARY, IDLE. _Reason codes and errors:_ canonical-cycle-receipt-api-required, store-required, scheduler-occurrence-key-required, source-commit-required, valid-canary-date-required, scheduler-occurrence-identity-conflict, abandoned-cycle-reconciliation-failed (+2 more).
+- `createZeroExternalIoCanaryRunner(receiptApi)` (line 44): Returns a fake cycle runner that only writes an "idle" receipt, with no workers and no network calls; the scheduled web call uses it. _Answers:_ TERMINAL, STARTED, SKIPPED_ZERO_EXTERNAL_IO_CANARY, IDLE. _Reason codes and errors:_ canonical-cycle-receipt-api-required, store-required, scheduler-occurrence-key-required, source-commit-required, valid-canary-date-required, scheduler-occurrence-identity-conflict, abandoned-cycle-reconciliation-failed (+2 more).
 - Inner helpers: `zeroEffects`, `iso`, `text`, `fail`, `receiptResult`.
 
 ## [`src/agent-provider-execution.mjs`](../../src/agent-provider-execution.mjs)
@@ -46,9 +65,9 @@ Compiles provider work requests, validates results and runs a provider worker un
 _202 lines · nothing starts it yet · tested by provider-worker.test.mjs_
 
 - `AGENT_PROVIDER_WORKER_POLICY_VERSION` (line 7) = "agent-provider-worker-1.0.0".
-- `compileProviderWorkRequest({ relayTask, modelRoute, computeReservation, toolAllowlist })` (line 106): Builds provider work request. _Answers:_ READY_FOR_PROVIDER, LOCAL_PREPARATION. _Reason codes and errors:_ valid-model-route-required, valid-relay-task-required, task-id-required, target-agent-required, objective-required, local-preparation-only, acceptance-tests-required (+1 more).
-- `validateProviderWorkResult({ request, result })` (line 145): Checks provider work result. _Answers:_ VALIDATED. _Reason codes and errors:_ valid-provider-request-required, provider-result-object-required, provider-result-task-mismatch, provider-result-provider-mismatch, provider-result-model-mismatch, secret-bearing-provider-result-rejected, nonzero-business-effect-rejected (+6 more). _Uses:_ normalizeCoordination.
-- `runProviderWorker({ request, invoke })` (line 196): Runs provider worker. _Reason codes and errors:_ valid-provider-request-required, provider-invoke-function-required.
+- `compileProviderWorkRequest({ relayTask, modelRoute, computeReservation, toolAllowlist })` (line 106): Packs a task, a chosen model and a spending reservation into one request, and refuses tasks with secrets or without acceptance tests. _Answers:_ READY_FOR_PROVIDER, LOCAL_PREPARATION. _Reason codes and errors:_ valid-model-route-required, valid-relay-task-required, task-id-required, target-agent-required, objective-required, local-preparation-only, acceptance-tests-required (+1 more).
+- `validateProviderWorkResult({ request, result })` (line 145): Checks a model's answer matches the request, stayed inside tokens and money, and reports no outside effect. _Answers:_ VALIDATED. _Reason codes and errors:_ valid-provider-request-required, provider-result-object-required, provider-result-task-mismatch, provider-result-provider-mismatch, provider-result-model-mismatch, secret-bearing-provider-result-rejected, nonzero-business-effect-rejected (+6 more). _Uses:_ normalizeCoordination.
+- `runProviderWorker({ request, invoke })` (line 196): Calls a supplied model function once and validates the answer. Only the unused agent-provider-execution file imports this module. _Reason codes and errors:_ valid-provider-request-required, provider-invoke-function-required.
 - Inner helpers: `text`, `hash`, `int`, `fail`, `hasSecret`, `allZero`, `typedRefs`, `normalizeRoute`, `validateTask`, `validateReservation`.
 
 ## [`src/agent-sandbox-verifier.mjs`](../../src/agent-sandbox-verifier.mjs)
@@ -58,8 +77,8 @@ Compiles and runs sandbox verification plans for agent code changes with secret 
 _238 lines · runs from a command · tested by agent-sandbox-verifier.test.mjs_
 
 - `AGENT_SANDBOX_VERIFIER_POLICY_VERSION` (line 7) = "agent-sandbox-verifier-1.0.0".
-- `compileSandboxVerificationPlan({ sandboxRoot, isolationReceipt, commands, timeoutMs })` (line 136): Builds sandbox verification plan. _Answers:_ READY. _Reason codes and errors:_ verification-timeout-invalid, verification-commands-required, verification-command-count-limit, safe-real-sandbox-root-required, verification-command-not-allowlisted, verifier-os-isolation-not-verified, verifier-sandbox-root-mismatch (+6 more).
-- `runSandboxVerification({ sandboxRoot, isolationReceipt, commands, timeoutMs, env, runCommand, date })` (line 170): Runs sandbox verification. _Answers:_ PASS. _Reason codes and errors:_ verification-runner-required.
+- `compileSandboxVerificationPlan({ sandboxRoot, isolationReceipt, commands, timeoutMs })` (line 136): Accepts only a fixed list of test commands, in a throwaway folder that someone has attested has no network and no business keys. _Answers:_ READY. _Reason codes and errors:_ verification-timeout-invalid, verification-commands-required, verification-command-count-limit, safe-real-sandbox-root-required, verification-command-not-allowlisted, verifier-os-isolation-not-verified, verifier-sandbox-root-mismatch (+6 more).
+- `runSandboxVerification({ sandboxRoot, isolationReceipt, commands, timeoutMs, env, runCommand, date })` (line 170): Runs those commands with a time limit and reports pass only when every one passes. _Answers:_ PASS. _Reason codes and errors:_ verification-runner-required.
 - Inner helpers: `text`, `timestamp`, `digest`, `fail`, `redact`, `excerpt`, `safeRelative`, `compileCommand`, `isolationReasons`, `sanitizedEnv`, `defaultRun`.
 
 ## [`src/agent-worker-job.mjs`](../../src/agent-worker-job.mjs)
@@ -93,9 +112,9 @@ Canonical bounded model invocation: requires consequence class, reserves compute
 _608 lines · runs from a command · tested by agent-worker-consequence-gate.test.mjs, agent-worker-persistence.test.mjs, agent-worker-runtime.test.mjs +1_
 
 - `AGENT_WORKER_RUNTIME_POLICY_VERSION` (line 5) = "agent-worker-runtime-1.0.0".
-- `compileAgentWorkerPlan({ claim, computeBudget, provider, model, costCeilingCents, tokenCeiling, date })` (line 136): Builds agent worker plan. _Answers:_ READY_TO_EXECUTE. _Reason codes and errors:_ valid-claimed-relay-task-required, valid-compute-budget-required, provider-required, valid-cost-ceiling-required, valid-token-ceiling-required, task-consequence-class-required, worker-only-accepts-local-preparation (+2 more). _Uses:_ reserveCompute, hasSecret.
-- `runAgentWorkerOnce({ claim, computeBudget, provider, model, costCeilingCents, tokenCeiling, modelExecutor, heartbeat, submitResult, persistBudgetState, persistExecution…)` (line 204): Runs agent worker once. _Answers:_ RESERVED, RELEASED, CONFIRMED_FAILURE_NOT_SUBMITTED, FAILED, FAILED_SUBMITTED, COMPUTE_OUTCOME_UNCERTAIN, NO_RECORD (+13 more). _Reason codes and errors:_ model-executor-required, relay-result-submitter-required, reservation-persistence-failed, relay-heartbeat-threw, relay-lease-heartbeat-failed, model-executor-threw, provider-compute-outcome-uncertain (+8 more). _Uses:_ commitCompute, releaseCompute, hasSecret, validResult.
-- `resumeAgentWorkerSubmission({ executionRecord, submitResult })` (line 570): _Answers:_ COMPLETED, RESULT_SUBMISSION_PENDING, RESULT_SUBMITTED. _Reason codes and errors:_ relay-result-submitter-required, valid-execution-record-required, execution-record-not-resumable, execution-record-result-invalid, relay-result-submitter-threw, relay-result-submit-failed. _Uses:_ hasSecret, validResult.
+- `compileAgentWorkerPlan({ claim, computeBudget, provider, model, costCeilingCents, tokenCeiling, date })` (line 136): For a claimed local-preparation task, reserves tokens and money in the budget before any model call. _Answers:_ READY_TO_EXECUTE. _Reason codes and errors:_ valid-claimed-relay-task-required, valid-compute-budget-required, provider-required, valid-cost-ceiling-required, valid-token-ceiling-required, task-consequence-class-required, worker-only-accepts-local-preparation (+2 more). _Uses:_ reserveCompute, hasSecret.
+- `runAgentWorkerOnce({ claim, computeBudget, provider, model, costCeilingCents, tokenCeiling, modelExecutor, heartbeat, submitResult, persistBudgetState, persistExecution…)` (line 204): Makes one model call for one task, books the real cost, saves the result and hands it back; an unclear outcome is kept for review, not retried. _Answers:_ RESERVED, RELEASED, CONFIRMED_FAILURE_NOT_SUBMITTED, FAILED, FAILED_SUBMITTED, COMPUTE_OUTCOME_UNCERTAIN, NO_RECORD (+13 more). _Reason codes and errors:_ model-executor-required, relay-result-submitter-required, reservation-persistence-failed, relay-heartbeat-threw, relay-lease-heartbeat-failed, model-executor-threw, provider-compute-outcome-uncertain (+8 more). _Uses:_ commitCompute, releaseCompute, hasSecret, validResult.
+- `resumeAgentWorkerSubmission({ executionRecord, submitResult })` (line 570): Sends a saved result to the relay again without calling the model again. _Answers:_ COMPLETED, RESULT_SUBMISSION_PENDING, RESULT_SUBMITTED. _Reason codes and errors:_ relay-result-submitter-required, valid-execution-record-required, execution-record-not-resumable, execution-record-result-invalid, relay-result-submitter-threw, relay-result-submit-failed. _Uses:_ hasSecret, validResult.
 - Inner helpers: `text`, `timestamp`, `digest`, `safeInt`, `sizeOf`, `fail`, `runPersistenceHook`, `normalizeClaim`, `canonicalUsage`, `makeExecutionRecord`, `failureResult`.
 
 ## [`src/claude-code-sandbox-executor.mjs`](../../src/claude-code-sandbox-executor.mjs)
@@ -105,7 +124,7 @@ Executes bounded Claude Code calls in a sandbox with ephemeral HOME and only one
 _312 lines · runs in the server or worker · tested by claude-code-sandbox-executor.test.mjs_
 
 - `CLAUDE_CODE_SANDBOX_EXECUTOR_POLICY_VERSION` (line 5) = "claude-code-sandbox-executor-1.1.0".
-- `createClaudeCodeSandboxExecutor({ enabled, sandboxRoot, isolationReceipt, executable, defaultModel, maxTurns, timeoutMs, env, runProcess })` (line 189): Creates claude code sandbox executor. _Answers:_ COMPLETED. _Reason codes and errors:_ claude-code-sandbox-executor-disabled, process-runner-required, valid-agent-task-required, claude-code-only-accepts-local-preparation, valid-cli-bounds-required, valid-token-ceiling-required, valid-cost-ceiling-required (+25 more). _Uses:_ validResult.
+- `createClaudeCodeSandboxExecutor({ enabled, sandboxRoot, isolationReceipt, executable, defaultModel, maxTurns, timeoutMs, env, runProcess })` (line 189): Builds a function that runs the Claude Code command line in an isolated folder with only read, write and edit tools; off unless enabled. _Answers:_ COMPLETED. _Reason codes and errors:_ claude-code-sandbox-executor-disabled, process-runner-required, valid-agent-task-required, claude-code-only-accepts-local-preparation, valid-cli-bounds-required, valid-token-ceiling-required, valid-cost-ceiling-required (+25 more). _Uses:_ validResult.
 - Inner helpers: `text`, `integer`, `finite`, `fail`, `typedEvidence`, `absoluteNonRoot`, `validateIsolation`, `sanitizedEnv`, `defaultRun`, `promptFor`, `parseStreamJson`, `usageAndTools`, `parseCanonicalFinal`.
 
 ## [`src/claude-code-sandbox-provisioner.mjs`](../../src/claude-code-sandbox-provisioner.mjs)
@@ -120,7 +139,7 @@ _331 lines · nothing starts it yet · tested by claude-code-sandbox-provisioner
 - `SANDBOX_EXTERNAL_BLOCK` (line 41) = "SANDBOX_PROVISIONER_EXTERNAL_BLOCK".
 - `sandboxChildEnv(env, { home })` (line 78): The environment a sandboxed child is allowed to see. Exported because the interesting property -- that no credential survives -- is worth testing directly rather than only through a spawned process.
 - `createEphemeralGitSandbox({ repoRoot, baseRevision, isolationAttestation, tmpDir, date })` (line 163): @returns a sandbox packet shaped for createClaudeEngineeringExecutor. 'ok' is true only when an external attestation was supplied AND the filesystem work succeeded; the executor's own validateIsolation still has the last word. _Answers:_ PROVISIONED, PROVISIONED_AND_DESTROYED. _Reason codes and errors:_ absolute-repository-root-required, safe-base-revision-required, repository-root-must-be-a-git-repository, base-revision-could-not-be-resolved, sandbox-network-isolation-attestation-required, sandbox-provisioning-failed. _Touches:_ files (writes).
-- `destroyEphemeralGitSandbox({ sandbox })` (line 257): _Answers:_ DESTROYED. _Reason codes and errors:_ refusing-to-remove-a-path-this-provisioner-did-not-create, refusing-to-remove-a-workspace-this-process-did-not-provision, sandbox-destroy-failed. _Touches:_ files (writes).
+- `destroyEphemeralGitSandbox({ sandbox })` (line 257): Deletes the whole temporary folder that held a throwaway copy of the repository. _Answers:_ DESTROYED. _Reason codes and errors:_ refusing-to-remove-a-path-this-provisioner-did-not-create, refusing-to-remove-a-workspace-this-process-did-not-provision, sandbox-destroy-failed. _Touches:_ files (writes).
 - `enterEphemeralVerificationMode({ sandbox })` (line 297): Verification mode is a narrowing, not a new sandbox: the model is finished, and from here only the verifier runs. The receipt records that the model executor is no longer attached, which is the property the orchestrator needs before it will trust a verification result. _Answers:_ VERIFICATION_MODE. _Reason codes and errors:_ sandbox-root-required, verification-mode-requires-an-attested-sandbox.
 - `createSandboxProvisioner({ repoRoot, isolationAttestation, baseRevision })` (line 324): Convenience wiring for callers that just want the three functions the engineering executor asks for. _Gives back:_ createSandbox, destroySandbox, enterVerificationMode.
 - Inner helpers: `text`, `fail`, `runGitIn`, `isolationReceipt` (Everything the filesystem side of isolation can honestly assert about itself, plus the network and credential-scope facts taken f…).
@@ -132,7 +151,7 @@ Claude engineering executor: runs in sandbox, collects change set, verifies, re-
 _517 lines · nothing starts it yet · tested by claude-code-sandbox-provisioner.test.mjs, claude-engineering-orchestrator.test.mjs_
 
 - `CLAUDE_ENGINEERING_ORCHESTRATOR_POLICY_VERSION` (line 5) = "claude-engineering-orchestrator-1.1.0".
-- `createClaudeEngineeringExecutor({ createSandbox, destroySandbox, enterVerificationMode, claudeExecutorFactory, collectChanges, verifySandbox, persistChangeSet, runGit, runVerificati…)` (line 244): Creates claude engineering executor. _Answers:_ UNRESOLVED, COMPLETED, STOP, OWNER_REVIEW_REQUIRED, CHANGE_SET_COLLECTED, FAIL, COLLECTION_FAILED. _Reason codes and errors:_ valid-agent-task-required, engineering-executor-local-preparation-only, sandbox-factory-required, sandbox-destroyer-required, verification-mode-switch-required, claude-executor-factory-required, change-collector-required (+19 more). _Uses:_ validResult.
+- `createClaudeEngineeringExecutor({ createSandbox, destroySandbox, enterVerificationMode, claudeExecutorFactory, collectChanges, verifySandbox, persistChangeSet, runGit, runVerificati…)` (line 244): Builds a full engineering pipeline (copy, let Claude edit, collect changes, test, delete the copy). No running entry point uses it. _Answers:_ UNRESOLVED, COMPLETED, STOP, OWNER_REVIEW_REQUIRED, CHANGE_SET_COLLECTED, FAIL, COLLECTION_FAILED. _Reason codes and errors:_ valid-agent-task-required, engineering-executor-local-preparation-only, sandbox-factory-required, sandbox-destroyer-required, verification-mode-switch-required, claude-executor-factory-required, change-collector-required (+19 more). _Uses:_ validResult.
 - Inner helpers: `text`, `fail`, `typedRef`, `sandboxPacket`, `actualTests`, `compareCollectedState`, `resultFor`, `persistChangeSetIfConfigured`.
 
 ## [`src/durable-claude-engineering-executor.mjs`](../../src/durable-claude-engineering-executor.mjs)
@@ -171,7 +190,7 @@ Creates mission-aware job handlers wiring outcome mission supervisor, frontier l
 
 _86 lines · runs in the server or worker · tested by eight-hour-overdetermination-resident.test.mjs, founder-outcome-job-handlers.test.mjs, uberdoso-resident-wiring.test.mjs_
 
-- `createMissionAwareJobHandlers({ enqueueJob, ...options })` (line 14): Creates mission aware job handlers. _Answers:_ FOUNDER_OUTCOME_MISSION_SUPERVISOR_REFUSED, ECONOMIC_REPAIR_REFUSED. _Reason codes and errors:_ durable-enqueue-function-required, durable-enqueue-required. _Uses:_ createJobHandlers, runFounderOutcomeMissionSupervisor, runFrontierLearningJob, runPersonalCivilizationJob, runUniversalWealthOverdeterminationJob, runEconomicRepairJob, runUberDosoJob (+1 more).
+- `createMissionAwareJobHandlers({ enqueueJob, ...options })` (line 14): Takes the normal job handlers and adds the founder-mission, learning, wealth, repair and reconcile ones; the background worker uses this list. _Answers:_ FOUNDER_OUTCOME_MISSION_SUPERVISOR_REFUSED, ECONOMIC_REPAIR_REFUSED. _Reason codes and errors:_ durable-enqueue-function-required, durable-enqueue-required. _Uses:_ createJobHandlers, runFounderOutcomeMissionSupervisor, runFrontierLearningJob, runPersonalCivilizationJob, runUniversalWealthOverdeterminationJob, runEconomicRepairJob, runUberDosoJob (+1 more).
 - Inner helpers: `residentRoot`.
 
 ## [`src/job-handlers.mjs`](../../src/job-handlers.mjs)
@@ -180,7 +199,7 @@ Scheduler job handler registry wiring Prometheus economic spine, market signals,
 
 _629 lines · runs in the server or worker · tested by adapter-capital.test.mjs, agent-relay.test.mjs, approved-source-rehearsal.test.mjs +14_
 
-- `createJobHandlers({ store, cfg, pipeline, revenue, discoveryRunner, paymentProviderVerifier })` (line 134): Creates job handlers. _Answers:_ UBERMAILDOSO_EVIDENCE_SYNC_BLOCKED, PAYMENT_RECONCILIATION_REQUIRES_POSTGRES, COMPILED, PROVIDER_NOT_READY. _Reason codes and errors:_ maildoso-provider-not-configured, postgres-store-required, provider-adapter-ready. _Uses:_ recoverStaleOutboundReservations, capabilityGraphSummary, queryCommercialMemory, detectContradictions, preparePrometheusEconomicSpine, logPrometheusEconomicSpineDecision, ingestMarketSignals (+80 more). _Touches:_ the database (deleteExpiredArtifacts, list, log).
+- `createJobHandlers({ store, cfg, pipeline, revenue, discoveryRunner, paymentProviderVerifier })` (line 134): Returns the table that says which code runs for each job type; the agent job types here only write contracts and receipts and call no model. _Answers:_ UBERMAILDOSO_EVIDENCE_SYNC_BLOCKED, PAYMENT_RECONCILIATION_REQUIRES_POSTGRES, COMPILED, PROVIDER_NOT_READY. _Reason codes and errors:_ maildoso-provider-not-configured, postgres-store-required, provider-adapter-ready. _Uses:_ recoverStaleOutboundReservations, capabilityGraphSummary, queryCommercialMemory, detectContradictions, preparePrometheusEconomicSpine, logPrometheusEconomicSpineDecision, ingestMarketSignals (+80 more). _Touches:_ the database (deleteExpiredArtifacts, list, log).
 
 ## [`src/north-star-initiative-dispatch.mjs`](../../src/north-star-initiative-dispatch.mjs)
 
@@ -189,50 +208,7 @@ Compiles North Star initiative occurrences, seeds initiative cycles into agent m
 _69 lines · runs from a command · tested by north-star-initiative-dispatch.test.mjs, north-star-initiative-restart.test.mjs_
 
 - `NORTH_STAR_INITIATIVE_DISPATCH_VERSION` (line 6) = "uberbond.north-star-initiative-dispatch.v1.1".
-- `compileInitiativeOccurrence(cycle)` (line 17): Builds initiative occurrence. _Answers:_ NORTH_STAR_INITIATIVE_OCCURRENCE_READY. _Reason codes and errors:_ ready-initiative-cycle-required, exact-source-commit-required, portfolio-id-required, reality-digest-required, selected-goal-identity-required, agent-mesh-mission-required, bounded-agent-mesh-mission-required (+1 more).
-- `seedInitiativeCycle({ store, cycle, date })` (line 39): _Answers:_ ALREADY_SEEDED, NORTH_STAR_INITIATIVE_ALREADY_DISPATCHED, NORTH_STAR_INITIATIVE_DISPATCHED. _Reason codes and errors:_ agent-mesh-durable-seed-required. _Uses:_ seedScheduledMission.
-- `observeInitiativeDispatch({ store, dispatch, date })` (line 52): Observes initiative dispatch. _Answers:_ NORTH_STAR_INITIATIVE_RUN_PENDING, PASS, NORTH_STAR_INITIATIVE_RUN_COMPLETED. _Reason codes and errors:_ valid-initiative-dispatch-required, durable-agent-mesh-run-required, valid-observed-at-required, completed-run-evidence-required. _Uses:_ loadLatestAutonomyRun.
+- `compileInitiativeOccurrence(cycle)` (line 17): Turns a chosen initiative into a time-slot key and mission, refusing one that would ask the owner for any action. _Answers:_ NORTH_STAR_INITIATIVE_OCCURRENCE_READY. _Reason codes and errors:_ ready-initiative-cycle-required, exact-source-commit-required, portfolio-id-required, reality-digest-required, selected-goal-identity-required, agent-mesh-mission-required, bounded-agent-mesh-mission-required (+1 more).
+- `seedInitiativeCycle({ store, cycle, date })` (line 39): Saves that mission as a mesh run in the local store. _Answers:_ ALREADY_SEEDED, NORTH_STAR_INITIATIVE_ALREADY_DISPATCHED, NORTH_STAR_INITIATIVE_DISPATCHED. _Reason codes and errors:_ agent-mesh-durable-seed-required. _Uses:_ seedScheduledMission.
+- `observeInitiativeDispatch({ store, dispatch, date })` (line 52): Reads that run later and reports pending, failed or completed; completed needs evidence references. _Answers:_ NORTH_STAR_INITIATIVE_RUN_PENDING, PASS, NORTH_STAR_INITIATIVE_RUN_COMPLETED. _Reason codes and errors:_ valid-initiative-dispatch-required, durable-agent-mesh-run-required, valid-observed-at-required, completed-run-evidence-required. _Uses:_ loadLatestAutonomyRun.
 - Inner helpers: `zeroEffects`, `text`, `digest`, `uniq`, `fail`, `runEvidence`.
-
-## [`src/north-star-initiative-runtime.mjs`](../../src/north-star-initiative-runtime.mjs)
-
-Compiles North Star initiative cycles with context projection, frontier operator and relay, plus execution receipts. **For:** Run initiative cycles toward North Star organs.
-
-_46 lines · runs from a command · tested by north-star-initiative-runtime.test.mjs_
-
-- `NORTH_STAR_INITIATIVE_RUNTIME_VERSION` (line 7) = "uberbond.north-star-initiative-runtime.v1.1".
-- `compileNorthStarInitiativeCycle({ baseRevision, contextProjection, founderIntent, founderMission, priorPortfolio, completedCandidateIds, observedAt })` (line 28): Builds north star initiative cycle. _Answers:_ BOUNDED_MISSION_SELECTED__LOCAL_PREPARATION_ONLY, NORTH_STAR_INITIATIVE_CYCLE_READY, UNKNOWN_UNKNOWN_SEARCH, DETERMINISTIC_OR_INDEPENDENT, STOP_WITH_EVIDENCE, LOCAL_PREPARATION, NORTH_STAR_INITIATIVE. _Reason codes and errors:_ exact-base-revision-required, isolated-worker, verified-exact-current-context-projection-required, valid-observed-at-required, at-least-one-initiative-candidate-required, capability-never-creates-authority, founder-silence-is-not-pause (+6 more). _Uses:_ verifyContextProjection, normalizeGoalContract, buildMissionCheckpoint, compileAgentTask.
-- `compileInitiativeExecutionReceipt({ cycle, missionReceipt, observedAt })` (line 45): Builds initiative execution receipt. _Answers:_ MISSION_LOCAL_PRECURSORS_RECEIPTED, NORTH_STAR_INITIATIVE_EXECUTION_RECEIPT_READY. _Reason codes and errors:_ valid-initiative-cycle-required, valid-observed-at-required, passing-evidence-bearing-mission-receipt-required, zero-external-effect-authority-required.
-- Inner helpers: `zeroEffects`, `canonical`, `digest`, `text`, `uniq`, `fail`, `candidateId`, `cleanStatus`, `candidate`, `pushUnique`, `founderMissionCandidate`, `genericIntentCandidate`, `projectionCandidates`.
-
-## [`src/openai-agent-executor.mjs`](../../src/openai-agent-executor.mjs)
-
-Provider adapter making no call on import, needing explicit enable, key and pricing; rounds cost conservatively and treats server errors as uncertain, exposing no business tools. **For:** OpenAI executor for the bounded agent worker.
-
-> Provider adapter for the bounded UberBond agent-worker runtime. This module intentionally performs NO call merely by being imported or constructed. A caller must explicitly enable it, inject a key and pricing, and invoke the returned executor through the compute-budgeted worker. It exposes no business-world tools to the model.
-
-_376 lines · runs in the server or worker · tested by openai-agent-executor.test.mjs, openai-worker-roundtrip.test.mjs_
-
-- `OPENAI_AGENT_EXECUTOR_POLICY_VERSION` (line 8) = "openai-agent-executor-1.1.0".
-- `OPENAI_AGENT_RESULT_SCHEMA` (line 56) is a table: type, additionalProperties, properties, required.
-- `createOpenAIAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, endpoint, reasoningEffort, serviceTier })` (line 229): Creates open ai agent executor. _Answers:_ COMPLETED, REQUEST_BODY_ATTESTED, PROVIDER_RESPONSE_ATTESTED, NOT_OBSERVED, ESTIMATED_COST_EXCEEDS_RESERVED_CEILING. _Reason codes and errors:_ openai-agent-executor-disabled, openai-api-key-required, openai-endpoint-not-allowlisted, fetch-implementation-required, invalid-reasoning-effort, openai-service-tier-unsupported, valid-agent-task-required (+14 more). _Touches:_ the network.
-- Inner helpers: `text`, `finite`, `integer`, `bytes`, `failure`, `zeroLedgerSchema`, `outputText`, `usage`, `requestBody`, `validatePricing`.
-
-## [`src/scheduler.mjs`](../../src/scheduler.mjs)
-
-Starts scheduled jobs: frontier learning, personal civilization, per-second Universal Wealth heartbeat, with durable occurrence dedupe. **For:** run recurring jobs while autopilot is on.
-
-_90 lines · runs in the server or worker · tested by frontier-learning-job.test.mjs, personal-civilization.test.mjs, prometheus-scheduling.test.mjs +3_
-
-- `startScheduler(queue, cfg, log)` (line 8): Starts scheduler. _Uses:_ reconcileScheduledOccurrence.
-
-## [`soak-probe.mjs`](../../soak-probe.mjs)
-
-Soak test driving 3000 scheduler occurrences with redelivery and 400 restart-reloaded autonomy runs, checking for lost, duplicate or resurrected work. **For:** stress evidence for durable scheduler and autonomy spine.
-
-> Section 56: drive thousands of events through the durable spine and look for lost work, duplicate work, state resurrection, and unbounded growth.
-
-_110 lines · needs /home/user/uberbondd/src/agent-autonomy-scheduled-run.mjs, /home/user/uberbondd/src/agent-autonomy-store.mjs, /home/user/uberbondd/src/agent-autonomy-pump.mjs, /home/user/uberbondd/src/agent-mesh-cycle-receipts.mjs, /home/user/uberbondd/src/cloud-agent-relay.mjs_
-
-- When run: _Answers:_ ADVANCED, PASS, VERIFIED_BY_FIXTURE, DONE, RESULT_RECEIVED, COMPLETED. _Reason codes and errors:_ evidence:s.
-- Inner helpers: `store`, `res`, `compileRelayTask`.

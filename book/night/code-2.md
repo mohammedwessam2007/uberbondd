@@ -4,6 +4,26 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/overnight-upgrade-plan.mjs`](../../scripts/overnight-upgrade-plan.mjs)
+
+Consumes a capability/economics packet and prints a tournament plus GPT->Claude->test->review task graph; no network or writes. **For:** plan governed overnight capability upgrades.
+
+> CLI entrypoint for the governed overnight capability loop. It consumes a caller-supplied JSON capability/economics packet and prints a tournament plus a GPT -> Claude -> test -> review task graph. It never calls the network, writes a repository, invokes a model, sends, spends, deploys, changes DNS, or promotes a capability.
+
+_82 lines · runs from a command · `npm run overnight:plan`_
+
+- When run: accepts `--input`, `--source-commit`, `--budget-cents`, `--founder-minutes`. _Answers:_ TOURNAMENT_COMPLETE, NOT_COMPILED. _Reason codes and errors:_ tournament-not-complete, unknown-error. _Uses:_ runCapabilityTournament, compileUpgradeTaskPlan. _Touches:_ files (reads).
+- Inner helpers: `argumentMap`, `integerArgument`, `fail`.
+
+## [`.github/workflows/night-postal-focused.yml`](../../.github/workflows/night-postal-focused.yml)
+
+PR workflow running syntax plus postal Ragnarok hardening and mutation guard tests. **For:** focused verification of postal send code.
+
+_36 lines_
+
+- Starts on: pull_request, workflow_dispatch.
+- Runs: `npm ci - name: Syntax`, `npm run check:syntax`, `node --test`, `node --test tests/reachability-ratchet.test.mjs`.
+
 ## [`.github/workflows/night-verification.yml`](../../.github/workflows/night-verification.yml)
 
 PR workflow running syntax, deterministic suite, reachability ratchet and canon freshness checks with full history. **For:** Night Verification War gate on PRs.

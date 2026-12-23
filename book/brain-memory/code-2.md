@@ -4,6 +4,17 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/uberbond-synaptic-cycle-binding.mjs`](../../src/uberbond-synaptic-cycle-binding.mjs)
+
+Validates and augments cognitive cycles with the synaptic map. **For:** bind synaptic map to cognitive cycles.
+
+_59 lines · runs from a command · tested by uberbond-synaptic-cycle-binding.test.mjs_
+
+- `UBERBOND_SYNAPTIC_CYCLE_BINDING_POLICY_VERSION` (line 1) = "uberbond-synaptic-cycle-binding-1.0.0".
+- `validateSynapticCycleBinding({ featureGenome, synapticMap })` (line 6): Checks the link map was built from the same genome and has no unconnected parts. _Answers:_ SYNAPTIC_CYCLE_BINDING_REFUSED, SYNAPTIC_CYCLE_BINDING_READY. _Reason codes and errors:_ valid-feature-genome-required, valid-synaptic-map-required, feature-genome-digest-required, synaptic-map-feature-genome-digest-required, synaptic-map-must-match-feature-genome, synaptic-map-has-orphan-artifacts, synaptic-map-has-orphan-feature-atoms (+1 more).
+- `augmentCognitiveCycleWithSynapticMap({ receipt, featureGenome, synapticMap })` (line 28): Adds the link map's summary to a brain cycle record. _Answers:_ SYNAPTIC_CYCLE_AUGMENTATION_REFUSED. _Reason codes and errors:_ cognitive-cycle-receipt-required.
+- Inner helpers: `object`, `arrayCount`.
+
 ## [`src/uberbond-synaptic-map.mjs`](../../src/uberbond-synaptic-map.mjs)
 
 Compiles synaptic map over cognitive graph and queries neighbors. **For:** neighbor lookup across organs.
@@ -12,8 +23,8 @@ _250 lines · runs from a command · tested by uberbond-synaptic-map.test.mjs_
 
 - `UBERBOND_SYNAPTIC_MAP_SCHEMA` (line 5) = "uberbond.synaptic-map.v1".
 - `UBERBOND_SYNAPTIC_MAP_POLICY_VERSION` (line 6) = "uberbond-synaptic-map-1.0.0".
-- `compileUberBondSynapticMap({ featureGenome, featureAtomAtlas })` (line 71): Builds uber bond synaptic map. _Answers:_ SYNAPTIC_MAP_DISCONNECTED, COGNITIVE_ORGAN, REPOSITORY_ARTIFACT, SYNAPTIC_MAP_COMPLETE. _Reason codes and errors:_ valid-feature-genome-required, valid-feature-atom-atlas-required, feature-atlas-genome-digest-mismatch, valid-cognitive-graph-required. _Uses:_ compileUberBondCognitiveGraph.
-- `querySynapticNeighbors(map, { nodeId, direction, edgeTypes, limit })` (line 225): _Answers:_ SYNAPTIC_QUERY_COMPLETE. _Reason codes and errors:_ valid-synaptic-map-required, known-node-required, recognized-direction-required.
+- `compileUberBondSynapticMap({ featureGenome, featureAtomAtlas })` (line 71): Links files, features and organs into one graph. _Answers:_ SYNAPTIC_MAP_DISCONNECTED, COGNITIVE_ORGAN, REPOSITORY_ARTIFACT, SYNAPTIC_MAP_COMPLETE. _Reason codes and errors:_ valid-feature-genome-required, valid-feature-atom-atlas-required, feature-atlas-genome-digest-mismatch, valid-cognitive-graph-required. _Uses:_ compileUberBondCognitiveGraph.
+- `querySynapticNeighbors(map, { nodeId, direction, edgeTypes, limit })` (line 225): Returns what connects into or out of one node. _Answers:_ SYNAPTIC_QUERY_COMPLETE. _Reason codes and errors:_ valid-synaptic-map-required, known-node-required, recognized-direction-required.
 - Inner helpers: `zeroEffects`, `stable`, `digest`, `text`, `unique`, `nodeIdForArtifact`, `nodeIdForOrgan`, `nodeIdForAtom`, `edgeId`, `fail`, `addNode`, `addEdge`, `commandTargets`.
 
 ## [`src/uberbond-ultimate-graph-cycle-binding.mjs`](../../src/uberbond-ultimate-graph-cycle-binding.mjs)
@@ -23,8 +34,8 @@ Validates and augments cognitive cycles with the ultimate graph. **For:** bind u
 _79 lines · runs from a command · tested by uberbond-ultimate-graph-cycle-binding.test.mjs_
 
 - `UBERBOND_ULTIMATE_GRAPH_CYCLE_BINDING_POLICY_VERSION` (line 1) = "uberbond-ultimate-graph-cycle-binding-1.0.0".
-- `validateUltimateGraphCycleBinding({ featureGenome, synapticMap, ultimateGraph })` (line 6): Checks ultimate graph cycle binding. _Answers:_ ULTIMATE_GRAPH_CYCLE_BINDING_REFUSED, ULTIMATE_GRAPH_CYCLE_BINDING_READY. _Reason codes and errors:_ valid-feature-genome-required, valid-synaptic-map-required, valid-ultimate-graph-required, ultimate-graph-must-match-feature-genome, ultimate-graph-must-match-synaptic-map, ultimate-graph-has-orphan-nodes, ultimate-graph-missing-artifacts (+2 more).
-- `augmentCognitiveCycleWithUltimateGraph({ receipt, featureGenome, synapticMap, ultimateGraph })` (line 27): _Answers:_ ULTIMATE_GRAPH_CYCLE_AUGMENTATION_REFUSED. _Reason codes and errors:_ cognitive-cycle-receipt-required.
+- `validateUltimateGraphCycleBinding({ featureGenome, synapticMap, ultimateGraph })` (line 6): Checks the big graph matches the genome and map and misses nothing. _Answers:_ ULTIMATE_GRAPH_CYCLE_BINDING_REFUSED, ULTIMATE_GRAPH_CYCLE_BINDING_READY. _Reason codes and errors:_ valid-feature-genome-required, valid-synaptic-map-required, valid-ultimate-graph-required, ultimate-graph-must-match-feature-genome, ultimate-graph-must-match-synaptic-map, ultimate-graph-has-orphan-nodes, ultimate-graph-missing-artifacts (+2 more).
+- `augmentCognitiveCycleWithUltimateGraph({ receipt, featureGenome, synapticMap, ultimateGraph })` (line 27): Adds the big graph's summary to a brain cycle record. _Answers:_ ULTIMATE_GRAPH_CYCLE_AUGMENTATION_REFUSED. _Reason codes and errors:_ cognitive-cycle-receipt-required.
 - Inner helpers: `object`, `count`.
 
 ## [`src/uberbond-ultimate-graph.mjs`](../../src/uberbond-ultimate-graph.mjs)
@@ -35,8 +46,8 @@ _172 lines · runs from a command · tested by uberbond-ultimate-graph.test.mjs_
 
 - `UBERBOND_ULTIMATE_GRAPH_SCHEMA` (line 4) = "uberbond.ultimate-graph.v1".
 - `UBERBOND_ULTIMATE_GRAPH_POLICY_VERSION` (line 5) = "uberbond-ultimate-graph-1.0.0".
-- `compileUberBondUltimateGraph({ featureGenome, featureAtomAtlas, synapticMap, repositoryDeepAtlas })` (line 28): Builds uber bond ultimate graph. _Answers:_ ULTIMATE_GRAPH_COMPLETE, DETAIL_DECLARED_IN, DETAIL_MEMBER_OF_ORGAN, ULTIMATE_GRAPH_DISCONNECTED. _Reason codes and errors:_ valid-feature-genome-required, valid-feature-atom-atlas-required, valid-synaptic-map-required, valid-repository-deep-atlas-required, feature-atlas-genome-digest-mismatch, synaptic-map-genome-digest-mismatch, deep-atlas-genome-digest-mismatch (+1 more).
-- `queryUberBondUltimateGraph(graph, { text, nodeClasses, paths, edgeTypes, limit })` (line 152): _Answers:_ ULTIMATE_GRAPH_QUERY_BLOCKED, ULTIMATE_GRAPH_QUERY_COMPLETE. _Reason codes and errors:_ valid-ultimate-graph-required.
+- `compileUberBondUltimateGraph({ featureGenome, featureAtomAtlas, synapticMap, repositoryDeepAtlas })` (line 28): Merges the link map with the deep atlas into one large graph. _Answers:_ ULTIMATE_GRAPH_COMPLETE, DETAIL_DECLARED_IN, DETAIL_MEMBER_OF_ORGAN, ULTIMATE_GRAPH_DISCONNECTED. _Reason codes and errors:_ valid-feature-genome-required, valid-feature-atom-atlas-required, valid-synaptic-map-required, valid-repository-deep-atlas-required, feature-atlas-genome-digest-mismatch, synaptic-map-genome-digest-mismatch, deep-atlas-genome-digest-mismatch (+1 more).
+- `queryUberBondUltimateGraph(graph, { text, nodeClasses, paths, edgeTypes, limit })` (line 152): Returns nodes and links matching the text, kind or path. _Answers:_ ULTIMATE_GRAPH_QUERY_BLOCKED, ULTIMATE_GRAPH_QUERY_COMPLETE. _Reason codes and errors:_ valid-ultimate-graph-required.
 - Inner helpers: `zeroEffects`, `digest` (Reuse the exact stable canonical byte sequence without building a giant string.), `unique`, `deepNodeId`, `artifactNodeId`, `organNodeId`, `edgeId`, `fail`.
 
 ## [`api/ultimate-graph.mjs`](../../api/ultimate-graph.mjs)
@@ -55,9 +66,9 @@ Adapters converting feature genome, frontier model team doctor and compute sover
 _95 lines · runs from a command · tested by whole-brain-cognitive-adapters.test.mjs_
 
 - `WHOLE_BRAIN_COGNITIVE_ADAPTER_VERSION` (line 3) = "uberbond.whole-brain-cognitive-adapters-1.1.0".
-- `eventFromFeatureGenome(genome, { ref })` (line 14): _Answers:_ FEATURE_COVERAGE, FEATURE_GENOME, VERIFIED_CURRENT. _Uses:_ compileCognitiveEvent.
-- `eventFromFrontierModelTeamDoctor(report, { ref })` (line 35): _Answers:_ FRONTIER_MODEL_TEAM, VERIFIED_CURRENT, FRONTIER_MODEL_ROSTER, RESEARCH_ASSET. _Reason codes and errors:_ open-model-universe. _Uses:_ compileCognitiveEvent.
-- `eventFromComputeSovereignty(report, { ref })` (line 66): _Answers:_ CAPABILITY_GAP, COMPUTE_CAPACITY, VERIFIED_CURRENT, CAPABILITY_CANDIDATE, VERIFIED_RUNTIME. _Uses:_ compileCognitiveEvent.
+- `eventFromFeatureGenome(genome, { ref })` (line 14): Turns the genome's counts into one coverage message. _Answers:_ FEATURE_COVERAGE, FEATURE_GENOME, VERIFIED_CURRENT. _Uses:_ compileCognitiveEvent.
+- `eventFromFrontierModelTeamDoctor(report, { ref })` (line 35): Turns the model roster report into a roster or blocker message. _Answers:_ FRONTIER_MODEL_TEAM, VERIFIED_CURRENT, FRONTIER_MODEL_ROSTER, RESEARCH_ASSET. _Reason codes and errors:_ open-model-universe. _Uses:_ compileCognitiveEvent.
+- `eventFromComputeSovereignty(report, { ref })` (line 66): Reports either usable computing supply or a gap. _Answers:_ CAPABILITY_GAP, COMPUTE_CAPACITY, VERIFIED_CURRENT, CAPABILITY_CANDIDATE, VERIFIED_RUNTIME. _Uses:_ compileCognitiveEvent.
 - Inner helpers: `text`, `count`.
 
 ## [`scripts/context-universe.mjs`](../../scripts/context-universe.mjs)
@@ -87,7 +98,7 @@ Module checkpointing the sovereign context fabric using journal runtime and doct
 _32 lines · runs from a command_
 
 - `SOVEREIGN_CONTEXT_CHECKPOINT_VERSION` (line 10) = "sovereign-context-checkpoint-1.1.0".
-- `checkpointSovereignContext({ rootDir, journalPath, layeredStorePath, capsulePath, mission, generatedAt })` (line 16): _Answers:_ CONTEXT_CHECKPOINT_JOURNALED, CONTEXT_CHECKPOINT, CURRENT_REPOSITORY_CANON. _Reason codes and errors:_ journal-path-required, current-context-doctor-required, existing-journal-invalid, context-checkpoint-event-invalid, context-checkpoint-journal-append-failed, capsule-cache-write-failed, capsule-write-failed (+1 more). _Uses:_ compileContextCognitiveEvent, readContextJournalRuntime, appendContextJournalRuntime, runSovereignContextDoctor.
+- `checkpointSovereignContext({ rootDir, journalPath, layeredStorePath, capsulePath, mission, generatedAt })` (line 16): Runs the context doctor and adds one "state at this commit" line to the journal. _Answers:_ CONTEXT_CHECKPOINT_JOURNALED, CONTEXT_CHECKPOINT, CURRENT_REPOSITORY_CANON. _Reason codes and errors:_ journal-path-required, current-context-doctor-required, existing-journal-invalid, context-checkpoint-event-invalid, context-checkpoint-journal-append-failed, capsule-cache-write-failed, capsule-write-failed (+1 more). _Uses:_ compileContextCognitiveEvent, readContextJournalRuntime, appendContextJournalRuntime, runSovereignContextDoctor.
 - Inner helpers: `zeroEffects`, `argValue`, `fail`, `writeCapsule`.
 
 ## [`scripts/sovereign-context-doctor.mjs`](../../scripts/sovereign-context-doctor.mjs)
@@ -99,8 +110,8 @@ _170 lines · runs from a command · tested by sovereign-context-doctor.test.mjs
 - `SOVEREIGN_CONTEXT_DOCTOR_VERSION` (line 14) = "sovereign-context-doctor-1.1.0".
 - `TERMINAL_NORTH_STAR_PATH` (line 15) = "artifacts/sovereign-cognitive-continuum-total-north-star.json".
 - `CURRENT_HANDOFF_PATH` (line 16) = "docs/CURRENT_HANDOFF.json".
-- `overlayExactCurrentContext({ packet, rootDir })` (line 53): _Gives back:_ objective, economicNorthStar, endState, currentHandoff, terminalContext. _Reason codes and errors:_ brain-packet-required, terminal-north-star-name-mismatch, terminal-north-star-definition-required, subordinate-economic-objective-required, current-handoff-active-mission-required, unsafe-brainstate-capsule-file, brainstate-capsule-object-required.
-- `runSovereignContextDoctor({ rootDir, sourceCommit, capsule, mission, generatedAt })` (line 103): Runs sovereign context doctor. _Answers:_ CONTEXT_CURRENT__MISSION_CONTEXT_READY. _Uses:_ loadUberBondBrainFromRepository, compileBrainstateCapsule, compileMissionContext, verifyBrainstateFreshness, verifyBrainstateIntegrity.
+- `overlayExactCurrentContext({ packet, rootDir })` (line 53): Replaces the packet's handoff details with those read from the handoff file, accepting its newer field names. _Gives back:_ objective, economicNorthStar, endState, currentHandoff, terminalContext. _Reason codes and errors:_ brain-packet-required, terminal-north-star-name-mismatch, terminal-north-star-definition-required, subordinate-economic-objective-required, current-handoff-active-mission-required, unsafe-brainstate-capsule-file, brainstate-capsule-object-required.
+- `runSovereignContextDoctor({ rootDir, sourceCommit, capsule, mission, generatedAt })` (line 103): Builds the state capsule, checks an older capsule against it and prepares mission context. _Answers:_ CONTEXT_CURRENT__MISSION_CONTEXT_READY. _Uses:_ loadUberBondBrainFromRepository, compileBrainstateCapsule, compileMissionContext, verifyBrainstateFreshness, verifyBrainstateIntegrity.
 - Inner helpers: `argValue`, `safeReadJson`, `safeWriteJson`, `strings`, `nextExecutorActions`, `isMainModule`.
 
 ## [`scripts/sovereign-context-journal-compact.mjs`](../../scripts/sovereign-context-journal-compact.mjs)
@@ -110,7 +121,7 @@ Module compacting the layered cognitive context journal into segments. **For:** 
 _46 lines · runs from a command · tested by context-journal-terminal-closure.test.mjs_
 
 - `SOVEREIGN_CONTEXT_JOURNAL_COMPACTION_VERSION` (line 10) = "sovereign-context-journal-compaction-1.1.0".
-- `compactContextJournalLayeredStore({ journalPath, layeredStorePath, segmentSize, activatedAt, force })` (line 22): _Answers:_ CONTEXT_JOURNAL_COMPACTION_NOT_NEEDED, CONTEXT_JOURNAL_COMPACTION_VERIFIED. _Reason codes and errors:_ journal-path-required, active-layered-store-required, verified-active-layered-store-required, readable-current-store-descriptor-required, current-tail-writer-lock-held, layered-store-changed-before-compaction, current-descriptor-history-conflict (+7 more). _Uses:_ compileCognitiveJournalSegments, readContextJournalRuntime, compileContextLayeredGenerationDescriptor, contextLayeredRequiredPath, exportCognitiveJournalSegments. _Touches:_ files (writes).
+- `compactContextJournalLayeredStore({ journalPath, layeredStorePath, segmentSize, activatedAt, force })` (line 22): Under locks, moves the tail of a split journal into a new archive generation. _Answers:_ CONTEXT_JOURNAL_COMPACTION_NOT_NEEDED, CONTEXT_JOURNAL_COMPACTION_VERIFIED. _Reason codes and errors:_ journal-path-required, active-layered-store-required, verified-active-layered-store-required, readable-current-store-descriptor-required, current-tail-writer-lock-held, layered-store-changed-before-compaction, current-descriptor-history-conflict (+7 more). _Uses:_ compileCognitiveJournalSegments, readContextJournalRuntime, compileContextLayeredGenerationDescriptor, contextLayeredRequiredPath, exportCognitiveJournalSegments. _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `fail`, `readJson`, `atomicJson`, `atomicText`, `syncDir`, `tailPathFor`, `acquireLock`, `releaseLock`, `preserveDescriptor`.
 
 ## [`scripts/sovereign-context-journal-migrate.mjs`](../../scripts/sovereign-context-journal-migrate.mjs)
@@ -120,7 +131,7 @@ Module migrating a cognitive event journal to the layered segment store. **For:*
 _43 lines · runs from a command · tested by context-active-layered-journal.test.mjs, context-journal-migration-lock.test.mjs, context-journal-terminal-closure.test.mjs_
 
 - `SOVEREIGN_CONTEXT_JOURNAL_MIGRATION_VERSION` (line 11) = "sovereign-context-journal-migration-2.1.0".
-- `migrateContextJournalToLayeredStore({ journalPath, layeredStorePath, segmentSize, activatedAt })` (line 21): _Answers:_ CONTEXT_JOURNAL_LAYERED_ALREADY_ACTIVE, CONTEXT_JOURNAL_LAYERED_MIGRATION_VERIFIED. _Reason codes and errors:_ journal-path-required, existing-layered-store-invalid, existing-layered-descriptor-history-required, valid-layered-required-sentinel-required, existing-layered-store-hardening-failed, verified-legacy-journal-required, nonempty-legacy-journal-required (+8 more). _Uses:_ readCognitiveJournal, compileCognitiveJournalSegments, readContextJournalRuntime, compileContextLayeredGenerationDescriptor, contextLayeredRequiredPath, exportCognitiveJournalSegments. _Touches:_ files (writes).
+- `migrateContextJournalToLayeredStore({ journalPath, layeredStorePath, segmentSize, activatedAt })` (line 21): Converts the single journal file into archive pieces plus a tail. _Answers:_ CONTEXT_JOURNAL_LAYERED_ALREADY_ACTIVE, CONTEXT_JOURNAL_LAYERED_MIGRATION_VERIFIED. _Reason codes and errors:_ journal-path-required, existing-layered-store-invalid, existing-layered-descriptor-history-required, valid-layered-required-sentinel-required, existing-layered-store-hardening-failed, verified-legacy-journal-required, nonempty-legacy-journal-required (+8 more). _Uses:_ readCognitiveJournal, compileCognitiveJournalSegments, readContextJournalRuntime, compileContextLayeredGenerationDescriptor, contextLayeredRequiredPath, exportCognitiveJournalSegments. _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `fail`, `atomicJson`, `atomicText`, `syncDir`, `validSentinel`, `readJson`, `preserveDescriptor`.
 
 ## [`scripts/sovereign-context-local-recovery-drill.mjs`](../../scripts/sovereign-context-local-recovery-drill.mjs)
@@ -130,7 +141,7 @@ Drill that exports, replicates and restores sovereign context locally to prove r
 _41 lines · runs from a command · tested by context-local-recovery.test.mjs_
 
 - `SOVEREIGN_CONTEXT_LOCAL_RECOVERY_VERSION` (line 12) = "sovereign-context-local-recovery-1.0.0".
-- `runLocalContextRecoveryDrill({ bundlePath, recoveryRoot, keepRecovered })` (line 18): Runs local context recovery drill. _Answers:_ CONTEXT_LOCAL_RECOVERY_VERIFIED. _Reason codes and errors:_ verified-replication-directory-required, bundle-and-brainstate-required, recovered-brainstate-invalid, recovery-journal-snapshot-invalid, reconstructed-context-failed-verification, reconstructed-context-identity-mismatch. _Uses:_ verifyBrainstateIntegrity, readCognitiveJournal, verifyContextReplicationDirectory, verifyCognitiveJournalSegmentSnapshot. _Touches:_ files (writes).
+- `runLocalContextRecoveryDrill({ bundlePath, recoveryRoot, keepRecovered })` (line 18): Restores a backup folder into a temporary place and verifies it can be read. _Answers:_ CONTEXT_LOCAL_RECOVERY_VERIFIED. _Reason codes and errors:_ verified-replication-directory-required, bundle-and-brainstate-required, recovered-brainstate-invalid, recovery-journal-snapshot-invalid, reconstructed-context-failed-verification, reconstructed-context-identity-mismatch. _Uses:_ verifyBrainstateIntegrity, readCognitiveJournal, verifyContextReplicationDirectory, verifyCognitiveJournalSegmentSnapshot. _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `fail`, `readJson`, `atomic`.
 
 ## [`scripts/sovereign-context-mount.mjs`](../../scripts/sovereign-context-mount.mjs)
@@ -140,7 +151,7 @@ Module mounting sovereign context from the journal and retrieving history for a 
 _36 lines · runs from a command_
 
 - `SOVEREIGN_CONTEXT_MOUNT_VERSION` (line 10) = "sovereign-context-mount-1.1.0".
-- `mountSovereignContext({ rootDir, journalPath, layeredStorePath, capsuleCachePath, mountCachePath, mission, maxHistoricalEvents, generatedAt })` (line 17): _Answers:_ CONTEXT_DRIFT__RECOMPILE_REQUIRED. _Reason codes and errors:_ journal-path-required, brainstate-cache-read-failed, context-doctor-refused, cognitive-journal-invalid, context-cache-write-failed, unsafe-context-cache-file, context-cache-object-required (+1 more). _Uses:_ readContextJournalRuntime, compileContextMount, runSovereignContextDoctor.
+- `mountSovereignContext({ rootDir, journalPath, layeredStorePath, capsuleCachePath, mountCachePath, mission, maxHistoricalEvents, generatedAt })` (line 17): Combines current state with matching past journal events, rebuilding a stale cached capsule. _Answers:_ CONTEXT_DRIFT__RECOMPILE_REQUIRED. _Reason codes and errors:_ journal-path-required, brainstate-cache-read-failed, context-doctor-refused, cognitive-journal-invalid, context-cache-write-failed, unsafe-context-cache-file, context-cache-object-required (+1 more). _Uses:_ readContextJournalRuntime, compileContextMount, runSovereignContextDoctor.
 - Inner helpers: `zeroEffects`, `argValue`, `fail`, `readJsonCache`, `atomicWriteJson`.
 
 ## [`scripts/sovereign-context-project-worker.mjs`](../../scripts/sovereign-context-project-worker.mjs)
@@ -150,7 +161,7 @@ Module projecting mounted context for a worker task. **For:** Gives workers a bo
 _101 lines · runs from a command · tested by context-projection.test.mjs_
 
 - `SOVEREIGN_CONTEXT_PROJECT_WORKER_VERSION` (line 9) = "sovereign-context-project-worker-1.0.0".
-- `projectWorkerContext({ rootDir, journalPath, capsuleCachePath, mountCachePath, outputPath, mission, generatedAt })` (line 44): _Answers:_ WORKER_CONTEXT_PROJECTION_PUBLISHED. _Reason codes and errors:_ journal-and-output-path-required, verified-current-context-mount-required, isolated-worker, worker-context-projection-compilation-failed, worker-context-projection-write-failed, regular-nonsymlink-projection-target-required. _Uses:_ compileContextProjection, mountSovereignContext.
+- `projectWorkerContext({ rootDir, journalPath, capsuleCachePath, mountCachePath, outputPath, mission, generatedAt })` (line 44): Writes a reduced view of the mounted context to a file for a worker. _Answers:_ WORKER_CONTEXT_PROJECTION_PUBLISHED. _Reason codes and errors:_ journal-and-output-path-required, verified-current-context-mount-required, isolated-worker, worker-context-projection-compilation-failed, worker-context-projection-write-failed, regular-nonsymlink-projection-target-required. _Uses:_ compileContextProjection, mountSovereignContext.
 - Inner helpers: `zeroEffects`, `fail`, `argValue`, `atomicJson`.
 
 ## [`scripts/sovereign-context-query.mjs`](../../scripts/sovereign-context-query.mjs)
@@ -160,7 +171,7 @@ Module querying the mounted sovereign context via projection. **For:** Search ov
 _29 lines · runs from a command · tested by sovereign-context-query.test.mjs_
 
 - `SOVEREIGN_CONTEXT_QUERY_VERSION` (line 8) = "sovereign-context-query-1.0.0".
-- `querySovereignContext({ mission, controlDir, rootDir, maxHistory, audience, generatedAt })` (line 14): _Answers:_ CONTEXT_QUERY_READY. _Reason codes and errors:_ bounded-context-query-required, research-worker, context-query-audience-must-be-research-worker, valid-context-query-history-limit-required, verified-context-mount-required, research-context-projection-required. _Uses:_ mountSovereignContext, compileContextProjection.
+- `querySovereignContext({ mission, controlDir, rootDir, maxHistory, audience, generatedAt })` (line 14): Lets a research worker ask for matching context, at most 12 past events. _Answers:_ CONTEXT_QUERY_READY. _Reason codes and errors:_ bounded-context-query-required, research-worker, context-query-audience-must-be-research-worker, valid-context-query-history-limit-required, verified-context-mount-required, research-context-projection-required. _Uses:_ mountSovereignContext, compileContextProjection.
 - Inner helpers: `zeroEffects`, `fail`, `boundedMission`, `sourceRoot`.
 
 ## [`scripts/sovereign-context-replication-admission.mjs`](../../scripts/sovereign-context-replication-admission.mjs)
@@ -170,7 +181,7 @@ Module admitting a replication directory after verifying bundle and source ances
 _37 lines · runs from a command · tested by context-replication-admission.test.mjs_
 
 - `SOVEREIGN_CONTEXT_REPLICATION_ADMISSION_VERSION` (line 10) = "sovereign-context-replication-admission-1.0.0".
-- `admitContextReplicationDirectory({ candidateBundlePath, currentBundlePath, trustedRepoRoot })` (line 15): Decides whether to admit context replication directory. _Answers:_ CONTEXT_REPLICATION_ADMITTED. _Reason codes and errors:_ verified-current-context-bundle-required, current-bundle-document-required, candidate-context-bundle-invalid, trusted-local-repository-required-for-cross-source-admission, source-ancestry-probe-failed, safe-source-ancestry-required. _Uses:_ verifyContextReplicationDirectory, probeContextSourceAncestry, verifyContextSourceAncestryReceipt.
+- `admitContextReplicationDirectory({ candidateBundlePath, currentBundlePath, trustedRepoRoot })` (line 15): Accepts a copied backup only if it verifies and, for a different commit, git history supports it. _Answers:_ CONTEXT_REPLICATION_ADMITTED. _Reason codes and errors:_ verified-current-context-bundle-required, current-bundle-document-required, candidate-context-bundle-invalid, trusted-local-repository-required-for-cross-source-admission, source-ancestry-probe-failed, safe-source-ancestry-required. _Uses:_ verifyContextReplicationDirectory, probeContextSourceAncestry, verifyContextSourceAncestryReceipt.
 - Inner helpers: `zeroEffects`, `fail`, `readBundle`.
 
 ## [`scripts/sovereign-context-replication-bundle.mjs`](../../scripts/sovereign-context-replication-bundle.mjs)
@@ -180,8 +191,8 @@ Module exporting and verifying context replication bundles. **For:** Portable co
 _47 lines · runs from a command · tested by context-local-recovery.test.mjs, context-replication-admission.test.mjs, context-replication-directory.test.mjs_
 
 - `SOVEREIGN_CONTEXT_REPLICATION_BUNDLE_VERSION` (line 9) = "sovereign-context-replication-bundle-1.0.0".
-- `verifyContextReplicationDirectory(bundlePath, { expectedSourceCommit, currentBundle })` (line 17): Checks context replication directory. _Answers:_ CONTEXT_REPLICATION_DIRECTORY_VERIFIED. _Reason codes and errors:_ regular-replication-bundle-directory-required, bundle-and-brainstate-files-required, replication-directory-must-equal-bundle-id, replication-journal-snapshot-invalid, segment-read-failed. _Uses:_ verifyContextReplicationBundle, verifyCognitiveJournalSegmentSnapshot.
-- `exportContextReplicationDirectory({ brainstatePath, journalSnapshotPath, outputRoot })` (line 29): _Answers:_ CONTEXT_REPLICATION_DIRECTORY_ALREADY_PRESENT, CONTEXT_REPLICATION_DIRECTORY_WRITTEN. _Reason codes and errors:_ brainstate-journal-snapshot-and-output-root-required, regular-brainstate-file-required, verified-journal-snapshot-required, journal-segment-load-failed, existing-replication-bundle-invalid, replication-directory-write-failed, written-replication-directory-failed-verification (+3 more). _Uses:_ compileContextReplicationBundle, verifyCognitiveJournalSegmentSnapshot. _Touches:_ files (writes).
+- `verifyContextReplicationDirectory(bundlePath, { expectedSourceCommit, currentBundle })` (line 17): Checks every file of a backup folder against its fingerprints. _Answers:_ CONTEXT_REPLICATION_DIRECTORY_VERIFIED. _Reason codes and errors:_ regular-replication-bundle-directory-required, bundle-and-brainstate-files-required, replication-directory-must-equal-bundle-id, replication-journal-snapshot-invalid, segment-read-failed. _Uses:_ verifyContextReplicationBundle, verifyCognitiveJournalSegmentSnapshot.
+- `exportContextReplicationDirectory({ brainstatePath, journalSnapshotPath, outputRoot })` (line 29): Writes a backup folder of state plus journal and verifies it. _Answers:_ CONTEXT_REPLICATION_DIRECTORY_ALREADY_PRESENT, CONTEXT_REPLICATION_DIRECTORY_WRITTEN. _Reason codes and errors:_ brainstate-journal-snapshot-and-output-root-required, regular-brainstate-file-required, verified-journal-snapshot-required, journal-segment-load-failed, existing-replication-bundle-invalid, replication-directory-write-failed, written-replication-directory-failed-verification (+3 more). _Uses:_ compileContextReplicationBundle, verifyCognitiveJournalSegmentSnapshot. _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `fail`, `readJson`, `atomicJson`, `syncDir`, `copySnapshot`, `loadSegments`.
 
 ## [`scripts/sovereign-context-segment-journal.mjs`](../../scripts/sovereign-context-segment-journal.mjs)
@@ -191,8 +202,8 @@ Module exporting and verifying cognitive journal segment snapshots. **For:** Seg
 _38 lines · runs from a command · tested by context-active-layered-journal.test.mjs, context-journal-segment-store.test.mjs, context-journal-self-maintenance.test.mjs +3_
 
 - `SOVEREIGN_CONTEXT_SEGMENT_JOURNAL_VERSION` (line 9) = "sovereign-context-segment-journal-1.1.0".
-- `verifyCognitiveJournalSegmentSnapshot(snapshotPath)` (line 16): Checks cognitive journal segment snapshot. _Answers:_ CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_VERIFIED. _Reason codes and errors:_ regular-segment-snapshot-directory-required, segment-manifest-read-failed, unsafe-segment-file, segment-file-read-failed, snapshot-directory-must-equal-manifest-id. _Uses:_ verifyCognitiveJournalSegments. _Touches:_ files (reads).
-- `exportCognitiveJournalSegments({ journalPath, layeredStorePath, outputRoot, segmentSize })` (line 24): _Answers:_ CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_ALREADY_PRESENT, CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_WRITTEN. _Reason codes and errors:_ journal-and-output-root-required, verified-journal-required, existing-segment-snapshot-invalid, segment-snapshot-write-failed, written-segment-snapshot-failed-verification. _Uses:_ readContextJournalRuntime, compileCognitiveJournalSegments. _Touches:_ files (writes).
+- `verifyCognitiveJournalSegmentSnapshot(snapshotPath)` (line 16): Reads a folder of journal pieces and verifies them. _Answers:_ CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_VERIFIED. _Reason codes and errors:_ regular-segment-snapshot-directory-required, segment-manifest-read-failed, unsafe-segment-file, segment-file-read-failed, snapshot-directory-must-equal-manifest-id. _Uses:_ verifyCognitiveJournalSegments. _Touches:_ files (reads).
+- `exportCognitiveJournalSegments({ journalPath, layeredStorePath, outputRoot, segmentSize })` (line 24): Writes a read-only copy of the journal as pieces, leaving the original. _Answers:_ CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_ALREADY_PRESENT, CONTEXT_JOURNAL_SEGMENT_SNAPSHOT_WRITTEN. _Reason codes and errors:_ journal-and-output-root-required, verified-journal-required, existing-segment-snapshot-invalid, segment-snapshot-write-failed, written-segment-snapshot-failed-verification. _Uses:_ readContextJournalRuntime, compileCognitiveJournalSegments. _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `fail`, `atomicJson`, `syncDir`, `segmentFilename`.
 
 ## [`scripts/sovereign-context-source-ancestry.mjs`](../../scripts/sovereign-context-source-ancestry.mjs)
@@ -202,7 +213,7 @@ Module probing context source ancestry to confirm lineage of source. **For:** Pr
 _39 lines · runs from a command · tested by context-source-ancestry.test.mjs_
 
 - `SOVEREIGN_CONTEXT_SOURCE_ANCESTRY_VERSION` (line 9) = "sovereign-context-source-ancestry-1.0.0".
-- `probeContextSourceAncestry({ repoRoot, currentSourceCommit, candidateSourceCommit })` (line 16): _Answers:_ CONTEXT_SOURCE_ANCESTRY_PROBED. _Reason codes and errors:_ regular-source-repository-required, exact-current-and-candidate-source-required, rev-parse, cat-file, exact-git-observations-required, local-git-ancestry-probe-failed, git-ancestry-probe-failed:. _Uses:_ compileContextSourceAncestryReceipt.
+- `probeContextSourceAncestry({ repoRoot, currentSourceCommit, candidateSourceCommit })` (line 16): Asks git whether two commits share history. _Answers:_ CONTEXT_SOURCE_ANCESTRY_PROBED. _Reason codes and errors:_ regular-source-repository-required, exact-current-and-candidate-source-required, rev-parse, cat-file, exact-git-observations-required, local-git-ancestry-probe-failed, git-ancestry-probe-failed:. _Uses:_ compileContextSourceAncestryReceipt.
 - Inner helpers: `zeroEffects`, `fail`, `git`, `ancestor`.
 
 ## [`scripts/sovereign-context-suppress.mjs`](../../scripts/sovereign-context-suppress.mjs)
@@ -212,7 +223,7 @@ Module suppressing a context event in the journal with privacy rules. **For:** I
 _32 lines · runs from a command_
 
 - `SOVEREIGN_CONTEXT_SUPPRESS_VERSION` (line 9) = "sovereign-context-suppress-1.1.0".
-- `suppressContextEvent({ journalPath, layeredStorePath, authorizationRoot, targetEventId, authorizationId, observedAt })` (line 16): _Answers:_ CONTEXT_EVENT_SUPPRESSED_FROM_ORDINARY_RETRIEVAL. _Reason codes and errors:_ journal-authorization-root-target-and-id-required, safe-founder-authorization-path-required, regular-founder-authorization-receipt-required, verified-journal-required, suppression-target-must-exist-in-journal, context-event-already-suppressed, valid-founder-suppression-required (+1 more). _Uses:_ readContextJournalRuntime, appendContextJournalRuntime, compileFounderContextSuppression.
+- `suppressContextEvent({ journalPath, layeredStorePath, authorizationRoot, targetEventId, authorizationId, observedAt })` (line 16): With a founder authorization file, adds a note that hides one event from ordinary retrieval. _Answers:_ CONTEXT_EVENT_SUPPRESSED_FROM_ORDINARY_RETRIEVAL. _Reason codes and errors:_ journal-authorization-root-target-and-id-required, safe-founder-authorization-path-required, regular-founder-authorization-receipt-required, verified-journal-required, suppression-target-must-exist-in-journal, context-event-already-suppressed, valid-founder-suppression-required (+1 more). _Uses:_ readContextJournalRuntime, appendContextJournalRuntime, compileFounderContextSuppression.
 - Inner helpers: `zeroEffects`, `fail`, `safeJson`.
 
 ## [`scripts/sovereign-context-sync.mjs`](../../scripts/sovereign-context-sync.mjs)
@@ -222,7 +233,7 @@ Module syncing sovereign context: checkpoint, mount, migrate and compact in orde
 _34 lines · runs from a command · tested by context-active-layered-journal.test.mjs, context-journal-self-maintenance.test.mjs, sovereign-context-sync.test.mjs_
 
 - `SOVEREIGN_CONTEXT_SYNC_VERSION` (line 11) = "sovereign-context-sync-2.0.1".
-- `syncSovereignContext({ rootDir, journalPath, layeredStorePath, capsuleCachePath, mountCachePath, mission, maxHistoricalEvents, generatedAt, autoMigrateEntries, autoCompac…)` (line 23): _Answers:_ CONTEXT_SYNC_CHECKPOINT_APPENDED, CONTEXT_MAINTENANCE_DEFERRED_BUSY, CONTEXT_SYNC_CURRENT_NO_CHECKPOINT. _Reason codes and errors:_ journal-path-required, bounded-context-maintenance-thresholds-required, context-mount-required, verified-cognitive-journal-required, current-brainstate-id-required, context-checkpoint-required, mounted-and-checkpointed-brainstate-mismatch (+3 more). _Uses:_ readContextJournalRuntime, checkpointSovereignContext, mountSovereignContext.
+- `syncSovereignContext({ rootDir, journalPath, layeredStorePath, capsuleCachePath, mountCachePath, mission, maxHistoricalEvents, generatedAt, autoMigrateEntries, autoCompac…)` (line 23): Mounts context, adds a journal checkpoint if the state changed, then splits or compacts a large journal. _Answers:_ CONTEXT_SYNC_CHECKPOINT_APPENDED, CONTEXT_MAINTENANCE_DEFERRED_BUSY, CONTEXT_SYNC_CURRENT_NO_CHECKPOINT. _Reason codes and errors:_ journal-path-required, bounded-context-maintenance-thresholds-required, context-mount-required, verified-cognitive-journal-required, current-brainstate-id-required, context-checkpoint-required, mounted-and-checkpointed-brainstate-mismatch (+3 more). _Uses:_ readContextJournalRuntime, checkpointSovereignContext, mountSovereignContext.
 - Inner helpers: `zeroEffects`, `fail`, `lastCheckpoint`, `boundedThreshold`, `maintenance`, `argValue`.
 
 ## [`scripts/sovereign-founder-dialogue-context.mjs`](../../scripts/sovereign-founder-dialogue-context.mjs)
@@ -232,7 +243,7 @@ Module mounting founder dialogue context without persisting the raw private turn
 _77 lines · runs from a command · tested by sovereign-founder-dialogue-context.test.mjs_
 
 - `SOVEREIGN_FOUNDER_DIALOGUE_CONTEXT_VERSION` (line 9) = "sovereign-founder-dialogue-context-1.0.1".
-- `mountFounderDialogueContext({ rootDir, controlDir, mission, generatedAt })` (line 34): _Answers:_ FOUNDER_DIALOGUE_CONTEXT_READY. _Reason codes and errors:_ bounded-founder-dialogue-mission-required, founder-dialogue-repository-root-required, verified-founder-context-mount-required, founder-context-projection-required. _Uses:_ compileContextProjection, mountSovereignContext.
+- `mountFounderDialogueContext({ rootDir, controlDir, mission, generatedAt })` (line 34): Gives the founder console a short context view using the question only for search. _Answers:_ FOUNDER_DIALOGUE_CONTEXT_READY. _Reason codes and errors:_ bounded-founder-dialogue-mission-required, founder-dialogue-repository-root-required, verified-founder-context-mount-required, founder-context-projection-required. _Uses:_ compileContextProjection, mountSovereignContext.
 - Inner helpers: `zeroEffects`, `fail`, `usableRepositoryRoot`.
 
 ## [`scripts/uberbond-brain-bootstrap.mjs`](../../scripts/uberbond-brain-bootstrap.mjs)
@@ -257,7 +268,7 @@ _419 lines · runs from a command · tested by uberbond-brain-bootstrap.test.mjs
 - `WORLD_BRAIN_FIELD_MISSION_PATH` (line 30) = "${WORLD_BRAIN_FIELD_MISSION_ROOT}/mission-summary.json".
 - `WORLD_BRAIN_FIELD_PARTNERS_PATH` (line 31) = "${WORLD_BRAIN_FIELD_MISSION_ROOT}/first-cash-partner-candidates.json".
 - `WORLD_BRAIN_FIELD_CORPUS_PATH` (line 32) = "${WORLD_BRAIN_FIELD_MISSION_ROOT}/capability-genome-candidates.json".
-- `loadUberBondBrainFromRepository({ rootDir, sourceCommit, now })` (line 125): Loads uber bond brain from repository. _Answers:_ PROJECT_INTEGRATED_PLANNING_PRIMITIVE, HISTORICAL_PILOT, EXPLICIT_OR_SEPARATELY_VERIFIED_MAPPING_ONLY, CURRENT_SHORT_HORIZON_HINT_STILL_REQUIRES_GITHUB_DEDUPE. _Reason codes and errors:_ memory-reconciliation-failed, declared-canon-file-missing, external-capability-registry, external-capability-registry-invalid, external-capability-summary-failed, capability-genome-health-failed, event-horizon-health-failed (+6 more). _Uses:_ compileUberBondProjectContext, applyUberBondMemoryReconciliation, validateExternalCapabilityRegistry, summarizeExternalCapabilities, inspectCapabilityGenome, summarizeEventHorizon, summarizeWorldBrainFieldMission.
+- `loadUberBondBrainFromRepository({ rootDir, sourceCommit, now })` (line 125): Reads startup, memory and handoff files into the brain packet; it currently drops the handoff's lists because their names changed. _Answers:_ PROJECT_INTEGRATED_PLANNING_PRIMITIVE, HISTORICAL_PILOT, EXPLICIT_OR_SEPARATELY_VERIFIED_MAPPING_ONLY, CURRENT_SHORT_HORIZON_HINT_STILL_REQUIRES_GITHUB_DEDUPE. _Reason codes and errors:_ memory-reconciliation-failed, declared-canon-file-missing, external-capability-registry, external-capability-registry-invalid, external-capability-summary-failed, capability-genome-health-failed, event-horizon-health-failed (+6 more). _Uses:_ compileUberBondProjectContext, applyUberBondMemoryReconciliation, validateExternalCapabilityRegistry, summarizeExternalCapabilities, inspectCapabilityGenome, summarizeEventHorizon, summarizeWorldBrainFieldMission.
 - `formatUberBondBrainPacket(packet)` (line 371): Formats uber bond brain packet.
 - Inner helpers: `text`, `boundedStrings`, `readJson`, `resolveSourceCommit`, `normalizeHandoff`, `assertSafeRelativePath`, `boundedMission` (First sentence of the active mission, capped, with the authoritative pointer.), `isMainModule`.
 

@@ -4,6 +4,20 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/model-provider-runtime-evidence.mjs`](../../src/model-provider-runtime-evidence.mjs)
+
+Compiles, integrity-checks and loads model provider runtime evidence receipts. **For:** Evidence of which providers actually ran.
+
+_64 lines · runs from a command · tested by founder-absence-canonical-evidence.test.mjs, model-provider-runtime-evidence.test.mjs_
+
+- `MODEL_PROVIDER_RUNTIME_EVIDENCE_VERSION` (line 4) = "uberbond.model-provider-runtime-evidence.v1".
+- `modelProviderRuntimeReceiptPreimage(receipt)` (line 17): Returns the exact fields a model run receipt is hashed over. _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, businessEffectAuthority, externalEffectLedger, truthBoundary.
+- `verifyModelProviderRuntimeEvidenceIntegrity(receipt)` (line 19): Checks model provider runtime evidence integrity.
+- `compileModelProviderRuntimeEvidence(input)` (line 32): Builds a receipt for one completed open-model task with matching model name, tokens and cost. _Answers:_ MODEL_PROVIDER_TASK_COMPLETED, MODEL_PROVIDER_TASK_REFUSED. _Reason codes and errors:_ exact-source-commit-required, open-model, open-model-provider-required, named-runtime-host-task-required, exact-observed-model-identity-required, completed-model-task-required, model-result-digest-required (+4 more).
+- `validateModelProviderRuntimeEvidence({ receipt, expectedSourceCommit, evidenceRef })` (line 53): Accepts a receipt only if it is untampered and from the expected source commit. _Answers:_ EXACT_SOURCE_MODEL_PROVIDER_EVIDENCE_ACCEPTED, MODEL_PROVIDER_EVIDENCE_REJECTED. _Reason codes and errors:_ exact-expected-source-commit-required, provider-evidence-reference-required, canonical-model-provider-runtime-receipt-required, model-provider-source-mismatch.
+- `loadModelProviderRuntimeEvidence({ path, expectedSourceCommit })` (line 63): Reads a receipt file and validates it; a missing file is rejected. _Gives back:_ reasonCodes. _Reason codes and errors:_ provider-evidence-file-unreadable-or-invalid-json. _Touches:_ files (reads).
+- Inner helpers: `digest`, `exactKeys`, `text`, `integer`, `zeroLedger`.
+
 ## [`src/open-model-foundry.mjs`](../../src/open-model-foundry.mjs)
 
 Normalizes model supply records, ranks candidates and plans a model tournament through lifecycle states DISCOVERED to ACTIVE, DEGRADED, REVOKED. **For:** Admit and rank open models.
@@ -13,9 +27,9 @@ _182 lines · nothing starts it yet · tested by frontier-expansion.test.mjs, op
 - `OPEN_MODEL_FOUNDRY_VERSION` (line 3) = "uberbond.open-model-foundry-1.0.1".
 - `MODEL_SUPPLY_TYPES` (line 4) is a list: OPEN_WEIGHT, CLOSED_API, LOCAL_RUNTIME, HOSTED_OPEN_WEIGHT.
 - `MODEL_SUPPLY_STATES` (line 5) is a list: DISCOVERED, SCREENED, BENCHMARKED, APPROVED, ACTIVE, DEGRADED, REVOKED.
-- `normalizeModelSupply(input)` (line 40): Cleans and checks model supply. _Answers:_ DISCOVERED, MODEL_SUPPLY_INVALID, MODEL_SUPPLY_NORMALIZED. _Reason codes and errors:_ model-identity-and-revision-required, recognized-model-supply-type-required, recognized-model-state-required, bounded-model-capability-fields-required, bounded-model-metrics-required, open-or-local-runtime-cost-must-be-known, open-weight-supply-requires-observed-weight-availability (+1 more).
-- `rankModelCandidates({ candidates, taskClass, maxEstimatedCostUsd, now, benchmarkMaxAgeDays })` (line 103): Ranks model candidates. _Answers:_ MODEL_RANKING_INVALID, MODEL_CANDIDATES_RANKED, NO_ELIGIBLE_MODEL. _Reason codes and errors:_ bounded-ranking-input-required, model-not-approved-or-active, permission-not-eligible, task-class-not-benchmarked, benchmark-observation-missing, benchmark-stale-or-future, runtime-cost-unknown (+1 more).
-- `planModelTournament({ baseline, candidates, taskClass, holdoutId })` (line 145): Plans model tournament. _Answers:_ MODEL_TOURNAMENT_INVALID, MODEL_TOURNAMENT_PLAN_ONLY. _Reason codes and errors:_ valid-baseline-required, bounded-candidates-required, task-class-and-holdout-required, all-candidates-must-normalize, current-benchmark-evidence, permission-eligibility.
+- `normalizeModelSupply(input)` (line 40): Cleans one description of an available model, including license and whether weights are available. _Answers:_ DISCOVERED, MODEL_SUPPLY_INVALID, MODEL_SUPPLY_NORMALIZED. _Reason codes and errors:_ model-identity-and-revision-required, recognized-model-supply-type-required, recognized-model-state-required, bounded-model-capability-fields-required, bounded-model-metrics-required, open-or-local-runtime-cost-must-be-known, open-weight-supply-requires-observed-weight-availability (+1 more).
+- `rankModelCandidates({ candidates, taskClass, maxEstimatedCostUsd, now, benchmarkMaxAgeDays })` (line 103): Filters open models by task, price and benchmark age, then ranks them. _Answers:_ MODEL_RANKING_INVALID, MODEL_CANDIDATES_RANKED, NO_ELIGIBLE_MODEL. _Reason codes and errors:_ bounded-ranking-input-required, model-not-approved-or-active, permission-not-eligible, task-class-not-benchmarked, benchmark-observation-missing, benchmark-stale-or-future, runtime-cost-unknown (+1 more).
+- `planModelTournament({ baseline, candidates, taskClass, holdoutId })` (line 145): Plans a comparison of candidates against a baseline on a held-out set; it runs nothing. _Answers:_ MODEL_TOURNAMENT_INVALID, MODEL_TOURNAMENT_PLAN_ONLY. _Reason codes and errors:_ valid-baseline-required, bounded-candidates-required, task-class-and-holdout-required, all-candidates-must-normalize, current-benchmark-evidence, permission-eligibility.
 - Inner helpers: `clone`, `text`, `number`, `list`, `iso`, `zeroEffectEnvelope`.
 
 ## [`src/open-model-registry-crawler.mjs`](../../src/open-model-registry-crawler.mjs)
@@ -25,7 +39,7 @@ Crawls open model registries using the open model universe planner and returns r
 _131 lines · nothing starts it yet · tested by open-model-universe-runtime.test.mjs_
 
 - `OPEN_MODEL_REGISTRY_CRAWLER_VERSION` (line 4) = "uberbond.open-model-registry-crawler-1.0.0".
-- `crawlOpenModelRegistry({ queries, fetchImpl, timeoutMs, observedAt })` (line 28): _Answers:_ REGISTRY_CRAWL_INVALID, QUERY_REJECTED, NETWORK_FAILURE, HTTP_FAILURE, RESPONSE_REJECTED, INGESTION_FAILURE, QUERY_INGESTED (+2 more). _Reason codes and errors:_ bounded-nonempty-query-set-required, fetch-implementation-required, bounded-timeout-required, query-not-allowlisted, registry-timeout, registry-transport-failure, registry-response-too-large (+4 more). _Uses:_ ingestOpenModelPage. _Touches:_ the network.
+- `crawlOpenModelRegistry({ queries, fetchImpl, timeoutMs, observedAt })` (line 28): Fetches model lists from a registry for a bounded set of queries. _Answers:_ REGISTRY_CRAWL_INVALID, QUERY_REJECTED, NETWORK_FAILURE, HTTP_FAILURE, RESPONSE_REJECTED, INGESTION_FAILURE, QUERY_INGESTED (+2 more). _Reason codes and errors:_ bounded-nonempty-query-set-required, fetch-implementation-required, bounded-timeout-required, query-not-allowlisted, registry-timeout, registry-transport-failure, registry-response-too-large (+4 more). _Uses:_ ingestOpenModelPage. _Touches:_ the network.
 - Inner helpers: `text`, `bytes`, `clone`, `zeroEffect`, `safeDiscoveryUrl`.
 
 ## [`src/open-model-runtime-executor.mjs`](../../src/open-model-runtime-executor.mjs)
@@ -37,8 +51,8 @@ _233 lines · runs in the server or worker · tested by night-verification-front
 - `OPEN_MODEL_RUNTIME_EXECUTOR_VERSION` (line 3) = "uberbond.open-model-runtime-executor-1.0.1".
 - `OPEN_MODEL_RUNTIMES` (line 4) is a list: VLLM, SGLANG, LLAMA_CPP, OLLAMA, MLX_LM, TGI, TRANSFORMERS_HTTP, DIFFUSERS_HTTP, SENTENCE_TRANSFORMERS_HTTP, CUSTOM_OPENAI_COMPATIBLE.
 - `OPENAI_API_STYLES` (line 9) is a list: CHAT_COMPLETIONS, RESPONSES.
-- `planOpenModelRuntime(input)` (line 98): Plans open model runtime. _Answers:_ OPEN_MODEL_RUNTIME_CONFIGURED, OPEN_MODEL_RUNTIME_DISABLED, HTTPS_REMOTE. _Reason codes and errors:_ recognized-open-model-runtime-required, model-id-required, recognized-openai-api-style-required, safe-runtime-endpoint-required, verified-runtime-pricing-required.
-- `createOpenModelRuntimeExecutor({ runtime, model, endpoint, apiStyle, pricing, enabled, apiKey, fetchImpl, timeoutMs })` (line 132): Creates open model runtime executor. _Answers:_ COMPLETED. _Reason codes and errors:_ open-model-runtime-disabled, fetch-implementation-required, valid-agent-task-required, open-model-worker-only-accepts-local-preparation, valid-max-output-tokens-required, valid-cost-ceiling-required, estimated-cost-exceeds-reserved-ceiling (+13 more). _Touches:_ the network.
+- `planOpenModelRuntime(input)` (line 98): Checks the runtime name, model, safe address and prices of a self-hosted model. _Answers:_ OPEN_MODEL_RUNTIME_CONFIGURED, OPEN_MODEL_RUNTIME_DISABLED, HTTPS_REMOTE. _Reason codes and errors:_ recognized-open-model-runtime-required, model-id-required, recognized-openai-api-style-required, safe-runtime-endpoint-required, verified-runtime-pricing-required.
+- `createOpenModelRuntimeExecutor({ runtime, model, endpoint, apiStyle, pricing, enabled, apiKey, fetchImpl, timeoutMs })` (line 132): Builds the caller for a self-hosted model that speaks the OpenAI style. _Answers:_ COMPLETED. _Reason codes and errors:_ open-model-runtime-disabled, fetch-implementation-required, valid-agent-task-required, open-model-worker-only-accepts-local-preparation, valid-max-output-tokens-required, valid-cost-ceiling-required, estimated-cost-exceeds-reserved-ceiling (+13 more). _Touches:_ the network.
 - Inner helpers: `text`, `integer`, `finite`, `bytes`, `zeroEffects`, `failure`, `safeEndpoint`, `validatePricing`, `meteredUsage`, `resultText`, `requestBody`, `endpointFor`.
 
 ## [`src/open-model-source-coverage.mjs`](../../src/open-model-source-coverage.mjs)
@@ -49,7 +63,7 @@ _55 lines · nothing starts it yet · tested by open-model-source-coverage.test.
 
 - `OPEN_MODEL_SOURCE_COVERAGE_VERSION` (line 3) = "uberbond.open-model-source-coverage-1.0.0".
 - `OPEN_MODEL_CAPABILITY_COVERAGE` (line 5) is a list of 18.
-- `buildOpenModelSourceCoverageReceipt()` (line 26): Builds open model source coverage receipt. _Answers:_ OPEN_MODEL_SOURCE_COVERAGE_COMPLETE, OPEN_MODEL_SOURCE_COVERAGE_INVALID, IMPLEMENTED_OR_CONTRACTED_ON_FRONTIER_BRANCH, NOT_CANONICAL_UNTIL_VERIFIED_AND_MERGED. _Reason codes and errors:_ future-model-families-must-enter-through-the-same-foundry-admission-process.
+- `buildOpenModelSourceCoverageReceipt()` (line 26): Returns a fixed list of open-model abilities and checks for duplicate ids. _Answers:_ OPEN_MODEL_SOURCE_COVERAGE_COMPLETE, OPEN_MODEL_SOURCE_COVERAGE_INVALID, IMPLEMENTED_OR_CONTRACTED_ON_FRONTIER_BRANCH, NOT_CANONICAL_UNTIL_VERIFIED_AND_MERGED. _Reason codes and errors:_ future-model-families-must-enter-through-the-same-foundry-admission-process.
 
 ## [`src/open-model-universe.mjs`](../../src/open-model-universe.mjs)
 
@@ -60,12 +74,12 @@ _256 lines · nothing starts it yet · tested by open-model-universe-runtime.tes
 - `OPEN_MODEL_UNIVERSE_VERSION` (line 4) = "uberbond.open-model-universe-1.0.0".
 - `OPEN_MODEL_REGISTRIES` (line 6) is a list of 3: huggingface-hub, modelscope, ollama-library.
 - `OPEN_MODEL_RUNTIME_HINTS` (line 30) is a list: VLLM, SGLANG, LLAMA_CPP, OLLAMA, MLX_LM, TGI, TRANSFORMERS, DIFFUSERS, SENTENCE_TRANSFORMERS, CUSTOM_OPENAI_COMPATIBLE.
-- `classifyOpenModelLicense(value)` (line 70): Sorts into a class: open model license. _Answers:_ COPYLEFT_OR_CONDITIONAL_REVIEW, UNKNOWN_OR_CUSTOM_REVIEW, MODEL_SPECIFIC_REVIEW.
-- `normalizeHubModel(raw, { source, observedAt })` (line 103): Cleans and checks hub model. _Answers:_ DISCOVERY_RECORD_INVALID, OPEN_MODEL_DISCOVERED, REJECT_PRIVATE_DISCOVERY, GATED_REVIEW_REQUIRED, DISCOVERED_UNSCREENED. _Reason codes and errors:_ model-id-and-observation-required.
-- `ingestOpenModelPage({ source, models, observedAt })` (line 146): Takes in open model page. _Answers:_ MODEL_PAGE_INVALID, OPEN_MODEL_PAGE_INGESTED. _Reason codes and errors:_ bounded-model-page-required.
-- `planHuggingFaceDiscovery(input)` (line 168): Plans hugging face discovery. _Answers:_ DISCOVERY_QUERY_PLAN_ONLY.
-- `planOpenModelUniverseSweep({ pipelineTags, runtimeApps, perQueryLimit })` (line 189): Plans open model universe sweep. _Answers:_ OPEN_MODEL_UNIVERSE_SWEEP_PLAN_ONLY.
-- `buildFoundryAdmissionCandidate({ discovery, runtimeObservation })` (line 208): Builds foundry admission candidate. _Answers:_ ADMISSION_INVALID, ADMISSION_BLOCKED, DISCOVERED, FOUNDRY_ADMISSION_CANDIDATE_CREATED, HOSTED_OPEN_WEIGHT, OPEN_WEIGHT. _Reason codes and errors:_ normalized-discovery-required, license-observation-required, revision-observation-required, runtime-cost-observation-required, weight-availability-observation-required. _Uses:_ normalizeModelSupply.
+- `classifyOpenModelLicense(value)` (line 70): Sorts a license name into permissive, conditional, unknown or model-specific. _Answers:_ COPYLEFT_OR_CONDITIONAL_REVIEW, UNKNOWN_OR_CUSTOM_REVIEW, MODEL_SPECIFIC_REVIEW.
+- `normalizeHubModel(raw, { source, observedAt })` (line 103): Turns one hub record into a discovery entry with revision and license. _Answers:_ DISCOVERY_RECORD_INVALID, OPEN_MODEL_DISCOVERED, REJECT_PRIVATE_DISCOVERY, GATED_REVIEW_REQUIRED, DISCOVERED_UNSCREENED. _Reason codes and errors:_ model-id-and-observation-required.
+- `ingestOpenModelPage({ source, models, observedAt })` (line 146): Cleans a page of hub records and removes duplicate model revisions. _Answers:_ MODEL_PAGE_INVALID, OPEN_MODEL_PAGE_INGESTED. _Reason codes and errors:_ bounded-model-page-required.
+- `planHuggingFaceDiscovery(input)` (line 168): Builds a search address for the model hub without fetching it. _Answers:_ DISCOVERY_QUERY_PLAN_ONLY.
+- `planOpenModelUniverseSweep({ pipelineTags, runtimeApps, perQueryLimit })` (line 189): Builds the list of search addresses for several task types and runtimes. _Answers:_ OPEN_MODEL_UNIVERSE_SWEEP_PLAN_ONLY.
+- `buildFoundryAdmissionCandidate({ discovery, runtimeObservation })` (line 208): Blocks a model until license, revision, weights and running cost are all observed. _Answers:_ ADMISSION_INVALID, ADMISSION_BLOCKED, DISCOVERED, FOUNDRY_ADMISSION_CANDIDATE_CREATED, HOSTED_OPEN_WEIGHT, OPEN_WEIGHT. _Reason codes and errors:_ normalized-discovery-required, license-observation-required, revision-observation-required, runtime-cost-observation-required, weight-availability-observation-required. _Uses:_ normalizeModelSupply.
 - Inner helpers: `clone`, `text`, `list`, `finiteNumber`, `iso`, `zeroEffect`, `licenseFrom`, `runtimeHints`.
 
 ## [`src/openai-conversation-model-adapter.mjs`](../../src/openai-conversation-model-adapter.mjs)
@@ -74,7 +88,7 @@ Wraps the OpenAI conversation model behind the cognition transport guard. **For:
 
 _22 lines · runs in the server or worker · tested by openai-conversation-model-adapter.test.mjs_
 
-- `createOpenAIConversationModelAdapter({ apiKey, model, cognitionPerimeterAdmission })` (line 4): Creates open ai conversation model adapter. _Gives back:_ text, responseId, conversationId, raw. _Reason codes and errors:_ openai-api-key, conversation-id, openai-http-. _Uses:_ assertCognitionPerimeterAdmission. _Touches:_ the network.
+- `createOpenAIConversationModelAdapter({ apiKey, model, cognitionPerimeterAdmission })` (line 4): Builds a caller for OpenAI conversations; it requires a key and the admission value. _Gives back:_ text, responseId, conversationId, raw. _Reason codes and errors:_ openai-api-key, conversation-id, openai-http-. _Uses:_ assertCognitionPerimeterAdmission. _Touches:_ the network.
 - Inner helpers: `required`.
 
 ## [`src/openrouter-agent-executor.mjs`](../../src/openrouter-agent-executor.mjs)
@@ -84,7 +98,7 @@ Creates an OpenRouter-backed executor for the bounded agent worker with effect l
 _306 lines · runs in the server or worker · tested by openrouter-agent-executor.test.mjs_
 
 - `OPENROUTER_AGENT_EXECUTOR_VERSION` (line 3) = "uberbond.openrouter-agent-executor.v1".
-- `createOpenRouterAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, providerSort, requireZdr, allowProviderFallbacks, maxPromptPrice, maxCompletionPrice, reasoningE…)` (line 139): Creates open router agent executor. _Answers:_ COMPLETED, HIT, PROHIBITED_BY_EXECUTOR, REQUEST_ATTESTED_ONLY, NOT_REQUESTED. _Reason codes and errors:_ openrouter-agent-executor-disabled, openrouter-api-key-required, fetch-implementation-required, openrouter-provider-sort-invalid, openrouter-reasoning-effort-invalid, verified-openrouter-model-pricing-required, openrouter-max-prompt-price-invalid (+19 more). _Touches:_ the network.
+- `createOpenRouterAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, providerSort, requireZdr, allowProviderFallbacks, maxPromptPrice, maxCompletionPrice, reasoningE…)` (line 139): Builds the OpenRouter caller for agent workers with price limits and no-data-retention by default. _Answers:_ COMPLETED, HIT, PROHIBITED_BY_EXECUTOR, REQUEST_ATTESTED_ONLY, NOT_REQUESTED. _Reason codes and errors:_ openrouter-agent-executor-disabled, openrouter-api-key-required, fetch-implementation-required, openrouter-provider-sort-invalid, openrouter-reasoning-effort-invalid, verified-openrouter-model-pricing-required, openrouter-max-prompt-price-invalid (+19 more). _Touches:_ the network.
 - Inner helpers: `text`, `finite`, `integer`, `bytes`, `zeroEffects`, `fail`, `validatePricing`, `usageFrom`, `responseText`, `workerPayload`, `requestBody`.
 
 ## [`src/openrouter-governed-adapter.mjs`](../../src/openrouter-governed-adapter.mjs)
@@ -93,7 +107,7 @@ OpenRouter adapter constrained by the cognition transport guard and the local re
 
 _64 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs, infinite-opus-typingmind-gateway.test.mjs, typingmind-output-bound.test.mjs_
 
-- `createOpenRouterGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset, requireZdr, cognitionPerimeterAdmission })` (line 10): Creates open router governed adapter. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, GENERATION_RECEIPT_PENDING, GENERATION_RECEIPT_OBSERVED, OPENROUTER_COMPLETION_FAILED, OPENROUTER_USAGE_OR_IDENTITY_MISSING, OPENROUTER_WRONG_MODEL_SERVED (+6 more). _Reason codes and errors:_ governed-openrouter-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny (+2 more). _Uses:_ assertCognitionPerimeterAdmission, validateOpenRouterLocalRequest. _Touches:_ the network.
+- `createOpenRouterGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset, requireZdr, cognitionPerimeterAdmission })` (line 10): Builds the guarded OpenRouter caller. It requires the admission value and can check that the key's monthly limit matches the expected one. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, GENERATION_RECEIPT_PENDING, GENERATION_RECEIPT_OBSERVED, OPENROUTER_COMPLETION_FAILED, OPENROUTER_USAGE_OR_IDENTITY_MISSING, OPENROUTER_WRONG_MODEL_SERVED (+6 more). _Reason codes and errors:_ governed-openrouter-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny (+2 more). _Uses:_ assertCognitionPerimeterAdmission, validateOpenRouterLocalRequest. _Touches:_ the network.
 - Inner helpers: `text`, `finite`, `secretSafe`, `bearer`, `keyData`.
 
 ## [`src/openrouter-local-request-gate.mjs`](../../src/openrouter-local-request-gate.mjs)
@@ -102,7 +116,7 @@ Small validator for local OpenRouter requests. **For:** Reject malformed local O
 
 _8 lines · runs in the server or worker_
 
-- `validateOpenRouterLocalRequest(payload, { requireZdr })` (line 1): Checks open router local request. _Reason codes and errors:_ bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny, provider-policy-cannot-disable-required-parameter-support.
+- `validateOpenRouterLocalRequest(payload, { requireZdr })` (line 1): Refuses a request without a model, messages or a token limit up to 8192, or one that loosens the no-data-retention rules. _Reason codes and errors:_ bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny, provider-policy-cannot-disable-required-parameter-support.
 
 ## [`src/openrouter-management-reconciler.mjs`](../../src/openrouter-management-reconciler.mjs)
 
@@ -110,7 +124,7 @@ Creates a reconciler for OpenRouter management data such as keys or usage. **For
 
 _38 lines · runs from a command · tested by infinite-opus-live-closure.test.mjs_
 
-- `createOpenRouterManagementReconciler({ managementKeyProvider, fetchImpl, baseUrl })` (line 4): Creates open router management reconciler. _Answers:_ MANAGEMENT_GUARDRAIL_USAGE_UNAVAILABLE, GUARDRAIL_RECONCILIATION_INCOMPLETE, MANAGEMENT_KEY_USAGE_UNAVAILABLE, KEY_USAGE_RECONCILED, GUARDRAIL_RECONCILED, KEY_USAGE_RECONCILIATION_INCOMPLETE. _Reason codes and errors:_ management-reconciler-config-required, management-key-required, expected-guardrail-missing, guardrail-limit-mismatch, guardrail-reset-mismatch, guardrail-member-assignment-unverified. _Touches:_ the network.
+- `createOpenRouterManagementReconciler({ managementKeyProvider, fetchImpl, baseUrl })` (line 4): Reads OpenRouter's spending limits and usage with a management key and compares them with the expected ones. _Answers:_ MANAGEMENT_GUARDRAIL_USAGE_UNAVAILABLE, GUARDRAIL_RECONCILIATION_INCOMPLETE, MANAGEMENT_KEY_USAGE_UNAVAILABLE, KEY_USAGE_RECONCILED, GUARDRAIL_RECONCILED, KEY_USAGE_RECONCILIATION_INCOMPLETE. _Reason codes and errors:_ management-reconciler-config-required, management-key-required, expected-guardrail-missing, guardrail-limit-mismatch, guardrail-reset-mismatch, guardrail-member-assignment-unverified. _Touches:_ the network.
 - Inner helpers: `finite`, `parse`.
 
 ## [`src/vercel-ai-gateway-executor.mjs`](../../src/vercel-ai-gateway-executor.mjs)
@@ -123,7 +137,7 @@ _234 lines · runs in the server or worker · tested by vercel-ai-gateway-cache-
 
 - `VERCEL_AI_GATEWAY_EXECUTOR_POLICY_VERSION` (line 5) = "vercel-ai-gateway-executor-1.3.0".
 - `VERCEL_AI_GATEWAY_ENDPOINT` (line 6) = "https://ai-gateway.vercel.sh/v1/chat/completions".
-- `createVercelAIGatewayExecutor({ apiKey, enabled, defaultModel, pricing, reasoningEffort, fetchImpl, endpoint, timeoutMs })` (line 133): Creates vercel ai gateway executor. _Answers:_ COMPLETED, NOT_REQUESTED, REQUEST_BODY_ATTESTED. _Reason codes and errors:_ ai-gateway-executor-disabled, ai-gateway-api-key-required, ai-gateway-endpoint-not-allowlisted, fetch-implementation-required, ai-gateway-reasoning-effort-unsupported, valid-agent-task-required, ai-gateway-worker-only-accepts-local-preparation (+24 more). _Touches:_ the network.
+- `createVercelAIGatewayExecutor({ apiKey, enabled, defaultModel, pricing, reasoningEffort, fetchImpl, endpoint, timeoutMs })` (line 133): Builds the Vercel gateway caller; it refuses when disabled or without a key. _Answers:_ COMPLETED, NOT_REQUESTED, REQUEST_BODY_ATTESTED. _Reason codes and errors:_ ai-gateway-executor-disabled, ai-gateway-api-key-required, ai-gateway-endpoint-not-allowlisted, fetch-implementation-required, ai-gateway-reasoning-effort-unsupported, valid-agent-task-required, ai-gateway-worker-only-accepts-local-preparation (+24 more). _Touches:_ the network.
 - Inner helpers: `safeDetail`, `text`, `integer`, `finite`, `bytes`, `failure`, `validatePricing`, `usage`, `observedInteger`, `cacheEvidence`, `resultText`, `cacheWireMode`, `requestBody`.
 
 ## [`scripts/agent-model-route.mjs`](../../scripts/agent-model-route.mjs)
@@ -134,7 +148,7 @@ Zero-effect CLI computing a model routing decision receipt from already-permitte
 
 _57 lines · runs from a command_
 
-- `evaluateConfiguredModelRoute({ env, random, date })` (line 12): Judges configured model route. _Uses:_ routePermittedWorkers. _Touches:_ settings (AGENT_MODEL_ROUTE_WORKERS, AGENT_MODEL_ROUTE_BENCHMARKS, AGENT_MODEL_ROUTE_TASK_CLASS, AGENT_MODEL_ROUTE_ENABLED, AGENT_MODEL_ROUTE_ALLOW_UNBENCHMARKED (+3 more)).
+- `evaluateConfiguredModelRoute({ env, random, date })` (line 12): Runs the router once on workers and benchmarks given in environment variables, to show the choice. _Uses:_ routePermittedWorkers. _Touches:_ settings (AGENT_MODEL_ROUTE_WORKERS, AGENT_MODEL_ROUTE_BENCHMARKS, AGENT_MODEL_ROUTE_TASK_CLASS, AGENT_MODEL_ROUTE_ENABLED, AGENT_MODEL_ROUTE_ALLOW_UNBENCHMARKED (+3 more)).
 - Inner helpers: `parseArrayFrom`, `main`.
 
 ## [`scripts/model-provider-doctor.mjs`](../../scripts/model-provider-doctor.mjs)

@@ -10,11 +10,11 @@ Every new chat used to rebuild UberBond from the last thing it saw. The Total Br
 
 ## How it works
 
-`uberbond-cognitive-graph.mjs` is a map of organs with typed links. `uberbond-cognitive-bus.mjs` passes events between them and `cognitive-event-journal.mjs` stores those events so they can be checked later. `lifetime-context-memory.mjs` sorts memory into layers and builds a small packet for a task. `npm run brain` prints the starting packet.
+`uberbond-cognitive-graph.mjs` is a map of organs with typed links. `uberbond-cognitive-bus.mjs` passes events between them and `cognitive-event-journal.mjs` stores those events so they can be checked later. `lifetime-context-memory.mjs` sorts memory into layers and builds a small packet for a task. `npm run brain` prints a short starting packet (counts and the first sentence of the mission).
 
 ## What is true today
 
-The brain command works. The graph describes the organs; it does not make them work together. Parts of the memory documents are dated and claim more than the code shows.
+The brain command works, but it currently prints none of the handoff's completed items or blockers ([deep page](deep.md)). The graph describes the organs; it does not make them work together. Parts of the memory documents are dated and claim more than the code shows.
 
 ## What is left
 
@@ -32,14 +32,15 @@ Keep the documents as history. For "what is here and how does it work", use this
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: cognitive-event-journal.mjs … uberbond-synaptic-cycle-binding.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: uberbond-synaptic-map.mjs … uberbond-ultimate-graph.mjs | 8.2k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained: cognitive-event-journal.mjs … uberbond-repository-deep-atlas.mjs | 9.1k |
+| [code-2.md](code-2.md) | every function explained: uberbond-synaptic-cycle-binding.mjs … uberbond-ultimate-graph.mjs | 8.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 1.0k |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 164 functions and constants, 96 are explained in words, 68 only by facts read from the code (what they answer, refuse and touch).
+Of 164 functions and constants, 164 are explained in words.
 
 ## Connections
 
@@ -75,7 +76,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **uberbond-repository-deep-atlas-growth-safe.mjs** (code-1): Reclassifies deep atlas results capped only by structural-detail limits when full text coverage is proven.
 - **uberbond-repository-deep-atlas-persistence.mjs** (code-1): Streams redacted atlas JSON in bounded chunks avoiding split surrogates and cross-chunk secret leaks.
 - ○ **uberbond-repository-deep-atlas.mjs** (code-1): Builds a chunk-indexed deep atlas of the repository with bounded structural expansion and streamed SHA-256 digest.
-- ○ **uberbond-synaptic-cycle-binding.mjs** (code-1): Validates and augments cognitive cycles with the synaptic map.
+- ○ **uberbond-synaptic-cycle-binding.mjs** (code-2): Validates and augments cognitive cycles with the synaptic map.
 - ○ **uberbond-synaptic-map.mjs** (code-2): Compiles synaptic map over cognitive graph and queries neighbors.
 - ○ **uberbond-ultimate-graph-cycle-binding.mjs** (code-2): Validates and augments cognitive cycles with the ultimate graph.
 - ○ **uberbond-ultimate-graph.mjs** (code-2): Compiles and queries the ultimate graph derived from the deep atlas.

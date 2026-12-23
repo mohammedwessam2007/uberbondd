@@ -10,18 +10,18 @@ Processor auction module estimating costs of direct Opus vs writer-plus-Crown-ac
 
 _299 lines_
 
-- `chooseSolEffort({ stakes, complexity, toolDepth, residualHardness })` (line 3): Picks sol effort.
-- `vectorizeJevQuestions(questions)` (line 11): _Reason codes and errors:_ jev-questions-required, typed-jev-question-required.
-- `selectProcessorPlan(task)` (line 23): Picks processor plan. _Answers:_ Q_FRONTIER, EXACT_COMPILED, CODE_OR_E0_E4, BY_CONSTRUCTION, MULTI_QUESTION_SHARED_STATE, CERTIFIED_BOUNDED, SHADOW_ONLY (+22 more).
-- `processorRolesFromConfig(config)` (line 94): _Gives back:_ control, bandwidth, divergent, agenticDiversity, anthropicMidTier, builder, hardResidual, crown. _Reason codes and errors:_ processor-fabric-v5-required, missing-processor:.
+- `chooseSolEffort({ stakes, complexity, toolDepth, residualHardness })` (line 3): Picks a reasoning effort level from stakes, complexity and hardness.
+- `vectorizeJevQuestions(questions)` (line 11): Checks typed questions for the Jev model and removes duplicates by id. _Reason codes and errors:_ jev-questions-required, typed-jev-question-required.
+- `selectProcessorPlan(task)` (line 23): Plans which processors handle a task: exact code first, then cheap models, with the Crown when required. _Answers:_ Q_FRONTIER, EXACT_COMPILED, CODE_OR_E0_E4, BY_CONSTRUCTION, MULTI_QUESTION_SHARED_STATE, CERTIFIED_BOUNDED, SHADOW_ONLY (+22 more).
+- `processorRolesFromConfig(config)` (line 94): Reads the model names for each role from the configuration and refuses a missing one. _Gives back:_ control, bandwidth, divergent, agenticDiversity, anthropicMidTier, builder, hardResidual, crown. _Reason codes and errors:_ processor-fabric-v5-required, missing-processor:.
 - `estimateDirectOpusUsd({ freshInputTokens, cachedInputTokens, outputTokens })` (line 113): Estimates direct opus usd. In code: `usdPerToken(4,freshInputTokens)+usdPerToken(.2,cachedInputTokens)+usdPerToken(20,outputTokens)`
 - `estimateSolThenOpusAcceptUsd({ inputTokens, builderOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 117): Estimates sol then opus accept usd.
 - `estimateCompressedFrontierUsd({ originalInputTokens, compressedEvidenceTokens, builderOutputTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens })` (line 123): Estimates compressed frontier usd.
-- `chooseFreshFrontierPath({ inputTokens, expectedOutputTokens, compressedEvidenceTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens, compressionLosslessCo…)` (line 138): Picks fresh frontier path. _Answers:_ DIRECT_OPUS, SOL_THEN_OPUS_ACCEPT, MIMO_COMPRESS_SOL_DEEPSEEK_OPUS. _Reason codes and errors:_ fresh-path-token-estimates-required.
-- `buildGenericJevControlQuestions()` (line 161): Builds generic jev control questions. _Gives back:_ task_shape, source_compression_value, independent_challenge, hard_reasoning, crown_necessity.
+- `chooseFreshFrontierPath({ inputTokens, expectedOutputTokens, compressedEvidenceTokens, redTeamOutputTokens, crownAcceptTokens, crownCachedPrefixTokens, compressionLosslessCo…)` (line 138): Compares estimated costs of direct Opus and draft-then-review paths and returns the cheaper allowed one. _Answers:_ DIRECT_OPUS, SOL_THEN_OPUS_ACCEPT, MIMO_COMPRESS_SOL_DEEPSEEK_OPUS. _Reason codes and errors:_ fresh-path-token-estimates-required.
+- `buildGenericJevControlQuestions()` (line 161): Returns the standard questions Jev answers about a task, such as its shape. _Gives back:_ task_shape, source_compression_value, independent_challenge, hard_reasoning, crown_necessity.
 - `estimateWriterThenCrownAcceptUsd({ writerRoute, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, writerCachedInputTokens, crownCachedInputTokens })` (line 192): Estimates writer then crown accept usd.
 - `cheapestPossibleWriterLowerBound({ writerRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 207): Cheapest possible writer lower bound (10 lines, pure calculation).
-- `chooseAdaptiveCandidateWriter({ jevAnswers, availableRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 225): Picks adaptive candidate writer. _Answers:_ JEV_HARD_RESIDUAL, CODING_DIVERGENT_CED_PRIOR, STRONG_BUILDER_FALLBACK, CHEAP_LONG_CONTEXT_BANDWIDTH, CHEAP_DIVERGENT_LONG_CONTEXT, TOOLS_DISABLED_TEXT_ONLY_GATEWAY, ROUTINE_CHEAP_DRAFT (+1 more). _Reason codes and errors:_ source_heavy, agentic_tool.
+- `chooseAdaptiveCandidateWriter({ jevAnswers, availableRoutes, crownRoute, inputTokens, candidateOutputTokens, crownAcceptTokens, cachedInputByModel, crownCachedInputTokens })` (line 225): Uses Jev's answers and route prices to choose which model writes the draft. _Answers:_ JEV_HARD_RESIDUAL, CODING_DIVERGENT_CED_PRIOR, STRONG_BUILDER_FALLBACK, CHEAP_LONG_CONTEXT_BANDWIDTH, CHEAP_DIVERGENT_LONG_CONTEXT, TOOLS_DISABLED_TEXT_ONLY_GATEWAY, ROUTINE_CHEAP_DRAFT (+1 more). _Reason codes and errors:_ source_heavy, agentic_tool.
 - `shouldRunIndependentCritic({ jevAnswers, selectedWriterModel, deepseekModel })` (line 272): Tells whether it should run independent critic. In code: `const value=jevNoul(jevAnswers,'independent_challenge'); return Number.isFinite(value)&&value>=0.75&&selectedWriterModel!==deepseekModel`
 - `estimateIndependentCriticSurchargeUsd({ criticRoute, crownRoute, inputTokens, candidateOutputTokens, criticOutputTokens })` (line 278): Estimates independent critic surcharge usd.
 - `estimateRouteWithCacheUsd({ route, inputTokens, cachedInputTokens, outputTokens })` (line 287): Estimates route with cache usd.
@@ -43,11 +43,11 @@ Model understanding engine: tariff arithmetic, task priors, analytic lane choice
 
 _79 lines_
 
-- `noRetestAuthority({ equivalenceClass, proofVerified, dependenciesCurrent, compositionVerified })` (line 4): _Answers:_ BY_CONSTRUCTION_EQUIVALENCE, E0_E4_PROOF_CURRENT__MODEL_VS_MODEL_RETEST_NOT_REQUIRED, EMPIRICAL_OR_CURRENT_CROWN_EVIDENCE_REQUIRED.
-- `estimateModelTariffMicrousd({ profile, freshInputTokens, cachedInputTokens, billedOutputTokens, maxOutputTokens, processingMultiplier })` (line 14): Estimates model tariff microusd. _Answers:_ OUTPUT_TOKEN_USAGE_OR_CEILING_REQUIRED, OBSERVED_TOKEN_TARIFF_COST, MAX_OUTPUT_TOKEN_TARIFF_CEILING. _Reason codes and errors:_ valid-model-tariff-contract-required.
-- `compileModelUnderstanding(config, { now })` (line 35): Builds model understanding. _Gives back:_ schemaVersion, observedAt, expiresAt, profiles, semanticAuthority, crownPromotionAllowed, empiricalEquivalenceClaimAllowed. _Reason codes and errors:_ fresh-model-understanding-registry-required, non-authoritative-unique-model-profile-required.
-- `modelPriorForTask({ registry, model, task })` (line 48): _Answers:_ MODEL_PROFILE_REQUIRED, MODEL_PRIOR_EXCLUDED, MODEL_PRIOR_AVAILABLE.
-- `chooseAnalyticLane({ registry, task, candidateModels })` (line 70): Picks analytic lane. _Answers:_ E0_E4_BY_CONSTRUCTION, DETERMINISTIC_CODE_OR_SOLVER, EXACT_ONLY, CROWN_PAGE_FAULT, NON_AUTHORITATIVE_MODEL_PREPARATION.
+- `noRetestAuthority({ equivalenceClass, proofVerified, dependenciesCurrent, compositionVerified })` (line 4): Says a model comparison is not needed only when an exact equivalence proof is verified and current. _Answers:_ BY_CONSTRUCTION_EQUIVALENCE, E0_E4_PROOF_CURRENT__MODEL_VS_MODEL_RETEST_NOT_REQUIRED, EMPIRICAL_OR_CURRENT_CROWN_EVIDENCE_REQUIRED.
+- `estimateModelTariffMicrousd({ profile, freshInputTokens, cachedInputTokens, billedOutputTokens, maxOutputTokens, processingMultiplier })` (line 14): Estimates one call's price from a published tariff; it refuses without an output token number or ceiling. _Answers:_ OUTPUT_TOKEN_USAGE_OR_CEILING_REQUIRED, OBSERVED_TOKEN_TARIFF_COST, MAX_OUTPUT_TOKEN_TARIFF_CEILING. _Reason codes and errors:_ valid-model-tariff-contract-required.
+- `compileModelUnderstanding(config, { now })` (line 35): Loads a dated file of model descriptions that grant no authority, and refuses it when expired. _Gives back:_ schemaVersion, observedAt, expiresAt, profiles, semanticAuthority, crownPromotionAllowed, empiricalEquivalenceClaimAllowed. _Reason codes and errors:_ fresh-model-understanding-registry-required, non-authoritative-unique-model-profile-required.
+- `modelPriorForTask({ registry, model, task })` (line 48): Lists reasons for and against one model for a task, from its stated abilities. _Answers:_ MODEL_PROFILE_REQUIRED, MODEL_PRIOR_EXCLUDED, MODEL_PRIOR_AVAILABLE.
+- `chooseAnalyticLane({ registry, task, candidateModels })` (line 70): Picks exact code, Crown queue or cheap preparation for a task; it does not call a model. _Answers:_ E0_E4_BY_CONSTRUCTION, DETERMINISTIC_CODE_OR_SOLVER, EXACT_ONLY, CROWN_PAGE_FAULT, NON_AUTHORITATIVE_MODEL_PREPARATION.
 - Inner helpers: `saneInt`.
 
 ## [`open router/41_MODEL_UNDERSTANDING_TESTS_2026-09-30.mjs`](../../open%20router/41_MODEL_UNDERSTANDING_TESTS_2026-09-30.mjs)
@@ -65,7 +65,7 @@ Governed OpenRouter adapter using transport guard and local request gate. **For:
 
 _64 lines_
 
-- `createOpenRouterGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset, requireZdr, cognitionPerimeterAdmission })` (line 10): Creates open router governed adapter. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, GENERATION_RECEIPT_PENDING, GENERATION_RECEIPT_OBSERVED, OPENROUTER_COMPLETION_FAILED, OPENROUTER_USAGE_OR_IDENTITY_MISSING, OPENROUTER_WRONG_MODEL_SERVED (+6 more). _Reason codes and errors:_ governed-openrouter-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny (+2 more). _Uses:_ assertCognitionPerimeterAdmission, validateOpenRouterLocalRequest. _Touches:_ the network.
+- `createOpenRouterGovernedAdapter({ apiKeyProvider, fetchImpl, baseUrl, expectedKeyLimitUsd, expectedLimitReset, requireZdr, cognitionPerimeterAdmission })` (line 10): Builds the guarded OpenRouter caller. It requires the admission value and can check that the key's monthly limit matches the expected one. _Answers:_ OPENROUTER_KEY_INSPECTION_FAILED, OPENROUTER_KEY_POLICY_MISMATCH, GENERATION_RECEIPT_PENDING, GENERATION_RECEIPT_OBSERVED, OPENROUTER_COMPLETION_FAILED, OPENROUTER_USAGE_OR_IDENTITY_MISSING, OPENROUTER_WRONG_MODEL_SERVED (+6 more). _Reason codes and errors:_ governed-openrouter-adapter-config-required, key-limit-usage-fields-required, key-limit-mismatch, key-reset-mismatch, bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny (+2 more). _Uses:_ assertCognitionPerimeterAdmission, validateOpenRouterLocalRequest. _Touches:_ the network.
 - Inner helpers: `text`, `finite`, `secretSafe`, `bearer`, `keyData`.
 
 ## [`open router/67_OPENROUTER_LOCAL_REQUEST_GATE_2026-09-30.mjs`](../../open%20router/67_OPENROUTER_LOCAL_REQUEST_GATE_2026-09-30.mjs)
@@ -74,7 +74,7 @@ Validates an OpenRouter request locally before dispatch. **For:** local pre-disp
 
 _8 lines_
 
-- `validateOpenRouterLocalRequest(payload, { requireZdr })` (line 1): Checks open router local request. _Reason codes and errors:_ bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny, provider-policy-cannot-disable-required-parameter-support.
+- `validateOpenRouterLocalRequest(payload, { requireZdr })` (line 1): Refuses a request without a model, messages or a token limit up to 8192, or one that loosens the no-data-retention rules. _Reason codes and errors:_ bounded-chat-payload-required, bounded-max-tokens-required, privacy-policy-cannot-loosen-zdr-or-data-collection-deny, provider-policy-cannot-disable-required-parameter-support.
 
 ## [`open router/68_OPENROUTER_MANAGEMENT_RECONCILER_2026-09-30.mjs`](../../open%20router/68_OPENROUTER_MANAGEMENT_RECONCILER_2026-09-30.mjs)
 
@@ -82,7 +82,7 @@ OpenRouter management reconciler for provider-side generations and spend. **For:
 
 _38 lines_
 
-- `createOpenRouterManagementReconciler({ managementKeyProvider, fetchImpl, baseUrl })` (line 4): Creates open router management reconciler. _Answers:_ MANAGEMENT_GUARDRAIL_USAGE_UNAVAILABLE, GUARDRAIL_RECONCILIATION_INCOMPLETE, MANAGEMENT_KEY_USAGE_UNAVAILABLE, KEY_USAGE_RECONCILED, GUARDRAIL_RECONCILED, KEY_USAGE_RECONCILIATION_INCOMPLETE. _Reason codes and errors:_ management-reconciler-config-required, management-key-required, expected-guardrail-missing, guardrail-limit-mismatch, guardrail-reset-mismatch, guardrail-member-assignment-unverified. _Touches:_ the network.
+- `createOpenRouterManagementReconciler({ managementKeyProvider, fetchImpl, baseUrl })` (line 4): Reads OpenRouter's spending limits and usage with a management key and compares them with the expected ones. _Answers:_ MANAGEMENT_GUARDRAIL_USAGE_UNAVAILABLE, GUARDRAIL_RECONCILIATION_INCOMPLETE, MANAGEMENT_KEY_USAGE_UNAVAILABLE, KEY_USAGE_RECONCILED, GUARDRAIL_RECONCILED, KEY_USAGE_RECONCILIATION_INCOMPLETE. _Reason codes and errors:_ management-reconciler-config-required, management-key-required, expected-guardrail-missing, guardrail-limit-mismatch, guardrail-reset-mismatch, guardrail-member-assignment-unverified. _Touches:_ the network.
 - Inner helpers: `finite`, `parse`.
 
 ## [`src/agent-model-executor-factory.mjs`](../../src/agent-model-executor-factory.mjs)
@@ -94,7 +94,7 @@ Maps a worker's declared provider to an executor (OpenAI, Anthropic, Claude Code
 _333 lines · runs in the server or worker · tested by agent-mesh-activation-evidence.test.mjs, agent-mesh-entry-point.test.mjs, agent-model-executor-factory-oidc.test.mjs +5_
 
 - `AGENT_MODEL_EXECUTOR_FACTORY_POLICY_VERSION` (line 16) = "agent-model-executor-factory-1.7.0".
-- `pricingFrom(env, prefix)` (line 64): _Gives back:_ cacheWriteUsdPerMillion, cacheReadUsdPerMillion.
+- `pricingFrom(env, prefix)` (line 64): Reads input and output prices for one provider from the environment; without a source and a verification date it returns nothing. _Gives back:_ cacheWriteUsdPerMillion, cacheReadUsdPerMillion.
 - `createModelExecutorFactory({ env, sandboxIsolationReceipt, fetchImpl })` (line 165): Build the per-worker model executor resolver. _Reason codes and errors:_ unsupported provider, reasoning/service-tier setting not supported by canonical claude-code-sandbox e…, claude-code-sandbox worker configured but CLAUDE_CODE_SANDBOX_ROOT is absent, claude-code-sandbox worker configured but no OS isolation receipt was supplied, reasoning/service-tier setting not supported by canonical open-model executor, open-model worker configured but OPEN_MODEL_RUNTIME is absent, open-model worker configured but model identity is absent (+6 more). _Uses:_ createOpenAIAgentExecutor, createAnthropicAgentExecutor, createClaudeCodeSandboxExecutor, createVercelAIGatewayExecutor, createOpenModelRuntimeExecutor, createOpenRouterAgentExecutor. _Touches:_ settings (CLAUDE_CODE_SANDBOX_ROOT, CLAUDE_CODE_SANDBOX_ENABLED, CLAUDE_CODE_EXECUTABLE, OPENROUTER_PROVIDER_SORT, OPENROUTER_REQUIRE_ZDR (+4 more)).
 - `isCanonicalModelExecutorFactory(value)` (line 275): Tells whether it is canonical model executor factory. In code: `typeof value === 'function' && canonicalModelExecutorFactories.has(value)`
 - `describeProviderReadiness({ env, sandboxIsolationReceipt })` (line 280): Which providers this environment could actually drive, and why not if not. _Answers:_ PER_MODEL_REQUIRED_AT_EXECUTION. _Reason codes and errors:_ credential-absent, pricing-evidence-absent, explicitly-disabled, infinite-opus-openrouter-only-cash-perimeter, runtime-absent, model-identity-absent, runtime-endpoint-absent (+4 more). _Touches:_ settings (CLAUDE_CODE_SANDBOX_ROOT, CLAUDE_CODE_SANDBOX_ENABLED).
@@ -122,9 +122,9 @@ Normalizes model candidates and benchmarks and routes, subtracting penalties fro
 _242 lines · runs in the server or worker · tested by agent-mesh-routing-starvation.test.mjs, agent-model-failover-hostile.test.mjs, agent-model-failover.test.mjs +18_
 
 - `AGENT_MODEL_ROUTER_POLICY_VERSION` (line 4) = "agent-model-router-1.0.0".
-- `normalizeModelCandidate(input)` (line 70): Cleans and checks model candidate. _Gives back:_ ok, provider, model, candidateId, taskClasses, enabled, maxContextTokens, centsPerMillionInputTokens, centsPerMillionOutputTokens. _Reason codes and errors:_ provider-required, model-required, supported-task-class-required.
-- `normalizeModelBenchmark(input, date)` (line 93): Cleans and checks model benchmark. _Gives back:_ ok, policyVersion, benchmarkId, candidate, taskClass, quality, reliability, latencyScore, economicImpact (+3 more). _Reason codes and errors:_ valid-task-class-required, quality-score-required, reliability-score-required, latency-score-required, evidence-confidence-required, cost-efficiency-required.
-- `routeModel({ taskClass, candidates, benchmarks, minimumEvidenceConfidence, explorationRate, random, weights, // })` (line 135): _Answers:_ ROUTED, EVIDENCE_BACKED. _Reason codes and errors:_ valid-task-class-required, bounded-model-candidate-list-required, bounded-benchmark-list-required, random-source-must-return-unit-interval. _Uses:_ failurePenaltyFor.
+- `normalizeModelCandidate(input)` (line 70): Cleans a provider and model pair with its task classes and gives it a stable id. _Gives back:_ ok, provider, model, candidateId, taskClasses, enabled, maxContextTokens, centsPerMillionInputTokens, centsPerMillionOutputTokens. _Reason codes and errors:_ provider-required, model-required, supported-task-class-required.
+- `normalizeModelBenchmark(input, date)` (line 93): Checks one score record (quality, reliability, speed, price, confidence, each 0 to 1) and stamps it with the date given, or now. _Gives back:_ ok, policyVersion, benchmarkId, candidate, taskClass, quality, reliability, latencyScore, economicImpact (+3 more). _Reason codes and errors:_ valid-task-class-required, quality-score-required, reliability-score-required, latency-score-required, evidence-confidence-required, cost-efficiency-required.
+- `routeModel({ taskClass, candidates, benchmarks, minimumEvidenceConfidence, explorationRate, random, weights, // })` (line 135): Scores candidates for one task class using supplied benchmarks and picks the best, or explores an unscored one by chance. It calls no model. _Answers:_ ROUTED, EVIDENCE_BACKED. _Reason codes and errors:_ valid-task-class-required, bounded-model-candidate-list-required, bounded-benchmark-list-required, random-source-must-return-unit-interval. _Uses:_ failurePenaltyFor.
 - Inner helpers: `text`, `timestamp`, `hash`, `finite`, `fail`, `normalizedCandidateIdentity`, `validateNormalizedBenchmark`, `safeRandom`, `weightedScore`.
 
 ## [`src/agent-model-routing-config.mjs`](../../src/agent-model-routing-config.mjs)
@@ -144,7 +144,7 @@ Binds router ranked alternatives back to approved workers so failover can reach 
 _270 lines · runs from a command · tested by agent-mesh-routing-starvation.test.mjs, agent-model-failover.test.mjs, agent-model-routing-integration.test.mjs +1_
 
 - `AGENT_MODEL_ROUTING_INTEGRATION_POLICY_VERSION` (line 3) = "agent-model-routing-integration-1.0.0".
-- `routePermittedWorkers({ workers, benchmarks, taskClass, enabled, allowUnbenchmarkedExploration, minimumEvidenceConfidence, explorationRate, maxBenchmarkAgeDays, random, da…)` (line 34): _Answers:_ DISABLED, ROUTED. _Reason codes and errors:_ worker-list-required, authorized-worker-required, benchmark-list-required, valid-routing-time-required, authorized-worker-must-declare-routable-provider-model, duplicate-authorized-provider-model-ambiguous, model-routing-failed (+2 more). _Uses:_ normalizeModelCandidate, routeModel.
+- `routePermittedWorkers({ workers, benchmarks, taskClass, enabled, allowUnbenchmarkedExploration, minimumEvidenceConfidence, explorationRate, maxBenchmarkAgeDays, random, da…)` (line 34): Picks one worker from an already approved list, using benchmarks at most 30 days old, and returns a fallback order. _Answers:_ DISABLED, ROUTED. _Reason codes and errors:_ worker-list-required, authorized-worker-required, benchmark-list-required, valid-routing-time-required, authorized-worker-must-declare-routable-provider-model, duplicate-authorized-provider-model-ambiguous, model-routing-failed (+2 more). _Uses:_ normalizeModelCandidate, routeModel.
 - `routeWorkersByTargetAgent({ workers, ...options })` (line 197): Route within each target agent's own candidate set. 'routePermittedWorkers' answers "which of these candidates should do this job" and returns exactly one worker. The agent mesh's worker list is not a candidate set: each worker carries a 'targetAgent' and drains that agent's queue. Applying a single-winner router across it is a category error, and it had teeth -- a probe with four workers on four target agents, rout… _Answers:_ PARTIALLY_ROUTED, PER_TARGET_AGENT. _Reason codes and errors:_ worker-list-required, worker-target-agent-required.
 - Inner helpers: `text`, `finite`, `fail`, `parseObservedAt`.
 
@@ -158,7 +158,7 @@ _375 lines · runs in the server or worker · tested by anthropic-agent-executor
 
 - `ANTHROPIC_AGENT_EXECUTOR_POLICY_VERSION` (line 10) = "anthropic-agent-executor-1.1.0".
 - `ANTHROPIC_AGENT_RESULT_SCHEMA` (line 61) is a table: type, additionalProperties, properties, required.
-- `createAnthropicAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, endpoint, anthropicVersion, reasoningEffort })` (line 234): Creates anthropic agent executor. _Answers:_ COMPLETED, REQUEST_BODY_ATTESTED, NOT_REQUESTED, ESTIMATED_COST_EXCEEDS_RESERVED_CEILING. _Reason codes and errors:_ anthropic-agent-executor-disabled, anthropic-api-key-required, anthropic-endpoint-not-allowlisted, anthropic-api-version-not-allowlisted, fetch-implementation-required, anthropic-reasoning-effort-unsupported, valid-agent-task-required (+15 more). _Touches:_ the network.
+- `createAnthropicAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, endpoint, anthropicVersion, reasoningEffort })` (line 234): Builds the Anthropic caller with a fixed endpoint; it refuses when disabled, without a key or without prices. _Answers:_ COMPLETED, REQUEST_BODY_ATTESTED, NOT_REQUESTED, ESTIMATED_COST_EXCEEDS_RESERVED_CEILING. _Reason codes and errors:_ anthropic-agent-executor-disabled, anthropic-api-key-required, anthropic-endpoint-not-allowlisted, anthropic-api-version-not-allowlisted, fetch-implementation-required, anthropic-reasoning-effort-unsupported, valid-agent-task-required (+15 more). _Touches:_ the network.
 - Inner helpers: `text`, `finite`, `integer`, `bytes`, `failure`, `zeroLedgerSchema`, `requestBody`, `resultToolInput`, `usage`, `validatePricing`.
 
 ## [`src/model-adaptation-admission.mjs`](../../src/model-adaptation-admission.mjs)
@@ -202,11 +202,11 @@ _130 lines · nothing starts it yet · tested by life-altering-frontier-gap.test
 - `MODEL_FOUNDRY_CONTROL_PLANE_VERSION` (line 6) = "uberbond.model-foundry-control-plane.v1".
 - `STAGES` (line 7) is a list: FROM_SCRATCH, CONTINUED_PRETRAIN, SFT, PREFERENCE_OPTIMIZATION, DISTILLATION.
 - `STATES` (line 8) is a list: PLANNED, DATASET_READY, TRAINING, CHECKPOINTED, EVAL_PASSED, DEPLOYABLE, REJECTED.
-- `datasetAsset(input)` (line 18): _Answers:_ DATASET_ASSET_REJECTED, DATASET_ASSET_READY. _Reason codes and errors:_ id-source-license-purpose-required, secret-or-consent-violation.
-- `trainingRecipe(input)` (line 41): _Answers:_ RECIPE_REJECTED, RECIPE_READY. _Reason codes and errors:_ id-and-stage-required, dataset-policy-failure.
-- `checkpointRecord({ recipe, checkpoint })` (line 66): _Answers:_ CHECKPOINT_REJECTED, CHECKPOINT_RECORDED. _Reason codes and errors:_ checkpoint-hash-required.
-- `evaluatePromotion({ recipe, checkpoint, evaluations, thresholds })` (line 86): Judges promotion. _Answers:_ EVAL_PASSED, EVAL_BLOCKED.
-- `deploymentCandidate({ recipe, checkpoint, evaluations, thresholds, target })` (line 111): _Answers:_ DEPLOYMENT_REFUSED, DEPLOYABLE_CANDIDATE. _Reason codes and errors:_ target-id-required.
+- `datasetAsset(input)` (line 18): Accepts a training dataset only with id, source, license and purpose, and no secrets or missing consent. _Answers:_ DATASET_ASSET_REJECTED, DATASET_ASSET_READY. _Reason codes and errors:_ id-source-license-purpose-required, secret-or-consent-violation.
+- `trainingRecipe(input)` (line 41): Describes a training run with datasets, budget and GPU hours; a bad dataset rejects the recipe. _Answers:_ RECIPE_REJECTED, RECIPE_READY. _Reason codes and errors:_ id-and-stage-required, dataset-policy-failure.
+- `checkpointRecord({ recipe, checkpoint })` (line 66): Binds a saved model checkpoint hash to its recipe. _Answers:_ CHECKPOINT_REJECTED, CHECKPOINT_RECORDED. _Reason codes and errors:_ checkpoint-hash-required.
+- `evaluatePromotion({ recipe, checkpoint, evaluations, thresholds })` (line 86): Checks every required test score against its threshold. _Answers:_ EVAL_PASSED, EVAL_BLOCKED.
+- `deploymentCandidate({ recipe, checkpoint, evaluations, thresholds, target })` (line 111): Marks a passing checkpoint as deployable for a named target but grants no right to deploy it. _Answers:_ DEPLOYMENT_REFUSED, DEPLOYABLE_CANDIDATE. _Reason codes and errors:_ target-id-required.
 - Inner helpers: `text`, `list`, `envelope`, `hash`.
 
 ## [`src/model-provider-doctor.mjs`](../../src/model-provider-doctor.mjs)
@@ -224,17 +224,3 @@ _196 lines · runs from a command · tested by night-convergence-runtime.test.mj
 - `inspectModelProviders({ env, sandboxIsolationReceipt })` (line 144): Inspect every model lane this process could drive. @param {object} options @param {object} [options.env] environment to read presence from @param {object} [options.sandboxIsolationReceipt] passed through to the sandbox lane _Gives back:_ ok, policyVersion, status, businessEffectAuthority, providers, configuredProviderCount, failoverCapable, routingLaw, gateway (+3 more). _Reason codes and errors:_ credential-absent, model-failover-has-no-destination, single-provider-cannot-fail-over. _Uses:_ describeProviderReadiness.
 - `inspectModelProviderReadiness` (line 195) is worked out when the module loads. The convergence-lane name for the same inspection. Kept as an alias rather than a second implementation so there is exactly one answer to "can this process route to a model", and so a caller using either name cannot be told a different story.
 - Inner helpers: `providerRow`.
-
-## [`src/model-provider-runtime-evidence.mjs`](../../src/model-provider-runtime-evidence.mjs)
-
-Compiles, integrity-checks and loads model provider runtime evidence receipts. **For:** Evidence of which providers actually ran.
-
-_64 lines · runs from a command · tested by founder-absence-canonical-evidence.test.mjs, model-provider-runtime-evidence.test.mjs_
-
-- `MODEL_PROVIDER_RUNTIME_EVIDENCE_VERSION` (line 4) = "uberbond.model-provider-runtime-evidence.v1".
-- `modelProviderRuntimeReceiptPreimage(receipt)` (line 17): _Gives back:_ ok, schemaVersion, status, reasonCodes, sourceCommit, observed, businessEffectAuthority, externalEffectLedger, truthBoundary.
-- `verifyModelProviderRuntimeEvidenceIntegrity(receipt)` (line 19): Checks model provider runtime evidence integrity.
-- `compileModelProviderRuntimeEvidence(input)` (line 32): Builds model provider runtime evidence. _Answers:_ MODEL_PROVIDER_TASK_COMPLETED, MODEL_PROVIDER_TASK_REFUSED. _Reason codes and errors:_ exact-source-commit-required, open-model, open-model-provider-required, named-runtime-host-task-required, exact-observed-model-identity-required, completed-model-task-required, model-result-digest-required (+4 more).
-- `validateModelProviderRuntimeEvidence({ receipt, expectedSourceCommit, evidenceRef })` (line 53): Checks model provider runtime evidence. _Answers:_ EXACT_SOURCE_MODEL_PROVIDER_EVIDENCE_ACCEPTED, MODEL_PROVIDER_EVIDENCE_REJECTED. _Reason codes and errors:_ exact-expected-source-commit-required, provider-evidence-reference-required, canonical-model-provider-runtime-receipt-required, model-provider-source-mismatch.
-- `loadModelProviderRuntimeEvidence({ path, expectedSourceCommit })` (line 63): Loads model provider runtime evidence. _Gives back:_ reasonCodes. _Reason codes and errors:_ provider-evidence-file-unreadable-or-invalid-json. _Touches:_ files (reads).
-- Inner helpers: `digest`, `exactKeys`, `text`, `integer`, `zeroLedger`.

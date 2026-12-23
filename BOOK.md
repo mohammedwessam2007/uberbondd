@@ -59,7 +59,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [UberMind](book/ubermind/README.md) (2.6k, part of others): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
 - [PHOENIX](book/phoenix/README.md) (2.1k, finish it): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
-- [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.8k, use it): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
+- [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.9k, use it, [deep](book/brain-memory/deep.md) 1.3k): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
 - [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it): The dated trail of where each session stopped.
 - [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
 - [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
@@ -68,7 +68,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 3. Invention and frontier
 
-- [GENESIS, GENESIS2 and Ontogenesis](book/genesis/README.md) (3.7k, parked): The invention engine: it takes ideas apart into mechanisms, recombines them, and says which are worth testing.
+- [GENESIS, GENESIS2 and Ontogenesis](book/genesis/README.md) (3.7k, parked, [deep](book/genesis/deep.md) 1.6k): The invention engine: it takes ideas apart into mechanisms, recombines them, and says which are worth testing.
 - [Founder 890 moonshots](book/moonshot-890/README.md) (1.5k, use it): Your 890 original big ideas, stored word for word and locked with fingerprints.
 - [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.3k, parked): A watcher for news that changes what is possible: new models, tools, rules and markets.
 - [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (1.0k, parked): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
@@ -87,21 +87,21 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 5. Cognition economics and model routing
 
-- [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (3.9k, parked): The attempt to get the strongest model's quality for about 30 dollars a month.
+- [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (4.0k, parked, [deep](book/infinite-opus/deep.md) 1.6k): The attempt to get the strongest model's quality for about 30 dollars a month.
 - [Crown](book/crown/README.md) (1.4k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
 - [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
-- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others): Picks a model for each job and moves to another when one is full, while recording which model really answered.
+- [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others, [deep](book/model-routing/deep.md) 1.3k): Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the [deep page](deep.md)).
 - [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked): A strict checker that answers one question: is this job really complete, down to its smallest part?
 - [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it): The meter and the spending limit on every paid model call.
 - [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.0k, closed): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?
 
 ### Part 6. Agents and automation
 
-- [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.2k, parked): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
-- [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.7k, use it): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
+- [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.3k, parked, [deep](book/agent-mesh/deep.md) 1.5k): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
+- [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.8k, use it, [deep](book/relay/deep.md) 1.2k): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
 - [Uber Socket](book/uber-socket/README.md) (1.2k, parked, [deep](book/uber-socket/deep.md) 1.2k): A live bridge meant to let separate chats share context as they work.
-- [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked): Job descriptions for AI workers, and a planner that picks a squad for a mission.
-- [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed): The overnight build campaigns from August, and the small distribution tools they produced.
+- [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked, [deep](book/ai-employees/deep.md) 900): Job descriptions for AI workers, and a planner that picks a squad for a mission.
+- [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed, [deep](book/night/deep.md) 900): The overnight build campaigns from August, and the small distribution tools they produced.
 - [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
 - [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (600, use it): How each assistant finds its way into this repository.
 
@@ -154,7 +154,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 13. Founder operations
 
-- [Command center and founder console](book/command-center/README.md) (2.1k, part of others): Your control screen: status, sales, tasks and decisions on an iPad or phone.
+- [Command center and founder console](book/command-center/README.md) (2.0k, part of others, [deep](book/command-center/deep.md) 1.4k): Your control screen: status, sales, tasks and decisions on an iPad or phone.
 - [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.2k, parked): Measures honestly whether the system could run for days without you.
 - [Global green lane and free routing](book/green-lane/README.md) (2.0k, part of others): Finds a lawful way to contact each prospect, or says stop.
 

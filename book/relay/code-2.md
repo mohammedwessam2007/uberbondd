@@ -4,6 +4,34 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/relay-shadow-binding.mjs`](../../src/relay-shadow-binding.mjs)
+
+Compiles a shadow binding plan for the relay job type and evaluates shadow observations. **For:** shadow-test relay binding before activation.
+
+_131 lines · nothing starts it yet · tested by relay-preview-integration.test.mjs, relay-shadow-binding.test.mjs, relay-zero-effects-contract.test.mjs_
+
+- `RELAY_SHADOW_BINDING_POLICY_VERSION` (line 4) = "relay-shadow-binding-1.0.0".
+- `RELAY_PROJECT_ID` (line 5) = "prj_QTPTlb6JpYN8IyBTgyVrlWgq4ePT".
+- `RELAY_TEAM_ID` (line 6) = "team_A9LnjIuS5PU0rNetsHMu1N0r".
+- `RELAY_JOB_TYPE` (line 7) = "prometheus.agent.relay".
+- `compileRelayShadowBindingPlan({ previewReceipt, queueContract, date })` (line 62): Writes a read-only plan for watching the relay queue after a proven preview. _Answers:_ SHADOW_BINDING_PLANNED, SHADOW_READ_ONLY, INTERFACE_ONLY. _Reason codes and errors:_ canonical-job-type-required, durable-store-proof-required, read-only-contract-required, execution-authority-must-be-false, zero-effect-ledger-required, preview-receipt-required, preview-interface-not-proven (+9 more).
+- `evaluateRelayShadowObservation({ plan, healthSummary, taskList, date })` (line 96): Checks what was seen against that plan. _Answers:_ SHADOW_OBSERVED, SHADOW_READ_ONLY. _Reason codes and errors:_ valid-shadow-plan-required, execution-boundary-invalid, plan-ledger-invalid, health-summary-required, health-ledger-invalid, health-shape-invalid, task-list-required (+3 more).
+- Inner helpers: `stable`, `digest`, `validZeroLedger`, `rejected`, `validPreviewReceipt`.
+
+## [`src/relay-vercel-api-executor.mjs`](../../src/relay-vercel-api-executor.mjs)
+
+One-shot transport sending a compiled relay preview request to Vercel API; no retries, no production. **For:** execute the exact relay preview deployment.
+
+> Bounded one-shot transport for an already compiled exact relay preview request. It never retries, never returns the credential, and never permits production.
+
+_191 lines · nothing starts it yet · `npm run check:relay-api-executor` · tested by relay-vercel-api-executor.test.mjs_
+
+- `RELAY_VERCEL_API_EXECUTOR_POLICY_VERSION` (line 12) = "relay-vercel-api-executor-1.0.0".
+- `RELAY_VERCEL_API_RESPONSE_LIMIT_BYTES` (line 14) = 8 * 1024.
+- `RELAY_VERCEL_API_MAX_TIMEOUT_MS` (line 15) = 15_000.
+- `executeExactRelayPreviewAttempt({ compiledRequest, token, fetchImpl, timeoutMs, date })` (line 102): Sends one exact preview deployment request to Vercel when given a token; no running program calls it. _Answers:_ RESPONSE_TOO_LARGE, MALFORMED_RESPONSE, REQUEST_TIMEOUT, NETWORK_ERROR. _Reason codes and errors:_ exact-compiled-preview-request-required, scoped-vercel-token-required, fetch-implementation-required, bounded-timeout-required. _Touches:_ the network.
+- Inner helpers: `reject`, `exactCompiledRequest`, `safeErrorCode`, `withTransport`, `attemptEligibility`, `compileAttempt`.
+
 ## [`src/relay-vercel-api-request.mjs`](../../src/relay-vercel-api-request.mjs)
 
 Pure compiler of the single exact Vercel API request for the relay preview. **For:** build relay preview deploy request.
@@ -13,7 +41,7 @@ Pure compiler of the single exact Vercel API request for the relay preview. **Fo
 _156 lines · nothing starts it yet · `npm run check:relay-api-request` · tested by relay-vercel-api-executor.test.mjs, relay-vercel-api-request.test.mjs_
 
 - `RELAY_VERCEL_API_REQUEST_POLICY_VERSION` (line 13) = "relay-vercel-api-request-1.0.0".
-- `compileExactRelayPreviewRequest({ eligibilityDecision, bundleDigest, files, credentialAvailable })` (line 101): Builds exact relay preview request. _Answers:_ DEPLOYMENT_PREVIEW, INTERFACE_ONLY. _Reason codes and errors:_ exact-one-preview-eligibility-required, canonical-bundle-digest-required, vercel-token-not-available, exact-seven-inline-files-required, duplicate-inline-file-path, unexpected-inline-file-path, inline-file-string-data-required (+3 more).
+- `compileExactRelayPreviewRequest({ eligibilityDecision, bundleDigest, files, credentialAvailable })` (line 101): Builds that one request without sending it. _Answers:_ DEPLOYMENT_PREVIEW, INTERFACE_ONLY. _Reason codes and errors:_ exact-one-preview-eligibility-required, canonical-bundle-digest-required, vercel-token-not-available, exact-seven-inline-files-required, duplicate-inline-file-path, unexpected-inline-file-path, inline-file-string-data-required (+3 more).
 - Inner helpers: `gitBlobSha`, `finish`, `exactEligibility`, `verifyInlineFiles`.
 
 ## [`relay/api/agent-relay/tasks.mjs`](../../relay/api/agent-relay/tasks.mjs)
@@ -22,7 +50,7 @@ Vercel function for relay task route that fails closed via the shared contract. 
 
 _10 lines · tested by vercel-relay-adapter.test.mjs_
 
-- `handler(req, res)` (line 3): _Answers:_ NOT_IMPLEMENTED. _Reason codes and errors:_ durable-queue-required, cloud-worker-not-deployed. _Uses:_ methodNotAllowed, responseBody, sendJson.
+- `handler(req, res)` (line 3): A stand-in web function that answers the task address with "not implemented". _Answers:_ NOT_IMPLEMENTED. _Reason codes and errors:_ durable-queue-required, cloud-worker-not-deployed. _Uses:_ methodNotAllowed, responseBody, sendJson.
 
 ## [`scripts/github-relay-roundtrip.mjs`](../../scripts/github-relay-roundtrip.mjs)
 

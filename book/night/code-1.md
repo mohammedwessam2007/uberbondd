@@ -40,10 +40,10 @@ _324 lines · nothing starts it yet · tested by automation-acquisition-frontier
 - `AUTOMATION_ACQUISITION_FRONTIER_POLICY_VERSION` (line 3) = "automation-acquisition-frontier-1.1.0".
 - `EXTENDED_AUTOMATION_CANDIDATES` (line 18) is a list of 7.
 - `INTERNAL_AUTOMATION_CAPABILITY_REGISTRY` (line 119) is a list of 11.
-- `mergeAutomationCandidateSets(baseCandidates, additionalCandidates)` (line 166): Merges automation candidate sets. _Gives back:_ ok, policyVersion, candidates, candidateCount, duplicates, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ candidate-arrays-required, repository-required, conflicting-repository-evidence.
-- `currentInternalSatisfiedCapabilityKeys()` (line 245): _Reason codes and errors:_ internal-capability-registry-array-required, invalid-internal-capability-key, duplicate-internal-capability-key, valid-internal-contract-module-required.
-- `advanceAutomationAcquisitionFrontier({ loopResult, satisfiedCapabilityKeys })` (line 250): _Answers:_ BUILD_ADAPTER, NEXT_GAP_SELECTED, INTERNAL_STEP_SATISFIED, NON_ACTIONABLE, NO_REMAINING_ACTIONABLE_GAP. _Reason codes and errors:_ valid-acquisition-loop-result-required, satisfied-capability-keys-array-required, invalid-satisfied-capability-key.
-- `advanceCurrentAutomationAcquisitionFrontier({ loopResult, extraSatisfiedCapabilityKeys })` (line 289): _Answers:_ NEXT_UNSATISFIED_INTERNAL_GAP_SELECTED, NO_REMAINING_INTERNAL_BUILD_GAP, BRANCH_INTERNAL_CAPABILITY_REGISTRY, CALLER_ASSERTED_INTERNAL_STEP, EXTERNAL_PROOF_REQUIRED, CALLER_EXTRA_SATISFIED_CAPABILITY, UNPROVEN_PROVIDER_AND_CUSTOMER_EFFECTS. _Reason codes and errors:_ satisfied-capability-keys-array-required, invalid-satisfied-capability-key, internal-capability-registry-array-required, invalid-internal-capability-key, duplicate-internal-capability-key, valid-internal-contract-module-required.
+- `mergeAutomationCandidateSets(baseCandidates, additionalCandidates)` (line 166): Joins two lists of outside software candidates by repository name and refuses the merge when the same repository has conflicting facts. _Gives back:_ ok, policyVersion, candidates, candidateCount, duplicates, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ candidate-arrays-required, repository-required, conflicting-repository-evidence.
+- `currentInternalSatisfiedCapabilityKeys()` (line 245): Returns the built-in list of abilities that the project says it already has a module for. _Reason codes and errors:_ internal-capability-registry-array-required, invalid-internal-capability-key, duplicate-internal-capability-key, valid-internal-contract-module-required.
+- `advanceAutomationAcquisitionFrontier({ loopResult, satisfiedCapabilityKeys })` (line 250): From a ranked list, skips abilities already covered and picks the next one that would need a small adapter. _Answers:_ BUILD_ADAPTER, NEXT_GAP_SELECTED, INTERNAL_STEP_SATISFIED, NON_ACTIONABLE, NO_REMAINING_ACTIONABLE_GAP. _Reason codes and errors:_ valid-acquisition-loop-result-required, satisfied-capability-keys-array-required, invalid-satisfied-capability-key.
+- `advanceCurrentAutomationAcquisitionFrontier({ loopResult, extraSatisfiedCapabilityKeys })` (line 289): Does the same using the built-in covered list plus any extra ones given. _Answers:_ NEXT_UNSATISFIED_INTERNAL_GAP_SELECTED, NO_REMAINING_INTERNAL_BUILD_GAP, BRANCH_INTERNAL_CAPABILITY_REGISTRY, CALLER_ASSERTED_INTERNAL_STEP, EXTERNAL_PROOF_REQUIRED, CALLER_EXTRA_SATISFIED_CAPABILITY, UNPROVEN_PROVIDER_AND_CUSTOMER_EFFECTS. _Reason codes and errors:_ satisfied-capability-keys-array-required, invalid-satisfied-capability-key, internal-capability-registry-array-required, invalid-internal-capability-key, duplicate-internal-capability-key, valid-internal-contract-module-required.
 - Inner helpers: `clone`, `digest`, `slug`, `invalid`, `comparableCandidate`, `normalizeSatisfiedCapabilityKeys`, `validateInternalCapabilityRegistry`.
 
 ## [`src/overnight/control/automation-acquisition-loop.mjs`](../../src/overnight/control/automation-acquisition-loop.mjs)
@@ -56,10 +56,10 @@ _610 lines · nothing starts it yet · tested by automation-acquisition-loop.tes
 - `CAPABILITY_COVERAGE_STATES` (line 5) is a list: MISSING, ADAPTER_GATED, COMPOSE_REQUIRED, REUSE_READY.
 - `ACQUISITION_DECISIONS` (line 12) is a list: BUILD_ADAPTER, REFERENCE_ONLY, DEFER, REJECT.
 - `SOURCE_MODES` (line 19) is a list: API_ADAPTER, PROVIDER_NEUTRAL_PATTERN, PROCESS_ISOLATED, REFERENCE_ONLY.
-- `normalizeAutomationCandidate(input)` (line 164): Cleans and checks automation candidate. _Answers:_ PUBLIC_REPOSITORY_METADATA_AND_UBERBOND_PLANNING_ESTIMATE. _Reason codes and errors:_ candidate-object-required, invalid-repository, capability-key-required, invalid-capability-coverage, invalid-source-mode, observed-at-required, pushed-at-required (+2 more).
-- `scoreAutomationCandidate(input)` (line 246): Scores automation candidate. _Answers:_ REVIEW_REQUIRED_BEFORE_CODE_REUSE, NO_CORE_CODE_COPY. _Reason codes and errors:_ license-prohibits-automatic-core-copy, source-evidence-aging, genuine-capability-gap, live-provider-boundary-missing, stale-source-evidence, canonical-capability-already-reuse-ready, composition-needed-not-second-platform (+2 more).
-- `runAutomationAcquisitionLoop({ candidates })` (line 298): Runs automation acquisition loop. _Answers:_ REVIEW_REQUIRED, BUILD_ADAPTER, GAP_SELECTED, NO_ACTIONABLE_GAP. _Reason codes and errors:_ candidate-array-required, invalid-candidate, conflicting-repository-evidence.
-- `compileAcquisitionEngineeringPacket({ candidates })` (line 379): Builds acquisition engineering packet. _Answers:_ NO_ACTIONABLE_GAP, BUILD_ADAPTER, ENGINEERING_PACKET_READY, EXTERNAL_PROOF_REQUIRED.
+- `normalizeAutomationCandidate(input)` (line 164): Checks one candidate record (repository, licence, dates, stars, priorities) and returns reasons when something is missing or dated in the future. _Answers:_ PUBLIC_REPOSITORY_METADATA_AND_UBERBOND_PLANNING_ESTIMATE. _Reason codes and errors:_ candidate-object-required, invalid-repository, capability-key-required, invalid-capability-coverage, invalid-source-mode, observed-at-required, pushed-at-required (+2 more).
+- `scoreAutomationCandidate(input)` (line 246): Gives a candidate a number from hand-set weights minus penalties for overlap, old evidence and licence, and decides build an adapter, keep as reference or defer. _Answers:_ REVIEW_REQUIRED_BEFORE_CODE_REUSE, NO_CORE_CODE_COPY. _Reason codes and errors:_ license-prohibits-automatic-core-copy, source-evidence-aging, genuine-capability-gap, live-provider-boundary-missing, stale-source-evidence, canonical-capability-already-reuse-ready, composition-needed-not-second-platform (+2 more).
+- `runAutomationAcquisitionLoop({ candidates })` (line 298): Scores and ranks all candidates, using a list typed into the file when none is given; it looks nothing up. _Answers:_ REVIEW_REQUIRED, BUILD_ADAPTER, GAP_SELECTED, NO_ACTIONABLE_GAP. _Reason codes and errors:_ candidate-array-required, invalid-candidate, conflicting-repository-evidence.
+- `compileAcquisitionEngineeringPacket({ candidates })` (line 379): Writes a work description for the highest-ranked gap; it builds nothing. _Answers:_ NO_ACTIONABLE_GAP, BUILD_ADAPTER, ENGINEERING_PACKET_READY, EXTERNAL_PROOF_REQUIRED.
 - `CURATED_AUTOMATION_CANDIDATES` (line 440) is a list of 12. Repository metadata below is a dated observation, not a claim that importing the software is appropriate. Priorities are UberBond planning estimates on a 0-10 scale; they are not market-size, revenue, or conversion evidence.
 - Inner helpers: `clone`, `text`, `slug`, `finiteScore`, `validIso`, `normalizeLicense`, `sourceFreshnessDays`, `maturityScore`, `stableDigest`, `invalid`, `chooseDecision`, `comparableCandidate`.
 
@@ -88,9 +88,9 @@ _428 lines · runs from a command · tested by market-capability-control.test.mj
 - `CAPABILITY_TOURNAMENT_POLICY_VERSION` (line 19) = "overnight-capability-tournament-1.0.0".
 - `MAX_CAPABILITY_TOURNAMENT_SIZE` (line 20) = 100.
 - `MAX_SELECTED_CAPABILITIES` (line 21) = 20.
-- `scoreCapabilityPrimitive(input, { date })` (line 140): Scores capability primitive. _Answers:_ INVALID_ECONOMICS, UNKNOWN_ECONOMICS, SCORE_READY, NEGATIVE_OR_ZERO_ECONOMICS. _Reason codes and errors:_ valid-date-required, budget-estimate-unknown. _Uses:_ normalizeCapabilityPrimitive.
-- `compareCapabilityScores(a, b)` (line 232): Compares capability scores.
-- `runCapabilityTournament({ capabilities, sourceCommit, date, expiresAt, budgetCents, founderMinuteBudget, maxSelections, killSwitches, runId })` (line 268): Runs capability tournament. _Answers:_ BLOCKED_KILL_SWITCH, EXPIRED, SCORE_READY, BLOCKED_SELECTION_LIMIT, BLOCKED_BUDGET, SELECTED, EXHAUSTED_OR_INSUFFICIENT_FOR_NEXT (+4 more). _Reason codes and errors:_ valid-date-required, source-commit-required, valid-budget-cents-required, valid-founder-minute-budget-required, valid-selection-limit-required, valid-expiry-required, tournament-expired (+6 more). _Uses:_ buildMarketCapabilityRegistry, emitOvernightUpgradeArtifacts.
+- `scoreCapabilityPrimitive(input, { date })` (line 140): Computes expected money per founder minute from numbers the caller supplies; with a required number missing the score is zero. _Answers:_ INVALID_ECONOMICS, UNKNOWN_ECONOMICS, SCORE_READY, NEGATIVE_OR_ZERO_ECONOMICS. _Reason codes and errors:_ valid-date-required, budget-estimate-unknown. _Uses:_ normalizeCapabilityPrimitive.
+- `compareCapabilityScores(a, b)` (line 232): Sorts two scored entries, higher score first.
+- `runCapabilityTournament({ capabilities, sourceCommit, date, expiresAt, budgetCents, founderMinuteBudget, maxSelections, killSwitches, runId })` (line 268): Scores up to 100 abilities, blocks expired, switched-off or unaffordable ones, and picks at most 20 for owner review. _Answers:_ BLOCKED_KILL_SWITCH, EXPIRED, SCORE_READY, BLOCKED_SELECTION_LIMIT, BLOCKED_BUDGET, SELECTED, EXHAUSTED_OR_INSUFFICIENT_FOR_NEXT (+4 more). _Reason codes and errors:_ valid-date-required, source-commit-required, valid-budget-cents-required, valid-founder-minute-budget-required, valid-selection-limit-required, valid-expiry-required, tournament-expired (+6 more). _Uses:_ buildMarketCapabilityRegistry, emitOvernightUpgradeArtifacts.
 - Inner helpers: `text`, `iso`, `unique`, `digest`, `fail`, `boundedInteger`, `boundedProbability`, `readNumber`, `normalizeEconomics`, `normalizeKillSwitches`, `optionalPenalty`, `compact`, `candidateExpired`.
 
 ## [`src/overnight/journey/diagnosis.mjs`](../../src/overnight/journey/diagnosis.mjs)
@@ -138,9 +138,9 @@ _608 lines · runs from a command · tested by market-capability-control.test.mj
 - `CAPABILITY_EVIDENCE_STATES` (line 20) is a list: IMPLEMENTED_TEST_VERIFIED, PARTIAL, RESEARCH_ONLY, UNKNOWN.
 - `CAPABILITY_PRIORITIES` (line 27) is a list: P0, P1, P2, P3.
 - `CAPABILITY_REGISTRY_REQUIRED_FIELDS` (line 29) is a list: id, family, primitive, marketAnalogues, existingModules, reuseState, priority, evidenceState.
-- `normalizeCapabilityPrimitive(input)` (line 124): Cleans and checks capability primitive. _Gives back:_ ok, policyVersion, capability. _Reason codes and errors:_ capability-object-required, capability-id-required, capability-family-required, capability-primitive-required, invalid-reuse-state, invalid-priority, invalid-evidence-state (+3 more).
-- `dedupeCapabilityPrimitives(entries)` (line 199): Removes duplicates from capability primitives. _Gives back:_ ok, policyVersion, entries, registryCount, duplicates, conflicts, errors, reasonCodes. _Reason codes and errors:_ capability-registry-array-required, invalid-capability-entry, conflicting-capability-duplicate.
-- `buildMarketCapabilityRegistry({ entries })` (line 248): Builds market capability registry. _Answers:_ REVIEW_REQUIRED, REGISTRY_READY.
+- `normalizeCapabilityPrimitive(input)` (line 124): Checks one catalogue entry, including that anything not marked missing names an existing module path. _Gives back:_ ok, policyVersion, capability. _Reason codes and errors:_ capability-object-required, capability-id-required, capability-family-required, capability-primitive-required, invalid-reuse-state, invalid-priority, invalid-evidence-state (+3 more).
+- `dedupeCapabilityPrimitives(entries)` (line 199): Removes identical entries and reports two different entries under one key as a conflict. _Gives back:_ ok, policyVersion, entries, registryCount, duplicates, conflicts, errors, reasonCodes. _Reason codes and errors:_ capability-registry-array-required, invalid-capability-entry, conflicting-capability-duplicate.
+- `buildMarketCapabilityRegistry({ entries })` (line 248): Returns the checked catalogue with a fingerprint, or "review required" if entries conflict. _Answers:_ REVIEW_REQUIRED, REGISTRY_READY.
 - `MARKET_CAPABILITY_REGISTRY` (line 603) is worked out when the module loads.
 - `listMarketCapabilities()` (line 605): In code: `MARKET_CAPABILITY_REGISTRY.map(capability => structuredClone(capability))`
 - Inner helpers: `deepFreeze`, `text`, `slug`, `uniqueStrings`, `emptyEconomics`, `normalizeEconomics`, `normalizeModule`, `normalizeModules`, `invalid`, `comparableCapability`, `digest`.
@@ -179,9 +179,9 @@ _199 lines · runs from a command_
 - `OVERNIGHT_UPGRADE_MANIFEST_POLICY_VERSION` (line 9) = "overnight-upgrade-manifest-1.0.0".
 - `OVERNIGHT_UPGRADE_RECEIPT_VERSION` (line 10) = "overnight-upgrade-receipt-1.0.0".
 - `ZERO_EXTERNAL_EFFECTS` (line 12) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
-- `buildOvernightUpgradeManifest({ tournament, sourceCommit, generatedAt, expiresAt, runId })` (line 77): Builds overnight upgrade manifest. _Answers:_ NOT_RUN, OWNER_REQUIRED, NOT_AUTHORIZED, OWNER_REVIEW_REQUIRED. _Reason codes and errors:_ tournament-result-required, valid-generated-at-required, source-commit-required, tournament-id-required, registry-digest-required, valid-expiry-required, manifest-expired-at-creation.
-- `buildOvernightUpgradeReceipt({ manifest })` (line 158): Builds overnight upgrade receipt. _Answers:_ OWNER_REVIEW_REQUIRED. _Reason codes and errors:_ valid-manifest-required, manifest-digest-required.
-- `emitOvernightUpgradeArtifacts(args)` (line 192): _Gives back:_ ok, manifest, receipt.
+- `buildOvernightUpgradeManifest({ tournament, sourceCommit, generatedAt, expiresAt, runId })` (line 77): From a tournament result, builds a record of what was selected and blocked, with tests marked as not run. _Answers:_ NOT_RUN, OWNER_REQUIRED, NOT_AUTHORIZED, OWNER_REVIEW_REQUIRED. _Reason codes and errors:_ tournament-result-required, valid-generated-at-required, source-commit-required, tournament-id-required, registry-digest-required, valid-expiry-required, manifest-expired-at-creation.
+- `buildOvernightUpgradeReceipt({ manifest })` (line 158): Builds a short receipt for that record. _Answers:_ OWNER_REVIEW_REQUIRED. _Reason codes and errors:_ valid-manifest-required, manifest-digest-required.
+- `emitOvernightUpgradeArtifacts(args)` (line 192): Returns the record and receipt together; despite the name it writes no file. _Gives back:_ ok, manifest, receipt.
 - Inner helpers: `text`, `iso`, `uniqueStrings`, `digest`, `boundedRows`, `failed`, `artifactSource`.
 
 ## [`src/overnight/distribution/partner-fit.mjs`](../../src/overnight/distribution/partner-fit.mjs)
@@ -193,7 +193,7 @@ _193 lines · nothing starts it yet · tested by partner-referral-owned-distribu
 - `PARTNER_FIT_POLICY_VERSION` (line 13) = "overnight-distribution.partner-fit-1.0.0".
 - `PARTNER_TYPES` (line 15) is a list: AGENCY, MSP, CONSULTANCY, RESELLER, PLATFORM, COMMUNITY, CREATOR, REFERRAL_PARTNER.
 - `PARTNER_FIT_FIELDS` (line 19) is a list: capabilities, verticals, geographies, channels, economicModels.
-- `normalizePartnerCandidate(input, { now })` (line 51): Cleans and checks partner candidate. _Answers:_ PREPARE_ONLY, CANDIDATE_ONLY. _Reason codes and errors:_ partner-object-required, contact-data-not-accepted-in-partner-fit, partner-id-required, partner-name-required, partner-website-must-be-public-https, evidence-values-required, partner-observed-time-required (+1 more). _Uses:_ baseReceipt, digest, hasContactLikeFields, iso, key, normalizeEvidence, publicHttpsUrl (+1 more).
+- `normalizePartnerCandidate(input, { now })` (line 51): Checks a possible business partner from public evidence and rejects any record that carries contact details. _Answers:_ PREPARE_ONLY, CANDIDATE_ONLY. _Reason codes and errors:_ partner-object-required, contact-data-not-accepted-in-partner-fit, partner-id-required, partner-name-required, partner-website-must-be-public-https, evidence-values-required, partner-observed-time-required (+1 more). _Uses:_ baseReceipt, digest, hasContactLikeFields, iso, key, normalizeEvidence, publicHttpsUrl (+1 more).
 - `scorePartnerFit({ partner, targetProfile, date })` (line 144): Rank a partner against an owner-supplied target profile. Only VERIFIED_FACT and BUYER_SIGNAL evidence contributes to the score. Claims and hypotheses remain visible as exclusions, never as hidden confidence. _Answers:_ PREPARE_ONLY_RANKED, OWNER_REVIEW_ONLY, DO_NOT_SELECT. _Reason codes and errors:_ target-profile-required. _Uses:_ baseReceipt, digest.
 - Inner helpers: `reject`, `normalizeValues`, `emptyAttributes`, `normalizedPartnerOrReject`, `targetValues`.
 
@@ -217,8 +217,8 @@ _136 lines · nothing starts it yet · tested by partner-referral-owned-distribu
 - `hasContactLikeFields(value)` (line 73): Tells whether it has contact like fields.
 - `unique(values)` (line 78): In code: `[...new Set((Array.isArray(values) ? values : []).filter(Boolean))]`
 - `externalEffects()` (line 82): In code: `{ ...ZERO_EXTERNAL_EFFECTS }`
-- `baseReceipt({ status, reasonCodes, date, extra })` (line 86): _Gives back:_ ok, policyVersion, status, timestamp, reasonCodes, authorization, externalEffectLedger.
-- `normalizeEvidence(raw, { allowedClasses, now })` (line 99): Cleans and checks evidence. _Gives back:_ ok, evidence. _Reason codes and errors:_ evidence-object-required, evidence-id-required, synthetic-evidence-must-not-carry-source-url, external-evidence-source-url-required, evidence-time-required.
+- `baseReceipt({ status, reasonCodes, date, extra })` (line 86): Builds the standard answer of these modules, with all outside actions marked disabled. _Gives back:_ ok, policyVersion, status, timestamp, reasonCodes, authorization, externalEffectLedger.
+- `normalizeEvidence(raw, { allowedClasses, now })` (line 99): Accepts one piece of evidence only with an id, a known type, a time and, for outside facts, a secure web address. _Gives back:_ ok, evidence. _Reason codes and errors:_ evidence-object-required, evidence-id-required, synthetic-evidence-must-not-carry-source-url, external-evidence-source-url-required, evidence-time-required.
 - `suppressionSet(suppressions)` (line 127): Suppression set (4 lines, pure calculation).
 - `isSuppressed(values, suppressions)` (line 132): Tells whether it is suppressed. In code: `const blocked = suppressionSet(suppressions); return list(values, 30, 320).some(value => blocked.has(value))`
 
@@ -233,9 +233,9 @@ _304 lines · nothing starts it yet · tested by partner-referral-owned-distribu
 - `COMMISSION_TRUTH_LEVELS` (line 21) is a list: CHECKOUT_STARTED, PAYMENT_ATTEMPTED, PROVIDER_OBSERVED, CLEARED_PAYMENT, REFUND_OR_DISPUTE.
 - `ATTRIBUTION_CLASSES` (line 26) is a list: ATTRIBUTED, INFERRED.
 - `normalizeReferralCandidate(input, { now })` (line 64): Register a referral route without contacting the partner or referred account. _Answers:_ REGISTERED_PREPARATION_ONLY, PREPARE_ONLY. _Reason codes and errors:_ referral-object-required, contact-data-not-accepted-in-referral, referral-partner-id-required, referral-account-id-required, referral-offer-id-required, referral-evidence-reference-required, referral-source-url-must-be-public-https (+2 more). _Uses:_ baseReceipt, digest, hasContactLikeFields, iso, key, list, publicHttpsUrl (+2 more).
-- `registerReferral({ referral, existing, suppressions, date })` (line 112): Registers referral. _Answers:_ BLOCKED, DUPLICATE, REGISTERED_PREPARATION_ONLY. _Reason codes and errors:_ suppressed-referral, duplicate-referral. _Uses:_ baseReceipt, isSuppressed.
-- `compileReferralRegistry({ referrals, existing, suppressions, date })` (line 148): Builds referral registry. _Answers:_ REGISTERED_PREPARATION_ONLY, DUPLICATE, PREPARATION_ONLY. _Uses:_ baseReceipt, text.
-- `buildCommissionLedger({ events, referrals, date })` (line 248): Build an idempotent, currency-separated, evidence-bound commission ledger. _Answers:_ PREPARATION_ONLY. _Reason codes and errors:_ referral-not-registered, commission-event-object-required, contact-data-not-accepted-in-commission-event, commission-event-id-required, commission-referral-id-required, commission-partner-id-required, commission-amount-invalid (+5 more). _Uses:_ baseReceipt, text.
+- `registerReferral({ referral, existing, suppressions, date })` (line 112): Records a referral, refusing suppressed or duplicate ones; it contacts nobody. _Answers:_ BLOCKED, DUPLICATE, REGISTERED_PREPARATION_ONLY. _Reason codes and errors:_ suppressed-referral, duplicate-referral. _Uses:_ baseReceipt, isSuppressed.
+- `compileReferralRegistry({ referrals, existing, suppressions, date })` (line 148): Registers many referrals and counts accepted, duplicate and rejected. _Answers:_ REGISTERED_PREPARATION_ONLY, DUPLICATE, PREPARATION_ONLY. _Uses:_ baseReceipt, text.
+- `buildCommissionLedger({ events, referrals, date })` (line 248): Adds up commission per currency for registered referrals; it checks the form of the payment proof, not that a payment happened. _Answers:_ PREPARATION_ONLY. _Reason codes and errors:_ referral-not-registered, commission-event-object-required, contact-data-not-accepted-in-commission-event, commission-event-id-required, commission-referral-id-required, commission-partner-id-required, commission-amount-invalid (+5 more). _Uses:_ baseReceipt, text.
 - `normalizeCommissionEventForTest` (line 303) is worked out when the module loads.
 - Inner helpers: `reject`, `integer`, `currency`, `outcomeIdFor`, `validateCommercialProof`, `existingReferralRecord`, `normalizeCommissionEvent`, `addTotals`.
 
@@ -261,7 +261,7 @@ Mutation registrations guarding frontier/open-model invariants: no parallel exec
 _174 lines · runs from a command · tested by mutation-registry-anchor-integrity.test.mjs, night-verification-frontier-open-model.test.mjs_
 
 - `FRONTIER_OPEN_MODEL_MUTATIONS` (line 10) is a list of 9: FRONTIER-01, FRONTIER-02, FRONTIER-03, OPENMODEL-01, OPENMODEL-02, OPENMODEL-03, OPENMODEL-04, OPENMODEL-05, OPENMODEL-06.
-- `validateRegistrations(root)` (line 96): Checks registrations. _Gives back:_ id, anchorOccurrences, suiteEvidence, registrationValid. _Touches:_ files (reads).
+- `validateRegistrations(root)` (line 96): Checks that each planned deliberate code break still matches exactly one place in the source and that its test exists. _Gives back:_ id, anchorOccurrences, suiteEvidence, registrationValid. _Touches:_ files (reads).
 - Inner helpers: `escapeRegex`, `namedTestFailed`, `apply`, `run`.
 
 ## [`scripts/night-verification-mutation-extension.mjs`](../../scripts/night-verification-mutation-extension.mjs)
@@ -272,23 +272,3 @@ _78 lines · runs from a command_
 
 - When run: accepts `--test`, `--check`. _Answers:_ ANCHOR_AMBIGUOUS, MUTANT_DID_NOT_PARSE, KILLED, NO_ASSERTIONS_RAN, SUITE_DID_NOT_RUN, ANCHOR_NOT_FOUND. _Reason codes and errors:_ blind-identical-retry, circumvent-permission, bypass-terms, impersonate-authority, anchor-ambiguous. _Uses:_ applyMutation, classifySuiteRun. _Touches:_ files (writes); another program.
 - Inner helpers: `runSuites`.
-
-## [`scripts/overnight-upgrade-plan.mjs`](../../scripts/overnight-upgrade-plan.mjs)
-
-Consumes a capability/economics packet and prints a tournament plus GPT->Claude->test->review task graph; no network or writes. **For:** plan governed overnight capability upgrades.
-
-> CLI entrypoint for the governed overnight capability loop. It consumes a caller-supplied JSON capability/economics packet and prints a tournament plus a GPT -> Claude -> test -> review task graph. It never calls the network, writes a repository, invokes a model, sends, spends, deploys, changes DNS, or promotes a capability.
-
-_82 lines · runs from a command · `npm run overnight:plan`_
-
-- When run: accepts `--input`, `--source-commit`, `--budget-cents`, `--founder-minutes`. _Answers:_ TOURNAMENT_COMPLETE, NOT_COMPILED. _Reason codes and errors:_ tournament-not-complete, unknown-error. _Uses:_ runCapabilityTournament, compileUpgradeTaskPlan. _Touches:_ files (reads).
-- Inner helpers: `argumentMap`, `integerArgument`, `fail`.
-
-## [`.github/workflows/night-postal-focused.yml`](../../.github/workflows/night-postal-focused.yml)
-
-PR workflow running syntax plus postal Ragnarok hardening and mutation guard tests. **For:** focused verification of postal send code.
-
-_36 lines_
-
-- Starts on: pull_request, workflow_dispatch.
-- Runs: `npm ci - name: Syntax`, `npm run check:syntax`, `node --test`, `node --test tests/reachability-ratchet.test.mjs`.

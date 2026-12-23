@@ -28,13 +28,14 @@ Nothing. The day reports in `docs/audits/` say what each night really delivered.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: account-intent-ledger.mjs … night-postal-focused.yml | 9.0k |
-| [code-2.md](code-2.md) | every function explained: night-verification.yml … night-verification.yml | 200 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: account-intent-ledger.mjs … night-verification-mutation-extension.mjs | 9.1k |
+| [code-2.md](code-2.md) | every function explained: overnight-upgrade-plan.mjs … night-verification.yml | 600 |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.4k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 3.3k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 104 functions and constants, 80 are explained in words, 23 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 104 functions and constants, 104 are explained in words.
 
 ## Connections
 
@@ -69,4 +70,4 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **upgrade-task-compiler.mjs** (code-1): Compiles selected tournament capabilities into a bounded task graph for the GPT, Claude, tests and review loop without executing it.
 - ○ **night-verification-frontier-open-model-mutations.mjs** (code-1): Mutation registrations guarding frontier/open-model invariants: no parallel execution from overlap, no scheduling authority, licenses not commercial eligibility, private models rejected.
 - ○ **night-verification-mutation-extension.mjs** (code-1): Extra mutation set for Wallbreaker guards: uncertain provider outcomes never regain identical retry, authority blocks forbid circumvention.
-- ○ **overnight-upgrade-plan.mjs** (code-1): Consumes a capability/economics packet and prints a tournament plus GPT->Claude->test->review task graph; no network or writes.
+- ○ **overnight-upgrade-plan.mjs** (code-2): Consumes a capability/economics packet and prints a tournament plus GPT->Claude->test->review task graph; no network or writes.

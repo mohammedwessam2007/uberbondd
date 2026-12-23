@@ -10,11 +10,11 @@ Work should continue while you sleep, without a worker ever getting more power t
 
 ## How it works
 
-`agent-autonomy-loop.mjs` splits a session into tasks; each worker inherits the same limits or tighter ones. `agent-code-change-contract.mjs` lists files that a worker may not touch, such as the tests that judge it. `agent-code-change-applier.mjs` checks that the file has not changed before editing. `agent-sandbox-verifier.mjs` runs the checks in isolation. `agent-mesh-cycle-receipts.mjs` records the start and end of each cycle, so a cycle that died is visible.
+`agent-autonomy-loop.mjs` splits a session into tasks; each worker inherits the same limits or tighter ones. `agent-code-change-contract.mjs` lists files that a worker may not touch, such as the tests that judge it. `agent-code-change-applier.mjs` checks that the file has not changed before editing. `agent-sandbox-verifier.mjs` runs a fixed list of checks, only in a folder that someone has stated is isolated; it does not create the isolation itself. `agent-mesh-cycle-receipts.mjs` records the start and end of each cycle, so a cycle that died is visible.
 
 ## What is true today
 
-Heavily built and tested, and reachable from the server and from commands. It took 266 commits. There is no record of it finishing a useful overnight task that reached main without help.
+Heavily built and tested. It is started from a command (`npm run mesh:tick`), and it is off unless switched on. The web server does not run it, and the one scheduled web call (on Vercel) starts no worker. As written, two AI workers cannot complete work through it; `deep.md` says why. It took 266 commits. There is no record of it finishing a useful overnight task that reached main without help.
 
 ## What is left
 
@@ -28,15 +28,16 @@ Use a scheduled Claude or Codex session for overnight work. Keep two ideas from 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: agent-autonomy-job.mjs … agent-mesh-cycle-receipts.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: agent-mesh-mission-seed.mjs … soak-probe.mjs | 8.5k |
-| [code-3.md](code-3.md) | every function explained: task-universe.mjs … uberbond-autonomy-wake.yml | 3.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
+| [code-1.md](code-1.md) | every function explained: agent-autonomy-job.mjs … agent-mesh-cron.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: agent-mesh-cycle-receipts.mjs … north-star-initiative-dispatch.mjs | 8.6k |
+| [code-3.md](code-3.md) | every function explained: north-star-initiative-runtime.mjs … uberbond-autonomy-wake.yml | 4.9k |
 | [tests-1.md](tests-1.md) | what the tests promise: agent-autonomy-role-bound-origin.test.mjs … openai-agent-executor.test.mjs | 9.0k |
 | [tests-2.md](tests-2.md) | what the tests promise: openai-worker-roundtrip.test.mjs … worker-result-terminal-truth.test.mjs | 3.2k |
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 166 functions and constants, 82 are explained in words, 84 only by facts read from the code (what they answer, refuse and touch).
+Of 166 functions and constants, 166 are explained in words.
 
 ## Connections
 
@@ -73,7 +74,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **agent-mesh-control-plane.mjs** (code-1): Runs one mesh cycle: authority-narrowed workers routed per queue, durable occurrence identity, redacted error reason codes, partial-cycle detection.
 - ● **agent-mesh-cron-boundary.mjs** (code-1): Authorizes Vercel cron requests and derives a daily occurrence key, refusing schedules that fire more than once a day.
 - ● **agent-mesh-cron.mjs** (code-1): Cron handler running an agent-mesh cycle through the cron boundary with cycle receipts and zero-I/O canary.
-- ● **agent-mesh-cycle-receipts.mjs** (code-1): Begin/finish cycle receipts with redacted reason codes, detection and reconciliation of abandoned cycles that started but never finished.
+- ● **agent-mesh-cycle-receipts.mjs** (code-2): Begin/finish cycle receipts with redacted reason codes, detection and reconciliation of abandoned cycles that started but never finished.
 - ○ **agent-mesh-mission-seed.mjs** (code-2): Parses mission specs and seeds scheduled autonomy runs with occurrence identity, the missing production caller of compileScheduledAutonomyRun.
 - ● **agent-mesh-zero-io-canary.mjs** (code-2): Zero external I/O canary runner recording liveness cycles after reconciling prior crashed cycles.
 - **agent-provider-execution.mjs** (code-2): Superseded reserve-invoke-commit provider transaction kept only as a small pinned statement of the compute-safety rule; not to be wired.
@@ -91,10 +92,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **founder-outcome-job-handlers.mjs** (code-2): Creates mission-aware job handlers wiring outcome mission supervisor, frontier learning, wealth, repair, Wallbreaker and UberDoso handlers; inference-free by default.
 - ● **job-handlers.mjs** (code-2): Scheduler job handler registry wiring Prometheus economic spine, market signals, opportunity tournament, payment reconciliation, PayPal sandbox and first-payment packet.
 - ○ **north-star-initiative-dispatch.mjs** (code-2): Compiles North Star initiative occurrences, seeds initiative cycles into agent mesh and observes dispatch.
-- ○ **north-star-initiative-runtime.mjs** (code-2): Compiles North Star initiative cycles with context projection, frontier operator and relay, plus execution receipts.
-- ● **openai-agent-executor.mjs** (code-2): Provider adapter making no call on import, needing explicit enable, key and pricing; rounds cost conservatively and treats server errors as uncertain, exposing no business tools.
-- ● **scheduler.mjs** (code-2): Starts scheduled jobs: frontier learning, personal civilization, per-second Universal Wealth heartbeat, with durable occurrence dedupe.
-- **soak-probe.mjs** (code-2): Soak test driving 3000 scheduler occurrences with redelivery and 400 restart-reloaded autonomy runs, checking for lost, duplicate or resurrected work.
+- ○ **north-star-initiative-runtime.mjs** (code-3): Compiles North Star initiative cycles with context projection, frontier operator and relay, plus execution receipts.
+- ● **openai-agent-executor.mjs** (code-3): Provider adapter making no call on import, needing explicit enable, key and pricing; rounds cost conservatively and treats server errors as uncertain, exposing no business tools.
+- ● **scheduler.mjs** (code-3): Starts scheduled jobs: frontier learning, personal civilization, per-second Universal Wealth heartbeat, with durable occurrence dedupe.
+- **soak-probe.mjs** (code-3): Soak test driving 3000 scheduler occurrences with redelivery and 400 restart-reloaded autonomy runs, checking for lost, duplicate or resurrected work.
 - ● **task-universe.mjs** (code-3): Task blueprints, triggers, policy evaluation, priority, dependency edges and just-in-time task instances with receipts.
 - ○ **agent-mesh-tick.mjs** (code-3): One finite invocation of the cognitive bus: pumps bounded runs, ticks each configured worker once, ingests results, with activation gate and escalation.
 - ○ **durable-scheduler-wake-pulse-doctor.mjs** (code-3): Doctor exercising the durable scheduler wake pulse with in-memory store and deduplicating queue.

@@ -14,7 +14,7 @@ There are two routes. `cloud-agent-relay.mjs` stores tasks on the server; a work
 
 ## What is true today
 
-Tested. The connector's tools appear in this project's settings. The hosted route needs the server to be running.
+Tested. The connector's tools appear in this project's settings; they can take and answer tasks but not create them. The hosted route needs the server to be running with the relay switched on, which `render.yaml` does not do. The separate `relay/` folder is only a stand-in with no queue. See `deep.md`.
 
 ## What is left
 
@@ -28,13 +28,14 @@ The easy version needs no code: point both assistants at this repository and giv
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: [...path].mjs … relay-vercel-api-executor.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: relay-vercel-api-request.mjs … agent-relay-worker.yml | 1.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained: [...path].mjs … relay-preview-runbook.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: relay-shadow-binding.mjs … agent-relay-worker.yml | 2.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.7k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 96 functions and constants, 59 are explained in words, 34 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+Of 96 functions and constants, 96 are explained in words.
 
 ## Connections
 
@@ -68,8 +69,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **relay-deployment-eligibility.mjs** (code-1): Pure preflight pinning expected Vercel project/team/bundle digest for the single authorized relay preview deployment.
 - **relay-preview-proof.mjs** (code-1): Post-deployment endpoint verification and receipt for the relay preview with injected fetch.
 - **relay-preview-runbook.mjs** (code-1): State machine creating and advancing a relay preview deployment run.
-- **relay-shadow-binding.mjs** (code-1): Compiles a shadow binding plan for the relay job type and evaluates shadow observations.
-- **relay-vercel-api-executor.mjs** (code-1): One-shot transport sending a compiled relay preview request to Vercel API; no retries, no production.
+- **relay-shadow-binding.mjs** (code-2): Compiles a shadow binding plan for the relay job type and evaluates shadow observations.
+- **relay-vercel-api-executor.mjs** (code-2): One-shot transport sending a compiled relay preview request to Vercel API; no retries, no production.
 - **relay-vercel-api-request.mjs** (code-2): Pure compiler of the single exact Vercel API request for the relay preview.
 - **tasks.mjs** (code-2): Vercel function for relay task route that fails closed via the shared contract.
 - ○ **github-relay-roundtrip.mjs** (code-2): Live proof creating a real GitHub issue, claiming, heartbeating, submitting and closing, asserting exclusion guards fire.

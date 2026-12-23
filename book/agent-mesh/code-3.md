@@ -4,6 +4,49 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/north-star-initiative-runtime.mjs`](../../src/north-star-initiative-runtime.mjs)
+
+Compiles North Star initiative cycles with context projection, frontier operator and relay, plus execution receipts. **For:** Run initiative cycles toward North Star organs.
+
+_46 lines · runs from a command · tested by north-star-initiative-runtime.test.mjs_
+
+- `NORTH_STAR_INITIATIVE_RUNTIME_VERSION` (line 7) = "uberbond.north-star-initiative-runtime.v1.1".
+- `compileNorthStarInitiativeCycle({ baseRevision, contextProjection, founderIntent, founderMission, priorPortfolio, completedCandidateIds, observedAt })` (line 28): From the current project context, ranks up to 16 possible next goals by fixed scores, picks one and writes it as a task and mission. _Answers:_ BOUNDED_MISSION_SELECTED__LOCAL_PREPARATION_ONLY, NORTH_STAR_INITIATIVE_CYCLE_READY, UNKNOWN_UNKNOWN_SEARCH, DETERMINISTIC_OR_INDEPENDENT, STOP_WITH_EVIDENCE, LOCAL_PREPARATION, NORTH_STAR_INITIATIVE. _Reason codes and errors:_ exact-base-revision-required, isolated-worker, verified-exact-current-context-projection-required, valid-observed-at-required, at-least-one-initiative-candidate-required, capability-never-creates-authority, founder-silence-is-not-pause (+6 more). _Uses:_ verifyContextProjection, normalizeGoalContract, buildMissionCheckpoint, compileAgentTask.
+- `compileInitiativeExecutionReceipt({ cycle, missionReceipt, observedAt })` (line 45): Writes a receipt that a chosen goal was carried out, from the mission's own result receipt. _Answers:_ MISSION_LOCAL_PRECURSORS_RECEIPTED, NORTH_STAR_INITIATIVE_EXECUTION_RECEIPT_READY. _Reason codes and errors:_ valid-initiative-cycle-required, valid-observed-at-required, passing-evidence-bearing-mission-receipt-required, zero-external-effect-authority-required.
+- Inner helpers: `zeroEffects`, `canonical`, `digest`, `text`, `uniq`, `fail`, `candidateId`, `cleanStatus`, `candidate`, `pushUnique`, `founderMissionCandidate`, `genericIntentCandidate`, `projectionCandidates`.
+
+## [`src/openai-agent-executor.mjs`](../../src/openai-agent-executor.mjs)
+
+Provider adapter making no call on import, needing explicit enable, key and pricing; rounds cost conservatively and treats server errors as uncertain, exposing no business tools. **For:** OpenAI executor for the bounded agent worker.
+
+> Provider adapter for the bounded UberBond agent-worker runtime. This module intentionally performs NO call merely by being imported or constructed. A caller must explicitly enable it, inject a key and pricing, and invoke the returned executor through the compute-budgeted worker. It exposes no business-world tools to the model.
+
+_376 lines · runs in the server or worker · tested by openai-agent-executor.test.mjs, openai-worker-roundtrip.test.mjs_
+
+- `OPENAI_AGENT_EXECUTOR_POLICY_VERSION` (line 8) = "openai-agent-executor-1.1.0".
+- `OPENAI_AGENT_RESULT_SCHEMA` (line 56) is a table: type, additionalProperties, properties, required.
+- `createOpenAIAgentExecutor({ apiKey, enabled, defaultModel, pricing, fetchImpl, endpoint, reasoningEffort, serviceTier })` (line 229): Builds the function that calls OpenAI for one task; refuses unless enabled, keyed and given verified prices, and treats a lost connection as an unknown outcome. _Answers:_ COMPLETED, REQUEST_BODY_ATTESTED, PROVIDER_RESPONSE_ATTESTED, NOT_OBSERVED, ESTIMATED_COST_EXCEEDS_RESERVED_CEILING. _Reason codes and errors:_ openai-agent-executor-disabled, openai-api-key-required, openai-endpoint-not-allowlisted, fetch-implementation-required, invalid-reasoning-effort, openai-service-tier-unsupported, valid-agent-task-required (+14 more). _Touches:_ the network.
+- Inner helpers: `text`, `finite`, `integer`, `bytes`, `failure`, `zeroLedgerSchema`, `outputText`, `usage`, `requestBody`, `validatePricing`.
+
+## [`src/scheduler.mjs`](../../src/scheduler.mjs)
+
+Starts scheduled jobs: frontier learning, personal civilization, per-second Universal Wealth heartbeat, with durable occurrence dedupe. **For:** run recurring jobs while autopilot is on.
+
+_90 lines · runs in the server or worker · tested by frontier-learning-job.test.mjs, personal-civilization.test.mjs, prometheus-scheduling.test.mjs +3_
+
+- `startScheduler(queue, cfg, log)` (line 8): Sets timers that put repeating jobs in the queue, only when autopilot is on; the mesh is not one of them. _Uses:_ reconcileScheduledOccurrence.
+
+## [`soak-probe.mjs`](../../soak-probe.mjs)
+
+Soak test driving 3000 scheduler occurrences with redelivery and 400 restart-reloaded autonomy runs, checking for lost, duplicate or resurrected work. **For:** stress evidence for durable scheduler and autonomy spine.
+
+> Section 56: drive thousands of events through the durable spine and look for lost work, duplicate work, state resurrection, and unbounded growth.
+
+_110 lines · needs /home/user/uberbondd/src/agent-autonomy-scheduled-run.mjs, /home/user/uberbondd/src/agent-autonomy-store.mjs, /home/user/uberbondd/src/agent-autonomy-pump.mjs, /home/user/uberbondd/src/agent-mesh-cycle-receipts.mjs, /home/user/uberbondd/src/cloud-agent-relay.mjs_
+
+- When run: _Answers:_ ADVANCED, PASS, VERIFIED_BY_FIXTURE, DONE, RESULT_RECEIVED, COMPLETED. _Reason codes and errors:_ evidence:s.
+- Inner helpers: `store`, `res`, `compileRelayTask`.
+
 ## [`src/task-universe.mjs`](../../src/task-universe.mjs)
 
 Task blueprints, triggers, policy evaluation, priority, dependency edges and just-in-time task instances with receipts. **For:** bounded just-in-time work generation.
@@ -19,14 +62,14 @@ _479 lines · runs in the server or worker · tested by task-universe.test.mjs_
 - `DEPENDENCY_EDGE_TYPES` (line 28) is a list: PREREQUISITE, BLOCKS, SUPERSEDES, INVALIDATES, RETRIES, COMPENSATES, UNLOCKS.
 - `compileTaskBlueprint(input)` (line 153): A TaskBlueprint is immutable metadata. Unknown economics remain null; no field is filled with a plausible default merely to make a task rankable. _Answers:_ INVALID, COMPILED. _Reason codes and errors:_ blueprint-object-required, blueprint-id-required, blueprint-purpose-required, invalid-cost-ceiling, unknown-consequence-class, blueprint-id-too-long.
 - `compileTrigger(input)` (line 209): Builds trigger. _Gives back:_ ok, policyVersion, triggerId, type, observedAt, sourceRef, eventRef, payloadDigest, synthetic (+1 more). _Reason codes and errors:_ trigger-object-required, trigger-id-required, invalid-trigger-time.
-- `evaluateTaskPolicy({ blueprint, trigger, entity, date })` (line 233): Judges task policy. _Answers:_ ALLOW_LOCAL_PREPARATION, DENY, REVIEW_REQUIRED, SYSTEM_LOCAL_POLICY, OWNER_REQUIRED. _Reason codes and errors:_ compiled-blueprint-required, compiled-trigger-required, entity-policy-ineligible, synthetic-trigger-not-eligible, consequence-class-requires-owner-authority, external-effects-disabled, owner-review-required.
-- `computeTaskPriority(metrics)` (line 267): Works out task priority. _Answers:_ UNKNOWN, EXPLAINABLE.
-- `compileDependencyEdge({ fromTaskId, toTaskId, type, reason })` (line 299): Builds dependency edge. _Gives back:_ ok, policyVersion, edgeId, fromTaskId, toTaskId, type, reason, externalEffectLedger. _Reason codes and errors:_ dependency-task-ids-required, dependency-self-edge-denied.
+- `evaluateTaskPolicy({ blueprint, trigger, entity, date })` (line 233): Decides whether a task may be prepared locally, needs the owner, or is denied because it has outside effects. _Answers:_ ALLOW_LOCAL_PREPARATION, DENY, REVIEW_REQUIRED, SYSTEM_LOCAL_POLICY, OWNER_REQUIRED. _Reason codes and errors:_ compiled-blueprint-required, compiled-trigger-required, entity-policy-ineligible, synthetic-trigger-not-eligible, consequence-class-requires-owner-authority, external-effects-disabled, owner-review-required.
+- `computeTaskPriority(metrics)` (line 267): Scores a task as expected profit times chance, urgency and weight, minus cost, risk and owner effort; gives no score if any number is missing. _Answers:_ UNKNOWN, EXPLAINABLE.
+- `compileDependencyEdge({ fromTaskId, toTaskId, type, reason })` (line 299): Records that one task depends on another and refuses a task depending on itself. _Gives back:_ ok, policyVersion, edgeId, fromTaskId, toTaskId, type, reason, externalEffectLedger. _Reason codes and errors:_ dependency-task-ids-required, dependency-self-edge-denied.
 - `generateTaskInstances({ blueprint, trigger, entities, evidenceRefs, priorityMetrics, date, maxInstances })` (line 325): Just-in-time generator. It creates immutable task instances in memory; a caller may enqueue a local instance explicitly, but this function itself never touches the durable queue or any external service. _Answers:_ ALLOW_LOCAL_PREPARATION, REVIEW_REQUIRED, READY, GENERATED, LOCAL_EVALUATION, TASK_INSTANCES_GENERATED. _Reason codes and errors:_ compiled-blueprint-required, compiled-trigger-required, entity-id-required.
-- `evaluateTaskResult({ taskInstance, result, date })` (line 402): Judges task result. _Answers:_ QUARANTINED. _Reason codes and errors:_ task-instance-required, task-not-evaluable-in-current-state, task-policy-does-not-allow-local-evaluation, kill-condition-triggered, required-output-missing, result-not-successful.
-- `createTaskReceipt({ eventType, taskIds, inputs, outputs, decision, date })` (line 436): Creates task receipt. _Gives back:_ receiptId, policyVersion, eventType, taskIds, inputDigest, outputDigest, decision, createdAt, externalEffects.
-- `createLearningEvent({ taskId, outcome, errorClass, repair, benchmarkDelta, date })` (line 454): Creates learning event. _Gives back:_ ok, policyVersion, learningEventId, taskId, outcome, errorClass, repair, benchmarkDelta, createdAt (+1 more). _Reason codes and errors:_ learning-task-and-outcome-required.
-- `logTaskUniverseReceipt(store, type, detail)` (line 473): _Touches:_ the database (log).
+- `evaluateTaskResult({ taskInstance, result, date })` (line 402): Marks a task succeeded, failed or quarantined by checking the outputs it was required to return. _Answers:_ QUARANTINED. _Reason codes and errors:_ task-instance-required, task-not-evaluable-in-current-state, task-policy-does-not-allow-local-evaluation, kill-condition-triggered, required-output-missing, result-not-successful.
+- `createTaskReceipt({ eventType, taskIds, inputs, outputs, decision, date })` (line 436): Builds a receipt describing an event on one or more tasks. _Gives back:_ receiptId, policyVersion, eventType, taskIds, inputDigest, outputDigest, decision, createdAt, externalEffects.
+- `createLearningEvent({ taskId, outcome, errorClass, repair, benchmarkDelta, date })` (line 454): Builds a note of what a task's outcome taught, with error type and repair. _Gives back:_ ok, policyVersion, learningEventId, taskId, outcome, errorClass, repair, benchmarkDelta, createdAt (+1 more). _Reason codes and errors:_ learning-task-and-outcome-required.
+- `logTaskUniverseReceipt(store, type, detail)` (line 473): Writes such a receipt to the store's audit log. _Touches:_ the database (log).
 - `TASK_UNIVERSE_EXTERNAL_EFFECTS` (line 478) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `validDate`, `digest`, `unique`, `text`, `boundedStrings`, `boundedConditions`, `finite`, `nonnegativeInteger`, `failure`, `normalizeCostCeiling`, `normalizeRetryStrategy`, `normalizeOwnerBurden`, `normalizePolicy`, `entityId`, `emptyLease` (+1 more).
 
@@ -56,8 +99,8 @@ Host pumping the initiative agent mesh and running the sovereign initiative runt
 _77 lines · runs from a command · tested by sovereign-initiative-host.test.mjs_
 
 - `SOVEREIGN_INITIATIVE_HOST_VERSION` (line 12) = "uberbond.sovereign-initiative-host.v1.1".
-- `pumpInitiativeAgentMesh({ env, root, storeDir, occurrenceKey })` (line 21): _Answers:_ AGENT_MESH_PUMP_DISABLED, AGENT_MESH_PUMP_COMPLETED, AGENT_MESH_PUMP_DEGRADED. _Touches:_ settings (AGENT_MESH_ENABLED).
-- `runSovereignInitiativeHost({ env, now, store, runtimeRunner, meshPumpRunner })` (line 31): Runs sovereign initiative host. _Answers:_ NORTH_STAR_INITIATIVE_CYCLE_READY, NORTH_STAR_INITIATIVE_RUN_PENDING, NORTH_STAR_INITIATIVE_HOST_ACTIVE, NORTH_STAR_INITIATIVE_RUN_COMPLETED, NORTH_STAR_INITIATIVE_HOST_REPAIRED_DISPATCH, NORTH_STAR_INITIATIVE_ADVANCED_AND_DISPATCHED, NORTH_STAR_INITIATIVE_SELECTED_AND_DISPATCHED. _Reason codes and errors:_ prior-initiative-run-observation-required, existing-cycle-durable-dispatch-required, active-cycle-required-after-selection, new-cycle-durable-dispatch-required, unsafe-existing-initiative-host-file. _Uses:_ Store, seedInitiativeCycle, observeInitiativeDispatch. _Touches:_ the database (init, close); files (writes); settings (UBERBOND_CONTROL_DIR, UBERBOND_INITIATIVE_DATA_DIR, UBERBOND_INITIATIVE_MISSION_RECEIPT_PATH).
+- `pumpInitiativeAgentMesh({ env, root, storeDir, occurrenceKey })` (line 21): Runs the mesh tick as a child program on a local store, only when AGENT_MESH_ENABLED is true. _Answers:_ AGENT_MESH_PUMP_DISABLED, AGENT_MESH_PUMP_COMPLETED, AGENT_MESH_PUMP_DEGRADED. _Touches:_ settings (AGENT_MESH_ENABLED).
+- `runSovereignInitiativeHost({ env, now, store, runtimeRunner, meshPumpRunner })` (line 31): On an owner-run machine, checks the last initiative, or chooses a new one, saves it as a mesh run and starts the pump. _Answers:_ NORTH_STAR_INITIATIVE_CYCLE_READY, NORTH_STAR_INITIATIVE_RUN_PENDING, NORTH_STAR_INITIATIVE_HOST_ACTIVE, NORTH_STAR_INITIATIVE_RUN_COMPLETED, NORTH_STAR_INITIATIVE_HOST_REPAIRED_DISPATCH, NORTH_STAR_INITIATIVE_ADVANCED_AND_DISPATCHED, NORTH_STAR_INITIATIVE_SELECTED_AND_DISPATCHED. _Reason codes and errors:_ prior-initiative-run-observation-required, existing-cycle-durable-dispatch-required, active-cycle-required-after-selection, new-cycle-durable-dispatch-required, unsafe-existing-initiative-host-file. _Uses:_ Store, seedInitiativeCycle, observeInitiativeDispatch. _Touches:_ the database (init, close); files (writes); settings (UBERBOND_CONTROL_DIR, UBERBOND_INITIATIVE_DATA_DIR, UBERBOND_INITIATIVE_MISSION_RECEIPT_PATH).
 - Inner helpers: `zeroEffects`, `fail`, `readJson`, `atomicJson`, `sourceRoot`.
 
 ## [`scripts/sovereign-initiative-runtime.mjs`](../../scripts/sovereign-initiative-runtime.mjs)
@@ -76,7 +119,7 @@ Runner for isolated local worker tasks. **For:** Executes task.json in the sandb
 _65 lines · runs from a command_
 
 - `SOVEREIGN_LOCAL_WORKER_VERSION` (line 8) = "uberbond.sovereign-local-worker.v3".
-- `runSovereignLocalWorker({ env, runProcess })` (line 18): Runs sovereign local worker. _Answers:_ ISOLATED_WORKER_CANDIDATE_EMITTED. _Reason codes and errors:_ safe-worker-outbox-path-required, regular-task-file-required, valid-local-preparation-task-required, local-worker-executable-required, task-bound-agent-code-change-set-required. _Touches:_ files (writes); settings (UBERBOND_WORKER_TASK_PATH, UBERBOND_WORKER_OUTBOX_ROOT, UBERBOND_WORKER_RESULT_PATH, UBERBOND_SOURCE_ROOT, UBERBOND_LOCAL_WORKER_EXECUTABLE (+3 more)).
+- `runSovereignLocalWorker({ env, runProcess })` (line 18): Reads one task file, runs a separately installed model program on it and accepts only a valid code change for that task. _Answers:_ ISOLATED_WORKER_CANDIDATE_EMITTED. _Reason codes and errors:_ safe-worker-outbox-path-required, regular-task-file-required, valid-local-preparation-task-required, local-worker-executable-required, task-bound-agent-code-change-set-required. _Touches:_ files (writes); settings (UBERBOND_WORKER_TASK_PATH, UBERBOND_WORKER_OUTBOX_ROOT, UBERBOND_WORKER_RESULT_PATH, UBERBOND_SOURCE_ROOT, UBERBOND_LOCAL_WORKER_EXECUTABLE (+3 more)).
 - Inner helpers: `zeroEffects`, `text`, `fail`, `run`, `readJson`, `realExecutable`, `atomicJson`.
 
 ## [`scripts/sovereign-native-local-model-worker.mjs`](../../scripts/sovereign-native-local-model-worker.mjs)
@@ -95,9 +138,9 @@ Finite completion seed compiling directives and tasks relayed via agent and GitH
 _347 lines · runs from a command · tested by finite-completion-seed.test.mjs, terminal-semantic-refusal-handoff.test.mjs_
 
 - `UBERBOND_FINITE_COMPLETION_SEED_VERSION` (line 10) = "uberbond.finite-completion-seed.v1".
-- `compileFiniteCompletionDirective({ baseRevision, terminalRealization, executionGraph })` (line 74): Builds finite completion directive. _Answers:_ FINITE_ENGINEERING_ALREADY_CLOSED, FINITE_REQUIREMENT_TARGET_READY, EXACT_CURRENT_TERMINAL_REPAIR_REQUIRED, FINITE_REQUIREMENT, TERMINAL_TRUTH_REGENERATION. _Reason codes and errors:_ exact-main-base-revision-required.
-- `compileFiniteCompletionTask({ directive, date })` (line 149): Builds finite completion task. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ task-requires-open-finite-completion-directive, none-observed, artifact:terminal-realization, artifact:canonical-execution-leaf-graph, canonical-agent-task-compilation-failed. _Uses:_ compileAgentTask.
-- `runFiniteCompletionSeed({ env, repoRoot, fetchImpl, date })` (line 247): Runs finite completion seed. _Answers:_ FINITE_COMPLETION_TASK_ALREADY_QUEUED, FINITE_COMPLETION_TASK_QUEUED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, fetch-implementation-required, issue_number, github-issue-list-invalid (+2 more). _Uses:_ buildTaskIssueBody. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS).
+- `compileFiniteCompletionDirective({ baseRevision, terminalRealization, executionGraph })` (line 74): From the current completion reports, decides whether engineering is finished, has an open item or needs the report repaired. _Answers:_ FINITE_ENGINEERING_ALREADY_CLOSED, FINITE_REQUIREMENT_TARGET_READY, EXACT_CURRENT_TERMINAL_REPAIR_REQUIRED, FINITE_REQUIREMENT, TERMINAL_TRUTH_REGENERATION. _Reason codes and errors:_ exact-main-base-revision-required.
+- `compileFiniteCompletionTask({ directive, date })` (line 149): Turns that decision into one local-preparation task for the relay. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ task-requires-open-finite-completion-directive, none-observed, artifact:terminal-realization, artifact:canonical-execution-leaf-graph, canonical-agent-task-compilation-failed. _Uses:_ compileAgentTask.
+- `runFiniteCompletionSeed({ env, repoRoot, fetchImpl, date })` (line 247): Inside GitHub Actions only, opens one issue for that task unless the same one already exists. _Answers:_ FINITE_COMPLETION_TASK_ALREADY_QUEUED, FINITE_COMPLETION_TASK_QUEUED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, fetch-implementation-required, issue_number, github-issue-list-invalid (+2 more). _Uses:_ buildTaskIssueBody. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS).
 - Inner helpers: `zeroEffects`, `text`, `uniq`, `fail`, `exactSha`, `parseRepository`, `safePath`, `readJson`, `graphCleanForBase`, `boundedJson`, `github`, `completionMarker`, `taskMatchesCompletion`, `writeOutput`.
 
 ## [`.github/workflows/uberbond-autonomy-wake.yml`](../../.github/workflows/uberbond-autonomy-wake.yml)

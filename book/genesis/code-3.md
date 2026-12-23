@@ -4,6 +4,57 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/genesis-scientist-deepening.mjs`](../../src/genesis-scientist-deepening.mjs)
+
+Simulates counterfactual civilizations, forms reality theories and assesses causal witnesses. **For:** Deepen GENESIS scientific reasoning.
+
+_64 lines · runs from a command · tested by genesis-frontier-deepening.test.mjs_
+
+- `GENESIS_SCIENTIST_DEEPENING_VERSION` (line 4) = "uberbond.genesis-scientist-deepening.v1".
+- `simulateCounterfactualCivilization({ initialState, rules, steps, interventions })` (line 11): Applies your linear rules to your numbers for up to 64 steps and labels it synthetic. _Answers:_ COUNTERFACTUAL_CIVILIZATION_INVALID, COUNTERFACTUAL_CIVILIZATION_SIMULATED, SYNTHETIC_COUNTERFACTUAL, SIMULATED_DYNAMICS_ARE_NOT_FORECASTS_OR_OBSERVED_REALITY.
+- `formRealityTheories({ observations, candidateMechanisms, maxTheories })` (line 34): Ranks your proposed mechanisms by how many evidenced observations each says it predicts. _Answers:_ REALITY_THEORY_FORMATION_INVALID, CANDIDATE_EVIDENCE_BOUND_THEORY, REALITY_THEORIES_FORMED, UNSUPPORTED_CANDIDATE, THEORY_FORMATION_DOES_NOT_ESTABLISH_CAUSAL_TRUTH. _Reason codes and errors:_ evidence-backed-observations-required.
+- `assessCausalWitness({ cause, effect, temporalOrder, alternativeExplanations, intervention, evidenceRefs })` (line 50): Grades how strong a study design is (time order, control group, preregistration and so on). _Answers:_ CAUSAL_WITNESS_INVALID, CAUSAL_WITNESS_ASSESSED, STRONG_DESIGN_WITNESS, MODERATE_DESIGN_WITNESS, WEAK_ASSOCIATIONAL_WITNESS, WITNESS_STRENGTH_IS_METHOD_EVIDENCE_NOT_AUTOMATIC_CAUSAL_PROOF.
+- Inner helpers: `envelope`, `hash`, `finite`, `text`, `refs`.
+
+## [`src/genesis-scientist.mjs`](../../src/genesis-scientist.mjs)
+
+Causal economic genome, counterfactual worlds, scientist protocol, theory evaluation, prediction society, institution genome and future calibration ledger. **For:** Scientific method layer for GENESIS hypotheses.
+
+_212 lines · runs from a command · tested by genesis-scientist.test.mjs_
+
+- `GENESIS_SCIENTIST_VERSION` (line 4) = "uberbond.genesis-scientist-1.0.1".
+- `compileCausalEconomicGenome({ variables, edges, evidenceRefs })` (line 20): Checks your cause graph has evidence references and no loops. _Answers:_ CAUSAL_GENOME_INVALID, CAUSAL_ECONOMIC_GENOME_READY. _Reason codes and errors:_ bounded-variables-and-edges-required, evidence-references-required, unique-id-and-known-role-required, valid-edge-required, causal-graph-cycle-prohibited.
+- `buildCounterfactualWorlds({ axes, maxWorlds })` (line 54): Lists combinations of the values you give per axis, up to the cap. _Answers:_ COUNTERFACTUAL_WORLDS_INVALID, COUNTERFACTUAL_WORLD_POPULATION_READY, SYNTHETIC_COUNTERFACTUAL, COUNTERFACTUAL_WORLD_IS_NOT_FORECAST_OR_REALITY. _Reason codes and errors:_ valid-axes-and-cap-required, bounded-nonempty-axis-values-required.
+- `compileEconomicScientistProtocol({ theory, predictions, falsifiers, observations, interventions })` (line 75): Stores a theory with predictions and falsifiers, all marked untested. _Answers:_ ECONOMIC_SCIENTIST_PROTOCOL_INVALID, UNTESTED, ECONOMIC_SCIENTIST_PROTOCOL_READY, PROTOCOL_IS_EXPERIMENT_DESIGN_NOT_EMPIRICAL_RESULT. _Reason codes and errors:_ theory-predictions-falsifiers-and-bounded-inputs-required.
+- `evaluateTheoryAgainstObservations({ protocol, results })` (line 90): Says revise if any prediction is contradicted with evidence, and supported only if all are. _Answers:_ THEORY_EVALUATION_INVALID, UNRESOLVED, SUPPORTED, CONTRADICTED, REVISE_OR_REJECT, THEORY_EVALUATION_READY, KEEP_UNRESOLVED (+2 more). _Reason codes and errors:_ valid-protocol-and-results-required.
+- `buildPredictionSociety({ forecasts, outcomes })` (line 106): Scores forecasters by Brier score (squared error) and averages their probabilities. _Answers:_ PREDICTION_SOCIETY_INVALID, INTERNAL_PREDICTION_SOCIETY_READY, INTERNAL_FORECAST_AGGREGATE_IS_NOT_EXTERNAL_FACT. _Reason codes and errors:_ bounded-forecasts-and-outcomes-required.
+- `evolveSearchPolicies({ policies, benchmarkCases, mutationStep, maxChildren })` (line 135): Tries small weight changes to the best search rule and names a candidate if it scores better on your cases. _Answers:_ SEARCH_POLICY_EVOLUTION_INVALID, SEARCH_POLICY_EVOLUTION_READY, OFFLINE_BENCHMARK_WIN_DOES_NOT_SELF_PROMOTE_SEARCH_POLICY. _Reason codes and errors:_ bounded-policies-and-benchmark-cases-required, valid-mutation-step-and-child-cap-required.
+- `buildSyntheticFutureMemories({ worlds, hypotheses, horizon })` (line 172): Makes labelled imaginary memories from worlds and hypotheses. _Answers:_ SYNTHETIC_FUTURE_MEMORY_INVALID, SYNTHETIC_FUTURE_MEMORIES_READY, SYNTHETIC_COUNTERFACTUAL, SEARCH_DIVERSIFICATION_AND_PREMORTEM_ONLY, PRESENT_TENSE_FACT_OR_REVENUE_PROOF, SYNTHETIC_FUTURE_MEMORY_MUST_NEVER_BE_RECALLED_AS_OBSERVED_HISTORY. _Reason codes and errors:_ bounded-worlds-and-hypotheses-required.
+- `compileInstitutionGenome({ identity, rights, consent, delegation, decisions, settlement, revocation })` (line 184): Stores rights, consent, delegation and similar lists and says which are empty. _Answers:_ INSTITUTION_GENOME_INVALID, INSTITUTION_GENOME_READY, INSTITUTION_GENOME_IS_A_DESIGN_OBJECT_NOT_LEGAL_ENTITY_OR_AUTHORITY. _Reason codes and errors:_ bounded-institution-fields-required.
+- `assessMachineEconomyReadiness(input)` (line 191): Averages seven scores and lists those under 70. _Answers:_ MACHINE_ECONOMY_READINESS_INVALID, MACHINE_ECONOMY_NOT_READY, MACHINE_ECONOMY_RESEARCH_READY.
+- `guardMetaObjective({ baseline, candidate, authorizedMutation })` (line 199): Blocks a change to the four protected laws unless the caller passes an authorized flag. _Answers:_ META_OBJECTIVE_GUARD_INVALID, META_OBJECTIVE_ACCEPTED, ALLOW_PROPOSAL, META_OBJECTIVE_MUTATION_BLOCKED, DENY_SELF_MUTATION. _Reason codes and errors:_ baseline-and-candidate-object-required.
+- `buildFutureCalibrationLedger({ predictions, outcomes })` (line 207): Labels each forecaster strong, moderate or weak from the Brier score. _Answers:_ FUTURE_CALIBRATION_LEDGER_READY.
+- Inner helpers: `envelope`, `text`, `list`, `number`, `digest`, `evidenceRefs`, `scoreWeightedCandidate`.
+
+## [`src/genesis-self-improvement-bridge.mjs`](../../src/genesis-self-improvement-bridge.mjs)
+
+Compiles GENESIS mechanisms into self-improvement causal admission decisions. **For:** Admit GENESIS ideas as bounded self-improvements.
+
+_223 lines · runs from a command · tested by genesis-self-improvement-bridge.test.mjs, genesis-self-improvement-temporal-provenance.test.mjs_
+
+- `GENESIS_SELF_IMPROVEMENT_BRIDGE_VERSION` (line 13) = "uberbond.genesis-self-improvement-bridge.v1.2".
+- `compileGenesisSelfImprovementAdmission({ donors, maxCandidates, candidateId, predictedObservations, falsifier, rivals, evaluatedAt, now, ...causalArgs })` (line 109): Rechecks one combined candidate (two sources, matching ids, prediction and falsifier) and passes it to the self-improvement gate, granting no write. _Answers:_ SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ valid-genesis-evaluation-time-required, valid-genesis-verifier-time-required, future-genesis-evaluation-time-prohibited, future-dated-donor-evidence-prohibited, canonical-genesis-compilation-refused, predeclared-genesis-predictions-and-falsifier-required, genesis-mechanism-statement-could-not-be-derived (+19 more). _Uses:_ compileGenesisMechanisms, compileSelfImprovementCausalAdmission.
+- Inner helpers: `zeroEffects`, `digest`, `text`, `unique`, `normalizedSet`, `sameSet`, `provenanceKey`, `fail`, `validateCandidate`, `mechanismStatement`.
+
+## [`src/genesis-sensing-cognition-evidence.mjs`](../../src/genesis-sensing-cognition-evidence.mjs)
+
+Evidence table for GENESIS sensing and cognition mechanisms. **For:** Track implementation evidence for sensing modules.
+
+_5 lines · runs from a command_
+
+- `GENESIS_SENSING_COGNITION_EVIDENCE` (line 1) is a table: 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 89, 90 (+8 more).
+- `normalizeSensingCognitionEvidence()` (line 4): Cleans and checks sensing cognition evidence.
+
 ## [`src/genesis-sensing-cognition.mjs`](../../src/genesis-sensing-cognition.mjs)
 
 Sensor genesis, precursor graph, weak-signal fusion, missing variables, information half-life, surprise autopsy, metacognition, conceptual wormholes, self-curriculum. **For:** Sensing and metacognition organs for GENESIS.
@@ -11,28 +62,28 @@ Sensor genesis, precursor graph, weak-signal fusion, missing variables, informat
 _28 lines · runs from a command · tested by genesis-sensing-cognition.test.mjs_
 
 - `GENESIS_SENSING_COGNITION_VERSION` (line 3) = "uberbond.genesis-sensing-cognition-1.0.0".
-- `designSensorGenesis({ blindSpot, candidateSignals })` (line 6): _Answers:_ SENSOR_GENESIS_READY, CORRELATION_AND_RIGHTS_REVIEW_REQUIRED.
-- `buildPrecursorGraph({ events })` (line 7): Builds precursor graph. _Answers:_ PRECURSOR_GRAPH_READY.
-- `fuseWeakSignals({ signals })` (line 8): _Answers:_ WEAK_SIGNAL_FUSION_READY, FUSED_WEAK_SIGNALS_ARE_NOT_FACT.
-- `huntMissingVariables({ residuals, candidateVariables })` (line 9): _Answers:_ MISSING_VARIABLE_HUNT_READY.
-- `buildEpistemicTopography({ beliefs })` (line 10): Builds epistemic topography. _Answers:_ EPISTEMIC_TOPOGRAPHY_READY.
-- `estimateInformationHalfLife({ observations })` (line 11): Estimates information half life. _Answers:_ INFORMATION_HALF_LIFE_READY.
-- `triangulateTruth({ claims })` (line 12): _Answers:_ TRUTH_TRIANGULATION_READY.
-- `autopsySurprise({ prediction, actual, context })` (line 13): _Answers:_ SURPRISE_AUTOPSY_READY.
-- `detectCausalAnomaly({ seriesA, seriesB })` (line 14): Detects causal anomaly. _Answers:_ CAUSAL_ANOMALY_INVALID, CAUSAL_ANOMALY_READY.
-- `compileSignalProvenance({ signal, ancestry })` (line 15): Builds signal provenance. _Answers:_ SIGNAL_PROVENANCE_READY.
-- `compileMetacognition({ steps })` (line 16): Builds metacognition. _Answers:_ METACOGNITIVE_PROGRAM_READY.
-- `gardenReasoningSpecies({ species })` (line 17): _Answers:_ REASONING_SPECIES_GARDEN_READY.
-- `mergeCognition({ parents })` (line 18): Merges cognition. _Answers:_ COGNITIVE_MERGER_CANDIDATE, EXPERIMENTAL, COGNITIVE_MERGER_INVALID.
-- `searchConceptualWormholes({ problems })` (line 19): _Answers:_ CONCEPTUAL_WORMHOLES_READY.
-- `routeCognitiveOpportunityCost({ tasks, computeBudget })` (line 20): _Answers:_ COGNITIVE_OPPORTUNITY_COST_READY.
-- `generateSelfCurriculum({ weaknesses })` (line 21): Generates self curriculum. _Answers:_ SELF_CURRICULUM_READY, INDEPENDENT_HOLDOUT_PASS.
-- `spawnArchitectureEmbryos({ assumptions, primitives, count })` (line 22): _Answers:_ ARCHITECTURE_EMBRYOS_READY, SANDBOX_ONLY.
-- `foundAlgorithm({ objective, candidates })` (line 23): _Answers:_ ALGORITHM_FOUNDRY_READY.
+- `designSensorGenesis({ blindSpot, candidateSignals })` (line 6): Lists possible signals for a blind spot, each still to be validated. _Answers:_ SENSOR_GENESIS_READY, CORRELATION_AND_RIGHTS_REVIEW_REQUIRED.
+- `buildPrecursorGraph({ events })` (line 7): Links every earlier event to every later one. _Answers:_ PRECURSOR_GRAPH_READY.
+- `fuseWeakSignals({ signals })` (line 8): Adds weight times confidence and counts independent origins. _Answers:_ WEAK_SIGNAL_FUSION_READY, FUSED_WEAK_SIGNALS_ARE_NOT_FACT.
+- `huntMissingVariables({ residuals, candidateVariables })` (line 9): Averages squared errors and writes a question per candidate variable. _Answers:_ MISSING_VARIABLE_HUNT_READY.
+- `buildEpistemicTopography({ beliefs })` (line 10): Sorts beliefs into known, uncertain, contradicted or blind. _Answers:_ EPISTEMIC_TOPOGRAPHY_READY.
+- `estimateInformationHalfLife({ observations })` (line 11): Estimates how fast information goes stale from error over age. _Answers:_ INFORMATION_HALF_LIFE_READY.
+- `triangulateTruth({ claims })` (line 12): Counts support, contradiction and origins per claim and never marks it verified. _Answers:_ TRUTH_TRIANGULATION_READY.
+- `autopsySurprise({ prediction, actual, context })` (line 13): Records the gap between prediction and result and leaves the cause open. _Answers:_ SURPRISE_AUTOPSY_READY.
+- `detectCausalAnomaly({ seriesA, seriesB })` (line 14): Measures how often two series move in different directions. _Answers:_ CAUSAL_ANOMALY_INVALID, CAUSAL_ANOMALY_READY.
+- `compileSignalProvenance({ signal, ancestry })` (line 15): Records where a signal came from. _Answers:_ SIGNAL_PROVENANCE_READY.
+- `compileMetacognition({ steps })` (line 16): Stores the steps of a reasoning process. _Answers:_ METACOGNITIVE_PROGRAM_READY.
+- `gardenReasoningSpecies({ species })` (line 17): Lists reasoning methods and counts how many differ. _Answers:_ REASONING_SPECIES_GARDEN_READY.
+- `mergeCognition({ parents })` (line 18): Unites the methods of two or more parents into an experimental child. _Answers:_ COGNITIVE_MERGER_CANDIDATE, EXPERIMENTAL, COGNITIVE_MERGER_INVALID.
+- `searchConceptualWormholes({ problems })` (line 19): Pairs problems from different fields with the same structure label. _Answers:_ CONCEPTUAL_WORMHOLES_READY.
+- `routeCognitiveOpportunityCost({ tasks, computeBudget })` (line 20): Fills a compute budget with the best value per cost. _Answers:_ COGNITIVE_OPPORTUNITY_COST_READY.
+- `generateSelfCurriculum({ weaknesses })` (line 21): Makes one training task per weakness. _Answers:_ SELF_CURRICULUM_READY, INDEPENDENT_HOLDOUT_PASS.
+- `spawnArchitectureEmbryos({ assumptions, primitives, count })` (line 22): Makes variants that each drop some assumptions. _Answers:_ ARCHITECTURE_EMBRYOS_READY, SANDBOX_ONLY.
+- `foundAlgorithm({ objective, candidates })` (line 23): Ranks candidates by correctness, cost and robustness. _Answers:_ ALGORITHM_FOUNDRY_READY.
 - `generateTool({ need, contract, implementations })` (line 24): Generates tool. _Answers:_ TOOL_GENESIS_SPEC_READY.
-- `evolveMemoryGenotype({ genotypes, benchmarks })` (line 25): _Answers:_ MEMORY_GENOTYPE_EVOLUTION_READY.
-- `mutateOntologyGenetically({ ontology, mutations })` (line 26): _Answers:_ ONTOLOGY_GENETIC_PROGRAM_READY, CANDIDATE.
-- `compileProofCarryingSelfModification({ change, proofs })` (line 27): Builds proof carrying self modification. _Answers:_ SELF_MODIFICATION_PROOF_INCOMPLETE, SELF_MODIFICATION_PROOF_READY.
+- `evolveMemoryGenotype({ genotypes, benchmarks })` (line 25): Sorts memory designs by total benchmark score. _Answers:_ MEMORY_GENOTYPE_EVOLUTION_READY.
+- `mutateOntologyGenetically({ ontology, mutations })` (line 26): Lists mutated concept sets as candidates. _Answers:_ ONTOLOGY_GENETIC_PROGRAM_READY, CANDIDATE.
+- `compileProofCarryingSelfModification({ change, proofs })` (line 27): Accepts a change only with four kinds of proof entries: baseline, hostile, rollback and authority. _Answers:_ SELF_MODIFICATION_PROOF_INCOMPLETE, SELF_MODIFICATION_PROOF_READY.
 - Inner helpers: `env`, `A`, `N`, `T`, `H`, `B`.
 
 ## [`src/genesis-system-one-critic.mjs`](../../src/genesis-system-one-critic.mjs)
@@ -42,7 +93,7 @@ Compiles a fast System One critique of GENESIS candidates. **For:** Cheap first-
 _94 lines · runs from a command · tested by genesis-system-one-critic.test.mjs_
 
 - `GENESIS_SYSTEM_ONE_CRITIC_VERSION` (line 3) = "uberbond.genesis-system-one-critic.v1".
-- `compileGenesisSystemOneCritique({ job })` (line 40): Builds genesis system one critique. _Answers:_ GENESIS_SYSTEM_ONE_CRITIQUE_BLOCKED, GENESIS_SYSTEM_ONE_CRITIQUE_READY. _Reason codes and errors:_ valid-cognition-job-candidate-required, candidate-critique-job-required, system-one-zero-cost-jobs-only.
+- `compileGenesisSystemOneCritique({ job })` (line 40): Without any model, writes template counterexamples and a test plan for a zero cost critique job. _Answers:_ GENESIS_SYSTEM_ONE_CRITIQUE_BLOCKED, GENESIS_SYSTEM_ONE_CRITIQUE_READY. _Reason codes and errors:_ valid-cognition-job-candidate-required, candidate-critique-job-required, system-one-zero-cost-jobs-only.
 - Inner helpers: `zero`, `envelope`, `text`, `list`, `candidateFrom`, `counterexamples`, `unresolved`.
 
 ## [`src/genesis-venture-organism-evidence.mjs`](../../src/genesis-venture-organism-evidence.mjs)
@@ -60,53 +111,55 @@ Company morphogenesis, genome reproduction, population selection, alien board, d
 
 _59 lines · runs from a command · tested by genesis-venture-organism.test.mjs_
 
+Company ideas as data: each function labels, scores or lists what you pass.
+
 - `GENESIS_VENTURE_ORGANISM_VERSION` (line 4) = "uberbond.genesis-venture-organism-1.0.0".
-- `compileCompanyMorphogenesis({ opportunity, capabilities, constraints })` (line 13): Builds company morphogenesis. _Answers:_ MORPHOGENESIS_BLOCKED, COMPANY_PHENOTYPE_COMPILED.
-- `reproduceCompanyGenome({ parent, mutation })` (line 14): _Answers:_ REPRODUCTION_INVALID, DESCENDANT_GENOME_READY, DESCENDANT_IS_UNPROVEN.
-- `selectEconomicPopulation({ organisms })` (line 15): Picks economic population. _Answers:_ ECONOMIC_SELECTION_READY.
-- `compoundKnowledge({ experiments })` (line 16): _Answers:_ WIN, LOSS, KNOWLEDGE_COMPOUND_READY, EXPERIMENT_COUNTS_DO_NOT_PROVE_CAUSALITY.
-- `reconstructCounterfactualSelf({ objective, currentArchitecture, availablePrimitives })` (line 17): _Answers:_ COUNTERFACTUAL_SELF_RECONSTRUCTION_READY, REBUILD_FROM_OBJECTIVE_EVIDENCE_AND_CURRENT_PRIMITIVES.
-- `conveneAlienBoard({ question, lenses })` (line 18): _Answers:_ ALIEN_BOARD_READY.
-- `runDreamMode({ memories, newPrimitives, maxDreams })` (line 19): Runs dream mode. _Answers:_ SYNTHETIC_DREAM, DREAM_MODE_READY.
-- `buildCivilizationTrendGraph({ trends })` (line 20): Builds civilization trend graph. _Answers:_ CIVILIZATION_TREND_GRAPH_READY, POTENTIAL_INTERSECTION.
-- `formAutonomousField({ pains, spendSignals, workarounds })` (line 21): _Answers:_ FIELD_FORMATION_CANDIDATES_READY, NO_FIELD_EVIDENCE.
-- `worldDiscoveryCompanyPipeline({ discovery, applications })` (line 22): _Answers:_ DISCOVERY_TO_COMPANY_PIPELINE_READY, COMMERCIAL_HYPOTHESIS.
-- `runScienceToMarketLab({ claim, replication, markets })` (line 23): Runs science to market lab. _Answers:_ SCIENCE_TO_MARKET_CANDIDATES_READY, REPLICATION_REQUIRED, SCIENTIFIC_CLAIM_REQUIRES_SOURCE_AND_REPLICATION_EVIDENCE.
-- `detectProblemDarkMatter({ laborCost, errorCost, delayCost, complaintVolume })` (line 24): Detects problem dark matter. _Answers:_ PROBLEM_DARK_MATTER_SCORE_READY.
-- `inferLatentDemand({ workarounds, outsourcingSpend, manualHours, searchVolume })` (line 25): _Answers:_ LATENT_DEMAND_INFERENCE_READY, LATENT_DEMAND_IS_INFERENCE_NOT_WILLINGNESS_TO_PAY.
-- `archaeologizeHumanLabor({ tasks })` (line 26): _Answers:_ HUMAN_LABOR_ARCHAEOLOGY_READY.
-- `buildEconomicPeriodicTable({ mechanisms })` (line 27): Builds economic periodic table. _Answers:_ ECONOMIC_PERIODIC_TABLE_READY.
-- `proveEconomicChain({ premises, links })` (line 28): _Answers:_ ECONOMIC_CHAIN_UNPROVEN, ECONOMIC_CHAIN_EVIDENCE_BOUND, LOGICAL_CHAIN_IS_NOT_MARKET_PROOF.
-- `buildBusinessProofDag({ claims })` (line 29): Builds business proof dag. _Answers:_ BUSINESS_PROOF_DAG_READY.
-- `compileCompany({ proofDag, genome })` (line 30): Builds company. _Answers:_ COMPANY_COMPILED_REVIEW_ONLY, COMPANY_COMPILED_EXPERIMENT_CANDIDATE.
-- `spawnEphemeralCompany({ genome, expiresAt })` (line 31): _Answers:_ EPHEMERAL_COMPANY_SPEC_READY.
-- `scheduleSeasonalOrganism({ genome, windows })` (line 32): _Answers:_ SEASONAL_ORGANISM_SPEC_READY, WINDOW_AND_EVIDENCE_AND_AUTHORITY_REQUIRED.
-- `mutateGeography({ genome, jurisdiction })` (line 33): _Answers:_ GEOGRAPHIC_MUTATION_READY, LOCAL_LEGAL_FIT_UNVERIFIED.
-- `scoreTimeArbitrage({ publicAt, mainstreamAt, captureAt })` (line 34): Scores time arbitrage. _Answers:_ TIME_ARBITRAGE_READY, TIME_ARBITRAGE_INVALID.
-- `predictTechnologyHalfLife({ changeRates })` (line 35): _Answers:_ TECHNOLOGY_HALF_LIFE_ESTIMATE_READY, HEURISTIC_NOT_FORECAST_CERTAINTY.
-- `forecastObsolescence({ substitutionRate, priceCompression, capabilityCommoditization })` (line 36): _Answers:_ OBSOLESCENCE_FORECAST_READY, SUCCESSOR_RESEARCH.
-- `simulateCompetitorFuture({ competitor, futurePrimitives })` (line 37): Simulates competitor future. _Answers:_ COMPETITOR_FUTURE_SCENARIO_READY.
-- `detectEvolutionaryNiches({ opportunities })` (line 38): Detects evolutionary niches. _Answers:_ EVOLUTIONARY_NICHES_READY.
-- `runInventionMarket({ proposals })` (line 39): Runs invention market. _Answers:_ INVENTION_MARKET_READY.
-- `runProofMarket({ claims })` (line 40): Runs proof market. _Answers:_ PROOF_MARKET_READY.
-- `issueFailureBounties({ assumptions })` (line 41): _Answers:_ FAILURE_BOUNTIES_READY, VIRTUAL_REPUTATION, FALSIFY_OR_FIND_BOUNDARY.
-- `issueFrontierBounties({ constraints })` (line 42): _Answers:_ FRONTIER_BOUNTIES_READY, VIRTUAL_RESEARCH_PRIORITY, REMOVE_CONSTRAINT_OR_PROVE_IRREDUCIBLE.
-- `allocateEconomicAttention({ questions, budget })` (line 43): Allocates economic attention. _Answers:_ ECONOMIC_ATTENTION_ALLOCATED.
-- `routeAdaptiveIntelligence({ consequence, uncertainty, value })` (line 44): _Answers:_ ADAPTIVE_INTELLIGENCE_DEPTH_READY, ADVERSARIAL_MULTI_MODEL, STRONG_MODEL, CHEAP_MODEL.
-- `consolidateMachineSleep({ memories })` (line 45): _Answers:_ MACHINE_SLEEP_CONSOLIDATION_READY.
-- `evolveMemoryPolicy({ policies, outcomes })` (line 46): _Answers:_ MEMORY_POLICY_EVOLUTION_READY.
-- `buildEconomicMicroscopeTelescope({ transactions, macroTrends })` (line 47): Builds economic microscope telescope. _Answers:_ ECONOMIC_MICROSCOPE_TELESCOPE_READY.
-- `replayTemporalCausality({ historicalState, decisionRule })` (line 48): _Answers:_ TEMPORAL_CAUSAL_REPLAY_READY.
-- `runHistoricalBlindSpotTournament({ cases, agents })` (line 49): Runs historical blind spot tournament. _Answers:_ HISTORICAL_BLIND_SPOT_TOURNAMENT_READY.
-- `compileScientificCommercializationAgents()` (line 50): Builds scientific commercialization agents. _Answers:_ SCIENTIFIC_COMMERCIALIZATION_TEAM_READY.
-- `compilePhysicalWorldBridge({ deviceClass, capabilities, hazards })` (line 51): Builds physical world bridge. _Answers:_ PHYSICAL_WORLD_BRIDGE_SPEC_READY.
-- `optimizeProcurement({ offers })` (line 52): _Answers:_ PROCUREMENT_INTELLIGENCE_READY.
-- `reverseVendor({ vendor, alternatives })` (line 53): _Answers:_ REVERSE_VENDOR_ANALYSIS_READY.
-- `transmuteResourceWaste({ waste })` (line 54): _Answers:_ RESOURCE_ALCHEMY_READY.
-- `compileOpportunitySymbiosis({ businesses })` (line 55): Builds opportunity symbiosis. _Answers:_ OPPORTUNITY_SYMBIOSIS_READY, OUTPUT_TO_INPUT.
-- `scorePortfolioAutocatalysis({ businesses })` (line 56): Scores portfolio autocatalysis. _Answers:_ PORTFOLIO_AUTOCATALYSIS_READY.
-- `measureCompoundingLearningRate({ snapshots })` (line 57): _Answers:_ COMPOUNDING_LEARNING_RATE_READY.
-- `detectFrontierOfFrontiers({ frontiers })` (line 58): Detects frontier of frontiers. _Answers:_ FRONTIER_OF_FRONTIERS_READY.
+- `compileCompanyMorphogenesis({ opportunity, capabilities, constraints })` (line 13): Needs a buyer and a mechanism and writes a company outline. _Answers:_ MORPHOGENESIS_BLOCKED, COMPANY_PHENOTYPE_COMPILED.
+- `reproduceCompanyGenome({ parent, mutation })` (line 14): Copies a company outline and applies your changes. _Answers:_ REPRODUCTION_INVALID, DESCENDANT_GENOME_READY, DESCENDANT_IS_UNPROVEN.
+- `selectEconomicPopulation({ organisms })` (line 15): Ranks by profit, founder minutes, acceptance and retention. _Answers:_ ECONOMIC_SELECTION_READY.
+- `compoundKnowledge({ experiments })` (line 16): Counts wins and losses per mechanism. _Answers:_ WIN, LOSS, KNOWLEDGE_COMPOUND_READY, EXPERIMENT_COUNTS_DO_NOT_PROVE_CAUSALITY.
+- `reconstructCounterfactualSelf({ objective, currentArchitecture, availablePrimitives })` (line 17): Restates an objective with current parts listed as assumptions to drop. _Answers:_ COUNTERFACTUAL_SELF_RECONSTRUCTION_READY, REBUILD_FROM_OBJECTIVE_EVIDENCE_AND_CURRENT_PRIMITIVES.
+- `conveneAlienBoard({ question, lenses })` (line 18): Writes one prompt per viewpoint; it does not ask any model. _Answers:_ ALIEN_BOARD_READY.
+- `runDreamMode({ memories, newPrimitives, maxDreams })` (line 19): Pairs old memories with new abilities. _Answers:_ SYNTHETIC_DREAM, DREAM_MODE_READY.
+- `buildCivilizationTrendGraph({ trends })` (line 20): Links trends of different fields that move the same way. _Answers:_ CIVILIZATION_TREND_GRAPH_READY, POTENTIAL_INTERSECTION.
+- `formAutonomousField({ pains, spendSignals, workarounds })` (line 21): Groups pain, spend and workaround evidence under one unproven field id. _Answers:_ FIELD_FORMATION_CANDIDATES_READY, NO_FIELD_EVIDENCE.
+- `worldDiscoveryCompanyPipeline({ discovery, applications })` (line 22): Attaches applications to a discovery as hypotheses. _Answers:_ DISCOVERY_TO_COMPANY_PIPELINE_READY, COMMERCIAL_HYPOTHESIS.
+- `runScienceToMarketLab({ claim, replication, markets })` (line 23): Lists markets only if at least one independent replication is given. _Answers:_ SCIENCE_TO_MARKET_CANDIDATES_READY, REPLICATION_REQUIRED, SCIENTIFIC_CLAIM_REQUIRES_SOURCE_AND_REPLICATION_EVIDENCE.
+- `detectProblemDarkMatter({ laborCost, errorCost, delayCost, complaintVolume })` (line 24): Adds labor, error and delay costs. _Answers:_ PROBLEM_DARK_MATTER_SCORE_READY.
+- `inferLatentDemand({ workarounds, outsourcingSpend, manualHours, searchVolume })` (line 25): Scores hidden demand from workarounds, outsourcing and manual hours. _Answers:_ LATENT_DEMAND_INFERENCE_READY, LATENT_DEMAND_IS_INFERENCE_NOT_WILLINGNESS_TO_PAY.
+- `archaeologizeHumanLabor({ tasks })` (line 26): Lists why each task is still done by a person. _Answers:_ HUMAN_LABOR_ARCHAEOLOGY_READY.
+- `buildEconomicPeriodicTable({ mechanisms })` (line 27): Groups mechanisms by type. _Answers:_ ECONOMIC_PERIODIC_TABLE_READY.
+- `proveEconomicChain({ premises, links })` (line 28): Fails a chain when a link lacks evidence or a known premise. _Answers:_ ECONOMIC_CHAIN_UNPROVEN, ECONOMIC_CHAIN_EVIDENCE_BOUND, LOGICAL_CHAIN_IS_NOT_MARKET_PROOF.
+- `buildBusinessProofDag({ claims })` (line 29): Lists claims with no evidence or missing dependencies. _Answers:_ BUSINESS_PROOF_DAG_READY.
+- `compileCompany({ proofDag, genome })` (line 30): Marks a company review only while weak assumptions remain. _Answers:_ COMPANY_COMPILED_REVIEW_ONLY, COMPANY_COMPILED_EXPERIMENT_CANDIDATE.
+- `spawnEphemeralCompany({ genome, expiresAt })` (line 31): Writes a company outline with an expiry date. _Answers:_ EPHEMERAL_COMPANY_SPEC_READY.
+- `scheduleSeasonalOrganism({ genome, windows })` (line 32): Attaches time windows to an outline. _Answers:_ SEASONAL_ORGANISM_SPEC_READY, WINDOW_AND_EVIDENCE_AND_AUTHORITY_REQUIRED.
+- `mutateGeography({ genome, jurisdiction })` (line 33): Adds a country's legal checks and payment rails to a copy. _Answers:_ GEOGRAPHIC_MUTATION_READY, LOCAL_LEGAL_FIT_UNVERIFIED.
+- `scoreTimeArbitrage({ publicAt, mainstreamAt, captureAt })` (line 34): Computes lead time between public, mainstream and capture dates. _Answers:_ TIME_ARBITRAGE_READY, TIME_ARBITRAGE_INVALID.
+- `predictTechnologyHalfLife({ changeRates })` (line 35): Estimates half life from average change rate. _Answers:_ TECHNOLOGY_HALF_LIFE_ESTIMATE_READY, HEURISTIC_NOT_FORECAST_CERTAINTY.
+- `forecastObsolescence({ substitutionRate, priceCompression, capabilityCommoditization })` (line 36): Weighs substitution, price fall and commoditization. _Answers:_ OBSOLESCENCE_FORECAST_READY, SUCCESSOR_RESEARCH.
+- `simulateCompetitorFuture({ competitor, futurePrimitives })` (line 37): Appends new abilities to a competitor's list. _Answers:_ COMPETITOR_FUTURE_SCENARIO_READY.
+- `detectEvolutionaryNiches({ opportunities })` (line 38): Ranks by low competition, value, fit and access. _Answers:_ EVOLUTIONARY_NICHES_READY.
+- `runInventionMarket({ proposals })` (line 39): Ranks proposals by virtual backing and support. _Answers:_ INVENTION_MARKET_READY.
+- `runProofMarket({ claims })` (line 40): Ranks claims by independent evidence minus contradictions. _Answers:_ PROOF_MARKET_READY.
+- `issueFailureBounties({ assumptions })` (line 41): Writes a disprove-this task per assumption with no money. _Answers:_ FAILURE_BOUNTIES_READY, VIRTUAL_REPUTATION, FALSIFY_OR_FIND_BOUNDARY.
+- `issueFrontierBounties({ constraints })` (line 42): Writes a remove-this task per limit with no money. _Answers:_ FRONTIER_BOUNTIES_READY, VIRTUAL_RESEARCH_PRIORITY, REMOVE_CONSTRAINT_OR_PROVE_IRREDUCIBLE.
+- `allocateEconomicAttention({ questions, budget })` (line 43): Shares a unit budget by expected value. _Answers:_ ECONOMIC_ATTENTION_ALLOCATED.
+- `routeAdaptiveIntelligence({ consequence, uncertainty, value })` (line 44): Names the depth of model to use from consequence, doubt and value, without calling one. _Answers:_ ADAPTIVE_INTELLIGENCE_DEPTH_READY, ADVERSARIAL_MULTI_MODEL, STRONG_MODEL, CHEAP_MODEL.
+- `consolidateMachineSleep({ memories })` (line 45): Removes duplicate memories by key. _Answers:_ MACHINE_SLEEP_CONSOLIDATION_READY.
+- `evolveMemoryPolicy({ policies, outcomes })` (line 46): Ranks memory rules by decision quality. _Answers:_ MEMORY_POLICY_EVOLUTION_READY.
+- `buildEconomicMicroscopeTelescope({ transactions, macroTrends })` (line 47): Totals transactions and lists moving trends. _Answers:_ ECONOMIC_MICROSCOPE_TELESCOPE_READY.
+- `replayTemporalCausality({ historicalState, decisionRule })` (line 48): Records a past state and rule and forbids future information by label. _Answers:_ TEMPORAL_CAUSAL_REPLAY_READY.
+- `runHistoricalBlindSpotTournament({ cases, agents })` (line 49): Adds agents' scores over past cases. _Answers:_ HISTORICAL_BLIND_SPOT_TOURNAMENT_READY.
+- `compileScientificCommercializationAgents()` (line 50): Returns a fixed list of six role names. _Answers:_ SCIENTIFIC_COMMERCIALIZATION_TEAM_READY.
+- `compilePhysicalWorldBridge({ deviceClass, capabilities, hazards })` (line 51): Records a device class and hazards with no physical authority. _Answers:_ PHYSICAL_WORLD_BRIDGE_SPEC_READY.
+- `optimizeProcurement({ offers })` (line 52): Sorts offers by price plus switching and risk cost. _Answers:_ PROCUREMENT_INTELLIGENCE_READY.
+- `reverseVendor({ vendor, alternatives })` (line 53): Returns six fixed choices for a supplier. _Answers:_ REVERSE_VENDOR_ANALYSIS_READY.
+- `transmuteResourceWaste({ waste })` (line 54): Asks four fixed questions about each waste. _Answers:_ RESOURCE_ALCHEMY_READY.
+- `compileOpportunitySymbiosis({ businesses })` (line 55): Links one business's output to another's input. _Answers:_ OPPORTUNITY_SYMBIOSIS_READY, OUTPUT_TO_INPUT.
+- `scorePortfolioAutocatalysis({ businesses })` (line 56): Averages what each business gives the others. _Answers:_ PORTFOLIO_AUTOCATALYSIS_READY.
+- `measureCompoundingLearningRate({ snapshots })` (line 57): Computes change in decision quality over time. _Answers:_ COMPOUNDING_LEARNING_RATE_READY.
+- `detectFrontierOfFrontiers({ frontiers })` (line 58): Finds frontiers with a shared enabler. _Answers:_ FRONTIER_OF_FRONTIERS_READY.
 - Inner helpers: `envelope`, `arr`, `num`, `txt`, `hash`, `bounded`, `score`.
 
 ## [`src/genesis-world-resilience-evidence.mjs`](../../src/genesis-world-resilience-evidence.mjs)
@@ -124,57 +177,59 @@ Protocol-native companies, agent-native economies, jurisdiction morphing, coalit
 
 _55 lines · runs from a command · tested by genesis-world-resilience.test.mjs_
 
+Same style: planning data and simple sums, nothing connects to the outside.
+
 - `GENESIS_WORLD_RESILIENCE_VERSION` (line 3) = "uberbond.genesis-world-resilience-1.0.0".
-- `generateProtocolNativeCompany({ protocol, services })` (line 5): Generates protocol native company. _Answers:_ PROTOCOL_NATIVE_COMPANY_SPEC_READY.
-- `designAgentNativeEconomy({ roles, exchangeRules })` (line 6): _Answers:_ AGENT_NATIVE_ECONOMY_READY, SIMULATED_ONLY.
-- `morphJurisdiction({ genome, jurisdiction })` (line 7): _Answers:_ JURISDICTION_MORPHOGENESIS_READY.
-- `formTemporaryCoalition({ mission, capabilities })` (line 8): _Answers:_ TEMPORARY_COALITION_READY, MISSION_OR_TIMEOUT.
-- `mineFrontierResidue({ artifacts })` (line 9): _Answers:_ FRONTIER_RESIDUE_READY.
-- `arbitrageNegativeResults({ negativeResults })` (line 10): _Answers:_ NEGATIVE_RESULT_ARBITRAGE_READY.
-- `scoreReproducibilityRisk({ replications, hiddenSetup, dataAvailability, methodClarity })` (line 11): Scores reproducibility risk. _Answers:_ REPRODUCIBILITY_RISK_READY.
-- `exchangeScientificBottlenecks({ programs })` (line 12): _Answers:_ SCIENTIFIC_BOTTLENECK_EXCHANGE_READY.
-- `huntInstrumentationGaps({ desiredMeasurements })` (line 13): _Answers:_ INSTRUMENTATION_GAPS_READY.
-- `estimateTechnologyReadinessCausally({ blockers })` (line 14): Estimates technology readiness causally. _Answers:_ TECHNOLOGY_READINESS_CAUSAL_ESTIMATE_READY.
-- `buildDiscoveryDerivativeGraph({ discovery, industries })` (line 15): Builds discovery derivative graph. _Answers:_ DISCOVERY_DERIVATIVE_GRAPH_READY.
-- `compilePaperToPrimitive({ paper })` (line 16): Builds paper to primitive. _Answers:_ PAPER_TO_PRIMITIVE_READY.
-- `distillPatentMechanism({ patent })` (line 17): _Answers:_ PATENT_MECHANISM_DISTILLED.
-- `allocateResearchPortfolio({ questions, budget })` (line 18): Allocates research portfolio. _Answers:_ RESEARCH_PORTFOLIO_READY.
-- `simulateCivilization({ agents, rules, steps })` (line 19): Simulates civilization. _Answers:_ SYNTHETIC_CIVILIZATION_READY.
-- `twinRegulation({ baseline, candidateRules })` (line 20): _Answers:_ REGULATORY_COUNTERFACTUAL_TWIN_READY.
-- `coevolveCompetitors({ strategies, rounds })` (line 21): _Answers:_ COMPETITOR_COEVOLUTION_READY.
-- `modelBuyerEcology({ buyers })` (line 22): _Answers:_ BUYER_POPULATION_ECOLOGY_READY.
-- `simulateInfrastructureShocks({ dependencies, shocks })` (line 23): Simulates infrastructure shocks. _Answers:_ INFRASTRUCTURE_SHOCK_UNIVERSE_READY.
-- `simulateCulturalPhase({ signals })` (line 24): Simulates cultural phase. _Answers:_ CULTURAL_PHASE_SIMULATION_READY, FRINGE_TO_GROWTH.
-- `runFutureForkTournament({ strategies, worlds })` (line 25): Runs future fork tournament. _Answers:_ FUTURE_FORK_TOURNAMENT_READY.
-- `replayHistoricalReality({ state, allowedEvidence })` (line 26): _Answers:_ HISTORICAL_REALITY_REPLAY_READY.
-- `calibrateSimulation({ predictions, observations })` (line 27): _Answers:_ SIMULATION_CALIBRATION_READY, MEASURED_NOT_ASSUMED.
-- `archiveSyntheticWorldDiversity({ worlds })` (line 28): _Answers:_ SYNTHETIC_WORLD_DIVERSITY_ARCHIVE_READY.
-- `runEconomyOfMinds({ agents, tasks })` (line 29): Runs economy of minds. _Answers:_ ECONOMY_OF_MINDS_READY.
-- `runAgentLaborMarket({ agents, jobs })` (line 30): Runs agent labor market. _Answers:_ AGENT_LABOR_MARKET_READY.
-- `allocateComputeCurrency({ accounts, rewards })` (line 31): Allocates compute currency. _Answers:_ COMPUTE_CURRENCY_LEDGER_READY.
-- `updateReputationCapital({ agents, outcomes })` (line 32): _Answers:_ REPUTATION_CAPITAL_READY.
-- `formCoalitionMarket({ agents, missions })` (line 33): _Answers:_ COALITION_FORMATION_MARKET_READY.
-- `priceInternalInsurance({ risks })` (line 34): _Answers:_ INTERNAL_INSURANCE_READY.
-- `issueEpistemicBonds({ claims })` (line 35): _Answers:_ EPISTEMIC_BONDS_READY, REPUTATION_ONLY.
-- `detectAgentCollusion({ interactions })` (line 36): Detects agent collusion. _Answers:_ ANTI_COLLUSION_REVIEW_READY.
-- `morphDecentralizedOrg({ tasks, agents })` (line 37): _Answers:_ DECENTRALIZED_ORG_MORPHOGENESIS_READY.
-- `bankruptAndRebirthCognition({ agents, threshold })` (line 38): _Answers:_ COGNITIVE_BANKRUPTCY_REBIRTH_READY.
-- `drillProviderExtinction({ providers, removed })` (line 39): _Answers:_ PROVIDER_EXTINCTION_DRILL_READY.
-- `escrowCapability({ capability, providers, fixtures })` (line 40): _Answers:_ CAPABILITY_ESCROW_READY.
-- `compileInfrastructureDNA({ components })` (line 41): Builds infrastructure dna. _Answers:_ INFRASTRUCTURE_DNA_READY.
-- `buildForensicTimeMachine({ events })` (line 42): Builds forensic time machine. _Answers:_ FORENSIC_TIME_MACHINE_READY.
-- `buildSemanticRollback({ snapshot })` (line 43): Builds semantic rollback. _Answers:_ SEMANTIC_ROLLBACK_INCOMPLETE, SEMANTIC_ROLLBACK_READY.
-- `compileBlastRadiusCells({ cells })` (line 44): Builds blast radius cells. _Answers:_ BLAST_RADIUS_CELLULAR_ARCHITECTURE_READY.
-- `shardDataSovereignty({ records })` (line 45): _Answers:_ DATA_SOVEREIGNTY_SHARDS_READY.
-- `minimizeSupplierTrust({ outputs })` (line 46): _Answers:_ SUPPLIER_TRUST_MINIMIZER_READY.
-- `evolveGracefulDegradation({ architectures, failures })` (line 47): _Answers:_ GRACEFUL_DEGRADATION_EVOLUTION_READY.
-- `convertCatastropheToCapability({ incidents })` (line 48): Converts catastrophe to capability. _Answers:_ CATASTROPHE_TO_CAPABILITY_READY, CANDIDATE.
-- `buildImpossibleBenchmarks({ weaknesses })` (line 49): Builds impossible benchmarks. _Answers:_ IMPOSSIBLE_BENCHMARK_FACTORY_READY, CURRENT_SYSTEM_FAILS_AND_SUCCESSOR_MUST_PASS.
-- `createParadigmEscapeHatch({ subsystem, currentParadigm, alternatives })` (line 50): Creates paradigm escape hatch. _Answers:_ PARADIGM_ESCAPE_HATCH_READY.
-- `maintainMoonshotSeedVault({ ideas })` (line 51): _Answers:_ MOONSHOT_SEED_VAULT_READY, DORMANT.
-- `predictFrontierSlope({ observations })` (line 52): _Answers:_ FRONTIER_SLOPE_INVALID, FRONTIER_SLOPE_READY.
-- `measureNoveltyDebt({ recentIdeas, history })` (line 53): _Answers:_ NOVELTY_DEBT_READY, INCREASE_DISTANT_SEARCH.
-- `buildCivilizationOpportunityCompass({ curves })` (line 54): Builds civilization opportunity compass. _Answers:_ CIVILIZATION_OPPORTUNITY_COMPASS_READY.
+- `generateProtocolNativeCompany({ protocol, services })` (line 5): Records a protocol and services. _Answers:_ PROTOCOL_NATIVE_COMPANY_SPEC_READY.
+- `designAgentNativeEconomy({ roles, exchangeRules })` (line 6): Stores roles and exchange rules, settlement simulated. _Answers:_ AGENT_NATIVE_ECONOMY_READY, SIMULATED_ONLY.
+- `morphJurisdiction({ genome, jurisdiction })` (line 7): Adds a jurisdiction's rights and limits to a copy. _Answers:_ JURISDICTION_MORPHOGENESIS_READY.
+- `formTemporaryCoalition({ mission, capabilities })` (line 8): Records a mission and abilities under an id. _Answers:_ TEMPORARY_COALITION_READY, MISSION_OR_TIMEOUT.
+- `mineFrontierResidue({ artifacts })` (line 9): Keeps limitations, issues and failed experiments. _Answers:_ FRONTIER_RESIDUE_READY.
+- `arbitrageNegativeResults({ negativeResults })` (line 10): Writes a "what survives" question per failed result. _Answers:_ NEGATIVE_RESULT_ARBITRAGE_READY.
+- `scoreReproducibilityRisk({ replications, hiddenSetup, dataAvailability, methodClarity })` (line 11): Computes risk from replications, hidden setup, data and method clarity. _Answers:_ REPRODUCIBILITY_RISK_READY.
+- `exchangeScientificBottlenecks({ programs })` (line 12): Sorts bottlenecks by program value. _Answers:_ SCIENTIFIC_BOTTLENECK_EXCHANGE_READY.
+- `huntInstrumentationGaps({ desiredMeasurements })` (line 13): Lists measurements with no instrument. _Answers:_ INSTRUMENTATION_GAPS_READY.
+- `estimateTechnologyReadinessCausally({ blockers })` (line 14): Gives 100 minus the average blocker severity. _Answers:_ TECHNOLOGY_READINESS_CAUSAL_ESTIMATE_READY.
+- `buildDiscoveryDerivativeGraph({ discovery, industries })` (line 15): Adds a second-level question under each industry effect. _Answers:_ DISCOVERY_DERIVATIVE_GRAPH_READY.
+- `compilePaperToPrimitive({ paper })` (line 16): Records a paper's mechanism, inputs, outputs and limits. _Answers:_ PAPER_TO_PRIMITIVE_READY.
+- `distillPatentMechanism({ patent })` (line 17): Records a patent's mechanism with license unresolved. _Answers:_ PATENT_MECHANISM_DISTILLED.
+- `allocateResearchPortfolio({ questions, budget })` (line 18): Picks questions that fit a budget by value per cost. _Answers:_ RESEARCH_PORTFOLIO_READY.
+- `simulateCivilization({ agents, rules, steps })` (line 19): Adds rule changes to agents' utility over steps. _Answers:_ SYNTHETIC_CIVILIZATION_READY.
+- `twinRegulation({ baseline, candidateRules })` (line 20): Makes one imagined world per proposed rule. _Answers:_ REGULATORY_COUNTERFACTUAL_TWIN_READY.
+- `coevolveCompetitors({ strategies, rounds })` (line 21): Updates strategy fitness from pressure and adaptability. _Answers:_ COMPETITOR_COEVOLUTION_READY.
+- `modelBuyerEcology({ buyers })` (line 22): Totals buyers and budgets per segment. _Answers:_ BUYER_POPULATION_ECOLOGY_READY.
+- `simulateInfrastructureShocks({ dependencies, shocks })` (line 23): Lists which items depend on a failed provider. _Answers:_ INFRASTRUCTURE_SHOCK_UNIVERSE_READY.
+- `simulateCulturalPhase({ signals })` (line 24): Names an adoption phase from the average. _Answers:_ CULTURAL_PHASE_SIMULATION_READY, FRINGE_TO_GROWTH.
+- `runFutureForkTournament({ strategies, worlds })` (line 25): Sorts strategies by total regret across worlds. _Answers:_ FUTURE_FORK_TOURNAMENT_READY.
+- `replayHistoricalReality({ state, allowedEvidence })` (line 26): Records state and allowed evidence. _Answers:_ HISTORICAL_REALITY_REPLAY_READY.
+- `calibrateSimulation({ predictions, observations })` (line 27): Computes the average error against observations. _Answers:_ SIMULATION_CALIBRATION_READY, MEASURED_NOT_ASSUMED.
+- `archiveSyntheticWorldDiversity({ worlds })` (line 28): Keeps one world per feature set. _Answers:_ SYNTHETIC_WORLD_DIVERSITY_ARCHIVE_READY.
+- `runEconomyOfMinds({ agents, tasks })` (line 29): Lists virtual bids from agents for tasks. _Answers:_ ECONOMY_OF_MINDS_READY.
+- `runAgentLaborMarket({ agents, jobs })` (line 30): Matches agents to jobs by skill and budget. _Answers:_ AGENT_LABOR_MARKET_READY.
+- `allocateComputeCurrency({ accounts, rewards })` (line 31): Adds rewards to virtual balances. _Answers:_ COMPUTE_CURRENCY_LEDGER_READY.
+- `updateReputationCapital({ agents, outcomes })` (line 32): Sums calibration and correctness minus incidents. _Answers:_ REPUTATION_CAPITAL_READY.
+- `formCoalitionMarket({ agents, missions })` (line 33): Lists agents who have any needed ability. _Answers:_ COALITION_FORMATION_MARKET_READY.
+- `priceInternalInsurance({ risks })` (line 34): Multiplies probability by impact in virtual units. _Answers:_ INTERNAL_INSURANCE_READY.
+- `issueEpistemicBonds({ claims })` (line 35): Attaches a reputation-only stake to claims. _Answers:_ EPISTEMIC_BONDS_READY, REPUTATION_ONLY.
+- `detectAgentCollusion({ interactions })` (line 36): Flags pairs that win together over 90 percent of 3 or more times. _Answers:_ ANTI_COLLUSION_REVIEW_READY.
+- `morphDecentralizedOrg({ tasks, agents })` (line 37): Lists which agents may take each task. _Answers:_ DECENTRALIZED_ORG_MORPHOGENESIS_READY.
+- `bankruptAndRebirthCognition({ agents, threshold })` (line 38): Lists agents below a fitness line and their useful parts. _Answers:_ COGNITIVE_BANKRUPTCY_REBIRTH_READY.
+- `drillProviderExtinction({ providers, removed })` (line 39): Lists abilities lost if one provider disappears. _Answers:_ PROVIDER_EXTINCTION_DRILL_READY.
+- `escrowCapability({ capability, providers, fixtures })` (line 40): Says migration is ready with two providers and a fixture. _Answers:_ CAPABILITY_ESCROW_READY.
+- `compileInfrastructureDNA({ components })` (line 41): Stores a hash of each component's settings, not the values. _Answers:_ INFRASTRUCTURE_DNA_READY.
+- `buildForensicTimeMachine({ events })` (line 42): Sorts events into a timeline. _Answers:_ FORENSIC_TIME_MACHINE_READY.
+- `buildSemanticRollback({ snapshot })` (line 43): Checks a snapshot has five revision fields. _Answers:_ SEMANTIC_ROLLBACK_INCOMPLETE, SEMANTIC_ROLLBACK_READY.
+- `compileBlastRadiusCells({ cells })` (line 44): Stores permissions and budget per cell. _Answers:_ BLAST_RADIUS_CELLULAR_ARCHITECTURE_READY.
+- `shardDataSovereignty({ records })` (line 45): Groups record ids by jurisdiction and rights. _Answers:_ DATA_SOVEREIGNTY_SHARDS_READY.
+- `minimizeSupplierTrust({ outputs })` (line 46): Demands an independent check for consequence of 50 or more. _Answers:_ SUPPLIER_TRUST_MINIMIZER_READY.
+- `evolveGracefulDegradation({ architectures, failures })` (line 47): Sorts designs by score under failures. _Answers:_ GRACEFUL_DEGRADATION_EVOLUTION_READY.
+- `convertCatastropheToCapability({ incidents })` (line 48): Writes a detector and test label per incident. _Answers:_ CATASTROPHE_TO_CAPABILITY_READY, CANDIDATE.
+- `buildImpossibleBenchmarks({ weaknesses })` (line 49): Writes a benchmark stub per weakness. _Answers:_ IMPOSSIBLE_BENCHMARK_FACTORY_READY, CURRENT_SYSTEM_FAILS_AND_SUCCESSOR_MUST_PASS.
+- `createParadigmEscapeHatch({ subsystem, currentParadigm, alternatives })` (line 50): Records alternatives to a current approach. _Answers:_ PARADIGM_ESCAPE_HATCH_READY.
+- `maintainMoonshotSeedVault({ ideas })` (line 51): Marks ideas dormant with wake conditions. _Answers:_ MOONSHOT_SEED_VAULT_READY, DORMANT.
+- `predictFrontierSlope({ observations })` (line 52): Divides value change by time change. _Answers:_ FRONTIER_SLOPE_INVALID, FRONTIER_SLOPE_READY.
+- `measureNoveltyDebt({ recentIdeas, history })` (line 53): Says search further when new ideas share over 70 percent of words with old ones. _Answers:_ NOVELTY_DEBT_READY, INCREASE_DISTANT_SEARCH.
+- `buildCivilizationOpportunityCompass({ curves })` (line 54): Pairs curves that are both rising. _Answers:_ CIVILIZATION_OPPORTUNITY_COMPASS_READY.
 - Inner helpers: `E`, `A`, `N`, `T`, `H`, `B`.
 
 ## [`runtime/supabase/functions/genesis-cognition-node/index.ts`](../../runtime/supabase/functions/genesis-cognition-node/index.ts)
@@ -219,7 +274,7 @@ Thin wrapper exporting compileMultiGenerationArchitecture via uber-genesis-found
 
 _3 lines · runs from a command · tested by multi-generation-architecture.test.mjs_
 
-- `compileMultiGenerationArchitecture(input)` (line 2): Builds multi generation architecture. _Uses:_ compileCore.
+- `compileMultiGenerationArchitecture(input)` (line 2): Requires generations N, N+1 and N+2 each with contract, compatibility and rollback references. _Uses:_ compileCore.
 
 ## [`src/n-1-rule.mjs`](../../src/n-1-rule.mjs)
 
@@ -227,129 +282,4 @@ Thin wrapper exporting compileNPlusOneRule via uber-genesis-foundry. **For:** N+
 
 _3 lines · runs from a command · tested by n-1-rule.test.mjs_
 
-- `compileNPlusOneRule(input)` (line 2): Builds n plus one rule. _Uses:_ compileCore.
-
-## [`src/perpetual-frontier-genesis.mjs`](../../src/perpetual-frontier-genesis.mjs)
-
-Validates the 275-idea GENESIS registry and builds frontier shockwave plans, resurrection queues, unknown-unknown agendas and frontier-latency receipts with zero effects. **For:** proposal-only Perpetual Frontier/GENESIS cycle planning.
-
-_285 lines · runs from a command · tested by perpetual-frontier-genesis.test.mjs_
-
-- `PERPETUAL_FRONTIER_GENESIS_VERSION` (line 3) = "uberbond.perpetual-frontier-genesis-1.0.0".
-- `GENESIS_EXPECTED_IDEA_COUNT` (line 4) = 275.
-- `GENESIS_CORE_LANES` (line 6) is a list: PROVENANCE_AND_CORROBORATION, FUTURE_PRIMITIVE_EXTRACTION, CAPABILITY_SHOCKWAVE, OPPORTUNITY_SHOCKWAVE, RESURRECTION_SCAN, UNKNOWN_UNKNOWN_SEARCH, ARTIFICIAL_IMAGINATION, COUNTER_THEORY_AND_ADVERSARY, EVALUATOR_CHALLENGE, FRONTIER_LATENCY_ACCOUNTING, BOUNDED_EXPERIMENT_PROPOSAL, ECONOMIC_LEARNING_PROPOSAL.
-- `extractGenesisIdeaRegistry(markdown)` (line 62): Extracts genesis idea registry.
-- `validateGenesisIdeaRegistry(markdown, expectedCount)` (line 73): Checks genesis idea registry. _Answers:_ GENESIS_REGISTRY_INVALID, GENESIS_REGISTRY_HEALTHY. _Reason codes and errors:_ valid-expected-count-required, idea-count-mismatch.
-- `buildFrontierShockwave({ signal, changedPrimitives, affectedDomains, opportunityIds })` (line 101): Builds frontier shockwave. _Answers:_ FRONTIER_SHOCKWAVE_INVALID, FRONTIER_SHOCKWAVE_PLAN_READY, PROPOSE_ONLY. _Reason codes and errors:_ signal-id-required, signal-summary-required, signal-evidence-required, changed-primitives-required, bounded-domains-required, bounded-opportunity-ids-required.
-- `buildResurrectionQueue({ dormantOpportunities, changedConditions })` (line 137): Builds resurrection queue. _Answers:_ RESURRECTION_SCAN_INVALID, REVIEW_CANDIDATE, RESURRECTION_SCAN_COMPLETE, REVALIDATE_BLOCKER_AND_RECOMPUTE_ECONOMICS_BEFORE_ANY_EXPERIMENT, MATCHED_CONDITION_DOES_NOT_MEAN_OPPORTUNITY_IS_VIABLE_OR_RESURRECTED. _Reason codes and errors:_ bounded-dormant-opportunities-required, bounded-changed-conditions-required.
-- `buildUnknownUnknownAgenda({ anomalies, contradictions, blindSpots, disagreements, maxItems })` (line 167): Builds unknown unknown agenda. _Answers:_ UNKNOWN_UNKNOWN_AGENDA_INVALID, UNKNOWN_UNKNOWN_AGENDA_READY, AGENDA_ITEMS_ARE_RESEARCH_QUESTIONS_NOT_FACTS. _Reason codes and errors:_ bounded-max-items-required.
-- `buildFrontierLatencyReceipt(timestamps)` (line 209): Builds frontier latency receipt. _Answers:_ FRONTIER_LATENCY_INVALID, FRONTIER_LATENCY_RECEIPT_READY.
-- `buildGenesisCycle({ signal, changedPrimitives, affectedDomains, opportunityIds, dormantOpportunities, changedConditions, anomalies, contradictions, blindSpots, disagre…)` (line 245): Builds genesis cycle. _Answers:_ GENESIS_CYCLE_PLAN_READY.
-- Inner helpers: `envelope`, `cleanText`, `cleanList`, `parseIso`, `durationMs`.
-
-## [`src/pre-future-research.mjs`](../../src/pre-future-research.mjs)
-
-Tiny shim exporting compilePreFutureResearch from the uber-genesis foundry. **For:** entry point for genesis-based future research compilation.
-
-_3 lines · runs from a command · tested by pre-future-research.test.mjs_
-
-- `compilePreFutureResearch(input)` (line 2): Builds pre future research. _Uses:_ compileCore.
-
-## [`src/technology-to-money-translation.mjs`](../../src/technology-to-money-translation.mjs)
-
-Shim exporting technology-to-money translation compiler from the genesis foundry. **For:** entry point for frontier tech monetization planning.
-
-_3 lines · runs from a command · tested by technology-to-money-translation.test.mjs_
-
-- `compileTechnologyToMoneyTranslation(input)` (line 2): Builds technology to money translation. _Uses:_ compileCore.
-
-## [`src/uber-genesis-foundry.mjs`](../../src/uber-genesis-foundry.mjs)
-
-Compilers for zero-day radar, future primitive extractor, assimilation tournament, N+1 rule, artificial imagination, million-branch ideation. **For:** Perpetual Frontier/GENESIS mechanism compilers.
-
-_63 lines · runs from a command_
-
-- `UBER_GENESIS_FOUNDRY_VERSION` (line 4) = "uberbond.uber-genesis-foundry.v1".
-- `compileZeroDayFrontierRadar({ signals, maxSignals })` (line 14): Builds zero day frontier radar. _Answers:_ ZERO_DAY_FRONTIER_RADAR. _Reason codes and errors:_ bounded-signal-budget-required, evidence-bound-signals-required, signal-provenance-and-novelty-required, future-certainty-claim-forbidden.
-- `compileFuturePrimitiveExtractor({ signals, maxPrimitives })` (line 20): Builds future primitive extractor. _Answers:_ MECHANISM_HYPOTHESIS, FUTURE_PRIMITIVE_EXTRACTOR. _Reason codes and errors:_ bounded-primitive-budget-required, primitive-mechanism-causal-evidence-required, extractable-primitive-required, primitive-budget-exceeded.
-- `compileFrontierAssimilationTournament({ candidates, maxCandidates })` (line 25): Builds frontier assimilation tournament. _Answers:_ RESEARCH_CANDIDATE_ONLY, FRONTIER_ASSIMILATION_TOURNAMENT. _Reason codes and errors:_ bounded-candidate-budget-required, candidate-independent-evidence-required, tournament-candidate-required, auto-promotion-forbidden.
-- `compilePreFutureResearch({ unknowns, maxQuestions })` (line 30): Builds pre future research. _Answers:_ OPEN_QUESTION, PRE_FUTURE_RESEARCH. _Reason codes and errors:_ bounded-question-budget-required, falsifiable-research-question-required, unknown-cannot-claim-known-answer, research-question-required.
-- `compileNPlusOneRule({ currentApproachRef, alternatives, maxAlternatives })` (line 35): Builds n plus one rule. _Answers:_ COMPARE_BEFORE_COMMIT, N_PLUS_ONE_RULE. _Reason codes and errors:_ current-approach-ref-required, bounded-alternative-budget-required, at-least-one-distinct-alternative-required, alternative-budget-exceeded.
-- `compileFutureCapitalReserve({ totalUnits, reserveUnits, reservePurposeRef, releaseEvidenceRef })` (line 39): Builds future capital reserve. _Answers:_ FUTURE_CAPITAL_RESERVE. _Reason codes and errors:_ bounded-total-units-required, valid-reserve-units-required, reserve-purpose-ref-required, release-evidence-ref-invalid.
-- `compileCompetitorCatchUpRadar({ observations, maxObservations })` (line 43): Builds competitor catch up radar. _Answers:_ COMPETITOR_CATCH_UP_RADAR. _Reason codes and errors:_ bounded-observation-budget-required, public-competitor-evidence-required, proprietary-or-stolen-source-forbidden, competitor-observation-required.
-- `compileMultiGenerationArchitecture({ generations })` (line 48): Builds multi generation architecture. _Answers:_ MULTI_GENERATION_ARCHITECTURE. _Reason codes and errors:_ n-nplus1-nplus2-required, generation-contract-compatibility-rollback-required.
-- `compileTechnologyToMoneyTranslation({ technologyEvidenceRef, buyerProblemEvidenceRef, routes, maxRoutes })` (line 52): Builds technology to money translation. _Answers:_ ECONOMIC_HYPOTHESIS, TECHNOLOGY_TO_MONEY_TRANSLATION. _Reason codes and errors:_ technology-evidence-required, buyer-problem-evidence-required, bounded-route-budget-required, route-mechanism-test-required, unobserved-economic-proof-forbidden, economic-hypothesis-route-required.
-- `compileArtificialImagination({ seedEvidenceRefs, constraints, branchBudget })` (line 56): Builds artificial imagination. _Answers:_ ARTIFICIAL_IMAGINATION. _Reason codes and errors:_ seed-evidence-required, bounded-imagination-budget-required, constraint-required.
-- `compileMillionBranchIdeationGenome({ dimensions, activeSampleBudget, minVirtualBranches })` (line 60): Builds million branch ideation genome. _Answers:_ UNSAMPLED_BRANCHES_NOT_EVALUATED, MILLION_BRANCH_IDEATION_GENOME. _Reason codes and errors:_ dimension-with-options-required, multiple-search-dimensions-required, bounded-active-sample-budget-required, million-branch-threshold-required, virtual-branch-space-below-threshold.
-- Inner helpers: `zero`, `txt`, `arr`, `unit`, `hash`, `fail`, `ready`, `evidenceItem`.
-
-## [`src/uber-genesis-orchestrator.mjs`](../../src/uber-genesis-orchestrator.mjs)
-
-Composes all genesis foundry compilers into one UberGenesis mission. **For:** run a full GENESIS frontier mission.
-
-_4 lines · runs from a command_
-
-- `UBER_GENESIS_ORCHESTRATOR_VERSION` (line 2) = "uberbond.uber-genesis-orchestrator.v1".
-- `compileUberGenesisMission(input)` (line 3): Builds uber genesis mission. _Gives back:_ zeroDay, primitives, tournament, preFuture, nPlusOne, capital, catchUp, generations, money (+4 more). _Uses:_ compileZeroDayFrontierRadar, compileFuturePrimitiveExtractor, compileFrontierAssimilationTournament, compilePreFutureResearch, compileNPlusOneRule, compileFutureCapitalReserve, compileCompetitorCatchUpRadar (+4 more).
-
-## [`src/uberbond-genesis-reactivation.mjs`](../../src/uberbond-genesis-reactivation.mjs)
-
-Ranks GENESIS ideas against current gaps by semantic relevance and emits reactivation events. **For:** resurface relevant dormant ideas.
-
-_102 lines · runs from a command · tested by uberbond-genesis-reactivation.test.mjs_
-
-- `UBERBOND_GENESIS_REACTIVATION_POLICY_VERSION` (line 5) = "uberbond-genesis-reactivation-1.0.1".
-- `rankGenesisIdeasForCurrentGaps({ featureAtlas, featureGenome, metacognitiveSynthesis, limit })` (line 35): Ranks genesis ideas for current gaps. _Answers:_ GENESIS_REACTIVATION_BLOCKED, GENESIS_REACTIVATION_CANDIDATES_READY, RESEARCH_REACTIVATION_CANDIDATE, NO_CURRENT_MATCH, NO_RELEVANT_GENESIS_REACTIVATION. _Reason codes and errors:_ valid-feature-atlas-required.
-- `compileGenesisReactivationEvents(result, { ref, date })` (line 83): Builds genesis reactivation events. _Answers:_ GENESIS_REACTIVATION_EVENTS_BLOCKED, GENESIS_REACTIVATION_EVENTS_READY, GENESIS_HYPOTHESIS, REACTIVATED_GENESIS_IDEA, RESEARCH_ASSET. _Reason codes and errors:_ valid-reactivation-result-required. _Uses:_ compileCognitiveEvent.
-- Inner helpers: `zeroEffects`, `text`, `list`, `digest`, `tokens`, `overlapScore`, `currentPressureText`.
-
-## [`scripts/genesis-blackout-first-doctor.mjs`](../../scripts/genesis-blackout-first-doctor.mjs)
-
-Doctor verifying execution-leaf graph digest and blackout recovery replay with ed25519-signed synthetic data. **For:** check blackout-first compute planner.
-
-_25 lines · runs from a command · `npm run genesis:blackout:doctor`_
-
-- When run: _Answers:_ ZERO_ORPHAN_EXECUTION_LEAF_GRAPH_COMPILED, COMPLETED, BLACKOUT_RECOVERY_EQUIVALENT. _Reason codes and errors:_ doctor:evidence. _Uses:_ recomputeExecutionLeafGraphDigest, evaluateBlackoutRecoveryReplay.
-- Inner helpers: `event`.
-
-## [`scripts/genesis-burst-index-doctor.mjs`](../../scripts/genesis-burst-index-doctor.mjs)
-
-Loads GENESIS burst index and payloads, compiles registry and compares declared materialized candidate counts. **For:** verify GENESIS burst index integrity.
-
-_25 lines · runs from a command · `npm run genesis:bursts:doctor`_
-
-- When run: _Answers:_ GENESIS_BURST_INDEX_HEALTHY, GENESIS_BURST_INDEX_INVALID. _Uses:_ compileGenesisBurstRegistry. _Touches:_ files (reads).
-
-## [`scripts/genesis-candidate-substrate-doctor.mjs`](../../scripts/genesis-candidate-substrate-doctor.mjs)
-
-Loads 890 corpus, realization ledger, technology tree and substrate mesh to bridge GENESIS candidates to substrates. **For:** map GENESIS candidates onto moonshot substrates.
-
-_38 lines · runs from a command · `npm run genesis:candidate-mesh:doctor`_
-
-- When run: _Answers:_ GENESIS_CANDIDATE_SUBSTRATE_DOCTOR_HEALTHY, GENESIS_CANDIDATE_SUBSTRATE_DOCTOR_INVALID. _Uses:_ loadFounderMoonshotLiteralCorpus, validateFounderMoonshotLiteralCorpus, buildMoonshotRealizationLedger, compileMoonshotTechnologyTree, compileMoonshotSubstrateMesh, compileGenesisCandidateSubstrateBridge, compileGenesisCandidateProbeWave. _Touches:_ files (reads).
-- Inner helpers: `readJson`.
-
-## [`scripts/genesis-capability-chimera-doctor.mjs`](../../scripts/genesis-capability-chimera-doctor.mjs)
-
-Doctor searching capability chimera combinations and evaluating chimera tournaments on synthetic capabilities. **For:** check capability recombination compiler.
-
-_31 lines · runs from a command · `npm run genesis:chimera:doctor`_
-
-- When run: _Answers:_ ELIGIBLE, PROGRESSIVE_RETRIEVAL_COMPLETE, CAPABILITY_CHIMERA_SUPPORTED, CAPABILITY_CHIMERA_DOCTOR_HEALTHY, CAPABILITY_CHIMERA_DOCTOR_INVALID. _Reason codes and errors:_ doctor-private. _Uses:_ searchCapabilityChimeras, evaluateCapabilityChimeraTournament.
-- Inner helpers: `cap`, `eligible`.
-
-## [`scripts/genesis-cognition-exchange-doctor.mjs`](../../scripts/genesis-cognition-exchange-doctor.mjs)
-
-Doctor compiling a GENESIS cognition job, selecting supplier within class/cost bounds and validating receipt. **For:** check GENESIS cognition supplier exchange.
-
-_50 lines · runs from a command · `npm run genesis:cognition:doctor`_
-
-- When run: _Answers:_ GENESIS_COGNITION_EXCHANGE_HEALTHY, GENESIS_COGNITION_EXCHANGE_INVALID. _Uses:_ compileGenesisCognitionJob, selectGenesisCognitionSupplier, validateGenesisCognitionReceipt.
-
-## [`scripts/genesis-escalation-tribunal-doctor.mjs`](../../scripts/genesis-escalation-tribunal-doctor.mjs)
-
-Doctor compiling GENESIS escalation decisions and portfolio for synthetic candidates by utility, testability and substrate needs. **For:** check escalation tribunal logic.
-
-_37 lines · runs from a command · `npm run genesis:escalation:doctor`_
-
-- When run: _Answers:_ IMPLEMENT_NOW, WAIT_REALITY_EVIDENCE, WAIT_PAID_SEMANTIC_AUTHORITY, GENESIS_ESCALATION_TRIBUNAL_HEALTHY, GENESIS_ESCALATION_TRIBUNAL_INVALID. _Uses:_ compileGenesisEscalationDecision, compileGenesisEscalationPortfolio.
+- `compileNPlusOneRule(input)` (line 2): Requires at least one alternative different from the current approach before committing. _Uses:_ compileCore.

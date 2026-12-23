@@ -10,11 +10,11 @@ One look should tell you what is alive, what is stuck and the one or two things 
 
 ## How it works
 
-`founder-command-center.mjs` builds the report. `command-center-client-policy.mjs` keeps old data from looking live. `founder-exception-market.mjs` limits how many things may ask for your attention. `sovereign-founder-console.mjs` gives you commands behind a password check. The pages are in `public/`.
+`founder-command-center.mjs` builds the founder report. `uberbond-command-center-status.mjs` builds the status from report files. The pages are in `public/`. The admin page is the one with buttons that change things. A private console script gives commands on your own machine. See the [deep page](deep.md).
 
 ## What is true today
 
-It works when the server runs. There are several screens from different months, and each shows a different part.
+The admin page works with the server. The command center, ops and graph screens ask for addresses that exist only on Vercel; on the Node server they get "not found".
 
 ## What is left
 
@@ -32,12 +32,13 @@ Do not build another screen. Alter Ego's page should become the one you open, wi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.4k |
+| [code-1.md](code-1.md) | every function explained | 8.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.6k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 64 functions and constants, 42 are explained in words, 21 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 64 functions and constants, 64 are explained in words.
 
 ## Connections
 

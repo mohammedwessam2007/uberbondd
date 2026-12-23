@@ -10,11 +10,11 @@ Most brainstorming repeats what you already think. GENESIS forces distance: unus
 
 ## How it works
 
-`uber-genesis-foundry.mjs` holds the generators: a radar for new technology, a tool that extracts the new ability behind a release, a tournament, and artificial imagination. `genesis-mechanism-compiler.mjs` gives each mechanism a stable identity so the same idea in new words is not counted twice. `genesis-boundary-experiment.mjs` keeps "impossible" apart from "nobody has found a way yet". `genesis-evolution-deepening.mjs` makes harder judges as the ideas improve.
+`uber-genesis-foundry.mjs` holds the generators: a radar for new technology, a tool that extracts the new ability behind a release, a tournament, and artificial imagination. `genesis-mechanism-compiler.mjs` gives each mechanism a stable identity so the same idea in new words is not counted twice. `genesis-boundary-experiment.mjs` keeps "impossible" apart from "nobody has found a way yet". `genesis-evolution-deepening.mjs` changes the weights of the scoring judges over a few rounds, against a ranking you supply.
 
 ## What is true today
 
-Every generator is a set of rules that arranges inputs. None of them calls a model, so they give structure, not new thoughts. The registry marks its 275 ideas as implemented by hand; the audit found that this label is not evidence.
+Every generator is a set of rules that arranges inputs. None of them calls a model, so they give structure, not new thoughts. Ideas in the burst files were written by a person or an AI session and only checked and ranked here ([deep page](deep.md)). The registry marks its 275 ideas as implemented by hand; the audit found that this label is not evidence.
 
 ## What is left
 
@@ -28,15 +28,16 @@ If you want ideas, give a strong model a real problem and use these files as its
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: artificial-imagination.mjs … genesis-final-frontier-evidence.mjs | 8.5k |
-| [code-2.md](code-2.md) | every function explained: genesis-final-frontier.mjs … genesis-sensing-cognition-evidence.mjs | 8.8k |
-| [code-3.md](code-3.md) | every function explained: genesis-sensing-cognition.mjs … genesis-escalation-tribunal-doctor.mjs | 9.0k |
-| [code-4.md](code-4.md) | every function explained: genesis-evolution-doctor.mjs … 20260922_genesis_escalation_tribunal_v1.sql | 2.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained: artificial-imagination.mjs … genesis-evolution-engine.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: genesis-experiment-feasibility.mjs … genesis-ontology.mjs | 8.9k |
+| [code-3.md](code-3.md) | every function explained: genesis-scientist-deepening.mjs … n-1-rule.mjs | 8.9k |
+| [code-4.md](code-4.md) | every function explained: perpetual-frontier-genesis.mjs … 20260922_genesis_escalation_tribunal_v1.sql | 6.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 417 functions and constants, 94 are explained in words, 323 only by facts read from the code (what they answer, refuse and touch).
+Of 417 functions and constants, 417 are explained in words.
 
 ## Connections
 
@@ -67,8 +68,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **genesis-escalation-tribunal.mjs** (code-1): Compiles GENESIS escalation decisions and portfolios deciding which candidates escalate.
 - ○ **genesis-evolution-deepening.mjs** (code-1): Coevolves evaluator ecology, generates future rivals and evolves GENESIS policies.
 - ○ **genesis-evolution-engine.mjs** (code-1): Surprise score, world discontinuity, capability multiplication, artificial serendipity, impossible-task ledger, anti-UberBond challenges, Red Queen tournaments and founder-freedom derivative.
-- ○ **genesis-experiment-feasibility.mjs** (code-1): GENESIS adapter over the canonical bounded-experiment policy adding measure/decision-rule evidence and stricter non-granting blast-radius classification.
-- ○ **genesis-final-frontier-evidence.mjs** (code-1): Evidence table for GENESIS final-frontier mechanisms with a normalizer.
+- ○ **genesis-experiment-feasibility.mjs** (code-2): GENESIS adapter over the canonical bounded-experiment policy adding measure/decision-rule evidence and stricter non-granting blast-radius classification.
+- ○ **genesis-final-frontier-evidence.mjs** (code-2): Evidence table for GENESIS final-frontier mechanisms with a normalizer.
 - ○ **genesis-final-frontier.mjs** (code-2): Evaluator evolution, entrepreneur populations, shadow-fork Darwinism, business meiosis/metamorphosis/apoptosis, theory tournaments, missing-law detection, theory-to-business.
 - ○ **genesis-frontier-deepening-evidence.mjs** (code-2): Evidence table for GENESIS frontier deepening mechanisms.
 - ○ **genesis-idea-burst.mjs** (code-2): Compiles a GENESIS idea burst using the million-branch ideation genome.
@@ -79,10 +80,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **genesis-metabolism.mjs** (code-2): Builds GENESIS metabolism combining sensing, economic physics, venture organism, world resilience and final-frontier outputs.
 - ○ **genesis-ontology-deepening.mjs** (code-2): Invents bounded languages, compiles an economic DSL and company genome language over actor/resource/market primitives.
 - ○ **genesis-ontology.mjs** (code-2): Concept compiler with fitness, fusion, speciation, death, phylogeny, abstraction ladders, question genome and Ontogenesis cycle.
-- ○ **genesis-scientist-deepening.mjs** (code-2): Simulates counterfactual civilizations, forms reality theories and assesses causal witnesses.
-- ○ **genesis-scientist.mjs** (code-2): Causal economic genome, counterfactual worlds, scientist protocol, theory evaluation, prediction society, institution genome and future calibration ledger.
-- ○ **genesis-self-improvement-bridge.mjs** (code-2): Compiles GENESIS mechanisms into self-improvement causal admission decisions.
-- ○ **genesis-sensing-cognition-evidence.mjs** (code-2): Evidence table for GENESIS sensing and cognition mechanisms.
+- ○ **genesis-scientist-deepening.mjs** (code-3): Simulates counterfactual civilizations, forms reality theories and assesses causal witnesses.
+- ○ **genesis-scientist.mjs** (code-3): Causal economic genome, counterfactual worlds, scientist protocol, theory evaluation, prediction society, institution genome and future calibration ledger.
+- ○ **genesis-self-improvement-bridge.mjs** (code-3): Compiles GENESIS mechanisms into self-improvement causal admission decisions.
+- ○ **genesis-sensing-cognition-evidence.mjs** (code-3): Evidence table for GENESIS sensing and cognition mechanisms.
 - ○ **genesis-sensing-cognition.mjs** (code-3): Sensor genesis, precursor graph, weak-signal fusion, missing variables, information half-life, surprise autopsy, metacognition, conceptual wormholes, self-curriculum.
 - ○ **genesis-system-one-critic.mjs** (code-3): Compiles a fast System One critique of GENESIS candidates.
 - ○ **genesis-venture-organism-evidence.mjs** (code-3): Evidence table for GENESIS venture organism ideas such as scientific commercialization agents and learning-rate meta-metric.
@@ -95,18 +96,18 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **index.ts** (code-3): Supabase edge worker acting as supplier jev-system-one that claims and processes GENESIS cognition jobs.
 - ○ **multi-generation-architecture.mjs** (code-3): Thin wrapper exporting compileMultiGenerationArchitecture via uber-genesis-foundry.
 - ○ **n-1-rule.mjs** (code-3): Thin wrapper exporting compileNPlusOneRule via uber-genesis-foundry.
-- ○ **perpetual-frontier-genesis.mjs** (code-3): Validates the 275-idea GENESIS registry and builds frontier shockwave plans, resurrection queues, unknown-unknown agendas and frontier-latency receipts with zero effects.
-- ○ **pre-future-research.mjs** (code-3): Tiny shim exporting compilePreFutureResearch from the uber-genesis foundry.
-- ○ **technology-to-money-translation.mjs** (code-3): Shim exporting technology-to-money translation compiler from the genesis foundry.
-- ○ **uber-genesis-foundry.mjs** (code-3): Compilers for zero-day radar, future primitive extractor, assimilation tournament, N+1 rule, artificial imagination, million-branch ideation.
-- ○ **uber-genesis-orchestrator.mjs** (code-3): Composes all genesis foundry compilers into one UberGenesis mission.
-- ○ **uberbond-genesis-reactivation.mjs** (code-3): Ranks GENESIS ideas against current gaps by semantic relevance and emits reactivation events.
-- ○ **genesis-blackout-first-doctor.mjs** (code-3): Doctor verifying execution-leaf graph digest and blackout recovery replay with ed25519-signed synthetic data.
-- ○ **genesis-burst-index-doctor.mjs** (code-3): Loads GENESIS burst index and payloads, compiles registry and compares declared materialized candidate counts.
-- ○ **genesis-candidate-substrate-doctor.mjs** (code-3): Loads 890 corpus, realization ledger, technology tree and substrate mesh to bridge GENESIS candidates to substrates.
-- ○ **genesis-capability-chimera-doctor.mjs** (code-3): Doctor searching capability chimera combinations and evaluating chimera tournaments on synthetic capabilities.
-- ○ **genesis-cognition-exchange-doctor.mjs** (code-3): Doctor compiling a GENESIS cognition job, selecting supplier within class/cost bounds and validating receipt.
-- ○ **genesis-escalation-tribunal-doctor.mjs** (code-3): Doctor compiling GENESIS escalation decisions and portfolio for synthetic candidates by utility, testability and substrate needs.
+- ○ **perpetual-frontier-genesis.mjs** (code-4): Validates the 275-idea GENESIS registry and builds frontier shockwave plans, resurrection queues, unknown-unknown agendas and frontier-latency receipts with zero effects.
+- ○ **pre-future-research.mjs** (code-4): Tiny shim exporting compilePreFutureResearch from the uber-genesis foundry.
+- ○ **technology-to-money-translation.mjs** (code-4): Shim exporting technology-to-money translation compiler from the genesis foundry.
+- ○ **uber-genesis-foundry.mjs** (code-4): Compilers for zero-day radar, future primitive extractor, assimilation tournament, N+1 rule, artificial imagination, million-branch ideation.
+- ○ **uber-genesis-orchestrator.mjs** (code-4): Composes all genesis foundry compilers into one UberGenesis mission.
+- ○ **uberbond-genesis-reactivation.mjs** (code-4): Ranks GENESIS ideas against current gaps by semantic relevance and emits reactivation events.
+- ○ **genesis-blackout-first-doctor.mjs** (code-4): Doctor verifying execution-leaf graph digest and blackout recovery replay with ed25519-signed synthetic data.
+- ○ **genesis-burst-index-doctor.mjs** (code-4): Loads GENESIS burst index and payloads, compiles registry and compares declared materialized candidate counts.
+- ○ **genesis-candidate-substrate-doctor.mjs** (code-4): Loads 890 corpus, realization ledger, technology tree and substrate mesh to bridge GENESIS candidates to substrates.
+- ○ **genesis-capability-chimera-doctor.mjs** (code-4): Doctor searching capability chimera combinations and evaluating chimera tournaments on synthetic capabilities.
+- ○ **genesis-cognition-exchange-doctor.mjs** (code-4): Doctor compiling a GENESIS cognition job, selecting supplier within class/cost bounds and validating receipt.
+- ○ **genesis-escalation-tribunal-doctor.mjs** (code-4): Doctor compiling GENESIS escalation decisions and portfolio for synthetic candidates by utility, testability and substrate needs.
 - ○ **genesis-evolution-doctor.mjs** (code-4): Checks required GENESIS canon, source and test files exist and builds the implementation evidence ledger.
 - ○ **genesis-evolution-tick.mjs** (code-4): GENESIS chain step after gamechanger:plan: runs evolution engine, scanning runtime receipts separately from source for reproducible ledger.
 - ○ **genesis-experiment-feasibility-doctor.mjs** (code-4): Doctor running GENESIS experiment feasibility evaluation.

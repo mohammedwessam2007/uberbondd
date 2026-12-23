@@ -14,7 +14,7 @@ Use the best model only where it changes the answer. Let cheap models explore, s
 
 ## What is true today
 
-The code is connected to the server and tested. Savings were never measured. The famous 33,333x figure is circular: it compares the system with a price it chose itself. One paid test call was made in October, capped at a tenth of a cent, and no approval for it can be found.
+The code is connected to the server and tested. Savings were never measured. The famous 33,333x figure is circular: it compares the system with a price it chose itself. Several paid calls were made in October (tests and a small model contest), and their bills are in `docs/receipts`. Read the [deep page](deep.md) for how the server can also make small paid test calls when it starts.
 
 ## What is left
 
@@ -28,14 +28,16 @@ Two subscriptions already give you strong models at a fixed price, so this solve
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: 38_FULL_STACK_NO_AMPUTATION_TESTS_2026-09-30.mjs … frontier-quality-market-compiler.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: frontier-thought-bond.mjs … openrouter-processor-auction-v5.mjs | 8.8k |
-| [code-3.md](code-3.md) | every function explained: provable-execution-ledger.mjs … ubermind-cheapest-reference-doctor.mjs | 6.1k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained: 38_FULL_STACK_NO_AMPUTATION_TESTS_2026-09-30.mjs … frontier-deferred-compute-planner.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: frontier-quality-market-compiler.mjs … infinite-opus-typingmind-gateway.mjs | 8.2k |
+| [code-3.md](code-3.md) | every function explained: infinite-opus-typingmind-live.mjs … ubermind-33k-reality-doctor.mjs | 9.0k |
+| [code-4.md](code-4.md) | every function explained: ubermind-55-agent-mesh-doctor.mjs … ubermind-cheapest-reference-doctor.mjs | 800 |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.2k |
 | [papers-1.md](papers-1.md) | the documents | 4.7k |
 | [data-1.md](data-1.md) | settings, data, assets | 3.2k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 231 functions and constants, 94 are explained in words, 134 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+Of 231 functions and constants, 231 are explained in words.
 
 ## Connections
 
@@ -73,7 +75,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **cognitive-superoptimizer.mjs** (code-1): Profiles cognitive hot paths, records frontier thought capital, compares counterfactual routes and assesses superoptimization promotion under zero-loss certificates.
 - ● **frontier-counterfactual-compiler.mjs** (code-1): Compiles a direct-frontier counterfactual: what the result would have cost or been with direct frontier model use.
 - **frontier-deferred-compute-planner.mjs** (code-1): Plans deferred compute modes for frontier work, scheduling non-urgent cognition into later or cheaper windows with zero effects.
-- **frontier-quality-market-compiler.mjs** (code-1): Pre-inference role auction, adaptive expansion, adversarial synthesis, lossless delta packets, exact cache, monthly cognition budget and OpenRouter provider policy.
+- **frontier-quality-market-compiler.mjs** (code-2): Pre-inference role auction, adaptive expansion, adversarial synthesis, lossless delta packets, exact cache, monthly cognition budget and OpenRouter provider policy.
 - ● **frontier-thought-bond.mjs** (code-2): Mints and verifies Frontier Thought Bonds: authority-id and slot-hash bound reusable Crown thoughts with distinct-consumer checks and fanout model.
 - **frontier-vm-burnin.mjs** (code-2): Compiles Frontier VM burn-in campaigns, certifies paired runs against zero-loss certificate, assesses ablations and compiles falsification checklists.
 - **frontier-vm-longitudinal-evaluator.mjs** (code-2): Evaluates a Frontier VM longitudinal run against the absolute frontier-quality invariant.
@@ -88,10 +90,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **infinite-opus-store.mjs** (code-2): Local durable control store for Infinite Opus with cache keys; overruns recorded in full, no spend authority.
 - **infinite-opus-task-compilers.mjs** (code-2): Exact typed verifiers, finite-specification solver, cognitive bytecode executor and provider screening workload compilers.
 - ● **infinite-opus-typingmind-gateway.mjs** (code-2): OpenAI-compatible TypingMind gateway: bearer verification, chat compilation, builder and Crown review messages, conservative byte-based token bounds.
-- ● **infinite-opus-typingmind-live.mjs** (code-2): Live TypingMind orchestrator: Jev micro-priced selection of candidate writer (Sol, MiMo, DeepSeek, Haiku) with Crown review, budget checks and shadow readiness.
-- ● **openrouter-decision-market.mjs** (code-2): Compiles OpenRouter Jev model endpoint and public price records and augments the Infinite Opus market with decision records.
-- ○ **openrouter-market-catalog.mjs** (code-2): Observes the OpenRouter models endpoint and compiles dated catalog snapshots.
-- ● **openrouter-processor-auction-v5.mjs** (code-2): Estimates and selects processor plans (Sol, MiMo, DeepSeek, Opus Crown accept) by cost, never letting Jev suppress the Crown on fresh frontier semantics; based on a 2026-10-07 two-task prior.
+- ● **infinite-opus-typingmind-live.mjs** (code-3): Live TypingMind orchestrator: Jev micro-priced selection of candidate writer (Sol, MiMo, DeepSeek, Haiku) with Crown review, budget checks and shadow readiness.
+- ● **openrouter-decision-market.mjs** (code-3): Compiles OpenRouter Jev model endpoint and public price records and augments the Infinite Opus market with decision records.
+- ○ **openrouter-market-catalog.mjs** (code-3): Observes the OpenRouter models endpoint and compiles dated catalog snapshots.
+- ● **openrouter-processor-auction-v5.mjs** (code-3): Estimates and selects processor plans (Sol, MiMo, DeepSeek, Opus Crown accept) by cost, never letting Jev suppress the Crown on fresh frontier semantics; based on a 2026-10-07 two-task prior.
 - ● **provable-execution-ledger.mjs** (code-3): Creates and appends provable execution records and summarizes them via reference economics.
 - ● **provable-reference-economics.mjs** (code-3): Counterfactual arithmetic estimator of direct-frontier reference cost from caller-declared work items; never mints real-dollar multipliers.
 - ● **ubermind-33k-reality-gate.mjs** (code-3): Admission precheck for claims of 33k reference capacity, refusing self-promotion and requiring independent audit.
@@ -116,7 +118,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **open-router-canon-doctor.mjs** (code-3): Audits the open router canon folder documents.
 - ○ **open-router-vault-doctor.mjs** (code-3): Checks required open router canon files (final system, 1000x lab, Jev hyperreflex, TypingMind, activation checklist) and concept markers.
 - ● **ubermind-33k-reality-doctor.mjs** (code-3): Doctor for UberMind 33k reality gate.
-- ○ **ubermind-55-agent-mesh-doctor.mjs** (code-3): Doctor with 55-agent mesh total cost illustrations.
-- ○ **ubermind-55-family-price-doctor.mjs** (code-3): Doctor inspecting 55 family tariff scenarios and subscription price proxy.
-- ● **ubermind-890-evidence-cycle.mjs** (code-3): Cycle running 890 evidence flywheel and sealed reference bridge; 231/231 is an island not independent comparisons.
-- ● **ubermind-cheapest-reference-doctor.mjs** (code-3): Doctor for cheapest eligible reference.
+- ○ **ubermind-55-agent-mesh-doctor.mjs** (code-4): Doctor with 55-agent mesh total cost illustrations.
+- ○ **ubermind-55-family-price-doctor.mjs** (code-4): Doctor inspecting 55 family tariff scenarios and subscription price proxy.
+- ● **ubermind-890-evidence-cycle.mjs** (code-4): Cycle running 890 evidence flywheel and sealed reference bridge; 231/231 is an island not independent comparisons.
+- ● **ubermind-cheapest-reference-doctor.mjs** (code-4): Doctor for cheapest eligible reference.

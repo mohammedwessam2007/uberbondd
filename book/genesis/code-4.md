@@ -4,6 +4,131 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/perpetual-frontier-genesis.mjs`](../../src/perpetual-frontier-genesis.mjs)
+
+Validates the 275-idea GENESIS registry and builds frontier shockwave plans, resurrection queues, unknown-unknown agendas and frontier-latency receipts with zero effects. **For:** proposal-only Perpetual Frontier/GENESIS cycle planning.
+
+_285 lines · runs from a command · tested by perpetual-frontier-genesis.test.mjs_
+
+- `PERPETUAL_FRONTIER_GENESIS_VERSION` (line 3) = "uberbond.perpetual-frontier-genesis-1.0.0".
+- `GENESIS_EXPECTED_IDEA_COUNT` (line 4) = 275.
+- `GENESIS_CORE_LANES` (line 6) is a list: PROVENANCE_AND_CORROBORATION, FUTURE_PRIMITIVE_EXTRACTION, CAPABILITY_SHOCKWAVE, OPPORTUNITY_SHOCKWAVE, RESURRECTION_SCAN, UNKNOWN_UNKNOWN_SEARCH, ARTIFICIAL_IMAGINATION, COUNTER_THEORY_AND_ADVERSARY, EVALUATOR_CHALLENGE, FRONTIER_LATENCY_ACCOUNTING, BOUNDED_EXPERIMENT_PROPOSAL, ECONOMIC_LEARNING_PROPOSAL.
+- `extractGenesisIdeaRegistry(markdown)` (line 62): Extracts genesis idea registry.
+- `validateGenesisIdeaRegistry(markdown, expectedCount)` (line 73): Checks the document has exactly 275 numbered ideas with no gaps or repeated names. _Answers:_ GENESIS_REGISTRY_INVALID, GENESIS_REGISTRY_HEALTHY. _Reason codes and errors:_ valid-expected-count-required, idea-count-mismatch.
+- `buildFrontierShockwave({ signal, changedPrimitives, affectedDomains, opportunityIds })` (line 101): Needs a signal with evidence and changed abilities, then returns fixed work lanes and six questions. _Answers:_ FRONTIER_SHOCKWAVE_INVALID, FRONTIER_SHOCKWAVE_PLAN_READY, PROPOSE_ONLY. _Reason codes and errors:_ signal-id-required, signal-summary-required, signal-evidence-required, changed-primitives-required, bounded-domains-required, bounded-opportunity-ids-required.
+- `buildResurrectionQueue({ dormantOpportunities, changedConditions })` (line 137): Lists parked opportunities whose blocker text matches a changed condition. _Answers:_ RESURRECTION_SCAN_INVALID, REVIEW_CANDIDATE, RESURRECTION_SCAN_COMPLETE, REVALIDATE_BLOCKER_AND_RECOMPUTE_ECONOMICS_BEFORE_ANY_EXPERIMENT, MATCHED_CONDITION_DOES_NOT_MEAN_OPPORTUNITY_IS_VIABLE_OR_RESURRECTED. _Reason codes and errors:_ bounded-dormant-opportunities-required, bounded-changed-conditions-required.
+- `buildUnknownUnknownAgenda({ anomalies, contradictions, blindSpots, disagreements, maxItems })` (line 167): Attaches four fixed questions to each anomaly, contradiction, blind spot or disagreement. _Answers:_ UNKNOWN_UNKNOWN_AGENDA_INVALID, UNKNOWN_UNKNOWN_AGENDA_READY, AGENDA_ITEMS_ARE_RESEARCH_QUESTIONS_NOT_FACTS. _Reason codes and errors:_ bounded-max-items-required.
+- `buildFrontierLatencyReceipt(timestamps)` (line 209): Computes delays between eight time stamps and refuses times that go backwards. _Answers:_ FRONTIER_LATENCY_INVALID, FRONTIER_LATENCY_RECEIPT_READY.
+- `buildGenesisCycle({ signal, changedPrimitives, affectedDomains, opportunityIds, dormantOpportunities, changedConditions, anomalies, contradictions, blindSpots, disagre…)` (line 245): Runs the four builders above into one plan. _Answers:_ GENESIS_CYCLE_PLAN_READY.
+- Inner helpers: `envelope`, `cleanText`, `cleanList`, `parseIso`, `durationMs`.
+
+## [`src/pre-future-research.mjs`](../../src/pre-future-research.mjs)
+
+Tiny shim exporting compilePreFutureResearch from the uber-genesis foundry. **For:** entry point for genesis-based future research compilation.
+
+_3 lines · runs from a command · tested by pre-future-research.test.mjs_
+
+- `compilePreFutureResearch(input)` (line 2): Keeps open questions that have an evidence gap, a falsifier and an observation plan. _Uses:_ compileCore.
+
+## [`src/technology-to-money-translation.mjs`](../../src/technology-to-money-translation.mjs)
+
+Shim exporting technology-to-money translation compiler from the genesis foundry. **For:** entry point for frontier tech monetization planning.
+
+_3 lines · runs from a command · tested by technology-to-money-translation.test.mjs_
+
+- `compileTechnologyToMoneyTranslation(input)` (line 2): Needs technology and buyer problem evidence and refuses claims of proven demand or revenue. _Uses:_ compileCore.
+
+## [`src/uber-genesis-foundry.mjs`](../../src/uber-genesis-foundry.mjs)
+
+Compilers for zero-day radar, future primitive extractor, assimilation tournament, N+1 rule, artificial imagination, million-branch ideation. **For:** Perpetual Frontier/GENESIS mechanism compilers.
+
+_63 lines · runs from a command_
+
+- `UBER_GENESIS_FOUNDRY_VERSION` (line 4) = "uberbond.uber-genesis-foundry.v1".
+- `compileZeroDayFrontierRadar({ signals, maxSignals })` (line 14): Sorts signals that carry evidence, date and a novelty number you gave. _Answers:_ ZERO_DAY_FRONTIER_RADAR. _Reason codes and errors:_ bounded-signal-budget-required, evidence-bound-signals-required, signal-provenance-and-novelty-required, future-certainty-claim-forbidden.
+- `compileFuturePrimitiveExtractor({ signals, maxPrimitives })` (line 20): Lists the new abilities already written inside signals; it extracts nothing from prose. _Answers:_ MECHANISM_HYPOTHESIS, FUTURE_PRIMITIVE_EXTRACTOR. _Reason codes and errors:_ bounded-primitive-budget-required, primitive-mechanism-causal-evidence-required, extractable-primitive-required, primitive-budget-exceeded.
+- `compileFrontierAssimilationTournament({ candidates, maxCandidates })` (line 25): Averages utility, novelty and reversibility for candidates with two independent judges. _Answers:_ RESEARCH_CANDIDATE_ONLY, FRONTIER_ASSIMILATION_TOURNAMENT. _Reason codes and errors:_ bounded-candidate-budget-required, candidate-independent-evidence-required, tournament-candidate-required, auto-promotion-forbidden.
+- `compilePreFutureResearch({ unknowns, maxQuestions })` (line 30): Keeps questions with an evidence gap, falsifier and observation plan. _Answers:_ OPEN_QUESTION, PRE_FUTURE_RESEARCH. _Reason codes and errors:_ bounded-question-budget-required, falsifiable-research-question-required, unknown-cannot-claim-known-answer, research-question-required.
+- `compileNPlusOneRule({ currentApproachRef, alternatives, maxAlternatives })` (line 35): Demands a different alternative before commitment. _Answers:_ COMPARE_BEFORE_COMMIT, N_PLUS_ONE_RULE. _Reason codes and errors:_ current-approach-ref-required, bounded-alternative-budget-required, at-least-one-distinct-alternative-required, alternative-budget-exceeded.
+- `compileFutureCapitalReserve({ totalUnits, reserveUnits, reservePurposeRef, releaseEvidenceRef })` (line 39): Records a reserve share with no spending power. _Answers:_ FUTURE_CAPITAL_RESERVE. _Reason codes and errors:_ bounded-total-units-required, valid-reserve-units-required, reserve-purpose-ref-required, release-evidence-ref-invalid.
+- `compileCompetitorCatchUpRadar({ observations, maxObservations })` (line 43): Sorts public competitor observations by pressure. _Answers:_ COMPETITOR_CATCH_UP_RADAR. _Reason codes and errors:_ bounded-observation-budget-required, public-competitor-evidence-required, proprietary-or-stolen-source-forbidden, competitor-observation-required.
+- `compileMultiGenerationArchitecture({ generations })` (line 48): Checks three generations have contracts and rollback. _Answers:_ MULTI_GENERATION_ARCHITECTURE. _Reason codes and errors:_ n-nplus1-nplus2-required, generation-contract-compatibility-rollback-required.
+- `compileTechnologyToMoneyTranslation({ technologyEvidenceRef, buyerProblemEvidenceRef, routes, maxRoutes })` (line 52): Lists money hypotheses that each have a test. _Answers:_ ECONOMIC_HYPOTHESIS, TECHNOLOGY_TO_MONEY_TRANSLATION. _Reason codes and errors:_ technology-evidence-required, buyer-problem-evidence-required, bounded-route-budget-required, route-mechanism-test-required, unobserved-economic-proof-forbidden, economic-hypothesis-route-required.
+- `compileArtificialImagination({ seedEvidenceRefs, constraints, branchBudget })` (line 56): Numbers combinations of seed and constraint references, with no content. _Answers:_ ARTIFICIAL_IMAGINATION. _Reason codes and errors:_ seed-evidence-required, bounded-imagination-budget-required, constraint-required.
+- `compileMillionBranchIdeationGenome({ dimensions, activeSampleBudget, minVirtualBranches })` (line 60): Multiplies the option counts to show a space of at least a million and samples from it. _Answers:_ UNSAMPLED_BRANCHES_NOT_EVALUATED, MILLION_BRANCH_IDEATION_GENOME. _Reason codes and errors:_ dimension-with-options-required, multiple-search-dimensions-required, bounded-active-sample-budget-required, million-branch-threshold-required, virtual-branch-space-below-threshold.
+- Inner helpers: `zero`, `txt`, `arr`, `unit`, `hash`, `fail`, `ready`, `evidenceItem`.
+
+## [`src/uber-genesis-orchestrator.mjs`](../../src/uber-genesis-orchestrator.mjs)
+
+Composes all genesis foundry compilers into one UberGenesis mission. **For:** run a full GENESIS frontier mission.
+
+_4 lines · runs from a command_
+
+- `UBER_GENESIS_ORCHESTRATOR_VERSION` (line 2) = "uberbond.uber-genesis-orchestrator.v1".
+- `compileUberGenesisMission(input)` (line 3): Calls all eleven foundry functions, each with its own part of the input. _Gives back:_ zeroDay, primitives, tournament, preFuture, nPlusOne, capital, catchUp, generations, money (+4 more). _Uses:_ compileZeroDayFrontierRadar, compileFuturePrimitiveExtractor, compileFrontierAssimilationTournament, compilePreFutureResearch, compileNPlusOneRule, compileFutureCapitalReserve, compileCompetitorCatchUpRadar (+4 more).
+
+## [`src/uberbond-genesis-reactivation.mjs`](../../src/uberbond-genesis-reactivation.mjs)
+
+Ranks GENESIS ideas against current gaps by semantic relevance and emits reactivation events. **For:** resurface relevant dormant ideas.
+
+_102 lines · runs from a command · tested by uberbond-genesis-reactivation.test.mjs_
+
+- `UBERBOND_GENESIS_REACTIVATION_POLICY_VERSION` (line 5) = "uberbond-genesis-reactivation-1.0.1".
+- `rankGenesisIdeasForCurrentGaps({ featureAtlas, featureGenome, metacognitiveSynthesis, limit })` (line 35): Ranks registry ideas by words shared with today's listed gaps. _Answers:_ GENESIS_REACTIVATION_BLOCKED, GENESIS_REACTIVATION_CANDIDATES_READY, RESEARCH_REACTIVATION_CANDIDATE, NO_CURRENT_MATCH, NO_RELEVANT_GENESIS_REACTIVATION. _Reason codes and errors:_ valid-feature-atlas-required.
+- `compileGenesisReactivationEvents(result, { ref, date })` (line 83): Turns up to 8 matches into messages for the shared brain. _Answers:_ GENESIS_REACTIVATION_EVENTS_BLOCKED, GENESIS_REACTIVATION_EVENTS_READY, GENESIS_HYPOTHESIS, REACTIVATED_GENESIS_IDEA, RESEARCH_ASSET. _Reason codes and errors:_ valid-reactivation-result-required. _Uses:_ compileCognitiveEvent.
+- Inner helpers: `zeroEffects`, `text`, `list`, `digest`, `tokens`, `overlapScore`, `currentPressureText`.
+
+## [`scripts/genesis-blackout-first-doctor.mjs`](../../scripts/genesis-blackout-first-doctor.mjs)
+
+Doctor verifying execution-leaf graph digest and blackout recovery replay with ed25519-signed synthetic data. **For:** check blackout-first compute planner.
+
+_25 lines · runs from a command · `npm run genesis:blackout:doctor`_
+
+- When run: _Answers:_ ZERO_ORPHAN_EXECUTION_LEAF_GRAPH_COMPILED, COMPLETED, BLACKOUT_RECOVERY_EQUIVALENT. _Reason codes and errors:_ doctor:evidence. _Uses:_ recomputeExecutionLeafGraphDigest, evaluateBlackoutRecoveryReplay.
+- Inner helpers: `event`.
+
+## [`scripts/genesis-burst-index-doctor.mjs`](../../scripts/genesis-burst-index-doctor.mjs)
+
+Loads GENESIS burst index and payloads, compiles registry and compares declared materialized candidate counts. **For:** verify GENESIS burst index integrity.
+
+_25 lines · runs from a command · `npm run genesis:bursts:doctor`_
+
+- When run: _Answers:_ GENESIS_BURST_INDEX_HEALTHY, GENESIS_BURST_INDEX_INVALID. _Uses:_ compileGenesisBurstRegistry. _Touches:_ files (reads).
+
+## [`scripts/genesis-candidate-substrate-doctor.mjs`](../../scripts/genesis-candidate-substrate-doctor.mjs)
+
+Loads 890 corpus, realization ledger, technology tree and substrate mesh to bridge GENESIS candidates to substrates. **For:** map GENESIS candidates onto moonshot substrates.
+
+_38 lines · runs from a command · `npm run genesis:candidate-mesh:doctor`_
+
+- When run: _Answers:_ GENESIS_CANDIDATE_SUBSTRATE_DOCTOR_HEALTHY, GENESIS_CANDIDATE_SUBSTRATE_DOCTOR_INVALID. _Uses:_ loadFounderMoonshotLiteralCorpus, validateFounderMoonshotLiteralCorpus, buildMoonshotRealizationLedger, compileMoonshotTechnologyTree, compileMoonshotSubstrateMesh, compileGenesisCandidateSubstrateBridge, compileGenesisCandidateProbeWave. _Touches:_ files (reads).
+- Inner helpers: `readJson`.
+
+## [`scripts/genesis-capability-chimera-doctor.mjs`](../../scripts/genesis-capability-chimera-doctor.mjs)
+
+Doctor searching capability chimera combinations and evaluating chimera tournaments on synthetic capabilities. **For:** check capability recombination compiler.
+
+_31 lines · runs from a command · `npm run genesis:chimera:doctor`_
+
+- When run: _Answers:_ ELIGIBLE, PROGRESSIVE_RETRIEVAL_COMPLETE, CAPABILITY_CHIMERA_SUPPORTED, CAPABILITY_CHIMERA_DOCTOR_HEALTHY, CAPABILITY_CHIMERA_DOCTOR_INVALID. _Reason codes and errors:_ doctor-private. _Uses:_ searchCapabilityChimeras, evaluateCapabilityChimeraTournament.
+- Inner helpers: `cap`, `eligible`.
+
+## [`scripts/genesis-cognition-exchange-doctor.mjs`](../../scripts/genesis-cognition-exchange-doctor.mjs)
+
+Doctor compiling a GENESIS cognition job, selecting supplier within class/cost bounds and validating receipt. **For:** check GENESIS cognition supplier exchange.
+
+_50 lines · runs from a command · `npm run genesis:cognition:doctor`_
+
+- When run: _Answers:_ GENESIS_COGNITION_EXCHANGE_HEALTHY, GENESIS_COGNITION_EXCHANGE_INVALID. _Uses:_ compileGenesisCognitionJob, selectGenesisCognitionSupplier, validateGenesisCognitionReceipt.
+
+## [`scripts/genesis-escalation-tribunal-doctor.mjs`](../../scripts/genesis-escalation-tribunal-doctor.mjs)
+
+Doctor compiling GENESIS escalation decisions and portfolio for synthetic candidates by utility, testability and substrate needs. **For:** check escalation tribunal logic.
+
+_37 lines · runs from a command · `npm run genesis:escalation:doctor`_
+
+- When run: _Answers:_ IMPLEMENT_NOW, WAIT_REALITY_EVIDENCE, WAIT_PAID_SEMANTIC_AUTHORITY, GENESIS_ESCALATION_TRIBUNAL_HEALTHY, GENESIS_ESCALATION_TRIBUNAL_INVALID. _Uses:_ compileGenesisEscalationDecision, compileGenesisEscalationPortfolio.
+
 ## [`scripts/genesis-evolution-doctor.mjs`](../../scripts/genesis-evolution-doctor.mjs)
 
 Checks required GENESIS canon, source and test files exist and builds the implementation evidence ledger. **For:** genesis:doctor evidence health.
@@ -29,7 +154,7 @@ Doctor running GENESIS experiment feasibility evaluation. **For:** check feasibi
 
 _72 lines · runs from a command · tested by genesis-experiment-feasibility-hostile.test.mjs_
 
-- `runGenesisExperimentFeasibilityDoctor()` (line 17): Runs genesis experiment feasibility doctor. _Answers:_ GENESIS_EXPERIMENT_FEASIBILITY_HEALTHY, GENESIS_EXPERIMENT_FEASIBILITY_BROKEN. _Reason codes and errors:_ probe-measure-required, probe-decision-rule-required, probe-recognized-reversibility-required. _Uses:_ compileFeasibleBoundedExperiment.
+- `runGenesisExperimentFeasibilityDoctor()` (line 17): Runs four made-up experiments to check that bad ones are refused and a bounded one passes. _Answers:_ GENESIS_EXPERIMENT_FEASIBILITY_HEALTHY, GENESIS_EXPERIMENT_FEASIBILITY_BROKEN. _Reason codes and errors:_ probe-measure-required, probe-decision-rule-required, probe-recognized-reversibility-required. _Uses:_ compileFeasibleBoundedExperiment.
 - Inner helpers: `explicitProbe`.
 
 ## [`scripts/genesis-idea-burst-doctor.mjs`](../../scripts/genesis-idea-burst-doctor.mjs)

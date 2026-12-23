@@ -10,6 +10,8 @@ Browser script for the admin page: retry identities, offer segment strings and p
 
 _210 lines_
 
+The script of the admin page, the one screen whose buttons change the system.
+
 - When run: _Answers:_ UNKNOWN, COMMERCIAL_OUTREACH. _Reason codes and errors:_ mini-card, download-native-list, dead-letter, OAuth authorization URL was invalid, OAuth authorization URL was refused. _Uses:_ mountProspectPreflight. _Touches:_ the network.
 - Inner helpers: `$`, `esc`, `api`, `pill`, `metric`, `money`, `renderNativeOps`, `download`, `startGoogle`, `clearProtectedState`, `localDateTime`, `setIfBlank`, `approvalKey`, `renderContraStatus`, `renderInfiniteOpusStatus`, `renderCanaryPreview` (+7 more).
 
@@ -19,12 +21,14 @@ Compiles autonomy commands from a command-center GitHub issue with pause label, 
 
 _111 lines · runs from a command · tested by autonomy-command-center-control.test.mjs_
 
+Reads the owner's typed commands on one GitHub issue. A GitHub workflow runs it.
+
 - `AUTONOMY_COMMAND_CENTER_CONTROL_VERSION` (line 3) = "uberbond.autonomy-command-center-control.v1".
 - `AUTONOMY_COMMAND_CENTER_ISSUE` (line 4) = 604.
 - `AUTONOMY_PAUSE_LABEL` (line 5) = "uberbond-autonomy-paused".
-- `compileAutonomyCommand({ body, actor, repositoryOwner, authorAssociation, issueNumber })` (line 32): Builds autonomy command. _Answers:_ COMMAND_AUTHORIZED. _Reason codes and errors:_ command-center-issue-mismatch, repository-owner-command-required, github-owner-association-required, unsupported-or-nonexact-command.
-- `helpMarkdown()` (line 63): Help markdown (13 lines, pure calculation).
-- `statusMarkdown({ status, paused, sourceCommit })` (line 77): _Answers:_ AVAILABLE, UNKNOWN.
+- `compileAutonomyCommand({ body, actor, repositoryOwner, authorAssociation, issueNumber })` (line 32): Allows only /status, /wake, /pause, /resume or /help, and only from the repository owner on issue 604. _Answers:_ COMMAND_AUTHORIZED. _Reason codes and errors:_ command-center-issue-mismatch, repository-owner-command-required, github-owner-association-required, unsupported-or-nonexact-command.
+- `helpMarkdown()` (line 63): Gives the fixed help text for the five commands.
+- `statusMarkdown({ status, paused, sourceCommit })` (line 77): Writes the status as a short GitHub comment and prints "unknown" for counts that have no evidence file. _Answers:_ AVAILABLE, UNKNOWN.
 - Inner helpers: `zeroEffects`, `text`, `refusal`.
 
 ## [`src/autonomy-command-center-status.mjs`](../../src/autonomy-command-center-status.mjs)
@@ -34,7 +38,7 @@ Builds autonomy command center status report. **For:** show autonomy state to th
 _153 lines · runs in the server or worker · tested by autonomy-command-center-status.test.mjs_
 
 - `AUTONOMY_COMMAND_CENTER_STATUS_VERSION` (line 4) = "uberbond.autonomy-command-center-status.v1.1".
-- `buildAutonomyCommandCenterStatus({ root, now, sourceCommit })` (line 117): Builds autonomy command center status. _Answers:_ INDEPENDENT_EXACT_HEAD_GOVERNOR, EVIDENCE_TRIGGERED_PLUS_BOUNDED_PERIODIC_PULSE, NOT_ESTABLISHED_UNTIL_REPEATED_OBSERVED_CYCLES. _Reason codes and errors:_ valid-now-required.
+- `buildAutonomyCommandCenterStatus({ root, now, sourceCommit })` (line 117): Reads four evidence files and names the state of the self-repair loop; on a plain checkout all four are missing. _Answers:_ INDEPENDENT_EXACT_HEAD_GOVERNOR, EVIDENCE_TRIGGERED_PLUS_BOUNDED_PERIODIC_PULSE, NOT_ESTABLISHED_UNTIL_REPEATED_OBSERVED_CYCLES. _Reason codes and errors:_ valid-now-required.
 - Inner helpers: `scalar`, `finiteInteger`, `fixedPath`, `readJson`, `firstScalar`, `firstInteger`, `timestamp`, `graphSummary`, `terminalSummary`, `loopState`.
 
 ## [`public/command-center-autonomy.js`](../../public/command-center-autonomy.js)
@@ -52,16 +56,18 @@ Sanitizes command center snapshots, last-good cache with age limits, caps synapt
 
 _74 lines · runs from a command · tested by command-center-2-policy.test.mjs_
 
+Rules for showing old data honestly. Only tests and two report scripts import it; the screen has its own copy of the logic.
+
 - `COMMAND_CENTER_CLIENT_POLICY_VERSION` (line 1) = "uberbond.command-center-client-policy.v1.0.1".
 - `COMMAND_CENTER_CACHE_SCHEMA` (line 2) = "uberbond.command-center-cache.v1".
 - `COMMAND_CENTER_MAX_CACHE_AGE_MS` (line 3) = 6 * 60 * 60 * 1000.
 - `COMMAND_CENTER_MAX_LIVE_AGE_MS` (line 4) = 5 * 60 * 1000.
 - `COMMAND_CENTER_GRAPH_LIMITS` (line 5) is a table: nodes, edges.
-- `sanitizeCommandCenterSnapshot(value, depth)` (line 10): Sanitize command center snapshot (13 lines, pure calculation).
-- `buildLastGoodCache(status, { storedAt })` (line 24): Builds last good cache. _Gives back:_ schemaVersion, storedAt, sourceGeneratedAt, payload. _Reason codes and errors:_ status-object-required, valid-stored-at-required.
-- `classifyCachedSnapshot(cache, { now, maxAgeMs, maxFutureSkewMs })` (line 35): Sorts into a class: cached snapshot. _Answers:_ UNAVAILABLE, INVALID, CACHED_STALE, CACHED_LAST_GOOD.
-- `capSynapticGraph(preview, limits)` (line 45): _Gives back:_ nodes, edges, sourceNodeCount, sourceEdgeCount, truncated.
-- `classifyLiveStatus(status, { now, maxLiveAgeMs, maxFutureSkewMs })` (line 62): Sorts into a class: live status. _Answers:_ REFUSED, RUNTIME_PARTIAL, SOURCE_EVIDENCE, UNAVAILABLE, RUNTIME_RECEIPT.
+- `sanitizeCommandCenterSnapshot(value, depth)` (line 10): Copies a status while dropping secret-looking keys and hiding secret-looking values.
+- `buildLastGoodCache(status, { storedAt })` (line 24): Wraps a cleaned status with the time it was saved. _Gives back:_ schemaVersion, storedAt, sourceGeneratedAt, payload. _Reason codes and errors:_ status-object-required, valid-stored-at-required.
+- `classifyCachedSnapshot(cache, { now, maxAgeMs, maxFutureSkewMs })` (line 35): Calls a saved copy good, stale (older than 6 hours), invalid or unavailable. _Answers:_ UNAVAILABLE, INVALID, CACHED_STALE, CACHED_LAST_GOOD.
+- `capSynapticGraph(preview, limits)` (line 45): Cuts the graph to 260 points and 620 lines and drops lines that lost an end. _Gives back:_ nodes, edges, sourceNodeCount, sourceEdgeCount, truncated.
+- `classifyLiveStatus(status, { now, maxLiveAgeMs, maxFutureSkewMs })` (line 62): Says whether a status is fresh runtime proof (at most 5 minutes old), partial, or only source evidence. _Answers:_ REFUSED, RUNTIME_PARTIAL, SOURCE_EVIDENCE, UNAVAILABLE, RUNTIME_RECEIPT.
 
 ## [`public/command-center-sw.js`](../../public/command-center-sw.js)
 
@@ -77,13 +83,15 @@ Scores UI benchmark candidates and asserts that UI promotion is review-only. **F
 
 _83 lines · runs from a command · tested by command-center-2-policy.test.mjs_
 
+Would judge a new screen design against the old one. Only tests and report scripts import it.
+
 - `COMMAND_CENTER_UI_EVOLUTION_POLICY` (line 3) = "uberbond.command-center-ui-evolution.v1".
 - `COMMAND_CENTER_UI_PROMOTION_AUTHORITY` (line 4) = "REVIEW_PR_ONLY".
-- `uiEvolutionFingerprint(value)` (line 23): In code: `crypto.createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex')`
-- `normalizeUiBenchmark(input)` (line 27): Cleans and checks ui benchmark. In code: `const out = {}; for (const metric of METRICS) out[metric] = finite01(input?.[metric]); return out`
-- `scoreUiBenchmark(input)` (line 33): Scores ui benchmark.
-- `evaluateUiCandidate({ baseline, candidate, candidateId, evidenceRefs })` (line 39): Judges ui candidate. _Answers:_ ELIGIBLE_FOR_REVIEW_PR, REVERT_REVIEWED_SOURCE_CHANGE_AND_RESTORE_BASELINE_FINGERPRINT. _Reason codes and errors:_ candidate-id-required, truth-integrity-regression, accessibility-regression, weighted-score-regression.
-- `assertReviewOnlyPromotion(receipt)` (line 80): Insists on review only promotion. _Answers:_ ELIGIBLE_FOR_REVIEW_PR.
+- `uiEvolutionFingerprint(value)` (line 23): Makes a stable hash of a set of scores.
+- `normalizeUiBenchmark(input)` (line 27): Keeps four scores between 0 and 1 and marks others as missing.
+- `scoreUiBenchmark(input)` (line 33): Adds the four scores with fixed weights, or gives nothing if one is missing.
+- `evaluateUiCandidate({ baseline, candidate, candidateId, evidenceRefs })` (line 39): Rejects a new design that falls below a floor or is worse than the old one; a pass only allows a pull request. _Answers:_ ELIGIBLE_FOR_REVIEW_PR, REVERT_REVIEWED_SOURCE_CHANGE_AND_RESTORE_BASELINE_FINGERPRINT. _Reason codes and errors:_ candidate-id-required, truth-integrity-regression, accessibility-regression, weighted-score-regression.
+- `assertReviewOnlyPromotion(receipt)` (line 80): True only if the decision is "may open a pull request" and it can be rolled back. _Answers:_ ELIGIBLE_FOR_REVIEW_PR.
 - Inner helpers: `finite01`, `canonical`.
 
 ## [`public/command-center.js`](../../public/command-center.js)
@@ -101,7 +109,9 @@ Handler composing command-center status, normalizer and autonomy status into a s
 
 _97 lines · runs in the server or worker · tested by command-center-2-auth.test.mjs, uberbond-command-center-status.test.mjs_
 
-- `createHandler(deps)` (line 33): Creates handler. _Answers:_ REFUSED, AVAILABLE, COMMAND_CENTER_STATUS_UNAVAILABLE, EVIDENCE_BOUND. _Reason codes and errors:_ method-not-allowed, command-center-admin-auth-not-configured, status-compilation-failed. _Touches:_ settings (ADMIN_TOKEN, VERCEL_GIT_COMMIT_SHA, GITHUB_SHA, VERCEL, VERCEL_ENV (+2 more)).
+The Vercel address behind the command center screen. It only reads; the Node server used on Render does not serve it.
+
+- `createHandler(deps)` (line 33): Accepts only a read with the admin token, builds the status from repository files, adds the autonomy report and answers; any failure becomes "status unavailable". _Answers:_ REFUSED, AVAILABLE, COMMAND_CENTER_STATUS_UNAVAILABLE, EVIDENCE_BOUND. _Reason codes and errors:_ method-not-allowed, command-center-admin-auth-not-configured, status-compilation-failed. _Touches:_ settings (ADMIN_TOKEN, VERCEL_GIT_COMMIT_SHA, GITHUB_SHA, VERCEL, VERCEL_ENV (+2 more)).
 - Inner helpers: `send`, `bearerHeader`, `equalBearer`.
 
 ## [`api/founder-center.mjs`](../../api/founder-center.mjs)
@@ -110,9 +120,11 @@ Founder center handler that starts economic-outcome missions via GitHub relay wi
 
 _477 lines · runs in the server or worker · tested by founder-center-api.test.mjs_
 
+A Vercel address for founder chat, a "keep working" button and money missions. No page in public/ calls it.
+
 - `FREE_MODEL` (line 15) = "inclusionai/ling-3.0-flash-sante-free".
-- `startEconomicOutcomeMission({ env, message, now, getEconomicContext })` (line 309): Starts economic outcome mission. _Answers:_ FOUNDER_OUTCOME_MISSION_NOT_COMPILED, FOUNDER_OUTCOME_MISSION_EXECUTION_BLOCKED, FOUNDER_OUTCOME_MISSION_PERSISTENCE_BLOCKED, FOUNDER_OUTCOME_MISSION_ACTIVE, PENDING_PROVIDER_OBSERVATION. _Reason codes and errors:_ economic-runtime-unavailable, founder_outcome_mission, mission-persistence-failed, enqueue-failed, supervisor-enqueue-failed, founder_outcome_mission_dispatch. _Uses:_ classifyFounderOutcomeIntent, compileFounderOutcomeMission, compileFounderEconomicPulsePlan. _Touches:_ the database (log); settings (UBERBOND_ZERO_MARGINAL_DISCOVERY).
-- `createHandler(deps)` (line 439): Creates handler. _Answers:_ METHOD_NOT_ALLOWED, FOUNDER_CENTER_ADMIN_AUTH_NOT_CONFIGURED, UNAUTHORIZED, CROSS_ORIGIN_REFUSED, MESSAGE_REQUIRED, UNKNOWN_ACTION, FOUNDER_CENTER_REQUEST_FAILED. _Reason codes and errors:_ unknown-error, body-too-large, invalid-json, vercel-oidc-or-ai-gateway-key-required, free-model-route-failed, model-returned-no-text, github-token-unavailable (+2 more). _Touches:_ settings (ADMIN_TOKEN).
+- `startEconomicOutcomeMission({ env, message, now, getEconomicContext })` (line 309): If the message reads like a money goal, it compiles a mission, records it and queues first jobs in the live database; without a database it says the mission is blocked. _Answers:_ FOUNDER_OUTCOME_MISSION_NOT_COMPILED, FOUNDER_OUTCOME_MISSION_EXECUTION_BLOCKED, FOUNDER_OUTCOME_MISSION_PERSISTENCE_BLOCKED, FOUNDER_OUTCOME_MISSION_ACTIVE, PENDING_PROVIDER_OBSERVATION. _Reason codes and errors:_ economic-runtime-unavailable, founder_outcome_mission, mission-persistence-failed, enqueue-failed, supervisor-enqueue-failed, founder_outcome_mission_dispatch. _Uses:_ classifyFounderOutcomeIntent, compileFounderOutcomeMission, compileFounderEconomicPulsePlan. _Touches:_ the database (log); settings (UBERBOND_ZERO_MARGINAL_DISCOVERY).
+- `createHandler(deps)` (line 439): A read shows which keys exist; a write needs the admin token and then either chats with one free model or creates a task issue on GitHub. _Answers:_ METHOD_NOT_ALLOWED, FOUNDER_CENTER_ADMIN_AUTH_NOT_CONFIGURED, UNAUTHORIZED, CROSS_ORIGIN_REFUSED, MESSAGE_REQUIRED, UNKNOWN_ACTION, FOUNDER_CENTER_REQUEST_FAILED. _Reason codes and errors:_ unknown-error, body-too-large, invalid-json, vercel-oidc-or-ai-gateway-key-required, free-model-route-failed, model-returned-no-text, github-token-unavailable (+2 more). _Touches:_ settings (ADMIN_TOKEN).
 - Inner helpers: `send`, `boundedText`, `repoIdentity`, `config`, `statusView`, `bearerHeader`, `equalBearer` (Same constant-time admin check as api/command-center.mjs. Every POST action can spend AI Gateway credit or create GitHub relay ta…), `sameOrigin`, `readBody`, `readCanon`, `sanitizeHistory`, `gatewayChat`, `githubClient`, `canonicalContinueTask`, `keepWorking`, `defaultEconomicContext` (+1 more).
 
 ## [`src/founder-command-center.mjs`](../../src/founder-command-center.mjs)
@@ -121,8 +133,10 @@ Read-only founder report composing outbound, offer, payment, first-cash and foun
 
 _198 lines · runs in the server or worker · tested by founder-command-center.test.mjs_
 
+A read-only report for the founder: what can earn first, readiness, payments and at most three actions.
+
 - `COMMAND_CENTER_POLICY_VERSION` (line 13) = "founder-command-center-1.3.0". Bump when the report's shape or derivation logic changes.
-- `buildFounderCommandCenter({ store, cfg, revenueEngine, date, auditLimit })` (line 138): Builds founder command center. _Gives back:_ ok, policyVersion, timestamp, whatCanMakeMoneyFirst, canonicalFirstCashPath, realityBoundForecasts, checkoutReadiness, nonBlockingLegacyCheckoutGaps, offerReadiness (+6 more). _Uses:_ buildOutboundOperatorSummary, summarizePaymentOperatorAttention, deriveFounderMinuteActions. _Touches:_ the database (list).
+- `buildFounderCommandCenter({ store, cfg, revenueEngine, date, auditLimit })` (line 138): Reads the database and composes the report; the first-money path is fixed in code to a PayPal sale and its two forecasts are fixed numbers. _Gives back:_ ok, policyVersion, timestamp, whatCanMakeMoneyFirst, canonicalFirstCashPath, realityBoundForecasts, checkoutReadiness, nonBlockingLegacyCheckoutGaps, offerReadiness (+6 more). _Uses:_ buildOutboundOperatorSummary, summarizePaymentOperatorAttention, deriveFounderMinuteActions. _Touches:_ the database (list).
 - Inner helpers: `checkoutReadinessTable`, `canonicalFirstCashPath`, `offerReadinessTable`, `deliveryReadinessTable`, `realityBoundForecasts` (Read-only. Never sends, never mutates. Answers the founder's actual questions by composing existing summaries and compilers rathe…).
 
 ## [`src/founder-exception-market.mjs`](../../src/founder-exception-market.mjs)
@@ -131,9 +145,11 @@ Allocates scarce founder attention among exception requests under a founder acti
 
 _34 lines · runs from a command · tested by founder-exception-market.test.mjs_
 
+Would limit what may ask for the founder's attention to three items. No screen uses it; report scripts do.
+
 - `FOUNDER_EXCEPTION_MARKET_VERSION` (line 3) = "uberbond.founder-exception-market.v1".
 - `FOUNDER_ACTION_CEILING` (line 4) = 3.
-- `allocateFounderExceptions({ exceptions, maxActions })` (line 11): Allocates founder exceptions. _Answers:_ FOUNDER_EXCEPTION_QUEUE_COMPILED, NO_FOUNDER_EXCEPTION_REQUIRED. _Reason codes and errors:_ not-human-only, founder-authority-not-required, evidence-required.
+- `allocateFounderExceptions({ exceptions, maxActions })` (line 11): Keeps only items that only a human can do, after the machine tried, with evidence, and ranks the best three. _Answers:_ FOUNDER_EXCEPTION_QUEUE_COMPILED, NO_FOUNDER_EXCEPTION_REQUIRED. _Reason codes and errors:_ not-human-only, founder-authority-not-required, evidence-required.
 - Inner helpers: `text`, `refs`, `num`, `hash`, `fail`.
 
 ## [`src/founder-minute-priority.mjs`](../../src/founder-minute-priority.mjs)
@@ -143,7 +159,7 @@ Derives prioritized founder actions with stated rationale, such as recovering ou
 _60 lines · runs in the server or worker · tested by founder-minute-priority.test.mjs_
 
 - `FOUNDER_MINUTE_PRIORITY_VERSION` (line 1) = "founder-minute-priority-1.0.0".
-- `deriveFounderMinuteActions({ outbound, paymentAttention, revenue })` (line 13): Works out founder minute actions.
+- `deriveFounderMinuteActions({ outbound, paymentAttention, revenue })` (line 13): Suggests checking odd payments and recovering stuck sends, or says no action is needed.
 - Inner helpers: `paymentAttentionCount`, `nonNegative`.
 
 ## [`src/founder-ops-runtime-probe.mjs`](../../src/founder-ops-runtime-probe.mjs)
@@ -153,11 +169,11 @@ Builds and verifies integrity of runtime probe receipts identifying founder-ops 
 _178 lines · runs from a command · tested by founder-ops-runtime-probe.test.mjs, provider-neutral-runtime-acceptance.test.mjs_
 
 - `FOUNDER_OPS_RUNTIME_PROBE_VERSION` (line 4) = "uberbond.founder-ops-runtime-probe.v1.3".
-- `founderOpsRuntimeIdentity(runtime)` (line 46): Founder ops runtime identity (9 lines, pure calculation).
-- `founderOpsTargetIdentity(targetUrl)` (line 56): Founder ops target identity (4 lines, pure calculation).
-- `founderOpsRuntimeProbeReceiptPreimage(receipt)` (line 61): _Gives back:_ ok, schemaVersion, status, evidenceClass, receiptClass, sourceCommit, targetUrl, targetIdentity, runtimeIdentity (+10 more).
-- `verifyFounderOpsRuntimeProbeReceiptIntegrity(receipt)` (line 85): Checks founder ops runtime probe receipt integrity. _Uses:_ runtimeTransitionIdentityEquivalent.
-- `compileFounderOpsRuntimeProbeReceipt({ expectedSourceCommit, targetUrl, httpStatus, view, verifierRef, evidenceRef, providerCallObserved, observedAt, now })` (line 111): Convert one independently observed authenticated GET into the C17 receipt shape. _Answers:_ FOUNDER_OPS_RUNTIME_READ_INDEPENDENTLY_OBSERVED, OBSERVED_RUNTIME, FOUNDER_CONTROL_PLANE. _Reason codes and errors:_ exact-expected-source-commit-required, canonical-https-target-required, authenticated-founder-ops-http-200-required, provider-call-observation-required, founder-ops-read-only-view-required, control-plane-business-authority-must-be-none, runtime-source-commit-required (+12 more). _Uses:_ runtimeTransitionIdentityEquivalent.
+- `founderOpsRuntimeIdentity(runtime)` (line 46): Makes a short id from platform, environment, region and code version.
+- `founderOpsTargetIdentity(targetUrl)` (line 56): Makes a short id from a clean https address.
+- `founderOpsRuntimeProbeReceiptPreimage(receipt)` (line 61): Lists the fields of a probe receipt in the fixed order that is hashed. _Gives back:_ ok, schemaVersion, status, evidenceClass, receiptClass, sourceCommit, targetUrl, targetIdentity, runtimeIdentity (+10 more).
+- `verifyFounderOpsRuntimeProbeReceiptIntegrity(receipt)` (line 85): True only if the receipt has exactly the expected fields, the hash matches and the checker is not the checked system. _Uses:_ runtimeTransitionIdentityEquivalent.
+- `compileFounderOpsRuntimeProbeReceipt({ expectedSourceCommit, targetUrl, httpStatus, view, verifierRef, evidenceRef, providerCallObserved, observedAt, now })` (line 111): Turns one successful authenticated read of the founder ops address into a receipt, or lists why not. _Answers:_ FOUNDER_OPS_RUNTIME_READ_INDEPENDENTLY_OBSERVED, OBSERVED_RUNTIME, FOUNDER_CONTROL_PLANE. _Reason codes and errors:_ exact-expected-source-commit-required, canonical-https-target-required, authenticated-founder-ops-http-200-required, provider-call-observation-required, founder-ops-read-only-view-required, control-plane-business-authority-must-be-none, runtime-source-commit-required (+12 more). _Uses:_ runtimeTransitionIdentityEquivalent.
 - Inner helpers: `text`, `digest`, `ledger`, `exactKeys`, `fail`, `canonicalTarget`, `safeObservedView`.
 
 ## [`src/founder-ops-view.mjs`](../../src/founder-ops-view.mjs)
@@ -167,7 +183,7 @@ Builds the founder ops view from the command center and Prometheus control tower
 _152 lines · runs in the server or worker · tested by founder-ops-view.test.mjs_
 
 - `FOUNDER_OPS_VIEW_VERSION` (line 4) = "uberbond.founder-ops-view.v1".
-- `buildFounderOpsView({ store, cfg, revenueEngine, env, now, auditLimit, runtime })` (line 66): Builds founder ops view. _Answers:_ FOUNDER_OPS_UNAVAILABLE, FOUNDER_OPS_READ_ONLY. _Reason codes and errors:_ live-store-required, founder-command-center-unavailable, database-not-configured, admin-auth-not-configured, live-paypal-provider-configuration-not-proven, outbound-disabled-or-not-configured, outbound-dry-run (+4 more). _Uses:_ buildFounderCommandCenter, buildPrometheusControlTower. _Touches:_ settings (VERCEL, VERCEL_ENV, NODE_ENV, VERCEL_GIT_COMMIT_SHA, GITHUB_SHA (+1 more)).
+- `buildFounderOpsView({ store, cfg, revenueEngine, env, now, auditLimit, runtime })` (line 66): Joins the founder report, the Prometheus summary and which settings exist; it never says "ready to launch" is proven. _Answers:_ FOUNDER_OPS_UNAVAILABLE, FOUNDER_OPS_READ_ONLY. _Reason codes and errors:_ live-store-required, founder-command-center-unavailable, database-not-configured, admin-auth-not-configured, live-paypal-provider-configuration-not-proven, outbound-disabled-or-not-configured, outbound-dry-run (+4 more). _Uses:_ buildFounderCommandCenter, buildPrometheusControlTower. _Touches:_ settings (VERCEL, VERCEL_ENV, NODE_ENV, VERCEL_GIT_COMMIT_SHA, GITHUB_SHA (+1 more)).
 - Inner helpers: `providerPosture`, `launchability`.
 
 ## [`api/founder-ops.mjs`](../../api/founder-ops.mjs)
@@ -176,7 +192,9 @@ Handler building the founder ops view from store and revenue data. **For:** foun
 
 _107 lines · runs in the server or worker · tested by founder-ops-api.test.mjs_
 
-- `createHandler(deps)` (line 58): Creates handler. _Answers:_ REFUSED, FOUNDER_OPS_UNAVAILABLE. _Reason codes and errors:_ method-not-allowed, founder-ops-admin-auth-not-configured, founder-ops-unauthorized, live-database-not-configured, live-operational-view-failed. _Touches:_ settings (ADMIN_TOKEN, DATABASE_URL, VERCEL, VERCEL_ENV, NODE_ENV (+3 more)).
+The Vercel address behind the Founder Ops screen. Read only.
+
+- `createHandler(deps)` (line 58): With the admin token and a live database, builds the founder ops view; anything else is refused. _Answers:_ REFUSED, FOUNDER_OPS_UNAVAILABLE. _Reason codes and errors:_ method-not-allowed, founder-ops-admin-auth-not-configured, founder-ops-unauthorized, live-database-not-configured, live-operational-view-failed. _Touches:_ settings (ADMIN_TOKEN, DATABASE_URL, VERCEL, VERCEL_ENV, NODE_ENV (+3 more)).
 - Inner helpers: `send`, `bearerHeader`, `equalBearer`, `defaultContext`.
 
 ## [`api/admin/health-check.mjs`](../../api/admin/health-check.mjs)
@@ -185,7 +203,7 @@ Bearer-protected admin handler returning the system health matrix, with strict s
 
 _29 lines · runs in the server or worker · tested by admin-health-route.test.mjs · needs pg_
 
-- `createHandler(deps)` (line 27): Creates handler. _Answers:_ REFUSED. _Reason codes and errors:_ admin-health-runtime-not-configured, health-matrix-query-failed. _Uses:_ compileSystemHealthMatrix. _Touches:_ settings (ADMIN_HEALTH_SECRET, DATABASE_URL).
+- `createHandler(deps)` (line 27): With its own secret ADMIN_HEALTH_SECRET, reads the database and answers a table of system health; it changes nothing. _Answers:_ REFUSED. _Reason codes and errors:_ admin-health-runtime-not-configured, health-matrix-query-failed. _Uses:_ compileSystemHealthMatrix. _Touches:_ settings (ADMIN_HEALTH_SECRET, DATABASE_URL).
 - Inner helpers: `getPool`, `send`, `bearerHeader` (A header is a string, or it is nothing. This used to coerce with String(header||''), which accepts anything that can describe its…), `equalBearer`.
 
 ## [`public/ops.js`](../../public/ops.js)
@@ -193,6 +211,8 @@ _29 lines · runs in the server or worker · tested by admin-health-route.test.m
 Client script for Founder Ops page: polls API with an in-memory token and tones fields READY/NO/warn by status strings. **For:** render live readiness states in the founder ops page.
 
 _166 lines_
+
+The read-only Founder Ops screen. It needs the Vercel addresses.
 
 - When run: _Answers:_ INVALID_RESPONSE, UNAVAILABLE. _Reason codes and errors:_ status-dot, launch-blockers, paypal-mode, auth-error, auth-dialog. _Touches:_ the network.
 - Inner helpers: `$`, `text`, `yesNo`, `tone`, `money`, `compact`, `api`, `status`, `renderActions`, `renderOps`, `renderSovereign`, `clearLive`, `refresh`, `lock`.
@@ -203,7 +223,7 @@ Admin handler that re-queues dead-lettered jobs using config, store and queue. *
 
 _131 lines · runs in the server or worker · tested by night-runtime-admin-retry-route.test.mjs_
 
-- `createHandler(deps)` (line 75): Creates handler. _Answers:_ REFUSED, NOT_FOUND, RECONCILIATION_REQUIRED, RECONCILIATION_RECEIPT_INVALID. _Reason codes and errors:_ post-required, admin-retry-secret-not-configured, json-body-object-required, job-id-required, dead-letter-job-not-found, job-reconciliation-required, job-reconciliation-receipt-invalid (+2 more). _Touches:_ settings (ADMIN_TOKEN).
+- `createHandler(deps)` (line 75): With the admin token, puts one failed job back in the queue; a job with an uncertain outside effect first needs a written check. _Answers:_ REFUSED, NOT_FOUND, RECONCILIATION_REQUIRED, RECONCILIATION_RECEIPT_INVALID. _Reason codes and errors:_ post-required, admin-retry-secret-not-configured, json-body-object-required, job-id-required, dead-letter-job-not-found, job-reconciliation-required, job-reconciliation-receipt-invalid (+2 more). _Touches:_ settings (ADMIN_TOKEN).
 - Inner helpers: `send`, `bearerHeader`, `equalBearer`, `parseBody`, `cleanJobId`, `defaultRequeue`, `publicResult`.
 
 ## [`src/sovereign-founder-console.mjs`](../../src/sovereign-founder-console.mjs)
@@ -212,12 +232,14 @@ Founder console commands, constant-time token check, binding and snapshot compil
 
 _57 lines · runs from a command · tested by sovereign-founder-console.test.mjs_
 
+Rules for a private console on the founder's own machine.
+
 - `SOVEREIGN_FOUNDER_CONSOLE_VERSION` (line 4) = "uberbond.sovereign-founder-console.v1.2".
 - `FOUNDER_CONSOLE_COMMANDS` (line 5) is a list: status, wake, pause, resume, verify, doctor.
-- `constantTimeTokenEqual(expected, supplied)` (line 10): Constant time token equal (5 lines, pure calculation).
-- `compileFounderConsoleBinding({ host, token })` (line 16): Builds founder console binding. _Answers:_ FOUNDER_CONSOLE_BINDING_REFUSED, FOUNDER_CONSOLE_LOOPBACK_ONLY, FOUNDER_CONSOLE_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ non-loopback-founder-console-requires-strong-token.
-- `parseFounderConsoleInput(input)` (line 25): Parses founder console input. _Answers:_ FOUNDER_CONSOLE_INPUT_REFUSED, CONTROL_COMMAND, FOUNDER_INTENT. _Reason codes and errors:_ founder-command-required.
-- `compileFounderConsoleSnapshot({ autonomyStatus, continuation, verifiedChange, localPromotion, releaseRequest, runtimeReceipt, latestIntent })` (line 41): Builds founder console snapshot. _Answers:_ FOUNDER_CONSOLE_SNAPSHOT, NO_AUTONOMY_PULSE_RECORDED, QUEUED.
+- `constantTimeTokenEqual(expected, supplied)` (line 10): Compares two passwords without leaking by timing.
+- `compileFounderConsoleBinding({ host, token })` (line 16): Allows the console on the local machine without a password; any other address needs 32 characters. _Answers:_ FOUNDER_CONSOLE_BINDING_REFUSED, FOUNDER_CONSOLE_LOOPBACK_ONLY, FOUNDER_CONSOLE_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ non-loopback-founder-console-requires-strong-token.
+- `parseFounderConsoleInput(input)` (line 25): Turns a few words such as "go" or "stop" into a command; any other sentence is stored as an intention. _Answers:_ FOUNDER_CONSOLE_INPUT_REFUSED, CONTROL_COMMAND, FOUNDER_INTENT. _Reason codes and errors:_ founder-command-required.
+- `compileFounderConsoleSnapshot({ autonomyStatus, continuation, verifiedChange, localPromotion, releaseRequest, runtimeReceipt, latestIntent })` (line 41): Summarizes the receipt files that exist and leaves the rest empty. _Answers:_ FOUNDER_CONSOLE_SNAPSHOT, NO_AUTONOMY_PULSE_RECORDED, QUEUED.
 - Inner helpers: `zeroEffects`, `text`.
 
 ## [`src/sovereign-founder-private-gateway.mjs`](../../src/sovereign-founder-private-gateway.mjs)
@@ -227,10 +249,10 @@ Classifies private host and authorizes founder gateway via bearer token. **For:*
 _56 lines · runs from a command · tested by sovereign-founder-private-gateway.test.mjs_
 
 - `SOVEREIGN_FOUNDER_PRIVATE_GATEWAY_VERSION` (line 4) = "uberbond.sovereign-founder-private-gateway.v1".
-- `classifyFounderPrivateHost(value)` (line 9): Sorts into a class: founder private host.
-- `compileFounderPrivateGatewayBinding({ host, port, token })` (line 28): Builds founder private gateway binding. _Answers:_ LOOPBACK, FOUNDER_PRIVATE_GATEWAY_LOOPBACK_TEST_BINDING, FOUNDER_PRIVATE_GATEWAY_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ private-or-loopback-founder-gateway-host-required, valid-founder-private-gateway-port-required, founder-private-gateway-256-bit-token-required.
-- `founderGatewayTokenFromAuthorization(header)` (line 39): Founder gateway token from authorization (13 lines, pure calculation).
-- `founderGatewayAuthorized(expectedToken, authorizationHeader)` (line 53): _Uses:_ constantTimeTokenEqual.
+- `classifyFounderPrivateHost(value)` (line 9): Says whether an address is local, private or public.
+- `compileFounderPrivateGatewayBinding({ host, port, token })` (line 28): Allows only a local or private network address and a password of 32 characters. _Answers:_ LOOPBACK, FOUNDER_PRIVATE_GATEWAY_LOOPBACK_TEST_BINDING, FOUNDER_PRIVATE_GATEWAY_PRIVATE_NETWORK_AUTH_REQUIRED. _Reason codes and errors:_ private-or-loopback-founder-gateway-host-required, valid-founder-private-gateway-port-required, founder-private-gateway-256-bit-token-required.
+- `founderGatewayTokenFromAuthorization(header)` (line 39): Takes the password out of the request header.
+- `founderGatewayAuthorized(expectedToken, authorizationHeader)` (line 53): Accepts the password as a bearer token or as the basic login of user "founder". _Uses:_ constantTimeTokenEqual.
 - Inner helpers: `fail`, `cleanHost`.
 
 ## [`src/uberbond-command-center-normalizer.mjs`](../../src/uberbond-command-center-normalizer.mjs)
@@ -240,7 +262,7 @@ Normalizes command center status by mapping maturity/status names and rejoining 
 _57 lines · runs in the server or worker · tested by uberbond-command-center-normalizer.test.mjs_
 
 - `UBERBOND_COMMAND_CENTER_NORMALIZER_POLICY_VERSION` (line 4) = "uberbond-command-center-normalizer-1.0.1".
-- `normalizeUberBondCommandCenterStatus(status, { root })` (line 18): Cleans and checks uber bond command center status. _Gives back:_ model, configured, availabilityTruth.
+- `normalizeUberBondCommandCenterStatus(status, { root })` (line 18): Renames two count tables for the screen and adds model names from the candidate list. _Gives back:_ model, configured, availabilityTruth.
 - Inner helpers: `scalar`, `readFrontierRegistry`.
 
 ## [`src/uberbond-command-center-status.mjs`](../../src/uberbond-command-center-status.mjs)
@@ -251,7 +273,7 @@ _286 lines · runs in the server or worker · tested by uberbond-command-center-
 
 - `UBERBOND_COMMAND_CENTER_SCHEMA` (line 5) = "uberbond.command-center.v1".
 - `UBERBOND_COMMAND_CENTER_POLICY_VERSION` (line 6) = "uberbond-command-center-1.0.0".
-- `buildUberBondCommandCenterStatus({ root, now, runtime })` (line 220): Builds uber bond command center status. _Answers:_ UNAVAILABLE, AVAILABLE, PARTIAL_OBSERVABILITY. _Reason codes and errors:_ valid-now-required. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity.
+- `buildUberBondCommandCenterStatus({ root, now, runtime })` (line 220): Reads a fixed list of 17 report files and the built-in graph, and marks each file missing, stale or fresh. _Answers:_ UNAVAILABLE, AVAILABLE, PARTIAL_OBSERVABILITY. _Reason codes and errors:_ valid-now-required. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity.
 - `UBERBOND_COMMAND_CENTER_RECEIPTS` (line 285) is worked out when the module loads.
 - Inner helpers: `finite`, `scalar`, `timestamp`, `documentTimestamp`, `unique`, `fixedPath`, `pick`, `count`, `compactSummary`, `readJson`, `frontierRegistrySummary`, `genesisLedgerSummary`, `synapticPreview`, `runtimeTruth`.
 
@@ -269,6 +291,8 @@ Command center client script holding bearer only in page memory, never in storag
 
 _287 lines_
 
+The read-only graph screen. It needs the Vercel addresses.
+
 - When run: _Answers:_ INVALID_RESPONSE, AVAILABLE, INVALID, LOCKED. _Touches:_ the network.
 - Inner helpers: `$`, `esc`, `dash`, `short`, `clockTick`, `api`, `setConnection`, `authOpen`, `authClose`, `tone`, `metric`, `renderFeatureMetrics`, `renderGenesis`, `renderModels`, `renderCompute`, `renderMaintainer` (+12 more).
 
@@ -285,6 +309,8 @@ _31 lines · runs from a command_
 Founder console HTTP server: unauthenticated shell only, all data and control APIs need Bearer auth, uses model executor for dialogue. **For:** Server behind the founder console UI.
 
 _222 lines · runs from a command_
+
+A small private web server with status, chat with a local model, and wake, pause and resume through a control program on that machine.
 
 - When run: _Answers:_ QUEUED, FOUNDER_DIALOGUE_LOCAL_MODEL_NOT_ENABLED, FOUNDER_DIALOGUE_LOCAL_MODEL_REFUSED, FOUNDER_DIALOGUE_LOCAL_MODEL_NOT_READY, FOUNDER_DIALOGUE_CONTEXT_REFUSED, UNKNOWN, FOUNDER_CONSOLE_ORIGIN_REFUSED (+10 more). _Reason codes and errors:_ request-body-too-large, founder-dialogue-explicitly-disabled, founder-dialogue-requires-loopback-open-model-runtime, capability-does-not-create-authority, do-not-read-personal-civilization-vault, auth-required, valid-founder-console-port-required. _Uses:_ compileFounderConsoleBinding, compileFounderConsoleSnapshot, constantTimeTokenEqual, parseFounderConsoleInput, createModelExecutorFactory, mountFounderDialogueContext. _Touches:_ files (writes); another program; settings (UBERBOND_CONTROL_DIR, UBERBOND_PROMOTION_DIR, UBERBOND_AUTHORCTL, UBERBOND_FOUNDER_CONSOLE_HOST, UBERBOND_FOUNDER_CONSOLE_PORT (+7 more)).
 - Inner helpers: `json`, `runCtl`, `readJson`, `atomicJson`, `receiptTime`, `recentReceipts`, `latestIntent`, `dialogueReply`, `recentDialogueHistory`, `snapshot`, `authorized`, `validOrigin`, `bodyJson`, `queueIntent`, `dialogueConfig`, `runLocalDialogue`.
@@ -328,6 +354,8 @@ _48 lines · runs from a command_
 Playwright Chromium script rendering storefront pages at several viewport sizes into previews directory. **For:** visual QA screenshots of public UI.
 
 _17 lines · runs from a command · `npm run visual` · needs playwright_
+
+Takes screenshots of the shop and admin pages with scripts removed and fails on sideways scrolling.
 
 - When run: accepts `--no-sandbox`, `--disable-dev-shm-usage`. _Touches:_ files (writes).
 

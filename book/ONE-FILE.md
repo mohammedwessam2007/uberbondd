@@ -348,11 +348,11 @@ Every new chat used to rebuild UberBond from the last thing it saw. The Total Br
 
 ### How it works
 
-`uberbond-cognitive-graph.mjs` is a map of organs with typed links. `uberbond-cognitive-bus.mjs` passes events between them and `cognitive-event-journal.mjs` stores those events so they can be checked later. `lifetime-context-memory.mjs` sorts memory into layers and builds a small packet for a task. `npm run brain` prints the starting packet.
+`uberbond-cognitive-graph.mjs` is a map of organs with typed links. `uberbond-cognitive-bus.mjs` passes events between them and `cognitive-event-journal.mjs` stores those events so they can be checked later. `lifetime-context-memory.mjs` sorts memory into layers and builds a small packet for a task. `npm run brain` prints a short starting packet (counts and the first sentence of the mission).
 
 ### What is true today
 
-The brain command works. The graph describes the organs; it does not make them work together. Parts of the memory documents are dated and claim more than the code shows.
+The brain command works, but it currently prints none of the handoff's completed items or blockers (deep page). The graph describes the organs; it does not make them work together. Parts of the memory documents are dated and claim more than the code shows.
 
 ### What is left
 
@@ -482,11 +482,11 @@ Most brainstorming repeats what you already think. GENESIS forces distance: unus
 
 ### How it works
 
-`uber-genesis-foundry.mjs` holds the generators: a radar for new technology, a tool that extracts the new ability behind a release, a tournament, and artificial imagination. `genesis-mechanism-compiler.mjs` gives each mechanism a stable identity so the same idea in new words is not counted twice. `genesis-boundary-experiment.mjs` keeps "impossible" apart from "nobody has found a way yet". `genesis-evolution-deepening.mjs` makes harder judges as the ideas improve.
+`uber-genesis-foundry.mjs` holds the generators: a radar for new technology, a tool that extracts the new ability behind a release, a tournament, and artificial imagination. `genesis-mechanism-compiler.mjs` gives each mechanism a stable identity so the same idea in new words is not counted twice. `genesis-boundary-experiment.mjs` keeps "impossible" apart from "nobody has found a way yet". `genesis-evolution-deepening.mjs` changes the weights of the scoring judges over a few rounds, against a ranking you supply.
 
 ### What is true today
 
-Every generator is a set of rules that arranges inputs. None of them calls a model, so they give structure, not new thoughts. The registry marks its 275 ideas as implemented by hand; the audit found that this label is not evidence.
+Every generator is a set of rules that arranges inputs. None of them calls a model, so they give structure, not new thoughts. Ideas in the burst files were written by a person or an AI session and only checked and ranked here (deep page). The registry marks its 275 ideas as implemented by hand; the audit found that this label is not evidence.
 
 ### What is left
 
@@ -776,7 +776,7 @@ Use the best model only where it changes the answer. Let cheap models explore, s
 
 ### What is true today
 
-The code is connected to the server and tested. Savings were never measured. The famous 33,333x figure is circular: it compares the system with a price it chose itself. One paid test call was made in October, capped at a tenth of a cent, and no approval for it can be found.
+The code is connected to the server and tested. Savings were never measured. The famous 33,333x figure is circular: it compares the system with a price it chose itself. Several paid calls were made in October (tests and a small model contest), and their bills are in `docs/receipts`. Read the deep page for how the server can also make small paid test calls when it starts.
 
 ### What is left
 
@@ -828,7 +828,7 @@ Only worth it once there are hundreds of small judgements a day. Outreach replie
 
 ## OpenRouter and Open Model Universe
 
-Picks a model for each job and moves to another when one is full, while recording which model really answered.
+Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the deep page).
 
 **State:** part of others. Reuse it for any paid model call.
 
@@ -842,7 +842,7 @@ No single provider should be able to stop the work, and nobody should be able to
 
 ### What is true today
 
-Connected to the server and tested. It needs provider keys on the machine that runs it. Prices and model names in the code are from autumn 2026.
+Tested in parts. The website audit and UberSocket AI calls are refused today, because nothing passes them the spending admission value. Paid calls need provider keys on the machine that runs them. Prices and model names in the code are from autumn 2026.
 
 ### What is left
 
@@ -928,11 +928,11 @@ Work should continue while you sleep, without a worker ever getting more power t
 
 ### How it works
 
-`agent-autonomy-loop.mjs` splits a session into tasks; each worker inherits the same limits or tighter ones. `agent-code-change-contract.mjs` lists files that a worker may not touch, such as the tests that judge it. `agent-code-change-applier.mjs` checks that the file has not changed before editing. `agent-sandbox-verifier.mjs` runs the checks in isolation. `agent-mesh-cycle-receipts.mjs` records the start and end of each cycle, so a cycle that died is visible.
+`agent-autonomy-loop.mjs` splits a session into tasks; each worker inherits the same limits or tighter ones. `agent-code-change-contract.mjs` lists files that a worker may not touch, such as the tests that judge it. `agent-code-change-applier.mjs` checks that the file has not changed before editing. `agent-sandbox-verifier.mjs` runs a fixed list of checks, only in a folder that someone has stated is isolated; it does not create the isolation itself. `agent-mesh-cycle-receipts.mjs` records the start and end of each cycle, so a cycle that died is visible.
 
 ### What is true today
 
-Heavily built and tested, and reachable from the server and from commands. It took 266 commits. There is no record of it finishing a useful overnight task that reached main without help.
+Heavily built and tested. It is started from a command (`npm run mesh:tick`), and it is off unless switched on. The web server does not run it, and the one scheduled web call (on Vercel) starts no worker. As written, two AI workers cannot complete work through it; `deep.md` says why. It took 266 commits. There is no record of it finishing a useful overnight task that reached main without help.
 
 ### What is left
 
@@ -954,7 +954,7 @@ There are two routes. `cloud-agent-relay.mjs` stores tasks on the server; a work
 
 ### What is true today
 
-Tested. The connector's tools appear in this project's settings. The hosted route needs the server to be running.
+Tested. The connector's tools appear in this project's settings; they can take and answer tasks but not create them. The hosted route needs the server to be running with the relay switched on, which `render.yaml` does not do. The separate `relay/` folder is only a stand-in with no queue. See `deep.md`.
 
 ### What is left
 
@@ -998,7 +998,7 @@ Job descriptions for AI workers, and a planner that picks a squad for a mission.
 
 ### What is true today
 
-Tested with fake workers. Some of the tools in the arsenal are not installed on any machine.
+Tested with fake workers. Some of the tools in the arsenal are not installed on any machine. The model list in `config/avengers-arsenal.json` is empty, so no squad can be staffed as the repository stands.
 
 ### What is left
 
@@ -1742,11 +1742,11 @@ One look should tell you what is alive, what is stuck and the one or two things 
 
 ### How it works
 
-`founder-command-center.mjs` builds the report. `command-center-client-policy.mjs` keeps old data from looking live. `founder-exception-market.mjs` limits how many things may ask for your attention. `sovereign-founder-console.mjs` gives you commands behind a password check. The pages are in `public/`.
+`founder-command-center.mjs` builds the founder report. `uberbond-command-center-status.mjs` builds the status from report files. The pages are in `public/`. The admin page is the one with buttons that change things. A private console script gives commands on your own machine. See the deep page.
 
 ### What is true today
 
-It works when the server runs. There are several screens from different months, and each shows a different part.
+The admin page works with the server. The command center, ops and graph screens ask for addresses that exist only on Vercel; on the Node server they get "not found".
 
 ### What is left
 

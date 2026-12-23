@@ -12,10 +12,10 @@ _247 lines · runs in the server or worker · tested by cognitive-event-journal.
 
 - `COGNITIVE_EVENT_JOURNAL_POLICY_VERSION` (line 10) = "cognitive-event-journal-1.0.0".
 - `COGNITIVE_JOURNAL_ENTRY_SCHEMA` (line 11) = "uberbond.cognitive-journal-entry.v1".
-- `compileCognitiveJournalEntry({ compiledEvent, sequence, previousEntryDigest })` (line 83): Builds cognitive journal entry. _Answers:_ COGNITIVE_JOURNAL_ENTRY_COMPILED. _Reason codes and errors:_ positive-journal-sequence-required, previous-entry-digest-invalid, genesis-entry-must-not-have-previous-digest, non-genesis-entry-requires-previous-digest, compiled-cognitive-event-required, cognitive-event-object-required, canonical-cognitive-event-schema-required (+3 more).
-- `verifyCognitiveJournalEntries(entries)` (line 110): Checks cognitive journal entries. _Answers:_ COGNITIVE_EVENT_READY, COGNITIVE_JOURNAL_VERIFIED. _Reason codes and errors:_ bounded-journal-entry-list-required, journal-entry-object-required, journal-entry-schema-mismatch, journal-sequence-gap, journal-chain-broken, journal-entry-digest-mismatch, duplicate-cognitive-event (+7 more).
-- `readCognitiveJournal(journalPath)` (line 145): Reads cognitive journal. _Answers:_ COGNITIVE_JOURNAL_EMPTY, COGNITIVE_JOURNAL_READ. _Reason codes and errors:_ journal-path-required, regular-nonsymlink-journal-required, journal-size-limit-exceeded, journal-entry-limit-exceeded, journal-jsonl-parse-failed. _Touches:_ files (reads).
-- `appendCognitiveJournalEvent({ journalPath, compiledEvent })` (line 187): Adds cognitive journal event. _Answers:_ COGNITIVE_EVENT_JOURNALED. _Reason codes and errors:_ journal-path-required, journal-writer-lock-held, duplicate-cognitive-event, regular-nonsymlink-journal-required, compiled-cognitive-event-required, cognitive-event-object-required, canonical-cognitive-event-schema-required (+3 more). _Touches:_ files (writes).
+- `compileCognitiveJournalEntry({ compiledEvent, sequence, previousEntryDigest })` (line 83): Rechecks an event and numbers it, chaining it to the fingerprint of the entry before. _Answers:_ COGNITIVE_JOURNAL_ENTRY_COMPILED. _Reason codes and errors:_ positive-journal-sequence-required, previous-entry-digest-invalid, genesis-entry-must-not-have-previous-digest, non-genesis-entry-requires-previous-digest, compiled-cognitive-event-required, cognitive-event-object-required, canonical-cognitive-event-schema-required (+3 more).
+- `verifyCognitiveJournalEntries(entries)` (line 110): Refuses a list with a gap, a broken chain, a changed entry or a repeated event. _Answers:_ COGNITIVE_EVENT_READY, COGNITIVE_JOURNAL_VERIFIED. _Reason codes and errors:_ bounded-journal-entry-list-required, journal-entry-object-required, journal-entry-schema-mismatch, journal-sequence-gap, journal-chain-broken, journal-entry-digest-mismatch, duplicate-cognitive-event (+7 more).
+- `readCognitiveJournal(journalPath)` (line 145): Reads the line-per-entry file and verifies all of it; a missing file means empty. _Answers:_ COGNITIVE_JOURNAL_EMPTY, COGNITIVE_JOURNAL_READ. _Reason codes and errors:_ journal-path-required, regular-nonsymlink-journal-required, journal-size-limit-exceeded, journal-entry-limit-exceeded, journal-jsonl-parse-failed. _Touches:_ files (reads).
+- `appendCognitiveJournalEvent({ journalPath, compiledEvent })` (line 187): Under a lock file, verifies the journal and appends one new event to disk. _Answers:_ COGNITIVE_EVENT_JOURNALED. _Reason codes and errors:_ journal-path-required, journal-writer-lock-held, duplicate-cognitive-event, regular-nonsymlink-journal-required, compiled-cognitive-event-required, cognitive-event-object-required, canonical-cognitive-event-schema-required (+3 more). _Touches:_ files (writes).
 - Inner helpers: `zeroEffects`, `canonical`, `digest`, `fail`, `journalEntryPayload`, `validateCanonicalCompiledEvent`, `syncDirectory`.
 
 ## [`src/cognitive-journal-layered-store.mjs`](../../src/cognitive-journal-layered-store.mjs)
@@ -26,8 +26,8 @@ _38 lines · runs from a command · tested by cognitive-journal-layered-store.te
 
 - `COGNITIVE_JOURNAL_LAYERED_POLICY_VERSION` (line 6) = "cognitive-journal-layered-store-1.0.0".
 - `COGNITIVE_JOURNAL_LAYERED_SCHEMA` (line 7) = "uberbond.cognitive-journal-layered-store.v1".
-- `verifyCognitiveJournalTail({ archiveEntryCount, archiveTipDigest, tailEntries })` (line 14): Checks cognitive journal tail. _Answers:_ COGNITIVE_EVENT_READY, COGNITIVE_JOURNAL_TAIL_VERIFIED. _Reason codes and errors:_ valid-archive-entry-count-required, archive-tip-anchor-invalid, bounded-tail-entry-list-required, tail-entry-object-required, tail-entry-canonical-recompile-failed, tail-entry-chain-or-digest-mismatch. _Uses:_ compileCognitiveJournalEntry.
-- `compileLayeredCognitiveJournalStore({ manifest, segments, tailEntries })` (line 30): Builds layered cognitive journal store. _Answers:_ COGNITIVE_JOURNAL_LAYERED_STORE_READY. _Reason codes and errors:_ verified-archive-segments-required. _Uses:_ verifyCognitiveJournalSegments.
+- `verifyCognitiveJournalTail({ archiveEntryCount, archiveTipDigest, tailEntries })` (line 14): Checks that new entries continue the chain from the end of the archive. _Answers:_ COGNITIVE_EVENT_READY, COGNITIVE_JOURNAL_TAIL_VERIFIED. _Reason codes and errors:_ valid-archive-entry-count-required, archive-tip-anchor-invalid, bounded-tail-entry-list-required, tail-entry-object-required, tail-entry-canonical-recompile-failed, tail-entry-chain-or-digest-mismatch. _Uses:_ compileCognitiveJournalEntry.
+- `compileLayeredCognitiveJournalStore({ manifest, segments, tailEntries })` (line 30): Joins verified archive segments and the newer tail into one description. _Answers:_ COGNITIVE_JOURNAL_LAYERED_STORE_READY. _Reason codes and errors:_ verified-archive-segments-required. _Uses:_ verifyCognitiveJournalSegments.
 - Inner helpers: `zeroEffects`, `canonical`, `digest`, `fail`.
 
 ## [`src/cognitive-journal-segments.mjs`](../../src/cognitive-journal-segments.mjs)
@@ -39,8 +39,8 @@ _54 lines · runs from a command · tested by cognitive-journal-layered-store.te
 - `COGNITIVE_JOURNAL_SEGMENT_POLICY_VERSION` (line 5) = "cognitive-journal-segments-1.0.0".
 - `COGNITIVE_JOURNAL_SEGMENT_SCHEMA` (line 6) = "uberbond.cognitive-journal-segment.v1".
 - `COGNITIVE_JOURNAL_MANIFEST_SCHEMA` (line 7) = "uberbond.cognitive-journal-manifest.v1".
-- `compileCognitiveJournalSegments(entries, { segmentSize })` (line 16): Builds cognitive journal segments. _Answers:_ COGNITIVE_JOURNAL_SEGMENTS_COMPILED. _Reason codes and errors:_ verified-cognitive-journal-required, valid-segment-size-required. _Uses:_ verifyCognitiveJournalEntries.
-- `verifyCognitiveJournalSegments({ manifest, segments })` (line 34): Checks cognitive journal segments. _Answers:_ COGNITIVE_JOURNAL_SEGMENTS_VERIFIED. _Reason codes and errors:_ canonical-journal-manifest-required, manifest-segment-count-mismatch, journal-manifest-digest-mismatch, canonical-journal-segment-required, journal-segment-chain-broken, journal-segment-entry-count-mismatch, journal-segment-entries-digest-mismatch (+3 more). _Uses:_ verifyCognitiveJournalEntries.
+- `compileCognitiveJournalSegments(entries, { segmentSize })` (line 16): Cuts a verified journal into chained pieces (2,048 entries each by default) with a manifest. _Answers:_ COGNITIVE_JOURNAL_SEGMENTS_COMPILED. _Reason codes and errors:_ verified-cognitive-journal-required, valid-segment-size-required. _Uses:_ verifyCognitiveJournalEntries.
+- `verifyCognitiveJournalSegments({ manifest, segments })` (line 34): Checks every piece against the manifest and rebuilds the full journal. _Answers:_ COGNITIVE_JOURNAL_SEGMENTS_VERIFIED. _Reason codes and errors:_ canonical-journal-manifest-required, manifest-segment-count-mismatch, journal-manifest-digest-mismatch, canonical-journal-segment-required, journal-segment-chain-broken, journal-segment-entry-count-mismatch, journal-segment-entries-digest-mismatch (+3 more). _Uses:_ verifyCognitiveJournalEntries.
 - Inner helpers: `zeroEffects`, `canonical`, `digest`, `fail`, `segmentPayload`, `manifestPayload`.
 
 ## [`src/knowledge-labyrinth-ubergraph.mjs`](../../src/knowledge-labyrinth-ubergraph.mjs)
@@ -61,9 +61,9 @@ Compiles lifetime memory index over episodic, semantic, economic, Wessam, reposi
 _255 lines · runs from a command · tested by lifetime-context-memory.test.mjs_
 
 - `LIFETIME_CONTEXT_VERSION` (line 4) = "uberbond-lifetime-context-1.0.1".
-- `compileLifetimeMemoryIndex({ items, now })` (line 113): Builds lifetime memory index. _Answers:_ LIFETIME_MEMORY_INDEX_COMPILED. _Reason codes and errors:_ bounded-memory-array-required, valid-now-required, supersession-cycle-prohibited.
-- `compileTaskContextPacket({ index, query, maxItems, allowedPrivacyClasses, includeSynthetic, now })` (line 168): Builds task context packet. _Answers:_ TASK_CONTEXT_PACKET_COMPILED. _Reason codes and errors:_ query-required, bounded-max-items-required, valid-privacy-classes-required, valid-now-required.
-- `compileMemoryHealthReceipt({ index, maxContradictions })` (line 235): Builds memory health receipt. _Answers:_ LIFETIME_MEMORY_HEALTHY, LIFETIME_MEMORY_REVIEW_REQUIRED.
+- `compileLifetimeMemoryIndex({ items, now })` (line 113): Checks memory items you pass in, records which replace which and lists contradictions still open. _Answers:_ LIFETIME_MEMORY_INDEX_COMPILED. _Reason codes and errors:_ bounded-memory-array-required, valid-now-required, supersession-cycle-prohibited.
+- `compileTaskContextPacket({ index, query, maxItems, allowedPrivacyClasses, includeSynthetic, now })` (line 168): Picks items for a question by shared words, confidence, importance, money weight and age. _Answers:_ TASK_CONTEXT_PACKET_COMPILED. _Reason codes and errors:_ query-required, bounded-max-items-required, valid-privacy-classes-required, valid-now-required.
+- `compileMemoryHealthReceipt({ index, maxContradictions })` (line 235): Says healthy only with no open contradictions, no missing source and no imagined item marked as observed. _Answers:_ LIFETIME_MEMORY_HEALTHY, LIFETIME_MEMORY_REVIEW_REQUIRED.
 - Inner helpers: `text`, `digest`, `fail`, `scoreRecency`, `lexicalOverlap`, `normalizeMemoryItem`, `indexDigest`, `validateIndex`, `findSupersessionCycle`.
 
 ## [`src/memory-truth-boundary.mjs`](../../src/memory-truth-boundary.mjs)
@@ -93,7 +93,7 @@ Compiles repository memory ingestion decisions under the ingestion law. **For:**
 _25 lines · runs from a command · tested by repository-memory-ingestion-law.test.mjs_
 
 - `REPOSITORY_MEMORY_INGESTION_LAW_VERSION` (line 3) = "uberbond.repository-memory-ingestion-law.v1".
-- `compileRepositoryMemoryIngestion(input)` (line 10): Builds repository memory ingestion. _Answers:_ REPOSITORY_MEMORY_INGESTION_BLOCKED, REPOSITORY_MEMORY_INGESTION_PACKET_READY. _Reason codes and errors:_ memory-observed-at-required, memory-provenance-required, memory-authority-class-required, memory-content-digest-required, repository-native-memory-body-ref-required, bounded-memory-relations-required, share-url-alone-is-not-durable-memory.
+- `compileRepositoryMemoryIngestion(input)` (line 10): Accepts new material only with a date, sources, a content fingerprint and a place in the repository; a share link alone is refused. _Answers:_ REPOSITORY_MEMORY_INGESTION_BLOCKED, REPOSITORY_MEMORY_INGESTION_PACKET_READY. _Reason codes and errors:_ memory-observed-at-required, memory-provenance-required, memory-authority-class-required, memory-content-digest-required, repository-native-memory-body-ref-required, bounded-memory-relations-required, share-url-alone-is-not-durable-memory.
 - Inner helpers: `text`, `bounded`, `envelope`.
 
 ## [`src/uberbond-atlas-stream-writer.mjs`](../../src/uberbond-atlas-stream-writer.mjs)
@@ -116,10 +116,10 @@ _471 lines · runs from a command · tested by perpetual-frontier-genesis.test.m
 - `MEMORY_V2_REQUIRED_PATHS` (line 10) is a list: docs/UBERBOND_MASTER_MEMORY.md, artifacts/uberbond-memory-index.json.
 - `SUPPORTED_BOOTSTRAP_SCHEMAS` (line 24) is a list: uberbond-bootstrap-1.0.0, uberbond-bootstrap-1.1.0, uberbond-bootstrap-1.2.0. Adding a version here is a decision that the packet builder understands that schema, not a formality. An unknown schema fails closed on purpose: a bootstrap this code cannot read is not a bootstrap it should half-read.
 - `requiresMemoryV2(schemaVersion)` (line 40): Whether a schema carries the memory-v2 requirements. These were written as ' '1.1.0'' in three places, which made a version bump a way to switch off validation without deleting it: at 1.2.0 the memory index stopped being checked at all, the required memory paths stopped being required, and nothing said so. A requirement introduced by a schema belongs to every schema after it, so the test is against the one version t…
-- `validateUberBondMemoryIndex(memoryIndex)` (line 203): Checks uber bond memory index. _Answers:_ OWNER_RECALLED_UNRESOLVED, PROJECT_MEMORY_READY. _Reason codes and errors:_ memory-index-object-required, unsupported-memory-index-schema, memory-index-project-must-be-uberbond, memory-index-generated-at-required, memory-index-purpose-required, memory-index-truth-rule-required, complete-final-goal-required (+14 more).
-- `validateUberBondBootstrap(bootstrap)` (line 290): Checks uber bond bootstrap. _Reason codes and errors:_ bootstrap-object-required, unsupported-bootstrap-schema, project-must-be-uberbond, objective-required, generated-at-required, bounded-canon-pointer-array-required, bounded-goal-array-required (+11 more).
-- `compileUberBondProjectContext({ bootstrap, memoryIndex, sourceCommit, availablePaths, now })` (line 368): Builds uber bond project context. _Answers:_ PROJECT_CONTEXT_READY. _Reason codes and errors:_ valid-source-commit-required, valid-now-required, bounded-available-paths-array-required, required-canon-path-missing, valid-memory-index-required, bootstrap-memory-product-family-mismatch.
-- `compileUberBondHandoff({ projectContext, activeMission, completed, blockers, nextActions })` (line 445): Builds uber bond handoff. _Answers:_ DURABLE_HANDOFF_READY. _Reason codes and errors:_ valid-project-context-required, active-mission-required, bounded-handoff-arrays-required.
+- `validateUberBondMemoryIndex(memoryIndex)` (line 203): Checks the memory index's required parts and status words and refuses secret-looking content. _Answers:_ OWNER_RECALLED_UNRESOLVED, PROJECT_MEMORY_READY. _Reason codes and errors:_ memory-index-object-required, unsupported-memory-index-schema, memory-index-project-must-be-uberbond, memory-index-generated-at-required, memory-index-purpose-required, memory-index-truth-rule-required, complete-final-goal-required (+14 more).
+- `validateUberBondBootstrap(bootstrap)` (line 290): Checks the startup file and refuses an unknown schema version or missing memory paths. _Reason codes and errors:_ bootstrap-object-required, unsupported-bootstrap-schema, project-must-be-uberbond, objective-required, generated-at-required, bounded-canon-pointer-array-required, bounded-goal-array-required (+11 more).
+- `compileUberBondProjectContext({ bootstrap, memoryIndex, sourceCommit, availablePaths, now })` (line 368): Requires the canon files to exist and builds the project context with a fingerprint. _Answers:_ PROJECT_CONTEXT_READY. _Reason codes and errors:_ valid-source-commit-required, valid-now-required, bounded-available-paths-array-required, required-canon-path-missing, valid-memory-index-required, bootstrap-memory-product-family-mismatch.
+- `compileUberBondHandoff({ projectContext, activeMission, completed, blockers, nextActions })` (line 445): Builds a handoff record from a mission and lists; it does not write a file. _Answers:_ DURABLE_HANDOFF_READY. _Reason codes and errors:_ valid-project-context-required, active-mission-required, bounded-handoff-arrays-required.
 - Inner helpers: `clone`, `text`, `iso`, `digest`, `uniqueStrings`, `inspectSecrets`, `fail`, `normalizeFinalGoal`, `normalizeInitiatives`, `normalizeSourceBasis`, `normalizeHistoricalSnapshots`, `normalizeUnresolvedNames`.
 
 ## [`src/uberbond-cognitive-adapters.mjs`](../../src/uberbond-cognitive-adapters.mjs)
@@ -129,12 +129,12 @@ Converts Gamechanger, GENESIS, Capability Genome, self-maintenance and commercia
 _134 lines · runs from a command · tested by uberbond-cognitive-adapters.test.mjs_
 
 - `UBERBOND_COGNITIVE_ADAPTER_POLICY_VERSION` (line 3) = "uberbond-cognitive-adapters-1.1.0".
-- `eventFromGamechangerArtifact(artifact, { ref })` (line 21): _Answers:_ GAMECHANGER_CANDIDATE, FRONTIER_BATCH, RESEARCH_ASSET. _Reason codes and errors:_ artifact:gamechanger-mesh-latest. _Uses:_ compileCognitiveEvent.
-- `eventFromGenesisArtifact(artifact, { ref })` (line 37): _Answers:_ GENESIS_HYPOTHESIS, GENESIS_BATCH, RESEARCH_ASSET. _Uses:_ compileCognitiveEvent.
-- `eventFromCapabilityGenomeResult(result, { ref })` (line 54): _Answers:_ CAPABILITY_GAP, CAPABILITY_CANDIDATE, CAPABILITY_BATCH, VERIFIED_CURRENT, RESEARCH_ASSET. _Uses:_ compileCognitiveEvent.
-- `eventFromSelfMaintenanceResult(result, { ref })` (line 78): _Answers:_ VERIFICATION_RESULT, ENGINEERING_CYCLE, VERIFIED_CURRENT, RESEARCH_ASSET. _Reason codes and errors:_ self-maintainer. _Uses:_ compileCognitiveEvent.
-- `eventFromCommercialOutcome(outcome, { ref })` (line 94): _Answers:_ COMMERCIAL_OUTCOME. _Uses:_ compileCognitiveEvent.
-- `compileCognitiveEventsFromArtifacts({ gamechanger, genesis, capabilityGenome, selfMaintenance, commercialOutcome, refs })` (line 110): Builds cognitive events from artifacts. _Answers:_ COGNITIVE_ARTIFACT_EVENTS_READY, COGNITIVE_ARTIFACT_EVENT_REJECTED.
+- `eventFromGamechangerArtifact(artifact, { ref })` (line 21): Turns the news scan's counts into one "frontier candidates" message. _Answers:_ GAMECHANGER_CANDIDATE, FRONTIER_BATCH, RESEARCH_ASSET. _Reason codes and errors:_ artifact:gamechanger-mesh-latest. _Uses:_ compileCognitiveEvent.
+- `eventFromGenesisArtifact(artifact, { ref })` (line 37): Turns the GENESIS run's counts into one "hypothesis" message. _Answers:_ GENESIS_HYPOTHESIS, GENESIS_BATCH, RESEARCH_ASSET. _Uses:_ compileCognitiveEvent.
+- `eventFromCapabilityGenomeResult(result, { ref })` (line 54): Sends a "capability gap" or "capability candidate" message depending on the status. _Answers:_ CAPABILITY_GAP, CAPABILITY_CANDIDATE, CAPABILITY_BATCH, VERIFIED_CURRENT, RESEARCH_ASSET. _Uses:_ compileCognitiveEvent.
+- `eventFromSelfMaintenanceResult(result, { ref })` (line 78): Sends "verified" after a good self-maintenance run and "blocker" otherwise. _Answers:_ VERIFICATION_RESULT, ENGINEERING_CYCLE, VERIFIED_CURRENT, RESEARCH_ASSET. _Reason codes and errors:_ self-maintainer. _Uses:_ compileCognitiveEvent.
+- `eventFromCommercialOutcome(outcome, { ref })` (line 94): Turns a commercial result you pass into a message, marked verified unless you say otherwise. _Answers:_ COMMERCIAL_OUTCOME. _Uses:_ compileCognitiveEvent.
+- `compileCognitiveEventsFromArtifacts({ gamechanger, genesis, capabilityGenome, selfMaintenance, commercialOutcome, refs })` (line 110): Builds all of those messages from whichever results are given. _Answers:_ COGNITIVE_ARTIFACT_EVENTS_READY, COGNITIVE_ARTIFACT_EVENT_REJECTED.
 - Inner helpers: `text`, `integer`, `stamp`, `artifactRef`.
 
 ## [`src/uberbond-cognitive-bus.mjs`](../../src/uberbond-cognitive-bus.mjs)
@@ -145,9 +145,9 @@ _237 lines · runs in the server or worker · tested by connectome-autopoiesis.t
 
 - `UBERBOND_COGNITIVE_EVENT_SCHEMA` (line 6) = "uberbond.cognitive-event.v1".
 - `UBERBOND_COGNITIVE_BUS_POLICY_VERSION` (line 7) = "uberbond-cognitive-bus-1.4.0".
-- `compileCognitiveEvent({ kind, sourceNodeId, subjectType, subjectId, summary, evidenceRefs, payloadRef, truthClass, observedAt, parentEventIds })` (line 105): Builds cognitive event. _Answers:_ COGNITIVE_EVENT_READY. _Reason codes and errors:_ recognized-event-kind-required, known-source-node-required, subject-and-summary-required, bounded-evidence-refs-required, bounded-parent-events-required, truth-class-and-observed-at-required. _Uses:_ compileUberBondCognitiveGraph.
-- `routeCognitiveEvent({ graph, compiledEvent })` (line 162): _Answers:_ COGNITIVE_EVENT_ROUTED, COGNITIVE_EVENT_NO_ROUTE. _Reason codes and errors:_ valid-cognitive-graph-required, compiled-cognitive-event-required.
-- `compileClosedLoopActivation({ events, graph })` (line 197): Builds closed loop activation. _Answers:_ COGNITIVE_CYCLE_COMPILED. _Reason codes and errors:_ bounded-event-list-required, connectome-autopoiesis-event-invalid, connectome-autopoiesis-route-invalid. _Uses:_ compileConnectomeAutopoiesis.
+- `compileCognitiveEvent({ kind, sourceNodeId, subjectType, subjectId, summary, evidenceRefs, payloadRef, truthClass, observedAt, parentEventIds })` (line 105): Accepts a message of a known kind from a known organ and gives it an id from its content. _Answers:_ COGNITIVE_EVENT_READY. _Reason codes and errors:_ recognized-event-kind-required, known-source-node-required, subject-and-summary-required, bounded-evidence-refs-required, bounded-parent-events-required, truth-class-and-observed-at-required. _Uses:_ compileUberBondCognitiveGraph.
+- `routeCognitiveEvent({ graph, compiledEvent })` (line 162): Names which organs should notice the message; it runs nothing. _Answers:_ COGNITIVE_EVENT_ROUTED, COGNITIVE_EVENT_NO_ROUTE. _Reason codes and errors:_ valid-cognitive-graph-required, compiled-cognitive-event-required.
+- `compileClosedLoopActivation({ events, graph })` (line 197): Routes a list of messages, adds one about gaps in the graph and counts how often each organ is woken. _Answers:_ COGNITIVE_CYCLE_COMPILED. _Reason codes and errors:_ bounded-event-list-required, connectome-autopoiesis-event-invalid, connectome-autopoiesis-route-invalid. _Uses:_ compileConnectomeAutopoiesis.
 - `UBERBOND_COGNITIVE_EVENT_KINDS` (line 236) is a list of 1.
 - Inner helpers: `zeroEffects`, `text`, `hash`, `timestamp`, `list`, `fail`.
 
@@ -159,9 +159,9 @@ _266 lines · runs in the server or worker · tested by connectome-autopoiesis.t
 
 - `UBERBOND_COGNITIVE_GRAPH_SCHEMA` (line 4) = "uberbond.cognitive-graph.v1".
 - `UBERBOND_COGNITIVE_GRAPH_POLICY_VERSION` (line 5) = "uberbond-cognitive-graph-1.2.0".
-- `compileUberBondCognitiveGraph({ extraNodes, extraEdges })` (line 170): Builds uber bond cognitive graph. _Answers:_ COGNITIVE_GRAPH_INVALID, COGNITIVE_GRAPH_READY. _Reason codes and errors:_ invalid-node, invalid-edge.
+- `compileUberBondCognitiveGraph({ extraNodes, extraEdges })` (line 170): Checks the typed-in list of organs and links and returns it with a fingerprint. _Answers:_ COGNITIVE_GRAPH_INVALID, COGNITIVE_GRAPH_READY. _Reason codes and errors:_ invalid-node, invalid-edge.
 - `reachableNodes({ graph, startNodeId, maxDepth })` (line 212): Reachable nodes (23 lines, pure calculation).
-- `cognitiveGraphIntegrity(graph)` (line 236): _Answers:_ COGNITIVE_GRAPH_DISCONNECTED, COGNITIVE_GRAPH_INTEGRITY_PASS. _Reason codes and errors:_ valid-cognitive-graph-required, orphan-nodes, world-sensing-cannot-reach-all-organs, organs-without-learning-return-path.
+- `cognitiveGraphIntegrity(graph)` (line 236): Reports organs that are unconnected, unreachable or with no path back to economic memory. _Answers:_ COGNITIVE_GRAPH_DISCONNECTED, COGNITIVE_GRAPH_INTEGRITY_PASS. _Reason codes and errors:_ valid-cognitive-graph-required, orphan-nodes, world-sensing-cannot-reach-all-organs, organs-without-learning-return-path.
 - `UBERBOND_CORE_COGNITIVE_NODES` (line 264) is worked out when the module loads.
 - `UBERBOND_CORE_COGNITIVE_EDGES` (line 265) is worked out when the module loads.
 - Inner helpers: `zeroEffects`, `hash`, `text`, `normalizeNode`, `normalizeEdge`.
@@ -175,8 +175,8 @@ _231 lines · runs from a command · tested by uberbond-feature-atom-atlas.test.
 - `UBERBOND_FEATURE_ATOM_ATLAS_SCHEMA` (line 7) = "uberbond.feature-atom-atlas.v1".
 - `UBERBOND_FEATURE_ATOM_ATLAS_POLICY_VERSION` (line 8) = "uberbond-feature-atom-atlas-1.1.0".
 - `deriveExportedFeatureSymbols(sourceText)` (line 21): Works out exported feature symbols.
-- `buildUberBondFeatureAtomAtlas({ root, featureGenome })` (line 163): Builds uber bond feature atom atlas. _Answers:_ FEATURE_ATOM_ATLAS_BLOCKED, FEATURE_ATOM_ATLAS_INVALID, NO_LEDGER_EVIDENCE, FEATURE_ATOM_ATLAS_READY. _Reason codes and errors:_ valid-feature-genome-required.
-- `queryFeatureAtomAtlas(atlas, { text, classes, organs, limit })` (line 217): _Answers:_ FEATURE_ATLAS_QUERY_BLOCKED, FEATURE_ATLAS_QUERY_COMPLETE. _Reason codes and errors:_ valid-atlas-required.
+- `buildUberBondFeatureAtomAtlas({ root, featureGenome })` (line 163): Lists exported names, commands, ideas, capabilities, gates and memory items as searchable records. _Answers:_ FEATURE_ATOM_ATLAS_BLOCKED, FEATURE_ATOM_ATLAS_INVALID, NO_LEDGER_EVIDENCE, FEATURE_ATOM_ATLAS_READY. _Reason codes and errors:_ valid-feature-genome-required.
+- `queryFeatureAtomAtlas(atlas, { text, classes, organs, limit })` (line 217): Returns records that contain the search text within the chosen kinds. _Answers:_ FEATURE_ATLAS_QUERY_BLOCKED, FEATURE_ATLAS_QUERY_COMPLETE. _Reason codes and errors:_ valid-atlas-required.
 - Inner helpers: `zeroEffects`, `stable`, `digest`, `clean`, `safeRead`, `safeJson`, `sourceFeatureAtoms`, `genesisIdeaAtoms`, `operatorAtoms`, `readinessAtoms`, `gateAtoms`, `totalBrainAtoms`, `donorAtoms`.
 
 ## [`src/uberbond-feature-genome.mjs`](../../src/uberbond-feature-genome.mjs)
@@ -188,10 +188,10 @@ _270 lines · runs from a command · tested by uberbond-feature-genome.test.mjs_
 - `UBERBOND_FEATURE_GENOME_SCHEMA` (line 7) = "uberbond.feature-genome.v1".
 - `UBERBOND_FEATURE_GENOME_POLICY_VERSION` (line 8) = "uberbond-feature-genome-1.1.0".
 - `FEATURE_FAMILIES` (line 13) is a list of 21: sovereignty-governance, truth-evidence, autonomy-agent-mesh, context-memory, frontier-intelligence, business-opportunity-economics, capability-market, model-intelligence, compute-sovereignty, adversarial-problem-solving (+11 more).
-- `classifyFeaturePath(relativePath)` (line 70): Sorts into a class: feature path. _Answers:_ FALLBACK_REQUIRES_SEMANTIC_REVIEW, HIGH_FILENAME_SIGNAL, LOW_FILENAME_SIGNAL.
+- `classifyFeaturePath(relativePath)` (line 70): Guesses a file's family from words in its path. _Answers:_ FALLBACK_REQUIRES_SEMANTIC_REVIEW, HIGH_FILENAME_SIGNAL, LOW_FILENAME_SIGNAL.
 - `deriveModuleEdgesFromText(fromPath, sourceText, fileSet)` (line 102): Works out module edges from text.
-- `buildUberBondFeatureGenome({ root, sourceRevision })` (line 134): Builds uber bond feature genome. _Answers:_ FEATURE_GENOME_BLOCKED, UNKNOWN, FEATURE_GENOME_COMPLETE_WITH_SEMANTIC_REVIEW_QUEUE, FEATURE_GENOME_COMPLETE. _Reason codes and errors:_ cognitive-graph-required, general-runtime. _Uses:_ compileUberBondCognitiveGraph. _Touches:_ files (reads).
-- `validateUberBondFeatureGenome(genome)` (line 250): Checks uber bond feature genome. _Answers:_ FEATURE_GENOME_INVALID, FEATURE_GENOME_INTEGRITY_PASS. _Reason codes and errors:_ valid-feature-genome-required, artifact-count-mismatch, unique-artifact-id-required, dependency-edge-endpoint-missing, canon-evidence-surfaces-required.
+- `buildUberBondFeatureGenome({ root, sourceRevision })` (line 134): Walks the repository, classifies each file and reads its import lines. _Answers:_ FEATURE_GENOME_BLOCKED, UNKNOWN, FEATURE_GENOME_COMPLETE_WITH_SEMANTIC_REVIEW_QUEUE, FEATURE_GENOME_COMPLETE. _Reason codes and errors:_ cognitive-graph-required, general-runtime. _Uses:_ compileUberBondCognitiveGraph. _Touches:_ files (reads).
+- `validateUberBondFeatureGenome(genome)` (line 250): Checks counts, unique ids and that each import link has both ends. _Answers:_ FEATURE_GENOME_INVALID, FEATURE_GENOME_INTEGRITY_PASS. _Reason codes and errors:_ valid-feature-genome-required, artifact-count-mismatch, unique-artifact-id-required, dependency-edge-endpoint-missing, canon-evidence-surfaces-required.
 - Inner helpers: `zeroEffects`, `stable`, `digest`, `normalizeRel`, `fileKind`, `walk`, `resolveImportTarget`, `safeJson`, `collectStringLeaves`.
 
 ## [`src/uberbond-memory-reconciliation.mjs`](../../src/uberbond-memory-reconciliation.mjs)
@@ -201,7 +201,7 @@ Applies memory reconciliation overlays to UberBond memory. **For:** reconcile co
 _141 lines · runs from a command · tested by uberbond-memory-reconciliation.test.mjs_
 
 - `UBERBOND_MEMORY_RECONCILIATION_POLICY_VERSION` (line 3) = "uberbond-memory-reconciliation-1.0.0".
-- `applyUberBondMemoryReconciliation({ memoryIndex, reconciliation })` (line 50): Applies uber bond memory reconciliation. _Answers:_ MEMORY_RECONCILED. _Reason codes and errors:_ memory-index-object-required, memory-reconciliation-object-required, unsupported-memory-reconciliation-schema, memory-reconciliation-project-must-be-uberbond, memory-named-initiatives-required, replacement-initiatives-required, append-initiatives-required (+10 more).
+- `applyUberBondMemoryReconciliation({ memoryIndex, reconciliation })` (line 50): Applies the correction file to the memory index by replacing and adding entries, refusing name clashes. _Answers:_ MEMORY_RECONCILED. _Reason codes and errors:_ memory-index-object-required, memory-reconciliation-object-required, unsupported-memory-reconciliation-schema, memory-reconciliation-project-must-be-uberbond, memory-named-initiatives-required, replacement-initiatives-required, append-initiatives-required (+10 more).
 - Inner helpers: `clone`, `text`, `digest`, `fail`, `validInitiative`, `validSource`.
 
 ## [`src/uberbond-metacognitive-synthesis.mjs`](../../src/uberbond-metacognitive-synthesis.mjs)
@@ -211,7 +211,7 @@ Synthesizes metacognition from frontier genesis, mechanism lab and final frontie
 _398 lines · runs from a command · tested by uberbond-metacognitive-synthesis.test.mjs_
 
 - `UBERBOND_METACOGNITIVE_SYNTHESIS_POLICY_VERSION` (line 17) = "uberbond-metacognitive-synthesis-1.1.0".
-- `synthesizeUberBondMetacognition({ featureGenome, featureAtomAtlas, genesisEvolution, genesisOntology, eventHorizon, capabilityGenome, frontierModelTeam, computeSovereignty, date, sy…)` (line 240): _Answers:_ CURRENT_CHAMPION, HYPOTHESIS, UBERBOND_METACOGNITIVE_SYNTHESIS_READY, UNKNOWN_UNTIL_EXTERNAL_BUYER_EVIDENCE, COLLECTION_NOT_AUTHORIZED_BY_THIS_SPEC. _Reason codes and errors:_ valid-feature-genome-required, feature-atom-atlas-must-match-feature-genome, event-horizon-economic-genes-required, valid-date-required, unknown-agenda-failed. _Uses:_ buildUnknownUnknownAgenda, recombineMechanismAtoms, redTeamMechanismCandidate, buildBlindnessLedger, runInformationGainMarket, launchAntiLocalMaximum, detectMissingLaw (+4 more).
+- `synthesizeUberBondMetacognition({ featureGenome, featureAtomAtlas, genesisEvolution, genesisOntology, eventHorizon, capabilityGenome, frontierModelTeam, computeSovereignty, date, sy…)` (line 240): From the genome and scoring data, produces template questions about gaps and idea recombinations, with no model. _Answers:_ CURRENT_CHAMPION, HYPOTHESIS, UBERBOND_METACOGNITIVE_SYNTHESIS_READY, UNKNOWN_UNTIL_EXTERNAL_BUYER_EVIDENCE, COLLECTION_NOT_AUTHORIZED_BY_THIS_SPEC. _Reason codes and errors:_ valid-feature-genome-required, feature-atom-atlas-must-match-feature-genome, event-horizon-economic-genes-required, valid-date-required, unknown-agenda-failed. _Uses:_ buildUnknownUnknownAgenda, recombineMechanismAtoms, redTeamMechanismCandidate, buildBlindnessLedger, runInformationGainMarket, launchAntiLocalMaximum, detectMissingLaw (+4 more).
 - Inner helpers: `zeroEffects`, `text`, `list`, `number`, `stable`, `digest`, `envelope`, `fail`, `featureBlindSpots`, `featureAtomPressure`, `computePressure`, `gatedQuestions`, `readinessAnomalies`, `genesisObservations`, `compileEconomicGeneAtoms`, `featureFamilyBlindness` (+2 more).
 
 ## [`src/uberbond-repository-deep-atlas-growth-safe.mjs`](../../src/uberbond-repository-deep-atlas-growth-safe.mjs)
@@ -233,8 +233,8 @@ Streams redacted atlas JSON in bounded chunks avoiding split surrogates and cros
 _111 lines · nothing starts it yet · tested by uberbond-repository-deep-atlas-persistence.test.mjs_
 
 - `redactedAtlasJsonTokens(value)` (line 16): Never materialize the entire atlas as one V8 string. Sanitize complete string leaves before JSON escaping to avoid cross-chunk credential leaks. _Reason codes and errors:_ Atlas persistence leaf exceeds bounded size, Atlas persistence root must be JSON serializable, Cyclic atlas persistence value, Custom toJSON hooks refused in atlas persistence, Atlas persistence array getters refused, Atlas persistence getters refused. _Uses:_ SECRET_KEY_PATTERN, redactSecrets.
-- `boundedRedactedAtlasJsonChunks(value, maxChunkChars)` (line 75): _Reason codes and errors:_ Invalid chunk size.
-- `persistRedactedAtlasJson({ value, output })` (line 99): Saves redacted atlas json. _Reason codes and errors:_ Atlas output path required. _Touches:_ files (writes).
+- `boundedRedactedAtlasJsonChunks(value, maxChunkChars)` (line 75): Writes a large result in pieces with secret-looking values blanked. _Reason codes and errors:_ Invalid chunk size.
+- `persistRedactedAtlasJson({ value, output })` (line 99): Streams those pieces to a temporary file and renames it into place. _Reason codes and errors:_ Atlas output path required. _Touches:_ files (writes).
 
 ## [`src/uberbond-repository-deep-atlas.mjs`](../../src/uberbond-repository-deep-atlas.mjs)
 
@@ -245,17 +245,6 @@ _341 lines · runs from a command · tested by uberbond-repository-deep-atlas-gr
 - `UBERBOND_REPOSITORY_DEEP_ATLAS_SCHEMA` (line 7) = "uberbond.repository-deep-atlas.v1".
 - `UBERBOND_REPOSITORY_DEEP_ATLAS_POLICY_VERSION` (line 8) = "uberbond-repository-deep-atlas-1.3.0".
 - `digestRepositoryDeepAtlas(value)` (line 33): Canonical hash encoding must not materialize the complete serialized atlas. Large research corpora can exceed V8's maximum single-string length even when individual source files and JSON values are valid. Stream the same stable JSON byte sequence into SHA-256 using bounded chunks, without changing IDs. _Reason codes and errors:_ Non-JSON value cannot be the canonical digest root, Cyclic value cannot be canonically hashed, Custom toJSON hooks are refused during canonical hashing.
-- `buildUberBondRepositoryDeepAtlas({ root, featureGenome })` (line 248): Builds uber bond repository deep atlas. _Answers:_ REPOSITORY_DEEP_ATLAS_BLOCKED, ARTIFACT_ONLY_NON_TEXT_OR_UNSUPPORTED, PARSED_TEXT, REPOSITORY_DEEP_ATLAS_INCOMPLETE, REPOSITORY_DEEP_ATLAS_TRUNCATED, REPOSITORY_DEEP_ATLAS_TEXT_COVERAGE_GAP, REPOSITORY_DEEP_ATLAS_COMPLETE. _Reason codes and errors:_ valid-feature-genome-required, not-file, binary-or-nul-content.
-- `queryRepositoryDeepAtlas(atlas, { text, classes, sourcePaths, limit })` (line 327): _Answers:_ REPOSITORY_DEEP_ATLAS_QUERY_BLOCKED, REPOSITORY_DEEP_ATLAS_QUERY_COMPLETE. _Reason codes and errors:_ valid-deep-atlas-required.
+- `buildUberBondRepositoryDeepAtlas({ root, featureGenome })` (line 248): Splits text files into numbered chunks and declarations and records what was not covered. _Answers:_ REPOSITORY_DEEP_ATLAS_BLOCKED, ARTIFACT_ONLY_NON_TEXT_OR_UNSUPPORTED, PARSED_TEXT, REPOSITORY_DEEP_ATLAS_INCOMPLETE, REPOSITORY_DEEP_ATLAS_TRUNCATED, REPOSITORY_DEEP_ATLAS_TEXT_COVERAGE_GAP, REPOSITORY_DEEP_ATLAS_COMPLETE. _Reason codes and errors:_ valid-feature-genome-required, not-file, binary-or-nul-content.
+- `queryRepositoryDeepAtlas(atlas, { text, classes, sourcePaths, limit })` (line 327): Returns atlas records that match the text, kind or file. _Answers:_ REPOSITORY_DEEP_ATLAS_QUERY_BLOCKED, REPOSITORY_DEEP_ATLAS_QUERY_COMPLETE. _Reason codes and errors:_ valid-deep-atlas-required.
 - Inner helpers: `zeroEffects`, `digest`, `rawDigest`, `clean`, `normalizeRel`, `unique`, `detailId`, `lineNumberAt`, `isLikelyTextPath`, `safeText`, `addDetail`, `pushMatch`, `contentChunkDetails`, `codeDetails`, `markdownDetails`, `htmlDetails` (+3 more).
-
-## [`src/uberbond-synaptic-cycle-binding.mjs`](../../src/uberbond-synaptic-cycle-binding.mjs)
-
-Validates and augments cognitive cycles with the synaptic map. **For:** bind synaptic map to cognitive cycles.
-
-_59 lines · runs from a command · tested by uberbond-synaptic-cycle-binding.test.mjs_
-
-- `UBERBOND_SYNAPTIC_CYCLE_BINDING_POLICY_VERSION` (line 1) = "uberbond-synaptic-cycle-binding-1.0.0".
-- `validateSynapticCycleBinding({ featureGenome, synapticMap })` (line 6): Checks synaptic cycle binding. _Answers:_ SYNAPTIC_CYCLE_BINDING_REFUSED, SYNAPTIC_CYCLE_BINDING_READY. _Reason codes and errors:_ valid-feature-genome-required, valid-synaptic-map-required, feature-genome-digest-required, synaptic-map-feature-genome-digest-required, synaptic-map-must-match-feature-genome, synaptic-map-has-orphan-artifacts, synaptic-map-has-orphan-feature-atoms (+1 more).
-- `augmentCognitiveCycleWithSynapticMap({ receipt, featureGenome, synapticMap })` (line 28): _Answers:_ SYNAPTIC_CYCLE_AUGMENTATION_REFUSED. _Reason codes and errors:_ cognitive-cycle-receipt-required.
-- Inner helpers: `object`, `arrayCount`.

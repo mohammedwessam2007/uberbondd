@@ -10,7 +10,7 @@ Catch-all Vercel function for relay task subpaths (lease/result) returning fail-
 
 _10 lines · tested by vercel-relay-adapter.test.mjs_
 
-- `handler(req, res)` (line 3): _Answers:_ NOT_IMPLEMENTED. _Reason codes and errors:_ durable-queue-required, cloud-worker-not-deployed. _Uses:_ methodNotAllowed, responseBody, sendJson.
+- `handler(req, res)` (line 3): A stand-in web function that answers any task sub-address with "not implemented". _Answers:_ NOT_IMPLEMENTED. _Reason codes and errors:_ durable-queue-required, cloud-worker-not-deployed. _Uses:_ methodNotAllowed, responseBody, sendJson.
 
 ## [`src/agent-relay-adapter-factory.mjs`](../../src/agent-relay-adapter-factory.mjs)
 
@@ -31,7 +31,7 @@ HTTP handler over github-relay for poll/claim/submit, normalizing GitHub state c
 
 _298 lines · runs in the server or worker · tested by vercel-agent-relay.test.mjs_
 
-- `runtimeConfig(env)` (line 106): _Gives back:_ relayToken, githubToken, owner, repo, repositoryConfigured, githubConfigured, githubTimeoutMs. _Touches:_ settings (GITHUB_REPOSITORY, UBERBOND_RELAY_TOKEN, GITHUB_TOKEN, UBERBOND_RELAY_GITHUB_TIMEOUT_MS).
+- `runtimeConfig(env)` (line 106): Reads the relay token, GitHub token and repository name from settings; the handler answers "not configured" if any is missing. _Gives back:_ relayToken, githubToken, owner, repo, repositoryConfigured, githubConfigured, githubTimeoutMs. _Touches:_ settings (GITHUB_REPOSITORY, UBERBOND_RELAY_TOKEN, GITHUB_TOKEN, UBERBOND_RELAY_GITHUB_TIMEOUT_MS).
 - `createHandler(deps)` (line 207): Creates handler. _Answers:_ UNAUTHORIZED, READY, INVALID_ISSUE_NUMBER, UNKNOWN_OPERATION, METHOD_NOT_ALLOWED, RELAY_REQUEST_FAILED. _Uses:_ createGithubRelayTask, pollGithubRelayTasks, claimGithubRelayTask, heartbeatGithubRelayTask, submitGithubRelayResult, readGithubRelayTask.
 - Inner helpers: `requestError`, `assertBodySize`, `parseJsonBody`, `boundedInteger`, `safeEqual`, `sendJson`, `requestUrl`, `bearer`, `readBody`, `authFailure`, `githubClient`, `issueNumber`.
 
@@ -46,9 +46,9 @@ _289 lines · runs in the server or worker · tested by agent-relay.test.mjs_
 - `AGENT_RELAY_POLICY_VERSION` (line 10) = "agent-relay-1.1.0".
 - `RELAY_STATUSES` (line 11) is a list: READY_FOR_REVIEW, OPEN_REVIEW, ROUND_REVIEW, RESOLVED, ESCALATE_OWNER.
 - `compileAgentTask({ taskId, objective, originAgent, targetAgent, parentTask, contextRefs, evidenceRefs, constraints, forbiddenActions, requiredOutputs, acceptanceTests…)` (line 102): Prepare a task for an actual connected worker. The result is not evidence that any worker ran; execution remains NOT_RUN until a separate receipt is received from a real integration. Role-bound tasks are allowed to cross generic relay transports without losing their already-admitted employee identity. The relay does not grant or validate that role here; it only preserves the immutable binding fields so the canonical… _Answers:_ READY_FOR_REVIEW, NOT_RUN, LOCAL_PREPARATION, OWNER_REQUIRED. _Reason codes and errors:_ objective-required, origin-and-target-agents-required, required-outputs-needed, acceptance-tests-needed, evidence-reference-format-invalid, unknown-consequence-class.
-- `compileDisputePacket({ task, disagreements, evidenceRefs, maxRounds, arbiter, date })` (line 197): Builds dispute packet. _Answers:_ OPEN_REVIEW. _Reason codes and errors:_ valid-agent-task-required, disagreement-required, evidence-reference-format-invalid.
+- `compileDisputePacket({ task, disagreements, evidenceRefs, maxRounds, arbiter, date })` (line 197): Turns two assistants' disagreement about a task into a review packet with at most three rounds. _Answers:_ OPEN_REVIEW. _Reason codes and errors:_ valid-agent-task-required, disagreement-required, evidence-reference-format-invalid.
 - `resolveDisputeRound({ packet, outcome, rationale, evidenceRefs, date })` (line 237): A bounded arbitration step. Missing evidence or exhausted rounds escalate to the owner rather than creating an infinite agent debate. _Answers:_ RESOLVED, NOT_RUN, ESCALATE_OWNER, REVIEW_RECORDED_NOT_EXECUTED, OWNER_REQUIRED. _Reason codes and errors:_ valid-dispute-required, unknown-dispute-outcome, rationale-required, arbitration-evidence-required, dispute-round-limit-reached.
-- `logAgentRelayReceipt(store, type, detail)` (line 272): _Touches:_ the database (log).
+- `logAgentRelayReceipt(store, type, detail)` (line 272): Writes a short record of a task or dispute to the store's audit log. _Touches:_ the database (log).
 - Inner helpers: `timestamp`, `digest`, `text`, `strings`, `evidenceRefs`, `failed`, `normalizeBudget`, `preservedEmployeeRoleBinding`.
 
 ## [`src/chat-peer-envelope.mjs`](../../src/chat-peer-envelope.mjs)
@@ -58,7 +58,7 @@ Peer message schema and constructor for message/prompt/response/handoff/ack betw
 _12 lines · runs in the server or worker · tested by chat-peer-envelope.test.mjs_
 
 - `PEER_SCHEMA` (line 1) = "uberbond.peer.v1".
-- `makePeerMessage({ threadId, messageId, fromPeer, toPeer, body, replyTo, kind, createdAt })` (line 2): Makes peer message. _Reason codes and errors:_ kind-invalid, body-too-large.
+- `makePeerMessage({ threadId, messageId, fromPeer, toPeer, body, replyTo, kind, createdAt })` (line 2): Builds one message between two chats, checking names, kind and size, and marks it as giving no permission for outside effects. _Reason codes and errors:_ kind-invalid, body-too-large.
 
 ## [`src/chatgpt-relay-client.mjs`](../../src/chatgpt-relay-client.mjs)
 
@@ -69,7 +69,7 @@ Bounded ChatGPT to UberBond to Claude Code producer/reviewer client compiling on
 _257 lines · runs from a command · tested by chatgpt-relay-client.test.mjs_
 
 - `CHATGPT_RELAY_CLIENT_POLICY_VERSION` (line 11) = "chatgpt-relay-client-1.0.0".
-- `createChatgptRelayClient({ endpoint, bearerToken, fetchImpl, requestTimeoutMs, originAgent, targetAgent, sleep })` (line 106): Creates chatgpt relay client. _Answers:_ RESULT_RECEIVED, LOCAL_PREPARATION. _Reason codes and errors:_ valid-https-relay-endpoint-required, relay-bearer-token-required, fetch-implementation-required, valid-agent-identities-required, sleep-function-required, relay-request-too-large, relay-request-timeout (+15 more). _Uses:_ compileAgentTask, hasSecret, validResult. _Touches:_ the network.
+- `createChatgptRelayClient({ endpoint, bearerToken, fetchImpl, requestTimeoutMs, originAgent, targetAgent, sleep })` (line 106): Makes a web client that creates a task, reads it and waits for its result at an "/api/agent-relay" address over HTTPS. _Answers:_ RESULT_RECEIVED, LOCAL_PREPARATION. _Reason codes and errors:_ valid-https-relay-endpoint-required, relay-bearer-token-required, fetch-implementation-required, valid-agent-identities-required, sleep-function-required, relay-request-too-large, relay-request-timeout (+15 more). _Uses:_ compileAgentTask, hasSecret, validResult. _Touches:_ the network.
 - Inner helpers: `byteSize`, `boundedInteger`, `failure`, `zeroLedger` (The canonical check, not a second copy of it. This used to be 'Number(value[key] || 0) zero', which is the omitted-key hole that…), `normalizeAgent`, `normalizeEndpoint`, `boundedResponseText`, `safePayload`.
 
 ## [`src/cloud-agent-relay.mjs`](../../src/cloud-agent-relay.mjs)
@@ -85,13 +85,13 @@ _482 lines · runs in the server or worker · `npm run check:vercel-relay` · te
 - `sameJson(left, right)` (line 64): Exported so other modules compare records the same way. Two copies of "are these the same object?" is how one of them ends up key-order sensitive while the other is not.
 - `hasSecret(value)` (line 86): Exported for reuse by alternative relay transports. One scanner, one set of patterns -- a second copy would drift and silently weaken over time. _Uses:_ isKnownEffectLedgerField, SECRET_KEY, containsSecretValue.
 - `canonicalZeroEffectLedger(ledger)` (line 209): A zero-effect claim is only worth anything if it is complete. An omitted key used to read as zero here ('Number(undefined || 0)'), so a worker could assert "no effects" by shipping '{}' -- silence scored the same as a signed zero. So did a NaN, and so did an array. Require the exact canonical key set carrying real numeric zeros; anything else is a refusal with its own reason. A worker may also declare that it does n… _Reason codes and errors:_ unobserved-external-effect-ledger-rejected, nonzero-external-effect-ledger-rejected. _Uses:_ classifyEffectLedger, EFFECT_STATES.
-- `validResult(result)` (line 224): _Reason codes and errors:_ required-result-fields-missing, result-too-large, secret-like-result-rejected.
-- `createCloudRelayTask({ queue, store, input, date })` (line 239): Creates cloud relay task. _Answers:_ QUEUED. _Reason codes and errors:_ queue-required, secret-or-oversized-task-rejected, valid-target-agent-required, agent-relay, task-id-conflict. _Uses:_ compileAgentTask. _Touches:_ the database (log).
+- `validResult(result)` (line 224): Accepts a result only with the six required fields and a list showing zero outside effects and no secrets. _Reason codes and errors:_ required-result-fields-missing, result-too-large, secret-like-result-rejected.
+- `createCloudRelayTask({ queue, store, input, date })` (line 239): Saves a task as a job in the local database; the same task twice does not make two jobs. _Answers:_ QUEUED. _Reason codes and errors:_ queue-required, secret-or-oversized-task-rejected, valid-target-agent-required, agent-relay, task-id-conflict. _Uses:_ compileAgentTask. _Touches:_ the database (log).
 - `relayHealthSummary({ store, staleLeaseMs })` (line 283): Compact observability summary for /api/agent-relay/health -- the mission's Wave 9 requires queued/active/completed/dead-letter counts, oldest queued task, and stale-lease visibility without exposing any task payload or secret. Read-only; never mutates a job. _Gives back:_ ok, policyVersion, counts, total, oldestQueuedAt, staleLeases, externalEffectLedger.
-- `listCloudRelayTasks({ store, targetAgent, status, limit })` (line 307): _Gives back:_ ok, policyVersion, count, tasks, externalEffectLedger. _Reason codes and errors:_ invalid-status.
-- `claimCloudRelayTask({ store, targetAgent, workerId, lockTimeoutMs })` (line 328): _Answers:_ EMPTY, CLAIMED. _Reason codes and errors:_ invalid-worker-id, relay-claim-not-supported. _Touches:_ the database (claimJobsByType).
+- `listCloudRelayTasks({ store, targetAgent, status, limit })` (line 307): Lists relay tasks by assistant or status, at most 50; the listing does not include the answer. _Gives back:_ ok, policyVersion, count, tasks, externalEffectLedger. _Reason codes and errors:_ invalid-status.
+- `claimCloudRelayTask({ store, targetAgent, workerId, lockTimeoutMs })` (line 328): Gives one waiting task for an assistant to one worker. _Answers:_ EMPTY, CLAIMED. _Reason codes and errors:_ invalid-worker-id, relay-claim-not-supported. _Touches:_ the database (claimJobsByType).
 - `heartbeatCloudRelayTask({ store, taskId, workerId })` (line 366): A relay task's lease has the same lockTimeoutMs as any other queue job (default 300s). A Claude Code task that legitimately runs longer than that must heartbeat or risk recoverStaleJobs() reclaiming it out from under the still-working owner -- the same stale-lease race the mission's hostile-test list calls out explicitly. Ownership is checked twice: once against the fetched job (fails closed as 'lease-owner-mismatch… _Answers:_ HEARTBEAT_ACCEPTED. _Reason codes and errors:_ task-id-required, invalid-worker-id, relay-heartbeat-not-supported, task-not-found, lease-owner-mismatch, lease-lost-before-heartbeat. _Touches:_ the database (heartbeatJob).
-- `submitCloudRelayResult({ store, taskId, workerId, status, result, receipt, date })` (line 390): _Answers:_ ALREADY_RECEIVED, COMPLETED, RECEIVED. _Reason codes and errors:_ task-id-required, invalid-worker-id, invalid-result-status, invalid-receipt, task-not-found, employee-role-relay-result-admission-rejected, terminal-result-conflict (+5 more). _Uses:_ logAgentRelayReceipt, validateEmployeeRoleRelayResultAdmission. _Touches:_ the database (completeJobIfOwned, failJobIfOwned).
+- `submitCloudRelayResult({ store, taskId, workerId, status, result, receipt, date })` (line 390): Stores a claimed task's answer as completed or failed, and refuses a worker who does not hold the task or a changed second answer. _Answers:_ ALREADY_RECEIVED, COMPLETED, RECEIVED. _Reason codes and errors:_ task-id-required, invalid-worker-id, invalid-result-status, invalid-receipt, task-not-found, employee-role-relay-result-admission-rejected, terminal-result-conflict (+5 more). _Uses:_ logAgentRelayReceipt, validateEmployeeRoleRelayResultAdmission. _Touches:_ the database (completeJobIfOwned, failJobIfOwned).
 - Passes on: { ZERO_EXTERNAL_EFFECTS as ZERO_EFFECTS } from `./effect-ledgers.mjs`.
 - Inner helpers: `at`, `sizeOf`, `isComputeCount` (A compute counter is a plain non-negative integer, or null meaning "not measured". Nothing that shape can carry a credential.), `canonicalValue`, `completedSubmissionMatches`, `errorResult`, `publicJob`, `relayJobs`, `findRelayJob`, `taskIdentity`, `normalizeWorkerId`, `normalizeTargetAgent`.
 
@@ -105,9 +105,9 @@ _55 lines_
 
 - `RELAY_ADAPTER_VERSION` (line 4) = "vercel-relay-adapter-1.0.0".
 - `ZERO_EXTERNAL_EFFECTS` (line 6) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
-- `responseBody({ status, reasonCodes, supported })` (line 17): _Answers:_ HEALTHY_PARTIAL_ADAPTER, NOT_CONFIGURED, NOT_DEPLOYED, INTERFACE_ONLY, NOT_RUN.
+- `responseBody({ status, reasonCodes, supported })` (line 17): Builds the stand-in relay's answer, which says the queue and worker do not exist. _Answers:_ HEALTHY_PARTIAL_ADAPTER, NOT_CONFIGURED, NOT_DEPLOYED, INTERFACE_ONLY, NOT_RUN.
 - `sendJson(res, statusCode, body)` (line 38): Send json (11 lines, pure calculation).
-- `methodNotAllowed(req, res, allowed)` (line 50): _Answers:_ REJECTED. _Reason codes and errors:_ method-not-allowed.
+- `methodNotAllowed(req, res, allowed)` (line 50): Answers 405 when the request method is not allowed. _Answers:_ REJECTED. _Reason codes and errors:_ method-not-allowed.
 
 ## [`src/github-issues-relay-client.mjs`](../../src/github-issues-relay-client.mjs)
 
@@ -118,8 +118,8 @@ ChatGPT-side client over the GitHub Issues relay: health, createTask, readTask, 
 _304 lines · runs from a command · tested by github-issues-relay-client.test.mjs_
 
 - `GITHUB_ISSUES_RELAY_CLIENT_POLICY_VERSION` (line 19) = "github-issues-relay-client-1.0.0".
-- `describeGithubIssuesRelayReadiness({ env })` (line 134): _Gives back:_ policyVersion, ready, repositoryPresent, credentialPresent, blockers. _Reason codes and errors:_ github-repository-absent-or-invalid, github-credential-absent. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN).
-- `createGithubIssuesRelayClient({ env, fetchImpl, githubClient, requestTimeoutMs, sleep })` (line 149): Creates github issues relay client. _Answers:_ OPEN, READY, RESULT_RECEIVED. _Reason codes and errors:_ github-repository-absent-or-invalid, github-credential-absent, fetch-implementation-required, sleep-function-required, github-relay-health-failed, github-relay-health-response-invalid, github-relay-create-failed (+15 more). _Uses:_ createGithubRelayTask, readGithubRelayTask, validResult. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN).
+- `describeGithubIssuesRelayReadiness({ env })` (line 134): Says whether a repository name and a GitHub token are set. _Gives back:_ policyVersion, ready, repositoryPresent, credentialPresent, blockers. _Reason codes and errors:_ github-repository-absent-or-invalid, github-credential-absent. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN).
+- `createGithubIssuesRelayClient({ env, fetchImpl, githubClient, requestTimeoutMs, sleep })` (line 149): Makes a client that creates and reads relay tasks directly as GitHub issues, with no server in between. _Answers:_ OPEN, READY, RESULT_RECEIVED. _Reason codes and errors:_ github-repository-absent-or-invalid, github-credential-absent, fetch-implementation-required, sleep-function-required, github-relay-health-failed, github-relay-health-response-invalid, github-relay-create-failed (+15 more). _Uses:_ createGithubRelayTask, readGithubRelayTask, validResult. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN).
 - Inner helpers: `failure`, `boundedInteger`, `parseRepository`, `boundedResponseText`, `makeRestClient`.
 
 ## [`src/github-relay.mjs`](../../src/github-relay.mjs)
@@ -139,18 +139,18 @@ _850 lines · runs in the server or worker · `npm run check:vercel-relay` · te
 - `extractFencedJson(body, fence)` (line 148): Extracts the payload of a named fenced JSON block. Fenced blocks (rather than "parse the whole body") mean a human can add free prose above or below a packet in the same issue/comment without breaking machine parsing. Parses the raw slice first and only falls back to entity-decoding if that fails, so a packet legitimately containing the text "&amp;" is never mangled on the happy path.
 - `buildTaskIssueBody(task)` (line 172): Builds task issue body.
 - `parseTaskIssueBody(body)` (line 183): Parses task issue body. In code: `extractFencedJson(body, TASK_FENCE)`
-- `buildClaimComment({ workerId, observedAt, leaseSeconds, recovered })` (line 187): Builds claim comment.
-- `buildHeartbeatComment({ workerId, observedAt, leaseSeconds })` (line 209): Builds heartbeat comment.
+- `buildClaimComment({ workerId, observedAt, leaseSeconds, recovered })` (line 187): Writes the issue comment that says which worker took the task and until when.
+- `buildHeartbeatComment({ workerId, observedAt, leaseSeconds })` (line 209): Writes the comment that extends that hold.
 - `RELAY_RECEIPT_VERSION` (line 222) = "uberbond-relay-receipt-1.0.0".
 - `buildRelayReceipt({ taskId, workerId, status, result, sourceCommit, commands, tests, artifacts, findings, limitations, confidence, cost, duration, submittedAt })` (line 244): Assembles the canonical receipt a reviewer (ChatGPT) reads back. 'validResult()' from the HTTP relay stays the safety gate -- required fields, size ceiling, secret scan, zero-effect ledger. This adds the *provenance* layer on top: which commit was this measured against, what exactly was run, how confident is the worker, and what did it NOT establish. Without sourceCommit and limitations a receipt is unfalsifiable, w… _Gives back:_ receiptVersion, taskId, workerId, status, sourceCommit, commands, tests, artifacts, findings (+6 more).
 - `validateRelayReceipt(receipt)` (line 276): Structural check for the receipt envelope. Returns reason codes, never throws. _Reason codes and errors:_ receipt-task-id-required, receipt-worker-id-required, receipt-invalid-status, receipt-invalid-confidence, incomplete-external-effect-ledger-rejected, receipt-incomplete-external-effect-ledger-rejected, receipt-nonzero-external-effects-rejected (+1 more). _Uses:_ hasSecret, canonicalZeroEffectLedger.
-- `buildResultComment(receipt, { workerId, observedAt, status })` (line 307): Builds result comment.
+- `buildResultComment(receipt, { workerId, observedAt, status })` (line 307): Writes the comment that carries the result and its receipt.
 - `parseResultComment(body)` (line 324): Parses result comment. In code: `extractFencedJson(body, RESULT_FENCE)`
 - `resolveLease(comments, now, leaseSeconds)` (line 338): Determines who currently holds the lease on an issue, from its comments. Deterministic tie-break: the EARLIEST claim (by GitHub's own server-assigned, monotonically-increasing comment id) wins, so two workers that raced still converge on the same answer regardless of which one asks. A later claim is only honoured once the earlier holder's lease has actually expired without a heartbeat -- otherwise a second worker co… _Answers:_ COMPLETED, UNCLAIMED, HELD, EXPIRED.
 - `createGithubRelayTask({ client, owner, repo, input, date })` (line 443): Opens a bounded relay task as a GitHub Issue. The packet is compiled and secret-scanned before anything is written, so a rejected task never reaches GitHub at all. _Answers:_ ALREADY_QUEUED, QUEUED. _Reason codes and errors:_ github-client-required, github-list-issues-required-for-duplicate-check, secret-or-oversized-task-rejected, valid-target-agent-required, relay-duplicate-check-inconclusive-too-many-open-tasks, relay-task-id-reused-with-different-content. _Uses:_ compileAgentTask, hasSecret, sameJson.
-- `pollGithubRelayTasks({ client, owner, repo, targetAgent, limit })` (line 502): Polls github relay tasks. _Answers:_ OPEN. _Reason codes and errors:_ github-client-required.
-- `claimGithubRelayTask({ client, owner, repo, issueNumber, workerId, now, leaseSeconds, maxAttempts })` (line 538): _Answers:_ COMPLETED, HELD, EXPIRED, CLAIMED_RECOVERED. _Reason codes and errors:_ github-client-required, invalid-worker-id, task-not-found, task-packet-unparseable, task-already-completed, lease-held-by-another-worker, task-exceeded-max-attempts.
-- `heartbeatGithubRelayTask({ client, owner, repo, issueNumber, workerId, now, leaseSeconds })` (line 598): _Answers:_ COMPLETED, HEARTBEAT_ACCEPTED. _Reason codes and errors:_ github-client-required, invalid-worker-id, task-already-completed, lease-owner-mismatch.
+- `pollGithubRelayTasks({ client, owner, repo, targetAgent, limit })` (line 502): Lists open task issues addressed to one assistant. _Answers:_ OPEN. _Reason codes and errors:_ github-client-required.
+- `claimGithubRelayTask({ client, owner, repo, issueNumber, workerId, now, leaseSeconds, maxAttempts })` (line 538): Takes a task issue if nobody else holds it, and stops after too many attempts. _Answers:_ COMPLETED, HELD, EXPIRED, CLAIMED_RECOVERED. _Reason codes and errors:_ github-client-required, invalid-worker-id, task-not-found, task-packet-unparseable, task-already-completed, lease-held-by-another-worker, task-exceeded-max-attempts.
+- `heartbeatGithubRelayTask({ client, owner, repo, issueNumber, workerId, now, leaseSeconds })` (line 598): Extends a hold, only for its current holder. _Answers:_ COMPLETED, HEARTBEAT_ACCEPTED. _Reason codes and errors:_ github-client-required, invalid-worker-id, task-already-completed, lease-owner-mismatch.
 - `submitGithubRelayResult({ client, owner, repo, issueNumber, workerId, status, result, now, leaseSeconds, taskId, sourceCommit, commands, tests, artifacts })` (line 628): Posts the result and closes the issue. The result is held to exactly the same contract as the HTTP relay: required fields, size ceiling, secret scan, and a strictly-zero external-effect ledger. A worker that claims it sent an email, spent money, or deployed something is rejected here, not recorded. _Answers:_ COMPLETED, RECEIVED. _Reason codes and errors:_ github-client-required, invalid-worker-id, invalid-result-status, result-too-large, task-already-completed, lease-owner-mismatch, not_planned. _Uses:_ validResult.
 - `readGithubRelayTask({ client, owner, repo, issueNumber, now })` (line 690): Read-only view of one task's current state, for a reviewer (ChatGPT/owner). _Gives back:_ ok, policyVersion, issueNumber, issueUrl, issueState, task, lease, result, resultStatus (+3 more). _Reason codes and errors:_ github-client-required, task-not-found.
 - `githubRelayTaskEnvelope({ issue, comments, now, leaseSeconds })` (line 728): Projects one task's full state -- immutable packet plus the mutable fields the relay contract requires (status, lease, attempts, resultRefs, idempotencyKey, updatedAt). Those mutable fields are DERIVED from the issue and its comments, never stored a second time. Writing them into the frozen task packet would break its immutability; keeping them in a parallel record would create exactly the duplicated authority this… _Answers:_ COMPLETED, HELD, EXPIRED, LEASE_EXPIRED.
@@ -163,7 +163,7 @@ Vercel function returning the relay adapter health contract response. **For:** h
 
 _10 lines · tested by vercel-relay-adapter.test.mjs_
 
-- `handler(req, res)` (line 3): _Answers:_ HEALTHY_PARTIAL_ADAPTER. _Uses:_ methodNotAllowed, responseBody, sendJson.
+- `handler(req, res)` (line 3): A stand-in web function that reports the small adapter is up and that no queue exists. _Answers:_ HEALTHY_PARTIAL_ADAPTER. _Uses:_ methodNotAllowed, responseBody, sendJson.
 
 ## [`src/pending-relay-reconciliation.mjs`](../../src/pending-relay-reconciliation.mjs)
 
@@ -174,8 +174,8 @@ Classifies an already-created relay task by calling the injected relay client's 
 _136 lines · nothing starts it yet · tested by pending-relay-reconciliation.test.mjs_
 
 - `PENDING_RELAY_RECONCILIATION_POLICY_VERSION` (line 7) = "pending-relay-reconciliation-1.0.0".
-- `classifyPendingRelayTask({ pendingReceipt, observedTask, staleAfterMs, date })` (line 34): Sorts into a class: pending relay task. _Reason codes and errors:_ valid-pending-receipt-required, relay-read-failed, pending-receipt-time-unverifiable, pending-receipt-time-invalid, pending-task-stale-no-automatic-retry.
-- `reconcilePendingRelayTask({ relayClient, pendingReceipt, staleAfterMs, date })` (line 107): Reconciles pending relay task. _Reason codes and errors:_ configured-relay-client-required, valid-pending-receipt-required.
+- `classifyPendingRelayTask({ pendingReceipt, observedTask, staleAfterMs, date })` (line 34): Looks at a task that was sent earlier and says whether it is done, waiting, stale or wrong. _Reason codes and errors:_ valid-pending-receipt-required, relay-read-failed, pending-receipt-time-unverifiable, pending-receipt-time-invalid, pending-task-stale-no-automatic-retry.
+- `reconcilePendingRelayTask({ relayClient, pendingReceipt, staleAfterMs, date })` (line 107): Reads that task once through the relay and classifies it; it never sends it again. _Reason codes and errors:_ configured-relay-client-required, valid-pending-receipt-required.
 - Inner helpers: `iso`, `boundedStaleMs`, `result`.
 
 ## [`src/relay-deployment-attempt.mjs`](../../src/relay-deployment-attempt.mjs)
@@ -185,8 +185,8 @@ Compiles and reconciles receipts for a relay preview deployment attempt. **For:*
 _142 lines · nothing starts it yet · tested by relay-deployment-attempt.test.mjs, relay-zero-effects-contract.test.mjs_
 
 - `RELAY_DEPLOYMENT_ATTEMPT_POLICY_VERSION` (line 9) = "relay-deployment-attempt-1.0.0".
-- `compileRelayDeploymentAttemptReceipt({ eligibilityDecision, bundleDigest, response, error, date })` (line 40): Builds relay deployment attempt receipt. _Answers:_ ATTEMPT_BLOCKED_NO_RETRY_THIS_RUN, ATTEMPT_UNCERTAIN_RECONCILE_ONLY. _Reason codes and errors:_ valid-attempt-time-required, one-preview-attempt-eligibility-required, tested-bundle-digest-required, response-error-contradiction, deployment-quota-blocked, unknown-deployment-outcome, deployment-response-or-error-required.
-- `reconcileRelayDeploymentAttempt({ attemptReceipt, project, deployments, date })` (line 101): Reconciles relay deployment attempt. _Answers:_ ATTEMPT_BLOCKED_NO_RETRY_THIS_RUN, READY. _Reason codes and errors:_ valid-observation-time-required, valid-attempt-receipt-required, deployment-terminal-failure.
+- `compileRelayDeploymentAttemptReceipt({ eligibilityDecision, bundleDigest, response, error, date })` (line 40): Records that the one allowed preview deployment was tried or blocked. _Answers:_ ATTEMPT_BLOCKED_NO_RETRY_THIS_RUN, ATTEMPT_UNCERTAIN_RECONCILE_ONLY. _Reason codes and errors:_ valid-attempt-time-required, one-preview-attempt-eligibility-required, tested-bundle-digest-required, response-error-contradiction, deployment-quota-blocked, unknown-deployment-outcome, deployment-response-or-error-required.
+- `reconcileRelayDeploymentAttempt({ attemptReceipt, project, deployments, date })` (line 101): Compares that record with the project's real deployment list to decide wait, check or stop. _Answers:_ ATTEMPT_BLOCKED_NO_RETRY_THIS_RUN, READY. _Reason codes and errors:_ valid-observation-time-required, valid-attempt-receipt-required, deployment-terminal-failure.
 - Inner helpers: `at`, `digest`, `result`, `exactProject`.
 
 ## [`src/relay-deployment-eligibility.mjs`](../../src/relay-deployment-eligibility.mjs)
@@ -203,8 +203,8 @@ _151 lines · nothing starts it yet · tested by relay-deployment-attempt.test.m
 - `EXPECTED_RELAY_PROJECT_NAME` (line 10) = "uberbondd-relay".
 - `EXPECTED_RELAY_BUNDLE_BLOBS` (line 11) is a list of 7.
 - `EXPECTED_RELAY_BUNDLE_DIGEST` (line 20) = "210ce5422f776201e68dd2b7a853c9e4490def02ca69789b8e3c2067dd3d6b25".
-- `verifyRelayBundleEvidence(testedBundle)` (line 30): Checks relay bundle evidence. _Reason codes and errors:_ bundle-verification-not-passed, relay-root-required, exact-seven-blob-count-required, zero-failed-tests-required, exact-blob-manifest-required, duplicate-blob-path, blob-path-or-sha-mismatch (+2 more).
-- `evaluateRelayDeploymentEligibility({ project, deployments, testedBundle, resetAt, date })` (line 93): Judges relay deployment eligibility. _Answers:_ INTERFACE_ONLY. _Reason codes and errors:_ valid-time-evidence-required, exact-relay-project-identity-required, byte-for-byte-tested-relay-bundle-required.
+- `verifyRelayBundleEvidence(testedBundle)` (line 30): Checks that the files to deploy are exactly the seven tested ones. _Reason codes and errors:_ bundle-verification-not-passed, relay-root-required, exact-seven-blob-count-required, zero-failed-tests-required, exact-blob-manifest-required, duplicate-blob-path, blob-path-or-sha-mismatch (+2 more).
+- `evaluateRelayDeploymentEligibility({ project, deployments, testedBundle, resetAt, date })` (line 93): Decides whether one preview deployment is allowed now. _Answers:_ INTERFACE_ONLY. _Reason codes and errors:_ valid-time-evidence-required, exact-relay-project-identity-required, byte-for-byte-tested-relay-bundle-required.
 - Inner helpers: `canonicalManifestDigest`, `timestamp`, `decision`.
 
 ## [`src/relay-preview-proof.mjs`](../../src/relay-preview-proof.mjs)
@@ -217,8 +217,8 @@ _199 lines · nothing starts it yet · tested by relay-preview-integration.test.
 
 - `RELAY_PREVIEW_PROOF_POLICY_VERSION` (line 9) = "relay-preview-proof-1.0.0".
 - `RELAY_PREVIEW_MAX_RESPONSE_BYTES` (line 10) = 8_192.
-- `verifyRelayPreviewEndpoints({ fetchFn, baseUrl, requestTimeoutMs })` (line 64): Checks relay preview endpoints. _Answers:_ HEALTHY_PARTIAL_ADAPTER, NOT_IMPLEMENTED, ENDPOINTS_VERIFIED, ENDPOINTS_REJECTED, INTERFACE_ONLY, NOT_PROVEN. _Reason codes and errors:_ fetch-function-required, safe-vercel-preview-url-required, bounded-request-timeout-required, fetch-failed, health-http-status-invalid, health-contract-invalid, health-truth-boundary-invalid (+7 more). _Touches:_ the network.
-- `compileRelayPreviewReceipt({ deployment, endpointProof, testedBundle, date })` (line 140): Builds relay preview receipt. _Answers:_ PREVIEW_INTERFACE_PROVEN, READY, INTERFACE_ONLY, NOT_PROVEN, NOT_RUN. _Reason codes and errors:_ valid-observation-time-required, exact-project-id-required, exact-team-id-required, deployment-ready-required, preview-environment-required, deployment-id-required, safe-deployment-url-required (+3 more). _Uses:_ verifyRelayBundleEvidence.
+- `verifyRelayPreviewEndpoints({ fetchFn, baseUrl, requestTimeoutMs })` (line 64): Calls the preview's health and task addresses and checks that they answer as a stand-in should. _Answers:_ HEALTHY_PARTIAL_ADAPTER, NOT_IMPLEMENTED, ENDPOINTS_VERIFIED, ENDPOINTS_REJECTED, INTERFACE_ONLY, NOT_PROVEN. _Reason codes and errors:_ fetch-function-required, safe-vercel-preview-url-required, bounded-request-timeout-required, fetch-failed, health-http-status-invalid, health-contract-invalid, health-truth-boundary-invalid (+7 more). _Touches:_ the network.
+- `compileRelayPreviewReceipt({ deployment, endpointProof, testedBundle, date })` (line 140): Writes a receipt that only the interface was proven, not a working relay. _Answers:_ PREVIEW_INTERFACE_PROVEN, READY, INTERFACE_ONLY, NOT_PROVEN, NOT_RUN. _Reason codes and errors:_ valid-observation-time-required, exact-project-id-required, exact-team-id-required, deployment-ready-required, preview-environment-required, deployment-id-required, safe-deployment-url-required (+3 more). _Uses:_ verifyRelayBundleEvidence.
 - Inner helpers: `iso`, `failure`, `safeBaseUrl`, `readBoundedJson`.
 
 ## [`src/relay-preview-runbook.mjs`](../../src/relay-preview-runbook.mjs)
@@ -228,34 +228,6 @@ State machine creating and advancing a relay preview deployment run. **For:** st
 _136 lines · nothing starts it yet · tested by relay-preview-integration.test.mjs, relay-preview-runbook.test.mjs, relay-zero-effects-contract.test.mjs_
 
 - `RELAY_PREVIEW_RUNBOOK_POLICY_VERSION` (line 9) = "relay-preview-runbook-1.0.0".
-- `createRelayPreviewRun({ bundleDigest, resetAt, date })` (line 44): Creates relay preview run. _Answers:_ PREFLIGHT_REQUIRED, WAITING_FOR_RESET, CLOCK_OBSERVED, PREFLIGHT_DECIDED. _Reason codes and errors:_ valid-run-input-required, deployment-window-not-open.
-- `advanceRelayPreviewRun({ run, event, date })` (line 73): _Answers:_ WAITING_FOR_RESET, PREFLIGHT_REQUIRED, WAIT_FOR_QUOTA_RESET, ALREADY_DEPLOYED_VERIFY_ONLY, RECONCILIATION_REQUIRED, ATTEMPT_AUTHORIZED, VERIFY_ENDPOINTS (+13 more). _Reason codes and errors:_ valid-run-event-required, terminal-run-cannot-advance, clock-observation-required, deployment-window-not-open, preflight-decision-required, existing-deployment-reconciliation-required, exact-one-attempt-preflight-required (+10 more).
+- `createRelayPreviewRun({ bundleDigest, resetAt, date })` (line 44): Starts a step-by-step record for one preview deployment. _Answers:_ PREFLIGHT_REQUIRED, WAITING_FOR_RESET, CLOCK_OBSERVED, PREFLIGHT_DECIDED. _Reason codes and errors:_ valid-run-input-required, deployment-window-not-open.
+- `advanceRelayPreviewRun({ run, event, date })` (line 73): Moves that record one step from an event, and refuses a second deployment attempt. _Answers:_ WAITING_FOR_RESET, PREFLIGHT_REQUIRED, WAIT_FOR_QUOTA_RESET, ALREADY_DEPLOYED_VERIFY_ONLY, RECONCILIATION_REQUIRED, ATTEMPT_AUTHORIZED, VERIFY_ENDPOINTS (+13 more). _Reason codes and errors:_ valid-run-event-required, terminal-run-cannot-advance, clock-observation-required, deployment-window-not-open, preflight-decision-required, existing-deployment-reconciliation-required, exact-one-attempt-preflight-required (+10 more).
 - Inner helpers: `iso`, `hash`, `output`, `reject`.
-
-## [`src/relay-shadow-binding.mjs`](../../src/relay-shadow-binding.mjs)
-
-Compiles a shadow binding plan for the relay job type and evaluates shadow observations. **For:** shadow-test relay binding before activation.
-
-_131 lines · nothing starts it yet · tested by relay-preview-integration.test.mjs, relay-shadow-binding.test.mjs, relay-zero-effects-contract.test.mjs_
-
-- `RELAY_SHADOW_BINDING_POLICY_VERSION` (line 4) = "relay-shadow-binding-1.0.0".
-- `RELAY_PROJECT_ID` (line 5) = "prj_QTPTlb6JpYN8IyBTgyVrlWgq4ePT".
-- `RELAY_TEAM_ID` (line 6) = "team_A9LnjIuS5PU0rNetsHMu1N0r".
-- `RELAY_JOB_TYPE` (line 7) = "prometheus.agent.relay".
-- `compileRelayShadowBindingPlan({ previewReceipt, queueContract, date })` (line 62): Builds relay shadow binding plan. _Answers:_ SHADOW_BINDING_PLANNED, SHADOW_READ_ONLY, INTERFACE_ONLY. _Reason codes and errors:_ canonical-job-type-required, durable-store-proof-required, read-only-contract-required, execution-authority-must-be-false, zero-effect-ledger-required, preview-receipt-required, preview-interface-not-proven (+9 more).
-- `evaluateRelayShadowObservation({ plan, healthSummary, taskList, date })` (line 96): Judges relay shadow observation. _Answers:_ SHADOW_OBSERVED, SHADOW_READ_ONLY. _Reason codes and errors:_ valid-shadow-plan-required, execution-boundary-invalid, plan-ledger-invalid, health-summary-required, health-ledger-invalid, health-shape-invalid, task-list-required (+3 more).
-- Inner helpers: `stable`, `digest`, `validZeroLedger`, `rejected`, `validPreviewReceipt`.
-
-## [`src/relay-vercel-api-executor.mjs`](../../src/relay-vercel-api-executor.mjs)
-
-One-shot transport sending a compiled relay preview request to Vercel API; no retries, no production. **For:** execute the exact relay preview deployment.
-
-> Bounded one-shot transport for an already compiled exact relay preview request. It never retries, never returns the credential, and never permits production.
-
-_191 lines · nothing starts it yet · `npm run check:relay-api-executor` · tested by relay-vercel-api-executor.test.mjs_
-
-- `RELAY_VERCEL_API_EXECUTOR_POLICY_VERSION` (line 12) = "relay-vercel-api-executor-1.0.0".
-- `RELAY_VERCEL_API_RESPONSE_LIMIT_BYTES` (line 14) = 8 * 1024.
-- `RELAY_VERCEL_API_MAX_TIMEOUT_MS` (line 15) = 15_000.
-- `executeExactRelayPreviewAttempt({ compiledRequest, token, fetchImpl, timeoutMs, date })` (line 102): Runs exact relay preview attempt. _Answers:_ RESPONSE_TOO_LARGE, MALFORMED_RESPONSE, REQUEST_TIMEOUT, NETWORK_ERROR. _Reason codes and errors:_ exact-compiled-preview-request-required, scoped-vercel-token-required, fetch-implementation-required, bounded-timeout-required. _Touches:_ the network.
-- Inner helpers: `reject`, `exactCompiledRequest`, `safeErrorCode`, `withTransport`, `attemptEligibility`, `compileAttempt`.

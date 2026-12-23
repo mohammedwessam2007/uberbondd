@@ -10,15 +10,17 @@ Extension service worker managing Supabase Realtime websocket rooms, per-tab con
 
 _210 lines · runs from a command_
 
+The extension's background worker. It joins an encrypted Supabase Realtime room and passes prompts and answers between two armed ChatGPT tabs. It does not use the server.
+
 - When run: _Answers:_ DIALOGUE_COMPLETE, UBER_SOCKET_STATUS, UBER_SOCKET_INBOUND. _Reason codes and errors:_ pair-key-must-be-32-bytes, packet-invalid, invalid-pair-key, socket-closed, socket-not-open, socket-timeout, phx_join (+4 more).
-- `class RoomSocket` (line 53): 8 methods.
-  - `topic()`
-  - `connect()`  _Reason codes and errors:_ socket-closed.
-  - `push(topic, event, payload, timeout)`  _Reason codes and errors:_ socket-not-open, socket-timeout.
-  - `join()`  _Reason codes and errors:_ phx_join.
-  - `onMessage(raw)`  _Answers:_ DIALOGUE_COMPLETE, UBER_SOCKET_STATUS, UBER_SOCKET_INBOUND.
-  - `send(message)`  _Gives back:_ ok, reason. _Reason codes and errors:_ room-not-joined, uber-peer.
-  - `stop()`
+- `class RoomSocket` (line 53): One connection to one room, with its pair key, waiting replies, heartbeat and reconnect.
+  - `topic()` Returns the channel name for the room.
+  - `connect()` Opens the web socket if not already open. When it closes, it fails waiting replies and retries after 1.5 seconds unless stopped. _Reason codes and errors:_ socket-closed.
+  - `push(topic, event, payload, timeout)` Sends one event and waits up to 8 seconds for the reply. Returns ok false on a closed socket or a timeout. _Reason codes and errors:_ socket-not-open, socket-timeout.
+  - `join()` Joins the room as a public channel with self-echo, then starts a heartbeat every 25 seconds. A refused join closes the socket. _Reason codes and errors:_ phx_join.
+  - `onMessage(raw)` Decrypts a peer message with the pair key, ignores anything that fails or claims effect authority, and forwards it to the armed tab it is addressed to. Stops a dialogue past its turn limit. _Answers:_ DIALOGUE_COMPLETE, UBER_SOCKET_STATUS, UBER_SOCKET_INBOUND.
+  - `send(message)` Encrypts a message with AES-GCM and broadcasts it. Refused until the room is joined. _Gives back:_ ok, reason. _Reason codes and errors:_ room-not-joined, uber-peer.
+  - `stop()` Closes the connection for good and stops its timers.
 - Inner helpers: `bytesToB64u`, `b64uToBytes`, `cryptoKey`, `encrypt`, `decrypt`, `validateConfig`, `dialogueOf`, `broadcastStatus`, `ensureRoom`, `cleanupRooms`, `uuid`.
 
 ## [`tools/uber-socket-extension/content.js`](../../tools/uber-socket-extension/content.js)
@@ -45,7 +47,9 @@ Routes chat peer envelopes between apps over Uber Socket. **For:** peer routing 
 
 _105 lines · runs in the server or worker · tested by uber-socket-app-peer-router.test.mjs_
 
-- `createAppPeerRouter({ modelAdapter, transcriptStore, authorizeModelCall })` (line 7): Creates app peer router. _Gives back:_ target, envelope, text, responseId. _Reason codes and errors:_ sender-peer-not-registered, target-peer-not-registered, target-peer-archival-only, model-call-not-authorized, model-empty-response, modelAdapter.respond-required, peerId-invalid (+2 more). _Uses:_ makePeerMessage.
+Sends one peer's text to another peer's conversation through a model adapter, with a warning prefix and a turn limit.
+
+- `createAppPeerRouter({ modelAdapter, transcriptStore, authorizeModelCall })` (line 7): Keeps the list of peers and runs a dialogue of 1 to 20 turns. Refuses unknown or archive-only targets and any call the permission check does not answer with true. _Gives back:_ target, envelope, text, responseId. _Reason codes and errors:_ sender-peer-not-registered, target-peer-not-registered, target-peer-archival-only, model-call-not-authorized, model-empty-response, modelAdapter.respond-required, peerId-invalid (+2 more). _Uses:_ makePeerMessage.
 
 ## [`src/uber-socket-cognitive-backplane.mjs`](../../src/uber-socket-cognitive-backplane.mjs)
 
@@ -53,8 +57,10 @@ Creates Uber Socket cognitive backplane over the cognitive bus and event journal
 
 _73 lines · runs in the server or worker · tested by uber-socket-cognitive-backplane.test.mjs, uber-socket-connectome-runtime.test.mjs_
 
+Turns socket events into cognitive events and keeps the last 1,000 in memory. A journal file is written only if a path is set.
+
 - `UBER_SOCKET_COGNITIVE_BACKPLANE_VERSION` (line 4) = "uberbond.uber-socket-cognitive-backplane.v1".
-- `createUberSocketCognitiveBackplane({ journalPath })` (line 14): Creates uber socket cognitive backplane. _Answers:_ MEMORY_UPDATE, CHAT_CONTEXT, RESEARCH_ASSET, PEER_FINDING, DECISION_UPDATE, COUNCIL_RESULT, CROSS_CHAT_CONTRADICTION (+3 more). _Uses:_ compileClosedLoopActivation, appendCognitiveJournalEvent.
+- `createUberSocketCognitiveBackplane({ journalPath })` (line 14): Returns the publish functions for documents, findings, council results, contradictions, blockers and prompts, and a closed-loop summary of recent events. _Answers:_ MEMORY_UPDATE, CHAT_CONTEXT, RESEARCH_ASSET, PEER_FINDING, DECISION_UPDATE, COUNCIL_RESULT, CROSS_CHAT_CONTRADICTION (+3 more). _Uses:_ compileClosedLoopActivation, appendCognitiveJournalEvent.
 - Inner helpers: `compileAndRoute`.
 
 ## [`src/uber-socket-connectome-runtime.mjs`](../../src/uber-socket-connectome-runtime.mjs)
@@ -63,8 +69,10 @@ Creates the Uber Socket connectome runtime over the UberBond cognitive graph. **
 
 _82 lines · runs in the server or worker · tested by uber-socket-connectome-runtime.test.mjs_
 
+Checks that the map of UberBond parts is connected and picks parts that share words with a mission.
+
 - `UBER_SOCKET_CONNECTOME_RUNTIME_VERSION` (line 4) = "uberbond.uber-socket-connectome-runtime.v1".
-- `createUberSocketConnectomeRuntime({ runtime })` (line 13): Creates uber socket connectome runtime. _Answers:_ CONNECTOME_STRUCTURALLY_CONNECTED, CONNECTOME_MISSION_FANOUT_COMPILED, CONNECTOME_GAPS_FOUND. _Reason codes and errors:_ whole-brain-uber-socket-runtime-required, mission-required. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity, reachableNodes.
+- `createUberSocketConnectomeRuntime({ runtime })` (line 13): Returns a graph health check, a word-match choice of up to 32 parts, and a mission split into one packet per part. The packets carry no authority and nothing sends them. _Answers:_ CONNECTOME_STRUCTURALLY_CONNECTED, CONNECTOME_MISSION_FANOUT_COMPILED, CONNECTOME_GAPS_FOUND. _Reason codes and errors:_ whole-brain-uber-socket-runtime-required, mission-required. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity, reachableNodes.
 - Inner helpers: `TOKENS`, `SCORE`.
 
 ## [`src/uber-socket-durable-state.mjs`](../../src/uber-socket-durable-state.mjs)
@@ -73,11 +81,13 @@ Snapshots, persists and restores Uber Socket state under a fixed key. **For:** s
 
 _85 lines · runs in the server or worker · tested by uber-socket-durable-state.test.mjs_
 
+Saves peers and documents as one database setting with a hash that catches accidental change. The hash has no secret.
+
 - `UBER_SOCKET_DURABLE_STATE_VERSION` (line 3) = "uberbond.uber-socket-durable-state.v1".
 - `UBER_SOCKET_STATE_KEY` (line 4) = "uberSocketWholeBrainStateV1".
-- `snapshotUberSocketState(runtime, { savedAt })` (line 16): _Reason codes and errors:_ uber-socket-runtime-required, uber-socket-peer-persistence-limit, uber-socket-document-persistence-limit, uber-socket-durable-state-size-limit.
-- `persistUberSocketState({ runtime, store })` (line 48): Saves uber socket state. _Answers:_ UBER_SOCKET_STATE_PERSISTED. _Reason codes and errors:_ settings-store-required. _Touches:_ the database (setSetting).
-- `restoreUberSocketState({ runtime, store })` (line 55): Restores uber socket state. _Answers:_ UBER_SOCKET_STATE_EMPTY, UBER_SOCKET_STATE_RESTORED. _Reason codes and errors:_ uber-socket-runtime-required, settings-store-required, uber-socket-durable-state-invalid, uber-socket-durable-state-limit-invalid, uber-socket-durable-state-digest-mismatch, uber-socket-durable-state-size-limit. _Touches:_ the database (getSettings).
+- `snapshotUberSocketState(runtime, { savedAt })` (line 16): Collects peers and documents, refuses past the limits (32 MiB) and adds the hash. _Reason codes and errors:_ uber-socket-runtime-required, uber-socket-peer-persistence-limit, uber-socket-document-persistence-limit, uber-socket-durable-state-size-limit.
+- `persistUberSocketState({ runtime, store })` (line 48): Takes a snapshot and writes it to the settings store. _Answers:_ UBER_SOCKET_STATE_PERSISTED. _Reason codes and errors:_ settings-store-required. _Touches:_ the database (setSetting).
+- `restoreUberSocketState({ runtime, store })` (line 55): Checks schema, limits and hash, then adds back only the peers and documents that are missing. _Answers:_ UBER_SOCKET_STATE_EMPTY, UBER_SOCKET_STATE_RESTORED. _Reason codes and errors:_ uber-socket-runtime-required, settings-store-required, uber-socket-durable-state-invalid, uber-socket-durable-state-limit-invalid, uber-socket-durable-state-digest-mismatch, uber-socket-durable-state-size-limit. _Touches:_ the database (getSettings).
 - Inner helpers: `canonical`, `digest`, `validateState`.
 
 ## [`src/uber-socket-openai-secret.mjs`](../../src/uber-socket-openai-secret.mjs)
@@ -86,10 +96,12 @@ Reads, stores and clears the OpenAI API key used by Uber Socket. **For:** manage
 
 _53 lines · runs in the server or worker_
 
+Reads, stores and removes the OpenAI key.
+
 - `UBER_SOCKET_OPENAI_SECRET_VERSION` (line 5) = "uberbond.uber-socket-openai-secret.v1".
-- `readUberSocketOpenAIKey({ runtimeRoot })` (line 16): Reads uber socket open ai key. _Touches:_ files (reads); settings (OPENAI_API_KEY).
-- `storeUberSocketOpenAIKey({ apiKey, runtimeRoot })` (line 29): _Answers:_ UBER_SOCKET_OPENAI_KEY_STORED, UBERLIT_PROTECTED_RUNTIME_SECRET. _Reason codes and errors:_ openai-api-key-invalid. _Touches:_ files (writes).
-- `clearUberSocketOpenAIKey({ runtimeRoot })` (line 49): _Answers:_ UBER_SOCKET_OPENAI_KEY_CLEARED. _Touches:_ files (writes).
+- `readUberSocketOpenAIKey({ runtimeRoot })` (line 16): Returns the environment key if well shaped, else the key from a file that is not a link and not readable by others, else null. _Touches:_ files (reads); settings (OPENAI_API_KEY).
+- `storeUberSocketOpenAIKey({ apiKey, runtimeRoot })` (line 29): Writes the key with owner-only permission by rename, and returns a short fingerprint, not the key. _Answers:_ UBER_SOCKET_OPENAI_KEY_STORED, UBERLIT_PROTECTED_RUNTIME_SECRET. _Reason codes and errors:_ openai-api-key-invalid. _Touches:_ files (writes).
+- `clearUberSocketOpenAIKey({ runtimeRoot })` (line 49): Deletes the key file; a missing file is not an error. _Answers:_ UBER_SOCKET_OPENAI_KEY_CLEARED. _Touches:_ files (writes).
 - Inner helpers: `secretPath`, `validKey`.
 
 ## [`src/uber-socket-project-mesh.mjs`](../../src/uber-socket-project-mesh.mjs)
@@ -98,7 +110,9 @@ Creates a project mesh using the app peer router. **For:** connect projects/apps
 
 _74 lines · runs in the server or worker · tested by uber-socket-connectome-runtime.test.mjs, uber-socket-project-mesh.test.mjs, uber-socket-shared-content-fabric.test.mjs_
 
-- `createProjectMesh({ modelAdapter, transcriptStore, authorizeModelCall })` (line 5): Creates project mesh. _Reason codes and errors:_ synthesizer-peer-not-registered, peerId-invalid, roomId-invalid, peer-not-registered:. _Uses:_ createAppPeerRouter.
+Groups chats into rooms by project and tag, and asks a room one peer at a time.
+
+- `createProjectMesh({ modelAdapter, transcriptStore, authorizeModelCall })` (line 5): Registers chats, manages rooms, and runs a single ask, a council of up to 50 replies, or a council followed by a summary. _Reason codes and errors:_ synthesizer-peer-not-registered, peerId-invalid, roomId-invalid, peer-not-registered:. _Uses:_ createAppPeerRouter.
 
 ## [`src/uber-socket-runtime.mjs`](../../src/uber-socket-runtime.mjs)
 
@@ -106,8 +120,10 @@ Singleton Uber Socket runtime wiring OpenAI conversation adapter, project mesh, 
 
 _154 lines · runs in the server or worker · tested by chatgpt-project-importer.test.mjs, uber-socket-cognitive-backplane.test.mjs, uber-socket-connectome-runtime.test.mjs +1_
 
-- `getUberSocketRuntime(options)` (line 143): Gets uber socket runtime. _Reason codes and errors:_ cognition-economic-perimeter-admission-required, openai-api-key-not-configured.
-- `reloadUberSocketRuntime(options)` (line 148): _Reason codes and errors:_ cognition-economic-perimeter-admission-required, openai-api-key-not-configured.
+Builds one shared runtime from the parts. The server builds it without cost admission, so model calls are blocked.
+
+- `getUberSocketRuntime(options)` (line 143): Returns the single runtime, building it on first call. Later options are ignored. _Reason codes and errors:_ cognition-economic-perimeter-admission-required, openai-api-key-not-configured.
+- `reloadUberSocketRuntime(options)` (line 148): Builds a fresh runtime, which drops everything held in memory. _Reason codes and errors:_ cognition-economic-perimeter-admission-required, openai-api-key-not-configured.
 - `resetUberSocketRuntimeForTests()` (line 153): In code: `singleton = null`
 - Inner helpers: `makeRuntime`.
 
@@ -117,7 +133,9 @@ Shared content fabric for Uber Socket peers. **For:** share content across conne
 
 _96 lines · runs in the server or worker · tested by uber-socket-connectome-runtime.test.mjs, uber-socket-shared-content-fabric.test.mjs_
 
-- `createSharedContentFabric({ mesh, modelAdapter, maxDocsPerChat, maxDocBytes })` (line 14): Creates shared content fabric. _Reason codes and errors:_ mesh-required, peer-not-registered, doc-too-large, peer-doc-limit, monster-prompt-empty, peerId-invalid, docId-invalid (+2 more).
+Stores documents per chat and searches them by shared words. Only Latin letters and digits count as words.
+
+- `createSharedContentFabric({ mesh, modelAdapter, maxDocsPerChat, maxDocBytes })` (line 14): Returns ingest, list, search, context building, ask with context and prompt compiling. Refuses a repeated document id, more than 200 documents per chat or more than 200,000 bytes. _Reason codes and errors:_ mesh-required, peer-not-registered, doc-too-large, peer-doc-limit, monster-prompt-empty, peerId-invalid, docId-invalid (+2 more).
 - Inner helpers: `clamp`, `words`, `uniq`, `score`, `outputOf`.
 
 ## [`src/uber-socket-whole-brain-orchestrator.mjs`](../../src/uber-socket-whole-brain-orchestrator.mjs)
@@ -126,8 +144,10 @@ Whole-brain orchestrator for Uber Socket that delegates to the UberMind cognitiv
 
 _76 lines · runs in the server or worker · tested by uber-socket-connectome-runtime.test.mjs_
 
+Picks related chats for a mission, asks them for a joint prompt and labels the result with a reasoning tier.
+
 - `UBER_SOCKET_WHOLE_BRAIN_ORCHESTRATOR_VERSION` (line 4) = "uberbond.uber-socket-whole-brain-orchestrator.v1".
-- `createUberSocketWholeBrainOrchestrator({ runtime })` (line 8): Creates uber socket whole brain orchestrator. _Answers:_ INTERNAL_NON_SECRET. _Reason codes and errors:_ uber-socket-runtime-required, mission-required, uber-socket, shared-context, project-mesh, no-project-chat-peers. _Uses:_ compileUberMindExchange.
+- `createUberSocketWholeBrainOrchestrator({ runtime })` (line 8): Returns peer discovery by word match and a mission compile that needs a working model. _Answers:_ INTERNAL_NON_SECRET. _Reason codes and errors:_ uber-socket-runtime-required, mission-required, uber-socket, shared-context, project-mesh, no-project-chat-peers. _Uses:_ compileUberMindExchange.
 - Inner helpers: `clamp`.
 
 ## [`scripts/uber-socket-activation-doctor.mjs`](../../scripts/uber-socket-activation-doctor.mjs)

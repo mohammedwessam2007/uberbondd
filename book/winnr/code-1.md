@@ -12,7 +12,7 @@ Inspects Winnr token permissions without granting send permission. **For:** Chec
 
 _27 lines · runs from a command · tested by uberwarm2-winnr-token-permissions.test.mjs_
 
-- `inspectWinnrTokenPermissions(account)` (line 9): Looks at winnr token permissions. _Answers:_ PROVIDER_TOKEN_SCOPE_REPORTED, WRITE_REPORTED, READ_ONLY_REPORTED.
+- `inspectWinnrTokenPermissions(account)` (line 9): Says whether Winnr reports the access key as read-only or able to write; it never permits sending. _Answers:_ PROVIDER_TOKEN_SCOPE_REPORTED, WRITE_REPORTED, READ_ONLY_REPORTED.
 
 ## [`src/uberwinnr-adapter.mjs`](../../src/uberwinnr-adapter.mjs)
 
@@ -24,8 +24,8 @@ _486 lines · runs in the server or worker · tested by uberwarm2-protected-winn
 - `WINNR_API_BASE` (line 5) = "https://api.winnr.app/v1".
 - `WINNR_WEBHOOK_EVENTS` (line 6) is a list: message.relayed, email.received, email.bounced, email.complained, domain.created, domain.ready, domain.dns_failed, email_user.created, email_user.deleted.
 - `resolveWinnrMailboxAddress(row)` (line 55): Current Winnr API uses full_address plus username/domain. Only consistent explicit fields identify a mailbox; this never infers health or hold state.
-- `verifyWinnrWebhookSignature({ rawBody, headers, secret, now, toleranceSeconds })` (line 80): Checks winnr webhook signature. _Gives back:_ ok, reason. _Reason codes and errors:_ invalid-timestamp, stale-signature, signature-or-secret-missing, signature-mismatch.
-- `normalizeWinnrEvent(event)` (line 121): Cleans and checks winnr event. _Answers:_ INBOUND_EMAIL_OBSERVED, BOUNCE_OBSERVED, COMPLAINT_OBSERVED, MESSAGE_ID_MAPPING_OBSERVED, DOMAIN_READY_OBSERVED, DOMAIN_DNS_FAILURE_OBSERVED, DOMAIN_CREATED_OBSERVED (+3 more).
+- `verifyWinnrWebhookSignature({ rawBody, headers, secret, now, toleranceSeconds })` (line 80): Checks that a notice really comes from Winnr and is less than five minutes old. _Gives back:_ ok, reason. _Reason codes and errors:_ invalid-timestamp, stale-signature, signature-or-secret-missing, signature-mismatch.
+- `normalizeWinnrEvent(event)` (line 121): Turns a Winnr notice (new mail, bounce, complaint, domain or mailbox change) into one standard record. _Answers:_ INBOUND_EMAIL_OBSERVED, BOUNCE_OBSERVED, COMPLAINT_OBSERVED, MESSAGE_ID_MAPPING_OBSERVED, DOMAIN_READY_OBSERVED, DOMAIN_DNS_FAILURE_OBSERVED, DOMAIN_CREATED_OBSERVED (+3 more).
 - `createWinnrApiClient({ token, authMode, authorized, termsCompatible, evidenceRef, fetchImpl })` (line 194): authMode 'bearer' (default): the client holds an explicit wnr_ token and sends it. authMode 'proxy-injected': the sandbox egress proxy attaches the Winnr credential to requests for api.winnr.app only. This client then reads, stores and sends no token, and must not set Authorization (a blank header could override the injected one). The base URL is fixed, so no other host receives calls. _Answers:_ UBERWINNR_CLIENT_REFUSED, UBERWINNR_WRITE_REFUSED, UBERWINNR_ROUTE_DENIED, UBERWINNR_WRITE_OUTCOME_UNCERTAIN, UBERWINNR_RATE_LIMITED, UBERWINNR_WRITE_REFUSED_OR_FAILED, UBERWINNR_WRITE_CONFIRMED (+7 more). _Reason codes and errors:_ proxy-injected, winnr-auth-mode-unsupported, proxy-injected-mode-forbids-inline-token, winnr-api-token-required, provider-account-authorization-required, provider-terms-compatibility-required, provider-evidence-ref-required (+9 more). _Uses:_ zeroPaidRouteDenial. _Touches:_ the network.
 - `compileWinnrPostPurchaseChecklist({ plan, expectedMonthlyUsd, domains, mailboxesPerDomain })` (line 452): Builds winnr post purchase checklist.
 - Inner helpers: `clean`, `lower`, `emailOk`, `redactToken`, `safeJson`, `responseReceipt`, `requestPath`, `readHeader`.
@@ -38,7 +38,7 @@ _219 lines · runs in the server or worker · tested by uberwinnr-credential-imp
 
 - `UBERWINNR_CREDENTIAL_IMPORT_VERSION` (line 5) = "uberbond.uberwinnr-credential-import.v1".
 - `inspectWinnrCredentialExport(csvText)` (line 80): Looks at winnr credential export.
-- `compileWinnrCredentialImport({ csvText, encryptionKey, workspaceId, linksByEmail, routeEvidenceRef, routeAuthorized, termsCompatible, plannedDailyCap, plannedHourlyCap, minGapSec…)` (line 99): Builds winnr credential import. _Answers:_ IMPORT_REFUSED, PARTIAL_IMPORT_READY, IMPORT_READY. _Reason codes and errors:_ valid-encryption-key-required, valid-email-required, smtp-host-required, imap-host-required, credential-required, sending-domain-link-required, sending-mailbox-link-required (+1 more). _Uses:_ buildEncryptedSmtpAccount, buildEncryptedImapAccount.
+- `compileWinnrCredentialImport({ csvText, encryptionKey, workspaceId, linksByEmail, routeEvidenceRef, routeAuthorized, termsCompatible, plannedDailyCap, plannedHourlyCap, minGapSec…)` (line 99): Turns the downloaded mailbox list into encrypted sending and reading accounts; it saves nothing itself. _Answers:_ IMPORT_REFUSED, PARTIAL_IMPORT_READY, IMPORT_READY. _Reason codes and errors:_ valid-encryption-key-required, valid-email-required, smtp-host-required, imap-host-required, credential-required, sending-domain-link-required, sending-mailbox-link-required (+1 more). _Uses:_ buildEncryptedSmtpAccount, buildEncryptedImapAccount.
 - Inner helpers: `clean`, `lower`, `emailOk`, `sha256`, `parseCsv`, `objectsFromCsv`, `normalizedRow`.
 
 ## [`src/uberwinnr-postpurchase.mjs`](../../src/uberwinnr-postpurchase.mjs)
@@ -48,8 +48,8 @@ Compiles and applies a post-purchase plan updating sending domain and mailbox re
 _154 lines · runs in the server or worker · tested by uberwinnr-postpurchase.test.mjs_
 
 - `UBERWINNR_POSTPURCHASE_VERSION` (line 10) = "uberbond.uberwinnr-postpurchase.v1".
-- `compileWinnrPostPurchaseRegistryPlan({ csvText, workspaceId, providerDomainId, providerMailboxIdsByEmail, plannedDailyCap })` (line 18): Builds winnr post purchase registry plan. _Answers:_ WINNR_POSTPURCHASE_PLAN_REFUSED, WINNR_POSTPURCHASE_REGISTRY_PLAN_READY, PROVIDER_CONTROL_CONFIRMED. _Reason codes and errors:_ workspace-id-required, credential-export-mailboxes-required, exactly-one-prewarmed-domain-required, bounded-initial-daily-cap-required. _Uses:_ inspectWinnrCredentialExport.
-- `applyWinnrPostPurchaseRegistryPlan({ store, plan, date })` (line 77): Applies winnr post purchase registry plan. _Answers:_ WINNR_POSTPURCHASE_APPLY_REFUSED, WINNR_POSTPURCHASE_DOMAIN_REFUSED, WINNR_POSTPURCHASE_DOMAIN_CONFLICT, WINNR_POSTPURCHASE_MAILBOX_REFUSED, WINNR_POSTPURCHASE_MAILBOX_CONFLICT, WINNR_POSTPURCHASE_LINK_REFUSED, WINNR_POSTPURCHASE_REGISTRY_APPLIED (+1 more). _Reason codes and errors:_ durable-store-required, valid-registry-plan-required, canonical-domain-identity-conflict, invalid-mailbox-email, canonical-mailbox-identity-conflict. _Uses:_ registerSendingDomain, logSendingDomainEvent, recordMailboxLinked, loadSendingDomain, registerSendingMailbox, logSendingMailboxEvent, loadSendingMailbox.
+- `compileWinnrPostPurchaseRegistryPlan({ csvText, workspaceId, providerDomainId, providerMailboxIdsByEmail, plannedDailyCap })` (line 18): Plans how the bought domain and mailboxes are entered in the register, with a daily limit of at most 5. _Answers:_ WINNR_POSTPURCHASE_PLAN_REFUSED, WINNR_POSTPURCHASE_REGISTRY_PLAN_READY, PROVIDER_CONTROL_CONFIRMED. _Reason codes and errors:_ workspace-id-required, credential-export-mailboxes-required, exactly-one-prewarmed-domain-required, bounded-initial-daily-cap-required. _Uses:_ inspectWinnrCredentialExport.
+- `applyWinnrPostPurchaseRegistryPlan({ store, plan, date })` (line 77): Writes that plan to the register and stops if an entry already says something different. _Answers:_ WINNR_POSTPURCHASE_APPLY_REFUSED, WINNR_POSTPURCHASE_DOMAIN_REFUSED, WINNR_POSTPURCHASE_DOMAIN_CONFLICT, WINNR_POSTPURCHASE_MAILBOX_REFUSED, WINNR_POSTPURCHASE_MAILBOX_CONFLICT, WINNR_POSTPURCHASE_LINK_REFUSED, WINNR_POSTPURCHASE_REGISTRY_APPLIED (+1 more). _Reason codes and errors:_ durable-store-required, valid-registry-plan-required, canonical-domain-identity-conflict, invalid-mailbox-email, canonical-mailbox-identity-conflict. _Uses:_ registerSendingDomain, logSendingDomainEvent, recordMailboxLinked, loadSendingDomain, registerSendingMailbox, logSendingMailboxEvent, loadSendingMailbox.
 - Inner helpers: `clean`, `hash`, `emailOk`, `domainIdFor`, `mailboxIdFor`.
 
 ## [`src/uberwinnr-procurement-frontier.mjs`](../../src/uberwinnr-procurement-frontier.mjs)
@@ -60,7 +60,7 @@ _200 lines · nothing starts it yet · tested by uberwinnr-procurement-frontier.
 
 - `UBERWINNR_PROCUREMENT_VERSION` (line 1) = "uberbond.uberwinnr-procurement.v3".
 - `WINNR_PUBLIC_FACTS_2026_10_02` (line 3) is a table: observedAt, sourceClass, startup, prewarmed, warming, writtenSupport, intendedUseTerms.
-- `compileWinnrProcurementFrontier({ targetDailyCold, firstCashUrgent, existingWarmedTransport, publicTermsCurrent, publicTermsCompatible, checkoutObserved, countryPaymentAccepted, inv…)` (line 53): Builds winnr procurement frontier. _Answers:_ WINNR_PREWARMED_MINIMUM_CANARY, UBERWARM2_OBSERVED_EVIDENCE_NOT_PROVIDER_MARKETING_CAPACITY, BUY_WINNR_STARTUP_AFTER_AUTHENTICATED_CHECKOUT, NO_PURCHASE. _Reason codes and errors:_ current-public-terms-required, intended-use-terms-compatibility-required, authenticated-checkout-required, country-payment-acceptance-unobserved, live-prewarmed-inventory-unobserved, exact-first-charge-unobserved, first-charge-exceeds-founder-pilot-ceiling (+4 more).
+- `compileWinnrProcurementFrontier({ targetDailyCold, firstCashUrgent, existingWarmedTransport, publicTermsCurrent, publicTermsCompatible, checkoutObserved, countryPaymentAccepted, inv…)` (line 53): Advises which Winnr plan to buy from dated prices and lists what must be checked first; it cannot buy. _Answers:_ WINNR_PREWARMED_MINIMUM_CANARY, UBERWARM2_OBSERVED_EVIDENCE_NOT_PROVIDER_MARKETING_CAPACITY, BUY_WINNR_STARTUP_AFTER_AUTHENTICATED_CHECKOUT, NO_PURCHASE. _Reason codes and errors:_ current-public-terms-required, intended-use-terms-compatibility-required, authenticated-checkout-required, country-payment-acceptance-unobserved, live-prewarmed-inventory-unobserved, exact-first-charge-unobserved, first-charge-exceeds-founder-pilot-ceiling (+4 more).
 - Inner helpers: `positiveInt`, `money`.
 
 ## [`src/uberwinnr-provider-adapter.mjs`](../../src/uberwinnr-provider-adapter.mjs)
@@ -70,7 +70,7 @@ Infrastructure adapter for Winnr where billable provisioning requires named scop
 _202 lines · runs in the server or worker · tested by uberwinnr-provider-contract.test.mjs_
 
 - `UBERWINNR_PROVIDER_CONTRACT_VERSION` (line 3) = "uberbond.uberwinnr-provider-contract.v1".
-- `createWinnrInfrastructureAdapter(config, options)` (line 69): Creates winnr infrastructure adapter. _Answers:_ CONFIGURED_ADAPTER_PRESENT, BEARER_API_TOKEN, READ_ONLY_PREFLIGHT_SUPPORTED, LIVE_PROVIDER_CLIENT_READY, OBSERVE_FROM_PROVIDER_READS_AND_HTTP_RESULTS, TERMS_COMPATIBILITY_EVIDENCED, TERMS_COMPATIBILITY_UNPROVEN (+13 more). _Reason codes and errors:_ winnr-client-not-ready, bearer-api-token, mailbox-id-or-email-required, mailbox-id-required, domain-and-users-required. _Uses:_ createWinnrApiClient.
+- `createWinnrInfrastructureAdapter(config, options)` (line 69): Gives Winnr the common provider shape; reads are free, changes need an owner approval and paid ones a spend limit. _Answers:_ CONFIGURED_ADAPTER_PRESENT, BEARER_API_TOKEN, READ_ONLY_PREFLIGHT_SUPPORTED, LIVE_PROVIDER_CLIENT_READY, OBSERVE_FROM_PROVIDER_READS_AND_HTTP_RESULTS, TERMS_COMPATIBILITY_EVIDENCED, TERMS_COMPATIBILITY_UNPROVEN (+13 more). _Reason codes and errors:_ winnr-client-not-ready, bearer-api-token, mailbox-id-or-email-required, mailbox-id-required, domain-and-users-required. _Uses:_ createWinnrApiClient.
 - Inner helpers: `clean`, `lower`, `emailOk`, `blocked`, `unsupported`, `spendCents`, `approvalDecision`, `normalizedMailbox`, `normalizedDomain`, `rows`.
 
 ## [`services/uberwarm-callback/src/winnr-events.mjs`](../../services/uberwarm-callback/src/winnr-events.mjs)
@@ -81,8 +81,8 @@ Zero-dependency Winnr HMAC signature verifier and event normalizer. **For:** aut
 
 _19 lines · runs from a command_
 
-- `verifyWinnrWebhookSignature({ rawBody, headers, secret, now, toleranceSeconds })` (line 4): Checks winnr webhook signature. _Gives back:_ ok, reason. _Reason codes and errors:_ invalid-or-stale-timestamp, signature-or-secret-missing, signature-mismatch.
-- `normalizeWinnrEvent(event)` (line 14): Cleans and checks winnr event. _Gives back:_ recipient.
+- `verifyWinnrWebhookSignature({ rawBody, headers, secret, now, toleranceSeconds })` (line 4): The small copy of the signature check used by the separate callback service. _Gives back:_ ok, reason. _Reason codes and errors:_ invalid-or-stale-timestamp, signature-or-secret-missing, signature-mismatch.
+- `normalizeWinnrEvent(event)` (line 14): Keeps only the recipient address of a notice, for blocking it. _Gives back:_ recipient.
 - Inner helpers: `header`.
 
 ## [`src/winnr-expansion-planner.mjs`](../../src/winnr-expansion-planner.mjs)
@@ -114,8 +114,8 @@ Founder-authorized seed placement and personal-inbox canaries for Winnr mailboxe
 
 _154 lines · runs in the server or worker · tested by winnr-personal-inbox-canary.test.mjs_
 
-- `runWinnrPersonalInboxCanary({ config, storeFactory, dispatchFn, target, now, delayFn })` (line 12): Runs winnr personal inbox canary. _Answers:_ WINNR_PERSONAL_CANARY_REFUSED, WINNR_PERSONAL_CANARY_ALREADY_COMPLETED, UNCERTAIN, ACCEPTED, WINNR_PERSONAL_CANARY_RECONCILE_REQUIRED, WINNR_PERSONAL_CANARY_SENT, FIXED_OWNER_PERSONAL_GMAIL. _Reason codes and errors:_ fixed-owner-target-and-encryption-required, exact-three-distinct-connected-smtp-accounts-required. _Touches:_ the database (init, list, transaction, setSetting, log (+1 more)).
-- `runWinnrPlacementPhenotypeCanary({ config, storeFactory, dispatchFn, target, now })` (line 68): Runs winnr placement phenotype canary. _Answers:_ WINNR_PLACEMENT_CANARY_REFUSED, WINNR_PLACEMENT_CANARY_ALREADY_COMPLETED, ACCEPTED, WINNR_PLACEMENT_CANARY_PARTIAL, WINNR_PLACEMENT_CANARY_SENT, OWNER_CONTROLLED_GMAIL. _Reason codes and errors:_ encryption-key-required, owner-controlled-target-required, exact-three-winnr-smtp-accounts-required. _Touches:_ the database (init, getSettings, list, setSetting, log (+1 more)).
+- `runWinnrPersonalInboxCanary({ config, storeFactory, dispatchFn, target, now, delayFn })` (line 12): Tries once to mail the owner's personal inbox from all three mailboxes and never repeats by itself. _Answers:_ WINNR_PERSONAL_CANARY_REFUSED, WINNR_PERSONAL_CANARY_ALREADY_COMPLETED, UNCERTAIN, ACCEPTED, WINNR_PERSONAL_CANARY_RECONCILE_REQUIRED, WINNR_PERSONAL_CANARY_SENT, FIXED_OWNER_PERSONAL_GMAIL. _Reason codes and errors:_ fixed-owner-target-and-encryption-required, exact-three-distinct-connected-smtp-accounts-required. _Touches:_ the database (init, list, transaction, setSetting, log (+1 more)).
+- `runWinnrPlacementPhenotypeCanary({ config, storeFactory, dispatchFn, target, now })` (line 68): Tries to mail the owner's test inbox from the three mailboxes and retries the ones not accepted. _Answers:_ WINNR_PLACEMENT_CANARY_REFUSED, WINNR_PLACEMENT_CANARY_ALREADY_COMPLETED, ACCEPTED, WINNR_PLACEMENT_CANARY_PARTIAL, WINNR_PLACEMENT_CANARY_SENT, OWNER_CONTROLLED_GMAIL. _Reason codes and errors:_ encryption-key-required, owner-controlled-target-required, exact-three-winnr-smtp-accounts-required. _Touches:_ the database (init, getSettings, list, setSetting, log (+1 more)).
 - Inner helpers: `clean`, `delay`.
 
 ## [`src/winnr-placement-quarantine.mjs`](../../src/winnr-placement-quarantine.mjs)
@@ -124,7 +124,7 @@ Applies quarantine to Winnr mailboxes based on placement results in the store. *
 
 _47 lines · runs in the server or worker · tested by winnr-placement-quarantine.test.mjs_
 
-- `applyWinnrPlacementQuarantine({ config, ordinalText, storeFactory })` (line 5): Applies winnr placement quarantine. _Answers:_ WINNR_PLACEMENT_QUARANTINE_DISABLED, WINNR_PLACEMENT_QUARANTINE_REFUSED, WINNR_PLACEMENT_QUARANTINE_APPLIED, WINNR_PLACEMENT_QUARANTINE_FAILED, GMAIL_PLACEMENT_RED, SMTP_FLEET_SELECTION_ONLY. _Reason codes and errors:_ exact-three-winnr-smtp-accounts-required, ordinal-account-missing, winnr-gmail-placement-red-2026-10-02. _Touches:_ the database (init, list, setSenderPaused, setSetting, log (+1 more)).
+- `applyWinnrPlacementQuarantine({ config, ordinalText, storeFactory })` (line 5): Pauses the chosen mailboxes because their mail landed badly. _Answers:_ WINNR_PLACEMENT_QUARANTINE_DISABLED, WINNR_PLACEMENT_QUARANTINE_REFUSED, WINNR_PLACEMENT_QUARANTINE_APPLIED, WINNR_PLACEMENT_QUARANTINE_FAILED, GMAIL_PLACEMENT_RED, SMTP_FLEET_SELECTION_ONLY. _Reason codes and errors:_ exact-three-winnr-smtp-accounts-required, ordinal-account-missing, winnr-gmail-placement-red-2026-10-02. _Touches:_ the database (init, list, setSenderPaused, setSetting, log (+1 more)).
 - Inner helpers: `clean`.
 
 ## [`src/winnr-reply-canary-verifier.mjs`](../../src/winnr-reply-canary-verifier.mjs)
@@ -133,8 +133,8 @@ Verifies Winnr reply canaries over IMAP and classifies probe network exceptions.
 
 _123 lines · runs in the server or worker · tested by winnr-reply-canary-verifier.test.mjs_
 
-- `classifyImapProbeException(error)` (line 11): Sorts into a class: imap probe exception. _Reason codes and errors:_ imap-connect-failed, imap-command-rejected.
-- `verifyWinnrReplyCanaries({ config, storeFactory, pollFn, diagnosticFn })` (line 36): Checks winnr reply canaries. _Answers:_ WINNR_REPLY_CANARY_VERIFY_REFUSED, DIAGNOSTIC, UNKNOWN, UBERIMAP_FETCH_CONFIRMED, WINNR_REPLY_CANARIES_INGESTIBLE, WINNR_REPLY_CANARIES_NOT_CONFIRMED. _Reason codes and errors:_ encryption-key-required. _Touches:_ the database (init, list, log, close).
+- `classifyImapProbeException(error)` (line 11): Turns a mail-reading error into a short error code. _Reason codes and errors:_ imap-connect-failed, imap-command-rejected.
+- `verifyWinnrReplyCanaries({ config, storeFactory, pollFn, diagnosticFn })` (line 36): Looks in the Winnr inboxes for the two expected test replies. _Answers:_ WINNR_REPLY_CANARY_VERIFY_REFUSED, DIAGNOSTIC, UNKNOWN, UBERIMAP_FETCH_CONFIRMED, WINNR_REPLY_CANARIES_INGESTIBLE, WINNR_REPLY_CANARIES_NOT_CONFIRMED. _Reason codes and errors:_ encryption-key-required. _Touches:_ the database (init, list, log, close).
 - Inner helpers: `pollWithOneSafeRetry`.
 
 ## [`src/winnr-runtime-bootstrap.mjs`](../../src/winnr-runtime-bootstrap.mjs)
@@ -143,7 +143,7 @@ Runtime bootstrap combining Winnr adapter, post-purchase steps, credential impor
 
 _175 lines · runs in the server or worker · tested by winnr-bootstrap-refusal-surface.test.mjs_
 
-- `runWinnrRuntimeBootstrap({ config, csvText, canaryTarget, workspaceId, smtpSkipOrdinals, smtpInterProbeDelayMs })` (line 23): Runs winnr runtime bootstrap. _Answers:_ WINNR_RUNTIME_BOOTSTRAP_REFUSED, WINNR_RUNTIME_ENTITLEMENT_UNRECONCILED, WINNR_RUNTIME_CREDENTIAL_IMPORT_REFUSED, NOT_RUN, PREVIOUSLY_CONFIRMED, REJECTED, IMAP_PROBE_EXCEPTION (+4 more). _Reason codes and errors:_ config-required, credential-export-required, token-encryption-key-required, owner-controlled-canary-target-required, winnr-client-not-ready, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account (+4 more). _Uses:_ createStore, createWinnrApiClient, compileWinnrPostPurchaseRegistryPlan, applyWinnrPostPurchaseRegistryPlan, compileWinnrCredentialImport, dispatchSmtpFleetAccount, pollImapForwardingAccount. _Touches:_ the database (init, upsert, log, close).
+- `runWinnrRuntimeBootstrap({ config, csvText, canaryTarget, workspaceId, smtpSkipOrdinals, smtpInterProbeDelayMs })` (line 23): Imports the mailbox list into the server and tests reading and sending for each mailbox. _Answers:_ WINNR_RUNTIME_BOOTSTRAP_REFUSED, WINNR_RUNTIME_ENTITLEMENT_UNRECONCILED, WINNR_RUNTIME_CREDENTIAL_IMPORT_REFUSED, NOT_RUN, PREVIOUSLY_CONFIRMED, REJECTED, IMAP_PROBE_EXCEPTION (+4 more). _Reason codes and errors:_ config-required, credential-export-required, token-encryption-key-required, owner-controlled-canary-target-required, winnr-client-not-ready, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account (+4 more). _Uses:_ createStore, createWinnrApiClient, compileWinnrPostPurchaseRegistryPlan, applyWinnrPostPurchaseRegistryPlan, compileWinnrCredentialImport, dispatchSmtpFleetAccount, pollImapForwardingAccount. _Touches:_ the database (init, upsert, log, close).
 - Inner helpers: `clean`, `domainObserved`, `safeFailure`.
 
 ## [`src/winnr-sealed-bootstrap.mjs`](../../src/winnr-sealed-bootstrap.mjs)
@@ -152,7 +152,7 @@ Controller running the Winnr runtime bootstrap from sealed (encrypted) inputs. *
 
 _190 lines · runs in the server or worker · tested by winnr-bootstrap-refusal-surface.test.mjs_
 
-- `runWinnrSealedBootstrapController({ config, canaryTarget })` (line 93): Runs winnr sealed bootstrap controller. _Answers:_ WINNR_SEALED_BOOTSTRAP_REFUSED, WINNR_SEALED_BOOTSTRAP_ALREADY_CONSUMED, WINNR_SEALED_BOOTSTRAP_KEY_READY, WINNR_SEALED_BOOTSTRAP_FAILED, AES_256_GCM_ENCRYPTED. _Reason codes and errors:_ token-encryption-key-required, sealed-envelope-object-required, sealed-envelope-version-refused, sealed-envelope-algorithm-refused, sealed-envelope-key-fingerprint-mismatch, sealed-bootstrap-private-key-unavailable, sealed-envelope-components-invalid (+4 more). _Uses:_ createStore, runWinnrRuntimeBootstrap. _Touches:_ the database (init, getSettings, setSetting, log, close); files (reads); settings (WINNR_SMTP_CONFIRMED_ORDINALS).
+- `runWinnrSealedBootstrapController({ config, canaryTarget })` (line 93): Opens an encrypted mailbox list with a key only the server has, runs the import and destroys the key after full success. _Answers:_ WINNR_SEALED_BOOTSTRAP_REFUSED, WINNR_SEALED_BOOTSTRAP_ALREADY_CONSUMED, WINNR_SEALED_BOOTSTRAP_KEY_READY, WINNR_SEALED_BOOTSTRAP_FAILED, AES_256_GCM_ENCRYPTED. _Reason codes and errors:_ token-encryption-key-required, sealed-envelope-object-required, sealed-envelope-version-refused, sealed-envelope-algorithm-refused, sealed-envelope-key-fingerprint-mismatch, sealed-bootstrap-private-key-unavailable, sealed-envelope-components-invalid (+4 more). _Uses:_ createStore, runWinnrRuntimeBootstrap. _Touches:_ the database (init, getSettings, setSetting, log, close); files (reads); settings (WINNR_SMTP_CONFIRMED_ORDINALS).
 - Inner helpers: `clean`, `sha256`, `safeResult`, `keyFingerprint`, `generateBootstrapKeypair`, `openEnvelope`.
 
 ## [`src/winnr-smtp-readiness.mjs`](../../src/winnr-smtp-readiness.mjs)
@@ -163,10 +163,10 @@ _227 lines · runs in the server or worker · tested by winnr-readiness-hold-rac
 
 - `WINNR_SMTP_READINESS_VERSION` (line 5) = "uberbond.winnr-smtp-readiness.v1".
 - `SMTP_PROBE_FAILURE_PAUSE_REASON` (line 6) = "winnr-smtp-auth-noop-probe-failed".
-- `runWinnrSmtpReadinessProbe({ store, encryptionKey, quarantineOrdinalsText, quarantineSlotsText, now, probeFn })` (line 21): Runs winnr smtp readiness probe. _Answers:_ WINNR_SMTP_READINESS_REFUSED, SKIPPED_PROTECTIVE_HOLD, UNCERTAIN, READY, WINNR_SMTP_AUTH_NOOP_READY, CONFIGURED_PLACEMENT_QUARANTINE, EXISTING_NON_PROBE_HOLD (+3 more). _Reason codes and errors:_ store-capabilities-required, token-encryption-key-required, ordinal-quarantine-requires-slot-keys, smtp-readiness-probe-threw. _Touches:_ the database (list, setSenderPaused, setSetting, log).
+- `runWinnrSmtpReadinessProbe({ store, encryptionKey, quarantineOrdinalsText, quarantineSlotsText, now, probeFn })` (line 21): Signs in to each sending mailbox without sending, pauses failures and records the result. _Answers:_ WINNR_SMTP_READINESS_REFUSED, SKIPPED_PROTECTIVE_HOLD, UNCERTAIN, READY, WINNR_SMTP_AUTH_NOOP_READY, CONFIGURED_PLACEMENT_QUARANTINE, EXISTING_NON_PROBE_HOLD (+3 more). _Reason codes and errors:_ store-capabilities-required, token-encryption-key-required, ordinal-quarantine-requires-slot-keys, smtp-readiness-probe-threw. _Touches:_ the database (list, setSenderPaused, setSetting, log).
 - `WINNR_IMAP_READINESS_VERSION` (line 159) = "uberbond.winnr-imap-readiness.v1". IMAP readiness for one Winnr mailbox. The only commands it may send are CAPABILITY, LOGIN and LOGOUT. It never selects a mailbox, searches, fetches, stores or expunges, so no message is read or changed. It is deliberately separate from the SMTP gate above and from diagnoseWinnrImapStages, which sends SELECT and FETCH and must never run as a readiness step. The result is a bounded classification. Raw server text, use…
 - `WINNR_IMAP_READINESS_COMMANDS` (line 160) is a list: CAPABILITY, LOGIN, LOGOUT.
-- `probeWinnrImapReadiness({ account, encryptionKey, connectFactory, timeoutMs })` (line 189): _Answers:_ ACCOUNT_NOT_CONNECTED, ROUTE, IMAP_ROUTE_ABSENT, CREDENTIAL_UNAVAILABLE, CREDENTIAL, CREDENTIAL_UNSAFE_FOR_LITERAL, TRANSPORT_UNREACHABLE (+8 more). _Reason codes and errors:_ imap-readiness-timeout, imap-readiness-response-too-large, imap-readiness-connection-closed. _Uses:_ openImapCredential.
+- `probeWinnrImapReadiness({ account, encryptionKey, connectFactory, timeoutMs })` (line 189): Signs in and out of one reading mailbox without opening any message; nothing calls it yet. _Answers:_ ACCOUNT_NOT_CONNECTED, ROUTE, IMAP_ROUTE_ABSENT, CREDENTIAL_UNAVAILABLE, CREDENTIAL, CREDENTIAL_UNSAFE_FOR_LITERAL, TRANSPORT_UNREACHABLE (+8 more). _Reason codes and errors:_ imap-readiness-timeout, imap-readiness-response-too-large, imap-readiness-connection-closed. _Uses:_ openImapCredential.
 - Inner helpers: `clean`, `digest`, `parseOrdinals`, `parseSlots`, `isOwnProbePause`, `hardProtectivePause`, `providerCallCount`, `responseCode`, `safeImapCode`, `imapQuote`, `imapPortOf` (A port is a number or a plain decimal string. Anything else, including booleans and null, is not a port.), `imapTagged`.
 
 ## [`api/webhooks/winnr.mjs`](../../api/webhooks/winnr.mjs)
@@ -177,7 +177,7 @@ Winnr webhook handler verifying raw HMAC, inserting and suppressing adverse even
 
 _44 lines · runs in the server or worker · tested by uberwarm-node-public-router.test.mjs, uberwarm-vercel-node-bridge.test.mjs, uberwarm-winnr-signed-webhook-suppression.test.mjs · needs pg_
 
-- `createFetchHandler({ env, poolFactory, persist, clock })` (line 9): Creates fetch handler. _Answers:_ REFUSED. _Reason codes and errors:_ verified-winnr-webhook-secret-required, canonical-database-url-required, body-too-large, raw-body-unavailable, invalid-or-stale-signature, webhook-ledger-or-suppression-unavailable. _Uses:_ verifyWinnrWebhookSignature, parseAuthenticatedWinnrEvent. _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
+- `createFetchHandler({ env, poolFactory, persist, clock })` (line 9): Receives signed Winnr notices and blocks bounced or complaining addresses before it answers success. _Answers:_ REFUSED. _Reason codes and errors:_ verified-winnr-webhook-secret-required, canonical-database-url-required, body-too-large, raw-body-unavailable, invalid-or-stale-signature, webhook-ledger-or-suppression-unavailable. _Uses:_ verifyWinnrWebhookSignature, parseAuthenticatedWinnrEvent. _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
 - `POST` (line 39) is worked out when the module loads.
 - `config` (line 42) is a table: api. Raw provider HMAC bytes must not be reconstructed from a parsed JSON body.
 - Inner helpers: `getPool`, `result`.

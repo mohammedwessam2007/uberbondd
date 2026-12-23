@@ -10,11 +10,11 @@ Say exactly what is included, take the payment first, deliver, and ask for a cle
 
 ## How it works
 
-`offer-compiler.mjs` writes an offer and refuses to invent a missing price. `lead-path-sprint-fulfillment.mjs` runs the 450-dollar website sprint from payment to delivery. `self-verifying-findings.mjs` checks each finding again at the moment of sale, so the buyer pays only for what is still true. `delivery-loop.mjs` goes from delivered to accepted, then to renewal.
+`offer-compiler.mjs` writes an offer and refuses to invent a missing price. `lead-path-sprint-fulfillment.mjs` tracks the 450-dollar website sprint from payment to delivery; you deliver by hand. `self-verifying-findings.mjs` checks each finding again at the moment of sale, so the buyer pays only for what is still true. `delivery-loop.mjs` goes from delivered to accepted, then to renewal.
 
 ## What is true today
 
-Tested. Nobody has bought anything, so the prices are guesses.
+Tested in parts. Nobody has bought anything, so the prices are guesses, and they differ between the admin screen and the offer code. See [the deep page](deep.md).
 
 ## What is left
 
@@ -32,13 +32,14 @@ Pick one offer for the first ten messages: the proven defect report. Everything 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.0k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained | 7.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.7k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 73 functions and constants, 41 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch).
+Of 73 functions and constants, 73 are explained in words.
 
 ## Connections
 

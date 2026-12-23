@@ -14,7 +14,7 @@ Two chats should feel like one mind: what one learns, the other knows.
 
 ## What is true today
 
-All nine modules are connected to the server and tested. The Chrome extension drives the ChatGPT website automatically, which breaks OpenAI's terms and could cost you the account.
+All nine modules are connected to the server and tested. But the server cannot call a model through them: the runtime is started without the cost-perimeter admission, so with no OpenAI key it waits, and with a key it reports blocked. Registering, storing and importing still work. The Chrome extension drives the ChatGPT website automatically, which breaks OpenAI's terms and could cost you the account.
 
 ## What is left
 
@@ -32,12 +32,13 @@ Do not use the tab extension. The server part could become the message channel f
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 2.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained | 3.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 400 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 29 functions and constants, 7 are explained in words, 19 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+Of 29 functions and constants, 29 are explained in words.
 
 ## Connections
 

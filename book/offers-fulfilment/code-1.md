@@ -10,17 +10,19 @@ Booking/calendar provider contract: availability observations, booking commands 
 
 _295 lines · nothing starts it yet · tested by booking-calendar-contract.test.mjs_
 
+A rule book for connecting a calendar service later. No calendar is connected.
+
 - `BOOKING_CALENDAR_POLICY_VERSION` (line 3) = "booking-calendar-contract-1.0.0".
 - `BOOKING_OPERATIONS` (line 5) is a list: BOOK, RESCHEDULE, CANCEL.
 - `BOOKING_EVENT_TYPES` (line 6) is a list: BOOKING_CONFIRMED, BOOKING_REJECTED, RESCHEDULE_CONFIRMED, RESCHEDULE_REJECTED, BOOKING_CANCELLED, CANCEL_REJECTED.
 - `BOOKING_PROVIDER_CAPABILITIES` (line 14) is a list: identity, authenticationMethod, termsAndAllowedPurposes, dryRunSupported, liveSupported, listAvailability, getBooking, createBooking, rescheduleBooking, cancelBooking, receipts, cancel.
-- `normalizeAvailabilityObservation(input)` (line 75): Cleans and checks availability observation. _Answers:_ REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ availability-observation-object-required, provider-required, provider-observation-id-required-or-too-long, resource-ref-required-or-too-long, slot-ref-required-or-too-long, slot-start-required, slot-end-required (+6 more).
-- `compileBookingCommand(input)` (line 118): Builds booking command. _Answers:_ BOOKING_COMMAND_PREPARED, REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ booking-command-object-required, invalid-booking-operation, occurrence-key-required-or-too-long, customer-ref-required-or-too-long, resource-ref-required-or-too-long, slot-ref-required-for-book-or-reschedule, prior-booking-ref-required (+4 more).
-- `normalizeBookingEvent(input)` (line 181): Cleans and checks booking event. _Answers:_ REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ booking-event-object-required, provider-required, provider-event-id-required-or-too-long, command-id-required-or-too-long, observed-at-required, received-at-required, future-dated-booking-event (+3 more).
-- `foldBookingCommandEvents(events)` (line 220): _Answers:_ UNCERTAIN_EXTERNAL_STATE, BOOKING_EFFECT_CONFIRMED, BOOKING_EFFECT_REJECTED, BOOKING_EFFECT_PENDING, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ booking-events-array-required, invalid-booking-event, conflicting-provider-event-identity, booking-event-required, mixed-booking-command-events, contradictory-booking-terminal-truth.
-- `planBookingRetry({ command, lifecycle })` (line 269): Plans booking retry. _Answers:_ ALREADY_COMPLETED, RETRY_BLOCKED_UNCERTAIN_EXTERNAL_STATE, RETRY_REEVALUATION_ALLOWED. _Reason codes and errors:_ valid-booking-command-required, matching-booking-lifecycle-required, fresh-authority-and-availability-evaluation-required.
-- `createUnconfiguredBookingProviderAdapter(providerName)` (line 284): Creates unconfigured booking provider adapter. _Answers:_ DRY_RUN_ONLY.
-- `validateBookingProviderAdapter(adapter)` (line 291): Checks booking provider adapter. _Gives back:_ ok, policyVersion, missing.
+- `normalizeAvailabilityObservation(input)` (line 75): Accepts a free time slot only with a provider receipt, valid times and no personal data. _Answers:_ REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ availability-observation-object-required, provider-required, provider-observation-id-required-or-too-long, resource-ref-required-or-too-long, slot-ref-required-or-too-long, slot-start-required, slot-end-required (+6 more).
+- `compileBookingCommand(input)` (line 118): Prepares a book, move or cancel order; it needs a proof of permission and a key against repeats. Nothing is sent. _Answers:_ BOOKING_COMMAND_PREPARED, REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ booking-command-object-required, invalid-booking-operation, occurrence-key-required-or-too-long, customer-ref-required-or-too-long, resource-ref-required-or-too-long, slot-ref-required-for-book-or-reschedule, prior-booking-ref-required (+4 more).
+- `normalizeBookingEvent(input)` (line 181): Checks one answer from a calendar service; success needs a booking reference. _Answers:_ REFERENCE_ONLY_NO_ATTENDEE_PII. _Reason codes and errors:_ booking-event-object-required, provider-required, provider-event-id-required-or-too-long, command-id-required-or-too-long, observed-at-required, received-at-required, future-dated-booking-event (+3 more).
+- `foldBookingCommandEvents(events)` (line 220): Combines the answers to one order. A success and a rejection together mean the state is uncertain. _Answers:_ UNCERTAIN_EXTERNAL_STATE, BOOKING_EFFECT_CONFIRMED, BOOKING_EFFECT_REJECTED, BOOKING_EFFECT_PENDING, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ booking-events-array-required, invalid-booking-event, conflicting-provider-event-identity, booking-event-required, mixed-booking-command-events, contradictory-booking-terminal-truth.
+- `planBookingRetry({ command, lifecycle })` (line 269): Says whether an order may be tried again; an uncertain one may not. _Answers:_ ALREADY_COMPLETED, RETRY_BLOCKED_UNCERTAIN_EXTERNAL_STATE, RETRY_REEVALUATION_ALLOWED. _Reason codes and errors:_ valid-booking-command-required, matching-booking-lifecycle-required, fresh-authority-and-availability-evaluation-required.
+- `createUnconfiguredBookingProviderAdapter(providerName)` (line 284): A stand-in that answers "not configured" to every action. _Answers:_ DRY_RUN_ONLY.
+- `validateBookingProviderAdapter(adapter)` (line 291): Lists which required functions a calendar connector is missing. _Gives back:_ ok, policyVersion, missing.
 - Inner helpers: `clone`, `text`, `slug`, `iso`, `digest`, `invalid`, `sensitiveKeys`, `unconfiguredResult`.
 
 ## [`src/commercial-signature-contract.mjs`](../../src/commercial-signature-contract.mjs)
@@ -29,16 +31,18 @@ E-signature provider contract: commands, events (viewed, signed, declined), fold
 
 _181 lines · nothing starts it yet · tested by commercial-signature-contract.test.mjs_
 
+A rule book for connecting a signing service later. None is connected.
+
 - `COMMERCIAL_SIGNATURE_POLICY_VERSION` (line 3) = "commercial-signature-contract-1.0.0".
 - `SIGNATURE_OPERATIONS` (line 4) is a list: PREPARE_REQUEST, SEND_REQUEST, SEND_REMINDER, VOID_REQUEST.
 - `SIGNATURE_EVENT_TYPES` (line 7) is a list: REQUEST_CREATED, REQUEST_SENT, VIEWED, SIGNED, DECLINED, VOIDED, EXPIRED, PROVIDER_REJECTED.
 - `SIGNATURE_DOCUMENT_KINDS` (line 10) is a list: PROPOSAL, STATEMENT_OF_WORK, ORDER_FORM, SERVICE_AGREEMENT, DATA_PROCESSING_ADDENDUM, OTHER.
 - `SIGNATURE_PROVIDER_CAPABILITIES` (line 13) is a list: identity, authenticationMethod, termsAndAllowedPurposes, dryRunSupported, liveSupported, createRequest, sendRequest, sendReminder, voidRequest, getRequest, webhookEvents, receipts, cancel.
-- `compileSignatureCommand(input)` (line 55): Builds signature command. _Answers:_ PREPARE_REQUEST, REFERENCE_ONLY_NO_RAW_DOCUMENT_SIGNATURE_OR_SIGNER_PII, SIGNATURE_REQUEST_PREPARED_LOCALLY, SIGNATURE_COMMAND_PREPARED. _Reason codes and errors:_ signature-command-object-required, invalid-signature-operation, occurrence-key-required-or-too-long, document-ref-required, invalid-document-kind, valid-signer-ref-array-required, request-ref-required (+5 more).
-- `normalizeSignatureProviderEvent(input)` (line 93): Cleans and checks signature provider event. _Answers:_ UNDETERMINED_REQUIRES_SEPARATE_POLICY_AND_JURISDICTION, REFERENCE_ONLY_NO_RAW_DOCUMENT_SIGNATURE_OR_SIGNER_PII. _Reason codes and errors:_ signature-event-object-required, provider-required, provider-event-id-required-or-too-long, request-ref-required, provider-receipt-ref-required-for-signature-truth, command-id-required-for-signature-effect-truth, signer-ref-required-for-signed-truth (+6 more).
-- `foldSignatureEvents(events)` (line 134): _Answers:_ UNCERTAIN_EXTERNAL_STATE, OBSERVED, SIGNED_PROVIDER_EVIDENCE, DECLINED, VOIDED, EXPIRED, VIEWED (+7 more). _Reason codes and errors:_ signature-events-array-required, invalid-signature-event, conflicting-provider-event-identity, signature-event-required, mixed-signature-request-events, contradictory-signed-and-declined-truth.
-- `createUnconfiguredSignatureProviderAdapter(providerName)` (line 171): Creates unconfigured signature provider adapter. _Answers:_ DRY_RUN_ONLY.
-- `validateSignatureProviderAdapter(adapter)` (line 177): Checks signature provider adapter. _Gives back:_ ok, policyVersion, missing.
+- `compileSignatureCommand(input)` (line 55): Prepares a signature request, reminder or cancel; a message needs a stop-list check and permission. _Answers:_ PREPARE_REQUEST, REFERENCE_ONLY_NO_RAW_DOCUMENT_SIGNATURE_OR_SIGNER_PII, SIGNATURE_REQUEST_PREPARED_LOCALLY, SIGNATURE_COMMAND_PREPARED. _Reason codes and errors:_ signature-command-object-required, invalid-signature-operation, occurrence-key-required-or-too-long, document-ref-required, invalid-document-kind, valid-signer-ref-array-required, request-ref-required (+5 more).
+- `normalizeSignatureProviderEvent(input)` (line 93): Checks one answer from a signing service; "signed" needs the signer, the proof and the signed file. _Answers:_ UNDETERMINED_REQUIRES_SEPARATE_POLICY_AND_JURISDICTION, REFERENCE_ONLY_NO_RAW_DOCUMENT_SIGNATURE_OR_SIGNER_PII. _Reason codes and errors:_ signature-event-object-required, provider-required, provider-event-id-required-or-too-long, request-ref-required, provider-receipt-ref-required-for-signature-truth, command-id-required-for-signature-effect-truth, signer-ref-required-for-signed-truth (+6 more).
+- `foldSignatureEvents(events)` (line 134): Combines the answers for one request; "signed" and "declined" together are refused. _Answers:_ UNCERTAIN_EXTERNAL_STATE, OBSERVED, SIGNED_PROVIDER_EVIDENCE, DECLINED, VOIDED, EXPIRED, VIEWED (+7 more). _Reason codes and errors:_ signature-events-array-required, invalid-signature-event, conflicting-provider-event-identity, signature-event-required, mixed-signature-request-events, contradictory-signed-and-declined-truth.
+- `createUnconfiguredSignatureProviderAdapter(providerName)` (line 171): A stand-in that answers "not configured". _Answers:_ DRY_RUN_ONLY.
+- `validateSignatureProviderAdapter(adapter)` (line 177): Lists which required functions a signing connector is missing. _Gives back:_ ok, policyVersion, missing.
 - Inner helpers: `clone`, `text`, `slug`, `iso`, `digest`, `invalid`, `sensitiveKeys`, `signerRefs`, `unconfigured`.
 
 ## [`src/creator-ai-automation-service-bundle.mjs`](../../src/creator-ai-automation-service-bundle.mjs)
@@ -54,7 +58,7 @@ _207 lines · nothing starts it yet · tested by creator-ai-automation-service-b
 - `CREATOR_AI_AUTOMATION_SERVICE_BUNDLE` (line 175) is worked out when the module loads.
 - `listCreatorAiAutomationServices()` (line 179): In code: `clone(CREATOR_AI_AUTOMATION_SERVICE_BUNDLE)`
 - `getCreatorAiAutomationService(serviceId)` (line 183): Gets creator ai automation service. In code: `const found = CREATOR_AI_AUTOMATION_SERVICE_BUNDLE.find(item => item.id === String(serviceId || '').trim()); return found ? clone(found) : null`
-- `summarizeCreatorAiAutomationBundle()` (line 188): Sums up creator ai automation bundle. _Answers:_ CREATOR_CLAIM, MASTER_SHARED_CAPABILITIES__COMPOSE_MULTIPLE_OFFERS.
+- `summarizeCreatorAiAutomationBundle()` (line 188): Returns the ten services from a social media post with their claimed monthly prices, marked as claims only. _Answers:_ CREATOR_CLAIM, MASTER_SHARED_CAPABILITIES__COMPOSE_MULTIPLE_OFFERS.
 - Inner helpers: `clone`, `normalize`.
 
 ## [`src/delivery-loop.mjs`](../../src/delivery-loop.mjs)
@@ -67,7 +71,7 @@ _37 lines · runs in the server or worker · tested by delivery-and-partners.tes
 
 - `DELIVERY_LOOP_VERSION` (line 7) = "uberbond.delivery-loop.v1".
 - `STATES` (line 8) is a list: SOLD, PAID_CLEARED, DELIVERING, DELIVERED, ACCEPTED, CASE_EVIDENCE_PERMITTED, REFERRAL_ELIGIBLE, RENEWAL_CANDIDATE, EXPANSION_CANDIDATE.
-- `advanceDelivery(customer, { upTo })` (line 21): _Answers:_ MANUAL_MOHAMED_FOR_CUSTOMER_COMMUNICATION. _Uses:_ assessPaymentEvidence.
+- `advanceDelivery(customer, { upTo })` (line 21): Walks a customer from sold to expansion and stops at the first step whose proof is missing. _Answers:_ MANUAL_MOHAMED_FOR_CUSTOMER_COMMUNICATION. _Uses:_ assessPaymentEvidence.
 
 ## [`src/delivery-transport-contract.mjs`](../../src/delivery-transport-contract.mjs)
 
@@ -75,11 +79,13 @@ Contract for attempting fulfillment delivery, compiling delivery events, evaluat
 
 _93 lines · runs from a command · tested by delivery-transport-contract.test.mjs_
 
+Rules for sending a finished result through a provider. Only its own check script uses it.
+
 - `DELIVERY_TRANSPORT_CONTRACT_VERSION` (line 3) = "uberbond.delivery-transport.v1".
-- `attemptDelivery({ tenantRef, orderRef, fulfillmentId, artifactRefs, providerAdapter, attemptId, idempotencyKey, priorReceipts, date })` (line 16): _Answers:_ PROVIDER_CONFIRMED_DELIVERY, FAILED_PRE_EFFECT, DUPLICATE_ATTEMPT_SUPPRESSED, RECONCILIATION_REQUIRED, NOT_INFERRED, DELIVERY_CONFIRMED_BY_PROVIDER, PROVIDER_OUTCOME_UNCERTAIN (+2 more). _Reason codes and errors:_ tenant-ref-required, order-ref-required, fulfillment-id-required, artifact-refs-required, provider-adapter-required, attempt-id-required, idempotency-key-required (+1 more).
-- `compileFulfillmentDeliveryEvent(receipt, { eventId, at })` (line 59): Builds fulfillment delivery event. _Answers:_ DELIVERY_RECORDED, EXTERNAL_PROVIDER, NOT_INFERRED. _Reason codes and errors:_ provider-confirmed-delivery-receipt-required, delivery-artifact-refs-required.
-- `evaluateAcceptanceWindow({ deliveredAt, now, acceptanceWindowMs, followupCount, maxFollowups, suppressed })` (line 65): Judges acceptance window. _Answers:_ FOLLOWUP_SUPPRESSED, WINDOW_ELAPSED_WITHOUT_ACCEPTANCE, FOLLOWUP_MAY_BE_DUE, WAITING_FOR_CUSTOMER, NOT_INFERRED_FROM_SILENCE_OR_TIME. _Reason codes and errors:_ valid-delivery-and-reference-time-required, bounded-followup-count-required, valid-acceptance-window-required, reference-time-precedes-delivery.
-- `compileLateCustomerEvent({ evidenceClass, evidenceRef, decision, eventId, at })` (line 84): Builds late customer event. _Answers:_ CUSTOMER_ACCEPTED, CUSTOMER_REJECTED, REVISION_REQUESTED, EXTERNAL_CUSTOMER. _Reason codes and errors:_ external-customer-evidence-required, recognized-customer-decision-required.
+- `attemptDelivery({ tenantRef, orderRef, fulfillmentId, artifactRefs, providerAdapter, attemptId, idempotencyKey, priorReceipts, date })` (line 16): Calls the given sender once; an unclear answer must be checked by a person and is not sent again. _Answers:_ PROVIDER_CONFIRMED_DELIVERY, FAILED_PRE_EFFECT, DUPLICATE_ATTEMPT_SUPPRESSED, RECONCILIATION_REQUIRED, NOT_INFERRED, DELIVERY_CONFIRMED_BY_PROVIDER, PROVIDER_OUTCOME_UNCERTAIN (+2 more). _Reason codes and errors:_ tenant-ref-required, order-ref-required, fulfillment-id-required, artifact-refs-required, provider-adapter-required, attempt-id-required, idempotency-key-required (+1 more).
+- `compileFulfillmentDeliveryEvent(receipt, { eventId, at })` (line 59): Turns a confirmed delivery receipt into a "delivered" event. _Answers:_ DELIVERY_RECORDED, EXTERNAL_PROVIDER, NOT_INFERRED. _Reason codes and errors:_ provider-confirmed-delivery-receipt-required, delivery-artifact-refs-required.
+- `evaluateAcceptanceWindow({ deliveredAt, now, acceptanceWindowMs, followupCount, maxFollowups, suppressed })` (line 65): Says whether a reminder may be due after delivery; time passing never counts as acceptance. _Answers:_ FOLLOWUP_SUPPRESSED, WINDOW_ELAPSED_WITHOUT_ACCEPTANCE, FOLLOWUP_MAY_BE_DUE, WAITING_FOR_CUSTOMER, NOT_INFERRED_FROM_SILENCE_OR_TIME. _Reason codes and errors:_ valid-delivery-and-reference-time-required, bounded-followup-count-required, valid-acceptance-window-required, reference-time-precedes-delivery.
+- `compileLateCustomerEvent({ evidenceClass, evidenceRef, decision, eventId, at })` (line 84): Turns a customer's late yes, no or change request into an event, only with outside proof. _Answers:_ CUSTOMER_ACCEPTED, CUSTOMER_REJECTED, REVISION_REQUESTED, EXTERNAL_CUSTOMER. _Reason codes and errors:_ external-customer-evidence-required, recognized-customer-decision-required.
 - Inner helpers: `text`, `refs`, `hash`, `fail`, `identityOf`.
 
 ## [`src/lead-path-sprint-fulfillment.mjs`](../../src/lead-path-sprint-fulfillment.mjs)
@@ -88,14 +94,16 @@ Lead-path sprint SKU, price and states with canonical payment truth validation b
 
 _198 lines · runs in the server or worker · tested by commercialization-money-integrity.test.mjs, first-cash-canary-packet.test.mjs, first-cash-prospect-completion.test.mjs +7_
 
+The $450 website sprint from cleared payment to accepted delivery.
+
 - `LEAD_PATH_SPRINT_FULFILLMENT_VERSION` (line 5) = "uberbond.lead-path-sprint-fulfillment-1.7.0".
 - `LEAD_PATH_SPRINT_PRICE` (line 6) is a table: amountCents, currency.
 - `LEAD_PATH_SPRINT_SKU` (line 7) = "lead-path-revenue-leak-evidence-sprint-usd-450".
 - `LEAD_PATH_SPRINT_STATES` (line 8) is a list: PAID, INPUT_READY, ANALYSIS_RUNNING, QA_REQUIRED, QA_PASSED, DELIVERY_READY, DELIVERED, CUSTOMER_ACCEPTED, CUSTOMER_REJECTED, CUSTOMER_SILENT, SUPPORT_WINDOW, COMPLETE.
 - `canonicalPaymentTruthDigest(truth)` (line 37): Canonical payment truth digest (12 lines, pure calculation).
-- `validateCanonicalSprintPaymentTruth(truth, { paymentLeadId })` (line 50): Checks canonical sprint payment truth. _Gives back:_ ok, reasonCodes, canonicalTruthRef. _Reason codes and errors:_ canonical-payment-truth-not-ok, canonical-payment-policy-version-required, canonical-payment-truth-digest-required, canonical-payment-truth-digest-mismatch, payment-lead-id-required, canonical-payment-lead-id-required, canonical-payment-lead-scope-mismatch (+18 more).
-- `createLeadPathSprint({ customerRef, paymentLeadId, canonicalPaymentTruth, at })` (line 121): Creates lead path sprint. _Answers:_ PAID, CANONICAL_PAYMENT_TRUTH. _Uses:_ compileFulfillmentPlan.
-- `advanceLeadPathSprint({ state, to, evidence, artifactRefs, qaEvidenceRef, at })` (line 152): _Answers:_ WORK_STARTED, WORK_COMPLETE, QA_RESULT, DELIVERY_RECORDED, ACCEPTANCE_REQUESTED, EXTERNAL_CUSTOMER. _Reason codes and errors:_ valid-sprint-state-required, valid-sprint-target-required, delivery-artifact-required, customer-bound-external-acceptance-evidence-required, customer-bound-external-rejection-evidence-required, underlying-fulfillment-transition-failed.
+- `validateCanonicalSprintPaymentTruth(truth, { paymentLeadId })` (line 50): Accepts only one live, unreversed payment of exactly $450 for this product and lead. _Gives back:_ ok, reasonCodes, canonicalTruthRef. _Reason codes and errors:_ canonical-payment-truth-not-ok, canonical-payment-policy-version-required, canonical-payment-truth-digest-required, canonical-payment-truth-digest-mismatch, payment-lead-id-required, canonical-payment-lead-id-required, canonical-payment-lead-scope-mismatch (+18 more).
+- `createLeadPathSprint({ customerRef, paymentLeadId, canonicalPaymentTruth, at })` (line 121): Opens a sprint after that check. _Answers:_ PAID, CANONICAL_PAYMENT_TRUTH. _Uses:_ compileFulfillmentPlan.
+- `advanceLeadPathSprint({ state, to, evidence, artifactRefs, qaEvidenceRef, at })` (line 152): Moves the sprint one allowed step; delivery needs files and acceptance needs proof from the customer. _Answers:_ WORK_STARTED, WORK_COMPLETE, QA_RESULT, DELIVERY_RECORDED, ACCEPTANCE_REQUESTED, EXTERNAL_CUSTOMER. _Reason codes and errors:_ valid-sprint-state-required, valid-sprint-target-required, delivery-artifact-required, customer-bound-external-acceptance-evidence-required, customer-bound-external-rejection-evidence-required, underlying-fulfillment-transition-failed.
 - Inner helpers: `clone`, `text`, `digest`, `fail`, `nextEventId`, `apply`, `validFirstCashProviderEventRef`, `validExternalCustomerEvidence`.
 
 ## [`src/offer-compiler.mjs`](../../src/offer-compiler.mjs)
@@ -122,7 +130,7 @@ _37 lines · runs in the server or worker · tested by delivery-and-partners.tes
 
 - `OFFER_MARKET_MAKER_VERSION` (line 10) = "uberbond.offer-market-maker.v1".
 - `MUTATION_DIMENSIONS` (line 11) is a list: buyer, scope, turnaround, artifact, proof_level, price, recurring_component, guarantee_language, async_flow.
-- `compileOfferMarket({ outcomes, totalSlots, history })` (line 20): Builds offer market. _Gives back:_ version, offers, allocation, pausedForGuardrail, rule, advisoryOnly, outboundAuthority, externalEffectLedger. _Uses:_ UBERREPLY_OFFER_PORTFOLIO, compileUberReplyOfferLifecycle, allocateContextual.
+- `compileOfferMarket({ outcomes, totalSlots, history })` (line 20): Reviews the four offers from results, proposes one change at a time and splits test places between them. _Gives back:_ version, offers, allocation, pausedForGuardrail, rule, advisoryOnly, outboundAuthority, externalEffectLedger. _Uses:_ UBERREPLY_OFFER_PORTFOLIO, compileUberReplyOfferLifecycle, allocateContextual.
 
 ## [`src/programmatic-fulfillment-router.mjs`](../../src/programmatic-fulfillment-router.mjs)
 
@@ -130,9 +138,11 @@ Compiles programmatic fulfilment plans and normalizes provisioning receipts. **F
 
 _36 lines · nothing starts it yet · tested by cost-stage-fulfill-learn-spine.test.mjs_
 
+Would plan automatic set-up after payment. Nothing uses it.
+
 - `PROGRAMMATIC_FULFILLMENT_POLICY_VERSION` (line 3) = "uberbond.programmatic-fulfillment-router.v1".
-- `compileProgrammaticFulfillment(input)` (line 20): Builds programmatic fulfillment. _Answers:_ FULFILLMENT_PROVISIONING_PLAN_PREPARED, PROVIDER_RECEIPT_REQUIRED_FOR_PROVISIONED_STATE. _Reason codes and errors:_ raw-secret-or-token-field-prohibited, canonical-cleared-payment-required, provider-payment-occurrence-ref-required, canonical-payment-receipt-ref-required, payment-not-currently-safe-for-fulfillment, fulfillment-ref-required, customer-ref-required (+4 more).
-- `normalizeProvisioningReceipt(input)` (line 31): Cleans and checks provisioning receipt. _Answers:_ SUCCEEDED, PROVISIONING_RECEIPT_NORMALIZED, FAILED, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ raw-secret-or-token-field-prohibited, provider-required, provider-event-id-required, plan-id-required, invalid-status, provider-receipt-ref-required, resource-ref-required-for-success (+2 more).
+- `compileProgrammaticFulfillment(input)` (line 20): Builds a set-up plan only with a cleared payment and permission, and refuses passwords and tokens in it. _Answers:_ FULFILLMENT_PROVISIONING_PLAN_PREPARED, PROVIDER_RECEIPT_REQUIRED_FOR_PROVISIONED_STATE. _Reason codes and errors:_ raw-secret-or-token-field-prohibited, canonical-cleared-payment-required, provider-payment-occurrence-ref-required, canonical-payment-receipt-ref-required, payment-not-currently-safe-for-fulfillment, fulfillment-ref-required, customer-ref-required (+4 more).
+- `normalizeProvisioningReceipt(input)` (line 31): Checks a provider's answer about one set-up step; an uncertain one blocks a retry. _Answers:_ SUCCEEDED, PROVISIONING_RECEIPT_NORMALIZED, FAILED, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ raw-secret-or-token-field-prohibited, provider-required, provider-event-id-required, plan-id-required, invalid-status, provider-receipt-ref-required, resource-ref-required-for-success (+2 more).
 - Inner helpers: `text`, `sha`, `fail`, `sensitiveKeys`.
 
 ## [`src/self-verifying-findings.mjs`](../../src/self-verifying-findings.mjs)
@@ -159,9 +169,9 @@ _420 lines · runs in the server or worker · tested by fulfillment-evidence-ref
 
 - `SERVICE_FULFILLMENT_VERSION` (line 4) = "uberbond.service-fulfillment.v1.4".
 - `FULFILLMENT_STATUSES` (line 6) is a list: PLANNED, IN_PROGRESS, READY_FOR_QA, QA_FAILED, READY_FOR_DELIVERY, DELIVERED, ACCEPTANCE_PENDING, ACCEPTED, REJECTED, REVISION_REQUESTED, SUPPORT_ACTIVE, RENEWAL_DUE, RENEWED, CHURNED (+1 more).
-- `compileFulfillmentPlan({ serviceSkuId, customerRef, requirements, acceptanceCriteria, maxRevisions, supportWindowDays, renewalIntervalDays, date })` (line 131): Builds fulfillment plan. _Answers:_ PLANNED, NOT_INFERRED. _Reason codes and errors:_ service-sku-required, customer-ref-required, customer-requirements-required, acceptance-criteria-required, customer-ref-secret-detected, customer-requirements-secret-detected, acceptance-criteria-secret-detected (+3 more). _Uses:_ containsSecretValue.
-- `applyFulfillmentEvent({ state, event, date })` (line 198): Applies fulfillment event. _Answers:_ DUPLICATE_IGNORED, READY_FOR_DELIVERY, QA_FAILED, SUPPORT_ACTIVE, RENEWAL_DUE. _Reason codes and errors:_ valid-fulfillment-state-required, event-object-required, valid-event-time-required, valid-state-time-required, event-time-regression, valid-reference-time-required, event-time-in-future (+20 more).
-- `summarizeFulfillment(state)` (line 395): Sums up fulfillment. _Answers:_ EXTERNALLY_EVIDENCED, NOT_PROVEN, NOT_INFERRED_FROM_FULFILLMENT, EXTERNAL_PAYMENT_EVIDENCE_PRESENT. _Reason codes and errors:_ valid-fulfillment-state-required.
+- `compileFulfillmentPlan({ serviceSkuId, customerRef, requirements, acceptanceCriteria, maxRevisions, supportWindowDays, renewalIntervalDays, date })` (line 131): Creates a delivery plan from the customer's needs and the acceptance conditions. _Answers:_ PLANNED, NOT_INFERRED. _Reason codes and errors:_ service-sku-required, customer-ref-required, customer-requirements-required, acceptance-criteria-required, customer-ref-secret-detected, customer-requirements-secret-detected, acceptance-criteria-secret-detected (+3 more). _Uses:_ containsSecretValue.
+- `applyFulfillmentEvent({ state, event, date })` (line 198): Applies one event to a plan if the order of states and the needed proof allow it. _Answers:_ DUPLICATE_IGNORED, READY_FOR_DELIVERY, QA_FAILED, SUPPORT_ACTIVE, RENEWAL_DUE. _Reason codes and errors:_ valid-fulfillment-state-required, event-object-required, valid-event-time-required, valid-state-time-required, event-time-regression, valid-reference-time-required, event-time-in-future (+20 more).
+- `summarizeFulfillment(state)` (line 395): Gives a short status that separates delivery, acceptance and money. _Answers:_ EXTERNALLY_EVIDENCED, NOT_PROVEN, NOT_INFERRED_FROM_FULFILLMENT, EXTERNAL_PAYMENT_EVIDENCE_PRESENT. _Reason codes and errors:_ valid-fulfillment-state-required.
 - Inner helpers: `text`, `strings`, `containsAnySecret`, `int`, `iso`, `strictDate`, `hash`, `fail`, `evidenceReferent`, `validCustomerEvidence`, `validPaymentEvidence`, `cloneState`, `eventIdentity`.
 
 ## [`src/service-sku.mjs`](../../src/service-sku.mjs)
@@ -172,8 +182,8 @@ _271 lines · nothing starts it yet · tested by service-sku.test.mjs, supersede
 
 - `SERVICE_SKU_POLICY_VERSION` (line 4) = "uberbond.service-sku.v1".
 - `PRICING_EVIDENCE_CLASSES` (line 6) is a list: OWNER_HYPOTHESIS, CREATOR_CLAIM, MARKET_OBSERVED, BUYER_QUOTE, VERIFIED_TRANSACTION.
-- `compileServiceSku({ skuId, offerId, buyer, pain, promise, inputs, requiredCapabilities, setupRequirements, recurringTrigger, deliveryRequirements, acceptanceCriteria,…)` (line 130): Builds service sku. _Answers:_ NOT_INFERRED_FROM_SKU. _Reason codes and errors:_ sku-id-required, buyer-required, pain-required, promise-required, required-capabilities-required, delivery-requirements-required, acceptance-criteria-required (+12 more).
-- `compileFulfillmentFromSku({ sku, customerRef, date })` (line 245): Builds fulfillment from sku. _Answers:_ FULFILLMENT_PLAN_COMPILED. _Reason codes and errors:_ valid-service-sku-required, fulfillment-plan-compilation-failed. _Uses:_ compileFulfillmentPlan.
+- `compileServiceSku({ skuId, offerId, buyer, pain, promise, inputs, requiredCapabilities, setupRequirements, recurringTrigger, deliveryRequirements, acceptanceCriteria,…)` (line 130): Describes one sellable service with buyer, promise, price evidence and costs; a price without a stated source type is refused. _Answers:_ NOT_INFERRED_FROM_SKU. _Reason codes and errors:_ sku-id-required, buyer-required, pain-required, promise-required, required-capabilities-required, delivery-requirements-required, acceptance-criteria-required (+12 more).
+- `compileFulfillmentFromSku({ sku, customerRef, date })` (line 245): Makes a delivery plan from such a service for one customer. _Answers:_ FULFILLMENT_PLAN_COMPILED. _Reason codes and errors:_ valid-service-sku-required, fulfillment-plan-compilation-failed. _Uses:_ compileFulfillmentPlan.
 - Inner helpers: `text`, `strings`, `int`, `iso`, `hash`, `fail`, `normalizePricing`, `normalizeCostModel`.
 
 ## [`src/staging-content-repository.mjs`](../../src/staging-content-repository.mjs)
@@ -182,11 +192,13 @@ Postgres staging content schema and repository with claim/consume lifecycle stat
 
 _45 lines · nothing starts it yet · tested by cost-stage-fulfill-learn-spine.test.mjs_
 
+A database queue for prepared texts. Nothing uses it.
+
 - `STAGING_CONTENT_POLICY_VERSION` (line 3) = "uberbond.staging-content-repository.v1".
-- `compileStagedContent(input)` (line 10): Builds staged content. _Answers:_ STAGED_CONTENT_READY. _Reason codes and errors:_ audience-ref-required, offer-ref-required, profile-ref-required, compiled-payload-required, secret-like-content-prohibited, source-evidence-required, policy-ref-required (+1 more).
+- `compileStagedContent(input)` (line 10): Accepts a text only with source proof and an end date; it gives no right to publish or send. _Answers:_ STAGED_CONTENT_READY. _Reason codes and errors:_ audience-ref-required, offer-ref-required, profile-ref-required, compiled-payload-required, secret-like-content-prohibited, source-evidence-required, policy-ref-required (+1 more).
 - `stagingContentSchemaSql()` (line 17): Staging content schema sql (3 lines, pure calculation).
-- `claimReadyContentSql()` (line 21): _Answers:_ READY, CLAIMED.
-- `createPostgresStagingContentRepository(pool)` (line 25): Creates postgres staging content repository. _Answers:_ READY, CONSUMED, CLAIMED. _Reason codes and errors:_ PostgreSQL pool with query() required, valid staged content required, worker id required. _Touches:_ the database.
+- `claimReadyContentSql()` (line 21): The database command that lets one worker reserve waiting texts. _Answers:_ READY, CLAIMED.
+- `createPostgresStagingContentRepository(pool)` (line 25): Stores, reserves, finishes and releases these texts in a Postgres database. _Answers:_ READY, CONSUMED, CLAIMED. _Reason codes and errors:_ PostgreSQL pool with query() required, valid staged content required, worker id required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `fail`.
 
 ## [`scripts/benchmark-verified-inquiry-delivery.mjs`](../../scripts/benchmark-verified-inquiry-delivery.mjs)

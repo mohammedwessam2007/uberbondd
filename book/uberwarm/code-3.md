@@ -25,7 +25,7 @@ Winnr HTTPS alternative submitting one approved seed without SMTP, inert without
 _119 lines · nothing starts it yet · tested by uberwarm2-winnr-https-seed-bridge.test.mjs_
 
 - `UBERWARM2_WINNR_HTTPS_BRIDGE_VERSION` (line 17) = "uberbond.uberwarm2-winnr-https-seed-bridge.v1".
-- `createUberWarm2WinnrHttpsSeedBridge({ client, userId, senderEmail, verifyCurrentSenderHealth, verifyCurrentSeedConsent, clock })` (line 33): Creates uber warm2 winnr https seed bridge. _Answers:_ UBERWARM2_WINNR_HTTPS_BRIDGE_BLOCKED, UBERWINNR_WRITE_CONFIRMED, PROVIDER_ACCEPTED_PLACEMENT_UNKNOWN, WINNR_INBOX_HTTPS_API. _Reason codes and errors:_ authenticated-winnr-client-exact-sender-and-trusted-readers-required, transport-not-configured, missing-exact-send, immutable-seed-send-identity-or-template-mismatch, durable-claim-send-capability-required, clock-unavailable, provider-identity-sender-hold-or-seed-consent-not-current (+2 more). _Uses:_ hasSendCapability, consumeSendCapability, resolveWinnrMailboxAddress, UBERWARM2_SEED_TEMPLATE.
+- `createUberWarm2WinnrHttpsSeedBridge({ client, userId, senderEmail, verifyCurrentSenderHealth, verifyCurrentSeedConsent, clock })` (line 33): Sends the one permitted test through Winnr's web address after fresh checks. _Answers:_ UBERWARM2_WINNR_HTTPS_BRIDGE_BLOCKED, UBERWINNR_WRITE_CONFIRMED, PROVIDER_ACCEPTED_PLACEMENT_UNKNOWN, WINNR_INBOX_HTTPS_API. _Reason codes and errors:_ authenticated-winnr-client-exact-sender-and-trusted-readers-required, transport-not-configured, missing-exact-send, immutable-seed-send-identity-or-template-mismatch, durable-claim-send-capability-required, clock-unavailable, provider-identity-sender-hold-or-seed-consent-not-current (+2 more). _Uses:_ hasSendCapability, consumeSendCapability, resolveWinnrMailboxAddress, UBERWARM2_SEED_TEMPLATE.
 - Inner helpers: `blocked`, `unknown`.
 
 ## [`src/uberwarm2-winnr-readonly-observation-donor.mjs`](../../src/uberwarm2-winnr-readonly-observation-donor.mjs)
@@ -50,7 +50,7 @@ Gate between the read-only five-minute cron monitor and a separately approved on
 _44 lines · runs from a command · tested by uberwarm2-zero-paid-cycle.test.mjs_
 
 - `UBERWARM2_ZERO_PAID_CYCLE_VERSION` (line 6) = "uberbond.uberwarm2-zero-paid-cycle.v1". UberWarm cron-to-one-shot gate. The five-minute monitor remains read-only; a separately approved exact one-shot may run only with all independently protected sources present. This does not create consent or send authority.
-- `compileUberWarm2ZeroPaidCronGate({ monitor, environment })` (line 15): Builds uber warm2 zero paid cron gate. _Answers:_ UBERWARM2_ONE_SHOT_CADENCE_HELD, UBERWARM2_ONE_SHOT_CADENCE_ELIGIBLE_FOR_PROTECTED_PREFLIGHT. _Reason codes and errors:_ exact-owner-seed-cadence-not-enabled, protected-one-shot-not-approved, commercial-outbound-not-isolated, exact-probe-identity-required, exact-separate-sender-recipient-required, sealed-source-approval-and-ledger-config-required, database-read-failed (+3 more).
+- `compileUberWarm2ZeroPaidCronGate({ monitor, environment })` (line 15): Lets a timed run try the one-shot test only when every setting and a fresh check are present. _Answers:_ UBERWARM2_ONE_SHOT_CADENCE_HELD, UBERWARM2_ONE_SHOT_CADENCE_ELIGIBLE_FOR_PROTECTED_PREFLIGHT. _Reason codes and errors:_ exact-owner-seed-cadence-not-enabled, protected-one-shot-not-approved, commercial-outbound-not-isolated, exact-probe-identity-required, exact-separate-sender-recipient-required, sealed-source-approval-and-ledger-config-required, database-read-failed (+3 more).
 - Inner helpers: `refusal`.
 
 ## [`api/unsubscribe.mjs`](../../api/unsubscribe.mjs)
@@ -59,7 +59,7 @@ Unsubscribe form and one-click List-Unsubscribe-Post handlers returning 2xx only
 
 _40 lines · runs in the server or worker · tested by uberwarm-node-public-router.test.mjs, uberwarm-unsubscribe-route.test.mjs, uberwarm-vercel-node-bridge.test.mjs · needs pg_
 
-- `createHandlers({ env, poolFactory, persist })` (line 12): Creates handlers. _Answers:_ UNAVAILABLE. _Uses:_ verifyUberWarmUnsubscribeToken. _Touches:_ settings (UBERWARM_UNSUBSCRIBE_SECRET, DATABASE_URL).
+- `createHandlers({ env, poolFactory, persist })` (line 12): Shows the unsubscribe page and saves the opt-out only when the button is pressed. _Answers:_ UNAVAILABLE. _Uses:_ verifyUberWarmUnsubscribeToken. _Touches:_ settings (UBERWARM_UNSUBSCRIBE_SECRET, DATABASE_URL).
 - Inner helpers: `html`, `json`, `db`.
 
 ## [`services/uberwarm-callback/api/unsubscribe.mjs`](../../services/uberwarm-callback/api/unsubscribe.mjs)
@@ -68,7 +68,7 @@ Unsubscribe handlers: GET shows confirmation only, POST and one-click List-Unsub
 
 _40 lines · runs from a command · tested by uberwarm-unsubscribe-route.test.mjs, uberwarm-vercel-node-bridge.test.mjs · needs pg_
 
-- `createHandlers({ env, poolFactory, persist })` (line 12): Creates handlers. _Answers:_ UNAVAILABLE. _Uses:_ verifyUberWarmUnsubscribeToken. _Touches:_ settings (UBERWARM_UNSUBSCRIBE_SECRET, DATABASE_URL).
+- `createHandlers({ env, poolFactory, persist })` (line 12): The same unsubscribe page in the callback service. _Answers:_ UNAVAILABLE. _Uses:_ verifyUberWarmUnsubscribeToken. _Touches:_ settings (UBERWARM_UNSUBSCRIBE_SECRET, DATABASE_URL).
 - Inner helpers: `html`, `json`, `db`.
 
 ## [`src/warmup-orchestrator.mjs`](../../src/warmup-orchestrator.mjs)
@@ -95,7 +95,7 @@ Winnr webhook route verifying raw-byte HMAC, persisting adverse events and suppr
 
 _44 lines · runs from a command · tested by uberwarm-vercel-node-bridge.test.mjs, uberwarm-winnr-signed-webhook-suppression.test.mjs · needs pg_
 
-- `createFetchHandler({ env, poolFactory, persist, clock })` (line 9): Creates fetch handler. _Answers:_ REFUSED. _Reason codes and errors:_ verified-winnr-webhook-secret-required, canonical-database-url-required, body-too-large, raw-body-unavailable, invalid-or-stale-signature, webhook-ledger-or-suppression-unavailable. _Uses:_ verifyWinnrWebhookSignature, parseAuthenticatedWinnrEvent. _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
+- `createFetchHandler({ env, poolFactory, persist, clock })` (line 9): Receives signed Winnr notices and blocks addresses before answering success. _Answers:_ REFUSED. _Reason codes and errors:_ verified-winnr-webhook-secret-required, canonical-database-url-required, body-too-large, raw-body-unavailable, invalid-or-stale-signature, webhook-ledger-or-suppression-unavailable. _Uses:_ verifyWinnrWebhookSignature, parseAuthenticatedWinnrEvent. _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
 - `POST` (line 39) is worked out when the module loads.
 - `config` (line 42) is a table: api. Raw provider HMAC bytes must not be reconstructed from a parsed JSON body.
 - Inner helpers: `getPool`, `result`.

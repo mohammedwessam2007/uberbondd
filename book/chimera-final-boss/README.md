@@ -14,7 +14,7 @@ Strong engines are boring. This one should play like a villain and beat strong h
 
 ## What is true today
 
-It wins: a score of 0.958 against Maia at 2400 and at 2600. It is not yet wild enough: about 2.3 sacrifices a game instead of 4, and it still trades queens too often. The larger research line, around 250 MB, stays on its own branch.
+In short tests it wins: a score of 0.958 against Maia at 2400 and at 2600. That is only 12 games each, at one second a move, so the error is about 0.1. It is not shown to be better than the older Trojan setting, and the final version was not tested against other opponents. Style chooses only about one move in four. It is not yet wild enough: about 2.3 sacrifices a game (by its own count) instead of 4, and it still trades queens too often. The larger research line, around 250 MB, stays on its own branch.
 
 ## What is left
 
@@ -44,13 +44,16 @@ Three more tries at chaos without losing. If both are not possible together, off
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.7k |
 | [code-1.md](code-1.md) | every function explained: bench_calls.py … chimera_original.py | 8.5k |
-| [code-2.md](code-2.md) | every function explained: chimera_original.py … chimera.py | 9.1k |
-| [code-3.md](code-3.md) | every function explained: chimera.py … run_match.py | 6.5k |
+| [code-2.md](code-2.md) | every function explained: chimera_original.py … chimera_original.py | 4.5k |
+| [code-3.md](code-3.md) | every function explained: chimera.py … chimera.py | 8.4k |
+| [code-4.md](code-4.md) | every function explained: chimera.py … p2_blind.py | 8.9k |
+| [code-5.md](code-5.md) | every function explained: p2_methods.py … run_match.py | 3.3k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 3.4k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 926 functions and constants, 346 are explained in words and 580 only by name, so open the source for those.
+Of 926 functions and constants, 926 are explained in words.
 
 ## Every code file in one line
 
@@ -58,26 +61,26 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 
 - **bench_calls.py** (code-1): Count backend analyse() calls per move for an engine file (real Stockfish).
 - **chimera_original.py** (code-1): CHIMERA — a style engine speaking UCI.
-- **chimera.py** (code-2): CHIMERA — a style engine speaking UCI.
-- **diag_violence.py** (code-3): Run from final-boss/: same positions with the boss on vs off; shows which moves change and why.
-- **gain_sweep.py** (code-3): Run from final-boss/: positions from real games, Trojan vs final boss, violence of the chosen move relative to the sound candidate pool, for several…
-- **p1_profile.py** (code-3): ─────────────────────────────── immutable style profile ───────────────────────────────.
-- **p1_shims.py** (code-3): Python script defining apply_trojan.
-- **p2_blind.py** (code-3): Python script in chess/final-boss/history.
-- **p2_methods.py** (code-3): Python script in chess/final-boss/history.
-- **p2_tail.py** (code-3): Python script in chess/final-boss/history.
-- **p2_winpct.py** (code-3): ─────────────────────────────── root point of view + Win% boundary ───────────────────────────────.
-- **p3_decide.py** (code-3): Python script in chess/final-boss/history.
-- **p3_gov.py** (code-3): Python script in chess/final-boss/history.
-- **patch1.py** (code-3): Python script defining once, region, apply_immortal, apply_berserk, apply_master2500.
-- **patch10.py** (code-3): Python script defining once, boss_shortlist, boss_utility.
-- **patch12.py** (code-3): Python script defining once.
-- **patch2.py** (code-3): Python script defining once, method, _scaled.
-- **patch3.py** (code-3): Python script defining once, region, progress_filter.
-- **patch5.py** (code-3): Python script defining once, apply_master2500, bloodbath_bonus, _test_finalboss_profile, _test_finalboss_violence_and_guardrails.
-- **patch6.py** (code-3): Python script defining once.
-- **patch7.py** (code-3): Python script defining once.
-- **patch8.py** (code-3): Python script defining once, _BossBackend, _test_finalboss_pipeline.
-- **patch9.py** (code-3): Python script defining once, boss_utility, _test_finalboss_practical_gate.
-- **report.py** (code-3): Summarise match runs: score, accuracy, sacrifices and style metrics.
-- **run_match.py** (code-3): Play a CHIMERA match and save log-ready output + PGNs under ../results/<tag>*.pgn.
+- **chimera.py** (code-3): CHIMERA — a style engine speaking UCI.
+- **diag_violence.py** (code-4): Run from final-boss/: same positions with the boss on vs off; shows which moves change and why.
+- **gain_sweep.py** (code-4): Run from final-boss/: positions from real games, Trojan vs final boss, violence of the chosen move relative to the sound candidate pool, for several…
+- **p1_profile.py** (code-4): ─────────────────────────────── immutable style profile ───────────────────────────────.
+- **p1_shims.py** (code-4): Python script defining apply_trojan.
+- **p2_blind.py** (code-4): Python script in chess/final-boss/history.
+- **p2_methods.py** (code-5): Python script in chess/final-boss/history.
+- **p2_tail.py** (code-5): Python script in chess/final-boss/history.
+- **p2_winpct.py** (code-5): ─────────────────────────────── root point of view + Win% boundary ───────────────────────────────.
+- **p3_decide.py** (code-5): Python script in chess/final-boss/history.
+- **p3_gov.py** (code-5): Python script in chess/final-boss/history.
+- **patch1.py** (code-5): Python script defining once, region, apply_immortal, apply_berserk, apply_master2500.
+- **patch10.py** (code-5): Python script defining once, boss_shortlist, boss_utility.
+- **patch12.py** (code-5): Python script defining once.
+- **patch2.py** (code-5): Python script defining once, method, _scaled.
+- **patch3.py** (code-5): Python script defining once, region, progress_filter.
+- **patch5.py** (code-5): Python script defining once, apply_master2500, bloodbath_bonus, _test_finalboss_profile, _test_finalboss_violence_and_guardrails.
+- **patch6.py** (code-5): Python script defining once.
+- **patch7.py** (code-5): Python script defining once.
+- **patch8.py** (code-5): Python script defining once, _BossBackend, _test_finalboss_pipeline.
+- **patch9.py** (code-5): Python script defining once, boss_utility, _test_finalboss_practical_gate.
+- **report.py** (code-5): Summarise match runs: score, accuracy, sacrifices and style metrics.
+- **run_match.py** (code-5): Play a CHIMERA match and save log-ready output + PGNs under ../results/<tag>*.pgn.

@@ -10,7 +10,7 @@ Health endpoint handler disclosing only configuration-presence booleans. **For:*
 
 _6 lines · runs from a command_
 
-- `handler(req, res)` (line 1): _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
+- `handler(req, res)` (line 1): Says whether the callback service has its secret and database set; it sends nothing. _Touches:_ settings (WINNR_WEBHOOK_SECRET, DATABASE_URL).
 
 ## [`services/uberwarm-canonical-neon-function/index.cjs`](../../services/uberwarm-canonical-neon-function/index.cjs)
 
@@ -31,7 +31,7 @@ Supabase Edge function verifying Winnr HMAC over raw bytes with Vault secret and
 
 _86 lines · needs npm:postgres@3.4.5_
 
-- `handle(req)` (line 34): _Answers:_ METHOD_NOT_ALLOWED, UNCONFIGURED, BODY_TOO_LARGE, BAD_BODY, BAD_SIGNATURE, BAD_JSON, BAD_EVENT_ENVELOPE (+6 more). _Reason codes and errors:_ replay-id-payload-conflict, suppression-not-durable, database-not-configured.
+- `handle(req)` (line 34): Receives signed Winnr notices on Supabase and records bounced and complaining addresses in a private list. _Answers:_ METHOD_NOT_ALLOWED, UNCONFIGURED, BODY_TOO_LARGE, BAD_BODY, BAD_SIGNATURE, BAD_JSON, BAD_EVENT_ENVELOPE (+6 more). _Reason codes and errors:_ replay-id-payload-conflict, suppression-not-durable, database-not-configured.
 - Inner helpers: `json`, `hex`, `client`, `verify`, `signerSecret` (Supabase Vault is the trusted in-project encrypted secret store. Secret values never enter source, provider receipts, logs or res…), `isEmail`.
 
 ## [`services/uberwarm-callback/railway/index.tsx`](../../services/uberwarm-callback/railway/index.tsx)
@@ -43,7 +43,7 @@ Large TSX file whose comments enumerate railway-entry and webhook/unsubscribe so
 _417 lines · needs pg@8.22.0_
 
 - `close()` (line 338): In code: `if (pool3) await pool3.end()`
-- `fetch(request)` (line 364): _Answers:_ METHOD_NOT_ALLOWED, CROSS_STORE_OPTOUT_UNCONFIRMED, NOT_FOUND. _Reason codes and errors:_ mirror-unavailable, mirror-readback-unverified. _Touches:_ the network; the database; settings (DATABASE_URL, UBERWARM_EXPECTED_CANONICAL_DATABASE, WINNR_WEBHOOK_SECRET, UBERWARM_UNSUBSCRIBE_SECRET, UBERWARM_NEON_ORIGIN_SECRET).
+- `fetch(request)` (line 364): The bundled Railway service: health, Winnr notices and unsubscribe, with no way to send. _Answers:_ METHOD_NOT_ALLOWED, CROSS_STORE_OPTOUT_UNCONFIRMED, NOT_FOUND. _Reason codes and errors:_ mirror-unavailable, mirror-readback-unverified. _Touches:_ the network; the database; settings (DATABASE_URL, UBERWARM_EXPECTED_CANONICAL_DATABASE, WINNR_WEBHOOK_SECRET, UBERWARM_UNSUBSCRIBE_SECRET, UBERWARM_NEON_ORIGIN_SECRET).
 - Inner helpers: `createUberWarmNodeBridge` (src/uberwarm-vercel-node-bridge.mjs), `header`, `verifyWinnrWebhookSignature`, `normalizeWinnrEvent`, `sha`, `validId`, `validEmail`, `parseAuthenticatedWinnrEvent`, `persistAuthenticatedWinnrEvent`, `getPool`, `result`, `createFetchHandler`, `isEmail`, `validSecret`, `mac`, `createUberWarmUnsubscribeToken` (+10 more).
 
 ## [`src/live-activation-gate.mjs`](../../src/live-activation-gate.mjs)
@@ -66,7 +66,7 @@ Entry exporting fetch and close for a Neon-hosted private unsubscribe function. 
 _40 lines · runs from a command · needs pg, @neon/functions_
 
 - `close()` (line 21): In code: `await pool.end()`
-- `fetch(request)` (line 22): _Answers:_ UNSUBSCRIBED. _Reason codes and errors:_ canonical-binding-required.
+- `fetch(request)` (line 22): A private second unsubscribe store that answers only to a caller with the shared secret. _Answers:_ UNSUBSCRIBED. _Reason codes and errors:_ canonical-binding-required.
 - Inner helpers: `client`.
 
 ## [`services/uberwarm-callback/railway-entry.mjs`](../../services/uberwarm-callback/railway-entry.mjs)
@@ -76,7 +76,7 @@ Railway runtime entry exporting fetch and close, routing to Winnr webhook and un
 _63 lines · runs from a command · needs pg_
 
 - `close()` (line 10): In code: `if(pool)await pool.end()`
-- `fetch(request)` (line 24): _Answers:_ METHOD_NOT_ALLOWED, CROSS_STORE_OPTOUT_UNCONFIRMED, NOT_FOUND. _Reason codes and errors:_ mirror-unavailable, mirror-readback-unverified. _Touches:_ the network; the database; settings (DATABASE_URL, UBERWARM_EXPECTED_CANONICAL_DATABASE, WINNR_WEBHOOK_SECRET, UBERWARM_UNSUBSCRIBE_SECRET, UBERWARM_NEON_ORIGIN_SECRET).
+- `fetch(request)` (line 24): Routes health, Winnr notices and unsubscribe, and confirms an opt-out only when both databases saved it. _Answers:_ METHOD_NOT_ALLOWED, CROSS_STORE_OPTOUT_UNCONFIRMED, NOT_FOUND. _Reason codes and errors:_ mirror-unavailable, mirror-readback-unverified. _Touches:_ the network; the database; settings (DATABASE_URL, UBERWARM_EXPECTED_CANONICAL_DATABASE, WINNR_WEBHOOK_SECRET, UBERWARM_UNSUBSCRIBE_SECRET, UBERWARM_NEON_ORIGIN_SECRET).
 - Inner helpers: `rawDb`, `verifiedClient`, `db`, `json`.
 
 ## [`src/uberwarm-canonical-ingress-reconciler.mjs`](../../src/uberwarm-canonical-ingress-reconciler.mjs)
@@ -87,7 +87,7 @@ Reconciles the private ingress ledger snapshot into the canonical stop list usin
 
 _72 lines · nothing starts it yet · tested by uberwarm-canonical-ingress-reconciler.test.mjs_
 
-- `reconcileCanonicalIngress({ pool, expectedDatabase, readAuthenticatedSnapshot, now, maxAgeMs })` (line 13): Reconciles canonical ingress. _Answers:_ SNAPSHOT_RECONCILED. _Reason codes and errors:_ canonical-binding-and-authenticated-reader-required, fresh-complete-authenticated-snapshot-required, invalid-or-duplicate-adverse-event, snapshot-expired-during-reconciliation, canonical-database-not-ready, canonical-event-identity-conflict, winnr-provider-signed-adverse-event (+1 more). _Touches:_ the database.
+- `reconcileCanonicalIngress({ pool, expectedDatabase, readAuthenticatedSnapshot, now, maxAgeMs })` (line 13): Copies a fresh, complete list of bounces and complaints into the main stop list, all or nothing. _Answers:_ SNAPSHOT_RECONCILED. _Reason codes and errors:_ canonical-binding-and-authenticated-reader-required, fresh-complete-authenticated-snapshot-required, invalid-or-duplicate-adverse-event, snapshot-expired-during-reconciliation, canonical-database-not-ready, canonical-event-identity-conflict, winnr-provider-signed-adverse-event (+1 more). _Touches:_ the database.
 - Inner helpers: `sha`, `id`, `email`, `digest`.
 
 ## [`src/uberwarm-ingress-fence.mjs`](../../src/uberwarm-ingress-fence.mjs)
@@ -102,7 +102,7 @@ _102 lines · runs in the server or worker · tested by uberlaunch-runtime-evide
 - `INGRESS_FENCE_STATES` (line 15) is a table: CLEAR, HOLD.
 - `REQUIRED_ADVERSE_EVENTS` (line 16) is a list: email.bounced, email.complained.
 - `DEFAULT_INGRESS_URL` (line 17) = "https://br-long-glade-at2hwz37-uberwarminbound.compute.c-9.us-east-1.aws.neon.tech/".
-- `evaluateIngressFence({ ingressHealth, webhook, canonicalReconciliation, expectedUrl, now, maxAgeMs })` (line 22): Judges ingress fence. _Gives back:_ version, state, holdReasonCodes, ingressAdverseEventCount, reconciledAdverseEventCount, sendAuthority, truthBoundary. _Reason codes and errors:_ ingress-health-unavailable, ingress-health-observation-time-missing, ingress-health-stale, ingress-not-http-ready, ingress-signing-not-configured, ingress-database-readback-failed, ingress-claims-outbound-authority (+13 more).
+- `evaluateIngressFence({ ingressHealth, webhook, canonicalReconciliation, expectedUrl, now, maxAgeMs })` (line 22): Says HOLD unless every known bounce and complaint is on the main stop list and the webhook is healthy. _Gives back:_ version, state, holdReasonCodes, ingressAdverseEventCount, reconciledAdverseEventCount, sendAuthority, truthBoundary. _Reason codes and errors:_ ingress-health-unavailable, ingress-health-observation-time-missing, ingress-health-stale, ingress-not-http-ready, ingress-signing-not-configured, ingress-database-readback-failed, ingress-claims-outbound-authority (+13 more).
 - `readIngressHealth({ url, fetchImpl, timeoutMs, now })` (line 84): Reads the receiver's public GET. Every failure mode returns null so the fence holds; an unreachable receiver is never treated as an empty suppression list. _Gives back:_ observedAt. _Touches:_ the network.
 - Inner helpers: `count`.
 
@@ -114,7 +114,7 @@ Public router delegating only Winnr webhook and unsubscribe capabilities, keepin
 
 _19 lines · runs in the server or worker · tested by uberwarm-node-public-router.test.mjs_
 
-- `createUberWarmNodePublicRouter({ webhook, unsubscribe })` (line 8): Creates uber warm node public router. _Reason codes and errors:_ capability-handlers-required.
+- `createUberWarmNodePublicRouter({ webhook, unsubscribe })` (line 8): Opens exactly two public addresses, the Winnr webhook and unsubscribe. _Reason codes and errors:_ capability-handlers-required.
 - `routeUberWarmNodePublicCapability` (line 18) is worked out when the module loads.
 
 ## [`src/uberwarm-reputation-lab.mjs`](../../src/uberwarm-reputation-lab.mjs)
@@ -129,8 +129,8 @@ _253 lines · runs from a command · tested by uberreach-missing-layers.test.mjs
 - `UBERWARM_MODES` (line 9) is a list: PROVIDER, EVIDENCE_RAMP.
 - `UBERWARM_STATES` (line 11) is a list: BLOCKED, WARMING, LIMITED_CANARY, RAMP, HOLD, QUARANTINED.
 - `DEFAULT_UBERWARM_POLICY` (line 20) is a table: minWarmupDays, minObservedDeliveries, maxComplaintRate, maxHardBounceRate, maxSpamPlacementRate, minInboxPlacementRate, canaryDailyCap, evidenceCanaryDailyCap, minEvidenceRampDays, minEvidenceDeliveries, minPlacementObservationCoverage, minPlacementProviderCount, rampIncrement, maxColdDailyCap.
-- `evaluateUberWarmMailbox({ mailboxState, observations, policy, now })` (line 98): Judges uber warm mailbox. _Answers:_ QUARANTINED, WARMING, BLOCKED, LIMITED_CANARY, HOLD. _Reason codes and errors:_ mailbox-not-authenticated, mailbox-paused, authenticated-unpaused-mailbox-receipt, warmup-not-complete, minimum-warmup-period-not-observed, provider-observed-warmup-complete, complaint-rate-above-policy (+21 more).
-- `compileUberWarmFleet({ mailboxes, observationsByMailbox, policy, now })` (line 232): Builds uber warm fleet. _Answers:_ QUARANTINED.
+- `evaluateUberWarmMailbox({ mailboxState, observations, policy, now })` (line 98): Turns observed mailbox results into a state and a cautious daily cap. _Answers:_ QUARANTINED, WARMING, BLOCKED, LIMITED_CANARY, HOLD. _Reason codes and errors:_ mailbox-not-authenticated, mailbox-paused, authenticated-unpaused-mailbox-receipt, warmup-not-complete, minimum-warmup-period-not-observed, provider-observed-warmup-complete, complaint-rate-above-policy (+21 more).
+- `compileUberWarmFleet({ mailboxes, observationsByMailbox, policy, now })` (line 232): Does that for all mailboxes and adds up the caps. _Answers:_ QUARANTINED.
 - Inner helpers: `clamp`, `finiteInt`, `asIso`, `normalizedPolicy`, `observedNumber`, `baseResult`.
 
 ## [`services/uberwarm-callback/src/uberwarm-unsubscribe.mjs`](../../services/uberwarm-callback/src/uberwarm-unsubscribe.mjs)
@@ -141,9 +141,9 @@ Creates and verifies non-expiring HMAC unsubscribe tokens and persists opt-outs 
 
 _49 lines · runs from a command · tested by uberwarm-unsubscribe-route.test.mjs, uberwarm-vercel-node-bridge.test.mjs_
 
-- `createUberWarmUnsubscribeToken({ recipientEmail, secret })` (line 11): Creates uber warm unsubscribe token. _Answers:_ ALL_COMMERCIAL. _Reason codes and errors:_ exact-recipient-and-protected-optout-secret-required.
-- `verifyUberWarmUnsubscribeToken({ token, secret })` (line 19): Checks uber warm unsubscribe token. _Answers:_ ALL_COMMERCIAL.
-- `persistUberWarmUnsubscribe(pool, { recipientEmail })` (line 34): Saves uber warm unsubscribe. _Answers:_ UNSUBSCRIBED, ALL_COMMERCIAL. _Reason codes and errors:_ verified-recipient-and-shared-postgres-required, recipient-self-service-unsubscribe, unsubscribe-suppression-readback-failed. _Touches:_ the database.
+- `createUberWarmUnsubscribeToken({ recipientEmail, secret })` (line 11): Makes a signed opt-out code for one address, in the callback service copy. _Answers:_ ALL_COMMERCIAL. _Reason codes and errors:_ exact-recipient-and-protected-optout-secret-required.
+- `verifyUberWarmUnsubscribeToken({ token, secret })` (line 19): Checks that an opt-out code is genuine. _Answers:_ ALL_COMMERCIAL.
+- `persistUberWarmUnsubscribe(pool, { recipientEmail })` (line 34): Puts the address on the stop list and reads it back. _Answers:_ UNSUBSCRIBED, ALL_COMMERCIAL. _Reason codes and errors:_ verified-recipient-and-shared-postgres-required, recipient-self-service-unsubscribe, unsubscribe-suppression-readback-failed. _Touches:_ the database.
 - Inner helpers: `isEmail`, `validSecret`, `mac`.
 
 ## [`src/uberwarm-unsubscribe.mjs`](../../src/uberwarm-unsubscribe.mjs)
@@ -154,9 +154,9 @@ Creates and verifies unsubscribe tokens and persists opt-outs in canonical Postg
 
 _49 lines · runs in the server or worker · tested by uberwarm-node-public-router.test.mjs, uberwarm-unsubscribe-route.test.mjs, uberwarm-vercel-node-bridge.test.mjs_
 
-- `createUberWarmUnsubscribeToken({ recipientEmail, secret })` (line 11): Creates uber warm unsubscribe token. _Answers:_ ALL_COMMERCIAL. _Reason codes and errors:_ exact-recipient-and-protected-optout-secret-required.
-- `verifyUberWarmUnsubscribeToken({ token, secret })` (line 19): Checks uber warm unsubscribe token. _Answers:_ ALL_COMMERCIAL.
-- `persistUberWarmUnsubscribe(pool, { recipientEmail })` (line 34): Saves uber warm unsubscribe. _Answers:_ UNSUBSCRIBED, ALL_COMMERCIAL. _Reason codes and errors:_ verified-recipient-and-shared-postgres-required, recipient-self-service-unsubscribe, unsubscribe-suppression-readback-failed. _Touches:_ the database.
+- `createUberWarmUnsubscribeToken({ recipientEmail, secret })` (line 11): Makes a signed, never-expiring opt-out code for one address. _Answers:_ ALL_COMMERCIAL. _Reason codes and errors:_ exact-recipient-and-protected-optout-secret-required.
+- `verifyUberWarmUnsubscribeToken({ token, secret })` (line 19): Checks that an opt-out code is genuine. _Answers:_ ALL_COMMERCIAL.
+- `persistUberWarmUnsubscribe(pool, { recipientEmail })` (line 34): Puts the address on the stop list and reads it back. _Answers:_ UNSUBSCRIBED, ALL_COMMERCIAL. _Reason codes and errors:_ verified-recipient-and-shared-postgres-required, recipient-self-service-unsubscribe, unsubscribe-suppression-readback-failed. _Touches:_ the database.
 - Inner helpers: `isEmail`, `validSecret`, `mac`.
 
 ## [`services/uberwarm-callback/src/uberwarm-vercel-node-bridge.mjs`](../../services/uberwarm-callback/src/uberwarm-vercel-node-bridge.mjs)
@@ -187,8 +187,8 @@ Parses authenticated Winnr events and persists them idempotently, adding global 
 
 _82 lines · runs from a command · tested by uberwarm-winnr-signed-webhook-suppression.test.mjs_
 
-- `parseAuthenticatedWinnrEvent(raw)` (line 18): Parses authenticated winnr event. _Answers:_ SUPPRESSED_RECIPIENT, REPLY_REQUIRES_REVIEW, RECORDED_NO_SUPPRESSION. _Reason codes and errors:_ invalid-event-json, invalid-provider-event-envelope, adverse-recipient-identity-invalid, invalid-provider-event-time. _Uses:_ normalizeWinnrEvent.
-- `persistAuthenticatedWinnrEvent(pool, parsed)` (line 42): Saves authenticated winnr event. _Answers:_ SUPPRESSED_RECIPIENT, DUPLICATE. _Reason codes and errors:_ verified-event-and-transactional-postgres-required, provider-event-id-payload-conflict, winnr-provider-signed-adverse-event, suppression-readback-failed. _Touches:_ the database.
+- `parseAuthenticatedWinnrEvent(raw)` (line 18): Reads a signed notice and decides: block, review or only record. _Answers:_ SUPPRESSED_RECIPIENT, REPLY_REQUIRES_REVIEW, RECORDED_NO_SUPPRESSION. _Reason codes and errors:_ invalid-event-json, invalid-provider-event-envelope, adverse-recipient-identity-invalid, invalid-provider-event-time. _Uses:_ normalizeWinnrEvent.
+- `persistAuthenticatedWinnrEvent(pool, parsed)` (line 42): Saves the notice once and blocks the address in the same database step. _Answers:_ SUPPRESSED_RECIPIENT, DUPLICATE. _Reason codes and errors:_ verified-event-and-transactional-postgres-required, provider-event-id-payload-conflict, winnr-provider-signed-adverse-event, suppression-readback-failed. _Touches:_ the database.
 - Inner helpers: `sha`, `validId`, `validEmail`.
 
 ## [`src/uberwarm-winnr-webhook-suppression.mjs`](../../src/uberwarm-winnr-webhook-suppression.mjs)
@@ -199,8 +199,8 @@ Parses authenticated Winnr events and persists provider-signed bounce or complai
 
 _82 lines · runs in the server or worker · tested by uberwarm-winnr-signed-webhook-suppression.test.mjs_
 
-- `parseAuthenticatedWinnrEvent(raw)` (line 18): Parses authenticated winnr event. _Answers:_ SUPPRESSED_RECIPIENT, REPLY_REQUIRES_REVIEW, RECORDED_NO_SUPPRESSION. _Reason codes and errors:_ invalid-event-json, invalid-provider-event-envelope, adverse-recipient-identity-invalid, invalid-provider-event-time. _Uses:_ normalizeWinnrEvent.
-- `persistAuthenticatedWinnrEvent(pool, parsed)` (line 42): Saves authenticated winnr event. _Answers:_ SUPPRESSED_RECIPIENT, DUPLICATE. _Reason codes and errors:_ verified-event-and-transactional-postgres-required, provider-event-id-payload-conflict, winnr-provider-signed-adverse-event, suppression-readback-failed. _Touches:_ the database.
+- `parseAuthenticatedWinnrEvent(raw)` (line 18): Reads a signed notice and decides: block, review or only record. _Answers:_ SUPPRESSED_RECIPIENT, REPLY_REQUIRES_REVIEW, RECORDED_NO_SUPPRESSION. _Reason codes and errors:_ invalid-event-json, invalid-provider-event-envelope, adverse-recipient-identity-invalid, invalid-provider-event-time. _Uses:_ normalizeWinnrEvent.
+- `persistAuthenticatedWinnrEvent(pool, parsed)` (line 42): Saves the notice once and blocks the address in the same database step. _Answers:_ SUPPRESSED_RECIPIENT, DUPLICATE. _Reason codes and errors:_ verified-event-and-transactional-postgres-required, provider-event-id-payload-conflict, winnr-provider-signed-adverse-event, suppression-readback-failed. _Touches:_ the database.
 - Inner helpers: `sha`, `validId`, `validEmail`.
 
 ## [`src/uberwarm2-attested-one-shot-readers.mjs`](../../src/uberwarm2-attested-one-shot-readers.mjs)
@@ -213,9 +213,9 @@ _114 lines · nothing starts it yet · tested by uberwarm2-attested-one-shot-rea
 
 - `UBERWARM2_ATTESTED_READERS_VERSION` (line 12) = "uberbond.uberwarm2-attested-readers.v1".
 - `ONE_SHOT_EVIDENCE_ROLES` (line 13) is a table: readVerifiedHttpsTransport, readLocalHold, readVerifiedDnsAlignment, readAuthenticatedConsent, readCurrentReceiveReady, readSuppression.
-- `attestedOneShotSigningPayload({ kind, signerId, observedAt, expiresAt, row })` (line 38): _Reason codes and errors:_ object-too-deep, array-too-long, non-plain-value, unsafe-object-key.
+- `attestedOneShotSigningPayload({ kind, signerId, observedAt, expiresAt, row })` (line 38): Builds the exact bytes an evidence signer must sign. _Reason codes and errors:_ object-too-deep, array-too-long, non-plain-value, unsafe-object-key.
 - `createUberWarm2AttestedOneShotReaders({ readEvidence, trustedPublicKeys, clock })` (line 67): Reads evidence afresh on every preflight call. All roles must be held by distinct operator identities (different signing public keys), preventing a single consent/suppression record from impersonating independent sources. Identity proof still requires a REAL correctly delegated attestor; producing an arbitrary private key and signing a claim is never authoritative. _Reason codes and errors:_ six-independent-pinned-ed25519-evidence-operators-required.
-- `createUberWarm2AttestedFileReaders({ path, publicKeys, clock })` (line 108): Creates uber warm2 attested file readers. _Touches:_ files (reads).
+- `createUberWarm2AttestedFileReaders({ path, publicKeys, clock })` (line 108): Reads signed evidence from a file and accepts it only for about a minute, with six separate signers. _Touches:_ files (reads).
 - Inner helpers: `strict`, `stable`, `parseKeys`.
 
 ## [`src/uberwarm2-authorized-one-shot-runtime.mjs`](../../src/uberwarm2-authorized-one-shot-runtime.mjs)
@@ -227,7 +227,7 @@ Protected one-shot integration requiring explicit operator enablement and exact-
 _77 lines · nothing starts it yet · tested by uberwarm2-authorized-one-shot-runtime.test.mjs_
 
 - `UBERWARM2_ONE_SHOT_RUNTIME_VERSION` (line 17) = "uberbond.uberwarm2-one-shot-runtime.v1".
-- `createUberWarm2AuthorizedOneShotRuntime({ client, pool, senderEmail, userId, trustedReaders, approvalVerificationKey, clock, operatorExecutionEnabled })` (line 28): Creates uber warm2 authorized one shot runtime. _Answers:_ WINNR_INBOX_HTTPS_API. _Reason codes and errors:_ protected-execution-switch-not-enabled, server-held-approval-verifier-unavailable, authoritative-postgresql-primary-ledger-unavailable, authenticated-winnr-https-client-unavailable, trusted-clock-unavailable, protected-runner-not-configured. _Uses:_ executeUberWarm2SeedProbe, createUberWarm2PgLedger, createUberWarm2ProtectedWinnrRuntime, createUberWarm2WinnrHttpsSeedBridge.
+- `createUberWarm2AuthorizedOneShotRuntime({ client, pool, senderEmail, userId, trustedReaders, approvalVerificationKey, clock, operatorExecutionEnabled })` (line 28): Assembles the parts for one approved test send and refuses if any part is missing. _Answers:_ WINNR_INBOX_HTTPS_API. _Reason codes and errors:_ protected-execution-switch-not-enabled, server-held-approval-verifier-unavailable, authoritative-postgresql-primary-ledger-unavailable, authenticated-winnr-https-client-unavailable, trusted-clock-unavailable, protected-runner-not-configured. _Uses:_ executeUberWarm2SeedProbe, createUberWarm2PgLedger, createUberWarm2ProtectedWinnrRuntime, createUberWarm2WinnrHttpsSeedBridge.
 - Inner helpers: `reject`.
 
 ## [`src/uberwarm2-bobwork-observer.mjs`](../../src/uberwarm2-bobwork-observer.mjs)
@@ -239,7 +239,7 @@ Read-only GET-only observer of the Bobwork provider with fixed origin and redire
 _68 lines · runs from a command · tested by uberwarm2-bobwork-observer.test.mjs_
 
 - `observeBobwork({ apiKey, fetchImpl })` (line 12): Observes bobwork. _Answers:_ RATE_LIMITED, SCHEMA_UNVERIFIED, MAILBOX_IDENTITY_HOLD, INVENTORY_OBSERVED, READ_FAILED, ENROLLMENT_GAP. _Touches:_ the network.
-- `compileBobworkObservation(input)` (line 57): Builds bobwork observation. _Answers:_ SCHEMA_UNVERIFIED.
+- `compileBobworkObservation(input)` (line 57): Keeps only safe fields from a read of an outside warm-up service. _Answers:_ SCHEMA_UNVERIFIED.
 - Inner helpers: `hash`, `empty`.
 
 ## [`src/uberwarm2-delegated-evidence-custody.mjs`](../../src/uberwarm2-delegated-evidence-custody.mjs)
@@ -296,16 +296,6 @@ Compiles and persists operational snapshots with an explicit field allowlist, no
 
 _107 lines · runs from a command · tested by uberwarm2-bobwork-observer.test.mjs, uberwarm2-operational-journal.test.mjs, uberwarm2-provider-dns-spotcheck.test.mjs +2_
 
-- `compileOperationalSnapshot(input)` (line 6): Builds operational snapshot. _Answers:_ BLOCKED_FOR_SENDING, INFRASTRUCTURE_CHECK_FAILED, EVENT_LOG_PROVIDER_ATTEMPTS_OBSERVED, NOT_OBSERVED, SOVEREIGN_CONTROL_MONITORING_ACTIVE, NOT_VERIFIED, INDEPENDENT_SENDER_CONSENT_AND_PLACEMENT_GATES_REQUIRED. _Reason codes and errors:_ invalid-read-only-operational-receipt. _Uses:_ compileBobworkObservation.
-- `persistOperationalSnapshot({ pool, receipt })` (line 82): Saves operational snapshot. _Reason codes and errors:_ journal-pool-required, journal-readback-mismatch. _Touches:_ the database.
+- `compileOperationalSnapshot(input)` (line 6): Reduces a read-only check to counts with no addresses or secrets. _Answers:_ BLOCKED_FOR_SENDING, INFRASTRUCTURE_CHECK_FAILED, EVENT_LOG_PROVIDER_ATTEMPTS_OBSERVED, NOT_OBSERVED, SOVEREIGN_CONTROL_MONITORING_ACTIVE, NOT_VERIFIED, INDEPENDENT_SENDER_CONSENT_AND_PLACEMENT_GATES_REQUIRED. _Reason codes and errors:_ invalid-read-only-operational-receipt. _Uses:_ compileBobworkObservation.
+- `persistOperationalSnapshot({ pool, receipt })` (line 82): Stores that snapshot in the database and reads it back. _Reason codes and errors:_ journal-pool-required, journal-readback-mismatch. _Touches:_ the database.
 - Inner helpers: `count`, `sameJson`.
-
-## [`src/uberwarm2-pg-ledger.mjs`](../../src/uberwarm2-pg-ledger.mjs)
-
-PostgreSQL effect reservation ledger for seed probes with daily UTC and rolling 24-hour caps, a transaction lock, READ COMMITTED pinned; migration applied separately. **For:** Durable claim before one-shot send.
-
-_137 lines · nothing starts it yet · tested by uberwarm2-ledger-concurrency.test.mjs, uberwarm2-pg-ledger-real.test.mjs, uberwarm2-pg-ledger.test.mjs +1_
-
-- `UBERWARM2_PG_LEDGER_VERSION` (line 1) = "uberbond.uberwarm2-pg-ledger.v1".
-- `createUberWarm2PgLedger({ pool })` (line 24): PostgreSQL effect reservation implementation for UberWarm2 seed-only probes. The migration docs/migrations-pending/20261012_uberwarm2_seed_one_shot.sql must be applied by an owner-authorized runner (not the boot migrator) separately. This factory performs no migration, send, provider call or DNS write. It MUST run against the authoritative shared PostgreSQL primary. _Answers:_ UBERWARM2_FINALIZATION_REFUSED, RESERVED, UBERWARM2_CLAIM_FINALIZED, UBERWARM2_OBSERVE_REFUSED, UBERWARM2_CLAIM_NOT_FOUND, UBERWARM2_CLAIM_MISSING_OR_ALREADY_FINALIZED. _Reason codes and errors:_ postgres-primary-required, invalid-immutable-seed-reservation, quota-window-mismatch, durable-one-shot-claim-already-present, unreliable-durable-cap-counts, uberwarm2-postgres-reservation-uncertain. _Touches:_ the database.
-- Inner helpers: `emailOk`, `validKey`, `validDay`, `refused`, `capRefusal` (Daily UTC buckets and the rolling 24-hour window both apply. A caller-chosen bucket cannot hide a send, and a send that straddles…).

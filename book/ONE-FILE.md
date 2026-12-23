@@ -976,7 +976,7 @@ Two chats should feel like one mind: what one learns, the other knows.
 
 ### What is true today
 
-All nine modules are connected to the server and tested. The Chrome extension drives the ChatGPT website automatically, which breaks OpenAI's terms and could cost you the account.
+All nine modules are connected to the server and tested. But the server cannot call a model through them: the runtime is started without the cost-perimeter admission, so with no OpenAI key it waits, and with a key it reports blocked. Registering, storing and importing still work. The Chrome extension drives the ChatGPT website automatically, which breaks OpenAI's terms and could cost you the account.
 
 ### What is left
 
@@ -1220,11 +1220,11 @@ Warm-up services say "warmed" and ask you to believe it. UberWarm sends a small 
 
 ### How it works
 
-`uberwarm2-seed-executor.mjs` sends one approved test message. `uberwarm2-send-capability.mjs` is a permit for exactly one message, which disappears after use. `uberwarm-ingress-fence.mjs` blocks sending if any bounce or complaint has not yet reached the stop list. `uberwarm-reputation-lab.mjs` turns the results into a cautious daily limit. `uberwarm2-bobwork-observer.mjs` only reads an outside warm-up provider.
+`uberwarm2-seed-executor.mjs` sends one approved test message. `uberwarm2-send-capability.mjs` is a permit for exactly one message, which disappears after use. `uberwarm-ingress-fence.mjs` holds the 100k outreach path if any bounce or complaint has not yet reached the stop list; the normal send path does not ask it. `uberwarm-reputation-lab.mjs` turns the results into a cautious daily limit. `uberwarm2-bobwork-observer.mjs` only reads an outside warm-up provider.
 
 ### What is true today
 
-Among the best-built parts of the repository. One pilot path was used; most modules are not started by anything. Several database changes are written and marked as pending.
+Among the best-built parts of the repository. One pilot path was used; most modules are not started by anything. Several database changes are written and marked as pending. See the deep page.
 
 ### What is left
 
@@ -1242,11 +1242,11 @@ Building mailboxes takes weeks. Renting a few that are already prepared is faste
 
 ### How it works
 
-`uberwinnr-adapter.mjs` talks to Winnr and refuses every route that costs money. `uberwinnr-credential-import.mjs` and `uberwinnr-postpurchase.mjs` add the bought domains and mailboxes to the sending fleet. `winnr-runtime-bootstrap.mjs` does this when the server starts and checks that replies can be read.
+`uberwinnr-adapter.mjs` talks to Winnr and refuses purchase, billing and warm-up routes. `uberwinnr-credential-import.mjs` and `uberwinnr-postpurchase.mjs` add the bought domains and mailboxes to the sending fleet. `winnr-runtime-bootstrap.mjs` does this at server start, only when a setting asks for it. Details are on the deep page.
 
 ### What is true today
 
-Fully connected to the server. In early October it carried the first real sending attempt. One message went out on 4 October and its delivery was never confirmed.
+Fully connected to the server. In early October it carried the first real sending attempt. One message went out on 4 October and its delivery was never confirmed. Since 17 October the send guard refuses the test emails in these files, because they carry no approval.
 
 ### What is left
 
@@ -1290,11 +1290,11 @@ Sending is half the job. You need to see each answer, each bounce, and whether y
 
 ### What is true today
 
-The reader works. A real bug was fixed in October that made it ask for message number zero. Provider prices and accounts were not rechecked in December.
+The reader works for simple emails. A real bug was fixed in October that made it ask for message number zero. Arabic in quoted-printable encoding is still broken, and a large backlog can be skipped. See the deep page. Provider prices and accounts were not rechecked in December.
 
 ### What is left
 
-Nothing separate. It runs as part of the money line.
+Fix Arabic decoding and the skipped backlog in `uberimap.mjs`. The rest runs as part of the money line, except the files the deep page lists as unused.
 
 ## DNS, domains and fleet
 
@@ -1398,15 +1398,15 @@ Machines may sort the mail. A real human answer belongs to you.
 
 ### How it works
 
-`inbound-classify.mjs` tells an out-of-office note, a bounce, a stop request and a real answer apart, in English and Arabic. `reply-radar.mjs` stops all automation for that person and puts the message in your queue. `uberreply-prework-artifact.mjs` prepares the small useful document that the first message promised. `uberreply-four-offer-genome.mjs` holds the four offers. `decision-twin.mjs` suggests who else is involved in the decision.
+The reply job reads Gmail and forwarding mailboxes. `uberreply-taxonomy.mjs` labels the answer with fixed rules, in English and Arabic. A stop request, a refusal or a bounce puts the address on the stop list. No code answers the buyer. `reply-radar.mjs` lists real replies for you. `uberreply-prework-artifact.mjs` prepares the small useful document that the first message promised. `uberreply-four-offer-genome.mjs` holds the four offers. `decision-twin.mjs` suggests your next step.
 
 ### What is true today
 
-Connected and tested. In December the stop-request reader was fixed for English and Arabic, and a payment step was added after a yes. It has never handled a real buyer.
+Connected and tested in part. A test on 23 December found that many plain stop requests in English and Arabic are not recognised, and that "I am not interested" in formal Arabic is read as interest. It has never handled a real buyer.
 
 ### What is left
 
-Nothing before the first reply arrives.
+Repair the stop-request reader before the first message. See the deep page.
 
 ## Distribution OS and channels
 
@@ -1448,11 +1448,11 @@ A payment link is not money. An invoice is not money. Only a provider's confirme
 
 ### What is true today
 
-Some of the best work in the repository. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only service that confirmed payouts to Egypt, and no payout has been tested yet.
+The rules are strict and good. Two faults were found by running them. A payment through Contra always counts as zero, because only Lemon Squeezy and PayPal are accepted. And one new $99 monthly customer is counted as $198. Details and proof are in the deep page. It has recorded no real payment: cleared revenue is zero. The payment routes changed under it. PayPal closed the account for good, and Lemon Squeezy shuts down on 31 March 2027. Contra is the only service that confirmed payouts to Egypt, and no payout has been tested yet.
 
 ### What is left
 
-Test one real payout through Contra. Do not add another provider until money has moved.
+Teach the books to accept a Contra payment (step m12 of the money line). Test one real payout through Contra. Do not add another provider until money has moved.
 
 ## Revenue Singularity, Constellation and G-SPOT
 
@@ -1510,11 +1510,11 @@ Say exactly what is included, take the payment first, deliver, and ask for a cle
 
 ### How it works
 
-`offer-compiler.mjs` writes an offer and refuses to invent a missing price. `lead-path-sprint-fulfillment.mjs` runs the 450-dollar website sprint from payment to delivery. `self-verifying-findings.mjs` checks each finding again at the moment of sale, so the buyer pays only for what is still true. `delivery-loop.mjs` goes from delivered to accepted, then to renewal.
+`offer-compiler.mjs` writes an offer and refuses to invent a missing price. `lead-path-sprint-fulfillment.mjs` tracks the 450-dollar website sprint from payment to delivery; you deliver by hand. `self-verifying-findings.mjs` checks each finding again at the moment of sale, so the buyer pays only for what is still true. `delivery-loop.mjs` goes from delivered to accepted, then to renewal.
 
 ### What is true today
 
-Tested. Nobody has bought anything, so the prices are guesses.
+Tested in parts. Nobody has bought anything, so the prices are guesses, and they differ between the admin screen and the offer code. See the deep page.
 
 ### What is left
 
@@ -2134,7 +2134,7 @@ Strong engines are boring. This one should play like a villain and beat strong h
 
 ### What is true today
 
-It wins: a score of 0.958 against Maia at 2400 and at 2600. It is not yet wild enough: about 2.3 sacrifices a game instead of 4, and it still trades queens too often. The larger research line, around 250 MB, stays on its own branch.
+In short tests it wins: a score of 0.958 against Maia at 2400 and at 2600. That is only 12 games each, at one second a move, so the error is about 0.1. It is not shown to be better than the older Trojan setting, and the final version was not tested against other opponents. Style chooses only about one move in four. It is not yet wild enough: about 2.3 sacrifices a game (by its own count) instead of 4, and it still trades queens too often. The larger research line, around 250 MB, stays on its own branch.
 
 ### What is left
 

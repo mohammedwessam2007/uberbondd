@@ -15,7 +15,7 @@ _597 lines · runs in the server or worker · tested by agentmail-adapter.test.m
 - `AGENTMAIL_ADAPTER_POLICY_VERSION` (line 17) = "agentmail-adapter-1.0.0".
 - `AGENTMAIL_DEFAULT_BASE_URL` (line 18) = "https://api.agentmail.to/v0".
 - `AGENTMAIL_TARGET_PLAN_LIMITS` (line 20) is a table: free, developer, startup.
-- `createAgentMailAdapter(config, options)` (line 141): Creates agent mail adapter. _Answers:_ PLAN_CEILING_DECLARED_NOT_OBSERVED, SENDING_LIMIT_RECEIPT_REQUIRED, IDENTITY_OBSERVED, UNKNOWN_UNTIL_RECONCILED, ONE_DOMAIN_PER_REQUEST, DOMAIN_REQUIRED. _Uses:_ createProviderHttpAdapter, redactProviderReceipt, gateOutboundRoute, requestOutboundPackage.
+- `createAgentMailAdapter(config, options)` (line 141): Talks to the AgentMail service; every send is refused because it is not an approved route. _Answers:_ PLAN_CEILING_DECLARED_NOT_OBSERVED, SENDING_LIMIT_RECEIPT_REQUIRED, IDENTITY_OBSERVED, UNKNOWN_UNTIL_RECONCILED, ONE_DOMAIN_PER_REQUEST, DOMAIN_REQUIRED. _Uses:_ createProviderHttpAdapter, redactProviderReceipt, gateOutboundRoute, requestOutboundPackage.
 - Inner helpers: `text`, `plainObject`, `stripUndefined`, `idPath`, `valuesOf`, `failure`, `pageResult`, `inboxPayload`, `messagePayload`.
 
 ## [`src/gmail-inbound.mjs`](../../src/gmail-inbound.mjs)
@@ -25,12 +25,12 @@ Gmail inbound OAuth scopes, sealed tokens, bounded message limits and inbound re
 _143 lines · nothing starts it yet · tested by nervous-system-integration.test.mjs_
 
 - `INBOUND_SCOPES` (line 3) is a list: https://www.googleapis.com/auth/gmail.readonly.
-- `class GmailInboundError` (line 6): 1 methods.
+- `class GmailInboundError` (line 6): The error type for the Gmail reader.
 - `inboundAuthUrl(cfg, state)` (line 15): Inbound auth url (13 lines, pure calculation).
-- `sealInboundTokens(tokens, key)` (line 73): Seals inbound tokens. _Uses:_ encryptJson.
-- `openInboundTokens(blob, key)` (line 74): _Uses:_ decryptJson.
+- `sealInboundTokens(tokens, key)` (line 73): Encrypts the Gmail sign-in tokens. _Uses:_ encryptJson.
+- `openInboundTokens(blob, key)` (line 74): Decrypts them. _Uses:_ decryptJson.
 - `boundMessageLimit(maxResults)` (line 117): In code: `const n = Number(maxResults); if (!Number.isFinite(n)) return 50; return Math.max(1, Math.min(500, Math.trunc(n)))`
-- `createGmailInboundReader(cfg)` (line 123): Creates gmail inbound reader. _Reason codes and errors:_ gmail-inbound-api-error.
+- `createGmailInboundReader(cfg)` (line 123): A read-only Gmail reader with a size limit; no server code uses it yet. _Reason codes and errors:_ gmail-inbound-api-error.
 - `createTestGmailInboundReader(fixture)` (line 135): Creates test gmail inbound reader.
 - Inner helpers: `requireInboundNetwork`, `parseContentLength`, `readBoundedJson`, `tokenRequest`, `inboundAccessToken`, `inboundGet`.
 
@@ -50,10 +50,10 @@ _866 lines · runs in the server or worker · tested by maildoso-provider-contra
 - `hasWarmupKey(value, depth)` (line 208): True when any object key in the body tree contains "warm" (warm-up, pre-warm, warm_up, warmupEnabled, ...). Pathological depth fails closed.
 - `zeroPaidRouteDenial({ method, path, query, body, readOnly })` (line 224): Returns { code, reason } when a request must not leave the adapter, else null. 'readOnly' marks a POST that only queries (for example a blocklist check); it is exempt from the token lock but never from the ambiguity or body checks. _Answers:_ ADAPTER_ROUTE_AMBIGUOUS, UBERBOND_ZERO_PAID_WARMUP_LOCK. _Reason codes and errors:_ warm-up-or-prewarm-key-in-request-body, paid-warmup-prewarm-purchase-billing-or-subscription-route.
 - `createProviderHttpAdapter({ providerName, config, baseUrl, authHeader, routes, fetchImpl, sleep, now, timeoutMs, maxReadAttempts, authPrefix, extensions })` (line 386): Create a safe, generic provider adapter. 'routes' owns only documented endpoint paths; callers cannot supply arbitrary URL fragments through a capability call. 'fetchImpl' and 'sleep' are injected in tests. _Answers:_ UBERBOND_ZERO_PAID_WARMUP_LOCK, PROVIDER_AUTH_REQUIRED, ADAPTER_ROUTE_NOT_DECLARED, SECRET_FIELD_REJECTED, IDEMPOTENCY_KEY_REQUIRED, HTTP_TRANSPORT_UNAVAILABLE, ADAPTER_URL_INVALID (+25 more). _Touches:_ the network.
-- `createIcemailAdapter(config, options)` (line 648): Creates icemail adapter.
-- `createMailforgeAdapter(config, options)` (line 678): Creates mailforge adapter.
-- `createMaildosoInfrastructureAdapter(config, options)` (line 704): Creates maildoso infrastructure adapter. _Answers:_ SINGLE_TENANT_ACCOUNT, MAILBOX_ID_REQUIRED, MAILBOX_NOT_OBSERVED, WARMUP_API_DOCUMENTED, WARMUP_NOT_OBSERVED, WARMUP_BLOCKED, WARMUP_STATUS_OBSERVED (+6 more).
-- `createUnsupportedProviderAdapter(providerName, reason)` (line 853): Creates unsupported provider adapter. _Answers:_ UNSUPPORTED_PROVIDER, DRY_RUN_ONLY.
+- `createIcemailAdapter(config, options)` (line 648): Speaks to the Icemail mailbox seller behind the shared approval rules.
+- `createMailforgeAdapter(config, options)` (line 678): The same for Mailforge.
+- `createMaildosoInfrastructureAdapter(config, options)` (line 704): The same for Maildoso, answering unsupported where its web interface has no such call. _Answers:_ SINGLE_TENANT_ACCOUNT, MAILBOX_ID_REQUIRED, MAILBOX_NOT_OBSERVED, WARMUP_API_DOCUMENTED, WARMUP_NOT_OBSERVED, WARMUP_BLOCKED, WARMUP_STATUS_OBSERVED (+6 more).
+- `createUnsupportedProviderAdapter(providerName, reason)` (line 853): A stand-in that answers unsupported for a seller with no adapter. _Answers:_ UNSUPPORTED_PROVIDER, DRY_RUN_ONLY.
 - Inner helpers: `nowDate`, `text`, `safeNumber`, `secretFields`, `operationId`, `headerValue`, `retryAfterSeconds`, `safeBaseUrl`, `joinPath`, `appendQuery`, `parseJsonLike`, `readResponsePayload`, `responseStatus`, `providerError`, `successfulResult`, `dataOf` (+14 more).
 
 ## [`src/provider-infrastructure-events.mjs`](../../src/provider-infrastructure-events.mjs)
@@ -66,7 +66,7 @@ _185 lines · runs in the server or worker · tested by provider-infrastructure-
 
 - `PROVIDER_INFRASTRUCTURE_EVENT_POLICY_VERSION` (line 8) = "provider-infrastructure-event-1.0.0".
 - `normalizeInfrastructureEvent(payload, { provider, rawBody, receivedAt, signatureVerified })` (line 90): Provider signatures differ and must not be guessed. The caller must pass a verified result from a provider-specific signature implementation. When it is absent, the event is still normalized for quarantine/audit but cannot be applied to economic or operational truth. _Answers:_ UNKNOWN, QUARANTINED_UNKNOWN_EVENT, ACCEPTED_FOR_FOLDING, QUARANTINED_UNAUTHENTICATED. _Reason codes and errors:_ failed_mailboxes, failed_domains, pending_mailboxes, Infrastructure provider event must be an object, Infrastructure provider event timestamp is invalid, Infrastructure provider event timestamp is in the future.
-- `classifyInfrastructureReplay(event, seenKeys)` (line 134): Sorts into a class: infrastructure replay. _Answers:_ INVALID_EVENT_KEY, IDEMPOTENT_REPLAY, NEW_OCCURRENCE.
+- `classifyInfrastructureReplay(event, seenKeys)` (line 134): Says whether a provider notice is new or a repeat. _Answers:_ INVALID_EVENT_KEY, IDEMPOTENT_REPLAY, NEW_OCCURRENCE.
 - `foldInfrastructureEvents(events)` (line 153): Fold only authenticated, known events. Older out-of-order observations do not roll a newer provider state backwards. Unknown or unauthenticated events remain visible in quarantine counts and cannot change readiness. _Answers:_ ACCEPTED_FOR_FOLDING, UNKNOWN, ACTIVE, FAILED, DELETED, EXPORT_COMPLETED, EXPORT_FAILED (+1 more).
 - Inner helpers: `text`, `dateValue`, `stable`, `digest`, `cleanRecord`, `firstArray`, `normalizeItems`, `eventTime`.
 
@@ -76,8 +76,8 @@ Issues recipient attention permits and evaluates attention requests. **For:** ga
 
 _55 lines · runs in the server or worker · tested by consent-receipt.test.mjs, outreach-zero-barrier-fabric.test.mjs_
 
-- `issueRecipientAttentionPermit(raw, { now })` (line 7): _Gives back:_ permitDigest. _Reason codes and errors:_ recipient-id-required, permit-id-required, recipient-authorization-required, recipient-authorization-evidence-required, permit-expired-or-undated, accepted-purpose-required.
-- `evaluateAttentionRequest({ permit, request, now })` (line 32): Judges attention request. _Answers:_ RECIPIENT_PERMIT_MATCHED. _Reason codes and errors:_ request-id-required, purpose-not-permitted, request-evidence-required, sender-identity-proof-required, relevance-score-out-of-range, invalid-stake.
+- `issueRecipientAttentionPermit(raw, { now })` (line 7): Records that a recipient allows certain messages until a date. _Gives back:_ permitDigest. _Reason codes and errors:_ recipient-id-required, permit-id-required, recipient-authorization-required, recipient-authorization-evidence-required, permit-expired-or-undated, accepted-purpose-required.
+- `evaluateAttentionRequest({ permit, request, now })` (line 32): Checks a request against that permit; it never delivers anything. _Answers:_ RECIPIENT_PERMIT_MATCHED. _Reason codes and errors:_ request-id-required, purpose-not-permitted, request-evidence-required, sender-identity-proof-required, relevance-score-out-of-range, invalid-stake.
 - Inner helpers: `sha256`, `clean`, `uniq`.
 
 ## [`src/uberattention-stake-ledger.mjs`](../../src/uberattention-stake-ledger.mjs)
@@ -86,8 +86,8 @@ Compiles attention stakes and settles stake proposals. **For:** stake-based atte
 
 _43 lines · runs from a command · tested by outreach-zero-barrier-donor-canaries.test.mjs_
 
-- `compileAttentionStake(raw, { now })` (line 7): Builds attention stake. _Answers:_ PROPOSAL_ONLY. _Reason codes and errors:_ stake-id-required, request-id-required, sender-and-recipient-required, stake-amount-invalid, sender-stake-authorization-required, recipient-stake-terms-required, stake-terms-reference-required (+1 more).
-- `settleAttentionStakeProposal({ stake, outcome })` (line 36): Settles attention stake proposal. _Answers:_ REFUSED, SETTLEMENT_PROPOSED, RETURN_TO_SENDER, TRANSFER_TO_RECIPIENT. _Reason codes and errors:_ valid-stake-required, recognized-outcome-required.
+- `compileAttentionStake(raw, { now })` (line 7): Records a proposed money stake for attention, without moving money. _Answers:_ PROPOSAL_ONLY. _Reason codes and errors:_ stake-id-required, request-id-required, sender-and-recipient-required, stake-amount-invalid, sender-stake-authorization-required, recipient-stake-terms-required, stake-terms-reference-required (+1 more).
+- `settleAttentionStakeProposal({ stake, outcome })` (line 36): Proposes who would get the stake after the outcome, again moving nothing. _Answers:_ REFUSED, SETTLEMENT_PROPOSED, RETURN_TO_SENDER, TRANSFER_TO_RECIPIENT. _Reason codes and errors:_ valid-stake-required, recognized-outcome-required.
 - Inner helpers: `clean`, `sha256`, `uniq`.
 
 ## [`src/uberclayinbox.mjs`](../../src/uberclayinbox.mjs)
@@ -100,7 +100,7 @@ _618 lines · runs in the server or worker · tested by uberclayinbox.test.mjs_
 
 - `UBERCLAYINBOX_VERSION` (line 19) = "uberbond.uberclayinbox.v1".
 - `UBERCLAYINBOX_DONOR` (line 20) is a table: project, repository, license, observedResponseShapeDate, donorPaths.
-- `createUberClayInboxAdapter({ apiKey, baseUrl, fetchImpl, now, timeoutMs, maxReadAttempts })` (line 153): Creates uber clay inbox adapter. _Answers:_ PROVIDER_AUTH_REJECTED, EXTERNAL_OUTCOME_UNKNOWN, PROVIDER_RATE_LIMITED, PROVIDER_HTTP_ERROR, PROVIDER_UNREACHABLE, CONFIGURED_ADAPTER_READY, PROVIDER_AUTH_REQUIRED (+3 more). _Reason codes and errors:_ UberClayInbox invariant violation: plaintext app password escaped encrypted imp…. _Uses:_ redactProviderReceipt, buildEncryptedSmtpAccount, buildEncryptedImapAccount. _Touches:_ the network.
+- `createUberClayInboxAdapter({ apiKey, baseUrl, fetchImpl, now, timeoutMs, maxReadAttempts })` (line 153): Lists, checks and can order ClayInbox mailboxes after approval, a price quote and a wallet check. _Answers:_ PROVIDER_AUTH_REJECTED, EXTERNAL_OUTCOME_UNKNOWN, PROVIDER_RATE_LIMITED, PROVIDER_HTTP_ERROR, PROVIDER_UNREACHABLE, CONFIGURED_ADAPTER_READY, PROVIDER_AUTH_REQUIRED (+3 more). _Reason codes and errors:_ UberClayInbox invariant violation: plaintext app password escaped encrypted imp…. _Uses:_ redactProviderReceipt, buildEncryptedSmtpAccount, buildEncryptedImapAccount. _Touches:_ the network.
 - Inner helpers: `clean`, `lower`, `emailOk`, `sha`, `nowIso`, `safeBaseUrl`, `unsupported`, `errorResult`, `successResult`, `cents`, `authDecision`, `mapDomain`, `mapMailbox`, `unwrap`, `readList`.
 
 ## [`src/uberimap.mjs`](../../src/uberimap.mjs)
@@ -111,11 +111,11 @@ _234 lines · runs in the server or worker · tested by uberclayinbox.test.mjs, 
 
 - `UBERIMAP_VERSION` (line 6) = "uberbond.uberimap.v1.2".
 - `connectImapSocket({ host, port, secure, timeoutMs })` (line 55): Open the IMAP socket with deterministic address-family fallback. Render and other cloud runtimes can expose DNS AAAA records without a usable IPv6 route; relying on resolver order made a healthy mailbox appear dead. IPv4 is tried first, then IPv6. TLS still validates the original hostname through SNI. _Reason codes and errors:_ plaintext-imap-only-allowed-on-loopback, imap-connect-timeout, imap-server-greeting-not-ok, imap-response-timeout, imap-response-too-large, imap-connection-closed. _Touches:_ a mail server or socket.
-- `parseRawEmail(value)` (line 136): Parses raw email. _Gives back:_ id, messageId, inReplyTo, references, from, fromEmail, to, subject, date (+1 more).
-- `buildEncryptedImapAccount({ slot, email, host, port, secure, username, password, evidenceRef, authorized, termsCompatible }, encryptionKey)` (line 153): Builds encrypted imap account. _Answers:_ UBERIMAP_ACCOUNT_REFUSED, UBERIMAP_ACCOUNT_READY_FOR_IMPORT. _Reason codes and errors:_ valid-forwarding-email-required, imap-host-required, valid-imap-port-required, imap-credential-pair-required, imap-route-evidence-required, imap-route-authorization-required, imap-route-terms-compatibility-required. _Uses:_ encryptJson.
-- `openImapCredential(account, encryptionKey)` (line 174): _Gives back:_ username, password. _Reason codes and errors:_ invalid-encrypted-imap-account-credential. _Uses:_ decryptJson.
-- `createUberImapReader({ host, port, secure, username, password, authorized, termsCompatible, evidenceRef, connectFactory, timeoutMs })` (line 179): Creates uber imap reader. _Answers:_ UBERIMAP_READER_REFUSED, UBERIMAP_READER_READY, UBERIMAP_FETCH_CONFIRMED. _Reason codes and errors:_ imap-host-required, valid-imap-port-required, imap-credential-pair-required, imap-route-authorization-required, imap-route-terms-compatibility-required, imap-route-evidence-required, plaintext-imap-only-allowed-on-loopback (+4 more).
-- `pollImapForwardingAccount({ account, encryptionKey, readerFactory, limit })` (line 226): Polls imap forwarding account. _Answers:_ UBERIMAP_CREDENTIAL_UNAVAILABLE. _Reason codes and errors:_ imap-account-credential-unavailable.
+- `parseRawEmail(value)` (line 136): Cuts a raw email into sender, subject, ids and plain text. _Gives back:_ id, messageId, inReplyTo, references, from, fromEmail, to, subject, date (+1 more).
+- `buildEncryptedImapAccount({ slot, email, host, port, secure, username, password, evidenceRef, authorized, termsCompatible }, encryptionKey)` (line 153): Makes a forwarding mailbox record with its password encrypted. _Answers:_ UBERIMAP_ACCOUNT_REFUSED, UBERIMAP_ACCOUNT_READY_FOR_IMPORT. _Reason codes and errors:_ valid-forwarding-email-required, imap-host-required, valid-imap-port-required, imap-credential-pair-required, imap-route-evidence-required, imap-route-authorization-required, imap-route-terms-compatibility-required. _Uses:_ encryptJson.
+- `openImapCredential(account, encryptionKey)` (line 174): Decrypts that password. _Gives back:_ username, password. _Reason codes and errors:_ invalid-encrypted-imap-account-credential. _Uses:_ decryptJson.
+- `createUberImapReader({ host, port, secure, username, password, authorized, termsCompatible, evidenceRef, connectFactory, timeoutMs })` (line 179): Reads new mail without marking it read. _Answers:_ UBERIMAP_READER_REFUSED, UBERIMAP_READER_READY, UBERIMAP_FETCH_CONFIRMED. _Reason codes and errors:_ imap-host-required, valid-imap-port-required, imap-credential-pair-required, imap-route-authorization-required, imap-route-terms-compatibility-required, imap-route-evidence-required, plaintext-imap-only-allowed-on-loopback (+4 more).
+- `pollImapForwardingAccount({ account, encryptionKey, readerFactory, limit })` (line 226): Reads the new mail for one saved mailbox. _Answers:_ UBERIMAP_CREDENTIAL_UNAVAILABLE. _Reason codes and errors:_ imap-account-credential-unavailable.
 - Inner helpers: `clean`, `hash`, `loopback`, `quote`, `emailOk`, `imapDate`, `waitForData`, `safeNetworkCode`, `literalFromFetch`, `headerMap`, `decodeQp`, `decodePart`, `bodyText`.
 
 ## [`src/uberinbox-factory.mjs`](../../src/uberinbox-factory.mjs)
@@ -141,7 +141,7 @@ _191 lines · nothing starts it yet · tested by uberinboxes-scale-profiles.test
 - `UBERINBOXES_SCALE_VERSION` (line 5) = "uberbond.uberinboxes-scale.v1".
 - `UBERINBOXES_SCALE_PROFILES` (line 10) is a table: ICEMAIL_AZURE_2026_09_14, ICEMAIL_SMTP_2026_09_14. Current provider facts are evidence, not eternal constants. Every profile is date-bound and carries its source. Callers must refresh or replace stale profiles rather than silently treating old marketing/docs as current truth.
 - `compileScaledUberInboxesFleet({ profile, roots, senderDomains, existingMailboxes, now })` (line 78): Compile a provider-managed UberInboxes fleet whose density is bound to fresh provider evidence instead of UberDoso's self-hosted Postal density policy. This does not create any mailbox or send authority. _Answers:_ SCALE_PROFILE_REFUSED, SCALE_PROFILE_STALE, SCALED_UBERINBOXES_READY_TO_PROVISION, FOUNDER_ALIAS, PROVISIONED_NOT_AUTHORIZED_TO_SEND, SCALED_UBERINBOXES_ALREADY_OBSERVED. _Reason codes and errors:_ exact-owned-roots-required, fresh-provider-capacity-evidence-required, numeric-provider-density-required. _Uses:_ isOutreachFleetDomain.
-- `compareUberInboxesProfiles({ profiles, roots, now })` (line 175): Compares uber inboxes profiles. _Gives back:_ version, rows, externalEffectAuthority.
+- `compareUberInboxesProfiles({ profiles, roots, now })` (line 175): Compares what dated provider profiles would give in mailboxes and daily mail, for planning only. _Gives back:_ version, rows, externalEffectAuthority.
 - Inner helpers: `digest`, `dayAge`, `optionalNonNegativeNumber`, `founderAlias`.
 
 ## [`src/uberinboxes.mjs`](../../src/uberinboxes.mjs)
@@ -154,7 +154,7 @@ _324 lines · runs from a command · tested by uberinboxes.test.mjs_
 - `DEFAULT_UBERINBOXES_LOCAL_PARTS` (line 8) is a list: mohamed, mohamed.w, mohamed.wessam, m.wessam, wessam, wessam.m, mohamedw, mwessam. Eight aliases per owned root. They are all aliases of the same founder identity, not fabricated people. Provider/runtime creation is still evidence-gated.
 - `compileUberInboxesFleet({ roots, senderDomains, localParts, existingMailboxes })` (line 46): senderDomains extends the fleet from the two roots to chosen names from the 28-domain outreach fleet (all 30 owned domains are outreach senders). UberDoso's topology validates every name against the verified fleet registry. _Answers:_ UBERINBOXES_REFUSED, UBERINBOXES_FLEET_READY_TO_PROVISION, FOUNDER_ALIAS, PROVISIONED_NOT_AUTHORIZED_TO_SEND, UBERINBOXES_FLEET_ALREADY_MATERIALIZED. _Reason codes and errors:_ at-least-one-local-part-required. _Uses:_ compileUberDosoTopology.
 - `materializeUberInboxes({ providerAdapter, providerName, fleet, ownerApproval, estimatedCostCents })` (line 141): Materialize a compiled UberInboxes fleet through an already-configured, provider-approved adapter. This function does not invent provider auth, billing, DNS, mailbox success, or send authority. A write with an unknown external outcome stops the sequence. It is never blindly retried because duplicate mailbox purchases/provisioning would be a real side effect. _Answers:_ UBERINBOXES_PROVISIONING_BLOCKED, UBERINBOXES_ALREADY_MATERIALIZED, UBERINBOXES_EXTERNAL_OUTCOME_UNKNOWN, UBERINBOXES_PROVISIONING_FAILED, UBERINBOXES_PROVIDER_WRITES_ACCEPTED_RECONCILIATION_REQUIRED. _Reason codes and errors:_ valid-uberinboxes-fleet-required, provider-provision-mailboxes-capability-required, provider-auth-required, explicit-owner-approval-required, provider-write-outcome-unknown-do-not-retry-until-reconciled, provider-refused.
-- `reconcileUberInboxes({ providerAdapter, fleet })` (line 286): Reconciles uber inboxes. _Answers:_ UBERINBOXES_RECONCILIATION_BLOCKED, UBERINBOXES_RECONCILIATION_FAILED, UBERINBOXES_PARTIALLY_OBSERVED, UBERINBOXES_FULLY_OBSERVED. _Reason codes and errors:_ provider-list-mailboxes-and-valid-fleet-required.
+- `reconcileUberInboxes({ providerAdapter, fleet })` (line 286): Checks which planned mailboxes the provider really lists. _Answers:_ UBERINBOXES_RECONCILIATION_BLOCKED, UBERINBOXES_RECONCILIATION_FAILED, UBERINBOXES_PARTIALLY_OBSERVED, UBERINBOXES_FULLY_OBSERVED. _Reason codes and errors:_ provider-list-mailboxes-and-valid-fleet-required.
 - Inner helpers: `text`, `digest`, `unique`, `normalizeExisting`, `splitCost`.
 
 ## [`src/uberplacement.mjs`](../../src/uberplacement.mjs)
@@ -165,9 +165,9 @@ _155 lines · nothing starts it yet · tested by uberplacement.test.mjs, uberwar
 
 - `UBERPLACEMENT_VERSION` (line 3) = "uberbond.uberplacement.v1".
 - `PLACEMENT_STATES` (line 4) is a list: INBOX, SPAM, MISSING, OTHER, UNKNOWN.
-- `compilePlacementProbePlan({ senders, seedInboxes, campaignId, maxSeedsPerSender, now })` (line 26): Builds placement probe plan. _Answers:_ PLAN_ONLY.
-- `normalizePlacementObservation({ probeId, senderEmail, seedEmail, seedProvider, folder, observedAt, evidenceRef, messageId })` (line 73): Cleans and checks placement observation. _Answers:_ UNKNOWN, UBERPLACEMENT_OBSERVATION_REFUSED, UBERPLACEMENT_OBSERVED. _Reason codes and errors:_ probe-id-required, sender-email-required, seed-email-required, observed-folder-required, placement-evidence-ref-required, placement-observed-at-required.
-- `compilePlacementReport({ plan, observations, now })` (line 96): Builds placement report. _Answers:_ INBOX, SPAM, MISSING, OTHER.
+- `compilePlacementProbePlan({ senders, seedInboxes, campaignId, maxSeedsPerSender, now })` (line 26): Plans test messages from each sender to your own test inboxes, without sending. _Answers:_ PLAN_ONLY.
+- `normalizePlacementObservation({ probeId, senderEmail, seedEmail, seedProvider, folder, observedAt, evidenceRef, messageId })` (line 73): Accepts a placement result only with a folder, time and evidence. _Answers:_ UNKNOWN, UBERPLACEMENT_OBSERVATION_REFUSED, UBERPLACEMENT_OBSERVED. _Reason codes and errors:_ probe-id-required, sender-email-required, seed-email-required, observed-folder-required, placement-evidence-ref-required, placement-observed-at-required.
+- `compilePlacementReport({ plan, observations, now })` (line 96): Counts inbox, spam and missing per sender from matching results. _Answers:_ INBOX, SPAM, MISSING, OTHER.
 - `uberWarmPlacementObservation(senderReport)` (line 146): Uber warm placement observation (9 lines, pure calculation).
 - Inner helpers: `clean`, `lower`, `digest`, `emailOk`, `providerFrom`, `normalizeFolder`, `ratio`.
 
@@ -187,7 +187,7 @@ Compiles a reputation credential record. **For:** Portable reputation evidence.
 
 _38 lines · runs from a command · tested by outreach-zero-barrier-donor-canaries.test.mjs_
 
-- `compileReputationCredential(raw, { now })` (line 9): Builds reputation credential. _Gives back:_ credentialId, valid, reasonCodes, receiverAdoptionAssumed, automaticTrustAuthority, externalEffectAuthority, truthBoundary. _Reason codes and errors:_ subject-id-required, issuer-id-required, issuer-authorization-required, issuer-evidence-required, credential-expired-or-undated, reputation-claims-required.
+- `compileReputationCredential(raw, { now })` (line 9): Writes a dated, evidence-backed sender reputation statement that no mail provider is assumed to accept. _Gives back:_ credentialId, valid, reasonCodes, receiverAdoptionAssumed, automaticTrustAuthority, externalEffectAuthority, truthBoundary. _Reason codes and errors:_ subject-id-required, issuer-id-required, issuer-authorization-required, issuer-evidence-required, credential-expired-or-undated, reputation-claims-required.
 - Inner helpers: `clean`, `sha256`, `uniq`.
 
 ## [`src/uberworm-policy.mjs`](../../src/uberworm-policy.mjs)
@@ -201,7 +201,7 @@ _57 lines · runs from a command · tested by uberworm-policy.test.mjs_
 - `UBERWORM_TRUSTED_OWNER` (line 3) = "mohammedwessam2007".
 - `UBERWORM_APPROVED_MODELS` (line 4) is a list: qwen3:0.6b, qwen3:1.7b, qwen3:4b.
 - `UBERWORM_ACTIONS` (line 5) is a table: ping, inventory, ollama_status, install_ollama, self_update_agent, repo_status, repo_sync_main, pull_model, benchmark, local_prompt, disable_agent.
-- `validateUberWormCommand(command, now)` (line 19): Checks uber worm command. _Gives back:_ ok, reasonCodes, id, action. _Reason codes and errors:_ object-command-required, valid-command-id-required, action-not-allowlisted, wrong-node, wrong-protocol, valid-expiry-required, command-expired (+1 more).
+- `validateUberWormCommand(command, now)` (line 19): Allows only a short list of laptop commands with an expiry. _Gives back:_ ok, reasonCodes, id, action. _Reason codes and errors:_ object-command-required, valid-command-id-required, action-not-allowlisted, wrong-node, wrong-protocol, valid-expiry-required, command-expired (+1 more).
 - `admitUberWormQueuedCommand(queued, now)` (line 43): Decides whether to admit uber worm queued command. _Gives back:_ ok, reasonCodes, id, action, args. _Reason codes and errors:_ model-not-approved.
 
 ## [`scripts/uberinboxes-apply.mjs`](../../scripts/uberinboxes-apply.mjs)

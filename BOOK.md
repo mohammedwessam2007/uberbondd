@@ -99,7 +99,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.2k, parked): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
 - [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.7k, use it): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
-- [Uber Socket](book/uber-socket/README.md) (1.1k, parked): A live bridge meant to let separate chats share context as they work.
+- [Uber Socket](book/uber-socket/README.md) (1.2k, parked, [deep](book/uber-socket/deep.md) 1.2k): A live bridge meant to let separate chats share context as they work.
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked): Job descriptions for AI workers, and a planner that picks a squad for a mission.
 - [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed): The overnight build campaigns from August, and the small distribution tools they produced.
 - [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
@@ -119,28 +119,28 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 9. Email infrastructure
 
-- [UberWarm and UberWarm2](book/uberwarm/README.md) (4.4k, part of others): Your own way to warm up a mailbox, so that mail from a new address is not treated as spam.
-- [Winnr](book/winnr/README.md) (1.5k, use it): The connection to Winnr, the service that rents domains and mailboxes for outreach.
+- [UberWarm and UberWarm2](book/uberwarm/README.md) (4.4k, part of others, [deep](book/uberwarm/deep.md) 1.2k): Your own way to warm up a mailbox, so that mail from a new address is not treated as spam.
+- [Winnr](book/winnr/README.md) (1.5k, use it, [deep](book/winnr/deep.md) 1.1k): The connection to Winnr, the service that rents domains and mailboxes for outreach.
 - [UberMail and UberDoso](book/ubermail-uberdoso/README.md) (1.4k, parked): Your own mail server instead of rented mailboxes.
-- [Inboxes, placement and reputation](book/inboxes-placement/README.md) (1.5k, use it): Reads replies, checks where mail lands, and talks to different mailbox providers.
+- [Inboxes, placement and reputation](book/inboxes-placement/README.md) (1.6k, use it, [deep](book/inboxes-placement/deep.md) 1.0k): Reads replies, checks where mail lands, and talks to different mailbox providers.
 - [DNS, domains and fleet](book/dns-domains/README.md) (1.7k, use it): The register of your domains and mailboxes: what each is for, whether it is set up correctly, and whether it may send.
 
 ### Part 10. Outreach and distribution
 
-- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.6k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
+- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.7k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
 - [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others): The rules for what to say, to whom, and whether the law allows it.
-- [UberReply, replies and async closing](book/reply-closing/README.md) (1.3k, part of others): What happens after somebody answers.
+- [UberReply, replies and async closing](book/reply-closing/README.md) (1.4k, part of others, [deep](book/reply-closing/deep.md) 1.5k): What happens after somebody answers.
 - [Distribution OS and channels](book/distribution-os/README.md) (1.5k, parked): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
 
 ### Part 11. Revenue and commerce
 
-- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.5k, use it): The truth about money: what was really paid, refunded or renewed.
+- [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.5k, use it, [deep](book/revenue-payments/deep.md) 1.7k): The truth about money: what was really paid, refunded or renewed.
 - [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
 - [First cash and first customer](book/first-cash/README.md) (1.1k, part of others): The checklist and the first small test for the first real payment.
-- [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.4k, part of others): What is for sale, and how an order becomes a delivery that the customer accepts.
+- [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
 - [Economic reliability and wealth engines](book/economic-engines/README.md) (2.4k, parked): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
-- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (2.8k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
+- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.0k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
 - [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.3k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
@@ -177,7 +177,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it, [deep](book/farm-agent/deep.md) 1.2k): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.
 - [Muse](book/muse-android/README.md) (2.4k, finish it, [deep](book/muse-android/deep.md) 1.5k): A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode…
 - [Pocket-Ergo](book/pocket-ergo/README.md) (800, parked, [deep](book/pocket-ergo/deep.md) 1.5k): A switch on the phone that sends easy questions to a small local model and hard ones to a big model elsewhere, plus research on running the big one from the phone's stor…
-- [CHIMERA Final Boss](book/chimera-final-boss/README.md) (1.4k, finish it): A chess engine with a character: it wants attacks, sacrifices and chaos, and it still has to win.
+- [CHIMERA Final Boss](book/chimera-final-boss/README.md) (1.5k, finish it, [deep](book/chimera-final-boss/deep.md) 1.7k): A chess engine with a character: it wants attacks, sacrifices and chaos, and it still has to win.
 - [ToothLink](book/toothlink/README.md) (700, parked, [deep](book/toothlink/deep.md) 1.3k): A study for the smallest possible device that plays sound through the teeth.
 
 ### Lookup pages

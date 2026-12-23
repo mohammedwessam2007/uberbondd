@@ -10,11 +10,11 @@ Warm-up services say "warmed" and ask you to believe it. UberWarm sends a small 
 
 ## How it works
 
-`uberwarm2-seed-executor.mjs` sends one approved test message. `uberwarm2-send-capability.mjs` is a permit for exactly one message, which disappears after use. `uberwarm-ingress-fence.mjs` blocks sending if any bounce or complaint has not yet reached the stop list. `uberwarm-reputation-lab.mjs` turns the results into a cautious daily limit. `uberwarm2-bobwork-observer.mjs` only reads an outside warm-up provider.
+`uberwarm2-seed-executor.mjs` sends one approved test message. `uberwarm2-send-capability.mjs` is a permit for exactly one message, which disappears after use. `uberwarm-ingress-fence.mjs` holds the 100k outreach path if any bounce or complaint has not yet reached the stop list; the normal send path does not ask it. `uberwarm-reputation-lab.mjs` turns the results into a cautious daily limit. `uberwarm2-bobwork-observer.mjs` only reads an outside warm-up provider.
 
 ## What is true today
 
-Among the best-built parts of the repository. One pilot path was used; most modules are not started by anything. Several database changes are written and marked as pending.
+Among the best-built parts of the repository. One pilot path was used; most modules are not started by anything. Several database changes are written and marked as pending. See [the deep page](deep.md).
 
 ## What is left
 
@@ -47,14 +47,15 @@ Nothing until outreach earns. Then join the safety fixes from the October stack,
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: health.mjs … uberwarm2-pg-ledger.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: uberwarm2-protected-activation-wiring-donor.mjs … uberwarm2-trusted-receiver-evidence-donor.mjs | 8.5k |
-| [code-3.md](code-3.md) | every function explained: uberwarm2-trusted-seed-consent-supplier.mjs … uberwarm-provider-identity-canon-20261018.yml | 6.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained: health.mjs … uberwarm2-operational-journal.mjs | 8.7k |
+| [code-2.md](code-2.md) | every function explained: uberwarm2-pg-ledger.mjs … uberwarm2-trusted-receiver-evidence-donor.mjs | 9.0k |
+| [code-3.md](code-3.md) | every function explained: uberwarm2-trusted-seed-consent-supplier.mjs … uberwarm-provider-identity-canon-20261018.yml | 7.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 6.9k |
 | [papers-1.md](papers-1.md) | the documents | 1.8k |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 131 functions and constants, 88 are explained in words, 43 only by facts read from the code (what they answer, refuse and touch).
+Of 131 functions and constants, 131 are explained in words.
 
 ## Connections
 
@@ -96,7 +97,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **uberwarm2-free-organic-fleet.mjs** (code-1): Admission and pacing plan for real eligible owner-controlled correspondence over Winnr transport without the paid warmer; simulates no replies.
 - **uberwarm2-gmail-placement-reader.mjs** (code-1): Read-only recipient-side Gmail reader producing placement observations needing a separate signed reference.
 - ○ **uberwarm2-operational-journal.mjs** (code-1): Compiles and persists operational snapshots with an explicit field allowlist, no provider bodies or addresses, reading back the immutable payload.
-- **uberwarm2-pg-ledger.mjs** (code-1): PostgreSQL effect reservation ledger for seed probes with daily UTC and rolling 24-hour caps, a transaction lock, READ COMMITTED pinned; migration applied separately.
+- **uberwarm2-pg-ledger.mjs** (code-2): PostgreSQL effect reservation ledger for seed probes with daily UTC and rolling 24-hour caps, a transaction lock, READ COMMITTED pinned; migration applied separately.
 - **uberwarm2-protected-activation-wiring-donor.mjs** (code-2): Composes trusted health and seed-consent suppliers into live preflight closures that return always-false when any reader is missing; sends nothing.
 - **uberwarm2-protected-receiver-placement-wiring-donor.mjs** (code-2): Composes a trusted receiver connector and evidence validator into the path compiling received evidence; never upgrades SMTP acceptance to inbox verdict.
 - **uberwarm2-protected-runtime-preflight-donor.mjs** (code-2): Combines sanitized externally verified evidence into a fail-closed readiness report; source, docs and tests are SOURCE_ONLY and never satisfy a gate.

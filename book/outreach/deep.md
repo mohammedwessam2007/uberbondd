@@ -41,7 +41,7 @@ The worker asks for this every 5 minutes when autopilot is on (`scheduler.mjs`).
 
 ## What happens to an answer
 
-`pollReplies` reads the inbox and matches the answer by the message it replies to, or by the sender's address. An answer from a colleague at another address, without that link, is dropped without a trace. "No", "stop", a bounce or a complaint puts the address on the stop list. An automatic reply moves the next message by 7 days. For a named offer it also prepares the next closing step and, when it fits, the Contra payment step.
+`pollReplies` reads the inbox and matches the answer by the message it replies to (forwarded IMAP mailboxes only), or by the sender's address. An answer from a colleague at another address, without that link, is dropped without a trace. A recognised "no" or "stop", a bounce or a complaint puts the address on the stop list. Common phrases are still missed: "Please stop", "Don't email me again" and the Arabic "توقف" were not recognised in a test. See [replies](../reply-closing/deep.md). An automatic reply moves the next message by 7 days. For a named offer it also prepares the next closing step and, when it fits, the Contra payment step.
 
 ## Numbers worth knowing
 

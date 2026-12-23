@@ -10,10 +10,12 @@ Compiles accounting journal proposals and export batches classified by source tr
 
 _217 lines · nothing starts it yet · tested by accounting-ledger-export-contract.test.mjs_
 
+Turns a confirmed payment, refund, fee or expense into a balanced accounting entry. It refuses tax sums, names, bank details and free text. Nothing calls it yet.
+
 - `ACCOUNTING_LEDGER_EXPORT_POLICY_VERSION` (line 3) = "accounting-ledger-export-contract-1.0.0".
 - `ACCOUNTING_SOURCE_TRUTH_CLASSES` (line 4) is a list: CLEARED_PAYMENT, REFUND_OR_DISPUTE, PROVIDER_FEE_CLEARED, AUTHORIZED_EXPENSE_CLEARED.
-- `compileAccountingJournalProposal(input)` (line 85): Builds accounting journal proposal. _Answers:_ ACCOUNTING_JOURNAL_PROPOSAL_PREPARED_LOCAL_ONLY, DERIVATIVE_EXPORT_ONLY, REFERENCE_ONLY, REFERENCE_ONLY_NO_CUSTOMER_PII_NO_BANK_CREDENTIALS_NO_FREE_TEXT. _Reason codes and errors:_ accounting-journal-object-required, canonical-source-receipt-ref-required, unsupported-accounting-source-truth-class, positive-source-amount-cents-required, iso-currency-required, occurred-at-required, compiled-at-required (+8 more).
-- `compileAccountingExportBatch(inputs)` (line 161): Builds accounting export batch. _Answers:_ ACCOUNTING_EXPORT_REVIEW_REQUIRED, ACCOUNTING_EXPORT_BATCH_PREPARED_LOCAL_ONLY, CURRENCIES_REMAIN_SEPARATE_NO_IMPLICIT_FX, DERIVATIVE_EXPORT_ONLY. _Reason codes and errors:_ accounting-batch-array-required, accounting-batch-entry-required, accounting-batch-too-large, invalid-accounting-batch-entry, conflicting-accounting-proposals-for-source-receipt.
+- `compileAccountingJournalProposal(input)` (line 85): Builds one entry from one receipt. Debits must equal credits and both must equal the receipt amount. _Answers:_ ACCOUNTING_JOURNAL_PROPOSAL_PREPARED_LOCAL_ONLY, DERIVATIVE_EXPORT_ONLY, REFERENCE_ONLY, REFERENCE_ONLY_NO_CUSTOMER_PII_NO_BANK_CREDENTIALS_NO_FREE_TEXT. _Reason codes and errors:_ accounting-journal-object-required, canonical-source-receipt-ref-required, unsupported-accounting-source-truth-class, positive-source-amount-cents-required, iso-currency-required, occurred-at-required, compiled-at-required (+8 more).
+- `compileAccountingExportBatch(inputs)` (line 161): Builds up to 1,000 entries, drops exact repeats, stops if two entries for one receipt differ, and keeps each currency apart. _Answers:_ ACCOUNTING_EXPORT_REVIEW_REQUIRED, ACCOUNTING_EXPORT_BATCH_PREPARED_LOCAL_ONLY, CURRENCIES_REMAIN_SEPARATE_NO_IMPLICIT_FX, DERIVATIVE_EXPORT_ONLY. _Reason codes and errors:_ accounting-batch-array-required, accounting-batch-entry-required, accounting-batch-too-large, invalid-accounting-batch-entry, conflicting-accounting-proposals-for-source-receipt.
 - Inner helpers: `clone`, `text`, `iso`, `cents`, `currency`, `digest`, `invalid`, `inspectKeys`, `normalizeLines`.
 
 ## [`src/apify-ppe-billing.mjs`](../../src/apify-ppe-billing.mjs)
@@ -33,7 +35,7 @@ Verifies Lemon Squeezy billing webhook signatures. **For:** authenticate billing
 _50 lines · runs in the server or worker · tested by audit-agent-five-holes.test.mjs_
 
 - `BILLING_WEBHOOK_POLICY_VERSION` (line 3) = "uberbond.billing-webhook-boundary.v1".
-- `verifyLemonSqueezyWebhook(input)` (line 12): Checks lemon squeezy webhook. _Answers:_ VERIFIED_WEBHOOK_READY_FOR_DURABLE_INBOX. _Reason codes and errors:_ billing-webhook-secret-not-configured, raw-body-required, signature-required, invalid-webhook-signature, invalid-json, event-name-header-body-mismatch, event-name-object-id-and-type-required.
+- `verifyLemonSqueezyWebhook(input)` (line 12): Checks the signature of a Lemon Squeezy message and returns a small safe record of it, with six allowed custom fields. The raw body is not kept, only its hash. _Answers:_ VERIFIED_WEBHOOK_READY_FOR_DURABLE_INBOX. _Reason codes and errors:_ billing-webhook-secret-not-configured, raw-body-required, signature-required, invalid-webhook-signature, invalid-json, event-name-header-body-mismatch, event-name-object-id-and-type-required.
 - Inner helpers: `text`, `sha`, `safeEqual`, `fail`.
 
 ## [`src/billing-webhook-repository.mjs`](../../src/billing-webhook-repository.mjs)
@@ -44,9 +46,9 @@ _80 lines · runs in the server or worker · tested by billing-backlog-postgres-
 
 - `BILLING_WEBHOOK_REPOSITORY_VERSION` (line 1) = "uberbond.billing-webhook-repository.v2.1".
 - `persistVerifiedBillingEvent(pool, event, { receivedAt })` (line 29): The conflict target is deliberately absent, and that is the whole point. This clause used to name 'provider_event_key', which was correct when that was the only unique index. Migration 101 added a second one on the content itself -- (provider, event_name, object_type, object_id, payload_hash) -- and a conflict there is not covered by a targeted clause, so it raised 23505. The caller in api/webhooks/billing.mjs catch… _Answers:_ WEBHOOK_PERSISTED, WEBHOOK_DUPLICATE. _Reason codes and errors:_ postgres-pool-required. _Touches:_ the database.
-- `claimBillingEvents(pool, { workerRef, limit, staleClaimMs, maxAttempts, providers })` (line 35): _Answers:_ UNCERTAIN, CLAIMED. _Reason codes and errors:_ billing-worker-required, claim-attempt-cap-reached, billing-provider-scope-must-be-array, billing-provider-scope-empty. _Touches:_ the database.
-- `finishBillingEvent(pool, { providerEventKey, status, canonicalReceiptRef, errorCode, retryAfterMs, workerRef })` (line 62): _Answers:_ CLAIMED. _Reason codes and errors:_ invalid-billing-terminal-status, canonical-receipt-ref-required, billing-event-key-required, billing-worker-required, billing-claim-not-owned-or-missing. _Touches:_ the database.
-- `billingBacklogSummary(pool)` (line 76): _Gives back:_ ok, states. _Reason codes and errors:_ postgres-pool-required. _Touches:_ the database.
+- `claimBillingEvents(pool, { workerRef, limit, staleClaimMs, maxAttempts, providers })` (line 35): Reserves up to 50 waiting messages for one worker, so two workers never take the same one. Messages past the try limit become uncertain. _Answers:_ UNCERTAIN, CLAIMED. _Reason codes and errors:_ billing-worker-required, claim-attempt-cap-reached, billing-provider-scope-must-be-array, billing-provider-scope-empty. _Touches:_ the database.
+- `finishBillingEvent(pool, { providerEventKey, status, canonicalReceiptRef, errorCode, retryAfterMs, workerRef })` (line 62): Writes the final state of a reserved message. "Reconciled" needs a receipt reference, and only the worker that reserved it may finish it. _Answers:_ CLAIMED. _Reason codes and errors:_ invalid-billing-terminal-status, canonical-receipt-ref-required, billing-event-key-required, billing-worker-required, billing-claim-not-owned-or-missing. _Touches:_ the database.
+- `billingBacklogSummary(pool)` (line 76): Counts messages by state and shows the oldest in each. _Gives back:_ ok, states. _Reason codes and errors:_ postgres-pool-required. _Touches:_ the database.
 - Inner helpers: `boundedInt`, `providerScope`.
 
 ## [`api/webhooks/billing.mjs`](../../api/webhooks/billing.mjs)
@@ -55,7 +57,9 @@ POST billing webhook handler using billing boundary and repository. **For:** ing
 
 _48 lines · runs in the server or worker · tested by audit-agent-five-holes.test.mjs · needs pg_
 
-- `createFetchHandler(deps)` (line 14): Creates fetch handler. _Answers:_ REFUSED. _Reason codes and errors:_ billing-webhook-secret-not-configured, database-url-required, raw-body-read-failed, body-too-large, verified-webhook-not-durably-persisted. _Uses:_ verifyLemonSqueezyWebhook. _Touches:_ settings (LEMONSQUEEZY_WEBHOOK_SECRET, BILLING_WEBHOOK_SECRET, DATABASE_URL).
+The Vercel address for Lemon Squeezy messages. It stores them in an inbox that no worker can process today, because only a PayPal test checker exists.
+
+- `createFetchHandler(deps)` (line 14): Checks size and signature, stores the message, and answers 200 also for a repeat, so the sender stops retrying. _Answers:_ REFUSED. _Reason codes and errors:_ billing-webhook-secret-not-configured, database-url-required, raw-body-read-failed, body-too-large, verified-webhook-not-durably-persisted. _Uses:_ verifyLemonSqueezyWebhook. _Touches:_ settings (LEMONSQUEEZY_WEBHOOK_SECRET, BILLING_WEBHOOK_SECRET, DATABASE_URL).
 - `POST` (line 47) is worked out when the module loads.
 - Inner helpers: `getPool`, `json`.
 
@@ -68,8 +72,8 @@ _261 lines · nothing starts it yet · tested by economic-anchor-forgery.test.mj
 - `CAUSAL_ATTRIBUTION_POLICY_VERSION` (line 4) = "causal-attribution-spine-1.1.0".
 - `CAUSAL_NODE_TYPES` (line 5) is a list: SIGNAL, OPPORTUNITY, EXPERIMENT, OFFER, CHANNEL, TARGET, ACTION, RESPONSE, CHECKOUT, PAYMENT, DELIVERY, ACCEPTANCE, RETENTION, REFUND (+3 more).
 - `CAUSAL_EVIDENCE_CLASSES` (line 9) is a list: DIRECT, ATTRIBUTED, INFERRED.
-- `normalizeCausalAttributionGraph({ nodes, edges, commercialOutcomes, date })` (line 149): Cleans and checks causal attribution graph. _Answers:_ REJECTED, VERIFIED_ECONOMIC_ANCHORS_PRESENT, NO_VERIFIED_ECONOMIC_ANCHORS. _Reason codes and errors:_ arrays-required, graph-bounds-exceeded, causal-cycle-detected, economic-truth-level-not-verified, economic-proof-incomplete, economic-outcome-id-does-not-recompute, edge-id-required (+5 more).
-- `inboundEventToCausalFragment(event, { responseNodeId, occurredAt, evidenceRefs })` (line 230): _Answers:_ RECEIVED_RESPONSE. _Reason codes and errors:_ valid-inbound-event-required, response-time-required.
+- `normalizeCausalAttributionGraph({ nodes, edges, commercialOutcomes, date })` (line 149): Checks a graph that links signals, offers, messages, payments and deliveries. It refuses loops, an effect before its cause, and a payment whose id cannot be recomputed. _Answers:_ REJECTED, VERIFIED_ECONOMIC_ANCHORS_PRESENT, NO_VERIFIED_ECONOMIC_ANCHORS. _Reason codes and errors:_ arrays-required, graph-bounds-exceeded, causal-cycle-detected, economic-truth-level-not-verified, economic-proof-incomplete, economic-outcome-id-does-not-recompute, edge-id-required (+5 more).
+- `inboundEventToCausalFragment(event, { responseNodeId, occurredAt, evidenceRefs })` (line 230): Turns one received reply into a small piece of that graph, linked to the message that was sent. _Answers:_ RECEIVED_RESPONSE. _Reason codes and errors:_ valid-inbound-event-required, response-time-required.
 - `CAUSAL_ATTRIBUTION_EXTERNAL_EFFECTS` (line 260) is worked out when the module loads.
 - Inner helpers: `text`, `sha`, `finite`, `integer`, `iso`, `unique`, `clone`, `recomputableOutcomeId` (True when 'outcomeId' is the id the commercial-outcome compiler would mint for this provider event. Mirrors that module's derivat…), `normalizeNode`, `normalizeEdge`, `same`, `hasCycle`, `verifiedEconomicOutcome`.
 
@@ -79,8 +83,10 @@ Materializes commercial execution paths across opportunity, offer, distribution,
 
 _79 lines · nothing starts it yet · tested by commercial-execution-path-materializer.test.mjs_
 
+Nothing imports this file. It lists combinations of offer, channel, payment, delivery and region, and marks each stage ready only with proof.
+
 - `COMMERCIAL_EXECUTION_PATH_MATERIALIZER_VERSION` (line 3) = "uberbond.commercial-execution-path-materializer.v1".
-- `materializeCommercialExecutionPaths({ commercialCandidate, commercialBuyer, commercialEvidenceRefs, offerCandidates, executionRailRegistry, stageEvidenceRegistry, offerEvidenceRegistry,…)` (line 43): _Answers:_ NO_COMMERCIAL_OFFERS_TO_MATERIALIZE, READY, COMMERCIAL_ROUTES_MATERIALIZED_WITH_EVIDENCE, COMMERCIAL_ROUTES_MATERIALIZED_UNPROVEN.
+- `materializeCommercialExecutionPaths({ commercialCandidate, commercialBuyer, commercialEvidenceRefs, offerCandidates, executionRailRegistry, stageEvidenceRegistry, offerEvidenceRegistry,…)` (line 43): Builds up to 128 combinations. Offer type and price model are chosen from a hash, so they carry no meaning. _Answers:_ NO_COMMERCIAL_OFFERS_TO_MATERIALIZE, READY, COMMERCIAL_ROUTES_MATERIALIZED_WITH_EVIDENCE, COMMERCIAL_ROUTES_MATERIALIZED_UNPROVEN.
 - Inner helpers: `hash`, `text`, `uniq`, `claim`, `evidenceRefs`, `safeStatus`, `verifiedField`, `verifiedOpportunity`, `buyerValue`, `mapBuyer`, `deterministicPick`, `normalizeEvidence`, `normalizeRails`, `stageEvidence`, `offerEvidence`, `routeId` (+1 more).
 
 ## [`src/commercial-outcome.mjs`](../../src/commercial-outcome.mjs)
@@ -94,7 +100,7 @@ _225 lines · runs in the server or worker · tested by commercial-outcome.test.
 - `COMMERCIAL_OUTCOME_POLICY_VERSION` (line 12) = "commercial-outcome-1.0.0".
 - `COMMERCIAL_OUTCOME_TYPES` (line 14) is a list: SIGNAL_CAPTURED, OPPORTUNITY_SCORED, OFFER_PREPARED, CHECKOUT_STARTED, PAYMENT_CLEARED, RENEWAL_CLEARED, DELIVERY_ACCEPTED, REFUND, DISPUTE, CHURN, FAILURE.
 - `normalizeCommercialOutcome({ outcome, paymentDecision, date })` (line 103): Pure normalization. The returned receipt is safe to persist in auditLog; it deliberately excludes raw webhook payloads, customer contact data, and unauthorised claims of revenue. _Answers:_ RECORDED_CLEARED_PAYMENT, RECORDED_REFUND_OR_DISPUTE, RECORDED_NON_REVENUE_OUTCOME, EXTERNAL_PROOF_REQUIRED, OBSERVED_OUTCOME. _Reason codes and errors:_ outcome-required, outcome-event-id-required, opportunity-lineage-required, invalid-outcome-time, invalid-contribution-margin, invalid-owner-minutes, revenue-proof-required (+8 more).
-- `logCommercialOutcome(store, result)` (line 206): _Touches:_ the database (log).
+- `logCommercialOutcome(store, result)` (line 206): Saves an accepted outcome in the audit log, without customer data. A refused outcome is not saved. _Touches:_ the database (log).
 - `COMMERCIAL_OUTCOME_EXTERNAL_EFFECTS` (line 224) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `digest`, `failure`, `validCurrency`, `paymentProof`, `refundProof`.
 
@@ -107,7 +113,7 @@ Turns an async-close decision into a Contra payment step for the founder to send
 _40 lines · runs in the server or worker · tested by contra-payment-step.test.mjs_
 
 - `CONTRA_PAYMENT_STEP_VERSION` (line 9) = "uberbond.contra-payment-step-1.0.0".
-- `buildContraPaymentStep({ prospect, decision, at })` (line 13): Builds contra payment step. _Answers:_ OWNER_ACTION_REQUIRED. _Uses:_ getUberReplyOffer, defaultContraFirstCashProjectPlan.
+- `buildContraPaymentStep({ prospect, decision, at })` (line 13): After a yes or a price question, prepares the title, scope and price of a Contra project for you to create by hand. It contacts nobody. _Answers:_ OWNER_ACTION_REQUIRED. _Uses:_ getUberReplyOffer, defaultContraFirstCashProjectPlan.
 - Inner helpers: `text`.
 
 ## [`src/institutional-financial-sovereignty.mjs`](../../src/institutional-financial-sovereignty.mjs)
@@ -116,11 +122,13 @@ Institutional financial ledger with evidence classes, effect admission and evide
 
 _18 lines · runs from a command · tested by institutional-financial-sovereignty.test.mjs_
 
+A checklist engine for legal and tax duties, cash reserves and reconciliations. Only its own demo script uses it.
+
 - `INSTITUTIONAL_FINANCIAL_SOVEREIGNTY_VERSION` (line 1) = "uberbond.institutional-financial-sovereignty.v1".
 - `INSTITUTIONAL_EVIDENCE_CLASSES` (line 2) is a list: SOFTWARE_CAPABILITY, COMPLIANCE_EVIDENCE, PROFESSIONAL_OPINION, LEGAL_AUTHORITY, ACTUAL_FILING_OR_PAYMENT.
-- `compileInstitutionalFinancialLedger(input)` (line 15): Builds institutional financial ledger. _Answers:_ BLOCKED_PRE_EFFECT, INSTITUTIONAL_STATE_HAS_BLOCKERS, INSTITUTIONAL_STATE_COMPILED, INSTITUTIONAL_LEDGER_REFUSED. _Reason codes and errors:_ valid-reference-time-required, entity-truth-required, at-least-one-entity-jurisdiction-required, at-least-one-institutional-obligation-required, obligation-ids-must-be-unique, treasury-reserve-floor-not-protected, obligation-id-required (+10 more).
-- `admitInstitutionalEffect({ compiled, action })` (line 16): Decides whether to admit institutional effect. _Answers:_ BLOCKED_PRE_EFFECT, INSTITUTIONAL_EFFECT_REFUSED, READY_FOR_SEPARATE_EFFECT_AUTHORITY_GATE. _Reason codes and errors:_ compiled-institutional-ledger-required, action-kind-required, nonnegative-action-amount-required, action-obligation-link-required, unresolved-financial-reconciliation-blocks-effect, cross-currency-effect-requires-separate-fx-evidence, procurement-exceeds-declared-single-action-cap (+1 more).
-- `reconcileInstitutionalEvidence({ compiled, obligationId, evidence })` (line 17): Reconciles institutional evidence. _Answers:_ INSTITUTIONAL_EVIDENCE_RECONCILED__RECOMPILE_LEDGER_REQUIRED, INSTITUTIONAL_EVIDENCE_REFUSED. _Reason codes and errors:_ known-obligation-required, recognized-evidence-class-and-reference-required, institutional-effect-evidence-must-be-external, institutional-evidence-observed-time-required, institutional-evidence-amount-mismatch, institutional-evidence-currency-mismatch.
+- `compileInstitutionalFinancialLedger(input)` (line 15): Checks the company facts, each duty with its dated source, the cash reserve and the reconciliations, and lists what is missing. _Answers:_ BLOCKED_PRE_EFFECT, INSTITUTIONAL_STATE_HAS_BLOCKERS, INSTITUTIONAL_STATE_COMPILED, INSTITUTIONAL_LEDGER_REFUSED. _Reason codes and errors:_ valid-reference-time-required, entity-truth-required, at-least-one-entity-jurisdiction-required, at-least-one-institutional-obligation-required, obligation-ids-must-be-unique, treasury-reserve-floor-not-protected, obligation-id-required (+10 more).
+- `admitInstitutionalEffect({ compiled, action })` (line 16): Says whether a planned payment or filing is allowed: its duty must be known and unblocked, and the reserve must stay intact. _Answers:_ BLOCKED_PRE_EFFECT, INSTITUTIONAL_EFFECT_REFUSED, READY_FOR_SEPARATE_EFFECT_AUTHORITY_GATE. _Reason codes and errors:_ compiled-institutional-ledger-required, action-kind-required, nonnegative-action-amount-required, action-obligation-link-required, unresolved-financial-reconciliation-blocks-effect, cross-currency-effect-requires-separate-fx-evidence, procurement-exceeds-declared-single-action-cap (+1 more).
+- `reconcileInstitutionalEvidence({ compiled, obligationId, evidence })` (line 17): Accepts outside proof that a duty was met, if amount and currency match. _Answers:_ INSTITUTIONAL_EVIDENCE_RECONCILED__RECOMPILE_LEDGER_REQUIRED, INSTITUTIONAL_EVIDENCE_REFUSED. _Reason codes and errors:_ known-obligation-required, recognized-evidence-class-and-reference-required, institutional-effect-evidence-must-be-external, institutional-evidence-observed-time-required, institutional-evidence-amount-mismatch, institutional-evidence-currency-mismatch.
 - Inner helpers: `text`, `int`, `uniq`, `fail`, `parseTime`, `normalizeEvidence`, `normalizeObligation`, `evidenceClasses`, `classifyObligation`, `compileTreasury`, `normalizeReconciliation`.
 
 ## [`src/money-entry-rails.mjs`](../../src/money-entry-rails.mjs)
@@ -156,8 +164,8 @@ Classifies payment entries needing operator attention, staying quiet only for ex
 _60 lines · runs in the server or worker · tested by payment-operator-attention.test.mjs_
 
 - `PAYMENT_OPERATOR_ATTENTION_POLICY_VERSION` (line 1) = "payment-operator-attention-1.0.0".
-- `classifyPaymentAttentionEntry(entry)` (line 13): Sorts into a class: payment attention entry. _Answers:_ IGNORE, REVIEW_REQUIRED, PENDING_OR_UNCLEAR, EXPECTED_PENDING, ANOMALOUS_PENDING.
-- `summarizePaymentOperatorAttention(entries)` (line 42): Sums up payment operator attention. _Answers:_ REVIEW_REQUIRED, EXPECTED_PENDING, ANOMALOUS_PENDING.
+- `classifyPaymentAttentionEntry(entry)` (line 13): Decides if one payment record needs a person. Only a free trial stays quiet. _Answers:_ IGNORE, REVIEW_REQUIRED, PENDING_OR_UNCLEAR, EXPECTED_PENDING, ANOMALOUS_PENDING.
+- `summarizePaymentOperatorAttention(entries)` (line 42): Counts the records that need a person. _Answers:_ REVIEW_REQUIRED, EXPECTED_PENDING, ANOMALOUS_PENDING.
 - Inner helpers: `reasonCodes`.
 
 ## [`src/payment-provider-verifier-dispatch.mjs`](../../src/payment-provider-verifier-dispatch.mjs)
@@ -167,9 +175,9 @@ Binds payment verifier providers and creates configured verifiers, currently via
 _53 lines · runs in the server or worker · tested by payment-provider-scope.test.mjs_
 
 - `PAYMENT_PROVIDER_VERIFIER_DISPATCH_VERSION` (line 3) = "uberbond.payment-provider-verifier-dispatch-1.0.0".
-- `bindPaymentVerifierProviders(verifier, providers)` (line 11): Binds payment verifier providers. _Gives back:_ cleared, terminal, errorCode, provider, supportedProviders. _Reason codes and errors:_ payment-provider-verifier-function-required, payment-provider-scope-required, payment-provider-outside-verifier-scope.
+- `bindPaymentVerifierProviders(verifier, providers)` (line 11): Ties a checker to the providers it understands, so it refuses all others. _Gives back:_ cleared, terminal, errorCode, provider, supportedProviders. _Reason codes and errors:_ payment-provider-verifier-function-required, payment-provider-scope-required, payment-provider-outside-verifier-scope.
 - `supportedPaymentProviders(verifier)` (line 37): In code: `if (typeof verifier !== 'function') return []; const declared = normalizeProviders(verifier.supportedProviders); return declared === null ? null : declared`
-- `createConfiguredPaymentVerifier({ cfg, explicitVerifier, fetchImpl })` (line 43): Creates configured payment verifier. _Uses:_ createPayPalSandboxVerifier.
+- `createConfiguredPaymentVerifier({ cfg, explicitVerifier, fetchImpl })` (line 43): Returns the checker the settings allow. Today that is only the PayPal test environment. _Uses:_ createPayPalSandboxVerifier.
 - Inner helpers: `normalizeProviders`.
 
 ## [`src/payment-rail-doctor-core.mjs`](../../src/payment-rail-doctor-core.mjs)
@@ -190,11 +198,11 @@ _315 lines · runs in the server or worker_
 - `SANDBOX_REQUIRED_CREDENTIALS` (line 56) is a table: lemon_squeezy, paypal.
 - `LIVE_ONLY_REQUIRED_CREDENTIALS` (line 61) is a table: lemon_squeezy, paypal.
 - `readPaymentRailEnvPresence(env)` (line 111): Presence-only inventory for every implemented rail.
-- `evaluateVerificationReceipt(receipt, at)` (line 136): Judges verification receipt. _Gives back:_ present, acceptable, provider, providerEventIdDigest, verifiedAt, ageDays, reasonCodes. _Reason codes and errors:_ live-verification-receipt-required, verification-receipt-object-required, verification-receipt-provider-not-implemented, verification-receipt-provider-event-id-required, verification-receipt-provider-event-id-is-placeholder, verification-receipt-provider-event-id-is-synthetic, verification-receipt-provider-origin-evidence-required (+6 more). _Uses:_ containsSecretValue.
-- `evaluateKycAttestation(attestation, at)` (line 171): Judges kyc attestation. _Answers:_ OWNER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED. _Reason codes and errors:_ live-owner-kyc-attestation-required, kyc-attestation-object-required, kyc-owner-attestation-required, kyc-evidence-reference-required, kyc-attested-at-required, kyc-attested-in-future, kyc-attestation-stale (+1 more). _Uses:_ containsSecretValue.
-- `diagnosePaymentRail({ env, envPresence, provider, mode, verificationReceipt, kycAttestation, at })` (line 197): _Answers:_ SANDBOX_CONFIG_MISSING, SANDBOX_VERIFICATION_FAILED, READY_FOR_SANDBOX, LIVE_CREDENTIAL_MISSING, LIVE_KYC_REQUIRED, LIVE_READY. _Reason codes and errors:_ implemented-payment-provider-required, valid-payment-rail-mode-required, verification-receipt-provider-mismatch, payment-rail-sandbox-configuration-complete, payment-rail-live-evidence-complete.
+- `evaluateVerificationReceipt(receipt, at)` (line 136): Checks a proof that a real payment went through: real provider id, saved, reconciled, under 7 days old. _Gives back:_ present, acceptable, provider, providerEventIdDigest, verifiedAt, ageDays, reasonCodes. _Reason codes and errors:_ live-verification-receipt-required, verification-receipt-object-required, verification-receipt-provider-not-implemented, verification-receipt-provider-event-id-required, verification-receipt-provider-event-id-is-placeholder, verification-receipt-provider-event-id-is-synthetic, verification-receipt-provider-origin-evidence-required (+6 more). _Uses:_ containsSecretValue.
+- `evaluateKycAttestation(attestation, at)` (line 171): Checks your statement that identity checks are done: under 90 days old and with a reference. _Answers:_ OWNER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED. _Reason codes and errors:_ live-owner-kyc-attestation-required, kyc-attestation-object-required, kyc-owner-attestation-required, kyc-evidence-reference-required, kyc-attested-at-required, kyc-attested-in-future, kyc-attestation-stale (+1 more). _Uses:_ containsSecretValue.
+- `diagnosePaymentRail({ env, envPresence, provider, mode, verificationReceipt, kycAttestation, at })` (line 197): Gives one payment service a state, from "settings missing" to "live ready". It sees only whether settings exist, never their values. _Answers:_ SANDBOX_CONFIG_MISSING, SANDBOX_VERIFICATION_FAILED, READY_FOR_SANDBOX, LIVE_CREDENTIAL_MISSING, LIVE_KYC_REQUIRED, LIVE_READY. _Reason codes and errors:_ implemented-payment-provider-required, valid-payment-rail-mode-required, verification-receipt-provider-mismatch, payment-rail-sandbox-configuration-complete, payment-rail-live-evidence-complete.
 - `isPaymentRailLiveReady(report)` (line 262): Tells whether it is payment rail live ready. _Answers:_ LIVE_READY.
-- `summarizePaymentRail(report)` (line 266): Sums up payment rail. _Answers:_ SANDBOX_CONFIG_MISSING, LIVE_KYC_REQUIRED. _Reason codes and errors:_ lemon_squeezy.
+- `summarizePaymentRail(report)` (line 266): Shortens that state and lists at most three things for you to do, with minutes and cost. _Answers:_ SANDBOX_CONFIG_MISSING, LIVE_KYC_REQUIRED. _Reason codes and errors:_ lemon_squeezy.
 - Inner helpers: `clone`, `text`, `strings`, `strictDate`, `digest`, `present`, `presenceForProvider`, `normalizePresence`.
 
 ## [`src/payment-rail-doctor.mjs`](../../src/payment-rail-doctor.mjs)
@@ -205,6 +213,8 @@ Provider-neutral facade over the preserved doctor adding the provider-origin Pay
 
 _235 lines · runs in the server or worker · tested by payment-rail-doctor.test.mjs_
 
+The outer version of the doctor. It adds real PayPal to the older core, which knows only the PayPal test environment.
+
 - `PAYMENT_RAIL_DOCTOR_VERSION` (line 14) = "uberbond.payment-rail-doctor-1.2.0".
 - `IMPLEMENTED_PAYMENT_RAILS` (line 15) is a list: lemon_squeezy, paypal.
 - `PAYMENT_RAIL_STATES` (line 16) is a list: SANDBOX_CONFIG_MISSING, SANDBOX_VERIFICATION_FAILED, READY_FOR_SANDBOX, LIVE_CREDENTIAL_MISSING, LIVE_VERIFICATION_REQUIRED, LIVE_KYC_REQUIRED, LIVE_READY.
@@ -213,10 +223,10 @@ _235 lines · runs in the server or worker · tested by payment-rail-doctor.test
 - `PAYMENT_RAIL_ENV_SOURCES` (line 40) is a table: paypal.
 - `SANDBOX_REQUIRED_CREDENTIALS` (line 55) is a table: paypal.
 - `LIVE_ONLY_REQUIRED_CREDENTIALS` (line 60) is a table: paypal.
-- `readPaymentRailEnvPresence(env)` (line 105): Reads payment rail env presence. _Gives back:_ paypal. _Uses:_ core.
-- `diagnosePaymentRail(args)` (line 118): _Answers:_ LIVE_CREDENTIAL_MISSING, LIVE_VERIFICATION_REQUIRED, LIVE_KYC_REQUIRED, LIVE_READY. _Reason codes and errors:_ verification-receipt-provider-mismatch, paypal-live-provider-origin-evidence-complete. _Uses:_ core.
+- `readPaymentRailEnvPresence(env)` (line 105): Lists which payment settings exist, as yes or no. _Gives back:_ paypal. _Uses:_ core.
+- `diagnosePaymentRail(args)` (line 118): Same states as the core, plus the real PayPal route. _Answers:_ LIVE_CREDENTIAL_MISSING, LIVE_VERIFICATION_REQUIRED, LIVE_KYC_REQUIRED, LIVE_READY. _Reason codes and errors:_ verification-receipt-provider-mismatch, paypal-live-provider-origin-evidence-complete. _Uses:_ core.
 - `isPaymentRailLiveReady(report)` (line 188): Tells whether it is payment rail live ready. _Answers:_ LIVE_READY.
-- `summarizePaymentRail(report)` (line 192): Sums up payment rail. _Answers:_ LIVE_VERIFICATION_REQUIRED, LIVE_KYC_REQUIRED, LIVE_CREDENTIAL_MISSING. _Uses:_ core.
+- `summarizePaymentRail(report)` (line 192): Short state and your next actions, with real PayPal included. _Answers:_ LIVE_VERIFICATION_REQUIRED, LIVE_KYC_REQUIRED, LIVE_CREDENTIAL_MISSING. _Uses:_ core.
 - Passes on: * from `./payment-rail-doctor-core.mjs`.
 - Inner helpers: `present`, `httpsPresent`, `paypalLivePresenceFromEnv`, `paypalLivePresence`, `patchCommon`.
 
@@ -227,7 +237,7 @@ Plans per-event reconciliation actions for billing events. **For:** Decide what 
 _27 lines · runs in the server or worker · tested by payment-reconciliation-leases.test.mjs_
 
 - `PAYMENT_RECONCILIATION_WATCHDOG_VERSION` (line 1) = "uberbond.payment-reconciliation-watchdog.v1".
-- `planPaymentReconciliation(event, options)` (line 4): Plans payment reconciliation. _Answers:_ BLOCKED, NOOP_TERMINAL, ESCALATE_REVIEW, CLAIMED, RECOVER_STALE_CLAIM, UNCERTAIN, WAIT_FOR_RECONCILIATION (+1 more). _Reason codes and errors:_ billing-status-required, billing-reconciliation-attempt-cap-reached, billing-claim-lease-stale, provider-state-uncertain-reconciliation-required, provider-state-uncertain-no-blind-retry.
+- `planPaymentReconciliation(event, options)` (line 4): For one stored message, says what to do next: take it, take it over from a dead worker, wait, ask a person, or nothing. _Answers:_ BLOCKED, NOOP_TERMINAL, ESCALATE_REVIEW, CLAIMED, RECOVER_STALE_CLAIM, UNCERTAIN, WAIT_FOR_RECONCILIATION (+1 more). _Reason codes and errors:_ billing-status-required, billing-reconciliation-attempt-cap-reached, billing-claim-lease-stale, provider-state-uncertain-reconciliation-required, provider-state-uncertain-no-blind-retry.
 
 ## [`src/payment-reconciliation-worker.mjs`](../../src/payment-reconciliation-worker.mjs)
 
@@ -247,9 +257,11 @@ Reconciles canonical payment and renewal facts from store rows including refunds
 
 _497 lines · runs in the server or worker · tested by cleared-revenue-truth.test.mjs, payment-currency-truth.test.mjs, payment-receipt-witnesses-money.test.mjs +11_
 
+The strict book of real money. It accepts only Lemon Squeezy and PayPal, so a Contra payment always counts as zero.
+
 - `PAYMENT_RENEWAL_TRUTH_VERSION` (line 4) = "payment-renewal-truth-1.6.0".
-- `reconcilePaymentRenewalTruth({ lead, leadId, leadResolved, orders, revenueEvents, auditLog, fulfillment })` (line 260): Reconciles payment renewal truth. _Answers:_ PROVEN, NOT_PROVEN, REVIEW_REQUIRED, PARTIALLY_REVERSED, NO_CLEARED_PAYMENT_PROVEN, PROVIDER_CLEARED_PAYMENT_REVERSED, PROVIDER_CLEARED_PAYMENT_PROVEN (+9 more). _Reason codes and errors:_ lead-marked-paid-without-provider-cleared-proof, positive-revenue-row-without-provider-cleared-proof, accepted-delivery-flag-without-external-customer-proof, renewal-reference-without-provider-cleared-renewal-proof, duplicate-revenue-rows-for-one-provider-event, duplicate-refund-rows-for-one-provider-event, negative-revenue-row-without-provider-refund-proof (+9 more).
-- `reconcilePaymentRenewalTruthFromStore(store, { leadId, fulfillment })` (line 448): Reconciles payment renewal truth from store. _Reason codes and errors:_ store-required. _Touches:_ the database (get, list).
+- `reconcilePaymentRenewalTruth({ lead, leadId, leadResolved, orders, revenueEvents, auditLog, fulfillment })` (line 260): Matches order, audit entry and revenue row for one customer, subtracts refunds, and lists every contradiction. Any contradiction means review. _Answers:_ PROVEN, NOT_PROVEN, REVIEW_REQUIRED, PARTIALLY_REVERSED, NO_CLEARED_PAYMENT_PROVEN, PROVIDER_CLEARED_PAYMENT_REVERSED, PROVIDER_CLEARED_PAYMENT_PROVEN (+9 more). _Reason codes and errors:_ lead-marked-paid-without-provider-cleared-proof, positive-revenue-row-without-provider-cleared-proof, accepted-delivery-flag-without-external-customer-proof, renewal-reference-without-provider-cleared-renewal-proof, duplicate-revenue-rows-for-one-provider-event, duplicate-refund-rows-for-one-provider-event, negative-revenue-row-without-provider-refund-proof (+9 more).
+- `reconcilePaymentRenewalTruthFromStore(store, { leadId, fulfillment })` (line 448): Loads the records from the database and runs the same check. _Reason codes and errors:_ store-required. _Touches:_ the database (get, list).
 - `canonicalPaymentFacts({ leads, orders, revenueEvents, auditLog, now })` (line 470): Read-model facts from the existing three-witness reconciler. CRM flags and caller-provided reference strings never become economic events. _Answers:_ PROVIDER_CLEARED_PAYMENT_PROVEN. _Reason codes and errors:_ cleared_payment, payment_reversed.
 - `PAYMENT_RENEWAL_TRUTH_EXTERNAL_EFFECTS` (line 496) is worked out when the module loads.
 - Inner helpers: `text`, `cents`, `digest`, `sorted`, `normalizeAuditEntry`, `paymentAuditEntries`, `unresolvedPaymentRetentionRisks`, `classificationIndex`, `clearedEvidenceIndex`, `reversalEvidenceIndex`, `orderEvidenceIndex`, `witnessContentMismatches`, `verifiedProductBinding`, `verifiedRevenueRows`, `acceptanceTruth`.
@@ -260,41 +272,8 @@ UberSkills atom wrapper that compiles and executes cleared-payment verification.
 
 _5 lines · runs from a command · tested by payment-verify-cleared.test.mjs_
 
+A thin wrapper that lets the skills system run the "is this payment cleared" check.
+
 - `PAYMENT_VERIFY_CLEARED_ATOM_ID` (line 2) = "payment.verify-cleared".
-- `compilePaymentVerifyCleared(input)` (line 3): Builds payment verify cleared. _Uses:_ compileUberSkillAtomPlan.
-- `executePaymentVerifyCleared(input)` (line 4): Runs payment verify cleared. _Uses:_ executeUberSkillAtom.
-
-## [`src/payments.mjs`](../../src/payments.mjs)
-
-Lemon Squeezy event taxonomy and signature verification classifying which events represent cleared charges, excluding trials and metadata-only updates; defines the first-cash sprint product. **For:** Classify payment events and avoid revenue overcounting.
-
-_285 lines · runs in the server or worker · tested by commercial-outcome.test.mjs, paid-amount-buys-what-it-paid-for.test.mjs, payment-truth.test.mjs +4_
-
-- `PAYMENT_TRUTH_POLICY_VERSION` (line 5) = "payment-truth-1.2.0". Bump when the classification policy changes so past receipts stay attributable to the policy version that produced them.
-- `FIRST_CASH_SPRINT_PRODUCT` (line 7) = "lead-path-revenue-leak-evidence-sprint-usd-450".
-- `KNOWN_PRODUCTS` (line 8) is a list of 4.
-- `classifyPaymentEvent({ event, lead, cfg })` (line 87): Pure, deterministic, side-effect-free. Given a normalized webhook event and the lead it claims to belong to, decides exactly what state transition (if any) is warranted -- never mutates anything itself. The caller (RevenueEngine) is responsible for applying the decision and for provider-event-id deduplication (already enforced by the store's existing unique constraint). _Answers:_ INVALID_OR_UNSUPPORTED, REVIEW_REQUIRED, PENDING_OR_UNCLEAR, CLEARED_ONE_TIME_PAYMENT, CLEARED_SUBSCRIPTION_PAYMENT, SUBSCRIPTION_LIFECYCLE_UPDATE, REFUND_OR_DISPUTE. _Reason codes and errors:_ malformed-event, missing-event-id, missing-event-name, missing-lead-id, unknown-lead, lead-prospect-mismatch, unknown-product (+10 more).
-- `verifyLemonSignature(rawBody, signature, secret)` (line 205): Checks lemon signature.
-- `checkoutUrl(baseUrl, custom)` (line 213): Checkout url (8 lines, pure calculation).
-- `normalizeLemonEvent(payload)` (line 244): Cleans and checks lemon event. _Gives back:_ eventName, eventId, providerOccurrenceId, providerObjectId, snapshotDigest, objectType, custom, attributes, testMode (+7 more).
-- Inner helpers: `malformedAmount`, `listPriceCents`, `malformedCurrency`, `canonicalState`, `stateDigest`.
-
-## [`api/payments/paypal-capture.mjs`](../../api/payments/paypal-capture.mjs)
-
-GET handler capturing a PayPal order through paypal-payment-truth. **For:** complete PayPal checkout.
-
-_60 lines · runs in the server or worker · tested by paypal-api-routes.test.mjs_
-
-- `createFetchHandler(deps)` (line 34): Creates fetch handler. _Answers:_ PROVIDER_EFFECT_UNCERTAIN, ALREADY_RECONCILED.
-- `GET` (line 59) is worked out when the module loads.
-- Inner helpers: `html`, `defaultStore`.
-
-## [`api/payments/paypal-order.mjs`](../../api/payments/paypal-order.mjs)
-
-POST handler creating a PayPal order via paypal-payment-truth. **For:** start PayPal checkout.
-
-_58 lines · runs in the server or worker · tested by paypal-api-routes.test.mjs_
-
-- `createFetchHandler(deps)` (line 36): Creates fetch handler. _Answers:_ REFUSED, NOT_CONFIGURED. _Reason codes and errors:_ method-not-allowed, admin-token-not-configured, valid-json-required, lead-id-required, payment-store-unavailable. _Touches:_ settings (ADMIN_TOKEN).
-- `POST` (line 57) is worked out when the module loads.
-- Inner helpers: `json`, `safeBearer`, `defaultStore`.
+- `compilePaymentVerifyCleared(input)` (line 3): Prepares that check as a skill plan. _Uses:_ compileUberSkillAtomPlan.
+- `executePaymentVerifyCleared(input)` (line 4): Runs the prepared plan. _Uses:_ executeUberSkillAtom.

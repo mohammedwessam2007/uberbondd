@@ -10,8 +10,10 @@ Enhances audits and classifies replies using the reply taxonomy behind the cogni
 
 _49 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs, uberreply-taxonomy-live-path.test.mjs_
 
-- `enhanceAudit(cfg, prospect, crawl, ruleIssues)` (line 28): _Reason codes and errors:_ AI returned invalid audit JSON, Anthropic, OpenAI.
-- `classifyReply(cfg, text)` (line 36): Sorts into a class: reply. _Gives back:_ reason, source. _Reason codes and errors:_ deterministic-fallback, Anthropic, OpenAI. _Uses:_ classifyUberReply, normalizeAiReplyClassification.
+Asks a model to add audit findings or to label an unclear reply. By default no model is configured and the fixed rules decide.
+
+- `enhanceAudit(cfg, prospect, crawl, ruleIssues)` (line 28): Sends the page texts to the chosen model and demands a JSON list of problems. With the provider set to rules it returns nothing. _Reason codes and errors:_ AI returned invalid audit JSON, Anthropic, OpenAI.
+- `classifyReply(cfg, text)` (line 36): Uses the fixed reply rules; asks a model only when they are unsure, and falls back to the rules if the model fails. _Gives back:_ reason, source. _Reason codes and errors:_ deterministic-fallback, Anthropic, OpenAI. _Uses:_ classifyUberReply, normalizeAiReplyClassification.
 - Inner helpers: `extractJson`, `promptFor`, `anthropic`, `openai`.
 
 ## [`src/decision-twin.mjs`](../../src/decision-twin.mjs)
@@ -25,7 +27,7 @@ _58 lines · runs in the server or worker · tested by revenue-reliability-and-t
 - `DECISION_TWIN_VERSION` (line 7) = "uberbond.decision-twin.v1".
 - `ROLES` (line 8) is a list: economic_buyer, champion, technical_evaluator, blocker, user, unknown.
 - `DEAL_STAGES` (line 9) is a list: REPLIED, ARTIFACT_REQUESTED, ARTIFACT_DELIVERED, QUALIFYING, SCOPED, PRICED, PAYMENT_REQUESTED, PAID_CLEARED, DELIVERING, ACCEPTED.
-- `compileBuyingGroup({ contacts })` (line 11): Builds buying group. _Answers:_ KNOWN_STATED, KNOWN_SOURCE. _Reason codes and errors:_ economic-buyer-not-confirmed, unaddressed-blocker.
+- `compileBuyingGroup({ contacts })` (line 11): Lists who takes part in a purchase and what is missing. A role counts as known only if the buyer said it or a source shows it. _Answers:_ KNOWN_STATED, KNOWN_SOURCE. _Reason codes and errors:_ economic-buyer-not-confirmed, unaddressed-blocker.
 - `compileUberClose({ deal })` (line 39): deal: { stage, group, paymentEvidence, lastObjection }. Cash stages need receipts. _Answers:_ REPLIED, PAYMENT_REQUESTED, MANUAL_MOHAMED.
 
 ## [`src/evidence-beacon.mjs`](../../src/evidence-beacon.mjs)
@@ -40,7 +42,7 @@ _89 lines · runs from a command · tested by consent-bridge-letter.test.mjs, ev
 - `BEACON_MIN_CONFIDENCE` (line 21) = 0.72.
 - `BEACON_MAX_AGE_DAYS` (line 22) = 30.
 - `BEACON_MAX_FINDINGS` (line 23) = 5.
-- `compileEvidenceBeacon({ invitation, website, findings, crawledAt, now })` (line 32): Builds evidence beacon. _Answers:_ EVIDENCE_BEACON_READY, NO_QUALIFYING_FINDINGS, OBSERVED_ON_YOUR_PUBLIC_PAGES__NO_REVENUE_IMPACT_CLAIMED. _Reason codes and errors:_ consent-bridge-invitation-required, prospect-public-website-required, crawl-time-required, crawl-time-in-future, crawl-older-than-30-days-rerun-audit.
+- `compileEvidenceBeacon({ invitation, website, findings, crawledAt, now })` (line 32): From audit findings on the prospect's own site, keeps up to five recent and sure ones with page and quote. With none it says not to invite them. _Answers:_ EVIDENCE_BEACON_READY, NO_QUALIFYING_FINDINGS, OBSERVED_ON_YOUR_PUBLIC_PAGES__NO_REVENUE_IMPACT_CLAIMED. _Reason codes and errors:_ consent-bridge-invitation-required, prospect-public-website-required, crawl-time-required, crawl-time-in-future, crawl-older-than-30-days-rerun-audit.
 - Inner helpers: `clean`, `sha256`, `hostOf`, `sameSite`.
 
 ## [`src/inbound-classify.mjs`](../../src/inbound-classify.mjs)
@@ -51,10 +53,12 @@ Pure network-free helpers bounding headers, parsing inbound MIME and classifying
 
 _122 lines · runs in the server or worker · tested by inbound-classify-optout.test.mjs, nervous-system-integration.test.mjs_
 
-- `boundHeaders(rawHeaders, limits)` (line 13): _Gives back:_ headers, truncated, headerCount.
-- `parseInboundMime(payload, limits)` (line 32): Parses inbound mime. _Gives back:_ body, truncated, partCount, maxDepthSeen, bytesUsed.
+Small readers for incoming mail. The live reply path uses only the part that removes quoted text.
+
+- `boundHeaders(rawHeaders, limits)` (line 13): Cuts a header list to 100 entries of 8 KB each and reports if something was cut. _Gives back:_ headers, truncated, headerCount.
+- `parseInboundMime(payload, limits)` (line 32): Collects the plain text from a nested mail, with limits on depth, parts and size. _Gives back:_ body, truncated, partCount, maxDepthSeen, bytesUsed.
 - `ownWords(body)` (line 91): Returns only the text the sender wrote, without quoted history.
-- `classifyInboundEvent({ headers, body })` (line 102): Sorts into a class: inbound event. _Gives back:_ category, confidence.
+- `classifyInboundEvent({ headers, body })` (line 102): Calls a mail a bounce, complaint, unsubscribe, absence note, reply or unknown. The live reply path does not call it. _Gives back:_ category, confidence.
 
 ## [`src/inbound-feedback-kernel.mjs`](../../src/inbound-feedback-kernel.mjs)
 
@@ -62,10 +66,12 @@ Compiles classified inbound events into feedback events with evidence classes an
 
 _156 lines · nothing starts it yet · tested by nervous-system-integration.test.mjs_
 
+Would turn a received mail into a private event and a list of actions. Nothing starts it.
+
 - `INBOUND_FEEDBACK_POLICY_VERSION` (line 4) = "inbound-feedback-kernel-1.0.0".
 - `INBOUND_EVIDENCE_CLASSES` (line 5) is a list: UNVERIFIED_INPUT, TEST_FIXTURE, PROVIDER_OBSERVED.
-- `compileInboundFeedbackEvent({ provider, message, routingRefs, privacyHmacKey, evidence, limits, date })` (line 42): Builds inbound feedback event. _Answers:_ REJECTED, CLASSIFIED_LOCAL_ONLY, NOT_RUN. _Reason codes and errors:_ message-object-required, provider-message-id-required. _Uses:_ boundHeaders, parseInboundMime, classifyInboundEvent.
-- `compileInboundLocalIntents(event)` (line 131): Builds inbound local intents. _Answers:_ REJECTED, LOCAL_INTENTS_PREPARED, LOCAL_PREPARATION, NOT_RUN, NO_ACTION_RECOMMENDED. _Reason codes and errors:_ valid-inbound-event-required.
+- `compileInboundFeedbackEvent({ provider, message, routingRefs, privacyHmacKey, evidence, limits, date })` (line 42): Builds one event with a category, keeping only keyed hashes of the addresses and no body. _Answers:_ REJECTED, CLASSIFIED_LOCAL_ONLY, NOT_RUN. _Reason codes and errors:_ message-object-required, provider-message-id-required. _Uses:_ boundHeaders, parseInboundMime, classifyInboundEvent.
+- `compileInboundLocalIntents(event)` (line 131): Lists what should follow from an event, for example stop follow-ups or block the contact. It performs none of them. _Answers:_ REJECTED, LOCAL_INTENTS_PREPARED, LOCAL_PREPARATION, NOT_RUN, NO_ACTION_RECOMMENDED. _Reason codes and errors:_ valid-inbound-event-required.
 - Inner helpers: `text`, `sha`, `hmac`, `extractAddress`, `evidenceClass`, `refs`.
 
 ## [`src/proof-factory.mjs`](../../src/proof-factory.mjs)
@@ -77,7 +83,7 @@ Content-addressed claim lineage over prework artifacts plus adversarial message 
 _109 lines · runs in the server or worker · tested by proof-factory.test.mjs_
 
 - `PROOF_FACTORY_VERSION` (line 18) = "uberbond.proof-factory.v1".
-- `compileProofLineage({ offerId, prospect, issue, audit, observedAt, now })` (line 21): Builds proof lineage. _Answers:_ PROOF_INSUFFICIENT, FUTURE_DATED, PROOF_FUTURE_DATED, PROOF_READY. _Reason codes and errors:_ proof-unavailable. _Uses:_ compileUberReplyPreworkArtifact.
+- `compileProofLineage({ offerId, prospect, issue, audit, observedAt, now })` (line 21): Gives every finding its own id and the only words a message may use for it; marks old or future-dated proof. _Answers:_ PROOF_INSUFFICIENT, FUTURE_DATED, PROOF_FUTURE_DATED, PROOF_READY. _Reason codes and errors:_ proof-unavailable. _Uses:_ compileUberReplyPreworkArtifact.
 - `reviewMessageAdversarially({ subject, body, policy, lineage, claimsUsed, buyer, evidenceRefs, artifactPrepared })` (line 54): Independent critics. 'claimsUsed' are the claimIds the author says each factual sentence relies on; the critic checks them against the lineage. _Answers:_ REFUSE, PASS. _Reason codes and errors:_ false-urgency-or-scarcity, deceptive-thread-prefix, unknown-claim-reference, unsupported-causal-or-loss-claim. _Uses:_ validateUberReplyRenderedMessage, BANNED_LANGUAGE.
 - `narrowTournamentWithCritics({ tournament, lineage, claimsUsed, buyer, policy, artifactPrepared })` (line 101): Narrow a tournament result with the adversarial critics. The existing tournament decides the winner; the critics may only veto it (never promote a loser, never create a winner). The output is the exact evidence G-SPOT's MESSAGE stage consumes: a message is 'messageValidated' only when the tournament produced a winner AND every critic passes. _Answers:_ DO_NOT_SEND, PASS.
 - Inner helpers: `sha`.
@@ -88,12 +94,14 @@ Inspects proposal evidence, audits human writing, scores readiness and requires 
 
 _279 lines · nothing starts it yet · tested by proposal-acceptance-engine.test.mjs_
 
+Checks sales proposals before sending. Nothing in the running program uses it.
+
 - `PROPOSAL_ACCEPTANCE_ENGINE_VERSION` (line 3) = "uberbond.proposal-acceptance-engine-1.0.0".
-- `inspectProposalEvidence(packet)` (line 45): Looks at proposal evidence. _Answers:_ DISCOVERY_INCOMPLETE, PROPOSAL_EVIDENCE_READY. _Reason codes and errors:_ decision-authority-confidence-missing, proof-references-missing, known-objections-not-recorded, buyer-vocabulary-not-recorded.
-- `auditHumanWriting(copy)` (line 72): _Gives back:_ ok, score, findings, metrics. _Reason codes and errors:_ excessive-em-dashes, excessive-colon-headings, sentences-too-long, abstract-or-complex-word-density-high, cadence-too-uniform.
-- `scoreProposalReadiness({ packet, proposalText, stakeholderCount })` (line 117): Scores proposal readiness. _Answers:_ PROPOSAL_SEND_CANDIDATE, PROPOSAL_REVISE_OR_DISCOVER. _Reason codes and errors:_ stakeholder-count-invalid, single-threaded-deal-risk, proposal-too-long, proposal-may-be-under-specified, buyer-specific-evidence-not-reflected-in-copy, next-step-not-explicit-in-copy.
-- `buildProposalGenerationBrief(packet)` (line 180): Builds proposal generation brief. _Answers:_ DISCOVERY_REQUIRED, PROPOSAL_GENERATION_BRIEF_READY.
-- `summarizeProposalOutcome({ status, sentAt, decidedAt, founderMinutes, revenueCleared, currency, paymentEvidence })` (line 242): Sums up proposal outcome. _Answers:_ INVALID_PROPOSAL_OUTCOME, ELIGIBLE_FOR_CANONICAL_PAYMENT_VALIDATION_NOT_CLEARED_REVENUE. _Reason codes and errors:_ proposal-not-won, currency-required, external-payment-evidence-required.
+- `inspectProposalEvidence(packet)` (line 45): Lists which of ten required facts about the buyer and the offer are missing. _Answers:_ DISCOVERY_INCOMPLETE, PROPOSAL_EVIDENCE_READY. _Reason codes and errors:_ decision-authority-confidence-missing, proof-references-missing, known-objections-not-recorded, buyer-vocabulary-not-recorded.
+- `auditHumanWriting(copy)` (line 72): Looks for stock phrases, long sentences and too even rhythm, and gives a score out of 100. _Gives back:_ ok, score, findings, metrics. _Reason codes and errors:_ excessive-em-dashes, excessive-colon-headings, sentences-too-long, abstract-or-complex-word-density-high, cadence-too-uniform.
+- `scoreProposalReadiness({ packet, proposalText, stakeholderCount })` (line 117): Combines missing facts and writing faults into a score; 75 or more with all facts is a candidate to send. _Answers:_ PROPOSAL_SEND_CANDIDATE, PROPOSAL_REVISE_OR_DISCOVER. _Reason codes and errors:_ stakeholder-count-invalid, single-threaded-deal-risk, proposal-too-long, proposal-may-be-under-specified, buyer-specific-evidence-not-reflected-in-copy, next-step-not-explicit-in-copy.
+- `buildProposalGenerationBrief(packet)` (line 180): Writes the instructions for drafting a proposal, only when the required facts are present. _Answers:_ DISCOVERY_REQUIRED, PROPOSAL_GENERATION_BRIEF_READY.
+- `summarizeProposalOutcome({ status, sentAt, decidedAt, founderMinutes, revenueCleared, currency, paymentEvidence })` (line 242): Records won or lost. A win may go on to the payment check only with an outside payment reference; this is not counted as income. _Answers:_ INVALID_PROPOSAL_OUTCOME, ELIGIBLE_FOR_CANONICAL_PAYMENT_VALIDATION_NOT_CLEARED_REVENUE. _Reason codes and errors:_ proposal-not-won, currency-required, external-payment-evidence-required.
 - Inner helpers: `text`, `digest`, `words`, `sentences`, `clamp`, `missing`, `externallyOriginatedPayment` (Whether a payment reference could have come from outside this process. 'origin: 'EXTERNAL'' plus an evidence class of EXTERNAL_PA…).
 
 ## [`src/reply-radar.mjs`](../../src/reply-radar.mjs)
@@ -106,7 +114,7 @@ _93 lines · runs in the server or worker · tested by revenue-singularity-core.
 
 - `REPLY_RADAR_VERSION` (line 13) = "uberbond.reply-radar.v1".
 - `detectReplyInjection(text)` (line 26): Detects reply injection. In code: `INJECTION.filter(re => re.test(String(text || ''))).map(re => re.source);`
-- `radarReply(reply)` (line 30): _Answers:_ STOP_ALL_PROSPECT_AUTOMATION, PAUSE_SEQUENCE. _Uses:_ classifyUberReply.
+- `radarReply(reply)` (line 30): Labels one reply, marks text that tries to give orders to a program, and says whether automation should stop. _Answers:_ STOP_ALL_PROSPECT_AUTOMATION, PAUSE_SEQUENCE. _Uses:_ classifyUberReply.
 - `compileReplyRadar({ replies, now })` (line 55): Build the cockpit queue. Nothing here sends: each item carries a suggested-draft slot Mohamed may copy, edit and send himself. _Answers:_ EMPTY_MOHAMED_WRITES_AND_SENDS, MANUAL_MOHAMED, SUPPRESS_NOW.
 - `assertProspectNotHalted(radar, prospectId)` (line 87): Guard used by dispatchers: refuse any automation for a halted prospect.
 - Inner helpers: `stripForDisplay`.
@@ -117,28 +125,30 @@ Defines the four final commercial offer lanes with fit scoring, selection, resea
 
 _731 lines · runs in the server or worker · tested by contra-payment-step.test.mjs, delivery-and-partners.test.mjs, proof-factory.test.mjs +1_
 
+Holds the four paid offers, their prices and the message rules around them. It never sends.
+
 - `UBERREPLY_FOUR_OFFER_GENOME_VERSION` (line 11) = "uberbond.uberreply-four-offer-genome.v2".
 - `UBERREPLY_DAILY_PORTFOLIO_TARGET` (line 12) = 100_000.
 - `UBERREPLY_DAILY_LANE_TARGET` (line 13) = 25_000.
 - `UBERREPLY_OFFER_PORTFOLIO` (line 37) is a list of 4.
 - `UBERREPLY_HYBRID` (line 123) is a table: name, structure, donorPrinciples, firstTouch, followups, evidenceState, truthBoundary.
 - `getUberReplyOffer(offerId)` (line 155): Gets uber reply offer. In code: `UBERREPLY_OFFER_PORTFOLIO.find(row => row.offerId === upper(offerId)) || null`
-- `scoreUberReplyOfferFit(offer, prospect)` (line 180): Scores uber reply offer fit. _Gives back:_ offerId, score, evidenceConfidence, semanticFit, truthBoundary.
-- `selectUberReplyOffer(prospect, { minimumFit })` (line 210): Picks uber reply offer. _Answers:_ ABSTAIN_NO_STRONG_OFFER_FIT, OFFER_FIT_SELECTED.
-- `compileUberReplyResearchDepth({ accountValueScore, signalStrength, artifactFeasibility, evidenceDensity, estimatedResearchMinutes })` (line 236): Builds uber reply research depth. _Answers:_ DEEP_ECONOMIC_CAUSAL, ECONOMIC_CAUSAL, SEGMENT_TRIGGER_CAUSAL.
-- `compileUberReplyMessagePolicy({ offerId, prospect, sequencePosition, research })` (line 261): Builds uber reply message policy. _Answers:_ UNKNOWN_OFFER, UBERREPLY_POLICY_COMPILED, SHORT_PLAIN_RELEVANT, TENSION_QUESTION, EVIDENCE_FIRST_MICRO_ARTIFACT, PROSPECT_SPECIFIC_OBSERVATION, SAME_PROBLEM_OR_WORKFLOW (+5 more). _Reason codes and errors:_ known-offer-required. _Uses:_ compileUberOutboundMessageGenotype.
-- `validateUberReplyRenderedMessage({ policy, subject, body, evidenceRefs, primaryAskCount, artifactPrepared })` (line 339): Checks uber reply rendered message. _Answers:_ UBERREPLY_RENDER_REFUSED, UBERREPLY_RENDER_ACCEPTED. _Reason codes and errors:_ subject-must-be-2-to-5-words, body-outside-research-depth-word-target, at-least-one-evidence-reference-required, exactly-one-primary-ask-required, first-touch-direct-meeting-ask-disallowed, generic-or-empty-followup-language-disallowed, claimed-artifact-must-exist-before-send (+1 more).
-- `compileUberReplyPortfolioAllocation({ eligibleByOffer, targetPerLane })` (line 369): Builds uber reply portfolio allocation. _Gives back:_ version, targetTotal, allocatedTotal, shortfall, lanes, exactFourLaneTarget, automaticCrossLaneReallocationAuthorized, externalEffectAuthority, businessEffectAuthority (+1 more).
-- `compileUberReplyOutcomeFitness(outcome)` (line 400): Builds uber reply outcome fitness. _Answers:_ REVIEW_REQUIRED, DOWN_FUNNEL, NO_RESPONSE.
-- `compareUberReplyFitness(aOutcome, bOutcome)` (line 440): Compares uber reply fitness. _Gives back:_ winner, a, b, comparedAtIndex.
-- `compileUberReplyOfferLifecycle({ offerId, outcome, minimumPaidForScaleReview })` (line 450): Builds uber reply offer lifecycle. _Answers:_ UNKNOWN_OFFER, CONTINUE_BOUNDED_EXPERIMENT, DEGRADE_OR_PAUSE_FOR_GUARDRAIL_REVIEW, RETHINK_OFFER, RETHINK_ECONOMICS, SCALE_REVIEW_CANDIDATE. _Reason codes and errors:_ known-offer-required, sender-or-recipient-harm-review-required, five-qualified-conversations-with-zero-paid-pilots, negative-cleared-contribution, repeat-paid-accepted-positive-contribution-evidence.
-- `compileUberReplyStrategyLifecycle({ genotype, experimentEvidence, validationEvidence, reputationEvidence, economicEvidence, policy })` (line 487): Builds uber reply strategy lifecycle. _Gives back:_ version, primaryMetric, promotion, degradation, rawReplyRateCanPromotePolicy, automaticRuntimePromotionAuthorized, externalEffectAuthority, businessEffectAuthority, truthBoundary. _Uses:_ compileUberOutboundPromotionDecision, compileUberOutboundDegradationDecision.
-- `compileUberReplyPortfolioDecision({ prospect, research, sequencePosition, minimumFit })` (line 527): Builds uber reply portfolio decision. _Answers:_ UBERREPLY_PORTFOLIO_DECISION_READY, UBERREPLY_PORTFOLIO_DECISION_REFUSED.
+- `scoreUberReplyOfferFit(offer, prospect)` (line 180): Scores one offer for one prospect from words in its tags, plus a little for evidence strength. _Gives back:_ offerId, score, evidenceConfidence, semanticFit, truthBoundary.
+- `selectUberReplyOffer(prospect, { minimumFit })` (line 210): Picks the best scoring offer, or none if the best is below 0.55. _Answers:_ ABSTAIN_NO_STRONG_OFFER_FIT, OFFER_FIT_SELECTED.
+- `compileUberReplyResearchDepth({ accountValueScore, signalStrength, artifactFeasibility, evidenceDensity, estimatedResearchMinutes })` (line 236): Decides how much research a prospect deserves and how long the message may be. _Answers:_ DEEP_ECONOMIC_CAUSAL, ECONOMIC_CAUSAL, SEGMENT_TRIGGER_CAUSAL.
+- `compileUberReplyMessagePolicy({ offerId, prospect, sequencePosition, research })` (line 261): Writes the rules for one message: angle, question, length, and an experiment id. _Answers:_ UNKNOWN_OFFER, UBERREPLY_POLICY_COMPILED, SHORT_PLAIN_RELEVANT, TENSION_QUESTION, EVIDENCE_FIRST_MICRO_ARTIFACT, PROSPECT_SPECIFIC_OBSERVATION, SAME_PROBLEM_OR_WORKFLOW (+5 more). _Reason codes and errors:_ known-offer-required. _Uses:_ compileUberOutboundMessageGenotype.
+- `validateUberReplyRenderedMessage({ policy, subject, body, evidenceRefs, primaryAskCount, artifactPrepared })` (line 339): Refuses a text with the wrong length, no evidence, two asks, an early meeting request or an empty follow-up. _Answers:_ UBERREPLY_RENDER_REFUSED, UBERREPLY_RENDER_ACCEPTED. _Reason codes and errors:_ subject-must-be-2-to-5-words, body-outside-research-depth-word-target, at-least-one-evidence-reference-required, exactly-one-primary-ask-required, first-touch-direct-meeting-ask-disallowed, generic-or-empty-followup-language-disallowed, claimed-artifact-must-exist-before-send (+1 more).
+- `compileUberReplyPortfolioAllocation({ eligibleByOffer, targetPerLane })` (line 369): Splits a daily target of 25,000 per offer over the eligible prospects and does not move spare places between offers. _Gives back:_ version, targetTotal, allocatedTotal, shortfall, lanes, exactFourLaneTarget, automaticCrossLaneReallocationAuthorized, externalEffectAuthority, businessEffectAuthority (+1 more).
+- `compileUberReplyOutcomeFitness(outcome)` (line 400): Turns results into rates per 1,000 sends, putting cleared profit above replies. _Answers:_ REVIEW_REQUIRED, DOWN_FUNNEL, NO_RESPONSE.
+- `compareUberReplyFitness(aOutcome, bOutcome)` (line 440): Says which of two sets of results is better, compared in a fixed order. _Gives back:_ winner, a, b, comparedAtIndex.
+- `compileUberReplyOfferLifecycle({ offerId, outcome, minimumPaidForScaleReview })` (line 450): Advises to continue, rethink, pause or review an offer for growth, from sales, profit and complaints. _Answers:_ UNKNOWN_OFFER, CONTINUE_BOUNDED_EXPERIMENT, DEGRADE_OR_PAUSE_FOR_GUARDRAIL_REVIEW, RETHINK_OFFER, RETHINK_ECONOMICS, SCALE_REVIEW_CANDIDATE. _Reason codes and errors:_ known-offer-required, sender-or-recipient-harm-review-required, five-qualified-conversations-with-zero-paid-pilots, negative-cleared-contribution, repeat-paid-accepted-positive-contribution-evidence.
+- `compileUberReplyStrategyLifecycle({ genotype, experimentEvidence, validationEvidence, reputationEvidence, economicEvidence, policy })` (line 487): Asks the shared promotion rules whether a message style may be promoted or must be dropped. _Gives back:_ version, primaryMetric, promotion, degradation, rawReplyRateCanPromotePolicy, automaticRuntimePromotionAuthorized, externalEffectAuthority, businessEffectAuthority, truthBoundary. _Uses:_ compileUberOutboundPromotionDecision, compileUberOutboundDegradationDecision.
+- `compileUberReplyPortfolioDecision({ prospect, research, sequencePosition, minimumFit })` (line 527): Chooses an offer for a prospect and writes its message rules. _Answers:_ UBERREPLY_PORTFOLIO_DECISION_READY, UBERREPLY_PORTFOLIO_DECISION_REFUSED.
 - `compileUberReplyCampaignDecision({ offerId, prospect, research, sequencePosition, minimumFit })` (line 547): A campaign may pin one of the four final commercial lanes. Pinning is deliberately stricter than automatic portfolio selection: the campaign owner has chosen the lane, but the researched prospect still has to fit it. This compiles preparation metadata only; it never creates contact or send authority. _Answers:_ UBERREPLY_CAMPAIGN_DECISION_REFUSED, UBERREPLY_CAMPAIGN_DECISION_READY. _Reason codes and errors:_ known-offer-required, pinned-offer-fit-below-threshold, message-policy-refused.
-- `compileUberReplyPreSendGate({ offerId, prospect, evidence, eligibility, sender, artifact })` (line 589): Builds uber reply pre send gate. _Answers:_ UBERREPLY_PRE_SEND_GATE_PASSED, DO_NOT_SEND. _Reason codes and errors:_ known-offer-required, problem-evidence-below-threshold, legal-eligibility-not-proven, recipient-suppressed, valid-contact-route-not-proven, sender-health-not-green, prework-artifact-not-prepared (+1 more).
+- `compileUberReplyPreSendGate({ offerId, prospect, evidence, eligibility, sender, artifact })` (line 589): Says DO_NOT_SEND unless evidence, legal eligibility, contact route, sender health and prepared document are all shown. _Answers:_ UBERREPLY_PRE_SEND_GATE_PASSED, DO_NOT_SEND. _Reason codes and errors:_ known-offer-required, problem-evidence-below-threshold, legal-eligibility-not-proven, recipient-suppressed, valid-contact-route-not-proven, sender-health-not-green, prework-artifact-not-prepared (+1 more).
 - `scoreUberReplyMessageCandidate(candidate)` (line 619): Scores uber reply message candidate.
-- `compileUberReplyCandidateTournament({ offerId, prospect, research, candidates, explorationRate })` (line 643): Builds uber reply candidate tournament. _Answers:_ UBERREPLY_TOURNAMENT_REFUSED, UBERREPLY_TOURNAMENT_READY. _Reason codes and errors:_ message-policy-refused, at-least-one-candidate-required.
-- `compileUberReplyAsyncCloseDecision({ offerId, replyState, qualification })` (line 693): Builds uber reply async close decision. _Answers:_ UNKNOWN_OFFER, SUPPRESS_AND_STOP, WRONG_PERSON, ASK_FOR_OWNER_OF_PROBLEM, NOT_NOW, CLOSE_LOOP_OR_DEFER, SEND_ARTIFACT_THEN_OFFER_ASYNC_SCOPE (+12 more). _Reason codes and errors:_ known-offer-required.
+- `compileUberReplyCandidateTournament({ offerId, prospect, research, candidates, explorationRate })` (line 643): Ranks several drafts by self-given quality marks and names one winner. The marks are not measured results. _Answers:_ UBERREPLY_TOURNAMENT_REFUSED, UBERREPLY_TOURNAMENT_READY. _Reason codes and errors:_ message-policy-refused, at-least-one-candidate-required.
+- `compileUberReplyAsyncCloseDecision({ offerId, replyState, qualification })` (line 693): Turns a reply state (yes, price, no, call, not now) into the next step and the price. It sends nothing. _Answers:_ UNKNOWN_OFFER, SUPPRESS_AND_STOP, WRONG_PERSON, ASK_FOR_OWNER_OF_PROBLEM, NOT_NOW, CLOSE_LOOP_OR_DEFER, SEND_ARTIFACT_THEN_OFFER_ASYNC_SCOPE (+12 more). _Reason codes and errors:_ known-offer-required.
 - Inner helpers: `clean`, `upper`, `finite`, `clamp01`, `integer`, `uniq`, `canonicalize`, `digest`, `tagSet`, `hasAny`, `wordCount`.
 
 ## [`src/uberreply-prework-artifact.mjs`](../../src/uberreply-prework-artifact.mjs)
@@ -148,7 +158,7 @@ Compiles the prework artifact promised in the first touch for a chosen offer lan
 _115 lines · runs in the server or worker · tested by uberreply-prework-artifact.test.mjs_
 
 - `UBERREPLY_PREWORK_ARTIFACT_VERSION` (line 4) = "uberbond.uberreply-prework-artifact.v1".
-- `compileUberReplyPreworkArtifact({ offerId, prospect, issue, audit, maxFindings })` (line 39): Builds uber reply prework artifact. _Answers:_ UNKNOWN_OFFER, UBERREPLY_PREWORK_ARTIFACT_READY, UBERREPLY_PREWORK_ARTIFACT_INSUFFICIENT_EVIDENCE. _Reason codes and errors:_ known-offer-required, at-least-one-safe-evidence-backed-finding-required. _Uses:_ getUberReplyOffer.
+- `compileUberReplyPreworkArtifact({ offerId, prospect, issue, audit, maxFindings })` (line 39): Puts up to three proven findings into the small document promised by the offer, or says the evidence is not enough. _Answers:_ UNKNOWN_OFFER, UBERREPLY_PREWORK_ARTIFACT_READY, UBERREPLY_PREWORK_ARTIFACT_INSUFFICIENT_EVIDENCE. _Reason codes and errors:_ known-offer-required, at-least-one-safe-evidence-backed-finding-required. _Uses:_ getUberReplyOffer.
 - Inner helpers: `clean`, `uniq`, `digest`, `screenshotRefs`.
 
 ## [`src/uberreply-taxonomy.mjs`](../../src/uberreply-taxonomy.mjs)
@@ -157,10 +167,12 @@ Deterministic reply classifier with labels such as out-of-office, commercial que
 
 _41 lines · runs in the server or worker · tested by uberreply-taxonomy-live-path.test.mjs, uberreply-taxonomy.test.mjs_
 
+The fixed rules that label a reply, in English and Arabic. Many plain stop requests are missed.
+
 - `UBERREPLY_TAXONOMY_VERSION` (line 2) = "uberbond.uberreply-taxonomy.v1".
 - `UBERREPLY_LABELS` (line 3) is a list: optout, positive, negative, objection, referral, wrong_person, out_of_office, automatic, neutral.
-- `classifyUberReply(input)` (line 17): Sorts into a class: uber reply. _Reason codes and errors:_ wrong_person. _Uses:_ ownWords.
-- `normalizeAiReplyClassification(raw)` (line 35): Cleans and checks ai reply classification. _Reason codes and errors:_ wrong_person.
+- `classifyUberReply(input)` (line 17): Reads only the sender's own words and returns optout, positive, negative, objection, wrong person, referral, absence, automatic or neutral. _Reason codes and errors:_ wrong_person. _Uses:_ ownWords.
+- `normalizeAiReplyClassification(raw)` (line 35): Forces a model's answer into the known labels; anything else becomes neutral. _Reason codes and errors:_ wrong_person.
 - Inner helpers: `clean`, `result`.
 
 ## [`src/uberreply-tournament.mjs`](../../src/uberreply-tournament.mjs)
@@ -169,15 +181,17 @@ Experiment library and tournament assigning arms, applying them to message candi
 
 _254 lines · runs from a command · tested by uberreply-tournament.test.mjs_
 
+Message experiments. It runs only from commands and tests.
+
 - `UBERREPLY_TOURNAMENT_VERSION` (line 12) = "uberbond.uberreply-tournament.v1".
 - `UBERREPLY_EXPERIMENT_LIBRARY` (line 23) is a list of 6: CTA_ASSET_VS_INTEREST, TENSION_QUESTION_VS_STATEMENT, TRIGGER_MENTION_VS_SELECTION_ONLY, ACCOUNT_SIGNAL_VS_PROBLEM_SUBJECT, ARTIFACT_ONE_PAGE_VS_THREE_FINDINGS, THREE_TOUCH_VS_ADAPTIVE_EXTENSION.
 - `UBERREPLY_RESEARCH_DONOR_LEDGER` (line 68) is a list of 7: gong-30mpc-85m-2025, 30mpc-offer-cta, sam-mckenna-smykm, josh-braun-illuminate, instantly-2026-benchmark, woodpecker-2026-benchmark, belkins-2026-research.
-- `selectUberReplyExperiment({ offerId, experimentCellId, segmentKey, cycle })` (line 78): Picks uber reply experiment. _Answers:_ UNKNOWN_OFFER, UBERREPLY_EXPERIMENT_SELECTED. _Reason codes and errors:_ known-offer-required. _Uses:_ getUberReplyOffer.
-- `assignUberReplyExperiment({ prospect, offerId, experimentCellId, segmentKey, cycle })` (line 104): _Answers:_ UBERREPLY_EXPERIMENT_ASSIGNED, UBERREPLY_EXPERIMENT_ASSIGNMENT_REFUSED. _Uses:_ assignUberOutboundExperiment.
-- `applyUberReplyArmToMessageCandidate(candidate, assignment)` (line 116): Applies uber reply arm to message candidate. _Gives back:_ candidate, arm, holdout.
-- `compileUberReplyEconomicWeightProposal({ observations, policy })` (line 135): Builds uber reply economic weight proposal. _Uses:_ proposeProfileWeightUpdates.
-- `compileUberReplyTournament({ candidates, allocatorPolicy, promotionPolicy })` (line 167): Builds uber reply tournament. _Answers:_ REVOKED, TOURNAMENT_POLICY_UPDATE_READY, NO_CANDIDATES. _Reason codes and errors:_ canonical-promotion-or-degradation-gate-revoked, degradation-or-offer-rethink, paid-accepted-cleared-contribution-evidence. _Uses:_ compileUberReplyOfferLifecycle, compileUberReplyOutcomeFitness, compileUberReplyStrategyLifecycle.
-- `compileUberReplyOfferPortfolioState({ offerOutcomes })` (line 243): Builds uber reply offer portfolio state. _Answers:_ SCALE_REVIEW_CANDIDATE. _Uses:_ UBERREPLY_OFFER_PORTFOLIO, compileUberReplyOfferLifecycle.
+- `selectUberReplyExperiment({ offerId, experimentCellId, segmentKey, cycle })` (line 78): Picks one of six prepared tests for an offer in a repeatable way. _Answers:_ UNKNOWN_OFFER, UBERREPLY_EXPERIMENT_SELECTED. _Reason codes and errors:_ known-offer-required. _Uses:_ getUberReplyOffer.
+- `assignUberReplyExperiment({ prospect, offerId, experimentCellId, segmentKey, cycle })` (line 104): Puts a prospect into one arm of the test, keeping a small group unchanged. _Answers:_ UBERREPLY_EXPERIMENT_ASSIGNED, UBERREPLY_EXPERIMENT_ASSIGNMENT_REFUSED. _Uses:_ assignUberOutboundExperiment.
+- `applyUberReplyArmToMessageCandidate(candidate, assignment)` (line 116): Changes the draft settings according to the arm. _Gives back:_ candidate, arm, holdout.
+- `compileUberReplyEconomicWeightProposal({ observations, policy })` (line 135): Proposes small weight changes from paid and accepted results. _Uses:_ proposeProfileWeightUpdates.
+- `compileUberReplyTournament({ candidates, allocatorPolicy, promotionPolicy })` (line 167): Lowers, raises or removes message styles for the next round, from results. It grants no right to send. _Answers:_ REVOKED, TOURNAMENT_POLICY_UPDATE_READY, NO_CANDIDATES. _Reason codes and errors:_ canonical-promotion-or-degradation-gate-revoked, degradation-or-offer-rethink, paid-accepted-cleared-contribution-evidence. _Uses:_ compileUberReplyOfferLifecycle, compileUberReplyOutcomeFitness, compileUberReplyStrategyLifecycle.
+- `compileUberReplyOfferPortfolioState({ offerOutcomes })` (line 243): Reviews all four offers and lists which to rethink and which to consider growing. _Answers:_ SCALE_REVIEW_CANDIDATE. _Uses:_ UBERREPLY_OFFER_PORTFOLIO, compileUberReplyOfferLifecycle.
 - Inner helpers: `clean`, `upper`, `finite`, `integer`, `clamp`, `uniq`, `hashUnit`, `digest`.
 
 ## [`scripts/uberreply-four-offer-doctor.mjs`](../../scripts/uberreply-four-offer-doctor.mjs)

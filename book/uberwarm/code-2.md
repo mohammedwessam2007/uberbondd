@@ -4,6 +4,16 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/uberwarm2-pg-ledger.mjs`](../../src/uberwarm2-pg-ledger.mjs)
+
+PostgreSQL effect reservation ledger for seed probes with daily UTC and rolling 24-hour caps, a transaction lock, READ COMMITTED pinned; migration applied separately. **For:** Durable claim before one-shot send.
+
+_137 lines · nothing starts it yet · tested by uberwarm2-ledger-concurrency.test.mjs, uberwarm2-pg-ledger-real.test.mjs, uberwarm2-pg-ledger.test.mjs +1_
+
+- `UBERWARM2_PG_LEDGER_VERSION` (line 1) = "uberbond.uberwarm2-pg-ledger.v1".
+- `createUberWarm2PgLedger({ pool })` (line 24): PostgreSQL effect reservation implementation for UberWarm2 seed-only probes. The migration docs/migrations-pending/20261012_uberwarm2_seed_one_shot.sql must be applied by an owner-authorized runner (not the boot migrator) separately. This factory performs no migration, send, provider call or DNS write. It MUST run against the authoritative shared PostgreSQL primary. _Answers:_ UBERWARM2_FINALIZATION_REFUSED, RESERVED, UBERWARM2_CLAIM_FINALIZED, UBERWARM2_OBSERVE_REFUSED, UBERWARM2_CLAIM_NOT_FOUND, UBERWARM2_CLAIM_MISSING_OR_ALREADY_FINALIZED. _Reason codes and errors:_ postgres-primary-required, invalid-immutable-seed-reservation, quota-window-mismatch, durable-one-shot-claim-already-present, unreliable-durable-cap-counts, uberwarm2-postgres-reservation-uncertain. _Touches:_ the database.
+- Inner helpers: `emailOk`, `validKey`, `validDay`, `refused`, `capRefusal` (Daily UTC buckets and the rolling 24-hour window both apply. A caller-chosen bucket cannot hide a send, and a send that straddles…).
+
 ## [`src/uberwarm2-protected-activation-wiring-donor.mjs`](../../src/uberwarm2-protected-activation-wiring-donor.mjs)
 
 Composes trusted health and seed-consent suppliers into live preflight closures that return always-false when any reader is missing; sends nothing. **For:** Wire protected preflight for UberWarm2.
@@ -25,7 +35,7 @@ Composes a trusted receiver connector and evidence validator into the path compi
 _126 lines · nothing starts it yet · tested by uberwarm2-protected-activation-swarm.test.mjs_
 
 - `UBERWARM2_PROTECTED_RECEIVER_PLACEMENT_WIRING_VERSION` (line 18) = "uberbond.uberwarm2-protected-receiver-placement-wiring-donor.v1".
-- `createUberWarm2ProtectedReceiverPlacementWiring({ readAuthenticatedReceivingEvidence, readVerifiedEvidenceReference, clock, maxAgeMs })` (line 31): Creates uber warm2 protected receiver placement wiring. _Reason codes and errors:_ protected-receiver-placement-wiring-not-configured, valid-seed-batch-required, invalid-clock, receipt-not-an-object, authenticated-receiving-provider-verification-required. _Uses:_ createUberWarm2TrustedReceiverEvidenceDonor, compileUberWarm2ReceivedEvidence.
+- `createUberWarm2ProtectedReceiverPlacementWiring({ readAuthenticatedReceivingEvidence, readVerifiedEvidenceReference, clock, maxAgeMs })` (line 31): Joins a trusted mailbox reader to the placement evidence check; it sends nothing. _Reason codes and errors:_ protected-receiver-placement-wiring-not-configured, valid-seed-batch-required, invalid-clock, receipt-not-an-object, authenticated-receiving-provider-verification-required. _Uses:_ createUberWarm2TrustedReceiverEvidenceDonor, compileUberWarm2ReceivedEvidence.
 - Inner helpers: `isFn`, `text`, `lower`, `deny`.
 
 ## [`src/uberwarm2-protected-runtime-preflight-donor.mjs`](../../src/uberwarm2-protected-runtime-preflight-donor.mjs)
@@ -56,7 +66,7 @@ _95 lines · nothing starts it yet · tested by uberwarm2-protected-activation-s
 - `UBERWARM2_WINNR_READ_PLAN_APPROVED_GET` (line 12) is a list: getAccount, getUsage, listAllDomains, getDomain, getDnsStatus, getDnsRecords, listAllMailboxes, getMailbox, listJobs, getJob, lookupMessage. Documented GET-only Winnr inventory/DNS/status methods. Names only: the plan proposes these and performs no call. No unsupported or undocumented endpoint.
 - `UBERWARM2_WINNR_READ_PLAN_REQUIRED` (line 19) is a list: listAllMailboxes, listAllDomains, getDnsStatus. Paginated whole-account inventory plus provider DNS health proof. A client missing any of these cannot be compiled into a ready read plan (fail closed).
 - `UBERWARM2_WINNR_READ_PLAN_DENIED` (line 23) is a list: paid-warmer-enable, purchase-or-billing, export-mailbox-credentials, email-user-create-update-delete, smtp-send, bulk-mail, dns-mutation, undocumented-path, raw-unrestricted-client-passthrough.
-- `compileUberWarm2ProtectedWinnrReadPlan({ mailboxId, email, domain, client, plan, startupMailboxes, pilotMailboxes })` (line 46): Builds uber warm2 protected winnr read plan. _Reason codes and errors:_ exact-mailbox-id-required, exact-mailbox-email-required, exact-domain-required, email-domain-mismatch, injected-readonly-client-required.
+- `compileUberWarm2ProtectedWinnrReadPlan({ mailboxId, email, domain, client, plan, startupMailboxes, pilotMailboxes })` (line 46): Lists which Winnr read calls would be allowed for one mailbox, without making them. _Reason codes and errors:_ exact-mailbox-id-required, exact-mailbox-email-required, exact-domain-required, email-domain-mismatch, injected-readonly-client-required.
 - Inner helpers: `str`, `lower`, `domainOf`, `count`, `refused`.
 
 ## [`src/uberwarm2-protected-winnr-runtime.mjs`](../../src/uberwarm2-protected-winnr-runtime.mjs)
@@ -68,7 +78,7 @@ Composes the Winnr read-only observation donor with activation wiring reusing se
 _42 lines · nothing starts it yet · tested by uberwarm2-protected-winnr-runtime.test.mjs_
 
 - `UBERWARM2_WINNR_PROTECTED_RUNTIME_VERSION` (line 9) = "uberbond.uberwarm2-winnr-protected-runtime.v1".
-- `createUberWarm2ProtectedWinnrRuntime({ client, trustedReaders, clock, maxAgeMs, transportMode })` (line 11): Creates uber warm2 protected winnr runtime. _Answers:_ READ_ONLY_WINNR_GET. _Uses:_ createUberWarm2WinnrReadOnlyObservationDonor, createUberWarm2ProtectedActivationWiring.
+- `createUberWarm2ProtectedWinnrRuntime({ client, trustedReaders, clock, maxAgeMs, transportMode })` (line 11): Joins Winnr read checks with the sender health and consent checks. _Answers:_ READ_ONLY_WINNR_GET. _Uses:_ createUberWarm2WinnrReadOnlyObservationDonor, createUberWarm2ProtectedActivationWiring.
 
 ## [`src/uberwarm2-provider-dns-spotcheck.mjs`](../../src/uberwarm2-provider-dns-spotcheck.mjs)
 
@@ -79,7 +89,7 @@ One bounded authenticated Winnr DNS GET per monitor run, rotating domain by five
 _62 lines · runs from a command · tested by uberwarm2-provider-dns-spotcheck.test.mjs_
 
 - `UBERWARM2_PROVIDER_DNS_SPOTCHECK_VERSION` (line 7) = "uberbond.uberwarm2-provider-dns-spotcheck.v1". One bounded authenticated Winnr DNS GET per ordinary monitor invocation. Rotates domain selection by five-minute epoch slot; no writes, billing, mailbox content, sender permission, DKIM-alignment claims or warmup traffic. All outputs are aggregate; the selected domain and provider IDs stay private.
-- `observeUberWarm2ProviderDnsSpotcheck({ domains, getDnsStatus, now })` (line 19): Observes uber warm2 provider dns spotcheck. _Answers:_ UBERWARM2_PROVIDER_DNS_SPOTCHECK_REPORTED_READY, UBERWARM2_PROVIDER_DNS_SPOTCHECK_HELD. _Reason codes and errors:_ complete-domain-inventory-and-get-reader-required, invalid-observation-clock, provider-domain-identity-missing-or-ambiguous, provider-dns-read-threw, provider-authenticated-read-receipt-unavailable, provider-dns-domain-mismatch-or-missing, provider-dns-authentication-records-incomplete-or-negative.
+- `observeUberWarm2ProviderDnsSpotcheck({ domains, getDnsStatus, now })` (line 19): Asks Winnr about the DNS records of one domain at a time, in turn. _Answers:_ UBERWARM2_PROVIDER_DNS_SPOTCHECK_REPORTED_READY, UBERWARM2_PROVIDER_DNS_SPOTCHECK_HELD. _Reason codes and errors:_ complete-domain-inventory-and-get-reader-required, invalid-observation-clock, provider-domain-identity-missing-or-ambiguous, provider-dns-read-threw, provider-authenticated-read-receipt-unavailable, provider-dns-domain-mismatch-or-missing, provider-dns-authentication-records-incomplete-or-negative.
 - Inner helpers: `asDomain`, `validDomain`, `denied`.
 
 ## [`src/uberwarm2-provider-event-log-observer.mjs`](../../src/uberwarm2-provider-event-log-observer.mjs)
@@ -102,9 +112,9 @@ Inspects an owned IMAP receiver, saves and observes the receiver binding with AS
 
 _132 lines · runs from a command · tested by uberwarm2-receiver-binding.test.mjs_
 
-- `inspectOwnedImapReceiver({ credential, receiverEmail, query, connectFactory })` (line 30): Looks at owned imap receiver. _Gives back:_ configured, authenticated, inboxReadOnlyAccessible, spamSpecialUseAdvertised, folderCount, probeConsentEstablished, messagesRead, sends. _Reason codes and errors:_ search-shape, not-exactly-one-match, literal-size, message-correlation. _Uses:_ parseRawEmail, UBERWARM2_SEED_TEMPLATE.
-- `saveReceiverBinding({ pool, receiverEmail, userId, credential, encryptionKey, authorizationRef })` (line 108): Saves receiver binding. _Gives back:_ stored, probeConsentEstablished. _Reason codes and errors:_ receiver-binding-invalid, receiver-binding-already-present-no-overwrite. _Uses:_ encryptJson. _Touches:_ the database.
-- `observeReceiverBinding({ pool, receiverEmail, encryptionKey, query, connectFactory })` (line 120): Observes receiver binding. _Gives back:_ configured, authenticated, inboxReadOnlyAccessible, probeConsentEstablished, messagesRead, sends. _Reason codes and errors:_ swapped-binding. _Uses:_ decryptJson. _Touches:_ the database.
+- `inspectOwnedImapReceiver({ credential, receiverEmail, query, connectFactory })` (line 30): Signs in to your test mailbox read-only and can find where one test mail landed. _Gives back:_ configured, authenticated, inboxReadOnlyAccessible, spamSpecialUseAdvertised, folderCount, probeConsentEstablished, messagesRead, sends. _Reason codes and errors:_ search-shape, not-exactly-one-match, literal-size, message-correlation. _Uses:_ parseRawEmail, UBERWARM2_SEED_TEMPLATE.
+- `saveReceiverBinding({ pool, receiverEmail, userId, credential, encryptionKey, authorizationRef })` (line 108): Stores that mailbox password encrypted and never overwrites it. _Gives back:_ stored, probeConsentEstablished. _Reason codes and errors:_ receiver-binding-invalid, receiver-binding-already-present-no-overwrite. _Uses:_ encryptJson. _Touches:_ the database.
+- `observeReceiverBinding({ pool, receiverEmail, encryptionKey, query, connectFactory })` (line 120): Opens the stored login and runs the read-only look. _Gives back:_ configured, authenticated, inboxReadOnlyAccessible, probeConsentEstablished, messagesRead, sends. _Reason codes and errors:_ swapped-binding. _Uses:_ decryptJson. _Touches:_ the database.
 - Inner helpers: `quote`, `validCredential`, `exactPlainBody`.
 
 ## [`src/uberwarm2-registry-bridge.mjs`](../../src/uberwarm2-registry-bridge.mjs)
@@ -114,8 +124,8 @@ Compiles and applies registry transitions to the sending domain and mailbox regi
 _117 lines · nothing starts it yet · tested by uberwarm2-registry-bridge.test.mjs_
 
 - `UBERWARM2_REGISTRY_BRIDGE_VERSION` (line 8) = "uberbond.uberwarm2-registry-bridge.v1".
-- `compileUberWarm2RegistryTransitions({ warm2Plan, sendingDomainIdByMailbox })` (line 28): Builds uber warm2 registry transitions. _Answers:_ UBERWARM2_REGISTRY_TRANSITIONS_REFUSED, UBERWARM2_REGISTRY_TRANSITIONS_READY, UBERWARM2_REGISTRY_TRANSITIONS_EMPTY. _Reason codes and errors:_ mailbox-id-required.
-- `applyUberWarm2RegistryTransitions({ store, compiled, date })` (line 63): Applies uber warm2 registry transitions. _Answers:_ UBERWARM2_REGISTRY_APPLY_REFUSED, UBERWARM2_MAILBOX_TRANSITION_REFUSED, UBERWARM2_DOMAIN_TRANSITION_REFUSED, UBERWARM2_PAUSE_REFUSED, UBERWARM2_REGISTRY_TRANSITIONS_APPLIED. _Reason codes and errors:_ durable-store-required, valid-transition-plan-required, uberwarm2-protective-pause. _Uses:_ recordDomainWarmupStateChange, logSendingDomainEvent, recordMailboxWarmupStatus, recordMailboxPause, logSendingMailboxEvent.
+- `compileUberWarm2RegistryTransitions({ warm2Plan, sendingDomainIdByMailbox })` (line 28): Turns lab states into warm-up status, cap and pause changes. _Answers:_ UBERWARM2_REGISTRY_TRANSITIONS_REFUSED, UBERWARM2_REGISTRY_TRANSITIONS_READY, UBERWARM2_REGISTRY_TRANSITIONS_EMPTY. _Reason codes and errors:_ mailbox-id-required.
+- `applyUberWarm2RegistryTransitions({ store, compiled, date })` (line 63): Writes those changes to the local register. _Answers:_ UBERWARM2_REGISTRY_APPLY_REFUSED, UBERWARM2_MAILBOX_TRANSITION_REFUSED, UBERWARM2_DOMAIN_TRANSITION_REFUSED, UBERWARM2_PAUSE_REFUSED, UBERWARM2_REGISTRY_TRANSITIONS_APPLIED. _Reason codes and errors:_ durable-store-required, valid-transition-plan-required, uberwarm2-protective-pause. _Uses:_ recordDomainWarmupStateChange, logSendingDomainEvent, recordMailboxWarmupStatus, recordMailboxPause, logSendingMailboxEvent.
 - Inner helpers: `clean`, `mapState`.
 
 ## [`src/uberwarm2-seed-executor.mjs`](../../src/uberwarm2-seed-executor.mjs)
@@ -127,7 +137,7 @@ _598 lines · nothing starts it yet · tested by uberwarm2-authorized-one-shot-r
 - `UBERWARM2_SEED_EXECUTION_VERSION` (line 8) = "uberbond.uberwarm2-seed-execution.v1".
 - `UBERWARM2_SEED_TEMPLATE_DIGEST` (line 21) = "sha256:${sha(UBERWARM2_SEED_TEMPLATE)}". The only content an owner-controlled seed test may send. Compile renders from it and execution re-renders from it, so a body or subject edited after compile cannot reach the transport.
 - `class SnapshotRefusal` (line 33): Thrown by the snapshot readers so a hostile value becomes a typed refusal.
-- `createUberWarm2SeedApprovalProof({ approval, verificationKey })` (line 137): Creates uber warm2 seed approval proof. _Reason codes and errors:_ server-held-seed-approval-signing-key-required, approval-not-an-object, approval-scopes-not-array, approval-scope-not-plain-string.
+- `createUberWarm2SeedApprovalProof({ approval, verificationKey })` (line 137): Signs an approval for one exact test send. _Reason codes and errors:_ server-held-seed-approval-signing-key-required, approval-not-an-object, approval-scopes-not-array, approval-scope-not-plain-string.
 - `compileUberWarm2SeedBatch({ placementPlan, mailboxes, seedInboxes, now, maxSeedsPerSender, maxBatch })` (line 209): Compile only verifiably owner-controlled, consenting seed destinations. No prospect address can be introduced through this interface. This is a PLAN, not a reputation-generating conversation network. _Answers:_ UBERWARM2_SEED_BATCH_PREPARED, OWNER_CONTROLLED_PLACEMENT_PROBE, UBERWARM2_NO_ELIGIBLE_SEEDS, OWNER_CONTROLLED_CONSENTING_SEED_ONLY. _Reason codes and errors:_ invalid-clock, duplicate-sender-address, duplicate-seed-address, seed-is-also-active-sender, seed-alias-duplicate, seed-alias-collides-with-sender, probe-id-invalid (+13 more). _Uses:_ canonicalRecipientKey.
 - `executeUberWarm2SeedProbe({ batch, probeId, approval, approvalVerificationKey, store, transport, verifyCurrentSenderHealth, verifyCurrentSeedConsent, clock })` (line 316): Only authorized, bounded, one-shot placement tests can leave the process. The caller MUST supply a durable store that atomically enforces one-shot reservations AND rolling sender/global day limits across all workers. A submit timeout remains UNKNOWN and never auto-retries. Time: the execution clock is 'clock' (a function returning epoch ms) when supplied, otherwise the wall clock. It is read at entry and again after… _Answers:_ OUTCOME_UNCERTAIN, PROVIDER_ACCEPTED_PLACEMENT_UNKNOWN, LEDGER_FINALIZATION_UNCERTAIN, OWNER_CONTROLLED_PLACEMENT_PROBE, SMTP_ACCEPTED_PLACEMENT_UNKNOWN, SUBMISSION_OUTCOME_UNCERTAIN. _Reason codes and errors:_ invalid-clock, invalid-batch-or-clock, batch-digest-invalid, batch-expired, probe-id-invalid, probe-not-in-immutable-batch, exact-unexpired-seed-test-authorization-required (+31 more). _Uses:_ issueSendCapability, revokeSendCapability. _Touches:_ the database (claimOnceAndEnforceCaps, finalize).
 - `compileUberWarm2ReceivedEvidence({ batch, receipts, receivingObservations, verifyReceivingObservation, now })` (line 536): Attribution is strictly to a matching, independently observed provider message ID and the exact sender/recipient in an accepted receipt. A caller-supplied "INBOX" string alone is never authoritative evidence. _Answers:_ UBERWARM2_RECEIVER_EVIDENCE_COMPILED. _Reason codes and errors:_ valid-seed-batch-required, batch-digest-invalid, correlated-provider-submission-required, sender-or-seed-mismatch, seed-provider-mismatch, message-id-mismatch, receiving-provider-receipt-required (+3 more). _Uses:_ compilePlacementReport, normalizePlacementObservation.
@@ -154,7 +164,7 @@ _74 lines · nothing starts it yet · tested by uberwarm2-donor-gap-closure.test
 
 - `UBERWARM2_SEND_CAPABILITY_VERSION` (line 19) = "uberbond.uberwarm2-send-capability.v2".
 - `sendBindingDigest(binding)` (line 31): Every field is coerced to a string before hashing, so a binding cannot be satisfied by an object whose string conversion changes between reads.
-- `issueSendCapability(reservationKey, binding, { ttlMs })` (line 40): _Reason codes and errors:_ invalid-reservation-key, binding-does-not-match-reservation, send-capability-already-issued.
+- `issueSendCapability(reservationKey, binding, { ttlMs })` (line 40): Creates a permit for exactly one message that lasts one minute. _Reason codes and errors:_ invalid-reservation-key, binding-does-not-match-reservation, send-capability-already-issued.
 - `consumeSendCapability(reservationKey, binding)` (line 54): Consumes the capability only when the binding matches and it is still live. A mismatch leaves the capability in place for the send it was issued for. Success consumes it, so one claim yields at most one transmission.
 - `revokeSendCapability(reservationKey)` (line 63): Revokes send capability. In code: `if (validKey(reservationKey)) issued.delete(reservationKey); return true`
 - `hasSendCapability(reservationKey, binding)` (line 68): Tells whether it has send capability.
@@ -191,7 +201,7 @@ _185 lines · nothing starts it yet · tested by uberwarm2-sovereign-ramp.test.m
 
 - `UBERWARM2_VERSION` (line 4) = "uberbond.uberwarm2.v1".
 - `compileUberWarm2Plan({ mailboxes, mailboxObservations, seedInboxes, placementObservations, placementPlan, warmPolicy, maxSeedsPerSender, now })` (line 55): UberWarm² composes UberPlacement + UberWarm into an evidence-first reputation controller. It deliberately does not manufacture engagement, auto-reply to synthetic warmup conversations, move mail out of spam, or claim that provider acceptance equals inbox placement. External effects remain zero. The returned probe plan is PLAN_ONLY and any real send still requires the existing governed dispatch/owner authorization. _Answers:_ EVIDENCE_RAMP, EVIDENCE_RAMP_NO_SYNTHETIC_ENGAGEMENT. _Uses:_ compilePlacementProbePlan, compilePlacementReport, uberWarmPlacementObservation, compileUberWarmFleet.
-- `compileUberWarm2PurchaseBoundary({ transport, domainsOwned, controlPlaneOwned, seedCoverage })` (line 154): Builds uber warm2 purchase boundary. _Answers:_ EXTERNAL_TRANSPORT_REMAINS, SOFTWARE_AND_ASSETS_READY, DIVERSE_OWNER_CONTROLLED_SEEDS_AVAILABLE, OPTIONAL_FOR_PURCHASE_REQUIRED_BEFORE_SCALE. _Reason codes and errors:_ owned-sending-domain-required, control-plane-required, authorized-smtp-imap-transport-purchase-or-activation-required.
+- `compileUberWarm2PurchaseBoundary({ transport, domainsOwned, controlPlaneOwned, seedCoverage })` (line 154): Says whether a paid sending service is still missing. _Answers:_ EXTERNAL_TRANSPORT_REMAINS, SOFTWARE_AND_ASSETS_READY, DIVERSE_OWNER_CONTROLLED_SEEDS_AVAILABLE, OPTIONAL_FOR_PURCHASE_REQUIRED_BEFORE_SCALE. _Reason codes and errors:_ owned-sending-domain-required, control-plane-required, authorized-smtp-imap-transport-purchase-or-activation-required.
 - Inner helpers: `clean`, `finite`, `emailOk`, `senderFromMailbox`, `observedProviders`, `nextAction`.
 
 ## [`src/uberwarm2-trusted-health-supplier.mjs`](../../src/uberwarm2-trusted-health-supplier.mjs)

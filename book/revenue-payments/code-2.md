@@ -4,6 +4,43 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/payments.mjs`](../../src/payments.mjs)
+
+Lemon Squeezy event taxonomy and signature verification classifying which events represent cleared charges, excluding trials and metadata-only updates; defines the first-cash sprint product. **For:** Classify payment events and avoid revenue overcounting.
+
+_285 lines · runs in the server or worker · tested by commercial-outcome.test.mjs, paid-amount-buys-what-it-paid-for.test.mjs, payment-truth.test.mjs +4_
+
+Decides what each payment message means. It counts both the first order and the first subscription payment, so a new monthly customer is counted twice.
+
+- `PAYMENT_TRUTH_POLICY_VERSION` (line 5) = "payment-truth-1.2.0". Bump when the classification policy changes so past receipts stay attributable to the policy version that produced them.
+- `FIRST_CASH_SPRINT_PRODUCT` (line 7) = "lead-path-revenue-leak-evidence-sprint-usd-450".
+- `KNOWN_PRODUCTS` (line 8) is a list of 4.
+- `classifyPaymentEvent({ event, lead, cfg })` (line 87): Pure, deterministic, side-effect-free. Given a normalized webhook event and the lead it claims to belong to, decides exactly what state transition (if any) is warranted -- never mutates anything itself. The caller (RevenueEngine) is responsible for applying the decision and for provider-event-id deduplication (already enforced by the store's existing unique constraint). _Answers:_ INVALID_OR_UNSUPPORTED, REVIEW_REQUIRED, PENDING_OR_UNCLEAR, CLEARED_ONE_TIME_PAYMENT, CLEARED_SUBSCRIPTION_PAYMENT, SUBSCRIPTION_LIFECYCLE_UPDATE, REFUND_OR_DISPUTE. _Reason codes and errors:_ malformed-event, missing-event-id, missing-event-name, missing-lead-id, unknown-lead, lead-prospect-mismatch, unknown-product (+10 more).
+- `verifyLemonSignature(rawBody, signature, secret)` (line 205): True only if the message was signed with your secret.
+- `checkoutUrl(baseUrl, custom)` (line 213): Checkout url (8 lines, pure calculation).
+- `normalizeLemonEvent(payload)` (line 244): Turns a raw message into one fixed shape. It makes an id from the content when none is sent, so a refund does not look like the original sale. _Gives back:_ eventName, eventId, providerOccurrenceId, providerObjectId, snapshotDigest, objectType, custom, attributes, testMode (+7 more).
+- Inner helpers: `malformedAmount`, `listPriceCents`, `malformedCurrency`, `canonicalState`, `stateDigest`.
+
+## [`api/payments/paypal-capture.mjs`](../../api/payments/paypal-capture.mjs)
+
+GET handler capturing a PayPal order through paypal-payment-truth. **For:** complete PayPal checkout.
+
+_60 lines · runs in the server or worker · tested by paypal-api-routes.test.mjs_
+
+- `createFetchHandler(deps)` (line 34): The page a buyer returns to after approving. It asks PayPal to take the money and tells the buyer the truth: accepted is not yet confirmed. _Answers:_ PROVIDER_EFFECT_UNCERTAIN, ALREADY_RECONCILED.
+- `GET` (line 59) is worked out when the module loads.
+- Inner helpers: `html`, `defaultStore`.
+
+## [`api/payments/paypal-order.mjs`](../../api/payments/paypal-order.mjs)
+
+POST handler creating a PayPal order via paypal-payment-truth. **For:** start PayPal checkout.
+
+_58 lines · runs in the server or worker · tested by paypal-api-routes.test.mjs_
+
+- `createFetchHandler(deps)` (line 36): Creates a PayPal order for one lead. It needs the admin password. _Answers:_ REFUSED, NOT_CONFIGURED. _Reason codes and errors:_ method-not-allowed, admin-token-not-configured, valid-json-required, lead-id-required, payment-store-unavailable. _Touches:_ settings (ADMIN_TOKEN).
+- `POST` (line 57) is worked out when the module loads.
+- Inner helpers: `json`, `safeBearer`, `defaultStore`.
+
 ## [`src/paypal-payment-truth-core.mjs`](../../src/paypal-payment-truth-core.mjs)
 
 Large PayPal provider implementation: config description, first-cash order preparation and capture for the Lead-Path Revenue Leak Evidence Sprint SKU, webhook processing. **For:** take real PayPal payment for the first-cash sprint and record payment truth.
@@ -16,10 +53,10 @@ _1123 lines · runs in the server or worker_
 - `FIRST_CASH_PAYPAL_SKU` (line 9) = "lead-path-revenue-leak-evidence-sprint-usd-450".
 - `FIRST_CASH_PAYPAL_AMOUNT_CENTS` (line 10) = 45_000.
 - `FIRST_CASH_PAYPAL_CURRENCY` (line 11) = "USD".
-- `describePayPalPaymentTruthConfig({ env })` (line 85): _Gives back:_ policyVersion, ready, environment, clientIdPresent, clientSecretPresent, webhookIdPresent, blockers, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ paypal-environment-required, paypal-client-id-required, paypal-client-secret-required, paypal-webhook-id-required.
-- `preparePayPalFirstCashOrder({ store, leadId, env, fetchImpl, attemptKey, returnUrl, cancelUrl, date })` (line 392): Prepares pay pal first cash order. _Answers:_ PAYPAL_ORDER_REUSED, APPROVAL_PENDING, PAYPAL_ORDER_PREPARATION_ONLY. _Reason codes and errors:_ store-required, lead-id-required, lead-not-found, lead-prospect-binding-required, paypal-return-and-cancel-url-required, paypal-intent-binding-invalid, paypal-intent-environment-mismatch (+7 more). _Touches:_ the database (get, patch); settings (APP_BASE_URL).
-- `capturePayPalFirstCashOrder({ store, intentId, providerOrderId, env, fetchImpl, date })` (line 492): _Answers:_ WEBHOOK_RECONCILED, ALREADY_RECONCILED, PROVIDER_EFFECT_UNCERTAIN, CAPTURE_UNCERTAIN, CAPTURE_SUBMITTED, WAITING_FOR_SIGNED_PROVIDER_WEBHOOK, CAPTURE_RESPONSE_IS_NOT_CLEARED_PAYMENT_TRUTH (+1 more). _Reason codes and errors:_ store-required, valid-paypal-intent-required, paypal-intent-environment-mismatch, paypal-return-order-id-mismatch, paypal-capture-response-not-completed, paypal-completed-capture-binding-invalid, paypal-mutation-result-uncertain (+3 more). _Touches:_ the database (get, patch).
-- `processPayPalWebhook({ store, env, rawBody, headers, fetchImpl, date })` (line 1073): _Answers:_ SANDBOX_WEBHOOK_VERIFIED_NO_COMMERCIAL_TRUTH, PAYPAL_WEBHOOK_VERIFIED_IGNORED_NON_MONEY_EVENT, PAYPAL_SANDBOX_CAN_NEVER_CREATE_CLEARED_REVENUE. _Reason codes and errors:_ store-required, paypal-webhook-event-id-and-type-required, paypal-webhook-body-required, paypal-webhook-body-too-large, paypal-webhook-json-invalid, paypal-transmission-id, paypal-webhook-transmission-headers-required (+26 more).
+- `describePayPalPaymentTruthConfig({ env })` (line 85): Lists which PayPal settings are missing, without showing any. _Gives back:_ policyVersion, ready, environment, clientIdPresent, clientSecretPresent, webhookIdPresent, blockers, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ paypal-environment-required, paypal-client-id-required, paypal-client-secret-required, paypal-webhook-id-required.
+- `preparePayPalFirstCashOrder({ store, leadId, env, fetchImpl, attemptKey, returnUrl, cancelUrl, date })` (line 392): Creates the one fixed $450 order for a lead, reads it back, and saves the approval link. Asking again returns the same order. _Answers:_ PAYPAL_ORDER_REUSED, APPROVAL_PENDING, PAYPAL_ORDER_PREPARATION_ONLY. _Reason codes and errors:_ store-required, lead-id-required, lead-not-found, lead-prospect-binding-required, paypal-return-and-cancel-url-required, paypal-intent-binding-invalid, paypal-intent-environment-mismatch (+7 more). _Touches:_ the database (get, patch); settings (APP_BASE_URL).
+- `capturePayPalFirstCashOrder({ store, intentId, providerOrderId, env, fetchImpl, date })` (line 492): Asks PayPal to take the approved money. An unclear answer is stored as uncertain, and success still waits for the signed message. _Answers:_ WEBHOOK_RECONCILED, ALREADY_RECONCILED, PROVIDER_EFFECT_UNCERTAIN, CAPTURE_UNCERTAIN, CAPTURE_SUBMITTED, WAITING_FOR_SIGNED_PROVIDER_WEBHOOK, CAPTURE_RESPONSE_IS_NOT_CLEARED_PAYMENT_TRUTH (+1 more). _Reason codes and errors:_ store-required, valid-paypal-intent-required, paypal-intent-environment-mismatch, paypal-return-order-id-mismatch, paypal-capture-response-not-completed, paypal-completed-capture-binding-invalid, paypal-mutation-result-uncertain (+3 more). _Touches:_ the database (get, patch).
+- `processPayPalWebhook({ store, env, rawBody, headers, fetchImpl, date })` (line 1073): Checks the message with PayPal, then books a sale, refund, reversal or dispute after looking each one up again. Test messages never become revenue. _Answers:_ SANDBOX_WEBHOOK_VERIFIED_NO_COMMERCIAL_TRUTH, PAYPAL_WEBHOOK_VERIFIED_IGNORED_NON_MONEY_EVENT, PAYPAL_SANDBOX_CAN_NEVER_CREATE_CLEARED_REVENUE. _Reason codes and errors:_ store-required, paypal-webhook-event-id-and-type-required, paypal-webhook-body-required, paypal-webhook-body-too-large, paypal-webhook-json-invalid, paypal-transmission-id, paypal-webhook-transmission-headers-required (+26 more).
 - Inner helpers: `cloneZero`, `text`, `sha`, `nowIso`, `fail`, `centsFromMoney`, `moneyFromCents`, `normalizeEnvironment`, `configFor`, `headerValue`, `readJsonResponse`, `fetchWithTimeout`, `oauth`, `providerJson`, `bindingFor`, `buildIntent` (+20 more).
 
 ## [`src/paypal-payment-truth.mjs`](../../src/paypal-payment-truth.mjs)
@@ -30,7 +67,9 @@ Fail-closed facade over the PayPal core that refuses replayed provider occurrenc
 
 _142 lines · runs in the server or worker · tested by paypal-module-replay-identity-hostile.test.mjs, paypal-payment-truth.test.mjs, paypal-replay-identity-hostile.test.mjs +1_
 
-- `processPayPalWebhook(args)` (line 134): _Reason codes and errors:_ paypal-post-reconcile-event-json-invalid, paypal-post-reconcile-provider-identity-incomplete, paypal-post-reconcile-witness-read-failed, paypal-canonical-witness-triad-incomplete-or-duplicated, paypal-provider-event-replay-identity-contradiction. _Uses:_ processPayPalWebhookCore.
+The safe front of the PayPal code. Use this one, not the core.
+
+- `processPayPalWebhook(args)` (line 134): Runs the core, then reads back the three saved records. If they are missing, doubled or different, the result is "review". _Reason codes and errors:_ paypal-post-reconcile-event-json-invalid, paypal-post-reconcile-provider-identity-incomplete, paypal-post-reconcile-witness-read-failed, paypal-canonical-witness-triad-incomplete-or-duplicated, paypal-provider-event-replay-identity-contradiction. _Uses:_ processPayPalWebhookCore.
 - Passes on: * from `./paypal-payment-truth-core.mjs`.
 - Inner helpers: `text`, `centsFromMoney`, `reviewRequired`, `rawEvent`, `enforceCanonicalCompletedCaptureTriad`.
 
@@ -44,7 +83,7 @@ _98 lines · runs in the server or worker · tested by payment-provider-scope.te
 
 - `PAYPAL_SANDBOX_ADAPTER_VERSION` (line 5) = "paypal-sandbox-adapter-1.2.0".
 - `PAYPAL_SANDBOX_API` (line 6) = "https://api-m.sandbox.paypal.com".
-- `createPayPalSandboxVerifier({ clientId, clientSecret, fetchImpl, apiBase, timeoutMs })` (line 23): Creates pay pal sandbox verifier. _Answers:_ COMPLETED. _Reason codes and errors:_ payment-provider-outside-verifier-scope, paypal-sandbox-credentials-not-configured, fetch-implementation-required, paypal-object-id-required, paypal-auth-timeout, paypal-oauth-token-missing, paypal-order-id-mismatch (+4 more). _Touches:_ the network.
+- `createPayPalSandboxVerifier({ clientId, clientSecret, fetchImpl, apiBase, timeoutMs })` (line 23): Makes a checker that looks up a test order. It can show that the connection works, never that money arrived. _Answers:_ COMPLETED. _Reason codes and errors:_ payment-provider-outside-verifier-scope, paypal-sandbox-credentials-not-configured, fetch-implementation-required, paypal-object-id-required, paypal-auth-timeout, paypal-oauth-token-missing, paypal-order-id-mismatch (+4 more). _Touches:_ the network.
 - Inner helpers: `text`, `safeResponse`, `sandboxResult`.
 
 ## [`api/webhooks/paypal.mjs`](../../api/webhooks/paypal.mjs)
@@ -53,7 +92,7 @@ PayPal webhook handler updating payment truth and first-cash fulfilment; acknowl
 
 _213 lines · runs in the server or worker · tested by paypal-api-routes.test.mjs, paypal-replay-identity-hostile.test.mjs_
 
-- `createFetchHandler(deps)` (line 188): Creates fetch handler. _Answers:_ REFUSED. _Reason codes and errors:_ method-not-allowed, raw-body-read-failed, raw-body-required, body-too-large, payment-store-unavailable, paypal-post-reconcile-event-json-invalid, paypal-post-reconcile-provider-identity-incomplete (+5 more).
+- `createFetchHandler(deps)` (line 188): Receives a PayPal message, books it, checks the three records again and queues the first delivery. Review cases get 200, so PayPal stops resending. _Answers:_ REFUSED. _Reason codes and errors:_ method-not-allowed, raw-body-read-failed, raw-body-required, body-too-large, payment-store-unavailable, paypal-post-reconcile-event-json-invalid, paypal-post-reconcile-provider-identity-incomplete (+5 more).
 - `POST` (line 212) is worked out when the module loads.
 - Inner helpers: `json`, `defaultStore`, `defaultQueue`, `responseStatus`, `text`, `centsFromMoney`, `reviewRequired`, `completedCaptureEventId`, `enforceCompletedCaptureTriad`, `attachFirstCashFulfillment`.
 
@@ -63,7 +102,7 @@ Small factory creating a portable PayPal bridge object. **For:** adapt PayPal pa
 
 _47 lines · runs in the server or worker · tested by portable-paypal-bridge.test.mjs_
 
-- `createPortablePayPalBridge({ coreHandler, handlers })` (line 21): Creates portable pay pal bridge. _Answers:_ REFUSED. _Reason codes and errors:_ body-too-large, raw-body-read-failed, portable-route-handler-failed.
+- `createPortablePayPalBridge({ coreHandler, handlers })` (line 21): Puts the three PayPal routes in front of the normal server, so they work outside Vercel too. _Answers:_ REFUSED. _Reason codes and errors:_ body-too-large, raw-body-read-failed, portable-route-handler-failed.
 - Inner helpers: `readBody`.
 
 ## [`portable-server.mjs`](../../portable-server.mjs)
@@ -80,16 +119,18 @@ Receivables command compiler, provider event normalization and folding, retry pl
 
 _180 lines · nothing starts it yet · tested by receivables-contract.test.mjs_
 
+Rules for quotes, invoices and reminders. No invoice service is connected.
+
 - `RECEIVABLES_POLICY_VERSION` (line 3) = "receivables-contract-1.0.0".
 - `RECEIVABLE_OPERATIONS` (line 5) is a list: PREPARE_QUOTE, CREATE_QUOTE, CREATE_INVOICE, ISSUE_INVOICE, SEND_REMINDER, VOID_INVOICE.
 - `RECEIVABLE_EVENT_TYPES` (line 13) is a list: QUOTE_CREATED, INVOICE_CREATED, INVOICE_ISSUED, REMINDER_SENT, INVOICE_VOIDED, PAYMENT_LINKED, PROVIDER_REJECTED.
 - `RECEIVABLE_PROVIDER_CAPABILITIES` (line 22) is a list: identity, authenticationMethod, termsAndAllowedPurposes, dryRunSupported, liveSupported, createQuote, createInvoice, issueInvoice, sendReminder, voidInvoice, getReceivable, receipts, cancel.
-- `compileReceivableCommand(input)` (line 52): Builds receivable command. _Answers:_ PREPARE_QUOTE, EXTERNAL_MUTATION, LOCAL_PREPARATION, REFERENCE_ONLY_NO_CUSTOMER_PII_NO_PAYMENT_CREDENTIALS, LOCAL_QUOTE_PREPARED, RECEIVABLE_COMMAND_PREPARED. _Reason codes and errors:_ receivable-command-object-required, invalid-receivable-operation, occurrence-key-required-or-too-long, customer-ref-required-or-too-long, commercial-terms-ref-required, valid-nonnegative-amount-cents-required, iso-currency-required (+8 more).
-- `normalizeReceivableProviderEvent(input)` (line 98): Cleans and checks receivable provider event. _Answers:_ REFERENCE_ONLY_NO_CUSTOMER_PII_NO_PAYMENT_CREDENTIALS, CANONICAL_PAYMENT_RECEIPT_REFERENCE_ONLY. _Reason codes and errors:_ receivable-event-object-required, provider-required, provider-event-id-required-or-too-long, command-id-required-or-too-long, provider-receipt-ref-required-for-receivable-truth, receivable-ref-required-for-provider-truth, communication-receipt-ref-required-for-reminder-sent-truth (+5 more).
-- `foldReceivableEvents(events)` (line 134): _Answers:_ UNCERTAIN_EXTERNAL_STATE, PROVIDER_OBSERVED, PAYMENT_LINKED_TO_CANONICAL_RECEIPT, VOIDED, REMINDER_SENT, ISSUED, INVOICE_CREATED (+6 more). _Reason codes and errors:_ receivable-events-array-required, invalid-receivable-event, conflicting-provider-event-identity, receivable-event-required, mixed-receivable-command-events, contradictory-voided-and-paid-truth.
-- `planReceivableRetry({ command, lifecycle })` (line 164): Plans receivable retry. _Answers:_ ALREADY_TERMINAL, RETRY_BLOCKED_UNCERTAIN_EXTERNAL_STATE, RETRY_REEVALUATION_ALLOWED. _Reason codes and errors:_ valid-receivable-command-required, matching-receivable-lifecycle-required, provider-receivable-state-must-be-reconciled-before-retry, fresh-authority-and-commercial-terms-evaluation-required.
-- `createUnconfiguredReceivableProviderAdapter(providerName)` (line 173): Creates unconfigured receivable provider adapter. _Answers:_ DRY_RUN_ONLY.
-- `validateReceivableProviderAdapter(adapter)` (line 179): Checks receivable provider adapter. _Gives back:_ ok, policyVersion, missing.
+- `compileReceivableCommand(input)` (line 52): Checks one request. Anything that leaves the machine needs your approval reference and a repeat-proof key; a reminder also needs a stop-list check. _Answers:_ PREPARE_QUOTE, EXTERNAL_MUTATION, LOCAL_PREPARATION, REFERENCE_ONLY_NO_CUSTOMER_PII_NO_PAYMENT_CREDENTIALS, LOCAL_QUOTE_PREPARED, RECEIVABLE_COMMAND_PREPARED. _Reason codes and errors:_ receivable-command-object-required, invalid-receivable-operation, occurrence-key-required-or-too-long, customer-ref-required-or-too-long, commercial-terms-ref-required, valid-nonnegative-amount-cents-required, iso-currency-required (+8 more).
+- `normalizeReceivableProviderEvent(input)` (line 98): Cleans one message from an invoice service. "Paid" needs a real payment receipt reference. _Answers:_ REFERENCE_ONLY_NO_CUSTOMER_PII_NO_PAYMENT_CREDENTIALS, CANONICAL_PAYMENT_RECEIPT_REFERENCE_ONLY. _Reason codes and errors:_ receivable-event-object-required, provider-required, provider-event-id-required-or-too-long, command-id-required-or-too-long, provider-receipt-ref-required-for-receivable-truth, receivable-ref-required-for-provider-truth, communication-receipt-ref-required-for-reminder-sent-truth (+5 more).
+- `foldReceivableEvents(events)` (line 134): Combines all messages about one invoice into one state. Paid and cancelled together is a conflict. _Answers:_ UNCERTAIN_EXTERNAL_STATE, PROVIDER_OBSERVED, PAYMENT_LINKED_TO_CANONICAL_RECEIPT, VOIDED, REMINDER_SENT, ISSUED, INVOICE_CREATED (+6 more). _Reason codes and errors:_ receivable-events-array-required, invalid-receivable-event, conflicting-provider-event-identity, receivable-event-required, mixed-receivable-command-events, contradictory-voided-and-paid-truth.
+- `planReceivableRetry({ command, lifecycle })` (line 164): Says whether a request may be tried again. An unclear result blocks a retry. _Answers:_ ALREADY_TERMINAL, RETRY_BLOCKED_UNCERTAIN_EXTERNAL_STATE, RETRY_REEVALUATION_ALLOWED. _Reason codes and errors:_ valid-receivable-command-required, matching-receivable-lifecycle-required, provider-receivable-state-must-be-reconciled-before-retry, fresh-authority-and-commercial-terms-evaluation-required.
+- `createUnconfiguredReceivableProviderAdapter(providerName)` (line 173): A stand-in that answers "not configured" to everything. _Answers:_ DRY_RUN_ONLY.
+- `validateReceivableProviderAdapter(adapter)` (line 179): Lists which functions a real adapter still lacks. _Gives back:_ ok, policyVersion, missing.
 - Inner helpers: `clone`, `text`, `slug`, `iso`, `digest`, `invalid`, `sensitiveKeys`, `safeCents`, `currency`, `unconfiguredResult`.
 
 ## [`src/revenue-reality-ledger.mjs`](../../src/revenue-reality-ledger.mjs)
@@ -104,7 +145,7 @@ _192 lines · runs from a command · tested by commercialization-money-integrity
 - `REALITY_TIERS` (line 25) is a list: SIMULATED, PAPER, REALIZED_TRADING, COLLECTED_RECEIPTS, CLEARED_CONTRIBUTION_PROFIT.
 - `evidenceProblems(tier, evidence, { amountCents, verifyClearedPayment, verifyProviderCharge, verifyVenueFills })` (line 41): Evidence each tier requires. Returns the list of missing/invalid items (empty = admissible). _Uses:_ canonicalPaymentTruthDigest.
 - `appendRealityEntry(ledger, { tier, mechanismId, amountCents, currency, evidence, at }, providerAuthority)` (line 91): Append one entry to a hash-chained ledger. Inadmissible entries are refused, not downgraded silently. _Answers:_ REFUSED, APPENDED.
-- `verifyRealityChain(ledger, providerAuthority)` (line 115): Checks reality chain. _Gives back:_ ok, length, head.
+- `verifyRealityChain(ledger, providerAuthority)` (line 115): Checks that no entry was changed, removed or counted twice, and that its proof still holds. _Gives back:_ ok, length, head.
 - `summarizeReality(ledger, providerAuthority)` (line 131): Per-tier, per-mechanism totals. Tiers are reported side by side and never added together. _Answers:_ CLEARED_CONTRIBUTION_PROFIT, CHAIN_NOT_VERIFIED.
 - `checkMoneyClaim(ledger, { mechanismId, claimedTier }, providerAuthority)` (line 177): Check a money claim ("FUNDING_CARRY made $120") against the ledger. Returns the strongest tier that actually supports it and the honest wording. _Gives back:_ mechanismId, claimedTier, supportedTier, claimHolds, honestStatement.
 - Inner helpers: `sha256`, `isHex64`, `nonEmpty`, `trustedVerifierPasses` (A verifier passes only by synchronously returning true. A throw is an unavailable provider and a returned promise is a pending ch…), `moneyRefsOf` (Identities of real money events, so the same payment cannot be counted twice.), `moneyRefs`.
@@ -133,7 +174,7 @@ Reports which payment rail could take money from env presence only; LIVE_READY n
 
 _20 lines · runs from a command · `npm run payment:doctor`_
 
-- `buildPaymentRailReport({ env, mode, at })` (line 11): Builds payment rail report. _Gives back:_ summary. _Uses:_ diagnosePaymentRail, summarizePaymentRail.
+- `buildPaymentRailReport({ env, mode, at })` (line 11): Makes the readiness report the command prints. _Gives back:_ summary. _Uses:_ diagnosePaymentRail, summarizePaymentRail.
 
 ## [`scripts/revenue-decision-desk-doctor.mjs`](../../scripts/revenue-decision-desk-doctor.mjs)
 
@@ -149,7 +190,7 @@ Module running a sovereign revenue runtime pulse with the founder economic missi
 
 _45 lines · runs from a command_
 
-- `runSovereignRevenueRuntimePulse({ now })` (line 25): Runs sovereign revenue runtime pulse. _Answers:_ ACTIVE, NO_ACTIVE_FOUNDER_OUTCOME_MISSION. _Uses:_ runFounderEconomicMissionPulse, compileSovereignRevenueRuntime.
+- `runSovereignRevenueRuntimePulse({ now })` (line 25): Reads the mission, permission and proof files on the server, runs one founder mission step and writes a readiness file. It exits with an error code when not ready. _Answers:_ ACTIVE, NO_ACTIVE_FOUNDER_OUTCOME_MISSION. _Uses:_ runFounderEconomicMissionPulse, compileSovereignRevenueRuntime.
 - Inner helpers: `readJson`, `atomicJson`, `normalizedOrganEvidence`.
 
 ## [`migrations/102_payment_reconciliation_leases.sql`](../../migrations/102_payment_reconciliation_leases.sql)

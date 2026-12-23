@@ -10,11 +10,11 @@ Building mailboxes takes weeks. Renting a few that are already prepared is faste
 
 ## How it works
 
-`uberwinnr-adapter.mjs` talks to Winnr and refuses every route that costs money. `uberwinnr-credential-import.mjs` and `uberwinnr-postpurchase.mjs` add the bought domains and mailboxes to the sending fleet. `winnr-runtime-bootstrap.mjs` does this when the server starts and checks that replies can be read.
+`uberwinnr-adapter.mjs` talks to Winnr and refuses purchase, billing and warm-up routes. `uberwinnr-credential-import.mjs` and `uberwinnr-postpurchase.mjs` add the bought domains and mailboxes to the sending fleet. `winnr-runtime-bootstrap.mjs` does this at server start, only when a setting asks for it. Details are on [the deep page](deep.md).
 
 ## What is true today
 
-Fully connected to the server. In early October it carried the first real sending attempt. One message went out on 4 October and its delivery was never confirmed.
+Fully connected to the server. In early October it carried the first real sending attempt. One message went out on 4 October and its delivery was never confirmed. Since 17 October the send guard refuses the test emails in these files, because they carry no approval.
 
 ## What is left
 
@@ -32,12 +32,13 @@ Before any new message, read the current health of the mailboxes and whether the
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
+| [code-1.md](code-1.md) | every function explained | 6.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.1k |
 | [papers-1.md](papers-1.md) | the documents | 1.5k |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 43 functions and constants, 23 are explained in words, 20 only by facts read from the code (what they answer, refuse and touch).
+Of 43 functions and constants, 43 are explained in words.
 
 ## Connections
 

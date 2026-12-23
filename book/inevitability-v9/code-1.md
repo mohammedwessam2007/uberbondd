@@ -12,10 +12,12 @@ Python materializer reconstructing the Inevitability Engine V9 source from base6
 
 _138 lines_
 
+Rebuilds the V9 text from stored pieces and checks it.
+
 - When run: Uses base64.
-- `sha(b)` (line 27): sha
+- `sha(b)` (line 27): Gives the SHA-256 fingerprint of some bytes.
 - `inspect(section, subdir)` (line 31): Check every part and return what is wrong with each, not just the first.
 - `rebuild(section, subdir)` (line 59): Strict reconstruction. Raises with the full picture rather than the first fault.
-- `class CarrierIncomplete` (line 74): carrier incomplete
+- `class CarrierIncomplete` (line 74): The error raised when a piece is missing or broken.
 - `report_incomplete(err)` (line 80): What is missing, how much, and what would close it.
-- `main()` (line 109): main
+- `main()` (line 109): Rebuilds and verifies the text, or reports what is missing.

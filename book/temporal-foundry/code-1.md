@@ -10,10 +10,12 @@ Evaluates and compares epoch-branching candidates and runs ancestor ablation, us
 
 _222 lines · nothing starts it yet · tested by epoch-branching-evaluator.test.mjs_
 
+What would change if a building block were ready or missing.
+
 - `EPOCH_BRANCHING_EVALUATOR_VERSION` (line 4) = "uberbond.epoch-branching-evaluator.v1".
-- `evaluateEpochBranchingCandidate({ candidateId, moonshots, ancestorSpine, overlayEntries, ancestorStatusChanges, descendantEvidenceChanges, evidenceClass })` (line 65): Judges epoch branching candidate. _Answers:_ EPOCH_BRANCHING_COUNTERFACTUAL_EVALUATED, EPOCH_BRANCHING_CANDIDATE_INVALID. _Reason codes and errors:_ candidate-id-exact-890-moonshots-and-ancestor-spine-required, known-evidence-class-required. _Uses:_ compileMoonshotTechnologyTree.
-- `compareEpochBranchingCandidates({ candidates })` (line 156): Compares epoch branching candidates. _Answers:_ EPOCH_BRANCHING_COUNTERFACTUAL_EVALUATED, EPOCH_BRANCHING_CANDIDATES_COMPARED, EPOCH_BRANCHING_COMPARISON_INVALID. _Reason codes and errors:_ one-to-256-evaluated-candidates-required, at-least-one-valid-evaluation-required.
-- `evaluateAncestorAblation({ ancestorId, moonshots, ancestorSpine, overlayEntries })` (line 191): Judges ancestor ablation. _Answers:_ RESEARCH_PROGRAM, ANCESTOR_BRANCHING_ABLATION_EVALUATED, EPOCH_ABLATION_INVALID. _Reason codes and errors:_ known-ancestor-required. _Uses:_ compileMoonshotTechnologyTree.
+- `evaluateEpochBranchingCandidate({ candidateId, moonshots, ancestorSpine, overlayEntries, ancestorStatusChanges, descendantEvidenceChanges, evidenceClass })` (line 65): Counts how many of the 890 ideas become reachable under a supposed change. _Answers:_ EPOCH_BRANCHING_COUNTERFACTUAL_EVALUATED, EPOCH_BRANCHING_CANDIDATE_INVALID. _Reason codes and errors:_ candidate-id-exact-890-moonshots-and-ancestor-spine-required, known-evidence-class-required. _Uses:_ compileMoonshotTechnologyTree.
+- `compareEpochBranchingCandidates({ candidates })` (line 156): Ranks several such changes. _Answers:_ EPOCH_BRANCHING_COUNTERFACTUAL_EVALUATED, EPOCH_BRANCHING_CANDIDATES_COMPARED, EPOCH_BRANCHING_COMPARISON_INVALID. _Reason codes and errors:_ one-to-256-evaluated-candidates-required, at-least-one-valid-evaluation-required.
+- `evaluateAncestorAblation({ ancestorId, moonshots, ancestorSpine, overlayEntries })` (line 191): Counts what depends on one building block. _Answers:_ RESEARCH_PROGRAM, ANCESTOR_BRANCHING_ABLATION_EVALUATED, EPOCH_ABLATION_INVALID. _Reason codes and errors:_ known-ancestor-required. _Uses:_ compileMoonshotTechnologyTree.
 - Inner helpers: `envelope`, `fail`, `text`, `uniq`, `countStates`, `readyStatus`, `cloneSpine`, `changedRows`.
 
 ## [`src/temporal-foundry.mjs`](../../src/temporal-foundry.mjs)
@@ -22,10 +24,12 @@ Analyzes future capability states and compiles temporal foundry raids. **For:** 
 
 _187 lines · runs from a command · tested by temporal-foundry.test.mjs_
 
+Splits a future ability into functions.
+
 - `TEMPORAL_FOUNDRY_VERSION` (line 4) = "uberbond.temporal-foundry.v1".
 - `FUTURE_FUNCTION_STATES` (line 6) is a list: PRESENT_VERIFIED, PRESENT_COMPOSABLE, INTERNAL_PRIMITIVE_MISSING, EXTERNAL_OR_PHYSICAL_FLOOR, UNKNOWN.
-- `analyzeFutureCapability(input)` (line 79): _Answers:_ FUTURE_CAPABILITY_DECOMPOSED. _Reason codes and errors:_ bounded-future-capability-contract-required, valid-future-function-decomposition-required, unique-future-function-ids-required, future-function-dependency-missing, future-function-self-dependency-refused, terminal-function-ids-required, terminal-function-id-missing (+1 more).
-- `compileTemporalFoundryRaid(input)` (line 128): Builds temporal foundry raid. _Answers:_ TEMPORAL_FOUNDRY_PRIMITIVE_READY. _Reason codes and errors:_ valid-future-capability-required, bounded-evidence-backed-enabling-primitive-required, primitive-must-increase-present-function-capture, bounded-future-capability-contract-required, valid-future-function-decomposition-required, unique-future-function-ids-required, future-function-dependency-missing (+4 more).
+- `analyzeFutureCapability(input)` (line 79): Reports the share of the ability that is available now. _Answers:_ FUTURE_CAPABILITY_DECOMPOSED. _Reason codes and errors:_ bounded-future-capability-contract-required, valid-future-function-decomposition-required, unique-future-function-ids-required, future-function-dependency-missing, future-function-self-dependency-refused, terminal-function-ids-required, terminal-function-id-missing (+1 more).
+- `compileTemporalFoundryRaid(input)` (line 128): Accepts one building block only if it raises that share. _Answers:_ TEMPORAL_FOUNDRY_PRIMITIVE_READY. _Reason codes and errors:_ valid-future-capability-required, bounded-evidence-backed-enabling-primitive-required, primitive-must-increase-present-function-capture, bounded-future-capability-contract-required, valid-future-function-decomposition-required, unique-future-function-ids-required, future-function-dependency-missing (+4 more).
 - Inner helpers: `text`, `list`, `weight`, `digest`, `envelope`, `fail`, `normalizeFunction`, `normalizeCapability`, `ratio`, `dependenciesSatisfiedForPullForward`.
 
 ## [`src/timeline-topology-challenge.mjs`](../../src/timeline-topology-challenge.mjs)
@@ -34,8 +38,10 @@ Compiles a timeline topology challenge from the topology engine. **For:** challe
 
 _63 lines · runs from a command · tested by timeline-topology-challenge.test.mjs_
 
+Records the answer to "is there a shortcut".
+
 - `TIMELINE_TOPOLOGY_CHALLENGE_VERSION` (line 8) = "uberbond.timeline-topology-challenge.v1".
-- `compileTimelineTopologyChallenge(input)` (line 15): Builds timeline topology challenge. _Answers:_ WORMHOLE, WORMHOLE_TOPOLOGY_CHANGE_VALIDATED_AS_HYPOTHESIS, NO_VALID_SHORTCUT, TIMELINE_TOPOLOGY_CHALLENGED_NO_VALID_SHORTCUT. _Reason codes and errors:_ valid-baseline-timeline-graph-required, timeline-cannibalism-packet-required, wormhole-candidate-invalid, at-least-four-distinct-wormhole-mechanisms-and-reason-required, recognized-wormhole-or-no-valid-shortcut-decision-required. _Uses:_ analyzeTimelineTopology, buildTimelineCannibalismPacket, evaluateWormholeCandidate, WORMHOLE_MECHANISM_CLASSES.
+- `compileTimelineTopologyChallenge(input)` (line 15): Validates a proposed shortcut or an explained "no shortcut". _Answers:_ WORMHOLE, WORMHOLE_TOPOLOGY_CHANGE_VALIDATED_AS_HYPOTHESIS, NO_VALID_SHORTCUT, TIMELINE_TOPOLOGY_CHALLENGED_NO_VALID_SHORTCUT. _Reason codes and errors:_ valid-baseline-timeline-graph-required, timeline-cannibalism-packet-required, wormhole-candidate-invalid, at-least-four-distinct-wormhole-mechanisms-and-reason-required, recognized-wormhole-or-no-valid-shortcut-decision-required. _Uses:_ analyzeTimelineTopology, buildTimelineCannibalismPacket, evaluateWormholeCandidate, WORMHOLE_MECHANISM_CLASSES.
 - Inner helpers: `text`, `uniq`, `envelope`, `fail`.
 
 ## [`src/timeline-topology-engine.mjs`](../../src/timeline-topology-engine.mjs)
@@ -44,12 +50,14 @@ Analyzes timeline boundaries and necessity states, evaluates wormhole candidates
 
 _381 lines · runs from a command · tested by timeline-topology-engine.test.mjs_
 
+Studies a plan as a graph of steps.
+
 - `TIMELINE_TOPOLOGY_ENGINE_VERSION` (line 4) = "uberbond.timeline-topology-engine.v1".
 - `TIMELINE_BOUNDARY_CLASSES` (line 6) is a list: COMPUTE, INFORMATION_ARRIVAL, NETWORK_PROPAGATION, MATTER_TRANSFORMATION, BIOLOGICAL_ADAPTATION, EXTERNAL_ACTOR, REGULATORY_PROCESS, ELAPSED_EVIDENCE, ARCHITECTURAL_CONVENTION, COORDINATION_OVERHEAD, REDUNDANT_WORK, INTERFACE_FRICTION, REPRESENTATION_LIMIT, UNKNOWN.
 - `TIMELINE_NECESSITY_STATES` (line 23) is a list: EVIDENCE_BOUND_CAUSAL_FLOOR, REQUIRED_BUT_COMPRESSIBLE, ASSUMPTION_ONLY, UNKNOWN.
 - `WORMHOLE_MECHANISM_CLASSES` (line 30) is a list: DELETE_REQUIREMENT, SUBSTITUTE_TRANSFORMATION, REPRESENTATION_ESCAPE, PARALLELIZE_DEPENDENCIES, PRECOMPUTE, CACHE_OR_DISTILL, REUSE_EXISTING_CAPABILITY, PROXY_OBSERVABLE, CHANGE_BOUNDARY_CONDITIONS, INVENT_INTERMEDIATE, OUTSOURCE_EXISTING_INFRASTRUCTURE, MOVE_FUNCTION_TO_ENVIRONMENT.
 - `WORMHOLE_EVIDENCE_CLASSES` (line 45) is a list: HYPOTHESIS, SIMULATION, EXECUTED_INTERNAL, OBSERVED_REALITY.
-- `analyzeTimelineTopology(input)` (line 201): _Answers:_ TIMELINE_TOPOLOGY_ANALYZED, TIMELINE_TOPOLOGY_REFUSED. _Reason codes and errors:_ bounded-objective-and-node-graph-required, valid-timeline-nodes-required, unique-node-ids-required, dependency-reference-missing, self-dependency-refused, terminal-ids-required, terminal-id-missing (+1 more).
-- `evaluateWormholeCandidate({ baseline, candidate })` (line 252): Judges wormhole candidate. _Answers:_ OBSERVED_REALITY, WORMHOLE_REALITY_EVIDENCE_CANDIDATE, WORMHOLE_INTERNAL_EVIDENCE_CANDIDATE, WORMHOLE_HYPOTHESIS_ONLY, OBSERVED_REALITY_SUPPORTS_ONLY_THE_MEASURED_ROUTE_AND_CONDITIONS, WORMHOLE_CANDIDATE_REFUSED. _Reason codes and errors:_ valid-baseline-analysis-required, bounded-candidate-bound-to-exact-baseline-required, valid-projected-graph-required, terminal-objective-mutation-refused, terminal-id-mutation-refused, every-topology-transformation-requires-evidence, baseline-graph-body-must-match-analysis-digest (+10 more).
-- `buildTimelineCannibalismPacket({ analysis, maxTargets })` (line 352): Builds timeline cannibalism packet. _Answers:_ TIMELINE_CANNIBALISM_READY, DECLARED_CRITICAL_PATH_IS_EVIDENCE_BOUND_OR_ZERO_DURATION, TIMELINE_CANNIBALISM_REFUSED. _Reason codes and errors:_ valid-analysis-and-target-limit-required.
+- `analyzeTimelineTopology(input)` (line 201): Finds the longest chain and the steps worth attacking. _Answers:_ TIMELINE_TOPOLOGY_ANALYZED, TIMELINE_TOPOLOGY_REFUSED. _Reason codes and errors:_ bounded-objective-and-node-graph-required, valid-timeline-nodes-required, unique-node-ids-required, dependency-reference-missing, self-dependency-refused, terminal-ids-required, terminal-id-missing (+1 more).
+- `evaluateWormholeCandidate({ baseline, candidate })` (line 252): Accepts a shortcut only if the goal is unchanged and changes are referenced. _Answers:_ OBSERVED_REALITY, WORMHOLE_REALITY_EVIDENCE_CANDIDATE, WORMHOLE_INTERNAL_EVIDENCE_CANDIDATE, WORMHOLE_HYPOTHESIS_ONLY, OBSERVED_REALITY_SUPPORTS_ONLY_THE_MEASURED_ROUTE_AND_CONDITIONS, WORMHOLE_CANDIDATE_REFUSED. _Reason codes and errors:_ valid-baseline-analysis-required, bounded-candidate-bound-to-exact-baseline-required, valid-projected-graph-required, terminal-objective-mutation-refused, terminal-id-mutation-refused, every-topology-transformation-requires-evidence, baseline-graph-body-must-match-analysis-digest (+10 more).
+- `buildTimelineCannibalismPacket({ analysis, maxTargets })` (line 352): Lists the top targets with ten search orders. _Answers:_ TIMELINE_CANNIBALISM_READY, DECLARED_CRITICAL_PATH_IS_EVIDENCE_BOUND_OR_ZERO_DURATION, TIMELINE_CANNIBALISM_REFUSED. _Reason codes and errors:_ valid-analysis-and-target-limit-required.
 - Inner helpers: `text`, `list`, `duration`, `digest`, `envelope`, `fail`, `normalizeNode`, `normalizeGraph`, `computeCriticalPath`, `descendantCounts`, `nodeAttackModes`, `graphNodeMap`.

@@ -1,0 +1,26 @@
+# src/autonomy-compression-ratio.mjs
+> Measures how much work moved from strong models to fixed code.
+compileAutonomyCompressionMeasurement: Computes the share of accepted quality done by compiled layers, with defects and tokens.
+compareAutonomyCompressionReplay: Compares old and new runs on the same tasks and denies credit if quality or defects worsen.
+# src/founder-absence-readiness.mjs
+> Scores whether the system can run without the founder.
+deriveFounderAbsenceObservationProof: Counts finished cycles, failures, recoveries and alarms from saved receipts.
+evaluateFounderAbsenceReadinessFromDurableHistory: Reads the saved history for the current version and then scores it.
+evaluateFounderAbsenceReadiness: Checks abilities, days observed and freshness and names the next gate.
+# src/kilimanjaro-evidence.mjs
+> Records a test run as evidence.
+compileKilimanjaroEvidence: Accepts consistent test counts with a source reference and claims nothing about live use.
+# src/operator-escalation.mjs
+> Raises alarms for the operator.
+evaluateOperatorHealth: Turns a health snapshot into new and continuing alarms.
+persistOperatorEscalations: Saves each new alarm in the audit log.
+# src/sovereign-money-machine-proof.mjs
+> The receipts needed to say the business runs itself.
+evaluateSovereignMoneyMachineProof: Checks each receipt, its age and gaps in the heartbeat, and lists what is missing.
+# scripts/compile-founder-outcome-mission.mjs
+> Turns the founder's latest stated goal into a mission.
+compileLatestFounderOutcomeMission: Saves one active mission and refuses to replace a different active one.
+# scripts/founder-absence-doctor.mjs
+> Reports what still needs a person or a computer.
+canonicalBlockerOverlay: Closes blockers only when a valid receipt file for this exact version is given.
+buildFounderAbsenceReport: Runs the blocker doctor with file and source probes.

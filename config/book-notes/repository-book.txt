@@ -1,0 +1,11 @@
+# scripts/repository-book.mjs
+applyNote: Replaces a guessed function line in the book with the hand-written sentence.
+# scripts/repository-find.mjs
+search: Scores chapters, files, branches, pull requests and issues against the words.
+# scripts/repository-index-branches.mjs
+buildBranchCatalogue: Lists files and work that exist only on other branches.
+# scripts/repository-index-specialized.mjs
+extractSymbols: Finds exported names that start a line in a source file.
+renderSpecialized: Writes the lookup tables for functions, routes, settings and ideas.
+# scripts/repository-index.mjs
+loadSemantics: Reads the hand-written facts about files.

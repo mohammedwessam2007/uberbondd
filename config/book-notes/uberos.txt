@@ -1,0 +1,24 @@
+# src/uberos/authority.mjs
+> Permissions that can only shrink.
+createAuthorityRoot: Creates the first permission with its scopes, effects and end time.
+delegateAuthority: Creates a child permission no larger than its parent.
+revokeAuthority: Marks a permission removed with a reason and time.
+# src/uberos/kernel-adapter.mjs
+> Treats the system core as replaceable.
+normalizeKernelAdapter: Accepts a core only with source, version, license, interface and abilities.
+selectKernelAdapter: Picks a core that has all required abilities, preferring Linux.
+# src/uberos/package-provenance.mjs
+> Where each package came from.
+normalizePackageProvenance: Requires source, fingerprints, license and build recipe.
+comparePackageProvenance: Flags new permissions or network targets and asks for a new review.
+# src/uberos/state-engine.mjs
+> Safe changes.
+compileStateTransition: Promotes a change only with passing checks and a rollback plan.
+compileRollbackReceipt: Records what was restored and why.
+# src/uberos/system-compiler.mjs
+> One description of the machine.
+compileUberOsManifest: Checks identity, permissions, packages, kernel and assumptions together.
+# src/uberos/unknown-unknown-lab.mjs
+> Tests of hidden assumptions.
+compileAssumptionExperiment: Turns one assumption into an experiment with ways to disturb it.
+analyzeExperimentOutcomes: Looks for surprises and for things that fit no known category.

@@ -28,12 +28,13 @@ It is a good thinking checklist. Use it by hand on one of the 890 ideas before w
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 1.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 500 |
+| [code-1.md](code-1.md) | every function explained | 1.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 600 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 18 functions and constants, 9 are explained in words, 9 only by facts read from the code (what they answer, refuse and touch).
+Of 18 functions and constants, 18 are explained in words.
 
 ## Connections
 

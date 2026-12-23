@@ -28,12 +28,13 @@ If the cost claim ever matters again, run this once with twenty of your own real
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 3.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
+| [code-1.md](code-1.md) | every function explained | 3.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 700 |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 23 functions and constants, 9 are explained in words, 14 only by facts read from the code (what they answer, refuse and touch).
+Of 23 functions and constants, 23 are explained in words.
 
 ## Connections
 

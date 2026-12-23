@@ -10,15 +10,17 @@ Expansion envelope, missing-UberBond ledger, theory ecology, possibility derivat
 
 _230 lines · runs from a command · tested by genesis-sovereign-expansion-kernel.test.mjs_
 
+Questions and scores for widening a search.
+
 - `SOVEREIGN_EXPANSION_KERNEL_VERSION` (line 4) = "uberbond.sovereign-expansion-kernel-1.0.0".
 - `SOVEREIGN_EXPANSION_LENSES` (line 9) is a list of 40.
-- `validateSovereignExpansionKernel()` (line 87): Checks sovereign expansion kernel. _Answers:_ SOVEREIGN_EXPANSION_KERNEL_HEALTHY, SOVEREIGN_EXPANSION_KERNEL_INVALID.
-- `buildExpansionEnvelope({ context, affectedDomains, changedPrimitives, ideationGeneratorKeys, maxLenses, seed })` (line 106): Builds expansion envelope. _Answers:_ SOVEREIGN_EXPANSION_INVALID, SOVEREIGN_EXPANSION_READY, RESEARCH_AND_QUESTION_GENERATION_ONLY. _Reason codes and errors:_ context-required, bounded-affected-domains-required, bounded-changed-primitives-required, bounded-ideation-generator-keys-required, bounded-max-lenses-required, seed-required, missing-uberbond (+4 more).
-- `buildMissingUberBondLedger({ desiredCapabilities, currentCapabilities, blindSpots, externalBlockers })` (line 155): Builds missing uber bond ledger. _Answers:_ MISSING_UBERBOND_LEDGER_INVALID, MISSING_OR_UNVERIFIED, MISSING_UBERBOND_LEDGER_READY. _Reason codes and errors:_ bounded-string-lists-required.
-- `buildTheoryEcology({ question, theories })` (line 166): Builds theory ecology. _Answers:_ THEORY_ECOLOGY_INVALID, COMPETING_HYPOTHESIS, THEORY_ECOLOGY_READY, THEORY_MEMBERSHIP_IS_NOT_TRUTH. _Reason codes and errors:_ question-and-2-to-64-theories-required, valid-unique-theories-required.
-- `scorePossibilityDerivative({ options })` (line 184): Scores possibility derivative. _Answers:_ POSSIBILITY_DERIVATIVE_INVALID, POSSIBILITY_DERIVATIVE_SCORED, HEURISTIC_FOR_SEARCH_PRIORITY_NOT_A_VALUE_FUNCTION_OR_CHOICE, HIGH_SCORE_DOES_NOT_AUTHORIZE_ACTION_OR_PROVE_GOOD_LIFE_VALUE. _Reason codes and errors:_ bounded-options-required, valid-option-fields-required.
-- `rankBottleneckGradient({ constraints })` (line 202): Ranks bottleneck gradient. _Answers:_ BOTTLENECK_GRADIENT_INVALID, BOTTLENECK_GRADIENT_RANKED. _Reason codes and errors:_ bounded-constraints-required, valid-constraint-fields-required.
-- `buildMysteryPreservationContract({ protectedDomains })` (line 219): Builds mystery preservation contract. _Answers:_ MYSTERY_PRESERVATION_INVALID, MYSTERY_PRESERVATION_READY, FOUNDER_DECLARED. _Reason codes and errors:_ bounded-protected-domains-required, valid-domain-and-mode-required.
+- `validateSovereignExpansionKernel()` (line 87): Checks that every lens has a unique name, purpose and two questions. _Answers:_ SOVEREIGN_EXPANSION_KERNEL_HEALTHY, SOVEREIGN_EXPANSION_KERNEL_INVALID.
+- `buildExpansionEnvelope({ context, affectedDomains, changedPrimitives, ideationGeneratorKeys, maxLenses, seed })` (line 106): Picks a set of question lenses for a context, always including a few required ones. _Answers:_ SOVEREIGN_EXPANSION_INVALID, SOVEREIGN_EXPANSION_READY, RESEARCH_AND_QUESTION_GENERATION_ONLY. _Reason codes and errors:_ context-required, bounded-affected-domains-required, bounded-changed-primitives-required, bounded-ideation-generator-keys-required, bounded-max-lenses-required, seed-required, missing-uberbond (+4 more).
+- `buildMissingUberBondLedger({ desiredCapabilities, currentCapabilities, blindSpots, externalBlockers })` (line 155): Lists wanted abilities that are not in the current list. _Answers:_ MISSING_UBERBOND_LEDGER_INVALID, MISSING_OR_UNVERIFIED, MISSING_UBERBOND_LEDGER_READY. _Reason codes and errors:_ bounded-string-lists-required.
+- `buildTheoryEcology({ question, theories })` (line 166): Keeps several competing theories with their predictions and ways to fail. _Answers:_ THEORY_ECOLOGY_INVALID, COMPETING_HYPOTHESIS, THEORY_ECOLOGY_READY, THEORY_MEMBERSHIP_IS_NOT_TRUTH. _Reason codes and errors:_ question-and-2-to-64-theories-required, valid-unique-theories-required.
+- `scorePossibilityDerivative({ options })` (line 184): Ranks options by how much they open, with a simple formula. _Answers:_ POSSIBILITY_DERIVATIVE_INVALID, POSSIBILITY_DERIVATIVE_SCORED, HEURISTIC_FOR_SEARCH_PRIORITY_NOT_A_VALUE_FUNCTION_OR_CHOICE, HIGH_SCORE_DOES_NOT_AUTHORIZE_ACTION_OR_PROVE_GOOD_LIFE_VALUE. _Reason codes and errors:_ bounded-options-required, valid-option-fields-required.
+- `rankBottleneckGradient({ constraints })` (line 202): Ranks limits by what removing them would unlock for the effort. _Answers:_ BOTTLENECK_GRADIENT_INVALID, BOTTLENECK_GRADIENT_RANKED. _Reason codes and errors:_ bounded-constraints-required, valid-constraint-fields-required.
+- `buildMysteryPreservationContract({ protectedDomains })` (line 219): Records areas the founder does not want modeled, predicted or spoiled. _Answers:_ MYSTERY_PRESERVATION_INVALID, MYSTERY_PRESERVATION_READY, FOUNDER_DECLARED. _Reason codes and errors:_ bounded-protected-domains-required, valid-domain-and-mode-required.
 - Inner helpers: `lens`, `envelope`, `cleanText`, `cleanList`, `boundedInt`, `boundedNumber`.
 
 ## [`src/sovereign-privacy-firewall.mjs`](../../src/sovereign-privacy-firewall.mjs)
@@ -27,10 +29,12 @@ Classifies sovereign disclosures and blocks private content in external messages
 
 _65 lines · runs in the server or worker · tested by sovereign-privacy-firewall.test.mjs_
 
+Stops private founder material leaving in a message.
+
 - `SOVEREIGN_PRIVACY_FIREWALL_VERSION` (line 3) = "uberbond.sovereign-privacy-firewall.v1".
 - `externalArtifactSha256(message)` (line 8): In code: `crypto.createHash('sha256').update(artifactText(message)).digest('hex');`
 - `classifySovereignDisclosure(message)` (line 18): Sorts into a class: sovereign disclosure. In code: `const haystack = artifactText(message); return CLASSIFIERS.filter(([, pattern]) => pattern.test(haystack)).map(([classification]) => classification)`
-- `evaluateSovereignPrivacyFirewall({ message, declassificationReceipt })` (line 31): Judges sovereign privacy firewall. _Answers:_ ALLOW_NO_PRIVATE_DISCLOSURE, ALLOW_EXACT_DECLASSIFIED_ARTIFACT, DENY_PRIVATE_SOVEREIGN_DISCLOSURE. _Reason codes and errors:_ sovereign-private-material-requires-exact-recipient-bound-artifact-bound-declas….
+- `evaluateSovereignPrivacyFirewall({ message, declassificationReceipt })` (line 31): Allows clean messages, allows an exact released one, and refuses other private content. _Answers:_ ALLOW_NO_PRIVATE_DISCLOSURE, ALLOW_EXACT_DECLASSIFIED_ARTIFACT, DENY_PRIVATE_SOVEREIGN_DISCLOSURE. _Reason codes and errors:_ sovereign-private-material-requires-exact-recipient-bound-artifact-bound-declas….
 - `assertSovereignPrivacyForExternalMessage(message)` (line 57): Insists on sovereign privacy for external message.
 - Inner helpers: `normalize`, `normalizeRecipient`, `artifactText`, `validDeclassificationReceipt`.
 
@@ -126,8 +130,10 @@ Module authorizing suppression of a context event with privacy checks and effect
 
 _26 lines · runs from a command_
 
+Command side of hiding an event.
+
 - `SOVEREIGN_CONTEXT_AUTH_VERSION` (line 8) = "sovereign-context-authorize-suppression-1.0.0".
-- `authorizeContextSuppression({ authorizationRoot, targetEventId, confirmation, issuedAt })` (line 14): _Answers:_ CONTEXT_SUPPRESSION_AUTHORIZED. _Reason codes and errors:_ exact-founder-suppression-confirmation-required, founder-authorization-root-required, founder-authorization-compilation-failed. _Uses:_ compileFounderContextAuthorization.
+- `authorizeContextSuppression({ authorizationRoot, targetEventId, confirmation, issuedAt })` (line 14): Needs an exact confirmation phrase and writes the permission file. _Answers:_ CONTEXT_SUPPRESSION_AUTHORIZED. _Reason codes and errors:_ exact-founder-suppression-confirmation-required, founder-authorization-root-required, founder-authorization-compilation-failed. _Uses:_ compileFounderContextAuthorization.
 - Inner helpers: `zeroEffects`, `fail`, `atomicJson`.
 
 ## [`scripts/sovereign-initiative-selection-runtime.mjs`](../../scripts/sovereign-initiative-selection-runtime.mjs)
@@ -136,8 +142,10 @@ Runtime selecting north-star initiatives with context mount and finite-completio
 
 _73 lines · runs from a command_
 
+Picks a next mission on a host without a new prompt.
+
 - `SOVEREIGN_INITIATIVE_RUNTIME_VERSION` (line 13) = "uberbond.sovereign-initiative-runtime.v1.2".
-- `runSovereignInitiativeRuntime({ env, now })` (line 41): Runs sovereign initiative runtime. _Answers:_ NORTH_STAR_INITIATIVE_DEFERRED_TO_FINITE_ENGINEERING, NORTH_STAR_INITIATIVE_CYCLE_READY, PASS, NORTH_STAR_INITIATIVE_ADVANCED_WITHOUT_NEW_PROMPT, NORTH_STAR_INITIATIVE_SELECTED. _Reason codes and errors:_ exact-source-commit-required, verified-context-mount-required, isolated-worker, verified-context-projection-required, mission-receipt-admission-refused, unsafe-existing-runtime-state-file, prepared-node-modules-required (+3 more). _Uses:_ mountSovereignContext, compileContextProjection, compileNorthStarInitiativeCycle, compileInitiativeExecutionReceipt. _Touches:_ files (writes); settings (UBERBOND_CONTROL_DIR, UBERBOND_CONTEXT_DIR, UBERBOND_CONTEXT_JOURNAL_PATH, UBERBOND_CONTEXT_LAYERED_STORE_PATH, UBERBOND_BRAINSTATE_PATH (+2 more)).
+- `runSovereignInitiativeRuntime({ env, now })` (line 41): Waits for unfinished engineering, mounts context, selects one bounded mission and saves it. _Answers:_ NORTH_STAR_INITIATIVE_DEFERRED_TO_FINITE_ENGINEERING, NORTH_STAR_INITIATIVE_CYCLE_READY, PASS, NORTH_STAR_INITIATIVE_ADVANCED_WITHOUT_NEW_PROMPT, NORTH_STAR_INITIATIVE_SELECTED. _Reason codes and errors:_ exact-source-commit-required, verified-context-mount-required, isolated-worker, verified-context-projection-required, mission-receipt-admission-refused, unsafe-existing-runtime-state-file, prepared-node-modules-required (+3 more). _Uses:_ mountSovereignContext, compileContextProjection, compileNorthStarInitiativeCycle, compileInitiativeExecutionReceipt. _Touches:_ files (writes); settings (UBERBOND_CONTROL_DIR, UBERBOND_CONTEXT_DIR, UBERBOND_CONTEXT_JOURNAL_PATH, UBERBOND_CONTEXT_LAYERED_STORE_PATH, UBERBOND_BRAINSTATE_PATH (+2 more)).
 - Inner helpers: `zeroEffects`, `fail`, `readJson`, `atomicJson`, `exactHead`, `latestFounderIntent`, `safeRoot`, `exactFiniteClosure`.
 
 ## [`scripts/sovereign-relation-doctor.mjs`](../../scripts/sovereign-relation-doctor.mjs)

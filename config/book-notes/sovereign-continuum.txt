@@ -1,0 +1,31 @@
+# src/century-grade-continuity.mjs
+> Plans how private data survives for decades.
+compileCenturyContinuityPlan: Checks assets, copies, key holders and formats and returns a plan.
+verifyCenturyContinuityRehearsal: Checks receipts from a practice restore, key recovery, format change and provider loss.
+# src/context-privacy.mjs
+> Lets the founder hide a remembered event.
+compileFounderContextAuthorization: Makes a fingerprinted permission to hide one event after explicit confirmation.
+verifyFounderContextAuthorization: Checks that permission's content, target and fingerprint.
+compileFounderContextSuppression: Writes the "hide this" entry only with a matching permission.
+applyContextPrivacyView: Returns the journal without the hidden events and directives.
+# src/epistemic-immune-system.mjs
+> Attacks conclusions for bias and names kinds of not knowing.
+classifyUncertainty: Returns risk, uncertainty, deep uncertainty or ignorance from three yes or no answers.
+# src/sovereign-expansion-kernel.mjs
+> Questions and scores for widening a search.
+validateSovereignExpansionKernel: Checks that every lens has a unique name, purpose and two questions.
+buildExpansionEnvelope: Picks a set of question lenses for a context, always including a few required ones.
+buildMissingUberBondLedger: Lists wanted abilities that are not in the current list.
+buildTheoryEcology: Keeps several competing theories with their predictions and ways to fail.
+scorePossibilityDerivative: Ranks options by how much they open, with a simple formula.
+rankBottleneckGradient: Ranks limits by what removing them would unlock for the effort.
+buildMysteryPreservationContract: Records areas the founder does not want modeled, predicted or spoiled.
+# src/sovereign-privacy-firewall.mjs
+> Stops private founder material leaving in a message.
+evaluateSovereignPrivacyFirewall: Allows clean messages, allows an exact released one, and refuses other private content.
+# scripts/sovereign-context-authorize-suppression.mjs
+> Command side of hiding an event.
+authorizeContextSuppression: Needs an exact confirmation phrase and writes the permission file.
+# scripts/sovereign-initiative-selection-runtime.mjs
+> Picks a next mission on a host without a new prompt.
+runSovereignInitiativeRuntime: Waits for unfinished engineering, mounts context, selects one bounded mission and saves it.

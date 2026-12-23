@@ -1,0 +1,71 @@
+# src/benchmark-evidence-ledger.mjs
+> Counts real receipts against the 20 areas.
+summarizeBenchmarkEvidence: Counts only receipts marked observed and not synthetic and lists the missing areas.
+# src/c21-current-head-tribunal.mjs
+> The court for the current code version.
+freezeCurrentHeadCampaign: Freezes a campaign for one exact code version.
+preflightCurrentHeadEvidence: Refuses receipts for another version, without matched budgets, or with reused evidence.
+evaluateCurrentHeadC21: Runs the preflight, then the system-level count, and lists the next areas to prove.
+# src/c21-dimension-evidence-producer.mjs
+> Packs the evidence for one area.
+compileC21DimensionEvidence: Joins a comparison result, a benchmark, a hidden test and a budget into one checked receipt.
+# src/c21-evidence-factory.mjs
+> Defines the 20 areas and audits bundles.
+compileC21EvidenceCampaign: Creates the 20 frozen test cells with task fingerprints.
+auditC21EvidenceBundle: Reports missing areas, reuse and too few verifiers.
+# src/literal-asi-claim-tribunal.mjs
+> The last court for a literal superintelligence claim.
+evaluateLiteralAsiClaim: Refuses unless all 20 areas beat the best human, AI and combined results on outside tasks.
+# src/literal-asi-external-campaign.mjs
+> Writes the requests for outside testing.
+compileLiteralAsiExternalCampaign: Produces 20 request packets; they are requests, not results.
+# src/system-level-asi-evidence.mjs
+> Counts evidenced areas and keeps the status at "not established".
+evaluateSystemLevelAsiEvidence: Validates each area receipt and reports the evidence stage.
+# scripts/c21-breadth-dimension-evaluator.mjs
+> Scores one of the 13 other areas by speed-up.
+evaluateBreadthDimension: Needs identical correct answers, then scores the time difference.
+# scripts/c21-breadth-semantics-a.mjs
+> Small graph puzzles named after areas.
+novel: Finds an ordered path to a goal while avoiding blocked nodes.
+science: Flips one bit in a graph and reports the effect on a target.
+software: Lists what must be rebuilt after one node changes.
+math: Counts the paths to a node.
+strategy: Finds the path with the best total reward.
+forecast: Averages made-up probabilities along the graph.
+worldmodel: Samples some nodes and reports their links and depths.
+# scripts/c21-breadth-semantics-b.mjs
+> More graph puzzles.
+mechanism: Counts the most common shape of links.
+economic: Picks items by value per cost within a budget.
+sparse: Guesses unknown bits by majority of parents.
+acquisition: Lists the missing parts needed for a target.
+recovery: Orders failed nodes so each can be restored.
+tool: Chooses a method label from the size and depth of a target.
+problem: Says whether the goal can be reached from a start.
+# scripts/c21-breadth-workload-core.mjs
+> Builds the random graphs for those puzzles.
+topo: Sorts a graph so that every part comes after what it needs.
+makeBreadthWorkload: Makes one seeded graph and its question numbers.
+# scripts/c21-critical-dimension-evaluator.mjs
+> Scores one of the six critical areas by speed-up.
+evaluateCriticalDimension: Needs three families, correct identical answers and gains in at least two.
+# scripts/c21-critical-workloads.mjs
+> Six graph puzzles for the critical areas.
+makeCriticalWorkload: Makes one seeded graph and questions for an area.
+runCriticalWorkload: Answers them, sorting once if compiled and every time if not.
+# scripts/c21-d1-population.mjs
+> Rebuilds the frozen task set of the first area.
+Rng: A repeatable random number source from a seed.
+u64: Returns the next large random number.
+float: Returns a random fraction.
+int: Returns a whole number in a range.
+choice: Picks one item.
+sample: Picks several different items.
+expandC21D1Population: Rebuilds the tasks and stops if their fingerprint differs.
+# scripts/c21-evidence-doctor.mjs
+> Health check with no real receipts.
+runC21EvidenceDoctor: Builds a campaign and confirms that zero receipts count as zero evidence.
+# scripts/c21-self-improvement-evaluator.mjs
+> Scores the self-improvement area.
+evaluateWholeSystemSelfImprovement: Compares old and new task families under a frozen contract without promoting anything.

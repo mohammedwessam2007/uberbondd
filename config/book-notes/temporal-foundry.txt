@@ -1,0 +1,17 @@
+# src/epoch-branching-evaluator.mjs
+> What would change if a building block were ready or missing.
+evaluateEpochBranchingCandidate: Counts how many of the 890 ideas become reachable under a supposed change.
+compareEpochBranchingCandidates: Ranks several such changes.
+evaluateAncestorAblation: Counts what depends on one building block.
+# src/temporal-foundry.mjs
+> Splits a future ability into functions.
+analyzeFutureCapability: Reports the share of the ability that is available now.
+compileTemporalFoundryRaid: Accepts one building block only if it raises that share.
+# src/timeline-topology-challenge.mjs
+> Records the answer to "is there a shortcut".
+compileTimelineTopologyChallenge: Validates a proposed shortcut or an explained "no shortcut".
+# src/timeline-topology-engine.mjs
+> Studies a plan as a graph of steps.
+analyzeTimelineTopology: Finds the longest chain and the steps worth attacking.
+evaluateWormholeCandidate: Accepts a shortcut only if the goal is unchanged and changes are referenced.
+buildTimelineCannibalismPacket: Lists the top targets with ten search orders.

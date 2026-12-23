@@ -1,0 +1,99 @@
+# src/founder-moonshot-literal-corpus.mjs
+> Loads the 890 ideas and checks their fingerprints.
+loadFounderMoonshotLiteralCorpus: Reads the manifest, the ten idea files and the raw transcript.
+validateFounderMoonshotLiteralCorpus: Refuses unless there are exactly 890 ordered entries in 10 files with matching fingerprints.
+buildFounderMoonshotAtomizationQueue: Splits the valid ideas into batches of 25 for later analysis.
+runFounderMoonshotCorpusDoctor: Loads, validates and builds the queue in one call.
+# src/moonshot-ancestor-verification.mjs
+> Tests three shared building blocks with hostile made-up data.
+verifyTruthEvidenceSubstrate: Checks that invented evidence cannot pass as observed evidence.
+verifyAdversarialTribunal: Checks that two copies of one source do not count as two opinions.
+verifySovereigntyGovernor: Checks that ability does not grant permission and that revoking a permission reaches its children.
+verifyMoonshotInternalAncestorDonors: Passes only if the three checks pass.
+# src/moonshot-batch-reality-program.mjs
+> Makes one empty work shell per idea.
+compileAllMoonshotExecutionPrograms: Needs 890 packets with no internal blockers and marks each as internal work or waiting on the outside world.
+selectNextExecutableProgram: Picks the next internal shell that is not excluded.
+# src/moonshot-canary-compiler.mjs
+> Turns a hand-written first test into a checked packet.
+compileCanaryProgram: Refuses without a claim, a falsifier, a probe, a measurement and the needed evidence.
+compileCanaryWave: Compiles up to 256 packets and orders them by an estimate of how much each would teach.
+# src/moonshot-corpus-compiler.mjs
+> Treats a list of ideas as research objects.
+compileLiteralMoonshotCorpus: Compiles each idea with its source and keeps the rejected ones listed.
+proposeNearDuplicateMoonshots: Suggests pairs with overlapping words and merges nothing.
+compileAncestorResearchFrontier: Orders shared building blocks that can already be tested.
+buildResurrectionIndex: Lists blocked or failed ideas with the conditions for trying again.
+# src/moonshot-evidence-propagation.mjs
+> Attaches results to ideas.
+foldMoonshotEvidence: Adds child results to each idea's record without raising the parent's state.
+summarizeMoonshotEvidence: Counts parents by state and demonstrated or failed children.
+# src/moonshot-experiment-compiler.mjs
+> Defines an experiment before it runs.
+compileMoonshotExperiment: Picks the cheapest informative probe within cost, time and damage limits; grants no permission.
+compileReplicationContract: States how many independent repeats a result needs.
+# src/moonshot-mechanism-market.mjs
+> Combines verified mechanisms into new guesses.
+compileMoonshotMechanismMarket: Passes two or more evidence-bound donors to the GENESIS compiler; every result is a hypothesis.
+selectMechanismHypothesisFrontier: Returns a limited, ordered list of those guesses.
+# src/moonshot-physical-reality-bridge.mjs
+> Describes what a real-world test would need; performs none.
+compileRealityBridgeShellFromPacket: Lists consent, specialist and proof needs for one idea's surface.
+compileRealityProbeContract: Fixes the hypothesis, a rival, the predicted observations and the measurement before acting.
+ingestRealityProbeResult: Records one observation with its verifier; it cannot promote the idea.
+# src/moonshot-portfolio-compiler.mjs
+> Finds what many ideas depend on.
+deriveSharedFutureAncestors: Lists prerequisites shared by at least two ideas across domains.
+findExperimentFrontier: Lists testable items whose prerequisites are already mature.
+compileResearchPackets: Writes research assignments for that list.
+# src/moonshot-reality-compiler.mjs
+> The rules that sort claims by how real they are.
+compileMoonshot: Turns one idea with its claims and unknowns into a research object.
+mapConstraintGenome: Groups limits by type; an empty type means unknown, not free.
+buildDependencyGraph: Orders prerequisites and names what can be tried first.
+classifyMoonshotFeasibility: Marks each claim as plausible, unknown or prohibited from supplied assessments.
+chooseMinimumRealityProbe: Ranks probes by a value-of-information score.
+admitExperiment: Refuses without a measurable outcome and stop rules; outside effects need separate authority.
+evaluatePromotion: Says whether the named evidence would allow a later state, always pending review.
+scoreRealityLeverage: Combines fourteen typed-in scores from 0 to 100 into one number.
+preserveUsefulDescendantsAfterFailure: Keeps the parts of a failed idea that can continue alone.
+# src/moonshot-reality-doctor.mjs
+> Consistency check of the programme files.
+inspectMoonshotRealityProgram: Validates the programme, canaries, registry and child results.
+runMoonshotRealityDoctor: Reads the four files from `config/` and inspects them.
+# src/moonshot-realization-closure.mjs
+> Gives all 890 ideas a packet.
+compileMoonshotRealityPackets: Joins the text, the ledger and the tree for each idea, marked internal or external.
+verifyMoonshotRealizationClosure: Checks that no internal blocker remains and states what was not validated.
+# src/moonshot-realization-factory.mjs
+> Routes each idea by the words in it.
+triageFounderMoonshot: Gives one entry its number, domains, kind, surface and whether testing needs outside permission.
+buildMoonshotRealizationLedger: Triages exactly 890 entries and counts them.
+buildSharedAncestorDemand: Counts how many ideas need each shared building block.
+selectInternalRealizationFrontier: Picks a limited list of ideas that need no outside permission.
+# src/moonshot-replication-network.mjs
+> Rules for repeating a result.
+compileReplicationProtocol: Fixes the measures and the number of independent repeats.
+evaluateReplicationNetwork: Counts only independent implementations and keeps contradictions.
+compileReplicationFrontier: Orders experiments that others depend on and that lack repeats.
+# src/moonshot-simulation-ecology.mjs
+> A small rule-based simulator.
+compileDeclarativeWorld: Checks a made-up world with a start state, actions and end conditions.
+compileDeclarativePolicy: Checks a list of "if this then that action" rules.
+runDeclarativeSimulation: Runs one policy in one world for a limited number of steps.
+compileSimulationEcology: Runs many policies across many worlds and keeps counterexamples.
+perturbWorldInitialState: Makes copies of a world with slightly changed starting values.
+# src/moonshot-source-atomization.mjs
+> Cuts the original text into numbered pieces.
+atomizeMoonshotLiteralSource: Splits one idea's text into source sentences with identifiers.
+compileInternalMoonshotAtomizationLayer: Does this for every internal idea and derives no claim.
+admitDerivedClaim: Accepts a written claim only with source pieces, a rival, a falsifier, a baseline and a measurement.
+# src/moonshot-substrate-mesh.mjs
+> Says which energy, computer and model could serve each idea.
+compileMoonshotSubstrateMesh: Makes a route for all 890; a route is not an implementation.
+compileMoonshotExecutionWave: Picks up to 64 internal items to work on next.
+# src/moonshot-technology-tree-compiler.mjs
+> Links ideas to building blocks.
+classifyAncestorReadiness: Reads a block's status text and says ready, to verify, to build or externally blocked.
+compileMoonshotTechnologyTree: Builds one node per idea with its blockers.
+diffTechnologyTree: Lists ideas whose reachability changed between two trees.

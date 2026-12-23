@@ -1,0 +1,26 @@
+# src/billion-capability-universe.mjs
+> A target table for collecting outside abilities.
+buildBillionCapabilityUniversePlan: States the targets and object types; it counts nothing.
+summarizeHarvestProgress: Compares reported counts with the targets.
+# src/million-branch-ideation-compat.mjs
+> 1,000 question templates from areas and operators.
+validateMillionBranchIdeationGenome: Checks that there are exactly 1,000 unique templates.
+buildIdeationActivationPlan: Picks the templates that match a context within a budget.
+projectIdeationBranching: Multiplies out how many candidates the settings would produce.
+# src/million-branch-ideation-genome.mjs
+> Public entry to the same generator.
+compileMillionBranchIdeationGenome: Calls the generator without any private founder data.
+# src/million-wormhole-compiled-prior.mjs
+> The top candidates without scanning everything.
+compileTopMillionWormholePriors: Builds all top-score candidates and returns the first few.
+compileTopMillionWormholePriorsEarlyExit: Returns the same first few and stops early.
+# src/million-wormhole-tournament.mjs
+> Scores blocks of candidates.
+compileMillionWormholeShard: Scores 256 candidates with fixed bonuses and keeps the best.
+intelligenceDensity: Divides a claimed gain by compute, money, time, founder minutes and risk.
+compileRecursiveWormholeRound: Runs one shard and names the next without promoting anything.
+# src/million-wormhole-universe.mjs
+> Numbers for the combinations.
+decodeMillionWormholeIndex: Turns a number into five choices.
+encodeMillionWormholeIndex: Turns five choices into a number.
+renderMillionWormholeCandidate: Writes the choices out in words.

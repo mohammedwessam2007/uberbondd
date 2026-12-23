@@ -28,12 +28,13 @@ Nothing. It would take a team years.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 2.2k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 500 |
+| [code-1.md](code-1.md) | every function explained | 2.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 22 functions and constants, 10 are explained in words, 12 only by facts read from the code (what they answer, refuse and touch).
+Of 22 functions and constants, 22 are explained in words.
 
 ## Connections
 

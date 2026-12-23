@@ -1,0 +1,86 @@
+# src/capability-graph.mjs
+> A hand-written list of 73 abilities with a status for each.
+capabilityGraphSummary: Counts the list by status.
+# src/current-reality-freeze.mjs
+> Finds which generated truth files were made from older code.
+extractPresentTenseMainClaims: Pulls the commit numbers that the handoff file claims to be current.
+classifyGeneratedArtifact: Says whether a generated file names a commit and whether the source changed since.
+compileCurrentRealityFreeze: Combines git state, handoff, readiness, coverage and orchestrator files into one dated picture, and refuses without a valid commit.
+# src/current-truth-reference-integrity.mjs
+> Adds a check that every cited file really is in the repository.
+bindReferenceIntegrityToTruthReceipt: Refuses the receipt if references are broken, and otherwise attaches the reference check to it.
+verifyCurrentTruthRegenerationWithReferenceIntegrity: Runs the reference check first and then the normal regeneration check.
+# src/current-truth-regeneration.mjs
+> Checks that regenerated truth files belong to exactly this commit.
+verifyCurrentTruthRegeneration: Needs three generators to succeed, matching commits, correct row counts and digests, and no unexpected changed file.
+# src/organ-callability-inventory.mjs
+> States for each named layer whether it can be called.
+compileOrganCallabilityInventory: Marks each layer missing, only in source, gated, callable but never seen, or seen running.
+# src/readiness-reachability-conservation.mjs
+> Arithmetic check of the reachability counts.
+verifyReachabilityConservation: Refuses if the four reach classes do not add up to the number of modules.
+# src/runtime-proof-ingestion.mjs
+> Reads receipts that a real host produced.
+validateRestartRecoveryRuntimeEvidence: Accepts a restart-recovery receipt only if it is intact and made for the expected commit.
+validateSourceRepositoryHostRuntimeEvidence: The same check for a receipt from a repository host.
+validateWebRuntimeHostRuntimeEvidence: The same check for a receipt from a web host.
+loadRestartRecoveryRuntimeEvidence: Reads the restart receipt from a file path and validates it.
+loadSourceRepositoryHostRuntimeEvidence: Reads and validates the repository host receipt.
+loadWebRuntimeHostRuntimeEvidence: Reads and validates the web host receipt.
+# src/sovereign-coverage-denominator.mjs
+> Checks that no concept was lost.
+verifyCoverageDenominatorConservation: Requires extracted concepts to equal rows plus merged aliases, and every row to have a known state.
+# src/system-health-matrix.mjs
+> Turns database counts into one health answer.
+compileSystemHealthMatrix: Says degraded if a job is dead-lettered, a sender is paused, payment messages wait with no worker or too long, or database connections reach 90%.
+# src/system-health-repository.mjs
+> The database queries behind the health answer.
+readSystemHealthInputs: Reads counts of senders, hourly sends, jobs, routes, connections and unprocessed payment messages, without customer data.
+# scripts/current-reality-freeze.mjs
+> Command that builds the dated picture.
+buildCurrentRealityFreeze: Reads the handoff, readiness, coverage and orchestrator files and git, and compiles the freeze.
+# scripts/current-truth-regeneration.mjs
+> Command that regenerates and verifies.
+executeCurrentTruthRegeneration: Refuses dirty inputs, runs the three generator scripts and verifies the result.
+# scripts/frontier-surface-doctor.mjs
+> Import check for planning modules.
+inspectFrontierSurface: Reports whether each listed module loads and exports functions.
+# scripts/governance-organ-doctor.mjs
+> Import check for the rule modules.
+inspectGovernanceOrgans: Counts exports and version names of each rule module without calling it.
+# scripts/organism-foundations-doctor.mjs
+> Import check for foundation modules.
+compileOrganismFoundationsDoctor: Lists eight foundations with their version names.
+# scripts/overnight-foundations-doctor.mjs
+> Import check for modules built overnight.
+inspectOvernightFoundations: Reports whether each module loads and which names it exports.
+# scripts/sovereign-coverage-matrix.mjs
+> Command that builds the concept table.
+extractConcepts: Reads concept names from the declared North Star files and reports missing files.
+repoIndex: Lists source, script, API and skill files with their tests and reach class.
+# scripts/sovereign-coverage-terminal-closure.mjs
+> The fuller version of the concept table with extra declared lists.
+compileTerminalCoverage: Compiles the matrix with the implementation, law and external-block lists and checks state honesty.
+writeTerminalCoverage: Writes that matrix into `artifacts/sovereign/`.
+# scripts/uber-sovereign-expansion-doctor.mjs
+> Smoke test of five planning and boundary modules.
+runUberSovereignExpansionDoctor: Calls them with synthetic inputs and checks that none claims authority.
+# scripts/v7-artifact-index.mjs
+> Lists the 31 files a September contract asked for.
+main: Marks each as generated, covered elsewhere or absent and writes the index.
+# scripts/v7-claim-evidence-registry.mjs
+> Checks claims that files make about themselves.
+main: Reports for each claim whether its evidence was made on the current code.
+# scripts/v7-frontier-artifacts.mjs
+> Generates six planning files from one computation.
+buildBaselines: Collects numbers, marking each as measured now or copied from an older run.
+main: Reads the gap list and writes baselines, task graph, effort split, checkpoint and state.
+# scripts/v7-gap-ledger.mjs
+> A gap list whose statuses come from checks.
+main: Runs each gap's own check and writes the result.
+# scripts/v7-live-truth.mjs
+> Snapshot of git, rules and deployment evidence.
+main: Writes what can be measured locally and names what was not measured.
+# scripts/v7-proof-obligations.mjs
+> Asks what kind of proof each written rule would need.
+main: Counts rules already guarded by a test that breaks them, and rules code can never prove.

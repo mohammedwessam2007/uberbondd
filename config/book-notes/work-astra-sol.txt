@@ -1,0 +1,58 @@
+# .nous/causal_kernel.py
+> Maps the code, cuts short context slices and writes the NOUS.lock checkpoint.
+git: Runs one git command and returns its text.
+files: Lists tracked and new files, without links and without the lock file.
+digest: Returns the SHA-256 fingerprint of some bytes.
+merkle: Combines fingerprints in pairs until one remains.
+root: Returns one fingerprint for the whole working tree.
+save: Writes a file safely by first writing a temporary one.
+load: Reads a JSON file or returns a default.
+clip: Cuts text to a number of bytes.
+fingerprint: Fingerprints the shape of a Python syntax node.
+javascript: Sends JavaScript files to the Node parser and returns its findings.
+shadow: Updates the map of functions, their calls and assertions, reusing unchanged files.
+cone: Picks a few related functions for a query within a small size limit.
+rank: Scores how well one function matches the query words.
+js_reflex: Passes one rewrite request to the Node helper.
+replay: Previews or applies stored expression rewrites to a file.
+Rewrite: Replaces Python expressions whose shape matches a stored rule.
+distill: Saves reviewed rewrites and failure patterns and regenerates NOUS.lock.
+compact: Shortens a long list to a preview plus its count and fingerprint.
+# .nous/gauntlet.py
+> Checks changed code for lazy edits and runs small proofs and stress tests.
+changes: Collects the added or changed lines of each source file.
+violations: Reports blocked words, empty handlers, syntax errors and learned bad shapes.
+record: Saves only the offending marker so it can be blocked next time.
+find: Finds the group an expression belongs to.
+merge: Joins two groups of equal expressions.
+add: Records an expression and its parts.
+simplify: Applies a few safe algebra rules to suggest a shorter expression.
+schedule: Makes a random list of repeated, reordered write events.
+reduce_events: Computes the latest value with one of four methods, one of them deliberately wrong.
+chaos: Looks for a schedule where a method fails and shrinks it to a short example.
+proof: Checks that a generated range function is bound to its plan and correct for all safe integers.
+mutants: Makes copies of the code with one small change each.
+mutate: Runs the tests against every changed copy and lists the ones that survive.
+main: Runs the chosen checks and returns 0, 1 or 2.
+# .nous/hole_compiler.py
+> Turns a plan into small checked JavaScript functions.
+validate: Refuses an empty or badly ordered plan.
+bounds: Reads and checks the lower and upper limit of one atom.
+atom: Writes the code of one function with its assertions.
+build: Writes the module, its tests, the plan and the solutions.
+# .nous/offline.py
+> Runs a command with network access blocked.
+isolate: Installs a Linux filter that refuses new sockets and connections.
+# .nous/oracle.py
+> Routing decisions, offline unless a provider is named.
+decisions: Asks a named provider typed questions and falls back to offline on any error.
+probes: Builds 1,000 standard questions from three word lists.
+radar: Scores a task and chooses the direct path or the deep path.
+arena: Compares three methods on 600 made-up event lists and picks a correct one.
+chunks: Splits changed lines into pieces of about ten lines.
+sieve: Seals pieces that were proven and covered and lists the rest.
+grade: Returns nothing for a sealed piece, or a short note about the problem.
+# .nous/worktree_dialectic.py
+> Races two candidate plans in separate copies of the repository.
+run: Rebuilds one candidate in its copy and runs the checks on it.
+race: Checks both candidates, joins the compatible atoms and checks the result.

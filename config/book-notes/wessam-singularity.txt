@@ -1,0 +1,6 @@
+# src/wessam-continuity.mjs
+> Portable descriptions of the founder's state.
+compileWessamState: Writes a state record with fingerprints and removed devices and providers.
+compileRecoveryCapsule: Makes a restore ticket with fingerprints only.
+compileExternalTaskPacket: Selects the requested, allowed items for an outside helper.
+verifyRestoredWessamState: Checks that a restored copy did not drift or gain rights.

@@ -4,6 +4,40 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/organism-foundations-doctor.mjs`](../../scripts/organism-foundations-doctor.mjs)
+
+Zero-effect doctor importing overnight organism foundation modules and exposing their version identities to make them reachable. **For:** reachability for overnight foundation organs.
+
+> Zero-effect operator doctor for the overnight organism foundations. These modules are intentionally not production request-path dependencies, but leaving them reachable only from tests makes implemented organs look dead to the repository reachability ratchet. This operator imports the actual modules and exposes only their version/policy identities. It performs no network I/O, provider call, repository mutation, customer action or business effect.
+
+_52 lines · runs from a command · `npm run organism:doctor` · tested by organism-foundations-doctor.test.mjs_
+
+Import check for foundation modules.
+
+- `ORGANISM_FOUNDATIONS_DOCTOR_VERSION` (line 22) = "uberbond.organism-foundations-doctor.v1".
+- `compileOrganismFoundationsDoctor()` (line 24): Lists eight foundations with their version names. _Answers:_ ORGANISM_FOUNDATIONS_OPERATOR_REACHABLE, GLOBAL_CAPABILITY_ASSIMILATION, OWNER_UI_TRUTH_BOUNDARY, REVIEW_ONLY_UI_EVOLUTION, LAWFUL_COMPUTE_CAPACITY_TRUTH, LIFETIME_CONTEXT_VIRTUALIZATION, OBJECTIVE_SEARCH_AND_RECOVERY (+2 more). _Uses:_ WESSAM_ROOT_IDENTITY.
+
+## [`scripts/overnight-foundations-doctor.mjs`](../../scripts/overnight-foundations-doctor.mjs)
+
+Zero-effect operator inspection of overnight foundation modules (world harvester, UI evolution, compute capacity, lifetime memory, metabolism). **For:** make overnight foundation organs inspectable.
+
+> Zero-effect operator reachability for the overnight organism foundations. These modules are intentionally inspectable from an operator entry point even when they are not appropriate production entry points. Importing them here is not activation, authority, provider callability, customer truth, or promotion.
+
+_69 lines · runs from a command_
+
+Import check for modules built overnight.
+
+- `OVERNIGHT_FOUNDATION_DOCTOR_SCHEMA` (line 16) = "uberbond.overnight-foundations-doctor.v1".
+- `inspectOvernightFoundations()` (line 40): Reports whether each module loads and which names it exports. _Answers:_ OVERNIGHT_FOUNDATION_OPERATOR_SURFACES_LOADABLE, OVERNIGHT_FOUNDATION_OPERATOR_SURFACE_BLOCKED.
+
+## [`scripts/reachability-report.mjs`](../../scripts/reachability-report.mjs)
+
+Emits reachability report receipt: src modules reachable from production, operator scripts only, or no entry point. **For:** measure dead versus wired modules.
+
+_19 lines · runs from a command_
+
+- When run: _Uses:_ measureReachability.
+
 ## [`scripts/sovereign-coverage-matrix.mjs`](../../scripts/sovereign-coverage-matrix.mjs)
 
 Script extracting every concept from declared canonical North Star sources into a coverage matrix; verify fails if a source is missing. **For:** Denominator for the no-drop coverage of terminal concepts.
@@ -12,8 +46,10 @@ Script extracting every concept from declared canonical North Star sources into 
 
 _301 lines · runs from a command · `npm run sovereign:coverage` · tested by sovereign-coverage-denominator-reference-semantics.test.mjs, sovereign-coverage-source-semantics.test.mjs, sovereign-coverage-test-classification.test.mjs_
 
-- `extractConcepts()` (line 144): Extracts concepts. _Gives back:_ concepts, missingSources. _Touches:_ files (reads).
-- `repoIndex()` (line 181): _Gives back:_ sourceFiles, testFiles, operatorReachable, founderInteractiveReachable. _Uses:_ reachableFromEntryPoints. _Touches:_ files (reads).
+Command that builds the concept table.
+
+- `extractConcepts()` (line 144): Reads concept names from the declared North Star files and reports missing files. _Gives back:_ concepts, missingSources. _Touches:_ files (reads).
+- `repoIndex()` (line 181): Lists source, script, API and skill files with their tests and reach class. _Gives back:_ sourceFiles, testFiles, operatorReachable, founderInteractiveReachable. _Uses:_ reachableFromEntryPoints. _Touches:_ files (reads).
 - Inner helpers: `walkFiles`, `conceptName`, `main`.
 
 ## [`scripts/sovereign-coverage-terminal-closure.mjs`](../../scripts/sovereign-coverage-terminal-closure.mjs)
@@ -22,9 +58,11 @@ Module normalizing short reference surfaces and compiling terminal coverage from
 
 _75 lines · runs from a command · tested by coverage-short-reference-surfaces.test.mjs_
 
+The fuller version of the concept table with extra declared lists.
+
 - `normalizeShortReferenceSurfaces(matrix)` (line 23): A short canonical reference such as TGI can intentionally have zero distinctive filename tokens. That is not an unknown implementation state: REFERENCE_SURFACE canon explicitly means a mechanism/vendor/runtime reference that UberBond must keep discoverable without pretending it is vendored or installed. Normalize only the exact no-evidence shape. Any source/test hit, any other class, or any other UNKNOWN remains unt… _Answers:_ REFERENCE_ONLY_BY_CANON.
-- `compileTerminalCoverage()` (line 47): Builds terminal coverage. _Answers:_ COVERAGE_SOURCE_MISSING, COVERAGE_TERMINAL_MANIFEST_UNREADABLE, COVERAGE_ENFORCEMENT_UNREADABLE, COVERAGE_EXTERNAL_GATES_UNREADABLE, COVERAGE_STATE_EVIDENCE_INTEGRITY_REFUSED. _Reason codes and errors:_ rev-parse. _Uses:_ extractConcepts, repoIndex, compileCoverageMatrix, verifyCoverageStateEvidenceIntegrity. _Touches:_ another program.
-- `writeTerminalCoverage()` (line 66): Writes terminal coverage. _Gives back:_ ok, status, counts, stateEvidenceIntegrity, output, businessEffectAuthority. _Touches:_ files (writes).
+- `compileTerminalCoverage()` (line 47): Compiles the matrix with the implementation, law and external-block lists and checks state honesty. _Answers:_ COVERAGE_SOURCE_MISSING, COVERAGE_TERMINAL_MANIFEST_UNREADABLE, COVERAGE_ENFORCEMENT_UNREADABLE, COVERAGE_EXTERNAL_GATES_UNREADABLE, COVERAGE_STATE_EVIDENCE_INTEGRITY_REFUSED. _Reason codes and errors:_ rev-parse. _Uses:_ extractConcepts, repoIndex, compileCoverageMatrix, verifyCoverageStateEvidenceIntegrity. _Touches:_ another program.
+- `writeTerminalCoverage()` (line 66): Writes that matrix into `artifacts/sovereign/`. _Gives back:_ ok, status, counts, stateEvidenceIntegrity, output, businessEffectAuthority. _Touches:_ files (writes).
 - Inner helpers: `readEntries`.
 
 ## [`scripts/sovereign-cut-set-audit.mjs`](../../scripts/sovereign-cut-set-audit.mjs)
@@ -76,8 +114,10 @@ Doctor for Uber sovereign expansion running genesis orchestrator and evidence la
 
 _34 lines · runs from a command_
 
+Smoke test of five planning and boundary modules.
+
 - `UBER_SOVEREIGN_EXPANSION_DOCTOR_VERSION` (line 10) = "uberbond.uber-sovereign-expansion-doctor.v1.2".
-- `runUberSovereignExpansionDoctor()` (line 12): Runs uber sovereign expansion doctor. _Answers:_ UBER_SOVEREIGN_EXPANSION_SOURCE_DOCTOR, LOCAL_PLAN, GENERAL_INFORMATION, CHAT_SPEC_GOAL. _Reason codes and errors:_ doctor:synthetic-suite. _Uses:_ compileUberGenesisMission, compileKilimanjaroEvidence, evaluateExternalRealityActionBoundary, compileHealthRecommendationBoundary, compileRepositoryMemoryIngestion.
+- `runUberSovereignExpansionDoctor()` (line 12): Calls them with synthetic inputs and checks that none claims authority. _Answers:_ UBER_SOVEREIGN_EXPANSION_SOURCE_DOCTOR, LOCAL_PLAN, GENERAL_INFORMATION, CHAT_SPEC_GOAL. _Reason codes and errors:_ doctor:synthetic-suite. _Uses:_ compileUberGenesisMission, compileKilimanjaroEvidence, evaluateExternalRealityActionBoundary, compileHealthRecommendationBoundary, compileRepositoryMemoryIngestion.
 
 ## [`scripts/v7-artifact-index.mjs`](../../scripts/v7-artifact-index.mjs)
 
@@ -87,8 +127,10 @@ Maps each of 31 artifacts named by the V7 contract to generated, covered-by-exis
 
 _128 lines · runs from a command · tested by v7-generator-falsification.test.mjs_
 
+Lists the 31 files a September contract asked for.
+
 - `absenceReasonFor(spec)` (line 22): In code: `spec.absenceReason ?? 'UNCLASSIFIED';`
-- `main()` (line 59): _Answers:_ GENERATED, COVERED_BY_EXISTING_ARTIFACT, ABSENT, GENERATOR_DECLARED_NOT_YET_RUN, COVER_DECLARED_BUT_MISSING. _Touches:_ files (writes); another program.
+- `main()` (line 59): Marks each as generated, covered elsewhere or absent and writes the index. _Answers:_ GENERATED, COVERED_BY_EXISTING_ARTIFACT, ABSENT, GENERATOR_DECLARED_NOT_YET_RUN, COVER_DECLARED_BUT_MISSING. _Touches:_ files (writes); another program.
 - Inner helpers: `has`.
 
 ## [`scripts/v7-claim-evidence-registry.mjs`](../../scripts/v7-claim-evidence-registry.mjs)
@@ -99,7 +141,9 @@ Lists claims repository artifacts make about itself and checks whether backing e
 
 _196 lines · runs from a command · tested by v7-proof-and-claims.test.mjs_
 
-- `main()` (line 138): _Answers:_ ARTIFACT_MISSING, NOT_HEAD_BOUND, EXACT_HEAD, STALE_AGAINST_CURRENT_HEAD. _Touches:_ files (writes); another program.
+Checks claims that files make about themselves.
+
+- `main()` (line 138): Reports for each claim whether its evidence was made on the current code. _Answers:_ ARTIFACT_MISSING, NOT_HEAD_BOUND, EXACT_HEAD, STALE_AGAINST_CURRENT_HEAD. _Touches:_ files (writes); another program.
 - Inner helpers: `readJson`, `sourceChangedSince` (Whether an artifact produced at 'sha' still describes this tree. Comparing against HEAD alone is unsatisfiable: committing the ar…).
 
 ## [`scripts/v7-frontier-artifacts.mjs`](../../scripts/v7-frontier-artifacts.mjs)
@@ -110,9 +154,11 @@ Generates six V7 frontier artifacts (baselines, evaluation epoch, mission DAG, r
 
 _222 lines · runs from a command_
 
-- `buildBaselines(sourceSha, now)` (line 44): Builds baselines. _Gives back:_ freshnessPolicy, evidencePointers, entries, contradictions, uncertainty, boundary. _Reason codes and errors:_ test:deterministic. _Uses:_ baselineEntry, baselineContradictions.
+Generates six planning files from one computation.
+
+- `buildBaselines(sourceSha, now)` (line 44): Collects numbers, marking each as measured now or copied from an older run. _Gives back:_ freshnessPolicy, evidencePointers, entries, contradictions, uncertainty, boundary. _Reason codes and errors:_ test:deterministic. _Uses:_ baselineEntry, baselineContradictions.
 - `buildEpoch(sourceSha, baselines, previous)` (line 80): Builds epoch. _Answers:_ FIRST_EPOCH__NO_COMPARISON_POSSIBLE, NO_MEASURED_CHANGE, CHANGE_MEASURED__TOO_FEW_EPOCHS_FOR_A_TREND.
-- `main()` (line 168): _Reason codes and errors:_ test:deterministic. _Uses:_ buildMissionDag, allocateEffort.
+- `main()` (line 168): Reads the gap list and writes baselines, task graph, effort split, checkpoint and state. _Reason codes and errors:_ test:deterministic. _Uses:_ buildMissionDag, allocateEffort.
 - Inner helpers: `readJson`, `has`, `sh`, `write`, `envelope`, `buildCheckpoint`, `buildFinalState`.
 
 ## [`scripts/v7-gap-ledger.mjs`](../../scripts/v7-gap-ledger.mjs)
@@ -123,7 +169,9 @@ Recomputes the V7 gap ledger from source; each gap owns a check, including stran
 
 _369 lines · runs from a command_
 
-- `main()` (line 327): _Uses:_ evaluateGap, summarizeGaps. _Touches:_ files (writes).
+A gap list whose statuses come from checks.
+
+- `main()` (line 327): Runs each gap's own check and writes the result. _Uses:_ evaluateGap, summarizeGaps. _Touches:_ files (writes).
 - Inner helpers: `read`, `readJson`, `has`, `sh`.
 
 ## [`scripts/v7-live-truth.mjs`](../../scripts/v7-live-truth.mjs)
@@ -134,7 +182,9 @@ Phase 0 live truth recovery reading git, doctors and artifacts, recording unobse
 
 _141 lines · runs from a command_
 
-- `main()` (line 106): _Touches:_ files (writes).
+Snapshot of git, rules and deployment evidence.
+
+- `main()` (line 106): Writes what can be measured locally and names what was not measured. _Touches:_ files (writes).
 - Inner helpers: `sh`, `shCapture` (The V9 materializer exits non-zero by design on an incomplete carrier, and its report is on stdout. Discarding stdout on a non-ze…), `readJson`, `gitTruth`, `canonTruth`, `deploymentTruth`, `canonicalV9Truth`.
 
 ## [`scripts/v7-proof-obligations.mjs`](../../scripts/v7-proof-obligations.mjs)
@@ -145,5 +195,7 @@ Classifies each constitutional rule by what kind of evidence could settle it ver
 
 _127 lines · runs from a command · tested by v7-proof-and-claims.test.mjs_
 
+Asks what kind of proof each written rule would need.
+
 - `classify(row)` (line 49): Classify (6 lines, pure calculation).
-- `main()` (line 56): _Gives back:_ id, provenance, class, authorityClass, obligationKind, dischargeableBy, discharged, mutationGuards, testsMentioning. _Touches:_ files (writes); another program.
+- `main()` (line 56): Counts rules already guarded by a test that breaks them, and rules code can never prove. _Gives back:_ id, provenance, class, authorityClass, obligationKind, dischargeableBy, discharged, mutationGuards, testsMentioning. _Touches:_ files (writes); another program.

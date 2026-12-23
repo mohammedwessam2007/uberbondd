@@ -1,0 +1,41 @@
+# src/apotheosis-agent-mesh-runtime.mjs
+> Connects work orders to the agent mesh.
+compileApotheosisNativeDispatch: Joins a verified task, a chosen worker and a work order; it sends nothing yet.
+runApotheosisWorkerMission: Hands a ready dispatch to the mesh with no authority and marks the result as needing independent check.
+compileApotheosisNativeContinuation: Saves a handoff from a checkpoint.
+reconcileApotheosisWorkerResume: Checks a later worker or unattended receipt against the handoff.
+# src/apotheosis-final-orchestrator.mjs
+> Adds stricter checks on top: fresh evidence and sealed task sets.
+verifyFreshIndependentApotheosisEvidence: Accepts only a recent receipt for the same source by an independent checker.
+sealApotheosisPopulation: Fingerprints a fixed set of test tasks before comparing.
+verifyApotheosisPopulationSeal: Checks that the task set was not changed.
+selectApotheosisContextArmAssured: Chooses the context option using only verified evidence.
+compileApotheosisFinalDispatch: Builds the final dispatch after rechecking the task and evidence; it performs no send.
+evaluateApotheosisDownrouteAssured: Tests a cheaper model on the sealed tasks.
+compareApotheosisArmsAssured: Compares ways of organizing work under one registered protocol.
+admitApotheosisPolicyAssured: Makes a change proposal only after comparison, rollback practice and independent approval.
+classifyApotheosisContinuityAssured: States how far a handoff was proven to continue.
+verifyApotheosisGate4RelayReceipt: Accepts a real run only for the exact source, task and test command.
+compileApotheosisImplementationStatus: Reports the three code gates and the missing evidence gate.
+# src/apotheosis-orchestration-runtime.mjs
+> Work orders, model choice and handoffs.
+compileApotheosisWorkerPacket: Writes one bounded work order with no authority.
+evaluateWorkerPacketOutcome: Accepts an observed result that matches the order and was not self-approved.
+selectApotheosisContextPolicy: Picks the leanest context among those with good enough quality.
+allocateScarceReasoning: Decides whether a task justifies the strongest model.
+evaluateDownroutingPromotion: Allows a cheaper route if quality holds and cost falls on paired tasks.
+compileApotheosisContinuityHandoff: Saves what another worker needs to continue.
+classifyApotheosisContinuityEvidence: Labels a handoff as saved, resumed or observed unattended.
+compareApotheosisOrchestrationArms: Ranks arms by quality, then cost, then time.
+admitApotheosisOrchestrationPolicy: Turns a winning policy into a proposal only.
+# src/orchestration-frontier.mjs
+> Checks job graphs and compares orchestration ideas.
+validateOrchestrationGraph: Checks limits, nodes and authority of a job graph.
+readyOrchestrationNodes: Lists the steps whose earlier steps are done.
+scoreOrchestrationCandidate: Scores an outside orchestration tool and rejects risky ones.
+buildOrchestrationFrontierTournament: Ranks many candidates against the current one.
+buildOrchestratorDiscoveryPlan: Lists where and what to search, without installing.
+# src/uber-orchestration-control-plane.mjs
+> Order of work across the whole stack.
+compileUberOrchestrationPlan: Sorts the layers by dependency and lists the next unblocked actions.
+inspectUberOrchestrationIntegrity: Checks that every layer is listed and there is no loop.

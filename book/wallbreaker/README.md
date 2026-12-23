@@ -10,7 +10,7 @@ Most wasted effort is trying the same thing again with new words. Wallbreaker tr
 
 ## How it works
 
-`wallbreaker.mjs` writes down the goal, the limits and the assumptions. It scores different families of solutions, sorts a failure into a type (wrong assumption, missing proof, provider down, no permission) and picks the next move from that type. If the last attempt may have had an effect outside, it refuses to retry blindly. `constraint-mutation-engine.mjs` asks which limit could be changed.
+`wallbreaker.mjs` writes down the goal, the limits and the assumptions. It scores different families of solutions, sorts a failure into a type (wrong assumption, missing proof, provider down, no permission) and picks the next move from that type. If the last attempt may have had an effect outside, it does not suggest a retry unless the caller insists it is safe. `constraint-mutation-engine.mjs` asks which limit could be changed.
 
 ## What is true today
 
@@ -28,12 +28,13 @@ Nothing to build. Call it when something has failed twice.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 2.0k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
+| [code-1.md](code-1.md) | every function explained | 2.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 700 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 17 functions and constants, 6 are explained in words, 11 only by facts read from the code (what they answer, refuse and touch).
+Of 17 functions and constants, 17 are explained in words.
 
 ## Connections
 

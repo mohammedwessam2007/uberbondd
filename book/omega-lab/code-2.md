@@ -4,16 +4,70 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/omega-private-lab-core.mjs`](../../src/omega-private-lab-core.mjs)
+
+Omega lab core: problem normalization, assignment verification, solver policies, controlled language and canonical semantics. **For:** Shared core for Omega private lab.
+
+_214 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs, omega-private-lab-v3.test.mjs_
+
+The shared puzzle format, solver and checker.
+
+- `OMEGA_PRIVATE_LAB_CORE_VERSION` (line 3) = "uberbond.omega-private-lab-core.v2".
+- `ZERO_EFFECTS` (line 4) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
+- `digest(v)` (line 8): In code: `crypto.createHash('sha256').update(JSON.stringify(stable(v))).digest('hex');`
+- `normalizeProblem(raw)` (line 14): Cleans and checks problem. _Gives back:_ id, domain, variables, constraints, givens.
+- `verifyAssignment({ problem, assignment })` (line 53): Says whether an answer respects the variables, allowed values, fixed values and rules. _Answers:_ OMEGA_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
+- `POLICIES` (line 116) is a list: INPUT_ORDER, HIGH_DEGREE, HIGH_WEIGHTED_DEGREE, SMALL_DOMAIN, LOW_DEGREE, ACTIVE_PRESSURE, FAIL_FIRST.
+- `solveProblem({ problem, policy, maxWork })` (line 162): Backtracking search, try and step back, with a chosen ordering policy and a work limit. _Answers:_ OMEGA_PROBLEM_SOLVED, OMEGA_PROBLEM_CUTOFF, OMEGA_PROBLEM_UNSOLVED. _Reason codes and errors:_ invalid-problem, unsupported-policy.
+- `compileControlledLanguage({ id, domain, text })` (line 184): Reads fixed sentence forms such as "A differs from B" and refuses the whole text if one line does not fit. _Answers:_ OMEGA_CONTROLLED_LANGUAGE_COMPILED, CONTROLLED_EXPLICIT_GRAMMAR. _Reason codes and errors:_ unparsed-controlled-language-clause, domain-declaration-required-before-relations, compiled-problem-invalid.
+- `canonicalProblemSemantics(problem)` (line 210): Canonical problem semantics (4 lines, pure calculation).
+- Inner helpers: `envelope`, `fail`, `stable`, `primitive`, `idOk`, `partialFeasible`, `featureTable`, `structuralRoleKeys`, `chooseVariable`.
+
+## [`src/omega-private-lab-protocol.mjs`](../../src/omega-private-lab-protocol.mjs)
+
+Holdout commit/reveal, policy crystal learning, structural adapters, transfer, renaming robustness and amortization adjudication. **For:** Experimental protocol for Omega lab.
+
+_104 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs_
+
+Sealing, learning, transfer and cost accounting.
+
+- `OMEGA_PRIVATE_LAB_PROTOCOL_VERSION` (line 3) = "uberbond.omega-private-lab-protocol.v1".
+- `commitHoldout({ tasks, salt })` (line 8): Fingerprints each task and combines them with the salt. _Answers:_ OMEGA_HOLDOUT_COMMITTED. _Reason codes and errors:_ tasks-required, invalid-task, salt-too-short. _Uses:_ digest.
+- `verifyHoldoutReveal({ commitment, tasks, salt })` (line 17): Rebuilds the fingerprint to show the test set was not changed. _Answers:_ OMEGA_HOLDOUT_REVEAL_VERIFIED. _Reason codes and errors:_ commitment-required.
+- `learnPolicyCrystal({ sourceTasks })` (line 24): Tries a fixed list of policies on source puzzles and keeps the cheapest. _Answers:_ OMEGA_POLICY_CRYSTAL_LEARNED, GENERIC_CSP_VARIABLE_ORDERING. _Reason codes and errors:_ two-or-more-source-tasks-required, invalid-source-task, source-task-unsolved. _Uses:_ POLICIES, digest, solveProblem.
+- `discoverStructuralAdapter({ crystal, targetTask })` (line 47): Checks that the policy only needs features that any puzzle has. _Answers:_ OMEGA_STRUCTURAL_ADAPTER_DISCOVERED, OMEGA_STRUCTURAL_ADAPTER_REFUSED. _Reason codes and errors:_ policy-crystal-required, valid-target-task-required, source-specific-feature-refused. _Uses:_ digest, normalizeProblem.
+- `evaluateCommittedTransfer({ commitment, tasks, salt, crystal, baselinePolicy })` (line 57): Scores the sealed tasks cold and with the learned policy, verifying every answer. _Answers:_ OMEGA_COMMITTED_TRANSFER_EVALUATED. _Reason codes and errors:_ holdout-commitment-mismatch, policy-crystal-required, adapter-discovery-failed, target-verification-failed, independent-target-verifier-failed. _Uses:_ POLICIES, digest, solveProblem, verifyAssignment.
+- `renameProblem(problem, prefix)` (line 76): Returns the same puzzle with new variable names. _Gives back:_ id, domain, variables, constraints, givens. _Uses:_ normalizeProblem.
+- `evaluateRobustness({ crystal, tasks })` (line 82): Passes if renaming changes neither the answer's validity nor the work. _Answers:_ OMEGA_ROBUSTNESS_EVALUATED. _Reason codes and errors:_ crystal-required, invalid-task, robustness-solve-failed. _Uses:_ normalizeProblem, solveProblem.
+- `adjudicateAmortization({ discoveryWork, evaluationReceipts })` (line 96): Says when the work saved has repaid the work spent on learning. _Answers:_ OMEGA_AMORTIZATION_ADJUDICATED. _Reason codes and errors:_ valid-discovery-work-and-receipts-required, invalid-evaluation-receipt.
+- Inner helpers: `envelope`, `fail`, `hex64`, `totalWork`, `policyFeatureContract`.
+
+## [`src/omega-sovereign-execution-fabric.mjs`](../../src/omega-sovereign-execution-fabric.mjs)
+
+Compiles sovereign execution plans across backends and verifies execution receipt binding. **For:** Plan Omega lab execution across compute backends.
+
+_145 lines · nothing starts it yet · tested by omega-sovereign-execution-fabric.test.mjs_
+
+Plans where a computing job could run; runs nothing.
+
+- `OMEGA_SOVEREIGN_EXECUTION_FABRIC_VERSION` (line 4) = "uberbond.omega-sovereign-execution-fabric.v1".
+- `OMEGA_EXECUTION_BACKENDS` (line 6) is a list: LOCAL_TRUSTED, CONFIDENTIAL_TEE, FHE, MPC_FSS, ZK_VERIFIABLE, UNTRUSTED_REEXECUTABLE.
+- `compileSovereignExecutionPlan({ job, candidates })` (line 88): Filters caller described machines by the job's rules and picks the cheapest, then fastest. _Answers:_ OMEGA_EXECUTION_PLAN_COMPILED, FOUNDER_ROOT_KEY_NEVER_DELEGATED, RELEASE_ONLY_TO_VERIFIED_PROTOCOL_OR_LOCAL_TRUST_BOUNDARY, NO_PRIVATE_SECRET_RELEASE_REQUIRED, OMEGA_EXECUTION_PLAN_REFUSED, OMEGA_EXECUTION_PLAN_NO_ADMISSIBLE_BACKEND. _Reason codes and errors:_ invalid-job, candidates-required, invalid-candidate, backend-not-observed-available, observed-cost-over-job-limit, observed-latency-over-job-limit, untrusted-backend-private-data-refused.
+- `verifyExecutionReceiptBinding({ plan, receipt })` (line 127): Checks that a receipt names the same plan, data and machine and carries evidence. _Answers:_ OMEGA_EXECUTION_RECEIPT_BOUND, OMEGA_EXECUTION_RECEIPT_REFUSED. _Reason codes and errors:_ plan-and-receipt-required, plan-hash-mismatch, payload-hash-mismatch, backend-id-mismatch, backend-type-mismatch, execution-evidence-required.
+- Inner helpers: `envelope`, `fail`, `text`, `refs`, `finite`, `digest`, `normalizeJob`, `normalizeCandidate`, `privacyRequiredModes`, `verifierRequiredModes`, `evaluateCandidate`.
+
 ## [`src/omega-structural-transfer-canary-v2.mjs`](../../src/omega-structural-transfer-canary-v2.mjs)
 
 Version 2 structural transfer canary: assignment verification, structural policy learning and transfer evaluation. **For:** Measure structural transfer learning.
 
 _72 lines · nothing starts it yet · tested by omega-structural-transfer-canary.test.mjs_
 
+Second small transfer test on conflict puzzles.
+
 - `OMEGA_STRUCTURAL_TRANSFER_CANARY_V2` (line 4) = "uberbond.omega-structural-transfer-canary.v2".
-- `verifyStructuralAssignment({ problem, assignment })` (line 33): Checks structural assignment. _Answers:_ OMEGA_STRUCTURAL_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
-- `learnStructuralPolicy({ sourceProblems })` (line 51): _Answers:_ OMEGA_STRUCTURAL_POLICY_LEARNED, CONFLICT_CSP_VARIABLE_ORDER. _Reason codes and errors:_ two-source-problems-required, invalid-source-problem, source-unsolved.
-- `evaluateStructuralPolicyTransfer({ crystal, targetProblems })` (line 61): Judges structural policy transfer. _Answers:_ OMEGA_STRUCTURAL_POLICY_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, valid-target-problems-required, target-leakage-detected, target-verification-failed.
+- `verifyStructuralAssignment({ problem, assignment })` (line 33): Checks that linked items never share a label. _Answers:_ OMEGA_STRUCTURAL_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
+- `learnStructuralPolicy({ sourceProblems })` (line 51): Picks the cheapest of three orderings on source puzzles. _Answers:_ OMEGA_STRUCTURAL_POLICY_LEARNED, CONFLICT_CSP_VARIABLE_ORDER. _Reason codes and errors:_ two-source-problems-required, invalid-source-problem, source-unsolved.
+- `evaluateStructuralPolicyTransfer({ crystal, targetProblems })` (line 61): Refuses targets seen in training, then compares work with alphabetical order. _Answers:_ OMEGA_STRUCTURAL_POLICY_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, valid-target-problems-required, target-leakage-detected, target-verification-failed.
 - Inner helpers: `envelope`, `fail`, `digest`, `normalize`, `problemHash`, `makeAdj`, `solve`.
 
 ## [`src/omega-structural-transfer-canary.mjs`](../../src/omega-structural-transfer-canary.mjs)
@@ -22,11 +76,13 @@ Structural transfer canary with conflict assignment verification and ordering cr
 
 _189 lines · nothing starts it yet_
 
+First small transfer test on conflict puzzles.
+
 - `OMEGA_STRUCTURAL_TRANSFER_CANARY_VERSION` (line 4) = "uberbond.omega-structural-transfer-canary.v1".
-- `verifyConflictAssignment({ problem, assignment })` (line 72): Checks conflict assignment. _Answers:_ OMEGA_CONFLICT_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
-- `learnStructuralOrderingCrystal({ sourceProblems })` (line 114): _Answers:_ OMEGA_STRUCTURAL_ORDERING_CRYSTALLIZED, CONFLICT_GRAPH_VARIABLE_ORDERING. _Reason codes and errors:_ two-or-more-source-problems-required, invalid-source-problem, source-problem-unsolved.
-- `evaluateStructuralTransfer({ crystal, targetProblems })` (line 141): Judges structural transfer. _Answers:_ OMEGA_STRUCTURAL_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, target-problems-required, invalid-target-problem, target-leakage-detected, target-solve-or-verification-failed.
-- `describeStructuralRoles({ problem })` (line 183): _Answers:_ OMEGA_STRUCTURAL_ROLES_DESCRIBED. _Reason codes and errors:_ invalid-problem.
+- `verifyConflictAssignment({ problem, assignment })` (line 72): Checks labels, fixed values and conflicts. _Answers:_ OMEGA_CONFLICT_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
+- `learnStructuralOrderingCrystal({ sourceProblems })` (line 114): Picks alphabetical, most linked first or least linked first from source runs. _Answers:_ OMEGA_STRUCTURAL_ORDERING_CRYSTALLIZED, CONFLICT_GRAPH_VARIABLE_ORDERING. _Reason codes and errors:_ two-or-more-source-problems-required, invalid-source-problem, source-problem-unsolved.
+- `evaluateStructuralTransfer({ crystal, targetProblems })` (line 141): Measures the chosen ordering on new puzzles and stops on leakage. _Answers:_ OMEGA_STRUCTURAL_TRANSFER_EVALUATED. _Reason codes and errors:_ structural-crystal-required, target-problems-required, invalid-target-problem, target-leakage-detected, target-solve-or-verification-failed.
+- `describeStructuralRoles({ problem })` (line 183): Gives each variable a role from its links, without using its name. _Answers:_ OMEGA_STRUCTURAL_ROLES_DESCRIBED. _Reason codes and errors:_ invalid-problem.
 - Inner helpers: `envelope`, `fail`, `digest`, `text`, `normalizeProblem`, `adjacency`, `structuralSignature`, `roleMap`, `validPartial`, `solve`.
 
 ## [`src/ontological-novelty-gated-canary-v4.mjs`](../../src/ontological-novelty-gated-canary-v4.mjs)
@@ -35,8 +91,10 @@ Runs an ontological canary version 4 gated by a semantic novelty preflight, with
 
 _450 lines · nothing starts it yet · tested by ontological-novelty-gated-canary-v4.test.mjs_
 
+Admits a new formula only if the old ones cannot already express it.
+
 - `ONTOLOGICAL_NOVELTY_GATED_CANARY_V4_VERSION` (line 4) = "uberbond.ontological-novelty-gated-canary.v4".
-- `runOntologicalNoveltyGatedCanaryV4()` (line 361): Runs ontological novelty gated canary v4. _Answers:_ V4_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, FINITE_FIXTURE_SEMANTIC_NOVELTY_GATED_PRIMITIVE_ADMISSION_AND_REUSE, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ compareBehavioralEvaluators.
+- `runOntologicalNoveltyGatedCanaryV4()` (line 361): Selects a formula from a declared family, checks it is new, freezes it and tests it on other tasks. _Answers:_ V4_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, FINITE_FIXTURE_SEMANTIC_NOVELTY_GATED_PRIMITIVE_ADMISSION_AND_REUSE, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ compareBehavioralEvaluators.
 - Inner helpers: `envelope`, `range`, `popcount`, `omegaMultiplicity`, `omegaDistinct`, `divisorCount`, `digitSumBase`, `splitHash`, `hashControl`, `targetPrimitive`, `baseAtoms`, `baseLiterals`, `baseGrammar`, `metaPrimitiveCandidates`, `rowsFor`, `splitFor` (+8 more).
 
 ## [`src/ontological-primitive-synthesis-canary-v3.mjs`](../../src/ontological-primitive-synthesis-canary-v3.mjs)
@@ -45,8 +103,10 @@ Runs canary v3 synthesizing an ontological primitive that is frozen before trans
 
 _442 lines · nothing starts it yet · tested by ontological-primitive-synthesis-canary-v3.test.mjs_
 
+Builds one new formula from smaller parts, then tests it elsewhere.
+
 - `ONTOLOGICAL_PRIMITIVE_SYNTHESIS_CANARY_V3_VERSION` (line 3) = "uberbond.ontological-primitive-synthesis-canary.v3".
-- `runOntologicalPrimitiveSynthesisCanaryV3()` (line 375): Runs ontological primitive synthesis canary v3. _Answers:_ V3_SYNTHESIZED_PRIMITIVE_TRANSFER_SUPPORTED__REVIEW_REQUIRED, V3_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, SYNTHETIC_PRIMITIVE_SYNTHESIS_AND_CROSS_TASK_TRANSFER, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runOntologicalPrimitiveSynthesisCanaryV3()` (line 375): Today reports that its falsifier was triggered. _Answers:_ V3_SYNTHESIZED_PRIMITIVE_TRANSFER_SUPPORTED__REVIEW_REQUIRED, V3_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, SYNTHETIC_PRIMITIVE_SYNTHESIS_AND_CROSS_TASK_TRANSFER, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - Inner helpers: `envelope`, `range`, `popcount`, `hashControl`, `hiddenPrimitive`, `baseAtoms`, `baseLiterals`, `baseFeatureGrammar`, `numericMetaExpressions`, `synthesisCandidates`, `rowsFor`, `discoverySplit`, `transferSplit`, `accuracy`, `selectBooleanFeature`, `majorityBaseline` (+6 more).
 
 ## [`src/ontological-representation-canary-v2.mjs`](../../src/ontological-representation-canary-v2.mjs)
@@ -55,8 +115,10 @@ Runs second-version ontological representation canary over a fixed task set. **F
 
 _328 lines · nothing starts it yet · tested by ontological-representation-canary-v2.test.mjs_
 
+A wider frozen list of representations with a random control.
+
 - `ONTOLOGICAL_REPRESENTATION_CANARY_V2_VERSION` (line 3) = "uberbond.ontological-representation-canary.v2".
-- `runOntologicalRepresentationCanaryV2()` (line 282): Runs ontological representation canary v2. _Answers:_ V2_NARROW_REPRESENTATION_DISCOVERY_SUPPORTED__REVIEW_REQUIRED, V2_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, GENERIC_COMPOSITIONAL_REPRESENTATION_SEARCH_IN_SYNTHETIC_REGIME, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runOntologicalRepresentationCanaryV2()` (line 282): Needs three tasks to improve on held-out numbers while the random task stays unsolved. _Answers:_ V2_NARROW_REPRESENTATION_DISCOVERY_SUPPORTED__REVIEW_REQUIRED, V2_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, GENERIC_COMPOSITIONAL_REPRESENTATION_SEARCH_IN_SYNTHETIC_REGIME, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - `ONTOLOGICAL_REPRESENTATION_CANARY_V2_TASKS` (line 327) is worked out when the module loads.
 - Inner helpers: `envelope`, `range`, `popcount`, `hashControl`, `atomDefinitions`, `literalDefinitions`, `representationGrammar`, `splitRows`, `accuracy`, `majorityBaseline`, `rawThresholdModel`, `rawThresholdBaseline`, `knnRawBaseline`, `atomicStumpBaseline`, `searchComposite`, `evaluateTask`.
 
@@ -66,8 +128,10 @@ First ontological representation canary with fixed tasks and candidate represent
 
 _181 lines · runs from a command · tested by ontological-representation-canary.test.mjs_
 
+The first and easiest canary; `npm run moonshots:ontological-canary`.
+
 - `ONTOLOGICAL_REPRESENTATION_CANARY_VERSION` (line 3) = "uberbond.ontological-representation-canary.v1".
-- `runOntologicalRepresentationCanary()` (line 142): Runs ontological representation canary. _Answers:_ SOFTWARE_DEMONSTRATION_SUPPORTED__EXTERNAL_REVIEW_REQUIRED, PREREGISTERED_CANARY_FALSIFIED_OR_NOT_SUPPORTED, SIMULATION_READY, SOFTWARE_DEMONSTRATED, SOFTWARE_RECEIPT, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runOntologicalRepresentationCanary()` (line 142): Picks among seven ready-made representations for four tasks whose answers are among them. _Answers:_ SOFTWARE_DEMONSTRATION_SUPPORTED__EXTERNAL_REVIEW_REQUIRED, PREREGISTERED_CANARY_FALSIFIED_OR_NOT_SUPPORTED, SIMULATION_READY, SOFTWARE_DEMONSTRATED, SOFTWARE_RECEIPT, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - `ONTOLOGICAL_REPRESENTATION_CANARY_TASKS` (line 179) is worked out when the module loads.
 - `ONTOLOGICAL_REPRESENTATION_CANARY_CANDIDATES` (line 180) is worked out when the module loads.
 - Inner helpers: `envelope`, `range`, `dataset`, `thresholdCandidates`, `predict`, `accuracy`, `fitThreshold`, `evaluateRepresentation`, `selectRepresentation`, `evaluateTask`.
@@ -78,8 +142,10 @@ Canary v4b synthesizing a structural program that is frozen so transfer labels c
 
 _614 lines · nothing starts it yet · tested by ontological-structural-synthesis-canary-v4b.test.mjs_
 
+Searches small structured programs without seeing the later tasks.
+
 - `ONTOLOGICAL_STRUCTURAL_SYNTHESIS_CANARY_V4B_VERSION` (line 3) = "uberbond.ontological-structural-synthesis-canary.v4b".
-- `runOntologicalStructuralSynthesisCanaryV4B()` (line 435): Runs ontological structural synthesis canary v4 b. _Answers:_ V4B_TARGET_BLIND_STRUCTURAL_PRIMITIVE_SUPPORTED__REVIEW_REQUIRED, V4B_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, NEGATIVE_HASH_CONTROL_V4B, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runOntologicalStructuralSynthesisCanaryV4B()` (line 435): Freezes the program found on one task and scores it on others. _Answers:_ V4B_TARGET_BLIND_STRUCTURAL_PRIMITIVE_SUPPORTED__REVIEW_REQUIRED, V4B_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, NEGATIVE_HASH_CONTROL_V4B, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - `ONTOLOGICAL_STRUCTURAL_SYNTHESIS_V4B_TASK_IDS` (line 612) is worked out when the module loads.
 - Inner helpers: `envelope`, `popcount`, `trueHiddenTarget`, `divisorCountParity`, `primeIndicator`, `negativeHash`, `splitBucket`, `baseAtoms`, `baseLiterals`, `baseGrammar`, `applyEvent`, `applyLeftover`, `runStructuralProgram`, `structuralProgramGrammar`, `universe`, `splitFor` (+10 more).
 
@@ -89,8 +155,10 @@ Runs an independent replication of the v4b ontological structural synthesis cana
 
 _640 lines · nothing starts it yet · tested by ontological-v4b-independent-replication.test.mjs_
 
+Rewrites version 4B with a different way of computing the labels.
+
 - `ONTOLOGICAL_V4B_INDEPENDENT_REPLICATION_VERSION` (line 3) = "uberbond.ontological-v4b-independent-replication.v1".
-- `runOntologicalV4BIndependentReplication()` (line 492): Runs ontological v4 b independent replication. _Answers:_ V4B_INDEPENDENT_REPLICATION_MISMATCH, V4B_INDEPENDENT_REPLICATION_MATCHED, SMALLEST_PRIME_FACTOR_SIEVE, BOOLEAN_VECTOR_SIGNATURES, INDEPENDENT_STATE_MACHINE_INTERPRETER. _Reason codes and errors:_ base-feature-count, semantic-equivalence, nearest-base-id, selected-program-id, structural-candidate-count, train-count, validation-count (+5 more).
+- `runOntologicalV4BIndependentReplication()` (line 492): Repeats the search and reports whether the results match; today they do. _Answers:_ V4B_INDEPENDENT_REPLICATION_MISMATCH, V4B_INDEPENDENT_REPLICATION_MATCHED, SMALLEST_PRIME_FACTOR_SIEVE, BOOLEAN_VECTOR_SIGNATURES, INDEPENDENT_STATE_MACHINE_INTERPRETER. _Reason codes and errors:_ base-feature-count, semantic-equivalence, nearest-base-id, selected-program-id, structural-candidate-count, train-count, validation-count (+5 more).
 - Inner helpers: `envelope`, `xs`, `indexOfX`, `splitBucket`, `negativeHash`, `buildSmallestPrimeFactor`, `buildOmegaParityBySieve`, `popcount`, `vectorFrom`, `notVector`, `combineVectors`, `buildBaseLiterals`, `labelVectors`, `bucketIndices`, `accuracyOnIndices`, `considerBest` (+12 more).
 
 ## [`src/parameterized-multiplicity-depth-v10.mjs`](../../src/parameterized-multiplicity-depth-v10.mjs)
@@ -99,9 +167,11 @@ Generates parameterized multiplicity programs and runs depth version 10 canary w
 
 _172 lines · nothing starts it yet · tested by parameterized-multiplicity-depth-v10.test.mjs_
 
+Makes the repeat depth a setting instead of a fixed number.
+
 - `PARAMETERIZED_MULTIPLICITY_DEPTH_V10_VERSION` (line 3) = "uberbond.parameterized-multiplicity-depth.v10".
 - `parameterizedMultiplicityProgramsV10()` (line 151): In code: `grammar().map(p=>({id:p.id,descriptionCost:p.descriptionCost,spec:structuredClone(p.spec),evaluate:p.evaluate}))`
-- `runParameterizedMultiplicityDepthV10()` (line 154): Runs parameterized multiplicity depth v10. _Answers:_ NEGATIVE_HASH, V10_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_MULTIPLICITY_DEPTH, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runParameterizedMultiplicityDepthV10()` (line 154): Demands exact answers for each depth target and failure on the random control. _Answers:_ NEGATIVE_HASH, V10_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_MULTIPLICITY_DEPTH, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - Inner helpers: `envelope`, `factorStats`, `kPowerFree`, `mobiusPositive`, `splitBucket`, `splitRows`, `metrics`, `negativeHash`, `updateAccumulator`, `output`, `evaluateProgram`, `grammar`, `select`, `evaluateTarget`.
 
 ## [`scripts/ontological-representation-canary.mjs`](../../scripts/ontological-representation-canary.mjs)

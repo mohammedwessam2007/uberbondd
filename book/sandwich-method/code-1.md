@@ -10,8 +10,10 @@ Compiles a Sandwich Method agent task for the agent relay. **For:** shape agent 
 
 _115 lines · runs from a command · tested by sandwich-agent-task.test.mjs_
 
+Turns a proven fold into a task for a worker.
+
 - `SANDWICH_AGENT_TASK_VERSION` (line 3) = "uberbond.sandwich-agent-task.v1.1.0".
-- `compileSandwichAgentTask({ evidenceBoundSandwich, foldMission, date })` (line 26): Builds sandwich agent task. _Answers:_ SANDWICH_AGENT_TASK_READY, LOCAL_PREPARATION. _Reason codes and errors:_ independently-evidence-bound-sandwich-required, ready-sandwich-required, ready-fold-mission-required, mission-source-mismatch, mission-sandwich-digest-mismatch, mission-target-digest-mismatch, mission-gap-mismatch (+2 more). _Uses:_ compileAgentTask.
+- `compileSandwichAgentTask({ evidenceBoundSandwich, foldMission, date })` (line 26): Writes one task only for an evidence-bound internal gap. _Answers:_ SANDWICH_AGENT_TASK_READY, LOCAL_PREPARATION. _Reason codes and errors:_ independently-evidence-bound-sandwich-required, ready-sandwich-required, ready-fold-mission-required, mission-source-mismatch, mission-sandwich-digest-mismatch, mission-target-digest-mismatch, mission-gap-mismatch (+2 more). _Uses:_ compileAgentTask.
 - Inner helpers: `fail`.
 
 ## [`src/sandwich-autocatalytic-governor.mjs`](../../src/sandwich-autocatalytic-governor.mjs)
@@ -20,9 +22,11 @@ Compiles autocatalytic directives and tasks governing Sandwich Method self-conti
 
 _160 lines · runs from a command · tested by connectome-resident-binding.test.mjs, sandwich-autocatalytic-governor.test.mjs_
 
+What to do after all planned engineering is done.
+
 - `SANDWICH_AUTOCATALYTIC_GOVERNOR_VERSION` (line 3) = "uberbond.sandwich-autocatalytic-governor.v3".
-- `compileSandwichAutocatalyticDirective({ baseRevision, finiteDirective })` (line 35): Builds sandwich autocatalytic directive. _Answers:_ DESCENDANT_REQUIREMENT_GENESIS_READY, ONE_NEW_FINITE_REQUIREMENT_ONLY. _Reason codes and errors:_ exact-main-base-revision-required, exact-base-finite-engineering-closure-required.
-- `compileSandwichAutocatalyticTask({ directive, date })` (line 64): Builds sandwich autocatalytic task. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ ready-post-finite-descendant-directive-required, sandwich-autocatalytic-descendant-genesis, healthy-connectome-must-not-manufacture-bridge-work, temporal-foundry-future-raid-required-before-topology, decompose-future-capability-before-accepting-future-duration, external-physical-and-unknown-functions-stay-uncaptured, timeline-topology-challenge-required-before-admission (+10 more). _Uses:_ compileAgentTask.
+- `compileSandwichAutocatalyticDirective({ baseRevision, finiteDirective })` (line 35): Allows one new requirement only when the finite list is closed. _Answers:_ DESCENDANT_REQUIREMENT_GENESIS_READY, ONE_NEW_FINITE_REQUIREMENT_ONLY. _Reason codes and errors:_ exact-main-base-revision-required, exact-base-finite-engineering-closure-required.
+- `compileSandwichAutocatalyticTask({ directive, date })` (line 64): Writes the worker task that looks for that requirement. _Answers:_ LOCAL_PREPARATION. _Reason codes and errors:_ ready-post-finite-descendant-directive-required, sandwich-autocatalytic-descendant-genesis, healthy-connectome-must-not-manufacture-bridge-work, temporal-foundry-future-raid-required-before-topology, decompose-future-capability-before-accepting-future-duration, external-physical-and-unknown-functions-stay-uncaptured, timeline-topology-challenge-required-before-admission (+10 more). _Uses:_ compileAgentTask.
 - Inner helpers: `text`, `exactSha`, `fail`.
 
 ## [`src/sandwich-blueprint-evolution.mjs`](../../src/sandwich-blueprint-evolution.mjs)
@@ -31,9 +35,11 @@ Proposes and admits revisions to the Sandwich Method blueprint. **For:** evolve 
 
 _102 lines · runs from a command · tested by sandwich-blueprint-evolution.test.mjs_
 
+Changes to the target.
+
 - `SANDWICH_BLUEPRINT_EVOLUTION_VERSION` (line 4) = "uberbond.sandwich-blueprint-evolution.v1.0.0".
-- `proposeSandwichBlueprintRevision({ currentSourceCommit, currentTarget, newRevision, addNodes, removeNodes, statement, discoveryEvidenceRefs, independentlyVerified })` (line 13): Proposes sandwich blueprint revision. _Answers:_ SANDWICH_BLUEPRINT_REVISION_PROPOSED. _Reason codes and errors:_ valid-current-sandwich-target-required, distinct-new-target-revision-required, bounded-discovery-evidence-refs-required, bounded-blueprint-mutations-required, removal-requires-target-invalidated-independent-evidence, unique-removal-ids-required, independent-verification-required-for-blueprint-removal (+5 more). _Uses:_ compileSandwichMethod, SANDWICH_TARGET_AUTHORITIES.
-- `admitSandwichBlueprintRevision({ proposal, adoptionAuthority, evidenceRefs, independentlyVerified })` (line 84): Decides whether to admit sandwich blueprint revision. _Answers:_ SANDWICH_BLUEPRINT_REVISION_ADMITTED, RECOMPILE_SANDWICH_FROM_EXACT_CURRENT_SOURCE_AND_ADMITTED_TARGET. _Reason codes and errors:_ valid-blueprint-revision-proposal-required, independent-evidence-required-for-blueprint-admission, canonical-repository-promotion-required, founder-explicit-private-adoption-required, hypothesis-registry-admission-required.
+- `proposeSandwichBlueprintRevision({ currentSourceCommit, currentTarget, newRevision, addNodes, removeNodes, statement, discoveryEvidenceRefs, independentlyVerified })` (line 13): Proposes a new target version with evidence; removing items needs independent proof. _Answers:_ SANDWICH_BLUEPRINT_REVISION_PROPOSED. _Reason codes and errors:_ valid-current-sandwich-target-required, distinct-new-target-revision-required, bounded-discovery-evidence-refs-required, bounded-blueprint-mutations-required, removal-requires-target-invalidated-independent-evidence, unique-removal-ids-required, independent-verification-required-for-blueprint-removal (+5 more). _Uses:_ compileSandwichMethod, SANDWICH_TARGET_AUTHORITIES.
+- `admitSandwichBlueprintRevision({ proposal, adoptionAuthority, evidenceRefs, independentlyVerified })` (line 84): Adopts a proposal only through the authority that owns the target. _Answers:_ SANDWICH_BLUEPRINT_REVISION_ADMITTED, RECOMPILE_SANDWICH_FROM_EXACT_CURRENT_SOURCE_AND_ADMITTED_TARGET. _Reason codes and errors:_ valid-blueprint-revision-proposal-required, independent-evidence-required-for-blueprint-admission, canonical-repository-promotion-required, founder-explicit-private-adoption-required, hypothesis-registry-admission-required.
 - Inner helpers: `text`, `list`, `digest`, `fail`.
 
 ## [`src/sandwich-descendant-admission.mjs`](../../src/sandwich-descendant-admission.mjs)
@@ -42,9 +48,11 @@ Admits Sandwich descendants against the sovereign coverage matrix canon path. **
 
 _91 lines · runs from a command · tested by sandwich-descendant-admission.test.mjs, sandwich-descendant-canon-append-only.test.mjs, sovereign-local-promotion.test.mjs +1_
 
+Adds one requirement to the canonical list.
+
 - `SANDWICH_DESCENDANT_ADMISSION_VERSION` (line 3) = "uberbond.sandwich-descendant-admission.v1".
 - `SANDWICH_DESCENDANT_CANON_PATH` (line 4) = "artifacts/sovereign-cognitive-continuum-total-north-star.json".
-- `compileSandwichDescendantAdmission({ beforeDocument, candidate, baseRevision })` (line 26): Builds sandwich descendant admission. _Answers:_ ONE_DESCENDANT_REQUIREMENT_ADMITTED_TO_CANON_CANDIDATE, SANDWICH_DESCENDANT_REQUIREMENT, IMPLEMENTATION_PLUS_INDEPENDENT_VERIFICATION. _Reason codes and errors:_ canonical-before-document-required, exact-base-revision-required, structured-descendant-requirement-required, terminal-concepts-array-required, bounded-requirement-name-required, internal-fold-class-required, bounded-causal-rationale-required (+8 more). _Uses:_ canonicalConceptId, slugify.
+- `compileSandwichDescendantAdmission({ beforeDocument, candidate, baseRevision })` (line 26): Checks a proposed requirement and prepares an append-only addition. _Answers:_ ONE_DESCENDANT_REQUIREMENT_ADMITTED_TO_CANON_CANDIDATE, SANDWICH_DESCENDANT_REQUIREMENT, IMPLEMENTATION_PLUS_INDEPENDENT_VERIFICATION. _Reason codes and errors:_ canonical-before-document-required, exact-base-revision-required, structured-descendant-requirement-required, terminal-concepts-array-required, bounded-requirement-name-required, internal-fold-class-required, bounded-causal-rationale-required (+8 more). _Uses:_ canonicalConceptId, slugify.
 - Inner helpers: `text`, `uniq`, `conceptName`, `fail`, `canonicalReferenceNames`.
 
 ## [`src/sandwich-evidence-binding.mjs`](../../src/sandwich-evidence-binding.mjs)
@@ -53,9 +61,11 @@ Binds evidence kinds to Sandwich Method compilations. **For:** evidence-bound Sa
 
 _82 lines · runs from a command · tested by sandwich-agent-task.test.mjs, sandwich-evidence-binding.test.mjs_
 
+Ties "verified" items to proof.
+
 - `SANDWICH_EVIDENCE_BINDING_VERSION` (line 4) = "uberbond.sandwich-evidence-binding.v1.0.0".
 - `SANDWICH_EVIDENCE_KINDS` (line 5) is a list: SOURCE_TEST, CANONICAL_TRIBUNAL, RESEARCH_EVIDENCE, FOUNDER_ATTESTATION, PHYSICAL_RUNTIME, PROVIDER, COMMERCIAL, ELAPSED_REALITY.
-- `compileEvidenceBoundSandwich({ currentSourceCommit, target, evidenceRegistry })` (line 47): Builds evidence bound sandwich. _Answers:_ SANDWICH_EVIDENCE_BOUND. _Reason codes and errors:_ valid-exact-current-source-commit-required, structural-sandwich-required, bounded-evidence-registry-required, valid-unique-live-independent-evidence-records-required, source-evidence-must-bind-exact-current-commit. _Uses:_ compileSandwichMethod.
+- `compileEvidenceBoundSandwich({ currentSourceCommit, target, evidenceRegistry })` (line 47): Refuses verified items without evidence of an allowed kind. _Answers:_ SANDWICH_EVIDENCE_BOUND. _Reason codes and errors:_ valid-exact-current-source-commit-required, structural-sandwich-required, bounded-evidence-registry-required, valid-unique-live-independent-evidence-records-required, source-evidence-must-bind-exact-current-commit. _Uses:_ compileSandwichMethod.
 - Inner helpers: `text`, `iso`, `digest`, `fail`, `normalizeRegistry`.
 
 ## [`src/sandwich-method.mjs`](../../src/sandwich-method.mjs)
@@ -64,16 +74,18 @@ Core Sandwich Method compiler with node states, fold classes, fold missions, can
 
 _394 lines · runs from a command · tested by sandwich-agent-task.test.mjs, sandwich-method.test.mjs_
 
+The planning core.
+
 - `SANDWICH_METHOD_VERSION` (line 3) = "uberbond.sandwich-method.v1.0.0".
 - `SANDWICH_NODE_STATES` (line 5) is a list: VERIFIED_CURRENT, PARTIAL_CURRENT, MISSING, UNKNOWN.
 - `SANDWICH_FOLD_CLASSES` (line 12) is a list: INTERNAL_SOURCE, INTERNAL_RESEARCH, FOUNDER_CHOICE, OWNED_PHYSICAL_HOST, EXTERNAL_PROVIDER, EXTERNAL_COMMERCIAL, ELAPSED_REALITY, UNKNOWN.
 - `SANDWICH_TARGET_AUTHORITIES` (line 23) is a list: CANONICAL_REPOSITORY, FOUNDER_AUTHORIZED_PRIVATE, HYPOTHETICAL_ONLY.
 - `SANDWICH_FOLD_OUTCOMES` (line 29) is a list: VERIFIED, MORE_STRUCTURE_DISCOVERED, BLOCKED_EXTERNAL, TARGET_INVALIDATED, FAILED.
-- `compileSandwichMethod({ currentSourceCommit, target })` (line 179): Builds sandwich method. _Answers:_ VERIFIED_CURRENT, UNKNOWN, INTERNAL_SOURCE, SANDWICH_FOLD_READY, SANDWICH_DECLARED_TARGET_SATISFIED, SANDWICH_PROPOSAL_ONLY, SANDWICH_WAITING_ON_NONINTERNAL_OR_DEPENDENCY_FRONTIER (+5 more). _Reason codes and errors:_ valid-exact-current-source-commit-required, valid-bounded-descendant-target-required, valid-gap-nodes-required, unique-gap-node-ids-required, dependency-reference-missing, self-dependency-refused, dependency-cycle-refused.
-- `buildSandwichFoldMission({ sandwich })` (line 264): Builds sandwich fold mission. _Answers:_ SANDWICH_FOLD_MISSION_READY, SANDWICH_FOLD_MISSION_REFUSED. _Reason codes and errors:_ ready-sandwich-fold-required.
-- `buildCanonicalLeafHandoff({ sandwich, executionGraph })` (line 304): Builds canonical leaf handoff. _Answers:_ SANDWICH_CANONICAL_LEAF_HANDOFF_READY, SANDWICH_CANONICAL_LEAF_HANDOFF_REFUSED. _Reason codes and errors:_ ready-sandwich-fold-required, exact-current-canonical-execution-graph-required, execution-requirement-mapping-required, mapped-requirement-not-found-in-canonical-execution-graph.
-- `admitSandwichFoldResult({ sandwich, result })` (line 329): Decides whether to admit sandwich fold result. _Answers:_ BLOCKED_EXTERNAL, SANDWICH_FOLD_RESULT_ADMITTED, VERIFIED, MORE_STRUCTURE_DISCOVERED, TARGET_INVALIDATED, RECOMPUTE_DESCENDANT_FROM_NEW_EXACT_CURRENT_STATE, CHANGE_STRATEGY_OR_GATHER_NEW_EVIDENCE_BEFORE_RETRY (+1 more). _Reason codes and errors:_ ready-sandwich-fold-required, result-must-bind-selected-fold-and-known-outcome, independent-evidence-required-for-progress-claim, explicit-external-blocker-class-required.
-- `compareSandwichStates({ before, after })` (line 365): Compares sandwich states. _Answers:_ SANDWICH_STATES_COMPARED, VERIFIED_CAPABILITY_MOVED_CURRENT_STATE_TOWARD_DECLARED_DESCENDANT, NEGATIVE_IMAGE_BECAME_MORE_INFORMATIVE, NO_VERIFIED_OR_EPISTEMIC_PROGRESS_OBSERVED, SANDWICH_COMPARISON_REFUSED. _Reason codes and errors:_ two-compiled-sandwich-states-required.
+- `compileSandwichMethod({ currentSourceCommit, target })` (line 179): Splits a target into verified items and gaps and ranks the next fold. _Answers:_ VERIFIED_CURRENT, UNKNOWN, INTERNAL_SOURCE, SANDWICH_FOLD_READY, SANDWICH_DECLARED_TARGET_SATISFIED, SANDWICH_PROPOSAL_ONLY, SANDWICH_WAITING_ON_NONINTERNAL_OR_DEPENDENCY_FRONTIER (+5 more). _Reason codes and errors:_ valid-exact-current-source-commit-required, valid-bounded-descendant-target-required, valid-gap-nodes-required, unique-gap-node-ids-required, dependency-reference-missing, self-dependency-refused, dependency-cycle-refused.
+- `buildSandwichFoldMission({ sandwich })` (line 264): Describes the chosen gap as a mission. _Answers:_ SANDWICH_FOLD_MISSION_READY, SANDWICH_FOLD_MISSION_REFUSED. _Reason codes and errors:_ ready-sandwich-fold-required.
+- `buildCanonicalLeafHandoff({ sandwich, executionGraph })` (line 304): Maps the gap to steps in the execution graph. _Answers:_ SANDWICH_CANONICAL_LEAF_HANDOFF_READY, SANDWICH_CANONICAL_LEAF_HANDOFF_REFUSED. _Reason codes and errors:_ ready-sandwich-fold-required, exact-current-canonical-execution-graph-required, execution-requirement-mapping-required, mapped-requirement-not-found-in-canonical-execution-graph.
+- `admitSandwichFoldResult({ sandwich, result })` (line 329): Accepts a result only for the chosen gap, with evidence for progress claims. _Answers:_ BLOCKED_EXTERNAL, SANDWICH_FOLD_RESULT_ADMITTED, VERIFIED, MORE_STRUCTURE_DISCOVERED, TARGET_INVALIDATED, RECOMPUTE_DESCENDANT_FROM_NEW_EXACT_CURRENT_STATE, CHANGE_STRATEGY_OR_GATHER_NEW_EVIDENCE_BEFORE_RETRY (+1 more). _Reason codes and errors:_ ready-sandwich-fold-required, result-must-bind-selected-fold-and-known-outcome, independent-evidence-required-for-progress-claim, explicit-external-blocker-class-required.
+- `compareSandwichStates({ before, after })` (line 365): Reports what became verified, visible or removed between two states. _Answers:_ SANDWICH_STATES_COMPARED, VERIFIED_CAPABILITY_MOVED_CURRENT_STATE_TOWARD_DECLARED_DESCENDANT, NEGATIVE_IMAGE_BECAME_MORE_INFORMATIVE, NO_VERIFIED_OR_EPISTEMIC_PROGRESS_OBSERVED, SANDWICH_COMPARISON_REFUSED. _Reason codes and errors:_ two-compiled-sandwich-states-required.
 - Inner helpers: `text`, `unit`, `positive`, `cleanList`, `digest`, `fail`, `normalizeNode`, `detectCycle`, `descendants`, `normalizeTarget`, `foldClassWeight`, `stateWeight`.
 
 ## [`scripts/sandwich-autocatalytic-seed.mjs`](../../scripts/sandwich-autocatalytic-seed.mjs)
@@ -82,7 +94,9 @@ Seeds the Sandwich autocatalytic governor with finite completion seed via GitHub
 
 _208 lines · runs from a command · tested by sandwich-autocatalytic-seed.test.mjs_
 
-- `runSandwichAutocatalyticSeed({ env, repoRoot, fetchImpl, date })` (line 93): Runs sandwich autocatalytic seed. _Answers:_ SANDWICH_DESCENDANT_SAME_BASE_ALREADY_ATTEMPTED, SANDWICH_DESCENDANT_TASK_ALREADY_QUEUED, SANDWICH_DESCENDANT_TASK_QUEUED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, fetch-implementation-required, issue_number, github-issue-list-invalid (+2 more). _Uses:_ buildTaskIssueBody, compileFiniteCompletionDirective, compileSandwichAutocatalyticDirective, compileSandwichAutocatalyticTask. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS).
+Run by the manual GitHub workflow.
+
+- `runSandwichAutocatalyticSeed({ env, repoRoot, fetchImpl, date })` (line 93): Creates one zero-effect task on GitHub when the finite work is closed. _Answers:_ SANDWICH_DESCENDANT_SAME_BASE_ALREADY_ATTEMPTED, SANDWICH_DESCENDANT_TASK_ALREADY_QUEUED, SANDWICH_DESCENDANT_TASK_QUEUED. _Reason codes and errors:_ github-actions-runtime-required, github-repository-required, scoped-github-token-required, exact-main-base-revision-required, fetch-implementation-required, issue_number, github-issue-list-invalid (+2 more). _Uses:_ buildTaskIssueBody, compileFiniteCompletionDirective, compileSandwichAutocatalyticDirective, compileSandwichAutocatalyticTask. _Touches:_ settings (GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_SHA, GITHUB_ACTIONS).
 - Inner helpers: `text`, `exactSha`, `fail`, `parseRepository`, `safePath`, `readJson`, `boundedJson`, `github`, `writeOutput`, `taskMatches`.
 
 ## [`scripts/sandwich-method-doctor.mjs`](../../scripts/sandwich-method-doctor.mjs)

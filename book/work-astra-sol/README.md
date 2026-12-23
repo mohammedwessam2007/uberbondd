@@ -10,11 +10,11 @@ Other assistants start blank. These files give them the mission, the limits and 
 
 ## How it works
 
-Text only. The mega-mission prompts from October describe the whole first-cash plan. The launch package splits readiness into buying, sending, collecting money and delivering.
+Two parts. Most files are text: mission prompts, work packets and dated checkpoints. The folder `.nous/` is code: a small offline checking harness for coding assistants ([the deep page](deep.md)).
 
 ## What is true today
 
-They are dated. Many repeat large blocks of context that this book now provides in less space.
+The prompts are dated. Many repeat large blocks of context that this book now gives in less space. The harness is wired into the Codex hooks and named in `GEMINI.md`.
 
 ## What is left
 
@@ -32,12 +32,13 @@ For a new session, a short prompt is enough: "Open BOOK.md in this repository, t
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 1.4k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 700 |
+| [code-1.md](code-1.md) | every function explained | 2.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 100 |
 | [papers-1.md](papers-1.md) | the documents | 1.2k |
 | [data-1.md](data-1.md) | settings, data, assets | 900 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 1 are explained in words and 46 only by name, so open the source for those.
+Of 47 functions and constants, 47 are explained in words.
 
 ## Connections
 

@@ -10,8 +10,10 @@ Compiles constraint mutation plans using Wallbreaker. **For:** explore relaxing 
 
 _140 lines · runs from a command · tested by constraint-mutation-engine.test.mjs, self-improvement-causal-admission-repeat-proof.test.mjs, self-improvement-causal-admission.test.mjs_
 
+Decides when the method must change.
+
 - `CONSTRAINT_MUTATION_ENGINE_VERSION` (line 5) = "constraint-mutation-engine-1.0.1".
-- `compileConstraintMutationPlan({ currentAttempt, history })` (line 90): Builds constraint mutation plan. _Answers:_ MUTATE_STRATEGY_NOW, STRATEGY_MUTATION_REQUIRED, BOUNDED_RETRY_WITH_NEW_EVIDENCE_PERMITTED, COUNTERMOVE_REQUIRED, BOUNDED_RETRY_ALLOWED, USE_COUNTERMOVE. _Reason codes and errors:_ bounded-history-required, current-attempt-invalid, objective-and-mechanism-required, wallbreaker-classification-failed, switch-provider, switch-execution-substrate, self-host-authorized-runtime (+24 more).
+- `compileConstraintMutationPlan({ currentAttempt, history })` (line 90): Compares an attempt with earlier ones and demands a new strategy for a repeat without new evidence. _Answers:_ MUTATE_STRATEGY_NOW, STRATEGY_MUTATION_REQUIRED, BOUNDED_RETRY_WITH_NEW_EVIDENCE_PERMITTED, COUNTERMOVE_REQUIRED, BOUNDED_RETRY_ALLOWED, USE_COUNTERMOVE. _Reason codes and errors:_ bounded-history-required, current-attempt-invalid, objective-and-mechanism-required, wallbreaker-classification-failed, switch-provider, switch-execution-substrate, self-host-authorized-runtime (+24 more).
 - Inner helpers: `text`, `list`, `digest`, `zeroEffects`, `fail`, `normalizeAttempt`, `mutationFamilies`.
 
 ## [`src/failure-to-patch-reflex.mjs`](../../src/failure-to-patch-reflex.mjs)
@@ -20,9 +22,11 @@ Compiles a failure into a candidate patch through the constraint mutation engine
 
 _201 lines · runs from a command · tested by failure-to-patch-reflex.test.mjs_
 
+Turns a rejected code change into a repair proposal.
+
 - `FAILURE_TO_PATCH_REFLEX_VERSION` (line 5) = "uberbond.failure-to-patch-reflex.v1".
-- `compileFailureToPatchReflex({ taskId, baseRevision, relayStatus, reasonCodes, evidenceRefs, priorAttempts })` (line 70): Builds failure to patch reflex. _Answers:_ FAILURE_REFLEX_BLOCKED, FAILURE_REFLEX_ESCALATION_REQUIRED, FAILURE_REFLEX_PROPOSAL_READY, IMPLEMENTATION_DEFECT, EXISTING_SELF_MAINTAINER_OR_STRONGER_COGNITION, UBERBOND_SELF_MAINTAINER. _Reason codes and errors:_ task-id-and-exact-base-required, repairable-self-maintainer-status-required, failure-reason-required, bounded-prior-attempts-required, failure-reflex:unknown, uberbond-self-maintainer, constraint-mutation-failed. _Uses:_ compileConstraintMutationPlan.
-- `evaluateFailureReflexReplay({ cases })` (line 168): Judges failure reflex replay. _Answers:_ FAILURE_REFLEX_REPLAY_BLOCKED, FAILURE_REFLEX_PROPOSAL_READY, FAILURE_REFLEX_REPLAY_MEASURED. _Reason codes and errors:_ bounded-replay-cases-required, replay-task.
+- `compileFailureToPatchReflex({ taskId, baseRevision, relayStatus, reasonCodes, evidenceRefs, priorAttempts })` (line 70): Matches failure reasons to a known repair recipe or asks for escalation. _Answers:_ FAILURE_REFLEX_BLOCKED, FAILURE_REFLEX_ESCALATION_REQUIRED, FAILURE_REFLEX_PROPOSAL_READY, IMPLEMENTATION_DEFECT, EXISTING_SELF_MAINTAINER_OR_STRONGER_COGNITION, UBERBOND_SELF_MAINTAINER. _Reason codes and errors:_ task-id-and-exact-base-required, repairable-self-maintainer-status-required, failure-reason-required, bounded-prior-attempts-required, failure-reflex:unknown, uberbond-self-maintainer, constraint-mutation-failed. _Uses:_ compileConstraintMutationPlan.
+- `evaluateFailureReflexReplay({ cases })` (line 168): Checks the matching on fixed cases and fails if an unknown case is handled automatically. _Answers:_ FAILURE_REFLEX_REPLAY_BLOCKED, FAILURE_REFLEX_PROPOSAL_READY, FAILURE_REFLEX_REPLAY_MEASURED. _Reason codes and errors:_ bounded-replay-cases-required, replay-task.
 - Inner helpers: `zero`, `envelope`, `text`, `uniq`, `digest`, `matchRecipe`.
 
 ## [`src/wallbreaker-cognitive-reflex.mjs`](../../src/wallbreaker-cognitive-reflex.mjs)
@@ -31,9 +35,11 @@ Compiles Wallbreaker reflexes: quick prepackaged wall-problem plans built on the
 
 _80 lines · runs from a command · tested by wallbreaker-cognitive-reflex.test.mjs_
 
+Reacts to failure events.
+
 - `WALLBREAKER_COGNITIVE_REFLEX_VERSION` (line 3) = "wallbreaker-cognitive-reflex-1.0.0".
-- `compileWallbreakerReflex(compiledEvent)` (line 21): Builds wallbreaker reflex. _Answers:_ WALLBREAKER_REFLEX_BLOCKED, WALLBREAKER_REFLEX_READY. _Reason codes and errors:_ wallbreaker-countermove-derivation-failed, self-maintainer. _Uses:_ deriveCountermoves.
-- `compileWallbreakerReflexes(events)` (line 53): Builds wallbreaker reflexes. _Answers:_ WALLBREAKER_REFLEX_BATCH_INVALID, WALLBREAKER_REFLEX_BATCH_BLOCKED, WALLBREAKER_REFLEX_BATCH_READY. _Reason codes and errors:_ bounded-cognitive-event-list-required.
+- `compileWallbreakerReflex(compiledEvent)` (line 21): Gives recovery moves for one failure event, or nothing for other events. _Answers:_ WALLBREAKER_REFLEX_BLOCKED, WALLBREAKER_REFLEX_READY. _Reason codes and errors:_ wallbreaker-countermove-derivation-failed, self-maintainer. _Uses:_ deriveCountermoves.
+- `compileWallbreakerReflexes(events)` (line 53): Does this for up to 1,000 events and counts the failure types. _Answers:_ WALLBREAKER_REFLEX_BATCH_INVALID, WALLBREAKER_REFLEX_BATCH_BLOCKED, WALLBREAKER_REFLEX_BATCH_READY. _Reason codes and errors:_ bounded-cognitive-event-list-required.
 - Inner helpers: `failureInputForEvent`.
 
 ## [`src/wallbreaker.mjs`](../../src/wallbreaker.mjs)
@@ -42,15 +48,17 @@ Wallbreaker kernel: compiles wall problems, scores candidate strategies, classif
 
 _413 lines · runs in the server or worker · tested by constitution-unguarded-external-effect.test.mjs, wallbreaker-retry-safety.test.mjs, wallbreaker.test.mjs_
 
+The planning core.
+
 - `WALLBREAKER_POLICY_VERSION` (line 5) = "wallbreaker-1.1.1".
 - `FAILURE_CLASSES` (line 6) is a list: WRONG_ASSUMPTION, MISSING_EVIDENCE, CAPABILITY_GAP, IMPLEMENTATION_DEFECT, PROVIDER_FAILURE, AUTHORITY_BLOCK, ECONOMIC_FAILURE, ENVIRONMENT_CHANGE, STOCHASTIC_FAILURE, VERIFIER_FAILURE, IMPOSSIBLE_CONSTRAINT, UNKNOWN.
 - `COMPUTE_TIERS` (line 11) is a list: CHEAP, STANDARD, DEEP, EXTREME.
-- `compileWallProblem(input)` (line 57): Builds wall problem. _Gives back:_ ok, policyVersion, problemId, problem, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ problem-object-required, objective-required, success-criteria-required.
-- `scoreWallCandidate(input, { problem, index })` (line 131): Scores wall candidate. _Gives back:_ candidate, eligible, score, netExpectedContributionCents, reasonCodes, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ hard-constraint-violation, authority-boundary-violation, spend-ceiling-violation, founder-minute-ceiling-violation, risk-budget-violation, mechanism-unspecified, evidence-thin.
-- `classifyWallFailure(input)` (line 170): Sorts into a class: wall failure. _Gives back:_ ok, policyVersion, failureClass, candidateId, failedSignature, evidenceRefs, invalidatedAssumptions, discoveredConstraints, missingCapabilities (+6 more). _Reason codes and errors:_ failure-object-required.
-- `deriveCountermoves(failureInput)` (line 211): Works out countermoves. _Gives back:_ ok, policyVersion, failure, actions, capabilityQueries, forbidden, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ circumvent-permission, bypass-terms, impersonate-authority, blind-identical-retry.
-- `resolveWallCapabilities({ mission, requiredAtomIds, genome })` (line 249): Works out wall capabilities. _Answers:_ GENOME_QUERY_NOT_SCOPED, GENOME_CONTEXT_REQUIRED, GENOME_RETRIEVAL_REJECTED, CAPABILITY_BUNDLE_READY. _Reason codes and errors:_ explicit-capability-atom-ids-required-for-genome-resolution, capability-genome-context-not-supplied, capability-genome-retrieval-rejected. _Uses:_ retrieveCapabilities, selectMinimumCapabilityBundle.
-- `planWallbreakerCycle(input)` (line 306): Plans wallbreaker cycle. _Answers:_ SEARCH_REQUIRED, EXTERNAL_OR_AUTHORITY_BLOCK, CANDIDATE_SELECTED_CAPABILITY_RESOLUTION_REJECTED, CANDIDATE_SELECTED_CAPABILITY_GAP, CANDIDATE_SELECTED. _Reason codes and errors:_ failed-mechanism-not-changed, relies-on-falsified-assumption, compiled-problem-envelope-invalid, compiled-problem-policy-mismatch, compiled-problem-id-mismatch.
+- `compileWallProblem(input)` (line 57): Writes the wall down with limits and budgets. _Gives back:_ ok, policyVersion, problemId, problem, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ problem-object-required, objective-required, success-criteria-required.
+- `scoreWallCandidate(input, { problem, index })` (line 131): Blocks ideas outside the limits and scores the rest. _Gives back:_ candidate, eligible, score, netExpectedContributionCents, reasonCodes, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ hard-constraint-violation, authority-boundary-violation, spend-ceiling-violation, founder-minute-ceiling-violation, risk-budget-violation, mechanism-unspecified, evidence-thin.
+- `classifyWallFailure(input)` (line 170): Names the failure type and whether the same method may be retried. _Gives back:_ ok, policyVersion, failureClass, candidateId, failedSignature, evidenceRefs, invalidatedAssumptions, discoveredConstraints, missingCapabilities (+6 more). _Reason codes and errors:_ failure-object-required.
+- `deriveCountermoves(failureInput)` (line 211): Lists next moves for that failure and what is forbidden. _Gives back:_ ok, policyVersion, failure, actions, capabilityQueries, forbidden, businessEffectAuthority, externalEffectLedger. _Reason codes and errors:_ circumvent-permission, bypass-terms, impersonate-authority, blind-identical-retry.
+- `resolveWallCapabilities({ mission, requiredAtomIds, genome })` (line 249): Looks up approved capabilities only for exact capability identifiers. _Answers:_ GENOME_QUERY_NOT_SCOPED, GENOME_CONTEXT_REQUIRED, GENOME_RETRIEVAL_REJECTED, CAPABILITY_BUNDLE_READY. _Reason codes and errors:_ explicit-capability-atom-ids-required-for-genome-resolution, capability-genome-context-not-supplied, capability-genome-retrieval-rejected. _Uses:_ retrieveCapabilities, selectMinimumCapabilityBundle.
+- `planWallbreakerCycle(input)` (line 306): Combines all of this into one plan without acting. _Answers:_ SEARCH_REQUIRED, EXTERNAL_OR_AUTHORITY_BLOCK, CANDIDATE_SELECTED_CAPABILITY_RESOLUTION_REJECTED, CANDIDATE_SELECTED_CAPABILITY_GAP, CANDIDATE_SELECTED. _Reason codes and errors:_ failed-mechanism-not-changed, relies-on-falsified-assumption, compiled-problem-envelope-invalid, compiled-problem-policy-mismatch, compiled-problem-id-mismatch.
 - Inner helpers: `text`, `list`, `number`, `stable`, `digest`, `cloneZeroEffects`, `invalid`, `normalizeCompiledProblem`, `normalizeCandidate`, `selectComputeTier`.
 
 ## [`scripts/constraint-mutation-doctor.mjs`](../../scripts/constraint-mutation-doctor.mjs)

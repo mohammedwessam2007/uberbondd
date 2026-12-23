@@ -1,0 +1,15 @@
+# src/quant-backtest.mjs
+> Tests a rule on past prices with costs.
+normalInv: Returns the value of the normal curve for a given probability.
+# src/quant-data-vault.mjs
+> Downloads public price files and checks them.
+binanceVisionUrl: Builds the address of one monthly file and refuses odd symbols or months.
+parseKlinesCsv: Turns price lines into bars with times in milliseconds.
+parseFundingCsv: Turns funding lines into times and rates.
+# src/quant-paper-ledger.mjs
+> Imaginary trades that cannot be quietly rewritten.
+verifyPaperChain: Finds the first record that was changed or dated backwards.
+paperSummary: Lists open decisions and results per strategy.
+# src/quant-research-protocol.mjs
+> The fixed test procedure and pass rules.
+runExperiment: Runs walk forward, sealed months and doubled costs and labels the result.

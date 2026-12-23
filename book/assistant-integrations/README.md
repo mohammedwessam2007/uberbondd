@@ -32,12 +32,13 @@ Shorten the always-loaded imports, after your yes, so that a session starts with
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
 | [code-1.md](code-1.md) | every function explained | 500 |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 3 functions and constants, 2 are explained in words, 1 only by facts read from the code (what they answer, refuse and touch).
+Of 3 functions and constants, 3 are explained in words.
 
 ## Connections
 

@@ -28,11 +28,12 @@ Do not reopen it with real money. The rule "write the test before you look" is u
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 3.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
+| [code-1.md](code-1.md) | every function explained | 3.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 38 functions and constants, 31 are explained in words, 5 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+Of 38 functions and constants, 38 are explained in words.
 
 ## Connections
 

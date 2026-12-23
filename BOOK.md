@@ -45,13 +45,13 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-87 chapters, 6001 files. In brackets: the size of the chapter page in tokens, and its state.
+87 chapters, 6021 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
 
-- [Wessam Singularity](book/wessam-singularity/README.md) (600, compass): The founder-level goal that sits above UberBond itself: can the machinery that produces Mohamed's future options go through a real change of kind, not just get a bit bet…
-- [Sovereign Cognitive Continuum](book/sovereign-continuum/README.md) (2.3k, compass): The identity of UberBond: Mohamed gives the will, the system gives intelligence, reality gives the feedback.
+- [Wessam Singularity](book/wessam-singularity/README.md) (600, compass, [deep](book/wessam-singularity/deep.md) 500): The founder-level goal that sits above UberBond itself: can the machinery that produces Mohamed's future options go through a real change of kind, not just get a bit bet…
+- [Sovereign Cognitive Continuum](book/sovereign-continuum/README.md) (2.3k, compass, [deep](book/sovereign-continuum/deep.md) 800): The identity of UberBond: Mohamed gives the will, the system gives intelligence, reality gives the feedback.
 - [Personal Civilization Engine](book/personal-civilization/README.md) (2.4k, part of others, [deep](book/personal-civilization/deep.md) 2.1k): The life layer: a private record of your life, a map of what leads to what, and tools that compare choices without boiling them down to one number.
 - [Sovereign Option and Outcome Forecast Engine](book/forecast-engine/README.md) (1.3k, part of others, [deep](book/forecast-engine/deep.md) 1.3k): A way to make forecasts honestly: several methods compete, copies of the same opinion are counted once, and every forecast is sealed and scored later.
 
@@ -60,30 +60,30 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [UberMind](book/ubermind/README.md) (2.6k, part of others, [deep](book/ubermind/deep.md) 1.4k): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
 - [PHOENIX](book/phoenix/README.md) (2.2k, finish it, [deep](book/phoenix/deep.md) 900): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
 - [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.9k, use it, [deep](book/brain-memory/deep.md) 1.3k): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
-- [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it): The dated trail of where each session stopped.
-- [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
-- [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
-- [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (700, use it): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
-- [This book, the index and the finish lines](book/repository-book/README.md) (1.5k, use it): This book, the search command, and the list of what is left to ship.
+- [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it, [deep](book/handoffs-checkpoints/deep.md) 400): The dated trail of where each session stopped.
+- [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked, [deep](book/apotheosis-orchestration/deep.md) 600): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
+- [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed, [deep](book/historical-lineage/deep.md) 500): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
+- [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (700, use it, [deep](book/work-astra-sol/deep.md) 700): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
+- [This book, the index and the finish lines](book/repository-book/README.md) (1.4k, use it, [deep](book/repository-book/deep.md) 500): This book, the search command, and the list of what is left to ship.
 
 ### Part 3. Invention and frontier
 
 - [GENESIS, GENESIS2 and Ontogenesis](book/genesis/README.md) (3.7k, parked, [deep](book/genesis/deep.md) 1.6k): The invention engine: it takes ideas apart into mechanisms, recombines them, and says which are worth testing.
-- [Founder 890 moonshots](book/moonshot-890/README.md) (1.5k, use it): Your 890 original big ideas, stored word for word and locked with fingerprints.
+- [Founder 890 moonshots](book/moonshot-890/README.md) (1.5k, use it, [deep](book/moonshot-890/deep.md) 900): Your 890 original big ideas, stored word for word and locked with fingerprints.
 - [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.3k, parked, [deep](book/gamechanger/deep.md) 800): A watcher for news that changes what is possible: new models, tools, rules and markets.
-- [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (1.0k, parked): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
-- [Temporal Foundry and timeline topology](book/temporal-foundry/README.md) (700, parked): Tools that ask which future ability could be pulled into the present, and which missing piece really holds it back.
+- [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (1.0k, parked, [deep](book/million-wormhole/deep.md) 500): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
+- [Temporal Foundry and timeline topology](book/temporal-foundry/README.md) (700, parked, [deep](book/temporal-foundry/deep.md) 500): Tools that ask which future ability could be pulled into the present, and which missing piece really holds it back.
 - [Neural Exocortex and Connectome](book/neural-exocortex/README.md) (1.2k, parked, [deep](book/neural-exocortex/deep.md) 800): A large outside memory of software abilities, meant to show the system what it could borrow or connect.
-- [Sandwich Method](book/sandwich-method/README.md) (900, parked): A way to break down a big ambition: write what exists today, write the better version, then fold the gap into small checkable jobs.
+- [Sandwich Method](book/sandwich-method/README.md) (900, parked, [deep](book/sandwich-method/deep.md) 500): A way to break down a big ambition: write what exists today, write the better version, then fold the gap into small checkable jobs.
 - [Frontier intelligence runtime](book/frontier/README.md) (2.4k, parked, [deep](book/frontier/deep.md) 800): The runtime for asking several strong models, checking they are really the models they claim to be, and keeping only setups that win a sealed test.
-- [APEX campaigns](book/apex/README.md) (1.0k, parked): The experiment that could prove or kill the claim that a cheaper setup matches the strongest model.
+- [APEX campaigns](book/apex/README.md) (1.0k, parked, [deep](book/apex/deep.md) 600): The experiment that could prove or kill the claim that a cheaper setup matches the strongest model.
 
 ### Part 4. ASI research and evidence
 
 - [NULLSTAR Omega](book/nullstar/README.md) (3.3k, closed, [deep](book/nullstar/deep.md) 800): A set of tests that checks whether the system is really improving or only memorising its own exams.
-- [Omega private-evidence lab and canaries](book/omega-lab/README.md) (1.9k, closed): A private lab of small mathematical and causal puzzles used as hidden tests.
-- [C21 and ASI evidence tribunals](book/c21-asi-evidence/README.md) (1.4k, closed): The court that decides whether anyone may claim superintelligence. So far it says no.
-- [Inevitability Engine V9 carrier](book/inevitability-v9/README.md) (400, closed): A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
+- [Omega private-evidence lab and canaries](book/omega-lab/README.md) (1.9k, closed, [deep](book/omega-lab/deep.md) 1.0k): A private lab of small mathematical and causal puzzles used as hidden tests.
+- [C21 and ASI evidence tribunals](book/c21-asi-evidence/README.md) (1.5k, closed, [deep](book/c21-asi-evidence/deep.md) 800): The court that decides whether anyone may claim superintelligence. So far it says no.
+- [Inevitability Engine V9 carrier](book/inevitability-v9/README.md) (400, closed, [deep](book/inevitability-v9/deep.md) 400): A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
 
 ### Part 5. Cognition economics and model routing
 
@@ -103,19 +103,19 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked, [deep](book/ai-employees/deep.md) 900): Job descriptions for AI workers, and a planner that picks a squad for a mission.
 - [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed, [deep](book/night/deep.md) 900): The overnight build campaigns from August, and the small distribution tools they produced.
 - [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked, [deep](book/self-maintainer/deep.md) 1.2k): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
-- [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (600, use it): How each assistant finds its way into this repository.
+- [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (600, use it, [deep](book/assistant-integrations/deep.md) 400): How each assistant finds its way into this repository.
 
 ### Part 7. Capabilities and skills
 
 - [Capability Genome](book/capability-genome/README.md) (2.3k, parked, [deep](book/capability-genome/deep.md) 1.2k): A careful catalogue for borrowing skills and tools from the internet: find, clean, check the licence, scan for danger, test, and only then use.
-- [Wallbreaker](book/wallbreaker/README.md) (800, use it): What to do when you are stuck: name the wall, list truly different ways past it, and never repeat the same failed move.
+- [Wallbreaker](book/wallbreaker/README.md) (800, use it, [deep](book/wallbreaker/deep.md) 600): What to do when you are stuck: name the wall, list truly different ways past it, and never repeat the same failed move.
 - [Skills, plugins and Task Observer](book/skills-plugins/README.md) (1.6k, use it, [deep](book/skills-plugins/deep.md) 800): Ready-made procedures an assistant can call by name, plus the rules for adding one.
 
 ### Part 8. Governance, authority and proof
 
 - [OMNIA](book/omnia/README.md) (3.4k, part of others, [deep](book/omnia/deep.md) 1.5k): The gate in front of any action with consequences. It answers allow, review or deny, and says why.
 - [Consent, authority, proof and effect ledgers](book/authority-evidence/README.md) (1.7k, part of others, [deep](book/authority-evidence/deep.md) 1.1k): The shared records of trust: who agreed to what, what was done outside, and what proves it.
-- [Readiness, reachability and coverage audits](book/readiness-audits/README.md) (2.4k, use it): Tools that check the repository's claims about itself.
+- [Readiness, reachability and coverage audits](book/readiness-audits/README.md) (2.4k, use it, [deep](book/readiness-audits/deep.md) 900): Tools that check the repository's claims about itself.
 
 ### Part 9. Email infrastructure
 
@@ -143,7 +143,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.2k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
 - [Client engagements (first client, Contra project, supplier)](book/client-engagements/README.md) (700, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.3k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
-- [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
+- [Quant research lab](book/quant-lab/README.md) (800, closed, [deep](book/quant-lab/deep.md) 600): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
@@ -155,15 +155,15 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 13. Founder operations
 
 - [Command center and founder console](book/command-center/README.md) (2.0k, part of others, [deep](book/command-center/deep.md) 1.4k): Your control screen: status, sales, tasks and decisions on an iPad or phone.
-- [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.2k, parked): Measures honestly whether the system could run for days without you.
+- [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.1k, parked, [deep](book/kilimanjaro/deep.md) 600): Measures honestly whether the system could run for days without you.
 - [Global green lane and free routing](book/green-lane/README.md) (2.1k, part of others, [deep](book/green-lane/deep.md) 1.1k): Finds a lawful way to contact each prospect, or says stop.
 
 ### Part 14. Infrastructure
 
 - [Sovereign self-host stack](book/sovereign-selfhost/README.md) (2.6k, parked, [deep](book/sovereign-selfhost/deep.md) 1.0k): A plan and scripts to run everything on your own machine, without depending on a cloud or a model company.
 - [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked, [deep](book/ubercel-cloud/deep.md) 900): Your own small version of Vercel: publish, move and roll back a service on any provider.
-- [UBER/OS](book/uberos/README.md) (800, parked): The long dream: an operating system in which permission is built in from the start.
-- [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
+- [UBER/OS](book/uberos/README.md) (800, parked, [deep](book/uberos/deep.md) 500): The long dream: an operating system in which permission is built in from the start.
+- [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked, [deep](book/uberwatt/deep.md) 400): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
 - [Postgres, stores and migrations](book/data-stores/README.md) (2.1k, part of others, [deep](book/data-stores/deep.md) 1.6k): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
 - [Platform deployment and providers](book/platform-deploy/README.md) (1.4k, use it, [deep](book/platform-deploy/deep.md) 1.0k): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
 - [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others, [deep](book/core-platform/deep.md) 1.8k): The base: the server, the worker, the settings and the small tools everyone uses.

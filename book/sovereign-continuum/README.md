@@ -36,14 +36,15 @@ The way to bring it alive is the Alter Ego and Living Partner chapters: real dec
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: anti-fragility-map.mjs … freedom-gradient.mjs | 8.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained: anti-fragility-map.mjs … freedom-gradient.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: intent-compiler.mjs … sovereign-control.mjs | 8.7k |
-| [code-3.md](code-3.md) | every function explained: sovereign-expansion-kernel.mjs … volitional-integrity-review.mjs | 7.3k |
+| [code-3.md](code-3.md) | every function explained: sovereign-expansion-kernel.mjs … volitional-integrity-review.mjs | 7.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.2k |
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 194 functions and constants, 177 are explained in words, 17 only by facts read from the code (what they answer, refuse and touch).
+Of 194 functions and constants, 194 are explained in words.
 
 ## Connections
 

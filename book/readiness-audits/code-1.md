@@ -12,12 +12,14 @@ Hand-maintained registry of what UberBond can do on this branch with statuses up
 
 _343 lines · runs in the server or worker · tested by capability-graph.test.mjs_
 
+A hand-written list of 73 abilities with a status for each.
+
 - `CAPABILITY_GRAPH_POLICY_VERSION` (line 14) = "capability-graph-1.0.0".
 - `CAPABILITY_STATUSES` (line 22) is a list: IMPLEMENTED, VERIFIED_LIVE, TEST_VERIFIED, LIVE_UNPROVEN, PARTIAL, RESEARCH_ONLY, MISSING. VERIFIED_LIVE is the strongest label and was deliberately absent from this list until 2026-08-20, because nothing had earned it: every capability was either tested-but-never-run (TEST_VERIFIED) or run-but-unproven (LIVE_UNPROVEN). It means a real task crossed the real system on real infrastructure and produced an externally-addressable receipt -- not that the tests pass. Do not promote anything here without that rec…
 - `listCapabilities({ status })` (line 305): In code: `status ? REGISTRY.filter(entry => entry.status === status) : REGISTRY.slice()`
 - `getCapability(id)` (line 309): Gets capability. In code: `BY_ID.get(id) || null`
 - `existingCapabilityIds()` (line 318): The set of capability ids considered "already built" for build-distance purposes -- deliberately excludes RESEARCH_ONLY, PARTIAL, and MISSING (including the two stranded-but-real lineages, since they are not available on THIS branch to actually reuse without the integration work docs/PROMETHEUS_CANONICAL_INTEGRATION_PLAN.md describes).
-- `capabilityGraphSummary()` (line 322): _Gives back:_ policyVersion, total, counts.
+- `capabilityGraphSummary()` (line 322): Counts the list by status. _Gives back:_ policyVersion, total, counts.
 - `validateCapabilityGraph()` (line 331): Validates that every dependency id actually exists in the registry -- catches a stale/renamed reference rather than silently returning undefined at query time. _Gives back:_ ok, problems.
 
 ## [`src/coverage-state-evidence-integrity.mjs`](../../src/coverage-state-evidence-integrity.mjs)
@@ -36,11 +38,13 @@ Extracts artifact source commits and present-tense main claims, classifies gener
 
 _206 lines · runs from a command · tested by current-reality-freeze.test.mjs_
 
+Finds which generated truth files were made from older code.
+
 - `CURRENT_REALITY_FREEZE_VERSION` (line 1) = "uberbond.current-reality-freeze.v1.1".
 - `extractArtifactSourceCommit(document)` (line 23): Extracts artifact source commit.
-- `extractPresentTenseMainClaims(handoff)` (line 36): Extracts present tense main claims. _Answers:_ PRESENT_TENSE_SOURCE_BASE.
-- `classifyGeneratedArtifact({ id, document, headSha, sourceChangedSince })` (line 64): Sorts into a class: generated artifact. _Answers:_ UNKNOWN_MISSING_SOURCE_BINDING.
-- `compileCurrentRealityFreeze({ headSha, branch, workingTreeClean, handoff, readiness, coverage, orchestrator, sourceChangedByPresentClaim, sourceChangedByArtifact })` (line 87): Builds current reality freeze. _Answers:_ FREEZE_INPUT_INVALID, STALE_SOURCE_CHANGED, UNKNOWN_HISTORY_NOT_PROVEN, CURRENT_REALITY_FROZEN, CURRENT_REALITY_REFUSED__PRESENT_TENSE_SOURCE_CHANGED, CURRENT_REALITY_FROZEN__PRESENT_TENSE_FRESHNESS_UNKNOWN, CURRENT_REALITY_FROZEN__STALE_GENERATED_ARTIFACTS (+6 more). _Reason codes and errors:_ valid-head-sha-required, handoff-present-tense-source-changed-since-claim, handoff-present-tense-freshness-unknown, generated-artifacts-stale-after-source-change, generated-artifact-freshness-unknown, working-tree-not-clean.
+- `extractPresentTenseMainClaims(handoff)` (line 36): Pulls the commit numbers that the handoff file claims to be current. _Answers:_ PRESENT_TENSE_SOURCE_BASE.
+- `classifyGeneratedArtifact({ id, document, headSha, sourceChangedSince })` (line 64): Says whether a generated file names a commit and whether the source changed since. _Answers:_ UNKNOWN_MISSING_SOURCE_BINDING.
+- `compileCurrentRealityFreeze({ headSha, branch, workingTreeClean, handoff, readiness, coverage, orchestrator, sourceChangedByPresentClaim, sourceChangedByArtifact })` (line 87): Combines git state, handoff, readiness, coverage and orchestrator files into one dated picture, and refuses without a valid commit. _Answers:_ FREEZE_INPUT_INVALID, STALE_SOURCE_CHANGED, UNKNOWN_HISTORY_NOT_PROVEN, CURRENT_REALITY_FROZEN, CURRENT_REALITY_REFUSED__PRESENT_TENSE_SOURCE_CHANGED, CURRENT_REALITY_FROZEN__PRESENT_TENSE_FRESHNESS_UNKNOWN, CURRENT_REALITY_FROZEN__STALE_GENERATED_ARTIFACTS (+6 more). _Reason codes and errors:_ valid-head-sha-required, handoff-present-tense-source-changed-since-claim, handoff-present-tense-freshness-unknown, generated-artifacts-stale-after-source-change, generated-artifact-freshness-unknown, working-tree-not-clean.
 - Inner helpers: `asSha`, `uniq`, `classifySourceBinding`.
 
 ## [`src/current-truth-reference-integrity.mjs`](../../src/current-truth-reference-integrity.mjs)
@@ -49,9 +53,11 @@ Binds evidence reference integrity to truth regeneration receipts. **For:** veri
 
 _27 lines · runs from a command · tested by current-truth-reference-integrity.test.mjs_
 
+Adds a check that every cited file really is in the repository.
+
 - `CURRENT_TRUTH_REFERENCE_INTEGRITY_VERSION` (line 4) = "uberbond.current-truth-reference-integrity.v1".
-- `bindReferenceIntegrityToTruthReceipt({ baseReceipt, referenceIntegrity })` (line 7): Binds reference integrity to truth receipt. _Answers:_ CURRENT_TRUTH_REFERENCE_INTEGRITY_REFUSED. _Reason codes and errors:_ internal-evidence-reference-integrity-required.
-- `verifyCurrentTruthRegenerationWithReferenceIntegrity(args)` (line 21): Checks current truth regeneration with reference integrity. _Uses:_ verifyCurrentTruthRegeneration, verifyEvidenceReferenceIntegrity.
+- `bindReferenceIntegrityToTruthReceipt({ baseReceipt, referenceIntegrity })` (line 7): Refuses the receipt if references are broken, and otherwise attaches the reference check to it. _Answers:_ CURRENT_TRUTH_REFERENCE_INTEGRITY_REFUSED. _Reason codes and errors:_ internal-evidence-reference-integrity-required.
+- `verifyCurrentTruthRegenerationWithReferenceIntegrity(args)` (line 21): Runs the reference check first and then the normal regeneration check. _Uses:_ verifyCurrentTruthRegeneration, verifyEvidenceReferenceIntegrity.
 
 ## [`src/current-truth-regeneration.mjs`](../../src/current-truth-regeneration.mjs)
 
@@ -59,12 +65,14 @@ Lists truth inputs and expected outputs, detects dirty truth inputs and verifies
 
 _38 lines · runs from a command · tested by current-truth-regeneration.test.mjs, current-truth-source-cleanliness.test.mjs, vercel-immutable-install-contract.test.mjs_
 
+Checks that regenerated truth files belong to exactly this commit.
+
 - `CURRENT_TRUTH_REGENERATION_VERSION` (line 7) = "uberbond.current-truth-regeneration.v1.7".
 - `EXPECTED_TRUTH_OUTPUTS` (line 10) is a list: artifacts/system-readiness.json, artifacts/sovereign/implementation-coverage-matrix.json, artifacts/sovereign/canonical-execution-leaf-graph.json, docs/CURRENT_SYSTEM_STATE.md.
 - `TRUTH_INPUT_PREFIXES` (line 11) is a list: src/, scripts/, tests/, api/, config/, artifacts/, docs/, .claude/.
 - `TRUTH_INPUT_FILES` (line 12) is a list: package.json, package-lock.json, server.mjs, worker.mjs, AGENTS.md, CLAUDE.md, UBERBOND_BOOTSTRAP.json.
 - `truthInputDirtyPaths(paths)` (line 15): Truth input dirty paths (one long line, pure calculation).
-- `verifyCurrentTruthRegeneration({ headSha, readiness, coverage, leafGraph, freeze, dirtyPaths, generatorResults, preRegenerationDirtyPaths })` (line 18): Checks current truth regeneration. _Answers:_ INDEPENDENTLY_VERIFIED, EXACT_HEAD_GENERATED_AND_CROSS_CHECKED, CURRENT_IMPLEMENTATION_STATES_INDEPENDENTLY_BOUND_TO_ROW_EVIDENCE, ONLY_GENERATOR_AND_VERIFIER_EXECUTION_PROVEN_BY_THIS_RECEIPT, NOT_INFERRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ valid-exact-head-required, readiness-generator-must-exit-zero, coverage-generator-must-exit-zero, canonical-leaf-graph-generator-must-exit-zero, canonical-readiness-generator-required, readiness-head-mismatch, readiness-must-be-measured-from-clean-source-checkout (+26 more). _Uses:_ sovereignCoverageContentDigest, recomputeExecutionLeafGraphDigest, recomputeCanonicalExecutionBindingDigest, verifyCoverageDenominatorConservation, verifyReachabilityConservation, verifyCoverageStateEvidenceIntegrity.
+- `verifyCurrentTruthRegeneration({ headSha, readiness, coverage, leafGraph, freeze, dirtyPaths, generatorResults, preRegenerationDirtyPaths })` (line 18): Needs three generators to succeed, matching commits, correct row counts and digests, and no unexpected changed file. _Answers:_ INDEPENDENTLY_VERIFIED, EXACT_HEAD_GENERATED_AND_CROSS_CHECKED, CURRENT_IMPLEMENTATION_STATES_INDEPENDENTLY_BOUND_TO_ROW_EVIDENCE, ONLY_GENERATOR_AND_VERIFIER_EXECUTION_PROVEN_BY_THIS_RECEIPT, NOT_INFERRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ valid-exact-head-required, readiness-generator-must-exit-zero, coverage-generator-must-exit-zero, canonical-leaf-graph-generator-must-exit-zero, canonical-readiness-generator-required, readiness-head-mismatch, readiness-must-be-measured-from-clean-source-checkout (+26 more). _Uses:_ sovereignCoverageContentDigest, recomputeExecutionLeafGraphDigest, recomputeCanonicalExecutionBindingDigest, verifyCoverageDenominatorConservation, verifyReachabilityConservation, verifyCoverageStateEvidenceIntegrity.
 - Inner helpers: `unique`, `fail`.
 
 ## [`src/founder-directive-reconciler.mjs`](../../src/founder-directive-reconciler.mjs)
@@ -90,8 +98,10 @@ Compiles an inventory of which organs are callable from entry points. **For:** R
 
 _28 lines · runs from a command · tested by organ-callability-inventory.test.mjs_
 
+States for each named layer whether it can be called.
+
 - `ORGAN_CALLABILITY_INVENTORY_VERSION` (line 4) = "uberbond.organ-callability-inventory.v1".
-- `compileOrganCallabilityInventory({ sourceCommit, layers, sourceFacts, runtimeEvidence, generatedAt })` (line 10): Builds organ callability inventory. _Answers:_ ORGAN_CALLABILITY_INVENTORY_REFUSED, RUNTIME_OBSERVED, CALLABLE_UNOBSERVED, EXTERNALLY_BLOCKED_OR_GATED, REGISTERED_SOURCE_ONLY, MISSING_SOURCE. _Reason codes and errors:_ exact-source-commit-required, valid-generated-at-required, unique-layer-ids-required.
+- `compileOrganCallabilityInventory({ sourceCommit, layers, sourceFacts, runtimeEvidence, generatedAt })` (line 10): Marks each layer missing, only in source, gated, callable but never seen, or seen running. _Answers:_ ORGAN_CALLABILITY_INVENTORY_REFUSED, RUNTIME_OBSERVED, CALLABLE_UNOBSERVED, EXTERNALLY_BLOCKED_OR_GATED, REGISTERED_SOURCE_ONLY, MISSING_SOURCE. _Reason codes and errors:_ exact-source-commit-required, valid-generated-at-required, unique-layer-ids-required.
 - Inner helpers: `zero`, `uniq`, `digest`, `runtimeEvidenceFor`.
 
 ## [`src/readiness-reachability-conservation.mjs`](../../src/readiness-reachability-conservation.mjs)
@@ -100,8 +110,10 @@ Verifies reachability conservation across readiness classifications. **For:** ch
 
 _55 lines · runs from a command · tested by readiness-reachability-conservation.test.mjs, readiness-reachability-diagnostics.test.mjs_
 
+Arithmetic check of the reachability counts.
+
 - `READINESS_REACHABILITY_CONSERVATION_VERSION` (line 1) = "uberbond.readiness-reachability-conservation.v1.1".
-- `verifyReachabilityConservation({ repository, reachability })` (line 6): Checks reachability conservation. _Gives back:_ ok, version, reasonCodes, counts, sourceModules, classificationDiagnostics, truthBoundary. _Reason codes and errors:_ readiness-source-module-count-must-be-nonnegative-integer, reachability-partition-must-be-exact, reachability-partition-arithmetic-mismatch, reachability-partition-flag-must-match-arithmetic, readiness-source-modules-must-match-reachability-denominator, reachability-must-be-fully-classified, reachability-unclassified-list-must-be-empty (+2 more).
+- `verifyReachabilityConservation({ repository, reachability })` (line 6): Refuses if the four reach classes do not add up to the number of modules. _Gives back:_ ok, version, reasonCodes, counts, sourceModules, classificationDiagnostics, truthBoundary. _Reason codes and errors:_ readiness-source-module-count-must-be-nonnegative-integer, reachability-partition-must-be-exact, reachability-partition-arithmetic-mismatch, reachability-partition-flag-must-match-arithmetic, readiness-source-modules-must-match-reachability-denominator, reachability-must-be-fully-classified, reachability-unclassified-list-must-be-empty (+2 more).
 - Inner helpers: `nni`, `cleanList`.
 
 ## [`src/runtime-proof-ingestion.mjs`](../../src/runtime-proof-ingestion.mjs)
@@ -110,13 +122,15 @@ Validates and loads restart-recovery, source-repository host and web-runtime hos
 
 _27 lines · runs from a command · tested by runtime-proof-ingestion.test.mjs_
 
+Reads receipts that a real host produced.
+
 - `RUNTIME_PROOF_INGESTION_VERSION` (line 6) = "uberbond.runtime-proof-ingestion.v2".
-- `validateRestartRecoveryRuntimeEvidence(args)` (line 21): Checks restart recovery runtime evidence. _Answers:_ EXACT_SOURCE_RESTART_RECOVERY_RUNTIME_EVIDENCE_ACCEPTED, RESTART_RECOVERY_RUNTIME_EVIDENCE_REJECTED. _Reason codes and errors:_ restart-recovery-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
-- `validateSourceRepositoryHostRuntimeEvidence(args)` (line 22): Checks source repository host runtime evidence. _Answers:_ EXACT_SOURCE_REPOSITORY_HOST_RUNTIME_EVIDENCE_ACCEPTED, SOURCE_REPOSITORY_HOST_RUNTIME_EVIDENCE_REJECTED. _Reason codes and errors:_ source-repository-host-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
-- `validateWebRuntimeHostRuntimeEvidence(args)` (line 23): Checks web runtime host runtime evidence. _Answers:_ EXACT_SOURCE_WEB_RUNTIME_HOST_EVIDENCE_ACCEPTED, WEB_RUNTIME_HOST_EVIDENCE_REJECTED. _Reason codes and errors:_ web-runtime-host-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
-- `loadRestartRecoveryRuntimeEvidence({ path, expectedSourceCommit })` (line 24): Loads restart recovery runtime evidence. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
-- `loadSourceRepositoryHostRuntimeEvidence({ path, expectedSourceCommit })` (line 25): Loads source repository host runtime evidence. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
-- `loadWebRuntimeHostRuntimeEvidence({ path, expectedSourceCommit })` (line 26): Loads web runtime host runtime evidence. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
+- `validateRestartRecoveryRuntimeEvidence(args)` (line 21): Accepts a restart-recovery receipt only if it is intact and made for the expected commit. _Answers:_ EXACT_SOURCE_RESTART_RECOVERY_RUNTIME_EVIDENCE_ACCEPTED, RESTART_RECOVERY_RUNTIME_EVIDENCE_REJECTED. _Reason codes and errors:_ restart-recovery-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
+- `validateSourceRepositoryHostRuntimeEvidence(args)` (line 22): The same check for a receipt from a repository host. _Answers:_ EXACT_SOURCE_REPOSITORY_HOST_RUNTIME_EVIDENCE_ACCEPTED, SOURCE_REPOSITORY_HOST_RUNTIME_EVIDENCE_REJECTED. _Reason codes and errors:_ source-repository-host-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
+- `validateWebRuntimeHostRuntimeEvidence(args)` (line 23): The same check for a receipt from a web host. _Answers:_ EXACT_SOURCE_WEB_RUNTIME_HOST_EVIDENCE_ACCEPTED, WEB_RUNTIME_HOST_EVIDENCE_REJECTED. _Reason codes and errors:_ web-runtime-host-source-mismatch, exact-expected-source-commit-required, runtime-evidence-reference-required.
+- `loadRestartRecoveryRuntimeEvidence({ path, expectedSourceCommit })` (line 24): Reads the restart receipt from a file path and validates it. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
+- `loadSourceRepositoryHostRuntimeEvidence({ path, expectedSourceCommit })` (line 25): Reads and validates the repository host receipt. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
+- `loadWebRuntimeHostRuntimeEvidence({ path, expectedSourceCommit })` (line 26): Reads and validates the web host receipt. _Reason codes and errors:_ runtime-evidence-file-unreadable-or-invalid-json.
 - Inner helpers: `validate`, `load`.
 
 ## [`src/sovereign-coverage-content-digest.mjs`](../../src/sovereign-coverage-content-digest.mjs)
@@ -135,8 +149,10 @@ Verifies the coverage matrix row count equals the extracted concept denominator.
 
 _65 lines · runs from a command_
 
+Checks that no concept was lost.
+
 - `SOVEREIGN_COVERAGE_DENOMINATOR_VERSION` (line 3) = "uberbond.sovereign-coverage-denominator.v1.1".
-- `verifyCoverageDenominatorConservation(coverage)` (line 9): Checks coverage denominator conservation. _Gives back:_ ok, version, reasonCodes, rows, extractedConcepts, mergedAliasRows, declaredRows, observedByState, conservationEquation (+1 more). _Reason codes and errors:_ coverage-materialized-rows-required, coverage-row-denominator-required, coverage-concept-denominator-required, coverage-merged-alias-denominator-required, coverage-row-state-must-be-canonical, coverage-materialized-rows-must-match-denominator, coverage-extracted-concepts-must-equal-materialized-rows-plus-merged-aliases (+3 more).
+- `verifyCoverageDenominatorConservation(coverage)` (line 9): Requires extracted concepts to equal rows plus merged aliases, and every row to have a known state. _Gives back:_ ok, version, reasonCodes, rows, extractedConcepts, mergedAliasRows, declaredRows, observedByState, conservationEquation (+1 more). _Reason codes and errors:_ coverage-materialized-rows-required, coverage-row-denominator-required, coverage-concept-denominator-required, coverage-merged-alias-denominator-required, coverage-row-state-must-be-canonical, coverage-materialized-rows-must-match-denominator, coverage-extracted-concepts-must-equal-materialized-rows-plus-merged-aliases (+3 more).
 - Inner helpers: `nni`, `stableObject`.
 
 ## [`src/sovereign-coverage-matrix.mjs`](../../src/sovereign-coverage-matrix.mjs)
@@ -176,8 +192,10 @@ Health matrix including billing evidence backlog states NOT_OBSERVED/NO_WORKER/B
 
 _55 lines · runs in the server or worker · tested by audit-agent-five-holes.test.mjs, billing-backlog-postgres-real.test.mjs, billing-backlog-visibility.test.mjs_
 
+Turns database counts into one health answer.
+
 - `SYSTEM_HEALTH_MATRIX_POLICY_VERSION` (line 1) = "uberbond.system-health-matrix.v1".
-- `compileSystemHealthMatrix(input)` (line 5): Builds system health matrix. _Answers:_ BLOCKED, NOT_OBSERVED, NO_WORKER, BACKLOG_AGEING, HEALTHY, DEGRADED. _Reason codes and errors:_ valid-now-required, billing-backlog-not-observed, billing-evidence-waiting-and-never-claimed, billing-evidence-unsettled-past-threshold.
+- `compileSystemHealthMatrix(input)` (line 5): Says degraded if a job is dead-lettered, a sender is paused, payment messages wait with no worker or too long, or database connections reach 90%. _Answers:_ BLOCKED, NOT_OBSERVED, NO_WORKER, BACKLOG_AGEING, HEALTHY, DEGRADED. _Reason codes and errors:_ valid-now-required, billing-backlog-not-observed, billing-evidence-waiting-and-never-claimed, billing-evidence-unsettled-past-threshold.
 - Inner helpers: `num`, `max`.
 
 ## [`src/system-health-repository.mjs`](../../src/system-health-repository.mjs)
@@ -186,8 +204,10 @@ Reads aggregate billing-evidence inputs for the health matrix without sensitive 
 
 _30 lines · runs in the server or worker · tested by billing-backlog-postgres-real.test.mjs_
 
+The database queries behind the health answer.
+
 - `SYSTEM_HEALTH_REPOSITORY_VERSION` (line 1) = "uberbond.system-health-repository.v1".
-- `readSystemHealthInputs(pool)` (line 2): Reads system health inputs. _Answers:_ HEALTHY, DEGRADED, QUARANTINED, CLAIMED, UNCERTAIN, FAILED. _Touches:_ the database.
+- `readSystemHealthInputs(pool)` (line 2): Reads counts of senders, hourly sends, jobs, routes, connections and unprocessed payment messages, without customer data. _Answers:_ HEALTHY, DEGRADED, QUARANTINED, CLAIMED, UNCERTAIN, FAILED. _Touches:_ the database.
 
 ## [`scripts/capability-total-doctor.mjs`](../../scripts/capability-total-doctor.mjs)
 
@@ -203,10 +223,12 @@ Builds a current reality freeze, classifying which paths are readiness, coverage
 
 _136 lines · runs from a command · tested by current-reality-freeze-integration.test.mjs_
 
+Command that builds the dated picture.
+
 - `readinessRelevant(path)` (line 54): In code: `EXACT_READINESS_FILES.has(path) || /^(src|scripts|api|tests|config|migrations|public|\.github\/workflows)\//.test(path)`
 - `coverageRelevant(path)` (line 59): Coverage relevant (8 lines, pure calculation).
 - `currentTruthRelevant(path)` (line 68): Current truth relevant (5 lines, pure calculation).
-- `buildCurrentRealityFreeze({ rootDir })` (line 91): Builds current reality freeze. _Uses:_ compileCurrentRealityFreeze, extractPresentTenseMainClaims.
+- `buildCurrentRealityFreeze({ rootDir })` (line 91): Reads the handoff, readiness, coverage and orchestrator files and git, and compiles the freeze. _Uses:_ compileCurrentRealityFreeze, extractPresentTenseMainClaims.
 - Inner helpers: `readJson`, `git`, `changedPathsSince`, `sourceChangedSince`, `artifactSourceChanged`.
 
 ## [`scripts/current-truth-regeneration.mjs`](../../scripts/current-truth-regeneration.mjs)
@@ -215,10 +237,12 @@ Regenerates current-truth artifacts, checking git porcelain for newly dirty path
 
 _29 lines · runs from a command · tested by current-truth-regeneration-porcelain.test.mjs_
 
+Command that regenerates and verifies.
+
 - `parseGitPorcelainPaths(porcelain)` (line 14): Parses git porcelain paths. In code: `String(porcelain).split('\n').filter(Boolean).map(line=>{const path=line.slice(3).trim();return path.includes(' -> ')?path.split(' -> ').at(-1):path;}).filter(Boolean)`
 - `newlyDirtyPaths(before, after)` (line 15): In code: `const prior=new Set(Array.isArray(before)?before:[]);return [...new Set((Array.isArray(after)?after:[]).filter(path=>!prior.has(path)))].sort()`
 - `parseTrackedPaths(output)` (line 16): Parses tracked paths. In code: `[...new Set(String(output).split('\n').map(path=>path.trim()).filter(Boolean))].sort()`
-- `executeCurrentTruthRegeneration()` (line 19): Runs current truth regeneration. _Answers:_ CURRENT_TRUTH_REGENERATION_REFUSED. _Reason codes and errors:_ git-head-status-and-tracked-tree-required, clean-truth-input-checkout-required-before-regeneration, readiness-generator-failed, coverage-generator-failed, canonical-leaf-graph-generator-failed. _Uses:_ buildCurrentRealityFreeze, verifyCurrentTruthRegenerationWithReferenceIntegrity, truthInputDirtyPaths.
+- `executeCurrentTruthRegeneration()` (line 19): Refuses dirty inputs, runs the three generator scripts and verifies the result. _Answers:_ CURRENT_TRUTH_REGENERATION_REFUSED. _Reason codes and errors:_ git-head-status-and-tracked-tree-required, clean-truth-input-checkout-required-before-regeneration, readiness-generator-failed, coverage-generator-failed, canonical-leaf-graph-generator-failed. _Uses:_ buildCurrentRealityFreeze, verifyCurrentTruthRegenerationWithReferenceIntegrity, truthInputDirtyPaths.
 - Passes on: { truthInputDirtyPaths } from `../src/current-truth-regeneration.mjs`.
 - Inner helpers: `git`, `readJson`, `run`, `trackedPaths`, `dirtyPaths`.
 
@@ -230,7 +254,9 @@ Operator reachability surface for safe planning organs (domain plan, first-cash 
 
 _64 lines · runs from a command · tested by frontier-surface-doctor.test.mjs_
 
-- `inspectFrontierSurface()` (line 43): Looks at frontier surface. _Answers:_ FRONTIER_SURFACE_INCOMPLETE, FRONTIER_SURFACE_OPERATOR_REACHABLE.
+Import check for planning modules.
+
+- `inspectFrontierSurface()` (line 43): Reports whether each listed module loads and exports functions. _Answers:_ FRONTIER_SURFACE_INCOMPLETE, FRONTIER_SURFACE_OPERATOR_REACHABLE.
 - Inner helpers: `publicContract`.
 
 ## [`scripts/governance-organ-doctor.mjs`](../../scripts/governance-organ-doctor.mjs)
@@ -241,7 +267,9 @@ Zero-effect reachability surface importing pure admission/governance organs and 
 
 _92 lines · runs from a command · tested by governance-organ-doctor.test.mjs_
 
-- `inspectGovernanceOrgans()` (line 54): Looks at governance organs. _Answers:_ GOVERNANCE_ORGAN_DOCTOR_REFUSED, GOVERNANCE_ORGANS_SOURCE_LOADABLE, SOURCE_IMPORT_AND_REVISION_IDENTITY_ONLY, NOT_INFERRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ governance-organ-export-surface-missing.
+Import check for the rule modules.
+
+- `inspectGovernanceOrgans()` (line 54): Counts exports and version names of each rule module without calling it. _Answers:_ GOVERNANCE_ORGAN_DOCTOR_REFUSED, GOVERNANCE_ORGANS_SOURCE_LOADABLE, SOURCE_IMPORT_AND_REVISION_IDENTITY_ONLY, NOT_INFERRED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ governance-organ-export-surface-missing.
 - Inner helpers: `revisionIdentity`.
 
 ## [`scripts/organ-callability-inventory.mjs`](../../scripts/organ-callability-inventory.mjs)
@@ -252,33 +280,3 @@ _33 lines · runs from a command_
 
 - When run: _Uses:_ UBER_SOVEREIGN_LAYERS, compileOrganCallabilityInventory, reachableFromEntryPoints, FOUNDER_INTERACTIVE_ENTRY_POINTS. _Touches:_ files (writes); another program; settings (UBERBOND_ORGAN_RUNTIME_EVIDENCE_PATH, UBERBOND_ORGAN_CALLABILITY_OUTPUT).
 - Inner helpers: `gitHead`, `listEntryPoints`, `readJson`, `atomicWrite`, `classification`, `sourceFacts`.
-
-## [`scripts/organism-foundations-doctor.mjs`](../../scripts/organism-foundations-doctor.mjs)
-
-Zero-effect doctor importing overnight organism foundation modules and exposing their version identities to make them reachable. **For:** reachability for overnight foundation organs.
-
-> Zero-effect operator doctor for the overnight organism foundations. These modules are intentionally not production request-path dependencies, but leaving them reachable only from tests makes implemented organs look dead to the repository reachability ratchet. This operator imports the actual modules and exposes only their version/policy identities. It performs no network I/O, provider call, repository mutation, customer action or business effect.
-
-_52 lines · runs from a command · `npm run organism:doctor` · tested by organism-foundations-doctor.test.mjs_
-
-- `ORGANISM_FOUNDATIONS_DOCTOR_VERSION` (line 22) = "uberbond.organism-foundations-doctor.v1".
-- `compileOrganismFoundationsDoctor()` (line 24): Builds organism foundations doctor. _Answers:_ ORGANISM_FOUNDATIONS_OPERATOR_REACHABLE, GLOBAL_CAPABILITY_ASSIMILATION, OWNER_UI_TRUTH_BOUNDARY, REVIEW_ONLY_UI_EVOLUTION, LAWFUL_COMPUTE_CAPACITY_TRUTH, LIFETIME_CONTEXT_VIRTUALIZATION, OBJECTIVE_SEARCH_AND_RECOVERY (+2 more). _Uses:_ WESSAM_ROOT_IDENTITY.
-
-## [`scripts/overnight-foundations-doctor.mjs`](../../scripts/overnight-foundations-doctor.mjs)
-
-Zero-effect operator inspection of overnight foundation modules (world harvester, UI evolution, compute capacity, lifetime memory, metabolism). **For:** make overnight foundation organs inspectable.
-
-> Zero-effect operator reachability for the overnight organism foundations. These modules are intentionally inspectable from an operator entry point even when they are not appropriate production entry points. Importing them here is not activation, authority, provider callability, customer truth, or promotion.
-
-_69 lines · runs from a command_
-
-- `OVERNIGHT_FOUNDATION_DOCTOR_SCHEMA` (line 16) = "uberbond.overnight-foundations-doctor.v1".
-- `inspectOvernightFoundations()` (line 40): Looks at overnight foundations. _Answers:_ OVERNIGHT_FOUNDATION_OPERATOR_SURFACES_LOADABLE, OVERNIGHT_FOUNDATION_OPERATOR_SURFACE_BLOCKED.
-
-## [`scripts/reachability-report.mjs`](../../scripts/reachability-report.mjs)
-
-Emits reachability report receipt: src modules reachable from production, operator scripts only, or no entry point. **For:** measure dead versus wired modules.
-
-_19 lines · runs from a command_
-
-- When run: _Uses:_ measureReachability.

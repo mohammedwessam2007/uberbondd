@@ -1,0 +1,22 @@
+# src/apex-fqc-external-evidence-packet.mjs
+> The request to an outside keeper of tasks.
+buildApexFqcCustodianRequest: Writes the request without tasks or secrets.
+compileApexFqcExternalEvidencePacket: Joins the keeper's receipt with model and price proofs and says what is still missing.
+# src/apex-fresh-campaign.mjs
+> Prepares a new comparison round.
+prepareFreshApexCampaign: Freezes setups, quality floor and budget and refuses raw tasks.
+admitFreshCustodianManifest: Accepts task fingerprints and the keeper's receipt if there are enough tasks.
+assessFreshCampaignRuntimeReadiness: Checks model and price proofs and grants no permission to run.
+# src/apex-reasoning-hypercompiler.mjs
+> Designs rival reasoning setups.
+compileApexReasoningArchitecture: Builds a setup of roles for one task within a budget.
+buildIdentityBlindPacket: Replaces authors with blind labels before judging.
+compileReasoningArchitectureEvolutionExperiment: Plans variants of a setup with separate training and sealed tasks.
+evaluateReasoningArchitectureArena: Ranks setups by quality first, then cost and time.
+# src/apex-sealed-tournament.mjs
+> Scores a sealed comparison.
+sealedManifestCommitmentDigest: Fingerprints the task list.
+sealedCorpusDigestFromManifest: Fingerprints the task contents.
+compileSealedArchitectureTrial: Scores one setup's answers against the sealed fingerprints.
+validateCompiledSealedArchitectureTrial: Accepts only an unchanged trial made in this process.
+evaluateSealedArchitectureTournament: Compares all setups and may name one for repetition.

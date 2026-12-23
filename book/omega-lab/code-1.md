@@ -10,10 +10,12 @@ Simulates causal models and compiles minimum interventions to reach a goal, as a
 
 _370 lines · nothing starts it yet · tested by causal-compiler-canary-v1.test.mjs_
 
+Small cause-and-effect models made of true/false nodes; searches for the fewest inputs to force so that a goal comes true.
+
 - `CAUSAL_COMPILER_CANARY_V1_VERSION` (line 3) = "uberbond.causal-compiler-canary.v1".
-- `simulateCausalModel({ model, interventions })` (line 60): Simulates causal model. _Answers:_ CAUSAL_MODEL_INVALID, CAUSAL_INTERVENTION_INVALID, CAUSAL_MODEL_SIMULATED. _Reason codes and errors:_ interventions-object-required, bounded-node-array-required, controllable-ids-must-be-unique, unknown-node-type:.
-- `compileMinimumIntervention({ model, goal, mode })` (line 150): Builds minimum intervention. _Answers:_ CAUSAL_MODEL_INVALID, CAUSAL_GOAL_INVALID, CAUSAL_COMPILER_MODE_INVALID, CAUSAL_SEARCH_FAILED, MINIMUM_INTERVENTION_COMPILED, GOAL_UNREACHABLE_UNDER_DECLARED_CONTROLS. _Reason codes and errors:_ nonempty-goal-object-required, known-mode-required, bounded-node-array-required, controllable-ids-must-be-unique.
-- `runCausalCompilerCanaryV1()` (line 294): Runs causal compiler canary v1. _Answers:_ CAUSAL_RELEVANCE_PRUNED, EXHAUSTIVE_ALL_CONTROLS, CAUSAL_COMPILER_V1_PREREGISTERED_FALSIFIER_TRIGGERED, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Reason codes and errors:_ impossible-constant-target.
+- `simulateCausalModel({ model, interventions })` (line 60): Computes every node of a declared model from the forced inputs, and refuses to force a node that was not declared controllable. _Answers:_ CAUSAL_MODEL_INVALID, CAUSAL_INTERVENTION_INVALID, CAUSAL_MODEL_SIMULATED. _Reason codes and errors:_ interventions-object-required, bounded-node-array-required, controllable-ids-must-be-unique, unknown-node-type:.
+- `compileMinimumIntervention({ model, goal, mode })` (line 150): Tries sets of forced inputs, only the ancestors of the goal or all of them, and returns the smallest set that reaches the goal. _Answers:_ CAUSAL_MODEL_INVALID, CAUSAL_GOAL_INVALID, CAUSAL_COMPILER_MODE_INVALID, CAUSAL_SEARCH_FAILED, MINIMUM_INTERVENTION_COMPILED, GOAL_UNREACHABLE_UNDER_DECLARED_CONTROLS. _Reason codes and errors:_ nonempty-goal-object-required, known-mode-required, bounded-node-array-required, controllable-ids-must-be-unique.
+- `runCausalCompilerCanaryV1()` (line 294): Compares the pruned search with trying everything on fixed cases; today it reports that its own pass mark was not met. _Answers:_ CAUSAL_RELEVANCE_PRUNED, EXHAUSTIVE_ALL_CONTROLS, CAUSAL_COMPILER_V1_PREREGISTERED_FALSIFIER_TRIGGERED, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Reason codes and errors:_ impossible-constant-target.
 - Inner helpers: `ZERO`, `envelope`, `validateModel`, `bool`, `evalNode`, `causalAncestors`, `combinations`, `goalSatisfied`, `searchInterventions`, `buildModel`, `benchmarkCases`, `median`.
 
 ## [`src/causal-compiler-canary-v2.mjs`](../../src/causal-compiler-canary-v2.mjs)
@@ -22,9 +24,11 @@ Second causal compiler canary compiling causal goals on top of v1. **For:** exte
 
 _407 lines · nothing starts it yet · tested by causal-compiler-canary-v2.test.mjs_
 
+Works backward from the goal when the graph is tree shaped, and falls back to the full search otherwise.
+
 - `CAUSAL_COMPILER_CANARY_V2_VERSION` (line 4) = "uberbond.causal-compiler-canary.v2".
-- `compileCausalGoalV2({ model, goal })` (line 192): Builds causal goal v2. _Answers:_ CAUSAL_V2_GOAL_INVALID, CAUSAL_V2_DIRECT_COMPILED, CAUSAL_V2_EXACT_FALLBACK_COMPILED, CAUSAL_V2_DIRECT_UNREACHABLE, GOAL_DIRECTED_BACKWARD_COMPILATION, CAUSAL_RELEVANCE_PRUNED, CAUSAL_V2_EXACT_FALLBACK_UNREACHABLE (+1 more). _Reason codes and errors:_ exactly-one-target-goal-required, shared-upstream-subgraph, compiled-plan-did-not-reach-goal. _Uses:_ compileMinimumIntervention.
-- `runCausalCompilerCanaryV2()` (line 342): Runs causal compiler canary v2. _Answers:_ CAUSAL_COMPILER_V2_PREREGISTERED_FALSIFIER_TRIGGERED, EXHAUSTIVE_ALL_CONTROLS, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Reason codes and errors:_ impossible-constant-target. _Uses:_ compileMinimumIntervention.
+- `compileCausalGoalV2({ model, goal })` (line 192): Takes exactly one goal node and returns the cheapest inputs, noting whether it had to use the exhaustive fallback. _Answers:_ CAUSAL_V2_GOAL_INVALID, CAUSAL_V2_DIRECT_COMPILED, CAUSAL_V2_EXACT_FALLBACK_COMPILED, CAUSAL_V2_DIRECT_UNREACHABLE, GOAL_DIRECTED_BACKWARD_COMPILATION, CAUSAL_RELEVANCE_PRUNED, CAUSAL_V2_EXACT_FALLBACK_UNREACHABLE (+1 more). _Reason codes and errors:_ exactly-one-target-goal-required, shared-upstream-subgraph, compiled-plan-did-not-reach-goal. _Uses:_ compileMinimumIntervention.
+- `runCausalCompilerCanaryV2()` (line 342): Checks the backward method against trying everything on fixed cases and proposes a promotion that still needs human review. _Answers:_ CAUSAL_COMPILER_V2_PREREGISTERED_FALSIFIER_TRIGGERED, EXHAUSTIVE_ALL_CONTROLS, SIMULATION_READY, SOFTWARE_DEMONSTRATED, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Reason codes and errors:_ impossible-constant-target. _Uses:_ compileMinimumIntervention.
 - Inner helpers: `envelope`, `bool`, `canonicalPlan`, `planCost`, `mergePlans`, `dedupeMinimum`, `combineSets`, `relevantSubgraph`, `directEligibility`, `desiredVectors`, `compileTreePlan`, `buildModel`, `benchmarkCases`, `median`.
 
 ## [`src/causal-semantic-crystallizer-v1.mjs`](../../src/causal-semantic-crystallizer-v1.mjs)
@@ -33,12 +37,14 @@ Crystallizes reusable semantic causal operators from motifs that may replace onl
 
 _529 lines · nothing starts it yet · tested by causal-semantic-crystallizer-v1.test.mjs_
 
+Finds small logic blocks that are written differently but behave the same, and reuses them as one shortcut.
+
 - `CAUSAL_SEMANTIC_CRYSTALLIZER_VERSION` (line 6) = "uberbond.causal-semantic-crystallizer.v1".
-- `describeCausalMotif({ id, model, rootId })` (line 79): _Answers:_ CAUSAL_MOTIF_INVALID, CAUSAL_MOTIF_DESCRIBED, TRUTH_TABLE_DESCRIBES_ONLY_THE_DECLARED_FINITE_BOOLEAN_BOUNDARY. _Reason codes and errors:_ id-model-root-required, bounded-executable-boolean-cone-required.
-- `crystallizeSemanticCausalOperators({ motifs, minimumDistinctSyntaxes })` (line 99): _Answers:_ CAUSAL_CRYSTALLIZATION_INVALID, CAUSAL_SEMANTIC_CRYSTALS_READY. _Reason codes and errors:_ bounded-motifs-and-distinct-syntax-threshold-required.
-- `compileCausalGoalWithCrystals({ model, goal, crystals })` (line 253): Builds causal goal with crystals. _Answers:_ CAUSAL_CRYSTAL_GOAL_INVALID, CAUSAL_CRYSTAL_GOAL_UNREACHABLE, CAUSAL_CRYSTAL_FORWARD_VERIFICATION_FAILED, CAUSAL_CRYSTAL_GOAL_COMPILED. _Reason codes and errors:_ single-target-goal-model-and-crystals-required, compiled-plan-failed-forward-verification. _Uses:_ simulateCausalModel, compileCausalGoalV2.
+- `describeCausalMotif({ id, model, rootId })` (line 79): Builds the truth table of one block, its full list of outputs, plus a fingerprint of how it is written. _Answers:_ CAUSAL_MOTIF_INVALID, CAUSAL_MOTIF_DESCRIBED, TRUTH_TABLE_DESCRIBES_ONLY_THE_DECLARED_FINITE_BOOLEAN_BOUNDARY. _Reason codes and errors:_ id-model-root-required, bounded-executable-boolean-cone-required.
+- `crystallizeSemanticCausalOperators({ motifs, minimumDistinctSyntaxes })` (line 99): Groups blocks by identical truth table and keeps a group only when at least two different writings produce it. _Answers:_ CAUSAL_CRYSTALLIZATION_INVALID, CAUSAL_SEMANTIC_CRYSTALS_READY. _Reason codes and errors:_ bounded-motifs-and-distinct-syntax-threshold-required.
+- `compileCausalGoalWithCrystals({ model, goal, crystals })` (line 253): Solves a goal backward using the stored shortcuts where a block matches, with the older method as fallback. _Answers:_ CAUSAL_CRYSTAL_GOAL_INVALID, CAUSAL_CRYSTAL_GOAL_UNREACHABLE, CAUSAL_CRYSTAL_FORWARD_VERIFICATION_FAILED, CAUSAL_CRYSTAL_GOAL_COMPILED. _Reason codes and errors:_ single-target-goal-model-and-crystals-required, compiled-plan-failed-forward-verification. _Uses:_ simulateCausalModel, compileCausalGoalV2.
 - `frozenTrainingMotifs()` (line 381): Frozen training motifs (10 lines, pure calculation).
-- `runCausalSemanticCrystallizerV1()` (line 450): Runs causal semantic crystallizer v1. _Answers:_ CAUSAL_SEMANTIC_CRYSTALLIZER_V1_SUPPORTED__REVIEW_REQUIRED, SOFTWARE_DEMONSTRATED, EXHAUSTIVE_ALL_CONTROLS, CAUSAL_SEMANTIC_CRYSTALLIZER_V1_FALSIFIER_TRIGGERED, SEMANTICALLY_VERIFIED_CAUSAL_SUBGRAPH_CRYSTALLIZATION, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ compileMinimumIntervention, compileCausalGoalV2.
+- `runCausalSemanticCrystallizerV1()` (line 450): Learns shortcuts from fixed examples, then tests them on unseen graphs and on blocks that must not match. _Answers:_ CAUSAL_SEMANTIC_CRYSTALLIZER_V1_SUPPORTED__REVIEW_REQUIRED, SOFTWARE_DEMONSTRATED, EXHAUSTIVE_ALL_CONTROLS, CAUSAL_SEMANTIC_CRYSTALLIZER_V1_FALSIFIER_TRIGGERED, SEMANTICALLY_VERIFIED_CAUSAL_SUBGRAPH_CRYSTALLIZATION, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ compileMinimumIntervention, compileCausalGoalV2.
 - Inner helpers: `envelope`, `digest`, `bool`, `byId`, `ancestorCone`, `coneSyntaxDigest`, `truthTableForRoot`, `usageCounts`, `matchesByNode`, `canonicalPlan`, `planCost`, `dedupeMinimum`, `mergePlans`, `combineSets`, `desiredVectors`, `directTreeEligibility` (+10 more).
 
 ## [`src/cubefree-external-v7.mjs`](../../src/cubefree-external-v7.mjs)
@@ -47,8 +53,10 @@ Runs cubefree external V7 canary on top of multiplicity-sensitive memory canary 
 
 _137 lines · nothing starts it yet · tested by cubefree-external-v7.test.mjs_
 
+Tests the frozen program list of version 6 on a new target: numbers with no cubed prime factor.
+
 - `CUBEFREE_EXTERNAL_V7_VERSION` (line 4) = "uberbond.cubefree-external-v7.v1".
-- `runCubefreeExternalV7()` (line 92): Runs cubefree external v7. _Answers:_ V7_UNSEEN_CUBEFREE_GENERALIZATION_SUPPORTED__REVIEW_REQUIRED, V7_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, MULTIPLICITY_DEPTH_STATE_CANDIDATE.
+- `runCubefreeExternalV7()` (line 92): Picks a program on training numbers and scores it on held-out ones; today the falsifier fires, so the earlier grammar did not carry over. _Answers:_ V7_UNSEEN_CUBEFREE_GENERALIZATION_SUPPORTED__REVIEW_REQUIRED, V7_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, MULTIPLICITY_DEPTH_STATE_CANDIDATE.
 - Inner helpers: `envelope`, `cubefree`, `negativeHash`, `splitBucket`, `splitRows`, `metrics`, `chooseProgram`.
 
 ## [`src/external-arithmetic-family-canary-v5.mjs`](../../src/external-arithmetic-family-canary-v5.mjs)
@@ -57,8 +65,10 @@ Runs an external arithmetic family canary (version 5) producing zero-effect resu
 
 _402 lines · nothing starts it yet · tested by external-arithmetic-family-canary-v5.test.mjs_
 
+Applies one frozen set of number formulas to outside number sequences.
+
 - `EXTERNAL_ARITHMETIC_FAMILY_CANARY_V5_VERSION` (line 3) = "uberbond.external-arithmetic-family-canary.v5".
-- `runExternalArithmeticFamilyCanaryV5()` (line 381): Runs external arithmetic family canary v5. _Answers:_ V5_STRONG_FINITE_EXTERNAL_FAMILY_TRANSFER, V5_PARTIAL_EXTERNAL_FAMILY_TRANSFER_WITH_BOUNDARIES, V5_FROZEN_GRAMMAR_DID_NOT_TRANSFER.
+- `runExternalArithmeticFamilyCanaryV5()` (line 381): Scores three externally defined targets and reports which passed; today only part of them do. _Answers:_ V5_STRONG_FINITE_EXTERNAL_FAMILY_TRANSFER, V5_PARTIAL_EXTERNAL_FAMILY_TRANSFER_WITH_BOUNDARIES, V5_FROZEN_GRAMMAR_DID_NOT_TRANSFER.
 - Inner helpers: `envelope`, `popcount`, `factorStats`, `splitBucket`, `rowsFor`, `accuracy`, `baseAtoms`, `baseLiterals`, `visitBaseFeatures`, `selectBaseFeature`, `applyEvent`, `structuralEvaluate`, `structuralGrammar`, `selectStructuralProgram`, `majorityBaseline`, `rawThresholdBaseline` (+5 more).
 
 ## [`src/fifth-power-free-v11.mjs`](../../src/fifth-power-free-v11.mjs)
@@ -67,8 +77,10 @@ Runs fifth-power-free mathematical canary version 11 building on parameterized m
 
 _98 lines · nothing starts it yet · tested by fifth-power-free-v11.test.mjs_
 
+The same test for numbers with no fifth-power prime factor.
+
 - `FIFTH_POWER_FREE_V11_VERSION` (line 4) = "uberbond.fifth-power-free.v11".
-- `runFifthPowerFreeV11()` (line 66): Runs fifth power free v11. _Answers:_ V11_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_MULTIPLICITY_DEPTH, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runFifthPowerFreeV11()` (line 66): Asks for exact answers on training, validation and held-out numbers and for failure on a random target. _Answers:_ V11_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_MULTIPLICITY_DEPTH, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - Inner helpers: `envelope`, `fifthPowerFree`, `negativeHash`, `splitBucket`, `splitRows`, `metrics`, `select`.
 
 ## [`src/fourth-power-free-v9.mjs`](../../src/fourth-power-free-v9.mjs)
@@ -77,8 +89,10 @@ Runs fourth-power-free mathematical canary version 9 over multiplicity depth mem
 
 _121 lines · nothing starts it yet · tested by fourth-power-free-v9.test.mjs_
 
+The same test for numbers with no fourth-power prime factor.
+
 - `FOURTH_POWER_FREE_V9_VERSION` (line 4) = "uberbond.fourth-power-free.v9".
-- `runFourthPowerFreeV9()` (line 76): Runs fourth power free v9. _Answers:_ V9_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_OR_UNBOUNDED_MULTIPLICITY_DEPTH_CANDIDATE.
+- `runFourthPowerFreeV9()` (line 76): Passes only if held-out balanced accuracy is at least 0.95 and clearly above the earlier saved score. _Answers:_ V9_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, PARAMETERIZED_OR_UNBOUNDED_MULTIPLICITY_DEPTH_CANDIDATE.
 - Inner helpers: `envelope`, `fourthPowerFree`, `negativeHash`, `splitBucket`, `splitRows`, `metrics`, `select`.
 
 ## [`src/multiplicity-depth-memory-v8.mjs`](../../src/multiplicity-depth-memory-v8.mjs)
@@ -87,9 +101,11 @@ Version 8 multiplicity-depth memory canary programs and runner with zero-effect 
 
 _226 lines · nothing starts it yet · tested by multiplicity-depth-memory-v8.test.mjs_
 
+Adds formulas that remember how many times a prime factor repeats.
+
 - `MULTIPLICITY_DEPTH_MEMORY_V8_VERSION` (line 3) = "uberbond.multiplicity-depth-memory.v8".
 - `multiplicityDepthProgramsV8()` (line 161): In code: `grammar().map(program => ({ id: program.id, descriptionCost: program.descriptionCost, spec: structuredClone(program.spec), evaluate: program.evaluate }))`
-- `runMultiplicityDepthMemoryV8()` (line 192): Runs multiplicity depth memory v8. _Answers:_ V8_MULTIPLICITY_DEPTH_HYPOTHESIS_SUPPORTED__REVIEW_REQUIRED, NEGATIVE_HASH, V8_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, GENERIC_SATURATING_MULTIPLICITY_DEPTH_MEMORY, REVIEW_REQUIRED__NO_SELF_PROMOTION.
+- `runMultiplicityDepthMemoryV8()` (line 192): Re-runs the failed cube-free target with the new formulas and checks that the older targets stay correct. _Answers:_ V8_MULTIPLICITY_DEPTH_HYPOTHESIS_SUPPORTED__REVIEW_REQUIRED, NEGATIVE_HASH, V8_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, GENERIC_SATURATING_MULTIPLICITY_DEPTH_MEMORY, REVIEW_REQUIRED__NO_SELF_PROMOTION.
 - Inner helpers: `envelope`, `factorStats`, `splitBucket`, `splitRows`, `metrics`, `negativeHash`, `updateAccumulator`, `outputState`, `evaluateProgram`, `grammar`, `scoreFor`, `select`, `evaluateTarget`.
 
 ## [`src/multiplicity-sensitive-memory-canary-v6.mjs`](../../src/multiplicity-sensitive-memory-canary-v6.mjs)
@@ -98,9 +114,11 @@ Version 6 multiplicity-sensitive memory canary programs built on the external ar
 
 _328 lines · nothing starts it yet · tested by multiplicity-sensitive-memory-canary-v6.test.mjs_
 
+Adds a first kind of repeat-count memory after the version 5 boundaries.
+
 - `MULTIPLICITY_SENSITIVE_MEMORY_CANARY_V6_VERSION` (line 4) = "uberbond.multiplicity-sensitive-memory-canary.v6".
 - `multiplicitySensitiveMemoryProgramsV6()` (line 223): In code: `extendedGrammar().map(program => ({ id: program.id, descriptionCost: program.descriptionCost, spec: structuredClone(program.spec), evaluate: program.evaluate }))`
-- `runMultiplicitySensitiveMemoryCanaryV6()` (line 281): Runs multiplicity sensitive memory canary v6. _Answers:_ V6_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, MULTIPLICITY_SENSITIVE_STRUCTURAL_MEMORY, SOFTWARE_DEMONSTRATED_CANDIDATE_AFTER_INDEPENDENT_REPLICATION, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ runExternalArithmeticFamilyCanaryV5.
+- `runMultiplicitySensitiveMemoryCanaryV6()` (line 281): Scores three chosen targets and a random control, and reports whether the written hypothesis survived. _Answers:_ V6_PREREGISTERED_FALSIFIER_TRIGGERED_OR_NOT_SUPPORTED, MULTIPLICITY_SENSITIVE_STRUCTURAL_MEMORY, SOFTWARE_DEMONSTRATED_CANDIDATE_AFTER_INDEPENDENT_REPLICATION, REVIEW_REQUIRED__NO_SELF_PROMOTION. _Uses:_ runExternalArithmeticFamilyCanaryV5.
 - Inner helpers: `envelope`, `factorStats`, `negativeHash`, `splitBucket`, `splitRows`, `accuracy`, `updateAccumulator`, `outputState`, `evaluateProgram`, `outputCost`, `extendedGrammar`, `selectProgram`, `evaluateTarget`.
 
 ## [`src/omega-contract-lattice-core.mjs`](../../src/omega-contract-lattice-core.mjs)
@@ -109,10 +127,12 @@ Compiles contract lattices, chooses discriminating observations and conditions t
 
 _50 lines · nothing starts it yet_
 
+Holds several possible meanings of a request and asks the question that best tells them apart.
+
 - `OMEGA_CONTRACT_LATTICE_CORE_VERSION` (line 3) = "uberbond.omega-contract-lattice-core.v1".
-- `compileContractLattice({ candidates })` (line 7): Builds contract lattice. _Answers:_ OMEGA_CONTRACT_LATTICE_COMPILED. _Reason codes and errors:_ two-candidates-required, invalid-candidate, duplicate-candidate-id.
-- `chooseDiscriminatingObservation({ lattice, observations })` (line 28): Picks discriminating observation. _Answers:_ OMEGA_DISCRIMINATING_OBSERVATION_SELECTED. _Reason codes and errors:_ lattice-and-observations-required, invalid-observation, observation-missing-candidate.
-- `conditionContractLattice({ lattice, observation, observedValue })` (line 43): _Answers:_ OMEGA_CONTRACT_LATTICE_COLLAPSED. _Reason codes and errors:_ lattice-and-observation-required, all-candidates-eliminated.
+- `compileContractLattice({ candidates })` (line 7): Splits the clauses of the candidates into those all agree on and those that differ. _Answers:_ OMEGA_CONTRACT_LATTICE_COMPILED. _Reason codes and errors:_ two-candidates-required, invalid-candidate, duplicate-candidate-id.
+- `chooseDiscriminatingObservation({ lattice, observations })` (line 28): Ranks possible observations by information gained per unit of cost and picks the first. _Answers:_ OMEGA_DISCRIMINATING_OBSERVATION_SELECTED. _Reason codes and errors:_ lattice-and-observations-required, invalid-observation, observation-missing-candidate.
+- `conditionContractLattice({ lattice, observation, observedValue })` (line 43): Removes candidates that do not match the observed value; one survivor ends the question. _Answers:_ OMEGA_CONTRACT_LATTICE_COLLAPSED. _Reason codes and errors:_ lattice-and-observation-required, all-candidates-eliminated.
 - Inner helpers: `envelope`, `fail`.
 
 ## [`src/omega-controlled-intent-evidence.mjs`](../../src/omega-controlled-intent-evidence.mjs)
@@ -121,11 +141,13 @@ Compiles ambiguous controlled intents, selects semantic observations, resolves i
 
 _43 lines · nothing starts it yet · tested by omega-controlled-intent-evidence.test.mjs_
 
+Uses the strict puzzle language to handle a request that has several declared readings.
+
 - `OMEGA_CONTROLLED_INTENT_EVIDENCE_VERSION` (line 4) = "uberbond.omega-controlled-intent-evidence.v1".
-- `compileAmbiguousControlledIntent({ candidates })` (line 8): Builds ambiguous controlled intent. _Answers:_ OMEGA_AMBIGUOUS_CONTROLLED_INTENT_COMPILED, CONTROLLED_INTENT. _Reason codes and errors:_ two-or-more-candidates-required, candidate-id-and-terminal-contract-required. _Uses:_ compileControlledLanguage, canonicalProblemSemantics, digest, compileContractLattice.
-- `selectSemanticObservation({ compiledIntent, observations })` (line 23): Picks semantic observation. _Answers:_ OMEGA_SEMANTIC_OBSERVATION_SELECTED. _Reason codes and errors:_ compiled-intent-required. _Uses:_ chooseDiscriminatingObservation.
-- `resolveControlledIntent({ compiledIntent, observation, observedValue })` (line 29): Works out controlled intent. _Answers:_ OMEGA_CONTROLLED_INTENT_REMAINS_AMBIGUOUS, OMEGA_CONTROLLED_INTENT_RESOLVED. _Reason codes and errors:_ compiled-intent-and-observation-required, survivor-payload-missing. _Uses:_ conditionContractLattice.
-- `independentlyVerifySemanticWitness({ resolved, expectedProblem })` (line 37): _Answers:_ OMEGA_SEMANTIC_WITNESS_VERIFIED, OMEGA_SEMANTIC_WITNESS_REJECTED. _Reason codes and errors:_ resolved-and-expected-problem-required, invalid-expected-problem. _Uses:_ canonicalProblemSemantics, digest.
+- `compileAmbiguousControlledIntent({ candidates })` (line 8): Compiles two to sixteen candidate texts and builds the lattice of their differences. _Answers:_ OMEGA_AMBIGUOUS_CONTROLLED_INTENT_COMPILED, CONTROLLED_INTENT. _Reason codes and errors:_ two-or-more-candidates-required, candidate-id-and-terminal-contract-required. _Uses:_ compileControlledLanguage, canonicalProblemSemantics, digest, compileContractLattice.
+- `selectSemanticObservation({ compiledIntent, observations })` (line 23): Chooses the most useful observation for those candidates. _Answers:_ OMEGA_SEMANTIC_OBSERVATION_SELECTED. _Reason codes and errors:_ compiled-intent-required. _Uses:_ chooseDiscriminatingObservation.
+- `resolveControlledIntent({ compiledIntent, observation, observedValue })` (line 29): Applies the observed value and reports either one resolved meaning or that it is still ambiguous. _Answers:_ OMEGA_CONTROLLED_INTENT_REMAINS_AMBIGUOUS, OMEGA_CONTROLLED_INTENT_RESOLVED. _Reason codes and errors:_ compiled-intent-and-observation-required, survivor-payload-missing. _Uses:_ conditionContractLattice.
+- `independentlyVerifySemanticWitness({ resolved, expectedProblem })` (line 37): Compares the resolved meaning's fingerprint with an expected puzzle supplied from outside. _Answers:_ OMEGA_SEMANTIC_WITNESS_VERIFIED, OMEGA_SEMANTIC_WITNESS_REJECTED. _Reason codes and errors:_ resolved-and-expected-problem-required, invalid-expected-problem. _Uses:_ canonicalProblemSemantics, digest.
 - Inner helpers: `envelope`, `fail`.
 
 ## [`src/omega-controlled-semantic-compiler.mjs`](../../src/omega-controlled-semantic-compiler.mjs)
@@ -134,8 +156,10 @@ Compiles controlled-language intent into structured form. **For:** Omega lab con
 
 _30 lines · nothing starts it yet · tested by omega-controlled-semantic-compiler.test.mjs_
 
+A second narrow sentence grammar: assign, schedule or allocate, then rules.
+
 - `OMEGA_CONTROLLED_SEMANTIC_COMPILER_VERSION` (line 1) = "uberbond.omega-controlled-semantic-compiler.v1".
-- `compileControlledIntent({ text, domain })` (line 6): Builds controlled intent. _Answers:_ OMEGA_CONTROLLED_INTENT_COMPILED. _Reason codes and errors:_ structured-clauses-required, invalid-range, unsupported-or-invalid-head, duplicate-variable, invalid-given, unknown-variable, before-only-valid-for-schedule (+3 more).
+- `compileControlledIntent({ text, domain })` (line 6): Turns semicolon separated clauses into a puzzle and refuses any wording outside the grammar. _Answers:_ OMEGA_CONTROLLED_INTENT_COMPILED. _Reason codes and errors:_ structured-clauses-required, invalid-range, unsupported-or-invalid-head, duplicate-variable, invalid-given, unknown-variable, before-only-valid-for-schedule (+3 more).
 - Inner helpers: `clean`, `list`, `refuse`, `parseGiven`.
 
 ## [`src/omega-goal-adjoint.mjs`](../../src/omega-goal-adjoint.mjs)
@@ -144,9 +168,11 @@ Compiles and verifies goal adjoint slices. **For:** Omega lab backward goal anal
 
 _101 lines · nothing starts it yet · tested by omega-goal-adjoint.test.mjs_
 
+Removes the work that a final result does not depend on.
+
 - `OMEGA_GOAL_ADJOINT_VERSION` (line 4) = "uberbond.omega-goal-adjoint.v1".
-- `compileGoalAdjointSlice({ nodes, terminalIds, terminalContract })` (line 51): Builds goal adjoint slice. _Answers:_ OMEGA_GOAL_ADJOINT_COMPILED, EXACT_BACKWARD_REACHABILITY_ON_DECLARED_DEPENDENCY_GRAPH. _Reason codes and errors:_ invalid-or-cyclic-dependency-graph, invalid-terminal-contract.
-- `verifyGoalAdjointSlice({ nodes, terminalIds, terminalContract, slice })` (line 87): Checks goal adjoint slice. _Answers:_ OMEGA_GOAL_ADJOINT_VERIFIED. _Reason codes and errors:_ slice-required.
+- `compileGoalAdjointSlice({ nodes, terminalIds, terminalContract })` (line 51): Walks back from the wanted results through a declared dependency graph and drops every other node. _Answers:_ OMEGA_GOAL_ADJOINT_COMPILED, EXACT_BACKWARD_REACHABILITY_ON_DECLARED_DEPENDENCY_GRAPH. _Reason codes and errors:_ invalid-or-cyclic-dependency-graph, invalid-terminal-contract.
+- `verifyGoalAdjointSlice({ nodes, terminalIds, terminalContract, slice })` (line 87): Rebuilds the slice and checks that the fingerprints match. _Answers:_ OMEGA_GOAL_ADJOINT_VERIFIED. _Reason codes and errors:_ slice-required.
 - Inner helpers: `envelope`, `fail`, `text`, `digest`, `normalizeGraph`, `ancestors`.
 
 ## [`src/omega-independent-csp-verifier.mjs`](../../src/omega-independent-csp-verifier.mjs)
@@ -155,8 +181,10 @@ Independently verifies constraint satisfaction problem solutions. **For:** Indep
 
 _40 lines · nothing starts it yet · tested by omega-private-lab-v3.test.mjs_
 
+A checker written apart from the solver.
+
 - `OMEGA_INDEPENDENT_CSP_VERIFIER_VERSION` (line 3) = "uberbond.omega-independent-csp-verifier.v1".
-- `independentlyVerifyCsp({ problem, assignment })` (line 7): _Answers:_ OMEGA_INDEPENDENT_VERIFIER_REFUSED, OMEGA_INDEPENDENT_CSP_VERIFIED, OMEGA_INDEPENDENT_CSP_REJECTED.
+- `independentlyVerifyCsp({ problem, assignment })` (line 7): Checks names, allowed values, fixed values and every rule of a proposed answer, and counts its own work. _Answers:_ OMEGA_INDEPENDENT_VERIFIER_REFUSED, OMEGA_INDEPENDENT_CSP_VERIFIED, OMEGA_INDEPENDENT_CSP_REJECTED.
 - Inner helpers: `hash`, `result`.
 
 ## [`src/omega-intent-superposition.mjs`](../../src/omega-intent-superposition.mjs)
@@ -165,8 +193,10 @@ Compiles intent superposition holding multiple candidate intents. **For:** Omega
 
 _64 lines · nothing starts it yet · tested by omega-intent-superposition.test.mjs_
 
+Keeps several readings of an instruction open.
+
 - `OMEGA_INTENT_SUPERPOSITION_VERSION` (line 4) = "uberbond.omega-intent-superposition.v1".
-- `compileIntentSuperposition({ interpretations })` (line 30): Builds intent superposition. _Answers:_ NONE, CONSEQUENTIAL, OMEGA_INTENT_SUPERPOSITION_OPEN, OMEGA_INTENT_SUPERPOSITION_NONCONSEQUENTIAL, WESSAM_ONLY. _Reason codes and errors:_ interpretations-required, invalid-interpretation, duplicate-interpretation-id.
+- `compileIntentSuperposition({ interpretations })` (line 30): Allows before a decision only the harmless actions that all readings share, and flags real conflicts for the founder. _Answers:_ NONE, CONSEQUENTIAL, OMEGA_INTENT_SUPERPOSITION_OPEN, OMEGA_INTENT_SUPERPOSITION_NONCONSEQUENTIAL, WESSAM_ONLY. _Reason codes and errors:_ interpretations-required, invalid-interpretation, duplicate-interpretation-id.
 - Inner helpers: `envelope`, `fail`, `text`, `stable`, `digest`, `normalizeInterpretation`.
 
 ## [`src/omega-irreducible-work-ledger.mjs`](../../src/omega-irreducible-work-ledger.mjs)
@@ -175,9 +205,11 @@ Compiles irreducible work floor and adjudicates work-reduction claims. **For:** 
 
 _63 lines · nothing starts it yet · tested by omega-irreducible-work-ledger.test.mjs_
 
+Records a claimed lowest possible amount of work.
+
 - `OMEGA_IRREDUCIBLE_WORK_LEDGER_VERSION` (line 4) = "uberbond.omega-irreducible-work-ledger.v1".
-- `compileIrreducibleWorkFloor({ taskClass, observedWork, certifiedLowerBound, unit, boundClass, evidenceRefs })` (line 12): Builds irreducible work floor. _Answers:_ OMEGA_WORK_FLOOR_COMPILED. _Reason codes and errors:_ task-class-required, positive-observed-work-required, nonnegative-lower-bound-required, unit-required, supported-bound-class-required, lower-bound-evidence-required, lower-bound-exceeds-observed-work.
-- `adjudicateWorkReductionClaim({ floor, claimedWork })` (line 45): Decides work reduction claim. _Answers:_ OMEGA_WORK_CLAIM_CONTRADICTS_CERTIFIED_FLOOR, OMEGA_WORK_CLAIM_WITHIN_CERTIFIED_FLOOR, SUPERSEDE_OR_INVALIDATE_CURRENT_LOWER_BOUND_WITH_STRONGER_EVIDENCE. _Reason codes and errors:_ compiled-floor-required, nonnegative-claimed-work-required.
+- `compileIrreducibleWorkFloor({ taskClass, observedWork, certifiedLowerBound, unit, boundClass, evidenceRefs })` (line 12): Stores a lower bound with its evidence; it does not prove the bound. _Answers:_ OMEGA_WORK_FLOOR_COMPILED. _Reason codes and errors:_ task-class-required, positive-observed-work-required, nonnegative-lower-bound-required, unit-required, supported-bound-class-required, lower-bound-evidence-required, lower-bound-exceeds-observed-work.
+- `adjudicateWorkReductionClaim({ floor, claimedWork })` (line 45): Rejects a claim that goes below the stored bound. _Answers:_ OMEGA_WORK_CLAIM_CONTRADICTS_CERTIFIED_FLOOR, OMEGA_WORK_CLAIM_WITHIN_CERTIFIED_FLOOR, SUPERSEDE_OR_INVALIDATE_CURRENT_LOWER_BOUND_WITH_STRONGER_EVIDENCE. _Reason codes and errors:_ compiled-floor-required, nonnegative-claimed-work-required.
 - Inner helpers: `envelope`, `fail`, `digest`, `text`, `number`.
 
 ## [`src/omega-lawspace-canary.mjs`](../../src/omega-lawspace-canary.mjs)
@@ -186,16 +218,18 @@ Cognitive law families, law topology crystallization, crystallized vs cold solve
 
 _437 lines · nothing starts it yet · tested by omega-lawspace-canary.test.mjs, omega-lawspace-cross-domain.test.mjs_
 
+Reuses the shape of a puzzle family across many instances of it.
+
 - `OMEGA_LAWSPACE_CANARY_VERSION` (line 4) = "uberbond.omega-lawspace-canary.v1".
-- `compileCognitiveLawFamily({ variables, constraints, name })` (line 81): Builds cognitive law family. _Answers:_ COGNITIVE_LAW_FAMILY_COMPILED, COGNITIVE_LAW_FAMILY_REFUSED. _Reason codes and errors:_ invalid-variables, invalid-constraints.
-- `instantiateCognitiveLaw({ family, givens, instanceId })` (line 99): _Answers:_ COGNITIVE_LAW_INSTANCE_READY, COGNITIVE_LAW_INSTANCE_REFUSED. _Reason codes and errors:_ compiled-family-required, given-outside-family-domain.
-- `crystallizeLawTopology({ family })` (line 125): _Answers:_ LAW_TOPOLOGY_CRYSTALLIZED, LAW_TOPOLOGY_CRYSTALLIZATION_REFUSED. _Reason codes and errors:_ compiled-family-required.
-- `verifyLawAssignment({ instance, assignment })` (line 161): Checks law assignment. _Answers:_ LAW_ASSIGNMENT_VERIFIED, LAW_ASSIGNMENT_VERIFICATION_REFUSED. _Reason codes and errors:_ instance-and-assignment-required.
-- `solveWithCrystallizedDynamics({ instance, crystal, failureGeometry })` (line 284): _Answers:_ CRYSTALLIZED_DYNAMICS_SOLVED, CRYSTALLIZED_DYNAMICS_UNSOLVED, CRYSTALLIZED_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-and-crystal-required, crystal-family-mismatch.
-- `solveColdGenericDynamics({ instance, failureGeometry })` (line 320): _Answers:_ COLD_GENERIC_DYNAMICS_SOLVED, COLD_GENERIC_DYNAMICS_UNSOLVED, COLD_GENERIC_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-required.
-- `solveColdEnumeration({ instance, maxCandidates })` (line 335): _Answers:_ COLD_ENUMERATION_SOLVED, COLD_ENUMERATION_UNSOLVED, COLD_ENUMERATION_REFUSED. _Reason codes and errors:_ instance-required.
-- `compileExactFailureRepeller({ instance, failedAssignment, evidenceRef })` (line 369): Builds exact failure repeller. _Answers:_ EXACT_FAILURE_REPELLER_COMPILED, EXACT_ASSIGNMENT_ONLY, FAILURE_REPELLER_REFUSED. _Reason codes and errors:_ instance-and-failed-assignment-required, complete-failed-assignment-required, valid-solution-cannot-be-repeller.
-- `benchmarkStructuralCrystallization({ family, instances })` (line 392): _Answers:_ STRUCTURAL_CRYSTALLIZATION_BENCHMARK_READY, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_INCOMPLETE, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_REFUSED. _Reason codes and errors:_ instances-required, instance-family-mismatch.
+- `compileCognitiveLawFamily({ variables, constraints, name })` (line 81): Validates variables and rules and fingerprints the shape. _Answers:_ COGNITIVE_LAW_FAMILY_COMPILED, COGNITIVE_LAW_FAMILY_REFUSED. _Reason codes and errors:_ invalid-variables, invalid-constraints.
+- `instantiateCognitiveLaw({ family, givens, instanceId })` (line 99): Adds fixed starting values to a family and refuses a value outside its domain. _Answers:_ COGNITIVE_LAW_INSTANCE_READY, COGNITIVE_LAW_INSTANCE_REFUSED. _Reason codes and errors:_ compiled-family-required, given-outside-family-domain.
+- `crystallizeLawTopology({ family })` (line 125): Precomputes which rules touch each variable and the order to try them; holds no answers. _Answers:_ LAW_TOPOLOGY_CRYSTALLIZED, LAW_TOPOLOGY_CRYSTALLIZATION_REFUSED. _Reason codes and errors:_ compiled-family-required.
+- `verifyLawAssignment({ instance, assignment })` (line 161): Checks a full answer against the family and the fixed values. _Answers:_ LAW_ASSIGNMENT_VERIFIED, LAW_ASSIGNMENT_VERIFICATION_REFUSED. _Reason codes and errors:_ instance-and-assignment-required.
+- `solveWithCrystallizedDynamics({ instance, crystal, failureGeometry })` (line 284): Searches with constraint propagation using the precomputed shape and skips known bad states. _Answers:_ CRYSTALLIZED_DYNAMICS_SOLVED, CRYSTALLIZED_DYNAMICS_UNSOLVED, CRYSTALLIZED_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-and-crystal-required, crystal-family-mismatch.
+- `solveColdGenericDynamics({ instance, failureGeometry })` (line 320): Computes the shape again and then solves the same way. _Answers:_ COLD_GENERIC_DYNAMICS_SOLVED, COLD_GENERIC_DYNAMICS_UNSOLVED, COLD_GENERIC_DYNAMICS_REFUSED. _Reason codes and errors:_ instance-required.
+- `solveColdEnumeration({ instance, maxCandidates })` (line 335): Tries every combination up to two million, as a correctness reference. _Answers:_ COLD_ENUMERATION_SOLVED, COLD_ENUMERATION_UNSOLVED, COLD_ENUMERATION_REFUSED. _Reason codes and errors:_ instance-required.
+- `compileExactFailureRepeller({ instance, failedAssignment, evidenceRef })` (line 369): Stores one complete wrong answer so that it is never tried again. _Answers:_ EXACT_FAILURE_REPELLER_COMPILED, EXACT_ASSIGNMENT_ONLY, FAILURE_REPELLER_REFUSED. _Reason codes and errors:_ instance-and-failed-assignment-required, complete-failed-assignment-required, valid-solution-cannot-be-repeller.
+- `benchmarkStructuralCrystallization({ family, instances })` (line 392): Runs the three solvers on the same instances and counts what reuse saved. _Answers:_ STRUCTURAL_CRYSTALLIZATION_BENCHMARK_READY, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_INCOMPLETE, STRUCTURAL_CRYSTALLIZATION_BENCHMARK_REFUSED. _Reason codes and errors:_ instances-required, instance-family-mismatch.
 - Inner helpers: `envelope`, `fail`, `stable`, `digest`, `primitive`, `idOk`, `symmetricConstraint`, `normalizeVariables`, `normalizeConstraints`, `constraintSatisfied`, `domainsFromInstance`, `cloneDomains`, `singleton`, `possibleSum`, `propagateConstraint`, `propagate` (+2 more).
 
 ## [`src/omega-operator-crystallizer.mjs`](../../src/omega-operator-crystallizer.mjs)
@@ -204,9 +238,11 @@ Crystallizes and instantiates parametric operators. **For:** Omega lab operator 
 
 _95 lines · nothing starts it yet · tested by omega-operator-crystallizer.test.mjs_
 
+Turns repeated step lists into one template with blanks.
+
 - `OMEGA_OPERATOR_CRYSTALLIZER_VERSION` (line 4) = "uberbond.omega-operator-crystallizer.v1".
-- `crystallizeParametricOperator({ traces, name })` (line 27): _Answers:_ OMEGA_PARAMETRIC_OPERATOR_CRYSTALLIZED. _Reason codes and errors:_ at-least-two-traces-required, invalid-trace, trace-shape-mismatch, operation-sequence-mismatch, argument-shape-mismatch, slot-type-mismatch.
-- `instantiateParametricOperator({ crystal, bindings })` (line 71): _Answers:_ OMEGA_PARAMETRIC_OPERATOR_INSTANTIATED. _Reason codes and errors:_ crystal-required, exact-slot-bindings-required, binding-type-mismatch.
+- `crystallizeParametricOperator({ traces, name })` (line 27): Compares traces with the same steps; values that differ become named slots. _Answers:_ OMEGA_PARAMETRIC_OPERATOR_CRYSTALLIZED. _Reason codes and errors:_ at-least-two-traces-required, invalid-trace, trace-shape-mismatch, operation-sequence-mismatch, argument-shape-mismatch, slot-type-mismatch.
+- `instantiateParametricOperator({ crystal, bindings })` (line 71): Fills every slot with a value of the right type and returns the steps, with no permission to execute them. _Answers:_ OMEGA_PARAMETRIC_OPERATOR_INSTANTIATED. _Reason codes and errors:_ crystal-required, exact-slot-bindings-required, binding-type-mismatch.
 - Inner helpers: `envelope`, `fail`, `primitive`, `digest`, `normalizeTrace`.
 
 ## [`src/omega-policy-meta-learner-v3.mjs`](../../src/omega-policy-meta-learner-v3.mjs)
@@ -215,10 +251,12 @@ Trains calibrated meta-crystals, selects calibrated policies and evaluates trans
 
 _61 lines · nothing starts it yet · tested by omega-private-lab-v3.test.mjs_
 
+The careful selector that may refuse.
+
 - `OMEGA_POLICY_META_LEARNER_V3_VERSION` (line 4) = "uberbond.omega-policy-meta-learner.v3.1".
-- `trainCalibratedMetaCrystal({ sourceTasks, policyBudget, distanceMultiplier })` (line 19): _Answers:_ OMEGA_CALIBRATED_META_CRYSTAL_TRAINED. _Reason codes and errors:_ valid-distance-multiplier-required, calibration-distances-required. _Uses:_ digest, trainV2.
-- `selectCalibratedPolicy({ crystal, targetTask })` (line 40): Picks calibrated policy. _Answers:_ OMEGA_META_POLICY_TRANSFER_SELECTED, OUTSIDE_CALIBRATED_DISTANCE, OUTSIDE_SOURCE_SUPPORT, INSUFFICIENT_SOURCE_ADVANTAGE, IN_SUPPORT_WITH_SOURCE_ADVANTAGE. _Reason codes and errors:_ calibrated-crystal-required, valid-target-task-required. _Uses:_ digest, normalizeProblem, extractStructuralFeatures.
-- `evaluateCalibratedTransfer({ crystal, targetTasks })` (line 55): Judges calibrated transfer. _Answers:_ OMEGA_CALIBRATED_TRANSFER_EVALUATED, INPUT_ORDER. _Reason codes and errors:_ calibrated-crystal-required, target-tasks-required, invalid-target-task, target-solve-failed. _Uses:_ digest, normalizeProblem, solveProblem.
+- `trainCalibratedMetaCrystal({ sourceTasks, policyBudget, distanceMultiplier })` (line 19): Adds to the earlier crystal a distance limit and value ranges learned from the training puzzles. _Answers:_ OMEGA_CALIBRATED_META_CRYSTAL_TRAINED. _Reason codes and errors:_ valid-distance-multiplier-required, calibration-distances-required. _Uses:_ digest, trainV2.
+- `selectCalibratedPolicy({ crystal, targetTask })` (line 40): Abstains when a puzzle is outside those limits or the expected saving is weak. _Answers:_ OMEGA_META_POLICY_TRANSFER_SELECTED, OUTSIDE_CALIBRATED_DISTANCE, OUTSIDE_SOURCE_SUPPORT, INSUFFICIENT_SOURCE_ADVANTAGE, IN_SUPPORT_WITH_SOURCE_ADVANTAGE. _Reason codes and errors:_ calibrated-crystal-required, valid-target-task-required. _Uses:_ digest, normalizeProblem, extractStructuralFeatures.
+- `evaluateCalibratedTransfer({ crystal, targetTasks })` (line 55): Runs abstained tasks the plain way and reports work saved and tasks made worse. _Answers:_ OMEGA_CALIBRATED_TRANSFER_EVALUATED, INPUT_ORDER. _Reason codes and errors:_ calibrated-crystal-required, target-tasks-required, invalid-target-task, target-solve-failed. _Uses:_ digest, normalizeProblem, solveProblem.
 - Inner helpers: `envelope`, `fail`, `work`, `vector`, `distance`, `nearestDistance`, `supportEnvelope`, `supportViolations`, `abstentionReceipt`.
 
 ## [`src/omega-policy-meta-learner.mjs`](../../src/omega-policy-meta-learner.mjs)
@@ -227,11 +265,13 @@ Extracts structural features, trains policy meta-crystal, selects policy and eva
 
 _63 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs_
 
+Chooses a search policy by likeness to training puzzles.
+
 - `OMEGA_POLICY_META_LEARNER_VERSION` (line 3) = "uberbond.omega-policy-meta-learner.v2.2".
-- `extractStructuralFeatures(raw)` (line 9): Extracts structural features. _Uses:_ normalizeProblem.
-- `trainPolicyMetaCrystal({ sourceTasks, policyBudget })` (line 26): _Answers:_ OMEGA_POLICY_META_CRYSTAL_TRAINED, INPUT_ORDER. _Reason codes and errors:_ six-or-more-source-tasks-required, valid-policy-budget-required, invalid-source-task, source-baseline-unsolved, source-task-unsolved-within-budget. _Uses:_ POLICIES, digest, solveProblem.
-- `selectPolicyFromMetaCrystal({ crystal, targetTask })` (line 45): Picks policy from meta crystal. _Answers:_ OMEGA_META_POLICY_SELECTED. _Reason codes and errors:_ meta-crystal-required, valid-target-task-required. _Uses:_ digest, normalizeProblem.
-- `evaluateMetaTransfer({ crystal, targetTasks })` (line 55): Judges meta transfer. _Answers:_ OMEGA_META_TRANSFER_EVALUATED, INPUT_ORDER. _Reason codes and errors:_ meta-crystal-required, target-tasks-required, invalid-target-task, target-solve-failed. _Uses:_ digest, normalizeProblem, solveProblem.
+- `extractStructuralFeatures(raw)` (line 9): Turns a puzzle into numbers such as size, links per variable and share of each rule type, ignoring names. _Uses:_ normalizeProblem.
+- `trainPolicyMetaCrystal({ sourceTasks, policyBudget })` (line 26): Records for each training puzzle which policy was cheapest. _Answers:_ OMEGA_POLICY_META_CRYSTAL_TRAINED, INPUT_ORDER. _Reason codes and errors:_ six-or-more-source-tasks-required, valid-policy-budget-required, invalid-source-task, source-baseline-unsolved, source-task-unsolved-within-budget. _Uses:_ POLICIES, digest, solveProblem.
+- `selectPolicyFromMetaCrystal({ crystal, targetTask })` (line 45): Lets the nearest training puzzles vote for a policy. _Answers:_ OMEGA_META_POLICY_SELECTED. _Reason codes and errors:_ meta-crystal-required, valid-target-task-required. _Uses:_ digest, normalizeProblem.
+- `evaluateMetaTransfer({ crystal, targetTasks })` (line 55): Compares the chosen policy with the plain order on target puzzles. _Answers:_ OMEGA_META_TRANSFER_EVALUATED, INPUT_ORDER. _Reason codes and errors:_ meta-crystal-required, target-tasks-required, invalid-target-task, target-solve-failed. _Uses:_ digest, normalizeProblem, solveProblem.
 - Inner helpers: `envelope`, `fail`, `work`, `vector`, `distance`.
 
 ## [`src/omega-private-benchmark-generators.mjs`](../../src/omega-private-benchmark-generators.mjs)
@@ -240,13 +280,15 @@ Generates coloring, precedence, balance and all-different constraint problems an
 
 _42 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs, omega-private-lab-v3.test.mjs_
 
+Seeded puzzle generators, so the same seed gives the same puzzle.
+
 - `OMEGA_PRIVATE_BENCHMARK_GENERATOR_VERSION` (line 1) = "uberbond.omega-private-benchmark-generators.v1".
-- `generateColoring(seed, id, domain)` (line 4): Generates coloring. _Gives back:_ id, domain, variables, constraints, givens.
-- `generatePrecedence(seed, id, domain)` (line 10): Generates precedence. _Gives back:_ id, domain, variables, constraints, givens.
+- `generateColoring(seed, id, domain)` (line 4): Makes an 8 point colouring puzzle with one busy centre. _Gives back:_ id, domain, variables, constraints, givens.
+- `generatePrecedence(seed, id, domain)` (line 10): Makes a 7 task ordering puzzle. _Gives back:_ id, domain, variables, constraints, givens.
 - `generateBalance(seed, id, domain)` (line 15): Generates balance. _Gives back:_ id, domain, variables, constraints, givens.
-- `generateAllDifferent(seed, id, domain)` (line 20): Generates all different. _Gives back:_ id, domain, variables, constraints, givens.
-- `generateSuite(seedBase, { perFamily, domainPrefix })` (line 24): Generates suite.
-- `generateTrainingSuite()` (line 33): Generates training suite.
+- `generateAllDifferent(seed, id, domain)` (line 20): Makes a 6 variable puzzle with two overlapping "all different" groups. _Gives back:_ id, domain, variables, constraints, givens.
+- `generateSuite(seedBase, { perFamily, domainPrefix })` (line 24): Makes hidden test families of four puzzle kinds.
+- `generateTrainingSuite()` (line 33): Makes the 20 training puzzles.
 - Inner helpers: `rng`, `shuffle`.
 
 ## [`src/omega-private-evidence-gate.mjs`](../../src/omega-private-evidence-gate.mjs)
@@ -255,8 +297,10 @@ Evaluates Omega private evidence for admissibility. **For:** Gate Omega lab evid
 
 _40 lines · nothing starts it yet · tested by omega-private-evidence-gate.test.mjs_
 
+Grades evidence from E0 to E10.
+
 - `OMEGA_PRIVATE_EVIDENCE_GATE_VERSION` (line 3) = "uberbond.omega-private-evidence-gate.v2".
-- `evaluateOmegaPrivateEvidence(input)` (line 14): Judges omega private evidence. _Answers:_ OMEGA_PRIVATE_EVIDENCE_E10, OMEGA_PRIVATE_EVIDENCE_NOT_E10. _Reason codes and errors:_ replication:replicated-run-required.
+- `evaluateOmegaPrivateEvidence(input)` (line 14): Reads pass, evidence and independence flags typed by the caller and returns a grade with the missing items. _Answers:_ OMEGA_PRIVATE_EVIDENCE_E10, OMEGA_PRIVATE_EVIDENCE_NOT_E10. _Reason codes and errors:_ replication:replicated-run-required.
 - Inner helpers: `envelope`, `normalizedDimension`, `green`.
 
 ## [`src/omega-private-evidence-lab.mjs`](../../src/omega-private-evidence-lab.mjs)
@@ -265,58 +309,14 @@ Commits/reveals holdouts, generates and solves tasks, discovers regime crystals 
 
 _28 lines · nothing starts it yet · tested by omega-controlled-semantic-compiler.test.mjs, omega-private-evidence-lab-smoke.test.mjs_
 
+A self-contained version of the sealed experiment.
+
 - `OMEGA_PRIVATE_EVIDENCE_LAB_VERSION` (line 3) = "uberbond.omega-private-evidence-lab.v1".
-- `commitHoldout({ tasks, salt })` (line 13): _Gives back:_ commitment, taskCount. _Reason codes and errors:_ tasks and >=16-char salt required.
+- `commitHoldout({ tasks, salt })` (line 13): Returns a fingerprint of the tasks plus a secret salt, and throws if the salt is short. _Gives back:_ commitment, taskCount. _Reason codes and errors:_ tasks and >=16-char salt required.
 - `verifyHoldoutReveal({ commitment, tasks, salt })` (line 14): Checks holdout reveal. In code: `Boolean(commitment&&digest({tasks,salt})===commitment)`
 - `generateTask({ seed, family, domain, size })` (line 18): Generates task. _Reason codes and errors:_ unsupported family.
-- `solveTask(problem, policy, budget)` (line 23): _Gives back:_ solved, assignment, verified, metrics, work.
-- `discoverRegimeCrystal({ sourceTasks, probeBudget })` (line 25): _Gives back:_ version, regimes, discoveryWork, sourceHashes, containsAnswers, containsTargetTasks, crystalHash. _Reason codes and errors:_ at least six source tasks required.
-- `evaluateSealedTransfer({ crystal, targetTasks, commitment, salt })` (line 26): Judges sealed transfer. _Gives back:_ version, commitment, targetHashes, rows, targetCount, supportedCount, coldWork, transferredWork, discoveryWork (+6 more). _Reason codes and errors:_ holdout reveal does not match commitment, target leakage detected, solve or verifier failure.
-- `runPrivateEvidenceExperiment({ sourceSeed, targetSeed, targetSalt, perFamilySource, perFamilyTarget })` (line 27): Runs private evidence experiment. _Gives back:_ sealed, crystal, receipt.
+- `solveTask(problem, policy, budget)` (line 23): Solves one puzzle with a named policy and an optional work budget. _Gives back:_ solved, assignment, verified, metrics, work.
+- `discoverRegimeCrystal({ sourceTasks, probeBudget })` (line 25): Groups source puzzles by shape and picks the best policy for each shape. _Gives back:_ version, regimes, discoveryWork, sourceHashes, containsAnswers, containsTargetTasks, crystalHash. _Reason codes and errors:_ at least six source tasks required.
+- `evaluateSealedTransfer({ crystal, targetTasks, commitment, salt })` (line 26): Checks the reveal against the commitment and then scores the unseen targets. _Gives back:_ version, commitment, targetHashes, rows, targetCount, supportedCount, coldWork, transferredWork, discoveryWork (+6 more). _Reason codes and errors:_ holdout reveal does not match commitment, target leakage detected, solve or verifier failure.
+- `runPrivateEvidenceExperiment({ sourceSeed, targetSeed, targetSalt, perFamilySource, perFamilyTarget })` (line 27): Generates source and target puzzles from seeds and runs the whole cycle. _Gives back:_ sealed, crystal, receipt.
 - Inner helpers: `stable`, `digest`, `hashText`, `prng`, `randInt`, `shuffle`, `anonymizedNames`, `makeConflict`, `makePrecedence`, `makeConservation`, `verify`, `incident`, `partialOkay`, `chooseVariable`, `familySignature`.
-
-## [`src/omega-private-lab-core.mjs`](../../src/omega-private-lab-core.mjs)
-
-Omega lab core: problem normalization, assignment verification, solver policies, controlled language and canonical semantics. **For:** Shared core for Omega private lab.
-
-_214 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs, omega-private-lab-v3.test.mjs_
-
-- `OMEGA_PRIVATE_LAB_CORE_VERSION` (line 3) = "uberbond.omega-private-lab-core.v2".
-- `ZERO_EFFECTS` (line 4) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
-- `digest(v)` (line 8): In code: `crypto.createHash('sha256').update(JSON.stringify(stable(v))).digest('hex');`
-- `normalizeProblem(raw)` (line 14): Cleans and checks problem. _Gives back:_ id, domain, variables, constraints, givens.
-- `verifyAssignment({ problem, assignment })` (line 53): Checks assignment. _Answers:_ OMEGA_ASSIGNMENT_VERIFIED. _Reason codes and errors:_ problem-and-assignment-required.
-- `POLICIES` (line 116) is a list: INPUT_ORDER, HIGH_DEGREE, HIGH_WEIGHTED_DEGREE, SMALL_DOMAIN, LOW_DEGREE, ACTIVE_PRESSURE, FAIL_FIRST.
-- `solveProblem({ problem, policy, maxWork })` (line 162): _Answers:_ OMEGA_PROBLEM_SOLVED, OMEGA_PROBLEM_CUTOFF, OMEGA_PROBLEM_UNSOLVED. _Reason codes and errors:_ invalid-problem, unsupported-policy.
-- `compileControlledLanguage({ id, domain, text })` (line 184): Builds controlled language. _Answers:_ OMEGA_CONTROLLED_LANGUAGE_COMPILED, CONTROLLED_EXPLICIT_GRAMMAR. _Reason codes and errors:_ unparsed-controlled-language-clause, domain-declaration-required-before-relations, compiled-problem-invalid.
-- `canonicalProblemSemantics(problem)` (line 210): Canonical problem semantics (4 lines, pure calculation).
-- Inner helpers: `envelope`, `fail`, `stable`, `primitive`, `idOk`, `partialFeasible`, `featureTable`, `structuralRoleKeys`, `chooseVariable`.
-
-## [`src/omega-private-lab-protocol.mjs`](../../src/omega-private-lab-protocol.mjs)
-
-Holdout commit/reveal, policy crystal learning, structural adapters, transfer, renaming robustness and amortization adjudication. **For:** Experimental protocol for Omega lab.
-
-_104 lines · nothing starts it yet · tested by omega-private-lab-evidence.test.mjs_
-
-- `OMEGA_PRIVATE_LAB_PROTOCOL_VERSION` (line 3) = "uberbond.omega-private-lab-protocol.v1".
-- `commitHoldout({ tasks, salt })` (line 8): _Answers:_ OMEGA_HOLDOUT_COMMITTED. _Reason codes and errors:_ tasks-required, invalid-task, salt-too-short. _Uses:_ digest.
-- `verifyHoldoutReveal({ commitment, tasks, salt })` (line 17): Checks holdout reveal. _Answers:_ OMEGA_HOLDOUT_REVEAL_VERIFIED. _Reason codes and errors:_ commitment-required.
-- `learnPolicyCrystal({ sourceTasks })` (line 24): _Answers:_ OMEGA_POLICY_CRYSTAL_LEARNED, GENERIC_CSP_VARIABLE_ORDERING. _Reason codes and errors:_ two-or-more-source-tasks-required, invalid-source-task, source-task-unsolved. _Uses:_ POLICIES, digest, solveProblem.
-- `discoverStructuralAdapter({ crystal, targetTask })` (line 47): _Answers:_ OMEGA_STRUCTURAL_ADAPTER_DISCOVERED, OMEGA_STRUCTURAL_ADAPTER_REFUSED. _Reason codes and errors:_ policy-crystal-required, valid-target-task-required, source-specific-feature-refused. _Uses:_ digest, normalizeProblem.
-- `evaluateCommittedTransfer({ commitment, tasks, salt, crystal, baselinePolicy })` (line 57): Judges committed transfer. _Answers:_ OMEGA_COMMITTED_TRANSFER_EVALUATED. _Reason codes and errors:_ holdout-commitment-mismatch, policy-crystal-required, adapter-discovery-failed, target-verification-failed, independent-target-verifier-failed. _Uses:_ POLICIES, digest, solveProblem, verifyAssignment.
-- `renameProblem(problem, prefix)` (line 76): _Gives back:_ id, domain, variables, constraints, givens. _Uses:_ normalizeProblem.
-- `evaluateRobustness({ crystal, tasks })` (line 82): Judges robustness. _Answers:_ OMEGA_ROBUSTNESS_EVALUATED. _Reason codes and errors:_ crystal-required, invalid-task, robustness-solve-failed. _Uses:_ normalizeProblem, solveProblem.
-- `adjudicateAmortization({ discoveryWork, evaluationReceipts })` (line 96): Decides amortization. _Answers:_ OMEGA_AMORTIZATION_ADJUDICATED. _Reason codes and errors:_ valid-discovery-work-and-receipts-required, invalid-evaluation-receipt.
-- Inner helpers: `envelope`, `fail`, `hex64`, `totalWork`, `policyFeatureContract`.
-
-## [`src/omega-sovereign-execution-fabric.mjs`](../../src/omega-sovereign-execution-fabric.mjs)
-
-Compiles sovereign execution plans across backends and verifies execution receipt binding. **For:** Plan Omega lab execution across compute backends.
-
-_145 lines · nothing starts it yet · tested by omega-sovereign-execution-fabric.test.mjs_
-
-- `OMEGA_SOVEREIGN_EXECUTION_FABRIC_VERSION` (line 4) = "uberbond.omega-sovereign-execution-fabric.v1".
-- `OMEGA_EXECUTION_BACKENDS` (line 6) is a list: LOCAL_TRUSTED, CONFIDENTIAL_TEE, FHE, MPC_FSS, ZK_VERIFIABLE, UNTRUSTED_REEXECUTABLE.
-- `compileSovereignExecutionPlan({ job, candidates })` (line 88): Builds sovereign execution plan. _Answers:_ OMEGA_EXECUTION_PLAN_COMPILED, FOUNDER_ROOT_KEY_NEVER_DELEGATED, RELEASE_ONLY_TO_VERIFIED_PROTOCOL_OR_LOCAL_TRUST_BOUNDARY, NO_PRIVATE_SECRET_RELEASE_REQUIRED, OMEGA_EXECUTION_PLAN_REFUSED, OMEGA_EXECUTION_PLAN_NO_ADMISSIBLE_BACKEND. _Reason codes and errors:_ invalid-job, candidates-required, invalid-candidate, backend-not-observed-available, observed-cost-over-job-limit, observed-latency-over-job-limit, untrusted-backend-private-data-refused.
-- `verifyExecutionReceiptBinding({ plan, receipt })` (line 127): Checks execution receipt binding. _Answers:_ OMEGA_EXECUTION_RECEIPT_BOUND, OMEGA_EXECUTION_RECEIPT_REFUSED. _Reason codes and errors:_ plan-and-receipt-required, plan-hash-mismatch, payload-hash-mismatch, backend-id-mismatch, backend-type-mismatch, execution-evidence-required.
-- Inner helpers: `envelope`, `fail`, `text`, `refs`, `finite`, `digest`, `normalizeJob`, `normalizeCandidate`, `privacyRequiredModes`, `verifierRequiredModes`, `evaluateCandidate`.

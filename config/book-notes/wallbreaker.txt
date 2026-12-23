@@ -1,0 +1,19 @@
+# src/constraint-mutation-engine.mjs
+> Decides when the method must change.
+compileConstraintMutationPlan: Compares an attempt with earlier ones and demands a new strategy for a repeat without new evidence.
+# src/failure-to-patch-reflex.mjs
+> Turns a rejected code change into a repair proposal.
+compileFailureToPatchReflex: Matches failure reasons to a known repair recipe or asks for escalation.
+evaluateFailureReflexReplay: Checks the matching on fixed cases and fails if an unknown case is handled automatically.
+# src/wallbreaker-cognitive-reflex.mjs
+> Reacts to failure events.
+compileWallbreakerReflex: Gives recovery moves for one failure event, or nothing for other events.
+compileWallbreakerReflexes: Does this for up to 1,000 events and counts the failure types.
+# src/wallbreaker.mjs
+> The planning core.
+compileWallProblem: Writes the wall down with limits and budgets.
+scoreWallCandidate: Blocks ideas outside the limits and scores the rest.
+classifyWallFailure: Names the failure type and whether the same method may be retried.
+deriveCountermoves: Lists next moves for that failure and what is forbidden.
+resolveWallCapabilities: Looks up approved capabilities only for exact capability identifiers.
+planWallbreakerCycle: Combines all of this into one plan without acting.

@@ -28,12 +28,13 @@ Write down your electricity meter for two weeks if it interests you. Otherwise n
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
 | [code-1.md](code-1.md) | every function explained | 1.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 11 functions and constants, 2 are explained in words, 9 only by facts read from the code (what they answer, refuse and touch).
+Of 11 functions and constants, 11 are explained in words.
 
 ## Connections
 

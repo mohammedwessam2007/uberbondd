@@ -1,0 +1,11 @@
+# src/uberwatt.mjs
+> Energy accounting for home computing.
+compileEnergyInterval: Turns two meter readings with times into used energy.
+compileVerifiedSavings: Compares an interval with the baseline, or says no baseline exists.
+compileEnergyEquivalentCompute: Says how many model words the saved energy equals in physics terms.
+compileMeasuredLocalInference: Records real words, energy and time of a local model run.
+compileContinuousPowerBudget: Turns saved energy over a period into average watts.
+compileComparableBaseline: Takes the middle of at least three similar intervals.
+compileEnergyBackedLocalComputeOffer: Describes local capacity backed by saved energy and a benchmark.
+compileMaxSafeTokenPlan: Picks the setup giving most words within power, heat and energy limits.
+evaluateMaxSafeTokenRuntime: Says continue or stop from fresh power and temperature readings.

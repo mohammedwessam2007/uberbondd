@@ -1,0 +1,155 @@
+# src/causal-compiler-canary-v1.mjs
+> Small cause-and-effect models made of true/false nodes; searches for the fewest inputs to force so that a goal comes true.
+simulateCausalModel: Computes every node of a declared model from the forced inputs, and refuses to force a node that was not declared controllable.
+compileMinimumIntervention: Tries sets of forced inputs, only the ancestors of the goal or all of them, and returns the smallest set that reaches the goal.
+runCausalCompilerCanaryV1: Compares the pruned search with trying everything on fixed cases; today it reports that its own pass mark was not met.
+# src/causal-compiler-canary-v2.mjs
+> Works backward from the goal when the graph is tree shaped, and falls back to the full search otherwise.
+compileCausalGoalV2: Takes exactly one goal node and returns the cheapest inputs, noting whether it had to use the exhaustive fallback.
+runCausalCompilerCanaryV2: Checks the backward method against trying everything on fixed cases and proposes a promotion that still needs human review.
+# src/causal-semantic-crystallizer-v1.mjs
+> Finds small logic blocks that are written differently but behave the same, and reuses them as one shortcut.
+describeCausalMotif: Builds the truth table of one block, its full list of outputs, plus a fingerprint of how it is written.
+crystallizeSemanticCausalOperators: Groups blocks by identical truth table and keeps a group only when at least two different writings produce it.
+compileCausalGoalWithCrystals: Solves a goal backward using the stored shortcuts where a block matches, with the older method as fallback.
+runCausalSemanticCrystallizerV1: Learns shortcuts from fixed examples, then tests them on unseen graphs and on blocks that must not match.
+# src/cubefree-external-v7.mjs
+> Tests the frozen program list of version 6 on a new target: numbers with no cubed prime factor.
+runCubefreeExternalV7: Picks a program on training numbers and scores it on held-out ones; today the falsifier fires, so the earlier grammar did not carry over.
+# src/external-arithmetic-family-canary-v5.mjs
+> Applies one frozen set of number formulas to outside number sequences.
+runExternalArithmeticFamilyCanaryV5: Scores three externally defined targets and reports which passed; today only part of them do.
+# src/fifth-power-free-v11.mjs
+> The same test for numbers with no fifth-power prime factor.
+runFifthPowerFreeV11: Asks for exact answers on training, validation and held-out numbers and for failure on a random target.
+# src/fourth-power-free-v9.mjs
+> The same test for numbers with no fourth-power prime factor.
+runFourthPowerFreeV9: Passes only if held-out balanced accuracy is at least 0.95 and clearly above the earlier saved score.
+# src/multiplicity-depth-memory-v8.mjs
+> Adds formulas that remember how many times a prime factor repeats.
+runMultiplicityDepthMemoryV8: Re-runs the failed cube-free target with the new formulas and checks that the older targets stay correct.
+# src/multiplicity-sensitive-memory-canary-v6.mjs
+> Adds a first kind of repeat-count memory after the version 5 boundaries.
+runMultiplicitySensitiveMemoryCanaryV6: Scores three chosen targets and a random control, and reports whether the written hypothesis survived.
+# src/omega-contract-lattice-core.mjs
+> Holds several possible meanings of a request and asks the question that best tells them apart.
+compileContractLattice: Splits the clauses of the candidates into those all agree on and those that differ.
+chooseDiscriminatingObservation: Ranks possible observations by information gained per unit of cost and picks the first.
+conditionContractLattice: Removes candidates that do not match the observed value; one survivor ends the question.
+# src/omega-controlled-intent-evidence.mjs
+> Uses the strict puzzle language to handle a request that has several declared readings.
+compileAmbiguousControlledIntent: Compiles two to sixteen candidate texts and builds the lattice of their differences.
+selectSemanticObservation: Chooses the most useful observation for those candidates.
+resolveControlledIntent: Applies the observed value and reports either one resolved meaning or that it is still ambiguous.
+independentlyVerifySemanticWitness: Compares the resolved meaning's fingerprint with an expected puzzle supplied from outside.
+# src/omega-controlled-semantic-compiler.mjs
+> A second narrow sentence grammar: assign, schedule or allocate, then rules.
+compileControlledIntent: Turns semicolon separated clauses into a puzzle and refuses any wording outside the grammar.
+# src/omega-goal-adjoint.mjs
+> Removes the work that a final result does not depend on.
+compileGoalAdjointSlice: Walks back from the wanted results through a declared dependency graph and drops every other node.
+verifyGoalAdjointSlice: Rebuilds the slice and checks that the fingerprints match.
+# src/omega-independent-csp-verifier.mjs
+> A checker written apart from the solver.
+independentlyVerifyCsp: Checks names, allowed values, fixed values and every rule of a proposed answer, and counts its own work.
+# src/omega-intent-superposition.mjs
+> Keeps several readings of an instruction open.
+compileIntentSuperposition: Allows before a decision only the harmless actions that all readings share, and flags real conflicts for the founder.
+# src/omega-irreducible-work-ledger.mjs
+> Records a claimed lowest possible amount of work.
+compileIrreducibleWorkFloor: Stores a lower bound with its evidence; it does not prove the bound.
+adjudicateWorkReductionClaim: Rejects a claim that goes below the stored bound.
+# src/omega-lawspace-canary.mjs
+> Reuses the shape of a puzzle family across many instances of it.
+compileCognitiveLawFamily: Validates variables and rules and fingerprints the shape.
+instantiateCognitiveLaw: Adds fixed starting values to a family and refuses a value outside its domain.
+crystallizeLawTopology: Precomputes which rules touch each variable and the order to try them; holds no answers.
+verifyLawAssignment: Checks a full answer against the family and the fixed values.
+solveWithCrystallizedDynamics: Searches with constraint propagation using the precomputed shape and skips known bad states.
+solveColdGenericDynamics: Computes the shape again and then solves the same way.
+solveColdEnumeration: Tries every combination up to two million, as a correctness reference.
+compileExactFailureRepeller: Stores one complete wrong answer so that it is never tried again.
+benchmarkStructuralCrystallization: Runs the three solvers on the same instances and counts what reuse saved.
+# src/omega-operator-crystallizer.mjs
+> Turns repeated step lists into one template with blanks.
+crystallizeParametricOperator: Compares traces with the same steps; values that differ become named slots.
+instantiateParametricOperator: Fills every slot with a value of the right type and returns the steps, with no permission to execute them.
+# src/omega-policy-meta-learner-v3.mjs
+> The careful selector that may refuse.
+trainCalibratedMetaCrystal: Adds to the earlier crystal a distance limit and value ranges learned from the training puzzles.
+selectCalibratedPolicy: Abstains when a puzzle is outside those limits or the expected saving is weak.
+evaluateCalibratedTransfer: Runs abstained tasks the plain way and reports work saved and tasks made worse.
+# src/omega-policy-meta-learner.mjs
+> Chooses a search policy by likeness to training puzzles.
+extractStructuralFeatures: Turns a puzzle into numbers such as size, links per variable and share of each rule type, ignoring names.
+trainPolicyMetaCrystal: Records for each training puzzle which policy was cheapest.
+selectPolicyFromMetaCrystal: Lets the nearest training puzzles vote for a policy.
+evaluateMetaTransfer: Compares the chosen policy with the plain order on target puzzles.
+# src/omega-private-benchmark-generators.mjs
+> Seeded puzzle generators, so the same seed gives the same puzzle.
+generateColoring: Makes an 8 point colouring puzzle with one busy centre.
+generatePrecedence: Makes a 7 task ordering puzzle.
+generateAllDifferent: Makes a 6 variable puzzle with two overlapping "all different" groups.
+generateSuite: Makes hidden test families of four puzzle kinds.
+generateTrainingSuite: Makes the 20 training puzzles.
+# src/omega-private-evidence-gate.mjs
+> Grades evidence from E0 to E10.
+evaluateOmegaPrivateEvidence: Reads pass, evidence and independence flags typed by the caller and returns a grade with the missing items.
+# src/omega-private-evidence-lab.mjs
+> A self-contained version of the sealed experiment.
+commitHoldout: Returns a fingerprint of the tasks plus a secret salt, and throws if the salt is short.
+solveTask: Solves one puzzle with a named policy and an optional work budget.
+discoverRegimeCrystal: Groups source puzzles by shape and picks the best policy for each shape.
+evaluateSealedTransfer: Checks the reveal against the commitment and then scores the unseen targets.
+runPrivateEvidenceExperiment: Generates source and target puzzles from seeds and runs the whole cycle.
+# src/omega-private-lab-core.mjs
+> The shared puzzle format, solver and checker.
+verifyAssignment: Says whether an answer respects the variables, allowed values, fixed values and rules.
+solveProblem: Backtracking search, try and step back, with a chosen ordering policy and a work limit.
+compileControlledLanguage: Reads fixed sentence forms such as "A differs from B" and refuses the whole text if one line does not fit.
+# src/omega-private-lab-protocol.mjs
+> Sealing, learning, transfer and cost accounting.
+commitHoldout: Fingerprints each task and combines them with the salt.
+verifyHoldoutReveal: Rebuilds the fingerprint to show the test set was not changed.
+learnPolicyCrystal: Tries a fixed list of policies on source puzzles and keeps the cheapest.
+discoverStructuralAdapter: Checks that the policy only needs features that any puzzle has.
+evaluateCommittedTransfer: Scores the sealed tasks cold and with the learned policy, verifying every answer.
+renameProblem: Returns the same puzzle with new variable names.
+evaluateRobustness: Passes if renaming changes neither the answer's validity nor the work.
+adjudicateAmortization: Says when the work saved has repaid the work spent on learning.
+# src/omega-sovereign-execution-fabric.mjs
+> Plans where a computing job could run; runs nothing.
+compileSovereignExecutionPlan: Filters caller described machines by the job's rules and picks the cheapest, then fastest.
+verifyExecutionReceiptBinding: Checks that a receipt names the same plan, data and machine and carries evidence.
+# src/omega-structural-transfer-canary-v2.mjs
+> Second small transfer test on conflict puzzles.
+verifyStructuralAssignment: Checks that linked items never share a label.
+learnStructuralPolicy: Picks the cheapest of three orderings on source puzzles.
+evaluateStructuralPolicyTransfer: Refuses targets seen in training, then compares work with alphabetical order.
+# src/omega-structural-transfer-canary.mjs
+> First small transfer test on conflict puzzles.
+verifyConflictAssignment: Checks labels, fixed values and conflicts.
+learnStructuralOrderingCrystal: Picks alphabetical, most linked first or least linked first from source runs.
+evaluateStructuralTransfer: Measures the chosen ordering on new puzzles and stops on leakage.
+describeStructuralRoles: Gives each variable a role from its links, without using its name.
+# src/ontological-novelty-gated-canary-v4.mjs
+> Admits a new formula only if the old ones cannot already express it.
+runOntologicalNoveltyGatedCanaryV4: Selects a formula from a declared family, checks it is new, freezes it and tests it on other tasks.
+# src/ontological-primitive-synthesis-canary-v3.mjs
+> Builds one new formula from smaller parts, then tests it elsewhere.
+runOntologicalPrimitiveSynthesisCanaryV3: Today reports that its falsifier was triggered.
+# src/ontological-representation-canary-v2.mjs
+> A wider frozen list of representations with a random control.
+runOntologicalRepresentationCanaryV2: Needs three tasks to improve on held-out numbers while the random task stays unsolved.
+# src/ontological-representation-canary.mjs
+> The first and easiest canary; `npm run moonshots:ontological-canary`.
+runOntologicalRepresentationCanary: Picks among seven ready-made representations for four tasks whose answers are among them.
+# src/ontological-structural-synthesis-canary-v4b.mjs
+> Searches small structured programs without seeing the later tasks.
+runOntologicalStructuralSynthesisCanaryV4B: Freezes the program found on one task and scores it on others.
+# src/ontological-v4b-independent-replication.mjs
+> Rewrites version 4B with a different way of computing the labels.
+runOntologicalV4BIndependentReplication: Repeats the search and reports whether the results match; today they do.
+# src/parameterized-multiplicity-depth-v10.mjs
+> Makes the repeat depth a setting instead of a fixed number.
+runParameterizedMultiplicityDepthV10: Demands exact answers for each depth target and failure on the random control.

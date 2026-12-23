@@ -32,6 +32,7 @@ Make the current handoff short and refresh it whenever a finish step is marked d
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
 | [code-1.md](code-1.md) | every function explained | 500 |
 | [papers-1.md](papers-1.md) | the documents | 1.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |

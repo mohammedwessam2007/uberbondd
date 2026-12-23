@@ -28,6 +28,7 @@ Nothing. Read it when you need to know where a mechanism came from.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 500 |
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 | [history-1.md](history-1.md) | frozen old records: UBERBOND_ACTION_RUNS_PART1_20260920.json … days-SEP16-20.md | 9.0k |

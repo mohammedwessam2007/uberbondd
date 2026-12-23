@@ -28,12 +28,13 @@ The missing piece is one message channel to your phone. Alter Ego needs the same
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 6.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
+| [code-1.md](code-1.md) | every function explained | 6.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.4k |
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 51 functions and constants, 39 are explained in words, 12 only by facts read from the code (what they answer, refuse and touch).
+Of 51 functions and constants, 51 are explained in words.
 
 ## Connections
 

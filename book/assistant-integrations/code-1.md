@@ -10,9 +10,11 @@ Imports a ChatGPT project export. **For:** bring ChatGPT project history into re
 
 _121 lines · runs in the server or worker_
 
+Brings an exported ChatGPT history into the local memory store.
+
 - `CHATGPT_PROJECT_IMPORTER_VERSION` (line 3) = "uberbond.chatgpt-project-importer.v1".
 - `flattenConversation(conv)` (line 18): Flatten conversation (15 lines, pure calculation).
-- `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 57): _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
+- `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 57): Picks UberBond conversations from an export, cuts them into parts and stores them. _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
 - Inner helpers: `text`, `safeId`, `epoch`, `messageText`, `conversationHaystack`, `matchConversation`, `transcriptChunks`.
 
 ## [`scripts/uberbond-mcp.mjs`](../../scripts/uberbond-mcp.mjs)

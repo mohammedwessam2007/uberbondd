@@ -32,14 +32,15 @@ Refresh or delete the stale truth files. The measure that matters is on the ship
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: capability-graph.mjs … reachability-report.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: sovereign-coverage-matrix.mjs … v7-proof-obligations.mjs | 4.3k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: capability-graph.mjs … organ-callability-inventory.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: organism-foundations-doctor.mjs … v7-proof-obligations.mjs | 5.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.2k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 105 functions and constants, 69 are explained in words, 36 only by facts read from the code (what they answer, refuse and touch).
+Of 105 functions and constants, 105 are explained in words.
 
 ## Connections
 
@@ -75,9 +76,9 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **frontier-surface-doctor.mjs** (code-1): Operator reachability surface for safe planning organs (domain plan, first-cash canary, absence doctor, sprint fulfilment, model provider) excluding gated modules.
 - ○ **governance-organ-doctor.mjs** (code-1): Zero-effect reachability surface importing pure admission/governance organs and exposing revision identities without invoking them.
 - ○ **organ-callability-inventory.mjs** (code-1): Compiles organ callability inventory over sovereign stack layers using reachability from founder interactive entry points.
-- ○ **organism-foundations-doctor.mjs** (code-1): Zero-effect doctor importing overnight organism foundation modules and exposing their version identities to make them reachable.
-- ○ **overnight-foundations-doctor.mjs** (code-1): Zero-effect operator inspection of overnight foundation modules (world harvester, UI evolution, compute capacity, lifetime memory, metabolism).
-- ○ **reachability-report.mjs** (code-1): Emits reachability report receipt: src modules reachable from production, operator scripts only, or no entry point.
+- ○ **organism-foundations-doctor.mjs** (code-2): Zero-effect doctor importing overnight organism foundation modules and exposing their version identities to make them reachable.
+- ○ **overnight-foundations-doctor.mjs** (code-2): Zero-effect operator inspection of overnight foundation modules (world harvester, UI evolution, compute capacity, lifetime memory, metabolism).
+- ○ **reachability-report.mjs** (code-2): Emits reachability report receipt: src modules reachable from production, operator scripts only, or no entry point.
 - ○ **sovereign-coverage-matrix.mjs** (code-2): Script extracting every concept from declared canonical North Star sources into a coverage matrix; verify fails if a source is missing.
 - ○ **sovereign-coverage-terminal-closure.mjs** (code-2): Module normalizing short reference surfaces and compiling terminal coverage from the sovereign matrix.
 - ○ **sovereign-cut-set-audit.mjs** (code-2): Audit script collecting source and test files to compile a sovereign cut-set audit of supplier exits and recovery.

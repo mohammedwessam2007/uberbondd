@@ -10,12 +10,14 @@ Plan for a billion capability object target and GitHub discovery horizon, summar
 
 _44 lines · runs from a command · tested by billion-capability-universe.test.mjs_
 
+A target table for collecting outside abilities.
+
 - `BILLION_CAPABILITY_UNIVERSE_VERSION` (line 1) = "uberbond.billion-capability-universe.v1".
 - `BILLION_CAPABILITY_OBJECT_TARGET` (line 2) = 1_000_000_000.
 - `GITHUB_REPOSITORY_DISCOVERY_HORIZON` (line 3) = 1_000_000.
 - `CAPABILITY_OBJECT_CLASSES` (line 5) is a list: repository, module, package, skill, mcp-server, agent-protocol, model, dataset, paper, benchmark, prompt-program, tool, api, workflow (+9 more).
-- `buildBillionCapabilityUniversePlan({ objectTarget, repositoryHorizon, seriousSupplierTarget, eliteCapabilityTarget, benchmarkTarget })` (line 9): Builds billion capability universe plan. _Answers:_ BILLION_CAPABILITY_UNIVERSE_PLAN_COMPILED.
-- `summarizeHarvestProgress({ measuredObjects, measuredRepositories, seriousSuppliers, eliteCapabilities, benchmarked })` (line 33): Sums up harvest progress. _Answers:_ BILLION_CAPABILITY_UNIVERSE_MEASURED, BILLION_CAPABILITY_UNIVERSE_HARVESTING, MEASURED_RECEIPTS_ONLY.
+- `buildBillionCapabilityUniversePlan({ objectTarget, repositoryHorizon, seriousSupplierTarget, eliteCapabilityTarget, benchmarkTarget })` (line 9): States the targets and object types; it counts nothing. _Answers:_ BILLION_CAPABILITY_UNIVERSE_PLAN_COMPILED.
+- `summarizeHarvestProgress({ measuredObjects, measuredRepositories, seriousSuppliers, eliteCapabilities, benchmarked })` (line 33): Compares reported counts with the targets. _Answers:_ BILLION_CAPABILITY_UNIVERSE_MEASURED, BILLION_CAPABILITY_UNIVERSE_HARVESTING, MEASURED_RECEIPTS_ONLY.
 
 ## [`src/million-branch-ideation-compat-data.mjs`](../../src/million-branch-ideation-compat-data.mjs)
 
@@ -32,15 +34,17 @@ Builds and validates the million-branch ideation genome, activation plans and br
 
 _17 lines · runs from a command_
 
+1,000 question templates from areas and operators.
+
 - `MILLION_BRANCH_IDEATION_GENOME_VERSION` (line 3) = "uberbond.million-branch-ideation-genome-compat.v2".
 - `MILLION_BRANCH_SOURCE_SHA256` (line 4) = "4dc7269a2a8f6dfc1855d1f2cf7231d437b22fe948e4139808a1a97c937065e5".
 - `MILLION_BRANCH_DOMAIN_COUNT` (line 5) = 20.
 - `MILLION_BRANCH_DOMAINS` (line 10) is worked out when the module loads.
 - `MILLION_BRANCH_OPERATORS` (line 11) is worked out when the module loads.
 - `buildMillionBranchIdeationGenome()` (line 12): Builds million branch ideation genome.
-- `validateMillionBranchIdeationGenome()` (line 13): Checks million branch ideation genome. _Answers:_ MILLION_BRANCH_IDEATION_GENOME_INVALID, MILLION_BRANCH_IDEATION_GENOME_HEALTHY. _Reason codes and errors:_ generator-count-mismatch, duplicate-generator-key, duplicate-generator-prompt.
-- `buildIdeationActivationPlan({ context, affectedDomains, maxGenerators, candidateBudgetPerGenerator, seed })` (line 15): Builds ideation activation plan. _Answers:_ MILLION_BRANCH_ACTIVATION_INVALID, MILLION_BRANCH_IDEATION_ACTIVATION_READY. _Reason codes and errors:_ context-required, seed-required, bounded-max-generators-required, bounded-candidate-budget-required, bounded-affected-domains-required.
-- `projectIdeationBranching({ activeGenerators, candidatesPerGenerator, survivorPercent, descendantsPerSurvivor, generations })` (line 16): _Answers:_ MILLION_BRANCH_PROJECTION_INVALID, MILLION_BRANCH_PROJECTION_READY, PROJECTED_COUNTS_ARE_NOT_EXECUTED_IDEAS_OR_DISCOVERIES. _Reason codes and errors:_ bounded-branching-inputs-required, projection-overflow.
+- `validateMillionBranchIdeationGenome()` (line 13): Checks that there are exactly 1,000 unique templates. _Answers:_ MILLION_BRANCH_IDEATION_GENOME_INVALID, MILLION_BRANCH_IDEATION_GENOME_HEALTHY. _Reason codes and errors:_ generator-count-mismatch, duplicate-generator-key, duplicate-generator-prompt.
+- `buildIdeationActivationPlan({ context, affectedDomains, maxGenerators, candidateBudgetPerGenerator, seed })` (line 15): Picks the templates that match a context within a budget. _Answers:_ MILLION_BRANCH_ACTIVATION_INVALID, MILLION_BRANCH_IDEATION_ACTIVATION_READY. _Reason codes and errors:_ context-required, seed-required, bounded-max-generators-required, bounded-candidate-budget-required, bounded-affected-domains-required.
+- `projectIdeationBranching({ activeGenerators, candidatesPerGenerator, survivorPercent, descendantsPerSurvivor, generations })` (line 16): Multiplies out how many candidates the settings would produce. _Answers:_ MILLION_BRANCH_PROJECTION_INVALID, MILLION_BRANCH_PROJECTION_READY, PROJECTED_COUNTS_ARE_NOT_EXECUTED_IDEAS_OR_DISCOVERIES. _Reason codes and errors:_ bounded-branching-inputs-required, projection-overflow.
 - Inner helpers: `zero`, `slug`, `norm`, `bounded`, `domainMatches`.
 
 ## [`src/million-branch-ideation-genome.mjs`](../../src/million-branch-ideation-genome.mjs)
@@ -51,7 +55,9 @@ Public founder-generic entrypoint re-exporting million-branch ideation with zero
 
 _6 lines · runs from a command · tested by genesis-burst-registry.test.mjs, genesis-idea-burst.test.mjs, genesis-million-branch-ideation.test.mjs +1_
 
-- `compileMillionBranchIdeationGenome(input)` (line 5): Builds million branch ideation genome. _Uses:_ compileCore.
+Public entry to the same generator.
+
+- `compileMillionBranchIdeationGenome(input)` (line 5): Calls the generator without any private founder data. _Uses:_ compileCore.
 - Passes on: * from `./million-branch-ideation-compat.mjs`.
 
 ## [`src/million-wormhole-compiled-prior.mjs`](../../src/million-wormhole-compiled-prior.mjs)
@@ -60,11 +66,13 @@ Compiles exact top-K million-wormhole priors with early-exit variant. **For:** S
 
 _53 lines · runs from a command · tested by million-wormhole-compiled-prior.test.mjs, million-wormhole-early-exit-prior.test.mjs_
 
+The top candidates without scanning everything.
+
 - `MILLION_WORMHOLE_COMPILED_PRIOR_VERSION` (line 4) = "uberbond.million-wormhole-compiled-prior.v1".
 - `MILLION_WORMHOLE_EARLY_EXIT_PRIOR_VERSION` (line 5) = "uberbond.million-wormhole-compiled-prior.v2".
 - `COMPILED_MAX_EXACT_TOP_K` (line 11) is worked out when the module loads.
-- `compileTopMillionWormholePriors({ topK })` (line 18): Builds top million wormhole priors. _Answers:_ COMPILED_PRIOR_EXACT_TOP_K_READY, EXACTLY_MATCH_EXHAUSTIVE_STATIC_PRIOR_ORDER_WITHIN_DECLARED_ENVELOPE. _Reason codes and errors:_ top-k-outside-exact-compiled-envelope.
-- `compileTopMillionWormholePriorsEarlyExit({ topK })` (line 34): Builds top million wormhole priors early exit. _Answers:_ EARLY_EXIT_COMPILED_PRIOR_EXACT_TOP_K_READY. _Reason codes and errors:_ early-exit-compiled-prior-internal-cardinality-violation, top-k-outside-exact-compiled-envelope.
+- `compileTopMillionWormholePriors({ topK })` (line 18): Builds all top-score candidates and returns the first few. _Answers:_ COMPILED_PRIOR_EXACT_TOP_K_READY, EXACTLY_MATCH_EXHAUSTIVE_STATIC_PRIOR_ORDER_WITHIN_DECLARED_ENVELOPE. _Reason codes and errors:_ top-k-outside-exact-compiled-envelope.
+- `compileTopMillionWormholePriorsEarlyExit({ topK })` (line 34): Returns the same first few and stops early. _Answers:_ EARLY_EXIT_COMPILED_PRIOR_EXACT_TOP_K_READY. _Reason codes and errors:_ early-exit-compiled-prior-internal-cardinality-violation, top-k-outside-exact-compiled-envelope.
 - Inner helpers: `zero`, `refused`, `validTopK`, `rowFor`.
 
 ## [`src/million-wormhole-operators.mjs`](../../src/million-wormhole-operators.mjs)
@@ -81,10 +89,12 @@ Compiles wormhole shards, intelligence density and recursive tournament rounds. 
 
 _41 lines · runs from a command · tested by million-wormhole-compiled-prior.test.mjs, million-wormhole-early-exit-prior.test.mjs, million-wormhole-search.test.mjs_
 
+Scores blocks of candidates.
+
 - `MILLION_WORMHOLE_TOURNAMENT_VERSION` (line 3) = "uberbond.million-wormhole-tournament.v1".
-- `compileMillionWormholeShard({ shardIndex, topK, target })` (line 18): Builds million wormhole shard. _Answers:_ MILLION_WORMHOLE_SHARD_REFUSED, MILLION_WORMHOLE_SHARD_READY, STATIC_PRIOR_ONLY__NOT_BENCHMARKED__UNVISITED_SHARDS_NOT_EVALUATED. _Reason codes and errors:_ valid-shard-index-required, bounded-top-k-required. _Uses:_ renderMillionWormholeCandidate.
-- `intelligenceDensity({ capabilityGain, computeUnits, dollars, seconds, founderMinutes, riskBurden })` (line 30): _Reason codes and errors:_ valid-intelligence-density-input-required.
-- `compileRecursiveWormholeRound({ shardIndex, topK, round, target })` (line 36): Builds recursive wormhole round. _Answers:_ RECURSIVE_WORMHOLE_ROUND_READY.
+- `compileMillionWormholeShard({ shardIndex, topK, target })` (line 18): Scores 256 candidates with fixed bonuses and keeps the best. _Answers:_ MILLION_WORMHOLE_SHARD_REFUSED, MILLION_WORMHOLE_SHARD_READY, STATIC_PRIOR_ONLY__NOT_BENCHMARKED__UNVISITED_SHARDS_NOT_EVALUATED. _Reason codes and errors:_ valid-shard-index-required, bounded-top-k-required. _Uses:_ renderMillionWormholeCandidate.
+- `intelligenceDensity({ capabilityGain, computeUnits, dollars, seconds, founderMinutes, riskBurden })` (line 30): Divides a claimed gain by compute, money, time, founder minutes and risk. _Reason codes and errors:_ valid-intelligence-density-input-required.
+- `compileRecursiveWormholeRound({ shardIndex, topK, round, target })` (line 36): Runs one shard and names the next without promoting anything. _Answers:_ RECURSIVE_WORMHOLE_ROUND_READY.
 - Inner helpers: `zero`, `staticPrior`.
 
 ## [`src/million-wormhole-universe.mjs`](../../src/million-wormhole-universe.mjs)
@@ -93,13 +103,15 @@ Encodes/decodes million-candidate wormhole index combining UberBond organs and o
 
 _32 lines · runs from a command · tested by million-wormhole-search.test.mjs_
 
+Numbers for the combinations.
+
 - `MILLION_WORMHOLE_UNIVERSE_VERSION` (line 4) = "uberbond.million-wormhole-universe.v1".
 - `MILLION_WORMHOLE_CANDIDATE_COUNT` (line 5) = 1_048_576.
 - `MILLION_WORMHOLE_SHARD_COUNT` (line 6) = 4096.
 - `MILLION_WORMHOLE_SHARD_SIZE` (line 7) = 256.
-- `decodeMillionWormholeIndex(index)` (line 14): _Gives back:_ organFamilyId, organFunctionId, operatorId, substrateId, verifierId. _Reason codes and errors:_ candidate-index-out-of-range.
-- `encodeMillionWormholeIndex(a)` (line 20): _Reason codes and errors:_ candidate-axis-out-of-range.
-- `renderMillionWormholeCandidate(index)` (line 26): Renders million wormhole candidate. _Answers:_ HYPOTHESIS.
+- `decodeMillionWormholeIndex(index)` (line 14): Turns a number into five choices. _Gives back:_ organFamilyId, organFunctionId, operatorId, substrateId, verifierId. _Reason codes and errors:_ candidate-index-out-of-range.
+- `encodeMillionWormholeIndex(a)` (line 20): Turns five choices into a number. _Reason codes and errors:_ candidate-axis-out-of-range.
+- `renderMillionWormholeCandidate(index)` (line 26): Writes the choices out in words. _Answers:_ HYPOTHESIS.
 
 ## [`scripts/million-wormhole-search-doctor.mjs`](../../scripts/million-wormhole-search-doctor.mjs)
 

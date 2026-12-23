@@ -1,0 +1,5 @@
+# scripts/materialize-inevitability-v9.py
+> Rebuilds the V9 text from stored pieces and checks it.
+sha: Gives the SHA-256 fingerprint of some bytes.
+CarrierIncomplete: The error raised when a piece is missing or broken.
+main: Rebuilds and verifies the text, or reports what is missing.

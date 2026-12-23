@@ -1,0 +1,3 @@
+# src/chatgpt-project-importer.mjs
+> Brings an exported ChatGPT history into the local memory store.
+importChatGPTProjectExport: Picks UberBond conversations from an export, cuts them into parts and stores them.

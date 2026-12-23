@@ -12,9 +12,11 @@ Backtest engine with no lookahead, explicit costs, walk-forward selection, defla
 
 _188 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 
+Tests a rule on past prices with costs.
+
 - `QUANT_BACKTEST_VERSION` (line 15) = "uberbond.quant-backtest-1.0.0".
 - `normalCdf(x)` (line 18): Normal cdf (8 lines, pure calculation).
-- `normalInv(p)` (line 27): _Reason codes and errors:_ normalInv domain is (0,1).
+- `normalInv(p)` (line 27): Returns the value of the normal curve for a given probability. _Reason codes and errors:_ normalInv domain is (0,1).
 - `riskFreePerPeriod(annual, periodsPerYear)` (line 53): Per-period risk-free return equivalent to an annual rate.
 - `performance(returns, { periodsPerYear, riskFreeAnnual })` (line 60): Per-period performance of a return series (returns on deployed capital). Sharpe and Sortino are in excess of riskFreeAnnual (default 0), the return idle capital could have earned in T-bills instead. _Gives back:_ periods, totalReturn, cagr, annualVol, sharpe, sharpePerPeriod, sortino, maxDrawdown, calmar (+2 more).
 - `deflatedSharpe({ returns, trialSharpes, riskFreePerPeriod })` (line 92): Deflated Sharpe Ratio: probability that the observed per-period Sharpe is above zero after accounting for the best-of-N selection among 'trials' per-period Sharpe ratios, sample length and non-normal returns. _Gives back:_ dsr, sharpePerPeriod, expectedMaxSharpeUnderNull, trials.
@@ -31,12 +33,14 @@ Fetches Binance public monthly archives, verifies publisher checksums, parses kl
 
 _133 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 
+Downloads public price files and checks them.
+
 - `QUANT_DATA_VAULT_VERSION` (line 18) = "uberbond.quant-data-vault-1.0.0".
-- `binanceVisionUrl({ market, kind, symbol, interval, month })` (line 22): _Reason codes and errors:_ symbol must be an uppercase pair such as BTCUSDT, month must be YYYY-MM, market must be spot or um, unsupported dataset.
+- `binanceVisionUrl({ market, kind, symbol, interval, month })` (line 22): Builds the address of one monthly file and refuses odd symbols or months. _Reason codes and errors:_ symbol must be an uppercase pair such as BTCUSDT, month must be YYYY-MM, market must be spot or um, unsupported dataset.
 - `unzipSingle(buffer)` (line 33): Extract the single member of a zip archive using only node:zlib. _Gives back:_ name, data. _Reason codes and errors:_ zip: end of central directory not found, zip: central directory signature mismatch, zip: local header signature mismatch, zip: unsupported compression method.
 - `toMillis(value)` (line 55): Microsecond timestamps (spot, 2025+) become milliseconds; everything else passes through.
-- `parseKlinesCsv(csv)` (line 57): Parses klines csv.
-- `parseFundingCsv(csv)` (line 67): Parses funding csv.
+- `parseKlinesCsv(csv)` (line 57): Turns price lines into bars with times in milliseconds.
+- `parseFundingCsv(csv)` (line 67): Turns funding lines into times and rates.
 - `fetchVerifiedMonth({ market, kind, symbol, interval, month, cacheDir, fetchImpl, now })` (line 81): Fetch one archive month, verify it against the publisher checksum, and return parsed rows plus a provenance receipt. Verified raw zips are cached. _Answers:_ NOT_PUBLISHED, FETCH_FAILED, CHECKSUM_MISMATCH. _Touches:_ the network; files (writes).
 - `monthsBetween(from, to)` (line 105): Months between (10 lines, pure calculation).
 - `loadVerifiedSeries({ market, kind, symbol, interval, from, to, cacheDir, fetchImpl })` (line 117): A multi-month dataset with one manifest whose digest pins every input file. _Gives back:_ ok, rows, manifest.
@@ -50,11 +54,13 @@ Hash-chained forward paper-trading ledger of committed decisions and marks with 
 
 _85 lines · runs from a command · tested by commercialization-money-integrity.test.mjs, machiavelli-quant-lab.test.mjs, quant-paper-exit-chronology.test.mjs_
 
+Imaginary trades that cannot be quietly rewritten.
+
 - `QUANT_PAPER_LEDGER_VERSION` (line 11) = "uberbond.quant-paper-ledger-1.1.0".
-- `verifyPaperChain(chain)` (line 23): Checks paper chain. _Answers:_ TIME_ORDER, LOCAL_HASH_CHAIN_ONLY.
+- `verifyPaperChain(chain)` (line 23): Finds the first record that was changed or dated backwards. _Answers:_ TIME_ORDER, LOCAL_HASH_CHAIN_ONLY.
 - `recordPaperDecision(chain, { strategy, params, positions, quotes, decidedAt, dataThrough })` (line 36): quotes: { [instrument]: { price, source, observedAt } } observed at decision time. _Reason codes and errors:_ strategy, positions, quotes and decidedAt are required, no positive quote for, decidedAt must be a timestamp, decision cannot use data newer than its own timestamp, quote for, a decision cannot be dated before the last record.
 - `markPaperDecision(chain, { strategy, quotes, markedAt, costBps, carryFraction, capitalPerUnit })` (line 53): Mark the open decision of a strategy against later quotes. costBps: { [instrument]: bps per unit turnover }, charged on entry and exit. carryFraction: optional settled funding credited over the holding window (fraction of notional). _Reason codes and errors:_ no open decision for, a mark must come after its decision, a mark cannot be dated before the last record, no exit quote for, exit quote for.
-- `paperSummary(chain)` (line 74): _Gives back:_ version, chain, openDecisions, strategies, evidenceClass, moneyClaim.
+- `paperSummary(chain)` (line 74): Lists open decisions and results per strategy. _Gives back:_ version, chain, openDecisions, strategies, evidenceClass, moneyClaim.
 - Inner helpers: `sha256`, `timeOf`, `openDecision`, `append`.
 
 ## [`src/quant-research-protocol.mjs`](../../src/quant-research-protocol.mjs)
@@ -65,11 +71,13 @@ Pre-registered experiment protocol with fixed verdict rules, full grids, walk-fo
 
 _118 lines · runs from a command · tested by machiavelli-quant-lab.test.mjs_
 
+The fixed test procedure and pass rules.
+
 - `QUANT_RESEARCH_PROTOCOL_VERSION` (line 14) = "uberbond.quant-research-protocol-1.1.0".
 - `VERDICT_RULES` (line 16) is a table: minOosSharpe, minDeflatedSharpe, holdoutMustBePositiveNetOfCosts, stressCostsMustStayPositive, mustBeatBaselineOrZero.
 - `RESEARCH_LABELS` (line 28) is a list: REJECTED, INCONCLUSIVE, SURVIVES_RESEARCH__PAPER_TRADE_NEXT.
 - `riskFreeOver(riskFreeByMonth, timestamps, start, end)` (line 41): Mean annual risk-free rate across the months covered by bars [start, end).
-- `runExperiment({ family, timestamps, holdoutFrom, trainMonths, testMonths, periodsPerYear, baselineReturns, stressBuild, riskFreeByMonth })` (line 47): Runs experiment. _Answers:_ SURVIVES_RESEARCH__PAPER_TRADE_NEXT, SIMULATED_BACKTEST. _Reason codes and errors:_ holdout must leave a non-empty research window, not enough history for one walk-forward fold. _Uses:_ performance, deflatedSharpe, runBacktest, walkForward, monthlyFolds, riskFreePerPeriod.
+- `runExperiment({ family, timestamps, holdoutFrom, trainMonths, testMonths, periodsPerYear, baselineReturns, stressBuild, riskFreeByMonth })` (line 47): Runs walk forward, sealed months and doubled costs and labels the result. _Answers:_ SURVIVES_RESEARCH__PAPER_TRADE_NEXT, SIMULATED_BACKTEST. _Reason codes and errors:_ holdout must leave a non-empty research window, not enough history for one walk-forward fold. _Uses:_ performance, deflatedSharpe, runBacktest, walkForward, monthlyFolds, riskFreePerPeriod.
 - Inner helpers: `digest`, `round`, `summarise`, `monthOf` (family: { name, hypothesis, grid: params[], build(params) -> { legs, decide, carry, capitalPerUnit } } The build function must re…).
 
 ## [`src/quant-strategies.mjs`](../../src/quant-strategies.mjs)

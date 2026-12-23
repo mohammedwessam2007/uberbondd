@@ -463,11 +463,11 @@ Other assistants start blank. These files give them the mission, the limits and 
 
 ### How it works
 
-Text only. The mega-mission prompts from October describe the whole first-cash plan. The launch package splits readiness into buying, sending, collecting money and delivering.
+Two parts. Most files are text: mission prompts, work packets and dated checkpoints. The folder `.nous/` is code: a small offline checking harness for coding assistants (the deep page).
 
 ### What is true today
 
-They are dated. Many repeat large blocks of context that this book now provides in less space.
+The prompts are dated. Many repeat large blocks of context that this book now gives in less space. The harness is wired into the Codex hooks and named in `GEMINI.md`.
 
 ### What is left
 
@@ -731,15 +731,15 @@ Use problems with a certain answer, invented for the purpose, so that no model c
 
 ### How it works
 
-`omega-private-lab-core.mjs` defines the puzzles and checks the answers. The canary files each test one thing: strings without repeats, memory of how often something appeared, or finding the smallest change that causes an outcome. Versions 1 to 8 make them harder.
+There are two families. The `omega-` files make small constraint puzzles (give each thing a value so that no rule is broken), seal test sets, and check whether a way of searching learned on some puzzles saves work on others. The canary files are small searches over ready-made building blocks: recognise numbers where no prime factor repeats (square-free, cube-free and so on), or find the fewest changes that make a simple cause-and-effect model reach a goal. They go up to version 11. The deep page reads them from the source.
 
 ### What is true today
 
-All but one of its modules stand alone, and nothing else in UberBond uses it. Its own standard keeps the top grade for hidden outside tests, which were not run.
+Nothing in the server or worker runs it, and one canary has a command. Sealed tests were run in September 2026 and saved in `artifacts/`, including failures. The tasks were written by the same project that solved them. The lab's own standard keeps the top grade for hidden outside tests, which were not run.
 
 ### What is left
 
-Nothing. Keep it as a source of puzzles if you ever test a model.
+Nothing has to be done. Keep it as a source of puzzles if you ever test a model.
 
 ## C21 and ASI evidence tribunals
 
@@ -757,7 +757,7 @@ A project with this ambition needs one place that refuses to flatter it.
 
 ### What is true today
 
-There are zero authenticated system-level receipts, so the status is SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. The file `PRIVATE_ASI_STATUS.md` speaks of a private milestone at 100%. That is a label the project gave itself, not a measurement, and it should not be repeated as fact.
+The final answer is still "not established": outside comparisons received are 0 of 20. But a saved result (`artifacts/c21-twenty-dimension-result.json`) marks all 20 areas "evidenced within a defined scope". Those results measure that the same answers came out faster, not that the system reasons better (the deep page). The file `PRIVATE_ASI_STATUS.md` speaks of a private milestone at 100%. That is a label the project gave itself, not a measurement.
 
 ### What is left
 
@@ -767,23 +767,23 @@ Nothing. Do not open another tribunal; the evidence it needs comes from real use
 
 A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
 
-**State:** closed. It does its one job.
+**State:** closed. The text cannot be rebuilt yet.
 
 ### The idea
 
-The Inevitability Engine V9 file was too large for git, and losing it was not allowed.
+The Inevitability Engine V9 text was too large for git, and losing it was not allowed.
 
 ### How it works
 
-A compressed copy of version 7 is stored in pieces. A program rebuilds versions 8 and 9 from it, and a fingerprint proves that the result is identical.
+A compressed copy of version 7 is stored in 16 pieces. A program should rebuild versions 8 and 9 from it, and a fingerprint would prove that the result is identical.
 
 ### What is true today
 
-The pieces and the recipe are here. Most of the 146 MB is generated text, not new ideas.
+**The text cannot be rebuilt from this repository.** The last of the 16 pieces is cut short (6,500 of 12,933 characters). The program says so and stops.
 
 ### What is left
 
-Nothing.
+Find the original version 7 file (1,916,551 bytes) on the owner's devices and replace the cut piece. Without it the text stays incomplete.
 
 # Part 5. Cognition economics and model routing
 
@@ -1133,7 +1133,7 @@ Most wasted effort is trying the same thing again with new words. Wallbreaker tr
 
 ### How it works
 
-`wallbreaker.mjs` writes down the goal, the limits and the assumptions. It scores different families of solutions, sorts a failure into a type (wrong assumption, missing proof, provider down, no permission) and picks the next move from that type. If the last attempt may have had an effect outside, it refuses to retry blindly. `constraint-mutation-engine.mjs` asks which limit could be changed.
+`wallbreaker.mjs` writes down the goal, the limits and the assumptions. It scores different families of solutions, sorts a failure into a type (wrong assumption, missing proof, provider down, no permission) and picks the next move from that type. If the last attempt may have had an effect outside, it does not suggest a retry unless the caller insists it is safe. `constraint-mutation-engine.mjs` asks which limit could be changed.
 
 ### What is true today
 

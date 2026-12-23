@@ -35,7 +35,7 @@ _197 lines · runs from a command · tested by repository-index.test.mjs_
 - `noted(line, file, notes)` (line 65): Has a person written this function's sentence?
 - `hollow(line)` (line 69): Is this entry only the name again, or a verb and the name?
 - `factsOnly(line)` (line 71): Has facts read from the code (answers, refusals, what it touches) but no sentence that says what it does.
-- `applyNote(line, file, notes)` (line 72): Applies note.
+- `applyNote(line, file, notes)` (line 72): Replaces a guessed function line in the book with the hand-written sentence.
 - `renderBook(root, index, PROJECTS, projectsFor, spec)` (line 85): Renders book. _Gives back:_ outputs, owner. _Uses:_ explain, testTitles. _Touches:_ files (reads).
 - `readySteps(f)` (line 165): In code: `const done = new Set(f.steps.filter(s => s.done).map(s => s.id)); return f.steps.filter(s => !s.done && (s.after ?? []).every(a => done.has(a)))`
 - `STATES` (line 179) is a list: compass, use it, finish it, part of others, parked, closed.
@@ -51,7 +51,7 @@ Searches files, code symbols, branches, pull requests and issues from one comman
 _111 lines · runs from a command · `npm run repo:find` · tested by repository-index.test.mjs_
 
 - `score(terms, fields)` (line 20): fields: [[text, weight], ...]. Every term must appear somewhere; the best field per term scores.
-- `search(terms, sources)` (line 30): _Gives back:_ projects, files, branchFiles, branches, pulls, issues. _Uses:_ PROJECTS.
+- `search(terms, sources)` (line 30): Scores chapters, files, branches, pull requests and issues against the words. _Gives back:_ projects, files, branchFiles, branches, pulls, issues. _Uses:_ PROJECTS.
 - `loadSources(root)` (line 43): Loads sources. _Gives back:_ files, branchProjects, branchFiles, branches, pulls, issues. _Uses:_ buildIndex, extractSymbols. _Touches:_ files (reads).
 - `bookSections(root)` (line 50): The book, cut into sections: one per chapter explanation, one per explained file, one per heading of the opening pages. _Touches:_ files (reads).
 - `searchBook(terms, sections)` (line 61): Search book (4 lines, pure calculation).
@@ -68,7 +68,7 @@ _163 lines · runs from a command · `npm run repo:index:branches` · tested by 
 
 - `classifyUnmerged(files, mainBlobs, mainPaths)` (line 34): Pure: split files into those main never had by path, and new versions of paths main knows. _Gives back:_ only, changed.
 - `projectForPath(file, branch, projects)` (line 39): Project for path (4 lines, pure calculation).
-- `buildBranchCatalogue({ projects })` (line 67): Builds branch catalogue. _Gives back:_ branches, files, onlyTotal. _Reason codes and errors:_ rev-list, SHALLOW_CLONE: run. _Uses:_ describe. _Touches:_ another program.
+- `buildBranchCatalogue({ projects })` (line 67): Lists files and work that exist only on other branches. _Gives back:_ branches, files, onlyTotal. _Reason codes and errors:_ rev-list, SHALLOW_CLONE: run. _Uses:_ describe. _Touches:_ another program.
 - Inner helpers: `git`, `esc`, `clip`, `folderOf`, `countBy`, `readJsonl`, `writeJsonl`, `pool`, `refreshGithub`, `render`.
 
 ## [`scripts/repository-index-describe.mjs`](../../scripts/repository-index-describe.mjs)
@@ -89,8 +89,8 @@ Extracts the lookup tables: symbols, routes, environment variables, jobs, data s
 
 _356 lines · runs from a command · tested by repository-index.test.mjs_
 
-- `extractSymbols(text)` (line 22): Extracts symbols.
-- `renderSpecialized(root, index, PROJECTS)` (line 34): Renders specialized. _Gives back:_ outputs, surface, symFileByFamily, projectFamily. _Touches:_ files (reads).
+- `extractSymbols(text)` (line 22): Finds exported names that start a line in a source file.
+- `renderSpecialized(root, index, PROJECTS)` (line 34): Writes the lookup tables for functions, routes, settings and ideas. _Gives back:_ outputs, surface, symFileByFamily, projectFamily. _Touches:_ files (reads).
 - Inner helpers: `rel`, `esc`, `clip`, `slug`, `push`, `uniq`.
 
 ## [`scripts/repository-index.mjs`](../../scripts/repository-index.mjs)
@@ -106,7 +106,7 @@ _552 lines · runs from a command · `npm run repo:index` · tested by repositor
 - `normaliseName(file)` (line 97): Cleans and checks name. In code: `path.posix.basename(file).toLowerCase().replace(/\.test(?=\.)/, '').replace(/\.[a-z0-9]+$/, '') .replace(/[_\s.]+/g, '-').replace(/^-+/, '')`
 - `classifyDomain(file)` (line 101): Sorts into a class: domain.
 - `PROJECTS` (line 117) is worked out when the module loads. Tuple shape: [id, title, description, pathRegex, family, mentionsRegex|null]
-- `loadSemantics(root)` (line 122): Loads semantics. _Touches:_ files (reads).
+- `loadSemantics(root)` (line 122): Reads the hand-written facts about files. _Touches:_ files (reads).
 - `projectsFor(file)` (line 136): In code: `const key = file.toLowerCase().replace(/[_\s]+/g, m => (m.includes(' ') ? ' ' : '-')); return PROJECTS.filter(p => p[3].test(key)).map(p => p[0])`
 - `AREAS` (line 142) is a list of 18.
 - `classifyArea(file)` (line 163): Sorts into a class: area. In code: `if (!file.includes('/')) return 'root'; const top = file.slice(0, file.indexOf('/')); return AREA_IDS.has(top) ? top : 'other'`

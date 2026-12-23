@@ -10,10 +10,12 @@ Creates authority roots, delegates and revokes authority and checks usability fo
 
 _145 lines · runs from a command · tested by uberos-system.test.mjs_
 
+Permissions that can only shrink.
+
 - `UBEROS_AUTHORITY_VERSION` (line 3) = "uberos.authority.v1".
-- `createAuthorityRoot({ authorityId, epoch, scopes, effects, expiresAt, provenanceRef })` (line 22): Creates authority root. _Answers:_ AUTHORITY_ROOT_READY, AUTHORITY_ROOT_INVALID. _Reason codes and errors:_ authority-id-and-positive-epoch-required, authority-provenance-required, at-least-one-scope-required, valid-expiry-required.
-- `delegateAuthority(parent, { authorityId, scopes, effects, expiresAt, provenanceRef })` (line 62): _Answers:_ AUTHORITY_DELEGATED, DELEGATION_MAY_ONLY_ATTENUATE_AUTHORITY, AUTHORITY_DELEGATION_BLOCKED. _Reason codes and errors:_ live-parent-authority-required, child-id-and-provenance-required, scope-expansion-forbidden, effect-expansion-forbidden, valid-child-expiry-required, expiry-extension-forbidden.
-- `revokeAuthority(authority, { reason, revokedAt })` (line 118): Revokes authority. _Answers:_ AUTHORITY_REVOKED, DESCENDANTS_MUST_TREAT_REVOKED_ANCESTOR_AS_REVOKED, AUTHORITY_REVOCATION_INVALID. _Reason codes and errors:_ authority-reason-and-time-required.
+- `createAuthorityRoot({ authorityId, epoch, scopes, effects, expiresAt, provenanceRef })` (line 22): Creates the first permission with its scopes, effects and end time. _Answers:_ AUTHORITY_ROOT_READY, AUTHORITY_ROOT_INVALID. _Reason codes and errors:_ authority-id-and-positive-epoch-required, authority-provenance-required, at-least-one-scope-required, valid-expiry-required.
+- `delegateAuthority(parent, { authorityId, scopes, effects, expiresAt, provenanceRef })` (line 62): Creates a child permission no larger than its parent. _Answers:_ AUTHORITY_DELEGATED, DELEGATION_MAY_ONLY_ATTENUATE_AUTHORITY, AUTHORITY_DELEGATION_BLOCKED. _Reason codes and errors:_ live-parent-authority-required, child-id-and-provenance-required, scope-expansion-forbidden, effect-expansion-forbidden, valid-child-expiry-required, expiry-extension-forbidden.
+- `revokeAuthority(authority, { reason, revokedAt })` (line 118): Marks a permission removed with a reason and time. _Answers:_ AUTHORITY_REVOKED, DESCENDANTS_MUST_TREAT_REVOKED_ANCESTOR_AS_REVOKED, AUTHORITY_REVOCATION_INVALID. _Reason codes and errors:_ authority-reason-and-time-required.
 - `authorityIsUsable(authority, { now, ancestorRevoked })` (line 139): Authority is usable (6 lines, pure calculation).
 - Inner helpers: `clean`, `uniq`, `hash`, `fail`.
 
@@ -31,10 +33,12 @@ Normalizes kernel adapters by class and selects one for the OS. **For:** Kernel 
 
 _31 lines · runs from a command · tested by uberos-system.test.mjs_
 
+Treats the system core as replaceable.
+
 - `UBEROS_KERNEL_ADAPTER_VERSION` (line 1) = "uberos.kernel-adapter.v1".
 - `KERNEL_CLASSES` (line 3) is a list: LINUX, MICROVM_HOST, EXPERIMENTAL_KERNEL.
-- `normalizeKernelAdapter(raw)` (line 6): Cleans and checks kernel adapter. _Answers:_ KERNEL_ADAPTER_REJECTED, KERNEL_ADAPTER_ADMISSIBLE. _Reason codes and errors:_ known-kernel-class-and-id-required, kernel-provenance-required, kernel-abi-required, kernel-capabilities-required.
-- `selectKernelAdapter({ adapters, requiredCapabilities, preferredClass })` (line 23): Picks kernel adapter. _Answers:_ NO_KERNEL_ADAPTER_SATISFIES_REQUIREMENTS, KERNEL_ADAPTER_SELECTED. _Reason codes and errors:_ missing-required-kernel-capability.
+- `normalizeKernelAdapter(raw)` (line 6): Accepts a core only with source, version, license, interface and abilities. _Answers:_ KERNEL_ADAPTER_REJECTED, KERNEL_ADAPTER_ADMISSIBLE. _Reason codes and errors:_ known-kernel-class-and-id-required, kernel-provenance-required, kernel-abi-required, kernel-capabilities-required.
+- `selectKernelAdapter({ adapters, requiredCapabilities, preferredClass })` (line 23): Picks a core that has all required abilities, preferring Linux. _Answers:_ NO_KERNEL_ADAPTER_SATISFIES_REQUIREMENTS, KERNEL_ADAPTER_SELECTED. _Reason codes and errors:_ missing-required-kernel-capability.
 - Inner helpers: `clean`.
 
 ## [`src/uberos/package-provenance.mjs`](../../src/uberos/package-provenance.mjs)
@@ -43,9 +47,11 @@ Normalizes package provenance with UNKNOWN or proprietary license handling and c
 
 _62 lines · runs from a command · tested by uberos-system.test.mjs_
 
+Where each package came from.
+
 - `UBEROS_PACKAGE_PROVENANCE_VERSION` (line 3) = "uberos.package-provenance.v1".
-- `normalizePackageProvenance(raw)` (line 14): Cleans and checks package provenance. _Answers:_ PACKAGE_PROVENANCE_REJECTED, PACKAGE_PROVENANCE_ADMISSIBLE. _Reason codes and errors:_ package-name-and-version-required, source-reference-required, source-sha256-required, spdx-like-license-required, build-recipe-sha256-required.
-- `comparePackageProvenance(previousRecord, nextRecord)` (line 41): Compares package provenance. _Answers:_ PACKAGE_COMPARISON_INVALID, PACKAGE_PROVENANCE_COMPARED. _Reason codes and errors:_ normalized-provenance-records-required.
+- `normalizePackageProvenance(raw)` (line 14): Requires source, fingerprints, license and build recipe. _Answers:_ PACKAGE_PROVENANCE_REJECTED, PACKAGE_PROVENANCE_ADMISSIBLE. _Reason codes and errors:_ package-name-and-version-required, source-reference-required, source-sha256-required, spdx-like-license-required, build-recipe-sha256-required.
+- `comparePackageProvenance(previousRecord, nextRecord)` (line 41): Flags new permissions or network targets and asks for a new review. _Answers:_ PACKAGE_COMPARISON_INVALID, PACKAGE_PROVENANCE_COMPARED. _Reason codes and errors:_ normalized-provenance-records-required.
 - Inner helpers: `clean`, `uniq`, `digest`.
 
 ## [`uberos/scripts/run-qemu.sh`](../../uberos/scripts/run-qemu.sh)
@@ -62,9 +68,11 @@ Compiles state transitions and rollback receipts for the OS. **For:** Reversible
 
 _30 lines · nothing starts it yet · tested by uberos-system.test.mjs_
 
+Safe changes.
+
 - `UBEROS_STATE_ENGINE_VERSION` (line 3) = "uberos.transactional-state.v1".
-- `compileStateTransition({ currentState, candidateState, checks, rollback, provenanceRef })` (line 8): Builds state transition. _Answers:_ STATE_TRANSITION_INVALID, STATE_TRANSITION_REJECTED, STATE_TRANSITION_VERIFIED. _Reason codes and errors:_ current-state-required, candidate-state-required, provenance-reference-required, rollback-plan-required, at-least-one-verification-check-required, check-id-and-evidence-required.
-- `compileRollbackReceipt({ transitionDigest, restoredState, cause, observedAt })` (line 23): Builds rollback receipt. _Answers:_ ROLLBACK_RECEIPT_INVALID, ROLLBACK_RECEIPT_READY. _Reason codes and errors:_ transition-digest-restored-state-cause-and-time-required.
+- `compileStateTransition({ currentState, candidateState, checks, rollback, provenanceRef })` (line 8): Promotes a change only with passing checks and a rollback plan. _Answers:_ STATE_TRANSITION_INVALID, STATE_TRANSITION_REJECTED, STATE_TRANSITION_VERIFIED. _Reason codes and errors:_ current-state-required, candidate-state-required, provenance-reference-required, rollback-plan-required, at-least-one-verification-check-required, check-id-and-evidence-required.
+- `compileRollbackReceipt({ transitionDigest, restoredState, cause, observedAt })` (line 23): Records what was restored and why. _Answers:_ ROLLBACK_RECEIPT_INVALID, ROLLBACK_RECEIPT_READY. _Reason codes and errors:_ transition-digest-restored-state-cause-and-time-required.
 - Inner helpers: `hash`, `uniq`.
 
 ## [`src/uberos/system-compiler.mjs`](../../src/uberos/system-compiler.mjs)
@@ -73,8 +81,10 @@ Compiles an UBER/OS manifest from authority, package provenance, kernel adapter 
 
 _30 lines · runs from a command · tested by uberos-system.test.mjs_
 
+One description of the machine.
+
 - `UBEROS_SYSTEM_COMPILER_VERSION` (line 7) = "uberos.system-compiler.v1".
-- `compileUberOsManifest(manifest)` (line 10): Builds uber os manifest. _Answers:_ UBEROS_MANIFEST_COMPILED, CANDIDATE_SANDBOX_VERIFY_ATOMIC_PROMOTE_ROLLBACK, UBEROS_MANIFEST_REJECTED. _Reason codes and errors:_ known-schema-version-required, identity-name-and-generation-required, at-least-one-package-required, at-least-one-kernel-adapter-required. _Uses:_ createAuthorityRoot, selectKernelAdapter, defaultOsAssumptionPortfolio.
+- `compileUberOsManifest(manifest)` (line 10): Checks identity, permissions, packages, kernel and assumptions together. _Answers:_ UBEROS_MANIFEST_COMPILED, CANDIDATE_SANDBOX_VERIFY_ATOMIC_PROMOTE_ROLLBACK, UBEROS_MANIFEST_REJECTED. _Reason codes and errors:_ known-schema-version-required, identity-name-and-generation-required, at-least-one-package-required, at-least-one-kernel-adapter-required. _Uses:_ createAuthorityRoot, selectKernelAdapter, defaultOsAssumptionPortfolio.
 - Inner helpers: `digest`.
 
 ## [`uberos/buildroot/board/uberos/rootfs-overlay/etc/profile.d/uberos.sh`](../../uberos/buildroot/board/uberos/rootfs-overlay/etc/profile.d/uberos.sh)
@@ -91,10 +101,12 @@ Compiles assumption experiments over perturbation families and analyzes outcomes
 
 _40 lines · runs from a command · tested by uberos-system.test.mjs_
 
+Tests of hidden assumptions.
+
 - `UBEROS_UNKNOWN_UNKNOWN_LAB_VERSION` (line 4) = "uberos.unknown-unknown-lab.v1".
 - `PERTURBATION_FAMILIES` (line 5) is a list: CLOCK_DISCONTINUITY, STORAGE_ACK_LIES, NETWORK_IDENTITY_SHIFT, MEMORY_WITHDRAWAL, AUTHORITY_REVOCATION_MID_ACTION, MODEL_PROVIDER_DISAPPEARANCE, PARTIAL_BOOT_CORRUPTION, CPU_HETEROGENEITY, DEPENDENCY_DISAPPEARANCE, POWER_LOSS_AT_COMMIT_BOUNDARY, FILESYSTEM_READ_ONLY_FLIP, ENTROPY_SOURCE_FAILURE.
-- `compileAssumptionExperiment({ assumption, invariant, observable, sourceA, sourceB, families })` (line 9): Builds assumption experiment. _Answers:_ ASSUMPTION_EXPERIMENT_INVALID, ASSUMPTION_EXPERIMENT_COMPILED. _Reason codes and errors:_ assumption-invariant-observable-required, known-perturbation-family-required.
-- `analyzeExperimentOutcomes({ observations, expectations, declaredDomains, sourceCoverage, phenomenon, existingCategories, fitsAny, distortionIfForced })` (line 18): _Answers:_ UBEROS_UNKNOWN_UNKNOWN_ANALYSIS_READY. _Uses:_ mine, conceptPressure.
+- `compileAssumptionExperiment({ assumption, invariant, observable, sourceA, sourceB, families })` (line 9): Turns one assumption into an experiment with ways to disturb it. _Answers:_ ASSUMPTION_EXPERIMENT_INVALID, ASSUMPTION_EXPERIMENT_COMPILED. _Reason codes and errors:_ assumption-invariant-observable-required, known-perturbation-family-required.
+- `analyzeExperimentOutcomes({ observations, expectations, declaredDomains, sourceCoverage, phenomenon, existingCategories, fitsAny, distortionIfForced })` (line 18): Looks for surprises and for things that fit no known category. _Answers:_ UBEROS_UNKNOWN_UNKNOWN_ANALYSIS_READY. _Uses:_ mine, conceptPressure.
 - `defaultOsAssumptionPortfolio()` (line 24): Default os assumption portfolio (16 lines, pure calculation).
 - Inner helpers: `clean`, `digest`.
 

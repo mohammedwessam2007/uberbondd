@@ -10,10 +10,12 @@ Measures autonomy compression across autonomy layers and compares replays. **For
 
 _118 lines · nothing starts it yet · tested by autonomy-compression-ratio.test.mjs_
 
+Measures how much work moved from strong models to fixed code.
+
 - `AUTONOMY_COMPRESSION_RATIO_VERSION` (line 3) = "uberbond.autonomy-compression-ratio.v1".
 - `AUTONOMY_LAYERS` (line 4) is a list: DETERMINISTIC, JEV_SYSTEM_ONE, LOCAL_MODEL, CHEAP_CLOUD, FRONTIER_MODEL.
-- `compileAutonomyCompressionMeasurement({ tasks })` (line 33): Builds autonomy compression measurement. _Answers:_ AUTONOMY_COMPRESSION_MEASUREMENT_BLOCKED, AUTONOMY_COMPRESSION_MEASURED. _Reason codes and errors:_ positive-accepted-quality-work-required, bounded-task-population-required, unique-task-id-required, known-autonomy-layer-required, bounded-task-metrics-required.
-- `compareAutonomyCompressionReplay({ baselineTasks, currentTasks, maxAcceptanceDrop, maxDefectRateIncrease, maxHiddenInterventionRateIncrease })` (line 77): Compares autonomy compression replay. _Answers:_ AUTONOMY_COMPRESSION_REPLAY_BLOCKED, AUTONOMY_COMPRESSION_IMPROVEMENT_SUPPORTED, AUTONOMY_COMPRESSION_GAMING_RISK, AUTONOMY_COMPRESSION_NOT_IMPROVED. _Reason codes and errors:_ comparison-thresholds-must-be-zero-to-one, both-arms-must-be-measurable, bounded-task-population-required, unique-task-id-required, known-autonomy-layer-required, bounded-task-metrics-required.
+- `compileAutonomyCompressionMeasurement({ tasks })` (line 33): Computes the share of accepted quality done by compiled layers, with defects and tokens. _Answers:_ AUTONOMY_COMPRESSION_MEASUREMENT_BLOCKED, AUTONOMY_COMPRESSION_MEASURED. _Reason codes and errors:_ positive-accepted-quality-work-required, bounded-task-population-required, unique-task-id-required, known-autonomy-layer-required, bounded-task-metrics-required.
+- `compareAutonomyCompressionReplay({ baselineTasks, currentTasks, maxAcceptanceDrop, maxDefectRateIncrease, maxHiddenInterventionRateIncrease })` (line 77): Compares old and new runs on the same tasks and denies credit if quality or defects worsen. _Answers:_ AUTONOMY_COMPRESSION_REPLAY_BLOCKED, AUTONOMY_COMPRESSION_IMPROVEMENT_SUPPORTED, AUTONOMY_COMPRESSION_GAMING_RISK, AUTONOMY_COMPRESSION_NOT_IMPROVED. _Reason codes and errors:_ comparison-thresholds-must-be-zero-to-one, both-arms-must-be-measurable, bounded-task-population-required, unique-task-id-required, known-autonomy-layer-required, bounded-task-metrics-required.
 - Inner helpers: `zero`, `envelope`, `unit`, `nonneg`, `txt`, `normalizeTasks`, `samePopulation`.
 
 ## [`src/founder-absence-blocker-doctor.mjs`](../../src/founder-absence-blocker-doctor.mjs)
@@ -46,10 +48,12 @@ Scores founder-absence observation proof from durable history, rejecting untermi
 
 _365 lines · runs from a command · tested by agent-mesh-abandoned-cycle-reconciliation.test.mjs, autonomy-architecture.test.mjs, autonomy-hardening.test.mjs +5_
 
+Scores whether the system can run without the founder.
+
 - `FOUNDER_ABSENCE_POLICY_VERSION` (line 7) = "founder-absence-readiness-2.3.0".
-- `deriveFounderAbsenceObservationProof({ receipts, openDeadLetters, abandonedCycles, undeliveredEscalations })` (line 189): Works out founder absence observation proof. _Gives back:_ observedFrom, observedThrough, freshnessAt, successfulTicks, failedTicks, recoveredTicks, unauthorizedEffects, openDeadLetters, abandonedCycles (+3 more).
-- `evaluateFounderAbsenceReadinessFromDurableHistory({ store, historyLimit, currentSourceCommit, currentPolicyVersions, abandonedAfterMs, ...options })` (line 236): Judges founder absence readiness from durable history. _Gives back:_ durableHistory. _Reason codes and errors:_ durable-history-list-store-required, current-source-commit-required-for-durable-history, current-policy-versions-required-for-durable-history, undelivered-escalation-count-required. _Uses:_ findAbandonedAgentMeshCycles, listTerminalAgentMeshCycleReceipts, readEscalationDeliveryState. _Touches:_ the database (list).
-- `evaluateFounderAbsenceReadiness({ capabilities, targetDays, observationProof, currentSourceCommit, currentPolicyVersions, now, maxProofAgeMs })` (line 291): Judges founder absence readiness. _Answers:_ NOT_READY, KILIMANJARO_READY, MULTI_DAY_REHEARSAL_READY, OVERNIGHT_REHEARSAL_READY, RUN_OWNER_ABSENCE_CANARY. _Reason codes and errors:_ target-days-1-to-30-required, valid-current-time-required, valid-proof-age-limit-required, observation-start-required, observation-end-required, proof-freshness-required, successful-ticks-required (+23 more).
+- `deriveFounderAbsenceObservationProof({ receipts, openDeadLetters, abandonedCycles, undeliveredEscalations })` (line 189): Counts finished cycles, failures, recoveries and alarms from saved receipts. _Gives back:_ observedFrom, observedThrough, freshnessAt, successfulTicks, failedTicks, recoveredTicks, unauthorizedEffects, openDeadLetters, abandonedCycles (+3 more).
+- `evaluateFounderAbsenceReadinessFromDurableHistory({ store, historyLimit, currentSourceCommit, currentPolicyVersions, abandonedAfterMs, ...options })` (line 236): Reads the saved history for the current version and then scores it. _Gives back:_ durableHistory. _Reason codes and errors:_ durable-history-list-store-required, current-source-commit-required-for-durable-history, current-policy-versions-required-for-durable-history, undelivered-escalation-count-required. _Uses:_ findAbandonedAgentMeshCycles, listTerminalAgentMeshCycleReceipts, readEscalationDeliveryState. _Touches:_ the database (list).
+- `evaluateFounderAbsenceReadiness({ capabilities, targetDays, observationProof, currentSourceCommit, currentPolicyVersions, now, maxProofAgeMs })` (line 291): Checks abilities, days observed and freshness and names the next gate. _Answers:_ NOT_READY, KILIMANJARO_READY, MULTI_DAY_REHEARSAL_READY, OVERNIGHT_REHEARSAL_READY, RUN_OWNER_ABSENCE_CANARY. _Reason codes and errors:_ target-days-1-to-30-required, valid-current-time-required, valid-proof-age-limit-required, observation-start-required, observation-end-required, proof-freshness-required, successful-ticks-required (+23 more).
 - Inner helpers: `fail`, `parseIso`, `nonNegativeInt`, `normalizeCapability`, `normalizeObservationProof`, `evaluateObservationProof`, `ledgerHasEffects`, `commonPolicyVersions`, `currentIdentitySuffix`.
 
 ## [`src/kilimanjaro-evidence.mjs`](../../src/kilimanjaro-evidence.mjs)
@@ -58,8 +62,10 @@ Compiles Kilimanjaro founder-absence evidence with zero effects. **For:** Eviden
 
 _20 lines · runs from a command · tested by kilimanjaro-evidence.test.mjs_
 
+Records a test run as evidence.
+
 - `KILIMANJARO_EVIDENCE_VERSION` (line 3) = "uberbond.kilimanjaro-evidence.v1".
-- `compileKilimanjaroEvidence({ tests, pass, fail, skipped, sourceRef })` (line 6): Builds kilimanjaro evidence. _Answers:_ KILIMANJARO_EVIDENCE_INVALID, KILIMANJARO_SUITE_EVIDENCE_PASS, KILIMANJARO_SUITE_EVIDENCE_FAIL. _Reason codes and errors:_ consistent-bounded-suite-counts-and-source-ref-required.
+- `compileKilimanjaroEvidence({ tests, pass, fail, skipped, sourceRef })` (line 6): Accepts consistent test counts with a source reference and claims nothing about live use. _Answers:_ KILIMANJARO_EVIDENCE_INVALID, KILIMANJARO_SUITE_EVIDENCE_PASS, KILIMANJARO_SUITE_EVIDENCE_FAIL. _Reason codes and errors:_ consistent-bounded-suite-counts-and-source-ref-required.
 - Inner helpers: `zero`.
 
 ## [`src/operator-escalation-transport.mjs`](../../src/operator-escalation-transport.mjs)
@@ -86,11 +92,13 @@ Evaluates operator health conditions, persists escalations by fingerprint with e
 
 _559 lines · runs from a command · tested by operator-escalation-episodes.test.mjs, operator-escalation-transport.test.mjs, operator-escalation.test.mjs +2_
 
+Raises alarms for the operator.
+
 - `OPERATOR_ESCALATION_POLICY_VERSION` (line 5) = "operator-escalation-1.2.0".
 - `ESCALATION_AUDIT_TYPE` (line 7) = "operator_escalation".
 - `ESCALATION_RESOLVED_AUDIT_TYPE` (line 15) = "operator_escalation_resolved". An episode ends when the condition stops being observed. Without this row the ledger only ever grows, so 'activeFingerprints' meant "every fingerprint ever raised" and a condition that recurred after recovering was suppressed by its own history. Probed: scheduler silent, silent, silent, healthy, healthy, silent, silent produced one durable SCHEDULER_SILENT row for two real episodes -- the second outage was never esc…
-- `evaluateOperatorHealth({ snapshot, activeFingerprints, activeEpisodes, date, maxEscalations })` (line 297): Judges operator health. _Answers:_ REJECTED, SUPPRESSED_DUPLICATE, NEW_ESCALATION, PAGE_OWNER_REQUIRED, NOT_DISPATCHED, NO_NEW_PAGE_REQUIRED. _Reason codes and errors:_ valid-reference-time-required, health-snapshot-object-required. _Uses:_ DELIVERY_PROOF.
-- `persistOperatorEscalations(store, report)` (line 389): Saves operator escalations. _Answers:_ NOT_DISPATCHED. _Reason codes and errors:_ operator_escalation. _Touches:_ the database (log).
+- `evaluateOperatorHealth({ snapshot, activeFingerprints, activeEpisodes, date, maxEscalations })` (line 297): Turns a health snapshot into new and continuing alarms. _Answers:_ REJECTED, SUPPRESSED_DUPLICATE, NEW_ESCALATION, PAGE_OWNER_REQUIRED, NOT_DISPATCHED, NO_NEW_PAGE_REQUIRED. _Reason codes and errors:_ valid-reference-time-required, health-snapshot-object-required. _Uses:_ DELIVERY_PROOF.
+- `persistOperatorEscalations(store, report)` (line 389): Saves each new alarm in the audit log. _Answers:_ NOT_DISPATCHED. _Reason codes and errors:_ operator_escalation. _Touches:_ the database (log).
 - `readEscalationDeliveryState(store, { date })` (line 430): Read back what has already been escalated, and what of it ever reached a person. 'evaluateOperatorHealth' has always accepted 'activeFingerprints' to suppress an escalation it has already raised. Nothing ever passed it. A probe running ten mesh ticks against one unchanging condition wrote thirty durable escalation rows for three real problems -- at an hourly cadence, seventy-two duplicate pages a day for one fact th… _Answers:_ HUMAN_REACHABLE_ATTEMPTED. _Reason codes and errors:_ store-list-required. _Uses:_ collectAuditRows, DELIVERY_PROOF.
 - `resolveVanishedEscalations(store, report, deliveryState, { date })` (line 534): Close every open episode whose condition is no longer observed. Resolution is by difference: 'evaluateOperatorHealth' reports every condition present on this assessment, and any open episode absent from that list has stopped happening. This is what makes recurrence work -- without a resolution row the ledger only grows, 'activeFingerprints' means "ever raised", and a condition that comes back after recovering is sup… _Answers:_ CONDITION_NO_LONGER_OBSERVED. _Touches:_ the database (log).
 - Inner helpers: `text`, `nonNegativeInteger`, `boundedStrings`, `parseDate`, `stableHash`, `incident`, `schedulerIncidents`, `queueIncidents`, `truthIncidents`, `commercialIncidents`, `undeliveredIncidents` (Escalations that were raised and never reached a person. A monitoring system that detects a critical condition and cannot tell an…).
@@ -113,11 +121,13 @@ Evaluates endurance proof of an unattended money machine using pulse gaps and re
 
 _131 lines · nothing starts it yet · tested by sovereign-money-machine-proof.test.mjs_
 
+The receipts needed to say the business runs itself.
+
 - `SOVEREIGN_MONEY_MACHINE_PROOF_VERSION` (line 3) = "uberbond.sovereign-money-machine-proof.v1".
 - `MIN_ENDURANCE_MS` (line 4) = 24 * 60 * 60 * 1000.
 - `MAX_PULSE_GAP_MS` (line 5) = 5 * 60 * 1000.
 - `MAX_RECEIPT_AGE_MS` (line 6) = 10 * 60 * 1000.
-- `evaluateSovereignMoneyMachineProof(bundle, { now })` (line 26): Judges sovereign money machine proof. _Answers:_ SOVEREIGN_REVENUE_RUNTIME_READY, FOUNDER_ECONOMIC_MISSION_PULSE_DISPATCHED, CLEARED, SOVEREIGN_MONEY_MACHINE_PROVEN_24H, SOVEREIGN_MONEY_MACHINE_REAL_WIRE_PROVEN_ENDURANCE_PENDING, SOVEREIGN_MONEY_MACHINE_SOFTWARE_CHAIN_PROVEN_REAL_WIRE_PENDING, SOVEREIGN_MONEY_MACHINE_NOT_PROVEN. _Reason codes and errors:_ current-40-char-source-revision-required, fresh-ready-sovereign-runtime-receipt-required, fresh-successful-economic-pulse-with-queued-jobs-required, provider-origin-external-effect-receipt-required, positive-provider-origin-cleared-payment-required, accepted-paid-delivery-receipt-required, positive-evidence-backed-cleared-contribution-profit-required.
+- `evaluateSovereignMoneyMachineProof(bundle, { now })` (line 26): Checks each receipt, its age and gaps in the heartbeat, and lists what is missing. _Answers:_ SOVEREIGN_REVENUE_RUNTIME_READY, FOUNDER_ECONOMIC_MISSION_PULSE_DISPATCHED, CLEARED, SOVEREIGN_MONEY_MACHINE_PROVEN_24H, SOVEREIGN_MONEY_MACHINE_REAL_WIRE_PROVEN_ENDURANCE_PENDING, SOVEREIGN_MONEY_MACHINE_SOFTWARE_CHAIN_PROVEN_REAL_WIRE_PENDING, SOVEREIGN_MONEY_MACHINE_NOT_PROVEN. _Reason codes and errors:_ current-40-char-source-revision-required, fresh-ready-sovereign-runtime-receipt-required, fresh-successful-economic-pulse-with-queued-jobs-required, provider-origin-external-effect-receipt-required, positive-provider-origin-cleared-payment-required, accepted-paid-delivery-receipt-required, positive-evidence-backed-cleared-contribution-profit-required.
 - Inner helpers: `digest`, `list`, `int`, `dateMs`, `nonEmpty`, `classifyExternalEffect`.
 
 ## [`scripts/compile-founder-outcome-mission.mjs`](../../scripts/compile-founder-outcome-mission.mjs)
@@ -126,7 +136,9 @@ CLI compiling the latest founder outcome mission. **For:** produce current found
 
 _94 lines · runs from a command_
 
-- `compileLatestFounderOutcomeMission({ now })` (line 53): Builds latest founder outcome mission. _Answers:_ NO_FOUNDER_INTENT, FOUNDER_OUTCOME_MISSION_ALREADY_ACTIVE, FOUNDER_OUTCOME_MISSION_CONFLICT_ACTIVE, LATEST_FOUNDER_INTENT_NOT_OUTCOME_MISSION, ACTIVE, FOUNDER_OUTCOME_MISSION_COMPILED. _Uses:_ compileFounderOutcomeMission.
+Turns the founder's latest stated goal into a mission.
+
+- `compileLatestFounderOutcomeMission({ now })` (line 53): Saves one active mission and refuses to replace a different active one. _Answers:_ NO_FOUNDER_INTENT, FOUNDER_OUTCOME_MISSION_ALREADY_ACTIVE, FOUNDER_OUTCOME_MISSION_CONFLICT_ACTIVE, LATEST_FOUNDER_INTENT_NOT_OUTCOME_MISSION, ACTIVE, FOUNDER_OUTCOME_MISSION_COMPILED. _Uses:_ compileFounderOutcomeMission.
 - Inner helpers: `readJson`, `atomicJson`, `latestIntent`, `sourceRevision`.
 
 ## [`scripts/founder-absence-doctor.mjs`](../../scripts/founder-absence-doctor.mjs)
@@ -137,10 +149,12 @@ Reports what keeps running if the founder device is off, classifies blockers, bl
 
 _167 lines · runs from a command · `npm run absence:doctor` · tested by founder-absence-canonical-evidence.test.mjs, omega-closure-hostile.test.mjs_
 
+Reports what still needs a person or a computer.
+
 - `describesSource(file)` (line 42): In code: `CANON_RELEVANT_PREFIX.test(file) && !CANON_ARTIFACTS.has(file);`
 - `sourceUnchangedSince(commit)` (line 58): Has any source canon describes changed between 'commit' and HEAD? Refuses on any error rather than assuming freshness: an unreadable history is not evidence that the source stood still. _Touches:_ another program.
-- `canonicalBlockerOverlay({ env, currentSourceCommit })` (line 103): _Gives back:_ blockers, externalEvidence, validations. _Uses:_ RAGNAROK_BLOCKER_LEDGER.
-- `buildFounderAbsenceReport({ env, now })` (line 138): Builds founder absence report. _Gives back:_ canonicalReceiptEvidence. _Uses:_ evaluateFounderAbsenceBlockers. _Touches:_ files (reads).
+- `canonicalBlockerOverlay({ env, currentSourceCommit })` (line 103): Closes blockers only when a valid receipt file for this exact version is given. _Gives back:_ blockers, externalEvidence, validations. _Uses:_ RAGNAROK_BLOCKER_LEDGER.
+- `buildFounderAbsenceReport({ env, now })` (line 138): Runs the blocker doctor with file and source probes. _Gives back:_ canonicalReceiptEvidence. _Uses:_ evaluateFounderAbsenceBlockers. _Touches:_ files (reads).
 - Inner helpers: `headSha`, `canonCommit` (The commit docs/CURRENT_SYSTEM_STATE.md claims to describe.), `safeReceiptValidation`.
 
 ## [`scripts/kilimanjaro-manifest.mjs`](../../scripts/kilimanjaro-manifest.mjs)

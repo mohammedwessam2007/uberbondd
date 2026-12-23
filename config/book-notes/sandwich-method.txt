@@ -1,0 +1,27 @@
+# src/sandwich-agent-task.mjs
+> Turns a proven fold into a task for a worker.
+compileSandwichAgentTask: Writes one task only for an evidence-bound internal gap.
+# src/sandwich-autocatalytic-governor.mjs
+> What to do after all planned engineering is done.
+compileSandwichAutocatalyticDirective: Allows one new requirement only when the finite list is closed.
+compileSandwichAutocatalyticTask: Writes the worker task that looks for that requirement.
+# src/sandwich-blueprint-evolution.mjs
+> Changes to the target.
+proposeSandwichBlueprintRevision: Proposes a new target version with evidence; removing items needs independent proof.
+admitSandwichBlueprintRevision: Adopts a proposal only through the authority that owns the target.
+# src/sandwich-descendant-admission.mjs
+> Adds one requirement to the canonical list.
+compileSandwichDescendantAdmission: Checks a proposed requirement and prepares an append-only addition.
+# src/sandwich-evidence-binding.mjs
+> Ties "verified" items to proof.
+compileEvidenceBoundSandwich: Refuses verified items without evidence of an allowed kind.
+# src/sandwich-method.mjs
+> The planning core.
+compileSandwichMethod: Splits a target into verified items and gaps and ranks the next fold.
+buildSandwichFoldMission: Describes the chosen gap as a mission.
+buildCanonicalLeafHandoff: Maps the gap to steps in the execution graph.
+admitSandwichFoldResult: Accepts a result only for the chosen gap, with evidence for progress claims.
+compareSandwichStates: Reports what became verified, visible or removed between two states.
+# scripts/sandwich-autocatalytic-seed.mjs
+> Run by the manual GitHub workflow.
+runSandwichAutocatalyticSeed: Creates one zero-effect task on GitHub when the finite work is closed.

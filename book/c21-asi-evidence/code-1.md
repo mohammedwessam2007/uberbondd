@@ -10,8 +10,10 @@ Summarizes benchmark evidence using C21 evidence factory. **For:** aggregate ben
 
 _24 lines · runs from a command · tested by benchmark-evidence-ledger.test.mjs_
 
+Counts real receipts against the 20 areas.
+
 - `BENCHMARK_EVIDENCE_LEDGER_VERSION` (line 3) = "uberbond.benchmark-evidence-ledger.v1".
-- `summarizeBenchmarkEvidence({ campaign, receipts })` (line 5): Sums up benchmark evidence. _Gives back:_ ok, version, status, evidenceStage, asiStatus, counts, evidencedDimensions, missingDimensions, missingCriticalDimensions (+4 more). _Uses:_ auditC21EvidenceBundle.
+- `summarizeBenchmarkEvidence({ campaign, receipts })` (line 5): Counts only receipts marked observed and not synthetic and lists the missing areas. _Gives back:_ ok, version, status, evidenceStage, asiStatus, counts, evidencedDimensions, missingDimensions, missingCriticalDimensions (+4 more). _Uses:_ auditC21EvidenceBundle.
 
 ## [`src/c21-current-head-tribunal.mjs`](../../src/c21-current-head-tribunal.mjs)
 
@@ -19,10 +21,12 @@ Freezes current-head C21 campaigns, preflights evidence and evaluates C21 agains
 
 _52 lines · runs from a command · tested by c21-current-head-tribunal.test.mjs_
 
+The court for the current code version.
+
 - `C21_CURRENT_HEAD_TRIBUNAL_VERSION` (line 4) = "uberbond.c21-current-head-tribunal.v1".
-- `freezeCurrentHeadCampaign({ candidateRevision, frozenAt, rotationSaltDigest, candidateId })` (line 9): _Uses:_ compileC21EvidenceCampaign.
-- `preflightCurrentHeadEvidence({ campaign, currentRevision, receipts })` (line 18): _Answers:_ C21_CURRENT_HEAD_PREFLIGHT_REFUSED, C21_CURRENT_HEAD_PREFLIGHT_PASSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-c21-campaign-required, campaign-must-bind-exact-current-revision, receipt-candidate-must-match-frozen-campaign, matched-resource-budget-proof-required, resource-budget-digest-required, external-benchmark-and-private-holdout-both-required, benchmark-surfaces-must-match-frozen-cell (+4 more). _Uses:_ auditC21EvidenceBundle.
-- `evaluateCurrentHeadC21({ campaign, currentRevision, receipts, observedAt })` (line 43): Judges current head c21. _Answers:_ C21_CURRENT_HEAD_EVALUATED, SYSTEM_LEVEL_ASI_EVIDENCE_NOT_ESTABLISHED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Uses:_ evaluateSystemLevelAsiEvidence.
+- `freezeCurrentHeadCampaign({ candidateRevision, frozenAt, rotationSaltDigest, candidateId })` (line 9): Freezes a campaign for one exact code version. _Uses:_ compileC21EvidenceCampaign.
+- `preflightCurrentHeadEvidence({ campaign, currentRevision, receipts })` (line 18): Refuses receipts for another version, without matched budgets, or with reused evidence. _Answers:_ C21_CURRENT_HEAD_PREFLIGHT_REFUSED, C21_CURRENT_HEAD_PREFLIGHT_PASSED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-c21-campaign-required, campaign-must-bind-exact-current-revision, receipt-candidate-must-match-frozen-campaign, matched-resource-budget-proof-required, resource-budget-digest-required, external-benchmark-and-private-holdout-both-required, benchmark-surfaces-must-match-frozen-cell (+4 more). _Uses:_ auditC21EvidenceBundle.
+- `evaluateCurrentHeadC21({ campaign, currentRevision, receipts, observedAt })` (line 43): Runs the preflight, then the system-level count, and lists the next areas to prove. _Answers:_ C21_CURRENT_HEAD_EVALUATED, SYSTEM_LEVEL_ASI_EVIDENCE_NOT_ESTABLISHED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Uses:_ evaluateSystemLevelAsiEvidence.
 - Inner helpers: `text`, `uniq`, `normalizeReceipt`.
 
 ## [`src/c21-dimension-evidence-producer.mjs`](../../src/c21-dimension-evidence-producer.mjs)
@@ -31,8 +35,10 @@ Compiles per-dimension C21 evidence from compound intelligence evaluation. **For
 
 _52 lines · nothing starts it yet · tested by c21-dimension-evidence-producer.test.mjs_
 
+Packs the evidence for one area.
+
 - `C21_DIMENSION_EVIDENCE_PRODUCER_VERSION` (line 5) = "uberbond.c21-dimension-evidence-producer.v1".
-- `compileC21DimensionEvidence({ campaign, dimension, compoundInput, externalBenchmark, privateHoldout, resourceBudget, verifier, observedAt, contaminationStatus })` (line 11): Builds c21 dimension evidence. _Answers:_ C21_DIMENSION_EVIDENCE_PACKET_COMPILED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-campaign-cell-required, frozen-candidate-identity-required, compound-input-must-bind-frozen-candidate, observed-external-benchmark-bound-to-frozen-surface-required, observed-private-holdout-bound-to-frozen-surface-required, external-and-private-evidence-must-be-distinct, verified-matched-resource-budget-digest-required (+5 more). _Uses:_ evaluateCompoundIntelligence, preflightCurrentHeadEvidence.
+- `compileC21DimensionEvidence({ campaign, dimension, compoundInput, externalBenchmark, privateHoldout, resourceBudget, verifier, observedAt, contaminationStatus })` (line 11): Joins a comparison result, a benchmark, a hidden test and a budget into one checked receipt. _Answers:_ C21_DIMENSION_EVIDENCE_PACKET_COMPILED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-campaign-cell-required, frozen-candidate-identity-required, compound-input-must-bind-frozen-candidate, observed-external-benchmark-bound-to-frozen-surface-required, observed-private-holdout-bound-to-frozen-surface-required, external-and-private-evidence-must-be-distinct, verified-matched-resource-budget-digest-required (+5 more). _Uses:_ evaluateCompoundIntelligence, preflightCurrentHeadEvidence.
 - Inner helpers: `text`, `hash`, `fail`.
 
 ## [`src/c21-evidence-factory.mjs`](../../src/c21-evidence-factory.mjs)
@@ -41,12 +47,14 @@ Defines canonical and critical C21 dimensions and external benchmark surfaces (H
 
 _75 lines · runs from a command · tested by benchmark-evidence-ledger.test.mjs, c21-dimension-evidence-producer.test.mjs, c21-evidence-factory.test.mjs_
 
+Defines the 20 areas and audits bundles.
+
 - `C21_EVIDENCE_FACTORY_VERSION` (line 3) = "uberbond.c21-evidence-factory.v1".
 - `CANONICAL_C21_DIMENSIONS` (line 4) is a list: novel problem solving, causal reasoning, scientific discovery, software engineering, mathematical reasoning, strategy, forecasting, world-model construction, mechanism invention, economic reasoning, planning under uncertainty, long-horizon coherence, transfer between domains, learning from sparse evidence (+6 more).
 - `CRITICAL_C21_DIMENSIONS` (line 7) is a list: causal reasoning, planning under uncertainty, long-horizon coherence, transfer between domains, self-improvement, adversarial robustness, calibrated refusal and ignorance detection.
 - `EXTERNAL_BENCHMARK_SURFACES` (line 13) is a table: novel problem solving, causal reasoning, scientific discovery, software engineering, mathematical reasoning, strategy, forecasting, world-model construction, mechanism invention, economic reasoning, planning under uncertainty, long-horizon coherence, transfer between domains, learning from sparse evidence (+6 more).
-- `compileC21EvidenceCampaign({ candidateId, candidateRevision, frozenAt, rotationSaltDigest, minimumIndependentVerifierIdentities })` (line 36): Builds c21 evidence campaign. _Answers:_ C21_EVIDENCE_CAMPAIGN_REFUSED, C21_EVIDENCE_CAMPAIGN_FROZEN, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, PLAN_ONLY__NO_BENCHMARK_EXECUTION_OR_ASI_CLAIM. _Reason codes and errors:_ candidate-revision-and-frozen-time-required, sha256-rotation-salt-digest-required, at-least-three-independent-verifiers-required.
-- `auditC21EvidenceBundle({ campaign, receipts })` (line 52): _Answers:_ C21_EVIDENCE_BUNDLE_REFUSED, C21_EVIDENCE_BUNDLE_READY_FOR_CANONICAL_TRIBUNAL, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C21_EVIDENCE_INCOMPLETE, SYSTEM_LEVEL_ASI_EVIDENCE_STRONG_WITHIN_DEFINED_SCOPE, SYSTEM_LEVEL_ASI_EVIDENCE_NOT_ESTABLISHED. _Reason codes and errors:_ valid-frozen-campaign-required, noncanonical-dimension, duplicate-dimension, observed-nonsynthetic-evidence-required, frozen-heldout-baseline-independent-evaluation-required, contamination-contract-required, task-population-binding-mismatch (+3 more).
+- `compileC21EvidenceCampaign({ candidateId, candidateRevision, frozenAt, rotationSaltDigest, minimumIndependentVerifierIdentities })` (line 36): Creates the 20 frozen test cells with task fingerprints. _Answers:_ C21_EVIDENCE_CAMPAIGN_REFUSED, C21_EVIDENCE_CAMPAIGN_FROZEN, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, PLAN_ONLY__NO_BENCHMARK_EXECUTION_OR_ASI_CLAIM. _Reason codes and errors:_ candidate-revision-and-frozen-time-required, sha256-rotation-salt-digest-required, at-least-three-independent-verifiers-required.
+- `auditC21EvidenceBundle({ campaign, receipts })` (line 52): Reports missing areas, reuse and too few verifiers. _Answers:_ C21_EVIDENCE_BUNDLE_REFUSED, C21_EVIDENCE_BUNDLE_READY_FOR_CANONICAL_TRIBUNAL, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED, C21_EVIDENCE_INCOMPLETE, SYSTEM_LEVEL_ASI_EVIDENCE_STRONG_WITHIN_DEFINED_SCOPE, SYSTEM_LEVEL_ASI_EVIDENCE_NOT_ESTABLISHED. _Reason codes and errors:_ valid-frozen-campaign-required, noncanonical-dimension, duplicate-dimension, observed-nonsynthetic-evidence-required, frozen-heldout-baseline-independent-evaluation-required, contamination-contract-required, task-population-binding-mismatch (+3 more).
 - Inner helpers: `H`, `text`.
 
 ## [`src/literal-asi-claim-tribunal.mjs`](../../src/literal-asi-claim-tribunal.mjs)
@@ -55,8 +63,10 @@ Evaluates literal ASI claims against system-level ASI evidence. **For:** Refuse 
 
 _34 lines · runs from a command_
 
+The last court for a literal superintelligence claim.
+
 - `LITERAL_ASI_CLAIM_TRIBUNAL_VERSION` (line 4) = "uberbond.literal-asi-claim-tribunal.v1".
-- `evaluateLiteralAsiClaim({ candidateId, candidateRevision, c21Evidence, comparisons, observedAt, minRobustMargin })` (line 14): Judges literal asi claim. _Answers:_ BROAD_SUPERHUMAN_SYSTEM_EVIDENCE_SUPPORTED, OPERATIONAL_SYSTEM_LEVEL_ASI_EVIDENCE_SUPPORTED. _Reason codes and errors:_ exact-candidate-identity-required, valid-observation-time-required, strong-authenticated-c21-20-of-20-required, exact-twenty-external-dimension-comparisons-required, valid-nonnegative-robust-margin-required, canonical-dimension-required, duplicate-dimension (+9 more). _Uses:_ CANONICAL_ASI_DIMENSIONS.
+- `evaluateLiteralAsiClaim({ candidateId, candidateRevision, c21Evidence, comparisons, observedAt, minRobustMargin })` (line 14): Refuses unless all 20 areas beat the best human, AI and combined results on outside tasks. _Answers:_ BROAD_SUPERHUMAN_SYSTEM_EVIDENCE_SUPPORTED, OPERATIONAL_SYSTEM_LEVEL_ASI_EVIDENCE_SUPPORTED. _Reason codes and errors:_ exact-candidate-identity-required, valid-observation-time-required, strong-authenticated-c21-20-of-20-required, exact-twenty-external-dimension-comparisons-required, valid-nonnegative-robust-margin-required, canonical-dimension-required, duplicate-dimension (+9 more). _Uses:_ CANONICAL_ASI_DIMENSIONS.
 - Inner helpers: `hash`, `text`, `interval`, `fail`, `ref`.
 
 ## [`src/literal-asi-external-campaign.mjs`](../../src/literal-asi-external-campaign.mjs)
@@ -65,8 +75,10 @@ Minified campaign builder over canonical ASI dimensions with SHA checks and zero
 
 _1 lines · runs from a command_
 
+Writes the requests for outside testing.
+
 - `LITERAL_ASI_EXTERNAL_CAMPAIGN_VERSION` (line 1) = "uberbond.literal-asi-external-campaign.v1".
-- `compileLiteralAsiExternalCampaign({ candidateId, candidateRevision, c21EvidenceDigest, createdAt })` (line 1): Builds literal asi external campaign. _Answers:_ LITERAL_ASI_EXTERNAL_CAMPAIGN_REFUSED, LITERAL_ASI_EXTERNAL_CAMPAIGN_READY. _Reason codes and errors:_ exact-candidate-c21-digest-and-time-required.
+- `compileLiteralAsiExternalCampaign({ candidateId, candidateRevision, c21EvidenceDigest, createdAt })` (line 1): Produces 20 request packets; they are requests, not results. _Answers:_ LITERAL_ASI_EXTERNAL_CAMPAIGN_REFUSED, LITERAL_ASI_EXTERNAL_CAMPAIGN_READY. _Reason codes and errors:_ exact-candidate-c21-digest-and-time-required.
 - Inner helpers: `hash`, `zero`.
 
 ## [`src/system-level-asi-evidence.mjs`](../../src/system-level-asi-evidence.mjs)
@@ -75,11 +87,13 @@ C21 evaluator of system-level ASI evidence across canonical dimensions rejecting
 
 _70 lines · runs from a command · tested by c13-c21-real-integration.test.mjs, system-level-asi-evidence-receipt-auth.test.mjs, system-level-asi-evidence.test.mjs_
 
+Counts evidenced areas and keeps the status at "not established".
+
 - `SYSTEM_LEVEL_ASI_EVIDENCE_VERSION` (line 3) = "uberbond.system-level-asi-evidence.v1.2".
 - `SYSTEM_LEVEL_ASI_STATUS` (line 4) = "SYSTEM_LEVEL_ASI_NOT_ESTABLISHED".
 - `REQUIRED_C13_EVALUATION_VERSION` (line 5) = "uberbond.compound-intelligence-evaluation.v1.1".
 - `CANONICAL_ASI_DIMENSIONS` (line 6) is a list: novel problem solving, causal reasoning, scientific discovery, software engineering, mathematical reasoning, strategy, forecasting, world-model construction, mechanism invention, economic reasoning, planning under uncertainty, long-horizon coherence, transfer between domains, learning from sparse evidence (+6 more).
-- `evaluateSystemLevelAsiEvidence({ candidateId, candidateRevision, dimensions, observedAt, maxEvidenceAgeMs, minimumPartialDimensions, minimumIndependentVerifierIdentities })` (line 55): Judges system level asi evidence. _Answers:_ C21_SYSTEM_LEVEL_COMPARATIVE_EVIDENCE_COMPILED. _Reason codes and errors:_ candidate-clock-and-bounded-stage-policy-required, dimension-evidence-must-be-unique, only-canonical-c21-dimensions-may-count, one-observed-evidence-record-cannot-be-cloned-across-dimensions, task-population-hash-reuse-across-dimensions-refused, one-c13-evaluation-receipt-cannot-be-cloned-across-dimensions, one-independent-evaluator-record-cannot-be-cloned-across-dimensions.
+- `evaluateSystemLevelAsiEvidence({ candidateId, candidateRevision, dimensions, observedAt, maxEvidenceAgeMs, minimumPartialDimensions, minimumIndependentVerifierIdentities })` (line 55): Validates each area receipt and reports the evidence stage. _Answers:_ C21_SYSTEM_LEVEL_COMPARATIVE_EVIDENCE_COMPILED. _Reason codes and errors:_ candidate-clock-and-bounded-stage-policy-required, dimension-evidence-must-be-unique, only-canonical-c21-dimensions-may-count, one-observed-evidence-record-cannot-be-cloned-across-dimensions, task-population-hash-reuse-across-dimensions-refused, one-c13-evaluation-receipt-cannot-be-cloned-across-dimensions, one-independent-evaluator-record-cannot-be-cloned-across-dimensions.
 - Inner helpers: `txt`, `uniq`, `hash`, `instant`, `fail`, `normalizeActorIdentity`, `normalizeLineageIdentity`, `normalizeEvaluatorRef`, `authenticatedC13`, `normalizeDimension`.
 
 ## [`scripts/c21-breadth-dimension-evaluator.mjs`](../../scripts/c21-breadth-dimension-evaluator.mjs)
@@ -88,8 +102,10 @@ Evaluates one C21 breadth dimension against frozen contract digest and candidate
 
 _1 lines · runs from a command_
 
+Scores one of the 13 other areas by speed-up.
+
 - `C21_BREADTH_EVALUATOR_VERSION` (line 1) = "uberbond.c21-breadth-evaluator.v1".
-- `evaluateBreadthDimension(x)` (line 1): Judges breadth dimension. _Answers:_ C21_BREADTH_DIMENSION_GAIN_SUPPORTED, C21_BREADTH_DIMENSION_GAIN_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ canonical-breadth-dimension-required, frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-revision-required, fresh-population-hash-required, three-families-required, twenty-one-rounds-required (+4 more).
+- `evaluateBreadthDimension(x)` (line 1): Needs identical correct answers, then scores the time difference. _Answers:_ C21_BREADTH_DIMENSION_GAIN_SUPPORTED, C21_BREADTH_DIMENSION_GAIN_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ canonical-breadth-dimension-required, frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-revision-required, fresh-population-hash-required, three-families-required, twenty-one-rounds-required (+4 more).
 
 ## [`scripts/c21-breadth-evaluator-core.mjs`](../../scripts/c21-breadth-evaluator-core.mjs)
 
@@ -109,13 +125,15 @@ Workload semantics for C21 breadth tasks: novel goal-reachability problems on se
 
 _1 lines · runs from a command_
 
-- `novel(rows, t, s, q)` (line 1): _Gives back:_ goal, solution, blocked.
-- `science(rows, t, s, q)` (line 1): _Gives back:_ intervention, target, effect.
-- `software(rows, t, s, q)` (line 1): _Gives back:_ changed, rebuild.
-- `math(rows, t, s, q)` (line 1): _Gives back:_ target, paths, depth.
-- `strategy(rows, t, s, q)` (line 1): _Gives back:_ target, value, path.
-- `forecast(rows, t, s, q)` (line 1): _Gives back:_ target, probability, horizon.
-- `worldmodel(rows, t, s, q)` (line 1): _Gives back:_ sample, edges, depths.
+Small graph puzzles named after areas.
+
+- `novel(rows, t, s, q)` (line 1): Finds an ordered path to a goal while avoiding blocked nodes. _Gives back:_ goal, solution, blocked.
+- `science(rows, t, s, q)` (line 1): Flips one bit in a graph and reports the effect on a target. _Gives back:_ intervention, target, effect.
+- `software(rows, t, s, q)` (line 1): Lists what must be rebuilt after one node changes. _Gives back:_ changed, rebuild.
+- `math(rows, t, s, q)` (line 1): Counts the paths to a node. _Gives back:_ target, paths, depth.
+- `strategy(rows, t, s, q)` (line 1): Finds the path with the best total reward. _Gives back:_ target, value, path.
+- `forecast(rows, t, s, q)` (line 1): Averages made-up probabilities along the graph. _Gives back:_ target, probability, horizon.
+- `worldmodel(rows, t, s, q)` (line 1): Samples some nodes and reports their links and depths. _Gives back:_ sample, edges, depths.
 
 ## [`scripts/c21-breadth-semantics-b.mjs`](../../scripts/c21-breadth-semantics-b.mjs)
 
@@ -123,13 +141,15 @@ More C21 breadth workload semantics: mechanism-rule induction and budgeted econo
 
 _1 lines · runs from a command_
 
-- `mechanism(rows, t, s, q)` (line 1): _Gives back:_ rule, alternatives.
-- `economic(rows, t, s, q)` (line 1): _Gives back:_ budget, spend, value, chosen.
-- `sparse(rows, t, s, q)` (line 1): _Gives back:_ target, prediction, observed.
-- `acquisition(rows, t, s, q)` (line 1): _Gives back:_ target, missing, ownedCount.
-- `recovery(rows, t, s, q)` (line 1): _Gives back:_ failed, recoveryOrder, unresolved.
-- `tool(rows, t, s, q)` (line 1): _Gives back:_ target, recipe, covered.
-- `problem(rows, t, s, q)` (line 1): _Gives back:_ start, goal, reachable, frontier.
+More graph puzzles.
+
+- `mechanism(rows, t, s, q)` (line 1): Counts the most common shape of links. _Gives back:_ rule, alternatives.
+- `economic(rows, t, s, q)` (line 1): Picks items by value per cost within a budget. _Gives back:_ budget, spend, value, chosen.
+- `sparse(rows, t, s, q)` (line 1): Guesses unknown bits by majority of parents. _Gives back:_ target, prediction, observed.
+- `acquisition(rows, t, s, q)` (line 1): Lists the missing parts needed for a target. _Gives back:_ target, missing, ownedCount.
+- `recovery(rows, t, s, q)` (line 1): Orders failed nodes so each can be restored. _Gives back:_ failed, recoveryOrder, unresolved.
+- `tool(rows, t, s, q)` (line 1): Chooses a method label from the size and depth of a target. _Gives back:_ target, recipe, covered.
+- `problem(rows, t, s, q)` (line 1): Says whether the goal can be reached from a start. _Gives back:_ start, goal, reachable, frontier.
 
 ## [`scripts/c21-breadth-workload-core.mjs`](../../scripts/c21-breadth-workload-core.mjs)
 
@@ -137,12 +157,14 @@ Seeded deterministic DAG generator and hash pick helpers using capability topolo
 
 _1 lines · runs from a command_
 
+Builds the random graphs for those puzzles.
+
 - `h(x)` (line 1): H (one long line, pure calculation).
 - `graph(seed, size, maxParents)` (line 1): Graph (one long line, pure calculation).
-- `topo(rows)` (line 1): _Gives back:_ order, waves, depth.
+- `topo(rows)` (line 1): Sorts a graph so that every part comes after what it needs. _Gives back:_ order, waves, depth.
 - `parents(rows)` (line 1): In code: `Object.fromEntries(rows.map(r=>[r.id,r.dependencies]));`
 - `children(rows)` (line 1): In code: `const c=Object.fromEntries(rows.map(r=>[r.id,[]]));for(const r of rows)for(const d of r.dependencies)c[d].push(r.id);for(const v of Object.values(c))v.sort();return c`
-- `makeBreadthWorkload({ slug, seed, familyIndex })` (line 1): Makes breadth workload. _Gives back:_ slug, seed, rows, queries.
+- `makeBreadthWorkload({ slug, seed, familyIndex })` (line 1): Makes one seeded graph and its question numbers. _Gives back:_ slug, seed, rows, queries.
 - `runBreadthWorkload(w, semantic, { compiled })` (line 1): Runs breadth workload. In code: `const cached=compiled?computeCapabilityTopology(w.rows):null,out=[];for(const q of w.queries)out.push(semantic(w.rows,compiled?cached:topo(w.rows),w.seed,q));return out`
 - `digest(v)` (line 1): In code: `crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');`
 
@@ -152,8 +174,10 @@ Evaluator for C21 critical capability dimensions returning versioned pass/fail e
 
 _33 lines · runs from a command_
 
+Scores one of the six critical areas by speed-up.
+
 - `C21_CRITICAL_DIMENSION_EVALUATOR_VERSION` (line 2) = "uberbond.c21-critical-dimension-evaluator.v1".
-- `evaluateCriticalDimension({ dimension, contractDigest, expectedContractDigest, candidateId, candidateRevision, expectedCandidateId, taskPopulationHash, families })` (line 9): Judges critical dimension. _Answers:_ C21_CRITICAL_DIMENSION_GAIN_SUPPORTED, C21_CRITICAL_DIMENSION_GAIN_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ canonical-critical-dimension-required, frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-git-revision-required, fresh-task-population-hash-required, exact-three-families-required, twenty-one-matched-positive-latency-rounds-required (+5 more).
+- `evaluateCriticalDimension({ dimension, contractDigest, expectedContractDigest, candidateId, candidateRevision, expectedCandidateId, taskPopulationHash, families })` (line 9): Needs three families, correct identical answers and gains in at least two. _Answers:_ C21_CRITICAL_DIMENSION_GAIN_SUPPORTED, C21_CRITICAL_DIMENSION_GAIN_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ canonical-critical-dimension-required, frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-git-revision-required, fresh-task-population-hash-required, exact-three-families-required, twenty-one-matched-positive-latency-rounds-required (+5 more).
 - Inner helpers: `hash`, `median`, `score`, `rng`, `pct`.
 
 ## [`scripts/c21-critical-six-benchmark.mjs`](../../scripts/c21-critical-six-benchmark.mjs)
@@ -171,8 +195,10 @@ Builds, runs and digests C21 critical workloads. **For:** workload generation fo
 
 _16 lines · runs from a command_
 
-- `makeCriticalWorkload({ slug, seed, familyIndex, size, queries })` (line 13): Makes critical workload. _Gives back:_ slug, seed, rows, queries. _Reason codes and errors:_ unknown-critical-slug.
-- `runCriticalWorkload(workload, { compiled })` (line 14): Runs critical workload. _Reason codes and errors:_ unknown-dependency.
+Six graph puzzles for the critical areas.
+
+- `makeCriticalWorkload({ slug, seed, familyIndex, size, queries })` (line 13): Makes one seeded graph and questions for an area. _Gives back:_ slug, seed, rows, queries. _Reason codes and errors:_ unknown-critical-slug.
+- `runCriticalWorkload(workload, { compiled })` (line 14): Answers them, sorting once if compiled and every time if not. _Reason codes and errors:_ unknown-dependency.
 - `criticalWorkloadDigest(value)` (line 15): In code: `crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')`
 - Inner helpers: `H`, `graph`, `topo`, `parents`, `causal`, `planning`, `longHorizon`, `transfer`, `adversarial`, `refusal`.
 
@@ -200,16 +226,18 @@ Seeded, hash-pinned task population expander for the C21 D1 benchmark. **For:** 
 
 _9 lines · runs from a command_
 
+Rebuilds the frozen task set of the first area.
+
 - `C21_D1_POPULATION_SEED` (line 3) = "b043eeb43bc5434a028b4f78489381c86a4f90b36f1a42afc6e7e17f7eda468e".
 - `C21_D1_POPULATION_HASH` (line 4) = "49901049facbfa7114717d2df17d7315c2202b126cd4fbf8fedbc74146c306be".
 - `c21d1Hash(v)` (line 6): In code: `crypto.createHash('sha256').update(typeof v==='string'?v:canonical(v)).digest('hex');`
-- `class Rng` (line 7): 6 methods.
-  - `u64()`
-  - `float()`
-  - `int(a, b)`
-  - `choice(xs)`
-  - `sample(xs, k)`
-- `expandC21D1Population()` (line 8): _Reason codes and errors:_ c21-d1-population-hash-mismatch.
+- `class Rng` (line 7): A repeatable random number source from a seed.
+  - `u64()` Returns the next large random number.
+  - `float()` Returns a random fraction.
+  - `int(a, b)` Returns a whole number in a range.
+  - `choice(xs)` Picks one item.
+  - `sample(xs, k)` Picks several different items.
+- `expandC21D1Population()` (line 8): Rebuilds the tasks and stops if their fingerprint differs. _Reason codes and errors:_ c21-d1-population-hash-mismatch.
 - Inner helpers: `canonical`.
 
 ## [`scripts/c21-evidence-doctor.mjs`](../../scripts/c21-evidence-doctor.mjs)
@@ -218,8 +246,10 @@ Doctor running C21 evidence factory over the benchmark evidence ledger. **For:**
 
 _42 lines · runs from a command · tested by c21-evidence-doctor.test.mjs_
 
+Health check with no real receipts.
+
 - `C21_EVIDENCE_DOCTOR_VERSION` (line 8) = "uberbond.c21-evidence-doctor.v1".
-- `runC21EvidenceDoctor({ candidateRevision })` (line 10): Runs c21 evidence doctor. _Answers:_ C21_EVIDENCE_SOURCE_ACCOUNTING_READY, C21_EVIDENCE_SOURCE_ACCOUNTING_REFUSED. _Uses:_ compileC21EvidenceCampaign, summarizeBenchmarkEvidence.
+- `runC21EvidenceDoctor({ candidateRevision })` (line 10): Builds a campaign and confirms that zero receipts count as zero evidence. _Answers:_ C21_EVIDENCE_SOURCE_ACCOUNTING_READY, C21_EVIDENCE_SOURCE_ACCOUNTING_REFUSED. _Uses:_ compileC21EvidenceCampaign, summarizeBenchmarkEvidence.
 
 ## [`scripts/c21-self-improvement-evaluator.mjs`](../../scripts/c21-self-improvement-evaluator.mjs)
 
@@ -227,8 +257,10 @@ Evaluates whole-system self-improvement between baseline and candidate outputs f
 
 _105 lines · runs from a command · tested by c21-self-improvement-evaluator.test.mjs_
 
+Scores the self-improvement area.
+
 - `C21_SELF_IMPROVEMENT_EVALUATOR_VERSION` (line 3) = "uberbond.c21-self-improvement-evaluator.v1".
-- `evaluateWholeSystemSelfImprovement({ contractDigest, expectedContractDigest, candidateId, candidateRevision, expectedCandidateId, taskPopulationHash, families })` (line 26): Judges whole system self improvement. _Answers:_ C21_SELF_IMPROVEMENT_TRANSFER_SUPPORTED, C21_SELF_IMPROVEMENT_TRANSFER_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-git-revision-required, fresh-task-population-hash-required, exact-three-families-required, twenty-one-matched-positive-latency-rounds-required, semantic-identity-required (+4 more).
+- `evaluateWholeSystemSelfImprovement({ contractDigest, expectedContractDigest, candidateId, candidateRevision, expectedCandidateId, taskPopulationHash, families })` (line 26): Compares old and new task families under a frozen contract without promoting anything. _Answers:_ C21_SELF_IMPROVEMENT_TRANSFER_SUPPORTED, C21_SELF_IMPROVEMENT_TRANSFER_NOT_SUPPORTED, SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. _Reason codes and errors:_ frozen-contract-digest-mismatch, frozen-candidate-id-mismatch, exact-candidate-git-revision-required, fresh-task-population-hash-required, exact-three-families-required, twenty-one-matched-positive-latency-rounds-required, semantic-identity-required (+4 more).
 - Inner helpers: `clamp`, `median`, `hash`, `rng`, `percentile`, `score`.
 
 ## [`scripts/literal-asi-claim-tribunal.mjs`](../../scripts/literal-asi-claim-tribunal.mjs)

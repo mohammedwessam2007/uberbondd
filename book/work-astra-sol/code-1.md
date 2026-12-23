@@ -23,25 +23,27 @@ Builds a hashed map of the code, cuts small context slices and applies reviewed 
 
 _345 lines_
 
+Maps the code, cuts short context slices and writes the NOUS.lock checkpoint.
+
 - When run: accepts mode, target, --learn, --language, --write. Uses argparse, ast, hashlib, subprocess, tempfile.
-- `git(*args)` (line 20): git
-- `files()` (line 24): files
-- `digest(data)` (line 35): digest
-- `merkle(nodes)` (line 39): merkle
-- `root()` (line 47): root
-- `save(path, value)` (line 51): save
-- `load(path, default)` (line 62): load
-- `clip(text, n)` (line 66): clip
-- `fingerprint(node)` (line 70): fingerprint
-- `javascript(paths, mode)` (line 77): javascript
-- `shadow()` (line 91): shadow
-- `cone(query)` (line 173): cone
-  - `rank(item)` (line 178): rank
-- `js_reflex(**data)` (line 209): js reflex
-- `replay(path, write)` (line 218): replay
-  - `class Rewrite` (line 228): rewrite
-- `distill(pair, language)` (line 272): distill
-  - `compact(items)` (line 303): compact
+- `git(*args)` (line 20): Runs one git command and returns its text.
+- `files()` (line 24): Lists tracked and new files, without links and without the lock file.
+- `digest(data)` (line 35): Returns the SHA-256 fingerprint of some bytes.
+- `merkle(nodes)` (line 39): Combines fingerprints in pairs until one remains.
+- `root()` (line 47): Returns one fingerprint for the whole working tree.
+- `save(path, value)` (line 51): Writes a file safely by first writing a temporary one.
+- `load(path, default)` (line 62): Reads a JSON file or returns a default.
+- `clip(text, n)` (line 66): Cuts text to a number of bytes.
+- `fingerprint(node)` (line 70): Fingerprints the shape of a Python syntax node.
+- `javascript(paths, mode)` (line 77): Sends JavaScript files to the Node parser and returns its findings.
+- `shadow()` (line 91): Updates the map of functions, their calls and assertions, reusing unchanged files.
+- `cone(query)` (line 173): Picks a few related functions for a query within a small size limit.
+  - `rank(item)` (line 178): Scores how well one function matches the query words.
+- `js_reflex(**data)` (line 209): Passes one rewrite request to the Node helper.
+- `replay(path, write)` (line 218): Previews or applies stored expression rewrites to a file.
+  - `class Rewrite` (line 228): Replaces Python expressions whose shape matches a stored rule.
+- `distill(pair, language)` (line 272): Saves reviewed rewrites and failure patterns and regenerates NOUS.lock.
+  - `compact(items)` (line 303): Shortens a long list to a preview plus its count and fingerprint.
 
 ## [`.nous/gauntlet.py`](../../.nous/gauntlet.py)
 
@@ -51,22 +53,24 @@ Checks changed code for lazy edits, then runs algebraic, schedule and mutation t
 
 _576 lines_
 
+Checks changed code for lazy edits and runs small proofs and stress tests.
+
 - When run: accepts paths, --base, --anti-lazy, --budget, --native, --cases, --seed, --algorithm, --contract, --mutate (+1 more). Uses argparse, ast, copy, random, subprocess, tempfile, causal_kernel, fs.
-- `changes(paths)` (line 56): changes
-- `violations(delta)` (line 95): violations
-- `record(path, line)` (line 149): record
+- `changes(paths)` (line 56): Collects the added or changed lines of each source file.
+- `violations(delta)` (line 95): Reports blocked words, empty handlers, syntax errors and learned bad shapes.
+- `record(path, line)` (line 149): Saves only the offending marker so it can be blocked next time.
 - `class EGraph` (line 178): Congruence closure on the pure integer and boolean fragment.
-  - `find(k)` (line 185): find
-  - `merge(a, b)` (line 190): merge
-  - `add(n)` (line 197): add
-  - `simplify(n)` (line 212): simplify
-- `schedule(rng, i)` (line 239): schedule
-- `reduce_events(algorithm, events)` (line 252): reduce events
-- `chaos(count, seed, algorithm)` (line 270): chaos
-- `proof(folder)` (line 296): proof
-- `mutants(path)` (line 361): mutants
-- `mutate(path, test)` (line 394): mutate
-- `main()` (line 428): main
+  - `find(k)` (line 185): Finds the group an expression belongs to.
+  - `merge(a, b)` (line 190): Joins two groups of equal expressions.
+  - `add(n)` (line 197): Records an expression and its parts.
+  - `simplify(n)` (line 212): Applies a few safe algebra rules to suggest a shorter expression.
+- `schedule(rng, i)` (line 239): Makes a random list of repeated, reordered write events.
+- `reduce_events(algorithm, events)` (line 252): Computes the latest value with one of four methods, one of them deliberately wrong.
+- `chaos(count, seed, algorithm)` (line 270): Looks for a schedule where a method fails and shrinks it to a short example.
+- `proof(folder)` (line 296): Checks that a generated range function is bound to its plan and correct for all safe integers.
+- `mutants(path)` (line 361): Makes copies of the code with one small change each.
+- `mutate(path, test)` (line 394): Runs the tests against every changed copy and lists the ones that survive.
+- `main()` (line 428): Runs the chosen checks and returns 0, 1 or 2.
 
 ## [`.nous/hole_compiler.py`](../../.nous/hole_compiler.py)
 
@@ -76,11 +80,13 @@ Turns a small decision plan into checked JavaScript with safe-integer types. **F
 
 _146 lines_
 
+Turns a plan into small checked JavaScript functions.
+
 - When run: accepts folder, --dag, --bounds, --project, --fill. Uses argparse, causal_kernel.
-- `validate(plan)` (line 12): validate
-- `bounds(a)` (line 26): bounds
-- `atom(a, solution)` (line 33): atom
-- `build(plan, folder, solutions)` (line 73): build
+- `validate(plan)` (line 12): Refuses an empty or badly ordered plan.
+- `bounds(a)` (line 26): Reads and checks the lower and upper limit of one atom.
+- `atom(a, solution)` (line 33): Writes the code of one function with its assertions.
+- `build(plan, folder, solutions)` (line 73): Writes the module, its tests, the plan and the solutions.
 
 ## [`.nous/offline.py`](../../.nous/offline.py)
 
@@ -90,8 +96,10 @@ Runs native test suites on Linux with network sockets blocked. **For:** Proves t
 
 _40 lines_
 
+Runs a command with network access blocked.
+
 - When run: Uses ctypes, errno, subprocess, tempfile.
-- `isolate()` (line 11): isolate
+- `isolate()` (line 11): Installs a Linux filter that refuses new sockets and connections.
 
 ## [`.nous/oracle.py`](../../.nous/oracle.py)
 
@@ -101,14 +109,16 @@ Makes typed routing decisions; network use needs an explicit provider flag. **Fo
 
 _363 lines_
 
+Routing decisions, offline unless a provider is named.
+
 - When run: accepts mode, prompt, --provider, --turn, --hook. Uses argparse, itertools, random, urllib, concurrent, causal_kernel.
-- `decisions(provider, state, qs)` (line 17): decisions
-- `probes()` (line 61): probes
-- `radar(prompt, context, provider, turn)` (line 110): radar
-- `arena(designs, provider)` (line 205): arena
-- `chunks(lines)` (line 250): chunks
-- `sieve(provider)` (line 259): sieve
-  - `grade(k)` (line 290): grade
+- `decisions(provider, state, qs)` (line 17): Asks a named provider typed questions and falls back to offline on any error.
+- `probes()` (line 61): Builds 1,000 standard questions from three word lists.
+- `radar(prompt, context, provider, turn)` (line 110): Scores a task and chooses the direct path or the deep path.
+- `arena(designs, provider)` (line 205): Compares three methods on 600 made-up event lists and picks a correct one.
+- `chunks(lines)` (line 250): Splits changed lines into pieces of about ten lines.
+- `sieve(provider)` (line 259): Seals pieces that were proven and covered and lists the rest.
+  - `grade(k)` (line 290): Returns nothing for a sealed piece, or a short note about the problem.
 
 ## [`.nous/reflex.cjs`](../../.nous/reflex.cjs)
 
@@ -138,6 +148,8 @@ Races two candidate plans in separate worktrees and checks their union. **For:**
 
 _101 lines_
 
+Races two candidate plans in separate copies of the repository.
+
 - When run: accepts thesis, antithesis, --out, --cases. Uses argparse, shutil, subprocess, tempfile, concurrent, causal_kernel, hole_compiler.
-- `run(folder, tree, cases)` (line 16): run
-- `race(left, right, destination, cases)` (line 43): race
+- `run(folder, tree, cases)` (line 16): Rebuilds one candidate in its copy and runs the checks on it.
+- `race(left, right, destination, cases)` (line 43): Checks both candidates, joins the compatible atoms and checks the result.

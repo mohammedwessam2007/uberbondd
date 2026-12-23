@@ -28,13 +28,15 @@ Pick one idea at a time, run its smallest real test, and record the result next 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: founder-moonshot-literal-corpus.mjs … moonshot-substrate-mesh.mjs | 8.6k |
+| [code-2.md](code-2.md) | every function explained: moonshot-technology-tree-compiler.mjs … moonshot-substrate-mesh-doctor.mjs | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.4k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 4.1k |
 | [history-1.md](history-1.md) | frozen old records | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 31 are explained in words, 61 only by facts read from the code (what they answer, refuse and touch).
+Of 92 functions and constants, 92 are explained in words.
 
 ## Connections
 
@@ -67,6 +69,6 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **moonshot-simulation-ecology.mjs** (code-1): Declarative world and policy compilation, simulation runs, ecology and perturbation.
 - **moonshot-source-atomization.mjs** (code-1): Exports MOONSHOT_SOURCE_ATOMIZATION_VERSION, atomizeMoonshotLiteralSource, compileInternalMoonshotAtomizationLayer, admitDerivedClaim.
 - ○ **moonshot-substrate-mesh.mjs** (code-1): Compiles moonshot substrate mesh and execution waves.
-- ○ **moonshot-technology-tree-compiler.mjs** (code-1): Classifies ancestor readiness and compiles and diffs moonshot technology trees.
-- ○ **moonshot-reality-plan.mjs** (code-1): Compiles a canary wave from moonshot reality canaries config.
-- ○ **moonshot-substrate-mesh-doctor.mjs** (code-1): Loads 890 corpus, realization ledger and technology tree, compiles substrate mesh and validates.
+- ○ **moonshot-technology-tree-compiler.mjs** (code-2): Classifies ancestor readiness and compiles and diffs moonshot technology trees.
+- ○ **moonshot-reality-plan.mjs** (code-2): Compiles a canary wave from moonshot reality canaries config.
+- ○ **moonshot-substrate-mesh-doctor.mjs** (code-2): Loads 890 corpus, realization ledger and technology tree, compiles substrate mesh and validates.

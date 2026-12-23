@@ -14,7 +14,7 @@ A project with this ambition needs one place that refuses to flatter it.
 
 ## What is true today
 
-There are zero authenticated system-level receipts, so the status is SYSTEM_LEVEL_ASI_NOT_ESTABLISHED. The file `PRIVATE_ASI_STATUS.md` speaks of a private milestone at 100%. That is a label the project gave itself, not a measurement, and it should not be repeated as fact.
+The final answer is still "not established": outside comparisons received are 0 of 20. But a saved result (`artifacts/c21-twenty-dimension-result.json`) marks all 20 areas "evidenced within a defined scope". Those results measure that the same answers came out faster, not that the system reasons better ([the deep page](deep.md)). The file `PRIVATE_ASI_STATUS.md` speaks of a private milestone at 100%. That is a label the project gave itself, not a measurement.
 
 ## What is left
 
@@ -28,12 +28,13 @@ Nothing. Do not open another tribunal; the evidence it needs comes from real use
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.4k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 6.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.5k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 71 functions and constants, 32 are explained in words, 33 only by facts read from the code (what they answer, refuse and touch) and 6 only by name, so open the source for those.
+Of 71 functions and constants, 71 are explained in words.
 
 ## Connections
 

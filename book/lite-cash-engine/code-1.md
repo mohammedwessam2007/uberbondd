@@ -18,7 +18,9 @@ Vercel handler returning a bounded command-center snapshot: organ topology, mode
 
 _109 lines · runs from a command_
 
-- `handler(req, res)` (line 59): _Answers:_ METHOD_NOT_ALLOWED, DEPLOYED_SOURCE_SNAPSHOT, COGNITIVE_GRAPH_SOURCE_SNAPSHOT, AVAILABLE, UNAVAILABLE, STALE, INVALID (+4 more). _Touches:_ settings (VERCEL_ENV, VERCEL_GIT_COMMIT_SHA, VERCEL_GIT_COMMIT_REF, VERCEL_DEPLOYMENT_ID).
+Answers a GET with a fixed picture of the system: 29 parts, their links and seven model names. It has no password of its own.
+
+- `handler(req, res)` (line 59): accepts only GET and returns lists typed into the file, plus the address of the running version; receipts it does not have are marked unavailable. _Answers:_ METHOD_NOT_ALLOWED, DEPLOYED_SOURCE_SNAPSHOT, COGNITIVE_GRAPH_SOURCE_SNAPSHOT, AVAILABLE, UNAVAILABLE, STALE, INVALID (+4 more). _Touches:_ settings (VERCEL_ENV, VERCEL_GIT_COMMIT_SHA, VERCEL_GIT_COMMIT_REF, VERCEL_DEPLOYMENT_ID).
 - Inner helpers: `receipt`, `send`.
 
 ## [`lite/lib/db.mjs`](../../lite/lib/db.mjs)
@@ -27,24 +29,26 @@ Lite Postgres access layer: self-provisioning schema, audit request queue claim/
 
 _279 lines · runs from a command · tested by lite-flow.test.mjs, lite-p0.test.mjs · needs pg_
 
+All database work of Lite: it creates its three tables on first use, keeps the line of audit requests and stores reports and leads.
+
 - `getPool()` (line 7): Gets pool. _Reason codes and errors:_ no_database. _Touches:_ settings (DATABASE_URL).
-- `q(text, params)` (line 28): _Touches:_ the database.
+- `q(text, params)` (line 28): runs one SQL statement on the single shared connection, and fails with "no database" (503) when DATABASE_URL is empty. _Touches:_ the database.
 - `ensureSchema(runner)` (line 34): Idempotent (CREATE ... IF NOT EXISTS) so the app self-provisions on first use.
 - `closePool()` (line 44): Closes pool. In code: `if (pool) { await pool.end(); pool = null; } schemaReady = null`
 - `PROCESSING_STAGES` (line 51) is a list: waiting_for_audit_worker, loading_website, testing_desktop_experience, testing_mobile_experience, checking_links_and_conversion_paths, generating_findings, preparing_report, completed, failed_after_retries.
-- `createAuditRequest(query, { websiteUrl, domain, email, tokenHash, requesterHash })` (line 66): Creates audit request.
+- `createAuditRequest(query, { websiteUrl, domain, email, tokenHash, requesterHash })` (line 66): inserts one queued request and returns its new id; the live request form uses createOrGetAuditRequest instead.
 - `createOrGetAuditRequest(query, { websiteUrl, domain, email, tokenHash, requesterHash })` (line 79): Idempotent submission path used by Cash Engine Lite. A caller-supplied, high-entropy report token lets a safe browser retry recover the same private report link without storing the raw capability token in PostgreSQL. _Gives back:_ id, created.
 - `countRecentRequestsByRequester(query, requesterHash, since)` (line 106): Count recent requests by requester (7 lines, pure calculation).
 - `countRecentRequestsByEmail(query, email, since)` (line 114): In code: `const res = await query( 'SELECT COUNT(*)::int AS n FROM lite_audit_requests WHERE email = $1 AND created_at > $2', [email, since] ); return res.rows[0]?.n ?? 0`
 - `countActiveRequests(query)` (line 122): In code: `const res = await query("SELECT COUNT(*)::int AS n FROM lite_audit_requests WHERE status IN ('queued','running')"); return res.rows[0]?.n ?? 0`
 - `sweepStaleRequests(query, { staleBefore, maxAttempts })` (line 128): Mark stale, retry-exhausted work as failed before claiming new work. _Reason codes and errors:_ failed_after_retries.
 - `claimNextAudit(query, { staleBefore, maxAttempts })` (line 142): Claim next audit (18 lines, pure calculation).
-- `updateAuditStage(query, requestId, stage)` (line 161): _Reason codes and errors:_ Unsupported active audit stage:.
+- `updateAuditStage(query, requestId, stage)` (line 161): writes which step a running audit has reached, and throws for an unknown step or for a final step. _Reason codes and errors:_ Unsupported active audit stage:.
 - `completeAudit(query, { requestId, domain, score, summary, findings })` (line 173): Complete audit (16 lines, pure calculation).
-- `failAudit(query, { requestId, error, maxAttempts })` (line 190): _Reason codes and errors:_ failed_after_retries, waiting_for_audit_worker.
+- `failAudit(query, { requestId, error, maxAttempts })` (line 190): puts a failed audit back in the line, or marks it failed for good when its attempts reached the maximum, and keeps the first 400 characters of the error. _Reason codes and errors:_ failed_after_retries, waiting_for_audit_worker.
 - `getReportByTokenHash(query, tokenHash)` (line 203): Gets report by token hash.
-- `createLead(query, { requestId, email, name, message, requesterHash })` (line 217): Creates lead.
-- `createImplementationRequest(query, { requestId, email, name, message, requesterHash, selectedIssueCode, serviceInterest, sourcePage })` (line 227): Creates implementation request. _Gives back:_ id, created. _Reason codes and errors:_ Implementation request deduplication failed..
+- `createLead(query, { requestId, email, name, message, requesterHash })` (line 217): inserts a plain lead row without the duplicate check; the live form uses createImplementationRequest instead.
+- `createImplementationRequest(query, { requestId, email, name, message, requesterHash, selectedIssueCode, serviceInterest, sourcePage })` (line 227): stores a request for paid help once per report, email, chosen problem and service, and returns the old row when it is sent again. _Gives back:_ id, created. _Reason codes and errors:_ Implementation request deduplication failed..
 - `countRecentLeadsByRequester(query, requesterHash, since)` (line 253): In code: `const res = await query( 'SELECT COUNT(*)::int AS n FROM lite_leads WHERE requester_hash = $1 AND created_at > $2', [requesterHash, since] ); return res.rows[0]?.n ?? 0`
 - `pendingLeads(query, limit)` (line 261): Pending leads (14 lines, pure calculation).
 - `markLeadNotified(query, leadId)` (line 276): In code: `await query('UPDATE lite_leads SET owner_notified = true WHERE id = $1', [leadId])`
@@ -58,8 +62,10 @@ Owner notification via Resend HTTPS API, no-op without keys; logs only non-PII l
 
 _37 lines · runs from a command · tested by lite.test.mjs_
 
+Sends one email to the owner through Resend. Visitors are never emailed.
+
 - `formatPendingLeadLog(lead)` (line 5): Owner notifications via Resend's plain HTTPS API — no SDK dependency. With no RESEND_API_KEY or OWNER_EMAIL configured this is a graceful no-op: leads are always persisted in PostgreSQL; Actions logs contain only a non-PII lead reference when email delivery is unavailable.
-- `sendOwnerEmail({ subject, text }, { fetchImpl, env })` (line 15): _Gives back:_ skipped, ok, error. _Touches:_ the network; settings (RESEND_API_KEY, OWNER_EMAIL, LITE_EMAIL_FROM).
+- `sendOwnerEmail({ subject, text }, { fetchImpl, env })` (line 15): does nothing without RESEND_API_KEY and OWNER_EMAIL; otherwise it sends the text and reports failure as a value, never as an error. _Gives back:_ skipped, ok, error. _Touches:_ the network; settings (RESEND_API_KEY, OWNER_EMAIL, LITE_EMAIL_FROM).
 
 ## [`lite/api/health.mjs`](../../lite/api/health.mjs)
 
@@ -95,9 +101,11 @@ Incident telemetry emitting DB endpoint fingerprint and aggregate queue counts w
 
 _101 lines · runs from a command · tested by lite-flow.test.mjs_
 
+Writes one log line that lets two programs compare which database they use, without printing the address.
+
 - `databaseFingerprint(databaseUrl)` (line 28): A stable, non-secret identifier for the logical PostgreSQL endpoint. The password and URL query parameters are deliberately excluded before hashing. Matching values mean two runtimes were configured for the same host, database, and role; the connection string itself is never logged.
-- `readAuditRequestCounts(query)` (line 46): Reads audit request counts. _Gives back:_ queued, running, done.
-- `formatQueueDiagnostic({ source, fingerprint, counts, inserted })` (line 62): Formats queue diagnostic.
+- `readAuditRequestCounts(query)` (line 46): counts the requests that are queued, running and done. _Gives back:_ queued, running, done.
+- `formatQueueDiagnostic({ source, fingerprint, counts, inserted })` (line 62): builds the log line from a source name, a short fingerprint of the database and the three counts.
 - `emitQueueDiagnostic({ query, databaseUrl, source, inserted, logger })` (line 79): Temporary incident telemetry for comparing Vercel with GitHub Actions. It emits only a one-way endpoint fingerprint, aggregate counts, and (for a submission) whether that request inserted a new row. No URL, token, domain, email, requester hash, request ID, or database error is emitted. _Gives back:_ ok, fingerprint.
 - Inner helpers: `safeCount`, `safeSource`, `writeLog`.
 
@@ -107,9 +115,11 @@ Pure rate-limit decisions for audit requests and leads. **For:** abuse protectio
 
 _32 lines · runs from a command · tested by lite.test.mjs_
 
+The limits of the free audit, as pure decisions on counts.
+
 - `getLimits(env)` (line 3): Gets limits. _Gives back:_ perIpPerHour, perEmailPerDay, maxActive, leadsPerIpPerHour. _Touches:_ settings (LITE_MAX_PER_IP_HOUR, LITE_MAX_PER_EMAIL_DAY, LITE_MAX_ACTIVE_QUEUE, LITE_MAX_LEADS_PER_IP_HOUR).
 - `decideAuditRateLimit({ perIpCount, perEmailCount, activeCount }, limits)` (line 13): Pure decision — counts in, verdict out. Fully unit-testable. _Gives back:_ allowed. _Reason codes and errors:_ queue_full, ip_limit, email_limit.
-- `decideLeadRateLimit({ perIpCount }, limits)` (line 26): _Gives back:_ allowed. _Reason codes and errors:_ ip_limit.
+- `decideLeadRateLimit({ perIpCount }, limits)` (line 26): refuses a new request for help when the same internet address already sent 5 (the default) in the last hour. _Gives back:_ allowed. _Reason codes and errors:_ ip_limit.
 - Inner helpers: `num`.
 
 ## [`lite/public/report.js`](../../lite/public/report.js)
@@ -179,8 +189,10 @@ Vendored URL safety guard blocking private/reserved IPs, credentials and non-htt
 
 _57 lines · runs from a command · tested by lite.test.mjs_
 
+A copy of the address guard, so the small website can stand alone.
+
 - `isPrivateIp(ip)` (line 21): Tells whether it is private ip.
-- `assertPublicUrl(input, { allowLocal, lookup })` (line 39): Insists on public url. _Reason codes and errors:_ Invalid website URL, Only HTTP and HTTPS URLs are allowed, URLs with embedded credentials are not allowed, Website hostname is missing, Local addresses are blocked, Private and reserved IP addresses are blocked, Hostname did not resolve (+1 more).
+- `assertPublicUrl(input, { allowLocal, lookup })` (line 39): adds https when no scheme is given, and refuses other schemes, passwords in the address, local names and names that resolve to private addresses. _Reason codes and errors:_ Invalid website URL, Only HTTP and HTTPS URLs are allowed, URLs with embedded credentials are not allowed, Website hostname is missing, Local addresses are blocked, Private and reserved IP addresses are blocked, Hostname did not resolve (+1 more).
 - Inner helpers: `v4ToInt`, `inCidr`.
 
 ## [`lite/public/site.js`](../../lite/public/site.js)
@@ -218,7 +230,9 @@ Vercel handler exposing an Ultimate Graph view for the Lite command center. **Fo
 
 _45 lines · runs from a command_
 
-- `handler(req, res)` (line 28): _Answers:_ METHOD_NOT_ALLOWED, REFUSED, NOT_FOUND, ULTIMATE_GRAPH_PROJECTION_READY, ULTIMATE_GRAPH_UNAVAILABLE, VERCEL_DEPLOYMENT_PROTECTED_LITE_READ_ONLY_SNAPSHOT. _Reason codes and errors:_ invalid-graph, generated-graph-snapshot-unavailable. _Touches:_ files (reads).
+Serves a slice of the big map of the repository from a file made at build time. It has no password of its own.
+
+- `handler(req, res)` (line 28): accepts only GET, returns a summary, a filtered view or the neighbours of one node (20 to 500 nodes), and answers 503 when the file is missing. _Answers:_ METHOD_NOT_ALLOWED, REFUSED, NOT_FOUND, ULTIMATE_GRAPH_PROJECTION_READY, ULTIMATE_GRAPH_UNAVAILABLE, VERCEL_DEPLOYMENT_PROTECTED_LITE_READ_ONLY_SNAPSHOT. _Reason codes and errors:_ invalid-graph, generated-graph-snapshot-unavailable. _Touches:_ files (reads).
 - Inner helpers: `send`, `text`, `integer`, `nodeLabel`, `publicNode`, `publicEdge`, `searchable`, `lensPredicate`, `degreeMap`, `project`, `neighborhood`, `summary`.
 
 ## [`lite/lib/validate.mjs`](../../lite/lib/validate.mjs)
@@ -227,11 +241,13 @@ Input validation for email, domain, website and lead fields using the security g
 
 _46 lines · runs from a command · tested by lite.test.mjs_
 
-- `class LiteInputError` (line 3): 1 methods.
+Checks what a visitor typed.
+
+- `class LiteInputError` (line 3): the error type for bad input; it carries the number to answer with, 400 unless stated.
 - `parseEmail(value, field)` (line 13): Parses email. _Reason codes and errors:_ Please enter your, Please enter a valid.
 - `normalizeDomain(url)` (line 20): Cleans and checks domain. In code: `url.hostname.toLowerCase().replace(/^www\./, '')`
 - `parseWebsite(value, { lookup })` (line 25): Validates syntax + protocol + credentials + private/reserved targets (incl. DNS resolution). _Gives back:_ href, domain. _Reason codes and errors:_ Please enter your website address., That website address is too long.. _Uses:_ assertPublicUrl.
-- `parseLeadInput(body)` (line 39): Parses lead input. _Gives back:_ name, message, email.
+- `parseLeadInput(body)` (line 39): cuts the name to 120 characters and the message to 2,000, checks the email if one was given, and returns empty values as null. _Gives back:_ name, message, email.
 
 ## [`lite/migrations/lite_001.sql`](../../lite/migrations/lite_001.sql)
 

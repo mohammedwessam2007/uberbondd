@@ -1,0 +1,119 @@
+# src/agent-autonomy-job.mjs
+tickAutonomyRun: Takes one saved run and a relay adapter, moves the run forward by one step, saves the step receipt first and then the new snapshot, and refuses if either save fails.
+tickActiveAutonomyRuns: Reads unfinished runs (oldest first, up to 200), picks a fair few (5 by default, at most 20) and ticks each one; a run with no working adapter is reported instead of advanced.
+# src/agent-autonomy-loop.mjs
+inheritTaskConstraints: Joins a parent task's limits with the limits a reply asks for, so a follow-up task can only add limits, and reports failure above 64.
+compileAutonomySession: Turns a goal and ceilings (rounds, tasks, tokens, owner actions) into a session, and refuses fewer than two agents or a ceiling outside its range.
+compileTaskIntent: Builds one task from a session, adding "local preparation only" and a list of forbidden actions; refuses a task without an acceptance test or one that would pass the session's limits.
+registerTaskIntent: Records a task in the session history, counts its tokens and marks the session as waiting for an agent; refuses the same task twice.
+normalizeCoordination: Reads the "what next" part of an agent's reply and refuses the reply when it does not name one of the eleven allowed next actions.
+ingestAgentResult: Applies a reply to the session: finishes, stops for the owner, or writes the next task; refuses any reply that reports an outside effect and stops when the same follow-up appears again.
+buildAutonomyMorningSummary: Counts rounds, tasks and tasks per agent for a session and returns the last ten events, while stating that no money or customer result is inferred.
+# src/agent-autonomy-occurrence.mjs
+compileAutonomyOccurrenceSession: Makes a session whose identity includes one scheduler time slot, so the same slot delivered twice gives the same session.
+compileAutonomyOccurrenceTaskIntent: Makes the first task for a time slot, with an identity tied to that slot so it cannot be created twice.
+# src/agent-autonomy-pump.mjs
+createAutonomyRun: Wraps a session and its first task into a run that is ready to be sent, and refuses a task that does not belong to the session.
+advanceAutonomyRun: Does one step of a run: send the waiting task through the relay, or read the reply, check it and prepare the follow-up or end the run.
+# src/agent-autonomy-receipt-ledger.mjs
+logIdempotentAutonomyExecutionReceipt: Saves a step receipt once; an identical repeat is accepted and a different receipt under the same identity is refused.
+# src/agent-autonomy-relay-adapter.mjs
+compileAutonomyEmployeeRole: Gives a task a written role (critic, tester or gap analyst) with a budget of zero cents and a list of actions it may never take.
+compileRelayTaskFromIntent: Turns a task into the relay's packet format, attaches the role above and keeps the session's time and token limits.
+# src/agent-autonomy-scheduled-run.mjs
+compileScheduledAutonomyRun: From a time-slot key and a goal, builds the session, first task and run together with repeatable identities.
+# src/agent-autonomy-scheduler.mjs
+logAutonomySchedulerSelection: Writes down that a run was picked at a given time, so later picks can be fair.
+selectFairAutonomyRuns: Orders runs by how long ago each was picked (never picked first) and returns at most the limit; refuses if that history cannot be read fully.
+# src/agent-autonomy-store.mjs
+saveAutonomyRunSnapshot: Appends the newest state of a run to the audit log and refuses an older sequence number or two different states with the same number.
+logAutonomyExecutionReceipt: Writes one step receipt to the audit log after checking it names a run and a task.
+loadLatestAutonomyRun: Scans the whole audit history and returns the newest state of one run, or says it was not found or the scan was too large.
+listLatestAutonomyRuns: Returns the newest state of each run, optionally filtered by status, newest or oldest first, at most 200.
+# src/agent-code-artifact-store.mjs
+saveAgentCodeChangeArtifact: Saves a proposed code change in the audit log under a fingerprint of its content; refuses secrets, oversized changes and two contents under one name.
+loadAgentCodeChangeArtifact: Finds a saved code change by its reference and refuses it if the stored copies disagree.
+listAgentCodeChangeArtifacts: Lists saved code changes, optionally for one task.
+# src/agent-code-change-applier.mjs
+preflightAgentCodeChangeSet: Checks a code change against a throwaway folder before writing: no path escaping the folder, no links, and each file to be changed must still have the expected fingerprint.
+applyAgentCodeChangeSet: Writes, updates or deletes the files in that throwaway folder; if it stops halfway it marks the folder as one that must be thrown away. It does not run tests or commit.
+# src/agent-code-change-contract.mjs
+compileAgentCodeChangeSet: Turns proposed file changes into one checked packet: at most 20 files and 180,000 bytes, a reason per file, a test command, and no protected paths or secrets.
+validateAgentCodeChangeSet: Rebuilds the packet from its own contents and refuses it if its identity changed or it claims any business authority.
+# src/agent-compute-store.mjs
+saveComputeBudgetSnapshot: Appends the current state of an AI spending budget to the audit log.
+loadLatestComputeBudget: Returns the newest saved state of a budget, or says none exists; a worker cannot start without one.
+saveAgentExecutionRecord: Saves what one model call produced and what it cost.
+loadLatestAgentExecution: Returns the newest saved record of one model call.
+listPendingAgentSubmissions: Lists results that are ready but not yet handed back to the relay, so they can be sent again without paying for a new model call.
+# src/agent-git-sandbox-collector.mjs
+collectAgentGitSandboxChanges: Asks git what changed in a throwaway copy compared with a starting commit and packs it as a code change; refuses renames, conflicts and more than 20 files.
+# src/agent-mesh-activation-gate.mjs
+evaluateAgentMeshActivation: Reads stated evidence and decides how far the mesh may go: no model calls, rehearsal only, one trial worker, or all workers.
+# src/agent-mesh-control-plane.mjs
+runAgentMeshCycle: One full mesh turn: write a start receipt, move runs forward, let each worker take one task, move runs again and write an end receipt; does nothing unless enabled is true.
+# src/agent-mesh-cron-boundary.mjs
+authorizeVercelCronRequest: Accepts a scheduled web call only when the secret and the expected schedule header both match.
+deriveVercelDailyOccurrence: Builds one key per day for the scheduled call and refuses any schedule that would run more than once a day.
+publicCronResult: Cuts a cycle result down to safe fields before returning it to the caller.
+# src/agent-mesh-cycle-receipts.mjs
+deriveAgentMeshCycleId: Makes a fixed cycle number from the time-slot key.
+beginAgentMeshCycleReceipt: Records that a cycle started; a repeat of the same slot is reported as a duplicate and a different setup under the same slot is refused.
+finishAgentMeshCycleReceipt: Records how a started cycle ended and refuses a second ending that says something different.
+getAgentMeshCycleReceipt: Says whether a time slot's cycle is absent, started or finished.
+listTerminalAgentMeshCycleReceipts: Lists finished cycle receipts in time order.
+listStartedAgentMeshCycleReceipts: Lists cycle start receipts in time order.
+findAbandonedAgentMeshCycles: Finds cycles that started more than one hour ago and never ended.
+reconcileAbandonedAgentMeshCycles: Closes each abandoned cycle as degraded, with the reason written down.
+countTerminalAgentMeshCycles: Counts how many of the given time slots have a finished cycle.
+# src/agent-mesh-zero-io-canary.mjs
+createZeroExternalIoCanaryRunner: Returns a fake cycle runner that only writes an "idle" receipt, with no workers and no network calls; the scheduled web call uses it.
+# src/agent-provider-worker.mjs
+compileProviderWorkRequest: Packs a task, a chosen model and a spending reservation into one request, and refuses tasks with secrets or without acceptance tests.
+validateProviderWorkResult: Checks a model's answer matches the request, stayed inside tokens and money, and reports no outside effect.
+runProviderWorker: Calls a supplied model function once and validates the answer. Only the unused agent-provider-execution file imports this module.
+# src/agent-sandbox-verifier.mjs
+compileSandboxVerificationPlan: Accepts only a fixed list of test commands, in a throwaway folder that someone has attested has no network and no business keys.
+runSandboxVerification: Runs those commands with a time limit and reports pass only when every one passes.
+# src/agent-worker-runtime.mjs
+compileAgentWorkerPlan: For a claimed local-preparation task, reserves tokens and money in the budget before any model call.
+runAgentWorkerOnce: Makes one model call for one task, books the real cost, saves the result and hands it back; an unclear outcome is kept for review, not retried.
+resumeAgentWorkerSubmission: Sends a saved result to the relay again without calling the model again.
+# src/claude-code-sandbox-executor.mjs
+createClaudeCodeSandboxExecutor: Builds a function that runs the Claude Code command line in an isolated folder with only read, write and edit tools; off unless enabled.
+# src/claude-code-sandbox-provisioner.mjs
+destroyEphemeralGitSandbox: Deletes the whole temporary folder that held a throwaway copy of the repository.
+# src/claude-engineering-orchestrator.mjs
+createClaudeEngineeringExecutor: Builds a full engineering pipeline (copy, let Claude edit, collect changes, test, delete the copy). No running entry point uses it.
+# src/founder-outcome-job-handlers.mjs
+createMissionAwareJobHandlers: Takes the normal job handlers and adds the founder-mission, learning, wealth, repair and reconcile ones; the background worker uses this list.
+# src/job-handlers.mjs
+createJobHandlers: Returns the table that says which code runs for each job type; the agent job types here only write contracts and receipts and call no model.
+# src/north-star-initiative-dispatch.mjs
+compileInitiativeOccurrence: Turns a chosen initiative into a time-slot key and mission, refusing one that would ask the owner for any action.
+seedInitiativeCycle: Saves that mission as a mesh run in the local store.
+observeInitiativeDispatch: Reads that run later and reports pending, failed or completed; completed needs evidence references.
+# src/north-star-initiative-runtime.mjs
+compileNorthStarInitiativeCycle: From the current project context, ranks up to 16 possible next goals by fixed scores, picks one and writes it as a task and mission.
+compileInitiativeExecutionReceipt: Writes a receipt that a chosen goal was carried out, from the mission's own result receipt.
+# src/openai-agent-executor.mjs
+createOpenAIAgentExecutor: Builds the function that calls OpenAI for one task; refuses unless enabled, keyed and given verified prices, and treats a lost connection as an unknown outcome.
+# src/scheduler.mjs
+startScheduler: Sets timers that put repeating jobs in the queue, only when autopilot is on; the mesh is not one of them.
+# src/task-universe.mjs
+evaluateTaskPolicy: Decides whether a task may be prepared locally, needs the owner, or is denied because it has outside effects.
+computeTaskPriority: Scores a task as expected profit times chance, urgency and weight, minus cost, risk and owner effort; gives no score if any number is missing.
+compileDependencyEdge: Records that one task depends on another and refuses a task depending on itself.
+evaluateTaskResult: Marks a task succeeded, failed or quarantined by checking the outputs it was required to return.
+createTaskReceipt: Builds a receipt describing an event on one or more tasks.
+createLearningEvent: Builds a note of what a task's outcome taught, with error type and repair.
+logTaskUniverseReceipt: Writes such a receipt to the store's audit log.
+# scripts/sovereign-initiative-host.mjs
+pumpInitiativeAgentMesh: Runs the mesh tick as a child program on a local store, only when AGENT_MESH_ENABLED is true.
+runSovereignInitiativeHost: On an owner-run machine, checks the last initiative, or chooses a new one, saves it as a mesh run and starts the pump.
+# scripts/sovereign-local-worker-runner.mjs
+runSovereignLocalWorker: Reads one task file, runs a separately installed model program on it and accepts only a valid code change for that task.
+# scripts/uberbond-finite-completion-seed.mjs
+compileFiniteCompletionDirective: From the current completion reports, decides whether engineering is finished, has an open item or needs the report repaired.
+compileFiniteCompletionTask: Turns that decision into one local-preparation task for the relay.
+runFiniteCompletionSeed: Inside GitHub Actions only, opens one issue for that task unless the same one already exists.

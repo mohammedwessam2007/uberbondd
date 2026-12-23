@@ -46,14 +46,14 @@ One message channel and two weeks of real use. Before building a channel, try [M
 
 ## What is in this chapter
 
-11 files: 3 code, 1 tests, 5 papers, 2 settings and data. Of 2 modules, 0 run in the server or worker, 2 run from a command and 0 are not started by anything yet.
+12 files: 3 code, 1 tests, 6 papers, 2 settings and data. Of 2 modules, 0 run in the server or worker, 2 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.1k |
 | [code-1.md](code-1.md) | every function explained | 1.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
-| [papers-1.md](papers-1.md) | the documents | 200 |
+| [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
 Of 24 functions and constants, 24 are explained in words.

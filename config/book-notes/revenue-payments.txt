@@ -1,0 +1,90 @@
+# src/accounting-ledger-export-contract.mjs
+> Turns a confirmed payment, refund, fee or expense into a balanced accounting entry. It refuses tax sums, names, bank details and free text. Nothing calls it yet.
+compileAccountingJournalProposal: Builds one entry from one receipt. Debits must equal credits and both must equal the receipt amount.
+compileAccountingExportBatch: Builds up to 1,000 entries, drops exact repeats, stops if two entries for one receipt differ, and keeps each currency apart.
+# src/billing-webhook-boundary.mjs
+verifyLemonSqueezyWebhook: Checks the signature of a Lemon Squeezy message and returns a small safe record of it, with six allowed custom fields. The raw body is not kept, only its hash.
+# src/billing-webhook-repository.mjs
+claimBillingEvents: Reserves up to 50 waiting messages for one worker, so two workers never take the same one. Messages past the try limit become uncertain.
+finishBillingEvent: Writes the final state of a reserved message. "Reconciled" needs a receipt reference, and only the worker that reserved it may finish it.
+billingBacklogSummary: Counts messages by state and shows the oldest in each.
+# api/webhooks/billing.mjs
+> The Vercel address for Lemon Squeezy messages. It stores them in an inbox that no worker can process today, because only a PayPal test checker exists.
+createFetchHandler: Checks size and signature, stores the message, and answers 200 also for a repeat, so the sender stops retrying.
+# src/causal-attribution-spine.mjs
+normalizeCausalAttributionGraph: Checks a graph that links signals, offers, messages, payments and deliveries. It refuses loops, an effect before its cause, and a payment whose id cannot be recomputed.
+inboundEventToCausalFragment: Turns one received reply into a small piece of that graph, linked to the message that was sent.
+# src/commercial-execution-path-materializer.mjs
+> Nothing imports this file. It lists combinations of offer, channel, payment, delivery and region, and marks each stage ready only with proof.
+materializeCommercialExecutionPaths: Builds up to 128 combinations. Offer type and price model are chosen from a hash, so they carry no meaning.
+# src/commercial-outcome.mjs
+logCommercialOutcome: Saves an accepted outcome in the audit log, without customer data. A refused outcome is not saved.
+# src/contra-payment-step.mjs
+buildContraPaymentStep: After a yes or a price question, prepares the title, scope and price of a Contra project for you to create by hand. It contacts nobody.
+# src/institutional-financial-sovereignty.mjs
+> A checklist engine for legal and tax duties, cash reserves and reconciliations. Only its own demo script uses it.
+compileInstitutionalFinancialLedger: Checks the company facts, each duty with its dated source, the cash reserve and the reconciliations, and lists what is missing.
+admitInstitutionalEffect: Says whether a planned payment or filing is allowed: its duty must be known and unblocked, and the reserve must stay intact.
+reconcileInstitutionalEvidence: Accepts outside proof that a duty was met, if amount and currency match.
+# src/payment-operator-attention.mjs
+classifyPaymentAttentionEntry: Decides if one payment record needs a person. Only a free trial stays quiet.
+summarizePaymentOperatorAttention: Counts the records that need a person.
+# src/payment-provider-verifier-dispatch.mjs
+bindPaymentVerifierProviders: Ties a checker to the providers it understands, so it refuses all others.
+createConfiguredPaymentVerifier: Returns the checker the settings allow. Today that is only the PayPal test environment.
+# src/payment-rail-doctor-core.mjs
+evaluateVerificationReceipt: Checks a proof that a real payment went through: real provider id, saved, reconciled, under 7 days old.
+evaluateKycAttestation: Checks your statement that identity checks are done: under 90 days old and with a reference.
+diagnosePaymentRail: Gives one payment service a state, from "settings missing" to "live ready". It sees only whether settings exist, never their values.
+summarizePaymentRail: Shortens that state and lists at most three things for you to do, with minutes and cost.
+# src/payment-rail-doctor.mjs
+> The outer version of the doctor. It adds real PayPal to the older core, which knows only the PayPal test environment.
+readPaymentRailEnvPresence: Lists which payment settings exist, as yes or no.
+diagnosePaymentRail: Same states as the core, plus the real PayPal route.
+summarizePaymentRail: Short state and your next actions, with real PayPal included.
+# src/payment-reconciliation-watchdog.mjs
+planPaymentReconciliation: For one stored message, says what to do next: take it, take it over from a dead worker, wait, ask a person, or nothing.
+# src/payment-renewal-truth.mjs
+> The strict book of real money. It accepts only Lemon Squeezy and PayPal, so a Contra payment always counts as zero.
+reconcilePaymentRenewalTruth: Matches order, audit entry and revenue row for one customer, subtracts refunds, and lists every contradiction. Any contradiction means review.
+reconcilePaymentRenewalTruthFromStore: Loads the records from the database and runs the same check.
+# src/payment-verify-cleared.mjs
+> A thin wrapper that lets the skills system run the "is this payment cleared" check.
+compilePaymentVerifyCleared: Prepares that check as a skill plan.
+executePaymentVerifyCleared: Runs the prepared plan.
+# src/payments.mjs
+> Decides what each payment message means. It counts both the first order and the first subscription payment, so a new monthly customer is counted twice.
+verifyLemonSignature: True only if the message was signed with your secret.
+normalizeLemonEvent: Turns a raw message into one fixed shape. It makes an id from the content when none is sent, so a refund does not look like the original sale.
+# api/payments/paypal-capture.mjs
+createFetchHandler: The page a buyer returns to after approving. It asks PayPal to take the money and tells the buyer the truth: accepted is not yet confirmed.
+# api/payments/paypal-order.mjs
+createFetchHandler: Creates a PayPal order for one lead. It needs the admin password.
+# src/paypal-payment-truth-core.mjs
+describePayPalPaymentTruthConfig: Lists which PayPal settings are missing, without showing any.
+preparePayPalFirstCashOrder: Creates the one fixed $450 order for a lead, reads it back, and saves the approval link. Asking again returns the same order.
+capturePayPalFirstCashOrder: Asks PayPal to take the approved money. An unclear answer is stored as uncertain, and success still waits for the signed message.
+processPayPalWebhook: Checks the message with PayPal, then books a sale, refund, reversal or dispute after looking each one up again. Test messages never become revenue.
+# src/paypal-payment-truth.mjs
+> The safe front of the PayPal code. Use this one, not the core.
+processPayPalWebhook: Runs the core, then reads back the three saved records. If they are missing, doubled or different, the result is "review".
+# src/paypal-sandbox-adapter.mjs
+createPayPalSandboxVerifier: Makes a checker that looks up a test order. It can show that the connection works, never that money arrived.
+# api/webhooks/paypal.mjs
+createFetchHandler: Receives a PayPal message, books it, checks the three records again and queues the first delivery. Review cases get 200, so PayPal stops resending.
+# src/portable-paypal-bridge.mjs
+createPortablePayPalBridge: Puts the three PayPal routes in front of the normal server, so they work outside Vercel too.
+# src/receivables-contract.mjs
+> Rules for quotes, invoices and reminders. No invoice service is connected.
+compileReceivableCommand: Checks one request. Anything that leaves the machine needs your approval reference and a repeat-proof key; a reminder also needs a stop-list check.
+normalizeReceivableProviderEvent: Cleans one message from an invoice service. "Paid" needs a real payment receipt reference.
+foldReceivableEvents: Combines all messages about one invoice into one state. Paid and cancelled together is a conflict.
+planReceivableRetry: Says whether a request may be tried again. An unclear result blocks a retry.
+createUnconfiguredReceivableProviderAdapter: A stand-in that answers "not configured" to everything.
+validateReceivableProviderAdapter: Lists which functions a real adapter still lacks.
+# src/revenue-reality-ledger.mjs
+verifyRealityChain: Checks that no entry was changed, removed or counted twice, and that its proof still holds.
+# scripts/payment-rail-doctor.mjs
+buildPaymentRailReport: Makes the readiness report the command prints.
+# scripts/sovereign-revenue-runtime-pulse.mjs
+runSovereignRevenueRuntimePulse: Reads the mission, permission and proof files on the server, runs one founder mission step and writes a readiness file. It exits with an error code when not ready.

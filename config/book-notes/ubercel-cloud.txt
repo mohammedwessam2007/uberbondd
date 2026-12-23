@@ -1,0 +1,48 @@
+# src/uber-sovereign-substrate.mjs
+compileUberSourcePlan: Passes only when a code revision has an export, a restore test and copies at two providers, with GitHub not as the final authority.
+compileUberForgePlan: Passes only for an isolated build with recipe and output hashes, no mounted secrets and no right to deploy itself.
+compileUberStatePlan: Passes only when data can be exported in an open format, with a snapshot hash, a key reference and a restore test.
+compileUberQueuePlan: Checks that a job has an id, a repeat protection key, a time limited lease and a place for failed jobs.
+compileUberObservePlan: Checks a log event's source, time, evidence and redaction rule, and refuses secrets or private raw data.
+compileUberBrowserPlan: Checks a browser task's https target and session separation. A task that changes something needs a named permission.
+compileUberIdentityPlan: Checks an identity has a credential reference, expiry and a way to revoke it, never the raw secret.
+compileUberSubstratePlan: Sends the input to the matching checker above by layer name. Unknown names are refused.
+# src/ubercloud-contabo-cell-actuator.mjs
+compileContaboMailCellPlan: Writes the exact order for one small mail server at Contabo, using a price quote that is still valid. It buys nothing.
+executeContaboMailCellAcquisition: Buys the server only with a founder authorization that matches the plan and price limit and can be claimed once. No script calls it.
+reconcileContaboMailCell: After a purchase, reads the server's address and sets its reverse DNS name.
+createContaboApiClient: Builds the client that logs in to Contabo and can create a server and set reverse DNS.
+# src/ubercloud-contabo-cell-preflight.mjs
+selectContaboMailCellInputs: Picks an Ubuntu image, best version first, and an existing SSH key from lists you give it.
+discoverContaboMailCellInputs: Reads those two lists from Contabo and picks from them. It changes nothing.
+createContaboPreflightClient: Builds a client that can only log in and list images and keys.
+# src/ubercloud-contabo-preflight-operator.mjs
+inspectContaboCredentialPresence: Says which of the four Contabo settings are present, without showing values.
+runContaboPreflightOperator: Stops when a setting is missing, otherwise runs the read only discovery.
+# src/uberdepin-permissioned-gateway.mjs
+admitPermissionedGateway: Accepts an outside network node only with operator permission, recent evidence and no intent to evade blocks.
+# src/uberocean-compute-fabric.mjs
+compileUberOceanSubstrate: Chooses a main and a spare Linux host from recently observed hosts, free ones only by default.
+# src/uberocean-ubercel-bridge.mjs
+compileUberOceanUbercelDeployment: Turns those chosen hosts into a deployment plan. It runs nothing.
+# src/uberstatic-runtime.mjs
+createUberStaticHandler: Serves the active page set after checking every file's hash, asking for the password when one is set.
+# src/uberstatic.mjs
+normalizeStaticPath: Refuses absolute paths and paths that climb out of the folder.
+compileUberStaticDeployment: Turns a list of files into a manifest whose id comes from the content hash, within size limits.
+verifyUberStaticDeployment: Reads stored files again and refuses any change in size, hash or file type.
+writeUberStaticDeployment: Saves a deployment through a temporary folder and verifies it.
+readUberStaticPointer: Reads which deployment is live and checks it has not been altered.
+activateUberStaticDeployment: Makes a saved deployment live and remembers the one before. Without a password the site becomes open.
+rollbackUberStaticDeployment: Goes back to the previous deployment and removes any password.
+listUberStaticDeployments: Lists the saved deployments that still verify.
+deleteUberStaticDeployment: Deletes a deployment that is not live, after you repeat its id.
+readUberStaticAsset: Returns one file of a verified deployment.
+# scripts/ubercel-deploy.mjs
+runUbercelOperator: Checks the plan, the permission file and a clean checkout. Deploys to an owned Linux host only when asked to execute.
+# scripts/ubercel-doctor.mjs
+main: Reads the saved health signals and prints whether the service is known to be serving.
+# scripts/ubercel-economic-deploy.mjs
+runUbercelEconomicDeployment: Runs the deployment, then checks or installs the founder node services on that host.
+# scripts/ubercel-record-health.mjs
+main: Converts a health check that somebody already made into a saved signal. It makes no network call.

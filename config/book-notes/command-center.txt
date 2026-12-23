@@ -1,0 +1,76 @@
+# api/command-center.mjs
+> The Vercel address behind the command center screen. It only reads; the Node server used on Render does not serve it.
+createHandler: Accepts only a read with the admin token, builds the status from repository files, adds the autonomy report and answers; any failure becomes "status unavailable".
+# api/founder-center.mjs
+> A Vercel address for founder chat, a "keep working" button and money missions. No page in public/ calls it.
+startEconomicOutcomeMission: If the message reads like a money goal, it compiles a mission, records it and queues first jobs in the live database; without a database it says the mission is blocked.
+createHandler: A read shows which keys exist; a write needs the admin token and then either chats with one free model or creates a task issue on GitHub.
+# api/admin/retry-dead-letter.mjs
+createHandler: With the admin token, puts one failed job back in the queue; a job with an uncertain outside effect first needs a written check.
+# api/admin/health-check.mjs
+createHandler: With its own secret ADMIN_HEALTH_SECRET, reads the database and answers a table of system health; it changes nothing.
+# api/founder-ops.mjs
+> The Vercel address behind the Founder Ops screen. Read only.
+createHandler: With the admin token and a live database, builds the founder ops view; anything else is refused.
+# src/autonomy-command-center-control.mjs
+> Reads the owner's typed commands on one GitHub issue. A GitHub workflow runs it.
+compileAutonomyCommand: Allows only /status, /wake, /pause, /resume or /help, and only from the repository owner on issue 604.
+statusMarkdown: Writes the status as a short GitHub comment and prints "unknown" for counts that have no evidence file.
+helpMarkdown: Gives the fixed help text for the five commands.
+# src/autonomy-command-center-status.mjs
+buildAutonomyCommandCenterStatus: Reads four evidence files and names the state of the self-repair loop; on a plain checkout all four are missing.
+# src/command-center-client-policy.mjs
+> Rules for showing old data honestly. Only tests and two report scripts import it; the screen has its own copy of the logic.
+sanitizeCommandCenterSnapshot: Copies a status while dropping secret-looking keys and hiding secret-looking values.
+buildLastGoodCache: Wraps a cleaned status with the time it was saved.
+classifyCachedSnapshot: Calls a saved copy good, stale (older than 6 hours), invalid or unavailable.
+capSynapticGraph: Cuts the graph to 260 points and 620 lines and drops lines that lost an end.
+classifyLiveStatus: Says whether a status is fresh runtime proof (at most 5 minutes old), partial, or only source evidence.
+# src/command-center-ui-evolution.mjs
+> Would judge a new screen design against the old one. Only tests and report scripts import it.
+uiEvolutionFingerprint: Makes a stable hash of a set of scores.
+normalizeUiBenchmark: Keeps four scores between 0 and 1 and marks others as missing.
+scoreUiBenchmark: Adds the four scores with fixed weights, or gives nothing if one is missing.
+evaluateUiCandidate: Rejects a new design that falls below a floor or is worse than the old one; a pass only allows a pull request.
+assertReviewOnlyPromotion: True only if the decision is "may open a pull request" and it can be rolled back.
+# src/founder-command-center.mjs
+> A read-only report for the founder: what can earn first, readiness, payments and at most three actions.
+buildFounderCommandCenter: Reads the database and composes the report; the first-money path is fixed in code to a PayPal sale and its two forecasts are fixed numbers.
+# src/founder-exception-market.mjs
+> Would limit what may ask for the founder's attention to three items. No screen uses it; report scripts do.
+allocateFounderExceptions: Keeps only items that only a human can do, after the machine tried, with evidence, and ranks the best three.
+# src/founder-minute-priority.mjs
+deriveFounderMinuteActions: Suggests checking odd payments and recovering stuck sends, or says no action is needed.
+# src/founder-ops-runtime-probe.mjs
+founderOpsRuntimeProbeReceiptPreimage: Lists the fields of a probe receipt in the fixed order that is hashed.
+verifyFounderOpsRuntimeProbeReceiptIntegrity: True only if the receipt has exactly the expected fields, the hash matches and the checker is not the checked system.
+compileFounderOpsRuntimeProbeReceipt: Turns one successful authenticated read of the founder ops address into a receipt, or lists why not.
+founderOpsRuntimeIdentity: Makes a short id from platform, environment, region and code version.
+founderOpsTargetIdentity: Makes a short id from a clean https address.
+# src/founder-ops-view.mjs
+buildFounderOpsView: Joins the founder report, the Prometheus summary and which settings exist; it never says "ready to launch" is proven.
+# src/sovereign-founder-console.mjs
+> Rules for a private console on the founder's own machine.
+constantTimeTokenEqual: Compares two passwords without leaking by timing.
+compileFounderConsoleBinding: Allows the console on the local machine without a password; any other address needs 32 characters.
+parseFounderConsoleInput: Turns a few words such as "go" or "stop" into a command; any other sentence is stored as an intention.
+compileFounderConsoleSnapshot: Summarizes the receipt files that exist and leaves the rest empty.
+# src/sovereign-founder-private-gateway.mjs
+compileFounderPrivateGatewayBinding: Allows only a local or private network address and a password of 32 characters.
+founderGatewayAuthorized: Accepts the password as a bearer token or as the basic login of user "founder".
+classifyFounderPrivateHost: Says whether an address is local, private or public.
+founderGatewayTokenFromAuthorization: Takes the password out of the request header.
+# src/uberbond-command-center-status.mjs
+buildUberBondCommandCenterStatus: Reads a fixed list of 17 report files and the built-in graph, and marks each file missing, stale or fresh.
+# src/uberbond-command-center-normalizer.mjs
+normalizeUberBondCommandCenterStatus: Renames two count tables for the screen and adds model names from the candidate list.
+# scripts/sovereign-founder-console-server.mjs
+> A small private web server with status, chat with a local model, and wake, pause and resume through a control program on that machine.
+# scripts/visual-qa.mjs
+> Takes screenshots of the shop and admin pages with scripts removed and fails on sideways scrolling.
+# public/admin.js
+> The script of the admin page, the one screen whose buttons change the system.
+# public/ops.js
+> The read-only Founder Ops screen. It needs the Vercel addresses.
+# public/uberbond.js
+> The read-only graph screen. It needs the Vercel addresses.

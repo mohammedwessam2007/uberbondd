@@ -1,0 +1,586 @@
+# neu205-one/backend/active_memory_v11.py
+> Optional, off by default. Cuts the 299 book pages into "capsules" (a heading plus the paragraph or list under it), stores them with word positions in a read-only SQLite file, and searches them. It never writes answer text; every capsule is checked against a hash of the page bytes before use.
+MemoryFailure: The error type of this file; it carries a short code such as CANCELLED or MEMORY_CORRUPT.
+sha: SHA-256 of some bytes, as text.
+file_sha: SHA-256 of a whole file, read in 1 MB pieces.
+checked: Raises CANCELLED if the turn's cancel flag is set.
+response_format: Chooses one fixed instruction line for Qwen from the question's words (compare, lesion, why or how, list, negation) or from exam mode.
+heading: Decides if one line looks like a heading: short, no bullet, and either a part or chapter word, a colon, or mostly capital words.
+flush: Inner helper of source_groups that hands out the lines collected so far and starts a new group.
+materialize: Rebuilds a capsule's text from page character spans and records, for each span, page, character and byte positions and a hash.
+ActiveMemory: The opened memory file. At start it checks the file hash, the SQLite integrity, and that capsule and page counts match the manifest.
+connect: Opens the SQLite file read-only.
+fingerprint: Size and modification time of the database and manifest, used to notice changes after loading.
+check: Fails if the files changed since loading or the turn was cancelled.
+capsule: Returns one capsule after re-reading its pages and re-checking every span hash; any mismatch is MEMORY_CORRUPT.
+search: BM25 over the capsule word lists. It scores only the question stem, never the multiple-choice options, and adds the last topic when the question is a follow-up.
+page: Returns one whole page text after checking its hash.
+approve: Records which capsules and pages the model may open this turn.
+call: Runs one typed tool request (topic.search, memory.lookup, memory.expand, memory.prove, source.page_in). At most 4 calls per turn, and only for ids already approved.
+update: Stores one new prefix piece for the prompt pre-loader, ignoring pieces that arrive out of order.
+invalidate: Drops pre-loaded text for a turn that was cancelled.
+# src/adaptive-mastery-engine.mjs
+> A small study scheduler for the wider UberBond project, not part of the NEU205 phone app: only tests/life-altering-frontier-gap.test.mjs imports it. It sets zero business and external authority on every answer.
+normalizeKnowledgeState: Cleans one topic record (mastery, uncertainty, stability in days, difficulty, prerequisites) into 0 to 1 numbers; refuses a record with no id.
+diagnoseKnowledgeState: Ranks topics by how many prerequisites are below 0.7 mastery or missing, then by uncertainty times lack of mastery.
+updateFromRecall: After a recall attempt, mastery goes up by 0.08 to 0.16 (faster answers earn more) or down by 0.16, and stability grows or shrinks.
+compileLearningQueue: Builds a queue of prerequisite repairs and topics with a study mode and due date. A prerequisite that is not in the input list is silently left out (tested).
+compileCurriculumFromCapabilityGaps: Sorts capability gaps by criticality and lists the study units mapped to each.
+# neu205-one/core/src/main/java/ai/neu205/one/core/tools/AskCli.java
+> Desktop test tool: loads a study pack and answers the questions given on the command line in one conversation, printing the time for each.
+main: Does that.
+# neu205-one/tools/asr_bench.py
+> Measures speech recognition on a computer with synthetic speech: word error rate for different Whisper sizes, prompts and window lengths. Not a phone and not real voices.
+norm: Lowercases and strips a sentence before comparing.
+wer: Word error rate between a reference and a hypothesis, by edit distance on words.
+main: Runs every model, prompt and window combination over the clips and writes the results.
+# neu205-one/tools/AsrHostProbe.java
+> Runs the Java Whisper path on a computer for a quick check.
+main: Loads the models and transcribes the given audio, printing the text and timings.
+# neu205-one/android/app/src/main/java/ai/neu205/one/AssetRepository.java
+> Decides where the app reads its book and speech files from: the active signed study pack in private storage if one exists, otherwise the files inside the app. The signing key trusted for packs is the app's own certificate.
+importing: True while an import is running.
+beginImport: Claims the single import lock; false if one is already running.
+endImport: Releases the import lock.
+root: Folder that holds installed packs.
+store: Opens the pack store with the app's own signing key.
+current: The active pack, cached; null if none was imported.
+changed: Clears the cached pack, corpus check and speech engine after an import or rollback.
+open: Opens a file from the active pack, or from the app if the pack lacks it.
+importedAsr: Returns a speech model file from the active pack if present.
+# neu205-one/tools/omega_atlas/atlas.py
+> An experimental ranker that adds sentence closeness to BM25. It was measured on development questions and rejected; the app does not use it.
+stem: Same suffix stemmer as the main search.
+terms: Splits a text into stemmed words, dropping stop words.
+sha: SHA-256 as text.
+checked_rows: Reads corpus rows and checks that each text matches its hash and, if asked, the whole-corpus hash.
+idf: How rare a word is.
+search: Plain BM25 ranking.
+coverage: Share of the question's weighted words found in one passage.
+windows: Cuts a source into overlapping word windows.
+Atlas: Holds the rows and builds the window index.
+score: Baseline score plus a bonus for question words close together.
+rerank: Takes the top pool from BM25 and reorders it by that score.
+evaluate_dev: Counts how often the right passage appears in the top results on development probes.
+# neu205-one/core/src/main/java/ai/neu205/one/core/tools/BatchAnswer.java
+> Desktop tool that runs a list of questions through the old extractive Dialogue and prints the replies.
+main: Reads the pack and questions and prints one reply per question.
+# neu205-one/tools/omega_atlas/benchmark_bounded_warp3.py
+> Repeats the 150-question development benchmark for WARP v0.3 and writes only totals, never questions or quotes.
+normalized: Lowercases and joins whitespace for matching.
+percentile: Picks the value at a given fraction of a sorted list.
+main: Builds the index, runs the questions and writes counts and timings.
+# neu205-one/tools/benchmark_memory_v11.py
+> A development-only test of the v11 memory: does retrieval keep the source quote? It makes its own questions from pages 1 to 60 and says it is not an answer accuracy test.
+norm: Joins whitespace.
+main: Builds questions, searches, and counts how often the source sentence is kept within each word budget.
+# neu205-one/tools/omega_atlas/benchmark_private_warp3.py
+> Older private development benchmark of WARP v0.3; prints totals only.
+norm: Lowercases and strips punctuation for matching.
+percentile: Value at a given fraction of a sorted list.
+# neu205-one/tools/benchmark_qwen.py
+> Runs llama.cpp's own speed benchmark on a Qwen file after checking its SHA-256. It does not touch a phone.
+sha256: Hash of a file.
+main: Verifies the model, runs llama-bench and writes the result in a private file.
+# neu205-one/tools/omega_atlas/benchmark_warp2_private.py
+> Private development benchmark of WARP v0.2; prints totals only.
+percentile: Value at a given fraction of a sorted list.
+main: Runs the questions and prints hit rates and timings.
+# neu205-one/tools/omega_atlas/benchmark_warp3_coverage.py
+> Development experiment: reorder the top 50 WARP3 windows by how many question words they contain.
+ranked_ids: Window ids ranked by the normal WARP3 order.
+select: Picks the windows to keep from a ranked list.
+run: Applies one reranking method to one question.
+main: Runs all questions and prints totals.
+# neu205-one/tools/omega_atlas/benchmark_warp3_packing.py
+> Development experiment that changes one packing setting at a time and checks that the baseline picks the same windows as the real code.
+pack_variant: Packs windows under one setting.
+key: Sort key for a window id.
+main: Compares settings over the questions and prints totals.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/Bm25.java
+> Java copy of the Python BM25 search, token for token (same stop words, same suffix rules, same word-family table), so scores agree between phone and laptop. Coverage is the share of the question's weighted words that a passage holds, and it is the number the refusal gate uses.
+stem: Cuts a word to its stem, first checking a small table (contain to content, arise to origin, drain to drainage).
+tokens: Lowercases, joins ions such as K+ into one word, drops stop words and one-letter words, and stems.
+idf: Rarity weight of a word.
+# neu205-one/retrieval/bm25.py
+> The original Python search that the Java and backend copies mirror.
+stem: Same suffix stemmer.
+tokens: Same tokeniser.
+BM25: Index of the passages with ranking and coverage.
+idf: Rarity of a word.
+search: Ranks passages for a query.
+# neu205-one/backend/bridge.py
+> The local server for generation 11 and for host evaluation. It checks the book hash, the Qwen file hash and an owner-only pairing token, finds evidence, builds the prompt, streams Qwen's answer line by line, and cancels the old turn when a new one starts. It accepts only requests from 127.0.0.1.
+Failure: Error with a code and a message that goes back to the app.
+Settings: Paths, token, Qwen address and memory options of one run.
+local_url: Accepts only http://127.0.0.1:port with no path, user or query.
+digest: SHA-256 of a file.
+Flight: One running turn; can be cancelled, which closes the connection and kills a child process.
+cancel: Stops the turn and any speech recognition process.
+check: Raises CANCELLED or the 90-second timeout.
+Brain: The engine: verifies corpus and model identity at start, then answers.
+verify_corpus: Hashes the original PDF against the pinned value and loads the 299-page index.
+verify_model_identity: Reads the model receipt, re-hashes the GGUF file, checks it is a Qwen architecture and that the server alias is qwen- plus 12 hash characters.
+identity_current: True if the model file has not changed in size or time since checking.
+check_index: Fails if the corpus files changed after loading.
+evidence: Runs the book search.
+connection: Opens a connection to the local Qwen server.
+model: Asks the Qwen server which model it runs and requires the verified alias.
+health: Lists blockers (model identity, index, Qwen server, speech assets); ready only when there are none.
+begin: Starts a turn after checking the request id; any older turn is cancelled first, so only one runs.
+finish: Removes a turn when done.
+prefetch: Accepts a growing question prefix to warm the prompt cache (memory mode only).
+transcribe: Writes the audio to a temp file, rejects silence and audio over 45 seconds, runs the whisper program with a 90-second limit.
+local_json: One small POST to the Qwen server with a time limit.
+prompt_tokens: Counts prompt tokens through the server, or by a safe byte estimate if it cannot.
+budget_messages: Drops the oldest history pair, then the last passage, until prompt plus 180 plus 32 fits 2048 tokens; fails if one passage cannot fit.
+answer: The whole turn: evidence, refuse on NONE, check model, build prompt, stream tokens through SpeechFilter, send a done event with timings.
+feed: Removes think tags and any other markup from streamed text, even when split across chunks.
+finish: Raises if a tag was left open at the end.
+Handler: The HTTP layer: needs the bearer token, the exact Host header, and no Origin header.
+log_message: Does nothing, so questions and tokens are never logged.
+authorized: Checks token with constant-time compare, host, and browser origin.
+reply: Sends a JSON answer.
+body: Reads a body only if its length is known and below the limit.
+do_GET: Serves /v1/health only.
+do_POST: Serves /v1/turn, /v1/voice, /v1/evidence, /v1/cancel and /v1/prefetch.
+serve: Binds the server on loopback.
+main: Command line start: needs a token file with at least 32 characters and owner-only permissions.
+# neu205-one/evaluation/build_blind_packet.py
+> Makes a grading packet in which two runs appear as X and Y in random order, with the mapping kept in a separate file the grader never sees.
+load_preds: Reads one run's predictions by id.
+main: Builds the packet and the key file.
+# neu205-one/tools/build_kb.py
+> Builds the generation 0.3 study pack from the book text: verbatim units grouped by heading, with relation labels taken only from labels printed in the book.
+clean: Normalises whitespace.
+build: Walks the book text and writes kb.json.
+flush: Closes the unit being built.
+open_unit: Starts a new unit with a relation, label and page.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/ByteBpe.java
+> Byte-level tokeniser for the ColBERT query encoder.
+specialId: Id of a special token by name.
+encode: Turns text into token ids.
+# neu205-one/tools/ci_failure_class.py
+> Turns a build log into fixed public error classes so no log text leaves the build.
+classify: Matches the log against nine phrase lists and returns the class names, or unclassified_failure.
+# neu205-one/retrieval/colbert.py
+> Python reference for the ColBERT model used in research. Not in the app.
+_bytes_to_unicode: Standard byte to character map for byte-level BPE.
+ByteBPE: The tokeniser.
+_bpe: Merges byte pairs for one word.
+encode: Text to ids.
+EdgeColbert: Runs the ONNX model.
+_run: Runs one batch.
+encode_query: Query vectors, max 48 tokens.
+encode_docs: Passage vectors, max 512 tokens.
+maxsim: Sum over query tokens of the best match among passage tokens.
+st_tensor: Reads one tensor from a safetensors file.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/ColbertIndex.java
+> Scores every passage by late interaction (MaxSim) from stored half-precision vectors. Exists in code and tests; the app never attaches it.
+QueryEncoder: Interface for the model that turns a query into token vectors.
+size: Number of passages.
+h2f: Converts a 16-bit float to 32-bit.
+top: Returns the best k passage rows.
+# neu205-one/tools/compile_memory_v11.py
+> Command line wrapper that builds a new active-memory file and refuses to overwrite one.
+main: Reads arguments and calls the compiler.
+# neu205-one/evaluation/compile_sealed_drafts.py
+> Joins author drafts into the key file and the question-only file, giving random ids and printing only counts and hashes.
+sha: SHA-256 as text.
+main: Compiles and writes both files.
+# neu205-one/core/src/main/java/ai/neu205/one/core/Conversation.java
+> The turn-taking state machine of generation 0.3. Every callback carries a generation number, so late speech or recognition after Stop is ignored. The microphone is muted while speaking.
+State: STOPPED, PREPARING, LISTENING, RECOGNIZING, RESOLVING, SPEAKING, ERROR.
+Mic: What the platform must provide to capture and mute.
+Recognizer: What it must provide to turn audio into text.
+Speaker: What it must provide to speak.
+Listener: Receives state and reply events.
+Clock: Time source, replaceable in tests.
+state: Current state.
+generation: Current generation number.
+start: Begins a session; ignored unless stopped or in error.
+onTranscript: Gets the text, asks Dialogue, and speaks the reply, or goes back to listening if nothing was heard.
+onRecognizerError: One failed recognition returns to listening instead of ending.
+onSpoken: Speech finished, so listening resumes.
+# neu205-one/android/app/src/main/java/ai/neu205/one/ConversationService.java
+> The foreground service of the current app. It holds the microphone, runs speech recognition and answering, speaks clause by clause, watches heat, battery and microphone stalls, and ends on Stop. Without a native model it talks to the paired local server at 127.0.0.1:8768.
+metadata: A text summary of stage times with the line "PHONE NOT TESTED".
+active: True while a session is running.
+pages: Callback that shows which book pages were used.
+text: Callback that receives each speakable clause.
+wave: Wraps raw audio into a WAV file.
+readLineBounded: Reads one line and fails if it is over a limit.
+read: Reads a stream up to a byte limit.
+# neu205-one/android/app/src/main/java/ai/neu205/one/ConversationState.java
+> A shared stage and a generation number. Starting or stopping moves the number on, so older callbacks no longer count as live.
+begin: Starts a new generation.
+live: True only for the current generation and a running stage.
+move: Changes stage only if still live.
+stop: Ends the generation, as stopped or error.
+get: Current stage.
+# neu205-one/retrieval/corpus.py
+> Builds the book chunks (heading path, about a few hundred words with overlap) and the manifest with the corpus hash. Private output.
+clean: Normalises page text.
+build: Reads pages, splits at headings, hashes each chunk.
+open_section: Starts a new chunk under a heading.
+# neu205-one/android/app/src/main/java/ai/neu205/one/CorpusAssets.java
+> Checks that the corpus file in use matches its manifest, has 299 pages and matches the hash pinned in the app or the active pack.
+invalidate: Forgets the cached check.
+verify: Hashes the file and compares; returns the hash or throws.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/DenseIndex.java
+> Exact dot-product search over stored passage vectors, and rank fusion with BM25.
+QueryEncoder: Interface for the model that makes the query vector.
+# neu205-one/core/src/main/java/ai/neu205/one/core/Dialogue.java
+> Generation 0.3 answerer with no model. It matches the question to a topic heading, then to a single book sentence with at least 80 percent of the question's weighted words, else says it did not find it. Handles repeat, simpler, more and clarify.
+Kind: ANSWER, MORE, REPEAT, SIMPLER, CLARIFY, NOT_FOUND, NOT_HEARD.
+Reply: What is spoken, what is shown, the citation and the chapter.
+answer: The main decision in tiers: command words, a pronoun using the last topic, a full heading match, a book sentence, a partial heading match that says what is missing, else not found.
+Scored: A topic with its score and whether the question named it completely.
+# neu205-one/retrieval/encoders.py
+> ONNX helpers for the dense search and cross-encoder tests; used in research only.
+WordPiece: BERT-style tokeniser read from tokenizer.json.
+_basic: Lowercases, strips accents and splits punctuation.
+wordpiece: Greedy longest-match split of one word.
+encode: Text to ids.
+_session: Opens an ONNX session.
+_batch: Pads token lists into a batch.
+BiEncoder: Passage and query vectors (bge-small or MiniLM).
+_run: Runs one batch.
+encode_docs: Vectors for many passages.
+encode_query: One query vector with the model's prefix.
+CrossEncoder: Scores query and passage pairs.
+score: Relevance score for each passage.
+# neu205-one/app/src/main/java/ai/neu205/one/app/Engine.java
+> Generation 0.3. Loads the study pack and Whisper once and keeps them. Copies each model out of the app once and checks its SHA-256.
+peek: The engine if already loaded.
+hex: Bytes to hex text.
+readAll: Reads a whole stream.
+# neu205-one/core/src/main/java/ai/neu205/one/core/tools/EvalCli.java
+> Desktop tool: for each question and expected chapter, counts answered, answered in the right chapter, clarify and not found.
+main: Does that and prints one line per question.
+# neu205-one/backend/evidence_adapter.py
+> Python version of the evidence search with the same gate as Java: NONE below 0.25, WEAK below 0.50. Also returns BUDGET_EXCEEDED if search took longer than the request's limit.
+Evidence: Loads and verifies the corpus: all 299 pages, unique chunk ids, each text matching its hash.
+stat: Size and time of the files, to detect change.
+search: Validates the request, adds earlier topics for short or pronoun questions, ranks, and sets the status.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/EvidenceIndex.java
+> The Java evidence search used by the app. Loads the corpus, checks every hash, ranks by BM25 (or optional dense, ColBERT or Atlas), and refuses by coverage. Returns the book text unchanged.
+CancellationToken: A flag the turn sets to stop a search.
+cancel: Sets the flag.
+Passage: One returned chunk with pages, section, text, hash and coverage.
+Response: Status, passages and timing.
+toJson: Writes the response in the shared JSON form.
+Chunk: Internal record of one corpus line.
+strategy: Names the ranking in use.
+corpusSha256: Hash of the loaded corpus.
+loadError: The reason the load failed, or null.
+size: Number of chunks.
+search: Validates the request, ranks, computes coverage, applies the budget and the gate.
+validate: Checks schema, request id, question length up to 1000, passage count 1 to 20, budget 1 to 10000 ms and the corpus hash.
+sha256: Hash helper.
+readAll: Stream reader.
+q: JSON string escape.
+# neu205-one/retrieval/exam_qwen.py
+> Research script: gives Qwen the book evidence plus a multiple-choice item and records its letter or abstention.
+main: Retrieves, asks, and writes the three result files.
+# neu205-one/core/src/main/java/ai/neu205/one/core/tools/ExamRunner.java
+> Runs answer-free multiple-choice items through McqSolver and Dialogue; refuses any input item that contains a key field.
+main: Writes stem-with-options, forced-letter and stem-only files.
+obj: Formats one result as JSON.
+q: JSON string escape.
+write: Writes a file.
+# neu205-one/tools/fetch_verified_qwen.py
+> Downloads the Qwen file only through checked HTTPS and compares it with a pinned hash. A blocked address is an error, not a retry.
+checked_url: Allows only approved https hosts.
+Redirects: Redirect handler that re-checks each target.
+redirect_request: Refuses a redirect to an unapproved place.
+digest: File hash.
+main: Downloads and verifies.
+# neu205-one/tools/fetch_verified_whisper.py
+> Rebuilds the speech model files from a pinned npm package archive, verifying hashes and the registry signature, and keeps originals.
+digest: Hash with a chosen algorithm.
+verify_archive: Checks the archive hash.
+extract_verified: Unpacks only expected members.
+fetch: Downloads a file.
+derive_assets: Makes the runtime files from the verified model.
+main: Runs the steps.
+# neu205-one/backend/frozen_bm25.py
+> Dependency-free BM25 frozen from the upstream code so scores do not drift.
+stem: Suffix stemmer.
+tokens: Tokeniser.
+BM25: The index.
+idf: Rarity weight.
+search: Ranking.
+# neu205-one/backend/frozen_gguf_identity.py
+> Reads a Qwen file's header (architecture, tensor count, chat template hash) without loading it.
+_str: Reads a string from the header.
+_val: Reads a value of a given type.
+identity: Returns architecture, tensor count and template hash, and optionally the file hash.
+# neu205-one/tools/gate_diagnostics.py
+> Runs 12 fixed unlabelled queries through the Python and Java gates and fails if they differ in status, passages or coverage.
+main: Does that and writes a report.
+# neu205-one/retrieval/gguf_identity.py
+> Same header reader as the backend copy.
+_str: Reads a string.
+_val: Reads a typed value.
+identity: Returns the model facts.
+# neu205-one/android/app/src/main/java/ai/neu205/one/imports/GgufReferenceValidator.java
+> Reads a Qwen file the owner selected and proves it matches the receipt inside the signed pack: size, SHA-256, architecture, tensor count and template hash.
+Receipt: The expected values from the pack.
+Result: What was found.
+metadata: Reads the header facts.
+verify: Streams the whole file through SHA-256 and compares, stopping if cancelled.
+# neu205-one/tools/grade_probe_eval.py
+> Quick word-matching grade for exposed development questions. It can be fooled by a wrong answer that mentions the right word.
+norm: Lowercases for matching.
+verdict: Correct, refused or wrong for one probe.
+main: Counts the verdicts.
+# neu205-one/app/src/main/java/ai/neu205/one/app/Hub.java
+> Generation 0.3. A small shared place where the service puts state, replies and timings for the screen to show.
+attach: Registers the screen.
+detach: Removes it.
+state: Publishes a state change.
+reply: Publishes an answer.
+level: Publishes the microphone level.
+diag: Publishes a diagnostic line.
+report: Builds a text report.
+# neu205-one/core/src/main/java/ai/neu205/one/core/KnowledgeBase.java
+> Generation 0.3 study pack: book units by topic with word counts for rarity. Skips units starting with "ILOs" because learning objectives are not answers.
+Unit: One book passage with chapter, topic, relation, text and page.
+Topic: A heading with its units.
+relation: The unit that has a given relation (contents, origin, function, and so on).
+relations: The relations a topic prints.
+Teaching: A reviewed short paraphrase for "say it simpler".
+Sentence: One book sentence and its words.
+fromJson: Loads the pack.
+teachingFor: The paraphrase for a topic and relation, if any.
+topicIdf: Rarity of a word among topic names.
+textIdf: Rarity of a word among book texts.
+topicsUnmodifiable: Read-only topic list.
+# neu205-one/backend/launch_local.py
+> The fixed start of the companion on a phone: takes no arguments, uses one lock, refuses to take over port 8768 or kill anything, and starts llama-server only if a private config allows it and the binary hash matches.
+occupied: True if something already listens on a port.
+owned_model_env: Environment without any LLAMA or RPC settings.
+launch: Checks token, model receipt and ports, optionally starts Qwen, then serves.
+main: Entry point with lock.
+# neu205-one/android/app/src/main/java/ai/neu205/one/LocalTransport.java
+> The only way the app talks to the companion: fixed address 127.0.0.1:8768, four allowed paths, no proxy, no redirects, a 32-character key.
+open: Opens a connection after checking path and key.
+ReadinessException: Error that says if the problem is permanent.
+requireSuccess: Turns 401 and 503 into readable setup messages.
+# neu205-one/core/src/main/java/ai/neu205/one/core/audio/LogMel.java
+> Turns audio into the log-mel picture Whisper expects.
+hzToMel: Frequency to mel scale.
+melToHz: Back to frequency.
+melFilters: Builds the 80 filters.
+# neu205-one/core/src/main/java/ai/neu205/one/core/McqSolver.java
+> Generation 0.3 multiple choice. Scores each option by the best book sentence that supports both the question and the option. Abstains for negative questions (EXCEPT, NOT) and when support is under 0.30 or the lead is under 0.04.
+Choice: Letter or ABSTAIN, a forced letter for side statistics, a margin-based confidence and a reason.
+solve: Scores the options, applies the rules above and returns the choice.
+Evidence: The best sentence and score for one option.
+normalise: Lowercases and trims.
+# neu205-one/tools/measure_session.py
+> Summarises hand-timed phone measurements. Passes only if the median is 2.5 s or less and the 95th percentile 5 s or less, and still says it is not a release.
+summarize: Needs physical-phone rows with a reference; returns median, 95th percentile and the pass flag.
+# neu205-one/core/src/main/java/ai/neu205/one/core/MiniJson.java
+> A small JSON reader so the shared code runs without a library.
+parse: Parses JSON text into maps, lists, numbers and strings.
+# neu205-one/android/app/src/main/java/ai/neu205/one/NativeAsr.java
+> Loads the on-phone Whisper once, taking files from the active pack or the app, each checked against a SHA-256 in the config.
+invalidate: Closes the engine so a new pack is used.
+load: Returns the engine, copying and verifying files first.
+# neu205-one/android/app/src/main/java/ai/neu205/one/NativeBrain.java
+> The in-app answerer. Loads the verified Qwen file and book index, searches, builds the prompt and speaks the result. On NONE it speaks a fixed sentence and never calls Qwen.
+configured: True when a model reference file exists.
+load: Verifies the pack, the model file (architecture qwen35) and the corpus, then starts the native engine.
+prompt: Writes the chat prompt with the system text, history and excerpts, and ends with an empty think block so Qwen answers at once.
+# neu205-one/tools/NativeFrozenEvaluation.java
+> Runs the question-only file through the real NativeBrain on a computer, one row at a time, saved to a journal that survives a crash. Each question gets 120 seconds. It never reads the key.
+hash: SHA-256 of a stream or file.
+hex: Bytes to hex.
+hashText: Hash of a text.
+classHash: Hash of a class file, to bind the run to the code.
+questions: Reads the questions and refuses any extra field.
+audit: Checks an existing journal and returns the finished ids.
+append: Writes a row and syncs to disk.
+progress: Atomically writes the progress counter.
+main: Checks the model hash and size, the PDF hash and the frozen manifest, then answers.
+# neu205-one/android/app/src/main/java/ai/neu205/one/NativeQwen.java
+> Java handle on the C++ model. One model and one context; token pieces arrive as bytes.
+Tokens: Callback for token bytes.
+tokens: Counts prompt tokens.
+answer: Generates up to 180 tokens and passes pieces to the callback.
+cancel: Stops generation.
+stage: Current native stage (0 idle).
+# neu205-one/tools/NativeQwenSmoke.java
+> Host test that loads the model and prints one synthetic answer.
+prompt: Builds a fixed test prompt.
+cancel: Cancels after the first piece.
+main: Runs the check.
+# neu205-one/tools/native-probe/NativeTimingProbe.java
+> Measures tokenise, prefill and decode times on the real C++ bridge with synthetic prompts, and checks cancel and 30-turn reuse.
+hash: SHA-256 of a file.
+modelHash: Hash of the model.
+rssKiB: Process memory.
+turn: One timed generation.
+main: Runs the scenario.
+# neu205-one/tools/normalize_apk.py
+> Sets all file times in an unsigned APK to a fixed date so two builds give the same bytes.
+normalize: Rewrites the archive.
+# neu205-one/tools/PackSigner.java
+> Signs the pack manifest with a private keystore; the key never leaves it.
+main: Needs five arguments and writes the signature file.
+# neu205-one/tools/patch_encoder_dynamic_ctx.py
+> Edits a copy of the Whisper encoder so it accepts audio shorter than 30 s. Accuracy must be measured before use.
+patch: Inserts a slice of the position table and writes a new file.
+# neu205-one/app/src/main/java/ai/neu205/one/app/PhoneSpeaker.java
+> Generation 0.3 speech output using an installed offline English voice.
+localeName: Language name of the chosen voice.
+# neu205-one/backend/prepare_model_identity.py
+> Reads a Qwen file, checks its header and writes a new owner-only receipt; never overwrites one.
+main: Does that.
+# neu205-one/tools/publication_scan.py
+> Checks a list of files before publishing code: blocks model, PDF, APK, key, database and audio file types, private folders, files over 2 MB and key-like text.
+scan: Returns the findings, with reasons and no secret values.
+# neu205-one/retrieval/qwen_eval.py
+> Early research benchmark: Qwen answers from retrieved passages; here the refusal word is NOT_IN_BOOK and scoring is by word match.
+prompt_messages: Builds the system and user messages with numbered passages.
+main: Loads retriever and model, runs the probes and writes verdicts and timings.
+retrieve: Picks the top passages by BM25, hybrid or ColBERT.
+# neu205-one/android/app/src/main/cpp/qwen_jni.cpp
+> The C++ bridge to llama.cpp: loads the model on CPU, context 2048, batch 64, and generates at most 180 tokens with a stop flag that interrupts prefill.
+micros: Microseconds since a start time.
+stopped: Reads the stop flag for llama.cpp.
+engine: Turns a handle into the engine.
+LoadProgress: Lets Java cancel loading.
+loading: Checks the cancel flag during loading.
+# neu205-one/tools/real_book_eval.py
+> Runs questions through the production Brain with the real book and Qwen, writing answers, pages and timings.
+make_brain: Builds the Brain from paths.
+ask: Runs one question.
+main: Loops and writes the journal.
+# neu205-one/tools/register_visual_evidence.py
+> Records custody of an approved figure file (hash, page, rights). It does not make the text model understand figures.
+main: Verifies the hash and copies the original into a new folder.
+# neu205-one/tools/run_frozen_predictions.py
+> Runs the question-only file through the Python Brain and saves predictions with a config hash; no key, no grading.
+sha: File hash.
+questions: Reads questions and requires exactly id and question.
+main: Runs each question, writes each row to disk at once, then renames the file when complete.
+# neu205-one/android/app/src/main/java/ai/neu205/one/RuntimePolicy.java
+> Stops a session when the phone is too hot (status 3 or more) or the battery is 5 percent or less and not charging.
+failure: Returns the message to show, or nothing.
+# neu205-one/evaluation/sealed_source_eval.py
+> Integrity checks and arithmetic for a sealed test. It never judges medical correctness. It checks quotes against the page text and a fresh pdftotext run, freezes hashes, and counts human grades.
+digest: File hash.
+read_jsonl: Reads lines and refuses repeated ids.
+read_predictions: Reads predictions and an optional header with a config hash.
+check: Raises if a condition is false.
+normalize: Joins whitespace.
+validate: Checks questions against the key, quotes against pages, and that no sealed quote lies on pages 1 to 60.
+freeze: Writes the frozen manifest, refusing to overwrite.
+wilson: 95 percent range for a rate.
+rate: Count, total, value and range.
+grade: Checks every grade, then reports correct share, refusal share and the confident-wrong share (unavailable without confidence).
+main: Command line.
+# neu205-one/core/src/main/java/ai/neu205/one/core/Text.java
+> Word handling for generation 0.3: tokens, stems, relation words (contents, origin, function and so on) and speech shaping.
+tokens: All words.
+contentTokens: Words without stop words, stemmed.
+stem: Suffix stemmer for this file.
+topicTokens: Content words minus relation words.
+relationLabel: Printable name of a relation.
+# neu205-one/retrieval/tournament.py
+> The retrieval comparison run on development questions: BM25, dense, ColBERT, fusion and reranking.
+norm: Lowercase and join whitespace.
+gold_chunks: Chunks holding the source quote.
+EdgeColbertMax: MaxSim of one query and one passage.
+rrf: Reciprocal-rank fusion with k=60.
+main: Prepares models and indexes.
+run: Ranks for one named strategy.
+# neu205-one/tools/omega_lab/triage_results.py
+> Turns an aggregate result into what is missing: correct answers needed for 90 percent, extra refusals, confident-wrong reduction. Always says release_qualified false.
+integer: Requires a non-negative whole number.
+duration: Requires a finite non-negative time.
+assess: Computes the gaps; its field host_first_clause_speedup_vs_2500ms is first-clause time divided by 2500, so larger means slower.
+main: Reads a file and prints the result, or REJECTED.
+# neu205-one/android/app/src/main/java/ai/neu205/one/TurnMemory.java
+> The last six messages of this session, in memory only, each under 2000 characters.
+clear: Empties it.
+add: Adds a user or assistant message.
+snapshot: Returns the messages.
+topics: Returns each user question cut to 200 characters.
+# neu205-one/android/app/src/main/java/ai/neu205/one/UtteranceSegmenter.java
+> Android copy of the speech cutter: ends a question after 700 ms of quiet, limit 30 s.
+Result: Audio of one question, or a too-long notice.
+# neu205-one/core/src/main/java/ai/neu205/one/core/audio/UtteranceSegmenter.java
+> Shared speech cutter: 20 ms frames, 400 ms to learn the noise, keeps 300 ms before speech, default 600 ms quiet to end and 15 s limit. Not a trained detector.
+Result: Audio, or a too-long notice.
+inSpeech: True during a question.
+rms: Loudness of the last frame.
+noise: Estimated background level.
+reset: Forgets the current question.
+# neu205-one/android/app/src/main/java/ai/neu205/one/imports/VerifiedPackStore.java
+> Installs a study pack ZIP only if its manifest is signed by the app's own key and every file matches its size and hash. It stages, then swaps atomically, and keeps the old pack for rollback.
+Progress: Callback for bytes copied.
+Pack: An installed pack with its folder and manifest.
+file: Path of a file inside a pack.
+current: Re-verifies and returns the active pack.
+install: Copies, checks and activates a pack; limits are 512 MB zip, 768 MB total, 48 files.
+rollback: Switches back to the previous pack.
+hash: SHA-256 helper.
+hex: Bytes to hex.
+# neu205-one/app/src/main/java/ai/neu205/one/app/VoiceService.java
+> Generation 0.3 foreground service that runs a Conversation with Dialogue, Whisper and offline speech; three failures in a row stop it.
+start: Begins a session from a visible tap.
+stop: Stops everything at once.
+# neu205-one/tools/omega_atlas/warp2_offline_page_index.py
+> WARP v0.2: finds candidate book pages with letter-group and word-group matching. Research only.
+hash_bytes: SHA-256 of bytes.
+_chargrams: 3 to 5 letter groups inside words.
+_wordgrams: Single and paired words.
+SourceSpan: A page range with its hash.
+scores: Scores every page for a query.
+rank: Top pages.
+check: Verifies a page against the stored hash.
+candidate_pages: Merges the two views.
+exact_span: Returns the exact bytes at a span.
+extract_verified_pages: Extracts page text from the PDF once.
+# neu205-one/tools/omega_atlas/warp3_evidence_packets.py
+> WARP v0.3: precomputes overlapping windows and packs a few within a word budget, each with a hash, for a possible prompt. Rejected as a default.
+Window: One source window.
+WARP3: The index.
+_validate_window: Checks a window against its hash.
+warrant: Returns window metadata.
+pack: Picks windows under a word budget.
+exact_quote_gate: Accepts a claim only if it is an exact quote of the window.
+# neu205-one/tools/whisper_host.py
+> Python reference of the on-phone Whisper: mel, encoder, cached greedy decoding, token suppression.
+mel_filters: Builds mel filters.
+hz_to_mel: Frequency to mel.
+mel_to_hz: Back.
+BPE: Text tokeniser.
+_bpe: Merges byte pairs.
+encode: Text to ids.
+decode: Ids to text.
+Whisper: The model runner.
+transcribe: Audio to text.
+read_wav: Reads a 16 kHz mono WAV.
+# neu205-one/android/app/src/main/java/ai/neu205/one/WhisperOnnx.java
+> On-phone speech recognition with ONNX Runtime, mirroring whisper_host.py, with a vocabulary prompt of at most 224 tokens and cancel between decoder steps.
+setVocabularyPrompt: Sets prompt tokens, rejecting more than 224 or an id above 50364.
+Result: Text and stage times.
+transcribe: Audio to text; returns nothing if cancelled.
+# neu205-one/app/src/main/java/ai/neu205/one/app/WhisperOnnx.java
+> The generation 0.3 copy of the speech engine.
+Result: Text and timings.
+# neu205-one/core/src/main/java/ai/neu205/one/core/audio/WhisperTokens.java
+> Word list for Whisper.
+size: Number of tokens.
+decode: Ids to text.
+# neu205-one/core/src/main/java/ai/neu205/one/evidence/WordPiece.java
+> Tokeniser for the dense query encoder.
+basic: Lowercases and splits punctuation.
+# neu205-one/tools/zipalign.py
+> Pure-Python replacement for zipalign for the build.
+align: Rewrites the APK with 4-byte alignment, 16 KiB for native libraries.

@@ -1,0 +1,110 @@
+# src/store.mjs
+> The whole database layer: the same functions on a JSON file (your machine) and on Postgres (real use), plus the rules for reserving a message and for pausing a sick mailbox.
+StoreError: An error from the database layer, with a code.
+ConflictError: "This already exists": a rule such as one prospect per domain said no.
+JsonTransactionStore: The file version as seen inside one transaction.
+JsonStore: The file version: everything in `db.json`, one change after the other. An unreadable file is replaced by an empty one.
+PostgresStore: The real version, on a Postgres server.
+init: Opens the store. On Postgres it applies missing migrations; on a file it creates or repairs the file.
+close: Closes the connection.
+save: Writes the whole file to a temporary name first and then swaps it in, so a crash cannot leave half a file.
+migrate: Applies each file in `migrations/` that was not applied before, one worker at a time.
+transaction: Runs several changes as one: all of them are saved, or none.
+tx: The short old name for a transaction.
+list: Answers records, with filter, order and limit. Without a limit it answers all of them.
+get: Answers one record by its id, or nothing.
+findOne: Answers the first record that fits.
+count: Counts the records that fit.
+add: Saves a new record and refuses a duplicate.
+upsert: Saves a record, new or existing.
+patch: Changes some fields of one record while it is locked.
+getSettings: Answers all saved settings.
+setSetting: Saves one setting.
+updateSettingAtomically: Changes one setting based on its old value, without another worker coming in between.
+log: Adds one line to the history (`auditLog`).
+reserveDiscoveryCapacity: Gives out part of today's limit for newly found companies.
+claimProspects: Takes some waiting companies for research, so that no other worker takes them.
+claimProspect: The same for one given company.
+claimJobs: Takes the next due jobs, highest priority first, and marks them with the worker's name.
+claimJobsByType: Takes jobs of one type only, for example for one outside agent.
+completeJob: Marks a job as done, whoever holds it.
+completeJobIfOwned: Marks a job as done only when this worker still holds it.
+failJob: Plans the next try with a growing wait, or moves the job to the dead letters after the last one.
+failJobIfOwned: The same, only when this worker still holds the job.
+heartbeatJob: Writes "still working" on a job; answers nothing when another worker has it.
+recoverStaleJobs: Frees jobs whose worker went silent.
+queueStats: Counts jobs by state and tells when the next one is due.
+reserveOutboundSend: The database's own check before a message: pauses, duplicates, day and hour limit, gap. Then it writes the reservation.
+markOutboundReservation: Moves a reservation on: being sent, sent, unclear or cancelled.
+recordOutboundEvent: Writes down what happened to a message and pauses the mailbox after too many bounces, complaints or failures.
+setOutboundPaused: Stops or allows all sending.
+setSenderPaused: Stops or allows one mailbox.
+putArtifact: Saves a picture or file with its fingerprint and end date. The file version saves nothing.
+getArtifact: Answers a saved file that has not expired. The file version always answers nothing.
+deleteExpiredArtifacts: Removes saved files past their end date.
+createStore: Answers the Postgres or the file version, as the setting says.
+Store: The old name of the file version, kept for tests.
+_listDirect: The work behind `list` in the file version; an unknown collection or filter is an error here too.
+_getDirect: The work behind `get` in the file version.
+_checkUnique: The file version of the "no duplicates" rules that Postgres keeps with indexes.
+_addDirect: The work behind `add` in the file version.
+_upsertDirect: The work behind `upsert` in the file version.
+_patchDirect: The work behind `patch` in the file version.
+_reserveDiscoveryCapacityDirect: The work behind `reserveDiscoveryCapacity` in the file version.
+_claimProspectsDirect: The work behind `claimProspects` in the file version.
+_claimProspectDirect: The work behind `claimProspect` in the file version.
+_recoverStaleJobsDirect: The work behind `recoverStaleJobs` in the file version.
+_claimJobsDirect: The work behind `claimJobs` in the file version.
+_claimJobsByTypeDirect: The work behind `claimJobsByType` in the file version.
+_completeJobDirect: The work behind `completeJob` in the file version.
+_completeJobIfOwnedDirect: The work behind `completeJobIfOwned` in the file version.
+_failJobIfOwnedDirect: The work behind `failJobIfOwned` in the file version.
+_failJobDirect: The work behind `failJob` in the file version: 30 seconds, then double each time, at most one hour.
+_heartbeatJobDirect: The work behind `heartbeatJob` in the file version.
+_queueStatsDirect: The work behind `queueStats` in the file version.
+_reserveOutboundSendDirect: The work behind `reserveOutboundSend` in the file version.
+_markOutboundReservationDirect: The work behind `markOutboundReservation` in the file version.
+_recordOutboundEventDirect: The work behind `recordOutboundEvent` in the file version.
+# src/queue.mjs
+> The job queue: saves jobs, runs them with a time limit, retries the safe ones, and parks the unclear ones until someone proves that nothing was sent.
+validateQueueReconciliationReceipt: Checks the paper that allows a parked job to run again: right job, right try, right reason, and evidence that nothing left the system.
+DurableQueue: One worker's view of the queue.
+enqueue: Saves a job. With a `dedupeKey` or `singletonKey` a duplicate gets the first job back. It ignores the word `idempotencyKey`, which three callers use by mistake.
+stats: Counts jobs by state.
+isPaused: True when you stopped the worker.
+setPaused: Stops or restarts the worker and writes it to the history.
+pausedState: Tells whether the worker is stopped, by whom and since when.
+recordWorkerHeartbeat: Writes "this worker is alive".
+liveWorkers: Lists the workers that were alive in the last 90 seconds.
+quarantineUncertainStaleJobs: Parks outside-world jobs whose worker died. It reads the whole job table, on every look.
+runJob: Runs one job with a heartbeat and a 15 minute limit, then saves the result or the failure.
+runOnce: One look: stops if paused, parks unclear jobs, takes up to two jobs and runs them.
+startWorker: Repeats `runOnce` until it is told to stop.
+stopWorker: Finishes the running jobs, then stops.
+requeueDeadLetter: Puts a dead job back in the queue. An unclear one needs its receipt first.
+# src/artifact-storage-contract.mjs
+> Rules for saving pictures outside Postgres one day. Nothing uses it yet.
+compileArtifactStorageWrite: Plans where a file would go, and refuses missing fingerprints or secrets in the labels.
+normalizeArtifactObjectReceipt: Checks the outside store's answer; a public file is refused.
+# src/database-hygiene-maintenance.mjs
+compileMaintenancePlan: Turns cleanup rules into a plan. Payments, permissions, refunds and customer approvals can never be on it.
+# src/database-hygiene-repository.mjs
+runSafeDatabaseHygiene: Deletes old public evidence (7 days) and used-up staged content (14 days), 500 rows at a time. Jobs and history are not touched.
+# src/embedded-postgres-platform.mjs
+resolveEmbeddedPostgresPlatform: Finds the right throwaway Postgres package for Linux on Intel or ARM; every other system is refused.
+# src/json-import.mjs
+> Moves a `db.json` into Postgres. It copies 16 of the 32 collections; reservations and mailbox health are not among them.
+loadJsonDatabase: Reads the file and checks that each collection is a list of records with an id.
+importJsonDatabase: Copies the records in one transaction and counts new, changed and duplicate ones. With `dryRun` it only counts.
+# src/postgres-backup-restore-pg-adapter.mjs
+createPostgresBackupRestorePgAdapter: The hands of the backup rehearsal: runs `pg_dump` and `pg_restore`, compares tables and row counts, and cleans up.
+# src/postgres-backup-restore-receipt.mjs
+compilePostgresBackupRestoreReceipt: Writes the rehearsal's result, and refuses it when one check is missing or both databases are the same.
+# src/postgres-backup-restore-runner.mjs
+runPostgresBackupRestoreRehearsal: Dumps, restores into a second database, compares, tries a write, then deletes the dump and the copy.
+# scripts/hydrate-embedded-postgres-fixture.mjs
+hydratePinnedEmbeddedPostgresFixture: Installs the one approved version of the throwaway Postgres, on Linux with Intel only.
+# scripts/prepare-embedded-postgres-fixture.mjs
+prepareEmbeddedPostgresFixture: Makes the throwaway Postgres runnable: file rights, missing library names, and a test start.
+# scripts/run-real-postgres-tests.mjs
+realPostgresTestFiles: Finds the tests that need a real Postgres by looking for its setting in their text.

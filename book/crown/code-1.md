@@ -11,8 +11,8 @@ Crown admission receipt issue and verify functions. **For:** gate which model ma
 _43 lines_
 
 - `CROWN_ADMISSION_SCHEMA` (line 3) = "uberbond.crown-admission-receipt.v1".
-- `issueCrownAdmissionReceipt(input)` (line 10): _Answers:_ CROWN_ADMISSION_REFUSED, CROWN_ADMISSION_RECEIPT_ISSUED, CURRENT_TASK_CLASS_CROWN. _Reason codes and errors:_ valid-expiry-required, source-dependency-hashes-required, evidence-references-required, observed-cost-microusd-required, crown-semantic-call-must-not-self-grant-side-effect-authority, provider-bill-observation-required, model-identity-verification-required (+5 more).
-- `verifyCrownAdmissionReceipt(receipt, { now, expected })` (line 32): Checks crown admission receipt. _Answers:_ CROWN_ADMISSION_INVALID, CROWN_ADMISSION_VALID. _Reason codes and errors:_ schema-mismatch, receipt-hash-required, receipt-hash-mismatch, crown-admission-expired, side-effect-authority-forbidden.
+- `issueCrownAdmissionReceipt(input)` (line 10): Identical copy of the function in src: issues a Crown receipt when all required fields and true-or-false proofs are supplied. _Answers:_ CROWN_ADMISSION_REFUSED, CROWN_ADMISSION_RECEIPT_ISSUED, CURRENT_TASK_CLASS_CROWN. _Reason codes and errors:_ valid-expiry-required, source-dependency-hashes-required, evidence-references-required, observed-cost-microusd-required, crown-semantic-call-must-not-self-grant-side-effect-authority, provider-bill-observation-required, model-identity-verification-required (+5 more).
+- `verifyCrownAdmissionReceipt(receipt, { now, expected })` (line 32): Identical copy of the function in src: checks schema, hash, expiry and expected fields. _Answers:_ CROWN_ADMISSION_INVALID, CROWN_ADMISSION_VALID. _Reason codes and errors:_ schema-mismatch, receipt-hash-required, receipt-hash-mismatch, crown-admission-expired, side-effect-authority-forbidden.
 - Inner helpers: `hash`, `id`, `digest`, `iso`, `int`.
 
 ## [`src/certified-frontier-residual.mjs`](../../src/certified-frontier-residual.mjs)
@@ -21,11 +21,11 @@ Verifies certified frontier residual packets by exact source binding and coverag
 
 _100 lines · runs in the server or worker · tested by certified-frontier-residual.test.mjs, e0-e4-coverage-foundry.test.mjs_
 
-- `sourceDigest(source)` (line 7): _Reason codes and errors:_ string-source-required.
-- `buildExactAnchors(source, ranges)` (line 12): Builds exact anchors. _Gives back:_ id, startByte, endByte, excerpt, excerptHash. _Reason codes and errors:_ bounded-source-ranges-required, valid-byte-range-required, range-splits-utf8-codepoint.
+- `sourceDigest(source)` (line 7): Returns the SHA-256 fingerprint of a source text. _Reason codes and errors:_ string-source-required.
+- `buildExactAnchors(source, ranges)` (line 12): Cuts exact byte ranges from a source and fingerprints each, refusing ranges that split a character. _Gives back:_ id, startByte, endByte, excerpt, excerptHash. _Reason codes and errors:_ bounded-source-ranges-required, valid-byte-range-required, range-splits-utf8-codepoint.
 - `residualPacketHash(packet)` (line 24): Residual packet hash (11 lines, pure calculation).
 - `verifyCertifiedFrontierResidual({ source, packet, coverageAuthority, currentCoverageContext, now })` (line 38): This verifier deliberately proves only exact source binding and independently certified coverage. It does NOT infer that a compressor preserved semantics. _Answers:_ FULL_CONTEXT_CROWN_REQUIRED, CERTIFIED_FRONTIER_RESIDUAL, INDEPENDENT_COVERAGE_AUTHORITY_PLUS_EXACT_SOURCE_BINDING. _Reason codes and errors:_ residual-packet-required, source-hash-mismatch, quality-and-obligation-hashes-required, bounded-evidence-required, candidate-required, unique-anchor-id-required, anchor-range-invalid (+10 more).
-- `crownResidualMessages({ packet, verification })` (line 93): _Reason codes and errors:_ verified-current-residual-required.
+- `crownResidualMessages({ packet, verification })` (line 93): Builds the short message sent to the Crown with only the verified excerpts and the candidate, refusing an unverified packet. _Reason codes and errors:_ verified-current-residual-required.
 - Inner helpers: `sha256`, `digest`, `plain`.
 
 ## [`src/crown-admission.mjs`](../../src/crown-admission.mjs)
@@ -35,8 +35,8 @@ Issues and verifies Crown admission receipts. **For:** admit a model to the Crow
 _43 lines · runs in the server or worker · tested by crown-durable-admission.test.mjs, infinite-opus-live-closure.test.mjs, infinite-opus-typingmind-live.test.mjs_
 
 - `CROWN_ADMISSION_SCHEMA` (line 3) = "uberbond.crown-admission-receipt.v1".
-- `issueCrownAdmissionReceipt(input)` (line 10): _Answers:_ CROWN_ADMISSION_REFUSED, CROWN_ADMISSION_RECEIPT_ISSUED, CURRENT_TASK_CLASS_CROWN. _Reason codes and errors:_ valid-expiry-required, source-dependency-hashes-required, evidence-references-required, observed-cost-microusd-required, crown-semantic-call-must-not-self-grant-side-effect-authority, provider-bill-observation-required, model-identity-verification-required (+5 more).
-- `verifyCrownAdmissionReceipt(receipt, { now, expected })` (line 32): Checks crown admission receipt. _Answers:_ CROWN_ADMISSION_INVALID, CROWN_ADMISSION_VALID. _Reason codes and errors:_ schema-mismatch, receipt-hash-required, receipt-hash-mismatch, crown-admission-expired, side-effect-authority-forbidden.
+- `issueCrownAdmissionReceipt(input)` (line 10): Issues a Crown receipt only if all identities, hashes, expiry, bill and proof flags are present; the flags are claims by the caller. _Answers:_ CROWN_ADMISSION_REFUSED, CROWN_ADMISSION_RECEIPT_ISSUED, CURRENT_TASK_CLASS_CROWN. _Reason codes and errors:_ valid-expiry-required, source-dependency-hashes-required, evidence-references-required, observed-cost-microusd-required, crown-semantic-call-must-not-self-grant-side-effect-authority, provider-bill-observation-required, model-identity-verification-required (+5 more).
+- `verifyCrownAdmissionReceipt(receipt, { now, expected })` (line 32): Rejects a receipt with a wrong hash, a past expiry, a mismatch with expected fields, or any side-effect right. _Answers:_ CROWN_ADMISSION_INVALID, CROWN_ADMISSION_VALID. _Reason codes and errors:_ schema-mismatch, receipt-hash-required, receipt-hash-mismatch, crown-admission-expired, side-effect-authority-forbidden.
 - Inner helpers: `hash`, `id`, `digest`, `iso`, `int`.
 
 ## [`src/crown-capitalization-audit.mjs`](../../src/crown-capitalization-audit.mjs)
@@ -45,7 +45,7 @@ Audits Crown capitalization. **For:** check Crown spend and reuse accounting.
 
 _13 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `auditCrownCapitalization({ crownCallReceipts, capitalAssets })` (line 1): _Answers:_ CAPITALIZATION_FAILURE, CAPITALIZATION_FAILURES_PRESENT, CROWN_CAPITALIZATION_CLOSED_FOR_OBSERVED_CALLS. _Reason codes and errors:_ receipt-and-capital-lists-required, crown-call-id-required, reusable-crown-structure-has-no-durable-capital-descendant.
+- `auditCrownCapitalization({ crownCallReceipts, capitalAssets })` (line 1): Lists paid Crown calls marked reusable that produced no saved reusable asset. _Answers:_ CAPITALIZATION_FAILURE, CAPITALIZATION_FAILURES_PRESENT, CROWN_CAPITALIZATION_CLOSED_FOR_OBSERVED_CALLS. _Reason codes and errors:_ receipt-and-capital-lists-required, crown-call-id-required, reusable-crown-structure-has-no-durable-capital-descendant.
 
 ## [`src/crown-closure.mjs`](../../src/crown-closure.mjs)
 
@@ -53,13 +53,13 @@ Bounded proof interpreter executing circuits and verifying certificates bound to
 
 _140 lines · runs from a command · tested by infinite-opus-kernel.test.mjs, proof-cut-multicast.test.mjs_
 
-- `semanticHash(value)` (line 7): _Uses:_ canonical.
-- `executeBoundedCircuit({ circuit, input, context, trustPins })` (line 31): Runs bounded circuit. _Gives back:_ ok, decision, certificate. _Reason codes and errors:_ bounded-policy-required, input-schema-drift, finite-distinct-domain-required, policy-state-bound-exceeded, non-exhaustive-policy, out-of-domain, untrusted-or-mutated-authority (+9 more). _Uses:_ canonical.
-- `verifyBoundedCertificate(args)` (line 52): Checks bounded certificate. _Answers:_ CERTIFICATE_CHECKED. _Reason codes and errors:_ forged-or-inapplicable-circuit-certificate, invalid-certificate.
+- `semanticHash(value)` (line 7): Fingerprints a value after writing it in one fixed form. _Uses:_ canonical.
+- `executeBoundedCircuit({ circuit, input, context, trustPins })` (line 31): Looks up a decision in a trusted table that must cover every possible input, and refuses changed, expired or outside inputs. _Gives back:_ ok, decision, certificate. _Reason codes and errors:_ bounded-policy-required, input-schema-drift, finite-distinct-domain-required, policy-state-bound-exceeded, non-exhaustive-policy, out-of-domain, untrusted-or-mutated-authority (+9 more). _Uses:_ canonical.
+- `verifyBoundedCertificate(args)` (line 52): Runs the table again and accepts only if the given certificate and decision are identical. _Answers:_ CERTIFICATE_CHECKED. _Reason codes and errors:_ forged-or-inapplicable-circuit-certificate, invalid-certificate.
 - `checkCrownClosure({ artifact, proof, authorities, trustPins, contract, context })` (line 62): Every material output field is named in the trusted contract. The only renderer is exact JSON; free prose and model-authored certificates cannot pass. _Answers:_ CROWN_CLOSURE_CHECKED. _Reason codes and errors:_ complete-material-claim-contract-required, material-claim-coverage-mismatch, bounded-proof-tree-required, unique-proof-node-ids-required, proof-cycle, unresolved-proof-leaf, invalid-leaf-authority (+19 more).
-- `renderAuthorizedJson(args)` (line 117): Renders authorized json. _Uses:_ canonical.
+- `renderAuthorizedJson(args)` (line 117): Returns the output as exact JSON only after every claim in it is proven from trusted records. _Uses:_ canonical.
 - `exactObligationKey(task)` (line 123): Full obligation identity is retained. No embedding/paraphrase equivalence. _Reason codes and errors:_ complete-typed-obligation-required.
-- `invalidatedDescendants(nodes, changedIds)` (line 128): _Gives back:_ affectedIds, recomputeFraction. _Reason codes and errors:_ unique-known-graph-identities-required, graph-dependency-missing.
+- `invalidatedDescendants(nodes, changedIds)` (line 128): Given changed items in a dependency graph, lists everything that depends on them. _Gives back:_ affectedIds, recomputeFraction. _Reason codes and errors:_ unique-known-graph-identities-required, graph-dependency-missing.
 - Passes on: { canonicalSemanticJson as canonical } from `./semantic-closure-kernel.mjs`.
 - Inner helpers: `same`, `id`, `hash`, `refused`, `current`.
 
@@ -71,8 +71,8 @@ _48 lines · runs in the server or worker · tested by crown-durable-admission.t
 
 - `DURABLE_CROWN_ADMISSION_SETTING` (line 3) = "infiniteOpusCrownAdmissionV1".
 - `DURABLE_CROWN_ATTEMPT_KEYS` (line 4) is a list: infinite_opus_crown_resume_20261002_r3, infinite_opus_crown_resume_20261001_r2, infinite_opus_crown_replacement_20261001_r1, infinite_opus_crown_autofinish_20261001_v7.
-- `resolveDurableCrownAdmission(store, { environmentReceipt, expected, now })` (line 13): Works out durable crown admission. _Answers:_ CROWN_STORE_REQUIRED, CURRENT_CROWN_ADMISSION_RESOLVED, CURRENT_CROWN_ADMISSION_NOT_FOUND, DURABLE_CANON, SEALED_ATTEMPT. _Uses:_ verifyCrownAdmissionReceipt.
-- `persistDurableCrownAdmission(store, receipt, { expected, sourceAttemptKey, now })` (line 34): Saves durable crown admission. _Answers:_ CROWN_ADMISSION_PERSIST_REFUSED, CROWN_ADMISSION_PERSISTED. _Uses:_ verifyCrownAdmissionReceipt. _Touches:_ the database (transaction).
+- `resolveDurableCrownAdmission(store, { environmentReceipt, expected, now })` (line 13): Finds a still-valid Crown receipt in the environment, then the database, then old completed attempts. _Answers:_ CROWN_STORE_REQUIRED, CURRENT_CROWN_ADMISSION_RESOLVED, CURRENT_CROWN_ADMISSION_NOT_FOUND, DURABLE_CANON, SEALED_ATTEMPT. _Uses:_ verifyCrownAdmissionReceipt.
+- `persistDurableCrownAdmission(store, receipt, { expected, sourceAttemptKey, now })` (line 34): Saves a receipt to the database only after it verifies. _Answers:_ CROWN_ADMISSION_PERSIST_REFUSED, CROWN_ADMISSION_PERSISTED. _Uses:_ verifyCrownAdmissionReceipt. _Touches:_ the database (transaction).
 - Inner helpers: `readSettings`.
 
 ## [`src/crown-model-identity.mjs`](../../src/crown-model-identity.mjs)
@@ -92,8 +92,8 @@ Validates and applies Crown semantic patches with ops ACCEPT, REJECT, PATCH, ADD
 _19 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
 - `CROWN_PATCH_OPS` (line 1) is a list: ACCEPT, REJECT, PATCH, ADD, DELETE, BOUNDARY, INVALIDATOR, TEST, ABSTAIN, ESCALATE.
-- `validateCrownSemanticPatch(patch)` (line 2): Checks crown semantic patch. _Answers:_ CROWN_PATCH_REFUSED, CROWN_PATCH_ADMITTED. _Reason codes and errors:_ unsupported-crown-patch-op, bounded-target-required, bounded-payload-required, patch-payload-required, verdict-op-must-not-regenerate-stable-artifact.
-- `applyCrownSemanticPatch(document, patch)` (line 11): Applies crown semantic patch. _Gives back:_ document, materialized.
+- `validateCrownSemanticPatch(patch)` (line 2): Accepts only listed edit operations on a short target, and refuses content on verdict-only operations. _Answers:_ CROWN_PATCH_REFUSED, CROWN_PATCH_ADMITTED. _Reason codes and errors:_ unsupported-crown-patch-op, bounded-target-required, bounded-payload-required, patch-payload-required, verdict-op-must-not-regenerate-stable-artifact.
+- `applyCrownSemanticPatch(document, patch)` (line 11): Applies a patch, add or delete to a copy of the document. _Gives back:_ document, materialized.
 
 ## [`src/crown-owner-resume-authority.mjs`](../../src/crown-owner-resume-authority.mjs)
 
@@ -107,7 +107,7 @@ _37 lines · runs in the server or worker · tested by crown-owner-resume-author
 - `CROWN_OWNER_RESUME_MAX_TOTAL_EVALUATION_MICROUSD` (line 6) = 450000.
 - `CROWN_OWNER_RESUME_MAX_REMAINING_PAID_CALLS` (line 7) = 2.
 - `CROWN_OWNER_RESUME_EVIDENCE_REF` (line 8) = "owner-approved-two-missing-crown-edges-r3".
-- `compileCrownOwnerResumeAuthority(input, { now, ttlMs })` (line 10): Builds crown owner resume authority. _Answers:_ EXPLICIT_OWNER_APPROVAL_REQUIRED, EXACT_CONFIRMATION_REQUIRED, EXACT_0_30_USD_INCREMENTAL_CAP_REQUIRED, AUTHORITY_TTL_REFUSED, COMPILED_AUTHORITY_INVALID, EXACT_TWO_EDGE_RESUME_AUTHORITY_COMPILED. _Reason codes and errors:_ resume-existing-sealed-general-crown-evaluation. _Uses:_ validCrownResumeAuthority.
+- `compileCrownOwnerResumeAuthority(input, { now, ttlMs })` (line 10): Turns an exact owner confirmation and a 0.30 dollar cap into a short permission to resume two missing calls. _Answers:_ EXPLICIT_OWNER_APPROVAL_REQUIRED, EXACT_CONFIRMATION_REQUIRED, EXACT_0_30_USD_INCREMENTAL_CAP_REQUIRED, AUTHORITY_TTL_REFUSED, COMPILED_AUTHORITY_INVALID, EXACT_TWO_EDGE_RESUME_AUTHORITY_COMPILED. _Reason codes and errors:_ resume-existing-sealed-general-crown-evaluation. _Uses:_ validCrownResumeAuthority.
 
 ## [`src/crown-replacement-authority.mjs`](../../src/crown-replacement-authority.mjs)
 
@@ -131,7 +131,7 @@ _92 lines · runs in the server or worker · tested by crown-interrupted-recover
 - `crownResumeKeys(a)` (line 8): In code: `a?.attemptKey===INTERRUPTED_RESUME_KEY?{attemptKey:INTERRUPTED_RESUME_KEY,sourceKey:RESUME_KEY}:{attemptKey:RESUME_KEY,sourceKey:SOURCE_KEY}`
 - `validCrownResumeAuthority(a, now)` (line 12): Valid crown resume authority (8 lines, pure calculation).
 - `recoverInterruptedCrownCheckpoint(state, { key, originalState })` (line 22): Prepare only the exact two missing edges. This function creates no authority and requires either an exact bill or a full-reserve UNKNOWN-charge quarantine before opening sealed payloads. _Answers:_ RECONCILED_BILL_ONLY_NO_RETAINED_ANSWER, UNKNOWN_CHARGE_MAX_RESERVE_QUARANTINED. _Reason codes and errors:_ exact-interrupted-failure-required, fully-reconciled-or-max-reserved-interrupted-billing-required, fully-reconciled-interrupted-billing-required, interrupted-billing-identity-drift, interrupted-spend-total-drift, exact-three-answer-checkpoint-required, interrupted-answer-trust-pin-refused (+1 more). _Uses:_ openCrownCheckpoint, verifyCrownProviderModel.
-- `recoverCrownResumeCheckpoint(state, { key })` (line 69): Recovers crown resume checkpoint. _Gives back:_ tasks, answers, calls, taskCommitment, inheritedSpendUsd, custodianGenerationId. _Reason codes and errors:_ exact-paid-failure-required, fully-reconciled-prior-billing-required, exact-prior-generations-required, exact-partial-checkpoint-required, sealed-task-commitment-drift, prior-answer-trust-pin-refused. _Uses:_ openCrownCheckpoint, verifyCrownProviderModel.
+- `recoverCrownResumeCheckpoint(state, { key })` (line 69): Reopens one specific failed contest, checking its known call numbers, costs and encrypted content, and returns what was already answered. _Gives back:_ tasks, answers, calls, taskCommitment, inheritedSpendUsd, custodianGenerationId. _Reason codes and errors:_ exact-paid-failure-required, fully-reconciled-prior-billing-required, exact-prior-generations-required, exact-partial-checkpoint-required, sealed-task-commitment-drift, prior-answer-trust-pin-refused. _Uses:_ openCrownCheckpoint, verifyCrownProviderModel.
 - Inner helpers: `hash`.
 
 ## [`src/crown-sealed-checkpoint.mjs`](../../src/crown-sealed-checkpoint.mjs)
@@ -140,8 +140,8 @@ Seals and opens Crown checkpoints. **For:** protect Crown intermediate state.
 
 _15 lines · runs in the server or worker · tested by crown-interrupted-resume.test.mjs, crown-pinned-sealed-recovery.test.mjs, crown-resume-checkpoint.test.mjs +2_
 
-- `sealCrownCheckpoint(payload, { key, binding })` (line 3): Seals crown checkpoint. _Gives back:_ schemaVersion, binding, iv, tag, ciphertext. _Reason codes and errors:_ sealed-checkpoint-binding-required, sealed-checkpoint-size-refused, aes-256-gcm, private-sealed-checkpoint-key-required.
-- `openCrownCheckpoint(receipt, { key, binding })` (line 10): _Reason codes and errors:_ sealed-checkpoint-binding-mismatch, aes-256-gcm, private-sealed-checkpoint-key-required.
+- `sealCrownCheckpoint(payload, { key, binding })` (line 3): Encrypts contest data (AES-256-GCM) bound to a name, refusing keys shorter than 32 characters. _Gives back:_ schemaVersion, binding, iv, tag, ciphertext. _Reason codes and errors:_ sealed-checkpoint-binding-required, sealed-checkpoint-size-refused, aes-256-gcm, private-sealed-checkpoint-key-required.
+- `openCrownCheckpoint(receipt, { key, binding })` (line 10): Decrypts that data only with the same key and the same name. _Reason codes and errors:_ sealed-checkpoint-binding-mismatch, aes-256-gcm, private-sealed-checkpoint-key-required.
 - Inner helpers: `derive`.
 
 ## [`src/crown-succession.mjs`](../../src/crown-succession.mjs)
@@ -150,8 +150,8 @@ Plans and applies Crown succession. **For:** move Crown seat to a stronger model
 
 _12 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `planCrownSuccession({ currentRoles, marketCandidates, trigger, compiledCapital })` (line 1): Plans crown succession. _Answers:_ SUCCESSION_TRIGGER_REFUSED, VALID_FOR_CURRENT_TYPED_SCOPE, REVALIDATE_IF_ROLE_CROWN_CHANGES, SUCCESSION_TOURNAMENT_REQUIRED, NO_VERIFIED_CHALLENGER, EVIDENCE_WIN_ONLY, KEEP_PREVIOUS_ROLE_UNTIL_NEW_ADMISSION_VALID.
-- `applySuccession({ currentRoles, tournamentRoles, admissionReceipts })` (line 8): Applies succession. _Answers:_ CROWN_SUCCESSION_APPLIED, NO_ADMITTED_CHANGE.
+- `planCrownSuccession({ currentRoles, marketCandidates, trigger, compiledCapital })` (line 1): For an allowed reason such as a new model or price change, says whether verified challengers require a new contest. _Answers:_ SUCCESSION_TRIGGER_REFUSED, VALID_FOR_CURRENT_TYPED_SCOPE, REVALIDATE_IF_ROLE_CROWN_CHANGES, SUCCESSION_TOURNAMENT_REQUIRED, NO_VERIFIED_CHALLENGER, EVIDENCE_WIN_ONLY, KEEP_PREVIOUS_ROLE_UNTIL_NEW_ADMISSION_VALID.
+- `applySuccession({ currentRoles, tournamentRoles, admissionReceipts })` (line 8): Changes a role's model only when an admission receipt exists for that exact winner. _Answers:_ CROWN_SUCCESSION_APPLIED, NO_ADMITTED_CHANGE.
 
 ## [`src/crown-tournament.mjs`](../../src/crown-tournament.mjs)
 
@@ -159,8 +159,8 @@ Compiles and adjudicates Crown tournaments. **For:** compare candidate Crown mod
 
 _33 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `compileCrownTournament({ candidateSnapshotHash, hiddenTasks, candidates, budgetAuthorizationRef })` (line 4): Builds crown tournament. _Answers:_ TOURNAMENT_INPUT_REFUSED, TOURNAMENT_TASK_OR_CANDIDATE_CONTRACT_REFUSED, TOURNAMENT_READY_AUTHORIZED, TOURNAMENT_READY_AWAITING_PAID_AUTHORIZATION.
-- `adjudicateCrownTournament({ plan, observations })` (line 12): Decides crown tournament. _Answers:_ TOURNAMENT_PLAN_INTEGRITY_FAILED, TASK_CLASS_CROWN_CANDIDATE_EVIDENCE_READY, NO_ROLE_HAS_SUFFICIENT_EVIDENCE.
+- `compileCrownTournament({ candidateSnapshotHash, hiddenTasks, candidates, budgetAuthorizationRef })` (line 4): Checks hidden tasks and candidate models and builds a hashed contest plan. _Answers:_ TOURNAMENT_INPUT_REFUSED, TOURNAMENT_TASK_OR_CANDIDATE_CONTRACT_REFUSED, TOURNAMENT_READY_AUTHORIZED, TOURNAMENT_READY_AWAITING_PAID_AUTHORIZATION.
+- `adjudicateCrownTournament({ plan, observations })` (line 12): Checks the plan's hash and the observations, then ranks models per role by average score and then cost, for roles with at least two tasks. _Answers:_ TOURNAMENT_PLAN_INTEGRITY_FAILED, TASK_CLASS_CROWN_CANDIDATE_EVIDENCE_READY, NO_ROLE_HAS_SUFFICIENT_EVIDENCE.
 - Inner helpers: `hash`.
 
 ## [`scripts/frontier-model-team-doctor.mjs`](../../scripts/frontier-model-team-doctor.mjs)
@@ -186,7 +186,7 @@ Crown auto-finish: conservative token bounds, persists identity before billing r
 
 _404 lines · runs in the server or worker · tested by crown-financial-replacement.test.mjs, crown-interrupted-resume.test.mjs, crown-resume-checkpoint.test.mjs +1_
 
-- `runCrownAutoFinish({ store, apiKey, paidAuthorization, mainSha, checkpointKey, replacementAuthorization, resumeAuthorization })` (line 155): Runs crown auto finish. _Answers:_ AUTOFINISH_INPUT_MISSING, EXPLICIT_MISSING_EDGE_RESUME_AUTHORITY_REQUIRED, EXPLICIT_REPLACEMENT_AUTHORITY_REQUIRED, AUTOFINISH_V7_PRIOR_STATE_REFUSED, COMPLETE, EXPLICIT_PAID_RUNTIME_AUTHORITY_REQUIRED, PRIVATE_SEALED_CHECKPOINT_KEY_REQUIRED (+16 more). _Reason codes and errors:_ exact-v6-parameter-routing-refusal-required, prior-quarantine-integrity-drift, prior-billing-reconciliation-drift, sealed-call-06264df855de7eedeb12982dfad2909db0cdcfb0, exact-two-missing-edges-only, replacement-authority-expired, resume-authority-expired (+32 more). _Uses:_ crownResumeKeys, validCrownResumeAuthority, recoverCrownResumeCheckpoint, recoverInterruptedCrownCheckpoint, reconcileOriginalCrownFinancialState, validReplacementAuthority, verifyCrownProviderModel (+5 more). _Touches:_ the network; the database (transaction).
+- `runCrownAutoFinish({ store, apiKey, paidAuthorization, mainSha, checkpointKey, replacementAuthorization, resumeAuthorization })` (line 155): Runs the paid two-task contest between Opus and Sol with cost limits and encrypted storage; it refuses unless a specific earlier failed state exists. _Answers:_ AUTOFINISH_INPUT_MISSING, EXPLICIT_MISSING_EDGE_RESUME_AUTHORITY_REQUIRED, EXPLICIT_REPLACEMENT_AUTHORITY_REQUIRED, AUTOFINISH_V7_PRIOR_STATE_REFUSED, COMPLETE, EXPLICIT_PAID_RUNTIME_AUTHORITY_REQUIRED, PRIVATE_SEALED_CHECKPOINT_KEY_REQUIRED (+16 more). _Reason codes and errors:_ exact-v6-parameter-routing-refusal-required, prior-quarantine-integrity-drift, prior-billing-reconciliation-drift, sealed-call-06264df855de7eedeb12982dfad2909db0cdcfb0, exact-two-missing-edges-only, replacement-authority-expired, resume-authority-expired (+32 more). _Uses:_ crownResumeKeys, validCrownResumeAuthority, recoverCrownResumeCheckpoint, recoverInterruptedCrownCheckpoint, reconcileOriginalCrownFinancialState, validReplacementAuthority, verifyCrownProviderModel (+5 more). _Touches:_ the network; the database (transaction).
 - Inner helpers: `h`, `sleep`, `parseJson`, `content`, `callUpperBoundUsd`, `getState`, `writeState`, `generation`, `call`, `taskResponseFormat`, `gradeResponseFormat`, `taskGenerationMessages`, `evaluationMessages`, `currentPaidAuthority`.
 
 ## [`scripts/infinite-opus-crown-financial-recovery.mjs`](../../scripts/infinite-opus-crown-financial-recovery.mjs)
@@ -200,8 +200,8 @@ _80 lines · runs in the server or worker · tested by crown-financial-replaceme
 - `ORIGINAL_CALL` (line 6) = "sealed-call-06264df855de7eedeb12982dfad2909db0cdcfb0".
 - `ORIGINAL_GENERATION` (line 7) = "gen-1790807964-m6HWX42a5VtncUFVBpL1".
 - `UNDISPATCHED` (line 8) is a list: sealed-call-f66120a25e6c3904971db18c18be096b48457d23, sealed-call-1e9d0e3549707791fe40af7a15be2e84b76c8bec, sealed-call-60225eada977cb91f4c1d44960138ad0c31e7e12.
-- `validateOriginalGeneration(d)` (line 13): Checks original generation. _Reason codes and errors:_ original-provider-bill-mismatch. _Uses:_ verifyCrownProviderModel.
-- `reconcileOriginalCrownFinancialState({ store, generationMetadata })` (line 23): Reconciles original crown financial state. _Answers:_ RECONCILED_INVALID_TOURNAMENT_EVIDENCE, FORENSIC_SINGLE_DISPATCH_WINDOW, OBSERVED_PROVIDER_COST. _Reason codes and errors:_ contradictory-financial-recovery, exact-historical-claim-required, exact-original-dispatched-reservation-required, undispatched-reservation-proof-required. _Uses:_ settleCognitionCall, releaseUndispatchedCognition. _Touches:_ the database (transaction).
+- `validateOriginalGeneration(d)` (line 13): Accepts only the provider record of one specific old call with its exact cost and token counts. _Reason codes and errors:_ original-provider-bill-mismatch. _Uses:_ verifyCrownProviderModel.
+- `reconcileOriginalCrownFinancialState({ store, generationMetadata })` (line 23): Settles that old call in the money ledger and releases three reservations that were never sent, once. _Answers:_ RECONCILED_INVALID_TOURNAMENT_EVIDENCE, FORENSIC_SINGLE_DISPATCH_WINDOW, OBSERVED_PROVIDER_COST. _Reason codes and errors:_ contradictory-financial-recovery, exact-historical-claim-required, exact-original-dispatched-reservation-required, undispatched-reservation-proof-required. _Uses:_ settleCognitionCall, releaseUndispatchedCognition. _Touches:_ the database (transaction).
 
 ## [`scripts/infinite-opus-crown-interrupted-recovery.mjs`](../../scripts/infinite-opus-crown-interrupted-recovery.mjs)
 
@@ -217,7 +217,7 @@ Zero-spend diagnostic reading bounded Crown recovery metadata without sealed pay
 
 _57 lines · runs in the server or worker · tested by infinite-opus-crown-recovery-diagnostic.test.mjs_
 
-- `readCrownRecoveryMetadata(store)` (line 21): Reads crown recovery metadata. _Answers:_ NOT_PRESENT, VERIFIED_ENCRYPTED_PARTIAL_CHECKPOINT, ENCRYPTED_CHECKPOINT_NOT_VERIFIED, VERIFIED_ENCRYPTED_CONTINUATION_CHECKPOINT, CONTINUATION_CHECKPOINT_NOT_VERIFIED, READ_ONLY_CROWN_RECOVERY. _Reason codes and errors:_ checkpoint-refused, answer-refused. _Uses:_ recoverCrownResumeCheckpoint, openCrownCheckpoint, verifyCrownProviderModel. _Touches:_ the database (transaction); settings (TOKEN_ENCRYPTION_KEY).
+- `readCrownRecoveryMetadata(store)` (line 21): Reads stored Crown states and returns only safe fields and counts, without decrypted content or secrets. _Answers:_ NOT_PRESENT, VERIFIED_ENCRYPTED_PARTIAL_CHECKPOINT, ENCRYPTED_CHECKPOINT_NOT_VERIFIED, VERIFIED_ENCRYPTED_CONTINUATION_CHECKPOINT, CONTINUATION_CHECKPOINT_NOT_VERIFIED, READ_ONLY_CROWN_RECOVERY. _Reason codes and errors:_ checkpoint-refused, answer-refused. _Uses:_ recoverCrownResumeCheckpoint, openCrownCheckpoint, verifyCrownProviderModel. _Touches:_ the database (transaction); settings (TOKEN_ENCRYPTION_KEY).
 - Inner helpers: `atom`, `metadata`.
 
 ## [`scripts/infinite-opus-crown-tournament-adjudicate.mjs`](../../scripts/infinite-opus-crown-tournament-adjudicate.mjs)

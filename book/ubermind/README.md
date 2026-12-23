@@ -14,7 +14,7 @@ Three layers grew here. The constitutions V4 to V10 and the "Omega" cards say ho
 
 ## What is true today
 
-Most of this chapter is documents. Few modules are started by anything. Two startup-size tests and one skill test fail on main, because the always-loaded instructions grew past their own limit. The lens cards were never tested for whether they improve an answer.
+Most of this chapter is documents. The one part that acts on your own questions is a Claude Code hook, and it stays silent until a private vault is built (see [deep.md](deep.md)). Few modules are started by anything. Two startup-size tests and one skill test fail on main, because the always-loaded instructions grew past their own limit. The lens cards were never tested for whether they improve an answer.
 
 ## What is left
 
@@ -32,13 +32,14 @@ Freeze new doctrine. Run a blind comparison of twenty real questions, answered w
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: ubermind-55-agent-mesh-total-cost.mjs … ubermind-w40-evidence-first-task-compiler.mjs | 8.6k |
-| [code-2.md](code-2.md) | every function explained: ubermind-w41-proof-constrained-route-auction.mjs … ubermind-v6-continuity-gate.yml | 4.4k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.4k |
+| [code-1.md](code-1.md) | every function explained: ubermind-55-agent-mesh-total-cost.mjs … ubermind-w40-evidence-first-task-compiler.mjs | 8.9k |
+| [code-2.md](code-2.md) | every function explained: ubermind-w41-proof-constrained-route-auction.mjs … ubermind-v6-continuity-gate.yml | 4.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.4k |
 | [papers-1.md](papers-1.md) | the documents | 5.6k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 111 functions and constants, 81 are explained in words, 15 only by facts read from the code (what they answer, refuse and touch) and 15 only by name, so open the source for those.
+Of 111 functions and constants, 111 are explained in words.
 
 ## Connections
 

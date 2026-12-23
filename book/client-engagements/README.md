@@ -14,7 +14,7 @@ Documents for each case, plus one module. `contra-collection-readiness.mjs` says
 
 ## What is true today
 
-The Contra project is a draft. No client has signed or paid.
+The Contra project is a draft. No client has signed or paid. One website proof must be checked again before use. These papers name real companies in a public repository. See [deep.md](deep.md).
 
 ## What is left
 
@@ -32,12 +32,13 @@ Log in to Contra and confirm that a payout reaches your bank. It is a step of th
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 800 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
+| [code-1.md](code-1.md) | every function explained | 900 |
 | [tests-1.md](tests-1.md) | what the tests promise | 500 |
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 5 functions and constants, 2 are explained in words, 3 only by facts read from the code (what they answer, refuse and touch).
+Of 5 functions and constants, 5 are explained in words.
 
 ## Connections
 

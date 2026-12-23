@@ -1,0 +1,10 @@
+# src/nullstar-cognitive-tasks.mjs
+generatePlanningTask: Builds a hidden dependency graph and asks for the longest chain.
+generateScienceTask: Hides a rule and asks for the test case that would rule out the most other rules.
+generateCausalityTask: Gives observations that fit two causal shapes, which only an intervention can separate.
+generateToolUseTask: Asks for the right tool, or at higher levels two tools in order.
+generateResearchTask: Gives conflicting sources where the popular claim is wrong and the primary one is right.
+generateInventionTask: Asks for a quantity that no basic operation gives, so it must be composed.
+generateForecastingTask: Asks for the next number of a series.
+# src/nullstar-omega-bottleneck.mjs
+normalizeBottleneck: Refuses a bottleneck without symptom, competing causes, a deciding test and a cost.

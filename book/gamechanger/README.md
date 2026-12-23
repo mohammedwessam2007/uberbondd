@@ -14,7 +14,7 @@ Being early is an advantage only if you notice early. Gamechanger was meant to w
 
 ## What is true today
 
-The parts are tested and two are reachable from the server. It has not run day after day, so there is no record of it catching something early.
+The parts are tested. An hourly GitHub workflow is set up to run it, but the results are not committed, the one saved collection is empty (every read failed), and nothing tells a person (see [deep.md](deep.md)). There is no record of it catching something early.
 
 ## What is left
 
@@ -28,12 +28,13 @@ The quick version is one scheduled task that searches a short list of topics and
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 4.6k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 5.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.1k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 57 functions and constants, 20 are explained in words, 34 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+Of 57 functions and constants, 57 are explained in words.
 
 ## Connections
 

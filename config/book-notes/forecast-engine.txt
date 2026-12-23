@@ -1,0 +1,12 @@
+# src/reality-calibration-ledger.mjs
+> Records forecasts with a hash seal, scores them against the outcome, and separates a good decision from a lucky result. The seal has no secret, and the calibration bands cannot show overconfidence.
+recordForecast: Stores a claim, probabilities, an evidence cut-off, a method and assumptions, with a SHA-256 seal over them. The time and cut-off come from the caller, so back-dating is accepted.
+scoreForecast: Refuses a forecast whose seal no longer matches (FORECAST_TAMPERED), an outcome at or before the cut-off, or an outcome not in the list. Otherwise returns the Brier score, the sum of squared errors.
+decisionQuality: Judges the decision apart from the result. It says well made only when no available evidence was missed (a text match against the assumptions) and more than one alternative was weighed.
+calibrationSummary: Groups scored forecasts into bands by the probability given to the outcome that happened. It counts a hit when that probability is above zero and the score is under 0.5, so each band is 0 or 1 for yes/no forecasts and overconfidence never shows.
+# src/value-of-information-governor.mjs
+> Decides whether one more observation is worth making before acting.
+evaluateValueOfInformation: Answers observe, defer, act now or abstain. It recommends observing only if the observation can change the decision, tells the options apart, fits the budget and has a net value above waiting.
+# scripts/value-of-information-doctor.mjs
+> A health check that runs one made-up case through the governor.
+runValueOfInformationDoctor: Runs one synthetic case and reports the result with a zero-effect ledger. It tests the shape of the output, not real decisions.

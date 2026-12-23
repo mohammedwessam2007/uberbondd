@@ -4,6 +4,7 @@
 
 Standing documents first, then dated ones, newest first. A dated paper describes its own day. [Back to the chapter](README.md).
 
+- [`config/book-notes/neu205.txt`](../../config/book-notes/neu205.txt): Hand-written sentences for the book chapter neu205: what each file and function does. The code pages are built from it.
 - [`docs/neu205/CLAUDE_CODE_PUBLIC_RESUME.md`](../../docs/neu205/CLAUDE_CODE_PUBLIC_RESUME.md): Public source-only Claude Code recovery guide for NEU205 ONE study tool: branch, draft PR #1605, exclusions of private material.
 - [`neu205-one/android/app/src/main/assets/third-party-licenses/llama.cpp.txt`](../../neu205-one/android/app/src/main/assets/third-party-licenses/llama.cpp.txt): MIT License.
 - [`neu205-one/android/app/src/main/cpp/CMakeLists.txt`](../../neu205-one/android/app/src/main/cpp/CMakeLists.txt): Cmake_minimum_required(VERSION 3.22).

@@ -10,11 +10,11 @@ One channel is a risk. Spread the effort, and give more only to a channel that h
 
 ## How it works
 
-`distribution-channel.mjs` ranks only channels with cleared payments behind them. `distribution-concentration.mjs` limits any one channel to half. `lawful-channel-router.mjs` finds another way when email is not allowed. `partner-multiplier.mjs` estimates how many clients a partner could bring. `agent-native-commerce.mjs` describes your offers so that other agents could buy them.
+`distribution-channel.mjs` ranks only channels with cleared payments behind them. `distribution-concentration.mjs` holds one number: no channel above half. `lawful-channel-router.mjs` finds another way when email is not allowed, and only warns about that limit. `partner-multiplier.mjs` ranks partners from the client lists you give it. `agent-native-commerce.mjs` builds a command list for other agents; only a check script uses it.
 
 ## What is true today
 
-There are no cleared payments, so the ranking is empty by design.
+There are no cleared payments, so the ranking is empty by design. The one path you can use now is the printed page with a code (`npm run outreach:bridge-letters`). See [deep.md](deep.md).
 
 ## What is left
 
@@ -32,12 +32,14 @@ Wait for the first two or three sales. Until then the choice is simple: one offe
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: agent-native-commerce.mjs … consent-bridge-attribute.mjs | 8.9k |
+| [code-2.md](code-2.md) | every function explained: consent-bridge-letters.mjs … consent-bridge-plan.mjs | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.5k |
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 45 are explained in words, 47 only by facts read from the code (what they answer, refuse and touch).
+Of 92 functions and constants, 92 are explained in words.
 
 ## Connections
 
@@ -70,5 +72,5 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **social-publication-schedule-contract.mjs** (code-1): Compiles social publication schedules and due publication commands under omnichannel contracts.
 - **voice-telephony-contract.mjs** (code-1): Provider-neutral voice/telephony contract: normalizes and dedupes call events, folds call lifecycle, plans missed-call recovery, validates provider adapters; unconfigured default adapter.
 - ○ **consent-bridge-attribute.mjs** (code-1): Read-only CLI matching website lead exports to printed consent-bridge invitation codes and printing per-channel counts.
-- ○ **consent-bridge-letters.mjs** (code-1): Founder-run CLI crawling prospects' public pages, keeping verifiable findings, issuing invitation codes and writing printable letter HTML; sends nothing.
-- ○ **consent-bridge-plan.mjs** (code-1): Plans a first-touch cohort: recipient eligibility, lawful channel routing, and invitation codes to an external ledger.
+- ○ **consent-bridge-letters.mjs** (code-2): Founder-run CLI crawling prospects' public pages, keeping verifiable findings, issuing invitation codes and writing printable letter HTML; sends nothing.
+- ○ **consent-bridge-plan.mjs** (code-2): Plans a first-touch cohort: recipient eligibility, lawful channel routing, and invitation codes to an external ledger.

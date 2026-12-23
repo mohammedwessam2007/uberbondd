@@ -1,0 +1,62 @@
+# open router/51_OPENROUTER_JEV_GOVERNED_ADAPTER_2026-09-30.mjs
+createOpenRouterJevGovernedAdapter: Older copy of the adapter in src. It checks the key's limit, asks Jev through OpenRouter and checks the key again. Nothing imports this copy.
+# ops/sovereign/complete-live-jev-activation.sh
+ensure_env_value: Sets one line in the host settings file, replacing or adding it.
+rollback_enable: If activation did not finish, turns Jev off again and restarts the services.
+# ops/sovereign/install-uberlit.sh
+ensure_env_default: Adds one setting only when it is missing.
+# src/jev-calibration-vault.mjs
+recordJevCalibrationObservation: Stores one comparison of Jev's answers with what the strong model then did to the draft, without any text.
+summarizeJevCalibration: Counts drafts accepted, patched and rewritten. It never allows promotion.
+readJevCalibrationSummary: Reads the stored comparisons and returns those counts.
+# src/jev-governed-runtime-service.mjs
+createGovernedJevRuntimeService: Builds a Jev caller that needs a key, a paid authorization and a current price, and caps one decision at a tenth of a cent.
+# src/jev-promotion-foundry.mjs
+compileJevPromotionCandidates: Finds question types with at least 100 outcomes over a day and no strong model changes, as candidates for later certification.
+readJevPromotionFoundry: Runs that search on the stored comparisons.
+# src/native-jev-page-fault.mjs
+compileNativeJevPageFaultPlan: Prepares questions about an unsolved task using hashes and flags, without the task text. It sends nothing.
+# src/openrouter-jev-governed-adapter.mjs
+createOpenRouterJevGovernedAdapter: Checks the OpenRouter key's limit, sends the questions to Jev 1.13 and accepts the answer only with cost and model version.
+# src/oracle-free-host-admission.mjs
+compileOracleFreeHostAdmission: Admits a free Oracle ARM server only with fresh owner evidence, the right size, a Tailscale address and a healthy service.
+# src/semantic-shadow-ledger.mjs
+recordSemanticShadowObservation: Appends what Jev answered to a local file, without the input text.
+recordSemanticOutcome: Appends later whether that answer was right.
+summarizeSemanticCalibration: Works out accuracy and how well confidence matched it.
+# ops/sovereign/store-typesafe-key-interactive.sh
+restore_tty: Turns typed text visibility back on.
+# src/uberlit-runtime-doctor.mjs
+diagnoseUberLitRuntime: Says healthy only when the running release, commit, worker heartbeat and newest work receipt agree and are fresh.
+# src/uberlit-runtime.mjs
+compileUberLitRelease: Describes a release: commit, build command, start command and health path.
+verifyUberLitReleaseManifest: Checks that description has not changed.
+stageUberLitRelease: Unpacks the code of that commit into its own folder.
+verifyStagedUberLitRelease: Checks the folder still matches the commit's files.
+buildUberLitRelease: Runs the build command and writes a build receipt.
+verifyUberLitBuild: Checks the build receipt.
+readUberLitPointer: Reads which release is current.
+readUberLitProcess: Reads the recorded process and whether it is running.
+waitForUberLitHealth: Asks the local health route until it answers or time runs out.
+startUberLitRelease: Starts a built release as a background process with only allowed settings.
+stopUberLitProcess: Asks the process to stop, then forces it.
+promoteUberLitRelease: Stops the old release, starts the new one and returns to the old one if health fails.
+rollbackUberLitRelease: Goes back to the previous release.
+# src/uberlit-typesafe-secret.mjs
+readUberLitTypeSafeKey: Reads the TypeSafe key from the environment or an owner only file.
+inspectUberLitTypeSafeKey: Says whether a key exists and shows a short fingerprint, never the key.
+storeUberLitTypeSafeKey: Saves the key in a file only its owner can read.
+clearUberLitTypeSafeKey: Deletes that file.
+# src/uberlit-worker-liveness.mjs
+assessUberLitWorkerLiveness: Says whether the worker is dead, starting, stuck or producing fresh receipts, and whether to restart it.
+buildUberLitWorkerLivenessReceipt: Writes that judgement with process and release details.
+# scripts/infinite-opus-jev-live-canary.mjs
+runGovernedJevLiveCanary: Makes one paid test call to Jev with made-up data, once per store, and never retries.
+# scripts/infinite-opus-jev-pagefault-triage.mjs
+runPendingNativeJevTriage: Sends up to 16 unsolved tasks to Jev within half a cent. Jev only suggests; every task stays unsolved.
+# scripts/jev-scaled-preflight-doctor.mjs
+runJevScaledPreflightDoctor: Checks on made-up data that 512 identical questions become one. No model call.
+# scripts/jev-shared-state-tensor-doctor.mjs
+runJevTensorStartupDoctor: Checks on made-up data that 200 identical questions become one. No model call.
+# scripts/jev-tensor-provider-metadata-readback.mjs
+readJevTensorProviderBilling: Asks OpenRouter for the billing record of the earlier test call and compares the cost. No model call.

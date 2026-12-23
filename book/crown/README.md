@@ -10,11 +10,11 @@ If one model is the final judge, you must know it is really that model, and you 
 
 ## How it works
 
-`crown-model-identity.mjs` pins the exact version. `crown-resume-checkpoint.mjs` recovers an interrupted paid answer and asks only for the missing part. `crown-closure.mjs` checks that an answer covers every obligation. `crown-tournament.mjs` and the succession rules decide who gets the seat next.
+`crown-model-identity.mjs` pins the exact version. `crown-resume-checkpoint.mjs` recovers an interrupted paid answer and asks only for the missing part. `crown-closure.mjs` can check that an answer covers every obligation, but only an older runtime that the server does not import uses that check. `crown-tournament.mjs` and the succession rules decide who gets the seat next.
 
 ## What is true today
 
-Well built and almost entirely reachable from the server. Two of its replacement tests fail on main. It has made almost no real calls.
+Mostly reachable from the server. No model holds a proven Crown seat, and the contest cannot start on a clean system (see [deep.md](deep.md)). Two of its replacement tests fail on main because their fixed October 2026 date has passed. It has made very few real calls.
 
 ## What is left
 
@@ -28,12 +28,13 @@ Nothing, unless you start paying per call again. Then the resume logic is the pa
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained | 6.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 62 functions and constants, 33 are explained in words, 29 only by facts read from the code (what they answer, refuse and touch).
+Of 62 functions and constants, 62 are explained in words.
 
 ## Connections
 

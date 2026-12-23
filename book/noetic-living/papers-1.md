@@ -5,6 +5,7 @@
 Standing documents first, then dated ones, newest first. A dated paper describes its own day. [Back to the chapter](README.md).
 
 - [`.claude/skills/ubermind-living/SKILL.md`](../../.claude/skills/ubermind-living/SKILL.md): UberMind living ledger.
+- [`config/book-notes/noetic-living.txt`](../../config/book-notes/noetic-living.txt): Hand-written sentences for the book chapter noetic-living: what each file and function does. The code pages are built from it.
 - [`docs/ubermind-noetic/ARCHITECTURE.md`](../../docs/ubermind-noetic/ARCHITECTURE.md): Noetic architecture.
 - [`docs/ubermind-noetic/DESIGN_TOURNAMENT.md`](../../docs/ubermind-noetic/DESIGN_TOURNAMENT.md): Noetic Singularity — design tournament.
 - [`docs/ubermind-noetic/KNOWN_LIMITATIONS.md`](../../docs/ubermind-noetic/KNOWN_LIMITATIONS.md): Known limitations (stated, not hidden).

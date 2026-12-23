@@ -1,0 +1,71 @@
+# src/agent-native-commerce.mjs
+> Describes an offer as commands another agent could call, with scopes and spend limits; only a check script uses it.
+buildAgentCommerceManifest: Turns a product object into a command list with scopes and a fingerprint.
+createDelegatedAgentIdentity: Creates an agent identity from principal, scopes, spend cap and expiry; a child can never get more than its parent.
+executeAgentCommand: Checks expiry, scopes and spend cap, then runs the command; a destructive one is only allowed as a dry run.
+buildAgentAcquisitionSurface: Wraps the command list with a short instruction for a buying agent.
+# src/browser-action-contract.mjs
+> Checks a plan of browser steps before anything could run it.
+compileBrowserActionPlan: Accepts at most 40 https steps on allowed hosts; clicks and typing need an authority reference, and payment, KYC or account creation are refused.
+recordBrowserActionOutcome: Records a result; a confirmed change needs a receipt, and an uncertain one blocks retry.
+planBrowserRetry: Never executes; blocks retry after uncertain or confirmed changes and asks for a fresh decision otherwise.
+createUnconfiguredBrowserActionAdapter: Makes a stand-in browser provider whose every action answers not configured.
+validateBrowserActionAdapter: Lists which required provider functions are missing.
+# src/distribution-channel.mjs
+> Local list of channels and an allocator that needs cleared payments.
+normalizeDistributionChannel: Accepts a channel with id, name and known type, always marked preparation only.
+logDistributionAllocation: Writes the allocation result to the store's log.
+# src/distribution-control-plane.mjs
+> Splits effort between ten kinds of channel; not wired to the server.
+normalizeDistributionMotion: Checks one channel description and refuses personal data, secrets or profit figures without measured receipts.
+compileDistributionPortfolio: Gives measured profitable channels up to half each and gives unproven ones small trial shares.
+motionEvidenceFromCommercialLearning: Takes one channel's measured figures from a learning summary, or says there are none.
+evaluateReferralCommission: Allows a commission basis only with a cleared payment and a provider event id.
+# src/enterprise-journey-orchestrator.mjs
+> Checks a multi-step message journey drawn as nodes and links; nothing runs it.
+compileEnterpriseJourney: Requires one trigger, an exit, no loops, no unreachable step and limits per person.
+# src/evidence-to-content-compiler.mjs
+> Makes writing tasks from evidence; publishes nothing.
+compileEvidenceContentPack: Needs topic, audience and evidence, refuses auto publishing and invented numbers, and returns one task per format.
+# src/external-crm-sync-contract.mjs
+> Rules for exchanging records with an outside CRM.
+normalizeCrmObservation: Accepts a CRM record made only of references and a provider receipt, with no personal data.
+compileCrmIngestPatch: Allows only listed fields in, and refuses payment, consent or delivery claims from the CRM.
+compileCrmWriteCommand: Builds a write request that needs authority and idempotency references.
+normalizeCrmWriteOutcome: Records confirmed, rejected or uncertain; confirmed needs a receipt and object reference.
+createUnconfiguredCrmProviderAdapter: Makes a stand-in CRM provider that does nothing.
+validateCrmProviderAdapter: Lists missing CRM provider functions.
+# src/form-feedback-contract.mjs
+> Rules for form and survey answers coming from a provider.
+normalizeFormSubmission: Accepts a submission made of value references and refuses raw text or personal data.
+dedupeFormSubmissions: Drops exact repeats; the same event with different content fails the whole batch.
+compileFormOperationalPatch: Copies only allowed fields and refuses payment or consent claims.
+deriveFeedbackMeasurement: Turns a score reference into a measurement that can never authorise payment or renewal.
+createUnconfiguredFormProviderAdapter: Makes a stand-in form provider that does nothing.
+validateFormProviderAdapter: Lists missing form provider functions.
+# src/omnichannel-communication-contract.mjs
+> Rules for SMS, WhatsApp, support, social and push messages; cold email is refused here.
+compileCommunicationCommand: Builds a send request that needs authority, policy and suppression references, and consent for SMS, WhatsApp and push.
+normalizeCommunicationEvent: Accepts a provider event with a receipt and no message text.
+dedupeCommunicationEvents: Drops exact repeats and fails on conflicting ones.
+foldCommunicationCommandEvents: Reduces events of one command to one state; success plus rejection is uncertain.
+deriveCommunicationSafetyState: Blocks further messages after an opt-out or complaint.
+planCommunicationRetry: Never executes; says done, blocked or needs a fresh check.
+createUnconfiguredCommunicationProviderAdapter: Makes a stand-in message provider that does nothing.
+validateCommunicationProviderAdapter: Lists missing message provider functions.
+# src/sender-infrastructure-mesh.mjs
+> Picks a sending setup and combines channel planning; used only by the sovereign stack module.
+allocateSenderInfrastructure: Chooses a warmed, authenticated sender with capacity and low spam rate, and refuses rotation to dodge blocks.
+compileUberDistributionCycle: Joins the channel portfolio with referral checks into one plan with no authority.
+# src/social-publication-schedule-contract.mjs
+> Rules for scheduling a public post by reference.
+compileSocialPublicationSchedule: Accepts a future post time with content, audience and policy references.
+compileDueSocialPublicationCommand: At the due time, requires fresh authority and policy and builds the publish request.
+# src/voice-telephony-contract.mjs
+> Rules for phone call events and missed call follow-up.
+normalizeVoiceEvent: Accepts a call event without numbers, audio or transcript; real outcomes need a provider receipt.
+dedupeVoiceEvents: Drops exact repeats and fails on conflicting ones.
+foldVoiceCallLifecycle: Reduces events of one call to one state; connected plus missed is uncertain.
+planMissedCallRecovery: Prepares a text message after a missed call only when SMS consent is stated.
+createUnconfiguredVoiceProviderAdapter: Makes a stand-in phone provider that asks for sign-in.
+validateVoiceProviderAdapter: Lists missing phone provider functions.

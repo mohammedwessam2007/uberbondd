@@ -1,0 +1,84 @@
+# src/domain-mailbox-control-center.mjs
+> Plain-language cards about each domain and mailbox.
+buildDomainReadinessDashboard: counts the cards that are ready and those that need your action.
+
+# src/egress-health-pool.mjs
+> Picks a network route by health. It opens no connection.
+selectEgressRoute: chooses a fresh, permitted, healthy route and refuses block, CAPTCHA or fingerprint evasion.
+normalizeEgressOutcome: records a result; a block or CAPTCHA puts the route in quarantine instead of switching around it.
+
+# src/fixed-host-blind-tunnel.mjs
+> Carries an encrypted SMTP connection through a web socket, to one allowed host on port 465.
+WebSocketDuplex: makes a web socket behave like a network stream.
+_read: does nothing, because data is pushed when it arrives.
+_write: sends the bytes if the socket is open, else reports an error.
+_destroy: closes the web socket.
+inspectBlindTunnelConfig: refuses unless the address is wss, a token is given, the host matches and the port is 465.
+connectTlsThroughBlindWebSocketTunnel: opens the tunnel and then a normal certificate-checked TLS connection inside it.
+
+# src/mailhub-control-plane.mjs
+> Plans and summaries for mail providers. It runs no send.
+buildMailHubSnapshot: counts domains and mailboxes by state and adds up reported daily limits.
+buildMailHubCapabilityMatrix: lists which actions each provider adapter offers.
+
+# src/outreach-domain-fleet.mjs
+> The fixed list of 28 extra domains seen at GoDaddy on 20 September 2026.
+outreachFleetPlan: returns the list with every mail fact marked unknown.
+
+# src/outreach-fleet-dns-observatory.mjs
+> Looks at public DNS for all 30 domains. Read only.
+observeDomainDns: reads name servers, MX, SPF, DMARC and addresses of one domain and lists problems.
+observeFleetDns: does this for every domain and returns a dated summary.
+
+# src/reserved-domains.mjs
+> Names that nobody can own.
+isReservedDomain: true for example.com and the .test, .example, .invalid and .localhost endings.
+
+# src/sending-domain-registry.mjs
+> The history of each sending domain, kept as events that are only added.
+recordMailboxLinked: makes the event that ties a mailbox to a domain.
+recordDomainWarmupStateChange: makes the event for a new warm-up state.
+recordDomainPause: makes a pause event; a reason is required.
+recordDomainResume: makes a resume event with the name of who resumed; nothing calls it.
+recordDomainRetired: makes the event that retires a domain.
+logSendingDomainEvent: writes one domain event to the audit log.
+listSendingDomains: rebuilds every domain's state from its events.
+
+# src/sending-mailbox-registry.mjs
+> The same history for mailboxes. Anything that looks like a password is refused.
+registerSendingMailbox: checks the address and domain link and makes the registration event.
+recordMailboxAuthentication: records whether the mailbox passed authentication; no program calls it.
+recordMailboxWarmupStatus: records warm-up state and limits.
+recordMailboxSignal: records a bounce, complaint, reply or rate limit; no program calls it.
+recordMailboxPause: records a pause with its reasons.
+recordMailboxResume: records a resume; no program calls it.
+logSendingMailboxEvent: writes the event, after checking again for secret fields.
+computeSendingMailboxState: folds the events into the current state of one mailbox.
+listSendingMailboxesForDomain: returns the mailboxes of one domain.
+
+# src/uberdns-control-plane.mjs
+> Builds the DNS changes for your own mail server.
+compileUberDnsPlan: lists A, MX, SPF, DKIM and DMARC changes and waits until address, keys and your authorisation exist.
+applyUberDnsPlan: does a dry run unless told otherwise, and accepts success only with a provider receipt.
+
+# src/uberdns-godaddy-adapter.mjs
+> The one piece that can write DNS records, at GoDaddy.
+reconcileDnsRecord: decides to keep, replace, create or refuse one record so that unrelated records survive.
+createGoDaddyDnsAdapter: needs a token and owner authorisation, reads all zones first and writes nothing if one record is refused.
+
+# src/uberfleet.mjs
+> The bought SMTP mailboxes: storing, choosing, testing and sending.
+buildEncryptedSmtpAccount: checks the route and stores the password encrypted.
+openSmtpAccountCredential: decrypts the user name and password for one use.
+selectFleetMailbox: keeps the mailbox a prospect already has, else picks the least used healthy one.
+probeSmtpFleetAccount: logs in and leaves without sending.
+dispatchSmtpFleetAccount: refuses unless the message carries a full authorisation package, then sends once.
+
+# src/ubersubstrate.mjs
+> Ranks possible mail services for a small budget, by proof and not by advertising.
+evaluateSubstrateCandidate: says whether one offer is affordable, proven enough to buy, or proven live.
+compileFirstMonthSubstratePlan: ranks all offers against 30 dollars by default.
+
+# scripts/domain-purpose-plan.mjs
+> Prints what each host under your domains is for.
+buildDomainPlanReport: returns the plan; with --live it adds read-only DNS answers.

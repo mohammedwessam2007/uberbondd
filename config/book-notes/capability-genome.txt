@@ -1,0 +1,119 @@
+# src/capability-chimera-compiler.mjs
+> Looks for a small set of already admitted tools that together cover the needed abilities, and compares that set with the current one.
+searchCapabilityChimeras: Takes needed ability ids and an admitted search result, refuses any item that is not eligible, and returns a few candidate combinations without running them.
+evaluateCapabilityChimeraTournament: Compares caller-supplied cost and benchmark numbers for the current tool and the combination, and says whether the combination may replace it.
+# src/capability-genome-admission.mjs
+> The gate: licence check, text scan, three required evidence layers, and the allowed order of states.
+dedupeCapabilities: Groups records with the same identity, content hash, package or origin, or the same abilities with very similar behaviour evidence.
+scanCapabilityInstructions: Runs a fixed list of text patterns over the instructions and returns quarantine, review or clear; differently worded danger passes.
+admitCapability: Says ELIGIBLE only if the licence allows use, permissions are covered and three fresh passed evidence items match the content hash; it trusts the passed flag it is given.
+transitionCapability: Moves a record one allowed step along the ladder and records it; it does not check the evidence references.
+# src/capability-genome-body-fetch.mjs
+> Reads named skill files from GitHub at a fixed commit.
+executeGithubSkillBodyReads: Takes repository, commit and file path, downloads the text with a cap on calls and size, and returns it as untrusted data.
+# src/capability-genome-body-import.mjs
+> Turns a downloaded skill file into an evidence record with hashes.
+normalizePublicSkillBody: Checks repository, full commit, file hash, path and size, then returns a hashed evidence record or a list of reasons for refusal.
+buildMeasuredSkillBodyCorpus: Collects successful imports, removes repeats of the same file and counts what was really read.
+verifyRefetchedSkillBody: Compares newly fetched text with the stored hash and refuses it if one byte changed.
+# src/capability-genome-body-normalize.mjs
+> Turns an imported skill text into a typed record without believing its claims about itself.
+resolveDeclaredLicense: Accepts only a clear standard licence name, gives it confidence 0.6, and otherwise says UNKNOWN.
+# src/capability-genome-discovery.mjs
+> Lists where tools could be found and shapes what an outside reader reports; it downloads nothing.
+loadCapabilityGenomeSourceRegistry: Reads the file that lists the permitted sources, or returns a refusal.
+planIncrementalDiscovery: Takes the source list, cursors and a budget and returns a plan of what to read next, without reading it.
+normalizeDiscoveryArtifact: Requires source, type, https address, revision, content hash and time, and gives the item a stable identity.
+buildCapabilityProvenance: Records who maintains an item and its declared, detected and concluded licence, with no legal conclusion.
+# src/capability-genome-doctor.mjs
+> Health report of the catalogue files.
+inspectCapabilityGenome: Checks the source list, ability list and stored pilot data and returns separate counts for seen, read, normalized, approved and active.
+# src/capability-genome-execution-admission.mjs
+> A second check just before a tool would be used; no other file imports it.
+validateCapabilityExecutionState: Checks that the chosen tool is in the chosen set, has the same revision, is not revoked and that the state given is recent.
+guardedCapabilityExecutionReceipt: Runs that check first and then writes a receipt; it records a use and executes nothing.
+# src/capability-genome-harvest.mjs
+> Searches public GitHub for repositories and can save the list outside the repository.
+normalizeWorldRepositoryCandidate: Accepts only a public GitHub repository and returns it as a discovery candidate, not as a capability.
+buildMeasuredRepositoryCorpus: Merges search receipts into one list without duplicates and counts calls, hits and invalid rows.
+planGithubRepositorySearchPartitions: Splits searches into date windows because one search shows at most 1,000 results.
+executeGithubRepositorySearch: Runs the searches with a call ceiling and stops on a rate limit without retrying.
+writeMeasuredCorpusBatch: Writes the list and its manifest to a given folder and refuses a folder inside the repository.
+# src/capability-genome-money-atlas.mjs
+> Ranks repositories that sound connected to money, using words, stars and age.
+scoreMoneyRepositoryCandidate: Gives an early score from money words in the description, stars, forks and how recently it changed; it proves no income.
+selectMoneyCapabilityTournament: Removes duplicates, ranks by that score and keeps the top entries.
+# src/capability-genome-runtime.mjs
+> Picks tools for a task from records the caller supplies.
+retrieveCapabilities: Keeps only approved or active records that pass the gate again, then scores them by ability match, words, reliability and economic guess.
+selectMinimumCapabilityBundle: Adds tools one at a time until the needed abilities are covered, and reports conflicts and missing dependencies.
+capabilityFitness: Turns typed estimates such as profit, success and risk into one score marked as an estimate.
+evaluateBenchmark: Compares candidate numbers with a baseline and refuses on missing numbers, a data leak or failed security.
+routeCapabilityModel: Chooses a tool and model pair from the caller's success, quality, cost and time numbers.
+acquireCapability: Chains search, bundle and route and returns either a ready decision or the missing abilities; it installs nothing.
+capabilityExecutionReceipt: Records who used which tool with what cost and result; it does not run the tool.
+# src/capability-genome-schema.mjs
+> The shape of an ability and of a tool record.
+normalizeCapabilityAtom: Checks one ability, for example its verb, noun and type of side effect.
+normalizeCapability: Checks every field of a tool record and accepts any known state, including ACTIVE, when the caller writes it.
+# src/capability-mechanism-identity.mjs
+> A name for a way of doing something.
+canonicalMechanismIdentity: Hashes the intent, inputs, outputs, steps and conditions so the same method gets the same id.
+# src/capability-receipt-loader.mjs
+> Reads the file of observed capability receipts.
+loadCapabilityReceipts: Reads one small regular file inside the repository and returns its receipts, or an empty list if it is absent.
+# src/capability-scaled-security.mjs
+> Stricter rules for riskier tools; only a governance check and its doctor script use it.
+classifyCapabilitySecurityTier: Sets a risk level from LOW to CRITICAL from the declared effects and permissions.
+evaluateCompositionAuthorityBoundary: Refuses a combination that asks for a permission none of its parts or an explicit grant gives.
+compileCapabilityScaledSecurityAdmission: After the normal gate, requires more evidence and different people in the roles for higher risk, all supplied by the caller.
+verifyCapabilitySecurityRehearsal: Checks that canary, rollback, revocation and monitor receipts exist for the same subject.
+verifyRecursiveGovernanceChain: Checks that each new version has separated roles and does not silently change policy.
+# src/capability-source-atlas.mjs
+> A list of source families and a target size.
+buildCapabilitySourceAtlas: Returns the fixed families and a target of one billion objects, marked as a target and not a count.
+# src/capability-total-state.mjs
+> One summary of built-in abilities and of outside items still unproven.
+inspectCapabilityTotalState: Joins the built-in checks with any outside receipts and lists what is still open.
+# src/capability-world-harvester.mjs
+> Prepares plans and records for outside readers that would collect tool data.
+compileWorldSourceAdapterPlan: Turns the source list into reading instructions per source, without reading.
+normalizeWorldCapabilityObservation: Checks one reported item, scans its text and licence, and keeps it as a candidate.
+buildWorldCapabilityAssimilationBatch: Removes repeated content and separates quarantined and reference-only items.
+# src/elite-capability-reserve.mjs
+> A shortlist of the best distinct methods.
+eliteEligibility: Requires identity, provenance, rights, passed security, a benchmark receipt, positive gain and input and output lists.
+buildEliteReserve: Keeps the best eligible item per method, up to a target of one million.
+# src/external-capability-control-plane.mjs
+> Rules for a short hand-written list of outside tools.
+validateExternalCapabilityRegistry: Checks the schema, project name, policy path and every entry of the list.
+summarizeExternalCapabilities: Returns each tool's class, activation, authority and risk.
+planExternalCapabilityUse: For one task and tool, answers allow or deny from facts the caller states, such as target, login need and authority.
+# src/external-capability-reality-safe.mjs
+> Lists seven outside abilities that count as proven only with a real receipt.
+evaluateSafeExternalCapabilityReality: Checks each receipt's own rules and marks the item closed or open.
+# src/external-capability-bootstrap-plan.mjs
+> The six install commands for the host, and a check that they only install.
+auditBootstrapPlan: Refuses a plan step that is not an install or that looks like login, service start, scan, private channel, spend or contact.
+# src/missing-capability-build-path.mjs
+> What to do when no tool covers a need.
+resolveMissingCapabilityPath: Reuses a ready result, else picks the lightest eligible supplier, else prepares a build handoff that may not approve itself.
+# src/native-capability-market.mjs
+> Six of the repository's own modules listed as ready abilities.
+inspectNativeCapabilityMarket: Hashes each source file, runs a small probe twice and lists it as active if both answers match and claim no authority.
+retrieveNativeCapabilities: Ranks those entries for a task and names the abilities still missing.
+# src/native-capability-universe.mjs
+> The two built-in lists together.
+inspectNativeCapabilityUniverse: Joins both lists and refuses duplicate ids.
+routeNativeCapability: Finds built-in entries for a task and reports the gap.
+# src/native-frontier-capability-market.mjs
+> Nine more built-in modules listed the same way.
+inspectNativeFrontierCapabilityMarket: Hashes and probes each one and reports which are active.
+# src/native-research-security-adapters.mjs
+> Two helpers that work only on data already given to them.
+compileOwnedTargetSecurityEvidence: Turns a supplied crawl of an owned non-production site and code findings into a findings receipt; it scans nothing itself.
+compilePublicResearchPacket: Groups supplied sourced claims, counts sources and marks simple contradictions; it uses no network.
+inspectNativeResearchSecurityCoverage: Runs both helpers on made-up sample data to show they answer.
+# src/world-resource-observed-value.mjs
+> Decides whether to keep a resource after real use.
+adjudicateWorldResourceLifecycle: From supplied observations of real use, supports keep, replace or revoke, or asks for more evidence.

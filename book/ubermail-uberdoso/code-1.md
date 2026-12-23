@@ -18,11 +18,13 @@ Compiles UberDoso activation pinned to Postal and install helper commits with mi
 
 _82 lines · runs from a command · tested by uberdoso-activation.test.mjs_
 
+Checks that a real machine is fit to become a Postal mail server.
+
 - `UBERDOSO_ACTIVATION_VERSION` (line 4) = "uberbond.uberdoso-activation.v1".
 - `UBERDOSO_POSTAL_GIT_COMMIT` (line 5) = "d038eaa8c763d3cafa797ccd6f773d53470bd336".
 - `UBERDOSO_INSTALL_HELPER_COMMIT` (line 6) = "451926cc78a1056e9f16dad6ec5c62d4f76d2445".
 - `UBERDOSO_MIN_HOST` (line 7) is a table: cpuCores, ramBytes, diskBytes, mariaDbMinimum.
-- `compileUberDosoActivation({ postalImage, mariaDbImage, hostEvidence, dkimRecordsByDomain, date })` (line 15): Builds uber doso activation. _Answers:_ UBERDOSO_HOST_READY__POSTAL_BOOT_AND_DKIM_REQUIRED, UBERDOSO_DNS_PUBLICATION_PACKET_READY. _Reason codes and errors:_ digest-pinned-postal-image-required, digest-pinned-mariadb-image-required, static-public-ipv4-required, outbound-port-25-proof-required, inbound-port-25-proof-required, docker-runtime-proof-required, persistent-storage-proof-required (+6 more). _Uses:_ compileUberDosoTopology, compileUberDosoDnsPlan.
+- `compileUberDosoActivation({ postalImage, mariaDbImage, hostEvidence, dkimRecordsByDomain, date })` (line 15): needs pinned server images and proof of address, reverse name, ports, memory and disk; without them it lists what is missing, and it installs nothing. _Answers:_ UBERDOSO_HOST_READY__POSTAL_BOOT_AND_DKIM_REQUIRED, UBERDOSO_DNS_PUBLICATION_PACKET_READY. _Reason codes and errors:_ digest-pinned-postal-image-required, digest-pinned-mariadb-image-required, static-public-ipv4-required, outbound-port-25-proof-required, inbound-port-25-proof-required, docker-runtime-proof-required, persistent-storage-proof-required (+6 more). _Uses:_ compileUberDosoTopology, compileUberDosoDnsPlan.
 - Inner helpers: `zero`, `text`, `finite`, `fail`.
 
 ## [`src/uberdoso-delivery-policy.mjs`](../../src/uberdoso-delivery-policy.mjs)
@@ -31,9 +33,11 @@ Compiles delivery eligibility for allowed sender-recipient relationships. **For:
 
 _37 lines · runs from a command · tested by uberdoso-delivery-policy.test.mjs_
 
+The own mail server may write only to people with a relationship.
+
 - `UBERDOSO_DELIVERY_POLICY_VERSION` (line 4) = "uberbond.uberdoso-delivery-policy.v1".
 - `UBERDOSO_ALLOWED_RELATIONSHIPS` (line 5) is a list: TRANSACTIONAL, USER_INITIATED, EXPLICIT_OPT_IN.
-- `compileUberDosoDeliveryEligibility({ recipient, relationship, evidenceRefs, purpose, date })` (line 11): Builds uber doso delivery eligibility. _Answers:_ UBERDOSO_PERMISSIONED_DELIVERY_ELIGIBLE. _Reason codes and errors:_ valid-recipient-required, permissioned-relationship-required, relationship-evidence-required, valid-date-required.
+- `compileUberDosoDeliveryEligibility({ recipient, relationship, evidenceRefs, purpose, date })` (line 11): accepts transactional, user-started or opt-in recipients with a proof reference; cold recipients are refused. _Answers:_ UBERDOSO_PERMISSIONED_DELIVERY_ELIGIBLE. _Reason codes and errors:_ valid-recipient-required, permissioned-relationship-required, relationship-evidence-required, valid-date-required.
 - Inner helpers: `zero`, `text`, `hash`, `fail`.
 
 ## [`src/uberdoso-dns-contract.mjs`](../../src/uberdoso-dns-contract.mjs)
@@ -42,8 +46,10 @@ Compiles verifier contracts for UberDoso DNS records. **For:** verify mail DNS p
 
 _45 lines · runs from a command · tested by uberdoso-dns-contract.test.mjs_
 
+Turns the planned DNS records into the form the DNS checker reads.
+
 - `UBERDOSO_DNS_CONTRACT_VERSION` (line 4) = "uberbond.uberdoso-dns-contract.v1".
-- `compileUberDosoVerifierContracts({ dnsPlan, roots })` (line 8): Builds uber doso verifier contracts. _Answers:_ UBERDOSO_VERIFIER_CONTRACTS_READY. _Reason codes and errors:_ valid-uberdoso-dns-plan-required, dns-plan-must-be-ready-before-verifier-contract.
+- `compileUberDosoVerifierContracts({ dnsPlan, roots })` (line 8): needs a ready plan with MX, SPF, DKIM and DMARC for each domain, and returns what the check must find. _Answers:_ UBERDOSO_VERIFIER_CONTRACTS_READY. _Reason codes and errors:_ valid-uberdoso-dns-plan-required, dns-plan-must-be-ready-before-verifier-contract.
 - Inner helpers: `zero`, `fail`.
 
 ## [`src/uberdoso-dns-publication.mjs`](../../src/uberdoso-dns-publication.mjs)
@@ -54,8 +60,10 @@ Turns mail cell bring-up output (IP, PTR, DKIM) into DNS plan, GoDaddy record li
 
 _81 lines · runs from a command · tested by uberdoso-dns-publication.test.mjs_
 
+Turns the report of a running mail server into the exact DNS records to publish.
+
 - `UBERDOSO_DNS_PUBLICATION_VERSION` (line 16) = "uberbond.uberdoso-dns-publication.v1".
-- `compileUberDosoDnsPublication({ hostVerification, senderDomains, ownerAuthorized, now })` (line 37): Builds uber doso dns publication. _Answers:_ UBERDOSO_DNS_PUBLICATION_READY. _Reason codes and errors:_ uberdoso-host-self-verification-receipt-required, malformed-mx-record-in-plan. _Uses:_ compileUberDosoTopology, compileUberDosoDnsPlan, compileUberDosoVerifierContracts.
+- `compileUberDosoDnsPublication({ hostVerification, senderDomains, ownerAuthorized, now })` (line 37): builds the record list for GoDaddy from the server's address and signing keys, warns when port 25 was not seen, and changes no DNS. _Answers:_ UBERDOSO_DNS_PUBLICATION_READY. _Reason codes and errors:_ uberdoso-host-self-verification-receipt-required, malformed-mx-record-in-plan. _Uses:_ compileUberDosoTopology, compileUberDosoDnsPlan, compileUberDosoVerifierContracts.
 - Inner helpers: `clean`, `sha256`, `refuse`, `providerChange`.
 
 ## [`src/uberdoso-job-handler.mjs`](../../src/uberdoso-job-handler.mjs)
@@ -64,8 +72,10 @@ Job handler running UberDoso cycles with sending domain and mailbox registries. 
 
 _126 lines · runs in the server or worker · tested by uberdoso-job-handler.test.mjs_
 
+The job the scheduler runs every 5 minutes.
+
 - `UBERDOSO_JOB_VERSION` (line 16) = "uberbond.uberdoso-job.v1".
-- `runUberDosoJob({ store, enqueueJob, workspaceId, localPart, expectedRecordsByDomain, sentCountByMailbox, date })` (line 55): Runs uber doso job. _Answers:_ UBERDOSO_SUPERVISOR_ENERGIZED, UBERDOSO_WAITING_ON_PHYSICAL_EVIDENCE, UBERDOSO_SUPERVISOR_STABLE. _Reason codes and errors:_ canonical-store-required, durable-enqueue-function-required, uberdoso-cycle-refused, physical-dns-contract-not-yet-observed, owned-seed-warmup-mesh-not-yet-evidenced, unsupported-uberdoso-supervisor-action, domain-registration-refused (+2 more). _Uses:_ UBERDOSO_ROOTS, compileUberDosoCycle, listSendingDomains, listSendingMailboxesForDomain.
+- `runUberDosoJob({ store, enqueueJob, workspaceId, localPart, expectedRecordsByDomain, sentCountByMailbox, date })` (line 55): registers the two domains and their mailboxes if missing, queues DNS or safety checks when it has the facts, and reports what is still blocked. _Answers:_ UBERDOSO_SUPERVISOR_ENERGIZED, UBERDOSO_WAITING_ON_PHYSICAL_EVIDENCE, UBERDOSO_SUPERVISOR_STABLE. _Reason codes and errors:_ canonical-store-required, durable-enqueue-function-required, uberdoso-cycle-refused, physical-dns-contract-not-yet-observed, owned-seed-warmup-mesh-not-yet-evidenced, unsupported-uberdoso-supervisor-action, domain-registration-refused (+2 more). _Uses:_ UBERDOSO_ROOTS, compileUberDosoCycle, listSendingDomains, listSendingMailboxesForDomain.
 - Inner helpers: `zero`, `digest`, `text`, `domainIdFor`, `mailboxIdFor`, `fail`, `ensureRegistry`.
 
 ## [`src/uberdoso-kernel.mjs`](../../src/uberdoso-kernel.mjs)
@@ -74,16 +84,18 @@ UberDoso topology over owned roots and 28-domain fleet, DNS plan, sender selecti
 
 _171 lines · runs in the server or worker · tested by uberdoso-dns-contract.test.mjs, uberdoso-dns-publication.test.mjs, uberdoso-kernel.test.mjs_
 
+The plan for your own sending system: domains, records, sender choice and rest periods.
+
 - `UBERDOSO_POLICY_VERSION` (line 6) = "uberdoso-sovereign-mail-1.0.0".
 - `UBERDOSO_POSTAL_VERSION` (line 7) = "3.3.7".
 - `UBERDOSO_ROOTS` (line 8) is a list of 1.
 - `UBERDOSO_MAX_MAILBOXES_PER_DOMAIN` (line 9) = 8.
 - `UBERDOSO_DEFAULT_COOLDOWN_DAYS` (line 10) = 14.
 - `compileUberDosoTopology({ roots, senderDomains, mailboxLocalParts, mtaRoot })` (line 36): senderDomains adds explicitly chosen domains from the 28-name outreach fleet beside the two original outreach roots, spreading sending reputation across the portfolio. Only names in the verified fleet registry are accepted; the two roots are always included because the mail host and its SPF/return-path records live under uberbond.cloud. _Answers:_ PLANNED_NOT_PROVISIONED, UBERDOSO_TOPOLOGY_READY, SELF_HOSTED_SOURCE_OWNED, NONE_OUTREACH_ONLY, HEALTH_GATED_ONLY. _Reason codes and errors:_ exact-owned-outreach-roots-required, duplicate-sender-domain, mta-root-must-be-owned, valid-mailbox-local-part-required. _Uses:_ isOutreachFleetDomain.
-- `compileUberDosoDnsPlan({ topology, publicIpv4, dkimRecordsByDomain, ptrHostname, date })` (line 77): Builds uber doso dns plan. _Answers:_ UBERDOSO_DNS_PLAN_BLOCKED_PHYSICAL_EVIDENCE, UBERDOSO_TOPOLOGY, UBERDOSO_POLICY, OBSERVED_POSTAL_DKIM_OUTPUT, UBERDOSO_DNS_PLAN_READY. _Reason codes and errors:_ valid-uberdoso-topology-required, valid-date-required, static-public-ipv4-required, ptr-must-match-mta-host.
-- `selectUberDosoSender({ mailboxes, recipientKey })` (line 127): Picks uber doso sender. _Answers:_ NO_HEALTHY_UBERDOSO_SENDER, UBERDOSO_SENDER_SELECTED, RENDEZVOUS_HASH_HEALTH_GATED. _Reason codes and errors:_ recipient-key-required.
-- `evaluateUberDosoSelfHealing({ domainState, mailboxState, sentCount, duplicateReservationDetected, uncertainProviderOutcome, date, cooldownDays })` (line 141): Judges uber doso self healing. _Answers:_ UBERDOSO_HEALTHY_NO_REPAIR, AUTO_COOLDOWN_THEN_REVERIFY, UBERDOSO_REPAIR_REQUIRED, QUARANTINE_UNTIL_EVIDENCE_AND_OWNER_REVIEW. _Reason codes and errors:_ valid-date-required, provider-rate-limit, dns-evidence-expired, fresh-dns-evidence, mailbox-authenticated, owner-review-required. _Uses:_ evaluateCircuitBreaker.
-- `compileUberDosoCycle({ domains, mailboxes, sentCountByMailbox, date })` (line 153): Builds uber doso cycle. _Answers:_ UBERDOSO_REPAIR_REQUIRED, UBERDOSO_ENERGIZED, VERIFY_DNS, PAUSE_OR_REPAIR, VERIFY_AUTHENTICATION, START_WARMUP, RECONCILE_WARMUP (+2 more). _Reason codes and errors:_ valid-date-required, dns-not-fresh-green.
+- `compileUberDosoDnsPlan({ topology, publicIpv4, dkimRecordsByDomain, ptrHostname, date })` (line 77): lists the A, MX, SPF and DMARC records for each domain and stays blocked until the server address, reverse name and signing keys are known. _Answers:_ UBERDOSO_DNS_PLAN_BLOCKED_PHYSICAL_EVIDENCE, UBERDOSO_TOPOLOGY, UBERDOSO_POLICY, OBSERVED_POSTAL_DKIM_OUTPUT, UBERDOSO_DNS_PLAN_READY. _Reason codes and errors:_ valid-uberdoso-topology-required, valid-date-required, static-public-ipv4-required, ptr-must-match-mta-host.
+- `selectUberDosoSender({ mailboxes, recipientKey })` (line 127): picks one healthy, warmed mailbox for a recipient, the same one each time while the list does not change. _Answers:_ NO_HEALTHY_UBERDOSO_SENDER, UBERDOSO_SENDER_SELECTED, RENDEZVOUS_HASH_HEALTH_GATED. _Reason codes and errors:_ recipient-key-required.
+- `evaluateUberDosoSelfHealing({ domainState, mailboxState, sentCount, duplicateReservationDetected, uncertainProviderOutcome, date, cooldownDays })` (line 141): on trouble, gives a timed rest for rate limits or old DNS proof, and keeps everything else stopped until you review it. _Answers:_ UBERDOSO_HEALTHY_NO_REPAIR, AUTO_COOLDOWN_THEN_REVERIFY, UBERDOSO_REPAIR_REQUIRED, QUARANTINE_UNTIL_EVIDENCE_AND_OWNER_REVIEW. _Reason codes and errors:_ valid-date-required, provider-rate-limit, dns-evidence-expired, fresh-dns-evidence, mailbox-authenticated, owner-review-required. _Uses:_ evaluateCircuitBreaker.
+- `compileUberDosoCycle({ domains, mailboxes, sentCountByMailbox, date })` (line 153): walks all domains and mailboxes and lists the next actions and the mailboxes ready to send. _Answers:_ UBERDOSO_REPAIR_REQUIRED, UBERDOSO_ENERGIZED, VERIFY_DNS, PAUSE_OR_REPAIR, VERIFY_AUTHENTICATION, START_WARMUP, RECONCILE_WARMUP (+2 more). _Reason codes and errors:_ valid-date-required, dns-not-fresh-green.
 - Inner helpers: `zeroEffects`, `clean`, `uniq`, `hash`, `fail`, `exactOwnedRoots`, `validateLocalPart`, `iso`, `remainingCapacity`, `senderEligible`.
 
 ## [`src/ubermail-agent-api.mjs`](../../src/ubermail-agent-api.mjs)
@@ -92,12 +104,14 @@ UberMail agent API with repository abstraction, error types and HTTP error mappi
 
 _624 lines · runs in the server or worker · tested by ubermail-agent-api.test.mjs, ubermail-agent-http.test.mjs_
 
+A private inbox service for software agents: inboxes, messages, drafts, keys and web hooks, kept in one state.
+
 - `UBERMAIL_AGENT_API_VERSION` (line 3) = "uberbond.ubermail-agent-api.v1".
 - `UBERMAIL_AGENT_API_SCHEMA` (line 4) = "ubermail.agent-api.state.v1".
-- `class UberMailError` (line 153): 1 methods.
-- `createMemoryUberMailRepository(seed)` (line 163): Creates memory uber mail repository. _Gives back:_ async.
-- `createUberMailAgentApi({ repository, sendTransport, domainVerifier, webhookDispatcher, webhookMasterSecret, now, requireEffectApproval, enforceSendAllowList, maxEvents })` (line 172): Creates uber mail agent api. _Answers:_ DELIVERED, FAILED. _Reason codes and errors:_ effect-approval-required, api-key-required, api-key-invalid, api-key-expired, api-key-inbox-scope-mismatch, api-key-pod-scope-mismatch, inbox-id (+50 more). _Touches:_ the database (load, save).
-- `uberMailHttpError(error)` (line 620): _Gives back:_ status, body. _Reason codes and errors:_ internal-error.
+- `class UberMailError` (line 153): an error with a short code and an HTTP status.
+- `createMemoryUberMailRepository(seed)` (line 163): keeps the state in memory only; it is lost on restart. _Gives back:_ async.
+- `createUberMailAgentApi({ repository, sendTransport, domainVerifier, webhookDispatcher, webhookMasterSecret, now, requireEffectApproval, enforceSendAllowList, maxEvents })` (line 172): builds all the inbox actions; a send needs a key, an approval, a permitted relationship and a working transport. _Answers:_ DELIVERED, FAILED. _Reason codes and errors:_ effect-approval-required, api-key-required, api-key-invalid, api-key-expired, api-key-inbox-scope-mismatch, api-key-pod-scope-mismatch, inbox-id (+50 more). _Touches:_ the database (load, save).
+- `uberMailHttpError(error)` (line 620): turns an error into a status and a short JSON answer. _Gives back:_ status, body. _Reason codes and errors:_ internal-error.
 - Inner helpers: `clone`, `text`, `iso`, `hash`, `random`, `uniq`, `array`, `email`, `id`, `safeObject`, `permissionMap`, `publicApiKey`, `publicWebhook`, `emptyState`, `normalizeState`, `sortNewest` (+6 more).
 
 ## [`src/ubermail-agent-http.mjs`](../../src/ubermail-agent-http.mjs)
@@ -106,8 +120,10 @@ HTTP server wrapper exposing the UberMail agent API. **For:** serve UberMail API
 
 _137 lines · runs in the server or worker · tested by ubermail-agent-http.test.mjs_
 
+Maps web addresses under /v0 to the inbox actions.
+
 - `UBERMAIL_AGENT_HTTP_VERSION` (line 3) = "uberbond.ubermail-agent-http.v1".
-- `createUberMailAgentHttp({ api })` (line 18): Creates uber mail agent http. _Gives back:_ status, headers, body. _Reason codes and errors:_ not-found, UberMail API instance required. _Uses:_ uberMailHttpError.
+- `createUberMailAgentHttp({ api })` (line 18): reads the bearer key and body, calls the matching action and answers JSON; it takes a send approval only from the server, never from the client. _Gives back:_ status, headers, body. _Reason codes and errors:_ not-found, UberMail API instance required. _Uses:_ uberMailHttpError.
 - Inner helpers: `text`, `obj`, `arr`, `headersOf`, `authOf`, `pathParts`, `queryOf`, `bool`, `bodyOf`, `ok`, `created`, `gone`.
 
 ## [`src/ubermail-capacity-exchange.mjs`](../../src/ubermail-capacity-exchange.mjs)
@@ -116,8 +132,10 @@ Evaluates mail capacity offers and compiles an UberMail exchange. **For:** trade
 
 _80 lines · runs from a command · tested by outreach-zero-barrier-fabric.test.mjs_
 
-- `evaluateMailCapacityOffer(raw, { now, maxEvidenceAgeHours })` (line 15): Judges mail capacity offer. _Gives back:_ offerId, routeId, provider, remainingDailyCap, ready, reasonCodes, authorityReceiptRef, evidenceRef. _Reason codes and errors:_ offer-id-required, route-id-required, provider-required, capacity-owner-authorization-required, capacity-authority-receipt-required, provider-terms-compatibility-required, authenticated-sender-identity-required (+6 more).
-- `compileUberMailExchange({ offers, required, now, maxEvidenceAgeHours })` (line 50): Builds uber mail exchange. _Answers:_ CAPACITY_AVAILABLE, CAPACITY_SHORTFALL. _Reason codes and errors:_ duplicate-offer-id, duplicate-route-id.
+Adds up sending room that is proven and authorised.
+
+- `evaluateMailCapacityOffer(raw, { now, maxEvidenceAgeHours })` (line 15): counts an offer only with owner approval, fresh evidence, healthy authenticated sender and no evasion flag. _Gives back:_ offerId, routeId, provider, remainingDailyCap, ready, reasonCodes, authorityReceiptRef, evidenceRef. _Reason codes and errors:_ offer-id-required, route-id-required, provider-required, capacity-owner-authorization-required, capacity-authority-receipt-required, provider-terms-compatibility-required, authenticated-sender-identity-required (+6 more).
+- `compileUberMailExchange({ offers, required, now, maxEvidenceAgeHours })` (line 50): removes duplicates, sums the room and reports the shortfall; it gives no permission to send. _Answers:_ CAPACITY_AVAILABLE, CAPACITY_SHORTFALL. _Reason codes and errors:_ duplicate-offer-id, duplicate-route-id.
 - Inner helpers: `sha256`, `clean`, `nonnegativeInt`, `uniq`, `fresh`.
 
 ## [`src/ubermail-file-repository.mjs`](../../src/ubermail-file-repository.mjs)
@@ -126,8 +144,10 @@ File-backed repository for UberMail state. **For:** persist UberMail data on dis
 
 _29 lines · runs in the server or worker · tested by ubermail-agent-http.test.mjs_
 
+Saves the inbox state in one private JSON file.
+
 - `UBERMAIL_FILE_REPOSITORY_VERSION` (line 4) = "uberbond.ubermail-file-repository.v1".
-- `createFileUberMailRepository({ filePath })` (line 9): Creates file uber mail repository. _Gives back:_ load, save, async, filePath, version. _Reason codes and errors:_ safe UberMail state file path required. _Touches:_ files (writes).
+- `createFileUberMailRepository({ filePath })` (line 9): writes to a temporary file and renames it, so a crash does not leave half a file. _Gives back:_ load, save, async, filePath, version. _Reason codes and errors:_ safe UberMail state file path required. _Touches:_ files (writes).
 - Inner helpers: `clone`, `readJson`.
 
 ## [`src/ubermail-foundry.mjs`](../../src/ubermail-foundry.mjs)
@@ -147,7 +167,9 @@ Compiles just-in-time mailbox provisioning plan. **For:** provision mailboxes on
 
 _41 lines · runs from a command · tested by outreach-zero-barrier-donor-canaries.test.mjs_
 
-- `compileJitProvisioningPlan(raw, { now })` (line 7): Builds jit provisioning plan. _Gives back:_ provisioningPlanDigest, readyForAuthorizedExecution, reasonCodes, automaticProvisioningAuthority, externalEffectAuthority, truthBoundary. _Reason codes and errors:_ plan-id-required, root-domain-required, domain-owner-authorization-required, domain-authority-receipt-required, provider-terms-compatibility-required, persistent-sender-identity-required, disposable-identity-rotation-forbidden (+3 more).
+A plan for creating mailboxes later.
+
+- `compileJitProvisioningPlan(raw, { now })` (line 7): refuses disposable identities and missing SPF, DKIM or DMARC; it creates no mailbox. _Gives back:_ provisioningPlanDigest, readyForAuthorizedExecution, reasonCodes, automaticProvisioningAuthority, externalEffectAuthority, truthBoundary. _Reason codes and errors:_ plan-id-required, root-domain-required, domain-owner-authorization-required, domain-authority-receipt-required, provider-terms-compatibility-required, persistent-sender-identity-required, disposable-identity-rotation-forbidden (+3 more).
 - Inner helpers: `clean`, `sha256`, `uniq`.
 
 ## [`src/ubermail-runtime.mjs`](../../src/ubermail-runtime.mjs)
@@ -156,9 +178,11 @@ Creates UberMail runtime combining agent API, HTTP, file repository and UberDoso
 
 _57 lines · runs in the server or worker · tested by ubermail-runtime.test.mjs_
 
+Connects the inbox API, its web layer, the file store and the transport.
+
 - `UBERMAIL_RUNTIME_VERSION` (line 7) = "uberbond.ubermail-runtime.v1".
 - `defaultUberMailStatePath({ env, cwd })` (line 9): Default uber mail state path (7 lines, pure calculation).
-- `createUberMailRuntime({ statePath, governedDispatch, domainVerifier, webhookDispatcher, webhookMasterSecret, now, repository })` (line 17): Creates uber mail runtime. _Gives back:_ ok, version, statePath, health, capabilities, externalEffectAuthority, truthBoundary. _Uses:_ createUberMailAgentApi, createUberMailAgentHttp, createFileUberMailRepository, createUberMailUberDosoTransport.
+- `createUberMailRuntime({ statePath, governedDispatch, domainVerifier, webhookDispatcher, webhookMasterSecret, now, repository })` (line 17): builds them together; the server gives it no dispatch function and no domain checker, so sending and domain checks fail. _Gives back:_ ok, version, statePath, health, capabilities, externalEffectAuthority, truthBoundary. _Uses:_ createUberMailAgentApi, createUberMailAgentHttp, createFileUberMailRepository, createUberMailUberDosoTransport.
 
 ## [`src/ubermail-uberdoso-bridge.mjs`](../../src/ubermail-uberdoso-bridge.mjs)
 
@@ -166,8 +190,10 @@ Transport bridging UberMail to UberDoso Postal delivery. **For:** send UberMail 
 
 _44 lines · runs in the server or worker · tested by ubermail-uberdoso-bridge.test.mjs_
 
+The only way a UberMail message could leave.
+
 - `UBERMAIL_UBERDOSO_BRIDGE_VERSION` (line 3) = "uberbond.ubermail-uberdoso-bridge.v1".
-- `createUberMailUberDosoTransport({ governedDispatch })` (line 7): Creates uber mail uber doso transport. _Answers:_ OUTBOUND_EMAIL_SEND, COMMUNICATE_EXTERNAL. _Reason codes and errors:_ governed-uberdoso-dispatch-not-configured, idempotency-key-required, recipient-required, governed-dispatch-outcome-uncertain, authoritative-governed-dispatch-required, provider-receipt-payload-digest-mismatch, accepted-dispatch-missing-provider-reference.
+- `createUberMailUberDosoTransport({ governedDispatch })` (line 7): hands the message to a governed dispatch function and accepts success only with a provider reference; without that function it answers 503. _Answers:_ OUTBOUND_EMAIL_SEND, COMMUNICATE_EXTERNAL. _Reason codes and errors:_ governed-uberdoso-dispatch-not-configured, idempotency-key-required, recipient-required, governed-dispatch-outcome-uncertain, authoritative-governed-dispatch-required, provider-receipt-payload-digest-mismatch, accepted-dispatch-missing-provider-reference.
 - Inner helpers: `text`, `hash`.
 
 ## [`src/ubermaildoso-evidence-sync.mjs`](../../src/ubermaildoso-evidence-sync.mjs)
@@ -176,9 +202,11 @@ Compiles Maildoso evidence snapshots and syncs into the sending mailbox registry
 
 _220 lines · runs in the server or worker · tested by ubermaildoso-evidence-sync.test.mjs_
 
+Reads what Maildoso says about domains and mailboxes and records it.
+
 - `UBERMAILDOSO_EVIDENCE_SYNC_VERSION` (line 4) = "uberbond.ubermaildoso-evidence-sync.v1".
-- `compileMaildosoEvidenceSnapshot({ domainsResponse, accountsResponse, warmupsResponse, forwardingResponse, statsResponse, fleetAccounts, observedAt, evidenceRefs })` (line 79): Builds maildoso evidence snapshot. _Answers:_ WARMUP_COMPLETE, PROVIDER_DOMAIN_OBJECT_ONLY__DNS_MUST_BE_VERIFIED_SEPARATELY. _Reason codes and errors:_ daily_limit, send_limit.
-- `syncMaildosoEvidence({ adapter, store, fleetAccounts, now })` (line 157): _Answers:_ UBERMAILDOSO_EVIDENCE_SYNC_BLOCKED, UBERMAILDOSO_EVIDENCE_SYNC_READ_FAILED, WARMUP_COMPLETE, UBERMAILDOSO_EVIDENCE_SYNCED. _Reason codes and errors:_ configured-maildoso-adapter-required, durable-store-required. _Uses:_ recordMailboxProviderHealthCheck, recordMailboxWarmupStatus, logSendingMailboxEvent. _Touches:_ the database (log).
+- `compileMaildosoEvidenceSnapshot({ domainsResponse, accountsResponse, warmupsResponse, forwardingResponse, statsResponse, fleetAccounts, observedAt, evidenceRefs })` (line 79): summarises the provider's answers; it matches status words loosely, so "incomplete" counts as complete. _Answers:_ WARMUP_COMPLETE, PROVIDER_DOMAIN_OBJECT_ONLY__DNS_MUST_BE_VERIFIED_SEPARATELY. _Reason codes and errors:_ daily_limit, send_limit.
+- `syncMaildosoEvidence({ adapter, store, fleetAccounts, now })` (line 157): reads five Maildoso lists, writes health and warm-up events for linked mailboxes, and changes nothing at Maildoso. _Answers:_ UBERMAILDOSO_EVIDENCE_SYNC_BLOCKED, UBERMAILDOSO_EVIDENCE_SYNC_READ_FAILED, WARMUP_COMPLETE, UBERMAILDOSO_EVIDENCE_SYNCED. _Reason codes and errors:_ configured-maildoso-adapter-required, durable-store-required. _Uses:_ recordMailboxProviderHealthCheck, recordMailboxWarmupStatus, logSendingMailboxEvent. _Touches:_ the database (log).
 - Inner helpers: `clean`, `lower`, `digest`, `arr`, `emailOk`, `rows`, `stringStatus`, `findEmail`, `findDomain`, `boolFact`, `numberFact`, `safeProviderReceipt`, `warmupClassification`, `accountHealth`, `flattenWarmupMailboxRefs`.
 
 ## [`src/ubermaildoso.mjs`](../../src/ubermaildoso.mjs)
@@ -187,8 +215,10 @@ Maildoso adapter requiring scoped approvals and spend limits, refusing any paid 
 
 _180 lines · runs in the server or worker · tested by ubermaildoso.test.mjs_
 
+The connection to the Maildoso service.
+
 - `UBERMAILDOSO_VERSION` (line 4) = "uberbond.ubermaildoso.v1".
-- `createUberMaildosoAdapter({ token, baseUrl, fetchImpl, timeoutMs })` (line 98): Creates uber maildoso adapter. _Answers:_ UBERBOND_ZERO_PAID_WARMUP_LOCK, UBERMAILDOSO_NOT_CONFIGURED, UBERMAILDOSO_MUTATION_REFUSED, UBERMAILDOSO_MUTATION_OUTCOME_UNCERTAIN, UBERMAILDOSO_PROVIDER_REJECTED, UBERMAILDOSO_MUTATION_CONFIRMED, UBERMAILDOSO_READ_REFUSED (+2 more). _Reason codes and errors:_ provider-paid-warmup-activation-disabled, maildoso-token-required, provider-call-threw-after-mutation-boundary, provider-read-failed, unsupported-read-route, unsupported-mutation-route, explicit-owner-authorization-required (+10 more). _Uses:_ hasWarmupKey. _Touches:_ the network.
+- `createUberMaildosoAdapter({ token, baseUrl, fetchImpl, timeoutMs })` (line 98): offers a fixed list of reads and changes; a change needs a dated approval, buying needs a spend limit, and paid warm-up is always refused. _Answers:_ UBERBOND_ZERO_PAID_WARMUP_LOCK, UBERMAILDOSO_NOT_CONFIGURED, UBERMAILDOSO_MUTATION_REFUSED, UBERMAILDOSO_MUTATION_OUTCOME_UNCERTAIN, UBERMAILDOSO_PROVIDER_REJECTED, UBERMAILDOSO_MUTATION_CONFIRMED, UBERMAILDOSO_READ_REFUSED (+2 more). _Reason codes and errors:_ provider-paid-warmup-activation-disabled, maildoso-token-required, provider-call-threw-after-mutation-boundary, provider-read-failed, unsupported-read-route, unsupported-mutation-route, explicit-owner-authorization-required (+10 more). _Uses:_ hasWarmupKey. _Touches:_ the network.
 - Inner helpers: `clean`, `digest`, `redact`, `spendCents`, `approvalReasons`, `pathFor` (A path parameter may not be a dot segment or carry a separator or an encoded dot: WHATWG URL resolution would otherwise climb out…), `publicReceipt`.
 
 ## [`src/ubersmtp-submission-adapter.mjs`](../../src/ubersmtp-submission-adapter.mjs)
@@ -197,9 +227,11 @@ SMTP submission transport with closed failure vocabulary, destroying sockets on 
 
 _241 lines · runs in the server or worker · tested by ubersmtp-submission-adapter.test.mjs, winnr-smtp-imap-no-send.test.mjs, winnr-smtp-readiness.test.mjs_
 
+Sends one message through an SMTP server, or only tests the login.
+
 - `UBERSMTP_SUBMISSION_VERSION` (line 6) = "uberbond.ubersmtp-submission.v1".
-- `classifySmtpTransportError(error)` (line 29): Sorts into a class: smtp transport error. _Answers:_ AUTH_REJECTED, SMTP_COMMAND_REJECTED, CONNECT_TIMEOUT, RESPONSE_TIMEOUT, TLS_FAILED, UNCLASSIFIED. _Reason codes and errors:_ smtp-connect-timeout.
-- `createUberSmtpSubmissionTransport({ host, port, secure, username, password, connectTimeoutMs, commandTimeoutMs, authorized, termsCompatible, evidenceRef, smtpSessionFactory })` (line 168): Creates uber smtp submission transport. _Answers:_ UBERSMTP_TRANSPORT_REFUSED, UBERSMTP_TRANSPORT_READY, SMTP_AUTH_NOOP_UNAVAILABLE, SMTP_AUTH_NOOP_UNCONFIRMED, SMTP_AUTH_NOOP_CONFIRMED, SMTP_AUTH_NOOP_FAILED. _Reason codes and errors:_ smtp-host-required, valid-smtp-port-required, smtp-route-authorization-required, smtp-route-terms-compatibility-required, smtp-route-evidence-ref-required, plaintext-smtp-only-allowed-on-loopback, smtp-session-probe-unavailable (+3 more).
+- `classifySmtpTransportError(error)` (line 29): turns a failure into one of a few fixed names, without the server's text. _Answers:_ AUTH_REJECTED, SMTP_COMMAND_REJECTED, CONNECT_TIMEOUT, RESPONSE_TIMEOUT, TLS_FAILED, UNCLASSIFIED. _Reason codes and errors:_ smtp-connect-timeout.
+- `createUberSmtpSubmissionTransport({ host, port, secure, username, password, connectTimeoutMs, commandTimeoutMs, authorized, termsCompatible, evidenceRef, smtpSessionFactory })` (line 168): needs authorisation, terms and proof flags; its send is confirmed only by the server's 250 answer after the message. _Answers:_ UBERSMTP_TRANSPORT_REFUSED, UBERSMTP_TRANSPORT_READY, SMTP_AUTH_NOOP_UNAVAILABLE, SMTP_AUTH_NOOP_UNCONFIRMED, SMTP_AUTH_NOOP_CONFIRMED, SMTP_AUTH_NOOP_FAILED. _Reason codes and errors:_ smtp-host-required, valid-smtp-port-required, smtp-route-authorization-required, smtp-route-terms-compatibility-required, smtp-route-evidence-ref-required, plaintext-smtp-only-allowed-on-loopback, smtp-session-probe-unavailable (+3 more).
 - Inner helpers: `clean`, `hash`, `loopback`, `safeStage`, `annotateStage`, `commandRejected`, `header`, `formatFromHeader`, `messageId`, `dotStuff`, `mimeMessage`, `responseReader`, `connectSocket`, `openSmtpSession`.
 
 ## [`ops/sovereign/verify-uberdoso-mail-cell.sh`](../../ops/sovereign/verify-uberdoso-mail-cell.sh)

@@ -29,13 +29,13 @@ _567 lines · runs from a command · tested by nullstar-cognitive-solvers.test.m
 
 - `NULLSTAR_COGNITIVE_TASKS_VERSION` (line 13) = "uberbond.nullstar-cognitive-tasks.v1".
 - `seededRandom(seed)` (line 25): A small deterministic PRNG. Seeded so every baseline sees identical items. The seed is mixed and the stream warmed before anything is handed out. Without that, a raw xorshift over a small seed returns a near-zero first value for every seed in a normal range -- which silently pinned every generator's first decision. Science chose the same hidden rule every time and causality drew CHAIN for every seed, so two of the s…
-- `generatePlanningTask(seed, difficulty)` (line 53): Generates planning task. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind.
-- `generateScienceTask(seed, difficulty)` (line 121): Generates science task. _Answers:_ RULE_ID.
-- `generateCausalityTask(seed, difficulty)` (line 157): Generates causality task. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind, hiddenStructure.
-- `generateToolUseTask(seed, difficulty)` (line 190): Generates tool use task. _Answers:_ TOOL_USE, TOOL_SEQUENCE.
-- `generateResearchTask(seed, difficulty)` (line 261): Generates research task. _Answers:_ PRIMARY_MEASUREMENT, SECONDHAND_SUMMARY, UNSOURCED_ASSERTION, REPLICATED_MEASUREMENT.
-- `generateInventionTask(seed, difficulty)` (line 317): Generates invention task. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind, targetKey, requiredComposition (+1 more).
-- `generateForecastingTask(seed, difficulty)` (line 491): Generates forecasting task. _Gives back:_ taskId, family, difficulty, prompt, groundTruth, answerKind, whyIndependent.
+- `generatePlanningTask(seed, difficulty)` (line 53): Builds a hidden dependency graph and asks for the longest chain. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind.
+- `generateScienceTask(seed, difficulty)` (line 121): Hides a rule and asks for the test case that would rule out the most other rules. _Answers:_ RULE_ID.
+- `generateCausalityTask(seed, difficulty)` (line 157): Gives observations that fit two causal shapes, which only an intervention can separate. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind, hiddenStructure.
+- `generateToolUseTask(seed, difficulty)` (line 190): Asks for the right tool, or at higher levels two tools in order. _Answers:_ TOOL_USE, TOOL_SEQUENCE.
+- `generateResearchTask(seed, difficulty)` (line 261): Gives conflicting sources where the popular claim is wrong and the primary one is right. _Answers:_ PRIMARY_MEASUREMENT, SECONDHAND_SUMMARY, UNSOURCED_ASSERTION, REPLICATED_MEASUREMENT.
+- `generateInventionTask(seed, difficulty)` (line 317): Asks for a quantity that no basic operation gives, so it must be composed. _Gives back:_ taskId, family, difficulty, prompt, surface, groundTruth, answerKind, targetKey, requiredComposition (+1 more).
+- `generateForecastingTask(seed, difficulty)` (line 491): Asks for the next number of a series. _Gives back:_ taskId, family, difficulty, prompt, groundTruth, answerKind, whyIndependent.
 - `GENERATORS` (line 534) is a table: PLANNING, SCIENCE, CAUSALITY, TOOL_USE, RESEARCH, INVENTION, FORECASTING.
 - `generateTaskSet({ seeds, families, difficulty })` (line 550): Build a full item set. Every family, every seed, deterministic. The ground truth is returned separately from the surface so a caller can hand a solver the surface alone. _Gives back:_ ok, version, difficulty, counts, items, surfaceOnly, businessEffectAuthority.
 - Inner helpers: `pick`, `intBetween`, `geometricSeries` (Level 4 forecasting: a geometric series. Every level up to 3 is polynomial, so repeated differencing terminates and the promoted…).
@@ -201,7 +201,7 @@ _171 lines · runs from a command · tested by nullstar-omega-bottleneck.test.mj
 - `NULLSTAR_OMEGA_BOTTLENECK_VERSION` (line 16) = "uberbond.nullstar-omega-bottleneck.v1".
 - `EVIDENCE_CLASSES` (line 19) is a list: SEALED_HOLDOUT_FAILURE, VISIBLE_BENCHMARK_FAILURE, MISSION_FAILURE, DENOMINATOR_GAP, LATENCY_MEASUREMENT, COST_MEASUREMENT, OPERATOR_OBSERVATION. Evidence classes a bottleneck may rest on, weakest last.
 - `downstreamUnlockCount(dimensionId, dependencyGraph)` (line 62): How many dimensions depend on this one, transitively. Transitive on purpose: a dimension two hops upstream of ten systems is upstream of ten systems. Cycles are tolerated by visiting each node once, because a declared graph with a cycle should still produce a usable count rather than hang.
-- `normalizeBottleneck(input)` (line 77): Cleans and checks bottleneck. _Gives back:_ ok, id, dimension, symptom, evidenceClass, evidenceRef, rootCauseHypotheses, discriminatingTest, estimatedCost (+1 more). _Reason codes and errors:_ bottleneck-id-required.
+- `normalizeBottleneck(input)` (line 77): Refuses a bottleneck without symptom, competing causes, a deciding test and a cost. _Gives back:_ ok, id, dimension, symptom, evidenceClass, evidenceRef, rootCauseHypotheses, discriminatingTest, estimatedCost (+1 more). _Reason codes and errors:_ bottleneck-id-required.
 - `rankBottlenecks({ bottlenecks, dependencyGraph, generatedAt, sourceCommit })` (line 120): Ranks bottlenecks by downstream unlocks per unit cost. Weak-evidence findings are ranked but never placed first: they surface as leads to investigate rather than as the thing the next generation attacks. _Answers:_ NULLSTAR_OMEGA_BOTTLENECKS_RANKED. _Reason codes and errors:_ bottlenecks-required.
 - `bottleneckDigest(result)` (line 168): In code: `createHash('sha256').update(JSON.stringify((result?.ranked || []).map(row => [row.id, row.dimension, row.leverage]))).digest('hex')`
 - Inner helpers: `text`, `refuse`.

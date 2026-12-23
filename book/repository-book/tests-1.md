@@ -4,7 +4,7 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
-## [`tests/repository-index.test.mjs`](../../tests/repository-index.test.mjs) (19)
+## [`tests/repository-index.test.mjs`](../../tests/repository-index.test.mjs) (20)
 
 - names normalise across code and document conventions
 - a module, its test and its document land in the same domain
@@ -20,4 +20,4 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - the book lists every tracked file exactly once
 - every chapter is explained by hand: a state, the idea, how it works, what is true, what is left
 - no page is too big to open: chapters and pages stay near 9,000 tokens
-- and 5 more
+- and 6 more

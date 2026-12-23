@@ -4,4 +4,5 @@
 
 Standing documents first, then dated ones, newest first. A dated paper describes its own day. [Back to the chapter](README.md).
 
+- [`config/book-notes/agency-leak.txt`](../../config/book-notes/agency-leak.txt): Hand-written sentences for the book chapter agency-leak: what each file and function does. The code pages are built from it.
 - [`docs/monetization/JARVIS_AGENCY_OUTREACH_PROMPT.md`](../../docs/monetization/JARVIS_AGENCY_OUTREACH_PROMPT.md): Prompt for Jarvis: first-cash outreach with the Agency Revenue Leak scanner.

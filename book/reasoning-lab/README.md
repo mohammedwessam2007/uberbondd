@@ -10,11 +10,11 @@ Something learned on one exam may be memorised. Real learning moves to a new sub
 
 ## How it works
 
-`cross-domain-transfer-evaluator.mjs` measures the move to another subject. `transfer-evaluation-governor.mjs` locks the test before the attempt and checks memory in a fresh context. `semantic-novelty-preflight.mjs` rejects a "new" task that is an old one in disguise. `compound-intelligence-evaluation.mjs` joins the three results and refuses tricks.
+`cross-domain-transfer-evaluator.mjs` checks typed-in scores for the move to another subject. `transfer-evaluation-governor.mjs` locks the test before the attempt and checks memory in a fresh context. `semantic-novelty-preflight.mjs` rejects a "new" task that is an old one in disguise. `compound-intelligence-evaluation.mjs` joins the three results and refuses tricks.
 
 ## What is true today
 
-The judges are written and tested. No learned skill was ever sent through all three with real evidence.
+The judges are written and tested. They check numbers that are typed in; they run nothing (see [deep.md](deep.md)). No learned skill was ever sent through all three with real evidence.
 
 ## What is left
 
@@ -28,12 +28,13 @@ Nothing now. The rule to keep: lock the test first.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 3.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 4.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.2k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 27 functions and constants, 13 are explained in words, 14 only by facts read from the code (what they answer, refuse and touch).
+Of 27 functions and constants, 27 are explained in words.
 
 ## Connections
 

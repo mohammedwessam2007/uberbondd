@@ -1,0 +1,82 @@
+# ops/sovereign/bootstrap-founder-node.sh
+cleanup: Removes the temporary health check and first wake files when the script exits.
+# src/compute-sovereignty-capacity.mjs
+compileComputeSovereigntyCapacityFrontier: Lists all known models and says which are set up, really callable, affordable and tested, using only fresh price, probe and test records. It calls no model.
+# src/compute-sovereignty.mjs
+normalizeComputeOffer: Checks one offer of computing power. Unknown rights, missing proof or a banned way of getting it, such as trial cycling or stolen keys, rejects it.
+compileComputeReusePlan: Estimates how many input tokens are saved by cache, reuse and compression. It is arithmetic on numbers you give.
+allocateSovereignCompute: Ranks admitted offers, free ones first by default, and fills the needed tokens from them.
+# ops/sovereign/configure-founder-console-private.sh
+cleanup: Removes the temporary and backup config files.
+rollback: Puts the old console config back and restarts the service when a step fails.
+# ops/sovereign/configure-founder-console-tailnet.sh
+cleanup: Removes the temporary and backup config files.
+rollback: Restores the old config when exposing the console on the Tailscale address fails.
+# ops/sovereign/configure-founder-console-ubermesh.sh
+cleanup: Removes the temporary WireGuard client and server files.
+# ops/sovereign/import-sovereign-evidence.sh
+config_value: Reads one setting that must appear exactly once in the config file.
+cleanup: Removes the temporary receipt files.
+git_as_promoter: Runs git as the promoter user with no personal git settings.
+# ops/sovereign/import-sovereign-kit.sh
+get: Reads one field from the checked kit description file.
+# ops/sovereign/install-authoring-node.sh
+git_as_source_owner: Runs git as the owner of the source folder with no personal git settings.
+cleanup: Deletes the staging and previous copies.
+git_as_promoter: Runs git as the promoter user to check the staged copy.
+# ops/sovereign/install-offline-llama-runtime.sh
+cleanup: Removes the staged program and model copies.
+rollback: Restores the previous model program, model file and settings when installation fails.
+# src/sovereign-bootstrap-readiness.mjs
+compileSovereignBootstrapReadiness: Turns observed facts about one machine into stages, from source complete to rehearsed runtime, and lists what is missing.
+# src/sovereign-compute-cell-fabric.mjs
+normalizeResourceCell: Checks one machine or service record with its cost, trust, privacy and allowed data classes.
+# src/sovereign-institutional-harness-hardening.mjs
+validateCriticalEvidenceBinding: Requires five key records, such as tests and rollback rehearsal, to be observed, not synthetic and linked to proofs.
+validateReviewIndependence: Refuses a review done by the same run that built the work, or two reviews by one run.
+validatePhaseProofContinuity: Requires each later step's proof to rest on a proof of the step before.
+validateRuntimeContractChain: Requires the output of each runtime layer to match an input of the next.
+validateAuthorityLease: Checks that a permission is unexpired, not revoked, bound to the mission and lists the needed action.
+reconcileObservedEffect: Compares the intended and observed result. A difference needs a kill switch and a rollback path and says stop.
+hardeningChecks: Runs the six checks above and names those that fail.
+# src/sovereign-institutional-harness.mjs
+validateRoleLattice: Checks that every required role exists once and that reviewers are separate and can veto.
+evaluatePhaseGates: Checks the order of work records, such as a failing test before the code and a passing test after it.
+compileRuntimeControlPlane: Checks that decision, risk, execution and monitoring layers are separate and risk has a kill switch.
+evaluateSelfImprovementPromotion: Allows a new version only with held out tests, no critical loss, sandbox and rollback records and approvals by others.
+compileSovereignInstitutionalHarness: Combines the above into one verdict for a mission. It only judges records that are handed to it.
+# src/sovereign-native-local-worker.mjs
+compileNativeWorkerModelPrompt: Builds the prompt for a model on your own machine, only for local preparation work on an exact commit with checked context.
+compileNativeWorkerProposal: Checks the model's proposed file changes before anything is written. Unsafe paths and missing decisions are refused.
+# ops/sovereign/sovereign-offline-signer-worker.mjs
+runOfflineSignerPipeline: On the separate signing machine, checks the request and that the source is clean at that commit, then packs and signs a release.
+# ops/sovereign/sovereign-release-courier.mjs
+runSovereignReleaseCourier: Copies an already signed release into the runtime inbox in one atomic step and writes a receipt.
+# src/sovereign-release-handoff.mjs
+compileSovereignReleaseRequest: Turns a verified merge or local promotion record into a request to pack a release offline. It grants no signing or deployment.
+verifySovereignReleaseRequest: Checks the request's fields and digest.
+admitOfflineReleasePack: Allows packing only when the local commit matches, the folder is clean and the key is a real file.
+# src/sovereign-revenue-runtime.mjs
+compileSovereignRevenueRuntime: Says whether all parts of the earning loop are declared ready and lists the blockers. It starts nothing.
+# src/sovereign-root-recovery.mjs
+compileSovereignRecoveryCharter: Defines how the owner gets control back: at least two different factors held in separate places, one tied to identity.
+admitSovereignRecovery: Accepts a recovery only when enough fresh, independently checked factors pass.
+# ops/sovereign/sovereign-runtime-rehearsal-receipt.mjs
+sovereignRuntimeRehearsalPreimage: Lists the fields that the rehearsal receipt's hash covers.
+compileSovereignRuntimeRehearsalReceipt: Builds the receipt and succeeds only when every rehearsal step is reported as observed.
+# ops/sovereign/sovereign-runtime-rehearsal.sh
+die: Prints the refusal reason and stops.
+need: Stops when a required command is missing.
+state_get: Reads one value from the runtime state file.
+env_exact: Stops unless a setting has the required safe value.
+container_exact: Says whether a container runs the expected image.
+write_receipt: Writes the receipt in one step with owner only rights.
+restore_release_path: Turns automatic release loading back on.
+recover_original: After a failure, tries to roll back to the starting release.
+on_exit: Runs recovery and cleanup when the script ends.
+# src/uber-sovereign-stack.mjs
+compileUberSovereignStack: Takes yes or no evidence for each named layer and reports which are source ready and runtime proven.
+# scripts/sovereign-bootstrap-doctor.mjs
+collectSovereignBootstrapReadiness: Reads files, services and receipts on this machine and passes them to the readiness check.
+# scripts/sovereign-self-host-doctor.mjs
+inspectSovereignSelfHost: Reads the Docker, service and control files and checks that they never download at run time. It does not run them.

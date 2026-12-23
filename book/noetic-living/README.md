@@ -40,7 +40,7 @@ Log five decisions in the next three weeks. No code is needed for that.
 
 ## What is in this chapter
 
-68 files: 27 code, 12 tests, 14 papers, 15 settings and data. Of 13 modules, 0 run in the server or worker, 13 run from a command and 0 are not started by anything yet.
+69 files: 27 code, 12 tests, 15 papers, 15 settings and data. Of 13 modules, 0 run in the server or worker, 13 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|

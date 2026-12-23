@@ -1,0 +1,133 @@
+# src/ai-creator-revenue-cell.mjs
+> Scores and picks content experiments for a made-up online creator. Only a diagnostic script uses it.
+scoreCreatorExperiment: Weights five typed ratings of a content idea, divides by founder minutes and subtracts a small cost penalty.
+validateVirtualCreator: Refuses a virtual creator that copies a real person, is adult content, hides that it is synthetic, or has no identity or way to earn.
+buildCreatorRevenueCell: After the creator passes, ranks the experiments by score and picks at most three to run; it publishes nothing.
+recordCreatorOutcome: Turns typed views, clicks, money and cost into averages, and marks the experiment worth repeating only if money came in and covered the cost.
+
+# src/business-model-fitness.mjs
+> Reviews a business model from a summary of its sales results. Its jobs are registered but nothing queues them.
+evaluateBusinessModelFitness: With fewer than three verified payments it says hold for evidence; otherwise it suggests review to grow or to shrink, never acting on it.
+compilePortfolioReview: Lists up to 100 earlier fitness results in one review where every action is left to the owner.
+logBusinessFitnessReceipt: Writes a successful fitness result or review into the store's audit log.
+
+# src/capital-allocator.mjs
+> Proposes how to split a budget between models that already have payments. It never spends.
+planCapitalAllocation: Ranks models with at least three payments and a positive margin by margin per build cost, and proposes amounts for the owner; otherwise answers do not allocate.
+logCapitalAllocation: Writes the plan's status, remaining budget and candidate count into the audit log.
+
+# src/economic-feedback-allocator.mjs
+> Adjusts how much attention each buyer profile gets, from typed outcome counts.
+proposeProfileWeightUpdates: For profiles with at least 10 exposures and 3 payments, proposes a small bounded weight change by money per founder minute; others are held.
+applyWeightProposal: Writes proposed weights into a Postgres table, reporting rows changed by someone else meanwhile; nothing calls it.
+
+# src/economic-inevitability-engine.mjs
+compileEconomicExecutionPath: Checks one money path through eight stages from offer to reconciliation and lists each stage that is not ready, with fixed suggestions for unblocking it.
+compileEconomicInevitabilityPlan: Scores a set of paths from readiness, backup routes and observed sales, names rails that all paths share, and lists repair tasks.
+
+# src/economic-reliability-autoprep.mjs
+compileEconomicReliabilityPreparationJobs: Picks up to 8 safe local preparation jobs from the reliability actions, spreading them over different categories first.
+
+# src/economic-reliability-control-loop.mjs
+runEconomicReliabilityControlLoop: Calibrates every route from its trials, evaluates the active ones, plans additions and lists the next missing thing for each route.
+
+# src/economic-reliability-engine.mjs
+evaluateEconomicReliability: Counts only routes with probability, references, policy clearance and a dependency record, merges routes sharing any dependency, and computes the chance that something earns.
+rankReliabilityActions: Orders counted routes by how much each lowers the chance of earning nothing per founder minute and waiting hour.
+
+# src/economic-reliability-expansion-planner.mjs
+planEconomicReliabilityExpansion: Adds candidate routes one at a time, choosing the biggest reliability gain per effort, until the target is met or nothing helps.
+
+# src/economic-reliability-input-builder.mjs
+compileEconomicReliabilityInput: Turns every catalog idea into a route that is not cleared, not ready and not active unless a state file says so; the default regime name is today's date.
+
+# src/economic-reliability-preparation-memory.mjs
+> Would remember which routes were already prepared. Nothing imports it.
+compilePreparationEvidenceRecord: Makes a signed record that one local preparation ran, stating that it proves no probability, clearance or payment.
+validatePreparationEvidenceRecord: Refuses a preparation record that is older than 7 days, altered, or claims more than local preparation.
+filterFreshPreparedActions: Splits actions into those still needed and those whose route has a fresh preparation record.
+
+# src/economic-reliability-wealth-bridge.mjs
+compileReliabilityFirstWealthPortfolio: Ranks eligible wealth ideas by reliability gain instead of expected money; no other file calls it.
+
+# src/economic-repair-job-handler.mjs
+compileEconomicRepairProblem: Turns one blocked stage into a problem for the wall-breaking planner, refusing blocks that need the owner's authority or are prohibited.
+runEconomicRepairJob: Plans up to 8 repairs and queues an internal follow-up job for each; it performs no repair itself.
+
+# src/economic-route-calibration.mjs
+calibrateEconomicRoute: Gives a cautious success rate from at least 20 completed, provider-read trials of the same route and regime from the last 30 days.
+compileReliabilityRouteFromCalibration: Attaches that rate and its reference to a route record; without a valid calibration it refuses.
+
+# src/economic-route-dependency.mjs
+compileEconomicRouteDependencyReceipt: Records the seven things a route depends on, each needing at least one reference string, and fingerprints the record.
+validateEconomicRouteDependencyReceipt: Rejects a dependency record for another route, with a missing factor, or changed after it was made.
+routesShareCriticalDependency: Says whether two routes have the same value in any of the seven dependencies, and which one.
+buildEconomicDependencyComponents: Groups routes that are linked directly or indirectly by a shared dependency.
+
+# src/eight-hour-overdetermination-engine.mjs
+compileMoneyAttempt: Checks one typed money attempt for blocked stages, capital at risk and launch time, and caps its probability when it has little history.
+compileEightHourOverdetermination: Picks up to 32 ready attempts that differ from each other, reports shared weak points and queues repair ideas for the blocked ones.
+
+# src/eight-hour-wealth-universe-simulator.mjs
+compileOpenWorldMoneyUniverse: Samples combinations of value, asset, payment, channel and buyer words; each sample is only a hypothesis.
+normalizeEightHourMechanism: Computes attempts, expected cleared money and net for one idea from typed assumptions, and marks it unusable without clearance and authority.
+simulateEightHourWealthUniverse: Repeats random trials over the usable ideas to give a spread of possible net results for one night.
+
+# src/founder-outcome-mission-supervisor.mjs
+loadFounderOutcomeMission: Reads the newest stored record of a mission from the audit log.
+observeFounderOutcomeClearedCash: Counts provider-cleared money inside the mission window; anything unproven stays unknown, not zero.
+runFounderOutcomeMissionSupervisor: Queues the mission's jobs, queues itself again 60 seconds later and writes a pulse record.
+
+# src/founder-outcome-mission.mjs
+classifyFounderOutcomeIntent: Treats a message as a money mission when it holds both a money word and a verb such as make or earn.
+compileFounderOutcomeMission: Builds a mission with a deadline read from the text and no new authority to spend or contact anyone.
+evaluateFounderOutcomeMission: Keeps a mission open until the deadline, then asks for payment reconciliation until a provider-backed amount is known.
+compileFounderEconomicPulsePlan: Lists the jobs for one pulse; outbound is included only with a current authorisation, and after the deadline only the payment check remains.
+
+# src/organism-metabolism.mjs
+> A problem-solving wrapper around the wall-breaking planner. No job or route runs it.
+compileObjectiveMetabolism: Turns an objective and its success tests into a problem record with a list of unknowns to research.
+planMetabolismCycle: Asks the planner to choose a candidate and reports which required strategy families are missing.
+compileMetabolismLearningReceipt: Records the outcome of the chosen candidate, only with evidence and a matching candidate signature.
+
+# src/revenue-decision-desk.mjs
+scoreRevenueCandidate: Computes expected money times probability minus downside, per founder minute, discounted for weak evidence and hard-to-reverse moves.
+evaluateRevenueCandidate: Gives a red light if evidence, authority, stop conditions or positive expected value are missing.
+runRevenueDecisionDesk: Evaluates all candidates and selects the best green ones, one by default.
+
+# src/revenue-method-exchange.mjs
+validateRevenueMethod: Refuses a way of earning that lacks buyer, model, asset, capabilities, evidence, authority or stop conditions.
+compileRevenueMethodExchange: Fills known methods from ten built-in seeds and picks up to three trial candidates through the decision desk.
+recordRevenueMethodOutcome: Computes profit from typed revenue, costs, refunds and disputes and says whether the method may be promoted.
+reallocateRevenueMethods: Keeps promoted methods live and retires ones with 20 attempts and nothing to show.
+spawnRevenueDerivatives: Suggests related methods for paper testing only after the source method has a promotable outcome.
+
+# src/synthetic-eight-hour-wealth-priors.mjs
+> Invents prices and success rates for sampled ideas. Its dollar totals are thought experiments.
+compileSyntheticUniverseMechanisms: Gives each sampled idea hash-derived numbers within a low, middle or high range, assumes authority, and sets evidence quality to zero.
+simulateSyntheticEightHourUniverse: Builds the sample, invents its numbers and runs the night simulation on them.
+
+# src/uberbond-total-commercial-genome-offer-universe-and-wealth-engine.mjs
+compileTotalCommercialGenomeOfferUniverseWealth: With a typed business description, cuts it into parts and recombines them into offer hypotheses; without one it reports no input.
+
+# src/universal-wealth-engine.mjs
+validateWealthMechanism: Refuses an idea with missing parts, no evidence, no clearance, or a prohibited pattern such as fraud or spam.
+scoreWealthMechanism: Scores typed expected money against downside, founder time, waiting days and quality ratings.
+compileEconomicSearchLattice: Lists combinations of buyer, asset, payment and channel words, marked as search cells and not businesses.
+compileUniversalWealthPortfolio: Validates and scores typed ideas and picks up to five within the capital limit.
+recordWealthOutcome: Turns typed cash and costs into a result and says whether it counts as wealth evidence.
+reallocateWealthCapital: Keeps only ideas with observed evidence and allowed risk, ordered by profit per founder minute.
+compileSleepWealthCycle: Combines the search cells and the portfolio with a fixed list of allowed and forbidden unattended tasks.
+
+# src/universal-wealth-job-handler.mjs
+runUniversalWealthJob: Reads the private input file, runs the search, simulations and path checks, and writes a summary report without moving money.
+
+# src/universal-wealth-overdetermination-job-handler.mjs
+runUniversalWealthOverdeterminationJob: Runs the wealth job, adds the eight-hour attempt check and queues a repair batch if any attempt is blocked.
+
+# scripts/commercialization-release-gates.mjs
+evaluateCommercialRelease: Reads two evidence files and lists the gates, but always returns a hold status.
+
+# scripts/founder-economic-mission-pulse.mjs
+compileReliabilityPulse: Runs the reliability loop for an active mission and keeps the first 64 next actions in a report.
+runFounderEconomicMissionPulse: Reads the mission files on the machine, computes reliability, queues mission and preparation jobs and writes receipts.

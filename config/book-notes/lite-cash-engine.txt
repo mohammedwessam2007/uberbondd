@@ -1,0 +1,38 @@
+# lite/api/command-center.mjs
+> Answers a GET with a fixed picture of the system: 29 parts, their links and seven model names. It has no password of its own.
+handler: accepts only GET and returns lists typed into the file, plus the address of the running version; receipts it does not have are marked unavailable.
+
+# lite/lib/db.mjs
+> All database work of Lite: it creates its three tables on first use, keeps the line of audit requests and stores reports and leads.
+q: runs one SQL statement on the single shared connection, and fails with "no database" (503) when DATABASE_URL is empty.
+createAuditRequest: inserts one queued request and returns its new id; the live request form uses createOrGetAuditRequest instead.
+updateAuditStage: writes which step a running audit has reached, and throws for an unknown step or for a final step.
+failAudit: puts a failed audit back in the line, or marks it failed for good when its attempts reached the maximum, and keeps the first 400 characters of the error.
+createLead: inserts a plain lead row without the duplicate check; the live form uses createImplementationRequest instead.
+createImplementationRequest: stores a request for paid help once per report, email, chosen problem and service, and returns the old row when it is sent again.
+
+# lite/lib/email.mjs
+> Sends one email to the owner through Resend. Visitors are never emailed.
+sendOwnerEmail: does nothing without RESEND_API_KEY and OWNER_EMAIL; otherwise it sends the text and reports failure as a value, never as an error.
+
+# lite/lib/queue-diagnostics.mjs
+> Writes one log line that lets two programs compare which database they use, without printing the address.
+readAuditRequestCounts: counts the requests that are queued, running and done.
+formatQueueDiagnostic: builds the log line from a source name, a short fingerprint of the database and the three counts.
+
+# lite/lib/rate-limit.mjs
+> The limits of the free audit, as pure decisions on counts.
+decideLeadRateLimit: refuses a new request for help when the same internet address already sent 5 (the default) in the last hour.
+
+# lite/lib/security.mjs
+> A copy of the address guard, so the small website can stand alone.
+assertPublicUrl: adds https when no scheme is given, and refuses other schemes, passwords in the address, local names and names that resolve to private addresses.
+
+# lite/api/ultimate-graph.mjs
+> Serves a slice of the big map of the repository from a file made at build time. It has no password of its own.
+handler: accepts only GET, returns a summary, a filtered view or the neighbours of one node (20 to 500 nodes), and answers 503 when the file is missing.
+
+# lite/lib/validate.mjs
+> Checks what a visitor typed.
+LiteInputError: the error type for bad input; it carries the number to answer with, 400 unless stated.
+parseLeadInput: cuts the name to 120 characters and the message to 2,000, checks the email if one was given, and returns empty values as null.

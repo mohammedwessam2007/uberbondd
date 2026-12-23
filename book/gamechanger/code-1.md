@@ -11,11 +11,11 @@ Parses rate-limit headers and builds per-source ceiling policies and next action
 _55 lines · runs in the server or worker · tested by adaptive-source-ceiling-governor.test.mjs, capability-universe-v2.test.mjs_
 
 - `SOURCE_CEILING_GOVERNOR_VERSION` (line 3) = "uberbond.source-ceiling-governor.v2".
-- `parseRateLimitHeaders(headers)` (line 7): Parses rate limit headers. _Gives back:_ retryAfterSeconds, resetEpochSeconds, remaining, limit, hfRateLimit, hfPolicy.
-- `buildSourceCeilingPolicy({ sourceId, mode, publishedLimit, publishedWindowSeconds, quotaUnitsPerDay, minDelayMs, maxConcurrency, continuous })` (line 12): Builds source ceiling policy. _Answers:_ PUBLIC_READ_RESEARCH_ONLY. _Reason codes and errors:_ sourceId required.
-- `nextSourceAction({ policy, headers, status, nowMs, usedQuotaUnitsToday, lastRequestAtMs })` (line 17): _Answers:_ STOP, SLEEP_UNTIL, SLEEP_UNTIL_DAY_RESET, SLEEP_FOR, KEEP_STREAMING, INVALID_POLICY, RATE_LIMIT (+5 more).
+- `parseRateLimitHeaders(headers)` (line 7): Reads a source's limit headers: time to wait, reset time and calls left. _Gives back:_ retryAfterSeconds, resetEpochSeconds, remaining, limit, hfRateLimit, hfPolicy.
+- `buildSourceCeilingPolicy({ sourceId, mode, publishedLimit, publishedWindowSeconds, quotaUnitsPerDay, minDelayMs, maxConcurrency, continuous })` (line 12): Records one source's limits, delay and how many calls may run at once. _Answers:_ PUBLIC_READ_RESEARCH_ONLY. _Reason codes and errors:_ sourceId required.
+- `nextSourceAction({ policy, headers, status, nowMs, usedQuotaUnitsToday, lastRequestAtMs })` (line 17): Says whether to call now, wait, or stop for the day. _Answers:_ STOP, SLEEP_UNTIL, SLEEP_UNTIL_DAY_RESET, SLEEP_FOR, KEEP_STREAMING, INVALID_POLICY, RATE_LIMIT (+5 more).
 - `DEFAULT_PUBLIC_SOURCE_POLICIES` (line 34) is a table: x, github, reddit, youtube, huggingface, arxiv, hackernews, bluesky, software-heritage, commoncrawl, osv-nvd-cisa, public-web-search.
-- `buildAlwaysOnSensoriumPlan({ overrides })` (line 49): Builds always on sensorium plan. _Answers:_ ALWAYS_ON_SENSORIUM_PLAN_READY, ADAPTIVE_PUBLIC_SOURCE, MAXIMIZE_LAWFUL_USEFUL_SIGNAL_INGESTION_PER_UNIT_TIME. _Uses:_ SOURCE_FAMILIES.
+- `buildAlwaysOnSensoriumPlan({ overrides })` (line 49): Lists every source family with its limits, without reading any. _Answers:_ ALWAYS_ON_SENSORIUM_PLAN_READY, ADAPTIVE_PUBLIC_SOURCE, MAXIMIZE_LAWFUL_USEFUL_SIGNAL_INGESTION_PER_UNIT_TIME. _Uses:_ SOURCE_FAMILIES.
 - Inner helpers: `n`, `lowerHeaders`.
 
 ## [`src/autonomous-frontier-intelligence.mjs`](../../src/autonomous-frontier-intelligence.mjs)
@@ -26,12 +26,12 @@ _210 lines · runs from a command · tested by autonomous-frontier-intelligence.
 
 - `AUTONOMOUS_FRONTIER_INTELLIGENCE_VERSION` (line 3) = "uberbond.autonomous-frontier-intelligence-1.0.0".
 - `FRONTIER_THINKER_ROLES` (line 5) is a list: EXPLORER, SKEPTIC, ECONOMIST, ENGINEER, CUSTOMER, DISTRIBUTION_STRATEGIST, SECURITY_ADVERSARY, OPEN_SOURCE_HUNTER, COUNTERSTRATEGIST, SYNTHESIZER.
-- `normalizeFrontierSignal(input)` (line 50): Cleans and checks frontier signal. _Answers:_ FRONTIER_SIGNAL_INVALID, FRONTIER_SIGNAL_NORMALIZED. _Reason codes and errors:_ signal-id-required, signal-source-required, signal-observed-at-required, signal-summary-required, signal-evidence-required, signal-domains-required, claimed-change-required (+1 more).
-- `scoreFrontierSignal(input)` (line 76): Scores frontier signal. _Gives back:_ ok, score. _Reason codes and errors:_ bounded-frontier-score-inputs-required.
-- `buildIdeaAtomizationPacket({ signal, knownCapabilities, knownOpportunityMechanisms })` (line 93): Builds idea atomization packet. _Answers:_ ATOMIZATION_PACKET_INVALID, ATOMIZATION_PACKET_READY. _Reason codes and errors:_ bounded-known-universe-required.
-- `buildFrontierThinkerSwarm({ missionId, objective, roles })` (line 127): Builds frontier thinker swarm. _Answers:_ THINKER_SWARM_INVALID, THINKER_SWARM_PLAN_READY, EVIDENCE_BOUND_HYPOTHESIS_OR_CRITIQUE. _Reason codes and errors:_ valid-mission-objective-and-roles-required.
-- `buildCombinationSearchSpace({ capabilityAtoms, markets, channels, technologies, maxCandidates })` (line 149): Builds combination search space. _Answers:_ COMBINATION_SEARCH_INVALID, COMBINATION_SEARCH_SPACE_READY, COMBINATION_IS_HYPOTHESIS_NOT_OPPORTUNITY_PROOF. _Reason codes and errors:_ bounded-combination-inputs-required.
-- `judgeFrontierOutcome({ hypothesisId, expected, observations })` (line 179): _Answers:_ FRONTIER_OUTCOME_INVALID, INCONCLUSIVE, FRONTIER_OUTCOME_JUDGED, SUPPORTED, REVISE_OR_REJECT_HYPOTHESIS_WITHOUT_ERASING_PRIOR_EVIDENCE. _Reason codes and errors:_ hypothesis-expectation-and-observations-required, complete-observation-evidence-required.
+- `normalizeFrontierSignal(input)` (line 50): Accepts a signal only with source, time, evidence and the claimed change. _Answers:_ FRONTIER_SIGNAL_INVALID, FRONTIER_SIGNAL_NORMALIZED. _Reason codes and errors:_ signal-id-required, signal-source-required, signal-observed-at-required, signal-summary-required, signal-evidence-required, signal-domains-required, claimed-change-required (+1 more).
+- `scoreFrontierSignal(input)` (line 76): Scores a signal from eight typed marks, with a penalty for risk and doubt. _Gives back:_ ok, score. _Reason codes and errors:_ bounded-frontier-score-inputs-required.
+- `buildIdeaAtomizationPacket({ signal, knownCapabilities, knownOpportunityMechanisms })` (line 93): Writes the list of questions to answer about one signal. _Answers:_ ATOMIZATION_PACKET_INVALID, ATOMIZATION_PACKET_READY. _Reason codes and errors:_ bounded-known-universe-required.
+- `buildFrontierThinkerSwarm({ missionId, objective, roles })` (line 127): Writes ten thinker roles for one objective; it starts none of them. _Answers:_ THINKER_SWARM_INVALID, THINKER_SWARM_PLAN_READY, EVIDENCE_BOUND_HYPOTHESIS_OR_CRITIQUE. _Reason codes and errors:_ valid-mission-objective-and-roles-required.
+- `buildCombinationSearchSpace({ capabilityAtoms, markets, channels, technologies, maxCandidates })` (line 149): Lists combinations of capability, market, channel and technology up to a limit. _Answers:_ COMBINATION_SEARCH_INVALID, COMBINATION_SEARCH_SPACE_READY, COMBINATION_IS_HYPOTHESIS_NOT_OPPORTUNITY_PROOF. _Reason codes and errors:_ bounded-combination-inputs-required.
+- `judgeFrontierOutcome({ hypothesisId, expected, observations })` (line 179): Says if observations support, refute or leave open a guess. _Answers:_ FRONTIER_OUTCOME_INVALID, INCONCLUSIVE, FRONTIER_OUTCOME_JUDGED, SUPPORTED, REVISE_OR_REJECT_HYPOTHESIS_WITHOUT_ERASING_PRIOR_EVIDENCE. _Reason codes and errors:_ hypothesis-expectation-and-observations-required, complete-observation-evidence-required.
 - Inner helpers: `text`, `list`, `finite`, `iso`, `envelope`.
 
 ## [`src/future-primitive-extractor.mjs`](../../src/future-primitive-extractor.mjs)
@@ -40,7 +40,7 @@ Thin wrapper exporting compileFuturePrimitiveExtractor via uber-genesis-foundry.
 
 _3 lines · runs from a command · tested by future-primitive-extractor.test.mjs_
 
-- `compileFuturePrimitiveExtractor(input)` (line 2): Builds future primitive extractor. _Uses:_ compileCore.
+- `compileFuturePrimitiveExtractor(input)` (line 2): A forwarding name for the same function in the Genesis foundry. _Uses:_ compileCore.
 
 ## [`src/gamechanger-frontier-learning-adapter.mjs`](../../src/gamechanger-frontier-learning-adapter.mjs)
 
@@ -50,7 +50,7 @@ _17 lines · runs in the server or worker · tested by frontier-learning.test.mj
 
 - `GAMECHANGER_FRONTIER_LEARNING_ADAPTER_VERSION` (line 1) = "uberbond.gamechanger-frontier-learning-adapter.v1".
 - `discoveryFingerprint(signal)` (line 6): In code: `const atoms=[...new Set([...domains(signal),...tokens(signal.claimedChange),...tokens(signal.summary)])].slice(0,16);return atoms.length?atoms:['unresolved-signal']`
-- `adaptGamechangerReceipt(receipt)` (line 7): _Answers:_ GAMECHANGER_PUBLIC_SIGNAL, PUBLIC_FACTS, DISCOVERY_FINGERPRINTS_CLUSTER_SIGNALS_BUT_ARE_NOT_CAPABILITY_ATOMS.
+- `adaptGamechangerReceipt(receipt)` (line 7): Turns the collected packets into study observations made of keywords. _Answers:_ GAMECHANGER_PUBLIC_SIGNAL, PUBLIC_FACTS, DISCOVERY_FINGERPRINTS_CLUSTER_SIGNALS_BUT_ARE_NOT_CAPABILITY_ATOMS.
 - Inner helpers: `text`, `tokens`, `domains`.
 
 ## [`src/gamechanger-genesis-adapter.mjs`](../../src/gamechanger-genesis-adapter.mjs)
@@ -60,7 +60,7 @@ Compiles Gamechanger signals into GENESIS mechanism inputs, capping evidence at 
 _131 lines · runs from a command · tested by gamechanger-genesis-adapter.test.mjs_
 
 - `GAMECHANGER_GENESIS_ADAPTER_VERSION` (line 6) = "uberbond.gamechanger-genesis-adapter.v1".
-- `compileGamechangerIntoGenesis({ gamechangerCandidate, extractedMechanism, peerDonors, maxCandidates })` (line 41): Builds gamechanger into genesis. _Answers:_ GAMECHANGER_CAUSAL_EXTRACTION_ROUTED_TO_CANONICAL_GENESIS, SUPPORTED_INFERENCE, PUBLIC_DOCUMENT. _Reason codes and errors:_ extraction-must-bind-gamechanger-fingerprint, extraction-must-bind-observation-id, extraction-evidence-ref-must-come-from-observation, mechanism-id-required, mechanism-domain-required, explicit-causal-action-required, explicit-exploited-constraint-required (+6 more). _Uses:_ compileGenesisMechanisms.
+- `compileGamechangerIntoGenesis({ gamechangerCandidate, extractedMechanism, peerDonors, maxCandidates })` (line 41): Feeds one hand-extracted cause from a public signal into the idea compiler. _Answers:_ GAMECHANGER_CAUSAL_EXTRACTION_ROUTED_TO_CANONICAL_GENESIS, SUPPORTED_INFERENCE, PUBLIC_DOCUMENT. _Reason codes and errors:_ extraction-must-bind-gamechanger-fingerprint, extraction-must-bind-observation-id, extraction-evidence-ref-must-come-from-observation, mechanism-id-required, mechanism-domain-required, explicit-causal-action-required, explicit-exploited-constraint-required (+6 more). _Uses:_ compileGenesisMechanisms.
 - Inner helpers: `text`, `list`, `hash`, `zero`, `fail`, `sourceBoundCandidate`.
 
 ## [`src/gamechanger-mesh.mjs`](../../src/gamechanger-mesh.mjs)
@@ -74,15 +74,15 @@ _57 lines · runs from a command · tested by gamechanger-genesis-adapter.test.m
 - `GAMECHANGER_SOURCE_TIERS` (line 5) is a table: PRIMARY_OFFICIAL, PRIMARY_RESEARCH, OPEN_SOURCE_ORIGINAL, REPUTABLE_SECONDARY, COMMUNITY_SIGNAL, UNSOURCED_CLAIM.
 - `GAMECHANGER_ATTENTION_STATES` (line 6) is a list: IGNORE, WATCH, RESEARCH, ATOMIZE, EXPERIMENT_CANDIDATE.
 - `canonicalizePublicUrl(value)` (line 15): Canonicalize public url (one long line, pure calculation).
-- `normalizeGamechangerObservation(input)` (line 18): Cleans and checks gamechanger observation. _Answers:_ GAMECHANGER_OBSERVATION_INVALID, GAMECHANGER_OBSERVATION_NORMALIZED. _Reason codes and errors:_ observation-id-required, source-id-required, recognized-source-tier-required, source-type-required, public-https-url-required, title-required, summary-required (+5 more).
-- `fingerprintGamechangerObservation(input)` (line 25): _Answers:_ GAMECHANGER_FINGERPRINTED.
-- `dedupeGamechangerObservations(observations)` (line 27): Removes duplicates from gamechanger observations. _Answers:_ GAMECHANGER_DEDUPE_INVALID, GAMECHANGER_DEDUPED. _Reason codes and errors:_ bounded-observation-list-required.
-- `scoreGamechangerCandidate(input)` (line 35): Scores gamechanger candidate. _Gives back:_ ok, score, components. _Reason codes and errors:_ valid-source-trust-and-corroboration-required.
-- `classifyGamechangerAttention(score, { evidenceQuality, sourceTrust })` (line 42): Sorts into a class: gamechanger attention. _Answers:_ IGNORE, EXPERIMENT_CANDIDATE, ATOMIZE, RESEARCH, WATCH.
-- `buildCoverageReceipt({ sources, requiredDomains, minIndependentSourcesPerDomain })` (line 44): Builds coverage receipt. _Answers:_ GAMECHANGER_COVERAGE_INVALID, GAMECHANGER_COVERAGE_GAPS, GAMECHANGER_COVERAGE_COMPLETE. _Reason codes and errors:_ bounded-sources-and-domains-required, valid-minimum-source-count-required.
-- `buildSourceFetchPlan({ sources, now })` (line 46): Builds source fetch plan. _Answers:_ GAMECHANGER_SOURCE_PLAN_INVALID, GAMECHANGER_SOURCE_PLAN_PARTIAL, GAMECHANGER_SOURCE_PLAN_READY, PUBLIC_READ_ONLY, RESEARCH_ONLY. _Reason codes and errors:_ valid-now-and-bounded-sources-required, invalid-source-contract, direct-source-requires-public-https-url, search-lane-query-required.
-- `buildGamechangerTournament({ observations, knownFingerprints, maxEscalations })` (line 54): Builds gamechanger tournament. _Answers:_ GAMECHANGER_TOURNAMENT_INVALID, GAMECHANGER_TOURNAMENT_READY, INDEPENDENT_RESEARCH_THEN_BOUNDED_EXPERIMENT_PROPOSAL, ATOMIZE_INTO_CAPABILITY_AND_ECONOMIC_MECHANISMS, SKEPTICAL_MULTI_SOURCE_RESEARCH, RECHECK_ON_NEXT_CADENCE, ARCHIVE_WITH_FINGERPRINT (+1 more). _Reason codes and errors:_ bounded-escalation-cap-required.
-- `buildFrontierSignalFromGamechanger(candidate)` (line 56): Builds frontier signal from gamechanger. _Answers:_ GAMECHANGER_FRONTIER_SIGNAL_INVALID, GAMECHANGER_FRONTIER_SIGNAL_READY. _Reason codes and errors:_ ranked-candidate-required.
+- `normalizeGamechangerObservation(input)` (line 18): Checks one found item: source, level of trust, secure address, time and areas. _Answers:_ GAMECHANGER_OBSERVATION_INVALID, GAMECHANGER_OBSERVATION_NORMALIZED. _Reason codes and errors:_ observation-id-required, source-id-required, recognized-source-tier-required, source-type-required, public-https-url-required, title-required, summary-required (+5 more).
+- `fingerprintGamechangerObservation(input)` (line 25): Gives an item a stable identity so repeats can be found. _Answers:_ GAMECHANGER_FINGERPRINTED.
+- `dedupeGamechangerObservations(observations)` (line 27): Merges repeats and remembers which sources agreed. _Answers:_ GAMECHANGER_DEDUPE_INVALID, GAMECHANGER_DEDUPED. _Reason codes and errors:_ bounded-observation-list-required.
+- `scoreGamechangerCandidate(input)` (line 35): Adds weighted gains, subtracts penalties and adjusts for trust and agreement. _Gives back:_ ok, score, components. _Reason codes and errors:_ valid-source-trust-and-corroboration-required.
+- `classifyGamechangerAttention(score, { evidenceQuality, sourceTrust })` (line 42): Turns a score into ignore, watch, research, atomize or experiment candidate. _Answers:_ IGNORE, EXPERIMENT_CANDIDATE, ATOMIZE, RESEARCH, WATCH.
+- `buildCoverageReceipt({ sources, requiredDomains, minIndependentSourcesPerDomain })` (line 44): Shows which of the areas have fewer than two sources. _Answers:_ GAMECHANGER_COVERAGE_INVALID, GAMECHANGER_COVERAGE_GAPS, GAMECHANGER_COVERAGE_COMPLETE. _Reason codes and errors:_ bounded-sources-and-domains-required, valid-minimum-source-count-required.
+- `buildSourceFetchPlan({ sources, now })` (line 46): Picks the sources that are due for a read or a search. _Answers:_ GAMECHANGER_SOURCE_PLAN_INVALID, GAMECHANGER_SOURCE_PLAN_PARTIAL, GAMECHANGER_SOURCE_PLAN_READY, PUBLIC_READ_ONLY, RESEARCH_ONLY. _Reason codes and errors:_ valid-now-and-bounded-sources-required, invalid-source-contract, direct-source-requires-public-https-url, search-lane-query-required.
+- `buildGamechangerTournament({ observations, knownFingerprints, maxEscalations })` (line 54): Scores new items by keywords and raises the strongest ones. _Answers:_ GAMECHANGER_TOURNAMENT_INVALID, GAMECHANGER_TOURNAMENT_READY, INDEPENDENT_RESEARCH_THEN_BOUNDED_EXPERIMENT_PROPOSAL, ATOMIZE_INTO_CAPABILITY_AND_ECONOMIC_MECHANISMS, SKEPTICAL_MULTI_SOURCE_RESEARCH, RECHECK_ON_NEXT_CADENCE, ARCHIVE_WITH_FINGERPRINT (+1 more). _Reason codes and errors:_ bounded-escalation-cap-required.
+- `buildFrontierSignalFromGamechanger(candidate)` (line 56): Turns a raised item into the signal shape the next step expects. _Answers:_ GAMECHANGER_FRONTIER_SIGNAL_INVALID, GAMECHANGER_FRONTIER_SIGNAL_READY. _Reason codes and errors:_ ranked-candidate-required.
 - Inner helpers: `text`, `finite`, `iso`, `list`, `envelope`, `canonicalWords`, `sourceTrustScore`, `heuristicScores`.
 
 ## [`src/gamechanger-search-adapters.mjs`](../../src/gamechanger-search-adapters.mjs)
@@ -92,11 +92,11 @@ Builds GDELT search URLs and parses GDELT, GitHub repo and Hugging Face model re
 _11 lines · runs from a command · tested by gamechanger-search-adapters.test.mjs_
 
 - `buildGdeltSearchUrl(query, { maxRecords, timespan })` (line 5): Builds gdelt search url.
-- `parseGdeltArticles(payload, source, observedAt)` (line 6): Parses gdelt articles. _Answers:_ COMMUNITY_SIGNAL, REPUTABLE_SECONDARY, PUBLIC_SEARCH_RESULT.
-- `parseGitHubRepositories(payload, source, observedAt)` (line 7): Parses git hub repositories. _Answers:_ PUBLIC_CODE_REPOSITORY.
-- `parseHuggingFaceModels(payload, source, observedAt)` (line 8): Parses hugging face models. _Answers:_ PUBLIC_MODEL_REGISTRY_ENTRY.
-- `mergeGamechangerState(state, sources)` (line 9): Merges gamechanger state.
-- `advanceGamechangerState(state, tournament, successfulSourceIds, observedAt)` (line 10): _Gives back:_ schemaVersion, updatedAt, fingerprints, lastCheckedAtBySource.
+- `parseGdeltArticles(payload, source, observedAt)` (line 6): Turns a news search answer into observations. _Answers:_ COMMUNITY_SIGNAL, REPUTABLE_SECONDARY, PUBLIC_SEARCH_RESULT.
+- `parseGitHubRepositories(payload, source, observedAt)` (line 7): Turns a GitHub search answer into observations. _Answers:_ PUBLIC_CODE_REPOSITORY.
+- `parseHuggingFaceModels(payload, source, observedAt)` (line 8): Turns a Hugging Face model list into observations. _Answers:_ PUBLIC_MODEL_REGISTRY_ENTRY.
+- `mergeGamechangerState(state, sources)` (line 9): Adds the last check times to the configured sources.
+- `advanceGamechangerState(state, tournament, successfulSourceIds, observedAt)` (line 10): Remembers new fingerprints and which sources were read successfully. _Gives back:_ schemaVersion, updatedAt, fingerprints, lastCheckedAtBySource.
 - Inner helpers: `clean`, `httpsUrl`, `base`, `normalizePublishedAt`.
 
 ## [`src/public-research-adapter-mesh.mjs`](../../src/public-research-adapter-mesh.mjs)
@@ -106,8 +106,8 @@ Searches across public research adapters individually or as a mesh with zero eff
 _57 lines · nothing starts it yet · tested by native-live-research-security.test.mjs_
 
 - `PUBLIC_RESEARCH_ADAPTER_MESH_VERSION` (line 4) = "uberbond.public-research-adapter-mesh.v1.2".
-- `searchPublicAdapter({ adapter, query, limit, fetchImpl, timeoutMs })` (line 32): _Answers:_ PUBLIC_RESEARCH_ADAPTER_INVALID, PUBLIC_RESEARCH_ADAPTER_FAILED, PUBLIC_RESEARCH_ADAPTER_COMPLETE. _Reason codes and errors:_ recognized-adapter-query-bounds-and-fetch-required, network-read-failed. _Touches:_ the network.
-- `searchPublicMesh({ query, adapters, limitPerAdapter, fetchImpl })` (line 47): _Answers:_ PUBLIC_RESEARCH_MESH_INVALID, PUBLIC_RESEARCH_MESH_COMPLETE, PUBLIC_RESEARCH_MESH_PARTIAL, PUBLIC_RESEARCH_MESH_INSUFFICIENT. _Reason codes and errors:_ query-and-at-least-two-recognized-adapters-required.
+- `searchPublicAdapter({ adapter, query, limit, fetchImpl, timeoutMs })` (line 32): Searches GitHub, Hacker News or npm and keeps only links from that site. _Answers:_ PUBLIC_RESEARCH_ADAPTER_INVALID, PUBLIC_RESEARCH_ADAPTER_FAILED, PUBLIC_RESEARCH_ADAPTER_COMPLETE. _Reason codes and errors:_ recognized-adapter-query-bounds-and-fetch-required, network-read-failed. _Touches:_ the network.
+- `searchPublicMesh({ query, adapters, limitPerAdapter, fetchImpl })` (line 47): Searches at least two of them and needs two to succeed. _Answers:_ PUBLIC_RESEARCH_MESH_INVALID, PUBLIC_RESEARCH_MESH_COMPLETE, PUBLIC_RESEARCH_MESH_PARTIAL, PUBLIC_RESEARCH_MESH_INSUFFICIENT. _Reason codes and errors:_ query-and-at-least-two-recognized-adapters-required.
 - Inner helpers: `hash`, `envelope`, `text`, `queryUrl`, `canonicalProvenanceUrl`, `parse`.
 
 ## [`src/public-signal-harvester.mjs`](../../src/public-signal-harvester.mjs)
@@ -118,12 +118,12 @@ _69 lines · runs from a command · tested by public-signal-harvester.test.mjs_
 
 - `PUBLIC_SIGNAL_HARVESTER_VERSION` (line 3) = "uberbond.public-signal-harvester.v1".
 - `SOURCE_PRIORITY` (line 4) is a list: OFFICIAL_API_STREAM, OFFICIAL_API_SEARCH, PUBLIC_WEB_ALLOWED, SEARCH_ENGINE_DISCOVERY.
-- `compileXListeningPlan({ accounts, topics, includeGithubLinks })` (line 11): Builds x listening plan. _Answers:_ X_LISTENING_PLAN_COMPILED, GITHUB_LINK, PUBLIC_READ_RESEARCH_ONLY, SOCIAL_POSTS_ARE_SIGNALS_NOT_VERIFIED_FACTS.
-- `extractPublicLinks(text)` (line 22): Extracts public links.
-- `normalizePublicPost(input)` (line 29): Cleans and checks public post. _Answers:_ PUBLIC_POST_INVALID, PUBLIC_POST_NORMALIZED, UNVERIFIED_SOCIAL_SIGNAL, RESEARCH_ONLY. _Reason codes and errors:_ id-required, author-required, valid-url-required.
-- `dedupePublicPosts(posts)` (line 43): Removes duplicates from public posts. _Answers:_ PUBLIC_POSTS_DEDUPED.
-- `atomizePublicPost(input)` (line 49): _Answers:_ PUBLIC_POST_ATOMIZED, REPOSITORY_CANDIDATE.
-- `buildGamechangerObservationFromPublicPost(input)` (line 62): Builds gamechanger observation from public post. _Answers:_ PUBLIC_POST_GAMECHANGER_OBSERVATION_READY, COMMUNITY_SIGNAL, SOCIAL_POST, RESEARCH_ONLY.
+- `compileXListeningPlan({ accounts, topics, includeGithubLinks })` (line 11): Writes search rules for chosen accounts and topics on X without calling it. _Answers:_ X_LISTENING_PLAN_COMPILED, GITHUB_LINK, PUBLIC_READ_RESEARCH_ONLY, SOCIAL_POSTS_ARE_SIGNALS_NOT_VERIFIED_FACTS.
+- `extractPublicLinks(text)` (line 22): Pulls the secure web links out of a text.
+- `normalizePublicPost(input)` (line 29): Checks one supplied public post and marks its claims unverified. _Answers:_ PUBLIC_POST_INVALID, PUBLIC_POST_NORMALIZED, UNVERIFIED_SOCIAL_SIGNAL, RESEARCH_ONLY. _Reason codes and errors:_ id-required, author-required, valid-url-required.
+- `dedupePublicPosts(posts)` (line 43): Removes repeated posts. _Answers:_ PUBLIC_POSTS_DEDUPED.
+- `atomizePublicPost(input)` (line 49): Tags a post with mechanisms found by word patterns. _Answers:_ PUBLIC_POST_ATOMIZED, REPOSITORY_CANDIDATE.
+- `buildGamechangerObservationFromPublicPost(input)` (line 62): Turns a post into an item for the mesh. _Answers:_ PUBLIC_POST_GAMECHANGER_OBSERVATION_READY, COMMUNITY_SIGNAL, SOCIAL_POST, RESEARCH_ONLY.
 - Inner helpers: `hash`, `clean`.
 
 ## [`src/source-genesis.mjs`](../../src/source-genesis.mjs)
@@ -133,7 +133,7 @@ Scores, proposes and ranks new research sources and discovers candidates from li
 _35 lines · runs from a command · tested by capability-universe-v2.test.mjs_
 
 - `SOURCE_GENESIS_VERSION` (line 1) = "uberbond.source-genesis.v2".
-- `scoreSource(input)` (line 5): Scores source.
+- `scoreSource(input)` (line 5): Scores a source by useful finds against its cost and the founder's time.
 - `proposeSource(input)` (line 13): Proposes source. _Answers:_ DISCOVERED. _Reason codes and errors:_ sourceId required.
 - `rankSources(inputs)` (line 18): Ranks sources. In code: `inputs.map(proposeSource).sort((a,b)=>b.score-a.score)`
 - `discoverSourceCandidatesFromLinks(links)` (line 22): Discover source candidates from links (13 lines, pure calculation).
@@ -145,7 +145,7 @@ One-line re-export of the zero-day frontier radar compiler from the GENESIS foun
 
 _3 lines · runs from a command · tested by zero-day-frontier-radar.test.mjs_
 
-- `compileZeroDayFrontierRadar(input)` (line 2): Builds zero day frontier radar. _Uses:_ compileCore.
+- `compileZeroDayFrontierRadar(input)` (line 2): A forwarding name for the same function in the Genesis foundry. _Uses:_ compileCore.
 
 ## [`scripts/gamechanger-genesis-plan.mjs`](../../scripts/gamechanger-genesis-plan.mjs)
 

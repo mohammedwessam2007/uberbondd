@@ -1,0 +1,39 @@
+# src/ai-employee-relay-result-admission.mjs
+validateEmployeeRoleRelayResultAdmission: Before a relay result is accepted, checks that a task with a role gets back a receipt naming the same role, and that a task without a role gets no role claim.
+# src/ai-employee-relay.mjs
+compileEmployeeAgentTask: Builds a relay task and attaches a role to it; refuses a role that asks for more than the task allows.
+evaluateEmployeeWorkerResultTruth: Checks a worker's result, including that it names the same role as the task.
+compileEmployeeTerminalReceipt: Builds the final judged receipt, only for a result that passed that check.
+# src/ai-employee-role-contract.mjs
+compileEmployeeRoleContract: Checks one job description: a known role name, allowed abilities, ceilings, stop conditions and who to escalate to.
+bindRoleToTask: Attaches the job description to a task, only if the role does not widen the task's abilities or consequence level.
+validateRoleBoundExecution: Before work, checks the role fields on a task are complete and unchanged.
+# src/ai-employee-terminal-identity.mjs
+employeeRoleIdentityFromTask: Reads the role name and fingerprint from a task and refuses half of the pair.
+employeeRoleIdentityErrors: Lists how a result's claimed role differs from the expected one.
+bindEmployeeRoleIdentityToResult: Stamps the task's role on a result and refuses a result that claims another role.
+bindEmployeeRoleIdentityToReceipt: Does the same for the execution receipt.
+bindEmployeeRoleSubmissionPayload: Stamps both the result and the receipt just before they are handed back.
+# src/avengers-arsenal-config.mjs
+capabilityEntryToAvengersTool: Turns one entry of the outside-capability list into a tool record, noting whether it needs a separate program.
+mergeAvengersProfileOverrides: Adds extra model entries from a settings text and refuses unsafe web addresses.
+composeAvengersRegistry: Joins the model list, the tool list and the extras into one checked list.
+# src/avengers-arsenal.mjs
+validateAvengersRegistry: Checks every model and tool entry, including that no secret is written inside it.
+probeAvengerProfile: Asks an approved model server whether it lists the model, and sends a test question only when that probe was approved.
+buildAvengersReadiness: Records for every model and tool whether it can be called now.
+compileAvengersSquad: Assigns a callable model to each step of a mission, with fallbacks, or refuses when a step has none.
+createProfileExecutor: Builds the function that calls one approved model.
+executeAvengersPlan: Runs the mission steps in dependency order, trying fallbacks, and stops when a step runs out of them.
+buildDefaultLocalDiscoveryCandidates: Lists the usual addresses of model servers on the same machine.
+# src/avengers-execution-guard.mjs
+executeCanonicallyVerifiedAvengersPlan: Rebuilds the plan with the standard router and runs it only if both plans match.
+executeAdmittedFrontierAvenger: Runs one task on an admitted strong model or council, refusing a fake network layer for a real call.
+# src/avengers-local-discovery.mjs
+discoverLocalRuntimeModels: Asks model servers on this machine only which models they have; it enables none.
+# src/avengers-squad-planner.mjs
+compileEvidenceRoutedAvengersSquad: Chooses the squad from fresh test evidence about each model instead of a fixed order.
+# src/ghost-agent.mjs
+compileGhostAgentFromFranchise: Wraps an already certified fixed rule so it reacts to one event type, and refuses any rule with side effects.
+executeGhostAgent: Answers a matching event with the fixed rule without calling a model, sleeps on other events, or reports that a strong model is needed.
+verifyGhostAgentBatch: Runs many events through it and counts answered, ignored and passed up.

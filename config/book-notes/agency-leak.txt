@@ -1,0 +1,14 @@
+# scripts/agency-leak-scan.mjs
+> Reads a list of marketing agency sites and, for each, finds a published company inbox and a home-service client in the portfolio. It probes the client twice and keeps only three hard defects. It writes a review file and drafts. It sends nothing.
+isHomeServiceSite: Says yes when the page title or the first 4,000 characters of text contain one of the home-service words (heating, plumbing, roofing, and so on). It is loose: "rooftop" and "drain" in other meanings also match.
+draftEmail: Builds a fixed short email to the agency about one client site, in plain words for each of the three defect types, with the offer "Want me to send it?". It returns the subject, body and word count.
+politeFetcher: A page reader that checks each address is public, follows at most five redirects, reads robots.txt once for each site, treats an unreadable robots file as closed, and waits one second before each page. It counts requests.
+scanAgency: Runs the whole scan for one agency: reads the home page, finds an inbox, finds portfolio pages, collects up to 12 candidate sites, keeps up to 4 home-service clients, probes each twice, and returns SEND_CANDIDATE only when a defect repeats; otherwise DO_NOT_SEND with a reason.
+# scripts/agency-leak-send.py
+> A stand-alone sender for the approved rows of the review file. It uses its own SMTP login and rules, not the app's send checks. It is a dry run unless asked to send.
+load_config: Reads the sender's settings file (name, postal address, mailboxes) and refuses to start if any are missing. It limits the daily cap per mailbox to 15 and the run cap to 30 whatever the file says.
+read_log: Reads the sent log file, one record per line, or an empty list if there is none.
+footer: Returns the closing lines added to every message: sender name, postal address and a stop instruction.
+build_message: Makes the email with sender, recipient, subject, date, a message id on the mailbox's domain, and the draft body plus the footer.
+smtp_send: Logs in to the mailbox over SSL or STARTTLS and sends one message; a test flag allows an unencrypted local server.
+main: Chooses rows that are SEND_CANDIDATE and typed SEND, skips suppressed or already sent addresses, then sends in turn from the first mailbox under its daily cap with a random pause. It stops at the first login failure and logs every attempt. A failed attempt is not treated as sent.

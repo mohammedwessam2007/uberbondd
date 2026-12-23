@@ -1,0 +1,72 @@
+# src/uberdoso-activation.mjs
+> Checks that a real machine is fit to become a Postal mail server.
+compileUberDosoActivation: needs pinned server images and proof of address, reverse name, ports, memory and disk; without them it lists what is missing, and it installs nothing.
+
+# src/uberdoso-delivery-policy.mjs
+> The own mail server may write only to people with a relationship.
+compileUberDosoDeliveryEligibility: accepts transactional, user-started or opt-in recipients with a proof reference; cold recipients are refused.
+
+# src/uberdoso-dns-contract.mjs
+> Turns the planned DNS records into the form the DNS checker reads.
+compileUberDosoVerifierContracts: needs a ready plan with MX, SPF, DKIM and DMARC for each domain, and returns what the check must find.
+
+# src/uberdoso-dns-publication.mjs
+> Turns the report of a running mail server into the exact DNS records to publish.
+compileUberDosoDnsPublication: builds the record list for GoDaddy from the server's address and signing keys, warns when port 25 was not seen, and changes no DNS.
+
+# src/uberdoso-job-handler.mjs
+> The job the scheduler runs every 5 minutes.
+runUberDosoJob: registers the two domains and their mailboxes if missing, queues DNS or safety checks when it has the facts, and reports what is still blocked.
+
+# src/uberdoso-kernel.mjs
+> The plan for your own sending system: domains, records, sender choice and rest periods.
+compileUberDosoDnsPlan: lists the A, MX, SPF and DMARC records for each domain and stays blocked until the server address, reverse name and signing keys are known.
+selectUberDosoSender: picks one healthy, warmed mailbox for a recipient, the same one each time while the list does not change.
+evaluateUberDosoSelfHealing: on trouble, gives a timed rest for rate limits or old DNS proof, and keeps everything else stopped until you review it.
+compileUberDosoCycle: walks all domains and mailboxes and lists the next actions and the mailboxes ready to send.
+
+# src/ubermail-agent-api.mjs
+> A private inbox service for software agents: inboxes, messages, drafts, keys and web hooks, kept in one state.
+UberMailError: an error with a short code and an HTTP status.
+createMemoryUberMailRepository: keeps the state in memory only; it is lost on restart.
+createUberMailAgentApi: builds all the inbox actions; a send needs a key, an approval, a permitted relationship and a working transport.
+uberMailHttpError: turns an error into a status and a short JSON answer.
+
+# src/ubermail-agent-http.mjs
+> Maps web addresses under /v0 to the inbox actions.
+createUberMailAgentHttp: reads the bearer key and body, calls the matching action and answers JSON; it takes a send approval only from the server, never from the client.
+
+# src/ubermail-capacity-exchange.mjs
+> Adds up sending room that is proven and authorised.
+evaluateMailCapacityOffer: counts an offer only with owner approval, fresh evidence, healthy authenticated sender and no evasion flag.
+compileUberMailExchange: removes duplicates, sums the room and reports the shortfall; it gives no permission to send.
+
+# src/ubermail-file-repository.mjs
+> Saves the inbox state in one private JSON file.
+createFileUberMailRepository: writes to a temporary file and renames it, so a crash does not leave half a file.
+
+# src/ubermail-jit-provisioning.mjs
+> A plan for creating mailboxes later.
+compileJitProvisioningPlan: refuses disposable identities and missing SPF, DKIM or DMARC; it creates no mailbox.
+
+# src/ubermail-runtime.mjs
+> Connects the inbox API, its web layer, the file store and the transport.
+createUberMailRuntime: builds them together; the server gives it no dispatch function and no domain checker, so sending and domain checks fail.
+
+# src/ubermail-uberdoso-bridge.mjs
+> The only way a UberMail message could leave.
+createUberMailUberDosoTransport: hands the message to a governed dispatch function and accepts success only with a provider reference; without that function it answers 503.
+
+# src/ubermaildoso-evidence-sync.mjs
+> Reads what Maildoso says about domains and mailboxes and records it.
+compileMaildosoEvidenceSnapshot: summarises the provider's answers; it matches status words loosely, so "incomplete" counts as complete.
+syncMaildosoEvidence: reads five Maildoso lists, writes health and warm-up events for linked mailboxes, and changes nothing at Maildoso.
+
+# src/ubermaildoso.mjs
+> The connection to the Maildoso service.
+createUberMaildosoAdapter: offers a fixed list of reads and changes; a change needs a dated approval, buying needs a spend limit, and paid warm-up is always refused.
+
+# src/ubersmtp-submission-adapter.mjs
+> Sends one message through an SMTP server, or only tests the login.
+classifySmtpTransportError: turns a failure into one of a few fixed names, without the server's text.
+createUberSmtpSubmissionTransport: needs authorisation, terms and proof flags; its send is confirmed only by the server's 250 answer after the message.

@@ -1,0 +1,103 @@
+# src/agent-evolution-wave.mjs
+> One cycle: turn a weakness into a task for a worker and have the answer reviewed.
+logAgentEvolutionReceipt: Writes the ids and status of one cycle into the store log.
+# src/constitution-artifact-freshness.mjs
+> Notices when the saved rule list is out of date.
+compareConstitutionArtifacts: Compares the committed file with a freshly built one and lists the counts or text that differ.
+# src/constitution-compiler.mjs
+> Turns rule sentences in the documents into a list with tests linked by words.
+compileDirective: Takes one sentence and, if it sounds like a rule, gives it a class, an authority level and likely tests and guards.
+# src/github-actions-oidc-verifier.mjs
+> Checks a signed identity that GitHub gives to a running workflow.
+verifyGithubActionsOidcToken: Checks the signature and that repository, workflow, event and commit are the expected ones, otherwise refuses.
+# src/github-actions-self-maintainer-authority.mjs
+> Gives the right to create a branch and a pull request, nothing more.
+validateGithubActionsSelfMaintainerAuthority: Accepts only the same object issued in this process, unexpired, for this repository and commit.
+# src/recursion-civilization-stack.mjs
+> Scoring functions about self-improving loops; they use only numbers given by the caller.
+extractRecursionGenome: Summarises past improvement attempts into repeated patterns.
+evolveRecursionMechanisms: Makes variants of a pattern and refuses ones that remove the reviewer or rollback or widen authority.
+evaluateMetaRecursionDesign: Ranks designs by typed scores for gain, repetition, diversity, rollback and reviewer independence.
+governRecursionLoops: Decides per loop from gain, uncertainty, coupling, failure rate and authority growth.
+compileCivilizationControlPlane: Sorts described systems by criticality, health and capability.
+# src/recursive-governance-principals.mjs
+> Checks that different people or keys hold the different roles.
+verifyRecursiveGovernancePrincipals: Refuses a chain of versions where one party holds roles that must be separate.
+# src/recursive-governance-security.mjs
+> Joins the stricter security admission with the role check.
+admitRecursiveSecurityEvolution: Admits a self-changing tool only after both earlier checks pass.
+# src/self-improvement-causal-admission.mjs
+> Asks for a reason and a test before a self-change is tried.
+compileSelfImprovementCausalAdmission: Requires a bottleneck, a hypothesis, rival explanations, a probe, a budget and acceptance tests, else lists reasons.
+# src/self-maintainer-continuation-policy.mjs
+> Stops the same failed attempt from being repeated.
+decideSelfMaintainerContinuation: From task, commit and last status, says wait, resume, repair or stop.
+gateSelfMaintainerPulse: Before a run, reads the previous decision and says whether a new tick is justified on this commit.
+# src/self-maintenance-receipt-provenance.mjs
+> Proof that a change was verified in this process.
+validateVerifiedSelfMaintenanceReceipt: Accepts only the original receipt object with matching change, commit and task, so a copy is useless.
+# src/self-upgrade.mjs
+> Turns a referenced weakness into a small work packet; it changes no code.
+routeUpgradeDecision: Picks reject, buy, partner, defer or another route from score, confidence and distance to build.
+logSelfUpgradeReceipt: Writes a successful proposal or gate result into the store log.
+# src/sovereign-local-promotion.mjs
+> Rules for adding a verified change to the main branch of a private host.
+compileSovereignLocalPromotionAdmission: Requires a clean main, a matching verifier receipt, at most 20 files, no protected path and no edit of an existing test.
+compileSovereignLocalPromotionReceipt: Records the new commit, its parent and the passed checks.
+# scripts/agent-evolution-operator.mjs
+> Command for one local preparation cycle; by default it only reports.
+compileAgentEvolutionOperatorBundle: Builds the fixed example proposal and its mission.
+describeAgentEvolutionOperator: Reports which relay transport is configured and what blocks a run.
+executeAgentEvolutionOperator: With the execute flag, sends one task to the relay, polls a few times and reviews the answer.
+# scripts/constitution-doctor.mjs
+> Report on which written rules have tests.
+main: Compiles the documents into rules and reports those with no linked test.
+# scripts/mutation-verdict.mjs
+> Breaks one guard in a copy of the code and judges the tests.
+applyMutation: Replaces one exact piece of text in the copy and refuses a target inside node_modules.
+# scripts/sovereign-autonomy-pulse.mjs
+> Writes the next task file on a private host.
+compileLocalAutonomyState: Says paused, closed or task required from the pause file and the open work.
+runSovereignAutonomyPulse: Reads the host files and source and writes status and the next task.
+# scripts/sovereign-autonomy-verify.mjs
+> Tests a proposed change on the private host.
+runSovereignAutonomyVerification: Runs the change in a Linux sandbox and writes a verified receipt, without promoting it.
+# scripts/sovereign-forever-mission-renewer.mjs
+> Keeps one long-running mission present on the host.
+renewSovereignForeverMission: Creates a new mission intent file when none is active.
+# scripts/sovereign-local-promote.mjs
+> Puts a verified change on the host's local main without a person.
+runSovereignLocalPromotion: Applies the change in a copy, runs the syntax and deterministic tests, commits and fast-forwards local main; it does not push.
+# scripts/uberbond-self-maintainer-tick.mjs
+> The controller the GitHub workflow runs.
+loadCognitiveMaintenanceContext: Reads the saved summary file if it is inside the repository, small and valid.
+compileSelfMaintenanceRelayTask: Writes the task for a worker, bound to one commit, with forbidden actions and required tests.
+validateRelayCandidate: Rejects a proposed change with the wrong task, commit, authority or missing tests.
+runSelfMaintainerTick: Creates or reads the task issue, then verifies and promotes a good change to a pull request; it refuses push events.
+# .github/workflows/runtime/self-maintainer-merge-governor.mjs
+> Decides whether a self-made pull request may be merged.
+runMergeGovernor: Admits one single-commit pull request on the expected branch and, after tests pass, merges it into main.
+# .github/workflows/runtime/self-maintainer-proposal-api.mjs
+> The web endpoint that asks a model for a change.
+createSelfMaintainerProposalApiHandler: Accepts only a signed workflow identity, then lets the model choose files or propose edits.
+# .github/workflows/runtime/self-maintainer-proposal-contract.mjs
+> The fixed shape of a model proposal.
+selfMaintainerProposalTaskReasons: Lists why a task is not a valid self-maintenance task.
+compileSelfMaintainerProposalWorkerResult: Turns raw proposed edits into a checked change set, computing hashes and authority itself.
+# .github/workflows/runtime/self-maintainer-proposal-dispatch.mjs
+> Carries a waiting task to the endpoint and posts the answer.
+runSelfMaintainerProposalDispatch: Claims the issue, sends file names and then chosen file contents, and submits the result to the issue.
+# .github/workflows/runtime/self-maintainer-source-context.mjs
+> Reads the exact source a model may see.
+buildLocalSourceInventory: Lists tracked files of the exact commit.
+validateSourceInventoryEnvelope: Checks that the list belongs to the expected commit.
+validateContextSelection: Allows only a limited number of chosen paths from that list.
+buildLocalSourceContext: Reads the chosen files and records their hashes.
+validateSourceContextEnvelope: Checks that the file contents belong to the expected commit.
+# .github/workflows/runtime/vercel-sandbox-client.mjs
+> Client for a remote sandbox service.
+createVercelSandboxRestClient: Builds the client from a token and ids, or reports what is missing.
+# .github/workflows/runtime/vercel-sandbox-worker.mjs
+> Program that runs inside that sandbox.
+decodeWorkerPayload: Unpacks a small compressed job and refuses large or broken input.
+runSandboxWorkerOperation: Applies or verifies a validated change inside the sandbox folder.

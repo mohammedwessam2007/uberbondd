@@ -1,0 +1,29 @@
+# src/composed-effect-authority-audit.mjs
+compileComposedEffectAuthorityAudit: Takes a written declaration for nine kinds of outside action and the source text. It passes only if all nine are declared and the named words are present or absent in the source. It checks text, not behaviour.
+# src/consent-receipt.mjs
+confirmConsentReceipt: Turns a waiting marketing consent active when the right one time token arrives within 168 hours. No code outside this file calls it.
+revokeConsentReceipt: Returns a copy of a consent marked withdrawn with a time and reason. No code outside this file calls it.
+attentionPermitFromConsent: Turns usable consent receipts of one person into a permit of at most 90 days for a limited number of messages.
+evaluateConsentBackedAttention: Builds that permit again at the moment of use and tests one message request, so a later withdrawal still counts.
+# src/content-addressed-proof-dag.mjs
+compileProofDag: Links proof entries to their parents and gives each a hash that includes its parents. A missing parent, a loop or a repeated id is refused. It does not check that a proof is real.
+inspectProofAncestry: Lists everything one proof rests on and marks any made up ancestor.
+assertObservedProof: Passes only if the proof is declared observed and no ancestor is marked synthetic.
+# src/evidence-reference-integrity.mjs
+verifyEvidenceReferenceIntegrity: Checks that every file named as evidence in the coverage table exists in the list of tracked files and is tied to the right row. It does not check what the file says.
+# src/external-proof-router.mjs
+routeMissingProofs: Sorts open requirements into those code can close and those that need the outside world or the owner.
+# src/external-reality-action-law.mjs
+evaluateExternalRealityActionBoundary: Blocks a planned action unless the caller marks six things as true, such as lawful and consented, and names some evidence. A pass is for planning only.
+# src/operational-world-resource-admission.mjs
+admitOperationalWorldResource: Decides whether an outside resource such as an API or a person may be considered for use. Stale availability, missing consent, unclear terms or unpaid spend block it.
+# src/proof-carrying-renderer.mjs
+verifyRenderedSurface: Compares the claims, numbers, citations and limits of a text with those read back from the written result. Any difference refuses it.
+# src/runtime-evidence-attestation.mjs
+runtimeEvidenceAttestationPayload: Builds the exact data a host signs: source commit, host facts and hashes of seven test receipts.
+# src/source-root-identity.mjs
+resolveExactSourceIdentity: Reports which git commit a folder is at. It refuses when the folder is not the top of its own repository.
+# src/verifier-trust.mjs
+admitVerifierEvidence: Accepts a checker only if it states what it proves and does not prove and reports mutation and false result tests. It trusts the numbers given.
+# scripts/supplier-exit-drill.mjs
+runExitDrill: Copies eleven key files to a temporary folder, reads them back, compares hashes and checks the originals are still there.

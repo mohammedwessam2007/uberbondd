@@ -1,0 +1,48 @@
+# *
+chooseSolEffort: Picks a reasoning effort level from stakes, complexity and hardness.
+vectorizeJevQuestions: Checks typed questions for the Jev model and removes duplicates by id.
+selectProcessorPlan: Plans which processors handle a task: exact code first, then cheap models, with the Crown when required.
+processorRolesFromConfig: Reads the model names for each role from the configuration and refuses a missing one.
+chooseFreshFrontierPath: Compares estimated costs of direct Opus and draft-then-review paths and returns the cheaper allowed one.
+buildGenericJevControlQuestions: Returns the standard questions Jev answers about a task, such as its shape.
+chooseAdaptiveCandidateWriter: Uses Jev's answers and route prices to choose which model writes the draft.
+noRetestAuthority: Says a model comparison is not needed only when an exact equivalence proof is verified and current.
+estimateModelTariffMicrousd: Estimates one call's price from a published tariff; it refuses without an output token number or ceiling.
+compileModelUnderstanding: Loads a dated file of model descriptions that grant no authority, and refuses it when expired.
+modelPriorForTask: Lists reasons for and against one model for a task, from its stated abilities.
+chooseAnalyticLane: Picks exact code, Crown queue or cheap preparation for a task; it does not call a model.
+createOpenRouterGovernedAdapter: Builds the guarded OpenRouter caller. It requires the admission value and can check that the key's monthly limit matches the expected one.
+validateOpenRouterLocalRequest: Refuses a request without a model, messages or a token limit up to 8192, or one that loosens the no-data-retention rules.
+createOpenRouterManagementReconciler: Reads OpenRouter's spending limits and usage with a management key and compares them with the expected ones.
+pricingFrom: Reads input and output prices for one provider from the environment; without a source and a verification date it returns nothing.
+normalizeModelCandidate: Cleans a provider and model pair with its task classes and gives it a stable id.
+normalizeModelBenchmark: Checks one score record (quality, reliability, speed, price, confidence, each 0 to 1) and stamps it with the date given, or now.
+routeModel: Scores candidates for one task class using supplied benchmarks and picks the best, or explores an unscored one by chance. It calls no model.
+routePermittedWorkers: Picks one worker from an already approved list, using benchmarks at most 30 days old, and returns a fallback order.
+createAnthropicAgentExecutor: Builds the Anthropic caller with a fixed endpoint; it refuses when disabled, without a key or without prices.
+datasetAsset: Accepts a training dataset only with id, source, license and purpose, and no secrets or missing consent.
+trainingRecipe: Describes a training run with datasets, budget and GPU hours; a bad dataset rejects the recipe.
+checkpointRecord: Binds a saved model checkpoint hash to its recipe.
+evaluatePromotion: Checks every required test score against its threshold.
+deploymentCandidate: Marks a passing checkpoint as deployable for a named target but grants no right to deploy it.
+modelProviderRuntimeReceiptPreimage: Returns the exact fields a model run receipt is hashed over.
+compileModelProviderRuntimeEvidence: Builds a receipt for one completed open-model task with matching model name, tokens and cost.
+validateModelProviderRuntimeEvidence: Accepts a receipt only if it is untampered and from the expected source commit.
+loadModelProviderRuntimeEvidence: Reads a receipt file and validates it; a missing file is rejected.
+normalizeModelSupply: Cleans one description of an available model, including license and whether weights are available.
+rankModelCandidates: Filters open models by task, price and benchmark age, then ranks them.
+planModelTournament: Plans a comparison of candidates against a baseline on a held-out set; it runs nothing.
+crawlOpenModelRegistry: Fetches model lists from a registry for a bounded set of queries.
+planOpenModelRuntime: Checks the runtime name, model, safe address and prices of a self-hosted model.
+createOpenModelRuntimeExecutor: Builds the caller for a self-hosted model that speaks the OpenAI style.
+buildOpenModelSourceCoverageReceipt: Returns a fixed list of open-model abilities and checks for duplicate ids.
+classifyOpenModelLicense: Sorts a license name into permissive, conditional, unknown or model-specific.
+normalizeHubModel: Turns one hub record into a discovery entry with revision and license.
+ingestOpenModelPage: Cleans a page of hub records and removes duplicate model revisions.
+planHuggingFaceDiscovery: Builds a search address for the model hub without fetching it.
+planOpenModelUniverseSweep: Builds the list of search addresses for several task types and runtimes.
+buildFoundryAdmissionCandidate: Blocks a model until license, revision, weights and running cost are all observed.
+createOpenAIConversationModelAdapter: Builds a caller for OpenAI conversations; it requires a key and the admission value.
+createOpenRouterAgentExecutor: Builds the OpenRouter caller for agent workers with price limits and no-data-retention by default.
+createVercelAIGatewayExecutor: Builds the Vercel gateway caller; it refuses when disabled or without a key.
+evaluateConfiguredModelRoute: Runs the router once on workers and benchmarks given in environment variables, to show the choice.

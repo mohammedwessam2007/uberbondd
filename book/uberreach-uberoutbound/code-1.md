@@ -20,7 +20,9 @@ Postal webhook verifier (SHA-256 header only) recording evidence and pausing sen
 
 _109 lines · runs in the server or worker · tested by postal-webhook-route.test.mjs · needs pg_
 
-- `createFetchHandler(deps)` (line 16): Creates fetch handler. _Answers:_ REFUSED, QUARANTINED. _Reason codes and errors:_ postal-webhook-public-key-not-configured, database-url-required, raw-body-read-failed, body-too-large, postal-webhook-not-durably-persisted, postal-webhook-signature-invalid, postal-sender-evidence-not-applied (+1 more). _Uses:_ PostgresStore, normalizePostalWebhookEvent. _Touches:_ settings (POSTAL_WEBHOOK_PUBLIC_KEY, DATABASE_URL).
+Web address for delivery reports from a Postal mail server. It is a Vercel function; the main server does not route it.
+
+- `createFetchHandler(deps)` (line 16): needs the Postal public key and a database, refuses bodies over 1 MB, saves every event, answers 401 to a bad signature, and may pause a sender after an authenticated DNS error. _Answers:_ REFUSED, QUARANTINED. _Reason codes and errors:_ postal-webhook-public-key-not-configured, database-url-required, raw-body-read-failed, body-too-large, postal-webhook-not-durably-persisted, postal-webhook-signature-invalid, postal-sender-evidence-not-applied (+1 more). _Uses:_ PostgresStore, normalizePostalWebhookEvent. _Touches:_ settings (POSTAL_WEBHOOK_PUBLIC_KEY, DATABASE_URL).
 - `POST` (line 108) is worked out when the module loads.
 - Inner helpers: `getPool`, `json`.
 
@@ -30,8 +32,10 @@ Compiles UberLaunch closure state. **For:** track one-button launch completion.
 
 _25 lines · runs from a command · tested by uberlaunch-closure.test.mjs_
 
+Lists which outside facts are still missing before a launch.
+
 - `UBERLAUNCH_CLOSURE_VERSION` (line 3) = "uberbond.uberlaunch-closure.v1".
-- `compileUberLaunchClosure({ dns, postal, mailCell, prospects, runtime, monthlyTarget, initialTranche, now })` (line 7): Builds uber launch closure. _Answers:_ UBERDNS_APPLIED_PROVIDER_CONFIRMED, UBERPOSTAL_IDENTITY_READY, UBERPROSPECT_PORTFOLIO_READY, UBERLAUNCH_WAIT_EXTERNAL_REALITY, UBERLAUNCH_CLOSURE_READY_FOR_EXISTING_CERTIFICATE_GATE. _Reason codes and errors:_ uberdns-live-public-authentication-required, uberpostal-founder-authorized-identity-required, ubermailcell-physical-host-and-dkim-frontier-required, uberprospect-governed-inventory-required, uberruntime-observed-healthy-receipt-required.
+- `compileUberLaunchClosure({ dns, postal, mailCell, prospects, runtime, monthlyTarget, initialTranche, now })` (line 7): checks five supplied receipts (DNS, postal identity, mail server, prospect list, running server) and returns the missing ones; it checks only their status words and changes nothing. _Answers:_ UBERDNS_APPLIED_PROVIDER_CONFIRMED, UBERPOSTAL_IDENTITY_READY, UBERPROSPECT_PORTFOLIO_READY, UBERLAUNCH_WAIT_EXTERNAL_REALITY, UBERLAUNCH_CLOSURE_READY_FOR_EXISTING_CERTIFICATE_GATE. _Reason codes and errors:_ uberdns-live-public-authentication-required, uberpostal-founder-authorized-identity-required, ubermailcell-physical-host-and-dkim-frontier-required, uberprospect-governed-inventory-required, uberruntime-observed-healthy-receipt-required.
 - Inner helpers: `clean`, `sha`.
 
 ## [`src/uberlaunch-one-button.mjs`](../../src/uberlaunch-one-button.mjs)
@@ -40,12 +44,14 @@ Prepares discovery, compiles launch manifest and presses the UberLaunch button t
 
 _196 lines · runs from a command · tested by uberlaunch-one-button.test.mjs_
 
+The "one button" launch: collect public businesses, check everything, then dispatch.
+
 - `UBERLAUNCH_ONE_BUTTON_VERSION` (line 6) = "uberbond.uberlaunch-one-button.v1.1".
 - `UBERLAUNCH_SELF_HOST_POLICY` (line 7) is a table: defaultControlPlane, preferredSubstrates, externalServices, providerPolicyEvasion, suppressionBypass, legalBypass.
-- `prepareUberLaunchDiscovery({ discoveryConfig, discoveryOptions, fetcher })` (line 43): Prepares uber launch discovery. _Answers:_ READY, PUBLIC_BUSINESS_DATA. _Uses:_ discoverBusinesses.
-- `compileUberLaunchManifest({ sourceReadiness, discovery, substrate, launchInputs, ownerAuthorization, now })` (line 73): Builds uber launch manifest. _Answers:_ ABSTAIN, READY_TO_PRESS, WAIT_EXTERNAL_EVIDENCE. _Reason codes and errors:_ verified-source-readiness-required, source-readiness-evidence-reference-required, discovery-readiness-required, public-business-data-only, prohibited-discovery-method, qualified-prospect-inventory-required, discovery-evidence-reference-required (+9 more). _Uses:_ evaluateOutreachLaunchGate, OUTREACH_LAUNCH_STATES.
-- `prepareAndCompileUberLaunch({ sourceReadiness, discoveryConfig, discoveryOptions, substrate, launchInputs, ownerAuthorization, fetcher, now })` (line 137): Prepares and compile uber launch. _Gives back:_ discovery, manifest.
-- `pressUberLaunchButton({ manifest, ownerAuthorization, dispatchAuthorization, message, transportAdapter, idempotencyKey, now })` (line 152): _Answers:_ BIG_BUTTON_REFUSED. _Reason codes and errors:_ ready-to-press-manifest-required, launch-manifest-id-required, fresh-owner-big-button-authorization-required, owner-big-button-authorization-receipt-required. _Uses:_ dispatchGovernedOutreach.
+- `prepareUberLaunchDiscovery({ discoveryConfig, discoveryOptions, fetcher })` (line 43): runs the business discovery adapter and reports READY with the found public records, or WAIT when none came back. _Answers:_ READY, PUBLIC_BUSINESS_DATA. _Uses:_ discoverBusinesses.
+- `compileUberLaunchManifest({ sourceReadiness, discovery, substrate, launchInputs, ownerAuthorization, now })` (line 73): combines source, discovery, own-server, launch gate and owner approval facts into READY_TO_PRESS, WAIT or ABSTAIN, and grants no send permission. _Answers:_ ABSTAIN, READY_TO_PRESS, WAIT_EXTERNAL_EVIDENCE. _Reason codes and errors:_ verified-source-readiness-required, source-readiness-evidence-reference-required, discovery-readiness-required, public-business-data-only, prohibited-discovery-method, qualified-prospect-inventory-required, discovery-evidence-reference-required (+9 more). _Uses:_ evaluateOutreachLaunchGate, OUTREACH_LAUNCH_STATES.
+- `prepareAndCompileUberLaunch({ sourceReadiness, discoveryConfig, discoveryOptions, substrate, launchInputs, ownerAuthorization, fetcher, now })` (line 137): does the discovery and the manifest one after the other. _Gives back:_ discovery, manifest.
+- `pressUberLaunchButton({ manifest, ownerAuthorization, dispatchAuthorization, message, transportAdapter, idempotencyKey, now })` (line 152): refuses without a ready manifest and a fresh owner approval, otherwise passes one message to the governed dispatch; no program or script calls it. _Answers:_ BIG_BUTTON_REFUSED. _Reason codes and errors:_ ready-to-press-manifest-required, launch-manifest-id-required, fresh-owner-big-button-authorization-required, owner-big-button-authorization-receipt-required. _Uses:_ dispatchGovernedOutreach.
 - Inner helpers: `sha256`, `clean`, `uniq`, `substrateDecision`.
 
 ## [`src/uberlaunch-runtime-evidence.mjs`](../../src/uberlaunch-runtime-evidence.mjs)
@@ -54,9 +60,11 @@ Compiles runtime evidence for UberLaunch and prepares sovereign one-button launc
 
 _210 lines · runs from a command · tested by uberlaunch-runtime-evidence.test.mjs_
 
+Turns observed receipts into the facts the launch gate expects.
+
 - `UBERLAUNCH_RUNTIME_EVIDENCE_VERSION` (line 5) = "uberbond.uberlaunch-runtime-evidence.v1".
-- `compileUberLaunchRuntimeEvidence({ runtimeReceipt, domainObservation, inboxReconciliation, warmDecision, mailboxObservation, egressReceipt, transportObservation, recipientProviderObs…)` (line 111): Builds uber launch runtime evidence. _Answers:_ WAIT_EXTERNAL_OBSERVATION, RUNTIME_EVIDENCE_READY. _Reason codes and errors:_ sovereign-runtime-observation-required, fresh-authorized-domain-observation-required, observed-mailbox-materialization-and-authentication-required, observed-mailbox-warmup-and-health-cap-required, observed-egress-capacity-required, observed-authenticated-transport-required, observed-recipient-provider-budget-required (+1 more). _Uses:_ evaluateIngressFence.
-- `prepareSovereignOneButtonLaunch({ sourceReadiness, discoveryConfig, discoveryOptions, leadQuery, suppressions, signals, runtimeEvidence, genome, campaignAuthorization, recipient, le…)` (line 156): Prepares sovereign one button launch. _Answers:_ WAIT_EXTERNAL_EVIDENCE. _Uses:_ prepareUberLeadLaunchFusion.
+- `compileUberLaunchRuntimeEvidence({ runtimeReceipt, domainObservation, inboxReconciliation, warmDecision, mailboxObservation, egressReceipt, transportObservation, recipientProviderObs…)` (line 111): converts server, domain, mailbox, egress, transport and provider receipts to ready or unknown, and lists what is still unobserved. _Answers:_ WAIT_EXTERNAL_OBSERVATION, RUNTIME_EVIDENCE_READY. _Reason codes and errors:_ sovereign-runtime-observation-required, fresh-authorized-domain-observation-required, observed-mailbox-materialization-and-authentication-required, observed-mailbox-warmup-and-health-cap-required, observed-egress-capacity-required, observed-authenticated-transport-required, observed-recipient-provider-budget-required (+1 more). _Uses:_ evaluateIngressFence.
+- `prepareSovereignOneButtonLaunch({ sourceReadiness, discoveryConfig, discoveryOptions, leadQuery, suppressions, signals, runtimeEvidence, genome, campaignAuthorization, recipient, le…)` (line 156): builds those facts and then prepares discovery and the manifest through the lead and launch fusion. _Answers:_ WAIT_EXTERNAL_EVIDENCE. _Uses:_ prepareUberLeadLaunchFusion.
 - Inner helpers: `clean`, `positive`, `digest`, `uniq`, `evidenceRef`, `compileSubstrate`, `compileEgress`, `compileMailbox`, `compileDomain`, `compileTransport`, `compileRecipientProvider`.
 
 ## [`src/uberoutbound-genome.mjs`](../../src/uberoutbound-genome.mjs)
@@ -65,24 +73,26 @@ Evidence-weighted outbound strategy genome: seniority, problem altitude, persona
 
 _610 lines · runs in the server or worker · tested by uberoutbound-genome.test.mjs, uberoutbound-genotype.test.mjs, uberoutbound-recipient-eligibility.test.mjs_
 
+Scores and labels message candidates written by someone else. It writes no text and sends nothing.
+
 - `UBEROUTBOUND_GENOME_VERSION` (line 4) = "uberbond.uberoutbound-genome.v2.2".
 - `UBEROUTBOUND_EVIDENCE_STATES` (line 6) is a table: PROVEN_NORMATIVE, STRONG_INFERENCE, PROBABLE, SPECULATIVE, UNKNOWN.
 - `UBEROUTBOUND_ACTIONS` (line 14) is a table: SEND_CANDIDATE, WAIT, ABSTAIN, ROUTE_ELSEWHERE.
 - `UBEROUTBOUND_PROBLEM_ALTITUDES` (line 21) is a table: C_SUITE, VP_HEAD, DIRECTOR, MANAGER, IC_OR_OTHER, UNKNOWN.
 - `UBEROUTBOUND_V1_PRIORS` (line 30) is a table: firstTouchMaxWords, firstTouchSentenceRange, preferredColdCtas, directMeetingAskFirstTouch, problemBeforeProduct, personalizationBySeniority, relevantProofOverPrestigeProof, multiTouchNeeded, followupSweetSpot, exactTriggerHierarchy, exactIndustryWinner, exactToneWinner, universalOptimalDailyVolume, terminalObjective.
 - `UBEROUTBOUND_SAMPLE_SIZE_PRIORS` (line 47) is a list of 7.
-- `normalizedOutboundSeniority(value)` (line 98): _Answers:_ IC_OR_OTHER, C_SUITE, VP_HEAD, DIRECTOR, MANAGER.
+- `normalizedOutboundSeniority(value)` (line 98): turns a job title into one of five levels, or UNKNOWN. _Answers:_ IC_OR_OTHER, C_SUITE, VP_HEAD, DIRECTOR, MANAGER.
 - `outboundProblemAltitude(seniority)` (line 107): In code: `UBEROUTBOUND_PROBLEM_ALTITUDES[normalizedOutboundSeniority(seniority)] || 'UNKNOWN'`
 - `outboundPersonalizationPrior(seniority)` (line 111): Outbound personalization prior (10 lines, pure calculation).
-- `compileOutboundLegalEvidence(legalDecision)` (line 122): Builds outbound legal evidence. _Answers:_ UNKNOWN. _Reason codes and errors:_ jurisdiction-legal-eligibility-not-passed, jurisdiction-required, legal-basis-required, legal-policy-version-required, legal-evidence-id-required.
-- `compileOutboundTriggerPrior(trigger)` (line 150): Builds outbound trigger prior. _Answers:_ UNKNOWN.
-- `compileOutboundOpportunityScore({ prospect, sender, legalEvidence })` (line 181): Builds outbound opportunity score. _Gives back:_ score, components, trigger, formula, truthBoundary.
-- `compileUberOutboundMessageGenotype(message, prospect)` (line 202): Builds uber outbound message genotype. _Gives back:_ genotypeId, atoms, truthBoundary.
-- `compileUberOutboundRenderedMessageReceipt(message, genotype)` (line 272): Builds uber outbound rendered message receipt. _Gives back:_ genotypeId, renderedMessageId, contentReceipt, truthBoundary.
-- `assignUberOutboundExperiment({ prospect, experiment })` (line 344): _Answers:_ ACCOUNT_OR_RECIPIENT_KEY, PERSISTENT_HOLDOUT.
-- `compileUberOutboundGenomeDecision({ prospect, sender, authorization, legalDecision, messageCandidates, experiment, policy, now })` (line 408): Builds uber outbound genome decision. _Answers:_ OUTBOUND_GENOME_BLOCKED, READY_FOR_GOVERNED_SEND_REVIEW. _Reason codes and errors:_ opportunity-score-below-policy-floor, message-candidate-required, suppression-dominates, safe-for-outreach-required, verified-contact-route-required, healthy-sender-required, sender-authentication-required (+14 more).
-- `compileUberOutboundOutcomeReceipt({ decisionId, genotypeId, renderedMessageId, experimentAssignment, outcome, economics, observedAt })` (line 498): Builds uber outbound outcome receipt. _Answers:_ OBSERVED_ENOUGH_TO_COMPUTE, UBEROUTBOUND_OUTCOME, PARTIAL_UNKNOWN.
-- `compileUberOutboundLearningPacket({ outcomes, policy })` (line 559): Builds uber outbound learning packet. _Answers:_ UBEROUTBOUND_LEARNING_PACKET, READY_FOR_INDEPENDENT_CAUSAL_ANALYSIS, EVIDENCE_ACCUMULATING.
+- `compileOutboundLegalEvidence(legalDecision)` (line 122): records a legal decision that the caller supplies and reports it as passed only when status, country, basis, version and evidence id are all present. _Answers:_ UNKNOWN. _Reason codes and errors:_ jurisdiction-legal-eligibility-not-passed, jurisdiction-required, legal-basis-required, legal-policy-version-required, legal-evidence-id-required.
+- `compileOutboundTriggerPrior(trigger)` (line 150): gives a reason for writing now a letter A to D and a score, from its type, confidence and age. _Answers:_ UNKNOWN.
+- `compileOutboundOpportunityScore({ prospect, sender, legalEvidence })` (line 181): multiplies seven factors between 0 and 1, so one missing factor makes the score zero. _Gives back:_ score, components, trigger, formula, truthBoundary.
+- `compileUberOutboundMessageGenotype(message, prospect)` (line 202): describes the structure of a message (segment, opening, proof, offer, request) without its text and gives it an id. _Gives back:_ genotypeId, atoms, truthBoundary.
+- `compileUberOutboundRenderedMessageReceipt(message, genotype)` (line 272): stores fingerprints of the exact subject and body, apart from the structure id. _Gives back:_ genotypeId, renderedMessageId, contentReceipt, truthBoundary.
+- `assignUberOutboundExperiment({ prospect, experiment })` (line 344): puts each account in the same test group every time, with an optional group that receives nothing. _Answers:_ ACCOUNT_OR_RECIPIENT_KEY, PERSISTENT_HOLDOUT.
+- `compileUberOutboundGenomeDecision({ prospect, sender, authorization, legalDecision, messageCandidates, experiment, policy, now })` (line 408): applies the hard conditions (legal, stop list, verified address, healthy sender, approval, test group), ranks the candidates by guessed priors and answers send, wait, abstain or route elsewhere. _Answers:_ OUTBOUND_GENOME_BLOCKED, READY_FOR_GOVERNED_SEND_REVIEW. _Reason codes and errors:_ opportunity-score-below-policy-floor, message-candidate-required, suppression-dominates, safe-for-outreach-required, verified-contact-route-required, healthy-sender-required, sender-authentication-required (+14 more).
+- `compileUberOutboundOutcomeReceipt({ decisionId, genotypeId, renderedMessageId, experimentAssignment, outcome, economics, observedAt })` (line 498): records what happened after one message and computes its value only when all four money figures are known. _Answers:_ OBSERVED_ENOUGH_TO_COMPUTE, UBEROUTBOUND_OUTCOME, PARTIAL_UNKNOWN.
+- `compileUberOutboundLearningPacket({ outcomes, policy })` (line 559): counts rates per test group and never names a winner by itself. _Answers:_ UBEROUTBOUND_LEARNING_PACKET, READY_FOR_INDEPENDENT_CAUSAL_ANALYSIS, EVIDENCE_ACCUMULATING.
 - Inner helpers: `clean`, `finite`, `clamp01`, `noEffects`, `canonicalize`, `sha256Object`, `sha256Text`, `hashUnit`, `hardGateReasons`, `strategyPrior`, `chooseNonSendAction`, `compileDecisionId`.
 
 ## [`src/uberoutbound-policy-registry.mjs`](../../src/uberoutbound-policy-registry.mjs)
@@ -90,6 +100,8 @@ _610 lines · runs in the server or worker · tested by uberoutbound-genome.test
 Data registry of outbound research: source ledger, trigger and offer taxonomies, segment and industry policies, CTA tournament, sequence state machine, claim matrix and deliverability constitution. **For:** Reference policy data for outbound strategy.
 
 _450 lines · runs from a command · tested by uberoutbound-policy-registry.test.mjs_
+
+Tables of research about outbound mail, with four small functions that read them.
 
 - `UBEROUTBOUND_POLICY_REGISTRY_VERSION` (line 3) = "uberbond.uberoutbound-policy-registry.v1".
 - `UBEROUTBOUND_VISIBLE_SOURCE_LEDGER` (line 10) is worked out when the module loads.
@@ -110,10 +122,10 @@ _450 lines · runs from a command · tested by uberoutbound-policy-registry.test
 - `UBEROUTBOUND_RESEARCH_GAPS` (line 239) is a list: CAUSALITY, DOWN_FUNNEL_TRUTH, TARGET_QUALITY_ELASTICITY, REPUTATION_ECONOMICS, OFFER_MARKET_INTERACTION, GLOBAL_LEGAL_AUTOMATION, AI_MONOCULTURE_RISK, OPTIMAL_ABSTENTION, COUNTERFACTUAL_INCREMENTALITY, MAXIMUM_STABLE_DAILY_OPPORTUNITY_PROCESSING.
 - `UBEROUTBOUND_ROADMAP_PHASES` (line 245) is a list: FOUNDATION, MESSAGE_GENOME, TARGETING_GENOME, SEGMENT_INTELLIGENCE, SEQUENCE_INTELLIGENCE, ECONOMIC_OPTIMIZATION, GOVERNED_SCALE.
 - `UBEROUTBOUND_MISSING_EXTERNAL_RESEARCH_ASSETS` (line 250) is a list: COMPLETE_SOURCE_LEDGER_CSV_26_CORE_SOURCES, 71_EXPERT_RESEARCH_UNIVERSE_CSV, COMPLETE_CLAIM_MATRIX_CSV, TOP_100_TESTABLE_HYPOTHESES_CSV, TOP_50_UNKNOWN_UNKNOWNS_CSV, EXPERIMENT_SAMPLE_SIZE_CSV, CONSOLIDATED_MACHINE_READABLE_DATASET_JSON, GENOME_SCHEMA_JSON, COMPLETE_RESEARCH_PACK_ZIP.
-- `compileUberOutboundContextPolicy({ seniority, department, industry, intentState })` (line 297): Builds uber outbound context policy. _Gives back:_ version, seniorityKey, departmentKey, industryKey, intentState, seniorityPolicy, departmentPolicy, industryPolicy, ctaPolicy (+4 more). _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
-- `compileUberOutboundSequenceDecision({ state, unsubscribed, explicitNo, complaint, reputationDeterioration, qualifiedReply, freshTrigger, marginalSequenceValueState })` (line 328): Builds uber outbound sequence decision. _Answers:_ IMMEDIATE_GLOBAL_SUPPRESSION, REDUCE_OR_FREEZE_AFFECTED_SENDER_PATH, EXIT_COLD_AUTOMATION_TO_REPLY_OPPORTUNITY_POLICY, STOP_AND_MOVE_TO_GOVERNED_NURTURE, CONTEXTUAL_REENTRY, ADD_NEW_INFORMATION_NOT_RESTATEMENT, ADJUST_CONTEXT_OR_OFFER_DO_NOT_INFER_BUYING_INTENT_FROM_OPENS. _Reason codes and errors:_ suppression-dominates-sequence-optimization, reputation-guardrail, qualified-reply, marginal-sequence-value-collapsed, fresh-trigger, engagement-without-reply, touch-one-or-unknown-state.
-- `compileUberOutboundMonocultureAudit({ genotypes, policy })` (line 389): Builds uber outbound monoculture audit. _Answers:_ MONOCULTURE_RISK_CANDIDATE, INSUFFICIENT_SAMPLE, OBSERVABILITY_ONLY. _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
-- `compileUberOutboundResearchCoverage()` (line 418): Builds uber outbound research coverage. _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING.
+- `compileUberOutboundContextPolicy({ seniority, department, industry, intentState })` (line 297): looks up the stored advice for a seniority, department and industry, and the kind of request that fits. _Gives back:_ version, seniorityKey, departmentKey, industryKey, intentState, seniorityPolicy, departmentPolicy, industryPolicy, ctaPolicy (+4 more). _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
+- `compileUberOutboundSequenceDecision({ state, unsubscribed, explicitNo, complaint, reputationDeterioration, qualifiedReply, freshTrigger, marginalSequenceValueState })` (line 328): says what to do next in a follow-up chain; a stop request always comes first. _Answers:_ IMMEDIATE_GLOBAL_SUPPRESSION, REDUCE_OR_FREEZE_AFFECTED_SENDER_PATH, EXIT_COLD_AUTOMATION_TO_REPLY_OPPORTUNITY_POLICY, STOP_AND_MOVE_TO_GOVERNED_NURTURE, CONTEXTUAL_REENTRY, ADD_NEW_INFORMATION_NOT_RESTATEMENT, ADJUST_CONTEXT_OR_OFFER_DO_NOT_INFER_BUYING_INTENT_FROM_OPENS. _Reason codes and errors:_ suppression-dominates-sequence-optimization, reputation-guardrail, qualified-reply, marginal-sequence-value-collapsed, fresh-trigger, engagement-without-reply, touch-one-or-unknown-state.
+- `compileUberOutboundMonocultureAudit({ genotypes, policy })` (line 389): measures how many messages share one structure, and flags it only when the caller gives a minimum. _Answers:_ MONOCULTURE_RISK_CANDIDATE, INSUFFICIENT_SAMPLE, OBSERVABILITY_ONLY. _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
+- `compileUberOutboundResearchCoverage()` (line 418): counts the rows of the research tables and says which downloads are still missing. _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING.
 - Inner helpers: `freezeRows`, `clean`, `upper`, `unique`, `normalizeSeniority`, `normalizeDepartment`, `normalizeIndustry`, `structuralFingerprint`.
 
 ## [`src/uberoutbound-promotion-gate.mjs`](../../src/uberoutbound-promotion-gate.mjs)
@@ -122,10 +134,12 @@ Decides promotion or degradation of outbound genome candidates through promotion
 
 _162 lines · runs in the server or worker · tested by uberoutbound-promotion-gate.test.mjs_
 
+Decides whether a message strategy has enough proof to become a rule.
+
 - `UBEROUTBOUND_PROMOTION_GATE_VERSION` (line 3) = "uberbond.uberoutbound-promotion-gate.v1".
 - `UBEROUTBOUND_PROMOTION_STATES` (line 5) is a table: RESEARCH_PRIOR, RANDOMIZED_TRIAL, VALIDATION_PENDING, APPROVED_POLICY_CANDIDATE, DEGRADED, REVOKED.
-- `compileUberOutboundPromotionDecision({ candidate, experimentEvidence, validationEvidence, reputationEvidence, economicEvidence, policy })` (line 34): Builds uber outbound promotion decision. _Gives back:_ version, candidateId, state, eligibleForPolicyReview, evidenceState, fatalReasonCodes, pendingReasonCodes, warningCodes, evidenceSummary (+4 more). _Reason codes and errors:_ candidate-id-required, legal-incident-observed, provider-policy-incident-observed, complaint-ceiling-reached, hard-bounce-ceiling-reached, negative-causal-or-harm-signal, randomized-trial-required (+13 more). _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
-- `compileUberOutboundDegradationDecision({ currentState, complaintRate, complaintCeiling, hardBounceRate, hardBounceCeiling, recentEffectDirection, legalIncidentCount, providerPolicyIncident…)` (line 131): Builds uber outbound degradation decision. _Gives back:_ version, previousState, nextState, reasonCodes, externalEffectAuthority, businessEffectAuthority, truthBoundary. _Reason codes and errors:_ legal-incident-observed, provider-policy-incident-observed, complaint-ceiling-reached, hard-bounce-ceiling-reached, recent-effect-negative.
+- `compileUberOutboundPromotionDecision({ candidate, experimentEvidence, validationEvidence, reputationEvidence, economicEvidence, policy })` (line 34): demands a randomised test, independent analysis, a held-back group and a separate validation; a complaint, legal incident or loss revokes it. _Gives back:_ version, candidateId, state, eligibleForPolicyReview, evidenceState, fatalReasonCodes, pendingReasonCodes, warningCodes, evidenceSummary (+4 more). _Reason codes and errors:_ candidate-id-required, legal-incident-observed, provider-policy-incident-observed, complaint-ceiling-reached, hard-bounce-ceiling-reached, negative-causal-or-harm-signal, randomized-trial-required (+13 more). _Uses:_ UBEROUTBOUND_EVIDENCE_STATES.
+- `compileUberOutboundDegradationDecision({ currentState, complaintRate, complaintCeiling, hardBounceRate, hardBounceCeiling, recentEffectDirection, legalIncidentCount, providerPolicyIncident…)` (line 131): lowers or revokes an approved strategy when complaints, bounces, incidents or a negative effect appear. _Gives back:_ version, previousState, nextState, reasonCodes, externalEffectAuthority, businessEffectAuthority, truthBoundary. _Reason codes and errors:_ legal-incident-observed, provider-policy-incident-observed, complaint-ceiling-reached, hard-bounce-ceiling-reached, recent-effect-negative.
 - Inner helpers: `clean`, `finite`.
 
 ## [`src/uberoutbound-recipient-eligibility.mjs`](../../src/uberoutbound-recipient-eligibility.mjs)
@@ -135,6 +149,8 @@ Interprets jurisdiction rules into per-recipient ALLOW, REJECT or HOLD_FOR_REVIE
 > UberOutbound recipient eligibility compiler. The final launch gate (src/outreach-launch-gate.mjs) hard-stops every recipient whose `legal.status` is not PASSED, and until now nothing in the repository produced that decision from facts: the jurisdiction matrix in src/uberoutbound-policy-registry.mjs is data, and compileOutboundLegalEvidence in src/uberoutbound-genome.mjs only records a decision somebody else made. This module is the missing interpreter. It replaces blanket refusal with precise per-recipient decisions, not with permission. Every ALLOW names the rule it relies on and the obligations the message must carry; every REJECT names the rule that forbids it; anything the encoded rules…
 
 _428 lines · runs in the server or worker · tested by consent-receipt.test.mjs, lawful-channel-router.test.mjs, uberoutbound-recipient-eligibility.test.mjs_
+
+Answers whether one address may receive one kind of message, by country rules written into the file.
 
 - `RECIPIENT_ELIGIBILITY_POLICY_VERSION` (line 22) = "uberbond.recipient-eligibility.v1".
 - `ELIGIBILITY_DECISIONS` (line 24) is a table: ALLOW, ALLOW_WITH_REQUIREMENTS, HOLD_FOR_REVIEW, REJECT.
@@ -148,7 +164,7 @@ _428 lines · runs in the server or worker · tested by consent-receipt.test.mjs
 - `RECIPIENT_ELIGIBILITY_SOURCES` (line 57) is worked out when the module loads.
 - `ELIGIBILITY_REQUIREMENTS` (line 62) is a table: SENDER_POSTAL_IDENTITY, TRUTHFUL_SENDER_HEADERS, NON_DECEPTIVE_SUBJECT, ADVERTISEMENT_IDENTIFICATION, FUNCTIONAL_UNSUBSCRIBE, SENDER_CONTACT_METHOD, LEGITIMATE_INTERESTS_ASSESSMENT, PRIVACY_NOTICE, PUBLICATION_EVIDENCE_RETAINED. Obligations an ALLOW_WITH_REQUIREMENTS decision can attach. Each is checked against supplied sender/message facts; an unmet one keeps the decision from becoming a PASSED legal status.
 - `EU_EEA_JURISDICTIONS` (line 88) is a list: AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE (+16 more).
-- `classifyRecipientAddress(value)` (line 118): Sorts into a class: recipient address. _Answers:_ SYSTEM_ADDRESS, PERSONAL_MAILBOX_PROVIDER, ROLE_BUSINESS_ADDRESS, NAMED_OR_UNCLASSIFIED_BUSINESS_ADDRESS.
+- `classifyRecipientAddress(value)` (line 118): sorts an address into invalid, system, personal mail provider, role address such as info, or named business address. _Answers:_ SYSTEM_ADDRESS, PERSONAL_MAILBOX_PROVIDER, ROLE_BUSINESS_ADDRESS, NAMED_OR_UNCLASSIFIED_BUSINESS_ADDRESS.
 - `compileRecipientEligibility({ recipient, relationship, relationshipEvidenceRef, source, offerRelevance, senderJurisdiction, senderCompliance, postalIdentity, transportColdB2BRul…)` (line 234): Decide whether one recipient may lawfully receive one class of message. Returns a decision plus a 'legal' object shaped for evaluateOutreachLaunchGate. 'legal.status' is PASSED only for ALLOW / ALLOW_WITH_REQUIREMENTS decisions whose every attached requirement is satisfied by the supplied facts. _Answers:_ FAILED, REQUIREMENTS_UNMET. _Reason codes and errors:_ recipient-address-invalid, suppression-dominates, system-address-not-a-marketing-recipient, guessed-address-never-promoted-to-fact, contact-provenance-required, contact-provenance-reference-and-observation-time-required, contact-provenance-observed-in-future (+9 more).
 - `compileRecipientEligibilityPortfolio({ recipients, context, now })` (line 386): Decide a batch and summarize it without exposing raw addresses. _Answers:_ PASSED, REQUIREMENTS_UNMET, HOLD, FAILED.
 - `recipientEligibilityCoverage()` (line 413): What this policy version encodes, so operators can see its edges. _Answers:_ HOLD_FOR_REVIEW.
@@ -160,9 +176,11 @@ Compiles imported outbound research and reconciles research assets with the geno
 
 _161 lines · runs from a command · tested by uberoutbound-research-import.test.mjs_
 
+Takes rows of research into a checked list. Nothing imported becomes a rule.
+
 - `UBEROUTBOUND_RESEARCH_IMPORT_VERSION` (line 4) = "uberbond.uberoutbound-research-import.v1".
-- `compileUberOutboundResearchImport({ assetType, assetId, sourceArtifactName, researchCutoff, rows, expectedRowCount, provenance, now })` (line 55): Builds uber outbound research import. _Answers:_ RESEARCH_IMPORT_REJECTED, RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, RESEARCH_ASSET_ONLY. _Reason codes and errors:_ asset-id-required, source-artifact-name-required, provenance-origin-required, provenance-receipt-id-required, rows-array-required, duplicate-row-id, invalid-research-row (+5 more).
-- `reconcileUberOutboundResearchAssets(assets)` (line 129): Reconciles uber outbound research assets. _Answers:_ RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, CONTRADICTION_REQUIRES_REVIEW, RECONCILED_WITH_CONTRADICTIONS, RECONCILED_RESEARCH_ASSETS, RESEARCH_ASSET_ONLY.
+- `compileUberOutboundResearchImport({ assetType, assetId, sourceArtifactName, researchCutoff, rows, expectedRowCount, provenance, now })` (line 55): rejects a file with missing provenance, duplicate or incomplete rows or a wrong row count. _Answers:_ RESEARCH_IMPORT_REJECTED, RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, RESEARCH_ASSET_ONLY. _Reason codes and errors:_ asset-id-required, source-artifact-name-required, provenance-origin-required, provenance-receipt-id-required, rows-array-required, duplicate-row-id, invalid-research-row (+5 more).
+- `reconcileUberOutboundResearchAssets(assets)` (line 129): merges accepted files and lists rows that disagree instead of choosing one. _Answers:_ RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, CONTRADICTION_REQUIRES_REVIEW, RECONCILED_WITH_CONTRADICTIONS, RECONCILED_RESEARCH_ASSETS, RESEARCH_ASSET_ONLY.
 - Inner helpers: `clean`, `sha256`, `finiteOrNull`, `normalizedEvidenceState`, `normalizeRow`, `validateRow`.
 
 ## [`src/uberpostal-identity.mjs`](../../src/uberpostal-identity.mjs)
@@ -171,8 +189,10 @@ Compiles the UberPostal sender identity (legal name and postal address) record. 
 
 _21 lines · runs from a command · tested by consent-bridge-letter.test.mjs, consent-receipt.test.mjs, lawful-channel-router.test.mjs +2_
 
+The sender's legal name and postal address.
+
 - `UBERPOSTAL_VERSION` (line 3) = "uberbond.uberpostal.v1".
-- `compileUberPostalIdentity({ legalName, line1, line2, city, region, postalCode, country, ownerAuthorized, evidenceRef, publicFooterAuthorized, now })` (line 7): Builds uber postal identity. _Answers:_ UBERPOSTAL_WAIT_OWNER_FACT, UBERPOSTAL_IDENTITY_READY. _Reason codes and errors:_ sender-legal-name-required, physical-postal-line1-required, physical-postal-city-required, physical-postal-country-required, founder-address-authorization-required, public-footer-publication-authorization-required, postal-address-evidence-reference-required.
+- `compileUberPostalIdentity({ legalName, line1, line2, city, region, postalCode, country, ownerAuthorized, evidenceRef, publicFooterAuthorized, now })` (line 7): needs name, street, city, country, two owner approvals and a proof reference; only then it returns the footer line, and it never invents an address. _Answers:_ UBERPOSTAL_WAIT_OWNER_FACT, UBERPOSTAL_IDENTITY_READY. _Reason codes and errors:_ sender-legal-name-required, physical-postal-line1-required, physical-postal-city-required, physical-postal-country-required, founder-address-authorization-required, public-footer-publication-authorization-required, postal-address-evidence-reference-required.
 - Inner helpers: `clean`, `sha`.
 
 ## [`src/uberreach-control-plane.mjs`](../../src/uberreach-control-plane.mjs)
@@ -183,8 +203,10 @@ Zero-authority composition of sender health, contact evidence, account similarit
 
 _249 lines · runs from a command · tested by uberreach-capacity-integration.test.mjs, uberreach-control-plane.test.mjs, uberreply-uberreach-integration.test.mjs_
 
+Puts sender health, contact cleaning, capacity and message strategy into one readiness report.
+
 - `UBERREACH_VERSION` (line 28) = "uberbond.uberreach.v1.4".
-- `compileUberReachReadiness({ mailboxes, mailboxObservations, contacts, suppressions, lookalikeSeeds, accountCandidates, warmPolicy, lookalikeMinScore, lookalikeLimit, capacityI…)` (line 37): Builds uber reach readiness. _Answers:_ MONOCULTURE_RISK_CANDIDATE, PREPARATION_BLOCKED, READY_FOR_SEPARATE_AUTHORIZATION_REVIEW. _Reason codes and errors:_ quality-preserving-daily-capacity-zero, uberreply-no-strong-offer-fit, uberreply-4x25k-eligible-inventory-shortfall, uberreply-experiment-assignment-not-ready, outbound-genome-not-send-candidate, outbound-sequence-exits-cold-send-path, outbound-structural-monoculture-risk. _Uses:_ compileUberWarmFleet, compileUberVerifyBatch, rankUberLookalikes, compileQualityPreservingOutreachCapacity, compileUberOutboundGenomeDecision, evaluateOutreachLaunchGate, compileUberOutboundContextPolicy (+7 more).
+- `compileUberReachReadiness({ mailboxes, mailboxObservations, contacts, suppressions, lookalikeSeeds, accountCandidates, warmPolicy, lookalikeMinScore, lookalikeLimit, capacityI…)` (line 37): runs the parts for which data was given and returns the blockers; only check scripts call it. _Answers:_ MONOCULTURE_RISK_CANDIDATE, PREPARATION_BLOCKED, READY_FOR_SEPARATE_AUTHORIZATION_REVIEW. _Reason codes and errors:_ quality-preserving-daily-capacity-zero, uberreply-no-strong-offer-fit, uberreply-4x25k-eligible-inventory-shortfall, uberreply-experiment-assignment-not-ready, outbound-genome-not-send-candidate, outbound-sequence-exits-cold-send-path, outbound-structural-monoculture-risk. _Uses:_ compileUberWarmFleet, compileUberVerifyBatch, rankUberLookalikes, compileQualityPreservingOutreachCapacity, compileUberOutboundGenomeDecision, evaluateOutreachLaunchGate, compileUberOutboundContextPolicy (+7 more).
 
 ## [`src/uberreach-objective-substitution.mjs`](../../src/uberreach-objective-substitution.mjs)
 
@@ -192,8 +214,10 @@ Compiles objective substitution toward an economic reach target using universal 
 
 _49 lines · runs from a command · tested by uberreach-objective-substitution.test.mjs_
 
+Counts people reachable on any permitted channel instead of emails sent.
+
 - `ECONOMIC_REACH_TARGET` (line 7) = 100_000.
-- `compileObjectiveSubstitution({ opportunities, endpoints, smtpCertificate, target, now })` (line 9): Builds objective substitution. _Answers:_ CERTIFIED_100K_READY, ECONOMIC_REACH_TARGET_READY, PARTIAL_ECONOMIC_REACH, NO_LEGITIMATE_REACH. _Uses:_ compileUniversalReachPlan.
+- `compileObjectiveSubstitution({ opportunities, endpoints, smtpCertificate, target, now })` (line 9): builds the reach plan, removes duplicates and compares the number with the target of 100,000. _Answers:_ CERTIFIED_100K_READY, ECONOMIC_REACH_TARGET_READY, PARTIAL_ECONOMIC_REACH, NO_LEGITIMATE_REACH. _Uses:_ compileUniversalReachPlan.
 - Inner helpers: `sha256`, `clean`.
 
 ## [`src/uberreach-scale-frontier.mjs`](../../src/uberreach-scale-frontier.mjs)
@@ -212,9 +236,11 @@ Defines reach channels, evaluates endpoints and compiles a universal reach plan.
 
 _68 lines · runs in the server or worker · tested by outreach-zero-barrier-fabric.test.mjs_
 
+Picks a channel for each recipient among eight kinds, such as email, contact form or Matrix.
+
 - `UBERREACH_CHANNELS` (line 7) is a list: EMAIL, WEB_CONTACT, MATRIX, ACTIVITYPUB, NOSTR, XMTP, BUSINESS_API, ATTENTION_API.
-- `evaluateReachEndpoint(raw, { now, maxEvidenceAgeHours })` (line 9): Judges reach endpoint. _Gives back:_ endpointId, channel, recipientId, ready, reasonCodes, evidenceRef, evidenceAgeHours. _Reason codes and errors:_ endpoint-id-required, supported-channel-required, public-or-authorized-endpoint-required, endpoint-evidence-required, endpoint-suppressed, platform-terms-compatibility-required, endpoint-evidence-stale-or-undated.
-- `compileUniversalReachPlan({ opportunities, endpoints, now })` (line 33): Builds universal reach plan. _Answers:_ PARTIAL.
+- `evaluateReachEndpoint(raw, { now, maxEvidenceAgeHours })` (line 9): accepts an endpoint only when it is public or authorised, proven, not on the stop list, allowed by the platform and seen in the last 24 hours. _Gives back:_ endpointId, channel, recipientId, ready, reasonCodes, evidenceRef, evidenceAgeHours. _Reason codes and errors:_ endpoint-id-required, supported-channel-required, public-or-authorized-endpoint-required, endpoint-evidence-required, endpoint-suppressed, platform-terms-compatibility-required, endpoint-evidence-stale-or-undated.
+- `compileUniversalReachPlan({ opportunities, endpoints, now })` (line 33): gives each opportunity the preferred ready endpoint and lists those with none. _Answers:_ PARTIAL.
 - Inner helpers: `sha256`, `clean`, `uniq`.
 
 ## [`scripts/recipient-eligibility.mjs`](../../scripts/recipient-eligibility.mjs)
@@ -236,47 +262,3 @@ _19 lines · runs from a command_
 
 - When run: _Uses:_ compileUberLaunchClosure. _Touches:_ files (reads); settings (UBERBOND_CONTROL_DIR).
 - Inner helpers: `read`.
-
-## [`scripts/uberoutbound-genome-completion-doctor.mjs`](../../scripts/uberoutbound-genome-completion-doctor.mjs)
-
-Checks UberOutbound genome decisions against policy registry tables: claim matrix, contradiction map, deliverability constitution, legal and industry policies, segment policies. **For:** verify completeness of outbound message genome policy coverage.
-
-_166 lines · runs from a command_
-
-- When run: _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING, IMMEDIATE_GLOBAL_SUPPRESSION, REDUCE_OR_FREEZE_AFFECTED_SENDER_PATH, GREEN, PASSED, READY_FOR_GOVERNED_SEND_REVIEW, MONOCULTURE_RISK_CANDIDATE (+12 more). _Reason codes and errors:_ outbound-sequence-exits-cold-send-path, uberreach-zero-effects, uberoutbound-genome-completion. _Uses:_ compileUberOutboundGenomeDecision, compileUberOutboundMessageGenotype, UBEROUTBOUND_CLAIM_MATRIX, UBEROUTBOUND_CONTRADICTION_MAP, UBEROUTBOUND_DELIVERABILITY_CONSTITUTION, UBEROUTBOUND_INDUSTRY_POLICIES, UBEROUTBOUND_LEGAL_MATRIX (+12 more).
-- Inner helpers: `add`.
-
-## [`scripts/uberoutbound-genome-doctor.mjs`](../../scripts/uberoutbound-genome-doctor.mjs)
-
-Exercises UberOutbound genome compilers (decision, genotype, rendered message receipt, outcome receipt, learning packet) against the 2026-09-14 research artifact and canon. **For:** health check of cold-email message genome machinery.
-
-_182 lines · runs from a command_
-
-- When run: _Answers:_ GREEN, PASSED, READY_FOR_GOVERNED_SEND_REVIEW, NOT_READY, EXPLICIT_PRIORITY, TRIGGER_PROBLEM, PEER_OUTCOME (+4 more). _Reason codes and errors:_ sample-size-priors, doctor-outbound-policy-v1, synthetic-decision-ready, doctor-blocked, suppression-dominates, learning-separates-strategy-from-creative-diversity, uberoutbound-genome. _Uses:_ UBEROUTBOUND_SAMPLE_SIZE_PRIORS, compileUberOutboundGenomeDecision, compileUberOutboundLearningPacket, compileUberOutboundMessageGenotype, compileUberOutboundRenderedMessageReceipt, compileUberOutboundOutcomeReceipt. _Touches:_ files (reads).
-- Inner helpers: `add`.
-
-## [`scripts/uberoutbound-genome-final-doctor.mjs`](../../scripts/uberoutbound-genome-final-doctor.mjs)
-
-End-to-end doctor combining outbound genome, policy registry, research import reconciliation, promotion gate and UberReach control plane decisions. **For:** final gate that outbound genome stack is consistent before promotion.
-
-_253 lines · runs from a command_
-
-- When run: _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING, RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, RESEARCH_IMPORT_REJECTED, RECONCILED_WITH_CONTRADICTIONS, APPROVED_POLICY_CANDIDATE, REVOKED, IMMEDIATE_GLOBAL_SUPPRESSION (+20 more). _Reason codes and errors:_ genome-version, expected-row-count-mismatch, vanity-metric-cannot-promote-policy, outbound-sequence-exits-cold-send-path, uberreach-zero-effects, uberoutbound-genome-final-doctor. _Uses:_ compileUberOutboundGenomeDecision, compileUberOutboundMessageGenotype, compileUberOutboundRenderedMessageReceipt, compileUberOutboundContextPolicy, compileUberOutboundResearchCoverage, compileUberOutboundSequenceDecision, compileUberOutboundResearchImport (+4 more).
-- Inner helpers: `add`.
-
-## [`scripts/uberoutbound-genome-verify.mjs`](../../scripts/uberoutbound-genome-verify.mjs)
-
-Runs node --check syntax checks over outbound genome, policy, research import, promotion gate, UberReply and UberReach modules and their doctors. **For:** one-shot syntax verification of the outbound genome module set.
-
-_69 lines · runs from a command_
-
-- When run: accepts `--check`, `--test`. _Answers:_ FAILED. _Reason codes and errors:_ uberoutbound-genome-verify. _Touches:_ another program.
-
-## [`migrations/104_postal_webhook_events.sql`](../../migrations/104_postal_webhook_events.sql)
-
-Migration creating postal_webhook_events with authentication and quarantine fields. **For:** record Postal mail server webhook events.
-
-_55 lines_
-
-- Creates table `postal_webhook_events` with occurrence_key, event_name, lifecycle, occurred_at, received_at, authenticated, quarantine_reason, execution_tag_valid, execution_tag, postal_message_id, message_id, recipient, sender, subject_sha256, raw_body_sha256, details_digest (+3 more).
-- Creates function `reject_postal_webhook_event_mutation`.

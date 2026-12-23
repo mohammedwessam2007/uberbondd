@@ -1,0 +1,113 @@
+# *
+compileTypingMindChatRequest: Takes a chat request from TypingMind and accepts only text messages for the model name ubermind/auto. Tools, too many messages or an empty user message are refused; it returns a cleaned request with session and replay hashes.
+buildBuilderMessages: Builds the prompt for the cheaper model that writes the first draft, telling it to keep uncertainty and numbers and to claim no authority.
+buildCrownReviewMessages: Builds the Crown's review prompt from the request, the draft and the optional critic notes, which are marked as untrusted hints. An empty draft is refused.
+applyCrownReview: Reads the Crown's answer to a draft: it accepts the draft, applies exact text patches that each match exactly once, or takes replacement text. An empty or malformed answer is refused.
+openAICompatibleDirectCrownCompletion: Wraps a direct Crown answer in the OpenAI chat response shape with token usage.
+openAICompatibleCompletion: Applies the Crown review to the draft and wraps the final text in the OpenAI chat response shape.
+gatewayStatus: Returns a small status object for the gateway: runtime connected, Crown admission valid, and Jev in shadow mode only.
+inspectTypingMindLiveReadiness: Checks the key, this month's paid authorization with a 20 dollar cap, a current Crown admission and fresh prices. It returns ready or the list of missing items.
+createTypingMindLiveOrchestrator: Builds the live chat runner: it picks direct Crown or draft then Crown review by estimated cost and reserves money before each call. If it is not ready it refuses and makes no call.
+directFrontierUnitCostMicrousd: Computes what one direct call to the reference model would cost from caller-supplied tokens, tariffs and discounts. Missing price or optimisation references are an error.
+directFrontierReferenceTotalMicrousd: Multiplies the unit cost by the execution count; for identical requests the repeats are priced as cache hits, which the caller must declare.
+validateProvableWorkItem: Lists why a work item cannot count: missing equivalence class, proof flag, hashes or direct-route checks. It trusts the flags the caller sends.
+proveReferenceEconomics: Divides the counterfactual reference cost by the given real cost. It labels the result arithmetic only and never confirms the 33,333x target.
+createProvableExecutionLedger: Creates an empty in-memory list of proven executions for one month.
+appendProvableExecution: Adds one execution receipt after checking the month, a unique id, the reference hash and tokenizer fields, and returns a new ledger.
+summarizeProvableExecutions: Groups matching executions and runs the reference cost arithmetic against the given real cost. An empty ledger is refused.
+createInfiniteOpusRuntime: Builds the budgeted runtime over the store: it closes tasks from cached or certified answers, queues the rest, and dispatches a paid call only with a current authorization and a prior reservation.
+createInfiniteOpusJobHandlers: Registers three worker jobs (execute, demand, snapshot) on top of the runtime. No code was found that queues these jobs.
+compileDirectFrontierCounterfactual: Builds the what-would-the-reference-cost record from a prompt, an output, a tokenizer receipt and a price receipt. Both receipts must pass a verifier function supplied by the caller.
+verifyFiniteSolution: Solves a small listed problem by checking every option and reports whether the candidate equals that result.
+executeCognitiveBytecode: Runs a short list of allowed exact operations on inputs, only if the program matches its stated hash. It calls no model.
+compileProviderScreeningWorkload: Checks typed yes or no facts about an email provider against requirements and returns a structured screening result, or refuses when facts or source hash are missing.
+compileInfiniteOpusMarket: Turns a provider's model list into price records that expire within 24 hours. It refuses a bad date or duplicate model ids.
+selectCurrentPrice: Returns the price record for one model only when it is admitted and still fresh; otherwise it throws.
+validateAbsoluteFrontierQualityPolicy: Refuses any quality policy that allows a quality loss above zero, low evidence confidence or a weakened council.
+certifyPairedZeroLoss: Compares baseline and candidate trials task by task and certifies only when nothing got worse and provenance passes a verifier.
+qualityInvariantAttestation: Returns the fixed zero-loss policy statement with its digest.
+validateQualityInvariantAttestation: Checks that a statement matches the fixed zero-loss policy exactly.
+validatePairedZeroLossCertificate: Accepts only a certificate that this same process produced, with the right policy and enough tasks.
+resolveJsonPointer: Reads the value at a path such as /a/0/b inside a JSON document and throws if the path does not exist.
+buildSourceGroundedObligations: Turns every leaf value of the source files into a question whose answer is that exact value, with a digest of each source.
+evaluateSourceGroundedEquivalence: Answers those questions by looking them up and compares the cost with sending them to the reference model. It covers copying values only, not open reasoning.
+certifyCanonicalZeroLoss: Runs the paired zero-loss check on two sealed trials that were produced by the official compiler.
+validateCanonicalZeroLossCertificate: Accepts only a certificate issued by this running process and unchanged since.
+profileCognitiveHotPaths: Finds repeated expensive tasks in an event list and ranks which are worth turning into cheaper code.
+assessSemanticPage: Says whether a stored answer can still be reused, based on source state, Crown version and age.
+recordFrontierThoughtCapital: Records what one expensive model call produced, such as new decisions, boundaries and counterexamples.
+compareCounterfactualRoutes: Scores the chosen route against other routes by quality, cost and latency.
+proposeSuperoptimizationCandidate: Describes a proposed cheaper architecture change; it stays a proposal.
+assessSuperoptimizationPromotion: Allows promotion only with a zero-loss certificate, enough tasks and a lower observed cost.
+computeFrontierResidualRatio: Divides the compiled frontier cost by the direct frontier cost.
+planFrontierDeferredCompute: Sorts jobs into batch, cached or immediate modes according to stated capabilities and prices. It only plans.
+compilePreInferenceRoleAuction: Chooses a small set of cheap candidate models for a task before any call, from estimated tokens and evidence confidence.
+decideAdaptiveExpansion: Decides whether to add more agents after disagreement, uncertainty or conflicting evidence.
+compileAdversarialSynthesis: Merges claim lists while keeping minority and disputed claims visible.
+compileLosslessFrontierDeltaPacket: Packs only the unresolved claims and evidence references for the expensive model, within a size limit.
+compileExactCacheDecision: Allows cache reuse only when the request and source state digests are identical; mere similarity is refused.
+governMonthlyCognitionBudget: Says whether a proposed spend fits the monthly budget after spent, reserved and fees.
+compileOpenRouterProviderPolicy: Builds the provider settings sent to OpenRouter: sorting, no data retention, price ceilings.
+compileSpeculativeReadOnlyPlan: Accepts a bounded list of read-only operations that may be prepared in advance.
+compileShadowEscalationThresholdCandidate: Proposes new escalation thresholds for shadow testing only.
+createMonthlyCloudCognitionBudget: Creates a monthly budget object with fee and token ceilings.
+thoughtBondAuthorityId: Returns the authority id derived from one exact question and context.
+thoughtBondSlotHash: Hashes the question, scope, quality contract, Crown version and sources that define one reusable answer slot.
+mintFrontierThoughtBond: Turns a pinned Opus observation into a reusable answer for exactly that question and context, with an expiry.
+verifyFrontierThoughtBond: Rebuilds the bond from its parts and refuses it if altered or expired.
+verifyDistinctThoughtBondConsumers: Counts different consumers that ask exactly the same question and can share one bond.
+modelThoughtBondFanout: Multiplies a Crown call price by the number of consumers. It is a model, not a measurement.
+compileFrontierVmBurnInCampaign: Describes a test campaign comparing a candidate setup with the Crown setup over at least 100 tasks.
+certifyBurnInPair: Checks two sealed trials for zero loss and lower cost.
+assessAblationContribution: Measures what one processing step adds by comparing a run with and without it.
+compileFalsificationChecklist: Returns the checks that would disprove the design; any allowed quality regression is refused.
+evaluateFrontierVmLongitudinalRun: Scores a series of episodes over time for regressions, optionally requiring a change of Crown.
+inspectInfiniteOpusActivationEnvironment: Reads environment variables and lists what blocks activation: key, gateway token, paid authorization, Crown admission.
+noRetestAuthority: Says a model comparison is not needed only when an exact equivalence proof is verified and current.
+estimateModelTariffMicrousd: Estimates one call's price from a published tariff; it refuses without an output token number or ceiling.
+compileModelUnderstanding: Loads a dated file of model descriptions that grant no authority, and refuses it when expired.
+modelPriorForTask: Lists reasons for and against one model for a task, from its stated abilities.
+chooseAnalyticLane: Picks exact code, Crown queue or cheap preparation for a task; it does not call a model.
+buildInfiniteOpusScoreboard: Lays out runtime and ledger numbers as one status board and shows UNKNOWN where a value is missing.
+createInfiniteOpusSemanticClosureHost: Offers a fixed list of proof and pricing actions to a caller; current Crown authority needs a valid admission receipt.
+close: Closes the SQLite database.
+transaction: Runs a function inside one database transaction.
+event: Appends one row to the event log.
+configureMonth: Sets a month's budget once; the cap is at most 30 dollars with at least 15 kept for the Crown.
+summary: Adds up spent, reserved and remaining money for a month.
+reserve: Holds money for a call. It refuses without an authorization reference, for a repeated task, while a cost is uncertain, or over the cap.
+reconcile: Records the real cost of a reserved call, including any overrun.
+cacheGet: Returns a cached answer if it has not expired.
+cachePut: Stores an answer for at most 24 hours.
+invalidateCache: Removes cached entries that depend on a changed item.
+demand: Records a waiting request once, merging duplicates.
+putCapital: Stores a reusable result once; it cannot be overwritten.
+cacheKey: Builds the hash that identifies one cacheable request.
+inspectJevShadowReadiness: Checks whether the cheap Jev model can be used as an adviser: key, authorization and price.
+inspectHaiku55ShadowReadiness: Checks the same conditions for the Haiku model in adviser mode.
+compileOpenRouterJevEndpointPriceRecord: Builds a short-lived Jev price record from live endpoint data for that exact model.
+compileOpenRouterJevPublicPriceRecord: Reads the Jev price from the public model page text; it refuses a page without the exact model.
+augmentInfiniteOpusMarketWithDecisionRecord: Adds or replaces the Jev record inside a price snapshot.
+compileOpenRouterCatalogSnapshot: Turns OpenRouter's model list into sorted price rows.
+observeOpenRouterCatalog: Fetches the model list from OpenRouter and builds the snapshot; this is a network read, not a paid call.
+chooseSolEffort: Picks a reasoning effort level from stakes, complexity and hardness.
+vectorizeJevQuestions: Checks typed questions for Jev and removes duplicates by id.
+selectProcessorPlan: Plans which processors handle a task: exact code first, then cheap models, with the Crown when required.
+processorRolesFromConfig: Reads the model names for each role from the configuration and refuses a missing one.
+estimateJevControlUsd: Prices a Jev question round from its input size.
+chooseFreshFrontierPath: Compares estimated costs of direct Opus and draft-then-review paths and returns the cheaper allowed one.
+buildGenericJevControlQuestions: Returns the standard questions Jev answers about a task, such as its shape.
+chooseAdaptiveCandidateWriter: Uses Jev's answers and route prices to choose which model writes the draft.
+exactCriticPolicy: Decides whether a second model should criticise the draft: never the same model as the writer, yes for high stakes or correlated errors.
+runAchievedOpusEquivalenceDoctor: Runs the copy-the-value equivalence check on four repository files. It fails now because the price file expired.
+runGovernedHaiku55LiveCanary: Makes one paid Haiku test call with a 0.001 dollar limit, claimed in storage so it is not repeated.
+inspectGovernedHaiku55LiveCanaryState: Reads the stored state of that test without calling anything.
+auditOpenRouterCanon: Checks that the open router folder's status files agree with each other and with the source.
+runUberMind33kRealityDoctor: Shows a theoretical capacity figure and confirms that 33,333x is not verified.
+getW37AllInMeshIllustrations: Computes example prices under assumed reuse shares; all figures are hypothetical.
+inspectUberMind55TariffScenarios: Computes example bills for different model mixes at list prices.
+runUberMind890ProofCycle: Reads the 890-idea corpus and the exact-copy check and builds a task-class evidence plan; it spends nothing.
+runUberMindCheapestReferenceDoctor: Compares standard and batch Opus routes for a sample workload using typed-in prices.
+evaluateReferenceCapacityModel: Computes the largest theoretical price of one request from model limits, and how many would make one million dollars.
+precommitPublicWorkload: Fixes a list of distinct public tasks by hash before any answers exist.
+reviewPairedWorkloadSubmission: Checks submitted answer pairs against that fixed list; it does not grade quality itself.

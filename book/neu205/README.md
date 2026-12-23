@@ -42,7 +42,7 @@ Seven more right answers, then the test on your phone. After that the same machi
 
 ## What is in this chapter
 
-241 files: 115 code, 53 tests, 44 papers, 29 settings and data. Of 1 modules, 0 run in the server or worker, 0 run from a command and 1 are not started by anything yet.
+242 files: 115 code, 53 tests, 45 papers, 29 settings and data. Of 1 modules, 0 run in the server or worker, 0 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|

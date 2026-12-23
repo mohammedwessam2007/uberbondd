@@ -1,0 +1,70 @@
+# actors/definitive-email-verifier/src/address.mjs
+> Checks the shape of an email address and flags role names, free mail hosts, throw-away domains and common typos, without any network call.
+loadDisposableDomains: Reads the list of throw-away mail domains from disposable-domains.txt once and keeps it in memory. Lines that start with # are skipped.
+
+# actors/definitive-email-verifier/src/dns.mjs
+> Finds where a domain receives mail, using more than one DNS resolver so that one wrong answer cannot become a paid verdict.
+nativeResolver: Asks the machine's own DNS for mail servers, then for an address record as a fallback. It returns a status such as MX, no such domain, or a DNS error.
+
+# actors/definitive-email-verifier/src/sale.mjs
+> Decides what is charged and what is free. Only results the network proved are charged, and work stops at the buyer's spending limit.
+runVerificationSale: Runs the check for every row. A proven result is sent as a charged event, anything else is sent free. If the spending limit is reached, it stops and counts the unprocessed rows.
+
+# actors/definitive-email-verifier/src/verify.mjs
+> Turns DNS and mail-server answers into one record per address. Only three facts are billable: mailbox confirmed, mailbox rejected, domain cannot receive mail.
+summarize: Counts the records by status and by reason, and gives percentages of the unique addresses. It adds a note that unknown and risky are not predictions of a bounce.
+
+# src/apify-store-observatory.mjs
+> Counts how many paid tools exist in the public Apify Store and how many break often. Experiment X2 uses it to decide if a replacement tool could earn money.
+compactActor: Keeps only the few fields of one store listing that the analysis needs, such as users and failed runs in the last 30 days.
+analyzeStore: Finds "leaders" (many users, many runs, high failure share) and healthy substitutes, then applies the stop rules. It refuses to score if the listing was not complete.
+
+# src/auditor-change-hindcast.mjs
+> Experiment S1. Tests on old filings whether a change of auditor predicts that a charity files again. Stops the idea if the model barely beats the base rate.
+fitBackoff: Learns the filing rate for groups of organisations. It uses the most detailed group that has at least 30 cases and falls back to coarser groups.
+evaluate: Splits organisations into training and test halves, scores the test half, and reports Brier skill and top-decile lift. Decision is CONTINUE only if skill is at least 0.05 and lift at least 2.
+
+# src/declared-number-reconciliation.mjs
+> Compares the phone numbers a business says it owns with the numbers its site actually dials. It belongs to the inquiry product, not to a money hunt.
+normalizeDeclaration: Cleans the list of numbers the buyer declared, keeps valid North American numbers, and throws if none is valid.
+reconcileDeclaredNumbers: Checks each call link, schema phone and printed number against the declared list. A call link that dials an undeclared number is a finding, or needs confirmation if call tracking is present.
+renderDeclaredNumberReport: Writes the findings as plain text for a person to read.
+
+# src/single-audit-forecast-ledger.mjs
+> A tamper-evident list of dated forecasts that a charity will pass the federal audit spending threshold, with scoring only after the outcome is known.
+compileForecasts: Turns award data into one forecast per organisation. It drops organisations that already filed and ones likely covered by a parent's audit, and keeps probabilities of 0.2 or more.
+resolveForecast: Records the real outcome. A NO answer is refused until the filing window has closed, so a late filer cannot be scored as a miss.
+
+# src/single-audit-hindcast.mjs
+> Experiment X1. Replays fiscal year 2023 to see if the radar would have found real new audit filers.
+csvObjects: Reads a large CSV file as a stream and returns rows as objects, keeping only the columns asked for.
+summarizeHindcast: Counts how many flagged organisations really filed. It decides KILL if core precision is below 0.35, and PRECISE_BUT_THIN if the median yield per state is below 5.
+
+# src/commercialization/swarm-admission-gate.mjs
+> Checks the paperwork of the 20-worker swarm. It can only hold admission, never grant it.
+validateSwarmManifest: Checks that the manifest lists exactly 20 distinct workers with branches and files.
+evaluateSwarmAdmission: Checks each worker's receipt. Its result always ends as HOLD_ADMISSION with zero admitted, because outside test and review proof is marked as not verified.
+
+# scripts/apify-store-observatory.mjs
+> Plan-only by default. With --execute it reads the public Apify Store and writes a receipt of niche statistics.
+harvest: Pages through the store listing sorted by popularity, pausing between calls. It stops at once on a 403 or 429 and reports partial progress instead of retrying.
+
+# scripts/swarm-restore-worktrees-20261024.py
+> Recreates one git working folder per swarm worker and, only with flags, commits a profile file and pushes the worker branch.
+run: Runs one command with a time limit and returns its output. It raises an error on failure unless told not to.
+g: Runs a git command inside the repository.
+
+# scripts/swarm-sync-remote-20261024.py
+> Aligns the local worker folders with their remote branches. It never rewrites a remote.
+run: Runs one command with a time limit and returns its output or nothing.
+g: Runs a git command inside the repository.
+
+# scripts/wealth-swarm-recover-20261024.py
+> Audits the 20 worker folders and, only with --resume, starts at most two Copilot processes at a time after a model access check.
+cmd: Runs a command with a 90 second limit and returns its output.
+git: Runs a git command in the main repository.
+remote_head: Returns the commit id of a worker's remote branch, or nothing.
+witnessed: True if the worker has a final receipt in its folder or a known remote receipt.
+save: Writes the status file with the time, the limit of two parallel workers and zero money cleared.
+copilot_env: Builds the environment for the model process. In OAuth mode it removes the automatic tokens so a separately approved login is used.
+prepare: Makes sure the worker folder exists on its own branch and has its agent profile file, and refuses a folder on another branch.

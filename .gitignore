@@ -31,5 +31,6 @@ __pycache__/
 .env*
 *.txt
 !requirements.txt
+!config/book-notes/*.txt
 media/
 03 Doctrine Cards/

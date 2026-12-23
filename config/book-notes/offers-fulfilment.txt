@@ -1,0 +1,49 @@
+# src/booking-calendar-contract.mjs
+> A rule book for connecting a calendar service later. No calendar is connected.
+normalizeAvailabilityObservation: Accepts a free time slot only with a provider receipt, valid times and no personal data.
+compileBookingCommand: Prepares a book, move or cancel order; it needs a proof of permission and a key against repeats. Nothing is sent.
+normalizeBookingEvent: Checks one answer from a calendar service; success needs a booking reference.
+foldBookingCommandEvents: Combines the answers to one order. A success and a rejection together mean the state is uncertain.
+planBookingRetry: Says whether an order may be tried again; an uncertain one may not.
+createUnconfiguredBookingProviderAdapter: A stand-in that answers "not configured" to every action.
+validateBookingProviderAdapter: Lists which required functions a calendar connector is missing.
+# src/commercial-signature-contract.mjs
+> A rule book for connecting a signing service later. None is connected.
+compileSignatureCommand: Prepares a signature request, reminder or cancel; a message needs a stop-list check and permission.
+normalizeSignatureProviderEvent: Checks one answer from a signing service; "signed" needs the signer, the proof and the signed file.
+foldSignatureEvents: Combines the answers for one request; "signed" and "declined" together are refused.
+createUnconfiguredSignatureProviderAdapter: A stand-in that answers "not configured".
+validateSignatureProviderAdapter: Lists which required functions a signing connector is missing.
+# src/creator-ai-automation-service-bundle.mjs
+summarizeCreatorAiAutomationBundle: Returns the ten services from a social media post with their claimed monthly prices, marked as claims only.
+# src/delivery-loop.mjs
+advanceDelivery: Walks a customer from sold to expansion and stops at the first step whose proof is missing.
+# src/delivery-transport-contract.mjs
+> Rules for sending a finished result through a provider. Only its own check script uses it.
+attemptDelivery: Calls the given sender once; an unclear answer must be checked by a person and is not sent again.
+compileFulfillmentDeliveryEvent: Turns a confirmed delivery receipt into a "delivered" event.
+evaluateAcceptanceWindow: Says whether a reminder may be due after delivery; time passing never counts as acceptance.
+compileLateCustomerEvent: Turns a customer's late yes, no or change request into an event, only with outside proof.
+# src/lead-path-sprint-fulfillment.mjs
+> The $450 website sprint from cleared payment to accepted delivery.
+validateCanonicalSprintPaymentTruth: Accepts only one live, unreversed payment of exactly $450 for this product and lead.
+createLeadPathSprint: Opens a sprint after that check.
+advanceLeadPathSprint: Moves the sprint one allowed step; delivery needs files and acceptance needs proof from the customer.
+# src/offer-market-maker.mjs
+compileOfferMarket: Reviews the four offers from results, proposes one change at a time and splits test places between them.
+# src/programmatic-fulfillment-router.mjs
+> Would plan automatic set-up after payment. Nothing uses it.
+compileProgrammaticFulfillment: Builds a set-up plan only with a cleared payment and permission, and refuses passwords and tokens in it.
+normalizeProvisioningReceipt: Checks a provider's answer about one set-up step; an uncertain one blocks a retry.
+# src/service-fulfillment.mjs
+compileFulfillmentPlan: Creates a delivery plan from the customer's needs and the acceptance conditions.
+applyFulfillmentEvent: Applies one event to a plan if the order of states and the needed proof allow it.
+summarizeFulfillment: Gives a short status that separates delivery, acceptance and money.
+# src/service-sku.mjs
+compileServiceSku: Describes one sellable service with buyer, promise, price evidence and costs; a price without a stated source type is refused.
+compileFulfillmentFromSku: Makes a delivery plan from such a service for one customer.
+# src/staging-content-repository.mjs
+> A database queue for prepared texts. Nothing uses it.
+compileStagedContent: Accepts a text only with source proof and an end date; it gives no right to publish or send.
+claimReadyContentSql: The database command that lets one worker reserve waiting texts.
+createPostgresStagingContentRepository: Stores, reserves, finishes and releases these texts in a Postgres database.

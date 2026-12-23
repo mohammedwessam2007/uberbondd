@@ -1,0 +1,44 @@
+# open router/61_CROWN_ADMISSION_2026-09-30.mjs
+issueCrownAdmissionReceipt: Identical copy of the function in src: issues a Crown receipt when all required fields and true-or-false proofs are supplied.
+verifyCrownAdmissionReceipt: Identical copy of the function in src: checks schema, hash, expiry and expected fields.
+# src/certified-frontier-residual.mjs
+sourceDigest: Returns the SHA-256 fingerprint of a source text.
+buildExactAnchors: Cuts exact byte ranges from a source and fingerprints each, refusing ranges that split a character.
+crownResidualMessages: Builds the short message sent to the Crown with only the verified excerpts and the candidate, refusing an unverified packet.
+# src/crown-admission.mjs
+issueCrownAdmissionReceipt: Issues a Crown receipt only if all identities, hashes, expiry, bill and proof flags are present; the flags are claims by the caller.
+verifyCrownAdmissionReceipt: Rejects a receipt with a wrong hash, a past expiry, a mismatch with expected fields, or any side-effect right.
+# src/crown-capitalization-audit.mjs
+auditCrownCapitalization: Lists paid Crown calls marked reusable that produced no saved reusable asset.
+# src/crown-closure.mjs
+semanticHash: Fingerprints a value after writing it in one fixed form.
+executeBoundedCircuit: Looks up a decision in a trusted table that must cover every possible input, and refuses changed, expired or outside inputs.
+verifyBoundedCertificate: Runs the table again and accepts only if the given certificate and decision are identical.
+renderAuthorizedJson: Returns the output as exact JSON only after every claim in it is proven from trusted records.
+invalidatedDescendants: Given changed items in a dependency graph, lists everything that depends on them.
+# src/crown-durable-admission.mjs
+resolveDurableCrownAdmission: Finds a still-valid Crown receipt in the environment, then the database, then old completed attempts.
+persistDurableCrownAdmission: Saves a receipt to the database only after it verifies.
+# src/crown-output-surgery.mjs
+validateCrownSemanticPatch: Accepts only listed edit operations on a short target, and refuses content on verdict-only operations.
+applyCrownSemanticPatch: Applies a patch, add or delete to a copy of the document.
+# src/crown-owner-resume-authority.mjs
+compileCrownOwnerResumeAuthority: Turns an exact owner confirmation and a 0.30 dollar cap into a short permission to resume two missing calls.
+# src/crown-resume-checkpoint.mjs
+recoverCrownResumeCheckpoint: Reopens one specific failed contest, checking its known call numbers, costs and encrypted content, and returns what was already answered.
+# src/crown-sealed-checkpoint.mjs
+sealCrownCheckpoint: Encrypts contest data (AES-256-GCM) bound to a name, refusing keys shorter than 32 characters.
+openCrownCheckpoint: Decrypts that data only with the same key and the same name.
+# src/crown-succession.mjs
+planCrownSuccession: For an allowed reason such as a new model or price change, says whether verified challengers require a new contest.
+applySuccession: Changes a role's model only when an admission receipt exists for that exact winner.
+# src/crown-tournament.mjs
+compileCrownTournament: Checks hidden tasks and candidate models and builds a hashed contest plan.
+adjudicateCrownTournament: Checks the plan's hash and the observations, then ranks models per role by average score and then cost, for roles with at least two tasks.
+# scripts/infinite-opus-crown-autofinish.mjs
+runCrownAutoFinish: Runs the paid two-task contest between Opus and Sol with cost limits and encrypted storage; it refuses unless a specific earlier failed state exists.
+# scripts/infinite-opus-crown-financial-recovery.mjs
+validateOriginalGeneration: Accepts only the provider record of one specific old call with its exact cost and token counts.
+reconcileOriginalCrownFinancialState: Settles that old call in the money ledger and releases three reservations that were never sent, once.
+# scripts/infinite-opus-crown-recovery-diagnostic.mjs
+readCrownRecoveryMetadata: Reads stored Crown states and returns only safe fields and counts, without decrypted content or secrets.

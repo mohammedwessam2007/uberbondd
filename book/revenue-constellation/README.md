@@ -6,7 +6,7 @@ A cockpit for the whole sales funnel, with a map of prospects and one button tha
 
 ## The idea
 
-See every prospect as a point in space, look inside each one, and move the whole line with one press, while each step still passes the gates.
+See every prospect as a point in space, look inside each one, and move the whole line forward with one press, while each step still passes the gates.
 
 ## How it works
 
@@ -14,7 +14,7 @@ See every prospect as a point in space, look inside each one, and move the whole
 
 ## What is true today
 
-Everything is connected to the server and works on an iPad. The funnel is almost empty, so there is little to see.
+The screens are connected to the server and built from stored records, not samples. The button prepares and asks for your yes, but no sender is bound to it, so it never sends. I did not test on an iPad. See [deep.md](deep.md).
 
 ## What is left
 
@@ -32,12 +32,13 @@ Nothing until there are replies to manage. The sign-in and the queue can serve o
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 6.4k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 6.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.0k |
 | [papers-1.md](papers-1.md) | the documents | 1.2k |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 65 functions and constants, 45 are explained in words, 19 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 65 functions and constants, 65 are explained in words.
 
 ## Connections
 

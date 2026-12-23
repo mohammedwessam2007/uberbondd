@@ -10,11 +10,11 @@ A system that writes its own test will pass it. NULLSTAR hides the answers, chan
 
 ## How it works
 
-`nullstar-cognitive-tasks.mjs` creates tasks from a seed, with the truth built in. `nullstar-cognitive-solvers.mjs` removes that truth before the solver sees the task. `nullstar-omega-holdout.mjs` keeps sealed answers. `nullstar-out-of-pattern-probes.mjs` uses new arrangements. Generations G1 to G8 record each attempt.
+`nullstar-cognitive-tasks.mjs` creates tasks from a seed, with the truth built in. `nullstar-cognitive-solvers.mjs` removes that truth before the solver sees the task. `nullstar-omega-holdout.mjs` scores sealed answers. `nullstar-out-of-pattern-probes.mjs` uses new arrangements. Generations G1 to G8 record each attempt.
 
 ## What is true today
 
-It works, and it is honest: several candidates failed. The solvers are programs written for these tasks, so the results say little about real work.
+It works, and it is honest: two generations promoted nothing, and the first exam was retired because it measured nothing (see [deep.md](deep.md)). The solvers are programs written for these tasks, so the results say little about real work.
 
 ## What is left
 
@@ -28,14 +28,15 @@ Copy the method, not the tasks. NEU205 already did this well with sealed questio
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: nullstar-cognitive-solvers.mjs … nullstar-omega-denominator.mjs | 8.9k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained: nullstar-cognitive-solvers.mjs … nullstar-omega-denominator.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: nullstar-omega-evidence-reuse.mjs … nullstar-baselines-v2.mjs | 8.8k |
 | [code-3.md](code-3.md) | every function explained: nullstar-branch-debt.mjs … nullstar-stranded-supersession.mjs | 8.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.7k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 4.1k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 145 functions and constants, 137 are explained in words, 8 only by facts read from the code (what they answer, refuse and touch).
+Of 145 functions and constants, 145 are explained in words.
 
 ## Connections
 

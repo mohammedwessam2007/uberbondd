@@ -4,6 +4,23 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/frontier-operator.mjs`](../../src/frontier-operator.mjs)
+
+Frontier Operator goal contracts with leader/worker/verifier/adversary/judge roles, effort tiers, persistent loops, goal evidence evaluation and mission checkpoints. **For:** Run long-horizon goal missions with roles and checkpoints.
+
+_222 lines · runs from a command · tested by frontier-expansion.test.mjs, frontier-operator.test.mjs_
+
+- `FRONTIER_OPERATOR_VERSION` (line 3) = "uberbond.frontier-operator-1.0.0".
+- `OPERATOR_ROLES` (line 4) is a list: LEADER, WORKER, VERIFIER, ADVERSARY, JUDGE.
+- `EFFORT_TIERS` (line 5) is a list: DETERMINISTIC, LOW, MEDIUM, HIGH, FRONTIER.
+- `normalizeGoalContract(input)` (line 43): Checks a goal with its constraints and the proof it needs. _Answers:_ GOAL_INVALID, GOAL_NORMALIZED. _Reason codes and errors:_ goal-id-required, goal-outcome-required, goal-reason-required, bounded-constraints-required, nonempty-bounded-proof-contract-required, recognized-permitted-effects-required, bounded-resource-budget-required (+1 more).
+- `planWorkerLanes({ missionId, lanes })` (line 89): Finds lanes that may run in parallel and lanes that share a resource. _Answers:_ LANE_PLAN_INVALID, SERIALIZATION_REQUIRED, PARALLELISM_ELIGIBLE. _Reason codes and errors:_ mission-id-and-bounded-lanes-required, valid-unique-lane-contract-required, unknown-lane-dependency.
+- `planPersistentLoop(input)` (line 129): Checks a repeating task has a stop rule and limits, and only plans it. _Answers:_ LOOP_INVALID, LOOP_PLAN_ONLY. _Reason codes and errors:_ bounded-loop-contract-required, recognized-loop-effects-required.
+- `selectEffortTier(input)` (line 149): Picks the effort level, preferring a plain program when one can solve it. _Gives back:_ ok, effortTier, score. _Reason codes and errors:_ deterministic-solution-available, bounded-effort-signals-required.
+- `evaluateGoalEvidence({ goal, receipts })` (line 160): Says a goal is proven only when each required proof passed. _Answers:_ GOAL_EVIDENCE_INVALID, FAIL, UNCERTAIN, GOAL_PROVEN, GOAL_NOT_PROVEN. _Reason codes and errors:_ bounded-receipts-required.
+- `buildMissionCheckpoint(input)` (line 194): Records what is done, failed, blocked and next. _Answers:_ CHECKPOINT_INVALID, CHECKPOINT_RECORDED. _Reason codes and errors:_ complete-durable-checkpoint-fields-required.
+- Inner helpers: `clone`, `text`, `boundedList`, `finiteNumber`, `iso`, `zeroEffectEnvelope`.
+
 ## [`src/frontier-reasoning-runtime.mjs`](../../src/frontier-reasoning-runtime.mjs)
 
 Compiles frontier executor workers, attests execution and executes a frontier member through executor factory or simulation executor. **For:** Execute single frontier plan members with attestation.
@@ -11,9 +28,9 @@ Compiles frontier executor workers, attests execution and executes a frontier me
 _262 lines · runs from a command · tested by frontier-cognitive-runtime-e2e.test.mjs, frontier-producer-origin.test.mjs, frontier-reasoning-execution-bridge.test.mjs +2_
 
 - `FRONTIER_REASONING_RUNTIME_VERSION` (line 7) = "uberbond.frontier-reasoning-runtime-1.3.0".
-- `compileFrontierExecutorWorker(member)` (line 50): Builds frontier executor worker. _Answers:_ FRONTIER_EXECUTOR_WORKER_READY. _Reason codes and errors:_ frontier-plan-member-required, complete-cognitive-identity-required, complete-transport-identity-required, reasoning-tier-and-setting-required, ai-gateway, ai-gateway-reasoning-setting-unrecognized, ai-gateway-provider-model-slug-required (+5 more). _Uses:_ validateQualityInvariantAttestation.
-- `attestFrontierExecution({ member, workerBinding, executorResult, callabilityEvidence })` (line 131): _Answers:_ FRONTIER_EXECUTION_ATTESTED. _Reason codes and errors:_ verified-worker-binding-required, successful-executor-result-required, profile-binding-mismatch, transport-model-identity-not-observed-as-planned, planned-reasoning-setting-not-attested-by-executor, planned-service-tier-not-attested-by-provider, provider-request-id-required (+12 more).
-- `executeFrontierMember({ planResult, member, task, modelExecutorFactory, callabilityEvidence, maxTokens, costCeilingCents, clock })` (line 182): Runs frontier member. _Answers:_ UNCERTAIN, FRONTIER_EXECUTION_UNCERTAIN, FRONTIER_EXECUTION_FAILED. _Reason codes and errors:_ member-not-present-in-admitted-frontier-plan, member-object-does-not-match-admitted-plan, synthetic-frontier-plan-requires-branded-no-network-simulation-factory, live-frontier-plan-provenance-not-trusted, live-frontier-plan-requires-branded-canonical-model-executor-factory, canonical-model-executor-factory-required, bounded-local-preparation-task-required (+18 more). _Uses:_ validateAdmittedFrontierPlan, isFrontierSimulationExecutorFactory, isCanonicalModelExecutorFactory.
+- `compileFrontierExecutorWorker(member)` (line 50): Binds one planned council member to the exact model it may call. _Answers:_ FRONTIER_EXECUTOR_WORKER_READY. _Reason codes and errors:_ frontier-plan-member-required, complete-cognitive-identity-required, complete-transport-identity-required, reasoning-tier-and-setting-required, ai-gateway, ai-gateway-reasoning-setting-unrecognized, ai-gateway-provider-model-slug-required (+5 more). _Uses:_ validateQualityInvariantAttestation.
+- `attestFrontierExecution({ member, workerBinding, executorResult, callabilityEvidence })` (line 131): Checks the returned model identity and cost before recording a run. _Answers:_ FRONTIER_EXECUTION_ATTESTED. _Reason codes and errors:_ verified-worker-binding-required, successful-executor-result-required, profile-binding-mismatch, transport-model-identity-not-observed-as-planned, planned-reasoning-setting-not-attested-by-executor, planned-service-tier-not-attested-by-provider, provider-request-id-required (+12 more).
+- `executeFrontierMember({ planResult, member, task, modelExecutorFactory, callabilityEvidence, maxTokens, costCeilingCents, clock })` (line 182): Makes one member's call within its cost limit. _Answers:_ UNCERTAIN, FRONTIER_EXECUTION_UNCERTAIN, FRONTIER_EXECUTION_FAILED. _Reason codes and errors:_ member-not-present-in-admitted-frontier-plan, member-object-does-not-match-admitted-plan, synthetic-frontier-plan-requires-branded-no-network-simulation-factory, live-frontier-plan-provenance-not-trusted, live-frontier-plan-requires-branded-canonical-model-executor-factory, canonical-model-executor-factory-required, bounded-local-preparation-task-required (+18 more). _Uses:_ validateAdmittedFrontierPlan, isFrontierSimulationExecutorFactory, isCanonicalModelExecutorFactory.
 - Inner helpers: `text`, `integer`, `zeroEffects`, `envelope`, `failure`, `parseGatewaySetting`, `parseOpenAISetting`, `parseAnthropicSetting`, `callabilityReasons`.
 
 ## [`src/frontier-replacement-tournament-proof.mjs`](../../src/frontier-replacement-tournament-proof.mjs)
@@ -22,7 +39,7 @@ Proves a fresh frontier replacement won its tournament before replacing an incum
 
 _53 lines · nothing starts it yet · tested by frontier-replacement-tournament-proof.test.mjs_
 
-- `proveFreshFrontierReplacement(input, { now })` (line 12): _Answers:_ FRESH_REPLACEMENT_EVIDENCED, REPLACEMENT_BLOCKED, ELIGIBLE_FOR_PROVIDER_NEUTRAL_WORKER_COMPILATION_REVIEW. _Reason codes and errors:_ blocked-prior-routing-required, prior-selected-key-required, evidenced-retournament-trigger-required, fresh-evidenced-replacement-tournament-required, replacement-winner-required, bounded-replacement-freshness-required, future-replacement-tournament-rejected (+3 more).
+- `proveFreshFrontierReplacement(input, { now })` (line 12): Allows replacing a model only after a new tournament with a different winner. _Answers:_ FRESH_REPLACEMENT_EVIDENCED, REPLACEMENT_BLOCKED, ELIGIBLE_FOR_PROVIDER_NEUTRAL_WORKER_COMPILATION_REVIEW. _Reason codes and errors:_ blocked-prior-routing-required, prior-selected-key-required, evidenced-retournament-trigger-required, fresh-evidenced-replacement-tournament-required, replacement-winner-required, bounded-replacement-freshness-required, future-replacement-tournament-rejected (+3 more).
 - Inner helpers: `text`, `validTime`.
 
 ## [`src/frontier-routing-revalidation-proof.mjs`](../../src/frontier-routing-revalidation-proof.mjs)
@@ -31,7 +48,7 @@ Verifies frontier routing decisions are revalidated at execution time. **For:** 
 
 _104 lines · nothing starts it yet · tested by frontier-routing-revalidation-proof.test.mjs_
 
-- `verifyFrontierRoutingAtExecution(input, { now })` (line 42): Checks frontier routing at execution. _Answers:_ ROUTING_REVALIDATED, ROUTING_BLOCKED, ELIGIBLE_FOR_PROVIDER_NEUTRAL_WORKER_COMPILATION_REVIEW. _Reason codes and errors:_ evidenced-tournament-required, bounded-selection-freshness-required, future-selection-rejected, stale-selection-rejected, exact-winner-identity-required, current-admission-required, current-admission-identity-mismatch (+3 more).
+- `verifyFrontierRoutingAtExecution(input, { now })` (line 42): Rechecks at call time that the chosen supplier is still the tested one. _Answers:_ ROUTING_REVALIDATED, ROUTING_BLOCKED, ELIGIBLE_FOR_PROVIDER_NEUTRAL_WORKER_COMPILATION_REVIEW. _Reason codes and errors:_ evidenced-tournament-required, bounded-selection-freshness-required, future-selection-rejected, stale-selection-rejected, exact-winner-identity-required, current-admission-required, current-admission-identity-mismatch (+3 more).
 - Inner helpers: `text`, `validTime`, `admissionStatus`, `normalizeBasis`, `digest`.
 
 ## [`src/frontier-simulation-executor.mjs`](../../src/frontier-simulation-executor.mjs)
@@ -54,7 +71,7 @@ _137 lines · nothing starts it yet · tested by frontier-source-coverage.test.m
 - `FRONTIER_SOURCE_COVERAGE_VERSION` (line 3) = "uberbond.frontier-source-coverage-1.0.0".
 - `FRONTIER_SOURCE_REGISTRY` (line 5) is a list of 3: source.user-fable-operator-article-20260903, source.automation-masterclass-x, source.automation-masterclass-youtube-mirror.
 - `FRONTIER_FEATURE_COVERAGE` (line 29) is a list of 62.
-- `buildFrontierSourceCoverageReceipt()` (line 99): Builds frontier source coverage receipt. _Answers:_ FRONTIER_SOURCE_COVERAGE_COMPLETE, FRONTIER_SOURCE_COVERAGE_INVALID, DISCOVERED_IDEA_ONLY, NOT_EVALUATED.
+- `buildFrontierSourceCoverageReceipt()` (line 99): Lists which source features are covered by which family. _Answers:_ FRONTIER_SOURCE_COVERAGE_COMPLETE, FRONTIER_SOURCE_COVERAGE_INVALID, DISCOVERED_IDEA_ONLY, NOT_EVALUATED.
 
 ## [`src/frontier-task-tournament.mjs`](../../src/frontier-task-tournament.mjs)
 
@@ -62,7 +79,7 @@ Runs a tournament among frontier candidates on a task. **For:** Compare frontier
 
 _138 lines · nothing starts it yet · tested by frontier-routing-revalidation-proof.test.mjs, frontier-task-tournament.test.mjs_
 
-- `runFrontierTaskTournament(input, { now })` (line 56): Runs frontier task tournament. _Answers:_ TOURNAMENT_BLOCKED, TOURNAMENT_EVIDENCED, ELIGIBLE_FOR_INTEGRATION_REVIEW_ONLY. _Reason codes and errors:_ task-class-required, competitive-candidate-set-required, bounded-evidence-age-required, unique-exact-candidate-identity-required, two-admitted-comparable-candidates-required.
+- `runFrontierTaskTournament(input, { now })` (line 56): Ranks at least two candidates on one task class using recent evidence. _Answers:_ TOURNAMENT_BLOCKED, TOURNAMENT_EVIDENCED, ELIGIBLE_FOR_INTEGRATION_REVIEW_ONLY. _Reason codes and errors:_ task-class-required, competitive-candidate-set-required, bounded-evidence-age-required, unique-exact-candidate-identity-required, two-admitted-comparable-candidates-required.
 - Inner helpers: `text`, `bounded`, `validTime`, `admissionStatus`, `normalizeRoutingBasis`, `routingBasisDigest`.
 
 ## [`src/frontier-vm-activation-readiness.mjs`](../../src/frontier-vm-activation-readiness.mjs)
@@ -73,7 +90,7 @@ _88 lines · runs from a command · tested by frontier-vm-activation-readiness.t
 
 - `FRONTIER_VM_ACTIVATION_READINESS_VERSION` (line 3) = "uberbond.frontier-vm-activation-readiness.v1".
 - `ACTIVATION_MODES` (line 4) is a list: TYPINGMIND_EXTERNAL_COCKPIT, UNATTENDED_RUNTIME.
-- `assessFrontierVmActivationReadiness({ activationMode, sourceReady, typingMindOpenRouterConnectionRef, runtimeOpenRouterCredentialPresent, liveCrownSnapshotRef, freshTaskSourceRef, month…)` (line 24): Judges frontier vm activation readiness. _Answers:_ FRONTIER_VM_V5_READY_FOR_CONTROLLED_LIVE_BURN_IN, FRONTIER_VM_V5_PRE_LIVE_BLOCKED, QUEUE_DEFER_BATCH_WAIT_NEVER_DOWNGRADE.
+- `assessFrontierVmActivationReadiness({ activationMode, sourceReady, typingMindOpenRouterConnectionRef, runtimeOpenRouterCredentialPresent, liveCrownSnapshotRef, freshTaskSourceRef, month…)` (line 24): Lists what is still missing before the cheap-model setup could be switched on. _Answers:_ FRONTIER_VM_V5_READY_FOR_CONTROLLED_LIVE_BURN_IN, FRONTIER_VM_V5_PRE_LIVE_BLOCKED, QUEUE_DEFER_BATCH_WAIT_NEVER_DOWNGRADE.
 - Inner helpers: `zeroEffects`, `text`, `envelope`.
 
 ## [`src/frontier-worker-compiler.mjs`](../../src/frontier-worker-compiler.mjs)
@@ -83,9 +100,9 @@ Normalizes worker specs into manifests with roles and detects file ownership con
 _117 lines · nothing starts it yet · tested by frontier-parity-autonomy.test.mjs_
 
 - `FRONTIER_WORKER_COMPILER_VERSION` (line 3) = "uberbond.frontier-worker-compiler-1.0.0".
-- `normalizeWorkerSpec(input)` (line 31): Cleans and checks worker spec. _Answers:_ WORKER_SPEC_INVALID, WORKER_SPEC_NORMALIZED. _Reason codes and errors:_ worker-identity-role-and-objective-required, recognized-worker-permissions-required, worker-boundaries-and-acceptance-required, bounded-worker-runtime-contract-required.
-- `compileWorkerManifest({ worker, target })` (line 64): Builds worker manifest. _Answers:_ WORKER_COMPILE_INVALID, WORKER_MANIFEST_COMPILED, CLAUDE_AGENT_MD, CODEX_TASK_CONTRACT, JSON_TOOL_AGENT_CONTRACT. _Reason codes and errors:_ recognized-worker-target-required.
-- `detectWorkerOwnershipConflicts(workers)` (line 101): Detects worker ownership conflicts. _Answers:_ WORKER_SET_INVALID, SERIALIZATION_REQUIRED, PARALLELISM_ELIGIBLE. _Reason codes and errors:_ bounded-workers-required.
+- `normalizeWorkerSpec(input)` (line 31): Checks a worker's role, resources, permissions and acceptance rules. _Answers:_ WORKER_SPEC_INVALID, WORKER_SPEC_NORMALIZED. _Reason codes and errors:_ worker-identity-role-and-objective-required, recognized-worker-permissions-required, worker-boundaries-and-acceptance-required, bounded-worker-runtime-contract-required.
+- `compileWorkerManifest({ worker, target })` (line 64): Writes that worker in the form a chosen agent tool expects. _Answers:_ WORKER_COMPILE_INVALID, WORKER_MANIFEST_COMPILED, CLAUDE_AGENT_MD, CODEX_TASK_CONTRACT, JSON_TOOL_AGENT_CONTRACT. _Reason codes and errors:_ recognized-worker-target-required.
+- `detectWorkerOwnershipConflicts(workers)` (line 101): Finds two workers that own the same resource. _Answers:_ WORKER_SET_INVALID, SERIALIZATION_REQUIRED, PARALLELISM_ELIGIBLE. _Reason codes and errors:_ bounded-workers-required.
 - Inner helpers: `text`, `list`, `boundedInt`, `envelope`.
 
 ## [`src/mission-brain-compiler.mjs`](../../src/mission-brain-compiler.mjs)
@@ -95,7 +112,7 @@ Compiles a mission brain from the elite capability reserve. **For:** Assemble ca
 _18 lines · runs from a command · tested by capability-universe-v2.test.mjs_
 
 - `MISSION_BRAIN_COMPILER_VERSION` (line 4) = "uberbond.mission-brain-compiler.v1".
-- `compileMissionBrain({ mission, candidates, maxCapabilities, maxRuntimeCostUsd })` (line 6): Builds mission brain. _Answers:_ MINIMUM_SUFFICIENT_COMPATIBLE_PROVEN_BUNDLE. _Reason codes and errors:_ mission required. _Uses:_ eliteEligibility.
+- `compileMissionBrain({ mission, candidates, maxCapabilities, maxRuntimeCostUsd })` (line 6): Picks a small set of proven, compatible capabilities for a mission. _Answers:_ MINIMUM_SUFFICIENT_COMPATIBLE_PROVEN_BUNDLE. _Reason codes and errors:_ mission required. _Uses:_ eliteEligibility.
 - Inner helpers: `n`, `s`.
 
 ## [`scripts/frontier-brain-compile.mjs`](../../scripts/frontier-brain-compile.mjs)
@@ -122,8 +139,8 @@ Builds and runs a 1000-record frontier intelligence canary through the foundry. 
 _98 lines · runs from a command · tested by frontier-intelligence-1000-canary.test.mjs_
 
 - `FRONTIER_CANARY_RECORDS` (line 11) = 1000.
-- `buildFrontier1000CanaryInputs({ count, observedAt })` (line 19): Builds frontier1000 canary inputs. _Answers:_ OTHER_PUBLIC_EVIDENCE, SYNTHETIC_TEST_FIXTURE, TEST_FIXTURE. _Reason codes and errors:_ positive integer count required.
-- `runFrontier1000Canary({ count })` (line 54): Runs frontier1000 canary. _Answers:_ FRONTIER_1000_CANARY_NORMALIZATION_FAILED, FRONTIER_1000_CANARY_PASSED, FRONTIER_1000_CANARY_FAILED. _Uses:_ normalizeFrontierIntelligenceRecord, extractFrontierMechanismAtoms, buildFrontierMillionTournament, compileFrontierReproductionExperiment.
+- `buildFrontier1000CanaryInputs({ count, observedAt })` (line 19): Invents test records that are clearly marked synthetic. _Answers:_ OTHER_PUBLIC_EVIDENCE, SYNTHETIC_TEST_FIXTURE, TEST_FIXTURE. _Reason codes and errors:_ positive integer count required.
+- `runFrontier1000Canary({ count })` (line 54): Pushes those records through the foundry to check the pipeline. _Answers:_ FRONTIER_1000_CANARY_NORMALIZATION_FAILED, FRONTIER_1000_CANARY_PASSED, FRONTIER_1000_CANARY_FAILED. _Uses:_ normalizeFrontierIntelligenceRecord, extractFrontierMechanismAtoms, buildFrontierMillionTournament, compileFrontierReproductionExperiment.
 - Inner helpers: `digest`.
 
 ## [`scripts/frontier-learning-worker.mjs`](../../scripts/frontier-learning-worker.mjs)

@@ -1,0 +1,53 @@
+# src/noetic-autocompiler.mjs
+> Turns a list of yes/no, choice and score questions into a program with a hash, and checks if a cheaper tier may take over. All results carry zero business authority. Only two shadow scripts call the run step.
+compileSemanticProgram: Checks an id, a purpose and up to 256 instructions (kinds NOUL, CHOICE, SCORE; choice and score need 2 or more criteria; ids unique), then returns a frozen program with a SHA-256 digest. Any problem refuses the whole program.
+planSemanticExecution: Turns a compiled program and a state into the exact questions to ask, plus a digest of the state. Mode must be PLAN_ONLY or SHADOW. It asks nothing itself.
+executeSemanticProgram: In PLAN_ONLY it returns the plan. In SHADOW it sends the questions to an adapter you supply, needs a full answer for every instruction, and lists the instructions whose confidence is below their threshold (0.75 by default) as needing frontier review.
+assessRealityDrift: Needs at least 20 recent outcomes, then reports drift on any fall in accuracy or any rise in calibration error, with no tolerance (a drop of 0.0001 counts). Drift means go back to the frontier model.
+proposeCognitiveCompilation: Says a program may be frozen into plain code only if 100 outcomes show accuracy exactly 1 and calibration error exactly 0 for 3 stable windows, with no drift and a valid zero-loss certificate. It never changes code itself.
+# src/thought-ocean.mjs
+> Reads exported chats and notes, keeps only the owner's own words, builds a theme map, and makes a hash proof that thoughts existed. It goes through the private life core, so it is a different path from the ledger notes.
+parseClaudeExport: Reads a Claude export and keeps only messages whose sender is human. It shares the parser with chat-export-parsers.mjs and adds a SHA-256 id for each message.
+# src/ubermind-executor.mjs
+> Routes a question to cards and lenses, writes the long protocol Claude must follow, and audits the reply for form.
+auditAnswer: Scores a reply out of 100 for form: each lens block needs a verdict, 25 or more words, a falsifier with a stated result, no copy of another block (overlap under 0.45), words from the question, and its own method. It also checks the emotional read, the sweep letters, the decision and that quoted passages exist in the library. It does not check that claims are true.
+# src/ubermind-living.mjs
+> The decision notebook. Plain JSON, no model: decisions, notes, your forecast, the outcome, and a calibration check that can show overconfidence.
+emptyLedger: Returns a new empty ledger with version, decisions, notes and meta.
+findDecision: Finds a decision by its id, with or without the D- prefix, or returns null.
+addNote: Adds a note (up to 8,000 characters, tags, up to 12 links) with an id from a hash of the text and time. An empty text returns null.
+# src/ubermind-meaning.mjs
+> Reads a question in Arabic, Latin-letter Arabic or English and turns it into concept words for routing.
+understandQuestion: Removes negated feelings, finds concepts in Arabic script, in Latin-letter Arabic and in English, adds related concepts, and returns one joined text. One Latin-letter test sentence found no concepts.
+# src/ubermind-personal-library.mjs
+> Lets the owner add books they own (EPUB, PDF, TXT, MD) to a local vault, marked do-not-share.
+pdfToText: Runs the external pdftotext program and returns the text with page breaks as blank lines. It returns no title or author, and fails if the program is missing.
+# src/ubermind-vault-intelligence.mjs
+> Writes the agent rules, skills, review decks and a search tool into an Obsidian vault.
+installVaultIntelligence: Writes AGENTS.md, CLAUDE.md, GEMINI.md, a reasoning protocol, skills, a retrieval test set and spaced-review decks into the vault, and adds a session-start hook only if the vault has no settings file.
+# tools/ubermind-vault-tool.mjs
+> A zero-dependency command tool that is copied into the vault. The file here is a template: the word-splitting lines are filled in when it is installed.
+index: Reads every note in the vault, its links and backlinks, and builds word counts for search. Raw book text is added only when asked.
+search: Ranks notes with a BM25 score times a coverage factor plus a small backlink bonus, and says NOT IN VAULT when nothing matches.
+cmdEval: Runs the saved test cases and reports recall at 1, recall at 5 and mean reciprocal rank, and appends the result to a log unless told not to.
+cards: Reads the review decks and returns each question, answer and deck from lines of the form question::answer.
+# scripts/ubermind-ask.mjs
+> Asks the question through your own claude, codex or gemini command, audits the answer, tries one repair round, and records the decision.
+installed: Returns true if the named program is found on the machine (which or where).
+# scripts/ubermind-hook.mjs
+> The Claude Code hook. It does nothing unless a vault exists and the message starts with um: or the ACTIVE file exists.
+routeQuestion: Reads the question for meaning, finds matching cards, topics, ideas and book passages, and returns the route used to build the protocol.
+auditWithLibrary: Runs the answer audit with a quote checker that accepts only text found in the vault passages.
+# scripts/ubermind-living.mjs
+> The command line for the notebook: ask, expect, outcome, calibration, brief, import-chats and more.
+LEDGER_PATH: Returns the ledger file path, from UBERMIND_LIVING or ~/.ubermind/living.json. The file is plain, not encrypted.
+pickIdeaFromVault: Picks a founder idea for the day, scored by word overlap with your recent questions and notes and a seed from the date. Returns null if no vault exists.
+# scripts/ubermind-noetic.mjs
+> Builds the offline Noetic page into the vault folder. It refuses to write inside the repository.
+buildNoeticApp: Reads brain.json, writes data shards, a core file and the cortex data, copies the page files and docs, and adds code from the meaning, executor, living and parser sources. It deletes the old Noetic folder first.
+# scripts/ubermind-serve.mjs
+> Serves the vault read-only to the phone on the same Wi-Fi. By default it listens on every network address.
+resolveSafe: Decodes the URL path, refuses a path with a null byte or any path that leaves the vault folder, and returns the full file path. It does not follow symbolic links into account.
+# scripts/ubermind-setup.mjs
+> One command to check that UberMind is ready on this computer.
+checklist: Checks the vault files, the Noetic page, whether the hook is listed in .claude/settings.json, the mode, which engines are installed and whether the ledger can be read.

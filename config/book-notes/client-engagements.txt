@@ -1,0 +1,4 @@
+# src/contra-collection-readiness.mjs
+compileContraCollectionReadiness: From a stored observation of the account, returns the first missing step or ready to collect; observations older than 7 days are refused.
+summarizeContraCollectionReadiness: Turns that answer into at most three tasks for the owner, with minutes and proof of completion.
+defaultContraFirstCashProjectPlan: Gives the default one-time fixed price project plan; it grants no right to request payment.

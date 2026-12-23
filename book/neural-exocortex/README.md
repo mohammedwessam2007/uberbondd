@@ -14,7 +14,7 @@ No assistant can hold thousands of tools in its head. Store them outside, and br
 
 ## What is true today
 
-The machinery works on small samples. Large collections were kept outside git. Only one module is reachable from the server.
+The machinery works on small samples. No harvested collection is in this repository (see [deep.md](deep.md)). Only one module, the Connectome check, is reachable from the server.
 
 ## What is left
 
@@ -28,12 +28,13 @@ The Connectome rule is worth keeping as a question for each change: what does th
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 3.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 800 |
+| [code-1.md](code-1.md) | every function explained | 4.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 700 |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 47 functions and constants, 23 are explained in words, 23 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 47 functions and constants, 47 are explained in words.
 
 ## Connections
 

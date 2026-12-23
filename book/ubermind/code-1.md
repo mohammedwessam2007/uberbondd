@@ -12,7 +12,7 @@ _121 lines · runs from a command · tested by ubermind-55-agent-mesh-total-cost
 
 - `UBERMIND_W37_MESH_SCHEMA` (line 6) = "uberbond.ubermind-55-all-in-agent-mesh-cost.v1".
 - `calculateUberMind55AllInMesh({ inputTokens, outputTokens, certifiedReuseShare, opusShare, sonnetShare, haikuShare, auxiliaryCalls, fixedExtraApiEquivalentUsd })` (line 26): A baseline input/output geometry is partitioned proportionally across models AFTER source-certified reuse. Auxiliary agent calls (and retries) are added separately. All values are caller-supplied research assumptions; real Pro account meter cannot be inferred from official API rates. Source/task acceptance and frontier-quality parity are not certified here. For each Haiku call inputTokensPerCall must include FULL pr… _Answers:_ CONDITIONAL_API_EQUIVALENT_ALL_IN_MESH_SCENARIO. _Reason codes and errors:_ invalid-reuse-share-or-fixed-overhead, bounded-agent-role-list-required, invalid-primary-model-shares-or-token-geometry, invalid-agent-model-role-call-count-or-full-token-geometry, too-many-agent-calls. _Uses:_ calculateUberMind55PriceProxy.
-- `requiredReuseForMeshCut({ desiredApiEquivalentCutPercent, inputTokens, outputTokens, opusShare, sonnetShare, haikuShare, auxiliaryCalls, fixedExtraApiEquivalentUsd })` (line 91): _Answers:_ THEORETICAL_REUSE_BREAK_EVEN_ONLY. _Reason codes and errors:_ cut-target-outside-zero-to-one-hundred.
+- `requiredReuseForMeshCut({ desiredApiEquivalentCutPercent, inputTokens, outputTokens, opusShare, sonnetShare, haikuShare, auxiliaryCalls, fixedExtraApiEquivalentUsd })` (line 91): Works out what share of the work must be reused to reach a wanted price cut, using caller-given token counts and agent calls, and says when the fixed overhead makes the cut impossible. _Answers:_ THEORETICAL_REUSE_BREAK_EVEN_ONLY. _Reason codes and errors:_ cut-target-outside-zero-to-one-hundred.
 - Inner helpers: `valid`, `integer`, `rnd`, `refuse`, `rate`.
 
 ## [`src/ubermind-55-family-subscription-price-proxy.mjs`](../../src/ubermind-55-family-subscription-price-proxy.mjs)
@@ -59,7 +59,7 @@ _62 lines · nothing starts it yet · tested by ubermind-claude-project-pack.tes
 
 - `CLAUDE_PROJECT_PACK_VERSION` (line 8) = "ubermind-claude-project-pack-1".
 - `PROJECT_INSTRUCTIONS` (line 30) = "You are UberMind, a reasoning partner grounded in this Project's knowledge files. The person you work with de…".
-- `buildClaudeProjectPack(vault, out)` (line 44): Builds claude project pack. _Touches:_ files (writes).
+- `buildClaudeProjectPack(vault, out)` (line 44): Reads a built vault and writes a few plain files (instructions, manual, cards, the 890 ideas, library notes, books) to upload to a Claude project; it uploads nothing itself. _Touches:_ files (writes).
 - Inner helpers: `mdFiles`, `strip`, `concat`, `ideas` (Founder ideas: keep only the exact original text, under its stable ID.), `book` (Books: every paragraph starts with a ⟦PG####:line⟧ marker, so a quote can be cited to its line.).
 
 ## [`src/ubermind-cognitive-exchange.mjs`](../../src/ubermind-cognitive-exchange.mjs)
@@ -129,7 +129,7 @@ Amdahl-style lower bound for five-hour usage reduction from reuse and evidence-b
 _130 lines · runs from a command · tested by ubermind-five-percent-compression-gate.test.mjs, ubermind-five-percent-native-preflight.test.mjs_
 
 - `UBERMIND_5PCT_SCHEMA` (line 7) = "uberbond.ubermind.five-percent-feasibility.v1". UberMind W35: Amdahl-style LOWER BOUND for five-hour Pro usage. Pure arithmetic. This does NOT observe Claude /usage or guarantee equal quality. Reuse fraction is fraction of the BASELINE METERED DELEGABLE WORK, not the fraction of tasks or source bytes. No API calls, spend, or side effects.
-- `calculateUberMindFivePercent({ baselineUsagePoints, targetUsagePoints, unavoidableUsagePoints, coordinationOverheadUsagePoints, remainingWorkUsageMultiplier, certifiedReusableSha…)` (line 15): Works out uber mind five percent. _Answers:_ MODEL_ONLY_NOT_ACCOUNT_OBSERVATION.
+- `calculateUberMindFivePercent({ baselineUsagePoints, targetUsagePoints, unavoidableUsagePoints, coordinationOverheadUsagePoints, remainingWorkUsageMultiplier, certifiedReusableSha…)` (line 15): From supplied guesses (unavoidable use, overhead, reused share) calculates the lowest possible five-hour usage and the reuse needed to reach a target; it reads no real usage meter. _Answers:_ MODEL_ONLY_NOT_ACCOUNT_OBSERVATION.
 - `planEvidenceBoundedMinUsage({ units, extraCoordinationUsagePoints })` (line 77): Conservative additive independent-work planner. A cheaper route must preserve the exact task/source/rubric and report quality >= baseline. Optional evidence remains caller-ATTESTED, never provider-authenticated. If any route lacks evidence, keep the baseline route for that unit. _Answers:_ USER_ATTESTED_ROUTE_SCENARIO_NOT_OBSERVED, USER_ATTESTED_UNVERIFIED.
 - Inner helpers: `between`, `rnd`, `held`.
 
@@ -142,7 +142,7 @@ Agent-tree console data and offline HTML rendering over W40/W41 tasks, promoting
 _83 lines · runs from a command · tested by ubermind-omega42-agent-tree-console.test.mjs_
 
 - `OMEGA42_CONSOLE_SCHEMA` (line 10) = "uberbond.ubermind.omega42.agent-tree-console.v1".
-- `compileOmega42AgentTree({ contract, nativeTestEvidence, checkout })` (line 19): Builds omega42 agent tree. _Answers:_ HUMAN_CONTROLLED, COMPILED_NOT_EXECUTED, RECOMMENDATION_ONLY, OPTIONAL_NOT_INVOKED, NOT_ASSIGNED, NOT_OBSERVED, REPORTED_SELECTED_TESTS__NOT_AUTHENTICATED (+20 more). _Uses:_ compileUberMindTaskRoute.
+- `compileOmega42AgentTree({ contract, nativeTestEvidence, checkout })` (line 19): Builds a report of planned agent roles for one task, keeping model calls at zero and showing test results only when they match a clean checkout. _Answers:_ HUMAN_CONTROLLED, COMPILED_NOT_EXECUTED, RECOMMENDATION_ONLY, OPTIONAL_NOT_INVOKED, NOT_ASSIGNED, NOT_OBSERVED, REPORTED_SELECTED_TESTS__NOT_AUTHENTICATED (+20 more). _Uses:_ compileUberMindTaskRoute.
 - `renderOmega42AgentTreeHtml(report)` (line 72): Self-contained local visual. All displayed strings escaped. No inline JS/network.
 - Inner helpers: `dig`, `safeText`, `esc`, `refused`.
 
@@ -152,7 +152,7 @@ Small selector of Omega49 strategy sources. **For:** retrieve Omega49 doctrine s
 
 _14 lines · runs from a command · tested by ubermind-omega49-source-selector.test.mjs_
 
-- `selectStrategy49(query, catalog)` (line 1): Picks strategy49. _Answers:_ RESEARCH_ONLY, NO_EXTERNAL_EFFECTS.
+- `selectStrategy49(query, catalog)` (line 1): Matches the words of a question against a catalog and returns pointers to at most two topics and two thinkers, or nothing. _Answers:_ RESEARCH_ONLY, NO_EXTERNAL_EFFECTS.
 
 ## [`src/ubermind-omega51-evidence.mjs`](../../src/ubermind-omega51-evidence.mjs)
 
@@ -238,7 +238,7 @@ Deterministic zero-inference selector compiling pointers to strategic evidence s
 
 _67 lines · runs from a command · tested by ubermind-strategy-brief.test.mjs_
 
-- `compileStrategicBrief(input, index, { maxChars })` (line 3): Builds strategic brief. _Answers:_ EVIDENCE_LED, EQ_FIRST, UNCLASSIFIED_REQUIRES_OPUS_SELECTION. _Reason codes and errors:_ venture-and-corporate-finance, A nonempty mission is required, Mission exceeds 3200 characters; supply a focused decision, Invalid strategy index, Microbrief budget too small.
+- `compileStrategicBrief(input, index, { maxChars })` (line 3): Matches keywords in a mission to topics and thinkers and returns a short list of source files to read, trimmed to a size limit, without calling a model. _Answers:_ EVIDENCE_LED, EQ_FIRST, UNCLASSIFIED_REQUIRES_OPUS_SELECTION. _Reason codes and errors:_ venture-and-corporate-finance, A nonempty mission is required, Mission exceeds 3200 characters; supply a focused decision, Invalid strategy index, Microbrief budget too small.
 
 ## [`src/ubermind-w40-evidence-first-task-compiler.mjs`](../../src/ubermind-w40-evidence-first-task-compiler.mjs)
 

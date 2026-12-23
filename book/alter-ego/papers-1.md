@@ -9,3 +9,4 @@ Standing documents first, then dated ones, newest first. A dated paper describes
 - [`alter-ego/recovery/01_existing_code.md`](../../alter-ego/recovery/01_existing_code.md): 01 - Existing code audit for the "alter ego" agent.
 - [`alter-ego/recovery/02_concept_inventory.md`](../../alter-ego/recovery/02_concept_inventory.md): Alter-Ego Concept Inventory (recovered from repo canon).
 - [`alter-ego/recovery/03_moonshots_and_history.md`](../../alter-ego/recovery/03_moonshots_and_history.md): Recovery 03: Moonshot ideas and project history relevant to the alter-ego agent.
+- [`config/book-notes/alter-ego.txt`](../../config/book-notes/alter-ego.txt): Hand-written sentences for the book chapter alter-ego: what each file and function does. The code pages are built from it.

@@ -1,0 +1,56 @@
+# relay/api/agent-relay/tasks/[...path].mjs
+handler: A stand-in web function that answers any task sub-address with "not implemented".
+# api/agent-relay.mjs
+runtimeConfig: Reads the relay token, GitHub token and repository name from settings; the handler answers "not configured" if any is missing.
+# src/agent-relay.mjs
+compileDisputePacket: Turns two assistants' disagreement about a task into a review packet with at most three rounds.
+logAgentRelayReceipt: Writes a short record of a task or dispute to the store's audit log.
+# src/chat-peer-envelope.mjs
+makePeerMessage: Builds one message between two chats, checking names, kind and size, and marks it as giving no permission for outside effects.
+# src/chatgpt-relay-client.mjs
+createChatgptRelayClient: Makes a web client that creates a task, reads it and waits for its result at an "/api/agent-relay" address over HTTPS.
+# src/cloud-agent-relay.mjs
+validResult: Accepts a result only with the six required fields and a list showing zero outside effects and no secrets.
+createCloudRelayTask: Saves a task as a job in the local database; the same task twice does not make two jobs.
+listCloudRelayTasks: Lists relay tasks by assistant or status, at most 50; the listing does not include the answer.
+claimCloudRelayTask: Gives one waiting task for an assistant to one worker.
+submitCloudRelayResult: Stores a claimed task's answer as completed or failed, and refuses a worker who does not hold the task or a changed second answer.
+# relay/lib/contract.mjs
+responseBody: Builds the stand-in relay's answer, which says the queue and worker do not exist.
+methodNotAllowed: Answers 405 when the request method is not allowed.
+# src/github-issues-relay-client.mjs
+describeGithubIssuesRelayReadiness: Says whether a repository name and a GitHub token are set.
+createGithubIssuesRelayClient: Makes a client that creates and reads relay tasks directly as GitHub issues, with no server in between.
+# src/github-relay.mjs
+buildClaimComment: Writes the issue comment that says which worker took the task and until when.
+buildHeartbeatComment: Writes the comment that extends that hold.
+buildResultComment: Writes the comment that carries the result and its receipt.
+pollGithubRelayTasks: Lists open task issues addressed to one assistant.
+claimGithubRelayTask: Takes a task issue if nobody else holds it, and stops after too many attempts.
+heartbeatGithubRelayTask: Extends a hold, only for its current holder.
+# relay/api/agent-relay/health.mjs
+handler: A stand-in web function that reports the small adapter is up and that no queue exists.
+# src/pending-relay-reconciliation.mjs
+classifyPendingRelayTask: Looks at a task that was sent earlier and says whether it is done, waiting, stale or wrong.
+reconcilePendingRelayTask: Reads that task once through the relay and classifies it; it never sends it again.
+# src/relay-deployment-attempt.mjs
+compileRelayDeploymentAttemptReceipt: Records that the one allowed preview deployment was tried or blocked.
+reconcileRelayDeploymentAttempt: Compares that record with the project's real deployment list to decide wait, check or stop.
+# src/relay-deployment-eligibility.mjs
+verifyRelayBundleEvidence: Checks that the files to deploy are exactly the seven tested ones.
+evaluateRelayDeploymentEligibility: Decides whether one preview deployment is allowed now.
+# src/relay-preview-proof.mjs
+verifyRelayPreviewEndpoints: Calls the preview's health and task addresses and checks that they answer as a stand-in should.
+compileRelayPreviewReceipt: Writes a receipt that only the interface was proven, not a working relay.
+# src/relay-preview-runbook.mjs
+createRelayPreviewRun: Starts a step-by-step record for one preview deployment.
+advanceRelayPreviewRun: Moves that record one step from an event, and refuses a second deployment attempt.
+# src/relay-shadow-binding.mjs
+compileRelayShadowBindingPlan: Writes a read-only plan for watching the relay queue after a proven preview.
+evaluateRelayShadowObservation: Checks what was seen against that plan.
+# src/relay-vercel-api-executor.mjs
+executeExactRelayPreviewAttempt: Sends one exact preview deployment request to Vercel when given a token; no running program calls it.
+# src/relay-vercel-api-request.mjs
+compileExactRelayPreviewRequest: Builds that one request without sending it.
+# relay/api/agent-relay/tasks.mjs
+handler: A stand-in web function that answers the task address with "not implemented".

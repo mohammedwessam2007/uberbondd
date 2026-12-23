@@ -1,0 +1,33 @@
+# src/overnight/control/automation-acquisition-frontier.mjs
+mergeAutomationCandidateSets: Joins two lists of outside software candidates by repository name and refuses the merge when the same repository has conflicting facts.
+currentInternalSatisfiedCapabilityKeys: Returns the built-in list of abilities that the project says it already has a module for.
+advanceAutomationAcquisitionFrontier: From a ranked list, skips abilities already covered and picks the next one that would need a small adapter.
+advanceCurrentAutomationAcquisitionFrontier: Does the same using the built-in covered list plus any extra ones given.
+# src/overnight/control/automation-acquisition-loop.mjs
+normalizeAutomationCandidate: Checks one candidate record (repository, licence, dates, stars, priorities) and returns reasons when something is missing or dated in the future.
+scoreAutomationCandidate: Gives a candidate a number from hand-set weights minus penalties for overlap, old evidence and licence, and decides build an adapter, keep as reference or defer.
+runAutomationAcquisitionLoop: Scores and ranks all candidates, using a list typed into the file when none is given; it looks nothing up.
+compileAcquisitionEngineeringPacket: Writes a work description for the highest-ranked gap; it builds nothing.
+# src/overnight/control/capability-tournament.mjs
+scoreCapabilityPrimitive: Computes expected money per founder minute from numbers the caller supplies; with a required number missing the score is zero.
+compareCapabilityScores: Sorts two scored entries, higher score first.
+runCapabilityTournament: Scores up to 100 abilities, blocks expired, switched-off or unaffordable ones, and picks at most 20 for owner review.
+# src/overnight/control/market-capability-registry.mjs
+normalizeCapabilityPrimitive: Checks one catalogue entry, including that anything not marked missing names an existing module path.
+dedupeCapabilityPrimitives: Removes identical entries and reports two different entries under one key as a conflict.
+buildMarketCapabilityRegistry: Returns the checked catalogue with a fingerprint, or "review required" if entries conflict.
+# src/overnight/control/overnight-upgrade-manifest.mjs
+buildOvernightUpgradeManifest: From a tournament result, builds a record of what was selected and blocked, with tests marked as not run.
+buildOvernightUpgradeReceipt: Builds a short receipt for that record.
+emitOvernightUpgradeArtifacts: Returns the record and receipt together; despite the name it writes no file.
+# src/overnight/distribution/partner-fit.mjs
+normalizePartnerCandidate: Checks a possible business partner from public evidence and rejects any record that carries contact details.
+# src/overnight/distribution/policy.mjs
+baseReceipt: Builds the standard answer of these modules, with all outside actions marked disabled.
+normalizeEvidence: Accepts one piece of evidence only with an id, a known type, a time and, for outside facts, a secure web address.
+# src/overnight/distribution/referral-ledger.mjs
+registerReferral: Records a referral, refusing suppressed or duplicate ones; it contacts nobody.
+compileReferralRegistry: Registers many referrals and counts accepted, duplicate and rejected.
+buildCommissionLedger: Adds up commission per currency for registered referrals; it checks the form of the payment proof, not that a payment happened.
+# scripts/night-verification-frontier-open-model-mutations.mjs
+validateRegistrations: Checks that each planned deliberate code break still matches exactly one place in the source and that its test exists.

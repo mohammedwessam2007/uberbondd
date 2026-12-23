@@ -1,0 +1,18 @@
+# src/cross-domain-transfer-evaluator.mjs
+evaluateCrossDomainTransfer: Checks typed-in scores for three or more task families with equal budgets and says if at least two thirds improved.
+# src/invariant-cognition-compiler.mjs
+compileMillionWormholeGlobalPriorTopK: Returns the lowest-numbered candidates that pass a fixed filter; it does not rank them.
+compileBuildDistanceBatch: Computes the missing capabilities once and repeats that row as often as asked.
+computeCapabilityTopology: Orders capabilities so that each comes after what it depends on, and groups them in waves.
+compileCapabilityTopologyBatch: Gives every task the same precomputed capability order.
+invariantCognitionCompilerDescriptor: Returns the version, the list of mechanisms and the limits.
+# src/reasoning-architecture-lab.mjs
+compileArchitectureCandidate: Makes one design variant from a parent and refuses changes to authority or the quality rule.
+buildArchitectureArchive: Keeps the best few variants in each group of similar quality, novelty and cost.
+compileArchitectureSearchPlan: Writes the limits of a search for better designs without running it.
+evaluateArchitectureGeneration: Ranks supplied trial results and says whether the current design was beaten.
+# src/semantic-novelty-preflight.mjs
+compareBehavioralSignatures: Compares a new item's outputs with existing ones and finds exact copies.
+compareBehavioralEvaluators: Runs supplied functions on the same fixtures and compares what they return.
+inspectSplitDegeneracy: Flags a test split where one answer or a simple baseline already scores too high.
+admitNoveltyChallenge: Admits a challenge only if it is different enough and its splits are not broken.

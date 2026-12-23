@@ -1,0 +1,80 @@
+# src/context-history-retrieval.mjs
+retrieveRelevantCognitiveHistory: Picks the journal events that share words with the mission, after hiding suppressed ones.
+compileContextMount: Joins the current brain state, the mission and the chosen history into one sealed package.
+# src/context-journal-runtime.mjs
+compileContextLayeredStoreDescriptor: Describes a journal stored as an archive plus a new tail.
+compileContextLayeredGenerationDescriptor: Describes a new generation of that store, linked to the previous one.
+readContextJournalRuntime: Reads the journal, checks archive and tail, and refuses a silent fall back to the old format.
+appendContextJournalRuntime: Adds one event to the journal under a writer lock.
+# src/context-projection.mjs
+compileContextProjection: Cuts a small, fixed slice of the context for one kind of audience.
+verifyContextProjection: Rejects a slice whose shape, hash, audience or source commit is wrong.
+# src/context-replication-bundle.mjs
+compileContextReplicationBundle: Packs the verified brain state and journal identities for copying to another place.
+verifyContextReplicationBundle: Rebuilds the bundle and refuses a mismatch or an older journal from the same source.
+# src/context-schema-compatibility-verify.mjs
+verifyContextSchemaCompatibility: Rebuilds the compatibility record and accepts it only if identical.
+# src/context-schema-compatibility.mjs
+compileContextSchemaCompatibility: Accepts only registered data format versions.
+# src/context-source-ancestry.mjs
+compileContextSourceAncestryReceipt: Records whether a new source commit is the same, ahead, behind or diverged, from supplied facts.
+verifyContextSourceAncestryReceipt: Allows only the same or a newer commit and refuses rollback or divergence.
+# src/context-task-binding.mjs
+compileTaskBoundContextProjection: Ties a context slice to one task.
+verifyTaskBoundContextProjection: Refuses the slice if the task, class, goal or audience differs.
+# src/phoenix-continuity-capsule.mjs
+verifyPhoenixCapsule: Checks a capsule's shape and hash, which shows it was not changed, not who wrote it.
+createPhoenixCapsule: Builds a capsule of up to 400 events, refusing secrets and claims whose source cannot support them.
+appendPhoenixEvent: Adds one event and links the new capsule to the old one.
+compilePhoenixRecoveryChallenge: Lists what a new session must report back.
+reconcilePhoenixRecovery: Compares the reported list with the capsule; the report is the session's own word.
+compilePhoenixResumeText: Writes the capsule as text to paste into a new chat.
+# src/phoenix-native-cli-health.mjs
+inspectNativeCliAuth: Asks the Claude and Codex command tools whether they are logged in, without copying their output.
+# src/phoenix-neon-zip-preflight.mjs
+inspectPhoenixNeonZip: Checks a function zip for safe names, sizes, checksums and one entry file, without running it.
+# src/phoenix-owner-vault.mjs
+validatePhoenixLocalDraft: Checks a notes file from the page: exact fields, numbering, no secrets and a matching hash.
+savePhoenixLocalDraft: Stores a valid notes file once in the database.
+listPhoenixCapsules: Lists up to 40 saved files, newest first.
+readPhoenixCapsule: Returns one saved file after checking it again.
+# src/phoenix-swarm-pr-overlap.mjs
+analyzePhoenixSwarmPrs: Finds pull requests that change the same files; it never merges or closes.
+# src/phoenix-ten-wave-intake.mjs
+importPhoenixPublicHeads: Turns a pinned list of 243 public repositories into untrusted candidates.
+# src/phoenix-ten-wave-mission-compiler.mjs
+getPhoenixWaveStatus: Checks the research files and reports each wave, with waves 1 and 2 missing.
+listPhoenixWaveProposals: Returns one page of ideas from a wave.
+compilePhoenixProposalMission: Writes what must be proven before one idea could be built; it runs nothing.
+# src/sovereign-context-fabric.mjs
+compileContextIdentity: Fingerprints the source commit and the memory and capability states.
+verifyBrainstateIntegrity: Checks that a brain state matches its identifier.
+compileBrainstateCapsule: Builds the brain state: goals, current work, blockers, initiatives and rules.
+verifyBrainstateFreshness: Compares it with a new build and lists what has drifted.
+compileMissionContext: Chooses the initiatives that share words with a mission.
+compileContextCognitiveEvent: Creates a journal event of one of the five context kinds.
+# scripts/phoenix-cos-operator.mjs
+runPhoenixCosCommand: Runs one fixed command such as status, search or one of 15 local functions, with input limits.
+# scripts/phoenix-repository-refs.py
+probe: Asks one public repository for its current commit without cloning it.
+main: Checks the pinned address list and writes the observed commits to a file.
+# scripts/phoenix-ten-wave-genome-doctor.py
+source_hash: Fingerprints a data value in a fixed form.
+unique_obj: Rejects a data file with a repeated key.
+_read_json: Reads a data file, refusing links.
+_first: Returns the first filled field among several names.
+donor_strings: Collects the source addresses named by an idea.
+build: Verifies every pinned wave file and builds the index of 1,560 ideas.
+search: Ranks ideas by shared whole words.
+main: Answers a lookup by identifier, wave or search words.
+# scripts/phoenix-ten-wave-overlap.py
+tokens: Splits a title into meaningful words.
+similarity: Measures how many words two titles share.
+probe: Compares each idea's title with the existing capability names.
+main: Prints the close matches.
+# scripts/phoenix-ten-wave-reconcile.py
+digest: Returns the SHA-256 of some bytes.
+load_csv: Reads a table and checks its required columns.
+atomic_tokens: Splits a name into words for spotting likely duplicates.
+reconcile: Checks the research tables against each other and counts gaps and duplicates.
+main: Writes the result of that check to a file.

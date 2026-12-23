@@ -1,0 +1,34 @@
+# src/uberwarm2-winnr-token-permissions.mjs
+inspectWinnrTokenPermissions: Says whether Winnr reports the access key as read-only or able to write; it never permits sending.
+# src/uberwinnr-adapter.mjs
+verifyWinnrWebhookSignature: Checks that a notice really comes from Winnr and is less than five minutes old.
+normalizeWinnrEvent: Turns a Winnr notice (new mail, bounce, complaint, domain or mailbox change) into one standard record.
+# src/uberwinnr-credential-import.mjs
+compileWinnrCredentialImport: Turns the downloaded mailbox list into encrypted sending and reading accounts; it saves nothing itself.
+# src/uberwinnr-postpurchase.mjs
+compileWinnrPostPurchaseRegistryPlan: Plans how the bought domain and mailboxes are entered in the register, with a daily limit of at most 5.
+applyWinnrPostPurchaseRegistryPlan: Writes that plan to the register and stops if an entry already says something different.
+# src/uberwinnr-procurement-frontier.mjs
+compileWinnrProcurementFrontier: Advises which Winnr plan to buy from dated prices and lists what must be checked first; it cannot buy.
+# src/uberwinnr-provider-adapter.mjs
+createWinnrInfrastructureAdapter: Gives Winnr the common provider shape; reads are free, changes need an owner approval and paid ones a spend limit.
+# services/uberwarm-callback/src/winnr-events.mjs
+verifyWinnrWebhookSignature: The small copy of the signature check used by the separate callback service.
+normalizeWinnrEvent: Keeps only the recipient address of a notice, for blocking it.
+# src/winnr-placement-phenotype-canary.mjs
+runWinnrPersonalInboxCanary: Tries once to mail the owner's personal inbox from all three mailboxes and never repeats by itself.
+runWinnrPlacementPhenotypeCanary: Tries to mail the owner's test inbox from the three mailboxes and retries the ones not accepted.
+# src/winnr-placement-quarantine.mjs
+applyWinnrPlacementQuarantine: Pauses the chosen mailboxes because their mail landed badly.
+# src/winnr-reply-canary-verifier.mjs
+classifyImapProbeException: Turns a mail-reading error into a short error code.
+verifyWinnrReplyCanaries: Looks in the Winnr inboxes for the two expected test replies.
+# src/winnr-runtime-bootstrap.mjs
+runWinnrRuntimeBootstrap: Imports the mailbox list into the server and tests reading and sending for each mailbox.
+# src/winnr-sealed-bootstrap.mjs
+runWinnrSealedBootstrapController: Opens an encrypted mailbox list with a key only the server has, runs the import and destroys the key after full success.
+# src/winnr-smtp-readiness.mjs
+runWinnrSmtpReadinessProbe: Signs in to each sending mailbox without sending, pauses failures and records the result.
+probeWinnrImapReadiness: Signs in and out of one reading mailbox without opening any message; nothing calls it yet.
+# api/webhooks/winnr.mjs
+createFetchHandler: Receives signed Winnr notices and blocks bounced or complaining addresses before it answers success.

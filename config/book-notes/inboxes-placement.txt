@@ -1,0 +1,40 @@
+# src/agentmail-adapter.mjs
+createAgentMailAdapter: Talks to the AgentMail service; every send is refused because it is not an approved route.
+# src/gmail-inbound.mjs
+GmailInboundError: The error type for the Gmail reader.
+sealInboundTokens: Encrypts the Gmail sign-in tokens.
+openInboundTokens: Decrypts them.
+createGmailInboundReader: A read-only Gmail reader with a size limit; no server code uses it yet.
+# src/provider-http-adapters.mjs
+createIcemailAdapter: Speaks to the Icemail mailbox seller behind the shared approval rules.
+createMailforgeAdapter: The same for Mailforge.
+createMaildosoInfrastructureAdapter: The same for Maildoso, answering unsupported where its web interface has no such call.
+createUnsupportedProviderAdapter: A stand-in that answers unsupported for a seller with no adapter.
+# src/provider-infrastructure-events.mjs
+classifyInfrastructureReplay: Says whether a provider notice is new or a repeat.
+# src/uberattention-protocol.mjs
+issueRecipientAttentionPermit: Records that a recipient allows certain messages until a date.
+evaluateAttentionRequest: Checks a request against that permit; it never delivers anything.
+# src/uberattention-stake-ledger.mjs
+compileAttentionStake: Records a proposed money stake for attention, without moving money.
+settleAttentionStakeProposal: Proposes who would get the stake after the outcome, again moving nothing.
+# src/uberclayinbox.mjs
+createUberClayInboxAdapter: Lists, checks and can order ClayInbox mailboxes after approval, a price quote and a wallet check.
+# src/uberimap.mjs
+parseRawEmail: Cuts a raw email into sender, subject, ids and plain text.
+buildEncryptedImapAccount: Makes a forwarding mailbox record with its password encrypted.
+openImapCredential: Decrypts that password.
+createUberImapReader: Reads new mail without marking it read.
+pollImapForwardingAccount: Reads the new mail for one saved mailbox.
+# src/uberinboxes-scale-profiles.mjs
+compareUberInboxesProfiles: Compares what dated provider profiles would give in mailboxes and daily mail, for planning only.
+# src/uberinboxes.mjs
+reconcileUberInboxes: Checks which planned mailboxes the provider really lists.
+# src/uberplacement.mjs
+compilePlacementProbePlan: Plans test messages from each sender to your own test inboxes, without sending.
+normalizePlacementObservation: Accepts a placement result only with a folder, time and evidence.
+compilePlacementReport: Counts inbox, spam and missing per sender from matching results.
+# src/uberreputation-credentials.mjs
+compileReputationCredential: Writes a dated, evidence-backed sender reputation statement that no mail provider is assumed to accept.
+# src/uberworm-policy.mjs
+validateUberWormCommand: Allows only a short list of laptop commands with an expiry.

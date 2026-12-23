@@ -1,0 +1,521 @@
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt
+> The brain of the app: the list of tools, the instructions given to the model, and the loop that runs until the job is done, the money is used up or the steps are over.
+AgentEvent: everything the agent reports to the screen while it works
+Say: a sentence from the agent between two tool steps
+ToolStart: a tool has begun, with a short line saying what it does
+ToolDone: a tool has finished, with its result and the sources it used
+Spend: the money used so far for this task
+Final: the finished answer
+Failed: the task stopped with an error
+Todo: one line of the agent's checklist with its status
+Notes: what a notebook must be able to do: save a note and find one
+save: writes a note as a small text file named after its title
+search: gives back the three notes that share most words with the question, and the names of all others
+FileNotes: the notebook kept as files in the app's private folder
+rawImageDataUrl: turns a picture file into text that can be sent to a model
+compact: when a conversation is longer than 240,000 characters, cuts old tool results to 500 characters; the last 8 messages stay whole
+taskSpec: describes the subagent tool to the model, with up to 60 installed subagents by name
+toolSpecs: builds the list of tools the model may see now: no skills tool without skills, no screen tool while Android's switch is off
+extraContext: adds the owner's standing instructions, the installed skills and the state of phone access to the instructions
+run: works on one message: ask the model, run every tool it asks for at the same time, give back the results, repeat; ends at 85 percent of the budget with a closing answer
+finish: asks for the best answer from what was found when money or steps run out; this last call may go slightly over the limit
+execute: carries out one tool call and always answers with text, also when the tool fails; there is no question to the owner in here
+subagent: starts a second agent with its own talk and 16 steps, and returns only its report; it cannot start agents of its own
+deepResearch: sends up to five researchers out at once, one per angle, each with 8 steps and only web tools
+specialist: hands one task to the coder, scientist or writer model and returns its answer unchecked
+brainstorm: runs the idea machine with several cloud models that take turns, and a separate judge
+emit: cleans stock phrases out of the final answer and reports the money used
+list: reads a list from the arguments the model sent
+toMsgs: changes the idea machine's turns into chat messages
+# apps/muse-android/app/src/main/java/com/uberbond/muse/AgentSession.kt
+> Everything around the agent: chats, attachments, spending limits, modes, plan approval, characters, plugins and the commands that start with a slash.
+ChatMode: Chat looks things up, Plan only proposes, Agent does the work
+AgentRow: one line on the chat screen: a message, a tool step or an answer
+toJson: turns the row into text for the saved chat
+fromJson: rebuilds the row from a saved chat
+Attachment: a file added to a message, already copied into the workspace
+ChatSummary: title, date and mode of a saved chat for the side menu
+migrate: copies the private workspace into the shared Muse folder the first time full access is on
+shells: gives the agent the phone's shell when full access is on, and Termux too when it is installed and allowed
+stop: frees the screen at once and marks the turn as stopped; a running command is not killed
+retry: takes the last question back and sends it again
+editLast: takes the last question back so it can be changed
+newChat: empties the screen and starts a new saved chat, not possible while a task runs
+greetings: the first message of a character and its alternatives
+startCharacter: opens a new chat in which a character speaks first
+nextGreeting: swaps the character's first message before the owner has answered
+importCharacter: reads a character card from a picture or text file
+deleteCharacter: removes a character and its picture
+saveCharacter: stores a character after editing
+addKnowledge: puts documents into the searchable library and reports how many passages each gave
+removeKnowledge: takes a document out of the library
+attach: copies chosen files into the workspace's uploads folder
+removeAttachment: takes a file off the message before sending; the copied file stays
+packAttachments: puts short documents into the message, up to 60,000 characters together, and tells the agent to read longer ones itself
+recordSpend: adds a finished task's cost to this month's total
+send: checks the key and the month's money, sets the budget, picks tools and steps by mode, and starts the agent; answers false when it cannot start
+appendStream: collects the arriving words and shows them about 20 times a second
+receive: takes text or files shared from another app
+approvePlan: switches to Agent mode and orders the approved plan to be carried out
+rejectPlan: stays in Plan mode
+mcpHub: connects the free built-in tool servers, those from plugins and the owner's own
+installPlugin: downloads a public GitHub repository and installs the plugin files in it; nothing is run
+removePack: deletes an installed plugin package
+togglePlugin: switches one plugin on or off
+SlashItem: one command in the list that opens after typing a slash
+slashSuggestions: commands that match what was typed, built-in ones first
+slash: carries out commands such as /plan, /remember, /cost; plugin commands become a normal message
+saveChat: writes the chat and its full history to a file on the phone
+openChat: loads a saved chat, not possible while a task runs
+deleteChat: deletes a saved chat's file
+parseImagePrices: reads the price per picture from Venice's list
+# apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidPhone.kt
+> What the agent can do on the phone itself. Messages and calls are only prepared; the owner presses send.
+App: name and internal id of an installed app
+apps: all apps that can be started, by name
+findApp: finds an app by exact name first, then by the beginning, then by any part
+launch: opens an app or says that it is not installed
+act: carries out one phone action, for example an alarm, a timer, a prepared message, the torch or the volume
+s: reads one text value from the arguments
+screen: passes a screen action on, or explains how to switch screen control on
+imagePrice: price of one picture, or 0.02 dollars when it is not known
+image: makes a picture at Venice, with its safety filter off, and saves it in the workspace
+channel: prepares Android's notification group
+notify: shows a notification if the owner allowed them
+deviceInfo: model, battery, free storage, network and time
+# apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidTools.kt
+> Three helpers that need Android: a closed box for JavaScript, text from PDF files, and smaller pictures.
+init: prepares PDF reading, up to 400 pages; a scanned PDF without text is reported as such
+run: runs JavaScript in a hidden browser without network or file access and gives back what it printed
+wrap: puts the owner's code into a frame that catches its output and errors
+imageDataUrl: shrinks a photo to 1,600 pixels so that it costs little to send
+decode: turns the browser's answer into readable text
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Antislop.kt
+> 33 worn-out phrases and 36 worn-out ideas that the offline model may not write.
+forTopic: the blocked list for this topic; a word the owner used in the topic is allowed again
+# apps/muse-android/app/src/main/java/com/uberbond/muse/AccessUi.kt
+> The setup steps and the switches for phone access.
+rememberResumeTick: lets a screen check the permissions again when the owner returns from Android's settings
+AccessBanner: a reminder on the chat screen while setup steps are open
+SetupScreen: the first screen: one button opens each needed Android switch in turn
+finish: marks setup as done and opens the chat
+AccessSettings: the page with full access, Termux, screen control, notifications and background running
+setupSteps: lists what is still to be switched on: key, notifications, files, screen control, battery
+# apps/muse-android/app/src/main/java/com/uberbond/muse/AppShell.kt
+> The frame of the app: the side menu and the pages.
+Page: the pages of the app
+MuseApp: shows the current page and the side menu, and opens setup first on a new phone
+go: changes the page and closes the menu
+PageHeader: title and back arrow of a page
+chatGroup: sorts chats under Today, Yesterday, Previous 7 days and so on
+# apps/muse-android/app/src/main/java/com/uberbond/muse/BrainScreen.kt
+> The chat screen: messages, folded tool steps, plan approval, checklist, voice input and the running cost.
+Message: a normal message in the list
+Steps: several tool steps folded into one line
+groupRows: folds neighbouring tool steps together
+flush: closes the group that is being collected
+BrainScreen: draws the chat and passes button presses to the session; it follows new text only while you are at the bottom
+FilesDialog: a window that shows the files in the workspace
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Characters.kt
+> Role-play characters in the common SillyTavern format.
+toJson: writes a character in the version 2 card format
+Cards: reads and prepares character cards
+parse: reads a card hidden in a PNG picture or a JSON file; no answer when it is neither
+pngText: finds the card text inside a picture; version 3 is preferred over version 2
+fromJson: reads card versions 1 to 3 into one form
+f: reads one field under its new or its old name
+fill: replaces the placeholders with the names of the character and the owner
+systemPrompt: builds the instructions for the role; up to 12 background notes are added when their keywords appear in the talk
+all: all saved characters by name
+get: one character by its id
+avatar: the character's picture if there is one
+save: stores the card and its picture
+delete: removes both
+# apps/muse-android/app/src/main/java/com/uberbond/muse/ClaudeBackend.kt
+> Talks to Claude through Anthropic's own library and keeps its answers unchanged for the next turn.
+listModels: the models this key can use, with prices where they are known
+chat: sends one request, streams the words and adds the cost to the budget
+Claude: prices and translation between the two message formats
+num: writes a price without needless zeros
+tool: translates a tool description into Claude's format
+messages: translates the talk; tool results become part of the next user message
+flush: closes a collected user message
+params: builds the request; asks the server to use another model when some models refuse
+result: reads the answer and works out the cost; an unknown model costs 0
+# apps/muse-android/app/src/main/java/com/uberbond/muse/CloudClient.kt
+> All other model providers. Costs are known only if the reply states them or the provider is Venice.
+get: fetches a page; no answer on a network fault
+post: sends a request and waits for the whole answer
+HttpReply: status, text and headers of an answer
+RealHttp: the real network; tests use a fake one
+postWithHeaders: like post, but keeps the headers that tool servers need
+postStream: sends a request and hands over the answer line by line until told to stop
+ToolCall: one tool request from a model
+ChatMsg: one message of the talk with its tool calls and pictures
+toJson: the message in the format most providers understand
+chatMsgFromStore: rebuilds a message from a saved chat
+ToolSpec: name, description and fields of a tool
+ChatResult: the model's answer with token counts, cost and error
+Budget: the money limit that everything in one task shares
+body: builds the request, with extra settings for Venice and OpenRouter
+chat: refuses when the budget is used up, otherwise asks the model; tries three times when the server is busy
+stream: the same with words arriving one by one; puts split tool calls together again
+parse: reads a whole answer; the cost is the stated one, else price times tokens, else 0
+stripThink: removes the model's visible thinking
+parseCitations: sources from Venice's paid search
+parseVenicePrices: price per million tokens (word parts) for each Venice model
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Evolve.kt
+> The idea machine: make, judge, remove copies, change the best, repeat, check the web, develop one winner.
+Idea: an idea with its three scores and where it came from
+EvolveConfig: 4 generations of 8 ideas from 4 parents unless changed
+Evolve: the whole machine, usable with an offline or a cloud model
+minePrompt: asks for real, little-known mechanisms from three random fields
+seedPrompt: asks for ideas an ordinary assistant would give less than 5 times in 100
+judgePrompt: asks a strict judge for originality, value and logic from 1 to 10
+breedPrompt: orders children: three quarters small changes of a parent, one quarter a cross with a far field
+rankPrompt: asks the judge to put the finalists in order
+priorArtPrompt: asks whether an idea already exists, given web results
+searchQuery: searches with the idea's own words, not its invented name
+parsePriorArt: reads the answer NEW, PARTIAL or EXISTS
+developPrompt: asks for a plan of the winning idea with a cheap first test and the best reason it could fail
+parseIdeas: reads the numbered ideas out of the model's text
+applyScores: puts the judge's numbers on the ideas
+parseRanking: reads the order; ideas the judge forgot go to the end
+words: the meaningful words of a text
+similarity: share of common words between two ideas, 0 to 1
+admit: keeps an idea only if it shares less than 45 percent of its words with every earlier one
+selectElites: the best ideas that differ from each other; logic below 4 is out
+Result: the ranked ideas, the winner, its plan and the counts
+run: the full cycle; can be stopped between steps
+judge: scores a group of ideas in one call
+report: writes the result as readable text
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Knowledge.kt
+> The owner's documents, searchable without internet. Only matching passages go to the model.
+Chunk: one passage of a document
+Doc: a document with its number of passages
+docs: all documents in the library
+add: reads a document and cuts it into passages of about 1,400 characters; 0 when no text was found
+remove: deletes a document and its passages
+search: the six passages that match best, by how rare and frequent the words are
+format: writes passages with file names, or tells the model not to guess
+split: cuts at paragraph or sentence ends with 200 characters of overlap
+# apps/muse-android/app/src/main/java/com/uberbond/muse/LibraryScreens.kt
+> Pages for characters and documents.
+Avatar: a round picture, or the first letter of the name
+CharactersContent: import, write, edit, delete and start characters
+KnowledgeContent: add documents, try a search, see how many passages there are
+# apps/muse-android/app/src/main/java/com/uberbond/muse/MainActivity.kt
+> Start of the app, the lock, the offline idea screen, the saved ideas and the settings.
+MainActivity: the app's window
+onResume: notes that the owner is looking at the app
+onPause: notes that the owner left, so a finished task will send a notification
+onNewIntent: takes text or files shared while the app is open
+onCreate: applies the screenshot block and the fingerprint lock, then shows the app
+applySecure: blocks or allows screenshots
+MuseScreen: the offline idea screen with its modes and the Chaos dial
+rich: shows bold text
+VaultScreen: the saved ideas, with copy, delete and export
+SettingsScreen: every setting: key, provider, limits, models, offline model, creativity, web and privacy
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Markdown.kt
+> Turns the model's marked-up text into headings, lists, tables, code and formulas.
+Heading: a title line
+Para: a paragraph
+Item: a list line
+Code: a code block
+Quote: a quoted line
+Table: a table with header and rows
+Math: a formula
+Rule: a dividing line
+Md: reads the marked-up text
+cells: splits a table line into its cells
+parse: cuts the text into the blocks above
+flush: closes the paragraph being collected
+linked: makes web links tappable
+Markdown: draws the blocks; code gets a copy button
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Mcp.kt
+> A small client for remote tool servers. Servers that must run on a computer are not possible.
+McpTool: one tool offered by a server
+McpClient: the connection to one server
+connect: greets the server and fetches at most 40 tools; remembers the error if it fails
+call: runs a tool on the server; connects again once when the session is over
+Mcp: naming rules and reading of replies
+exposedName: the tool name the model sees, at most 64 characters
+parseReply: finds the right answer in a plain or a streamed reply
+parseUserServers: reads the owner's list, one https address per line
+McpHub: all servers of one task together
+connectAll: connects to all servers at once and waits up to 25 seconds for each
+tools: all tools of all connected servers
+specs: the same tools described for the model
+owns: tells whether a tool name belongs to a connected server
+status: one line per server: number of tools or the error
+# apps/muse-android/app/src/main/java/com/uberbond/muse/ModelPicker.kt
+> Browses a provider's live list of models.
+Models: reads and filters model lists
+parse: reads the list of any common provider, with prices where given
+url: address of the list
+filter: models that match the typed words
+ModelField: a field for a model name with a button that opens the list
+ModelBrowser: the searchable list
+# apps/muse-android/app/src/main/java/com/uberbond/muse/MuseAccessibility.kt
+> Reads and operates the screen of any app after the owner switched it on. No action is blocked here.
+MuseAccessibility: Android's helper service that sees and touches the screen
+onServiceConnected: marks screen control as on
+onDestroy: marks it as off
+onUnbind: marks it as off when Android disconnects it
+onAccessibilityEvent: ignores Android's events; the screen is read only when asked
+onInterrupt: does nothing
+read: writes the visible screen as numbered items, at most 180
+walk: goes through the parts of the screen and keeps those with text or a function
+target: finds an item by its number, or by its text
+label: short name of an item for the report
+run: taps, types, scrolls or goes back, waits 0.9 seconds and reads the screen again
+# apps/muse-android/app/src/main/java/com/uberbond/muse/MuseRunService.kt
+> A notification that stops Android from freezing a long task.
+onBind: other apps cannot connect
+onStartCommand: shows the notification; Android does not restart it by itself
+start: begins it with the task's first line
+stop: removes it
+# apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt
+> The offline idea screen's logic and the app's settings.
+AppScope: lets a task go on after the screen is closed
+Kind: who a line is from: the owner, Muse, or a note
+FeedItem: one card on the idea screen
+MuseViewModel: holds settings, saved ideas and the offline model
+answerQuery: passes on the owner's edit or refusal of a web search
+cycleWebMode: switches web use between off, automatic and always
+update: saves changed settings
+saveText: keeps a text in the saved ideas, once
+pickCritic: chooses a second model that judges ideas
+pickModel: remembers the chosen model file and loads it
+reloadModel: loads the model file, only when nothing is running
+copyModelIntoApp: copies the model into the app when it cannot be opened in place
+stop: ends the current offline answer
+send: runs the chosen idea mode, with a web search first if allowed
+runEvolve: runs the idea machine offline and swaps between the writing and the judging model
+use: loads the needed model if it is not loaded
+gen: makes a writer out of a model file
+webResearch: lets the model decide whether to search, and asks the owner first when that is switched on
+clearFeed: empties the idea screen
+save: keeps an idea
+delete: removes a saved idea
+vaultAsText: all saved ideas as one text for export
+# apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt
+> The bridge to the C++ engine. One model at a time, one task at a time.
+onText: receives each piece of text; answering no stops the writing
+loadUri: opens a chosen model file without copying it
+loadPath: opens a model file inside the app
+describe: name and size of the loaded model
+generate: writes text and hands it over piece by piece
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt
+> The list of 19 phone actions, and what a phone must be able to do.
+Phone: the connection between agent and phone; tests use a fake phone
+PhoneSpec: the actions as the model sees them, with the note that the owner presses send
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt
+> Installs Claude Code plugins as text. Scripts and hooks are counted and reported, never run by this file.
+Skill: instructions for one kind of work
+Command: a slash command from a plugin
+SubAgent: a helper with its own instructions
+McpServer: address of a remote tool server
+PluginInfo: one plugin and what it contains
+Pack: one installed repository with its plugins
+CatalogEntry: a suggested plugin in the built-in list of 12
+Frontmatter: reads the header of a plugin text
+parse: splits a text into header fields and body
+flush: closes the field being read
+PluginStore: all installed plugins
+packs: installed repositories
+enabledPlugins: only the switched-on ones
+skills: all usable skills
+commands: all usable commands
+agents: all usable subagents
+mcpServers: all remote servers from plugins
+packDir: folder of one repository
+installZip: unpacks a GitHub download, keeps only plugin texts up to 400 KB each, and blocks files that point outside the folder
+installDir: installs from a folder, used by tests
+license: first line of the licence, or a note that there is none
+remove: deletes a repository
+setEnabled: switches a plugin on or off
+read: opens an installed text
+skillBody: a skill's instructions plus the names of its extra files
+skillFile: one extra file, only from inside the skill's own folder
+commandBody: a command with the owner's words filled in
+agentPrompt: a subagent's instructions
+findSkill: finds a skill by its name or plugin:name
+findAgent: finds a subagent the same way
+findCommand: finds a command the same way
+search: ranks skills and subagents for a question; a hit in the name counts three times
+score: points for one skill
+scan: finds the plugins in a repository; more than 12 at once start switched off
+rel: path of a file inside the plugin folder
+wanted: decides whether a file belongs to a plugin
+repoId: reads owner/name from a GitHub address
+# apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt
+> The page to install, switch and remove plugins.
+PluginsScreen: the page as a full window
+PluginsContent: installed plugins, suggestions, an address field and the tool servers
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt
+> The offline modes: Storm, Collide, Invert, Mutate, Council, Chat and Evolve.
+Turn: one message to the offline model
+Step: one call to the offline model
+Mode: the idea modes with their hints
+toArray: passes the writing settings to the C++ engine
+fromChaos: turns the one Chaos dial into all writing settings
+Prompts: the texts of every mode
+allDomains: the built-in far fields plus the owner's own
+pickDomains: two random fields for a collision
+build: the calls for one request; Council makes six, the others one
+one: a mode that needs a single call
+fillCouncilNotes: gives the five council answers to the last step
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt
+> Nine ready providers and the choice of a custom address.
+Provider: name, address and key hint of a provider
+Providers: the list and its checks
+of: recognises the provider from an address
+isLocal: tells whether an address is on the home network
+insecure: warns when a key would travel unprotected
+ProviderPicker: the choice in the settings; changing to Claude also changes all model names
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Research.kt
+> Searching, reading and following links, all from the phone.
+ResearchConfig: optional keys; the paid Venice search is off
+Research: the search engine of the app
+parseOpenAlex: reads scientific papers with their number of citations
+invertAbstract: puts a paper's summary back into word order
+parseArxiv: reads arXiv papers
+parseGithub: reads code projects
+parseDdg: reads DuckDuckGo results; gives nothing when a robot check appears
+parseMarginalia: reads results from a small independent index
+robotsDisallow: paths a site closes to all crawlers
+allowed: tells whether a path is open
+extractLinks: links of a page with their text
+linkScore: points for a link by matching words; login, shop and media links are skipped
+terms: the meaningful words of a question
+format: results as numbered text for the model
+webSearch: the paid Venice search
+search: asks all chosen sources at once, waits up to 60 seconds and removes doubles
+robotsAllows: checks a site's rules, once per site
+fetch: loads a page, keeps it in the offline index and returns the fitting passages
+read: the passages of one page; does not check robots.txt
+crawl: reads the best links of one site first, at most 25 pages, and respects robots.txt
+LocalIndex: up to 3,000 pages Muse has read, searchable offline
+add: keeps a page with up to 12,000 characters
+# apps/muse-android/app/src/main/java/com/uberbond/muse/RichRender.kt
+> Formulas, diagrams and previews.
+Rich: builds the small pages for formulas and diagrams
+esc: makes text safe inside a page
+mathPage: page for a formula
+mermaidPage: page for a diagram
+quote: text as a JavaScript string
+previewable: tells whether code can be shown as a page
+RichWebBlock: a small offline browser that fits its content
+MathBlock: shows a formula
+MermaidBlock: shows a diagram
+HtmlPreviewDialog: runs a page the model wrote; this one may load from the internet
+PreviewButton: opens that preview
+cssColor: a colour as page code
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Shell.kt
+> Runs a command on the phone, with a time limit.
+Shell: anything that can run a command
+LocalShell: Android's own simple shell
+run: runs the command, ends it after the time limit and returns its code and output
+trimOut: keeps the first and last 12,000 characters of a long output
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Slop.kt
+> Writing rules for the agent and a last clean-up.
+clean: removes stock openings and closings, never inside code
+score: counts stock phrases, for tests
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Speech.kt
+> Reads answers aloud with the phone's own voice, Arabic included.
+Speaker: the reading voice
+toggle: starts or stops reading a message
+stop: goes silent
+isArabic: true when at least half of the letters are Arabic
+plain: removes code, links and signs that should not be spoken
+chunks: cuts long text at sentence ends
+loadPreview: a small version of a picture for the screen
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Store.kt
+> Settings and saved ideas in the app's private storage. The API key is stored there as plain text.
+SavedIdea: an idea the owner kept
+WebMode: web use off, automatic or always
+Settings: every setting with its starting value, for example 0.25 dollars per task, 10 per month and full access on
+roles: which model does which job
+researchConfig: search settings for the agent
+spentThisMonth: this month's money; starts again at 0 in a new month
+bans: blocked phrases for this topic
+evolveConfig: settings of the idea machine
+webConfig: search settings of the offline side
+sampling: writing settings from the dial or from the advanced page
+Store: reads and writes all of this
+loadSettings: reads the settings
+saveSettings: writes the settings
+loadVault: reads the saved ideas
+saveVault: writes the saved ideas
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Termux.kt
+> Real Linux commands through the separate Termux app, after three setup steps by the owner.
+TermuxShell: passes commands to Termux
+run: sends the command and waits; after the time limit it may still be running there
+installed: tells whether Termux is on the phone
+permitted: tells whether the owner allowed it
+ready: both of them
+format: turns Termux's answer into code and output
+TermuxResultReceiver: receives the answer
+onReceive: gives the answer to the waiting command
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Theme.kt
+MuseTheme: colours and fonts, light and dark
+# apps/muse-android/app/src/main/java/com/uberbond/muse/WebSearch.kt
+> Web search for the offline side. Its first comment says it is the only file that uses the network, which is no longer true.
+WebResult: one search result
+WebContext: the results that go to the model
+WebConfig: which sources are on
+WebSearch: search and page reading
+decisionPrompt: asks the offline model whether a question needs a search
+parseDecision: reads that answer; anything unclear means no search
+httpGet: loads a page or gives nothing
+parseWikiSearch: titles from Wikipedia
+parseWikiExtracts: texts from Wikipedia
+parseGdelt: world news of the last three months
+parseHackerNews: technology news
+parseBrave: results from Brave, needs the owner's key
+parseSearx: results from the owner's own search server
+htmlToText: readable text from a page
+selectPassages: the paragraphs that share most words with the question
+wikipedia: searches Wikipedia, in Arabic for Arabic questions
+news: world news, at most one request in five seconds
+hackerNews: technology news search
+brave: Brave search
+searx: search on the owner's own server
+readPage: the fitting passages of a page
+gather: asks the sources, reads up to three pages and numbers them
+formatContext: writes the results with numbers
+augment: puts the fresh facts in front of the question
+# apps/muse-android/app/src/main/java/com/uberbond/muse/Workspace.kt
+> The folder the agent works in. With full access it can also reach every file the phone lets the app touch.
+Workspace: the folder and its rules
+resolve: turns a name into a real file; refuses paths outside the folder unless full access is on
+rel: short name of a file
+list: up to 300 files, four levels deep
+read: any supported file as numbered lines, 400 at a time
+write: writes a whole file and says whether one was replaced
+edit: replaces a text only when it is found exactly once, unless told otherwise
+delete: deletes inside the folder; elsewhere moves to .trash and refuses top-level folders
+search: finds a pattern in all files, at most 80 hits
+human: a file size in KB or MB
+extractText: text of PDF, Office, e-book, web and code files
+looksLikeText: tells text from binary data
+officeText: text from Word, Excel, slides and e-books
+CodeRunner: anything that can run a small program
+# apps/muse-android/app/src/main/cpp/engine.cpp
+> The offline writer, built on llama.cpp. It uses the processor only, not the graphics chip.
+muse_utf8_complete_prefix: finds where a text can be cut without breaking a letter, important for Arabic
+llama_log_set: silences the library's messages
+word_char: tells whether a sign belongs to a word
+muse_find_banned: finds the first blocked phrase as a whole word
+lower: small letters for comparing
+load: opens a model file or says why it cannot
+generate: writes word by word; goes back and forbids the word when a blocked phrase begins, at most 400 times
+# apps/muse-android/app/src/main/cpp/engine.h
+loaded: tells whether a model is open
+last_backtracks: how often the writer went back in the last text
+# apps/muse-android/app/src/main/cpp/jni.cpp
+> Passes calls between Kotlin and C++, one at a time.
+str: turns a Java text into a C++ text
+# apps/muse-android/hosttest/main.cpp
+main: tests the engine on a computer with a small real model

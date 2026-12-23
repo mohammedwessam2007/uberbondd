@@ -1,0 +1,20 @@
+# docs/research/toothlink/check_viewer.py
+> Checks that the offline 3D viewer page loads nothing from the internet and that its part sizes and outside size equal those made by fit_e.py. Run it from its own folder; it fails if started in Python's isolated mode.
+Offline: An HTML reader that raises an error if the page has an iframe, object, embed, link or any src address.
+handle_starttag: Called for each tag on the page; raises if the tag could load something from outside.
+# docs/research/toothlink/check.py
+> Checks the saved packing results and the test sound with simple geometry. Raises an error with a short label on the first fault; prints one line if all pass.
+check: Raises an error with the given label if the condition is false.
+fit: For a list of rectangles, requires each to be inside the border by the edge amount and each pair to be at least the gap apart.
+# docs/research/toothlink/fit_e.py
+> Builds layout E from rules and checks that its parts do not collide. Prints box size, volume and the height at which it equals the old drawing. Also holds the stress cases that must give 9.5, 9.4, 12 and 10 mm and the faults that must be refused.
+layout: Gives the outside size and the position and size of nine parts for a chosen gap and part heights. Thickness is the highest part top plus 1 mm.
+validate: Raises an error naming a part that is outside the border by less than 1.5 mm, too low or too high, or too close to another part. The charger and its port count as one board.
+run: Runs the three gap cases, four stress cases and three fault cases, and raises an error if any result is not as expected.
+export_scad: Writes an OpenSCAD file of the part boxes after validating them. It is a clearance model, not a drawing for making.
+# docs/research/toothlink/search.cpp
+> A fixed-seed random packing search in C++. It tries many shuffles of the part rectangles and keeps the smallest outer box where the USB, Bluetooth and switch parts touch the right edge. Its output is the saved file search-results.txt.
+inventory: Gives the list of parts for a case. The first five cases use different groupings of speaker, amplifier, receiver and piezo; the revised set has five parts.
+accessible: True if the USB, Bluetooth or switch part sits on the edge it must touch.
+search: Runs the given number of random trials for one case and gap, and prints the smallest complete layout found; throws an error if no trial was complete.
+main: Runs the three groups (60,000, 300,000 and 200,000 trials) with seed 13 and prints 38 lines.

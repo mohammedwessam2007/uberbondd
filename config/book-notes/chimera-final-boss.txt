@@ -1,0 +1,295 @@
+# chess/final-boss/engine/chimera.py
+> The whole chess style engine in one file. Stockfish proposes moves and their scores; this file adds style scores, safety rules, learning, a match runner, a game reviewer and the self-tests.
+
+# chess/final-boss/engine/chimera_original.py
+> The older copy of the engine, as it was received. It is kept for comparison; the newest profile (Final Boss) is in chimera.py.
+
+# *
+clamp_cp: Takes a score in centipawns (1/100 of a pawn) and limits it to between -10000 and +10000.
+parse_genome: Takes a text like "tal=2,shirov=1" and returns each of the six style names with a share; the shares add up to 1, and unknown names are ignored.
+rel_rank: Returns the row of a square counted from one player's own side (0 is that player's first row).
+wing: Takes a column number and says queenside (a to c), centre (d and e) or kingside (f to h).
+ring: Returns the squares that touch one side's king.
+ring_attackers: Counts all attacks by one side on the squares around the other king; a square attacked twice counts twice.
+cross_fire: Counts squares around the enemy king that are attacked by two or more pieces.
+with_turn: Returns a copy of the board where it is the chosen side's turn, so that side's moves can be counted.
+legal_count: Counts the moves one side would have if it were its turn (roughly, when that side is in check).
+mobility: Counts the moves of one side's pieces, leaving out pawns and the king.
+king_escapes: Counts the legal moves of one side's king.
+pinned: Counts one side's pieces that cannot move because moving them would expose the king.
+material: Adds up one side's pieces (pawn 1, knight and bishop 3, rook 5, queen 9).
+non_pawn_material: The same total as material but without pawns.
+_pos_key: Makes a short text key for a position (pieces, turn, castling rights, en passant) used to recognise it again.
+file_state: Says whether a column is open (no pawns), half open (no own pawns) or closed for one side.
+skewer_from: True when a bishop, rook or queen on this square attacks a rook, queen or king that has a less valuable piece (not a pawn) behind it.
+heavy_stack: True when a side has a queen and a rook, or three rooks and queens, on one column.
+no_luft: True when a king on its first row has no safe empty square to step forward to (risk of a back-rank mate).
+mate_kind: Takes a mating move and names the kind of mate (castling, en passant, smothered, Anastasia, Boden, epaulette, opera, Greco, Lolli and others) by testing the shapes in that order; the first match wins.
+previous_own_sac: True when this side's previous move gave up at least 2 points of material.
+_pawn_files: Returns the column numbers of one side's pawns, sorted.
+_islands_and_doubles: Counts pawn weakness as doubled pawns plus separate pawn groups.
+_en_prise: Lists one side's pieces that are attacked and either undefended or attacked by something cheaper.
+_locked_centre: True when at least two white centre-file pawns are blocked head on by black pawns.
+_more_motifs: Adds the second half of the style features to the dictionary for one move (squeeze, pawn offers, wedges, rook lift, dead-draw risk, broken principles, "natural" and "computer" moves and others).
+heavy_mob: Counts the moves of the enemy's rooks and queens.
+artist_score: Multiplies every found feature by its weight and adds them, leaving out the few fixed-size terms; this is the style score of a move.
+_closed: True when both sides still have a pawn on that column.
+StyleProfile: A read-only bundle of all style settings (term weights, mate bonuses, config switches); presets make a new copy instead of changing the old one.
+build: Takes plain dictionaries and freezes them into a new StyleProfile.
+has: True when a named preset (trojan, finalboss and so on) is already applied to this profile.
+layer: Returns the record of the values a preset replaced, so they can be restored.
+terms_wp: Returns every term weight converted from centipawns to winning-chance points (100 centipawns = 8 points).
+mate_bonus_wp: Returns the mate bonuses converted the same way.
+_push: Returns a new profile with a preset added and the old values remembered.
+_pop: Returns a new profile with that preset's record removed and the given fields restored.
+with_field: Returns a copy of the profile with one setting changed.
+without_field: Returns a copy of the profile with one setting deleted.
+with_trojan: Turns on the Trojan preset: very strong ban on queen trades, double weight for traps, bigger pretty-mate bonus, blind-spot search on, accuracy target 82 to 87.
+without_trojan: Restores the values that Trojan had replaced.
+with_finalboss: Turns on Trojan if needed, multiplies the king-attack and sacrifice weights, sets the boss switch and raises the sacrifice limit from 3 to 10 a game.
+without_finalboss: Removes the Final Boss changes, and also removes Trojan if Final Boss had switched it on.
+with_immortal: Turns on the Immortal switch: very high weights for several hanging pieces and discovered captures, big bonus for unusual mates, sacrifice limit 10.
+without_immortal: Restores the values that Immortal had replaced.
+with_berserk: Applies the fixed Berserk table of weights and settings on top of the current profile.
+without_berserk: Restores the values that Berserk had replaced.
+with_master2500: Turns on the master2500 decision rule (random choice among near-best moves with safety limits).
+without_master2500: Puts the master2500 switch back to its earlier value.
+active_style: Returns the profile that is in use now (one global slot for the whole program).
+activate_style: Makes the given profile the one in use, and refuses anything that is not a StyleProfile.
+_m: Returns the current profile's dictionary that this read-through view points to.
+get: Reads one setting from the active profile, with a default when it is missing.
+copy: Returns an ordinary editable copy of the active profile's dictionary.
+_v: Returns the current value of one number knob from the active profile.
+even_trade: True when a move captures a piece of equal value (not a pawn) that can be taken back.
+repeats: True when the move brings back a position already seen.
+r6: Flags an even trade while CHIMERA is not yet 250 centipawns ahead, unless it is a recapture, a check or the only move.
+r10: Flags a move that loses more than 200 centipawns after ply 50 (a ply is one move by one side).
+r27: Flags a repetition while CHIMERA is more than 100 centipawns ahead.
+open_files_near_king: Counts the columns next to a king that have none of that side's pawns.
+committal: True when a move goes to the chosen wing, gives check or captures.
+leaves_en_prise: True when after the move one of our pieces worth 3 or more can be taken with profit.
+event_eligible: Says whether a candidate move can satisfy one of the five "must happen once" events (committal move, sacrifice, hanging piece, deliberate error of 100 to 180 centipawns, or a loss of 150 or more).
+top1_share: Returns the percentage of the last 20 own moves that were the engine's first choice, or nothing below 10 samples.
+event_allowed: True only when the gap between the top seed and our rating is more than 150 points.
+kind: Small helper inside drop_used_mates: names the mate a move gives, or nothing when it does not mate.
+master_contempt: Returns how much a draw is worth (in centipawns) in master2500 mode: -65 early, -140 from ply 70.
+Chimera: The engine object: it holds the options, the memory file, the backend Stockfish process and all per-game counters, and chooses moves.
+rule_on: True unless that numbered rule was switched off because it never fired in the last 10 games.
+start: Launches the backend chess engine once, and stops with an error when none is installed.
+_configure_backend: Passes Threads, Hash and the endgame-table path to the backend, ignoring any it refuses.
+stop: Closes the backend engine.
+set_option: Sets one option by name (case does not matter); Profile, Trojan and Immortal also switch the matching preset on or off; unknown names are ignored.
+update_plan: From ply 10, picks the wing to attack: the side of the enemy king, or with a central king the side where we have more pawns.
+book_move: Returns an opening move from the preset's own list of odd openings when the game still follows one of its lines; lines used before become less likely.
+tablebase_move: With endgame tables and at most 7 pieces, returns the move with the best proven result, otherwise nothing.
+_score: Returns one engine line's score in whole centipawns from our side.
+knobs: Turns Discipline (0 to 100) into five settings: how much score to risk, how often to speculate, how low it may go, how deep to double-check and the accuracy target.
+reply_probs: Returns how likely each opponent reply is, from the Maia-2 human model when installed, otherwise from a simple guess (captures, checks and good moves are likelier).
+verify: The Skeptic's second look: plays the move on a copy and lets the backend search the position again, returning the new score from our side.
+phase: Says "explosion" (attack) when enough pieces already hit the enemy king area or the game has gone flat under some pressure, otherwise "prison" (squeeze).
+phase_weights: Builds the weight of every style term for this move from the fixed profile mix, game phase, random game personality, user options, what won before and the specialty.
+_decide_inner: Chooses one move: endgame table, then opening list, then one engine search, safety vetoes, a style score for every candidate, and a deeper check of the best-ranked ones.
+_boss_report: Copies the chosen move's Final Boss score into the report.
+_utility: Packs a move's total score and its named parts into the report.
+load_memory: Reads the learning memory from a JSON file, or starts an empty one when the file is missing or broken.
+save_memory: Writes the learning memory to the file; a write error is silently ignored.
+_scaled: Multiplies a search limit's time or node count by a factor; a depth limit is instead raised by 2 whatever the factor.
+detect_clip: Gives a move a star rating and a title when it is worth showing (swindle, bait, special mate, sacrifice and so on).
+write_clips: Appends those highlight positions to a PGN file (the standard chess game text format).
+budget: Turns the clock or the fixed limit from the chess program into a main search limit (35% of the move time) and a smaller checking limit.
+_result_for: Returns 1, 0.5 or 0 for CHIMERA when the game is over, otherwise nothing.
+uci_loop: Speaks UCI, the standard text language of chess engines: lists options, takes positions and clocks, and answers with a move.
+say: Writes one line to the chess program and sends it at once.
+win_percent: Turns a centipawn score into a winning chance from 0 to 100 with the Lichess formula.
+top2: Inside the game review: returns the best score, the second best score and the best move of a position.
+_mean1: Returns the average rounded to one decimal, or nothing for an empty list.
+_entropy_bits: Measures how mixed a set of counts is, in bits (0 means always the same thing).
+review_pgn: Reviews every game in a PGN file and prints accuracy and move labels for both sides.
+theory: Gives the Maia opponent's opening move: one of the backend's top 3 moves within 30 centipawns, for the first 20 plies.
+play: Returns the Maia opponent's move: opening theory first, then a move drawn at random in proportion to Maia-2's probabilities.
+quit: Closes the opponent's opening engine.
+performance: Estimates a rating from the opponent's rating and our score (score limited to 3% to 97%).
+_m: Test helper: sets up a position and returns the style features of one move.
+_test_motifs: Checks a long table of positions: each listed style feature must be detected, and a few must not be.
+_test_named_mates: Checks that smothered mate, silent executioner and castling mate are named correctly.
+_test_mate_bonus_table: Checks every mate name has a bonus, and that an underpromotion mate gets its bonus.
+_test_double_check: Despite the name, checks three moves are marked as discovered attacks.
+_test_draw_contempt: Checks a repeating move is marked "refuse the draw" at a level score and "rescue" when lost.
+_test_codex_coverage: Checks every chess idea number in the founder's list has a term or is handled by the decision code.
+_test_recklessness: Checks that Recklessness 0 plays the engine's move and 300 plays the sacrifice.
+_test_floor_keeps_game_alive: Checks a sacrifice that drops to -200 is refused and one at -100 is played.
+_test_phases: Checks quiet positions give "prison", attacking ones give "explosion", and the weights differ accordingly.
+_repetition_board: Test helper: a position where one rook move would repeat for the third time.
+_test_no_draw_veto: Checks the engine avoids a repetition draw, except when every other move loses under the hard rules.
+_test_draw_killers: Checks the dead-draw, pawn-trading and fifty-move features appear.
+_test_tal_speculation: Checks a doubtful sacrifice is played only in attack phase and only within the loss limits.
+_test_phase_genome: Checks each phase puts weight on its own style terms.
+_test_novelty: Checks a motif not yet used this game earns a novelty mark.
+_test_clips: Checks highlight detection and that the written PGN file reads back as a mate.
+ctx: The inner context manager of _with: sets config values for a test and restores them after.
+_test_defaults_v18: Checks the default switches and that a clock under 15 seconds gives a shallow search.
+_book_on: Wraps a test so that new engines have the opening book on.
+run: The wrapped test that _book_on returns (in diag_violence.py and gain_sweep.py it is the loop that runs the positions).
+_test_balls: Checks the Balls option raises sacrifice weights and that a sacrifice proven to mate is played.
+_test_imagination: Checks a sacrifice missing from the engine's list is found, checked and played.
+_test_accuracy_controller: Checks the accuracy formula and that the style drive rises or falls with recent accuracy.
+_test_human_mind: Checks captures count as natural, a pointless king step as a computer move, and follow-through is seen.
+_test_mood: Checks score history gives the moods momentum, swindle and calm.
+_test_heresy: Checks broken opening principles are named and that Heresy 0 removes their weight.
+_test_inventor: Checks an "inventing" game skips the opening book.
+_test_last_stand: Checks behaviour when lost: which sacrifices are still allowed, and the swindle highlight.
+_test_draw_gap: Checks a draw is refused at -200 and taken as a rescue at -350.
+_test_dead_draw_and_shuffle: Checks dead draws are recognised and a piece going straight back is marked as a shuffle.
+analyse: Stands in for the chess backend in tests: returns made-up scores (or, in the history patches, fixed boss scores).
+_test_bait: Checks a hanging piece that is dangerous to take is detected, using a fake backend.
+_test_troll_openings: Checks the joke openings are legal and that TrollRate 100 picks only them.
+_test_traps: Checks every trap line is legal and that the trap's winning move is played from the list.
+_test_magic: Checks a position where only a quiet reply holds is detected, using a fake backend.
+_test_chameleon: Checks each game gets a different random personality that changes the weights.
+_test_no_favourite_moves: Checks that with high randomness different seeds choose different moves.
+_test_anti_prep_memory: Checks a move already played in a position is avoided the next time.
+_test_patterns: Checks the predictability report counts games and first-move variety.
+_test_discipline: Checks the Discipline setting, its saved calibration and the performance formula.
+_test_hunger: Checks a long run of quiet moves makes a sacrifice preferred, and the counters reset.
+_test_accuracy_pull: Checks the style drive at high and at target accuracy.
+_test_executioner: Checks that when winning, a flashy move that loses the win is rejected.
+_test_classify_move: Checks the move labels from brilliant to blunder.
+_test_pressure: Checks trap density and only-move features from a fake set of replies.
+_test_anti_theory: Checks the engine leaves the main line early when an almost equal move exists.
+_test_review_live: With Stockfish installed, checks the review calls a known blunder and mate correctly.
+_test_entropy: Checks the measure of how many good choices exist.
+_test_learning: Checks learned weight multipliers stay between 0.7 and 1.5.
+_test_loose_pieces: Checks an undefended piece is counted.
+_test_genome: Checks that the six style mixes change the weights as expected.
+_fake_engine: Test helper: an engine object with a fake backend and every random or external feature off.
+_test_skeptic: Checks a sacrifice that fails the deeper check is rejected and one that passes is played.
+_test_autobiographer: Checks a move refuted earlier in the game is not tried again.
+_test_whiplash_limiter: Checks a move losing too much is not played.
+_test_only_move: Checks the only good defence is played without style, and that the switch can turn this off.
+_test_architect: Checks the attack plan points to the king's side of the board.
+_test_book: Checks the engine follows one of its opening lines.
+_test_repertoire: Checks every opening line is legal and uniquely named, and BookChaos off removes the chaos lines.
+_test_book_skeptic: Checks a book line that has turned bad is abandoned.
+_test_uci: With Stockfish installed, runs a short session through the chess program protocol and checks the moves are legal.
+_test_game_accuracy: Checks one bad move pulls the game accuracy well below the plain average.
+_test_behind_cap: Checks the loss allowed when behind is under 300 centipawns.
+_test_rule_no_trade_crowded: Checks the anti-trade features at level, ahead and winning scores.
+_test_rule_blind_side: Checks a move toward the wing where the opponent has no army is marked.
+_test_rule_tidy: Checks a capture that would tidy their awkward piece is marked.
+_test_rule_draw_hunter: Checks a shuffling opponent switches on the draw-hunting weights.
+_test_rule_clock_escalate_urgency: Checks weights change with opponent's low clock, a forcing streak, a late game and a long wait for bait.
+_test_b1_stakes: Checks quiet positions allow a big loss and sharp ones only a small loss.
+_test_b2_specialty: Checks the per-game specialty is kept all game and doubles its own weight.
+_test_b3_hole: Checks each profile has one fixed weakness that triggers in the right positions.
+_test_b4_continuation: Checks a small worsening is accepted only if it continues the previous idea.
+_test_b5_cooldown: Checks a recently used motif is halved for three plies.
+_test_b6_timing: Checks the fake thinking times: recapture quick, engine move slower, one long think per game.
+_test_b7_point_of_no_return: Checks that after the threshold, pulling pieces off the attacking wing is penalised.
+_test_b8_no_undoing: Checks repairing the opponent's broken pawns is penalised once CHIMERA has broken them.
+_test_b9_mate_variety: Checks a mate pattern just used is suppressed for the next games.
+_test_b10_draws: Checks when a draw is acceptable before and after ply 60.
+_test_b11_co_author: Checks the feature for positions where the opponent must find the only good reply.
+_row: Test helper: one candidate move in the engine's internal tuple form.
+_test_r4_top1_band: Checks the band that controls how often the engine's best move is played.
+_test_r5_fired_twice: Checks a motif already used twice gets zero weight.
+_test_r6_trade_floor: Runs the trade rule test with the hard filter on.
+_test_r6_trade_floor_body: Checks even trades are dropped when only slightly ahead.
+_test_r8_forced_error: Checks the loss range and ply window of the deliberate error event.
+_test_r10_late_loss: Runs the late-loss test with the hard filter on.
+_test_r10_late_loss_body: Checks large losses are removed late in the game.
+_test_r13_margin_streak: Checks a third zero-loss move in a row is blocked when there is an alternative.
+_test_r15_threshold_one_noncommittal: Checks only one non-committal move survives at the threshold.
+_test_r16_mate_kind_once: Checks a mate pattern already delivered is not repeated if another move exists.
+_test_r17_first_eight: Checks the first eight plies of a recent game are not copied.
+_test_r18_sacrifice_event: Checks the forced-sacrifice event needs a sacrifice.
+_test_r19_underpromotion: Checks when a knight or rook promotion replaces a queen.
+_test_r21_150cp_event: Checks the forced event that needs a 150 centipawn loss.
+_test_r22_no_sub_second: Checks no fake thinking time under one second in the middle of the game.
+_test_r23_en_prise_two_moves: Checks leaving a piece hanging two moves running is counted.
+_test_r24_max_aggression: Checks the loss limit below -200 and above it.
+_test_r25_conversion: Checks a winning move must keep a threat.
+_test_r26_resign_floor: Checks when resigning would be allowed.
+_test_r27_repetition_filter: Runs the repetition test with the hard filter on.
+_test_r27_repetition_filter_body: Checks repeating moves are removed when clearly better.
+_test_r28_r29_profile_fixed: Checks specialty and weakness come from the profile and stay.
+_test_r30_dominant_archetype: Checks each profile has one dominant style mix.
+_test_r31_terms_mapped: Checks every style term is linked to a rule.
+_test_r32_no_mid_profile_change: Checks the style mix does not change between games.
+_test_r33_game_cap: Checks a profile stops at 90 games.
+_test_r34_target_elo: Checks the target rating is fixed when the profile starts.
+_test_r35_event_gap: Checks forced events need a 100 point rating gap.
+_test_r36_decision_log: Checks the decision log line has all its fields.
+_test_r38_first_five: Checks the report after five games.
+_test_r39_prune: Checks rules that never fire are switched off after ten games.
+_test_c1_stake_ceiling_both_ends: Checks the loss ceiling at its two ends.
+_test_c2_fourth_sacrifice: Checks limits on the fourth and fifth sacrifice.
+_test_c3_cum_cap_doubles: Checks the ceiling doubles after a large total loss.
+_test_c4_top1_force_and_suppress: Runs the same checks as the best-move band test.
+_test_c5_backpressure_after_20: Checks losing too often lowers the risk level.
+_test_c6_threshold_wing_alternates: Checks the attacking wing switches between games.
+_test_c7_specialty_deadline: Checks the penalty for not using the specialty early.
+_test_c8_event_precedence_quiet_line: Checks forced events fire in a fixed order, one per move.
+_test_c9_draw_cap: Checks too many draws switches on draw refusal.
+_test_s6_timing_profile: Checks the fake thinking times over a game look human.
+_test_governor: Checks deliberate accuracy spending: only when too accurate and still winning.
+_test_brain_fry: Checks the expected loss from the opponent's likely replies.
+_test_finisher_antidraw_unseen: Checks a won position is finished, dead draws avoided, and the rare-move score.
+_test_finisher_antidraw_unseen_on: Runs that check with the finisher switched on.
+_test_finisher_off_by_default: Checks the finisher switch works (it is on by default despite the name).
+_test_spend_calibration: Checks the engine learns how much of a planned loss really happens.
+_test_master_profile: Checks the guardrails and move picking of the master2500 profile.
+_test_family_calibration: Checks motif families used too much or too little are re-weighted.
+_test_special_underpromotion: Checks an underpromotion that avoids stalemate or forks is recognised.
+_test_anti_modern: Checks retreat features and that the mating finisher never drops the mate.
+_test_anti_modern_on: Runs that check with the finisher on.
+_test_relentless: Checks moves that make a threat are told apart from quiet ones.
+_test_finisher_no_repetition: Checks the finisher does not repeat a position.
+_test_finisher_no_repetition_on: Runs that check with the finisher on.
+_test_scramble_depth: Checks low clock time limits the search depth.
+_test_v19_style: Checks the soft filters report without removing moves, and opening moves are sampled safely.
+_test_bloodbath: Checks the violent shortlist and bonuses of the Bloodbath profile.
+_test_berserk_preset: Checks the berserk profile changes weights and restores them after.
+_test_immortal_preset: Checks the Immortal switch and that turning it off restores all values.
+_test_immortal_unleashed: Checks Immortal allows a big sacrifice when pieces aim at the king.
+_test_immortal_fixed: Checks Immortal's fixed bonuses for king walks and sacrifice chains.
+_test_immortal_mates: Checks Immortal rewards artistic mates and penalises plain ones.
+_test_immortal_hanging_pieces: Checks Immortal rewards leaving several pieces hanging.
+_test_immortal_book: Checks the Immortal openings are legal and are the ones chosen.
+_test_search_share: Checks how movetime is split between search and checking.
+_test_env_options: Checks the CHIMERA_OPTIONS environment variable is applied.
+_test_trojan_preset: Checks the Trojan switch changes its values and restores them.
+_test_trojan_book: Checks the Trojan openings are legal and used.
+_test_blindspot_verdict: Checks when a natural but losing reply counts as a trap.
+_test_blind_spot_engine: Checks the trap is only used when our position stays sound.
+_test_trojan_guardrails: Checks a sacrifice losing more than 140 centipawns is refused.
+_test_trojan_mates_and_governor: Checks showpiece mates need a proven win, and spending needs a spectacle.
+_test_progress_rule: Checks that when winning, shuffling back and forth is replaced by progress.
+_test_artistic_finish_never_slows_the_mate: Checks style never chooses a slower mate.
+_test_trojan_is_the_shipped_default: Checks Trojan is on by default and can be switched off.
+_test_eval_root: Checks mate and centipawn scores are turned into the same winning-chance scale.
+_test_ply_cache: Checks one search per move is reused, but never across different game histories.
+_test_style_profile_immutable: Checks style profiles cannot be edited and combine and undo correctly.
+_test_progress_gate: Checks the progress rule is only active in simplified positions.
+_test_draw_veto_threshold: Checks the draw veto stands down when winning chance is under 45%.
+_test_finalboss_profile: Checks the Final Boss switch turns on Trojan too and is fully undone.
+_test_finalboss_violence_and_guardrails: Checks Final Boss prefers the violent move when it is nearly as good.
+_test_finalboss_pipeline: Checks the whole Final Boss choice with a fake backend, including the quiet fallback.
+_test_finalboss_practical_gate: Checks a sacrifice the engine dislikes passes only if likely human replies keep us fine.
+_test_finalboss_only_move_uses_engine_ranking: Checks the violent shortlist does not create a false "only move".
+run_tests: Runs every test in the list, prints ok or FAIL, and returns whether all passed.
+counted: Wraps the backend's analyse call so bench_calls.py can count how many searches one move needs.
+_decide: Chooses the move and returns it with a report. In the original file this is the whole decision (book, search, style, checks); in the new file that body moved to _decide_inner.
+_bs_engine: Test helper: a CHIMERA engine whose backend is the fake blind-spot backend with fixed replies.
+_CountingBackend: Fake backend that counts its calls, used to test the per-move search cache.
+vperc: In diag_violence.py: the average rank of the chosen move's violence among all legal moves.
+excess: In diag_violence.py: how much more violent the chosen moves are than the average sound move, plus the count of even trades.
+once: Patch-script helper: replaces one piece of text in the engine source, and stops if it is not found exactly once.
+region: Patch-script helper: replaces everything from one marker line up to another with new text.
+lichess_wp: Turns centipawns into winning chance (0 to 100) with the Lichess sigmoid.
+boss_utility: Final Boss score of one move: violence, Bloodbath bonuses, sacrifice and storm bonuses, minus penalties such as offering a queen trade.
+boss_carnage: Plays a short 2-ply continuation of a move and scores how much fighting it leads to.
+apply_master2500: Switches the master2500 style profile on or off.
+bloodbath_bonus: Adds Bloodbath points for flank pawn storms, king marches, open files at their king and similar, and subtracts for trades and retreats.
+find: In report.py: locates a result file by name under results/.
+acc: In report.py: reads one match log and returns score, accuracy, sacrifice average, gate count and blunders.
+style: In report.py: reads the game file and returns shares of checks, king moves and flank pawn moves, and games with a queen trade.

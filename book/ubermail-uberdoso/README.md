@@ -10,11 +10,11 @@ Owning the mail system removes a monthly bill per mailbox and one point of failu
 
 ## How it works
 
-`uberdoso-kernel.mjs` plans the domains, chooses a sender and rests one that is in trouble. `uberdoso-activation.mjs` pins the version of Postal, the open mail server it would use. `ubersmtp-submission-adapter.mjs` sends through SMTP with a clear list of failures. `ubermail-agent-api.mjs` gives an agent an inbox.
+`uberdoso-kernel.mjs` plans the domains, chooses a sender and rests one that is in trouble. `uberdoso-activation.mjs` pins the version of Postal, the open mail server it would use. `ubersmtp-submission-adapter.mjs` sends through SMTP with a clear list of failures; the normal send path calls it for bought mailboxes, but is refused before the connection today. `ubermail-agent-api.mjs` describes an agent inbox; as wired in the server it can neither send nor receive.
 
 ## What is true today
 
-The code is tested. No own mail server is running, because that needs a rented machine, a clean address and weeks of care.
+The code is tested. No own mail server is running, because that needs a rented machine, a clean address and weeks of care. [The deep page](deep.md) shows which names are used and one bug in reading Maildoso status words.
 
 ## What is left
 
@@ -28,12 +28,13 @@ Do not do this for the first customer. Renting is cheaper until you send a lot. 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.6k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
+| [code-1.md](code-1.md) | every function explained | 6.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.8k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 53 functions and constants, 28 are explained in words, 24 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 53 functions and constants, 53 are explained in words.
 
 ## Connections
 

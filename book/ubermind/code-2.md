@@ -25,19 +25,19 @@ Python script building UberMind knowledge ZIP archives from tracked scoped sourc
 _136 lines_
 
 - When run: Uses hashlib, datetime.
-- `sha(b)` (line 19): sha
-- `data(path)` (line 20): data
-- `git_files(patterns)` (line 22): git files
-- `safe(p)` (line 26): safe
-- `put(z, members, name, body, source)` (line 31): put
-- `write_zip(label, add)` (line 40): Writes zip.
-- `add_repo(z, members, paths)` (line 55): Adds repo.
-- `add_canon(z, members)` (line 62): Adds canon.
-- `download_book(book)` (line 78): download book
-- `add_classics(z, members)` (line 92): Adds classics.
-- `add_doctrine(z, members)` (line 98): Adds doctrine.
-- `add_deep(z, members)` (line 105): Adds deep.
-- `verify_890()` (line 112): verify 890
+- `sha(b)` (line 19): Returns the SHA-256 fingerprint of some bytes.
+- `data(path)` (line 20): Reads one repository file as bytes.
+- `git_files(patterns)` (line 22): Lists the tracked repository files that match the given patterns.
+- `safe(p)` (line 26): Refuses archive names that look like secrets, logs, cookies or paths leading outside.
+- `put(z, members, name, body, source)` (line 31): Adds one file to a ZIP with a fixed date and records its size and fingerprint, refusing duplicate or unsafe names.
+- `write_zip(label, add)` (line 40): Builds one ZIP pack with a read-me, a rights note and a member list, then tests that it opens.
+- `add_repo(z, members, paths)` (line 55): Adds the listed repository files to a pack, skipping unsafe names, links and missing files.
+- `add_canon(z, members)` (line 62): Puts the main rule documents and the 890 idea sources into the first pack.
+- `download_book(book)` (line 78): Downloads one book from Project Gutenberg (or uses the cached copy) and fails if the text is not complete.
+- `add_classics(z, members)` (line 92): Puts the listed public-domain books into the second pack.
+- `add_doctrine(z, members)` (line 98): Puts the Omega documents, their code, tests and skills into the third pack.
+- `add_deep(z, members)` (line 105): Puts tracked documents, research files and settings into the fourth pack.
+- `verify_890()` (line 112): Stops the build unless the original 890-idea transcript has its known fingerprint and the ten parts hold ideas 1 to 890 in order.
 
 ## [`scripts/build-ubermind-library-index.py`](../../scripts/build-ubermind-library-index.py)
 
@@ -66,7 +66,7 @@ UberMind for the AI apps on your phone: a small set of files you upload once to 
 _98 lines · runs from a command · tested by ubermind-ai-pack.test.mjs_
 
 - `INSTRUCTION_LIMIT` (line 18) = 8000.
-- `concatFolders(vault, folders, title)` (line 26): _Gives back:_ text, files. _Touches:_ files (reads).
+- `concatFolders(vault, folders, title)` (line 26): Joins all notes of the chosen vault folders into one long document, without their header blocks. _Gives back:_ text, files. _Touches:_ files (reads).
 - `routerTable()` (line 36): Router table (8 lines, pure calculation).
 - `instructions()` (line 45): Instructions (30 lines, pure calculation).
 - `buildPack(vault, out)` (line 76): Builds pack. _Touches:_ files (writes).
@@ -98,7 +98,7 @@ Doctor for conditional agent optimizer (Omega16). **For:** Checks Omega16 optimi
 _43 lines · runs from a command_
 
 - `UBERMIND_OMEGA16_DOCTOR` (line 8) = "uberbond.ubermind.event-gated-quality-cost-doctor.v1".
-- `uberMindOmega16ConditionalDoctor()` (line 9): _Answers:_ MODELED_AGENT_PROBABILITIES_NOT_MEASURED_QUALITY_OR_PRO_USAGE. _Uses:_ calculate.
+- `uberMindOmega16ConditionalDoctor()` (line 9): Prints modeled cost cases for calling helper agents only when needed; the probabilities are invented examples and say so. _Answers:_ MODELED_AGENT_PROBABILITIES_NOT_MEASURED_QUALITY_OR_PRO_USAGE. _Uses:_ calculate.
 
 ## [`scripts/ubermind-eval.mjs`](../../scripts/ubermind-eval.mjs)
 
@@ -133,7 +133,7 @@ _217 lines · runs from a command · tested by ubermind-mcp-server.test.mjs_
 - `decisionMarkdown(d)` (line 78): Markdown for Obsidian: one note per decision, links to vault notes by code.
 - `makeTools({ lib, ledgerPath, routesDir, obsidianDir, now })` (line 96): The tool implementations, over an injectable library/ledger store (tests use temp files). _Gives back:_ ubermind_route, ubermind_audit, ubermind_search, ubermind_get, ubermind_forecast, ubermind_outcome, ubermind_note, ubermind_brief, ubermind_decisions (+1 more). _Uses:_ buildProtocol, repairInstruction, retrieve, createDecision, recordAnswer, recordOutcome, setExpectation (+16 more). _Touches:_ files (writes).
 - `handleRpc(msg, impl)` (line 164): One JSON-RPC message -> response object, or null for notifications.
-- `makeMcpServer({ token, impl })` (line 187): Makes mcp server. _Reason codes and errors:_ UBERMIND_MCP_TOKEN must be at least 24 characters.
+- `makeMcpServer({ token, impl })` (line 187): Creates the web server for the UberMind connector, refusing a secret shorter than 24 characters and any request without that secret. _Reason codes and errors:_ UBERMIND_MCP_TOKEN must be at least 24 characters.
 - Inner helpers: `str`, `mirror`, `rpcResult`, `rpcError`, `sameSecret`.
 
 ## [`scripts/ubermind-omega42-agent-tree-console.mjs`](../../scripts/ubermind-omega42-agent-tree-console.mjs)
@@ -144,7 +144,7 @@ Offline operator console that runs fixed native W40/W41 tests on the checkout an
 
 _49 lines · runs from a command_
 
-- `buildOmega42LocalConsole({ contractPath, htmlPath })` (line 13): Builds omega42 local console. _Answers:_ LOCAL_NODE_CHILD_PROCESS. _Uses:_ compileOmega42AgentTree, renderOmega42AgentTreeHtml. _Touches:_ files (writes); another program.
+- `buildOmega42LocalConsole({ contractPath, htmlPath })` (line 13): Runs a fixed set of local tests for one task file and can write the result as an offline HTML page. _Answers:_ LOCAL_NODE_CHILD_PROCESS. _Uses:_ compileOmega42AgentTree, renderOmega42AgentTreeHtml. _Touches:_ files (writes); another program.
 - Inner helpers: `sha`.
 
 ## [`scripts/ubermind-public-issue-intake.mjs`](../../scripts/ubermind-public-issue-intake.mjs)
@@ -164,8 +164,8 @@ Parses top-level @path imports in CLAUDE.md and reports their source byte sizes,
 _56 lines · runs from a command · tested by ubermind-startup-context-audit.test.mjs_
 
 - `UBERMIND_CONTEXT_AUDIT_SCHEMA` (line 6) = "ubermind.context-direct-import-audit.v1".
-- `parseDirectClaudeImports(source)` (line 7): Parses direct claude imports. _Reason codes and errors:_ source string required.
-- `auditDirectClaudeImports({ repoRoot, read })` (line 17): _Answers:_ DIRECT_CLAUDE_IMPORT_BYTES_OBSERVED_NOT_PROVIDER_TOKENS. _Reason codes and errors:_ external-or-ambiguous-import-not-audited, import-path-escape-refused, repoRoot required, max-direct-import-count-exceeded.
+- `parseDirectClaudeImports(source)` (line 7): Returns the file paths that CLAUDE.md includes with lines beginning with the at sign. _Reason codes and errors:_ source string required.
+- `auditDirectClaudeImports({ repoRoot, read })` (line 17): Adds up the byte size and fingerprint of each included file, refusing paths outside the repository; it counts bytes, not tokens. _Answers:_ DIRECT_CLAUDE_IMPORT_BYTES_OBSERVED_NOT_PROVIDER_TOKENS. _Reason codes and errors:_ external-or-ambiguous-import-not-audited, import-path-escape-refused, repoRoot required, max-direct-import-count-exceeded.
 - Inner helpers: `hash`.
 
 ## [`scripts/ubermind-strategy-brief.mjs`](../../scripts/ubermind-strategy-brief.mjs)
@@ -194,8 +194,8 @@ Samples routes from the W40 evidence-first task compiler and evaluates contract 
 _43 lines · runs from a command_
 
 - `W40_ROUTE_DOCTOR` (line 6) = "uberbond.ubermind.w40.offline-route-doctor.v1".
-- `sampleUberMindW40Routes()` (line 18): _Answers:_ SOURCE_FREE_ROUTING_DEMONSTRATION. _Uses:_ compileUberMindTaskRoute.
-- `evaluateUberMindW40ContractFile(filepath)` (line 23): Judges uber mind w40 contract file. _Answers:_ OFFLINE_ROUTING_PROPOSAL. _Reason codes and errors:_ CONTRACT_FILE_REQUIRED, CONTRACT_FILE_TOO_LARGE. _Uses:_ compileUberMindTaskRoute. _Touches:_ files (reads).
+- `sampleUberMindW40Routes()` (line 18): Shows which model route the planner proposes for six made-up tasks. _Answers:_ SOURCE_FREE_ROUTING_DEMONSTRATION. _Uses:_ compileUberMindTaskRoute.
+- `evaluateUberMindW40ContractFile(filepath)` (line 23): Reads one task file (at most 64 KB) and prints the proposed route, trusting none of its claims. _Answers:_ OFFLINE_ROUTING_PROPOSAL. _Reason codes and errors:_ CONTRACT_FILE_REQUIRED, CONTRACT_FILE_TOO_LARGE. _Uses:_ compileUberMindTaskRoute. _Touches:_ files (reads).
 - Inner helpers: `testDigest`, `base`.
 
 ## [`scripts/ubermind-w41-proof-route-doctor.mjs`](../../scripts/ubermind-w41-proof-route-doctor.mjs)
@@ -205,7 +205,7 @@ Runs an illustrative W41 proof-constrained route auction across task kinds such 
 _44 lines · runs from a command_
 
 - `W41_DOCTOR_SCHEMA` (line 5) = "uberbond.ubermind.w41.price-doctor.v1".
-- `uberMindW41IllustrativeAuction()` (line 23): _Answers:_ SYNTHETIC_SCENARIO_QUALITY_EVIDENCE_FABRICATED_FOR_ARITHMETIC_ONLY. _Uses:_ auctionUberMindW41.
+- `uberMindW41IllustrativeAuction()` (line 23): Runs the cost auction on an invented workload with invented quality receipts, only to show the arithmetic. _Answers:_ SYNTHETIC_SCENARIO_QUALITY_EVIDENCE_FABRICATED_FOR_ARITHMETIC_ONLY. _Uses:_ auctionUberMindW41.
 - Inner helpers: `model`, `unit`, `alt`.
 
 ## [`scripts/verify-ubermind-archives.py`](../../scripts/verify-ubermind-archives.py)
@@ -216,8 +216,8 @@ Offline Python validator of the four UberMind grand-library ZIPs, testing integr
 
 _43 lines_
 
-- `hash_bytes(x)` (line 7): hash bytes
-- `validate(path)` (line 8): validate
+- `hash_bytes(x)` (line 7): Returns the SHA-256 fingerprint of some bytes.
+- `validate(path)` (line 8): Opens one ZIP pack and checks names, sizes, fingerprints and, for some packs, the 890 ideas or the eleven books.
 
 ## [`.github/workflows/ubermind-grand-library-build.yml`](../../.github/workflows/ubermind-grand-library-build.yml)
 

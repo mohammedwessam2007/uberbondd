@@ -13,8 +13,8 @@ _139 lines · runs in the server or worker · tested by connectome-autopoiesis.t
 - `CONNECTOME_AUTOPOIESIS_VERSION` (line 5) = "uberbond.connectome-autopoiesis.v1".
 - `CONNECTOME_SYNERGY_CONTRACTS` (line 8) is a list of 21.
 - `shortestConnectomePath({ graph, from, to, maxDepth })` (line 43): Shortest connectome path (19 lines, pure calculation).
-- `auditUberBondConnectome({ graph, synergyContracts })` (line 65): _Answers:_ CONNECTOME_INTEGRATION_DEBT, MISSING_ORGAN, DISCONNECTED_SYNERGY, INDIRECT_SYNERGY, UNREACHABLE_FROM_WORLD, NO_LEARNING_RETURN, CONNECTOME_SYNERGY_CONTRACTS_SATISFIED. _Reason codes and errors:_ valid-cognitive-graph-required. _Uses:_ reachableNodes.
-- `compileConnectomeAutopoiesis({ graph, evidenceRefs })` (line 95): Builds connectome autopoiesis. _Answers:_ CONNECTOME_SYNERGY_CONTRACTS_SATISFIED, CONNECTOME_NO_FEATURE_REQUIRED, CONNECTOME_FEATURE_HYPOTHESIS_READY, INTERNAL_SOURCE, CONNECTOME_GAP, INTEGRATION_FEATURE_CANDIDATE, RESEARCH_ASSET.
+- `auditUberBondConnectome({ graph, synergyContracts })` (line 65): Checks the system map for required direct links, parts the world cannot reach and parts that feed nothing back. _Answers:_ CONNECTOME_INTEGRATION_DEBT, MISSING_ORGAN, DISCONNECTED_SYNERGY, INDIRECT_SYNERGY, UNREACHABLE_FROM_WORLD, NO_LEARNING_RETURN, CONNECTOME_SYNERGY_CONTRACTS_SATISFIED. _Reason codes and errors:_ valid-cognitive-graph-required. _Uses:_ reachableNodes.
+- `compileConnectomeAutopoiesis({ graph, evidenceRefs })` (line 95): Turns the first gap into one proposed bridge, or says none is needed; it edits nothing. _Answers:_ CONNECTOME_SYNERGY_CONTRACTS_SATISFIED, CONNECTOME_NO_FEATURE_REQUIRED, CONNECTOME_FEATURE_HYPOTHESIS_READY, INTERNAL_SOURCE, CONNECTOME_GAP, INTEGRATION_FEATURE_CANDIDATE, RESEARCH_ASSET.
 - Inner helpers: `text`, `digest`, `envelope`, `fail`, `adjacency`, `directEdge`.
 
 ## [`src/frontier-intelligence-neural-bridge.mjs`](../../src/frontier-intelligence-neural-bridge.mjs)
@@ -24,8 +24,8 @@ Converts frontier intelligence records into neural exocortex references and sele
 _52 lines · nothing starts it yet · tested by frontier-intelligence-neural-bridge.test.mjs_
 
 - `FRONTIER_NEURAL_BRIDGE_VERSION` (line 4) = "uberbond.frontier-neural-bridge.v1".
-- `frontierRecordsToNeuralReferences(records)` (line 6): _Answers:_ ALLOW_EVIDENCE, FRONTIER_INTELLIGENCE_REFERENCE, REFERENCE_ONLY.
-- `selectFrontierCapabilityGenomeBackedCortex({ mission, frontierRecords, canonicalCapabilities, securityEvidenceByCapability, benchmarkEvidenceByCapability, authorizedPermissions, limit })` (line 26): Picks frontier capability genome backed cortex. _Gives back:_ bridgeVersion, frontierReferenceCount, truthBoundary. _Uses:_ selectCapabilityGenomeBackedNeuralCortex.
+- `frontierRecordsToNeuralReferences(records)` (line 6): Turns allowed frontier research records into reference-only entries. _Answers:_ ALLOW_EVIDENCE, FRONTIER_INTELLIGENCE_REFERENCE, REFERENCE_ONLY.
+- `selectFrontierCapabilityGenomeBackedCortex({ mission, frontierRecords, canonicalCapabilities, securityEvidenceByCapability, benchmarkEvidenceByCapability, authorizedPermissions, limit })` (line 26): Runs the approved-capability selection over those entries. _Gives back:_ bridgeVersion, frontierReferenceCount, truthBoundary. _Uses:_ selectCapabilityGenomeBackedNeuralCortex.
 
 ## [`ops/sovereign/install-neural-exocortex-harvester.sh`](../../ops/sovereign/install-neural-exocortex-harvester.sh)
 
@@ -42,8 +42,8 @@ Compiles neural capability acquisition requests and selects a Capability-Genome-
 _135 lines · nothing starts it yet · tested by neural-exocortex-admission.test.mjs_
 
 - `NEURAL_EXOCORTEX_ADMISSION_VERSION` (line 6) = "uberbond.neural-exocortex-admission.v1".
-- `compileNeuralCapabilityAcquisitionRequest(reference)` (line 13): Builds neural capability acquisition request. _Answers:_ NEURAL_ACQUISITION_REQUEST_REJECTED, NEURAL_CAPABILITY_ACQUISITION_REQUIRED, APPROVED_OR_ACTIVE_CANONICAL_CAPABILITY. _Reason codes and errors:_ valid-neural-reference-required.
-- `selectCapabilityGenomeBackedNeuralCortex({ mission, neuralReferences, canonicalCapabilities, securityEvidenceByCapability, benchmarkEvidenceByCapability, authorizedPermissions, limit })` (line 53): Picks capability genome backed neural cortex. _Answers:_ NEURAL_CAPABILITY_GENOME_ROUTE_REJECTED, BENCHMARK_ELIGIBLE, CAPABILITY_GENOME_BACKED_NEURAL_CORTEX_SELECTED, CANONICAL_CAPABILITY_BODY_NOT_AVAILABLE, CAPABILITY_NOT_APPROVED, EXTERNAL_INVOCATION, CAPABILITY_GENOME_ADMISSION_NOT_ELIGIBLE (+4 more). _Reason codes and errors:_ mission-required. _Uses:_ normalizeCapability, admitCapability.
+- `compileNeuralCapabilityAcquisitionRequest(reference)` (line 13): Lists the evidence a found repository needs before it could be used. _Answers:_ NEURAL_ACQUISITION_REQUEST_REJECTED, NEURAL_CAPABILITY_ACQUISITION_REQUIRED, APPROVED_OR_ACTIVE_CANONICAL_CAPABILITY. _Reason codes and errors:_ valid-neural-reference-required.
+- `selectCapabilityGenomeBackedNeuralCortex({ mission, neuralReferences, canonicalCapabilities, securityEvidenceByCapability, benchmarkEvidenceByCapability, authorizedPermissions, limit })` (line 53): Chooses only approved capabilities with fresh security and benchmark proof, and explains each refusal. _Answers:_ NEURAL_CAPABILITY_GENOME_ROUTE_REJECTED, BENCHMARK_ELIGIBLE, CAPABILITY_GENOME_BACKED_NEURAL_CORTEX_SELECTED, CANONICAL_CAPABILITY_BODY_NOT_AVAILABLE, CAPABILITY_NOT_APPROVED, EXTERNAL_INVOCATION, CAPABILITY_GENOME_ADMISSION_NOT_ELIGIBLE (+4 more). _Reason codes and errors:_ mission-required. _Uses:_ normalizeCapability, admitCapability.
 - Inner helpers: `digest`, `clean`, `clamp`, `tokens`, `overlap`, `sourceUrlOf`, `referenceUrl`, `missionScore`.
 
 ## [`src/neural-exocortex-cognitive-binding.mjs`](../../src/neural-exocortex-cognitive-binding.mjs)
@@ -55,7 +55,7 @@ _41 lines · runs from a command · tested by neural-exocortex-genome.test.mjs_
 - `NEURAL_EXOCORTEX_COGNITIVE_BINDING_VERSION` (line 5) = "uberbond.neural-exocortex-cognitive-binding.v1".
 - `NEURAL_EXOCORTEX_NODE` (line 8) is a table: id, kind, label, truthClass.
 - `NEURAL_EXOCORTEX_EDGES` (line 9) is a list of 10.
-- `compileNeuralExocortexCognitiveGraph()` (line 22): Builds neural exocortex cognitive graph. _Answers:_ NEURAL_EXOCORTEX_BOUND_TO_WHOLE_BRAIN, NEURAL_EXOCORTEX_GRAPH_BINDING_INVALID. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity.
+- `compileNeuralExocortexCognitiveGraph()` (line 22): Adds the library as one node with its links to the system map and checks the map. _Answers:_ NEURAL_EXOCORTEX_BOUND_TO_WHOLE_BRAIN, NEURAL_EXOCORTEX_GRAPH_BINDING_INVALID. _Uses:_ compileUberBondCognitiveGraph, cognitiveGraphIntegrity.
 - Inner helpers: `hash`.
 
 ## [`src/neural-exocortex-genome.mjs`](../../src/neural-exocortex-genome.mjs)
@@ -68,13 +68,13 @@ _172 lines · runs from a command · tested by neural-exocortex-admission.test.m
 - `NEURAL_EXOCORTEX_SCHEMA` (line 10) = "uberbond.neural-exocortex-capability.v1".
 - `FINAL_NEURAL_CAPABILITY_TARGET` (line 11) is worked out when the module loads.
 - `ACTIVE_NEURAL_CORTEX_MAX` (line 12) is worked out when the module loads.
-- `neuralCapabilityPrior(record, { now })` (line 54): _Answers:_ DISCOVERY_PRIOR_NOT_BENCHMARK_NOT_ASI_PROOF. _Uses:_ scoreNeuralRepository.
-- `normalizeNeuralCapabilityObservation(observation, { observedAt })` (line 64): Cleans and checks neural capability observation. _Answers:_ NEURAL_CAPABILITY_OBSERVATION_REJECTED, NEURAL_CAPABILITY_DISCOVERY_RECORD_NORMALIZED, MEASURED_PUBLIC_GITHUB_DISCOVERY_CLAIM, RESEARCH_ASSET, UNTRUSTED_DISCOVERY_CAPABILITY_CLAIM. _Reason codes and errors:_ public-repository-identity-required, neural-family-required, public-github-source-required, private-repository-not-eligible, valid-observed-at-required.
+- `neuralCapabilityPrior(record, { now })` (line 54): Guesses a record's usefulness from repository signals, family, wording and repeat sightings. _Answers:_ DISCOVERY_PRIOR_NOT_BENCHMARK_NOT_ASI_PROOF. _Uses:_ scoreNeuralRepository.
+- `normalizeNeuralCapabilityObservation(observation, { observedAt })` (line 64): Turns one public repository result into an untrusted record with no rights. _Answers:_ NEURAL_CAPABILITY_OBSERVATION_REJECTED, NEURAL_CAPABILITY_DISCOVERY_RECORD_NORMALIZED, MEASURED_PUBLIC_GITHUB_DISCOVERY_CLAIM, RESEARCH_ASSET, UNTRUSTED_DISCOVERY_CAPABILITY_CLAIM. _Reason codes and errors:_ public-repository-identity-required, neural-family-required, public-github-source-required, private-repository-not-eligible, valid-observed-at-required.
 - `mergeNeuralCapabilityRecords(a, b)` (line 102): Merges neural capability records.
-- `buildNeuralExocortexCorpus({ observations, capabilityRecords, target })` (line 127): Builds neural exocortex corpus. _Answers:_ NEURAL_EXOCORTEX_ONE_MILLION_FINAL_LIBRARY_READY, NEURAL_EXOCORTEX_FINAL_LIBRARY_ACCUMULATING.
-- `retrieveNeuralReferenceBundle({ mission, capabilities, limit })` (line 143): _Answers:_ NEURAL_REFERENCE_RETRIEVAL_REJECTED, NEURAL_REFERENCE_BUNDLE_RETRIEVED. _Reason codes and errors:_ mission-required.
-- `selectActiveNeuralCortex({ mission, capabilities, limit })` (line 152): Picks active neural cortex. _Answers:_ ACTIVE_NEURAL_CORTEX_REJECTED. _Reason codes and errors:_ mission-required.
-- `neuralExocortexProgress(corpus)` (line 168): _Answers:_ ONE_MILLION_FINAL_NEURAL_LIBRARY_COMPLETE, ONE_MILLION_FINAL_NEURAL_LIBRARY_ACCUMULATING.
+- `buildNeuralExocortexCorpus({ observations, capabilityRecords, target })` (line 127): Merges records by identity and keeps the best up to the target, protecting each family. _Answers:_ NEURAL_EXOCORTEX_ONE_MILLION_FINAL_LIBRARY_READY, NEURAL_EXOCORTEX_FINAL_LIBRARY_ACCUMULATING.
+- `retrieveNeuralReferenceBundle({ mission, capabilities, limit })` (line 143): Returns a few reference records that share words with a mission. _Answers:_ NEURAL_REFERENCE_RETRIEVAL_REJECTED, NEURAL_REFERENCE_BUNDLE_RETRIEVED. _Reason codes and errors:_ mission-required.
+- `selectActiveNeuralCortex({ mission, capabilities, limit })` (line 152): Always selects nothing, because reference records may not execute. _Answers:_ ACTIVE_NEURAL_CORTEX_REJECTED. _Reason codes and errors:_ mission-required.
+- `neuralExocortexProgress(corpus)` (line 168): Reports how many records are held against the one million target. _Answers:_ ONE_MILLION_FINAL_NEURAL_LIBRARY_COMPLETE, ONE_MILLION_FINAL_NEURAL_LIBRARY_ACCUMULATING.
 - Inner helpers: `stable`, `digest`, `unique`, `clean`, `clamp`, `tokenSet`, `repositoryIdentity`, `discoveryFamily`, `familySeed`, `familyLexicalFit`, `balancedTopMillion`, `overlap`, `missionScore`.
 
 ## [`src/neural-exocortex-store.mjs`](../../src/neural-exocortex-store.mjs)
@@ -84,11 +84,11 @@ Writes neural harvest batches, compacts corpus, reads final manifest and harvest
 _109 lines · runs from a command · tested by neural-exocortex-store.test.mjs_
 
 - `NEURAL_EXOCORTEX_STORE_VERSION` (line 8) = "uberbond.neural-exocortex-store.v1".
-- `writeNeuralHarvestBatch({ rootDir, repositories, capabilities, manifest })` (line 15): Writes neural harvest batch. _Answers:_ NEURAL_EXOCORTEX_BATCH_PERSISTED. _Reason codes and errors:_ safe-root-directory-required, repositories-and-capabilities-arrays-required. _Touches:_ files (writes).
-- `compactNeuralExocortexCorpus({ rootDir, target, shardCount })` (line 41): _Answers:_ NEURAL_EXOCORTEX_ONE_MILLION_FINAL_LIBRARY_COMPACTED, NEURAL_EXOCORTEX_FINAL_LIBRARY_STILL_ACCUMULATING. _Reason codes and errors:_ safe-root-directory-required. _Uses:_ mergeNeuralCapabilityRecords. _Touches:_ files (writes).
-- `readNeuralFinalManifest(rootDir)` (line 106): Reads neural final manifest. _Touches:_ files (reads).
-- `writeNeuralHarvestState(rootDir, state)` (line 107): Writes neural harvest state. _Answers:_ NEURAL_HARVEST_STATE_WRITTEN. _Reason codes and errors:_ safe-root-directory-required.
-- `readNeuralHarvestState(rootDir, fallback)` (line 108): Reads neural harvest state. _Touches:_ files (reads).
+- `writeNeuralHarvestBatch({ rootDir, repositories, capabilities, manifest })` (line 15): Writes one harvest batch to a folder through a temporary directory. _Answers:_ NEURAL_EXOCORTEX_BATCH_PERSISTED. _Reason codes and errors:_ safe-root-directory-required, repositories-and-capabilities-arrays-required. _Touches:_ files (writes).
+- `compactNeuralExocortexCorpus({ rootDir, target, shardCount })` (line 41): Merges all batches shard by shard and writes the best records as the final library. _Answers:_ NEURAL_EXOCORTEX_ONE_MILLION_FINAL_LIBRARY_COMPACTED, NEURAL_EXOCORTEX_FINAL_LIBRARY_STILL_ACCUMULATING. _Reason codes and errors:_ safe-root-directory-required. _Uses:_ mergeNeuralCapabilityRecords. _Touches:_ files (writes).
+- `readNeuralFinalManifest(rootDir)` (line 106): Reads the final library's summary, or nothing. _Touches:_ files (reads).
+- `writeNeuralHarvestState(rootDir, state)` (line 107): Saves where the harvest stopped. _Answers:_ NEURAL_HARVEST_STATE_WRITTEN. _Reason codes and errors:_ safe-root-directory-required.
+- `readNeuralHarvestState(rootDir, fallback)` (line 108): Loads that position, or a default. _Touches:_ files (reads).
 - Inner helpers: `digest`, `clean`, `fail`, `safeRoot`, `atomicWrite`, `listCapabilityFiles`, `forEachJsonLine`, `less`, `heapSwap`, `heapUp`, `heapDown`, `offerTop`.
 
 ## [`src/neural-github-harvest.mjs`](../../src/neural-github-harvest.mjs)
@@ -98,9 +98,9 @@ Compiles, refines and executes partitioned GitHub searches for neural repository
 _113 lines · runs from a command · tested by neural-github-harvest.test.mjs_
 
 - `NEURAL_GITHUB_HARVEST_VERSION` (line 3) = "uberbond.neural-github-harvest.v1".
-- `compileNeuralGithubPartitions({ atlasEntries, startDate, endDate, maxEntries, maxPartitions })` (line 20): Builds neural github partitions. _Answers:_ NEURAL_GITHUB_PARTITIONS_COMPILED. _Reason codes and errors:_ valid-date-window-required, atlas-entries-required, partition-ceiling-exceeded.
-- `refineNeuralGithubPartition(partition, receipt)` (line 35): _Answers:_ NEURAL_PARTITION_REFINEMENT_NOT_REQUIRED, NEURAL_PARTITION_SPLIT_BY_DATE, NEURAL_PARTITION_SPLIT_BY_SIZE, NEURAL_PARTITION_SATURATED_LEAF_UNRESOLVED. _Reason codes and errors:_ partition-date-range-required.
-- `executeNeuralGithubPartitions({ partitions, fetchImpl, maxProviderCalls, userAgent })` (line 64): Runs neural github partitions. _Answers:_ NEURAL_HARVEST_RATE_LIMITED_NO_BLIND_RETRY, NEURAL_HARVEST_PROVIDER_CALL_BUDGET_EXHAUSTED, NEURAL_GITHUB_READ_ONLY_BATCH_COMPLETE, PUBLIC_READ_ONLY_GITHUB_API. _Reason codes and errors:_ partitions-required, fetch-implementation-required, github-search-network-error, github-search-http-error, github-search-json-error, github-search-items-required. _Touches:_ the network.
+- `compileNeuralGithubPartitions({ atlasEntries, startDate, endDate, maxEntries, maxPartitions })` (line 20): Builds dated search queries from the plan within a limit. _Answers:_ NEURAL_GITHUB_PARTITIONS_COMPILED. _Reason codes and errors:_ valid-date-window-required, atlas-entries-required, partition-ceiling-exceeded.
+- `refineNeuralGithubPartition(partition, receipt)` (line 35): Splits a too-large search by date, then by size, or marks it unresolved. _Answers:_ NEURAL_PARTITION_REFINEMENT_NOT_REQUIRED, NEURAL_PARTITION_SPLIT_BY_DATE, NEURAL_PARTITION_SPLIT_BY_SIZE, NEURAL_PARTITION_SATURATED_LEAF_UNRESOLVED. _Reason codes and errors:_ partition-date-range-required.
+- `executeNeuralGithubPartitions({ partitions, fetchImpl, maxProviderCalls, userAgent })` (line 64): Runs read-only searches within a call budget and stops on rate limits. _Answers:_ NEURAL_HARVEST_RATE_LIMITED_NO_BLIND_RETRY, NEURAL_HARVEST_PROVIDER_CALL_BUDGET_EXHAUSTED, NEURAL_GITHUB_READ_ONLY_BATCH_COMPLETE, PUBLIC_READ_ONLY_GITHUB_API. _Reason codes and errors:_ partitions-required, fetch-implementation-required, github-search-network-error, github-search-http-error, github-search-json-error, github-search-items-required. _Touches:_ the network.
 - Inner helpers: `stable`, `digest`, `clean`, `isoDay`, `safeInteger`, `fail`, `addDays`, `midpointDay`, `sizeQualifier`, `partitionQuery`, `pushUniquePartition`, `richRepositoryFromGithub`.
 
 ## [`src/neural-repository-atlas.mjs`](../../src/neural-repository-atlas.mjs)
@@ -116,9 +116,9 @@ _187 lines · runs from a command · tested by neural-exocortex-genome.test.mjs,
 - `NEURAL_QUERY_FAMILIES` (line 9) is a table: models, training, inference, agents, planning, memory, retrieval, knowledge, reasoning, metacognition, verification, theorem, math, causal (+53 more).
 - `NEURAL_FAMILY_WEIGHTS` (line 79) is a table: reasoning, planning, memory, metacognition, verification, retrieval, knowledge, causal, theorem, code, research, agents, multiagent, self_improvement (+23 more).
 - `DEFAULT_STAR_BANDS` (line 90) is a list of 7.
-- `compileNeuralAtlasPlan({ target, starBands, pushedAfter })` (line 92): Builds neural atlas plan. _Answers:_ NEURAL_ATLAS_DISCOVERY_PLAN_COMPILED.
-- `scoreNeuralRepository(repository, { family, now })` (line 120): Scores neural repository.
-- `buildNeuralRepositoryTournament({ repositories, target, now })` (line 141): Builds neural repository tournament. _Answers:_ NEURAL_ATLAS_REPOSITORY_TARGET_SATISFIED, UNTRUSTED_REPOSITORY_CANDIDATE, NEURAL_ATLAS_MORE_DISCOVERY_REQUIRED.
+- `compileNeuralAtlasPlan({ target, starBands, pushedAfter })` (line 92): Builds every search phrase for every family and star range. _Answers:_ NEURAL_ATLAS_DISCOVERY_PLAN_COMPILED.
+- `scoreNeuralRepository(repository, { family, now })` (line 120): Scores a repository from stars, freshness, keywords and licence.
+- `buildNeuralRepositoryTournament({ repositories, target, now })` (line 141): Removes duplicate repositories and ranks them by that score. _Answers:_ NEURAL_ATLAS_REPOSITORY_TARGET_SATISFIED, UNTRUSTED_REPOSITORY_CANDIDATE, NEURAL_ATLAS_MORE_DISCOVERY_REQUIRED.
 - `neuralAtlasCoverage()` (line 184): Neural atlas coverage (3 lines, pure calculation).
 - Inner helpers: `digest`, `bounded`.
 

@@ -1,0 +1,60 @@
+# *
+createCognitionLedger: Creates an empty money ledger for one month, with a cap of at most 30 dollars and at least 15 kept for the Crown.
+cognitionBudgetSummary: Checks every entry and totals spent, reserved and free money, then gives a colour state; any incident means BLACK.
+reserveCognitionCall: Holds back the highest price of a call before it is sent, or queues it if money is short; it refuses duplicate task and call numbers.
+markCognitionDispatched: Marks a reserved call as sent, so it can no longer be released.
+releaseUndispatchedCognition: Frees a reservation only if the call was never sent.
+settleCognitionCall: Writes the observed cost of a call, accepts the same receipt twice, and records incidents for overspend or a changed model.
+estimateCognitionCeiling: Computes the worst-case price of a call from a dated, unexpired price list, assuming no cache discount.
+exactRequestFingerprint: Fingerprints every part of a request, so only a truly identical request matches.
+createExactResponseCache: Creates an empty cache of past answers.
+putExactResponse: Saves a checked answer for at most one day, and never for live requests.
+readExactResponse: Returns a saved answer only if it is unexpired, unchanged and still passes the checks.
+cognitionMetrics: Computes shares and costs from receipts, and returns empty values where nothing was observed.
+compileStickyCrownPacket: Splits a Crown request into a fixed first part and a changing part so the provider can reuse the first part.
+# src/ai-compute-budget.mjs
+createComputeBudget: Creates a budget in cents and tokens with a list of allowed providers; paid use must be switched on explicitly.
+validateComputeBudget: Recomputes the budget's identity and totals and rejects any mismatch.
+commitCompute: Turns a reservation into actual cost and tokens, never above what was reserved.
+releaseCompute: Gives back an unused reservation so the task may try again.
+computeBudgetSummary: Reports used, reserved and remaining money and tokens.
+# src/cognition-economic-perimeter.mjs
+compileCognitionEconomicPerimeter: Checks that a planned set of key limits stays inside 28 dollars of inference and 30 all-in; it changes no real limit.
+reconcileChannels: Compares usage numbers from each channel with the account total and refuses a mismatch or uncertain charges.
+# src/cognition-route-inventory.mjs
+cognitionRouteInventory: Returns a hand-written list of the code paths that could spend money and how each is blocked.
+# src/cognition-transport-guard.mjs
+assertCognitionPerimeterAdmission: Throws unless the caller passes the fixed admission string.
+# src/cognitive-capital-ledger.mjs
+createCognitiveCapitalLedger: Starts a campaign record of costs and reusable results for one month.
+appendObservedCapitalCost: Adds a cost that must be marked as observed, with evidence and date.
+registerCognitiveCapitalAsset: Records a reusable result with its evidence.
+closeCognitiveCapitalLedger: Seals the record only when every required kind of cost is present.
+auditCognitiveCapitalEconomics: Compares sealed actual cost with proven reference cost and gives a multiplier only when both exist.
+# src/decision-franchise-batch.mjs
+executeSequentialDecisionFranchiseFanout: Runs many numbered tasks through one certified table and keeps a chained receipt.
+modelFanoutReferenceEconomics: Estimates what the same tasks would have cost with Opus; the price is an assumption, not a bill.
+# src/decision-franchise.mjs
+executeDecisionFranchise: Answers one task from a certified table, or sends it back to the strong model if anything changed or is unknown.
+verifyDistinctFranchiseFanout: Checks that many different tasks can all be served by the same table.
+modelDecisionFranchiseCompression: Calculates a possible cost multiplier from supplied numbers, labelled as a model only.
+compileDecisionFranchiseExecutor: Checks the table once and returns a fast function for many tasks.
+# src/resource-efficiency.mjs
+scoreResourceEfficiency: Divides a measured gain by a sum of energy, data, money, time and owner minutes.
+# src/system-one-decision-adapter.mjs
+noul: Builds a yes-or-no question that is answered with a probability.
+choice: Builds a question with named options.
+score: Builds a question answered on an ordered scale.
+compileSystemOneRequest: Validates the state and questions and limits their number and size.
+inspectSystemOneReadiness: Lists what is still missing before the service may be called, such as key, price and cost limit.
+createSystemOneDecisionAdapter: Creates the caller, which contacts the service only when authorized and refuses sensitive data or too high cost.
+# src/system-one-routing-shadow.mjs
+compileMechanismRoutingProgram: Builds three questions about which kind of thinking a task needs.
+shadowRouteMechanism: Records what the service would have chosen, without changing the real route.
+# src/unified-cognition-ledger-bridge.mjs
+deriveUnifiedCognitionMonth: Copies the settled calls of one month into the unified view and lists unfinished ones.
+deriveUnifiedCognitionHistory: Adds up several months and refuses repeated months or call numbers.
+# src/unified-cognition-ledger.mjs
+createUnifiedCognitionLedger: Creates an empty list of thinking events for one month.
+appendCognitionEvent: Adds one event, requiring an observed cash cost for paid calls and none for free ones.
+cognitionLedgerSummary: Totals events and cash by kind of cost.

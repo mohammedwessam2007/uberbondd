@@ -4,7 +4,6 @@
 
 Standing documents first, then dated ones, newest first. A dated paper describes its own day. [Back to the chapter](README.md).
 
-- [`config/book-notes/README.md`](../../config/book-notes/README.md): How to deepen a chapter of the book.
 - [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md): Version 1.4 architecture: web service, worker, PostgreSQL durable queue, Playwright audits, outbound reservations and reports.
 - [`docs/projects/README.md`](../../docs/projects/README.md): Moved.
 - [`docs/receipts/PHOENIX_JSON_STORE_ATOMIC_WRITES_20261019.md`](../../docs/receipts/PHOENIX_JSON_STORE_ATOMIC_WRITES_20261019.md) (2026-10-19): Repair receipt: JsonStore writes now use unique temp files to fix concurrent rename ENOENT in hosted tests.

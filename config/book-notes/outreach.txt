@@ -1,0 +1,84 @@
+# src/pipeline.mjs
+> The spine of the money machine. `processProspect` turns a website into evidence, a score and a draft; `maybeSend` is the only door to a mailbox and passes eight checks; `pollReplies` turns answers into states. It never throws a send away silently: every refusal is saved on the prospect with its reason.
+selectFleetInbox: Chooses the sending mailbox. For Gmail it is `A` for health and science companies and `B` for all others; for bought mailboxes it asks the fleet for the healthiest one.
+refreshOwnerSender: Reads your company name and postal address from the saved settings, so a change in the control room is used at once.
+isSuppressed: True when the website or the address is on the stop list.
+campaignFor: Fetches the campaign that a prospect belongs to.
+processProspect: The whole research of one company: crawl, audit, contact, score, text, status. Sends at once only when the campaign allows automatic sending.
+outboundThresholds: The three limits that pause a mailbox: bounces, complaints, failures.
+markSendSafety: Saves on the prospect why a message was or was not sent.
+logGuardDecision: Writes the guard's full answer to the log.
+logConsequenceBoundaryDecision: Writes the OMNIA answer to the log.
+countOutboundSendsToday: Counts what one mailbox sent today; answers nothing instead of zero when it cannot read.
+evaluateDomainMailboxSendGate: Refuses when the mailbox is not linked to a warmed, freshly checked domain.
+logDomainMailboxGateDecision: Writes the domain and mailbox answer to the log.
+maybeSend: The eight checks and the send itself. Asking twice for the same message returns the first result instead of sending again.
+processOutboundQueue: Goes through ready prospects of approved automatic campaigns and tries to send each one.
+createSocialTask: Adds one manual task for Instagram, LinkedIn or X, chosen by the type of business.
+recoverStaleProspects: Frees prospects that a crashed worker left half done.
+runBatch: Claims a few prospects so no other worker takes them, and researches each.
+pause: Stops the worker before the next prospect.
+resume: Lets the worker continue.
+processFollowups: Sends the follow-ups that are due, unless the person answered or is on the stop list.
+pollReplies: Reads new mail, links it to a prospect, labels it, and updates the stop list and next step.
+# src/copy.mjs
+routeInbox: Mailbox `A` for medical, health and research companies, `B` for everyone else.
+buildMessage: The old message format: one observation with a quote, an offer to send a short teardown, a way to stop. Has a first and a second follow-up.
+buildSubject: The old subject line: the company name and one observation.
+buildUberReplyV5Subject: A two to four word subject fixed for each of the four offers.
+buildUberReplyV5Message: The newer format: what was found, what it can mean, what was prepared, and "Want me to send it?". A follow-up needs a second finding or it returns nothing.
+# src/send-safety.mjs
+normalizeCountry: Turns "UK", "England" or "united kingdom" into `GB`; unknown names become empty, which later refuses the send.
+normalizeCountryList: The same for a list, without doubles.
+emailDomain: The part after the @.
+resolveRecipientTimeZone: The time zone given for the company, or the usual one for its country. America, Canada and Australia have no default, so they need an explicit one.
+localBusinessTime: Weekday and hour where the person lives.
+contactEligibility: Refuses free mail addresses, addresses like noreply or legal, and addresses on another domain than the company's. Needs proof that it was published or verified.
+evidenceEligibility: Refuses a problem without a page, a quote or enough confidence, or one found on somebody else's website.
+evaluateSendEligibility: The main yes or no: campaign, switches, postal address, unsubscribe links, country, contact, evidence, working hours.
+outboundVolumeWindow: Cuts a time into its day and hour, in world time, for counting.
+countActiveOutboundReservations: Counts what already uses up a mailbox's limit, including unclear sends.
+suppressionLookup: Looks for the exact address or the company's domain on the stop list.
+sendIdempotencyKey: One name per message, so the same message cannot be sent twice.
+classifyDeliverySignal: Recognises bounces, spam complaints and automatic replies by their words.
+# src/outreach-governance.mjs
+normalizeOutreachEmail: Trims an address and makes it lower case.
+verifyInvitedBusinessContact: Checks again, from the saved evidence, that a company really invites proposals at this address and that the mail provider's rules allow it.
+providerRoutePolicy: Which reasons for writing each mail provider accepts. Ordinary cold contact is refused for all of them.
+invitedBusinessSenderSideClear: Checks the law on your side, as a sender in Egypt.
+createOutreachRouteEvidence: Packs the reason for writing with its source, date and quote, and seals it with a fingerprint.
+verifyOutreachRouteEvidence: Checks that pack: right person, not expired, not changed, provider allows it.
+outreachMessageDigest: Fingerprint of the exact text, recipient and mailbox.
+outreachEffectPayloadDigest: The same fingerprint, tied to the prospect and campaign as well.
+createOutreachApproval: Creates your signed permission for one exact message.
+verifyOutreachApproval: Refuses a permission that is changed, expired, longer than 24 hours or for another message.
+selectOutreachApproval: Finds the permission for the first message or for follow-up number n.
+evaluateOutreachGovernance: Combines the reason for writing and your permission into one yes or no.
+canonicalOutreachApprovalForAudit: Writes a permission in a fixed order, so it can be compared later.
+# src/deliverability-guard.mjs
+> A read-only judge that is asked twice for every message. It reads the campaign from the database and not from memory, so taking back an approval stops a send that is already under way.
+evaluateDeliverabilityGuard: Collects every reason to refuse at once instead of stopping at the first. Its daily limit knows only mailboxes `A` and `B`; every other mailbox has a limit of zero.
+# src/governed-outreach-dispatch.mjs
+dispatchGovernedOutreach: Sends one message through a given sender only with a ready launch decision and a matching, unexpired permission. Anything without a clear receipt is called uncertain and never repeated.
+# src/outreach-launch-gate.mjs
+evaluateOutreachLaunchGate: Sorts everything missing into "wait" and "never". Unhandled complaints, a paused mailbox or a failed legal check mean never.
+# src/outbound-send-authorization.mjs
+canonicalRecipientKey: Makes one key from all spellings of an address, including `name+tag` and dots in Gmail.
+outboundMessageDigest: Fingerprint of everything the mail server will receive.
+decideOutboundSend: The last check before a bought mailbox: about thirty separate requirements, all must pass. An emergency switch in the settings beats everything.
+refuseOutboundRoute: The standard "refused, nothing was called" answer.
+# src/prospect-preflight.mjs
+repositoryArtifactExists: True only for a real file under `artifacts/`.
+runProspectPreflight: A full dress rehearsal for one prospect: contact history, evidence, law, mailbox, message, package. Ends in one of ten named states and never sends.
+# src/prospect-effect-package.mjs
+isPlaceholder: Spots unfinished text such as TBD or [name].
+compileEffectPackage: Puts all final facts of one message together and gives it a fingerprint, but only when nothing is missing.
+# src/frozen-prospect-effect.mjs
+validateFrozenProspectEffect: Runs the whole rehearsal again and refuses if anything about the frozen message would differ.
+prepareFrozenProspectEffect: Freezes one ready message, sealed and stored once.
+# src/frozen-prospect-effect-runtime.mjs
+> The one-message path built in October. It is tied to a single recipient and a single sender in the code, so it cannot be reused for anyone else without changing it.
+verifyFrozenProspectAuthorization: Checks the signed permission for that one message.
+executeFrozenProspectEffect: Validates again, reserves, sends once, and records the result. Refuses any recipient other than the one written in the code.
+# src/outreach-workbench.mjs
+defaultSequence: A ready three-step sequence: observation, useful follow-up after 3 days, polite end after 5 more.

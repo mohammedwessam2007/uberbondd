@@ -14,7 +14,7 @@ _224 lines · runs in the server or worker · tested by commercial-first-payment
 
 - `COMMERCIAL_FIRST_PAYMENT_PACKET_POLICY_VERSION` (line 19) = "commercial-first-payment-packet-1.0.0".
 - `compileCommercialFirstPaymentPacket({ opportunityId, legalReview, adapterManifest, adapterAuthorizationReceipt, date })` (line 111): Compiles one bounded seven-day packet from the canonical catalog. The packet is useful even when blocked: its gates and kill conditions explain exactly what must be reviewed before any first-payment attempt. _Answers:_ BLOCKED, OWNER_REVIEW_REQUIRED, NO_CONTACT_NO_CHECKOUT_PREPARATION, OWNER_REQUIRED, EXTERNAL_PROOF_REQUIRED, IMPLEMENTED_LOCAL. _Reason codes and errors:_ canonical-opportunity-required, legal-proof-external-required, legal-review-required, provider-manifest-required, provider-live-proof-required, first-payment-proof-required. _Uses:_ compileCommercialOpportunity, COMMERCIAL_OUTCOME_TYPES.
-- `logCommercialFirstPaymentPacket(store, packet)` (line 202): _Touches:_ the database (log).
+- `logCommercialFirstPaymentPacket(store, packet)` (line 202): Writes a short audit record of a finished seven day packet; does nothing when the packet or store is missing. _Touches:_ the database (log).
 - `COMMERCIAL_FIRST_PAYMENT_PACKET_EXTERNAL_EFFECTS` (line 223) is worked out when the module loads.
 - Inner helpers: `referenceDate`, `digest`, `unique`, `evidenceRefs`, `compileLegalGate` (Legal review is intentionally an owner-attestation boundary, not a legal conclusion. No document text or identity data is copied…), `compileProviderGate`, `compilePaymentGate`.
 
@@ -26,7 +26,7 @@ _21 lines · runs in the server or worker · tested by night-convergence-runtime
 
 - `FIRST_CASH_CANARY_GUARD_VERSION` (line 1) = "uberbond.first-cash-canary-guard-1.0.0".
 - `FIRST_CASH_MAX_QUALIFIED_CONVERSATIONS` (line 2) = 5.
-- `evaluateFirstCashCanary({ qualifiedConversations, paidPilots })` (line 4): Judges first cash canary. _Answers:_ INVALID, PAID_PILOT_PROVEN, CANARY_VIOLATION, KILL_OR_RETHINK, CANARY_OPEN. _Reason codes and errors:_ qualified-conversation-count-invalid, paid-pilot-count-invalid, paid-pilots-exceed-qualified-conversations, qualified-conversation-cap-exceeded-without-paid-pilot.
+- `evaluateFirstCashCanary({ qualifiedConversations, paidPilots })` (line 4): From counts of conversations and paid pilots, says open, stop or rethink, proven, or invalid; the limit is five without a payment. _Answers:_ INVALID, PAID_PILOT_PROVEN, CANARY_VIOLATION, KILL_OR_RETHINK, CANARY_OPEN. _Reason codes and errors:_ qualified-conversation-count-invalid, paid-pilot-count-invalid, paid-pilots-exceed-qualified-conversations, qualified-conversation-cap-exceeded-without-paid-pilot.
 
 ## [`src/first-cash-canary-packet-core.mjs`](../../src/first-cash-canary-packet-core.mjs)
 
@@ -71,7 +71,7 @@ _125 lines · runs in the server or worker · tested by first-cash-bound-paypal-
 - `LEGACY_FIRST_CASH_PAYMENT_LINK_CLASSIFICATION` (line 19) = "HISTORICAL_NONCANONICAL_PAYMENT_DESTINATION".
 - `CANONICAL_PAYMENT_TRUTH_BOUNDARY` (line 20) = "APPROVAL_URL_AND_CAPTURE_RESPONSE_ARE_NOT_CLEARED_PAYMENT_PROOF__SIGNED_PROVIDER_ORIGIN_RECONCILIATION_REQUIR…".
 - `compileFirstCashCanaryPacket(args)` (line 38): Canonical launch packet. Deliberately passes no reusable payment link to the historical core. The PayPal order endpoint creates a unique approval URL for one bound lead only. Existing buildFirstCashCanaryPacket remains exported from the byte-preserved core for compatibility with historical convergence tests; live launch code must use this canonical compiler. _Answers:_ PREPARED, EXTERNAL_PROOF_REQUIRED, INTERNAL_CODE, PER_LEAD_PROVIDER_APPROVAL_URL_REQUIRED, PAYPAL_PROVIDER_ORDER_RESPONSE__PER_BOUND_LEAD. _Reason codes and errors:_ paypal-approval-url-created-per-bound-lead-at-runtime, paypal-bound-order-live-rail-not-ready, real-provider-origin-payment-event-required. _Uses:_ core.
-- `compileFirstCashCanaryArtifact(args)` (line 113): Builds first cash canary artifact. _Gives back:_ canonicalDeliveryRefusal, commercialDeliveryCount, acceptedDeliveryCount, businessEffectAuthority. _Uses:_ core.
+- `compileFirstCashCanaryArtifact(args)` (line 113): Returns the packet plus proof that made-up payment evidence cannot open a paid sprint. _Gives back:_ canonicalDeliveryRefusal, commercialDeliveryCount, acceptedDeliveryCount, businessEffectAuthority. _Uses:_ core.
 - Passes on: * from `./first-cash-canary-packet-core.mjs`.
 - Inner helpers: `clone`, `digest`, `replaceQuestion`.
 
@@ -103,7 +103,7 @@ Compiles pre-customer revenue readiness from first-cash canary packet and paymen
 _92 lines · runs from a command · tested by pre-customer-revenue-readiness.test.mjs_
 
 - `PRE_CUSTOMER_REVENUE_READINESS_VERSION` (line 6) = "uberbond.pre-customer-revenue-readiness.v1.0.2".
-- `compilePreCustomerRevenueReadiness({ firstCashPacket })` (line 75): Builds pre customer revenue readiness. _Answers:_ EXTERNAL_OR_CONFIGURATION_GATED, EXTERNAL_PROOF_GATED, EXTERNAL_PROOF_REQUIRED, PRE_CUSTOMER_REVENUE_READINESS_COMPILED, SOFTWARE_READY. _Reason codes and errors:_ valid-first-cash-packet-required, canonical-first-cash-schema-version-required, first-cash-packet-id-integrity-mismatch, first-cash-question-coverage-incomplete, unexpected-first-cash-question, first-cash-question-set-must-be-exact-and-unique, pre-customer-commercial-truth-must-remain-zero (+1 more).
+- `compilePreCustomerRevenueReadiness({ firstCashPacket })` (line 75): Checks the packet is complete and claims no money, then sorts each answer by what still blocks it. _Answers:_ EXTERNAL_OR_CONFIGURATION_GATED, EXTERNAL_PROOF_GATED, EXTERNAL_PROOF_REQUIRED, PRE_CUSTOMER_REVENUE_READINESS_COMPILED, SOFTWARE_READY. _Reason codes and errors:_ valid-first-cash-packet-required, canonical-first-cash-schema-version-required, first-cash-packet-id-integrity-mismatch, first-cash-question-coverage-incomplete, unexpected-first-cash-question, first-cash-question-set-must-be-exact-and-unique, pre-customer-commercial-truth-must-remain-zero (+1 more).
 - Inner helpers: `zero`, `digest`, `fail`, `classify`, `expectedPacketId`, `validateFirstCashPacket`, `lifecycleContracts`.
 
 ## [`scripts/first-cash-canary-packet.mjs`](../../scripts/first-cash-canary-packet.mjs)
@@ -114,4 +114,4 @@ Prints the first-cash canary packet: whether UberBond can take its first $450, e
 
 _24 lines · runs from a command · `npm run firstcash:packet`_
 
-- `buildFirstCashCanaryPacket({ root, date })` (line 16): Builds first cash canary packet. _Uses:_ compileFirstCashCanaryPacket. _Touches:_ files (reads).
+- `buildFirstCashCanaryPacket({ root, date })` (line 16): Loads the stored provider list and compiles the packet for a fixed date. _Uses:_ compileFirstCashCanaryPacket. _Touches:_ files (reads).

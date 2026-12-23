@@ -335,7 +335,7 @@ Three layers grew here. The constitutions V4 to V10 and the "Omega" cards say ho
 
 ### What is true today
 
-Most of this chapter is documents. Few modules are started by anything. Two startup-size tests and one skill test fail on main, because the always-loaded instructions grew past their own limit. The lens cards were never tested for whether they improve an answer.
+Most of this chapter is documents. The one part that acts on your own questions is a Claude Code hook, and it stays silent until a private vault is built (see deep.md). Few modules are started by anything. Two startup-size tests and one skill test fail on main, because the always-loaded instructions grew past their own limit. The lens cards were never tested for whether they improve an answer.
 
 ### What is left
 
@@ -353,11 +353,11 @@ You kept having to explain the project again. PHOENIX says that important facts 
 
 ### How it works
 
-`context-journal-runtime.mjs` writes an append-only journal. `context-projection.mjs` cuts out only the part a task needs, and `context-task-binding.mjs` ties that part to the task so it cannot be used for something else. `sovereign-context-fabric.mjs` seals the state with a fingerprint and an expiry. A connector exposes eight tools and fifteen handlers that change nothing outside. `phoenix-owner-vault.mjs` keeps local drafts.
+`context-journal-runtime.mjs` writes an append-only journal. `context-projection.mjs` cuts out only the part a task needs, and `context-task-binding.mjs` ties that part to the task so it cannot be used for something else. `sovereign-context-fabric.mjs` seals the state with a fingerprint and an expiry. A connector exposes eight tools and fifteen handlers that change nothing outside. `phoenix-owner-vault.mjs` saves your typed notes in the app database.
 
 ### What is true today
 
-The code and its tests exist. The connection to ChatGPT was never confirmed. About 47 open pull requests from October are layers of one PHOENIX and UberWarm stack that was never merged.
+The code and its tests exist. It does not capture a chat: you type the notes and carry them yourself (see deep.md). The connection to ChatGPT was never confirmed. About 47 open pull requests from October are layers of one PHOENIX and UberWarm stack that was never merged.
 
 ### What is left
 
@@ -557,7 +557,7 @@ Being early is an advantage only if you notice early. Gamechanger was meant to w
 
 ### What is true today
 
-The parts are tested and two are reachable from the server. It has not run day after day, so there is no record of it catching something early.
+The parts are tested. An hourly GitHub workflow is set up to run it, but the results are not committed, the one saved collection is empty (every read failed), and nothing tells a person (see deep.md). There is no record of it catching something early.
 
 ### What is left
 
@@ -623,7 +623,7 @@ No assistant can hold thousands of tools in its head. Store them outside, and br
 
 ### What is true today
 
-The machinery works on small samples. Large collections were kept outside git. Only one module is reachable from the server.
+The machinery works on small samples. No harvested collection is in this repository (see deep.md). Only one module, the Connectome check, is reachable from the server.
 
 ### What is left
 
@@ -671,7 +671,7 @@ The checks are careful and tested. No paired result shows that the group beats t
 
 ### What is left
 
-Nothing until there is a question worth paying several models for. Then run one paired comparison first.
+The server also schedules a small study queue every 5 minutes; it calls no model (see deep.md). Nothing else until there is a question worth paying several models for. Then run one paired comparison first.
 
 ## APEX campaigns
 
@@ -709,11 +709,11 @@ A system that writes its own test will pass it. NULLSTAR hides the answers, chan
 
 ### How it works
 
-`nullstar-cognitive-tasks.mjs` creates tasks from a seed, with the truth built in. `nullstar-cognitive-solvers.mjs` removes that truth before the solver sees the task. `nullstar-omega-holdout.mjs` keeps sealed answers. `nullstar-out-of-pattern-probes.mjs` uses new arrangements. Generations G1 to G8 record each attempt.
+`nullstar-cognitive-tasks.mjs` creates tasks from a seed, with the truth built in. `nullstar-cognitive-solvers.mjs` removes that truth before the solver sees the task. `nullstar-omega-holdout.mjs` scores sealed answers. `nullstar-out-of-pattern-probes.mjs` uses new arrangements. Generations G1 to G8 record each attempt.
 
 ### What is true today
 
-It works, and it is honest: several candidates failed. The solvers are programs written for these tasks, so the results say little about real work.
+It works, and it is honest: two generations promoted nothing, and the first exam was retired because it measured nothing (see deep.md). The solvers are programs written for these tasks, so the results say little about real work.
 
 ### What is left
 
@@ -821,11 +821,11 @@ If one model is the final judge, you must know it is really that model, and you 
 
 ### How it works
 
-`crown-model-identity.mjs` pins the exact version. `crown-resume-checkpoint.mjs` recovers an interrupted paid answer and asks only for the missing part. `crown-closure.mjs` checks that an answer covers every obligation. `crown-tournament.mjs` and the succession rules decide who gets the seat next.
+`crown-model-identity.mjs` pins the exact version. `crown-resume-checkpoint.mjs` recovers an interrupted paid answer and asks only for the missing part. `crown-closure.mjs` can check that an answer covers every obligation, but only an older runtime that the server does not import uses that check. `crown-tournament.mjs` and the succession rules decide who gets the seat next.
 
 ### What is true today
 
-Well built and almost entirely reachable from the server. Two of its replacement tests fail on main. It has made almost no real calls.
+Mostly reachable from the server. No model holds a proven Crown seat, and the contest cannot start on a clean system (see deep.md). Two of its replacement tests fail on main because their fixed October 2026 date has passed. It has made very few real calls.
 
 ### What is left
 
@@ -909,15 +909,15 @@ A program that can call a paid model can also spend all night. So money is reser
 
 ### How it works
 
-`cognition-ledger.mjs` goes through reserve, dispatch, settle and release, and keeps a fingerprint of each request so the same question is not paid for twice. `cognition-economic-perimeter.mjs` holds the limit in dollars. `cognition-route-inventory.mjs` lists every path that could spend. `cognition-transport-guard.mjs` is the small check each path must pass. `ai-compute-budget.mjs` allows a retry only after the first attempt was clearly released.
+`cognition-ledger.mjs` goes through reserve, dispatch, settle and release, and keeps a fingerprint of each request so the same question is not paid for twice. `cognition-economic-perimeter.mjs` checks that a planned set of limits fits inside 30 dollars; it does not itself stop spending. `cognition-route-inventory.mjs` lists every path that could spend. `cognition-transport-guard.mjs` is the small check each path must pass. `ai-compute-budget.mjs` allows a retry only after the first attempt was clearly released.
 
 ### What is true today
 
-Tested and connected to the server. Very little real money has passed through it.
+Tested and connected to the server. Very little real money has passed through it. It counts only calls sent through it (see deep.md).
 
 ### What is left
 
-Nothing to build. Before connecting a paid provider, set the limit and make one small approved call to see that the recorded cost matches the bill.
+Nothing urgent to build. Before connecting a paid provider, set the limit and make one small approved call to see that the recorded cost matches the bill.
 
 ## Reasoning architecture and evaluation
 
@@ -931,11 +931,11 @@ Something learned on one exam may be memorised. Real learning moves to a new sub
 
 ### How it works
 
-`cross-domain-transfer-evaluator.mjs` measures the move to another subject. `transfer-evaluation-governor.mjs` locks the test before the attempt and checks memory in a fresh context. `semantic-novelty-preflight.mjs` rejects a "new" task that is an old one in disguise. `compound-intelligence-evaluation.mjs` joins the three results and refuses tricks.
+`cross-domain-transfer-evaluator.mjs` checks typed-in scores for the move to another subject. `transfer-evaluation-governor.mjs` locks the test before the attempt and checks memory in a fresh context. `semantic-novelty-preflight.mjs` rejects a "new" task that is an old one in disguise. `compound-intelligence-evaluation.mjs` joins the three results and refuses tricks.
 
 ### What is true today
 
-The judges are written and tested. No learned skill was ever sent through all three with real evidence.
+The judges are written and tested. They check numbers that are typed in; they run nothing (see deep.md). No learned skill was ever sent through all three with real evidence.
 
 ### What is left
 
@@ -1291,11 +1291,11 @@ Owning the mail system removes a monthly bill per mailbox and one point of failu
 
 ### How it works
 
-`uberdoso-kernel.mjs` plans the domains, chooses a sender and rests one that is in trouble. `uberdoso-activation.mjs` pins the version of Postal, the open mail server it would use. `ubersmtp-submission-adapter.mjs` sends through SMTP with a clear list of failures. `ubermail-agent-api.mjs` gives an agent an inbox.
+`uberdoso-kernel.mjs` plans the domains, chooses a sender and rests one that is in trouble. `uberdoso-activation.mjs` pins the version of Postal, the open mail server it would use. `ubersmtp-submission-adapter.mjs` sends through SMTP with a clear list of failures; the normal send path calls it for bought mailboxes, but is refused before the connection today. `ubermail-agent-api.mjs` describes an agent inbox; as wired in the server it can neither send nor receive.
 
 ### What is true today
 
-The code is tested. No own mail server is running, because that needs a rented machine, a clean address and weeks of care.
+The code is tested. No own mail server is running, because that needs a rented machine, a clean address and weeks of care. The deep page shows which names are used and one bug in reading Maildoso status words.
 
 ### What is left
 
@@ -1339,11 +1339,11 @@ One badly configured domain can ruin the others. So write down the state of each
 
 ### What is true today
 
-Connected and tested. The list contains the two main domains and 28 more bought through GoDaddy. Whether each is still paid for was not checked.
+Connected and tested, but two facts the send gate needs (your domain authorisation and mailbox authentication) can be recorded only by code, so the gate refuses every send with default settings; see the deep page. The list contains the two main domains and 28 more bought through GoDaddy. Whether each is still paid for was not checked.
 
 ### What is left
 
-Check renewal dates and let the unused ones expire. A DNS check could be sold as a small tool: the code is ready and costs nothing to run.
+Check renewal dates and let the unused ones expire. Add an owner-only way to record those two facts. A DNS check could be sold as a small tool: the code is ready and costs nothing to run.
 
 # Part 10. Outreach and distribution
 
@@ -1403,11 +1403,11 @@ The first message offers something useful that is already made. It does not sell
 
 ### How it works
 
-`uberoutbound-genome.mjs` builds a message from a proven problem, its cost at the reader's level and a small question. `uberoutbound-recipient-eligibility.mjs` reads the rules of the country and answers allow, reject or hold, naming the rule. `uberoutbound-policy-registry.mjs` stores the research on triggers and offers. `uberpostal-identity.mjs` holds the legal name and address that a message must show.
+`uberoutbound-genome.mjs` ranks message candidates that someone else wrote; it prefers a proven problem, its cost at the reader's level and a small question. `uberoutbound-recipient-eligibility.mjs` reads the rules of the country and answers allow, reject or hold, naming the rule. `uberoutbound-policy-registry.mjs` stores the research on triggers and offers. `uberpostal-identity.mjs` holds the legal name and address that a message must show.
 
 ### What is true today
 
-Careful and tested. The "genome" is a set of assumptions, because almost no messages were sent to learn from.
+Most of it is not asked by the send path; the deep page says which part is. Careful and tested. The "genome" is a set of assumptions, because almost no messages were sent to learn from.
 
 ### What is left
 
@@ -1447,11 +1447,11 @@ One channel is a risk. Spread the effort, and give more only to a channel that h
 
 ### How it works
 
-`distribution-channel.mjs` ranks only channels with cleared payments behind them. `distribution-concentration.mjs` limits any one channel to half. `lawful-channel-router.mjs` finds another way when email is not allowed. `partner-multiplier.mjs` estimates how many clients a partner could bring. `agent-native-commerce.mjs` describes your offers so that other agents could buy them.
+`distribution-channel.mjs` ranks only channels with cleared payments behind them. `distribution-concentration.mjs` holds one number: no channel above half. `lawful-channel-router.mjs` finds another way when email is not allowed, and only warns about that limit. `partner-multiplier.mjs` ranks partners from the client lists you give it. `agent-native-commerce.mjs` builds a command list for other agents; only a check script uses it.
 
 ### What is true today
 
-There are no cleared payments, so the ranking is empty by design.
+There are no cleared payments, so the ranking is empty by design. The one path you can use now is the printed page with a code (`npm run outreach:bridge-letters`). See deep.md.
 
 ### What is left
 
@@ -1489,7 +1489,7 @@ A cockpit for the whole sales funnel, with a map of prospects and one button tha
 
 ### The idea
 
-See every prospect as a point in space, look inside each one, and move the whole line with one press, while each step still passes the gates.
+See every prospect as a point in space, look inside each one, and move the whole line forward with one press, while each step still passes the gates.
 
 ### How it works
 
@@ -1497,7 +1497,7 @@ See every prospect as a point in space, look inside each one, and move the whole
 
 ### What is true today
 
-Everything is connected to the server and works on an iPad. The funnel is almost empty, so there is little to see.
+The screens are connected to the server and built from stored records, not samples. The button prepares and asks for your yes, but no sender is bound to it, so it never sends. I did not test on an iPad. See deep.md.
 
 ### What is left
 
@@ -1519,11 +1519,11 @@ Before asking a stranger for money, answer nineteen plain questions. If one of s
 
 ### What is true today
 
-Tested and connected. The payment part was written for PayPal, which is no longer available, so that path cannot be used as it is.
+Tests pass and the parts are connected, but the automatic start of paid work has a gap: an already researched prospect is not picked up again. The payment part was written for PayPal, which is no longer available, so that path cannot be used as it is. See deep.md.
 
 ### What is left
 
-The money line replaces this checklist. If you want the automatic start of a delivery, connect it to a confirmed Contra payment.
+The money line replaces this checklist. If you want the automatic start of a delivery, connect it to a confirmed Contra payment and fix the gap first.
 
 ## Offers, services and fulfilment
 
@@ -1615,7 +1615,7 @@ Documents for each case, plus one module. `contra-collection-readiness.mjs` says
 
 ### What is true today
 
-The Contra project is a draft. No client has signed or paid.
+The Contra project is a draft. No client has signed or paid. One website proof must be checked again before use. These papers name real companies in a public repository. See deep.md.
 
 ### What is left
 
@@ -1637,7 +1637,7 @@ Everything is under `lite/`; the page is in `lite/public/`. `lite/api/request-au
 
 ### What is true today
 
-Complete as a separate app. Its audit uses the older rules, not the newer engine that checks a defect twice. It was not redeployed or tested in December.
+Complete as a separate app: on 23 December a request, a report and a request for help worked in a local test with made-up data. The same Vercel project also serves the private command center, which has no password of its own, so it should not be opened to visitors as it is. Its audit uses the older rules, not the newer engine that checks a defect twice. It was not redeployed in December. The details are in the deep page.
 
 **Its worker is stopped.** GitHub's history shows 74 good runs, the last on 20 July 2026. Since then no run has passed. Since the middle of September the first step, a heartbeat check, refuses a healthy answer, so a request from a visitor would wait forever. The repair is in How it runs.
 
@@ -1819,11 +1819,11 @@ The rules for a cold email differ by country, by type of company and by whether 
 
 ### What is true today
 
-Connected and tested. The stored rules carry dates from September, so most now ask for a refresh. A green result is not permission to send; you still approve.
+Tested, and used by the preflight check and the admin page. The send path itself does not ask the router. The stored rules are dated 3 October. Today the mail provider rule is stale, so no cold route can turn green. A green result is not permission to send; you still approve. Details are in deep.md.
 
 ### What is left
 
-Refresh the rules for the one country you will write to first. The rule store could also carry a new idea, listed below, which has not been built.
+Check the Winnr provider rule again and record it. Then check the rules for the one country you will write to first. The rule store could also carry a new idea, listed below, which has not been built.
 
 # Part 14. Infrastructure
 

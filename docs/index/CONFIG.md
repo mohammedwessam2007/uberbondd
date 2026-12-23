@@ -6,27 +6,32 @@ Checked-in configuration and registries read by src and scripts.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**74 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**139 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
-- [North Star and life systems](#north-star-and-life-systems) — 2
+- [North Star and life systems](#north-star-and-life-systems) — 4
 - [UberMind doctrine and library](#ubermind-doctrine-and-library) — 6
-- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 4
-- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 10
-- [ASI research and evidence programs](#asi-research-and-evidence-programs) — 3
-- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 22
-- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 2
-- [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 1
-- [Self-maintenance and verification](#self-maintenance-and-verification) — 3
-- [Governance, authority and proof](#governance-authority-and-proof) — 2
-- [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 2
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 3
-- [Founder operations and command center](#founder-operations-and-command-center) — 1
-- [Core and uncategorised](#core-and-uncategorised) — 13
+- [Continuity, memory and handoffs](#continuity-memory-and-handoffs) — 7
+- [GENESIS, moonshots and Perpetual Frontier](#genesis-moonshots-and-perpetual-frontier) — 13
+- [ASI research and evidence programs](#asi-research-and-evidence-programs) — 4
+- [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 31
+- [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 4
+- [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 6
+- [Self-maintenance and verification](#self-maintenance-and-verification) — 4
+- [Governance, authority and proof](#governance-authority-and-proof) — 4
+- [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 6
+- [Outreach and distribution](#outreach-and-distribution) — 5
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 11
+- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 3
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 4
+- [Founder operations and command center](#founder-operations-and-command-center) — 2
+- [Core and uncategorised](#core-and-uncategorised) — 25
 
 ## North Star and life systems
 
+- [`config/book-notes/forecast-engine.txt`](../../config/book-notes/forecast-engine.txt) — Hand-written sentences for the book chapter forecast-engine: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/personal-civilization.txt`](../../config/book-notes/personal-civilization.txt) — Hand-written sentences for the book chapter personal-civilization: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`life-altering-frontier-gap-registry.json`](../../config/life-altering-frontier-gap-registry.json) — Gap registry audited against main listing new primitives needed for life-altering frontier capabilities. · **Use:** track missing life-level frontier primitives
 - [`possibility-civilization-program.json`](../../config/possibility-civilization-program.json) — Possibility civilization research program: executable core, coverage contract, reality states, constraint classes, realization lanes, waves. · **Use:** program spec for realizing moonshots
 
@@ -41,6 +46,9 @@ Checked-in configuration and registries read by src and scripts.
 
 ## Continuity, memory and handoffs
 
+- [`config/book-notes/brain-memory.txt`](../../config/book-notes/brain-memory.txt) — Hand-written sentences for the book chapter brain-memory: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/core-platform.txt`](../../config/book-notes/core-platform.txt) — Hand-written sentences for the book chapter core-platform: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/phoenix.txt`](../../config/book-notes/phoenix.txt) — Hand-written sentences for the book chapter phoenix: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/finish-lines/final-boss.json`](../../config/finish-lines/final-boss.json) — CHIMERA Final Boss _(matched by name only)_
 - [`repository-branch-projects.json`](../../config/repository-branch-projects.json) — Hand-written summaries of projects that exist only on unmerged branches. · **Use:** Edit here to change docs/index/branches/README.md.
 - [`repository-projects.json`](../../config/repository-projects.json) — Project roster config: 76 project ids with titles and descriptions spanning North Star to infrastructure. · **Use:** canonical list of repository projects for classification
@@ -48,6 +56,9 @@ Checked-in configuration and registries read by src and scripts.
 
 ## GENESIS, moonshots and Perpetual Frontier
 
+- [`config/book-notes/gamechanger.txt`](../../config/book-notes/gamechanger.txt) — Hand-written sentences for the book chapter gamechanger: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/genesis.txt`](../../config/book-notes/genesis.txt) — Hand-written sentences for the book chapter genesis: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/noetic-living.txt`](../../config/book-notes/noetic-living.txt) — Hand-written sentences for the book chapter noetic-living: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`founder-moonshot-atomization-queue.json`](../../config/founder-moonshot-atomization-queue.json) — Queue splitting the 890 corpus into batches ready for claim atomization, with stable ID pattern and no-drop law. · **Use:** schedule atomization of moonshot claims
 - [`founder-moonshot-literal-recovery.json`](../../config/founder-moonshot-literal-recovery.json) — Historical literal recovery state of the moonshot corpus marked partial with explicit gaps and no regeneration; supersession law. · **Use:** track lineage of corpus recovery
 - [`genesis-live-activation.json`](../../config/genesis-live-activation.json) — GENESIS live activation config: nursery ref, generator genome, triggers, no automatic promotion, burst registry; on-demand not continuous. · **Use:** control live GENESIS idea bursts
@@ -61,6 +72,7 @@ Checked-in configuration and registries read by src and scripts.
 
 ## ASI research and evidence programs
 
+- [`config/book-notes/nullstar.txt`](../../config/book-notes/nullstar.txt) — Hand-written sentences for the book chapter nullstar: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`lawspace-experiment-registry.json`](../../config/lawspace-experiment-registry.json) — Speculative lawspace research registry: hypotheses, canary domains, baselines, metrics, phases, promotion gate. · **Use:** plan lawspace experiments
 - [`omega-frontier-closure-matrix.json`](../../config/omega-frontier-closure-matrix.json) — Architecture coverage matrix across Omega frontier dimensions with empirical closure status far from 10/10. · **Use:** measure Omega architecture coverage honestly
 - [`omega-private-evidence-scoreboard.json`](../../config/omega-private-evidence-scoreboard.json) — Private evidence scoreboard: grade per dimension (controlled intent, holdout waves, CSP algebras, novel domains) and E10 requirements. · **Use:** track Omega private lab evidence grade
@@ -69,6 +81,15 @@ Checked-in configuration and registries read by src and scripts.
 
 - [`absolute-frontier-quality-lock.json`](../../config/absolute-frontier-quality-lock.json) — Quality-floor lock policy with digest, zero quality delta, evidence confidence minimum, protected surfaces; weakening fails closed. · **Use:** prevent cost routing from silently lowering quality
 - [`apex-frontier-quality-compression-campaign.json`](../../config/apex-frontier-quality-compression-campaign.json) — Pre-execution APEX campaign template: task class, frozen architectures, quality floor, budget and custodian policies, market watchlist. · **Use:** freeze APEX compression experiment before live run
+- [`config/book-notes/cognition-ledger.txt`](../../config/book-notes/cognition-ledger.txt) — Hand-written sentences for the book chapter cognition-ledger: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/crown.txt`](../../config/book-notes/crown.txt) — Hand-written sentences for the book chapter crown: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/frontier.txt`](../../config/book-notes/frontier.txt) — Hand-written sentences for the book chapter frontier: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/infinite-opus.txt`](../../config/book-notes/infinite-opus.txt) — Hand-written sentences for the book chapter infinite-opus: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/jev-uberlit.txt`](../../config/book-notes/jev-uberlit.txt) — Hand-written sentences for the book chapter jev-uberlit: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/model-routing.txt`](../../config/book-notes/model-routing.txt) — Hand-written sentences for the book chapter model-routing: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/reasoning-lab.txt`](../../config/book-notes/reasoning-lab.txt) — Hand-written sentences for the book chapter reasoning-lab: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/semantic-closure.txt`](../../config/book-notes/semantic-closure.txt) — Hand-written sentences for the book chapter semantic-closure: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/ubermind.txt`](../../config/book-notes/ubermind.txt) — Hand-written sentences for the book chapter ubermind: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/finish-lines/decision-ledger.json`](../../config/finish-lines/decision-ledger.json) — Decision ledger (UberMind Living and Noetic) _(matched by name only)_
 - [`frontier-learning-autopilot.json`](../../config/frontier-learning-autopilot.json) — Frontier learning autopilot policy: upstream sources, wake policy, high-signal families, pipeline, promotion law. · **Use:** govern automatic learning from frontier observations
 - [`frontier-model-candidates.json`](../../config/frontier-model-candidates.json) — Catalog of frontier model candidates from public official sources with admission law and discovery loop; not runtime proof. · **Use:** candidate list for model admission and Crown
@@ -94,40 +115,96 @@ Checked-in configuration and registries read by src and scripts.
 
 - [`avengers-arsenal.json`](../../config/avengers-arsenal.json) — Avengers arsenal config listing profiles and tools available to the squad. · **Use:** tool inventory for Avengers squad planner
 - [`avengers-mission.json`](../../config/avengers-mission.json) — Avengers mission graph: research, implement, independent review and adjudication nodes for one bounded engineering question with no business effects. · **Use:** template mission for the Avengers squad
+- [`config/book-notes/capability-genome.txt`](../../config/book-notes/capability-genome.txt) — Hand-written sentences for the book chapter capability-genome: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/neural-exocortex.txt`](../../config/book-notes/neural-exocortex.txt) — Hand-written sentences for the book chapter neural-exocortex: what each file and function does. The code pages are built from it. _(matched by name only)_
 
 ## Agent mesh, relay and autonomy
 
 - [`ai-creator-revenue-cell.json`](../../config/ai-creator-revenue-cell.json) — Config for an AI creator revenue cell: creator, channels, experiment policy, initial niches, success metrics; no live platform action. · **Use:** define a content-creator revenue experiment
+- [`config/book-notes/agent-mesh.txt`](../../config/book-notes/agent-mesh.txt) — Hand-written sentences for the book chapter agent-mesh: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/ai-employees.txt`](../../config/book-notes/ai-employees.txt) — Hand-written sentences for the book chapter ai-employees: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/night.txt`](../../config/book-notes/night.txt) — Hand-written sentences for the book chapter night: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/relay.txt`](../../config/book-notes/relay.txt) — Hand-written sentences for the book chapter relay: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/uber-socket.txt`](../../config/book-notes/uber-socket.txt) — Hand-written sentences for the book chapter uber-socket: what each file and function does. The code pages are built from it. _(matched by name only)_
 
 ## Self-maintenance and verification
 
+- [`config/book-notes/self-maintainer.txt`](../../config/book-notes/self-maintainer.txt) — Hand-written sentences for the book chapter self-maintainer: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/omnia-v9/constitution-sources.json`](../../config/omnia-v9/constitution-sources.json) — OMNIA V9 constitution source set (Knowledge Graph, Decision Engine, Learning Engine, Core Data Model) with precedence rules. · **Use:** inputs compiled into OMNIA V9 policy
 - [`reachability-classification.json`](../../config/reachability-classification.json) — Classification of every source module into categories behind gates (no Gmail grant, no enrichment provider, outbound contact not authorized). · **Use:** explain why modules are unreachable at runtime
 - [`recursive-governance-principals.json`](../../config/recursive-governance-principals.json) — Logical principal, credential and custody identities per generation for separation of duties in recursive governance. · **Use:** make self-update separation of duties explicit
 
 ## Governance, authority and proof
 
+- [`config/book-notes/authority-evidence.txt`](../../config/book-notes/authority-evidence.txt) — Hand-written sentences for the book chapter authority-evidence: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/omnia.txt`](../../config/book-notes/omnia.txt) — Hand-written sentences for the book chapter omnia: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/finish-lines/evidence-receipts.json`](../../config/finish-lines/evidence-receipts.json) — Signed proof-of-work receipts for agencies _(matched by name only)_
 - [`config/omnia-v9/policy-projection.json`](../../config/omnia-v9/policy-projection.json) — OMNIA V9 policy projection: rules, resolver facts and Cedar runtime contract. · **Use:** project constitution into Cedar admission policy
 
 ## Email infrastructure and warmup
 
+- [`config/book-notes/dns-domains.txt`](../../config/book-notes/dns-domains.txt) — Hand-written sentences for the book chapter dns-domains: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/ubermail-uberdoso.txt`](../../config/book-notes/ubermail-uberdoso.txt) — Hand-written sentences for the book chapter ubermail-uberdoso: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/uberwarm.txt`](../../config/book-notes/uberwarm.txt) — Hand-written sentences for the book chapter uberwarm: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/winnr.txt`](../../config/book-notes/winnr.txt) — Hand-written sentences for the book chapter winnr: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`uberdoso-source-lock.json`](../../config/uberdoso-source-lock.json) — Source lock for UberDoso dependencies: Postal, install helper, MariaDB versions and policy. · **Use:** pin owned mail stack sources
 - [`winnr-bootstrap-sealed.json`](../../config/winnr-bootstrap-sealed.json) — Encrypted sealed bootstrap payload (wrapped key, IV, tag, ciphertext, digest) for Winnr provisioning; contents are not readable from the file. · **Use:** Carry Winnr bootstrap secrets in repo without plaintext.
 
+## Outreach and distribution
+
+- [`config/book-notes/distribution-os.txt`](../../config/book-notes/distribution-os.txt) — Hand-written sentences for the book chapter distribution-os: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/outreach.txt`](../../config/book-notes/outreach.txt) — Hand-written sentences for the book chapter outreach: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/prospecting-leadgen.txt`](../../config/book-notes/prospecting-leadgen.txt) — Hand-written sentences for the book chapter prospecting-leadgen: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/reply-closing.txt`](../../config/book-notes/reply-closing.txt) — Hand-written sentences for the book chapter reply-closing: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/uberreach-uberoutbound.txt`](../../config/book-notes/uberreach-uberoutbound.txt) — Hand-written sentences for the book chapter uberreach-uberoutbound: what each file and function does. The code pages are built from it. _(matched by name only)_
+
 ## Commerce, payments and economics
 
+- [`config/book-notes/economic-engines.txt`](../../config/book-notes/economic-engines.txt) — Hand-written sentences for the book chapter economic-engines: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/first-cash.txt`](../../config/book-notes/first-cash.txt) — Hand-written sentences for the book chapter first-cash: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/inquiry-audit-product.txt`](../../config/book-notes/inquiry-audit-product.txt) — Hand-written sentences for the book chapter inquiry-audit-product: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/lite-cash-engine.txt`](../../config/book-notes/lite-cash-engine.txt) — Hand-written sentences for the book chapter lite-cash-engine: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/money-hunts.txt`](../../config/book-notes/money-hunts.txt) — Hand-written sentences for the book chapter money-hunts: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/offers-fulfilment.txt`](../../config/book-notes/offers-fulfilment.txt) — Hand-written sentences for the book chapter offers-fulfilment: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/revenue-constellation.txt`](../../config/book-notes/revenue-constellation.txt) — Hand-written sentences for the book chapter revenue-constellation: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/revenue-payments.txt`](../../config/book-notes/revenue-payments.txt) — Hand-written sentences for the book chapter revenue-payments: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`contra-account-observation.example.json`](../../config/contra-account-observation.example.json) — Example schema for an owner-attested Contra account observation: wallet, tax profile, payout, blocking requirements. · **Use:** template to record Contra payout readiness
 - [`config/finish-lines/money-line.json`](../../config/finish-lines/money-line.json) — Proof-first website defect reports _(matched by name only)_
 - [`revenue-method-exchange.json`](../../config/revenue-method-exchange.json) — Revenue method exchange config: methods with forecast truth, source inspiration, max canaries, no external effects. · **Use:** compare candidate revenue methods
 
+## Opportunity and world intelligence
+
+- [`config/book-notes/data-stores.txt`](../../config/book-notes/data-stores.txt) — Hand-written sentences for the book chapter data-stores: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/opportunity-factory.txt`](../../config/book-notes/opportunity-factory.txt) — Hand-written sentences for the book chapter opportunity-factory: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/prometheus.txt`](../../config/book-notes/prometheus.txt) — Hand-written sentences for the book chapter prometheus: what each file and function does. The code pages are built from it. _(matched by name only)_
+
+## Sovereign infrastructure and runtime
+
+- [`config/book-notes/green-lane.txt`](../../config/book-notes/green-lane.txt) — Hand-written sentences for the book chapter green-lane: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/platform-deploy.txt`](../../config/book-notes/platform-deploy.txt) — Hand-written sentences for the book chapter platform-deploy: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/sovereign-selfhost.txt`](../../config/book-notes/sovereign-selfhost.txt) — Hand-written sentences for the book chapter sovereign-selfhost: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/ubercel-cloud.txt`](../../config/book-notes/ubercel-cloud.txt) — Hand-written sentences for the book chapter ubercel-cloud: what each file and function does. The code pages are built from it. _(matched by name only)_
+
 ## Founder operations and command center
 
+- [`config/book-notes/command-center.txt`](../../config/book-notes/command-center.txt) — Hand-written sentences for the book chapter command-center: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`system-readiness-input.json`](../../config/system-readiness-input.json) — Input measurements and capability statuses used to generate system-readiness.json, including module graph counts. · **Use:** source for readiness receipt generation
 
 ## Core and uncategorised
 
-- [`config/book-notes/README.md`](../../config/book-notes/README.md) — How to deepen a chapter of the book
+- [`config/book-notes/README.md`](../../config/book-notes/README.md) — How to deepen a chapter of the book _(matched by name only)_
+- [`config/book-notes/agency-leak.txt`](../../config/book-notes/agency-leak.txt) — Hand-written sentences for the book chapter agency-leak: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/alter-ego.txt`](../../config/book-notes/alter-ego.txt) — Hand-written sentences for the book chapter alter-ego: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/chimera-final-boss.txt`](../../config/book-notes/chimera-final-boss.txt) — Hand-written sentences for the book chapter chimera-final-boss: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/client-engagements.txt`](../../config/book-notes/client-engagements.txt) — Hand-written sentences for the book chapter client-engagements: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/farm-agent.txt`](../../config/book-notes/farm-agent.txt) — Hand-written sentences for the book chapter farm-agent: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/inboxes-placement.txt`](../../config/book-notes/inboxes-placement.txt) — Hand-written sentences for the book chapter inboxes-placement: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/medsnap.txt`](../../config/book-notes/medsnap.txt) — Hand-written sentences for the book chapter medsnap: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/muse-android.txt`](../../config/book-notes/muse-android.txt) — Hand-written sentences for the book chapter muse-android: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/neu205.txt`](../../config/book-notes/neu205.txt) — Hand-written sentences for the book chapter neu205: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/pocket-ergo.txt`](../../config/book-notes/pocket-ergo.txt) — Hand-written sentences for the book chapter pocket-ergo: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/skills-plugins.txt`](../../config/book-notes/skills-plugins.txt) — Hand-written sentences for the book chapter skills-plugins: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/toothlink.txt`](../../config/book-notes/toothlink.txt) — Hand-written sentences for the book chapter toothlink: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/finish-lines/alter-ego.json`](../../config/finish-lines/alter-ego.json) — Alter Ego: your Jarvis _(matched by name only)_
 - [`config/finish-lines/farm-agent.json`](../../config/finish-lines/farm-agent.json) — Adleya mango orchard agent _(matched by name only)_
 - [`config/finish-lines/medsnap.json`](../../config/finish-lines/medsnap.json) — MedSnap on the OnePlus 15 _(matched by name only)_

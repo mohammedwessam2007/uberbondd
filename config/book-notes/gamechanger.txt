@@ -1,0 +1,48 @@
+# src/adaptive-source-ceiling-governor.mjs
+parseRateLimitHeaders: Reads a source's limit headers: time to wait, reset time and calls left.
+buildSourceCeilingPolicy: Records one source's limits, delay and how many calls may run at once.
+nextSourceAction: Says whether to call now, wait, or stop for the day.
+buildAlwaysOnSensoriumPlan: Lists every source family with its limits, without reading any.
+# src/autonomous-frontier-intelligence.mjs
+normalizeFrontierSignal: Accepts a signal only with source, time, evidence and the claimed change.
+scoreFrontierSignal: Scores a signal from eight typed marks, with a penalty for risk and doubt.
+buildIdeaAtomizationPacket: Writes the list of questions to answer about one signal.
+buildFrontierThinkerSwarm: Writes ten thinker roles for one objective; it starts none of them.
+buildCombinationSearchSpace: Lists combinations of capability, market, channel and technology up to a limit.
+judgeFrontierOutcome: Says if observations support, refute or leave open a guess.
+# src/future-primitive-extractor.mjs
+compileFuturePrimitiveExtractor: A forwarding name for the same function in the Genesis foundry.
+# src/gamechanger-frontier-learning-adapter.mjs
+adaptGamechangerReceipt: Turns the collected packets into study observations made of keywords.
+# src/gamechanger-genesis-adapter.mjs
+compileGamechangerIntoGenesis: Feeds one hand-extracted cause from a public signal into the idea compiler.
+# src/gamechanger-mesh.mjs
+normalizeGamechangerObservation: Checks one found item: source, level of trust, secure address, time and areas.
+fingerprintGamechangerObservation: Gives an item a stable identity so repeats can be found.
+dedupeGamechangerObservations: Merges repeats and remembers which sources agreed.
+scoreGamechangerCandidate: Adds weighted gains, subtracts penalties and adjusts for trust and agreement.
+classifyGamechangerAttention: Turns a score into ignore, watch, research, atomize or experiment candidate.
+buildCoverageReceipt: Shows which of the areas have fewer than two sources.
+buildSourceFetchPlan: Picks the sources that are due for a read or a search.
+buildGamechangerTournament: Scores new items by keywords and raises the strongest ones.
+buildFrontierSignalFromGamechanger: Turns a raised item into the signal shape the next step expects.
+# src/gamechanger-search-adapters.mjs
+parseGdeltArticles: Turns a news search answer into observations.
+parseGitHubRepositories: Turns a GitHub search answer into observations.
+parseHuggingFaceModels: Turns a Hugging Face model list into observations.
+mergeGamechangerState: Adds the last check times to the configured sources.
+advanceGamechangerState: Remembers new fingerprints and which sources were read successfully.
+# src/public-research-adapter-mesh.mjs
+searchPublicAdapter: Searches GitHub, Hacker News or npm and keeps only links from that site.
+searchPublicMesh: Searches at least two of them and needs two to succeed.
+# src/public-signal-harvester.mjs
+compileXListeningPlan: Writes search rules for chosen accounts and topics on X without calling it.
+extractPublicLinks: Pulls the secure web links out of a text.
+normalizePublicPost: Checks one supplied public post and marks its claims unverified.
+dedupePublicPosts: Removes repeated posts.
+atomizePublicPost: Tags a post with mechanisms found by word patterns.
+buildGamechangerObservationFromPublicPost: Turns a post into an item for the mesh.
+# src/source-genesis.mjs
+scoreSource: Scores a source by useful finds against its cost and the founder's time.
+# src/zero-day-frontier-radar.mjs
+compileZeroDayFrontierRadar: A forwarding name for the same function in the Genesis foundry.

@@ -1,0 +1,82 @@
+# src/inquiry-path-probe.mjs
+> Reads a business site slowly and only with GET requests: robots.txt first, then the home page and up to four contact or booking pages of the same site. It then calls the coherence analysis and, only for call-button mismatches, the browser witness. Every request is counted in a ledger, and any failure returns a "not observable" result instead of a guess.
+ProbeRefusal: The error type used inside the probe for a planned refusal (robots disallow, redirect off site, non-public address, too large, too many redirects). It carries a short reason code that ends up in the receipt.
+probeInquiryPath: The whole read-only check of one site. It refuses unreadable robots.txt as "closed", follows each redirect by hand and checks it, waits 1.2 seconds between pages, stops at 90 seconds or about 750 MB of memory, looks up form hosts by DNS, runs the analysis, and returns the receipt with the request counts and the Markdown snapshot.
+# src/inquiry-path-coherence.mjs
+> The rule engine. It reads HTML that someone else already fetched and compares phone buttons, printed numbers, structured data, hours and forms. Each finding has a class, a confidence, evidence with the page hash, and a sentence telling the owner how to prove it wrong. Only findings at 0.85 or more without a call-tracking warning may be stated as fact.
+formatNanp: Turns ten digits into the form (512) 555-0100 so a finding is readable; anything that is not ten digits is returned unchanged.
+analyzeInquiryCoherence: Takes the pages from the extractor, optional DNS answers and optional browser results, and produces the findings, the verdict (assertable defect, a question, observations only, nothing found, or not observable), and the surface summary. A button that dials a number the site also lists as its own becomes a non-assertable observation.
+# src/inquiry-path-runtime-witness.mjs
+> The second witness. It opens chosen pages in a headless phone-sized Chromium, waits about a second for scripts, and reads only the tap-to-call links. It does not click or submit. Every request is fetched by Node code that connects to a checked public IP, and the number, the parallel count and the total bytes of requests are capped.
+witnessRuntimeTelLinks: Loads up to eight pages in the sandboxed browser, blocks images, fonts, media, non-GET requests and service workers, and returns the call links as they look after scripts have run. If the request budget is exceeded, every earlier result is wiped so a late overload cannot leave a false confirmation.
+# src/inquiry-probe-budget.mjs
+> Small helpers for time limits shared by the plain and browser witnesses.
+unobservableProbe: Builds the standard "could not observe" receipt with zero requests counted, used whenever a site fails closed (time, memory, browser failure).
+# src/inquiry-public-http.mjs
+> A tiny HTTP client that only does GET, resolves the host once, refuses any private address, and connects to that exact address so the DNS answer cannot change mid-request. Body size is capped at 2 MB and each request at 20 seconds.
+fetchPublicPinned: Performs one such GET and returns status, headers and a text reader that can be used only once.
+# src/inquiry-findings.mjs
+> Turns assertable findings into sellable records with a stable defect identity (for example the dialled pair of numbers), and runs the paid sale: discover, probe again at sale time, deliver and charge only what repeats.
+# src/verified-defect-evidence.mjs
+> The bridge to the outreach pipeline. It probes a site, probes again with a fresh verifier, and turns only the defects that repeat into audit items with severity 4 and confidence 0.95. The pipeline calls it only when `cfg.evidence.verifiedDefects` is true, and no setting creates that flag.
+# src/verified-inquiry-report.mjs
+> Writes the buyer report as Markdown and as HTML from the same records. It prints only findings that have evidence, a verification time, a claim and a way to disprove them. Money and acceptance lines say "not evidenced" unless the input proves otherwise.
+renderInquiryAudit: Escapes all website text, lists the findings, questions, clean checks and unobservable checks, and adds fixed scope limits. With no price given it prints a proposed $99 pilot. The HTML carries a restrictive content-security rule.
+# src/audit-rules.mjs
+> The older, rule-based audit used by the outreach pipeline. It reads what the crawler collected and makes up to 12 findings about titles, headings, calls to action, mobile layout, HTTPS, speed, images, forms, broken links and contact paths, then scores the company.
+deterministicAudit: Applies about 25 fixed rules to the crawl, each with a hard-coded severity and confidence, drops any finding without evidence text, and returns the top 12 by severity times confidence.
+scoreProspect: Adds six parts to a 100 point score: visible problem (25), service fit (20), ability to pay (15), contact quality (15), evidence confidence (15) and market advantage (10). Only findings with confidence 0.72 or more count. Tier A at 85, B at 70, C at 55, else Reject.
+capabilitiesFromAudit: Lists the distinct service names attached to the findings.
+# src/browser-crawler.mjs
+> Visits a site with a real or fake browser and records what a visitor sees. Without a browser (`htmlOnly`) it parses the HTML text with patterns and guesses layout facts.
+crawlSiteBrowser: Checks robots.txt (an unavailable file means no crawl), opens up to 12 pages of the same domain ranked by link value, takes desktop and phone screenshots and snapshots, and checks a few internal links with HEAD requests. It always starts Chromium with the sandbox off and blocks requests to non-public hosts by host name.
+# src/browser-runtime-pool.mjs
+> Keeps one Chromium open and hands out a limited number of isolated browser contexts, to avoid launching a browser for every page.
+BrowserRuntimePool: The pool object. It limits parallel contexts (default 2, at most 8), restarts the browser after 40 contexts, and queues extra requests.
+ensureBrowser: Starts the browser once, even when many callers ask at the same time, and starts it again if it has disconnected.
+acquireSlot: Waits until fewer than the allowed number of contexts are in use.
+wakeNext: Lets the next waiting caller in when a slot is free.
+acquire: Gives the caller a fresh context and a `release` function; the release closes the context and frees the slot, and closes or restarts the browser when it is idle.
+recycle: Closes the browser when nothing is using it, so the next caller gets a clean one.
+close: Closes the pool for good, rejects everyone waiting, and shuts the browser.
+getSharedBrowserRuntime: Returns a shared pool in the worker process, and a one-shot pool that closes itself when idle in any other process.
+# src/artifacts.mjs
+> Moves screenshots from the local disk into the database store, so they can be served from a public link.
+persistCrawlArtifacts: Only for the postgres backend. For each screenshot under 6 MB it saves the bytes with a hash and a 90 day expiry, and replaces the file path with an API path; it can delete the local file. Path tricks outside the screenshot folder are refused.
+# src/revenue-offers.mjs
+> The list of five public offers (free snapshot, full audit, strategy audit, implementation sprint, monitoring). It holds names and routes only and never creates a checkout link or proves payment.
+buildRevenueOfferCatalog: For each offer, reads the configured price and decides the route: checkout when a link is set, booking for implementation, otherwise a plain request. It labels everything as configuration, not proof of revenue.
+# src/revenue.mjs
+> The inbound product. A business submits its own website and email, the pipeline researches it, and a private link shows one free finding and offers paid unlocks through Lemon Squeezy. It also decides what counts as cleared money, handles refunds, and runs monthly monitoring.
+RevenueEngine: The class that holds the store, the pipeline and the settings, and exposes lead creation, reports, report email, payment webhooks, monitoring and the money summary.
+logReportEmailDecisionOn: Writes one audit row for a report email decision on the given store or transaction, with the kill switch state and a fixed rule version.
+ensureInboundCampaign: Finds or creates the special campaign `inbound-audit` that has no automatic sending and zero daily caps.
+rateLimit: Counts requests per address per hour in memory; the default is 8 an hour. The memory is lost on restart.
+leadByToken: Finds a lead by the hash of its private link token.
+tokenForLead: Decrypts the stored token for a lead when an encryption key exists.
+checkoutFor: Builds the checkout link for one product with the lead and prospect ids attached, and says whether a link is configured.
+registerOfferInterest: Records that a lead asked for a paid offer, once per offer, and creates a notification; it never creates a payment or a booking.
+publicReport: Builds what the private link shows: one finding unless the lead has paid, hidden finding counts, screenshots, and the offers.
+onProspectComplete: When research ends, marks the lead as report ready, adds a notification, and sends the report email if that switch is on and no earlier attempt exists.
+lockReportEmailLead: Reads the lead row with a database lock when the store is postgres.
+lockReportEmailAccount: Reads the sending mailbox row with a lock.
+upsertReportEmailLead: Saves lead changes inside the current transaction.
+sendReportEmail: Sends the report link to the address the customer typed. It claims the attempt first, sends once, and on any doubt marks the attempt uncertain and never retries by itself.
+markReportEmailUncertain: Stores the "uncertain" state for an email attempt so no automatic retry can happen.
+finalizeReportEmailAttempt: After the provider accepts, records the send time, provider ids and message row in one transaction; it fails if the claim is not the current one.
+unlockLead: Marks a lead paid and writes one revenue event; a zero amount is kept as zero, and a monitoring product also starts a subscription.
+activateSubscription: Creates or updates the monitoring subscription and sets the next run date.
+logPaymentDecision: Writes the payment classification, with amounts and currency, to the log.
+recordRevenueEvent: Stores a revenue or negative refund event once per provider event id.
+paymentOrderWitness: Converts a Lemon Squeezy event into the stored order record.
+legacyPaymentEventComplete: Decides whether an old event was already fully processed, so it is not applied twice.
+applyLemonDecisionTransaction: Applies the payment decision: unlock, or record revenue, and sync the subscription state.
+handleLemonWebhook: Checks the signature (a forgery gets 401), stores the order once, calculates refund amounts from cumulative totals, sends strange cases to review, and applies the rest inside database locks.
+processMonitoring: For each due subscription, queues a new research run of the site, keeps up to 12 past audits, schedules the next run, and later marks finished runs as completed with the new score.
+summary: Money numbers for the dashboard. "Cleared" counts only revenue that matches a stored order; other positive revenue is shown as unwitnessed. The daily target of 200 is fixed in the code.
+# scripts/independent-inquiry-html.py
+> A separate Python check of the same page, used only by a measuring script and not by the live pipeline. It counts JSON-LD blocks that fail to parse and lists tel links.
+Page: The HTML reader class built on the Python standard library.
+handle_starttag: Notes the start of a JSON-LD script or a link.
+handle_data: Collects the text inside the current script or link.
+handle_endtag: Closes the script or link and stores it.

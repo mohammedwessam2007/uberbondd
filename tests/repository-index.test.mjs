@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { extractSymbols } from '../scripts/repository-index-specialized.mjs';
 import assert from 'node:assert/strict';
@@ -183,4 +184,10 @@ test('find opens the right page of the book', () => {
   const top = q => searchBook(q.split(' '), sections).slice(0, 5).map(x => x.r.page);
   for (const [q, page] of [['alter ego', 'book/alter-ego/README.md'], ['arabic stop request', 'book/reply-closing/README.md'], ['dry run', 'book/HOW-IT-RUNS.md'], ['chess sacrifices', 'book/chimera-final-boss/README.md'], ['prices budget guard', 'book/infinite-opus/README.md'], ['mango', 'book/farm-agent/README.md'], ['contra payout', 'book/client-engagements/README.md']])
     assert.ok(top(q).includes(page), `${q}: ${top(q).join(', ')}`);
+});
+
+test('git keeps every notes file, so a rebuild on another machine loses no explanation', () => {
+  const ignored = spawnSync('git', ['ls-files', '--others', '--ignored', '--exclude-standard', 'config/book-notes'], { encoding: 'utf8' });
+  assert.equal(ignored.status, 0);
+  assert.equal(ignored.stdout.trim(), '', 'these notes are ignored by git and would be lost');
 });

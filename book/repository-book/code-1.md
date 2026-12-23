@@ -99,7 +99,7 @@ Deterministic card catalog of every tracked file classified into domains, areas 
 
 > Repository Index: a deterministic, regenerable card catalog of every tracked file. Read-only over the tree; writes only docs/index/* and artifacts/repository-index/index.json. Navigation aid, not truth: a file being indexed proves nothing about runtime, deployment or outcomes. npm run repo:index regenerate npm run repo:index:check exit 1 when the committed index is stale
 
-_551 lines · runs from a command · `npm run repo:index` · tested by repository-index.test.mjs_
+_552 lines · runs from a command · `npm run repo:index` · tested by repository-index.test.mjs_
 
 - `REPOSITORY_INDEX_SCHEMA` (line 16) = "uberbond.repository-index.v1".
 - `DOMAINS` (line 24) is a list of 18. Ordered: the first matching rule wins. Names are normalised (lower-case, '_' -> '-').
@@ -111,7 +111,7 @@ _551 lines · runs from a command · `npm run repo:index` · tested by repositor
 - `AREAS` (line 142) is a list of 18.
 - `classifyArea(file)` (line 163): Sorts into a class: area. In code: `if (!file.includes('/')) return 'root'; const top = file.slice(0, file.indexOf('/')); return AREA_IDS.has(top) ? top : 'other'`
 - `dateFromName(file)` (line 208): Date from name (one long line, pure calculation).
-- `describe(file, text)` (line 210): Describe (36 lines, pure calculation).
-- `buildIndex(root)` (line 252): Builds index. _Gives back:_ schema, truthBoundary, regenerate, totals, projectStats, projectDeps, domains, areas, files. _Uses:_ EXTRA_TEXT_RE, describeOther. _Touches:_ files (reads).
-- `renderAll(index, root)` (line 530): Renders all. _Uses:_ renderSpecialized.
+- `describe(file, text)` (line 210): Describe (37 lines, pure calculation).
+- `buildIndex(root)` (line 253): Builds index. _Gives back:_ schema, truthBoundary, regenerate, totals, projectStats, projectDeps, domains, areas, files. _Uses:_ EXTRA_TEXT_RE, describeOther. _Touches:_ files (reads).
+- `renderAll(index, root)` (line 531): Renders all. _Uses:_ renderSpecialized.
 - Inner helpers: `A`, `clip`, `git`, `isGenerated`, `rel`, `slug`, `areaFile`, `line`, `renderArea`, `renderDomains`, `renderMaster`, `usedBy`, `dependsOn`, `period`, `wiringSentence`, `renderAtlas`.

@@ -1,0 +1,117 @@
+# src/buyer-classify-intent.mjs
+> A thin wrapper for classifying what a buyer means; it contains no code that does it.
+compileBuyerClassifyIntent: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeBuyerClassifyIntent: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-benchmark.mjs
+> A thin wrapper for benchmarking a tool; it contains no code that does it.
+compileCapabilityBenchmark: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilityBenchmark: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-dedupe.mjs
+> A thin wrapper for finding duplicate tools; it contains no code that does it.
+compileCapabilityDedupe: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilityDedupe: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-discover.mjs
+> A thin wrapper for finding tools; it contains no code that does it.
+compileCapabilityDiscover: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilityDiscover: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-retrieve.mjs
+> A thin wrapper for picking tools; it contains no code that does it.
+compileCapabilityRetrieve: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilityRetrieve: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-revoke.mjs
+> A thin wrapper for withdrawing a tool; it contains no code that does it.
+compileCapabilityRevoke: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilityRevoke: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/capability-security-admit.mjs
+> A thin wrapper for a security admission; it contains no code that does it.
+compileCapabilitySecurityAdmit: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCapabilitySecurityAdmit: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/cloud-inspect-deployment.mjs
+> A thin wrapper for looking at a cloud deployment; it contains no code that does it.
+compileCloudInspectDeployment: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCloudInspectDeployment: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/code-evaluate-generated.mjs
+> A thin wrapper for judging generated code; it contains no code that does it.
+compileCodeEvaluateGenerated: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCodeEvaluateGenerated: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/code-search.mjs
+> A thin wrapper for searching code; it contains no code that does it.
+compileCodeSearch: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeCodeSearch: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/contact-validate-email.mjs
+> A thin wrapper for checking an email address; it contains no code that does it.
+compileContactValidateEmail: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeContactValidateEmail: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/context-compress-reversible.mjs
+> A thin wrapper for reversible compression; it contains no code that does it.
+compileContextCompressReversible: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeContextCompressReversible: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/data-extract-structured.mjs
+> A thin wrapper for extracting structured data; it contains no code that does it.
+compileDataExtractStructured: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeDataExtractStructured: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/database-query-postgres.mjs
+> A thin wrapper for a read-only database query; it contains no code that does it.
+compileDatabaseQueryPostgres: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeDatabaseQueryPostgres: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/document-generate-spreadsheet.mjs
+> A thin wrapper for making a spreadsheet; it contains no code that does it.
+compileDocumentGenerateSpreadsheet: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeDocumentGenerateSpreadsheet: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/document-summarize.mjs
+> A thin wrapper for summarising a document; it contains no code that does it.
+compileDocumentSummarize: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeDocumentSummarize: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/invoice-parse.mjs
+> A thin wrapper for reading an invoice; it contains no code that does it.
+compileInvoiceParse: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeInvoiceParse: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/memory-recover-session.mjs
+> A thin wrapper for recovering a session; it contains no code that does it.
+compileMemoryRecoverSession: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeMemoryRecoverSession: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/messaging-send-authorized-email.mjs
+> A thin wrapper for sending an authorized email; it contains no code that does it.
+compileMessagingSendAuthorizedEmail: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeMessagingSendAuthorizedEmail: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/model-route-request.mjs
+> A thin wrapper for routing a model request; it contains no code that does it.
+compileModelRouteRequest: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeModelRouteRequest: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/sandbox-run-test.mjs
+> A thin wrapper for running a test in a sandbox; it contains no code that does it.
+compileSandboxRunTest: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeSandboxRunTest: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/web-crawl.mjs
+> A thin wrapper for crawling pages; it contains no code that does it.
+compileWebCrawl: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeWebCrawl: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/web-render-js.mjs
+> A thin wrapper for reading a page that needs JavaScript; it contains no code that does it.
+compileWebRenderJs: Takes a request and admitted adapters and returns a plan or the reasons for refusal.
+executeWebRenderJs: Runs the plan only through a function the caller passes in, then records a receipt.
+# src/external-capability-bootstrap-plan.mjs
+> The six host install commands and the check on them.
+auditBootstrapPlan: Refuses a step that is not an install or that looks like login, service start, scan, private channel, spend or contact.
+# .claude/skills/task-observer/scripts/migrate-log.py
+> Looks at an old observation log; it never changes it.
+split_sections: Cuts the text at numbered level-two headings.
+main: Prints how many observations it found, or stops if the format is unknown.
+# src/native-runtime-substitutes.mjs
+> Small built-in stand-ins for four optional outside runtimes, with probes.
+compressLosslessContext: Compresses a value with Brotli into a base64 packet with its hash; it saves storage, not model reading.
+restoreLosslessContext: Unpacks a packet and refuses it if length or hash differ.
+probeClaudeMemSubstitute: Runs the built-in context projection on sample data.
+probeOmniRouteSubstitute: Runs the model route choice on two made-up models.
+probeFableSubstitute: Validates a small sample work graph.
+inspectNativeRuntimeSubstitutes: Runs all four probes and reports which answer.
+# src/owned-target-security-verifier.mjs
+> A read-only header check; only tests call it.
+verifyOwnedTarget: Sends HEAD, OPTIONS and GET to a target the caller declares as its own non-production site and lists missing security headers.
+# src/uberskills-core.mjs
+> The one place that decides whether an action may be planned and recorded.
+compileUberSkillAtomPlan: Checks the action, data class, adapter and context, and for a message requires fresh authority with consent and suppression references.
+executeUberSkillAtom: Calls the caller's function only if the plan hash and adapter id match, and refuses a different effect class or claimed authority.
+# src/uberskills-registry.mjs
+> A table from action name to wrapper.
+compileRegisteredUberSkill: Looks up the wrapper by name and builds its plan, or refuses an unknown name.

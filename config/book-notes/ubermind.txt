@@ -1,0 +1,45 @@
+# src/ubermind-55-agent-mesh-total-cost.mjs
+requiredReuseForMeshCut: Works out what share of the work must be reused to reach a wanted price cut, using caller-given token counts and agent calls, and says when the fixed overhead makes the cut impossible.
+# src/ubermind-claude-project-pack.mjs
+buildClaudeProjectPack: Reads a built vault and writes a few plain files (instructions, manual, cards, the 890 ideas, library notes, books) to upload to a Claude project; it uploads nothing itself.
+# src/ubermind-five-percent-compression-gate.mjs
+calculateUberMindFivePercent: From supplied guesses (unavoidable use, overhead, reused share) calculates the lowest possible five-hour usage and the reuse needed to reach a target; it reads no real usage meter.
+# src/ubermind-omega42-agent-tree-console.mjs
+compileOmega42AgentTree: Builds a report of planned agent roles for one task, keeping model calls at zero and showing test results only when they match a clean checkout.
+# src/ubermind-omega49-source-selector.mjs
+selectStrategy49: Matches the words of a question against a catalog and returns pointers to at most two topics and two thinkers, or nothing.
+# src/ubermind-strategy-brief.mjs
+compileStrategicBrief: Matches keywords in a mission to topics and thinkers and returns a short list of source files to read, trimmed to a size limit, without calling a model.
+# scripts/build-ubermind-knowledge-archives.py
+sha: Returns the SHA-256 fingerprint of some bytes.
+data: Reads one repository file as bytes.
+git_files: Lists the tracked repository files that match the given patterns.
+safe: Refuses archive names that look like secrets, logs, cookies or paths leading outside.
+put: Adds one file to a ZIP with a fixed date and records its size and fingerprint, refusing duplicate or unsafe names.
+write_zip: Builds one ZIP pack with a read-me, a rights note and a member list, then tests that it opens.
+add_repo: Adds the listed repository files to a pack, skipping unsafe names, links and missing files.
+add_canon: Puts the main rule documents and the 890 idea sources into the first pack.
+download_book: Downloads one book from Project Gutenberg (or uses the cached copy) and fails if the text is not complete.
+add_classics: Puts the listed public-domain books into the second pack.
+add_doctrine: Puts the Omega documents, their code, tests and skills into the third pack.
+add_deep: Puts tracked documents, research files and settings into the fourth pack.
+verify_890: Stops the build unless the original 890-idea transcript has its known fingerprint and the ten parts hold ideas 1 to 890 in order.
+# scripts/ubermind-ai-pack.mjs
+concatFolders: Joins all notes of the chosen vault folders into one long document, without their header blocks.
+# scripts/ubermind-conditional-agent-doctor.mjs
+uberMindOmega16ConditionalDoctor: Prints modeled cost cases for calling helper agents only when needed; the probabilities are invented examples and say so.
+# scripts/ubermind-mcp-server.mjs
+makeMcpServer: Creates the web server for the UberMind connector, refusing a secret shorter than 24 characters and any request without that secret.
+# scripts/ubermind-omega42-agent-tree-console.mjs
+buildOmega42LocalConsole: Runs a fixed set of local tests for one task file and can write the result as an offline HTML page.
+# scripts/ubermind-startup-context-audit.mjs
+parseDirectClaudeImports: Returns the file paths that CLAUDE.md includes with lines beginning with the at sign.
+auditDirectClaudeImports: Adds up the byte size and fingerprint of each included file, refusing paths outside the repository; it counts bytes, not tokens.
+# scripts/ubermind-w40-route-doctor.mjs
+sampleUberMindW40Routes: Shows which model route the planner proposes for six made-up tasks.
+evaluateUberMindW40ContractFile: Reads one task file (at most 64 KB) and prints the proposed route, trusting none of its claims.
+# scripts/ubermind-w41-proof-route-doctor.mjs
+uberMindW41IllustrativeAuction: Runs the cost auction on an invented workload with invented quality receipts, only to show the arithmetic.
+# scripts/verify-ubermind-archives.py
+hash_bytes: Returns the SHA-256 fingerprint of some bytes.
+validate: Opens one ZIP pack and checks names, sizes, fingerprints and, for some packs, the 890 ideas or the eleven books.

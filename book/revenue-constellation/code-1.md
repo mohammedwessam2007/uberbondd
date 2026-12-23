@@ -74,8 +74,8 @@ _110 lines · nothing starts it yet · tested by owner-session.test.mjs, revenue
 - `OWNER_SESSION_CSRF_HEADER` (line 9) = "x-uberbond-owner-csrf".
 - `OWNER_SESSION_ABSOLUTE_MS` (line 10) = 30 * 24 * 3600 * 1000.
 - `OWNER_SESSION_IDLE_MS` (line 11) = 14 * 24 * 3600 * 1000.
-- `parseCookies(header)` (line 24): Parses cookies.
-- `createOwnerSessionManager({ adminToken, now })` (line 34): Creates owner session manager. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, BAD_SIGNATURE, FUTURE_DATED, EXPIRED_ABSOLUTE, EXPIRED_IDLE.
+- `parseCookies(header)` (line 24): Splits the cookie header into names and values.
+- `createOwnerSessionManager({ adminToken, now })` (line 34): Issues, checks, refreshes and revokes signed owner cookies; off when the admin token is shorter than 16 characters. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, BAD_SIGNATURE, FUTURE_DATED, EXPIRED_ABSOLUTE, EXPIRED_IDLE.
 - `cookieHeader(value, { secure, maxAgeMs })` (line 83): Cookie header (one long line, pure calculation).
 - `clearCookieHeader({ secure })` (line 85): Clear cookie header (one long line, pure calculation).
 - `authorizeOwnerCookie(manager, req)` (line 93): Cookie authority for a request. State-changing methods additionally need the custom CSRF header (not sendable cross-site without a CORS preflight) and a same-origin Origin header when one is present. _Answers:_ NO_COOKIE, CSRF_HEADER_MISSING, BAD_ORIGIN, CROSS_ORIGIN.
@@ -93,8 +93,8 @@ _161 lines · runs in the server or worker · tested by revenue-constellation.te
 - `STAGE_ORDER` (line 16) is a list: DISCOVERED, QUEUED, SENT, REPLIED, HALTED, PAID.
 - `LENSES` (line 17) is a list: pipeline, economic, proof, buyer, demand, outreach, reliability, infrastructure, uncertainty.
 - `collectEvents({ outboundEvents, replies, leads, orders, revenueEvents, auditLog, now })` (line 22): Collect events (13 lines, pure calculation).
-- `stageAt(prospect, events, atMs, haltedIds)` (line 36): _Answers:_ HALTED, PAID, REPLIED, SENT, QUEUED, DISCOVERED.
-- `buildConstellation({ prospects, outboundEvents, replies, senderHealth, leads, moneyQueue, radar, gspotRun, orders, revenueEvents, auditLog, infra, offers, now })` (line 46): Builds constellation. _Answers:_ NO_RUN. _Reason codes and errors:_ core:gspot, sends-through, depends-on, cleared-payment. _Uses:_ compileReplyRadar.
+- `stageAt(prospect, events, atMs, haltedIds)` (line 36): From a prospect's events up to a time, returns halted, paid, replied, sent, queued or discovered, in that order. _Answers:_ HALTED, PAID, REPLIED, SENT, QUEUED, DISCOVERED.
+- `buildConstellation({ prospects, outboundEvents, replies, senderHealth, leads, moneyQueue, radar, gspotRun, orders, revenueEvents, auditLog, infra, offers, now })` (line 46): Turns stored records into map points and links, groups them above 400 prospects, and can replay an earlier time. _Answers:_ NO_RUN. _Reason codes and errors:_ core:gspot, sends-through, depends-on, cleared-payment. _Uses:_ compileReplyRadar.
 - `xray({ prospectId, prospects, outboundEvents, replies, leads, orders, revenueEvents, auditLog, moneyQueue, radar, gspotRun, now })` (line 139): Prospect X-Ray: everything known (and explicitly unknown) about one prospect. _Answers:_ PROSPECT_NOT_FOUND. _Reason codes and errors:_ not-in-current-gspot-run.
 - Inner helpers: `t`, `massOf`, `stageHistogram`.
 
@@ -106,7 +106,7 @@ Reuses an already observed independent verifier receipt to prepare prospect line
 
 _60 lines · runs in the server or worker · tested by revenue-terminal-hostile.test.mjs_
 
-- `runObservedRevenueFuel({ store, config, fetchFn, now })` (line 10): Runs observed revenue fuel. _Answers:_ DRAFT, REAL_VERIFIED_OPPORTUNITY_RANKED, LEAD_TO_BOOKING_LEAK_AUDIT, REAL_VERIFIED_OPPORTUNITY_EXCLUDED, INDEPENDENT_VERIFIER_RECEIPT_UNDATED, INDEPENDENT_VERIFIER_RECEIPT_NOT_CURRENT, FIRST_PARTY_SOURCE_FETCH_REFUSED (+6 more). _Uses:_ importProspects, normalizeContactVerification, compileContactHistory, RESULT_STATUS, snapshot, ingestDemandSignal, moneyQueueFromSnapshot. _Touches:_ the network; the database (get, add, patch, log); files (reads).
+- `runObservedRevenueFuel({ store, config, fetchFn, now })` (line 10): Rechecks an already stored address-verification receipt and public pages, then prepares one fixed prospect with campaign caps at zero; refuses on any mismatch. _Answers:_ DRAFT, REAL_VERIFIED_OPPORTUNITY_RANKED, LEAD_TO_BOOKING_LEAK_AUDIT, REAL_VERIFIED_OPPORTUNITY_EXCLUDED, INDEPENDENT_VERIFIER_RECEIPT_UNDATED, INDEPENDENT_VERIFIER_RECEIPT_NOT_CURRENT, FIRST_PARTY_SOURCE_FETCH_REFUSED (+6 more). _Uses:_ importProspects, normalizeContactVerification, compileContactHistory, RESULT_STATUS, snapshot, ingestDemandSignal, moneyQueueFromSnapshot. _Touches:_ the network; the database (get, add, patch, log); files (reads).
 
 ## [`src/revenue-real-prospect-canary.mjs`](../../src/revenue-real-prospect-canary.mjs)
 
@@ -131,12 +131,12 @@ _104 lines · runs in the server or worker · tested by revenue-reliability-and-
 
 - `REVENUE_RELIABILITY_VERSION` (line 11) = "uberbond.revenue-reliability.v1".
 - `FUNNEL` (line 12) is a list: SENT, DELIVERED, REPLIED, QUALIFIED_REPLY, PRICED, PAID, ACCEPTED.
-- `wilson(successes, n, z)` (line 16): _Gives back:_ n, p, lower, upper.
+- `wilson(successes, n, z)` (line 16): Gives a low and high bound for a rate, so a few successes do not look like a fact. _Gives back:_ n, p, lower, upper.
 - `correlationFirewall(items)` (line 25): Evidence items carry 'sourceKey' (the upstream origin). Items sharing a key are one observation, not many: ten copies of one directory listing are one. _Gives back:_ rawCount, independentCount, collapsed, unkeyedTreatedAsIndependentButFlagged, groups.
 - `localizeFailure(counts, floors, { minSample })` (line 44): counts: { SENT, DELIVERED, ... } cumulative per stage. Expected floors are the lowest conversion we would accept; a stage is BROKEN only when even the optimistic bound (Wilson upper) is below the floor with an adequate sample. _Answers:_ INSUFFICIENT_SAMPLE, BROKEN, ATTACK_EARLIEST_BROKEN_STAGE, UNKNOWN_COLLECT_MORE_BEFORE_CHANGING_ANYTHING, NO_BROKEN_STAGE_DETECTED.
 - `marketEscape({ sends, positiveReplies, paid, complaints, hardBounces, minSends, floorPositive })` (line 68): Leave a market only on evidence, and never on a tiny sample. _Answers:_ PAUSE_AND_INVESTIGATE, KEEP_TESTING, ESCAPE_MARKET_PRESERVE_RESURRECTION_CONDITION. _Reason codes and errors:_ complaint-observed, hard-bounce-rate-above-3pct, insufficient-sample, upper-bound-of-positive-rate-below-floor, bounds-not-conclusive.
 - `allocateContextual(arms, { totalSlots, minExplore, maxExplore })` (line 79): Champion gets the bulk; challengers get a bounded exploration share that shrinks as the champion's lower bound proves itself. Deterministic. _Gives back:_ allocations, champion, exploreShare, advisoryOnly.
-- `counterfactualAutopsy({ outcome, treated, holdout, notes })` (line 95): _Answers:_ NOT_ESTABLISHED, TREATMENT_BETTER_NON_OVERLAPPING_BOUNDS, HOLDOUT_BETTER_NON_OVERLAPPING_BOUNDS. _Reason codes and errors:_ sample-too-small.
+- `counterfactualAutopsy({ outcome, treated, holdout, notes })` (line 95): Refuses to claim a cause for a loss unless both a treated and a held-back group have 30 or more. _Answers:_ NOT_ESTABLISHED, TREATMENT_BETTER_NON_OVERLAPPING_BOUNDS, HOLDOUT_BETTER_NON_OVERLAPPING_BOUNDS. _Reason codes and errors:_ sample-too-small.
 - `reliabilityEnvelope(body)` (line 103): In code: `({ ...body, version: REVENUE_RELIABILITY_VERSION, outboundAuthority: 'NONE', externalEffectLedger: { ...ZERO_EXTERNAL_EFFECTS } });`
 - Inner helpers: `r4`.
 
@@ -151,21 +151,21 @@ _605 lines · runs in the server or worker · tested by contra-revenue-live-wire
 - `evidenceBundleFromStoredProspect(prospect, { suppressions, now })` (line 108): Build only from durable fields with attributable provenance. Missing provenance remains missing and therefore keeps qualification closed. _Uses:_ isTrustedContactVerification, buildProspectEvidenceBundle.
 - `demandSignalsFromLeadLedger(prospect, leadSignals, now)` (line 157): Compose existing lead intelligence into the Revenue Singularity demand model. This is deliberately narrower than the lead signal taxonomy. Generic news, provider 'buying_intent', traffic, visits, form submissions, relationships and other ambiguous signals are not upgraded into demand here. The bridge is read-only and requires fresh HTTPS evidence plus attributable source metadata.
 - `qualificationObservationsFromStoredProspect(prospect, { selectedOffer, now, demandSignals })` (line 219): Existing caller observations win. Only deterministic readings of stored, attributable facts fill missing observations. _Answers:_ DIRECT_PUBLIC, MODEL_INFERENCE. _Uses:_ stackSignals.
-- `buyerFromStoredProspect(prospect)` (line 242): _Gives back:_ resolved, role, email.
-- `snapshot(store, now)` (line 257): _Gives back:_ prospects, outboundEvents, replies, senderHealth, leads, suppressions, leadSignals, orders, revenueEvents (+6 more). _Touches:_ the database (getSettings).
-- `radarFromSnapshot(s)` (line 273): _Uses:_ compileReplyRadar.
+- `buyerFromStoredProspect(prospect)` (line 242): Says a buyer is known only when the record has both an email and a role. _Gives back:_ resolved, role, email.
+- `snapshot(store, now)` (line 257): Reads all needed tables and settings once and marks whether any read failed. _Gives back:_ prospects, outboundEvents, replies, senderHealth, leads, suppressions, leadSignals, orders, revenueEvents (+6 more). _Touches:_ the database (getSettings).
+- `radarFromSnapshot(s)` (line 273): Passes stored replies to the reply radar. _Uses:_ compileReplyRadar.
 - `moneyQueueFromSnapshot(s, { limit })` (line 283): Build a Money Queue only from canonical evidence. Stored evidence bundles are reused; older durable prospect facts are reconciled in place. Contact history is recomputed from real ledgers on every snapshot, never a hand-set boolean. _Gives back:_ prospectId, qualification, offerFit, contactHistory, buyer, signals, economics. _Reason codes and errors:_ buyer-email-required. _Uses:_ qualifyProspect, selectUberReplyOffer, compileMoneyQueue, compileContactHistory, RESULT_STATUS, canonicalPaymentFacts.
-- `reliabilityFromSnapshot(s)` (line 316): _Uses:_ localizeFailure, marketEscape, wilson, reliabilityEnvelope, canonicalPaymentFacts.
-- `constellationFromSnapshot(s, { at, expand, gspotRun, infra })` (line 334): _Uses:_ buildConstellation.
-- `xrayFromSnapshot(s, prospectId, gspotRun)` (line 340): _Uses:_ xrayProspect.
-- `ingestDemandSignal(store, { prospectId, kind, observedAt, evidenceRef, now })` (line 344): Takes in demand signal. _Answers:_ UNKNOWN_SIGNAL_KIND, OBSERVED_AT_INVALID_OR_FUTURE, EVIDENCE_REF_MUST_BE_PUBLIC_URL, PROSPECT_NOT_FOUND. _Touches:_ the database (get, patch).
+- `reliabilityFromSnapshot(s)` (line 316): Counts the sales funnel and finds the first broken stage; priced and accepted are always zero. _Uses:_ localizeFailure, marketEscape, wilson, reliabilityEnvelope, canonicalPaymentFacts.
+- `constellationFromSnapshot(s, { at, expand, gspotRun, infra })` (line 334): Builds the map with the current money queue and replies. _Uses:_ buildConstellation.
+- `xrayFromSnapshot(s, prospectId, gspotRun)` (line 340): Builds the full view of one prospect. _Uses:_ xrayProspect.
+- `ingestDemandSignal(store, { prospectId, kind, observedAt, evidenceRef, now })` (line 344): Adds one dated signal with a web link to a prospect, ignoring repeats and keeping the last 50. _Answers:_ UNKNOWN_SIGNAL_KIND, OBSERVED_AT_INVALID_OR_FUTURE, EVIDENCE_REF_MUST_BE_PUBLIC_URL, PROSPECT_NOT_FOUND. _Touches:_ the database (get, patch).
 - `gspotEvidenceFor(s, moneyQueue, radar)` (line 360): Evidence G-SPOT may consume for a prospect: only what is stored. Missing pieces stay missing, so the item blocks at the exact stage that lacks them. _Uses:_ compileProofLineage.
 - `safeGspotEvidenceFor(store, s, moneyQueue, radar, preflightContext)` (line 383): Compute every available safe stage. Input prose never authorizes anything; missing reviewed record/slots remain an evidence blocker. _Answers:_ BLOCKED_INPUT_BINDING. _Uses:_ checkContactHistory, compileProspectVerification, runProspectMessageTournament, compilePreworkSpec, runProspectPreflight, repositoryArtifactExists, compileProofLineage (+1 more). _Touches:_ the database (get).
-- `gspotFor(store, radarHalted, now)` (line 411): _Uses:_ createGspot.
-- `offerMarketFromSnapshot(s)` (line 413): _Uses:_ selectUberReplyOffer, compileOfferMarket, canonicalPaymentFacts.
+- `gspotFor(store, radarHalted, now)` (line 411): Creates the one button runner that halts prospects who replied. _Uses:_ createGspot.
+- `offerMarketFromSnapshot(s)` (line 413): Counts sends and payments per offer. _Uses:_ selectUberReplyOffer, compileOfferMarket, canonicalPaymentFacts.
 - `CURRENT_COLLECTION_ROUTE_POLICY_VERSION` (line 431) = "uberbond.current-collection-route-policy.v1". Read the live payment doctors without exposing credential values. Repository settings are configuration, not provider-origin evidence, so this surface deliberately does NOT pass settings values as verification receipts or KYC attestations. Until trusted external receipts are bound into a canonical ledger, the doctor must stay fail-closed rather than mint LIVE_READY.
-- `contraCurrentCollectionRoute(s)` (line 463): _Answers:_ SELECTED_CURRENT_ROUTE, MANUAL_PROVIDER_WORKFLOW_OWNER_ATTESTED, OWNER_ATTESTED_CURRENT_CONTRA_UI_OBSERVATION, PROVIDER_GENERAL_CAPABILITY_CONFIRMED__ACCOUNT_STATE_NOT_BOUND. _Uses:_ compileContraCollectionReadiness, summarizeContraCollectionReadiness, defaultContraFirstCashProjectPlan.
-- `paymentRailsFromSnapshot(s, env)` (line 511): _Answers:_ RECONCILED, PROVIDER_ORIGIN, CANONICAL_THREE_WITNESS_PROVIDER_RECEIPT, TRUSTED_PROVIDER_RECEIPT_NOT_BOUND. _Reason codes and errors:_ provider-account-permanently-deactivated, not-selected-for-current-first-cash-path. _Uses:_ diagnosePaymentRail, IMPLEMENTED_PAYMENT_RAILS, summarizePaymentRail, canonicalPaymentFacts.
+- `contraCurrentCollectionRoute(s)` (line 463): Reports whether collecting through Contra is ready, from an observation the owner stored. _Answers:_ SELECTED_CURRENT_ROUTE, MANUAL_PROVIDER_WORKFLOW_OWNER_ATTESTED, OWNER_ATTESTED_CURRENT_CONTRA_UI_OBSERVATION, PROVIDER_GENERAL_CAPABILITY_CONFIRMED__ACCOUNT_STATE_NOT_BOUND. _Uses:_ compileContraCollectionReadiness, summarizeContraCollectionReadiness, defaultContraFirstCashProjectPlan.
+- `paymentRailsFromSnapshot(s, env)` (line 511): Lists every payment route with its state; a route is live only with a real provider receipt. _Answers:_ RECONCILED, PROVIDER_ORIGIN, CANONICAL_THREE_WITNESS_PROVIDER_RECEIPT, TRUSTED_PROVIDER_RECEIPT_NOT_BOUND. _Reason codes and errors:_ provider-account-permanently-deactivated, not-selected-for-current-first-cash-path. _Uses:_ diagnosePaymentRail, IMPLEMENTED_PAYMENT_RAILS, summarizePaymentRail, canonicalPaymentFacts.
 - `deliveryFromSnapshot(s, leadId)` (line 538): Delivery state for one lead from stored fields only; absent evidence stays absent. _Answers:_ LEAD_NOT_FOUND.
 - `dealFromSnapshot(s, leadId, env)` (line 554): DecisionTwin / UberClose for one lead plus the current provider-neutral live payment readiness. A ready checkout is still not revenue. _Answers:_ LEAD_NOT_FOUND. _Uses:_ compressPayment.
 - `partnersFromStore(store)` (line 569): Owner-maintained partner list lives in settings.revenuePartners (never inferred). _Gives back:_ diagnostics, source. _Uses:_ diagnosticYield. _Touches:_ the database (getSettings).
@@ -178,8 +178,8 @@ Treats historical DISPATCHING claims without post-provider receipts as unresolve
 
 _138 lines · runs in the server or worker · tested by revenue-terminal-effect-truth.test.mjs_
 
-- `compileProspectEffectTruth({ settings, outboundEvents, settingsReadable, eventsReadable })` (line 6): Builds prospect effect truth. _Answers:_ CHECK_FAILED, REJECTED, UNCERTAIN, PROVIDER_UNCERTAIN_CHECKPOINTED, NO_DURABLE_MESSAGE_EFFECT_OBSERVED, CUSTOMER_MESSAGE_EFFECT_UNKNOWN, CONFIRMED_MESSAGE_EFFECT (+1 more).
-- `terminalReadinessWithEffectTruth(store, env, preflightContext)` (line 116): _Gives back:_ prospectMessagePerformed, prospectEffectTruth. _Uses:_ terminalReadinessFromStore. _Touches:_ the database (getSettings, list).
+- `compileProspectEffectTruth({ settings, outboundEvents, settingsReadable, eventsReadable })` (line 6): From send records, says whether a message was sent, was not, or is unknown; unread records never count as zero. _Answers:_ CHECK_FAILED, REJECTED, UNCERTAIN, PROVIDER_UNCERTAIN_CHECKPOINTED, NO_DURABLE_MESSAGE_EFFECT_OBSERVED, CUSTOMER_MESSAGE_EFFECT_UNKNOWN, CONFIRMED_MESSAGE_EFFECT (+1 more).
+- `terminalReadinessWithEffectTruth(store, env, preflightContext)` (line 116): Adds that answer to the startup readiness report. _Gives back:_ prospectMessagePerformed, prospectEffectTruth. _Uses:_ terminalReadinessFromStore. _Touches:_ the database (getSettings, list).
 - Inner helpers: `asArray`, `asObject`.
 
 ## [`scripts/revenue-terminal-webkit-proof.mjs`](../../scripts/revenue-terminal-webkit-proof.mjs)

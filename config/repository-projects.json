@@ -94,7 +94,7 @@
    "id": "repository-book",
    "title": "This book, the index and the finish lines",
    "description": "The generator that explains every file in the repository, the search command, and the list of what is left to ship.",
-   "path": "^book/|^BOOK|^llms\\.txt|^config/finish-lines/|repository-(index|find|book|projects|project-briefs|branch)|^docs/index/|^docs/audits/",
+   "path": "^book/|^BOOK|^llms\\.txt|^config/finish-lines/|^config/book-notes/|repository-(index|find|book|projects|project-briefs|branch)|^docs/index/|^docs/audits/",
    "mentions": "repository index"
   },
   {

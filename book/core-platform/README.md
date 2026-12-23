@@ -28,7 +28,7 @@ Keep autopilot off until the one-second job is slowed down and old jobs are dele
 
 ## What is in this chapter
 
-52 files: 19 code, 16 tests, 4 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
+51 files: 19 code, 16 tests, 3 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|

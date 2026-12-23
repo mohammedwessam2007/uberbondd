@@ -1,0 +1,58 @@
+# src/ai.mjs
+> Asks a model to add audit findings or to label an unclear reply. By default no model is configured and the fixed rules decide.
+enhanceAudit: Sends the page texts to the chosen model and demands a JSON list of problems. With the provider set to rules it returns nothing.
+classifyReply: Uses the fixed reply rules; asks a model only when they are unsure, and falls back to the rules if the model fails.
+# src/decision-twin.mjs
+compileBuyingGroup: Lists who takes part in a purchase and what is missing. A role counts as known only if the buyer said it or a source shows it.
+# src/evidence-beacon.mjs
+compileEvidenceBeacon: From audit findings on the prospect's own site, keeps up to five recent and sure ones with page and quote. With none it says not to invite them.
+# src/inbound-classify.mjs
+> Small readers for incoming mail. The live reply path uses only the part that removes quoted text.
+boundHeaders: Cuts a header list to 100 entries of 8 KB each and reports if something was cut.
+parseInboundMime: Collects the plain text from a nested mail, with limits on depth, parts and size.
+classifyInboundEvent: Calls a mail a bounce, complaint, unsubscribe, absence note, reply or unknown. The live reply path does not call it.
+# src/inbound-feedback-kernel.mjs
+> Would turn a received mail into a private event and a list of actions. Nothing starts it.
+compileInboundFeedbackEvent: Builds one event with a category, keeping only keyed hashes of the addresses and no body.
+compileInboundLocalIntents: Lists what should follow from an event, for example stop follow-ups or block the contact. It performs none of them.
+# src/proof-factory.mjs
+compileProofLineage: Gives every finding its own id and the only words a message may use for it; marks old or future-dated proof.
+# src/proposal-acceptance-engine.mjs
+> Checks sales proposals before sending. Nothing in the running program uses it.
+inspectProposalEvidence: Lists which of ten required facts about the buyer and the offer are missing.
+auditHumanWriting: Looks for stock phrases, long sentences and too even rhythm, and gives a score out of 100.
+scoreProposalReadiness: Combines missing facts and writing faults into a score; 75 or more with all facts is a candidate to send.
+buildProposalGenerationBrief: Writes the instructions for drafting a proposal, only when the required facts are present.
+summarizeProposalOutcome: Records won or lost. A win may go on to the payment check only with an outside payment reference; this is not counted as income.
+# src/reply-radar.mjs
+radarReply: Labels one reply, marks text that tries to give orders to a program, and says whether automation should stop.
+# src/uberreply-four-offer-genome.mjs
+> Holds the four paid offers, their prices and the message rules around them. It never sends.
+scoreUberReplyOfferFit: Scores one offer for one prospect from words in its tags, plus a little for evidence strength.
+selectUberReplyOffer: Picks the best scoring offer, or none if the best is below 0.55.
+compileUberReplyResearchDepth: Decides how much research a prospect deserves and how long the message may be.
+compileUberReplyMessagePolicy: Writes the rules for one message: angle, question, length, and an experiment id.
+validateUberReplyRenderedMessage: Refuses a text with the wrong length, no evidence, two asks, an early meeting request or an empty follow-up.
+compileUberReplyPortfolioAllocation: Splits a daily target of 25,000 per offer over the eligible prospects and does not move spare places between offers.
+compileUberReplyOutcomeFitness: Turns results into rates per 1,000 sends, putting cleared profit above replies.
+compareUberReplyFitness: Says which of two sets of results is better, compared in a fixed order.
+compileUberReplyOfferLifecycle: Advises to continue, rethink, pause or review an offer for growth, from sales, profit and complaints.
+compileUberReplyStrategyLifecycle: Asks the shared promotion rules whether a message style may be promoted or must be dropped.
+compileUberReplyPortfolioDecision: Chooses an offer for a prospect and writes its message rules.
+compileUberReplyPreSendGate: Says DO_NOT_SEND unless evidence, legal eligibility, contact route, sender health and prepared document are all shown.
+compileUberReplyCandidateTournament: Ranks several drafts by self-given quality marks and names one winner. The marks are not measured results.
+compileUberReplyAsyncCloseDecision: Turns a reply state (yes, price, no, call, not now) into the next step and the price. It sends nothing.
+# src/uberreply-prework-artifact.mjs
+compileUberReplyPreworkArtifact: Puts up to three proven findings into the small document promised by the offer, or says the evidence is not enough.
+# src/uberreply-taxonomy.mjs
+> The fixed rules that label a reply, in English and Arabic. Many plain stop requests are missed.
+classifyUberReply: Reads only the sender's own words and returns optout, positive, negative, objection, wrong person, referral, absence, automatic or neutral.
+normalizeAiReplyClassification: Forces a model's answer into the known labels; anything else becomes neutral.
+# src/uberreply-tournament.mjs
+> Message experiments. It runs only from commands and tests.
+selectUberReplyExperiment: Picks one of six prepared tests for an offer in a repeatable way.
+assignUberReplyExperiment: Puts a prospect into one arm of the test, keeping a small group unchanged.
+applyUberReplyArmToMessageCandidate: Changes the draft settings according to the arm.
+compileUberReplyEconomicWeightProposal: Proposes small weight changes from paid and accepted results.
+compileUberReplyTournament: Lowers, raises or removes message styles for the next round, from results. It grants no right to send.
+compileUberReplyOfferPortfolioState: Reviews all four offers and lists which to rethink and which to consider growing.

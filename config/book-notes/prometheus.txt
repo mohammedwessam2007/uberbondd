@@ -1,0 +1,13 @@
+# src/approved-source-rehearsal.mjs
+> Replays chosen catalog sources through the evidence chain on request; nothing queues it by itself.
+rehearseApprovedCommercialEvidence: Takes an idea and listed source addresses, builds signals only from catalog entries in that list, and reconciles them as a dry run unless asked to save.
+logApprovedSourceRehearsal: Writes a compact receipt of the rehearsal to the log.
+# src/commercial-experiment.mjs
+logCommercialExperiment: Writes a prepared experiment to the log; preparing it authorises no send or spend.
+# src/commercial-learning.mjs
+logCommercialLearning: Writes a summary of payment receipts to the log.
+# src/commercial-memory.mjs
+recordCommercialMemory: Saves a hypothesis and its outcome to the log; no file in src, the server or scripts calls it.
+queryCommercialMemory: Reads saved entries and filters them by hypothesis, segment or channel.
+# src/prometheus-control-tower.mjs
+logPrometheusControlTower: Writes the founder report to the log.

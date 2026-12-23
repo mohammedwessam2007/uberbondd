@@ -12,7 +12,7 @@ Each file is assigned to exactly one domain by ordered name/path rules in `scrip
 
 Sovereign Cognitive Continuum, Personal Civilization Engine and their life organs: forecasting, decision packets, sovereignty guards, capability/experience/identity models.
 
-**167 files** — [root 1](ROOT.md) · [src 66](SRC.md) · [tests 69](TESTS.md) · [scripts 9](SCRIPTS.md) · [docs 12](DOCS.md) · [artifacts 8](ARTIFACTS.md) · [config 2](CONFIG.md)
+**169 files** — [root 1](ROOT.md) · [src 66](SRC.md) · [tests 69](TESTS.md) · [scripts 9](SCRIPTS.md) · [docs 12](DOCS.md) · [artifacts 8](ARTIFACTS.md) · [config 4](CONFIG.md)
 
 Most-imported modules: [`personal-civilization-core`](../../src/personal-civilization-core.mjs) (6), [`forecast-stack`](../../src/forecast-stack.mjs) (5), [`epistemic`](../../src/overnight/journey/epistemic.mjs) (4), [`reality-calibration-ledger`](../../src/reality-calibration-ledger.mjs) (4), [`life-decision-dimensions`](../../src/life-decision-dimensions.mjs) (3), [`life-knowledge-graph`](../../src/life-knowledge-graph.mjs) (3), [`life-possibility-engine`](../../src/life-possibility-engine.mjs) (3), [`unknown-unknown-mining`](../../src/unknown-unknown-mining.mjs) (3)
 
@@ -54,7 +54,7 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**413 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 4](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
+**416 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 7](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (2)
 
@@ -92,7 +92,7 @@ Key documents (canon first, then newest):
 
 Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation.
 
-**298 files** — [src 80](SRC.md) · [tests 81](TESTS.md) · [scripts 27](SCRIPTS.md) · [docs 25](DOCS.md) · [artifacts 71](ARTIFACTS.md) · [config 10](CONFIG.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
+**301 files** — [src 80](SRC.md) · [tests 81](TESTS.md) · [scripts 27](SCRIPTS.md) · [docs 25](DOCS.md) · [artifacts 71](ARTIFACTS.md) · [config 13](CONFIG.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`uber-genesis-foundry`](../../src/uber-genesis-foundry.mjs) (11), [`moonshot-reality-compiler`](../../src/moonshot-reality-compiler.mjs) (5), [`perpetual-frontier-genesis`](../../src/perpetual-frontier-genesis.mjs) (5), [`constraint-mutation-engine`](../../src/constraint-mutation-engine.mjs) (4), [`genesis-implementation-evidence-v2`](../../src/genesis-implementation-evidence-v2.mjs) (4), [`genesis-mechanism-compiler`](../../src/genesis-mechanism-compiler.mjs) (4), [`mechanism-lab`](../../src/mechanism-lab.mjs) (4), [`million-branch-ideation-genome`](../../src/million-branch-ideation-genome.mjs) (4)
 
@@ -113,7 +113,7 @@ Commands: `npm run frontier:plan` · `npm run gamechanger:plan` · `npm run game
 
 NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes.
 
-**381 files** — [root 1](ROOT.md) · [src 67](SRC.md) · [tests 68](TESTS.md) · [scripts 49](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 184](ARTIFACTS.md) · [config 3](CONFIG.md)
+**382 files** — [root 1](ROOT.md) · [src 67](SRC.md) · [tests 68](TESTS.md) · [scripts 49](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 184](ARTIFACTS.md) · [config 4](CONFIG.md)
 
 Most-imported modules: [`nullstar-cognitive-solvers`](../../src/nullstar-cognitive-solvers.mjs) (14), [`nullstar-cognitive-tasks`](../../src/nullstar-cognitive-tasks.mjs) (10), [`nullstar-omega-generation`](../../src/nullstar-omega-generation.mjs) (8), [`nullstar-omega-holdout`](../../src/nullstar-omega-holdout.mjs) (5), [`nullstar-out-of-pattern-probes`](../../src/nullstar-out-of-pattern-probes.mjs) (5), [`nullstar-ga3-candidates`](../../src/nullstar-ga3-candidates.mjs) (4), [`nullstar-ga4-candidates`](../../src/nullstar-ga4-candidates.mjs) (4), [`omega-private-lab-core`](../../src/omega-private-lab-core.mjs) (4)
 
@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**809 files** — [root 3](ROOT.md) · [src 192](SRC.md) · [tests 229](TESTS.md) · [scripts 87](SCRIPTS.md) · [docs 144](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 22](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 6](OTHER.md)
+**818 files** — [root 3](ROOT.md) · [src 192](SRC.md) · [tests 229](TESTS.md) · [scripts 87](SCRIPTS.md) · [docs 144](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 31](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 6](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`ubermind-executor`](../../src/ubermind-executor.mjs) (10), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7)
 
@@ -155,7 +155,7 @@ Commands: `npm run absolute:quality:doctor` · `npm run apex:fqc:custodian-reque
 
 World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner.
 
-**233 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [.claude 65](CLAUDE.md) · [other 26](OTHER.md)
+**235 files** — [src 49](SRC.md) · [tests 52](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 9](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 4](CONFIG.md) · [.claude 65](CLAUDE.md) · [other 26](OTHER.md)
 
 Most-imported modules: [`uberskills-core`](../../src/uberskills-core.mjs) (26), [`capability-genome-runtime`](../../src/capability-genome-runtime.mjs) (7), [`wallbreaker`](../../src/wallbreaker.mjs) (7), [`capability-genome-admission`](../../src/capability-genome-admission.mjs) (6), [`capability-genome-schema`](../../src/capability-genome-schema.mjs) (6), [`neural-exocortex-genome`](../../src/neural-exocortex-genome.mjs) (6), [`capability-graph`](../../src/capability-graph.mjs) (5), [`avengers-arsenal`](../../src/avengers-arsenal.mjs) (4)
 
@@ -176,7 +176,7 @@ Commands: `npm run avengers:doctor` · `npm run avengers:doctor:probe` · `npm r
 
 Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes.
 
-**374 files** — [root 2](ROOT.md) · [src 100](SRC.md) · [tests 145](TESTS.md) · [scripts 19](SCRIPTS.md) · [docs 35](DOCS.md) · [artifacts 53](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 2](API.md) · [.github 5](GITHUB.md) · [other 12](OTHER.md)
+**379 files** — [root 2](ROOT.md) · [src 100](SRC.md) · [tests 145](TESTS.md) · [scripts 19](SCRIPTS.md) · [docs 35](DOCS.md) · [artifacts 53](ARTIFACTS.md) · [config 6](CONFIG.md) · [api 2](API.md) · [.github 5](GITHUB.md) · [other 12](OTHER.md)
 
 Most-imported modules: [`cloud-agent-relay`](../../src/cloud-agent-relay.mjs) (20), [`github-relay`](../../src/github-relay.mjs) (11), [`agent-code-change-contract`](../../src/agent-code-change-contract.mjs) (10), [`agent-model-executor-factory`](../../src/agent-model-executor-factory.mjs) (10), [`agent-relay`](../../src/agent-relay.mjs) (10), [`queue`](../../src/queue.mjs) (8), [`agent-autonomy-store`](../../src/agent-autonomy-store.mjs) (5), [`ai-compute-budget`](../../src/ai-compute-budget.mjs) (5)
 
@@ -197,7 +197,7 @@ Commands: `npm run agent-evolution:doctor` · `npm run agent-evolution:run` · `
 
 Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps.
 
-**186 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 6](DOCS.md) · [artifacts 5](ARTIFACTS.md) · [config 3](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md) · [other 27](OTHER.md)
+**187 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 6](DOCS.md) · [artifacts 5](ARTIFACTS.md) · [config 4](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md) · [other 27](OTHER.md)
 
 Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (381), [`secret-patterns`](../../src/secret-patterns.mjs) (24), [`security`](../../src/security.mjs) (5), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3)
 
@@ -214,7 +214,7 @@ Commands: `npm run check:syntax` · `npm run constitution:doctor` · `npm run or
 
 OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law.
 
-**174 files** — [src 71](SRC.md) · [tests 64](TESTS.md) · [scripts 10](SCRIPTS.md) · [docs 2](DOCS.md) · [artifacts 20](ARTIFACTS.md) · [config 2](CONFIG.md) · [other 5](OTHER.md)
+**176 files** — [src 71](SRC.md) · [tests 64](TESTS.md) · [scripts 10](SCRIPTS.md) · [docs 2](DOCS.md) · [artifacts 20](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`canonical`](../../src/omnia-v9/canonical.mjs) (38), [`kernel`](../../src/omnia-v9/kernel.mjs) (11), [`content-addressed-proof-dag`](../../src/content-addressed-proof-dag.mjs) (7), [`external-effect-adapter`](../../src/omnia-v9/integrations/external-effect-adapter.mjs) (6), [`external-proof-router`](../../src/external-proof-router.mjs) (4), [`institution-cell-compiler`](../../src/institution-cell-compiler.mjs) (4), [`outbound-admission`](../../src/omnia-v9/integrations/outbound-admission.mjs) (4), [`consent-bridge`](../../src/consent-bridge.mjs) (3)
 
@@ -229,7 +229,7 @@ Commands: `npm run outreach:bridge-attribute` · `npm run outreach:bridge-letter
 
 UberWarm/UberWarm2, Winnr, UberMail, UberDoso, DNS and domain/mailbox fleet, placement and reputation.
 
-**297 files** — [src 96](SRC.md) · [tests 93](TESTS.md) · [scripts 14](SCRIPTS.md) · [docs 42](DOCS.md) · [artifacts 7](ARTIFACTS.md) · [config 2](CONFIG.md) · [api 1](API.md) · [.github 2](GITHUB.md) · [services 23](SERVICES.md) · [migrations 1](MIGRATIONS.md) · [other 16](OTHER.md)
+**301 files** — [src 96](SRC.md) · [tests 93](TESTS.md) · [scripts 14](SCRIPTS.md) · [docs 42](DOCS.md) · [artifacts 7](ARTIFACTS.md) · [config 6](CONFIG.md) · [api 1](API.md) · [.github 2](GITHUB.md) · [services 23](SERVICES.md) · [migrations 1](MIGRATIONS.md) · [other 16](OTHER.md)
 
 Most-imported modules: [`uberfleet`](../../src/uberfleet.mjs) (11), [`uberwinnr-adapter`](../../src/uberwinnr-adapter.mjs) (11), [`uberdoso-kernel`](../../src/uberdoso-kernel.mjs) (10), [`uberimap`](../../src/uberimap.mjs) (9), [`domain-purpose-plan`](../../src/domain-purpose-plan.mjs) (6), [`sending-mailbox-registry`](../../src/sending-mailbox-registry.mjs) (6), [`sending-domain-registry`](../../src/sending-domain-registry.mjs) (5), [`uberwarm2-seed-executor`](../../src/uberwarm2-seed-executor.mjs) (5)
 
@@ -250,7 +250,7 @@ Commands: `npm run domain:plan` · `npm run outreach:winnr:doctor` · `npm run u
 
 Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS.
 
-**334 files** — [root 3](ROOT.md) · [src 102](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 5](OTHER.md)
+**339 files** — [root 3](ROOT.md) · [src 102](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`uberreply-four-offer-genome`](../../src/uberreply-four-offer-genome.mjs) (13), [`outreach-governance`](../../src/outreach-governance.mjs) (10), [`prospect-contact-history`](../../src/prospect-contact-history.mjs) (9), [`uberoutbound-genome`](../../src/uberoutbound-genome.mjs) (9), [`uberoutbound-recipient-eligibility`](../../src/uberoutbound-recipient-eligibility.mjs) (9), [`outreach-domain-fleet`](../../src/outreach-domain-fleet.mjs) (7), [`lead-generation`](../../src/lead-generation.mjs) (6), [`lead-path-sprint-fulfillment`](../../src/lead-path-sprint-fulfillment.mjs) (6)
 
@@ -271,7 +271,7 @@ Commands: `npm run outreach:drift-doctor` · `npm run outreach:eligibility` · `
 
 Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine.
 
-**373 files** — [src 98](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 3](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
+**381 files** — [src 98](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 11](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
 
 Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (8), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (6), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4), [`inquiry-findings`](../../src/inquiry-findings.mjs) (4)
 
@@ -292,7 +292,7 @@ Commands: `npm run firstcash:packet` · `npm run inquiry:probe` · `npm run paym
 
 Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research.
 
-**144 files** — [src 40](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [other 9](OTHER.md)
+**147 files** — [src 40](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [config 3](CONFIG.md) · [other 9](OTHER.md)
 
 Most-imported modules: [`opportunity-registry`](../../src/opportunity-registry.mjs) (8), [`company-registry-adapter`](../../src/company-registry-adapter.mjs) (5), [`market-signal`](../../src/market-signal.mjs) (4), [`browser-crawler`](../../src/browser-crawler.mjs) (3), [`companies-house-adapter`](../../src/companies-house-adapter.mjs) (3), [`web-runtime-host-receipt`](../../src/web-runtime-host-receipt.mjs) (3), [`browser-runtime-pool`](../../src/browser-runtime-pool.mjs) (2), [`egypt-corporate-role-scope`](../../src/egypt-corporate-role-scope.mjs) (2)
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**658 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 89](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 180](OTHER.md)
+**662 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 89](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 4](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 180](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -334,7 +334,7 @@ Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:ap
 
 Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health.
 
-**122 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 15](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 1](CONFIG.md) · [api 3](API.md) · [public 32](PUBLIC.md) · [other 5](OTHER.md)
+**123 files** — [root 1](ROOT.md) · [src 17](SRC.md) · [tests 30](TESTS.md) · [scripts 5](SCRIPTS.md) · [docs 15](DOCS.md) · [artifacts 13](ARTIFACTS.md) · [config 2](CONFIG.md) · [api 3](API.md) · [public 32](PUBLIC.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`command-center-client-policy`](../../src/command-center-client-policy.mjs) (2), [`command-center-ui-evolution`](../../src/command-center-ui-evolution.mjs) (2), [`founder-absence-blocker-doctor`](../../src/founder-absence-blocker-doctor.mjs) (2), [`founder-absence-readiness`](../../src/founder-absence-readiness.mjs) (2), [`founder-command-center`](../../src/founder-command-center.mjs) (2), [`founder-ops-runtime-probe`](../../src/founder-ops-runtime-probe.mjs) (2), [`operator-escalation-transport`](../../src/operator-escalation-transport.mjs) (2), [`operator-escalation`](../../src/operator-escalation.mjs) (2)
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**626 files** — [root 9](ROOT.md) · [src 12](SRC.md) · [tests 43](TESTS.md) · [scripts 20](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 13](CONFIG.md) · [other 372](OTHER.md)
+**638 files** — [root 9](ROOT.md) · [src 12](SRC.md) · [tests 43](TESTS.md) · [scripts 20](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 25](CONFIG.md) · [other 372](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
 

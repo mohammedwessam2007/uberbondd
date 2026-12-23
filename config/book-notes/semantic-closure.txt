@@ -1,0 +1,81 @@
+# open router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs
+validateSemanticContext: Older copy that nothing imports; it takes a job context and refuses it unless scope, revision, hashes, required claims and time are all present and well formed.
+executeExactOpcode: Older copy that runs one of a few fixed operations, such as sum, equal or table lookup, and throws for any other name.
+validateFinitePolicy: Older copy that accepts a decision table only when every listed input state appears exactly once.
+createBoundedCircuitCertificate: Older copy that runs a small program on every listed input and returns a certificate only when the outputs match what was expected.
+impactedSemanticNodes: Older copy that takes a dependency graph and the changed sources and returns the nodes that must be computed again.
+# src/blackout-first-compute-planner.mjs
+compileBlackoutFirstComputePlan: Takes a task graph and a trusted public key and returns a starting state and checkpoint, or blocks when the key is missing.
+applyBlackoutFirstEvent: Records one signed task result and makes a new checkpoint, or on a blackout event resumes from the last checkpoint.
+evaluateBlackoutRecoveryReplay: Replays a list of events with and without the blackouts and says whether both runs end in the same state.
+# src/canonical-execution-leaf-graph.mjs
+compileCoverageBoundExecutionLeafGraph: Builds the leaf graph only when its requirements match the rows of the coverage list one for one.
+# src/canonical-execution-leaf-materializer.mjs
+materializeCanonicalExecutionLeaves: Turns every coverage row into one templated leaf, or two for a row that is only a specification, and compiles the graph.
+# src/decision-franchise-certifier.mjs
+certifyExhaustiveCrownDecisionFranchise: Takes one observed answer for every input state and returns a reusable decision table, but the caller also supplies the fingerprints that it checks against.
+# src/execution-leaf-continuation.mjs
+compileExecutionLeafContinuation: Takes a valid graph and returns a fresh state with every leaf pending and with the trusted key fingerprint stored.
+recordExecutionLeafResult: Accepts a completed, failed or blocked result only for a runnable leaf and only with a valid signature from the trusted key.
+requestExecutionLeafRetry: Reopens a blocked leaf only when the signed request brings new evidence and a changed method or blocker, and attempts remain.
+buildExecutionLeafContinuationCheckpoint: Takes the current state and returns a short record of it with a fingerprint.
+resumeExecutionLeafContinuation: Continues only when the checkpoint matches the graph, the state and the current source commit.
+# src/execution-leaf-graph.mjs
+compileExecutionLeafGraph: Checks that every requirement and leaf point to each other, that no leaf is floating and that there is no cycle, then returns the graph with its longest path.
+# src/finite-closure-tribunal.mjs
+compileFiniteClosureTribunal: Takes the reports from the other checks and passes only when all of them are good for the same commit and every finite requirement is verified or enforced by code.
+# src/frontier-residual-cut.mjs
+settleFrontierResidualCut: Applies an accepted answer to every program that was waiting for that exact same open question.
+# src/interpretation-closure.mjs
+closeInterpretation: Takes two or more readings of a request and refuses to choose by agreement alone; it needs a compiler certificate or a current Crown answer.
+# src/living-evidence-graph.mjs
+createLivingEvidenceGraph: Takes evidence nodes and their links, refuses cycles and returns a graph.
+planLivingEvidenceDelta: Marks the changed sources and everything that depends on them, and reports what share can be reused.
+applyLivingEvidenceDelta: Accepts an update only when it replaces exactly the nodes that the plan marked.
+modelLivingEvidenceDeltaCompression: Calculates a possible cost saving from assumed prices and labels the answer as a model only.
+# src/provider-cut-evidence-overlay.mjs
+applyProviderCutEvidenceOverlay: Removes the model provider from the open external list when accepted evidence for it is given.
+# src/remaining-cut-evidence-overlay.mjs
+applyRemainingCutEvidenceOverlay: Removes an open provider or owner item only when its own accepted receipt is present.
+# src/remaining-cut-evidence.mjs
+remainingCutReceiptPreimage: Picks the fields of a receipt that go into its fingerprint.
+compileRemainingCutEvidence: Takes a described observation for one of five items and returns a receipt when the required fields are there.
+validateRemainingCutEvidence: Accepts a receipt only for the expected item and commit and when its unkeyed fingerprint matches.
+loadRemainingCutEvidence: Reads a receipt from a file path and validates it, or reports it as not accepted when there is no path.
+# src/runtime-cut-evidence-overlay.mjs
+applyRuntimeCutEvidenceOverlay: Removes source host, database, worker or web items from the runtime proof list when accepted evidence for them is given.
+# src/semantic-closure-kernel.mjs
+validateSemanticContext: Takes a job context and refuses it unless scope, revision, quality hash, source hashes, invalidators, required claims, program hash and time are all valid.
+executeExactOpcode: Runs identity, project, integer sum, equal, all or lookup, and throws for anything else.
+validateFinitePolicy: Accepts a decision table of at most 4,096 states only when every state appears exactly once.
+createBoundedCircuitCertificate: Runs a small program on every input of a finite set and returns a certificate only when all outputs match.
+impactedSemanticNodes: Returns the nodes affected by changed sources and the share that must be computed again.
+mintDecisionFranchiseFromClosure: Makes a reusable decision table only from a closure object that this running program checked itself, so a copied one is refused.
+executeDecisionFranchise: Answers from the table with no model call when the input matches exactly, and refuses on expiry, drift or an unknown input.
+# src/semantic-isa-v2.mjs
+validateSemanticProgram: Refuses a small program that uses an unknown operation or asks for a side effect.
+# src/semantic-recovery-surface.mjs
+detectConcreteRecoverySurfaces: Searches source text for patterns such as file writes, servers, timers or SQL and returns which patterns matched.
+# src/semantic-requirement-tribunal.mjs
+compileSemanticRequirementTribunal: Checks that every requirement has a contract with a source, tests, a falsifier and other fields suited to its class, and refuses with a list of what is missing.
+# src/semantic-reuse-foundry.mjs
+partialEvaluateSemanticProgram: Computes in advance the parts of a program whose inputs are pinned and stable.
+verifySpecialization: Rebuilds the shortened program and accepts it only when the result is the same.
+buildVerifiedSemanticEGraph: Groups expressions as equal only when an accepted receipt says so.
+selectActiveBoundaryCases: Ranks the cases that are not yet certified so the next test can be chosen.
+microcodeVerdict: Returns the verdict of a small bounded check over the given inputs.
+compileVerifiedSemanticCanonicalizer: Builds a rewriter from pinned, unexpired receipts that refuses to run when the context has changed.
+# src/sovereign-cut-set-audit.mjs
+compileSovereignCutSetAudit: Takes exactly ten single points of failure and checks that each has the fields its class needs, then lists which still lack proof.
+# src/terminal-convergence-adjudicator.mjs
+selectVerifiedSurvivors: Keeps attack results that report a gain with observed evidence and an independent verifier, as declared in the input.
+adjudicateFrozenGate: Marks a gate satisfied only when every dimension has a passed observation labelled as observed behaviour.
+# src/terminal-convergence-engine.mjs
+compileTerminalConvergencePlan: Lays out attack, check and recombine steps in waves for each unsolved part of a gate, without running any of them.
+# src/terminal-semantic-refusal-handoff.mjs
+compileTerminalSemanticRefusalHandoff: Turns a failed requirement check for the current commit into a repair list that still says refused.
+# scripts/canonical-execution-leaf-materializer.mjs
+generateCanonicalExecutionLeafGraph: Reads the coverage file, builds the leaf graph and writes it to the artifacts folder.
+# scripts/terminal-realization.mjs
+truthFailureSummary: Takes a failed result and returns a short list of why the current-source check failed, or nothing when it passed.
+executeTerminalRealization: Regenerates the truth files, runs three checks and the final tribunal, writes the report and returns pass or refused.

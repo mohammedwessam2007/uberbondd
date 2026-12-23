@@ -1,0 +1,41 @@
+# runtime/free-mesh/cloudflare-worker.mjs
+> Cloudflare coordinator that counts waiting internal jobs and starts a GitHub workflow to run them.
+UberBondFreeCoordinator: Durable object that keeps one record of waiting jobs, wakes itself by alarm and starts one GitHub run at a time.
+state: Returns the stored record, or a fresh empty one with today's tick count at zero.
+save: Writes the record back to the object's storage.
+authorized: Accepts a request only when a token is configured and the bearer header equals it.
+fetch: Serves health, the token-protected wake call (adds jobs, at most 1000, and sets an alarm) and the completion call that needs the one-run nonce.
+alarm: Counts the tick, starts a run if jobs wait and none is in flight, and sets the next alarm; a run that never reports back stays in flight forever.
+# src/free-mission-clock-policy.mjs
+compileFreeMissionClock: Checks a tick interval of at least 1 second and a window of at most 8 hours, and returns the clamped plan with reasons when refused.
+# src/free-runtime-mesh.mjs
+compileFreeRuntimeWake: From waiting work and used daily requests, chooses a 1 second or 60 second wake pace and says whether to start a run; keeps a safety reserve.
+compileFreeBurstDispatch: Builds the workflow dispatch description for at most 100 jobs, or refuses when there is no work or a run is already going.
+# src/global-green-lane-router.mjs
+recipientRuleIdFor: Turns a country code into the id of its stored rule; EU countries share one hold rule and unknown countries get the fail-closed rule.
+compileSenderSideState: Reports whether the three sender country facts are missing, on a conservative hold, or clear; it never lifts a hold.
+# src/global-policy-evidence.mjs
+createPolicyEvidenceRegistry: Validates each evidence row, drops superseded ones and answers for any rule id with the freshest row or why there is none.
+# src/global-route-economics.mjs
+compileRouteEconomics: For each route type stamped on prospects, counts sends, replies, complaints and payments next to labelled guesses; missing costs stay unknown.
+buildRouteEconomics: Reads prospects, events and replies from the store, adds cleared payments for stamped prospects and calls the compiler.
+# deploy/cloudflare-free-runtime/src/index.js
+> Second, smaller Cloudflare worker: a bounded clock that only counts ticks.
+RuntimeClock: Durable object that stores a start time, an end time and a tick count.
+fetch: Answers status, start (only if the clock policy accepts it) and stop; the default export also answers a health check. No token is checked here.
+alarm: Adds one tick and sets the next alarm only while the end time has not passed.
+# deploy/cloudflare-free-runtime/src/policy.js
+compileFreeMissionClock: Same bounds as the copy in src, at least 1 second apart and at most 8 hours, and treats empty values as refused.
+# src/provider-activation-receipt.mjs
+validateProviderActivationReceipt: Refuses a mail-provider activation record that contains anything shaped like a secret or misses a required field, else returns a clean copy.
+deriveProviderStatesFromReceipts: Turns receipts into per-provider states; missing, duplicate, invalid or older than 45 days means nothing is live, and a receipt can only make cold-mail rules stricter.
+summarizeActivationReceipts: Counts receipts by account and credential state and lists the ones blocked waiting for a person.
+# src/ubergrant-zero-cost-registry.mjs
+evaluateZeroCostResource: Marks a free credit or resource eligible only with verified eligibility, allowed use and evidence, and not expired.
+compileZeroCostPortfolio: Splits resources into eligible and refused and totals eligible units by kind; it applies for nothing.
+# src/uberswarm-edge-fabric.mjs
+admitUberSwarmWorker: Accepts a computer as a worker only with owner permission, fresh evidence under 24 hours and enough memory and processor.
+compileUberSwarmPlan: Assigns each task to an accepted worker that has the needed abilities, and lists the tasks no worker can take.
+# src/uberzero-substitution-engine.mjs
+evaluateSubstitutionMechanism: Accepts an idea for replacing a paid thing only if it states dependencies, physical limits and a way to prove it wrong, with no rule evasion.
+rankSubstitutionMechanisms: Drops invalid ideas and sorts the rest by claimed cost cut plus independence gain.

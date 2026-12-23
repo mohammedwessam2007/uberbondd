@@ -12,20 +12,22 @@ Append-only registry of sending mailboxes rejecting secret-shaped fields; record
 
 _245 lines · runs in the server or worker · tested by domain-mailbox-readiness.test.mjs, pipeline-domain-mailbox-gate.test.mjs, uberdoso-job-handler.test.mjs_
 
+The same history for mailboxes. Anything that looks like a password is refused.
+
 - `SENDING_MAILBOX_REGISTRY_POLICY_VERSION` (line 11) = "sending-mailbox-registry-1.0.0".
 - `MAILBOX_AUTHENTICATION_STATUSES` (line 13) is a list: UNKNOWN, UNAUTHENTICATED, AUTHENTICATED, AUTHENTICATION_LOST.
 - `detectSecretFields(value, path, depth)` (line 44): Scans every key in a caller-supplied object (recursively, bounded depth) for a secret-shaped field name. Returns the offending field paths.
-- `registerSendingMailbox({ store, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, plannedDailyCap, date, ...rest })` (line 55): Registers sending mailbox. _Gives back:_ ok, policyVersion, timestamp, mailboxId, event. _Reason codes and errors:_ mailbox-id-required, workspace-id-required, sending-address-invalid-or-missing, sending-domain-id-required, planned-daily-cap-invalid.
-- `recordMailboxAuthentication({ store, mailboxId, authenticationStatus, mxStatus, spfStatus, dkimStatus, dmarcStatus, alignmentStatus, date })` (line 96): Records mailbox authentication. _Reason codes and errors:_ authentication-status-invalid, mailbox-id-required.
-- `recordMailboxWarmupStatus({ store, mailboxId, warmupStatus, warmupStartTime, currentDailyCap, currentHourlyCap, date })` (line 104): Records mailbox warmup status. _Reason codes and errors:_ mailbox-id-required.
+- `registerSendingMailbox({ store, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, plannedDailyCap, date, ...rest })` (line 55): checks the address and domain link and makes the registration event. _Gives back:_ ok, policyVersion, timestamp, mailboxId, event. _Reason codes and errors:_ mailbox-id-required, workspace-id-required, sending-address-invalid-or-missing, sending-domain-id-required, planned-daily-cap-invalid.
+- `recordMailboxAuthentication({ store, mailboxId, authenticationStatus, mxStatus, spfStatus, dkimStatus, dmarcStatus, alignmentStatus, date })` (line 96): records whether the mailbox passed authentication; no program calls it. _Reason codes and errors:_ authentication-status-invalid, mailbox-id-required.
+- `recordMailboxWarmupStatus({ store, mailboxId, warmupStatus, warmupStartTime, currentDailyCap, currentHourlyCap, date })` (line 104): records warm-up state and limits. _Reason codes and errors:_ mailbox-id-required.
 - `recordMailboxProviderHealthCheck({ store, mailboxId, providerReceipt, date })` (line 118): providerReceipt: a REDACTED provider status snapshot only -- opaque reference ids and counters, never a credential. See src/provider-adapter-contract.mjs#redactProviderReceipt. _Reason codes and errors:_ mailbox-id-required.
-- `recordMailboxSignal({ store, mailboxId, signal, count, date })` (line 122): Records mailbox signal. _Reason codes and errors:_ mailbox-id-required.
-- `recordMailboxPause({ store, mailboxId, reasonCodes, ownerRequired, date })` (line 127): Records mailbox pause. _Reason codes and errors:_ pause-reason-required, mailbox-id-required.
-- `recordMailboxResume({ store, mailboxId, resumedBy, date })` (line 133): Records mailbox resume. _Reason codes and errors:_ resumed-by-required, mailbox-id-required.
-- `logSendingMailboxEvent(store, event)` (line 138): _Reason codes and errors:_ refusing to log mailbox event containing secret-shaped fields:. _Touches:_ the database (log).
-- `computeSendingMailboxState(events, { date })` (line 160): Works out sending mailbox state. _Gives back:_ policyVersion, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, authenticationStatus, mxStatus (+19 more).
+- `recordMailboxSignal({ store, mailboxId, signal, count, date })` (line 122): records a bounce, complaint, reply or rate limit; no program calls it. _Reason codes and errors:_ mailbox-id-required.
+- `recordMailboxPause({ store, mailboxId, reasonCodes, ownerRequired, date })` (line 127): records a pause with its reasons. _Reason codes and errors:_ pause-reason-required, mailbox-id-required.
+- `recordMailboxResume({ store, mailboxId, resumedBy, date })` (line 133): records a resume; no program calls it. _Reason codes and errors:_ resumed-by-required, mailbox-id-required.
+- `logSendingMailboxEvent(store, event)` (line 138): writes the event, after checking again for secret fields. _Reason codes and errors:_ refusing to log mailbox event containing secret-shaped fields:. _Touches:_ the database (log).
+- `computeSendingMailboxState(events, { date })` (line 160): folds the events into the current state of one mailbox. _Gives back:_ policyVersion, mailboxId, workspaceId, address, sendingDomainId, provider, providerAccountId, authenticationStatus, mxStatus (+19 more).
 - `loadSendingMailbox(store, mailboxId, opts)` (line 226): Loads sending mailbox. In code: `const events = await loadMailboxEvents(store, mailboxId); return computeSendingMailboxState(events, opts)`
-- `listSendingMailboxesForDomain(store, sendingDomainId, opts)` (line 231): _Touches:_ the database (list).
+- `listSendingMailboxesForDomain(store, sendingDomainId, opts)` (line 231): returns the mailboxes of one domain. _Touches:_ the database (list).
 - Inner helpers: `referenceDate`, `text`, `digest`, `failed`, `mailboxEvent`, `loadMailboxEvents`, `warmupAgeDays`.
 
 ## [`src/uberdns-control-plane.mjs`](../../src/uberdns-control-plane.mjs)
@@ -34,9 +36,11 @@ Compiles and applies UberDNS plans. **For:** plan DNS record changes.
 
 _39 lines · runs from a command · tested by uberlaunch-closure.test.mjs_
 
+Builds the DNS changes for your own mail server.
+
 - `UBERDNS_VERSION` (line 3) = "uberbond.uberdns.v1".
-- `compileUberDnsPlan({ roots, mailHost, mailHostIpv4, dkimRecords, provider, providerAccountRef, ownerAuthorized, now })` (line 8): Builds uber dns plan. _Answers:_ UBERDNS_WAIT_EXTERNAL_EVIDENCE, NONE_UNTIL_ADAPTER_EXECUTION, UBERDNS_PLAN_READY. _Reason codes and errors:_ owned-root-domains-required, mail-host-required, mail-host-static-ipv4-required, owner-dns-mutation-authorization-required, dns-provider-account-evidence-required, per-domain-dkim-records-required.
-- `applyUberDnsPlan({ planResult, adapter, dryRun })` (line 31): Applies uber dns plan. _Answers:_ UBERDNS_APPLY_REFUSED, UBERDNS_DRY_RUN_READY, UBERDNS_APPLY_UNCERTAIN, UBERDNS_APPLIED_PROVIDER_CONFIRMED. _Reason codes and errors:_ ready-uberdns-plan-required, authorized-dns-adapter-required, provider-confirmed-dns-receipt-required.
+- `compileUberDnsPlan({ roots, mailHost, mailHostIpv4, dkimRecords, provider, providerAccountRef, ownerAuthorized, now })` (line 8): lists A, MX, SPF, DKIM and DMARC changes and waits until address, keys and your authorisation exist. _Answers:_ UBERDNS_WAIT_EXTERNAL_EVIDENCE, NONE_UNTIL_ADAPTER_EXECUTION, UBERDNS_PLAN_READY. _Reason codes and errors:_ owned-root-domains-required, mail-host-required, mail-host-static-ipv4-required, owner-dns-mutation-authorization-required, dns-provider-account-evidence-required, per-domain-dkim-records-required.
+- `applyUberDnsPlan({ planResult, adapter, dryRun })` (line 31): does a dry run unless told otherwise, and accepts success only with a provider receipt. _Answers:_ UBERDNS_APPLY_REFUSED, UBERDNS_DRY_RUN_READY, UBERDNS_APPLY_UNCERTAIN, UBERDNS_APPLIED_PROVIDER_CONFIRMED. _Reason codes and errors:_ ready-uberdns-plan-required, authorized-dns-adapter-required, provider-confirmed-dns-receipt-required.
 - Inner helpers: `clean`, `sha`, `uniq`.
 
 ## [`src/uberdns-godaddy-adapter.mjs`](../../src/uberdns-godaddy-adapter.mjs)
@@ -45,10 +49,12 @@ GoDaddy DNS adapter replacing TXT records only by purpose and deciding all zone 
 
 _127 lines · runs from a command · tested by uberdns-godaddy-adapter.test.mjs, uberdoso-dns-publication.test.mjs_
 
+The one piece that can write DNS records, at GoDaddy.
+
 - `UBERDNS_GODADDY_ADAPTER_VERSION` (line 3) = "uberbond.uberdns-godaddy.v1".
 - `txtRecordPurpose(data)` (line 31): TXT is multi-valued: one name can carry SPF, a site-verification token and anything else at once. A record is only ever replaced by one with the same purpose, so publishing SPF can never delete an unrelated token. _Answers:_ SPF, DMARC, DKIM, OTHER.
-- `reconcileDnsRecord({ existing, desired, allowMxReplacement })` (line 39): Reconciles dns record. _Answers:_ ALREADY_PRESENT, REPLACE, CREATE. _Reason codes and errors:_ existing-record-without-provider-id, existing-mx-would-change-mail-routing.
-- `createGoDaddyDnsAdapter({ pat, fetchFn, baseUrl, idempotencyKey })` (line 63): Creates go daddy dns adapter. _Answers:_ ALREADY_PRESENT, REPLACE, REPLACED, CREATED. _Reason codes and errors:_ godaddy-pat-and-fetch-required, godaddy-plan-provider-required, owner-dns-mutation-authorization-required, dns-record-name-and-data-required, unsupported-dns-record-type:. _Touches:_ the network.
+- `reconcileDnsRecord({ existing, desired, allowMxReplacement })` (line 39): decides to keep, replace, create or refuse one record so that unrelated records survive. _Answers:_ ALREADY_PRESENT, REPLACE, CREATE. _Reason codes and errors:_ existing-record-without-provider-id, existing-mx-would-change-mail-routing.
+- `createGoDaddyDnsAdapter({ pat, fetchFn, baseUrl, idempotencyKey })` (line 63): needs a token and owner authorisation, reads all zones first and writes nothing if one record is refused. _Answers:_ ALREADY_PRESENT, REPLACE, REPLACED, CREATED. _Reason codes and errors:_ godaddy-pat-and-fetch-required, godaddy-plan-provider-required, owner-dns-mutation-authorization-required, dns-record-name-and-data-required, unsupported-dns-record-type:. _Touches:_ the network.
 - Inner helpers: `clean`, `rid`, `relativeName`, `normalizePlanRecord`.
 
 ## [`src/uberegress-topology.mjs`](../../src/uberegress-topology.mjs)
@@ -68,12 +74,14 @@ Encrypted SMTP account fleet: mailbox selection, probing and dispatch with appro
 
 _252 lines · runs in the server or worker · tested by frozen-prospect-effect-receipt-durability.test.mjs, frozen-prospect-effect-runtime.test.mjs, outbound-send-authorization.test.mjs +7_
 
+The bought SMTP mailboxes: storing, choosing, testing and sending.
+
 - `UBERFLEET_VERSION` (line 6) = "uberbond.uberfleet.v1".
-- `buildEncryptedSmtpAccount({ slot, email, provider, host, port, secure, username, password, sendingDomainId, sendingMailboxId, sendingWorkspaceId, routeEvidenceRef, routeAuthor…)` (line 13): Builds encrypted smtp account. _Answers:_ UBERFLEET_ACCOUNT_REFUSED, UBERFLEET_ACCOUNT_READY_FOR_IMPORT, AES_256_GCM_ENCRYPTED_IN_ACCOUNT_TOKENS. _Reason codes and errors:_ slot-required, valid-email-required, smtp-host-required, valid-smtp-port-required, smtp-credential-pair-required, domain-mailbox-workspace-linkage-required, route-evidence-required (+6 more). _Uses:_ encryptJson.
-- `openSmtpAccountCredential(account, encryptionKey)` (line 65): _Gives back:_ username, password. _Reason codes and errors:_ invalid-encrypted-smtp-account-credential. _Uses:_ decryptJson.
-- `selectFleetMailbox({ prospectId, currentSlot, accounts, senderHealth, outboundEvents, provider, date })` (line 93): Picks fleet mailbox. _Answers:_ UBERFLEET_NO_ELIGIBLE_MAILBOX, UBERFLEET_STICKY_MAILBOX, UBERFLEET_MAILBOX_ALLOCATED. _Reason codes and errors:_ provider-smtp-relay-required.
-- `probeSmtpFleetAccount({ account, encryptionKey, transportFactory })` (line 121): _Answers:_ REJECTED, UNCERTAIN, SMTP_AUTH_NOOP_UNCONFIRMED, READY, SMTP_AUTH_NOOP_CONFIRMED. _Reason codes and errors:_ smtp-account-credential-unavailable, smtp-transport-factory-threw, smtp-probe-not-ready, smtp-session-probe-unconfirmed, smtp-provider-contact-not-proven, smtp-session-probe-threw.
-- `dispatchSmtpFleetAccount({ account, encryptionKey, message, transportFactory, consentVerifier })` (line 212): Sends out smtp fleet account. _Answers:_ NO_SEND, REFUSED, REJECTED, UNCERTAIN, ACCEPTED. _Reason codes and errors:_ authorization-input-threw, smtp-account-credential-unavailable, smtp-transport-not-ready, smtp-provider-confirmation-required, smtp-provider-call-threw. _Uses:_ decideOutboundSend.
+- `buildEncryptedSmtpAccount({ slot, email, provider, host, port, secure, username, password, sendingDomainId, sendingMailboxId, sendingWorkspaceId, routeEvidenceRef, routeAuthor…)` (line 13): checks the route and stores the password encrypted. _Answers:_ UBERFLEET_ACCOUNT_REFUSED, UBERFLEET_ACCOUNT_READY_FOR_IMPORT, AES_256_GCM_ENCRYPTED_IN_ACCOUNT_TOKENS. _Reason codes and errors:_ slot-required, valid-email-required, smtp-host-required, valid-smtp-port-required, smtp-credential-pair-required, domain-mailbox-workspace-linkage-required, route-evidence-required (+6 more). _Uses:_ encryptJson.
+- `openSmtpAccountCredential(account, encryptionKey)` (line 65): decrypts the user name and password for one use. _Gives back:_ username, password. _Reason codes and errors:_ invalid-encrypted-smtp-account-credential. _Uses:_ decryptJson.
+- `selectFleetMailbox({ prospectId, currentSlot, accounts, senderHealth, outboundEvents, provider, date })` (line 93): keeps the mailbox a prospect already has, else picks the least used healthy one. _Answers:_ UBERFLEET_NO_ELIGIBLE_MAILBOX, UBERFLEET_STICKY_MAILBOX, UBERFLEET_MAILBOX_ALLOCATED. _Reason codes and errors:_ provider-smtp-relay-required.
+- `probeSmtpFleetAccount({ account, encryptionKey, transportFactory })` (line 121): logs in and leaves without sending. _Answers:_ REJECTED, UNCERTAIN, SMTP_AUTH_NOOP_UNCONFIRMED, READY, SMTP_AUTH_NOOP_CONFIRMED. _Reason codes and errors:_ smtp-account-credential-unavailable, smtp-transport-factory-threw, smtp-probe-not-ready, smtp-session-probe-unconfirmed, smtp-provider-contact-not-proven, smtp-session-probe-threw.
+- `dispatchSmtpFleetAccount({ account, encryptionKey, message, transportFactory, consentVerifier })` (line 212): refuses unless the message carries a full authorisation package, then sends once. _Answers:_ NO_SEND, REFUSED, REJECTED, UNCERTAIN, ACCEPTED. _Reason codes and errors:_ authorization-input-threw, smtp-account-credential-unavailable, smtp-transport-not-ready, smtp-provider-confirmation-required, smtp-provider-call-threw. _Uses:_ decideOutboundSend.
 - Inner helpers: `clean`, `emailOk`, `stable`, `exactProviderCalls`, `smtpCode`, `healthMap`, `todayUsage`, `eligibleAccount`, `outboundAuthorizationInput`.
 
 ## [`src/uberrelay.mjs`](../../src/uberrelay.mjs)
@@ -97,9 +105,11 @@ Evidence-weighted planner for first-month outbound substrate; cheap candidates s
 
 _135 lines · nothing starts it yet · tested by ubersubstrate.test.mjs_
 
+Ranks possible mail services for a small budget, by proof and not by advertising.
+
 - `UBERSUBSTRATE_VERSION` (line 10) = "uberbond.ubersubstrate.v1".
-- `evaluateSubstrateCandidate(candidate, { totalBudgetUsd, alreadyCommittedUsd, requireDirectCustody })` (line 51): Judges substrate candidate. _Answers:_ LIVE_SUBSTRATE_EVIDENCED, PURCHASE_CANDIDATE_NEEDS_ACTIVATION_EVIDENCE, AFFORDABLE_BUT_INTEGRATION_UNPROVEN, NOT_CURRENTLY_AFFORDABLE. _Reason codes and errors:_ outbound-transport-not-evidenced, inbound-reply-access-not-evidenced, warmup-or-prewarmed-capability-not-evidenced, direct-credential-or-token-custody-not-evidenced, cold-outreach-provider-positioning-not-evidenced, api-control-not-evidenced, current-terms-compatibility-not-owner-observed (+1 more).
-- `compileFirstMonthSubstratePlan({ totalBudgetUsd, alreadyCommittedUsd, candidates })` (line 105): Builds first month substrate plan. _Answers:_ LIVE_SUBSTRATE_EVIDENCED, PURCHASE_CANDIDATE_NEEDS_ACTIVATION_EVIDENCE, LIVE_OPTION_EXISTS, PURCHASE_CANDIDATE_EXISTS, NO_FULLY_INTEGRABLE_PURCHASE_CANDIDATE.
+- `evaluateSubstrateCandidate(candidate, { totalBudgetUsd, alreadyCommittedUsd, requireDirectCustody })` (line 51): says whether one offer is affordable, proven enough to buy, or proven live. _Answers:_ LIVE_SUBSTRATE_EVIDENCED, PURCHASE_CANDIDATE_NEEDS_ACTIVATION_EVIDENCE, AFFORDABLE_BUT_INTEGRATION_UNPROVEN, NOT_CURRENTLY_AFFORDABLE. _Reason codes and errors:_ outbound-transport-not-evidenced, inbound-reply-access-not-evidenced, warmup-or-prewarmed-capability-not-evidenced, direct-credential-or-token-custody-not-evidenced, cold-outreach-provider-positioning-not-evidenced, api-control-not-evidenced, current-terms-compatibility-not-owner-observed (+1 more).
+- `compileFirstMonthSubstratePlan({ totalBudgetUsd, alreadyCommittedUsd, candidates })` (line 105): ranks all offers against 30 dollars by default. _Answers:_ LIVE_SUBSTRATE_EVIDENCED, PURCHASE_CANDIDATE_NEEDS_ACTIVATION_EVIDENCE, LIVE_OPTION_EXISTS, PURCHASE_CANDIDATE_EXISTS, NO_FULLY_INTEGRABLE_PURCHASE_CANDIDATE.
 - Inner helpers: `clean`, `finite`, `sha`, `evidenceLevel`, `ev`, `boolEvidence`, `money`, `candidateCost`.
 
 ## [`scripts/domain-purpose-plan.mjs`](../../scripts/domain-purpose-plan.mjs)
@@ -110,7 +120,9 @@ Reports intended purpose of every host under UberBond's two domains and, with --
 
 _39 lines · runs from a command · `npm run domain:plan`_
 
-- `buildDomainPlanReport({ live, resolver, now })` (line 15): Builds domain plan report. _Uses:_ buildDomainPurposePlan, verifySendingDomainDns.
+Prints what each host under your domains is for.
+
+- `buildDomainPlanReport({ live, resolver, now })` (line 15): returns the plan; with --live it adds read-only DNS answers. _Uses:_ buildDomainPurposePlan, verifySendingDomainDns.
 
 ## [`scripts/outreach-fleet-dns-observe.mjs`](../../scripts/outreach-fleet-dns-observe.mjs)
 

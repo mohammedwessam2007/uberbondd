@@ -4,6 +4,50 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/uberoutbound-genome-completion-doctor.mjs`](../../scripts/uberoutbound-genome-completion-doctor.mjs)
+
+Checks UberOutbound genome decisions against policy registry tables: claim matrix, contradiction map, deliverability constitution, legal and industry policies, segment policies. **For:** verify completeness of outbound message genome policy coverage.
+
+_166 lines · runs from a command_
+
+- When run: _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING, IMMEDIATE_GLOBAL_SUPPRESSION, REDUCE_OR_FREEZE_AFFECTED_SENDER_PATH, GREEN, PASSED, READY_FOR_GOVERNED_SEND_REVIEW, MONOCULTURE_RISK_CANDIDATE (+12 more). _Reason codes and errors:_ outbound-sequence-exits-cold-send-path, uberreach-zero-effects, uberoutbound-genome-completion. _Uses:_ compileUberOutboundGenomeDecision, compileUberOutboundMessageGenotype, UBEROUTBOUND_CLAIM_MATRIX, UBEROUTBOUND_CONTRADICTION_MAP, UBEROUTBOUND_DELIVERABILITY_CONSTITUTION, UBEROUTBOUND_INDUSTRY_POLICIES, UBEROUTBOUND_LEGAL_MATRIX (+12 more).
+- Inner helpers: `add`.
+
+## [`scripts/uberoutbound-genome-doctor.mjs`](../../scripts/uberoutbound-genome-doctor.mjs)
+
+Exercises UberOutbound genome compilers (decision, genotype, rendered message receipt, outcome receipt, learning packet) against the 2026-09-14 research artifact and canon. **For:** health check of cold-email message genome machinery.
+
+_182 lines · runs from a command_
+
+- When run: _Answers:_ GREEN, PASSED, READY_FOR_GOVERNED_SEND_REVIEW, NOT_READY, EXPLICIT_PRIORITY, TRIGGER_PROBLEM, PEER_OUTCOME (+4 more). _Reason codes and errors:_ sample-size-priors, doctor-outbound-policy-v1, synthetic-decision-ready, doctor-blocked, suppression-dominates, learning-separates-strategy-from-creative-diversity, uberoutbound-genome. _Uses:_ UBEROUTBOUND_SAMPLE_SIZE_PRIORS, compileUberOutboundGenomeDecision, compileUberOutboundLearningPacket, compileUberOutboundMessageGenotype, compileUberOutboundRenderedMessageReceipt, compileUberOutboundOutcomeReceipt. _Touches:_ files (reads).
+- Inner helpers: `add`.
+
+## [`scripts/uberoutbound-genome-final-doctor.mjs`](../../scripts/uberoutbound-genome-final-doctor.mjs)
+
+End-to-end doctor combining outbound genome, policy registry, research import reconciliation, promotion gate and UberReach control plane decisions. **For:** final gate that outbound genome stack is consistent before promotion.
+
+_253 lines · runs from a command_
+
+- When run: _Answers:_ REPORT_VISIBLE_CORPUS_COMPLETE_EXTERNAL_DOWNLOADS_PENDING, RESEARCH_ASSET_ACCEPTED_FOR_REVIEW, RESEARCH_IMPORT_REJECTED, RECONCILED_WITH_CONTRADICTIONS, APPROVED_POLICY_CANDIDATE, REVOKED, IMMEDIATE_GLOBAL_SUPPRESSION (+20 more). _Reason codes and errors:_ genome-version, expected-row-count-mismatch, vanity-metric-cannot-promote-policy, outbound-sequence-exits-cold-send-path, uberreach-zero-effects, uberoutbound-genome-final-doctor. _Uses:_ compileUberOutboundGenomeDecision, compileUberOutboundMessageGenotype, compileUberOutboundRenderedMessageReceipt, compileUberOutboundContextPolicy, compileUberOutboundResearchCoverage, compileUberOutboundSequenceDecision, compileUberOutboundResearchImport (+4 more).
+- Inner helpers: `add`.
+
+## [`scripts/uberoutbound-genome-verify.mjs`](../../scripts/uberoutbound-genome-verify.mjs)
+
+Runs node --check syntax checks over outbound genome, policy, research import, promotion gate, UberReply and UberReach modules and their doctors. **For:** one-shot syntax verification of the outbound genome module set.
+
+_69 lines · runs from a command_
+
+- When run: accepts `--check`, `--test`. _Answers:_ FAILED. _Reason codes and errors:_ uberoutbound-genome-verify. _Touches:_ another program.
+
+## [`migrations/104_postal_webhook_events.sql`](../../migrations/104_postal_webhook_events.sql)
+
+Migration creating postal_webhook_events with authentication and quarantine fields. **For:** record Postal mail server webhook events.
+
+_55 lines_
+
+- Creates table `postal_webhook_events` with occurrence_key, event_name, lifecycle, occurred_at, received_at, authenticated, quarantine_reason, execution_tag_valid, execution_tag, postal_message_id, message_id, recipient, sender, subject_sha256, raw_body_sha256, details_digest (+3 more).
+- Creates function `reject_postal_webhook_event_mutation`.
+
 ## [`.github/workflows/uberoutbound-exact-head.yml`](../../.github/workflows/uberoutbound-exact-head.yml)
 
 PR workflow recording exact HEAD and running the UberOutbound genome verifier. **For:** exact-head verification of outbound genome.

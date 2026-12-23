@@ -1,0 +1,106 @@
+# src/frontier-absorption-engine.mjs
+normalizeAbsorptionCandidate: Checks the written description of another product's feature that we want to match.
+evaluateAbsorptionParity: Compares listed behaviours and evidence and says whether parity may be claimed.
+buildAbsorptionWorkPacket: Writes the steps for building the missing behaviour ourselves.
+# src/frontier-absorption-proof.mjs
+verifyAbsorptionClaim: Accepts a "we match or beat it" claim only with distinct versions and behaviour evidence.
+# src/frontier-artifact-verifier.mjs
+normalizeArtifactReceipt: Checks the fields of a report about one produced file or screen.
+verifyArtifactCompletion: Says the work is complete only if every required check is present and passed.
+buildVisualVerificationContract: Lists the reference pictures, rendered pictures and aspects to compare.
+verifyVisualEvidence: Says the pictures match only if every listed aspect has a passing observation.
+# src/frontier-assimilation-tournament.mjs
+compileFrontierAssimilationTournament: A forwarding name for the tournament function in the Genesis foundry.
+# src/frontier-callability-provenance.mjs
+validateFrontierCallabilityProbeReceipt: Checks a probe receipt and treats it as live only if this running program made it.
+# src/frontier-capability-closure-router.mjs
+routeFrontierCapabilityClosures: Sorts each listed capability into done, buildable here, or waiting for the outside world.
+# src/frontier-capability-fusion.mjs
+chooseReasoningEffort: Picks low to max effort from risk, doubt and cost pressure.
+supplierEligibility: Lists what proof a model supplier still lacks.
+compileFrontierSupplierPlan: Splits a mission into roles and assigns eligible suppliers.
+compileFrontierBrain: Joins the capability choice and the supplier plan for one mission.
+# src/frontier-capability-harvest.mjs
+planFrontierCapabilityHarvest: Lists idea-only capability seeds to research, by family.
+# src/frontier-cognitive-admission.mjs
+buildLiveFrontierBenchmarkFromSealedTrial: Turns a sealed trial of one exact model into a benchmark record.
+validateLiveFrontierBenchmark: Accepts a benchmark only if this running program built it and nothing changed it.
+buildFrontierAdmissionBundle: Joins model profiles, probes and benchmarks and lists what was rejected.
+compileAdmittedFrontierPlan: Plans only from a bundle this program validated.
+validateAdmittedFrontierPlan: Refuses a plan that was changed or made elsewhere.
+# src/frontier-cognitive-fabric.mjs
+validateFrontierPlanMemberOrigin: Refuses a council member that did not come unchanged from the planner.
+compileFrontierCognitivePlan: Chooses one strong model or a council from the proven candidates.
+buildFrontierCognitiveReceipt: Records who ran, the disagreements and the judge's decision.
+# src/frontier-context-spine.mjs
+normalizeContextArtifact: Checks one piece of context and its size, kind and priority.
+buildContextPlan: Picks the pieces a task needs within a token budget.
+assessContextPressure: Says how full the context is and what to do next.
+# src/frontier-council-runtime.mjs
+executeFrontierCouncil: Runs independent answers, anonymous critiques and a separate judge under one budget.
+# src/frontier-intelligence-foundry.mjs
+classifyFrontierSourcePolicy: Decides whether a research source may be used as evidence or reused.
+normalizeFrontierIntelligenceRecord: Turns one public finding into a checked record with its source.
+extractFrontierMechanismAtoms: Splits a finding into small named mechanisms.
+scoreFrontierDiscovery: Scores a finding from typed marks for usefulness, novelty and reproducibility.
+buildFrontierMillionTournament: Removes duplicates and ranks findings up to a target count.
+compileFrontierReproductionExperiment: Writes a test plan to reproduce one finding.
+# src/frontier-intelligence-vm.mjs
+compileCognitiveIR: Turns a task into a checked list of typed steps.
+planQualityTypedExecution: Gives each step a backend strong enough for its quality type.
+findCommonSemanticSubexpressions: Finds steps that ask the same thing so it is computed once.
+enforceQualityEscrow: Blocks trial spending that would eat the money kept for the strong fallback.
+compileFrontierResidual: Lists the steps still open that need a strong model.
+createProofCarryingCognitionPacket: Stores a result with its evidence, tests and limits.
+# src/frontier-learning-autopilot.mjs
+normalizeApprovedObservation: Accepts an observation only with policy approval, source, rights and mechanisms.
+buildMechanismLearningQueue: Groups observations by mechanism and ranks what to study.
+planFrontierLearningTick: Takes the top few items of that queue.
+# src/frontier-learning-job-handler.mjs
+runFrontierLearningJob: Reads the latest Gamechanger file and writes a study queue.
+# src/frontier-learning-runtime.mjs
+buildFrontierLearningRuntimePlan: Describes the sensing surfaces and limits without running them.
+runFrontierLearningCycle: Runs one study-queue pass over given observations.
+# src/frontier-loop-proof.mjs
+verifyFrontierLoop: Checks that every stage of the loop is present, in order, with time and evidence.
+# src/frontier-mechanism-catalog.mjs
+frontierMechanismSeeds: Returns a fixed list of public techniques to try.
+frontierMechanismExperimentBacklog: Makes a test plan for each seed.
+frontierMechanismCoverage: Counts the seeds and families and says none is benchmarked.
+# src/frontier-model-admission-proof.mjs
+verifyFrontierModelAdmission: Refuses a model without exact version, licence, security and benchmark evidence.
+# src/frontier-model-team.mjs
+validateFrontierModelCandidateRegistry: Checks the list of candidate models for duplicates and missing fields.
+frontierRoleCoverage: Shows which team roles have no candidate.
+matchObservedProfilesToCandidates: Matches observed models to the candidate list.
+compileFrontierModelTeamMission: Writes the stages and roles for a team mission without calling anyone.
+# src/frontier-operator.mjs
+normalizeGoalContract: Checks a goal with its constraints and the proof it needs.
+planWorkerLanes: Finds lanes that may run in parallel and lanes that share a resource.
+planPersistentLoop: Checks a repeating task has a stop rule and limits, and only plans it.
+selectEffortTier: Picks the effort level, preferring a plain program when one can solve it.
+evaluateGoalEvidence: Says a goal is proven only when each required proof passed.
+buildMissionCheckpoint: Records what is done, failed, blocked and next.
+# src/frontier-reasoning-runtime.mjs
+compileFrontierExecutorWorker: Binds one planned council member to the exact model it may call.
+attestFrontierExecution: Checks the returned model identity and cost before recording a run.
+executeFrontierMember: Makes one member's call within its cost limit.
+# src/frontier-replacement-tournament-proof.mjs
+proveFreshFrontierReplacement: Allows replacing a model only after a new tournament with a different winner.
+# src/frontier-routing-revalidation-proof.mjs
+verifyFrontierRoutingAtExecution: Rechecks at call time that the chosen supplier is still the tested one.
+# src/frontier-source-coverage.mjs
+buildFrontierSourceCoverageReceipt: Lists which source features are covered by which family.
+# src/frontier-task-tournament.mjs
+runFrontierTaskTournament: Ranks at least two candidates on one task class using recent evidence.
+# src/frontier-vm-activation-readiness.mjs
+assessFrontierVmActivationReadiness: Lists what is still missing before the cheap-model setup could be switched on.
+# src/frontier-worker-compiler.mjs
+normalizeWorkerSpec: Checks a worker's role, resources, permissions and acceptance rules.
+compileWorkerManifest: Writes that worker in the form a chosen agent tool expects.
+detectWorkerOwnershipConflicts: Finds two workers that own the same resource.
+# src/mission-brain-compiler.mjs
+compileMissionBrain: Picks a small set of proven, compatible capabilities for a mission.
+# scripts/frontier-intelligence-1000-canary.mjs
+buildFrontier1000CanaryInputs: Invents test records that are clearly marked synthetic.
+runFrontier1000Canary: Pushes those records through the foundry to check the pipeline.

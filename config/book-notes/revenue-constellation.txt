@@ -1,0 +1,26 @@
+# src/owner-session.mjs
+parseCookies: Splits the cookie header into names and values.
+createOwnerSessionManager: Issues, checks, refreshes and revokes signed owner cookies; off when the admin token is shorter than 16 characters.
+# src/revenue-constellation.mjs
+stageAt: From a prospect's events up to a time, returns halted, paid, replied, sent, queued or discovered, in that order.
+buildConstellation: Turns stored records into map points and links, groups them above 400 prospects, and can replay an earlier time.
+# src/revenue-observed-fuel.mjs
+runObservedRevenueFuel: Rechecks an already stored address-verification receipt and public pages, then prepares one fixed prospect with campaign caps at zero; refuses on any mismatch.
+# src/revenue-reliability.mjs
+wilson: Gives a low and high bound for a rate, so a few successes do not look like a fact.
+counterfactualAutopsy: Refuses to claim a cause for a loss unless both a treated and a held-back group have 30 or more.
+# src/revenue-singularity-service.mjs
+buyerFromStoredProspect: Says a buyer is known only when the record has both an email and a role.
+snapshot: Reads all needed tables and settings once and marks whether any read failed.
+radarFromSnapshot: Passes stored replies to the reply radar.
+reliabilityFromSnapshot: Counts the sales funnel and finds the first broken stage; priced and accepted are always zero.
+constellationFromSnapshot: Builds the map with the current money queue and replies.
+xrayFromSnapshot: Builds the full view of one prospect.
+ingestDemandSignal: Adds one dated signal with a web link to a prospect, ignoring repeats and keeping the last 50.
+gspotFor: Creates the one button runner that halts prospects who replied.
+offerMarketFromSnapshot: Counts sends and payments per offer.
+contraCurrentCollectionRoute: Reports whether collecting through Contra is ready, from an observation the owner stored.
+paymentRailsFromSnapshot: Lists every payment route with its state; a route is live only with a real provider receipt.
+# src/revenue-terminal-effect-truth.mjs
+compileProspectEffectTruth: From send records, says whether a message was sent, was not, or is unknown; unread records never count as zero.
+terminalReadinessWithEffectTruth: Adds that answer to the startup readiness report.

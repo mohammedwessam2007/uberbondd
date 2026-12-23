@@ -1,0 +1,74 @@
+# services/uberwarm-callback/api/health.mjs
+handler: Says whether the callback service has its secret and database set; it sends nothing.
+# services/uberwarm-callback/supabase/index.ts
+handle: Receives signed Winnr notices on Supabase and records bounced and complaining addresses in a private list.
+# services/uberwarm-callback/railway/index.tsx
+fetch: The bundled Railway service: health, Winnr notices and unsubscribe, with no way to send.
+# services/uberwarm-callback/neon-private-entry.mjs
+fetch: A private second unsubscribe store that answers only to a caller with the shared secret.
+# services/uberwarm-callback/railway-entry.mjs
+fetch: Routes health, Winnr notices and unsubscribe, and confirms an opt-out only when both databases saved it.
+# src/uberwarm-canonical-ingress-reconciler.mjs
+reconcileCanonicalIngress: Copies a fresh, complete list of bounces and complaints into the main stop list, all or nothing.
+# src/uberwarm-ingress-fence.mjs
+evaluateIngressFence: Says HOLD unless every known bounce and complaint is on the main stop list and the webhook is healthy.
+# src/uberwarm-node-public-router.mjs
+createUberWarmNodePublicRouter: Opens exactly two public addresses, the Winnr webhook and unsubscribe.
+# src/uberwarm-reputation-lab.mjs
+evaluateUberWarmMailbox: Turns observed mailbox results into a state and a cautious daily cap.
+compileUberWarmFleet: Does that for all mailboxes and adds up the caps.
+# services/uberwarm-callback/src/uberwarm-unsubscribe.mjs
+createUberWarmUnsubscribeToken: Makes a signed opt-out code for one address, in the callback service copy.
+verifyUberWarmUnsubscribeToken: Checks that an opt-out code is genuine.
+persistUberWarmUnsubscribe: Puts the address on the stop list and reads it back.
+# src/uberwarm-unsubscribe.mjs
+createUberWarmUnsubscribeToken: Makes a signed, never-expiring opt-out code for one address.
+verifyUberWarmUnsubscribeToken: Checks that an opt-out code is genuine.
+persistUberWarmUnsubscribe: Puts the address on the stop list and reads it back.
+# services/uberwarm-callback/src/uberwarm-winnr-webhook-suppression.mjs
+parseAuthenticatedWinnrEvent: Reads a signed notice and decides: block, review or only record.
+persistAuthenticatedWinnrEvent: Saves the notice once and blocks the address in the same database step.
+# src/uberwarm-winnr-webhook-suppression.mjs
+parseAuthenticatedWinnrEvent: Reads a signed notice and decides: block, review or only record.
+persistAuthenticatedWinnrEvent: Saves the notice once and blocks the address in the same database step.
+# src/uberwarm2-attested-one-shot-readers.mjs
+attestedOneShotSigningPayload: Builds the exact bytes an evidence signer must sign.
+createUberWarm2AttestedFileReaders: Reads signed evidence from a file and accepts it only for about a minute, with six separate signers.
+# src/uberwarm2-authorized-one-shot-runtime.mjs
+createUberWarm2AuthorizedOneShotRuntime: Assembles the parts for one approved test send and refuses if any part is missing.
+# src/uberwarm2-bobwork-observer.mjs
+compileBobworkObservation: Keeps only safe fields from a read of an outside warm-up service.
+# src/uberwarm2-operational-journal.mjs
+compileOperationalSnapshot: Reduces a read-only check to counts with no addresses or secrets.
+persistOperationalSnapshot: Stores that snapshot in the database and reads it back.
+# src/uberwarm2-protected-receiver-placement-wiring-donor.mjs
+createUberWarm2ProtectedReceiverPlacementWiring: Joins a trusted mailbox reader to the placement evidence check; it sends nothing.
+# src/uberwarm2-protected-winnr-read-plan-donor.mjs
+compileUberWarm2ProtectedWinnrReadPlan: Lists which Winnr read calls would be allowed for one mailbox, without making them.
+# src/uberwarm2-protected-winnr-runtime.mjs
+createUberWarm2ProtectedWinnrRuntime: Joins Winnr read checks with the sender health and consent checks.
+# src/uberwarm2-provider-dns-spotcheck.mjs
+observeUberWarm2ProviderDnsSpotcheck: Asks Winnr about the DNS records of one domain at a time, in turn.
+# src/uberwarm2-receiver-binding.mjs
+inspectOwnedImapReceiver: Signs in to your test mailbox read-only and can find where one test mail landed.
+saveReceiverBinding: Stores that mailbox password encrypted and never overwrites it.
+observeReceiverBinding: Opens the stored login and runs the read-only look.
+# src/uberwarm2-registry-bridge.mjs
+compileUberWarm2RegistryTransitions: Turns lab states into warm-up status, cap and pause changes.
+applyUberWarm2RegistryTransitions: Writes those changes to the local register.
+# src/uberwarm2-seed-executor.mjs
+createUberWarm2SeedApprovalProof: Signs an approval for one exact test send.
+# src/uberwarm2-send-capability.mjs
+issueSendCapability: Creates a permit for exactly one message that lasts one minute.
+# src/uberwarm2-sovereign-ramp.mjs
+compileUberWarm2PurchaseBoundary: Says whether a paid sending service is still missing.
+# src/uberwarm2-winnr-https-seed-bridge.mjs
+createUberWarm2WinnrHttpsSeedBridge: Sends the one permitted test through Winnr's web address after fresh checks.
+# src/uberwarm2-zero-paid-cycle-gate.mjs
+compileUberWarm2ZeroPaidCronGate: Lets a timed run try the one-shot test only when every setting and a fresh check are present.
+# api/unsubscribe.mjs
+createHandlers: Shows the unsubscribe page and saves the opt-out only when the button is pressed.
+# services/uberwarm-callback/api/unsubscribe.mjs
+createHandlers: The same unsubscribe page in the callback service.
+# services/uberwarm-callback/api/webhooks/winnr.mjs
+createFetchHandler: Receives signed Winnr notices and blocks addresses before answering success.

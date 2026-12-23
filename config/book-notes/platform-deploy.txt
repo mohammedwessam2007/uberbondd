@@ -1,0 +1,28 @@
+# src/adapter-contracts.mjs
+compileAdapterManifest: Records a data source's terms, purpose, allowed fields and kill switch. It connects to nothing.
+evaluateAdapterAccess: Says dry run only unless an owner authorization is recorded. Even then it asks for review.
+prepareAdapterDryRun: Lists up to 100 candidates as not fetched, with a hash of each.
+logAdapterContractReceipt: Saves a short record of the above in the store.
+# src/deploy-restart-recovery-receipt.mjs
+restartRecoveryReceiptPreimage: Lists the fields that the restart receipt's hash covers.
+compileRestartRecoveryReceipt: Builds a passed receipt only when the reported crash and recovery results show safe work redone once and doubtful work not repeated.
+# src/provider-neutral-runtime-acceptance.mjs
+verifyProviderNeutralRuntimeAcceptance: Accepts a host only with matching restore, restart, cutover, provider loss and health records plus a signed attestation from a trusted key.
+# src/runtime-transition-receipts.mjs
+compileDurableWorkloadAssertion: Turns a claim that work survived a restart into a record marked as unverified.
+compileCutoverRollbackAssertion: Turns a claim that a move and a move back worked into a record marked as unverified.
+compileProviderLossAssertion: Turns a claim that work recovered at a second provider into a record marked as unverified.
+runtimeTransitionObserverReceiptPreimage: Lists the fields hashed in the observer's receipt.
+runtimeTransitionObservedReceiptPreimage: Lists the fields hashed in an observed receipt, by kind.
+# src/source-repository-host-receipt.mjs
+sourceRepositoryHostReceiptPreimage: Lists the fields that the source copy receipt's hash covers.
+compileSourceRepositoryHostReceipt: Passes when the reported copy of the code on a second host has the same file tree and runs.
+# src/web-runtime-host-receipt.mjs
+webRuntimeHostReceiptPreimage: Lists the fields that the web host receipt's hash covers.
+compileWebRuntimeHostReceipt: Passes when the reported second web host was healthy, isolated, sent nothing and shut down.
+# scripts/provider-neutral-backend-doctor.mjs
+inspectPortableBackend: Reads the Compose file and four required settings and checks startup rules. It starts no server.
+# scripts/vercel-immutable-install.mjs
+packageTruthDirt: Lists whether the two package files differ from git.
+compileVercelImmutableInstallPlan: States the install command and that the package files must stay unchanged.
+executeVercelImmutableInstall: Runs npm ci on Vercel and fails when the package files change.

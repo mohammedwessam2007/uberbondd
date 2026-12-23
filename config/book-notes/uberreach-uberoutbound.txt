@@ -1,0 +1,70 @@
+# api/webhooks/postal.mjs
+> Web address for delivery reports from a Postal mail server. It is a Vercel function; the main server does not route it.
+createFetchHandler: needs the Postal public key and a database, refuses bodies over 1 MB, saves every event, answers 401 to a bad signature, and may pause a sender after an authenticated DNS error.
+
+# src/uberlaunch-closure.mjs
+> Lists which outside facts are still missing before a launch.
+compileUberLaunchClosure: checks five supplied receipts (DNS, postal identity, mail server, prospect list, running server) and returns the missing ones; it checks only their status words and changes nothing.
+
+# src/uberlaunch-one-button.mjs
+> The "one button" launch: collect public businesses, check everything, then dispatch.
+prepareUberLaunchDiscovery: runs the business discovery adapter and reports READY with the found public records, or WAIT when none came back.
+compileUberLaunchManifest: combines source, discovery, own-server, launch gate and owner approval facts into READY_TO_PRESS, WAIT or ABSTAIN, and grants no send permission.
+prepareAndCompileUberLaunch: does the discovery and the manifest one after the other.
+pressUberLaunchButton: refuses without a ready manifest and a fresh owner approval, otherwise passes one message to the governed dispatch; no program or script calls it.
+
+# src/uberlaunch-runtime-evidence.mjs
+> Turns observed receipts into the facts the launch gate expects.
+compileUberLaunchRuntimeEvidence: converts server, domain, mailbox, egress, transport and provider receipts to ready or unknown, and lists what is still unobserved.
+prepareSovereignOneButtonLaunch: builds those facts and then prepares discovery and the manifest through the lead and launch fusion.
+
+# src/uberoutbound-genome.mjs
+> Scores and labels message candidates written by someone else. It writes no text and sends nothing.
+normalizedOutboundSeniority: turns a job title into one of five levels, or UNKNOWN.
+compileOutboundLegalEvidence: records a legal decision that the caller supplies and reports it as passed only when status, country, basis, version and evidence id are all present.
+compileOutboundTriggerPrior: gives a reason for writing now a letter A to D and a score, from its type, confidence and age.
+compileOutboundOpportunityScore: multiplies seven factors between 0 and 1, so one missing factor makes the score zero.
+compileUberOutboundMessageGenotype: describes the structure of a message (segment, opening, proof, offer, request) without its text and gives it an id.
+compileUberOutboundRenderedMessageReceipt: stores fingerprints of the exact subject and body, apart from the structure id.
+assignUberOutboundExperiment: puts each account in the same test group every time, with an optional group that receives nothing.
+compileUberOutboundGenomeDecision: applies the hard conditions (legal, stop list, verified address, healthy sender, approval, test group), ranks the candidates by guessed priors and answers send, wait, abstain or route elsewhere.
+compileUberOutboundOutcomeReceipt: records what happened after one message and computes its value only when all four money figures are known.
+compileUberOutboundLearningPacket: counts rates per test group and never names a winner by itself.
+
+# src/uberoutbound-policy-registry.mjs
+> Tables of research about outbound mail, with four small functions that read them.
+compileUberOutboundContextPolicy: looks up the stored advice for a seniority, department and industry, and the kind of request that fits.
+compileUberOutboundSequenceDecision: says what to do next in a follow-up chain; a stop request always comes first.
+compileUberOutboundMonocultureAudit: measures how many messages share one structure, and flags it only when the caller gives a minimum.
+compileUberOutboundResearchCoverage: counts the rows of the research tables and says which downloads are still missing.
+
+# src/uberoutbound-promotion-gate.mjs
+> Decides whether a message strategy has enough proof to become a rule.
+compileUberOutboundPromotionDecision: demands a randomised test, independent analysis, a held-back group and a separate validation; a complaint, legal incident or loss revokes it.
+compileUberOutboundDegradationDecision: lowers or revokes an approved strategy when complaints, bounces, incidents or a negative effect appear.
+
+# src/uberoutbound-recipient-eligibility.mjs
+> Answers whether one address may receive one kind of message, by country rules written into the file.
+classifyRecipientAddress: sorts an address into invalid, system, personal mail provider, role address such as info, or named business address.
+
+# src/uberoutbound-research-import.mjs
+> Takes rows of research into a checked list. Nothing imported becomes a rule.
+compileUberOutboundResearchImport: rejects a file with missing provenance, duplicate or incomplete rows or a wrong row count.
+reconcileUberOutboundResearchAssets: merges accepted files and lists rows that disagree instead of choosing one.
+
+# src/uberpostal-identity.mjs
+> The sender's legal name and postal address.
+compileUberPostalIdentity: needs name, street, city, country, two owner approvals and a proof reference; only then it returns the footer line, and it never invents an address.
+
+# src/uberreach-control-plane.mjs
+> Puts sender health, contact cleaning, capacity and message strategy into one readiness report.
+compileUberReachReadiness: runs the parts for which data was given and returns the blockers; only check scripts call it.
+
+# src/uberreach-objective-substitution.mjs
+> Counts people reachable on any permitted channel instead of emails sent.
+compileObjectiveSubstitution: builds the reach plan, removes duplicates and compares the number with the target of 100,000.
+
+# src/uberreach-universal-transport.mjs
+> Picks a channel for each recipient among eight kinds, such as email, contact form or Matrix.
+evaluateReachEndpoint: accepts an endpoint only when it is public or authorised, proven, not on the stop list, allowed by the platform and seen in the last 24 hours.
+compileUniversalReachPlan: gives each opportunity the preferred ready endpoint and lists those with none.

@@ -38,9 +38,11 @@ Read-only plain-language operator cards and dashboard summarizing domain and mai
 
 _126 lines · runs in the server or worker · tested by domain-mailbox-readiness.test.mjs_
 
+Plain-language cards about each domain and mailbox.
+
 - `DOMAIN_MAILBOX_CONTROL_CENTER_POLICY_VERSION` (line 5) = "domain-mailbox-control-center-1.0.0". Beginner-friendly operator surface: "Domain and Mailbox Readiness." Read-only. Composes already-computed domain/mailbox/live-activation state into plain language -- it never claims a green check that isn't backed by a real recorded event, and it never invents a status.
 - `buildDomainReadinessCard({ domainState, mailboxState })` (line 48): Never a claim of success without a backing receipt -- domainState/ mailboxState are the folded registry records, already sourced from real recorded events (or null, meaning "not registered," which this function reports honestly rather than defaulting to a green check. _Answers:_ GREEN, BLOCKED, PAUSED, OWNERSHIP_UNVERIFIED.
-- `buildDomainReadinessDashboard(cards)` (line 73): Builds domain readiness dashboard. _Gives back:_ policyVersion, title, domainCount, readyForOutreachCount, ownerActionRequiredCount, cards.
+- `buildDomainReadinessDashboard(cards)` (line 73): counts the cards that are ready and those that need your action. _Gives back:_ policyVersion, title, domainCount, readyForOutreachCount, ownerActionRequiredCount, cards.
 - `buildOperatorActionCard({ issue, affectedScope, provider, screenToOpen, recordType, exactValueFromProvider, buttonToPress, expectedVerificationResult, whatNotToChange, spend…)` (line 87): One-page action card (section 12). Every field the mission requires; 'spendsMoney'/'createsExternalEffects' default conservatively to "unknown -> treat as yes" unless the caller explicitly says otherwise. _Answers:_ UNKNOWN_ASSUME_YES.
 - `actionCardFromActivationResult(result)` (line 114): Builds the action card directly from a live-activation-gate BLOCKED_* result, so the card is never hand-written out of sync with the real blocker. _Answers:_ LIVE_WARMUP_ACTIVE, READY_FOR_DRY_RUN.
 - Inner helpers: `plainCheck`, `domainSummaryLine`, `mailboxSummaryLine`.
@@ -87,9 +89,11 @@ Selects an egress route from a pool by health and normalizes egress outcomes. **
 
 _105 lines · nothing starts it yet · tested by audit-agent-five-holes.test.mjs, constitution-unguarded-external-effect.test.mjs_
 
+Picks a network route by health. It opens no connection.
+
 - `EGRESS_HEALTH_POLICY_VERSION` (line 3) = "uberbond.egress-health-pool.v1".
-- `selectEgressRoute(input)` (line 28): Picks egress route. _Answers:_ STOP_AND_REVIEW, DEGRADED, NO_ROUTE, EGRESS_ROUTE_SELECTED, DO_NOT_SPOOF_WEBGL_CANVAS_DEVICE_SCREEN_OR_BROWSER_IDENTITY. _Reason codes and errors:_ purpose-required, prohibited-evasion-purpose, target-ref-required, valid-now-required, browser-fingerprint-or-block-evasion-prohibited, target-access-challenge-requires-stop-and-review.
-- `normalizeEgressOutcome(input)` (line 80): Cleans and checks egress outcome. _Answers:_ EGRESS_OUTCOME_NORMALIZED, SUCCESS, MAY_REEVALUATE_CAPACITY. _Reason codes and errors:_ route-ref-required, invalid-outcome, valid-observed-at-required.
+- `selectEgressRoute(input)` (line 28): chooses a fresh, permitted, healthy route and refuses block, CAPTCHA or fingerprint evasion. _Answers:_ STOP_AND_REVIEW, DEGRADED, NO_ROUTE, EGRESS_ROUTE_SELECTED, DO_NOT_SPOOF_WEBGL_CANVAS_DEVICE_SCREEN_OR_BROWSER_IDENTITY. _Reason codes and errors:_ purpose-required, prohibited-evasion-purpose, target-ref-required, valid-now-required, browser-fingerprint-or-block-evasion-prohibited, target-access-challenge-requires-stop-and-review.
+- `normalizeEgressOutcome(input)` (line 80): records a result; a block or CAPTCHA puts the route in quarantine instead of switching around it. _Answers:_ EGRESS_OUTCOME_NORMALIZED, SUCCESS, MAY_REEVALUATE_CAPACITY. _Reason codes and errors:_ route-ref-required, invalid-outcome, valid-observed-at-required.
 - Inner helpers: `text`, `sha`, `fail`, `hasSpoofing`.
 
 ## [`src/fixed-host-blind-tunnel.mjs`](../../src/fixed-host-blind-tunnel.mjs)
@@ -98,12 +102,14 @@ Inspects a blind WebSocket tunnel config and connects TLS through it to a fixed 
 
 _83 lines · runs in the server or worker · tested by fixed-host-blind-tunnel.test.mjs_
 
-- `class WebSocketDuplex` (line 6): 4 methods.
-  - `_read()`
-  - `_write(chunk, _encoding, callback)`  _Reason codes and errors:_ blind-tunnel-websocket-not-open.
-  - `_destroy(error, callback)`
-- `inspectBlindTunnelConfig({ url, token, allowedHost, targetHost, targetPort })` (line 49): Looks at blind tunnel config. _Answers:_ BLIND_TUNNEL_REFUSED, BLIND_TUNNEL_READY. _Reason codes and errors:_ wss-tunnel-url-required, tunnel-token-required, target-host-not-authorized, target-port-not-authorized.
-- `connectTlsThroughBlindWebSocketTunnel({ url, token, allowedHost, targetHost, targetPort, connectTimeoutMs, WebSocketCtor, tlsConnect })` (line 59): _Reason codes and errors:_ websocket-runtime-unavailable, smtp-tunnel-tls-timeout, blind-tunnel-open-timeout, blind-tunnel-open-failed.
+Carries an encrypted SMTP connection through a web socket, to one allowed host on port 465.
+
+- `class WebSocketDuplex` (line 6): makes a web socket behave like a network stream.
+  - `_read()` does nothing, because data is pushed when it arrives.
+  - `_write(chunk, _encoding, callback)` sends the bytes if the socket is open, else reports an error. _Reason codes and errors:_ blind-tunnel-websocket-not-open.
+  - `_destroy(error, callback)` closes the web socket.
+- `inspectBlindTunnelConfig({ url, token, allowedHost, targetHost, targetPort })` (line 49): refuses unless the address is wss, a token is given, the host matches and the port is 465. _Answers:_ BLIND_TUNNEL_REFUSED, BLIND_TUNNEL_READY. _Reason codes and errors:_ wss-tunnel-url-required, tunnel-token-required, target-host-not-authorized, target-port-not-authorized.
+- `connectTlsThroughBlindWebSocketTunnel({ url, token, allowedHost, targetHost, targetPort, connectTimeoutMs, WebSocketCtor, tlsConnect })` (line 59): opens the tunnel and then a normal certificate-checked TLS connection inside it. _Reason codes and errors:_ websocket-runtime-unavailable, smtp-tunnel-tls-timeout, blind-tunnel-open-timeout, blind-tunnel-open-failed.
 - `BLIND_TUNNEL_TRUTH_BOUNDARY` (line 82) = "The tunnel transports only the inner TLS byte stream. SMTP credentials and message plaintext remain inside th…".
 - Inner helpers: `clean`, `waitForOpen`.
 
@@ -115,12 +121,14 @@ Provider-neutral domain/mailbox control plane: capability discovery, provisionin
 
 _298 lines · runs in the server or worker · tested by mailhub-control-plane.test.mjs_
 
+Plans and summaries for mail providers. It runs no send.
+
 - `MAILHUB_CONTROL_PLANE_POLICY_VERSION` (line 19) = "mailhub-control-plane-1.0.0".
 - `inspectProviderInfrastructure({ providerAdapter, workspaceId, includeDomains, includeMailboxes })` (line 105): Reconcile provider state through read-only adapter methods. A failed read is visible and never downgraded to an empty inventory. Empty and unknown are separate states so a provider outage cannot look like "zero mailboxes". _Answers:_ RECONCILIATION_INCOMPLETE. _Reason codes and errors:_ provider-adapter-required, provider-identity-capability-missing, provider-identity-unavailable. _Uses:_ redactProviderReceipt.
 - `compileProvisioningPlan({ provider, workspaceId, existingDomains, requestedDomains, requestedMailboxes, forwardingEmail, estimatedCostCents, budgetCents, requireWarmup, date…)` (line 140): Compile the exact infrastructure workflow before any external mutation. This is intentionally a plan, not a hidden executor. Domain purchase, mailbox creation, DNS writes, pre-warm purchases and export all carry separate approval scopes. _Answers:_ RECONCILE_PROVIDER, CONFIRM_DOMAIN_OWNERSHIP, PROVISION_DOMAIN, PROVISION_MAILBOX, VERIFY_DNS, VERIFY_MAILBOX, START_WARMUP (+8 more). _Reason codes and errors:_ provider-required, workspace-id-required, requested-domain-invalid, requested-mailbox-invalid, domain-already-present-reconcile-before-provision, forwarding-email-invalid, estimated-cost-exceeds-budget.
 - `rankReadySenderRoutes({ candidates, date, strategy })` (line 230): Rank only senders that have provider-confirmed readiness. This returns a route proposal; the existing deliverability guard, durable reservation and V9 consequence gate still make the final send decision. _Answers:_ ROUTE_AVAILABLE, NO_READY_ROUTE. _Reason codes and errors:_ mailbox-id-missing, mailbox-paused, mailbox-authentication-not-confirmed, warmup-not-provider-confirmed-complete, domain-not-owner-authorized, domain-dns-evidence-not-fresh, provider-daily-cap-unknown-or-zero (+2 more).
-- `buildMailHubSnapshot({ providerInspections, domainStates, mailboxStates, date })` (line 265): Builds mail hub snapshot. _Answers:_ RECONCILIATION_INCOMPLETE, PARTIAL_PROVIDER_EVIDENCE, READY_FOR_LIMITED_OUTREACH. _Reason codes and errors:_ not-derived-from-mailbox-state.
-- `buildMailHubCapabilityMatrix({ adapters })` (line 289): Builds mail hub capability matrix. _Gives back:_ ok, policyVersion, providers, noProviderClaimedAsFreeCapacity.
+- `buildMailHubSnapshot({ providerInspections, domainStates, mailboxStates, date })` (line 265): counts domains and mailboxes by state and adds up reported daily limits. _Answers:_ RECONCILIATION_INCOMPLETE, PARTIAL_PROVIDER_EVIDENCE, READY_FOR_LIMITED_OUTREACH. _Reason codes and errors:_ not-derived-from-mailbox-state.
+- `buildMailHubCapabilityMatrix({ adapters })` (line 289): lists which actions each provider adapter offers. _Gives back:_ ok, policyVersion, providers, noProviderClaimedAsFreeCapacity.
 - Inner helpers: `text`, `atDate`, `digest`, `email`, `domain`, `unique`, `failure`, `safeProviderSummary`, `resourceCount`, `providerReadResult`, `scopeKey`, `candidateReasons`.
 
 ## [`src/outreach-domain-fleet.mjs`](../../src/outreach-domain-fleet.mjs)
@@ -131,6 +139,8 @@ Records exact observations of the 28 additional GoDaddy domains besides uberbond
 
 _136 lines · runs in the server or worker · tested by outreach-domain-fleet.test.mjs, outreach-launch-facts.test.mjs, uberdoso-mail-cell-bootstrap.test.mjs +2_
 
+The fixed list of 28 extra domains seen at GoDaddy on 20 September 2026.
+
 - `OUTREACH_DOMAIN_FLEET_POLICY_VERSION` (line 11) = "outreach-domain-fleet-1.0.0".
 - `OUTREACH_DOMAIN_FLEET_EVIDENCE` (line 13) is a table: provider, surface, observedUrl, observedAt, portfolioCountLabel, ownershipEvidence, ownershipDateObserved, purchaseTimestampObserved, caveat.
 - `OUTREACH_FLEET_DOMAINS` (line 28) is a list: uberbond.site, uberbondai.shop, uberbondapp.site, uberbondcloud.shop, uberbondconnect.online, uberbondcore.space, uberbondengine.website, uberbondflow.space, uberbondforge.space, uberbondglobal.website, uberbondgrid.space, uberbondgroup.site, uberbondgrowth.online, uberbondhq.site (+14 more). These are the 28 non-canonical roots visible alongside the two original UberBond roots in the live GoDaddy portfolio. Keep this list exact: an unobserved or guessed domain must not enter the sending fleet.
@@ -138,7 +148,7 @@ _136 lines · runs in the server or worker · tested by outreach-domain-fleet.te
 - `OWNED_OUTREACH_DOMAINS` (line 95) is a list of 2. Founder statement 2026-09-25: all 30 owned domains are outreach domains, the two original roots included (docs/OUTREACH_ACTIVATION_CARD.md also names both roots as outreach roots). The fleet list above stays the 28 later names; this is the full set any sender identity may use.
 - `isOwnedOutreachDomain(value)` (line 97): Tells whether it is owned outreach domain. In code: `const domain = String(value ?? '').trim().toLowerCase().replace(/\.$/, ''); return OWNED_OUTREACH_DOMAINS.includes(domain)`
 - `isOutreachFleetDomain(value)` (line 102): Tells whether it is outreach fleet domain. In code: `const domain = String(value ?? '').trim().toLowerCase().replace(/\.$/, ''); return OUTREACH_FLEET_DOMAINS.includes(domain)`
-- `outreachFleetPlan()` (line 107): _Gives back:_ policyVersion, evidence, canonicalRootsRemainSeparate, domains, summary.
+- `outreachFleetPlan()` (line 107): returns the list with every mail fact marked unknown. _Gives back:_ policyVersion, evidence, canonicalRootsRemainSeparate, domains, summary.
 
 ## [`src/outreach-fleet-dns-observatory.mjs`](../../src/outreach-fleet-dns-observatory.mjs)
 
@@ -148,11 +158,13 @@ Public DNS observation across all owned domains flagging duplicate DMARC or SPF 
 
 _158 lines · runs from a command · tested by outreach-fleet-dns-observatory.test.mjs_
 
+Looks at public DNS for all 30 domains. Read only.
+
 - `FLEET_DNS_OBSERVATORY_VERSION` (line 23) = "uberbond.outreach-fleet-dns-observatory.v1".
 - `GODADDY_PARKING_IPV4` (line 27) is a list: 3.33.130.190, 15.197.148.33. Addresses GoDaddy's parked-domain / forwarding service answered with in the 2026-09-25 observation (the registrar UI labels the apex A record "Parked").
 - `liveFleetResolver` (line 30) is a table: resolveNs, resolveMx, resolveTxt, resolve4.
-- `observeDomainDns(domain, { resolver })` (line 99): Observes domain dns. _Answers:_ LOOKUP_FAILED, ABSENT, PRESENT, SINGLE, GODADDY_DEFAULT, MULTIPLE_INVALID, MULTIPLE_PERMERROR (+9 more). _Reason codes and errors:_ outreach-domain-apex-is-registrar-parking-page. _Uses:_ OUTREACH_FLEET_DOMAINS, OWNED_ROOT_DOMAINS.
-- `observeFleetDns({ domains, resolver, now, observer })` (line 131): Observes fleet dns. _Answers:_ PUBLIC_RECURSIVE_DNS_FROM_OBSERVER_HOST.
+- `observeDomainDns(domain, { resolver })` (line 99): reads name servers, MX, SPF, DMARC and addresses of one domain and lists problems. _Answers:_ LOOKUP_FAILED, ABSENT, PRESENT, SINGLE, GODADDY_DEFAULT, MULTIPLE_INVALID, MULTIPLE_PERMERROR (+9 more). _Reason codes and errors:_ outreach-domain-apex-is-registrar-parking-page. _Uses:_ OUTREACH_FLEET_DOMAINS, OWNED_ROOT_DOMAINS.
+- `observeFleetDns({ domains, resolver, now, observer })` (line 131): does this for every domain and returns a dated summary. _Answers:_ PUBLIC_RECURSIVE_DNS_FROM_OBSERVER_HOST.
 - Inner helpers: `sha256`, `lookup`, `txtStrings`, `classifyDmarc`, `classifySpf`, `classifyMx`, `classifyApex`, `classifyNameservers`.
 
 ## [`src/reserved-domains.mjs`](../../src/reserved-domains.mjs)
@@ -163,8 +175,10 @@ Single decision point refusing RFC 2606/6761 reserved domains as sending domains
 
 _47 lines · runs in the server or worker · tested by reserved-domains.test.mjs_
 
+Names that nobody can own.
+
 - `RESERVED_DOMAINS_VERSION` (line 18) = "uberbond.reserved-domains.v1".
-- `isReservedDomain(domain)` (line 23): Tells whether it is reserved domain. _Uses:_ normalizeDomain.
+- `isReservedDomain(domain)` (line 23): true for example.com and the .test, .example, .invalid and .localhost endings. _Uses:_ normalizeDomain.
 - `assertNotReservedOutsideSimulation(domain, { simulation })` (line 42): Fails closed. A reserved domain is accepted only when the caller explicitly declares 'simulation: true' -- never by a truthy value, an env var, or a default, because every one of those is a way for a fixture to become real without anyone deciding that it should. _Gives back:_ ok, reason. _Reason codes and errors:_ reserved-domain-outside-simulation.
 
 ## [`src/sending-domain-registry.mjs`](../../src/sending-domain-registry.mjs)
@@ -175,19 +189,21 @@ Append-only event registry of sending domains over audit log: registration, DNS 
 
 _314 lines · runs in the server or worker · tested by domain-mailbox-readiness.test.mjs, pipeline-domain-mailbox-gate.test.mjs, reserved-domains.test.mjs +3_
 
+The history of each sending domain, kept as events that are only added.
+
 - `SENDING_DOMAIN_REGISTRY_POLICY_VERSION` (line 16) = "sending-domain-registry-1.0.0".
 - `SENDING_DOMAIN_STATES` (line 18) is a list: UNKNOWN, OWNERSHIP_UNVERIFIED, DNS_INCOMPLETE, DNS_CONTRADICTORY, MAILBOX_UNVERIFIED, WARMUP_NOT_STARTED, WARMING, READY_FOR_DRY_RUN, READY_FOR_LIMITED_OUTREACH, PAUSED, BLOCKED, UNCERTAIN, RETIRED.
 - `OWNERSHIP_STATUSES` (line 24) is a list: OWNER_CONFIRMED, PROVIDER_CONTROL_CONFIRMED, UNVERIFIED.
 - `registerSendingDomain({ store, domainId, workspaceId, domain, registrar, ownershipStatus, purpose, provider, simulation, date })` (line 53): Registers a domain that is either owner-controlled or explicitly controlled through an authorized provider account. This never contacts a registrar and never verifies ownership/provider control itself. Verification (for example a DNS challenge or provider entitlement receipt) remains a separate capability; ownershipStatus stays whatever the caller honestly supplies, defaulting to the conservative UNVERIFIED. _Gives back:_ ok, policyVersion, timestamp, domainId, event. _Reason codes and errors:_ domain-id-required, workspace-id-required, domain-name-invalid-or-missing, ownership-status-invalid. _Uses:_ assertNotReservedOutsideSimulation.
 - `recordDomainDnsVerification({ store, domainId, dnsResult, date })` (line 101): dnsResult: the output of verifySendingDomainDns() (src/dns-verification.mjs). Only its summary fields are recorded -- public DNS record values, never a credential. _Reason codes and errors:_ dns-result-required, domain-id-required.
-- `recordMailboxLinked({ store, domainId, mailboxId, date })` (line 111): Records mailbox linked. _Reason codes and errors:_ mailbox-id-required, domain-id-required.
-- `recordDomainWarmupStateChange({ store, domainId, mailboxId, warmupState, date })` (line 116): Records domain warmup state change. _Reason codes and errors:_ domain-id-required.
+- `recordMailboxLinked({ store, domainId, mailboxId, date })` (line 111): makes the event that ties a mailbox to a domain. _Reason codes and errors:_ mailbox-id-required, domain-id-required.
+- `recordDomainWarmupStateChange({ store, domainId, mailboxId, warmupState, date })` (line 116): makes the event for a new warm-up state. _Reason codes and errors:_ domain-id-required.
 - `recordOutreachAuthorized({ store, domainId, authorizedBy, date })` (line 123): The ONLY event kind that can ever move a domain to READY_FOR_LIMITED_OUTREACH. Emitting this is an owner authorization act, not an automatic consequence of warm-up completing -- see docs/UBERBOND_DOMAIN_MAILBOX_READINESS.md. _Reason codes and errors:_ authorized-by-required, domain-id-required.
-- `recordDomainPause({ store, domainId, reasonCodes, scope, ownerRequired, date })` (line 128): Records domain pause. _Reason codes and errors:_ pause-reason-required, domain-id-required.
-- `recordDomainResume({ store, domainId, resumedBy, date })` (line 134): Records domain resume. _Reason codes and errors:_ resumed-by-required, domain-id-required.
-- `recordDomainRetired({ store, domainId, reason, date })` (line 139): Records domain retired. _Reason codes and errors:_ domain-id-required.
-- `logSendingDomainEvent(store, event)` (line 143): _Touches:_ the database (log).
+- `recordDomainPause({ store, domainId, reasonCodes, scope, ownerRequired, date })` (line 128): makes a pause event; a reason is required. _Reason codes and errors:_ pause-reason-required, domain-id-required.
+- `recordDomainResume({ store, domainId, resumedBy, date })` (line 134): makes a resume event with the name of who resumed; nothing calls it. _Reason codes and errors:_ resumed-by-required, domain-id-required.
+- `recordDomainRetired({ store, domainId, reason, date })` (line 139): makes the event that retires a domain. _Reason codes and errors:_ domain-id-required.
+- `logSendingDomainEvent(store, event)` (line 143): writes one domain event to the audit log. _Touches:_ the database (log).
 - `computeSendingDomainState(events, { date, minWarmupDays, maxDnsEvidenceAgeHours })` (line 176): Pure fold over one domain's chronological event history. Deterministic: the same events in the same order always produce the same state. _Answers:_ DNS_INCOMPLETE, UNKNOWN, OWNERSHIP_UNVERIFIED, DNS_CONTRADICTORY, RED, BLOCKED, MAILBOX_UNVERIFIED (+8 more).
 - `loadSendingDomain(store, domainId, opts)` (line 297): Loads sending domain. In code: `const events = await loadDomainEvents(store, domainId); return computeSendingDomainState(events, opts)`
-- `listSendingDomains(store, opts)` (line 302): _Touches:_ the database (list).
+- `listSendingDomains(store, opts)` (line 302): rebuilds every domain's state from its events. _Touches:_ the database (list).
 - Inner helpers: `referenceDate`, `digest`, `text`, `isValidDomainName`, `failed`, `domainEvent`, `loadDomainEvents`, `nextSafeAction`.

@@ -1,0 +1,6 @@
+# farm-agent/SYSTEM_DESIGN.md
+> The design of the orchard agent: WhatsApp voice notes in, typed farm records, rules that decide, short voice messages out. Nothing is built. Section 8 is the newer view and overrides parts of section 3.
+# farm-agent/FEATURES.md
+> A list of 40 features in Egyptian Arabic, grouped as memory, trees, safety, money and market, and people. Each is tagged now, costs money, or research. Figures marked to be confirmed are not checked.
+# farm-agent/research/05_live_model_lineup_2026-12-20.md
+> Models and prices pulled from the OpenRouter list on 2026-12-20. Quality on Egyptian Arabic is untested for every model.

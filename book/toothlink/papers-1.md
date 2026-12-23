@@ -4,6 +4,7 @@
 
 Standing documents first, then dated ones, newest first. A dated paper describes its own day. [Back to the chapter](README.md).
 
+- [`config/book-notes/toothlink.txt`](../../config/book-notes/toothlink.txt): Hand-written sentences for the book chapter toothlink: what each file and function does. The code pages are built from it.
 - [`docs/research/toothlink/final/REPORT_TEXT.md`](../../docs/research/toothlink/final/REPORT_TEXT.md): Astra final external bench engineering report.
 - [`docs/research/toothlink/final/ToothLink_Decision_Final.pdf`](../../docs/research/toothlink/final/ToothLink_Decision_Final.pdf): PDF document: ToothLink Decision Final (toothlink/final).
 - [`docs/research/toothlink/README.md`](../../docs/research/toothlink/README.md): ToothLink external bench study · 2026-12-13.

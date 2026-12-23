@@ -37,13 +37,13 @@ Measure the real parts with calipers and choose a layout. Do not put a battery i
 
 ## What is in this chapter
 
-19 files: 4 code, 9 papers, 6 settings and data.
+20 files: 4 code, 10 papers, 6 settings and data.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
 | [code-1.md](code-1.md) | every function explained | 900 |
-| [papers-1.md](papers-1.md) | the documents | 400 |
+| [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
 Of 12 functions and constants, 12 are explained in words.

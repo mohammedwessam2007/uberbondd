@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-87 chapters, 5936 files. In brackets: the size of the chapter page in tokens, and its state.
+87 chapters, 6001 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -57,8 +57,8 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 2. Doctrine, memory and continuity
 
-- [UberMind](book/ubermind/README.md) (2.6k, part of others): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
-- [PHOENIX](book/phoenix/README.md) (2.1k, finish it): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
+- [UberMind](book/ubermind/README.md) (2.6k, part of others, [deep](book/ubermind/deep.md) 1.4k): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
+- [PHOENIX](book/phoenix/README.md) (2.2k, finish it, [deep](book/phoenix/deep.md) 900): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
 - [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.9k, use it, [deep](book/brain-memory/deep.md) 1.3k): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
 - [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it): The dated trail of where each session stopped.
 - [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
@@ -70,17 +70,17 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [GENESIS, GENESIS2 and Ontogenesis](book/genesis/README.md) (3.7k, parked, [deep](book/genesis/deep.md) 1.6k): The invention engine: it takes ideas apart into mechanisms, recombines them, and says which are worth testing.
 - [Founder 890 moonshots](book/moonshot-890/README.md) (1.5k, use it): Your 890 original big ideas, stored word for word and locked with fingerprints.
-- [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.3k, parked): A watcher for news that changes what is possible: new models, tools, rules and markets.
+- [Gamechanger mesh and frontier sensing](book/gamechanger/README.md) (1.3k, parked, [deep](book/gamechanger/deep.md) 800): A watcher for news that changes what is possible: new models, tools, rules and markets.
 - [Million-branch ideation and Wormhole](book/million-wormhole/README.md) (1.0k, parked): A generator that can name a million combinations of UberBond's own parts, then sort them in rounds.
 - [Temporal Foundry and timeline topology](book/temporal-foundry/README.md) (700, parked): Tools that ask which future ability could be pulled into the present, and which missing piece really holds it back.
-- [Neural Exocortex and Connectome](book/neural-exocortex/README.md) (1.2k, parked): A large outside memory of software abilities, meant to show the system what it could borrow or connect.
+- [Neural Exocortex and Connectome](book/neural-exocortex/README.md) (1.2k, parked, [deep](book/neural-exocortex/deep.md) 800): A large outside memory of software abilities, meant to show the system what it could borrow or connect.
 - [Sandwich Method](book/sandwich-method/README.md) (900, parked): A way to break down a big ambition: write what exists today, write the better version, then fold the gap into small checkable jobs.
-- [Frontier intelligence runtime](book/frontier/README.md) (2.4k, parked): The runtime for asking several strong models, checking they are really the models they claim to be, and keeping only setups that win a sealed test.
+- [Frontier intelligence runtime](book/frontier/README.md) (2.4k, parked, [deep](book/frontier/deep.md) 800): The runtime for asking several strong models, checking they are really the models they claim to be, and keeping only setups that win a sealed test.
 - [APEX campaigns](book/apex/README.md) (1.0k, parked): The experiment that could prove or kill the claim that a cheaper setup matches the strongest model.
 
 ### Part 4. ASI research and evidence
 
-- [NULLSTAR Omega](book/nullstar/README.md) (3.3k, closed): A set of tests that checks whether the system is really improving or only memorising its own exams.
+- [NULLSTAR Omega](book/nullstar/README.md) (3.3k, closed, [deep](book/nullstar/deep.md) 800): A set of tests that checks whether the system is really improving or only memorising its own exams.
 - [Omega private-evidence lab and canaries](book/omega-lab/README.md) (1.9k, closed): A private lab of small mathematical and causal puzzles used as hidden tests.
 - [C21 and ASI evidence tribunals](book/c21-asi-evidence/README.md) (1.4k, closed): The court that decides whether anyone may claim superintelligence. So far it says no.
 - [Inevitability Engine V9 carrier](book/inevitability-v9/README.md) (400, closed): A 146 MB text stored as a small seed and a recipe that rebuilds it exactly.
@@ -88,12 +88,12 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 5. Cognition economics and model routing
 
 - [Infinite Opus and Frontier-Max](book/infinite-opus/README.md) (4.0k, parked, [deep](book/infinite-opus/deep.md) 1.6k): The attempt to get the strongest model's quality for about 30 dollars a month.
-- [Crown](book/crown/README.md) (1.4k, parked): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
+- [Crown](book/crown/README.md) (1.4k, parked, [deep](book/crown/deep.md) 1.2k): The rules for the strongest model's seat: prove which model answered, save its work, and make any replacement earn the place.
 - [Jev and UberLit](book/jev-uberlit/README.md) (2.5k, parked, [deep](book/jev-uberlit/deep.md) 900): Jev is a cheap, fast judge for small questions. UberLit is the little host program that runs it.
 - [OpenRouter and Open Model Universe](book/model-routing/README.md) (2.3k, part of others, [deep](book/model-routing/deep.md) 1.3k): Picks a model for each job. It can also move to another when one is full, but no code calls that part yet (see the deep page).
 - [Semantic closure and execution-leaf kernel](book/semantic-closure/README.md) (2.0k, parked, [deep](book/semantic-closure/deep.md) 1.3k): A strict checker that answers one question: is this job really complete, down to its smallest part?
-- [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it): The meter and the spending limit on every paid model call.
-- [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.0k, closed): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?
+- [Cognition ledger and economics](book/cognition-ledger/README.md) (1.4k, use it, [deep](book/cognition-ledger/deep.md) 1.1k): The meter and the spending limit on every paid model call.
+- [Reasoning architecture and evaluation](book/reasoning-lab/README.md) (1.1k, closed, [deep](book/reasoning-lab/deep.md) 800): Tests for a harder question than "did it pass": does a new skill carry over to other subjects and still work in a fresh session?
 
 ### Part 6. Agents and automation
 
@@ -121,28 +121,28 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [UberWarm and UberWarm2](book/uberwarm/README.md) (4.4k, part of others, [deep](book/uberwarm/deep.md) 1.2k): Your own way to warm up a mailbox, so that mail from a new address is not treated as spam.
 - [Winnr](book/winnr/README.md) (1.5k, use it, [deep](book/winnr/deep.md) 1.1k): The connection to Winnr, the service that rents domains and mailboxes for outreach.
-- [UberMail and UberDoso](book/ubermail-uberdoso/README.md) (1.4k, parked): Your own mail server instead of rented mailboxes.
+- [UberMail and UberDoso](book/ubermail-uberdoso/README.md) (1.4k, parked, [deep](book/ubermail-uberdoso/deep.md) 1.1k): Your own mail server instead of rented mailboxes.
 - [Inboxes, placement and reputation](book/inboxes-placement/README.md) (1.6k, use it, [deep](book/inboxes-placement/deep.md) 1.0k): Reads replies, checks where mail lands, and talks to different mailbox providers.
-- [DNS, domains and fleet](book/dns-domains/README.md) (1.7k, use it): The register of your domains and mailboxes: what each is for, whether it is set up correctly, and whether it may send.
+- [DNS, domains and fleet](book/dns-domains/README.md) (1.8k, use it, [deep](book/dns-domains/deep.md) 1.0k): The register of your domains and mailboxes: what each is for, whether it is set up correctly, and whether it may send.
 
 ### Part 10. Outreach and distribution
 
 - [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.7k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
 - [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
-- [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others): The rules for what to say, to whom, and whether the law allows it.
+- [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others, [deep](book/uberreach-uberoutbound/deep.md) 1.1k): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.4k, part of others, [deep](book/reply-closing/deep.md) 1.5k): What happens after somebody answers.
-- [Distribution OS and channels](book/distribution-os/README.md) (1.5k, parked): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
+- [Distribution OS and channels](book/distribution-os/README.md) (1.6k, parked, [deep](book/distribution-os/deep.md) 900): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
 
 ### Part 11. Revenue and commerce
 
 - [Revenue and payments (umbrella)](book/revenue-payments/README.md) (2.5k, use it, [deep](book/revenue-payments/deep.md) 1.7k): The truth about money: what was really paid, refunded or renewed.
-- [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
-- [First cash and first customer](book/first-cash/README.md) (1.1k, part of others): The checklist and the first small test for the first real payment.
+- [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked, [deep](book/revenue-constellation/deep.md) 800): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
+- [First cash and first customer](book/first-cash/README.md) (1.2k, part of others, [deep](book/first-cash/deep.md) 700): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
 - [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
 - [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.1k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
-- [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
-- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.4k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
+- [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
+- [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.2k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
@@ -156,7 +156,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [Command center and founder console](book/command-center/README.md) (2.0k, part of others, [deep](book/command-center/deep.md) 1.4k): Your control screen: status, sales, tasks and decisions on an iPad or phone.
 - [Kilimanjaro and founder absence](book/kilimanjaro/README.md) (1.2k, parked): Measures honestly whether the system could run for days without you.
-- [Global green lane and free routing](book/green-lane/README.md) (2.0k, part of others): Finds a lawful way to contact each prospect, or says stop.
+- [Global green lane and free routing](book/green-lane/README.md) (2.1k, part of others, [deep](book/green-lane/deep.md) 1.1k): Finds a lawful way to contact each prospect, or says stop.
 
 ### Part 14. Infrastructure
 

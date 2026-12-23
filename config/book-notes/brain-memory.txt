@@ -1,0 +1,139 @@
+# src/cognitive-event-journal.mjs
+compileCognitiveJournalEntry: Rechecks an event and numbers it, chaining it to the fingerprint of the entry before.
+verifyCognitiveJournalEntries: Refuses a list with a gap, a broken chain, a changed entry or a repeated event.
+readCognitiveJournal: Reads the line-per-entry file and verifies all of it; a missing file means empty.
+appendCognitiveJournalEvent: Under a lock file, verifies the journal and appends one new event to disk.
+
+# src/cognitive-journal-layered-store.mjs
+verifyCognitiveJournalTail: Checks that new entries continue the chain from the end of the archive.
+compileLayeredCognitiveJournalStore: Joins verified archive segments and the newer tail into one description.
+
+# src/cognitive-journal-segments.mjs
+compileCognitiveJournalSegments: Cuts a verified journal into chained pieces (2,048 entries each by default) with a manifest.
+verifyCognitiveJournalSegments: Checks every piece against the manifest and rebuilds the full journal.
+
+# src/lifetime-context-memory.mjs
+compileLifetimeMemoryIndex: Checks memory items you pass in, records which replace which and lists contradictions still open.
+compileTaskContextPacket: Picks items for a question by shared words, confidence, importance, money weight and age.
+compileMemoryHealthReceipt: Says healthy only with no open contradictions, no missing source and no imagined item marked as observed.
+
+# src/repository-memory-ingestion-law.mjs
+compileRepositoryMemoryIngestion: Accepts new material only with a date, sources, a content fingerprint and a place in the repository; a share link alone is refused.
+
+# src/uberbond-brain-context.mjs
+validateUberBondMemoryIndex: Checks the memory index's required parts and status words and refuses secret-looking content.
+validateUberBondBootstrap: Checks the startup file and refuses an unknown schema version or missing memory paths.
+compileUberBondProjectContext: Requires the canon files to exist and builds the project context with a fingerprint.
+compileUberBondHandoff: Builds a handoff record from a mission and lists; it does not write a file.
+
+# src/uberbond-cognitive-adapters.mjs
+eventFromGamechangerArtifact: Turns the news scan's counts into one "frontier candidates" message.
+eventFromGenesisArtifact: Turns the GENESIS run's counts into one "hypothesis" message.
+eventFromCapabilityGenomeResult: Sends a "capability gap" or "capability candidate" message depending on the status.
+eventFromSelfMaintenanceResult: Sends "verified" after a good self-maintenance run and "blocker" otherwise.
+eventFromCommercialOutcome: Turns a commercial result you pass into a message, marked verified unless you say otherwise.
+compileCognitiveEventsFromArtifacts: Builds all of those messages from whichever results are given.
+
+# src/uberbond-cognitive-bus.mjs
+compileCognitiveEvent: Accepts a message of a known kind from a known organ and gives it an id from its content.
+routeCognitiveEvent: Names which organs should notice the message; it runs nothing.
+compileClosedLoopActivation: Routes a list of messages, adds one about gaps in the graph and counts how often each organ is woken.
+
+# src/uberbond-cognitive-graph.mjs
+compileUberBondCognitiveGraph: Checks the typed-in list of organs and links and returns it with a fingerprint.
+cognitiveGraphIntegrity: Reports organs that are unconnected, unreachable or with no path back to economic memory.
+
+# src/uberbond-feature-atom-atlas.mjs
+buildUberBondFeatureAtomAtlas: Lists exported names, commands, ideas, capabilities, gates and memory items as searchable records.
+queryFeatureAtomAtlas: Returns records that contain the search text within the chosen kinds.
+
+# src/uberbond-feature-genome.mjs
+classifyFeaturePath: Guesses a file's family from words in its path.
+buildUberBondFeatureGenome: Walks the repository, classifies each file and reads its import lines.
+validateUberBondFeatureGenome: Checks counts, unique ids and that each import link has both ends.
+
+# src/uberbond-memory-reconciliation.mjs
+applyUberBondMemoryReconciliation: Applies the correction file to the memory index by replacing and adding entries, refusing name clashes.
+
+# src/uberbond-metacognitive-synthesis.mjs
+synthesizeUberBondMetacognition: From the genome and scoring data, produces template questions about gaps and idea recombinations, with no model.
+
+# src/uberbond-repository-deep-atlas-persistence.mjs
+boundedRedactedAtlasJsonChunks: Writes a large result in pieces with secret-looking values blanked.
+persistRedactedAtlasJson: Streams those pieces to a temporary file and renames it into place.
+
+# src/uberbond-repository-deep-atlas.mjs
+buildUberBondRepositoryDeepAtlas: Splits text files into numbered chunks and declarations and records what was not covered.
+queryRepositoryDeepAtlas: Returns atlas records that match the text, kind or file.
+
+# src/uberbond-synaptic-cycle-binding.mjs
+validateSynapticCycleBinding: Checks the link map was built from the same genome and has no unconnected parts.
+augmentCognitiveCycleWithSynapticMap: Adds the link map's summary to a brain cycle record.
+
+# src/uberbond-synaptic-map.mjs
+compileUberBondSynapticMap: Links files, features and organs into one graph.
+querySynapticNeighbors: Returns what connects into or out of one node.
+
+# src/uberbond-ultimate-graph-cycle-binding.mjs
+validateUltimateGraphCycleBinding: Checks the big graph matches the genome and map and misses nothing.
+augmentCognitiveCycleWithUltimateGraph: Adds the big graph's summary to a brain cycle record.
+
+# src/uberbond-ultimate-graph.mjs
+compileUberBondUltimateGraph: Merges the link map with the deep atlas into one large graph.
+queryUberBondUltimateGraph: Returns nodes and links matching the text, kind or path.
+
+# src/whole-brain-cognitive-adapters.mjs
+eventFromFeatureGenome: Turns the genome's counts into one coverage message.
+eventFromFrontierModelTeamDoctor: Turns the model roster report into a roster or blocker message.
+eventFromComputeSovereignty: Reports either usable computing supply or a gap.
+
+# scripts/sovereign-context-checkpoint.mjs
+checkpointSovereignContext: Runs the context doctor and adds one "state at this commit" line to the journal.
+
+# scripts/sovereign-context-doctor.mjs
+overlayExactCurrentContext: Replaces the packet's handoff details with those read from the handoff file, accepting its newer field names.
+runSovereignContextDoctor: Builds the state capsule, checks an older capsule against it and prepares mission context.
+
+# scripts/sovereign-context-journal-compact.mjs
+compactContextJournalLayeredStore: Under locks, moves the tail of a split journal into a new archive generation.
+
+# scripts/sovereign-context-journal-migrate.mjs
+migrateContextJournalToLayeredStore: Converts the single journal file into archive pieces plus a tail.
+
+# scripts/sovereign-context-local-recovery-drill.mjs
+runLocalContextRecoveryDrill: Restores a backup folder into a temporary place and verifies it can be read.
+
+# scripts/sovereign-context-mount.mjs
+mountSovereignContext: Combines current state with matching past journal events, rebuilding a stale cached capsule.
+
+# scripts/sovereign-context-project-worker.mjs
+projectWorkerContext: Writes a reduced view of the mounted context to a file for a worker.
+
+# scripts/sovereign-context-query.mjs
+querySovereignContext: Lets a research worker ask for matching context, at most 12 past events.
+
+# scripts/sovereign-context-replication-admission.mjs
+admitContextReplicationDirectory: Accepts a copied backup only if it verifies and, for a different commit, git history supports it.
+
+# scripts/sovereign-context-replication-bundle.mjs
+verifyContextReplicationDirectory: Checks every file of a backup folder against its fingerprints.
+exportContextReplicationDirectory: Writes a backup folder of state plus journal and verifies it.
+
+# scripts/sovereign-context-segment-journal.mjs
+verifyCognitiveJournalSegmentSnapshot: Reads a folder of journal pieces and verifies them.
+exportCognitiveJournalSegments: Writes a read-only copy of the journal as pieces, leaving the original.
+
+# scripts/sovereign-context-source-ancestry.mjs
+probeContextSourceAncestry: Asks git whether two commits share history.
+
+# scripts/sovereign-context-suppress.mjs
+suppressContextEvent: With a founder authorization file, adds a note that hides one event from ordinary retrieval.
+
+# scripts/sovereign-founder-dialogue-context.mjs
+mountFounderDialogueContext: Gives the founder console a short context view using the question only for search.
+
+# scripts/uberbond-brain-bootstrap.mjs
+loadUberBondBrainFromRepository: Reads startup, memory and handoff files into the brain packet; it currently drops the handoff's lists because their names changed.
+
+# scripts/sovereign-context-sync.mjs
+syncSovereignContext: Mounts context, adds a journal checkpoint if the state changed, then splits or compacts a large journal.

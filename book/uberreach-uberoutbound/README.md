@@ -10,11 +10,11 @@ The first message offers something useful that is already made. It does not sell
 
 ## How it works
 
-`uberoutbound-genome.mjs` builds a message from a proven problem, its cost at the reader's level and a small question. `uberoutbound-recipient-eligibility.mjs` reads the rules of the country and answers allow, reject or hold, naming the rule. `uberoutbound-policy-registry.mjs` stores the research on triggers and offers. `uberpostal-identity.mjs` holds the legal name and address that a message must show.
+`uberoutbound-genome.mjs` ranks message candidates that someone else wrote; it prefers a proven problem, its cost at the reader's level and a small question. `uberoutbound-recipient-eligibility.mjs` reads the rules of the country and answers allow, reject or hold, naming the rule. `uberoutbound-policy-registry.mjs` stores the research on triggers and offers. `uberpostal-identity.mjs` holds the legal name and address that a message must show.
 
 ## What is true today
 
-Careful and tested. The "genome" is a set of assumptions, because almost no messages were sent to learn from.
+Most of it is not asked by the send path; [the deep page](deep.md) says which part is. Careful and tested. The "genome" is a set of assumptions, because almost no messages were sent to learn from.
 
 ## What is left
 
@@ -32,13 +32,14 @@ Send the first ten approved messages before changing a single rule.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: postal-live-send.mjs … 104_postal_webhook_events.sql | 9.0k |
-| [code-2.md](code-2.md) | every function explained: uberoutbound-exact-head.yml … uberoutbound-exact-head.yml | 200 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
+| [code-1.md](code-1.md) | every function explained: postal-live-send.mjs … uberlaunch-closure-doctor.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: uberoutbound-genome-completion-doctor.mjs … uberoutbound-exact-head.yml | 1.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.3k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 90 functions and constants, 58 are explained in words, 32 only by facts read from the code (what they answer, refuse and touch).
+Of 90 functions and constants, 90 are explained in words.
 
 ## Connections
 
@@ -73,8 +74,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **uberreach-universal-transport.mjs** (code-1): Defines reach channels, evaluates endpoints and compiles a universal reach plan.
 - ○ **recipient-eligibility.mjs** (code-1): Decides lawful eligibility for a batch of candidate recipients from shared context; outputs no raw addresses.
 - ○ **uberlaunch-closure-doctor.mjs** (code-1): Doctor compiling UberLaunch closure across DNS, postal identity and prospect forge.
-- ○ **uberoutbound-genome-completion-doctor.mjs** (code-1): Checks UberOutbound genome decisions against policy registry tables: claim matrix, contradiction map, deliverability constitution, legal and industry policies, segment policies.
-- ○ **uberoutbound-genome-doctor.mjs** (code-1): Exercises UberOutbound genome compilers (decision, genotype, rendered message receipt, outcome receipt, learning packet) against the 2026-09-14 research artifact and canon.
-- ○ **uberoutbound-genome-final-doctor.mjs** (code-1): End-to-end doctor combining outbound genome, policy registry, research import reconciliation, promotion gate and UberReach control plane decisions.
-- ○ **uberoutbound-genome-verify.mjs** (code-1): Runs node --check syntax checks over outbound genome, policy, research import, promotion gate, UberReply and UberReach modules and their doctors.
-- **104_postal_webhook_events.sql** (code-1): Migration creating postal_webhook_events with authentication and quarantine fields.
+- ○ **uberoutbound-genome-completion-doctor.mjs** (code-2): Checks UberOutbound genome decisions against policy registry tables: claim matrix, contradiction map, deliverability constitution, legal and industry policies, segment policies.
+- ○ **uberoutbound-genome-doctor.mjs** (code-2): Exercises UberOutbound genome compilers (decision, genotype, rendered message receipt, outcome receipt, learning packet) against the 2026-09-14 research artifact and canon.
+- ○ **uberoutbound-genome-final-doctor.mjs** (code-2): End-to-end doctor combining outbound genome, policy registry, research import reconciliation, promotion gate and UberReach control plane decisions.
+- ○ **uberoutbound-genome-verify.mjs** (code-2): Runs node --check syntax checks over outbound genome, policy, research import, promotion gate, UberReply and UberReach modules and their doctors.
+- **104_postal_webhook_events.sql** (code-2): Migration creating postal_webhook_events with authentication and quarantine fields.

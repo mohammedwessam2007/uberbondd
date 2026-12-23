@@ -1,0 +1,42 @@
+# tools/uber-socket-extension/background.js
+> The extension's background worker. It joins an encrypted Supabase Realtime room and passes prompts and answers between two armed ChatGPT tabs. It does not use the server.
+RoomSocket: One connection to one room, with its pair key, waiting replies, heartbeat and reconnect.
+topic: Returns the channel name for the room.
+connect: Opens the web socket if not already open. When it closes, it fails waiting replies and retries after 1.5 seconds unless stopped.
+push: Sends one event and waits up to 8 seconds for the reply. Returns ok false on a closed socket or a timeout.
+join: Joins the room as a public channel with self-echo, then starts a heartbeat every 25 seconds. A refused join closes the socket.
+onMessage: Decrypts a peer message with the pair key, ignores anything that fails or claims effect authority, and forwards it to the armed tab it is addressed to. Stops a dialogue past its turn limit.
+send: Encrypts a message with AES-GCM and broadcasts it. Refused until the room is joined.
+stop: Closes the connection for good and stops its timers.
+# src/uber-socket-app-peer-router.mjs
+> Sends one peer's text to another peer's conversation through a model adapter, with a warning prefix and a turn limit.
+createAppPeerRouter: Keeps the list of peers and runs a dialogue of 1 to 20 turns. Refuses unknown or archive-only targets and any call the permission check does not answer with true.
+# src/uber-socket-cognitive-backplane.mjs
+> Turns socket events into cognitive events and keeps the last 1,000 in memory. A journal file is written only if a path is set.
+createUberSocketCognitiveBackplane: Returns the publish functions for documents, findings, council results, contradictions, blockers and prompts, and a closed-loop summary of recent events.
+# src/uber-socket-connectome-runtime.mjs
+> Checks that the map of UberBond parts is connected and picks parts that share words with a mission.
+createUberSocketConnectomeRuntime: Returns a graph health check, a word-match choice of up to 32 parts, and a mission split into one packet per part. The packets carry no authority and nothing sends them.
+# src/uber-socket-durable-state.mjs
+> Saves peers and documents as one database setting with a hash that catches accidental change. The hash has no secret.
+snapshotUberSocketState: Collects peers and documents, refuses past the limits (32 MiB) and adds the hash.
+persistUberSocketState: Takes a snapshot and writes it to the settings store.
+restoreUberSocketState: Checks schema, limits and hash, then adds back only the peers and documents that are missing.
+# src/uber-socket-openai-secret.mjs
+> Reads, stores and removes the OpenAI key.
+readUberSocketOpenAIKey: Returns the environment key if well shaped, else the key from a file that is not a link and not readable by others, else null.
+storeUberSocketOpenAIKey: Writes the key with owner-only permission by rename, and returns a short fingerprint, not the key.
+clearUberSocketOpenAIKey: Deletes the key file; a missing file is not an error.
+# src/uber-socket-project-mesh.mjs
+> Groups chats into rooms by project and tag, and asks a room one peer at a time.
+createProjectMesh: Registers chats, manages rooms, and runs a single ask, a council of up to 50 replies, or a council followed by a summary.
+# src/uber-socket-runtime.mjs
+> Builds one shared runtime from the parts. The server builds it without cost admission, so model calls are blocked.
+getUberSocketRuntime: Returns the single runtime, building it on first call. Later options are ignored.
+reloadUberSocketRuntime: Builds a fresh runtime, which drops everything held in memory.
+# src/uber-socket-shared-content-fabric.mjs
+> Stores documents per chat and searches them by shared words. Only Latin letters and digits count as words.
+createSharedContentFabric: Returns ingest, list, search, context building, ask with context and prompt compiling. Refuses a repeated document id, more than 200 documents per chat or more than 200,000 bytes.
+# src/uber-socket-whole-brain-orchestrator.mjs
+> Picks related chats for a mission, asks them for a joint prompt and labels the result with a reasoning tier.
+createUberSocketWholeBrainOrchestrator: Returns peer discovery by word match and a mission compile that needs a working model.

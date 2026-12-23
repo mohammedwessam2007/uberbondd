@@ -1,0 +1,32 @@
+# src/connectome-autopoiesis.mjs
+auditUberBondConnectome: Checks the system map for required direct links, parts the world cannot reach and parts that feed nothing back.
+compileConnectomeAutopoiesis: Turns the first gap into one proposed bridge, or says none is needed; it edits nothing.
+# src/frontier-intelligence-neural-bridge.mjs
+frontierRecordsToNeuralReferences: Turns allowed frontier research records into reference-only entries.
+selectFrontierCapabilityGenomeBackedCortex: Runs the approved-capability selection over those entries.
+# src/neural-exocortex-admission.mjs
+compileNeuralCapabilityAcquisitionRequest: Lists the evidence a found repository needs before it could be used.
+selectCapabilityGenomeBackedNeuralCortex: Chooses only approved capabilities with fresh security and benchmark proof, and explains each refusal.
+# src/neural-exocortex-cognitive-binding.mjs
+compileNeuralExocortexCognitiveGraph: Adds the library as one node with its links to the system map and checks the map.
+# src/neural-exocortex-genome.mjs
+neuralCapabilityPrior: Guesses a record's usefulness from repository signals, family, wording and repeat sightings.
+normalizeNeuralCapabilityObservation: Turns one public repository result into an untrusted record with no rights.
+buildNeuralExocortexCorpus: Merges records by identity and keeps the best up to the target, protecting each family.
+retrieveNeuralReferenceBundle: Returns a few reference records that share words with a mission.
+selectActiveNeuralCortex: Always selects nothing, because reference records may not execute.
+neuralExocortexProgress: Reports how many records are held against the one million target.
+# src/neural-exocortex-store.mjs
+writeNeuralHarvestBatch: Writes one harvest batch to a folder through a temporary directory.
+compactNeuralExocortexCorpus: Merges all batches shard by shard and writes the best records as the final library.
+readNeuralFinalManifest: Reads the final library's summary, or nothing.
+writeNeuralHarvestState: Saves where the harvest stopped.
+readNeuralHarvestState: Loads that position, or a default.
+# src/neural-github-harvest.mjs
+compileNeuralGithubPartitions: Builds dated search queries from the plan within a limit.
+refineNeuralGithubPartition: Splits a too-large search by date, then by size, or marks it unresolved.
+executeNeuralGithubPartitions: Runs read-only searches within a call budget and stops on rate limits.
+# src/neural-repository-atlas.mjs
+compileNeuralAtlasPlan: Builds every search phrase for every family and star range.
+scoreNeuralRepository: Scores a repository from stars, freshness, keywords and licence.
+buildNeuralRepositoryTournament: Removes duplicate repositories and ranks them by that score.

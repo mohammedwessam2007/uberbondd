@@ -1,0 +1,51 @@
+# src/ai-access-opportunity-registry.mjs
+> A hand-written list of free plans, credits and student offers for AI tools, with rules that only prepare steps for the owner.
+getAIAccessUniverseCoverage: Checks for each family of offers whether every route id it expects exists in the list, and returns the counts and the missing ones.
+validateAIAccessUniverseCoverage: Turns that coverage into pass or fail, with one failure per family that misses a route.
+evaluateAIAccessOpportunity: Takes one offer and facts about the person, refuses multiple accounts, marks closed, expired or wrong-country offers, and otherwise answers that the owner must review and act.
+buildAIAccessOwnerActionQueue: Evaluates every offer and returns, as a numbered list, the ones still open to this person with the steps only the owner can do.
+buildAIAccessReceipt: Packs the decisions, the owner queue and the model routing plan into one record that states zero revenue and zero spending.
+logAIAccessReceipt: Writes a short copy of that record to the audit log of a store, or does nothing without one.
+validateAIAccessCatalog: Refuses rows without id, official https link, known status, check date or with automatic application switched on.
+assertNoAccountFarming: Answers no when the request asks for several accounts or identities.
+
+# src/commercial-opportunity-catalog.mjs
+> The one list of business ideas: a few hand-written ones plus 435 from a chat thread.
+validateOpportunityRegistry: Builds all records and checks them with the shared record validator.
+canonicalOpportunityRegistrySummary: Counts the ideas by category, status and evidence class.
+buildOpportunityCandidate: Returns the scoring fields of one idea, with any values the caller wants to replace.
+compileCommercialOpportunity: Turns one idea into a seven-day local experiment plan with contact, spending and provider calls switched off.
+compileAllCommercialOpportunities: Does the same for every idea and returns them with the summary.
+logCommercialOpportunityCatalog: Writes the ids and statuses of a compiled catalog to the audit log.
+
+# src/event-horizon-cognitive-adapter.mjs
+eventFromEventHorizonDoctor: Turns the doctor's result into one event: an opportunity candidate when valid, a contradiction when not.
+
+# src/event-horizon.mjs
+validateEventHorizon: Checks the Event Horizon JSON file: sources with matching web hosts, one champion, one active experiment, scores that recalculate, no claimed revenue and no external effects.
+summarizeEventHorizon: After validation, returns the champion, the best challenger and the next offer.
+
+# src/mechanism-lab.mjs
+compileMechanismAtom: Accepts one typed business part only with a known type, a description and well-formed evidence references.
+recombineMechanismAtoms: Pairs the parts two by two, at most 25 pairs, each marked as an unproven hypothesis without price or proof.
+redTeamMechanismCandidate: Collects the contradictions and risks the caller supplies and says kill or repair if there are any, otherwise continue testing.
+logMechanismLabReceipt: Writes a short record of a lab result to the audit log.
+
+# src/opportunity-factory.mjs
+> Checks real requests for suppliers against the owner's proven claims and files, and prepares packets for the owner to review.
+OpportunityFactoryError: The error this module throws, with a short code and details.
+normalizeOpportunity: Cleans one request and refuses it without a source excerpt, a source on the organisation's own https domain, valid dates, a permitted route or, for email, an exact recipient.
+normalizeOpportunityProfile: Cleans the owner's profile and refuses claims marked as proven that name no evidence file.
+normalizeOpportunityAssets: Cleans the list of evidence files and refuses bad or repeated records.
+evaluateOpportunity: Runs the checks in a fixed order (earlier contact, old evidence, requirements, claims, materials, route, score 60) and returns one decision with the next action.
+compileOpportunityPacket: Builds the exact application packet only if the request, profile and files are unchanged since a passing evaluation.
+compileCanaryProspectDraft: Turns a passing email request into an unsent prospect record waiting for owner approval.
+transitionOpportunityState: Allows only listed state changes, keeps owner steps for the owner and demands a proof digest for sent, paid and delivered states.
+buildOpportunityFunnel: Counts events into discovered, reviewed, sent, replied and paid, and suggests what to review.
+
+# src/opportunity-registry.mjs
+validateCanonicalOpportunityRegistry: Refuses records with missing fields, repeated ids, fewer than seven plan steps or no source.
+
+# src/world-brain-field-mission.mjs
+validateWorldBrainFieldMission: Checks that one saved research mission still states no customers, one fixed champion offer, at least five partner candidates and exactly 92 unapproved capabilities.
+summarizeWorldBrainFieldMission: Returns that check together with the mission's canary, storage and payment notes.

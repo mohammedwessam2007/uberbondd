@@ -210,6 +210,7 @@ export function dateFromName(file) { const m = path.posix.basename(file).match(D
 export function describe(file, text) {
   const ext = path.posix.extname(file).toLowerCase();
   if (text == null) return '';
+  if (/^config\/book-notes\/.+\.txt$/.test(file)) return `Hand-written sentences for the book chapter ${path.posix.basename(file, '.txt')}: what each file and function does. The code pages are built from it.`;
   if (ext === '.md' || ext === '.mdc' || ext === '.txt') {
     const lines = text.split('\n', 60);
     const head = lines.find(l => /^#{1,3}\s+\S/.test(l)) ?? lines.find(l => l.trim() && !/^(---|<!--|>)/.test(l.trim()));

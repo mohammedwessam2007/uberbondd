@@ -1,0 +1,397 @@
+# src/artificial-imagination.mjs
+compileArtificialImagination: Passes its input to the foundry, which needs seed references and constraints and returns numbered pairs of the two, with no idea text.
+
+# src/competitor-catch-up-radar.mjs
+compileCompetitorCatchUpRadar: Passes observations to the foundry, which refuses ones without public evidence or marked as stolen source, then sorts them by the pressure number you gave.
+
+# src/future-capital-reserve.mjs
+compileFutureCapitalReserve: Checks that the reserve is between 0 and the total, records the fraction and purpose, and grants no spending.
+
+# src/genesis-burst-registry.mjs
+compileGenesisBurstRegistry: Rechecks every idea burst with the burst compiler and refuses repeated ids, wrong generator lists or wrong candidate counts.
+
+# src/genesis-candidate-substrate-bridge.mjs
+compileGenesisCandidateSubstrateBridge: Gives each candidate the work types, local machines and model suppliers listed for the moonshot ids it names, and refuses unknown ids or a mesh without all 890 routes.
+compileGenesisCandidateProbeWave: Takes the candidates above a utility floor (0.8 by default), up to the limit, as an internal test queue.
+
+# src/genesis-cognition-exchange.mjs
+compileGenesisCognitionJob: Turns one complete candidate into a research question with token limits and a money cap that is 0 unless you set it.
+admitGenesisCognitionSupplier: Accepts a model or tool description and marks it callable only when it says so and gives at least one evidence reference.
+selectGenesisCognitionSupplier: Among callable suppliers inside the class, cost and ability limits, picks the cheapest layer first.
+validateGenesisCognitionReceipt: Rejects an answer that lacks who produced it, usage within the caps, or any required part such as counterexamples and a minimum experiment.
+
+# src/genesis-cognitive-adapters.mjs
+eventFromGenesisEvolution: Turns the evolution run's counts into one "idea candidate" message for the shared brain.
+eventFromGenesisScientist: Turns the scientist run's counts into one research agenda message.
+eventFromGenesisOntology: Turns the ontology run's counts into one "new concept candidate" message.
+eventFromGenesisMetabolism: Turns the metabolism run's counts and organ statuses into one update message.
+compileGenesisLobeEvents: Builds the four messages together and reports rejection if any one is refused.
+
+# src/genesis-economic-physics.mjs
+> Small calculators over lists you supply; none observes a market.
+telescopeDeadweightLoss: Adds willingness to pay minus cost over transactions and subtracts what completed ones kept after friction.
+buildTransactionCostAtlas: Gives each stage a burden (money, minutes, failure times 100, touches times 10) and sorts the heaviest first.
+scanTrustFriction: Scores each signal's friction from evidence, reversibility, reputation, stakes and ambiguity.
+mapCoordinationEntropy: Measures how evenly handoffs are spread among the named actors.
+detectMarginMigration: Computes contribution and margin per period and reports how they change between periods.
+detectInvisibleSubsidy: Adds the gap between market and paid price to the value of the founder's minutes, per item.
+mapIncentiveFractures: Reports a conflict between two actors when rewards clash in wording or simply when their metric names differ.
+tomographValueLeakage: Reports how much value falls from each stage to the next.
+detectMarketBoundary: Reports what share of the listed buyers and sellers have at least one link.
+detectEconomicPhaseChange: Flags points that differ from the average of the previous points by more than a threshold.
+compileSymbiosis: Pairs entities when each provides something the other needs.
+findEcosystemKeystones: Ranks nodes by how many links go in and out.
+generateCategoryCandidate: Builds a category name from the first words of the buyer and the mechanism.
+mineFrontierResidue: Keeps failed signals and lists what they left behind.
+rankNegativeResultArbitrage: Ranks failed results by replication confidence, cost avoided and reuse elsewhere.
+modelPreferenceFormation: Adds up preference changes per dimension, weighted by evidence strength.
+telescopeNonConsumption: Scores each segment by size, need, difficulty of access and the share not yet using anything.
+simulateMarketCreation: Raises adoption by a fixed formula when friction falls or value rises, and labels it synthetic.
+modelProblemFormation: Averages severity, frequency and workaround cost per problem.
+detectPainToBudgetTransition: Scores how close a pain is to having a budget; 70 or more becomes a research candidate.
+detectDemandPhaseChange: Weighs buyer signals 1, budget signals 2 and payments 5, then looks for a jump.
+generateCategoryVocabulary: Joins buyer, mechanism and outcome words into up to 128 labels.
+compileBuyerMentalModel: Stores the beliefs, rules, proof preferences and risks you typed.
+buildUniversalSurplusGraph: Sums the surplus flowing into each node.
+analyzeFrictionConservation: Compares total friction before and after and says it only moved if 90 percent remains.
+estimateConstraintShadowPrice: Divides the gain from relaxing a limit by the amount relaxed.
+calculateBottleneckCentrality: Ranks nodes by total flow divided by capacity.
+detectScarcityMigration: Notes when the scarcest resource changes from one period to the next.
+analyzeAbundanceConsequence: Says for each number whether it went up, down or stayed.
+propagateZeroMarginalCostShockwave: Applies a cost drop to each dependency by its share of cost.
+mapValueChainPhases: Labels each stage as creating, moving or destroying value from value and cost.
+detectHiddenComplements: Pairs products when one enables what the other requires.
+invertConstraint: Wraps your constraint and its opposite with four fixed questions.
+
+# src/genesis-escalation-tribunal.mjs
+compileGenesisEscalationDecision: From a candidate's scores, needs and critique, decides to implement, wait for real evidence, wait for a model or permission to pay, or hold.
+compileGenesisEscalationPortfolio: Orders many decisions, implement-now first, and keeps the top ones (12 by default).
+
+# src/genesis-evolution-deepening.mjs
+coevolveEvaluatorEcology: Over a few rounds keeps the judges whose ranking is closest to your target ranking and nudges their weights.
+generateFutureRivals: Pairs each new ability with each assumption and names a rival design that drops it.
+evolveGenesisPolicies: Nudges weight sets and keeps those that pick your benchmark winners most often, without promoting any.
+
+# src/genesis-evolution-engine.mjs
+buildSurpriseScore: Scores a signal as new when its words overlap little with known concepts.
+detectWorldDiscontinuity: Flags a metric that moved by at least 20 units or 50 percent.
+scoreCapabilityMultiplication: Counts how many listed opportunities share words with a new ability.
+buildArtificialSerendipity: Joins two opportunities from different categories into "A WITH B" and prefers pairs with the least shared words.
+buildImpossibleTaskLedger: Reopens a parked task when one of its unlock conditions matches a changed condition exactly.
+buildFutureOptionPortfolio: Ranks hypotheses with keyword scores, mixing safety of the known with 15 percent exploration.
+buildAntiUberBondChallenges: Writes "assume the opposite" for each assumption and new ability, with four fixed questions.
+buildRedQueenEvaluatorTournament: Ranks hypotheses with five fixed weight profiles and counts which wins most.
+buildFounderFreedomDerivative: Scores a change from founder minutes saved plus four dimensions, and refuses zero values for some of them.
+buildGenesisEvolutionCycle: Runs the steps above for one signal.
+buildGenesisImplementationLedger: Marks which of the 275 ideas this engine file claims, from the file paths you say exist.
+
+# src/genesis-final-frontier.mjs
+> One function per registry idea, most of them a sort, a sum or a copy of what you pass in.
+evolveEvaluators: Sorts evaluators by their average score on holdout cases.
+optimizeFounderLife: Sorts options by a weighted sum of seven life scores.
+spawnEntrepreneurPopulation: Writes one "explore this through that lens" line per archetype.
+speciateCognition: Groups agents by niche.
+runShadowForkDarwinism: Sorts forks by average holdout score.
+launchAntiLocalMaximum: If told there is a plateau, returns four fixed actions.
+performBusinessMeiosis: Copies a business description once per segment.
+performBusinessMetamorphosis: Replaces the mechanism and buyer in a copy.
+performBusinessApoptosis: Lists which stop conditions are met, without shutting anything.
+runTheoryTournament: Adds points when observations support a theory and subtracts when they contradict it.
+mutateTheory: Swaps a contradicted premise for its alternative.
+detectMissingLaw: Keeps patterns seen 3 times with at least 20 percent unexplained.
+mineEconomicInvariants: Keeps metrics that stay within 5 percent across datasets.
+classifyRegimePhysics: Names the market state turbulent, contracting, expanding or normal from three numbers.
+contestRealityCompression: Ranks models by accuracy divided by complexity.
+compileTheoryToBusiness: Writes one untested business line per mechanism.
+designObservation: Ranks possible observations by information divided by cost.
+inventSensor: Records a target and its proxy signals as a specification.
+runInformationGainMarket: Ranks questions by gain times importance divided by cost.
+buildBlindnessLedger: Lists domains you rated below 50 for visibility.
+evolveSensors: Sorts sensors by average benchmark score.
+scoreMeasurementArbitrage: Subtracts measuring cost from the value of knowing earlier.
+detectProxyDecay: Says replace when the last correlation is under half the first.
+compileObservationBiasGenome: Stores each source's incentives, missing people and biases.
+optimizeRealityFeedbackBandwidth: Ranks channels by rate and quality over cost and risk.
+compressExperiment: Ranks experiments by how well they separate theories per cost.
+modelCulturalAdoptionPhysics: Sorts adoption readings by time.
+modelSocialProofCausality: Subtracts the control average from the treated average and warns this is not yet cause.
+compileContractGenome: Stores parties, rights and duties and says it is not a legal contract.
+generateTrustProtocol: Lists the checks you attached to each claim.
+foundMarketMechanisms: Returns the same eight market types for any objective.
+compileGovernanceGenome: Stores roles, rules and revocation steps.
+searchMinimumOrganization: Picks the cheapest structure that covers every needed ability.
+compileCompanylessBusiness: Records a protocol, mission and participants, with no legal claim.
+shapeShiftOrganization: Lists abilities to add and remove.
+evolveInstitutions: Sorts institution designs by average scenario score.
+discoverCoordinationPrimitives: Writes a fixed "redesign" sentence for each failure.
+inventProgrammingLanguage: Collects your tokens and adds six fixed words.
+archaeologizeAlgorithms: Keeps the repeated decision rule you wrote for each system.
+extractTacitProcess: Takes the most common step at each position of the demonstrations.
+mineWorkflowTheorems: Keeps patterns seen at least twice.
+compileStrategy: Stores a pattern with parameters and counterexamples under an id.
+decomposeSuccess: Clamps your skill, timing, advantage and luck ratings.
+analyzeFailureCausality: Calls a failure resolved if it has any evidence reference.
+crystallizeLatentSkill: Names a skill when the same steps ran twice with 80 percent success.
+exaptCapabilities: Matches abilities to new problems that need one of their parts.
+exaptAlgorithms: Matches algorithms to problems with the same structure label.
+translateScience: Pairs every discovery with every target domain as a hypothesis.
+buildCrossLabDiscoveryGraph: Links findings that share a tag.
+scoreReplicationEconomy: Ranks claims worth repeating by value and doubt over cost.
+searchScientificNegativeSpace: Lists questions that programs avoided.
+detectResearchAdoptionLag: Sorts by readiness minus adoption.
+radarStandardsPrecursors: Keeps signals with two independent implementations and demand above 50.
+preparePreStandardArchitecture: Records a provider-neutral adapter outline.
+compileScienceSupplyChain: Numbers the steps from a discovery and clamps blocker severity.
+buildPhysicalBottleneckGenome: Stores bottlenecks with severity and unlock conditions.
+compileTechTransfer: Records rights (unresolved by default) and market guesses.
+modelFutureSelfParliament: Lists imagined future selves and their weights with no binding power.
+compilePreferenceUncertainty: Clamps each preference's average and doubt.
+buildFreedomFrontier: Removes options that another beats on every freedom dimension.
+trackTimeSovereignty: Computes the share of minutes the founder can choose.
+buildOptionalityBalanceSheet: Splits options into those opening more paths than they lock and the rest.
+detectLifeLockIn: Flags paths whose weighted lock-in reaches 60.
+priceReversibilityPremium: Adds value for being reversible when things are uncertain.
+scoreFreedomCompounder: Ranks assets by a weighted sum of five scores.
+splitHumanCapitalAutonomy: Separates tasks to learn yourself from tasks to automate.
+buildRenaissancePortfolio: Ranks pursuits by a weighted life value.
+observeAntiDeception: Lists claims that have no matching receipt id.
+detectIncentiveCorruption: Asks for review when the proxy and the real average differ by more than 20.
+runObjectiveMutationCourt: Denies a proposal that changes a protected objective.
+preferReversibleFirst: Ranks options by value minus irreversibility plus information.
+modelConsequenceThermodynamics: Sets how much evidence an action needs from irreversibility and consequence.
+maintainEpistemicImmuneMemory: Fingerprints past failures and attaches a detector label.
+buildCivilizationDependencyGraph: Counts outgoing links per node.
+findCivilizationLeverage: Multiplies outgoing links by how improvable the node is.
+evolveMetaParadigms: Ranks ways of thinking by power minus lock-in and anomalies.
+
+# src/genesis-idea-burst.mjs
+compileGenesisIdeaBurst: Checks ideas that are already written (all fields and four scores required), ties each to a selected generator and sorts them by utility.
+
+# src/genesis-implementation-evidence-v2.mjs
+buildGenesisEvidenceLedger: Merges hand-written evidence tables over the 275 ideas and marks each by whether its listed source and test files exist.
+
+# src/genesis-implementation-evidence.mjs
+buildGenesisEvidenceLedger: The older ledger with the same check over one smaller table.
+
+# src/genesis-mechanism-compiler.mjs
+normalizeDonorMechanism: Hands a described mechanism to the core, which checks and normalizes it.
+decomposeToPrimitives: Splits a mechanism into constraint, action, preconditions and effects, keeping word order where meaning depends on it.
+mutateAssumptions: Takes the core's changed-assumption variants and gives them safer identities.
+recombineAcrossDonors: Combines parts from different sources and merges combinations with the same causal identity.
+compileGenesisMechanisms: Runs normalize, split, mutate and recombine for a set of donors.
+
+# src/genesis-metabolism.mjs
+buildGenesisMetabolism: Feeds the outputs of the other Genesis runs into several calculators and returns one combined report.
+
+# src/genesis-ontology-deepening.mjs
+inventBoundedLanguage: Makes short symbol names for your concepts and keeps relations between known ones.
+compileEconomicDsl: Checks entities, flows, limits and goals and turns them into one structured object.
+compileCompanyGenomeLanguage: Requires seven company fields and lists abilities that are needed but missing.
+
+# src/genesis-ontology.mjs
+scoreConceptFitness: Weighted sum of six ratings you supply.
+fuseConcepts: Makes a new concept by writing "A x B" from two existing ones.
+speciateConcept: Makes one child concept per dimension name.
+decideOntologyDeath: Proposes archiving only an unused concept with no dependents, a replacement and evidence.
+buildIdeaPhylogeny: Builds a family tree of ideas and refuses cycles or missing parents.
+buildAbstractionLadder: Stores your five levels from observation to meta principle.
+generateInverseProblem: Wraps a desired outcome with four fixed research questions.
+compileQuestionGenome: Sorts questions into types by the words they contain.
+compressInsight: Stores a statement with its evidence, uncertainty and a warning.
+buildOntologyDsl: Returns a fixed grammar and the relations between known concepts.
+compileExecutableOntology: Validates concepts and relations into a searchable index that cannot run code.
+evolveOntology: Proposes promotion above 70 and archiving below 20 from scores you give.
+autogenResearchAgenda: Turns each unknown, anomaly or contradiction into two template questions.
+buildOntogenesisCycle: Makes concepts from those questions, but the name cut removes the subject and the scores come from list position.
+
+# src/genesis-scientist-deepening.mjs
+simulateCounterfactualCivilization: Applies your linear rules to your numbers for up to 64 steps and labels it synthetic.
+formRealityTheories: Ranks your proposed mechanisms by how many evidenced observations each says it predicts.
+assessCausalWitness: Grades how strong a study design is (time order, control group, preregistration and so on).
+
+# src/genesis-scientist.mjs
+compileCausalEconomicGenome: Checks your cause graph has evidence references and no loops.
+buildCounterfactualWorlds: Lists combinations of the values you give per axis, up to the cap.
+compileEconomicScientistProtocol: Stores a theory with predictions and falsifiers, all marked untested.
+evaluateTheoryAgainstObservations: Says revise if any prediction is contradicted with evidence, and supported only if all are.
+buildPredictionSociety: Scores forecasters by Brier score (squared error) and averages their probabilities.
+evolveSearchPolicies: Tries small weight changes to the best search rule and names a candidate if it scores better on your cases.
+buildSyntheticFutureMemories: Makes labelled imaginary memories from worlds and hypotheses.
+compileInstitutionGenome: Stores rights, consent, delegation and similar lists and says which are empty.
+assessMachineEconomyReadiness: Averages seven scores and lists those under 70.
+guardMetaObjective: Blocks a change to the four protected laws unless the caller passes an authorized flag.
+buildFutureCalibrationLedger: Labels each forecaster strong, moderate or weak from the Brier score.
+
+# src/genesis-self-improvement-bridge.mjs
+compileGenesisSelfImprovementAdmission: Rechecks one combined candidate (two sources, matching ids, prediction and falsifier) and passes it to the self-improvement gate, granting no write.
+
+# src/genesis-sensing-cognition.mjs
+designSensorGenesis: Lists possible signals for a blind spot, each still to be validated.
+buildPrecursorGraph: Links every earlier event to every later one.
+fuseWeakSignals: Adds weight times confidence and counts independent origins.
+huntMissingVariables: Averages squared errors and writes a question per candidate variable.
+buildEpistemicTopography: Sorts beliefs into known, uncertain, contradicted or blind.
+estimateInformationHalfLife: Estimates how fast information goes stale from error over age.
+triangulateTruth: Counts support, contradiction and origins per claim and never marks it verified.
+autopsySurprise: Records the gap between prediction and result and leaves the cause open.
+detectCausalAnomaly: Measures how often two series move in different directions.
+compileSignalProvenance: Records where a signal came from.
+compileMetacognition: Stores the steps of a reasoning process.
+gardenReasoningSpecies: Lists reasoning methods and counts how many differ.
+mergeCognition: Unites the methods of two or more parents into an experimental child.
+searchConceptualWormholes: Pairs problems from different fields with the same structure label.
+routeCognitiveOpportunityCost: Fills a compute budget with the best value per cost.
+generateSelfCurriculum: Makes one training task per weakness.
+spawnArchitectureEmbryos: Makes variants that each drop some assumptions.
+foundAlgorithm: Ranks candidates by correctness, cost and robustness.
+evolveMemoryGenotype: Sorts memory designs by total benchmark score.
+mutateOntologyGenetically: Lists mutated concept sets as candidates.
+compileProofCarryingSelfModification: Accepts a change only with four kinds of proof entries: baseline, hostile, rollback and authority.
+
+# src/genesis-system-one-critic.mjs
+compileGenesisSystemOneCritique: Without any model, writes template counterexamples and a test plan for a zero cost critique job.
+
+# src/genesis-venture-organism.mjs
+> Company ideas as data: each function labels, scores or lists what you pass.
+compileCompanyMorphogenesis: Needs a buyer and a mechanism and writes a company outline.
+reproduceCompanyGenome: Copies a company outline and applies your changes.
+selectEconomicPopulation: Ranks by profit, founder minutes, acceptance and retention.
+compoundKnowledge: Counts wins and losses per mechanism.
+reconstructCounterfactualSelf: Restates an objective with current parts listed as assumptions to drop.
+conveneAlienBoard: Writes one prompt per viewpoint; it does not ask any model.
+runDreamMode: Pairs old memories with new abilities.
+buildCivilizationTrendGraph: Links trends of different fields that move the same way.
+formAutonomousField: Groups pain, spend and workaround evidence under one unproven field id.
+worldDiscoveryCompanyPipeline: Attaches applications to a discovery as hypotheses.
+runScienceToMarketLab: Lists markets only if at least one independent replication is given.
+detectProblemDarkMatter: Adds labor, error and delay costs.
+inferLatentDemand: Scores hidden demand from workarounds, outsourcing and manual hours.
+archaeologizeHumanLabor: Lists why each task is still done by a person.
+buildEconomicPeriodicTable: Groups mechanisms by type.
+proveEconomicChain: Fails a chain when a link lacks evidence or a known premise.
+buildBusinessProofDag: Lists claims with no evidence or missing dependencies.
+compileCompany: Marks a company review only while weak assumptions remain.
+spawnEphemeralCompany: Writes a company outline with an expiry date.
+scheduleSeasonalOrganism: Attaches time windows to an outline.
+mutateGeography: Adds a country's legal checks and payment rails to a copy.
+scoreTimeArbitrage: Computes lead time between public, mainstream and capture dates.
+predictTechnologyHalfLife: Estimates half life from average change rate.
+forecastObsolescence: Weighs substitution, price fall and commoditization.
+simulateCompetitorFuture: Appends new abilities to a competitor's list.
+detectEvolutionaryNiches: Ranks by low competition, value, fit and access.
+runInventionMarket: Ranks proposals by virtual backing and support.
+runProofMarket: Ranks claims by independent evidence minus contradictions.
+issueFailureBounties: Writes a disprove-this task per assumption with no money.
+issueFrontierBounties: Writes a remove-this task per limit with no money.
+allocateEconomicAttention: Shares a unit budget by expected value.
+routeAdaptiveIntelligence: Names the depth of model to use from consequence, doubt and value, without calling one.
+consolidateMachineSleep: Removes duplicate memories by key.
+evolveMemoryPolicy: Ranks memory rules by decision quality.
+buildEconomicMicroscopeTelescope: Totals transactions and lists moving trends.
+replayTemporalCausality: Records a past state and rule and forbids future information by label.
+runHistoricalBlindSpotTournament: Adds agents' scores over past cases.
+compileScientificCommercializationAgents: Returns a fixed list of six role names.
+compilePhysicalWorldBridge: Records a device class and hazards with no physical authority.
+optimizeProcurement: Sorts offers by price plus switching and risk cost.
+reverseVendor: Returns six fixed choices for a supplier.
+transmuteResourceWaste: Asks four fixed questions about each waste.
+compileOpportunitySymbiosis: Links one business's output to another's input.
+scorePortfolioAutocatalysis: Averages what each business gives the others.
+measureCompoundingLearningRate: Computes change in decision quality over time.
+detectFrontierOfFrontiers: Finds frontiers with a shared enabler.
+
+# src/genesis-world-resilience.mjs
+> Same style: planning data and simple sums, nothing connects to the outside.
+generateProtocolNativeCompany: Records a protocol and services.
+designAgentNativeEconomy: Stores roles and exchange rules, settlement simulated.
+morphJurisdiction: Adds a jurisdiction's rights and limits to a copy.
+formTemporaryCoalition: Records a mission and abilities under an id.
+mineFrontierResidue: Keeps limitations, issues and failed experiments.
+arbitrageNegativeResults: Writes a "what survives" question per failed result.
+scoreReproducibilityRisk: Computes risk from replications, hidden setup, data and method clarity.
+exchangeScientificBottlenecks: Sorts bottlenecks by program value.
+huntInstrumentationGaps: Lists measurements with no instrument.
+estimateTechnologyReadinessCausally: Gives 100 minus the average blocker severity.
+buildDiscoveryDerivativeGraph: Adds a second-level question under each industry effect.
+compilePaperToPrimitive: Records a paper's mechanism, inputs, outputs and limits.
+distillPatentMechanism: Records a patent's mechanism with license unresolved.
+allocateResearchPortfolio: Picks questions that fit a budget by value per cost.
+simulateCivilization: Adds rule changes to agents' utility over steps.
+twinRegulation: Makes one imagined world per proposed rule.
+coevolveCompetitors: Updates strategy fitness from pressure and adaptability.
+modelBuyerEcology: Totals buyers and budgets per segment.
+simulateInfrastructureShocks: Lists which items depend on a failed provider.
+simulateCulturalPhase: Names an adoption phase from the average.
+runFutureForkTournament: Sorts strategies by total regret across worlds.
+replayHistoricalReality: Records state and allowed evidence.
+calibrateSimulation: Computes the average error against observations.
+archiveSyntheticWorldDiversity: Keeps one world per feature set.
+runEconomyOfMinds: Lists virtual bids from agents for tasks.
+runAgentLaborMarket: Matches agents to jobs by skill and budget.
+allocateComputeCurrency: Adds rewards to virtual balances.
+updateReputationCapital: Sums calibration and correctness minus incidents.
+formCoalitionMarket: Lists agents who have any needed ability.
+priceInternalInsurance: Multiplies probability by impact in virtual units.
+issueEpistemicBonds: Attaches a reputation-only stake to claims.
+detectAgentCollusion: Flags pairs that win together over 90 percent of 3 or more times.
+morphDecentralizedOrg: Lists which agents may take each task.
+bankruptAndRebirthCognition: Lists agents below a fitness line and their useful parts.
+drillProviderExtinction: Lists abilities lost if one provider disappears.
+escrowCapability: Says migration is ready with two providers and a fixture.
+compileInfrastructureDNA: Stores a hash of each component's settings, not the values.
+buildForensicTimeMachine: Sorts events into a timeline.
+buildSemanticRollback: Checks a snapshot has five revision fields.
+compileBlastRadiusCells: Stores permissions and budget per cell.
+shardDataSovereignty: Groups record ids by jurisdiction and rights.
+minimizeSupplierTrust: Demands an independent check for consequence of 50 or more.
+evolveGracefulDegradation: Sorts designs by score under failures.
+convertCatastropheToCapability: Writes a detector and test label per incident.
+buildImpossibleBenchmarks: Writes a benchmark stub per weakness.
+createParadigmEscapeHatch: Records alternatives to a current approach.
+maintainMoonshotSeedVault: Marks ideas dormant with wake conditions.
+predictFrontierSlope: Divides value change by time change.
+measureNoveltyDebt: Says search further when new ideas share over 70 percent of words with old ones.
+buildCivilizationOpportunityCompass: Pairs curves that are both rising.
+
+# src/multi-generation-architecture.mjs
+compileMultiGenerationArchitecture: Requires generations N, N+1 and N+2 each with contract, compatibility and rollback references.
+
+# src/n-1-rule.mjs
+compileNPlusOneRule: Requires at least one alternative different from the current approach before committing.
+
+# src/perpetual-frontier-genesis.mjs
+validateGenesisIdeaRegistry: Checks the document has exactly 275 numbered ideas with no gaps or repeated names.
+buildFrontierShockwave: Needs a signal with evidence and changed abilities, then returns fixed work lanes and six questions.
+buildResurrectionQueue: Lists parked opportunities whose blocker text matches a changed condition.
+buildUnknownUnknownAgenda: Attaches four fixed questions to each anomaly, contradiction, blind spot or disagreement.
+buildFrontierLatencyReceipt: Computes delays between eight time stamps and refuses times that go backwards.
+buildGenesisCycle: Runs the four builders above into one plan.
+
+# src/pre-future-research.mjs
+compilePreFutureResearch: Keeps open questions that have an evidence gap, a falsifier and an observation plan.
+
+# src/technology-to-money-translation.mjs
+compileTechnologyToMoneyTranslation: Needs technology and buyer problem evidence and refuses claims of proven demand or revenue.
+
+# src/uber-genesis-foundry.mjs
+compileZeroDayFrontierRadar: Sorts signals that carry evidence, date and a novelty number you gave.
+compileFuturePrimitiveExtractor: Lists the new abilities already written inside signals; it extracts nothing from prose.
+compileFrontierAssimilationTournament: Averages utility, novelty and reversibility for candidates with two independent judges.
+compilePreFutureResearch: Keeps questions with an evidence gap, falsifier and observation plan.
+compileNPlusOneRule: Demands a different alternative before commitment.
+compileFutureCapitalReserve: Records a reserve share with no spending power.
+compileCompetitorCatchUpRadar: Sorts public competitor observations by pressure.
+compileMultiGenerationArchitecture: Checks three generations have contracts and rollback.
+compileTechnologyToMoneyTranslation: Lists money hypotheses that each have a test.
+compileArtificialImagination: Numbers combinations of seed and constraint references, with no content.
+compileMillionBranchIdeationGenome: Multiplies the option counts to show a space of at least a million and samples from it.
+
+# src/uber-genesis-orchestrator.mjs
+compileUberGenesisMission: Calls all eleven foundry functions, each with its own part of the input.
+
+# src/uberbond-genesis-reactivation.mjs
+rankGenesisIdeasForCurrentGaps: Ranks registry ideas by words shared with today's listed gaps.
+compileGenesisReactivationEvents: Turns up to 8 matches into messages for the shared brain.
+
+# scripts/genesis-experiment-feasibility-doctor.mjs
+runGenesisExperimentFeasibilityDoctor: Runs four made-up experiments to check that bad ones are refused and a bounded one passes.

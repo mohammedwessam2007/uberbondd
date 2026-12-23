@@ -12,9 +12,9 @@ _187 lines · nothing starts it yet · tested by frontier-parity-autonomy.test.m
 
 - `FRONTIER_ABSORPTION_VERSION` (line 3) = "uberbond.frontier-absorption-engine-1.0.0".
 - `ABSORPTION_STATES` (line 5) is a list: DISCOVERED, SPECIFIED, IMPLEMENTED_UNVERIFIED, PARITY_UNPROVEN, PARITY_PROVEN, SUPERIORITY_PROVEN, REJECTED, REVOKED.
-- `normalizeAbsorptionCandidate(input)` (line 48): Cleans and checks absorption candidate. _Answers:_ ABSORPTION_CANDIDATE_INVALID, ABSORPTION_CANDIDATE_SPECIFIED. _Reason codes and errors:_ candidate-id-required, source-id-required, feature-name-required, source-boundary-required, observable-behavior-contract-required, nonfunctional-requirements-required, forbidden-shortcuts-required (+1 more).
-- `evaluateAbsorptionParity({ candidate, implementation, referenceEvidence, implementationEvidence })` (line 86): Judges absorption parity. _Answers:_ ABSORPTION_PARITY_INVALID, IMPLEMENTED_UNVERIFIED, PARITY_UNPROVEN, PARITY_PROVEN, SUPERIORITY_PROVEN, QUALITY_CLAIM_SUPPORTED_BY_CURRENT_OBSERVABLE_BEHAVIOR_EVIDENCE, NO_PARITY_OR_SUPERIORITY_CLAIM_AUTHORIZED. _Reason codes and errors:_ implementation-identity-revision-and-behaviors-required, recognized-implementation-state-required, bounded-reference-evidence-required, bounded-implementation-evidence-required.
-- `buildAbsorptionWorkPacket({ candidate, currentCapabilities, substitutes })` (line 159): Builds absorption work packet. _Answers:_ ABSORPTION_WORK_PACKET_INVALID, ABSORPTION_WORK_PACKET_READY. _Reason codes and errors:_ bounded-capability-and-substitute-lists-required.
+- `normalizeAbsorptionCandidate(input)` (line 48): Checks the written description of another product's feature that we want to match. _Answers:_ ABSORPTION_CANDIDATE_INVALID, ABSORPTION_CANDIDATE_SPECIFIED. _Reason codes and errors:_ candidate-id-required, source-id-required, feature-name-required, source-boundary-required, observable-behavior-contract-required, nonfunctional-requirements-required, forbidden-shortcuts-required (+1 more).
+- `evaluateAbsorptionParity({ candidate, implementation, referenceEvidence, implementationEvidence })` (line 86): Compares listed behaviours and evidence and says whether parity may be claimed. _Answers:_ ABSORPTION_PARITY_INVALID, IMPLEMENTED_UNVERIFIED, PARITY_UNPROVEN, PARITY_PROVEN, SUPERIORITY_PROVEN, QUALITY_CLAIM_SUPPORTED_BY_CURRENT_OBSERVABLE_BEHAVIOR_EVIDENCE, NO_PARITY_OR_SUPERIORITY_CLAIM_AUTHORIZED. _Reason codes and errors:_ implementation-identity-revision-and-behaviors-required, recognized-implementation-state-required, bounded-reference-evidence-required, bounded-implementation-evidence-required.
+- `buildAbsorptionWorkPacket({ candidate, currentCapabilities, substitutes })` (line 159): Writes the steps for building the missing behaviour ourselves. _Answers:_ ABSORPTION_WORK_PACKET_INVALID, ABSORPTION_WORK_PACKET_READY. _Reason codes and errors:_ bounded-capability-and-substitute-lists-required.
 - Inner helpers: `text`, `list`, `finite`, `iso`, `envelope`.
 
 ## [`src/frontier-absorption-proof.mjs`](../../src/frontier-absorption-proof.mjs)
@@ -23,7 +23,7 @@ Verifies a claim that a frontier capability was absorbed. **For:** Proof check f
 
 _77 lines · nothing starts it yet · tested by night-frontier-proof.test.mjs_
 
-- `verifyAbsorptionClaim(input)` (line 14): Checks absorption claim. _Answers:_ ABSORPTION_EVIDENCED, ABSORPTION_UNPROVEN. _Reason codes and errors:_ valid-level-required, target-feature-required, exact-versions-required, distinct-versions-required, behavior-evidence-required, complete-behavior-evidence-required, unique-behavior-evidence-required (+4 more).
+- `verifyAbsorptionClaim(input)` (line 14): Accepts a "we match or beat it" claim only with distinct versions and behaviour evidence. _Answers:_ ABSORPTION_EVIDENCED, ABSORPTION_UNPROVEN. _Reason codes and errors:_ valid-level-required, target-feature-required, exact-versions-required, distinct-versions-required, behavior-evidence-required, complete-behavior-evidence-required, unique-behavior-evidence-required (+4 more).
 - Inner helpers: `text`, `validTime`.
 
 ## [`src/frontier-artifact-verifier.mjs`](../../src/frontier-artifact-verifier.mjs)
@@ -33,10 +33,10 @@ Normalizes artifact receipts and verifies artifact completion and visual evidenc
 _113 lines · nothing starts it yet · tested by frontier-parity-autonomy.test.mjs_
 
 - `FRONTIER_ARTIFACT_VERIFIER_VERSION` (line 3) = "uberbond.frontier-artifact-verifier-1.0.0".
-- `normalizeArtifactReceipt(input)` (line 29): Cleans and checks artifact receipt. _Answers:_ ARTIFACT_RECEIPT_INVALID, ARTIFACT_RECEIPT_NORMALIZED. _Reason codes and errors:_ artifact-identity-revision-and-observation-required, complete-independent-checks-required, bounded-uncertainty-required.
-- `verifyArtifactCompletion({ receipt, requiredChecks })` (line 50): Checks artifact completion. _Answers:_ ARTIFACT_VERIFICATION_INVALID, FAIL, UNCERTAIN, ARTIFACT_COMPLETION_PROVEN, ARTIFACT_COMPLETION_NOT_PROVEN. _Reason codes and errors:_ nonempty-required-checks-required.
-- `buildVisualVerificationContract(input)` (line 76): Builds visual verification contract. _Answers:_ VISUAL_VERIFICATION_CONTRACT_INVALID, VISUAL_VERIFICATION_CONTRACT_READY. _Reason codes and errors:_ complete-visual-reference-render-dimension-contract-required.
-- `verifyVisualEvidence({ contract, observations })` (line 92): Checks visual evidence. _Answers:_ VISUAL_EVIDENCE_INVALID, FAIL, UNCERTAIN, VISUAL_MATCH_PROVEN, VISUAL_MATCH_NOT_PROVEN. _Reason codes and errors:_ bounded-visual-observations-required, complete-visual-observation-fields-required.
+- `normalizeArtifactReceipt(input)` (line 29): Checks the fields of a report about one produced file or screen. _Answers:_ ARTIFACT_RECEIPT_INVALID, ARTIFACT_RECEIPT_NORMALIZED. _Reason codes and errors:_ artifact-identity-revision-and-observation-required, complete-independent-checks-required, bounded-uncertainty-required.
+- `verifyArtifactCompletion({ receipt, requiredChecks })` (line 50): Says the work is complete only if every required check is present and passed. _Answers:_ ARTIFACT_VERIFICATION_INVALID, FAIL, UNCERTAIN, ARTIFACT_COMPLETION_PROVEN, ARTIFACT_COMPLETION_NOT_PROVEN. _Reason codes and errors:_ nonempty-required-checks-required.
+- `buildVisualVerificationContract(input)` (line 76): Lists the reference pictures, rendered pictures and aspects to compare. _Answers:_ VISUAL_VERIFICATION_CONTRACT_INVALID, VISUAL_VERIFICATION_CONTRACT_READY. _Reason codes and errors:_ complete-visual-reference-render-dimension-contract-required.
+- `verifyVisualEvidence({ contract, observations })` (line 92): Says the pictures match only if every listed aspect has a passing observation. _Answers:_ VISUAL_EVIDENCE_INVALID, FAIL, UNCERTAIN, VISUAL_MATCH_PROVEN, VISUAL_MATCH_NOT_PROVEN. _Reason codes and errors:_ bounded-visual-observations-required, complete-visual-observation-fields-required.
 - Inner helpers: `text`, `list`, `iso`, `envelope`.
 
 ## [`src/frontier-assimilation-tournament.mjs`](../../src/frontier-assimilation-tournament.mjs)
@@ -45,7 +45,7 @@ Thin wrapper exporting compileFrontierAssimilationTournament, delegating to the 
 
 _3 lines · runs from a command · tested by frontier-assimilation-tournament.test.mjs_
 
-- `compileFrontierAssimilationTournament(input)` (line 2): Builds frontier assimilation tournament. _Uses:_ compileCore.
+- `compileFrontierAssimilationTournament(input)` (line 2): A forwarding name for the tournament function in the Genesis foundry. _Uses:_ compileCore.
 
 ## [`src/frontier-callability-provenance.mjs`](../../src/frontier-callability-provenance.mjs)
 
@@ -56,7 +56,7 @@ _206 lines · runs in the server or worker · tested by avengers-frontier-execut
 - `FRONTIER_CALLABILITY_PROVENANCE_VERSION` (line 6) = "uberbond.frontier-callability-provenance-1.1.0".
 - `FRONTIER_CALLABILITY_PROBE_SCHEMA` (line 7) = "uberbond.frontier-callability-probe.v1".
 - `buildFrontierCallabilityProbeReceipt({ observations, sourceRef, observedAt })` (line 91): Public raw construction exists only for deterministic software fixtures. It can never mint live callability, even if every field and digest is internally valid. _Answers:_ FRONTIER_CALLABILITY_SYNTHETIC_RECEIPT_READY. _Reason codes and errors:_ bounded-runtime-probe-observations-required, producer-source-ref-and-time-required.
-- `validateFrontierCallabilityProbeReceipt({ receipt, receiptDigest, allowSynthetic })` (line 98): Checks frontier callability probe receipt. _Answers:_ FRONTIER_CALLABILITY_SYNTHETIC_RECEIPT_VALID, FRONTIER_CALLABILITY_PROBE_RECEIPT_VALID. _Reason codes and errors:_ probe-receipt-object-required, canonical-probe-receipt-schema-and-producer-required, probe-receipt-digest-mismatch, synthetic-probe-receipt-not-live-proof, canonical-probe-producer-origin-required, canonical-probe-receipt-provenance-invalid, bounded-runtime-probe-observations-required.
+- `validateFrontierCallabilityProbeReceipt({ receipt, receiptDigest, allowSynthetic })` (line 98): Checks a probe receipt and treats it as live only if this running program made it. _Answers:_ FRONTIER_CALLABILITY_SYNTHETIC_RECEIPT_VALID, FRONTIER_CALLABILITY_PROBE_RECEIPT_VALID. _Reason codes and errors:_ probe-receipt-object-required, canonical-probe-receipt-schema-and-producer-required, probe-receipt-digest-mismatch, synthetic-probe-receipt-not-live-proof, canonical-probe-producer-origin-required, canonical-probe-receipt-provenance-invalid, bounded-runtime-probe-observations-required.
 - `probeFrontierCallability({ profiles, approved, costCeilingCents, maxTokens })` (line 134): Canonical live producer. This function itself performs bounded provider calls via UberBond's canonical executor factory. A response is live-callable only when the transport returns exact model identity AND an authoritative revision. _Answers:_ CALLABLE_NOW, FRONTIER_CALLABILITY_PROBE_RECEIPT_READY, AVENGER_READY, LOCAL_PREPARATION, OBSERVED_RUNTIME. _Reason codes and errors:_ explicit-inference-probe-approval-required, bounded-profile-list-required, bounded-probe-budget-required, bounded-probe-output-required, native-provider-transport-unavailable, exact-enabled-frontier-profile-required, canonical-probe-execution-failed (+3 more). _Uses:_ createModelExecutorFactory.
 - Inner helpers: `text`, `timestamp`, `sha256`, `zeroEffects`, `envelope`, `failure`, `freeze`, `normalizeObservation`, `buildReceipt`.
 
@@ -68,7 +68,7 @@ _51 lines · runs from a command · tested by frontier-capability-closure-router
 
 - `FRONTIER_CAPABILITY_CLOSURE_ROUTER_VERSION` (line 3) = "uberbond.frontier-capability-closure-router.v1.2".
 - `CLOSURE_CLASSES` (line 4) is a list: INTERNAL_RUNTIME_EVIDENCE, INTERNAL_DEEPENING, INTENTIONALLY_GATED, EXTERNAL_OR_OWNER_ONLY, ALREADY_IMPLEMENTED.
-- `routeFrontierCapabilityClosures({ entries, runtimeEvidenceCapabilityIds })` (line 28): _Answers:_ FRONTIER_CAPABILITY_CLOSURE_ROUTED. _Reason codes and errors:_ implemented-primitive, explicit-safety-or-authority-gate, explicit-capability-depth-gap, runtime-receipt-not-yet-bound, bounded-primitive-and-independent-runtime-evidence-present.
+- `routeFrontierCapabilityClosures({ entries, runtimeEvidenceCapabilityIds })` (line 28): Sorts each listed capability into done, buildable here, or waiting for the outside world. _Answers:_ FRONTIER_CAPABILITY_CLOSURE_ROUTED. _Reason codes and errors:_ implemented-primitive, explicit-safety-or-authority-gate, explicit-capability-depth-gap, runtime-receipt-not-yet-bound, bounded-primitive-and-independent-runtime-evidence-present.
 - Inner helpers: `text`, `arr`, `hash`, `classify`.
 
 ## [`src/frontier-capability-fusion.mjs`](../../src/frontier-capability-fusion.mjs)
@@ -80,10 +80,10 @@ _145 lines · runs from a command · tested by frontier-capability-fusion.test.m
 - `FRONTIER_CAPABILITY_FUSION_VERSION` (line 7) = "uberbond.frontier-capability-fusion.v1".
 - `FRONTIER_MECHANISMS` (line 9) is a list: DYNAMIC_REASONING_EFFORT, PARALLEL_MULTI_AGENT, PROGRAMMATIC_TOOL_LOOP, PERSISTENT_CHECKPOINT_MEMORY, CONTEXT_COMPACTION, PROACTIVE_SELF_CHECK, EXTERNAL_TEST_ORACLE, NATIVE_COMPUTER_USE, MULTIMODAL_WORLD_UNDERSTANDING, FORMAL_PROOF_ESCALATION, SOVEREIGN_OPEN_FALLBACK, ALWAYS_ON_PROACTIVE_LOOP, SUPPLIER_TOURNAMENT, INDEPENDENT_VERIFIER_LINEAGE.
 - `PUBLIC_DONOR_MECHANISMS` (line 26) is a table: openai, anthropic, google, meta, mistral.
-- `chooseReasoningEffort({ risk, uncertainty, irreversibility, novelty, costPressure })` (line 34): Picks reasoning effort.
-- `supplierEligibility(supplier)` (line 44): _Gives back:_ eligible, reasons.
-- `compileFrontierSupplierPlan({ mission, requirements, suppliers, maxParallelLanes, inheritedAuthority })` (line 78): Builds frontier supplier plan. _Answers:_ SKIPPED_OPTIONAL, READY, BLOCKED_NO_PROVEN_SUPPLIER, CAPABILITY_AND_ROUTING_NEVER_WIDEN_AUTHORITY. _Reason codes and errors:_ tool-operator, tool-use, computer-operator, computer-use, multimodal-observer, proof-engine, formal-proof (+2 more).
-- `compileFrontierBrain({ mission, capabilityCandidates, modelSuppliers, requirements, maxCapabilities, maxRuntimeCostUsd, maxParallelLanes, inheritedAuthority })` (line 133): Builds frontier brain. _Gives back:_ version, mission, capabilityBrain, frontierPlan, executionGraph, law. _Uses:_ compileMissionBrain.
+- `chooseReasoningEffort({ risk, uncertainty, irreversibility, novelty, costPressure })` (line 34): Picks low to max effort from risk, doubt and cost pressure.
+- `supplierEligibility(supplier)` (line 44): Lists what proof a model supplier still lacks. _Gives back:_ eligible, reasons.
+- `compileFrontierSupplierPlan({ mission, requirements, suppliers, maxParallelLanes, inheritedAuthority })` (line 78): Splits a mission into roles and assigns eligible suppliers. _Answers:_ SKIPPED_OPTIONAL, READY, BLOCKED_NO_PROVEN_SUPPLIER, CAPABILITY_AND_ROUTING_NEVER_WIDEN_AUTHORITY. _Reason codes and errors:_ tool-operator, tool-use, computer-operator, computer-use, multimodal-observer, proof-engine, formal-proof (+2 more).
+- `compileFrontierBrain({ mission, capabilityCandidates, modelSuppliers, requirements, maxCapabilities, maxRuntimeCostUsd, maxParallelLanes, inheritedAuthority })` (line 133): Joins the capability choice and the supplier plan for one mission. _Gives back:_ version, mission, capabilityBrain, frontierPlan, executionGraph, law. _Uses:_ compileMissionBrain.
 - Inner helpers: `n`, `s`, `uniq`, `supplierScore`, `pickSupplier`, `lane`.
 
 ## [`src/frontier-capability-harvest.mjs`](../../src/frontier-capability-harvest.mjs)
@@ -94,7 +94,7 @@ _90 lines · nothing starts it yet · tested by frontier-expansion.test.mjs_
 
 - `FRONTIER_CAPABILITY_HARVEST_VERSION` (line 3) = "uberbond.frontier-capability-harvest-1.0.0".
 - `FRONTIER_CAPABILITY_SEEDS` (line 18) is a list of 28: operator.goal-engine, operator.persistent-loop, operator.leader-worker-verifier, operator.long-horizon-ledger, operator.root-cause-mode, operator.adaptive-effort, operator.artifact-first-completion, operator.visual-verification, operator.compounding-knowledge, automation.project-memory (+18 more).
-- `planFrontierCapabilityHarvest({ includeFamilies })` (line 51): Plans frontier capability harvest. _Answers:_ FRONTIER_HARVEST_INVALID, FRONTIER_CAPABILITY_HARVEST_PLAN, DISCOVERED_IDEA_ONLY, NOT_EVALUATED, SOURCE_DERIVED_CAPABILITY_HYPOTHESIS. _Reason codes and errors:_ nonempty-family-filter-required, model-or-skill-capability-never-expands-mission-authority.
+- `planFrontierCapabilityHarvest({ includeFamilies })` (line 51): Lists idea-only capability seeds to research, by family. _Answers:_ FRONTIER_HARVEST_INVALID, FRONTIER_CAPABILITY_HARVEST_PLAN, DISCOVERED_IDEA_ONLY, NOT_EVALUATED, SOURCE_DERIVED_CAPABILITY_HYPOTHESIS. _Reason codes and errors:_ nonempty-family-filter-required, model-or-skill-capability-never-expands-mission-authority.
 - Inner helpers: `clone`, `zero`.
 
 ## [`src/frontier-cognitive-admission.mjs`](../../src/frontier-cognitive-admission.mjs)
@@ -105,11 +105,11 @@ _389 lines · runs from a command · tested by frontier-cognitive-admission.test
 
 - `FRONTIER_COGNITIVE_ADMISSION_VERSION` (line 7) = "uberbond.frontier-cognitive-admission-1.2.1".
 - `FRONTIER_ADMISSION_SCHEMA` (line 8) = "uberbond.frontier-admission-bundle.v1".
-- `buildLiveFrontierBenchmarkFromSealedTrial({ sealedTrial, profile, taskClasses, now })` (line 94): Builds live frontier benchmark from sealed trial. _Answers:_ FRONTIER_LIVE_BENCHMARK_READY, SEALED_TRIAL_DERIVED_ONLY. _Reason codes and errors:_ complete-frontier-profile-identity-required, exclusive-sealed-benchmark-subject-required, sealed-benchmark-subject-profile-mismatch, benchmark-task-classes-required, benchmark-observation-time-required, complete-sealed-benchmark-metrics-required. _Uses:_ validateCompiledSealedArchitectureTrial.
-- `validateLiveFrontierBenchmark(benchmark)` (line 165): Checks live frontier benchmark. _Answers:_ FRONTIER_LIVE_BENCHMARK_PROVENANCE_VALID. _Reason codes and errors:_ canonical-untampered-live-frontier-benchmark-required.
-- `buildFrontierAdmissionBundle({ profiles, callability, benchmarks, contextArtifacts, source, callabilityProvenance })` (line 180): Builds frontier admission bundle. _Answers:_ CALLABLE_NOW, FRONTIER_ADMISSION_READY. _Reason codes and errors:_ bounded-profile-list-required, bounded-callability-list-required, bounded-benchmark-list-required, context-artifacts-list-required, admission-source-kind-ref-and-time-required, callability-not-exact-observed-runtime-profile-revision, trusted-canonical-probe-receipt-required-for-callability (+3 more). _Uses:_ validateFrontierCallabilityProbeReceipt.
-- `compileAdmittedFrontierPlan({ task, admissionBundle, ...policy })` (line 328): Builds admitted frontier plan. _Reason codes and errors:_ process-validated-untampered-frontier-admission-bundle-required. _Uses:_ compileFrontierCognitivePlan.
-- `validateAdmittedFrontierPlan(planResult)` (line 371): Checks admitted frontier plan. _Answers:_ FRONTIER_ADMITTED_PLAN_PROVENANCE_VALID. _Reason codes and errors:_ process-bound-admitted-frontier-plan-required, frontier-plan-and-digest-required, frontier-plan-digest-mutation-detected, frontier-plan-object-mutation-detected, frontier-plan-admission-binding-mutation-detected.
+- `buildLiveFrontierBenchmarkFromSealedTrial({ sealedTrial, profile, taskClasses, now })` (line 94): Turns a sealed trial of one exact model into a benchmark record. _Answers:_ FRONTIER_LIVE_BENCHMARK_READY, SEALED_TRIAL_DERIVED_ONLY. _Reason codes and errors:_ complete-frontier-profile-identity-required, exclusive-sealed-benchmark-subject-required, sealed-benchmark-subject-profile-mismatch, benchmark-task-classes-required, benchmark-observation-time-required, complete-sealed-benchmark-metrics-required. _Uses:_ validateCompiledSealedArchitectureTrial.
+- `validateLiveFrontierBenchmark(benchmark)` (line 165): Accepts a benchmark only if this running program built it and nothing changed it. _Answers:_ FRONTIER_LIVE_BENCHMARK_PROVENANCE_VALID. _Reason codes and errors:_ canonical-untampered-live-frontier-benchmark-required.
+- `buildFrontierAdmissionBundle({ profiles, callability, benchmarks, contextArtifacts, source, callabilityProvenance })` (line 180): Joins model profiles, probes and benchmarks and lists what was rejected. _Answers:_ CALLABLE_NOW, FRONTIER_ADMISSION_READY. _Reason codes and errors:_ bounded-profile-list-required, bounded-callability-list-required, bounded-benchmark-list-required, context-artifacts-list-required, admission-source-kind-ref-and-time-required, callability-not-exact-observed-runtime-profile-revision, trusted-canonical-probe-receipt-required-for-callability (+3 more). _Uses:_ validateFrontierCallabilityProbeReceipt.
+- `compileAdmittedFrontierPlan({ task, admissionBundle, ...policy })` (line 328): Plans only from a bundle this program validated. _Reason codes and errors:_ process-validated-untampered-frontier-admission-bundle-required. _Uses:_ compileFrontierCognitivePlan.
+- `validateAdmittedFrontierPlan(planResult)` (line 371): Refuses a plan that was changed or made elsewhere. _Answers:_ FRONTIER_ADMITTED_PLAN_PROVENANCE_VALID. _Reason codes and errors:_ process-bound-admitted-frontier-plan-required, frontier-plan-and-digest-required, frontier-plan-digest-mutation-detected, frontier-plan-object-mutation-detected, frontier-plan-admission-binding-mutation-detected.
 - Inner helpers: `text`, `timestamp`, `sha256`, `zeroEffects`, `envelope`, `failure`, `cognitiveKey`, `revisionKey`, `profileIdentity`, `benchmarkIdentity`, `callabilityIdentity`, `sameProbeObservation`.
 
 ## [`src/frontier-cognitive-fabric.mjs`](../../src/frontier-cognitive-fabric.mjs)
@@ -122,9 +122,9 @@ _719 lines · runs in the server or worker · tested by frontier-cognitive-fabri
 - `FRONTIER_COGNITIVE_PLAN_SCHEMA` (line 11) = "uberbond.frontier-cognitive-plan.v1".
 - `FRONTIER_COGNITIVE_RECEIPT_SCHEMA` (line 12) = "uberbond.frontier-cognitive-receipt.v1".
 - `FRONTIER_REASONING_TIERS` (line 13) is a list: FRONTIER_MAX, COUNCIL_MAX.
-- `validateFrontierPlanMemberOrigin(member)` (line 434): Checks frontier plan member origin. _Answers:_ FRONTIER_PLAN_MEMBER_ORIGIN_VALID. _Reason codes and errors:_ canonical-untampered-frontier-plan-member-required. _Uses:_ validateQualityInvariantAttestation.
-- `compileFrontierCognitivePlan({ task, profiles, callability, callabilityProvenance, benchmarks, contextArtifacts, minimumEvidenceConfidence, evidenceMaxAgeMs, callabilityMaxAgeMs,…)` (line 450): Builds frontier cognitive plan. _Answers:_ FRONTIER_PLAN_READY, COUNCIL_PLAN_READY, SINGLE_FRONTIER, COUNCIL_MAX. _Reason codes and errors:_ valid-current-time-required, bounded-frontier-policy-parameters-required, bounded-profile-list-required, council-minimum-cardinality-unavailable, council-provider-diversity-unavailable, independent-adjudicator-unavailable, mission-task-objective-required (+18 more). _Uses:_ validateFrontierCallabilityProbeReceipt, qualityInvariantAttestation, validateAbsoluteFrontierQualityPolicy.
-- `buildFrontierCognitiveReceipt({ planResult, executions, contradictions, adjudication, verifierEvidenceRefs, now })` (line 618): Builds frontier cognitive receipt. _Answers:_ FRONTIER_COGNITIVE_RECEIPT_READY, EXTERNAL_EVIDENCE_REQUIRED. _Reason codes and errors:_ verified-frontier-plan-required, frontier-plan-digest-or-schema-mismatch, live-plan-provenance-not-trusted, bounded-executions-required, secret-bearing-contradiction-prohibited, secret-bearing-verifier-ref-prohibited, secret-bearing-adjudication-prohibited (+5 more). _Uses:_ validateQualityInvariantAttestation.
+- `validateFrontierPlanMemberOrigin(member)` (line 434): Refuses a council member that did not come unchanged from the planner. _Answers:_ FRONTIER_PLAN_MEMBER_ORIGIN_VALID. _Reason codes and errors:_ canonical-untampered-frontier-plan-member-required. _Uses:_ validateQualityInvariantAttestation.
+- `compileFrontierCognitivePlan({ task, profiles, callability, callabilityProvenance, benchmarks, contextArtifacts, minimumEvidenceConfidence, evidenceMaxAgeMs, callabilityMaxAgeMs,…)` (line 450): Chooses one strong model or a council from the proven candidates. _Answers:_ FRONTIER_PLAN_READY, COUNCIL_PLAN_READY, SINGLE_FRONTIER, COUNCIL_MAX. _Reason codes and errors:_ valid-current-time-required, bounded-frontier-policy-parameters-required, bounded-profile-list-required, council-minimum-cardinality-unavailable, council-provider-diversity-unavailable, independent-adjudicator-unavailable, mission-task-objective-required (+18 more). _Uses:_ validateFrontierCallabilityProbeReceipt, qualityInvariantAttestation, validateAbsoluteFrontierQualityPolicy.
+- `buildFrontierCognitiveReceipt({ planResult, executions, contradictions, adjudication, verifierEvidenceRefs, now })` (line 618): Records who ran, the disagreements and the judge's decision. _Answers:_ FRONTIER_COGNITIVE_RECEIPT_READY, EXTERNAL_EVIDENCE_REQUIRED. _Reason codes and errors:_ verified-frontier-plan-required, frontier-plan-digest-or-schema-mismatch, live-plan-provenance-not-trusted, bounded-executions-required, secret-bearing-contradiction-prohibited, secret-bearing-verifier-ref-prohibited, secret-bearing-adjudication-prohibited (+5 more). _Uses:_ validateQualityInvariantAttestation.
 - Inner helpers: `clone`, `zeroEffects`, `text`, `list`, `finite`, `integer`, `timestamp`, `sha256`, `benchmarkKey`, `envelope`, `failure`, `evidenceFresh`, `secretFree`, `evidenceClass`, `normalizeReasoningBindings`, `normalizeProfile` (+14 more).
 
 ## [`src/frontier-context-spine.mjs`](../../src/frontier-context-spine.mjs)
@@ -134,9 +134,9 @@ Normalizes context artifacts into typed classes (constitution, contract, state, 
 _139 lines · runs in the server or worker · tested by frontier-context-spine.test.mjs, frontier-parity-autonomy.test.mjs_
 
 - `FRONTIER_CONTEXT_SPINE_VERSION` (line 3) = "uberbond.frontier-context-spine-1.0.1".
-- `normalizeContextArtifact(input)` (line 28): Cleans and checks context artifact. _Answers:_ CONTEXT_ARTIFACT_INVALID, CONTEXT_ARTIFACT_NORMALIZED. _Reason codes and errors:_ recognized-context-artifact-required, complete-context-metadata-required.
-- `buildContextPlan({ taskId, requiredTags, artifacts, tokenBudget })` (line 44): Builds context plan. _Answers:_ CONTEXT_PLAN_INVALID, CONTEXT_BUDGET_EXCEEDED, CONTEXT_PLAN_READY. _Reason codes and errors:_ task-tags-artifacts-and-budget-required, constitution-artifact-required, dependency-would-be-omitted, required-context-exceeds-budget.
-- `assessContextPressure({ usedTokens, tokenBudget, checkpointAvailable })` (line 124): Judges context pressure. _Answers:_ CRITICAL, HIGH, CHECKPOINT_AND_RETRIEVE_MINIMUM_NEXT_CONTEXT, CREATE_CHECKPOINT_BEFORE_CONTINUING, PRUNE_OPTIONAL_CONTEXT_AND_PREPARE_CHECKPOINT. _Reason codes and errors:_ valid-context-pressure-inputs-required.
+- `normalizeContextArtifact(input)` (line 28): Checks one piece of context and its size, kind and priority. _Answers:_ CONTEXT_ARTIFACT_INVALID, CONTEXT_ARTIFACT_NORMALIZED. _Reason codes and errors:_ recognized-context-artifact-required, complete-context-metadata-required.
+- `buildContextPlan({ taskId, requiredTags, artifacts, tokenBudget })` (line 44): Picks the pieces a task needs within a token budget. _Answers:_ CONTEXT_PLAN_INVALID, CONTEXT_BUDGET_EXCEEDED, CONTEXT_PLAN_READY. _Reason codes and errors:_ task-tags-artifacts-and-budget-required, constitution-artifact-required, dependency-would-be-omitted, required-context-exceeds-budget.
+- `assessContextPressure({ usedTokens, tokenBudget, checkpointAvailable })` (line 124): Says how full the context is and what to do next. _Answers:_ CRITICAL, HIGH, CHECKPOINT_AND_RETRIEVE_MINIMUM_NEXT_CONTEXT, CREATE_CHECKPOINT_BEFORE_CONTINUING, PRUNE_OPTIONAL_CONTEXT_AND_PREPARE_CHECKPOINT. _Reason codes and errors:_ valid-context-pressure-inputs-required.
 - Inner helpers: `text`, `list`, `safeInt`, `envelope`.
 
 ## [`src/frontier-council-runtime.mjs`](../../src/frontier-council-runtime.mjs)
@@ -146,7 +146,7 @@ Runs a three-phase council: independent answers, identity-blind cross-critique, 
 _249 lines · runs from a command · tested by frontier-council-identity-blind.test.mjs_
 
 - `FRONTIER_COUNCIL_RUNTIME_VERSION` (line 9) = "uberbond.frontier-council-runtime-1.3.0".
-- `executeFrontierCouncil({ planResult, callability, modelExecutorFactory, maxTokens, costCeilingCents, clock, now })` (line 70): Runs frontier council. _Answers:_ COUNCIL_DEGRADED, FRONTIER_COUNCIL_EXECUTION_COMPLETE, EVIDENCE_WEIGHTED. _Reason codes and errors:_ verified-council-plan-required, absolute-frontier-degraded-council-prohibited, bounded-responders-and-adjudicator-required, independent-adjudicator-required, bounded-shared-council-budget-required, shared-council-budget-exceeded-after-independent-phase, independent-response-packet-invalid (+5 more). _Uses:_ buildFrontierCognitiveReceipt, validateAdmittedFrontierPlan, validateQualityInvariantAttestation.
+- `executeFrontierCouncil({ planResult, callability, modelExecutorFactory, maxTokens, costCeilingCents, clock, now })` (line 70): Runs independent answers, anonymous critiques and a separate judge under one budget. _Answers:_ COUNCIL_DEGRADED, FRONTIER_COUNCIL_EXECUTION_COMPLETE, EVIDENCE_WEIGHTED. _Reason codes and errors:_ verified-council-plan-required, absolute-frontier-degraded-council-prohibited, bounded-responders-and-adjudicator-required, independent-adjudicator-required, bounded-shared-council-budget-required, shared-council-budget-exceeded-after-independent-phase, independent-response-packet-invalid (+5 more). _Uses:_ buildFrontierCognitiveReceipt, validateAdmittedFrontierPlan, validateQualityInvariantAttestation.
 - Inner helpers: `zeroEffects`, `envelope`, `failure`, `digest`, `integer`, `safeText`, `callabilityMap`, `phaseTask`, `executeMember`, `parseObject`, `boundedStringList`, `sumCost`, `uniqueStrings`, `blindPacket`.
 
 ## [`src/frontier-intelligence-foundry.mjs`](../../src/frontier-intelligence-foundry.mjs)
@@ -160,12 +160,12 @@ _210 lines · runs from a command · tested by frontier-intelligence-1000-canary
 - `FRONTIER_ACTIVE_CORTEX_MAX` (line 5) = 64.
 - `FRONTIER_SOURCE_CLASSES` (line 7) is a list: OFFICIAL_DOC, SYSTEM_CARD, FIRST_PARTY_RESEARCH, PAPER, AUTHOR_CODE, PUBLIC_GITHUB_ARTIFACT, PUBLIC_MODEL_RUN, PUBLIC_DEMO, PATENT, BENCHMARK, ENGINEERING_BLOG, OTHER_PUBLIC_EVIDENCE.
 - `FRONTIER_PROVENANCE_TIERS` (line 13) is a table: P0, P1, P2, P3, P4, PX.
-- `classifyFrontierSourcePolicy(input)` (line 27): Sorts into a class: frontier source policy. _Answers:_ DENY, REVIEW, ALLOW_EVIDENCE, DISCOVERY_RIGHTS_NE_REPRODUCTION_RIGHTS_NE_EXECUTION_RIGHTS.
-- `normalizeFrontierIntelligenceRecord(input)` (line 52): Cleans and checks frontier intelligence record. _Answers:_ DENY, FRONTIER_RECORD_REJECTED, FRONTIER_RECORD_NORMALIZED.
-- `extractFrontierMechanismAtoms(record)` (line 102): Extracts frontier mechanism atoms. _Answers:_ FRONTIER_MECHANISM_ATOMS_EXTRACTED, FRONTIER_MECHANISM_REQUIRES_ATOMIZATION.
-- `scoreFrontierDiscovery(record, evidence)` (line 129): Scores frontier discovery.
-- `buildFrontierMillionTournament({ records, evidenceById, target })` (line 141): Builds frontier million tournament. _Answers:_ FRONTIER_FINAL_MILLION_OBSERVED, FRONTIER_FINAL_MILLION_INCOMPLETE.
-- `compileFrontierReproductionExperiment(record, { baselineCapabilityId, mutationOperators })` (line 170): Builds frontier reproduction experiment. _Answers:_ FRONTIER_REPRODUCTION_EXPERIMENT_COMPILED, CURRENT_UBERBOND_BASELINE, INDEPENDENT_DONOR_MECHANISM_REPRODUCTION, UBERBOND_NATIVE_HYBRID_MUTATION.
+- `classifyFrontierSourcePolicy(input)` (line 27): Decides whether a research source may be used as evidence or reused. _Answers:_ DENY, REVIEW, ALLOW_EVIDENCE, DISCOVERY_RIGHTS_NE_REPRODUCTION_RIGHTS_NE_EXECUTION_RIGHTS.
+- `normalizeFrontierIntelligenceRecord(input)` (line 52): Turns one public finding into a checked record with its source. _Answers:_ DENY, FRONTIER_RECORD_REJECTED, FRONTIER_RECORD_NORMALIZED.
+- `extractFrontierMechanismAtoms(record)` (line 102): Splits a finding into small named mechanisms. _Answers:_ FRONTIER_MECHANISM_ATOMS_EXTRACTED, FRONTIER_MECHANISM_REQUIRES_ATOMIZATION.
+- `scoreFrontierDiscovery(record, evidence)` (line 129): Scores a finding from typed marks for usefulness, novelty and reproducibility.
+- `buildFrontierMillionTournament({ records, evidenceById, target })` (line 141): Removes duplicates and ranks findings up to a target count. _Answers:_ FRONTIER_FINAL_MILLION_OBSERVED, FRONTIER_FINAL_MILLION_INCOMPLETE.
+- `compileFrontierReproductionExperiment(record, { baselineCapabilityId, mutationOperators })` (line 170): Writes a test plan to reproduce one finding. _Answers:_ FRONTIER_REPRODUCTION_EXPERIMENT_COMPILED, CURRENT_UBERBOND_BASELINE, INDEPENDENT_DONOR_MECHANISM_REPRODUCTION, UBERBOND_NATIVE_HYBRID_MUTATION.
 - `observableChatAssistantMechanismMap()` (line 192): Observable chat assistant mechanism map (18 lines, pure calculation).
 - Inner helpers: `digest`, `text`, `clamp`, `list`.
 
@@ -177,13 +177,13 @@ _421 lines · nothing starts it yet · tested by frontier-intelligence-vm.test.m
 
 - `FRONTIER_INTELLIGENCE_VM_VERSION` (line 5) = "uberbond.frontier-intelligence-vm.v1".
 - `QUALITY_TYPES` (line 7) is a list: Q_EXACT, Q_CERTIFIED_BOUNDED, Q_FRONTIER, Q_MULTI_FRONTIER, Q_REALITY_SETTLED, Q_UNKNOWN.
-- `compileCognitiveIR({ programId, taskClass, nodes })` (line 123): Builds cognitive ir. _Answers:_ COGNITIVE_IR_COMPILED, COGNITIVE_IR_REFUSED. _Reason codes and errors:_ program-id-required, task-class-required, at-least-one-node-required, dependency-cycle-forbidden.
+- `compileCognitiveIR({ programId, taskClass, nodes })` (line 123): Turns a task into a checked list of typed steps. _Answers:_ COGNITIVE_IR_COMPILED, COGNITIVE_IR_REFUSED. _Reason codes and errors:_ program-id-required, task-class-required, at-least-one-node-required, dependency-cycle-forbidden.
 - `authoritySatisfies(requiredQualityType, backend)` (line 168): Authority satisfies (9 lines, pure calculation).
-- `planQualityTypedExecution({ program, certifiedNodeIds, exactReusableNodeIds, realityRequiredNodeIds })` (line 178): Plans quality typed execution. _Answers:_ QUALITY_TYPED_EXECUTION_PLAN_READY, MULTI_FRONTIER, BACKEND_AUTHORITY_MUST_MEET_OR_EXCEED_REQUIRED_QUALITY_TYPE, COGNITIVE_EXECUTION_REFUSED. _Reason codes and errors:_ compiled-program-required, reality-settlement-required, unknown-pages-upward, exact-identity-reuse, bounded-zero-loss-certified, bounded-node-not-yet-certified, frontier-required (+3 more).
-- `findCommonSemanticSubexpressions({ program })` (line 265): Finds common semantic subexpressions. _Answers:_ COMMON_SEMANTIC_SUBEXPRESSIONS_FOUND, NO_COMMON_SEMANTIC_SUBEXPRESSIONS, PLAN_ONLY, COGNITIVE_CSE_REFUSED. _Reason codes and errors:_ compiled-program-required.
-- `enforceQualityEscrow({ availableCents, requiredFallbackCents, speculativeSpendCents })` (line 307): _Answers:_ SPECULATION_ALLOWED_WITH_FALLBACK_ESCROW, SPECULATION_BLOCKED_PROTECT_CROWN_ESCROW, QUALITY_ESCROW_REFUSED. _Reason codes and errors:_ nonnegative-integer-cent-values-required.
-- `compileFrontierResidual({ executionPlan, resolvedNodeIds })` (line 333): Builds frontier residual. _Answers:_ FRONTIER_CROWN, FRONTIER_RESIDUAL_READY, NO_FRONTIER_RESIDUAL, BUY_FRONTIER_COGNITION_ONLY_FOR_UNRESOLVED_FRONTIER_TYPED_NODES, FRONTIER_RESIDUAL_REFUSED. _Reason codes and errors:_ quality-typed-execution-plan-required.
-- `createProofCarryingCognitionPacket({ resultDigest, programDigest, qualityType, backendIdentities, evidenceRefs, tests, counterexamples, applicabilityDomain, invalidators, costReceiptRe…)` (line 369): Creates proof carrying cognition packet. _Answers:_ PROOF_CARRYING_COGNITION_PACKET_READY, PROOF_CARRYING_COGNITION_REFUSED. _Reason codes and errors:_ result-digest-required, program-digest-required, valid-quality-type-required, applicability-domain-required, cost-receipt-ref-required, backend-identities-required.
+- `planQualityTypedExecution({ program, certifiedNodeIds, exactReusableNodeIds, realityRequiredNodeIds })` (line 178): Gives each step a backend strong enough for its quality type. _Answers:_ QUALITY_TYPED_EXECUTION_PLAN_READY, MULTI_FRONTIER, BACKEND_AUTHORITY_MUST_MEET_OR_EXCEED_REQUIRED_QUALITY_TYPE, COGNITIVE_EXECUTION_REFUSED. _Reason codes and errors:_ compiled-program-required, reality-settlement-required, unknown-pages-upward, exact-identity-reuse, bounded-zero-loss-certified, bounded-node-not-yet-certified, frontier-required (+3 more).
+- `findCommonSemanticSubexpressions({ program })` (line 265): Finds steps that ask the same thing so it is computed once. _Answers:_ COMMON_SEMANTIC_SUBEXPRESSIONS_FOUND, NO_COMMON_SEMANTIC_SUBEXPRESSIONS, PLAN_ONLY, COGNITIVE_CSE_REFUSED. _Reason codes and errors:_ compiled-program-required.
+- `enforceQualityEscrow({ availableCents, requiredFallbackCents, speculativeSpendCents })` (line 307): Blocks trial spending that would eat the money kept for the strong fallback. _Answers:_ SPECULATION_ALLOWED_WITH_FALLBACK_ESCROW, SPECULATION_BLOCKED_PROTECT_CROWN_ESCROW, QUALITY_ESCROW_REFUSED. _Reason codes and errors:_ nonnegative-integer-cent-values-required.
+- `compileFrontierResidual({ executionPlan, resolvedNodeIds })` (line 333): Lists the steps still open that need a strong model. _Answers:_ FRONTIER_CROWN, FRONTIER_RESIDUAL_READY, NO_FRONTIER_RESIDUAL, BUY_FRONTIER_COGNITION_ONLY_FOR_UNRESOLVED_FRONTIER_TYPED_NODES, FRONTIER_RESIDUAL_REFUSED. _Reason codes and errors:_ quality-typed-execution-plan-required.
+- `createProofCarryingCognitionPacket({ resultDigest, programDigest, qualityType, backendIdentities, evidenceRefs, tests, counterexamples, applicabilityDomain, invalidators, costReceiptRe…)` (line 369): Stores a result with its evidence, tests and limits. _Answers:_ PROOF_CARRYING_COGNITION_PACKET_READY, PROOF_CARRYING_COGNITION_REFUSED. _Reason codes and errors:_ result-digest-required, program-digest-required, valid-quality-type-required, applicability-domain-required, cost-receipt-ref-required, backend-identities-required.
 - Inner helpers: `ZERO_EFFECTS`, `text`, `digest`, `unique`, `sha256`, `envelope`, `fail`, `normalizeNode`, `detectCycle`.
 
 ## [`src/frontier-learning-autopilot.mjs`](../../src/frontier-learning-autopilot.mjs)
@@ -193,9 +193,9 @@ Normalizes approved observations and builds a mechanism learning queue and per-t
 _20 lines · runs in the server or worker · tested by frontier-learning.test.mjs_
 
 - `FRONTIER_LEARNING_AUTOPILOT_VERSION` (line 1) = "uberbond.frontier-learning-autopilot.v1".
-- `normalizeApprovedObservation(input)` (line 5): Cleans and checks approved observation. _Gives back:_ ok, reasons, sourceRef, sourceKind, rightsState, mechanismAtoms, observations, evidenceRefs, novelty (+7 more).
-- `buildMechanismLearningQueue(observations)` (line 14): Builds mechanism learning queue. _Answers:_ MECHANISM_HYPOTHESIS, HYPOTHESIS_NOT_CAPABILITY.
-- `planFrontierLearningTick({ observations, maxInvestigations })` (line 19): Plans frontier learning tick. _Answers:_ FRONTIER_LEARNING_TICK_READY, CAPABILITY_GENOME_LAB, FRONTIER_CAPABILITY_FUSION.
+- `normalizeApprovedObservation(input)` (line 5): Accepts an observation only with policy approval, source, rights and mechanisms. _Gives back:_ ok, reasons, sourceRef, sourceKind, rightsState, mechanismAtoms, observations, evidenceRefs, novelty (+7 more).
+- `buildMechanismLearningQueue(observations)` (line 14): Groups observations by mechanism and ranks what to study. _Answers:_ MECHANISM_HYPOTHESIS, HYPOTHESIS_NOT_CAPABILITY.
+- `planFrontierLearningTick({ observations, maxInvestigations })` (line 19): Takes the top few items of that queue. _Answers:_ FRONTIER_LEARNING_TICK_READY, CAPABILITY_GENOME_LAB, FRONTIER_CAPABILITY_FUSION.
 - Inner helpers: `text`, `num`, `clamp`.
 
 ## [`src/frontier-learning-job-handler.mjs`](../../src/frontier-learning-job-handler.mjs)
@@ -205,7 +205,7 @@ Job handler that adapts Gamechanger receipts and runs a frontier learning cycle.
 _77 lines · runs in the server or worker · tested by frontier-learning-job.test.mjs_
 
 - `FRONTIER_LEARNING_JOB_HANDLER_VERSION` (line 6) = "uberbond.frontier-learning-job-handler.v1".
-- `runFrontierLearningJob({ root, inputPath, outputPath, maxInvestigations, now, readJsonImpl, writeJsonImpl })` (line 18): Runs frontier learning job. _Answers:_ FRONTIER_LEARNING_NO_INPUT, FRONTIER_LEARNING_INPUT_REFUSED, FRONTIER_LEARNING_RECEIPT_WRITTEN, DISCOVERY_FINGERPRINTS_ARE_NOT_CAPABILITY_ATOMS. _Uses:_ adaptGamechangerReceipt, runFrontierLearningCycle.
+- `runFrontierLearningJob({ root, inputPath, outputPath, maxInvestigations, now, readJsonImpl, writeJsonImpl })` (line 18): Reads the latest Gamechanger file and writes a study queue. _Answers:_ FRONTIER_LEARNING_NO_INPUT, FRONTIER_LEARNING_INPUT_REFUSED, FRONTIER_LEARNING_RECEIPT_WRITTEN, DISCOVERY_FINGERPRINTS_ARE_NOT_CAPABILITY_ATOMS. _Uses:_ adaptGamechangerReceipt, runFrontierLearningCycle.
 - Inner helpers: `readJson`, `writeJson`.
 
 ## [`src/frontier-learning-runtime.mjs`](../../src/frontier-learning-runtime.mjs)
@@ -216,8 +216,8 @@ _9 lines · runs in the server or worker · tested by frontier-learning.test.mjs
 
 - `FRONTIER_LEARNING_RUNTIME_VERSION` (line 3) = "uberbond.frontier-learning-runtime.v1".
 - `HIGH_SIGNAL_SURFACES` (line 4) is a list of 14.
-- `buildFrontierLearningRuntimePlan({ maxInvestigations })` (line 7): Builds frontier learning runtime plan. _Answers:_ FRONTIER_LEARNING_RUNTIME_PLAN_READY, ALWAYS_ON_SENSORIUM_PLUS_POLICY_GATE, ON_POLICY_CLEARED_BATCH_OR_5_MINUTE_SWEEP. _Uses:_ buildAlwaysOnSensoriumPlan.
-- `runFrontierLearningCycle({ observations, maxInvestigations })` (line 8): Runs frontier learning cycle. _Answers:_ FRONTIER_LEARNING_CYCLE_COMPLETE. _Uses:_ planFrontierLearningTick.
+- `buildFrontierLearningRuntimePlan({ maxInvestigations })` (line 7): Describes the sensing surfaces and limits without running them. _Answers:_ FRONTIER_LEARNING_RUNTIME_PLAN_READY, ALWAYS_ON_SENSORIUM_PLUS_POLICY_GATE, ON_POLICY_CLEARED_BATCH_OR_5_MINUTE_SWEEP. _Uses:_ buildAlwaysOnSensoriumPlan.
+- `runFrontierLearningCycle({ observations, maxInvestigations })` (line 8): Runs one study-queue pass over given observations. _Answers:_ FRONTIER_LEARNING_CYCLE_COMPLETE. _Uses:_ planFrontierLearningTick.
 
 ## [`src/frontier-loop-proof.mjs`](../../src/frontier-loop-proof.mjs)
 
@@ -226,7 +226,7 @@ Defines frontier loop stages and verifies a frontier loop passed through all sta
 _42 lines · nothing starts it yet · tested by night-frontier-proof.test.mjs_
 
 - `FRONTIER_LOOP_STAGES` (line 1) is a list: WORLD_SENSING, MECHANISM_EXTRACTION, NOVELTY_ANALYSIS, THINKER_SWARM, HYPOTHESIS_FORMATION, BENCHMARK_OR_EXPERIMENT, REALITY_JUDGE, LEARNING.
-- `verifyFrontierLoop(stages)` (line 23): Checks frontier loop. _Answers:_ FRONTIER_LOOP_EVIDENCED, FRONTIER_LOOP_INCOMPLETE. _Reason codes and errors:_ complete-loop-required.
+- `verifyFrontierLoop(stages)` (line 23): Checks that every stage of the loop is present, in order, with time and evidence. _Answers:_ FRONTIER_LOOP_EVIDENCED, FRONTIER_LOOP_INCOMPLETE. _Reason codes and errors:_ complete-loop-required.
 - Inner helpers: `clean`, `validTime`.
 
 ## [`src/frontier-mechanism-catalog.mjs`](../../src/frontier-mechanism-catalog.mjs)
@@ -236,9 +236,9 @@ Seed catalog of frontier mechanisms (specialist fan-out, deferred tool loading, 
 _105 lines · nothing starts it yet · tested by frontier-mechanism-catalog.test.mjs_
 
 - `FRONTIER_MECHANISM_CATALOG_VERSION` (line 3) = "uberbond.frontier-mechanism-catalog.v1".
-- `frontierMechanismSeeds()` (line 79): _Reason codes and errors:_ invalid frontier mechanism seed:. _Uses:_ normalizeFrontierIntelligenceRecord.
-- `frontierMechanismExperimentBacklog()` (line 89): _Uses:_ compileFrontierReproductionExperiment.
-- `frontierMechanismCoverage()` (line 93): _Answers:_ SEED_HYPOTHESES_NOT_BENCHMARKED.
+- `frontierMechanismSeeds()` (line 79): Returns a fixed list of public techniques to try. _Reason codes and errors:_ invalid frontier mechanism seed:. _Uses:_ normalizeFrontierIntelligenceRecord.
+- `frontierMechanismExperimentBacklog()` (line 89): Makes a test plan for each seed. _Uses:_ compileFrontierReproductionExperiment.
+- `frontierMechanismCoverage()` (line 93): Counts the seeds and families and says none is benchmarked. _Answers:_ SEED_HYPOTHESES_NOT_BENCHMARKED.
 
 ## [`src/frontier-model-admission-proof.mjs`](../../src/frontier-model-admission-proof.mjs)
 
@@ -246,7 +246,7 @@ Verifies a frontier model admission proof. **For:** Gate model admission to fron
 
 _78 lines · nothing starts it yet · tested by night-frontier-model-admission-proof.test.mjs_
 
-- `verifyFrontierModelAdmission(input, { now })` (line 19): Checks frontier model admission. _Answers:_ MODEL_ADMISSION_EVIDENCED, MODEL_ADMISSION_BLOCKED, ELIGIBLE_FOR_INTEGRATION_REVIEW. _Reason codes and errors:_ provider-identity-required, exact-model-revision-required, provenance-evidence-required, license-decision-required, explicit-permission-eligibility-required, security-clean-evidence-required, runtime-evidence-required (+9 more).
+- `verifyFrontierModelAdmission(input, { now })` (line 19): Refuses a model without exact version, licence, security and benchmark evidence. _Answers:_ MODEL_ADMISSION_EVIDENCED, MODEL_ADMISSION_BLOCKED, ELIGIBLE_FOR_INTEGRATION_REVIEW. _Reason codes and errors:_ provider-identity-required, exact-model-revision-required, provenance-evidence-required, license-decision-required, explicit-permission-eligibility-required, security-clean-evidence-required, runtime-evidence-required (+9 more).
 - Inner helpers: `text`, `finiteNonNegative`, `validTime`.
 
 ## [`src/frontier-model-team.mjs`](../../src/frontier-model-team.mjs)
@@ -257,26 +257,9 @@ _246 lines · runs from a command · tested by apex-frontier-quality-campaign-co
 
 - `FRONTIER_MODEL_TEAM_POLICY_VERSION` (line 4) = "uberbond.frontier-model-team-1.2.0".
 - `FRONTIER_MODEL_CANDIDATE_SCHEMA` (line 5) = "uberbond.frontier-model-candidates.v1".
-- `validateFrontierModelCandidateRegistry(registry)` (line 59): Checks frontier model candidate registry. _Answers:_ FRONTIER_MODEL_CANDIDATE_REGISTRY_INVALID, FRONTIER_MODEL_CANDIDATE_REGISTRY_VALID. _Reason codes and errors:_ candidate-registry-schema-invalid, bounded-candidate-list-required, unique-candidate-id-required, unique-provider-model-identity-required.
-- `frontierRoleCoverage(registry)` (line 108): _Answers:_ FRONTIER_ROLE_PRIOR_COVERAGE_READY.
-- `matchObservedProfilesToCandidates({ registry, profiles })` (line 126): _Answers:_ FRONTIER_PROFILE_CANDIDATE_MATCH_COMPLETE.
-- `compileFrontierModelTeamMission({ objective, featureGenomeDigest, cognitiveGraphDigest, complexity, maxParallel, dataClass })` (line 191): Builds frontier model team mission. _Answers:_ FRONTIER_MODEL_TEAM_MISSION_READY, FRONTIER_MAX, COUNCIL_MAX. _Reason codes and errors:_ objective-required, mechanism_recombination, economic_reality_attack, invalid reasoning tier.
+- `validateFrontierModelCandidateRegistry(registry)` (line 59): Checks the list of candidate models for duplicates and missing fields. _Answers:_ FRONTIER_MODEL_CANDIDATE_REGISTRY_INVALID, FRONTIER_MODEL_CANDIDATE_REGISTRY_VALID. _Reason codes and errors:_ candidate-registry-schema-invalid, bounded-candidate-list-required, unique-candidate-id-required, unique-provider-model-identity-required.
+- `frontierRoleCoverage(registry)` (line 108): Shows which team roles have no candidate. _Answers:_ FRONTIER_ROLE_PRIOR_COVERAGE_READY.
+- `matchObservedProfilesToCandidates({ registry, profiles })` (line 126): Matches observed models to the candidate list. _Answers:_ FRONTIER_PROFILE_CANDIDATE_MATCH_COMPLETE.
+- `compileFrontierModelTeamMission({ objective, featureGenomeDigest, cognitiveGraphDigest, complexity, maxParallel, dataClass })` (line 191): Writes the stages and roles for a team mission without calling anyone. _Answers:_ FRONTIER_MODEL_TEAM_MISSION_READY, FRONTIER_MAX, COUNCIL_MAX. _Reason codes and errors:_ objective-required, mechanism_recombination, economic_reality_attack, invalid reasoning tier.
 - `FRONTIER_MODEL_TEAM_ROLES` (line 245) is worked out when the module loads.
 - Inner helpers: `zeroEffects`, `text`, `integer`, `finite`, `timestamp`, `stable`, `digest`, `fail`, `validateGatewayTransport`, `validateDirectTransport`, `stage`.
-
-## [`src/frontier-operator.mjs`](../../src/frontier-operator.mjs)
-
-Frontier Operator goal contracts with leader/worker/verifier/adversary/judge roles, effort tiers, persistent loops, goal evidence evaluation and mission checkpoints. **For:** Run long-horizon goal missions with roles and checkpoints.
-
-_222 lines · runs from a command · tested by frontier-expansion.test.mjs, frontier-operator.test.mjs_
-
-- `FRONTIER_OPERATOR_VERSION` (line 3) = "uberbond.frontier-operator-1.0.0".
-- `OPERATOR_ROLES` (line 4) is a list: LEADER, WORKER, VERIFIER, ADVERSARY, JUDGE.
-- `EFFORT_TIERS` (line 5) is a list: DETERMINISTIC, LOW, MEDIUM, HIGH, FRONTIER.
-- `normalizeGoalContract(input)` (line 43): Cleans and checks goal contract. _Answers:_ GOAL_INVALID, GOAL_NORMALIZED. _Reason codes and errors:_ goal-id-required, goal-outcome-required, goal-reason-required, bounded-constraints-required, nonempty-bounded-proof-contract-required, recognized-permitted-effects-required, bounded-resource-budget-required (+1 more).
-- `planWorkerLanes({ missionId, lanes })` (line 89): Plans worker lanes. _Answers:_ LANE_PLAN_INVALID, SERIALIZATION_REQUIRED, PARALLELISM_ELIGIBLE. _Reason codes and errors:_ mission-id-and-bounded-lanes-required, valid-unique-lane-contract-required, unknown-lane-dependency.
-- `planPersistentLoop(input)` (line 129): Plans persistent loop. _Answers:_ LOOP_INVALID, LOOP_PLAN_ONLY. _Reason codes and errors:_ bounded-loop-contract-required, recognized-loop-effects-required.
-- `selectEffortTier(input)` (line 149): Picks effort tier. _Gives back:_ ok, effortTier, score. _Reason codes and errors:_ deterministic-solution-available, bounded-effort-signals-required.
-- `evaluateGoalEvidence({ goal, receipts })` (line 160): Judges goal evidence. _Answers:_ GOAL_EVIDENCE_INVALID, FAIL, UNCERTAIN, GOAL_PROVEN, GOAL_NOT_PROVEN. _Reason codes and errors:_ bounded-receipts-required.
-- `buildMissionCheckpoint(input)` (line 194): Builds mission checkpoint. _Answers:_ CHECKPOINT_INVALID, CHECKPOINT_RECORDED. _Reason codes and errors:_ complete-durable-checkpoint-fields-required.
-- Inner helpers: `clone`, `text`, `boundedList`, `finiteNumber`, `iso`, `zeroEffectEnvelope`.

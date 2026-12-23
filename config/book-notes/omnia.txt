@@ -1,0 +1,150 @@
+# src/omnia-v9/authority-transition-ledger.mjs
+verifyAuthorityTransitionChain: Reads all recorded state changes of one authority reservation and recomputes the hash chain. A gap, a changed field or a broken link gives a refusal with a reason.
+proveReservedBefore: Checks that exactly one RESERVED event, with the same tenant, action and approval, exists at or before a given time.
+# src/omnia-v9/authorization-bound-receipt-store.mjs
+OmniaV9AuthorizationBoundReceiptStoreError: The error type this database store throws.
+OmniaV9AuthorizationBoundReceiptStore: Saves the record that ties one send receipt to the ALLOW decision that permitted it, once only.
+_transaction: Runs a function inside one database BEGIN and COMMIT, and rolls back if it throws.
+getByReservation: Reads the saved binding for one send reservation, or nothing.
+# src/omnia-v9/authorization-bound-receipt.mjs
+OmniaV9AuthorizationBindingError: The error type thrown when a receipt cannot be bound to a decision.
+buildAuthorizationBoundExecutionReceipt: Joins the action, an ALLOW decision and the send receipt into one digest. Any decision other than ALLOW, or a mismatch of tenant or key, is refused.
+verifyAuthorizationBoundExecutionReceipt: Rebuilds and compares every field and digest of such a binding and returns ok or the list of errors.
+# src/omnia-v9/integrations/canary-approval.mjs
+issueCanaryApproval: Creates a signed approval that covers only the empty test operation, so it cannot cover sending an email.
+# src/omnia-v9/integrations/canary-receipt-store.mjs
+CanaryReceiptStoreError: The error type of the test receipt store.
+getByReservationId: Reads the saved test receipt for one reservation id.
+# src/omnia-v9/canonical.mjs
+canonicalize: Turns data into one exact text with sorted keys. Infinite numbers, undefined, class objects and loops are refused.
+digestObject: Returns the SHA-256 of that exact text, and can leave out chosen fields such as the signature.
+signDigestHex: Signs a 64 character digest with the private key the caller passes in.
+verifyDigestSignature: Checks a signature with the public key the caller passes in. It does not decide whether that key belongs to the owner.
+# src/omnia-v9/cedar-adapter.mjs
+CedarAdapterError: The error type for problems with the Cedar policy engine, a library that answers allow or deny from written rules.
+assertCedarModule: Checks that the loaded Cedar library has the five functions needed and reports a version.
+cedarRuntimeIdentity: Records which Cedar package and version is running.
+validateCedarPolicy: Parses the schema and rules and runs strict validation. Any error refuses the policy.
+authorizeWithCedar: Asks Cedar whether one actor may execute on one resource. A missing fact, another tenant, an error or anything but allow gives DENY.
+loadCedarWasm: Imports the Cedar library, or says it is not available.
+# src/omnia-v9/constitution.mjs
+ConstitutionBindingError: The error type when the listed rule documents do not match.
+bindConstitution: Checks that each listed rule document has the expected title, version, date and key sentences, then returns their hashes. It does not turn the text into rules.
+# src/omnia-v9/execution-receipt-shadow.mjs
+buildProviderAcceptedReceipt: Builds a receipt saying Gmail accepted the message. It needs a Gmail message id and says delivery is not established.
+buildProviderUncertainReceipt: Builds a receipt saying the result of the send is unknown, with a hash of the error.
+buildReceiptFromDurableReservation: Builds the same receipt later from a stored sent or uncertain reservation and its earlier observation.
+verifyExecutionReceiptShadow: Recomputes the digest and refuses a receipt that claims authority or claims delivery.
+recordExecutionReceiptShadow: Writes a verified receipt to the audit log. A log failure is reported, not thrown.
+projectOutboundExecutionReceipts: Walks all sent and uncertain reservations and logs the missing receipts. No code outside this file calls it.
+# src/omnia-v9/execution-receipt-store.mjs
+OmniaV9ExecutionReceiptStoreError: The error type of the send receipt store.
+OmniaV9ExecutionReceiptStore: Saves one verified receipt for each reservation in the database and refuses a second, different one.
+_transaction: Runs a function inside one database transaction and rolls back on error.
+getByReservation: Reads the receipt saved for one reservation.
+# src/omnia-v9/integrations/external-effect-adapter.mjs
+ExternalEffectAdapterError: The error type for provider adapters.
+prepare: The empty base step that a real adapter must replace: build the request without sending it.
+dispatch: The empty base step that a real adapter must replace: send once.
+reconcile: The empty base step that a real adapter must replace: find out later what the provider did.
+# src/omnia-v9/integrations/external-effect-dispatcher.mjs
+CrashInjected: A fake crash that tests use to stop the send at a chosen point.
+ExternalEffectKillSwitchEngagedError: Thrown when the environment kill switch is engaged, so nothing is sent.
+ExternalEffectFinalAdmissionError: Thrown when the last check did not give an exact, enforced ALLOW.
+dispatchExternalEffect: Records the send, prepares it, requires a final ALLOW bound to the same eight values, then calls the provider once. A thrown error is stored as result uncertain and is never retried here.
+# src/omnia-v9/integrations/external-effect-evidence-store.mjs
+ExternalEffectEvidenceStoreError: The error type of the provider evidence store.
+append: Adds one new evidence row about a send. Rows are only added, never changed.
+listForExecution: Lists all evidence rows of one send.
+findByType: Lists the evidence rows of one send that have one type.
+# src/omnia-v9/integrations/external-effect-execution-store.mjs
+ExternalEffectExecutionStoreError: The error type of the send record store.
+findActiveByBusinessKey: Finds a send that still holds this business key, so the same message is not sent twice.
+isTerminal: Says whether a send status is final.
+# src/omnia-v9/final-admission-shadow.mjs
+buildOutboundShadowContext: Builds a snapshot of one planned email, with hashes of subject and body, marked as not authoritative.
+observeOutboundFinalAdmission: Gives the snapshot to an observer and returns what it said. Its answer never blocks or allows a send.
+# src/omnia-v9/integrations/providers/gmail-effect-adapter.mjs
+GmailEffectAdapterError: The error type of the Gmail adapter.
+gmailArgumentsDigest: Hashes the Gmail request so the final check is bound to the exact message.
+GmailEffectAdapter: Sends through Gmail in three steps with a fixed message id, and later searches for that id. Finding nothing stays uncertain. The running app does not use it.
+# src/institution-cell-compiler.mjs
+compileInstitutionCell: From a list of candidate executors described by the caller, picks the simplest verified one that has all needed skills within cost and time limits.
+# src/omnia-v9/kernel.mjs
+createActionIntent: Builds a checked description of one action: who, what, on what, cost, expiry and a one time key.
+createEvidenceRecord: Builds a record of a piece of evidence with its hash and expiry. It does not check that the claim is true.
+createApproval: Builds an approval with limits and signs it with the signing function the caller supplies.
+verifyEvidence: Checks the form, hash, tenant and dates of evidence and that an external source has a web address.
+verifyApproval: Checks form, dates, revocation and the signature, using the public key that the caller's resolver returns.
+approvalCoversIntent: Checks that the actor, operation, resource, purpose, cost and count of the action are inside the approval.
+admitAction: The main decision. It returns ALLOW, REVIEW or DENY from the action, evidence, approvals and policy supplied by the caller. A missing policy gives DENY and a missing approval gives REVIEW.
+createExecutionReceipt: Builds a record of what was executed and adds a hash of it. It does not sign it.
+verifyExecutionReceipt: Checks the fields and recomputes the hash of a receipt.
+# src/omnia-v9/integrations/metrics.mjs
+buildConfusionMatrix: Counts how often the old gate and OMNIA agreed or disagreed, one row for each reservation.
+buildShadowReliabilityMetrics: Counts how often the observer worked, was missing or failed.
+buildFounderBurdenEstimate: Estimates owner minutes needed from the number of disagreements, at three minutes each.
+summarizeLatencyMs: Gives the 50th, 95th and 99th percentile of a list of times.
+# src/omnia-v9/integrations/null-consequence-adapter.mjs
+NullConsequenceAdapterError: The error type of the do nothing adapter.
+NullConsequenceAdapter: Stands in place of a real action and only records it in memory.
+executionCount: Returns how many times it was called.
+# src/omnia-v9/integrations/null-sink-v2.mjs
+NullSinkV2Error: The error type of the fake provider.
+NullSinkV2Adapter: A fake provider backed by a database table that can act out success, failure, lost replies and contradictions for tests.
+# src/omnia-v9/integrations/outbound-consequence-gate.mjs
+normalizeOutboundEffectPayload: Cleans the seven fields of an email before hashing.
+digestOutboundEffectPayload: Returns the hash of the cleaned email.
+# src/omnia-v9/outbound-shadow.mjs
+buildOutboundShadowArtifacts: Turns a planned email into an OMNIA action and evidence record.
+evaluateOutboundShadow: Runs the kernel on it with a placeholder policy hash and no constitution hash, so it can never allow a send.
+# src/omnia-v9/integrations/owner-review.mjs
+OwnerReviewError: The error type of the owner question packet.
+# src/omnia-v9/persistent-admission.mjs
+persistAndReserveAdmission: Saves the action and proofs, runs the kernel, saves the decision and reserves approval use only on ALLOW.
+# src/omnia-v9/policy-bundle.mjs
+PolicyBundleError: The error type when a policy rule cannot be traced to a rule document.
+buildPolicyBundle: Ties every policy rule to a sentence that really exists in a rule document and returns one policy hash.
+# src/omnia-v9/integrations/providers/postal-effect-adapter.mjs
+PostalEffectAdapterError: The error type of the Postal adapter. Postal is a mail server you run yourself.
+PostalEffectAdapter: Sends one message to a Postal server over HTTPS and later checks the webhook records.
+prepare: Validates sender, one recipient and subject and builds the request with a fixed tag, without sending.
+dispatch: Posts the request once. A clear refusal is rejected; a timeout or server error is uncertain.
+reconcile: Looks up what Postal's own webhooks said about this message.
+postalProviderEffectIdentity: Makes the stable tag for one message from its business key.
+# src/omnia-v9/integrations/providers/postal-sender-evidence-consumer.mjs
+classifyPostalSenderEvidence: Decides whether a Postal domain error report means the sender should be paused.
+# src/omnia-v9/integrations/providers/postal-webhook-evidence.mjs
+normalizePostalWebhookEvent: Turns one Postal webhook into a standard event. Unsigned, broken or unknown ones are set aside.
+deriveCurrentPostalState: Picks the furthest state from all events of one message. Two different provider ids give ambiguous.
+# src/omnia-v9/integrations/providers/postal-webhook-ledger.mjs
+createMemoryPostalWebhookLedger: Keeps Postal events in memory and ignores exact repeats.
+createPostgresPostalWebhookLedger: Keeps the same events in a database table.
+createPostalReconciliationLookup: Answers the adapter's later check from the stored events, one row for each provider message id.
+# src/omnia-v9/pre-effect-authority-reconciler.mjs
+reconcilePreEffectAuthority: After a send, looks for every proof that permission existed before it. A missing piece gives incomplete. No code outside this file calls it.
+# src/omnia-v9/proof-store.mjs
+OmniaV9ProofStoreError: The error type of the proof database.
+OmniaV9ProofStore: Stores actions, approvals, evidence and decisions, and counts how much of each approval is used.
+_transaction: Runs a function inside one database transaction.
+putObject: Saves one proof object under its recomputed hash and never changes it. It does not check approval signatures.
+revoke: Marks an existing object of the same tenant as cancelled.
+isRevoked: Says whether an object was cancelled.
+getApprovalUsage: Reads how many uses and how much money an approval has spent.
+reserveAuthority: Checks signature, cancellation and limits and reserves one use before an action.
+_denyReservation: Records a refused reservation with its reason.
+finalizeAuthorityReservation: Closes a reservation as committed, uncertain or released. Released gives the use and money back.
+# src/omnia-v9/integrations/reality-shadow-cedar.mjs
+classifyRealCedarFailure: Sorts a Cedar failure into incomplete setup or error.
+# src/recursive-revocation-graph.mjs
+compileDelegationGraph: Checks a tree of permissions: a child may not get more actions or live longer than its parent, and loops are refused.
+revokeDelegationSubtree: Returns a new copy where one permission and everything under it is cancelled.
+delegationEffective: Says whether one permission is still valid at a time.
+# src/robust-minimax-strategy.mjs
+selectMinimaxRegretStrategy: From outcome ranges typed by the caller, picks the strategy whose worst possible regret is smallest.
+# src/omnia-v9/schema.mjs
+validateClosedRecord: Checks a record against a field list and refuses any unknown field.
+# src/omnia-v9/integrations/shadow-approval.mjs
+ShadowApprovalError: The error type of the observation only approvals.
+# src/v7-frontier-state.mjs
+buildMissionDag: Turns a list of open gaps into tasks, marking which wait for another task and which wait for something outside.

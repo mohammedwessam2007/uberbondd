@@ -1,0 +1,200 @@
+# src/discovery.mjs
+> Finds businesses that have a website in OpenStreetMap, inside a small map box and a list of 13 business types. It returns company, website, city and the source record, and nothing about contacts.
+normalizeCategories: Checks the list of business types against the 13 allowed ones (clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real estate). It throws on an unknown type or an empty list.
+buildOverpassQuery: Writes the map query text. The box is limited to 5 degrees per side and the time limit is held between 5 and 60 seconds.
+parseOverpassElements: Turns map records into prospects. It drops records with no name or no web address, ignores non-web links such as tel:, and keeps one record for each domain.
+discoverBusinesses: Sends the query to the map service through the throttle, parses the answer, and cuts the list to the daily cap. It does not import anything.
+
+# src/overpass-throttle.mjs
+> Politeness rules for the OpenStreetMap service: one request at a time per endpoint, a pause between requests, and bounded retries.
+fetchOverpassWithPolicy: Sends one request. It waits at least the minimum interval, retries on 406, 429, 502, 503 and 504 (honouring Retry-After up to 2 minutes), and gives up after at most 5 attempts.
+
+# src/discovery-runner.mjs
+> Runs one discovery job and records it in the store, including failures.
+DiscoveryRunner: Holds the store and the settings. It exists so the server and the worker share one job path.
+run: Needs an approved campaign and a map box. In dry run it only previews. Otherwise it reserves part of the daily cap, discovers, and imports the result as new prospects. The run record keeps counts and any error.
+
+# src/prospect-import.mjs
+> Turns rows from a file, a provider or the map into prospect records, with one contact and one piece of evidence at most.
+normalizeImportedContact: Reads one email and its source, status and time from many possible column names. An invalid email is dropped with a warning. An unknown source becomes owner_import and an unknown status becomes unknown.
+normalizeImportedEvidence: Keeps a finding only when it has an https link, a title and an excerpt of 8 or more characters. It always sets safeForOutreach to false.
+validateProspect: Requires a company name and a website. Cuts every field to a fixed length and attaches the contact, the evidence and any warnings.
+importProspects: Adds each valid row as a queued prospect. A row with the same domain as an existing one is skipped as a duplicate. At most max(100, 10 times the batch size) rows are read.
+
+# src/contacts.mjs
+> Chooses which email address to use for a prospect, from addresses found on the crawled site and optionally from Hunter.
+discoverContacts: Keeps only addresses on the prospect's own domain that appeared on its pages. It adds Hunter results when a key is given. It ranks general inboxes (info, contact and similar) at 35 and others at 60, adds 25 for an owner-type job title, and sets system names such as noreply, privacy, abuse and webmaster to 0.
+
+# src/contact-verification-trust.mjs
+> Decides which email check results the system will believe.
+isTrustedContactVerification: Trusts a Hunter result only if its signature, made with the admin token, matches. Trusts a ClearBounce result only if it is identical to one saved observation file in artifacts/outreach and a screenshot file exists. Everything else is not trusted.
+
+# src/recipient-address-classifier.mjs
+> Types an address as company inbox, named person, personal mailbox, system address, ambiguous or guessed, using the source page and not only the first word.
+classifyRecipientInbox: Checks in order: invalid, system, free mail, guessed or private source, missing page link or time or excerpt, source not official, domain not the company's, a named person beside the address, role prefix. Only the company inbox and the named person count as usable contacts.
+
+# src/prospect-evidence-reconciliation.mjs
+> Compares what different sources say about a person, a field or an email route, and lowers the grade of weak sources.
+normalizePersonCandidate: Cleans a person record. The evidence class cannot be stronger than the source allows, so a search result cannot be marked as first-party.
+normalizeEnrichmentObservation: Cleans one observed field value with its source, class, confidence, time and cost. It applies the same class limit.
+reconcileFieldObservations: For one field, drops expired values, then compares the direct ones. Different direct values give CONFLICT with no preferred value. Otherwise it picks by source weight, confidence and time.
+normalizeContactVerification: Cleans one email check result. The state must be one of eight known states. The default confidence is 0.9 for VALID or INVALID and 0.5 otherwise.
+evaluateContactRoute: Gives an email route one status. Suppression, a past SUPPRESSED check, or a complaint flag blocks it for good. Then it needs a check under 30 days old from a licensed or first-party source that passes the trust test. Only then is it VERIFIED_ROUTE.
+buildProspectEvidenceBundle: Puts people, reconciled fields and route decisions into one record with counts of conflicts, verified routes, blocked routes and routes needing review.
+
+# src/prospect-contact-history.mjs
+> Looks in seven stored lists for any earlier contact with this address or its domain, and stops the send if any is found or any list cannot be read.
+checkContactHistory: Reads the seven lists (suppressions, prospects, reservations, outbound events, replies, messages, provider events) and compiles the result. A failed read is CHECK_FAILED and never counts as empty.
+signContactHistoryReceipt: Adds a keyed signature to a result so a stored or pasted receipt cannot be forged. The key needs at least 16 characters.
+
+# src/prospect-qualification-gate.mjs
+> Applies contact, person and conflict rules on top of a score.
+evaluateProspectQualification: Blocks the prospect when no email route is verified, when the route is blocked or needs review, when evidence conflicts, or when an exact person is required and missing. With no blocks the tier is COMMERCIAL_HANDOFF_READY.
+
+# src/prospect-qualification-pipeline.mjs
+> Joins the scorer and the gate into one answer. The gate can only narrow the result.
+qualifyProspect: A prospect is eligible only if the scorer says eligible and the gate has no blocks. No gate setting can turn a rejected prospect into an eligible one.
+
+# src/prospect-enrichment-planner.mjs
+> Ranks the places that could fill a missing field. It never calls any of them.
+normalizeEnrichmentProviderDescriptor: Cleans a description of one source. A paid source needs a price source and a date. An outside API needs to be configured and have confirmed terms.
+planEnrichmentWaterfall: For each wanted field, skips work if good evidence exists, then orders free local sources before at most 3 outside sources by a utility score (evidence tier, quality, past success, minus cost and delay).
+
+# src/prospect-enrichment-budget-gate.mjs
+> Decides whether a paid step may even be planned.
+evaluateEnrichmentBudgetGate: Paid planning is off by default. When on, it needs a named budget source, a budget for the field and a total. A step with unknown or zero cost is skipped. Steps are picked in order while they fit.
+
+# src/enrichment-cost-tier-composer.mjs
+> Adds the rule that free public evidence must be used up before any licensed provider.
+composeCostTieredEnrichmentPlan: A paid provider is allowed into the plan only when a dated receipt says the cheaper tiers are exhausted. A fresh cache entry must be used first. Its best result is a plan, never a call.
+
+# src/cost-aware-public-evidence-tier.mjs
+> Orders evidence sources from cheapest to dearest: cache, DNS, official registry, public web page, browser, licensed API, model guess.
+compileEvidenceAcquisitionPlan: Blocks a source that lacks a configured state, a purpose, a terms reference or a robots decision. Refuses requests that hold secrets or ask to bypass CAPTCHA. A browser step needs proof that plain HTTP was not enough.
+compileEvidenceCacheEntry: Builds a cache row with a 64-character content hash, source policy reference, time and expiry.
+createPublicEvidenceCacheRepository: Reads and writes the public_evidence_cache table in Postgres.
+
+# src/prospect-identity-ledger.mjs
+> Makes a stable identity from domain, phone and email, and a one-contact-per-day guard key.
+deriveProspectIdentity: Normalizes the domain, phone and email and hashes each. The domain is the primary key when there is one.
+deriveOutboundDailyGuard: Hashes identity, contact, channel, offer, campaign and day into one key, so the same contact cannot be reserved twice for the same offer on the same day.
+
+# src/prospect-identity-repository.mjs
+> Saves those identities and guard keys in Postgres tables.
+registerProspectIdentity: In one transaction it inserts each key, and rolls back and reports DUPLICATE_IDENTITY if any key already belongs to another prospect.
+reserveOutboundDailyGuard: Inserts the guard key. If it already exists, the answer is DUPLICATE_OUTBOUND_GUARD.
+
+# src/company-registry-adapter.mjs
+> A common shape for official company registers, with a cache and a request limiter.
+registryResult: Builds one standard answer with status, the matched record, evidence and zero external effects.
+
+# src/companies-house-adapter.mjs
+> The only register wired in: UK Companies House, which needs a free key.
+createCompaniesHouseAdapter: Searches or looks up a UK company. It keeps under 550 requests per 5 minutes, never follows redirects, and returns CREDENTIAL_MISSING without a key. Only final answers are cached.
+
+# src/corporate-legal-form-verifier.mjs
+> Decides whether a recipient is a verified company, which matters for UK rules.
+compileLegalFormClaims: Reads what the company's own site says about its name, number and form. These are claims and can never verify anything.
+
+# src/egypt-corporate-role-scope.mjs
+> A narrow check for an Egyptian sender writing to a company outside Egypt at a company-only inbox.
+evaluateEgyptCorporateRoleScope: Passes only when every proof item is present and fresh: no personal data, a foreign corporation, a company role inbox, a strong first-party invitation, fresh policy records and a reviewed message that has not changed.
+
+# src/lead-generation.mjs
+> Scores and searches the saved prospects. The score is fit up to 40, evidence up to 30, intent up to 15, contact up to 10 and safety 5, so the top is 100.
+normalizeLeadSignal: Cleans one reason-to-act-now signal. It needs a known type, an https source if any, a title and an excerpt. It expires after 90 days by default.
+buildLeadSignalStack: Adds up signals by type weight, confidence, age and source trust, with a small bonus for different types, capped at 30. It names a stage from awareness to decision.
+scoreLeadCandidate: Scores one prospect and lists blocks: suppressed, already contacted, weak or old evidence, an unverified or bad email route, or a total under 55.
+searchLocalLeadCorpus: Filters and scores all prospects and removes suppressed, contacted, evidence-poor, contact-blocked and duplicate ones. It ranks the rest and counts what it excluded.
+buildLeadAccountIntelligence: Groups prospects by domain and gives each account a score, a buying stage, the number of verified contacts and the job titles seen.
+buildLeadSearchRecord: Makes a saved search record with a stable id.
+buildEnrichmentPlan: Lists, for each wanted field, which sources could supply it. Only local evidence is available. Apollo, Clay, Instantly and Hunter are shown as not configured.
+buildLeadGenerationWorkspace: Builds the dashboard numbers: records, eligible, with email, signals, accounts and source counts.
+buildLeadHandoffPlan: Lists each result as owner-plan-ready or blocked-until-resolved. It sends nothing.
+
+# src/lead-intelligence-v3.mjs
+> Takes in lead events (forms, visits, replies), checks them locally and makes a to-do list for the owner.
+normalizeLeadIntake: Cleans one intake event, including its privacy basis (explicit, not required, unknown or withdrawn).
+buildLeadIntakeRecord: Makes the stored record for an intake event.
+runLocalEnrichment: Checks each field only against what is already on the record. An inferred or private email is blocked, and an email with no check is marked needs_verification.
+buildLeadActionQueue: Makes a ranked task list: reply, review first-party interest, resolve a conflict, verify a contact, refresh evidence, add a signal, approve a handoff. An intake event with unknown consent is blocked.
+buildLeadAttributionSnapshot: Counts outcomes by source. It says there are too few outcomes to learn from until 30 exist.
+buildLeadCaptureSpec: Describes the public lead-capture route and whether it is enabled. It is off unless asked.
+buildLeadIntelligenceWorkspace: Combines the above into one dashboard record.
+
+# src/lead-operations.mjs
+> Planning views on top of the lead data: target profiles, field provenance, coverage, buying groups, lookalikes and provider cost.
+normalizeTargetProfile: Cleans a description of the wanted customer, with defaults of 25 accounts, 50 leads and 2 stacked signals.
+buildTargetProfileRecord: Saves that profile with a stable id.
+buildLeadFieldLedger: Lists every fact about a prospect with its source and age, flags conflicts and stale or inferred values, and gives a quality score.
+buildLeadCoverageMap: Counts how far the data covers the target (evidence, contacts, verified contacts, signals) by segment, and names the biggest gaps.
+buildBuyingGroupPlan: Checks which buyer roles (owner, marketing, operations, technical, user) are known for each account and which are missing.
+buildLookalikePlan: Ranks other prospects by how much they resemble chosen seed accounts. It needs at least one seed.
+buildProviderPreflight: Lists which providers would be needed for the wanted fields and which are not configured. It plans calls but makes none.
+buildLeadControlTower: Combines coverage, field quality, queue and preflight for the owner screen.
+
+# src/leadgen-live-snapshot.mjs
+> Reads the stored lists and builds the live dashboard and handoff.
+buildLiveLeadGenerationSnapshot: Reads six lists from the store and builds the workspace. It writes nothing.
+buildLiveLeadHandoff: Same reads, returns the handoff plan marked as not changing records.
+
+# src/lead-generation-benchmark.mjs
+> A list of 48 aspects of lead tools with a named best product for each, taken from vendor documents.
+buildLeadGenerationBenchmark: Counts rows by category and by winner. A winner here means the best documented pattern, not a measured test.
+
+# src/profile-discovery-provenance.mjs
+> Keeps the source of every person-profile finding and merges findings about the same person.
+normalizeProfileDiscoveryRecord: Cleans one finding. Only https links without a login are kept.
+reconcileProfileDiscovery: Groups findings and labels each group as a single-source candidate, a corroborated candidate or a conflict.
+buildProfileDiscoveryHandoff: Lists the groups with their status for review.
+
+# src/uberbond-native-lead-ops.mjs
+> The same lead work done only on the saved data: dedupe by domain, make a list, plan enrichment, and check capacity.
+canonicalLeadIdentity: Uses the domain as the account key, or a cleaned company name if there is none.
+deduplicateLeadCorpus: Drops suppressed records, then keeps the best record for each domain (source rank plus evidence, contact and freshness) and records the others as duplicates.
+buildNativeTargetProfileRecord: Saves a target profile with a stable digest.
+compileNativeLeadList: Builds a list from the deduplicated prospects with an idempotency key. Nothing is sent.
+compileNativeEnrichmentPlan: Plans enrichment fields without calling any provider.
+compileNativeLocalEnrichment: Runs the local-only enrichment and records the result with a ledger and a digest.
+buildNativeCapacityPlan: Works out how many sender mailboxes a monthly message goal needs (default 100,000 a month, 2 percent replies, 5 percent closes, 450 dollars a sale). It always lists blockers such as terms evidence and a proven payment loop.
+
+# src/uberlead-launch-fusion.mjs
+> Joins discovery, ranking and enrichment planning into one pre-launch package.
+compilePublicDiscoveryLeadCorpus: Turns map discoveries into prospects with no contact. Its only evidence is that the business has a public website.
+compileApolloStyleLeadLayer: Ranks and groups that corpus with no contact required. It uses UberBond's own scoring, not Apollo data.
+prepareUberLeadLaunchFusion: Runs discovery and the layer above, then builds the launch manifest. It is only called from uberlaunch-runtime-evidence.mjs.
+
+# src/uberlookalike-account-expander.mjs
+> Ranks accounts that resemble chosen seeds. It ignores email and phone fields.
+rankUberLookalikes: Scores similarity as 55 percent tag overlap, 40 percent shared feature values and 5 percent domain type. It keeps results of at least 0.25 and at most 100 by default.
+
+# src/uberprospect-forge.mjs
+> Builds the target list of 2,000 prospects, 500 for each of four offers.
+compileUberProspectPortfolio: Accepts a row only with an endpoint, a source or evidence, no suppression, safe-for-outreach set and a passed legal decision. Offers are assigned in turn. If fewer than 2,000 pass, the status is WAIT_INVENTORY.
+
+# src/ubersupply-public-contact-capacity.mjs
+> Counts how many usable email routes the saved prospects hold, against a goal.
+compilePublicContactSupply: Counts public routes, role and personal routes, verified and eligible routes, suppressed routes and contact forms. It compares eligible routes with a goal of 1,000 first messages a day for 20 days, and reports a shortfall.
+
+# src/uberverify-contact-hygiene.mjs
+> One decision per email route using source evidence, checks and suppression.
+buildUberVerifyDecision: Rejects a bad or suppressed route. Otherwise it needs direct source evidence and a valid check. The best status, VERIFIED_FOR_AUTHORIZATION_GATE, is not permission to write to anyone.
+compileUberVerifyBatch: Runs that decision for a list and counts verified, review and rejected.
+
+# src/prospect-preflight-handoff.mjs
+> For each of four offers, ranks the saved uncontacted prospects by fit and lists the evidence still missing.
+compilePreflightHandoff: Drops prospects with no website, a past contact status, or a suppression match. It ranks by offer fit. It never marks anything ready.
+buildPreflightHandoff: Reads prospects and suppressions from the store and calls the compiler.
+
+# public/prospect-preflight-ui.js
+> Browser controls for the preflight screen.
+inspectRuntime: Reads six status routes and strips private details, such as the postal address, before showing them.
+mountProspectPreflight: Connects the page buttons to the preflight, history, candidate and green-lane routes.
+
+# src/web-context-extraction-contract.mjs
+> A rule set for searching, crawling and extracting pages through an outside provider. No provider is configured.
+compileWebExtractionRequest: Checks a search, crawl or extract request and returns a prepared request with no effects.
+normalizeWebExtractionResult: Cleans one provider result and its status.
+foldWebExtractionResults: Combines results for one request. Conflicting ids or final states give UNCERTAIN_EXTERNAL_STATE.
+createUnconfiguredWebExtractionAdapter: A stand-in that answers not configured for every call.
+validateWebExtractionAdapter: Checks that an adapter has the methods the contract needs.

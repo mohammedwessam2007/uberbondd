@@ -1,0 +1,40 @@
+# pocket-ergo/research/analyze.py
+> Measures whether the 256 experts of one Ergo layer share a hidden core. It reads dumped weights, rebuilds the numbers, and prints the share of energy in the mean expert, how alike pairs are, and how much a low-rank copy would keep. It needs numpy and several GB of memory, and was not run by me.
+load: Reads one expert's packed 4-bit weights and its scale bytes from the folder and rebuilds a full number matrix.
+spec: Gives the share of a matrix's energy kept by its first 64, 256, 512, 1024 and 2048 singular directions.
+# pocket-ergo/bench_flash.py
+> Measures how fast the phone's storage reads random 16 MB pieces, which sets the speed limit of the on-phone plan. It writes a test file once, reads for 10 minutes, and takes the median of the second half as the sustained speed. Verdict words: 2.5 GB/s or more promising, 1.2 or more marginal, else too slow.
+batt_c: Reads the battery temperature in degrees from the Android file, or nothing if it is missing.
+drop_cache: Asks the system to forget cached pages of the file so the test reads real storage. It ignores errors, so it may do nothing.
+ensure_file: Creates the test file if it is missing or too small, filled with random bytes where every block differs.
+run: Does the timed random reading and returns the peak and sustained speeds and every window.
+main: Handles the options --quick, --save and --clean, prints the verdict, and with --save writes the speed into pocket.config.json.
+# pocket-ergo/budget.py
+> Arithmetic only. From Ergo's published shape and the phone settings it predicts memory use, storage use, flash reading per token, tokens per second, and minutes per answer. It does not download or run the model.
+load: Reads a JSON file.
+ergo_shapes: Works out parameter counts (total, active, always-on, one expert's size) and the number of layers that use global attention.
+budget: Turns shapes and settings into the predictions. Time per token is flash time plus compute time. Flash time is the bytes read per token, reduced by the cache hit rate, divided by speed times a heat factor of 0.6.
+main: Prints the five summary lines and a warning that quality after pruning is not measured.
+# pocket-ergo/research/fetch.py
+> Downloads only the expert weight pieces needed for the study from Hugging Face by byte range, using curl, instead of whole shards.
+get: Downloads one byte range to a file, retries up to 4 times and skips a file that is already the right size.
+# pocket-ergo/install.sh
+> Termux installer: installs build tools, builds the llama.cpp server, and downloads the local model named in the config (about 4.7 GB, no hash check). Safe to run again.
+read_cfg: Prints one value from the local_model section of pocket.config.json, with the home folder expanded.
+# pocket-ergo/router.py
+> The Pocket-Ergo router. One chat address on the phone that sends each message to the local model or to Ergo through OpenRouter, keeps a monthly spend ledger, and falls back to local when remote is blocked or fails.
+load_cfg: Reads the config file next to the script, or the path given.
+Ledger: The spending record, one JSON line per paid call.
+month_spend: Adds up the dollars of the current month from the ledger, skipping broken lines.
+add: Appends one line with time, month, dollars, tokens and model.
+last_user_text: Returns the text of the last user message, joining parts if the content is a list.
+strip_prefix: Removes the /local or /ergo prefix from the last user message, but only when its content is a plain string.
+decide: Chooses local or remote, and the reason, by prefix, model name, prompt length over 6,000 characters of plain strings, or keyword.
+estimate_usd: Worst-case price of a request: characters divided by 3 as input tokens plus max_tokens (default 8,000) as output tokens.
+usage_usd: Real price from the token counts the provider reported.
+make_handler: Builds the request handler class around the config and ledger.
+H: The handler: answers /v1/models and /status, and posts to /v1/chat/completions. It adds an any-origin header to every reply.
+serve: Creates the server on the configured host and port and returns it; the caller starts it.
+# pocket-ergo/start.sh
+> Starts the llama.cpp server and the router in the background, saves their process numbers, and holds the phone awake.
+cfg: Prints one value from the local_model section of the config.

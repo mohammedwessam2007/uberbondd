@@ -10,11 +10,11 @@ You kept having to explain the project again. PHOENIX says that important facts 
 
 ## How it works
 
-`context-journal-runtime.mjs` writes an append-only journal. `context-projection.mjs` cuts out only the part a task needs, and `context-task-binding.mjs` ties that part to the task so it cannot be used for something else. `sovereign-context-fabric.mjs` seals the state with a fingerprint and an expiry. A connector exposes eight tools and fifteen handlers that change nothing outside. `phoenix-owner-vault.mjs` keeps local drafts.
+`context-journal-runtime.mjs` writes an append-only journal. `context-projection.mjs` cuts out only the part a task needs, and `context-task-binding.mjs` ties that part to the task so it cannot be used for something else. `sovereign-context-fabric.mjs` seals the state with a fingerprint and an expiry. A connector exposes eight tools and fifteen handlers that change nothing outside. `phoenix-owner-vault.mjs` saves your typed notes in the app database.
 
 ## What is true today
 
-The code and its tests exist. The connection to ChatGPT was never confirmed. About 47 open pull requests from October are layers of one PHOENIX and UberWarm stack that was never merged.
+The code and its tests exist. It does not capture a chat: you type the notes and carry them yourself (see [deep.md](deep.md)). The connection to ChatGPT was never confirmed. About 47 open pull requests from October are layers of one PHOENIX and UberWarm stack that was never merged.
 
 ## What is left
 
@@ -33,12 +33,14 @@ This book now does most of the job PHOENIX was built for. What is still missing 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 8.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
+| [code-1.md](code-1.md) | every function explained: context-history-retrieval.mjs … phoenix-ten-wave-reconcile.py | 9.0k |
+| [code-2.md](code-2.md) | every function explained: 20261008_phoenix_owner_vault.sql … phoenix-research-readiness-repair.yml | 400 |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.1k |
 | [papers-1.md](papers-1.md) | the documents | 2.4k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.5k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 92 functions and constants, 33 are explained in words, 40 only by facts read from the code (what they answer, refuse and touch) and 19 only by name, so open the source for those.
+Of 92 functions and constants, 92 are explained in words.
 
 ## Connections
 
@@ -85,4 +87,4 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **phoenix-ten-wave-overlap.py** (code-1): Computes partial overlap between PHOENIX ten-wave registry entries.
 - ○ **phoenix-ten-wave-query.mjs** (code-1): Bounded query bridge from Node workflow to source-pinned PHOENIX research index; no network or execution.
 - **phoenix-ten-wave-reconcile.py** (code-1): Validates and reconciles PHOENIX ten-wave research catalogs against expected URL hash, writing receipts only.
-- **20261008_phoenix_owner_vault.sql** (code-1): Migration creating append-only PHOENIX capsule table for owner continuity records.
+- **20261008_phoenix_owner_vault.sql** (code-2): Migration creating append-only PHOENIX capsule table for owner continuity records.

@@ -1,0 +1,10 @@
+# src/commercial-first-payment-packet.mjs
+logCommercialFirstPaymentPacket: Writes a short audit record of a finished seven day packet; does nothing when the packet or store is missing.
+# src/first-cash-canary-guard.mjs
+evaluateFirstCashCanary: From counts of conversations and paid pilots, says open, stop or rethink, proven, or invalid; the limit is five without a payment.
+# src/first-cash-canary-packet.mjs
+compileFirstCashCanaryArtifact: Returns the packet plus proof that made-up payment evidence cannot open a paid sprint.
+# src/pre-customer-revenue-readiness.mjs
+compilePreCustomerRevenueReadiness: Checks the packet is complete and claims no money, then sorts each answer by what still blocks it.
+# scripts/first-cash-canary-packet.mjs
+buildFirstCashCanaryPacket: Loads the stored provider list and compiles the packet for a fixed date.

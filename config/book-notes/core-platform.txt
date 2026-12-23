@@ -1,0 +1,25 @@
+# server.mjs
+> The front door. It adds its own checks and routes before `server-core.mjs`: the 100,000 button, Uber Socket, UberMail, the TypingMind chat door and the Infinite Opus admin pages. It also runs the UberMind and Winnr start-up jobs, some of which can spend money or send mail when their switches are set.
+# server-core.mjs
+> The main server: login, about 100 routes, the canary approval, campaigns, leads, mailbox imports and exports. In production it only puts jobs in the queue; the worker runs them.
+HttpError: An error that carries the web status code to answer with.
+requestHandler: Receives every request: checks login, limits and body, then runs the matching route.
+# worker.mjs
+> The background program. It opens the database, runs the start-up checks, logs in to the bought mailboxes once an hour, starts the timetable when autopilot is on, and works through the queue until it is told to stop.
+# src/config.mjs
+> Every setting of the product in one place, read from environment variables, with the safe choice as default.
+validateStartupConfig: Refuses to start with a dangerous combination, for example production without a strong admin token, or live sending without a postal address and an unsubscribe secret.
+# src/csv.mjs
+parseCsv: Reads a CSV text into rows, with quotes and line breaks inside fields; each row remembers its line number.
+# src/http-retry.mjs
+> Two thin wrappers around the UberSkills rule for repeating a failed web request.
+compileHttpRetry: Prepares the plan for repeating a web request.
+executeHttpRetry: Runs such a plan.
+# src/input.mjs
+InputError: An error that means "you sent something wrong" (code 400).
+parseStrictBoolean: Accepts only true or false, as value or as word; anything else is an error instead of a guess.
+# src/recurrence-map.mjs
+buildRecurrenceMap: Counts which questions, claims and steps come back in past work, so that the most repeated ones can be turned into code first.
+# src/security.mjs
+> Protects the server from being tricked into opening addresses inside a private network.
+assertPublicUrl: Accepts only a public http or https address: no password in it, no local name, and no private number behind the name.

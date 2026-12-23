@@ -1,0 +1,79 @@
+# src/geographic-sovereignty-engine.mjs
+> Compares ways to live or work in another country. Each pathway carries evidence records that expire, so an old legal fact cannot pass as current. Nothing in the repository calls it except tests.
+evidenceRecord: Accepts one source (address, check date, authority class) and says whether it is current or stale against its maximum age (30 days by default). Refused without address, date and a known authority class.
+pathway: Builds one route (destination, profession, requirements, six 0-to-1 scores). Its status is insufficient when there is no evidence or any record is stale.
+nextPathwayBlockers: Lists the requirements that are not met but whose own dependencies are all met, so it shows what to do next and not everything that is missing.
+comparePathways: Ranks routes by a weighted mix of cost, time, career, language, stability and reversibility, then multiplies by 0.35 when evidence is missing or any record is stale. It states that it supports a decision and that official sources decide legal questions.
+# src/health-recommendation-boundary.mjs
+> A gate for health advice text, not a medical tool. It checks that the class, evidence, stated uncertainty and stated caution are present and never gives medical authority.
+compileHealthRecommendationBoundary: Blocks a recommendation with no known class, no evidence, or no stated uncertainty and caution. Medical-decision and treatment classes are only marked as needing professional review; general information and wellness planning are marked ready. Every answer carries no medical, business or external authority.
+# src/human-capability-genome.mjs
+> Skills as a dependency graph. A low score is never turned into a verdict about the person: it must say how it was assessed, and a "lasting limit" needs varied or long-term evidence.
+capabilityAtom: Records one skill with a 0-to-1 level and a required basis (one observation, self-report, repeated, varied conditions, long-term). Refuses a "durable limit" explanation unless the basis is varied or long-term, and marks weaker records as provisional.
+agencyDebt: Counts skills that are fading, delegated or dropped on purpose; only the fading ones are counted as debt, because a deliberate choice is not a cost nobody priced.
+growSkeleton: Lists the skills a future needs that are missing or below 0.5. It names gaps only and says it does not decide whether the future is worth growing toward.
+# src/legacy-institution-engine.mjs
+> Three small record makers for long-term intent. They validate and tidy input and grant no authority. Only tests call them.
+knowledgeCapitalRecord: Makes a lesson record with sorted source references and a privacy label (private by default). Refused without id and title.
+institutionSpec: Makes an institution specification with mission, years, rules that must hold and conditions for ending it. Refused without a mission. Governance defaults to founder review and it says it activates nothing.
+patronageCandidate: Measures how much of a mission's needs a candidate's strengths cover, as a share. It always requires owner approval.
+# src/personal-civilization-job-handler.mjs
+> The only piece of this chapter the worker starts by itself.
+runPersonalCivilizationJob: Reads `private/personal-civilization-input.json` under the runtime root, or takes a snapshot given by the caller. With neither it returns "no private snapshot". Otherwise it builds the pulse and writes a receipt with digests only (no text) to `artifacts/personal-civilization-latest.json`. It refuses to read outside the root.
+# src/personal-civilization-kernel.mjs
+> Twenty-seven plain builders that each turn a list you provide into a ranked, bounded structure with a fixed law sentence. They use only the numbers you give; they observe nothing. All of them carry no authority to act.
+buildSovereignSelf: Cleans goals, commitments, beliefs and values you supply and marks the result model-only, with your present will above the model.
+buildPersonalWorldModel: Keeps observed states apart from causal guesses (marked as hypotheses) and hashes the current state.
+buildCounterfactualUniverse: Scores each imagined future as probability times (joy plus contribution plus option value plus reversibility minus regret risk) and protects futures with high option value and enough reversibility.
+buildGamechangerForLife: Scores life signals as impact times novelty and urgency, divided by downside, and labels them candidates only.
+buildGenesisForLife: Crosses the top dreams with the top futures to make up to 24 combined paths, scored by multiplying the two scores, labelled generated and not forecast.
+buildReachableFutureGeometry: Splits futures into those that keep options open and reversible, and fragile ones with high option value but low reversibility.
+buildHumanCapabilityGenome: Compares current and required level per skill, reports the gap, and names the largest gap.
+buildOsteogenesisPlan: For each skill gap picks the intervention with the highest stated expected gain, or says an intervention is needed.
+compileExperiences: Scores experience candidates by novelty, capability gain, relationship gain and reversibility minus downside, and marks those with spending or other side effects as needing authority.
+buildRelationshipIntelligence: Scores people by mutuality, trust, learning and collaboration minus burden, always in a mutual-benefit mode with no manipulation authority.
+buildLifeKnowledgeGraph: Builds nodes for self, goals, dreams, people, observations and memories, with edges only from self to goals and dreams.
+buildIdentityEvolution: Reports for each trait whether to grow, reduce or keep it, ordered by size of change, as a proposal.
+buildSerendipityEngineering: Takes the top experience candidates, at most ten, as exposure experiments.
+buildPersonalTimeTelescope: Keeps your written view of a decision at 30 days, 2 years, 10 years and end of life, with an irreversible flag.
+buildFutureSelfCouncil: Lists future-self voices and the regrets that at least two voices share; advice only.
+buildScientificInventionAgenda: Sorts unknowns by importance times tractability and keeps only hypotheses that have a falsifier.
+buildFormalReasoningAgenda: Marks each high-stakes claim as needing proof before it is relied on.
+buildCivilizationMemory: Keeps the highest-ranked memories (confidence times reuse) as principles, with the compression ratio.
+buildLifeCompressionEngine: Ranks missions by score divided by one plus founder minutes plus days.
+scoreIntelligenceThermodynamics: Gain divided by a burden made of cost, time, bytes and founder minutes.
+allocateCivilizationEconomy: Funds proposals in order of utility times evidence divided by cost until the budget is used up.
+buildConstitutionalContinuity: Vetoes any action whose JSON text contains a forbidden phrase (plain substring, ignoring case); the rest are allowed for further review.
+buildRecursiveSelfImprovement: Finds the weakest measured organ and lists sandbox-only experiments for it; unmeasured organs are unknown, not zero.
+buildSovereignSubstratePlan: Says redundant cells are present only with at least two verified cells in two failure domains and one verified rollback.
+buildPhysicalWorldInterfacePlan: Marks a physical task as an authorized path declared but not executed only when it has an authorization receipt and an actuator or a human; execution authority is none.
+buildLifeAutopoiesis: Merges the top dreams, the top capability gap, experiences, one science question, funded proposals and the weakest organ into at most three mission candidates by score.
+buildPersonalCivilizationPulse: Runs all builders on one snapshot and returns the combined result with a digest. Throws if the input asks for any execution authority.
+# src/personal-civilization-private-operator.mjs
+> The encrypted private store and its commands. It checks the path, file permissions, key and the founder-authorization object; it then runs one command and saves the whole state again. It sends nothing anywhere.
+defaultPrivateState: The empty state: no records, guesses or links, with the shared schema name.
+loadPrivateState: Opens the encrypted file after checking authorization, a 64-hex-digit key, a local absolute path outside the repository (also after resolving links), owner-only file permissions and a matching purpose label. A missing file gives an empty state.
+savePrivateState: Checks authorization and shape, stamps the time, encrypts, and writes through a temporary file then a rename with owner-only permissions.
+founderAuthorization: Builds the object that says subject founder, grant private life state, with a date. It checks nobody; any caller can build it.
+# src/possibility-civilization-kernel.mjs
+> Formulas that judge a change by what happens to the set of valuable futures. They refuse a change that adds authority without a grant, or closes a valued future without a consent flag.
+enforceHumanAuthorityKernel: Allows capability to grow freely but refuses any new authority scope that is not in the explicit grant list.
+measurePossibilitySet: Scores up to 10,000 declared futures as value times reachability times truth weight, and a stricter version also times agency and reversibility. Refuses missing fields and repeated ids.
+evaluateSovereignFutureKernel: Compares before and after sets and refuses when a reachable valuable future becomes unreachable, or agency drops, without a consent flag on the later record.
+evaluateCivilizationalInvariant: Passes only when nothing was lost without consent, and then calls the change admissible if the strict value did not fall.
+evaluatePossibilityConstitution: Requires both the authority check and the invariant check to pass.
+measurePossibilityNorthStar: Counts the futures gained and lost between two sets, and the change in strict value.
+evaluateMythicCivilizationCycle: Checks that each of 14 named stages has at least one evidence reference, together with the constitution; says complete only for the declared cycle and never proves a self-running civilization.
+# src/relationship-opportunity-graph.mjs
+> A relationship map with trust, reciprocity and consent as first-class fields. Nothing calls it except tests, and it cannot contact anyone.
+contactNode: Cleans one contact record and keeps the consent-to-contact flag. Refused without an id.
+relationshipEdge: Cleans one link between two different people with strength, trust and reciprocity. Refused when the ends are the same or missing.
+bridgeCandidates: Ranks people by 45 percent fit to target domains, 25 percent for having few links, and 30 percent for trust and reciprocity.
+mentorApprenticeshipCandidates: Ranks people who have a skill you lack by 55 percent skill match, 25 percent trust and 20 percent reciprocity; leaves out people with no match.
+proposeRelationshipAction: Makes a draft only when there is consent to contact, otherwise asks for owner review; always requires owner approval and never contacts anyone.
+# scripts/personal-civilization-private.mjs
+> The only command allowed to open the private store, guarded by a real terminal and a typed phrase. It also holds the private reality cycle: compile a decision, record your chosen forecast, then score the outcome.
+compilePrivateRealityCycle: Builds an experiment dossier and a decision packet from records you cite, saves them as derived private records, and stops at "ready for founder choice". With your recorded choice and forecast it saves the forecast, and with an observed outcome it closes the cycle.
+closePrivateRealityCycle: Finds the saved forecast record, reads it back, scores it against the observed outcome you supply with a time and evidence, and saves a calibration record.
+runPrivateRealityCommand: Loads the encrypted state, runs the start or close action, saves the new state, and returns only ids, counts and the calibration, never text.
+runFounderInteractiveSession: Refuses without a real terminal for input and output, then asks you to type the exact phrase, creates the authorization for that process, and runs one-line JSON commands until you type quit.

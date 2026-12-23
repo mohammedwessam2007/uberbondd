@@ -14,7 +14,7 @@ Everything is under `lite/`; the page is in `lite/public/`. `lite/api/request-au
 
 ## What is true today
 
-Complete as a separate app. Its audit uses the older rules, not the newer engine that checks a defect twice. It was not redeployed or tested in December.
+Complete as a separate app: on 23 December a request, a report and a request for help worked in a local test with made-up data. The same Vercel project also serves the private command center, which has no password of its own, so it should not be opened to visitors as it is. Its audit uses the older rules, not the newer engine that checks a defect twice. It was not redeployed in December. The details are in [the deep page](deep.md).
 
 **Its worker is stopped.** GitHub's history shows 74 good runs, the last on 20 July 2026. Since then no run has passed. Since the middle of September the first step, a heartbeat check, refuses a healthy answer, so a request from a visitor would wait forever. The repair is in [How it runs](../HOW-IT-RUNS.md).
 
@@ -30,13 +30,14 @@ First repair the worker (see above). Once the defect engine passes its second sa
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.0k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
+| [code-1.md](code-1.md) | every function explained | 5.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 500 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 54 functions and constants, 39 are explained in words, 11 only by facts read from the code (what they answer, refuse and touch) and 4 only by name, so open the source for those.
+Of 54 functions and constants, 54 are explained in words.
 
 ## Connections
 

@@ -2,7 +2,7 @@
 
 # Symbols — Doctrine, memory and continuity
 
-Every exported function, class and constant of each module in this family (447 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (462 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -285,6 +285,16 @@ Research sandbox auctioning minimal-cost routes that are quality-admissible per 
 - **Constants and re-exports (5):** `search` · `index` · `due` · `cards` · `cmdEval`
 - **Imported by (0):** no non-test file
 - **Tests (0):** none import it directly
+
+## Shared brain
+
+### [`src/shared-brain.mjs`](../../../src/shared-brain.mjs)
+
+- **Functions (14):** `findBrain({ env = process.env, cwd = process.cwd()` · `insidePublicRepo(dir, repoRoot)` · `initBrain({ dir, repoRoot = null } = {})` · `importChats({ dir, data, match = '', now = Date.now()` · `searchBrain({ dir, query, limit = 8 } = {})` · `addNote({ dir, kind, text, by = 'me', now = Date.now()` · `closeNote({ dir, id, by = 'me', now = Date.now()` · `readTask({ dir, id } = {})` · `addTask({ dir, to, ask, doneWhen = '', from = 'me', now…)` · `takeTask({ dir, id, by, now = Date.now()` · `answerTask({ dir, id, by, answer, now = Date.now()` · `listTasks({ dir, to = '', open = false } = {})` · `nowPage({ dir, now = Date.now()` · `refresh({ dir, now = Date.now()`
+- **Constants and re-exports (1):** `NOTE_KINDS`
+- **Imports (3):** [`uber-socket-shared-content-fabric`](../../../src/uber-socket-shared-content-fabric.mjs), [`chatgpt-project-importer`](../../../src/chatgpt-project-importer.mjs), [`secret-patterns`](../../../src/secret-patterns.mjs)
+- **Imported by (1):** [`shared-brain`](../../../scripts/shared-brain.mjs)
+- **Tests (1):** [`shared-brain`](../../../tests/shared-brain.test.mjs)
 
 ## PHOENIX
 

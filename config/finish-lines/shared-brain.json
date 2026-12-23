@@ -1,0 +1,20 @@
+{
+ "id": "shared-brain",
+ "title": "Shared brain: one memory for all assistants",
+ "rank": 4,
+ "state": "now",
+ "finish": "A new Claude chat and a new ChatGPT chat both answer correctly what was decided in an old chat, without you explaining it.",
+ "today": "The memory, the first page and the task board work and are tested with made-up chats. It has no private home yet and has never held a real chat.",
+ "evidence": ["tests/shared-brain.test.mjs", "tests/relay-ask-and-read-answer.test.mjs"],
+ "kill": "Stop if after two weeks you never searched it once.",
+ "programs": ["shared-brain", "uber-socket", "phoenix", "relay"],
+ "home": ["src/shared-brain.mjs", "scripts/shared-brain.mjs"],
+ "check": "tests/shared-brain.test.mjs",
+ "steps": [
+  { "id": "b1", "do": "Join the memory of Uber Socket, the first page of PHOENIX and the tasks of the relay in one private folder, with Arabic search and repeated imports.", "who": "agent", "done": { "on": "2026-12-23", "proof": "tests/shared-brain.test.mjs" } },
+  { "id": "b2", "do": "Say yes to one new private GitHub repository for the folder. It is free. Every assistant that you connect to it can then open the same memory.", "who": "you", "min": 2, "needs": "creating a private repository" },
+  { "id": "b3", "do": "Ask ChatGPT and Claude for an export of your data (Settings, Data controls or Privacy, Export). The mail with the file can take a day.", "who": "you", "min": 5 },
+  { "id": "b4", "do": "Add both exports, check that the secret remover worked, and write the first goal and next steps.", "who": "agent" },
+  { "id": "b5", "do": "Ask one question about an old decision in a new Claude chat and in a new ChatGPT chat. Write down if the answers were right.", "who": "you", "min": 10 }
+ ]
+}

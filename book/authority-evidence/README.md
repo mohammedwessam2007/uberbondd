@@ -38,13 +38,13 @@ Leave the core alone. The consent receipt and the agent action receipt are the t
 
 ## What is in this chapter
 
-43 files: 20 code, 20 tests, 2 papers, 1 frozen history. Of 16 modules, 6 run in the server or worker, 9 run from a command and 1 are not started by anything yet.
+44 files: 20 code, 21 tests, 2 papers, 1 frozen history. Of 16 modules, 6 run in the server or worker, 9 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
 | [code-1.md](code-1.md) | every function explained | 8.0k |
-| [tests-1.md](tests-1.md) | what the tests promise | 3.2k |
+| [tests-1.md](tests-1.md) | what the tests promise | 3.3k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 

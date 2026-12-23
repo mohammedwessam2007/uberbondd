@@ -142,6 +142,11 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - ancestor builder lineage cannot recapture monitoring under new actor id
 - and 5 more
 
+## [`tests/relay-ask-and-read-answer.test.mjs`](../../tests/relay-ask-and-read-answer.test.mjs) (2)
+
+- ask, take, answer, and read the answer
+- an answer is not public, and an unknown task is said to be unknown
+
 ## [`tests/runtime-evidence-attestation.test.mjs`](../../tests/runtime-evidence-attestation.test.mjs) (14)
 
 - valid Ed25519 signature covers the complete acceptance evidence set

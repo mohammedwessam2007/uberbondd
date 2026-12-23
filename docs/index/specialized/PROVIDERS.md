@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**153 hosts** in 1248 runtime files.
+**153 hosts** in 1249 runtime files.
 
 ## Hosts in files that make network calls
 

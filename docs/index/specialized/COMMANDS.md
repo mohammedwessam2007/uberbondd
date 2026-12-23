@@ -8,7 +8,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**256 commands** in 51 groups.
+**257 commands** in 51 groups.
 
 ## (single-word commands)
 
@@ -24,6 +24,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run visual` | [`scripts/visual-qa.mjs`](../../../scripts/visual-qa.mjs) | Playwright Chromium script rendering storefront pages at several viewport sizes into previews directory | Command center and founder console |
 | `npm run probes` | [`scripts/review-probes.mjs`](../../../scripts/review-probes.mjs) | Independent review probes attacking discovery claims: Overpass QL injection, dry runs, website gating, dedup, attribution, auth errors. | Prospecting and lead generation |
 | `npm run brain` | [`scripts/uberbond-brain-safe.mjs`](../../../scripts/uberbond-brain-safe.mjs) | Safe brain CLI resolving source identity and capability total state before printing brain packet. | Brain, Total Brain and Master Memory |
+| `npm run shared-brain` | [`scripts/shared-brain.mjs`](../../../scripts/shared-brain.mjs) | Commands for the shared brain. Run without words to see them. | Shared brain |
 | `npm run readiness` | [`scripts/system-readiness.mjs`](../../../scripts/system-readiness.mjs) | Script producing artifacts/system-readiness.json from measured facts with proof levels 0-7. | Readiness, reachability and coverage audits |
 | `npm run wallbreaker` | [`scripts/wallbreaker-plan.mjs`](../../../scripts/wallbreaker-plan.mjs) | Reads a problem JSON from file or stdin and runs planWallbreakerCycle | Wallbreaker |
 | `npm run postinstall` | `PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js instal…` | PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js install chromium |  |

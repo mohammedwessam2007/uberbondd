@@ -54,6 +54,7 @@ Everything that is not code, a test or a paper. [Back to the chapter](README.md)
 - [`config/finish-lines/october-stack.json`](../../config/finish-lines/october-stack.json): October PHOENIX and UberWarm stack.
 - [`config/finish-lines/pocket-ergo.json`](../../config/finish-lines/pocket-ergo.json): Pocket-Ergo.
 - [`config/finish-lines/repo-health.json`](../../config/finish-lines/repo-health.json): A repository that stays organised.
+- [`config/finish-lines/shared-brain.json`](../../config/finish-lines/shared-brain.json): Shared brain: one memory for all assistants.
 - [`config/finish-lines/wave25-checker.json`](../../config/finish-lines/wave25-checker.json): JSON with id, title, rank, state, due, finish (+7).
 - [`config/repository-branch-projects.json`](../../config/repository-branch-projects.json): Hand-written summaries of projects that exist only on unmerged branches.
 - [`config/repository-projects.json`](../../config/repository-projects.json): Project roster config: 76 project ids with titles and descriptions spanning North Star to infrastructure.

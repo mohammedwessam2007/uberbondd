@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (733 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (735 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -11,6 +11,7 @@ Alphabetical lookup: exported name → defining module (733 entries). Use it to 
 | Symbol | Kind | Module | Project |
 |---|---|---|---|
 | `tailUberLitLog` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
+| `takeTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `TARGET_SUCCESS_PROBABILITY` | const | [`src/economic-reliability-engine.mjs`](../../../src/economic-reliability-engine.mjs) | Economic reliability and wealth engines |
 | `TARGET_ZERO_MONEY_PROBABILITY` | const | [`src/economic-reliability-engine.mjs`](../../../src/economic-reliability-engine.mjs) | Economic reliability and wealth engines |
 | `TARIFF_PER_MILLION_INPUT_OUTPUT_USD` | const | [`src/ubermind-pro20-economics.mjs`](../../../src/ubermind-pro20-economics.mjs) | UberMind |
@@ -711,6 +712,7 @@ Alphabetical lookup: exported name → defining module (733 entries). Use it to 
 | `WINNR_WEBHOOK_EVENTS` | const | [`src/uberwinnr-adapter.mjs`](../../../src/uberwinnr-adapter.mjs) | Winnr |
 | `witnessedMailLookup` | function | [`actors/definitive-email-verifier/src/dns.mjs`](../../../actors/definitive-email-verifier/src/dns.mjs) | DNS, domains and fleet |
 | `witnessRuntimeTelLinks` | function | [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs) | Inquiry-path audits and verified defects |
+| `words` | function | [`src/uber-socket-shared-content-fabric.mjs`](../../../src/uber-socket-shared-content-fabric.mjs) | Uber Socket |
 | `words` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `WORK_AREA` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
 | `WORKER_RESULT_TRUTH_POLICY_VERSION` | const | [`src/agent-worker-result-truth.mjs`](../../../src/agent-worker-result-truth.mjs) | Agent mesh and autonomy loop |

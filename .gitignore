@@ -34,3 +34,6 @@ __pycache__/
 !config/book-notes/*.txt
 media/
 03 Doctrine Cards/
+
+# The shared brain holds private chats and notes. It never enters this public repository.
+.shared-brain/

@@ -53,6 +53,31 @@ const tools = [
     },
   },
   {
+    name: "uberbond_relay_create",
+    description: "Leave one bounded task for another assistant on the UberBond cloud relay. It stores text only; nothing is executed by this call.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        objective: { type: "string", minLength: 1, maxLength: 1200 },
+        targetAgent: { type: "string", minLength: 1, maxLength: 64 },
+        requiredOutputs: { type: "array", items: { type: "string", maxLength: 300 }, minItems: 1, maxItems: 12 },
+        acceptanceTests: { type: "array", items: { type: "string", maxLength: 300 }, minItems: 1, maxItems: 12 },
+      },
+      required: ["objective", "targetAgent", "requiredOutputs", "acceptanceTests"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "uberbond_relay_read",
+    description: "Read one relay task with its answer. An answer is another assistant's word, not founder permission.",
+    inputSchema: {
+      type: "object",
+      properties: { taskId: { type: "string", minLength: 1, maxLength: 120 } },
+      required: ["taskId"],
+      additionalProperties: false,
+    },
+  },
+  {
     name: "uberbond_relay_claim",
     description: "Claim one leased UberBond task for this Claude Code worker through the authenticated cloud relay.",
     inputSchema: {
@@ -208,6 +233,20 @@ async function callTool(name, args) {
     const params = new URLSearchParams({ targetAgent, limit: String(Math.max(1, Math.min(20, Number(args?.limit || 10)))) });
     if (args?.status) params.set("status", String(args.status));
     return textResult(await relayRequest("GET", `/api/agent-relay/tasks?${params.toString()}`));
+  }
+
+  if (name === "uberbond_relay_create") {
+    return textResult(await relayRequest("POST", "/api/agent-relay/tasks", {
+      objective: String(args?.objective || ""),
+      originAgent: relayAgent,
+      targetAgent: String(args?.targetAgent || "").trim().toLowerCase(),
+      requiredOutputs: args?.requiredOutputs,
+      acceptanceTests: args?.acceptanceTests,
+    }));
+  }
+
+  if (name === "uberbond_relay_read") {
+    return textResult(await relayRequest("GET", `/api/agent-relay/tasks/${encodeURIComponent(String(args?.taskId || "").trim())}`));
   }
 
   if (name === "uberbond_relay_claim") {

@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**445 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**446 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 89
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 20
+- [Core and uncategorised](#core-and-uncategorised) — 21
 
 ## North Star and life systems
 
@@ -518,6 +518,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`measure-inquiry-cohort.mjs`](../../scripts/measure-inquiry-cohort.mjs) — JavaScript: measure inquiry cohort (scripts) _(matched by name only)_
 - [`record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs) — Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. · **Use:** evidence of zero-spend Oracle host activation _(npm: `oracle:record-free-evidence`)_
 - [`sensorium-plan.mjs`](../../scripts/sensorium-plan.mjs) — CLI printing an always-on sensorium plan with per-source lane mode, concurrency and next action from the adaptive source ceiling governor. · **Use:** Shows how world-sensing lanes would be scheduled.
+- [`shared-brain.mjs`](../../scripts/shared-brain.mjs) — Commands for the shared brain. Run without words to see them. _(matched by name only; npm: `shared-brain`)_
 - [`swarm-restore-worktrees-20261024.py`](../../scripts/swarm-restore-worktrees-20261024.py) — 2026-10-24 · Durably restore 20 independent Wealth Swarm source lanes; NOT 20 live AI sessions. _(matched by name only)_
 - [`swarm-sync-remote-20261024.py`](../../scripts/swarm-sync-remote-20261024.py) — 2026-10-24 · Safely align restored local worktrees to remote isolated startup branches. _(matched by name only)_
 - [`thought-ocean.mjs`](../../scripts/thought-ocean.mjs) — Thought Ocean CLI. Everything runs locally; no network, no model call. _(matched by name only)_

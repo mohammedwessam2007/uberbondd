@@ -8,6 +8,23 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 
 - bulk ChatGPT export imports UberBond chats, preserves provenance, and keeps archival peers fail-closed
 
+## [`tests/shared-brain.test.mjs`](../../tests/shared-brain.test.mjs) (14)
+
+- Arabic words are found in the ways people really type them
+- ChatGPT and Claude exports are remembered and found in both languages
+- a rare word beats a common one
+- the same export can be added again, and an old one never wins
+- only the branch that the person kept is remembered
+- keys in old chats are removed, and new notes with keys are refused
+- a message cannot pretend to be another speaker or break the file
+- the first page shows live notes, and closed ones leave it
+- one assistant asks, one takes it, and the asker reads the answer
+- a task can only be held by one, but not forever
+- one damaged file does not hide the rest
+- private files can never be placed in the public repository
+- the commands work from start to answer, with a zip
+- UberSocket itself takes the same export twice and updates it
+
 ## [`tests/uber-socket-app-peer-router.test.mjs`](../../tests/uber-socket-app-peer-router.test.mjs) (2)
 
 - in-app router runs bounded A↔B dialogue without external-effect authority

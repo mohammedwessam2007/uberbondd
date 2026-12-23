@@ -9,6 +9,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 | [Proof-first website defect reports](#proof-first-website-defect-reports) | now | `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep t… | `m4` Say yes to a read-only check of 40 public business sites, robots rules respected. |
 | [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a0` Decide one privacy rule. A test says that only one command, which needs you present, may… |
 | [NEU205 One: offline neurology tutor](#neu205-one-offline-neurology-tutor) | next | `n3` Run the Python and Java checks in one place and record what passes without private files. | `n2` Tell me your next neuro exam date. Under 8 weeks moves this to NOW. |
+| [Shared brain: one memory for all assistants](#shared-brain-one-memory-for-all-assistants) | now | `b4` Add both exports, check that the secret remover worked, and write the first goal and next steps. | `b2` Say yes to one new private GitHub repository for the folder. It is free. Every assistant… |
 | [MedSnap on the OnePlus 15](#medsnap-on-the-oneplus-15) | next | nothing until his step | `s1` Install 1.2.7 from Drive, tap "Check this phone" in Settings and paste the report here. |
 | [Muse: the AI agent on your phone](#muse-the-ai-agent-on-your-phone) | next | `u1` Run its tests, build a fresh APK and hand it over with a checksum. | nothing |
 | [Decision ledger (UberMind Living and Noetic)](#decision-ledger-ubermind-living-and-noetic) | next | `d1` Make the ledger work without the big UberMind vault, so logging a decision needs no setup. | `d4` Export your ChatGPT and Claude chats for import. |
@@ -91,6 +92,24 @@ Chapters: [alter-ego](alter-ego/README.md), [personal-civilization](personal-civ
 **Where the code is:** [`neu205-one`](../neu205-one). **Evidence:** [`V12_CLAUDE_SEALED_RESULT_AND_COMBINED_HANDOFF_2026-11-06.md`](../neu205-one/docs/V12_CLAUDE_SEALED_RESULT_AND_COMBINED_HANDOFF_2026-11-06.md), [`C2_IMPLEMENTATION_RECEIPT_2026-11-07.md`](../neu205-one/docs/C2_IMPLEMENTATION_RECEIPT_2026-11-07.md).
 
 Chapters: [neu205](neu205/README.md).
+
+## Shared brain: one memory for all assistants
+
+**Finished means:** A new Claude chat and a new ChatGPT chat both answer correctly what was decided in an old chat, without you explaining it.
+
+**Today:** The memory, the first page and the task board work and are tested with made-up chats. It has no private home yet and has never held a real chat.
+
+- [x] `b1` Join the memory of Uber Socket, the first page of PHOENIX and the tasks of the relay in one private folder, with Arabic search and repeated imports. Done 2026-12-23: tests/shared-brain.test.mjs.
+- [ ] `b2` Say yes to one new private GitHub repository for the folder. It is free. Every assistant that you connect to it can then open the same memory. **Mohamed, about 2 min.** Needs a yes for: creating a private repository.
+- [ ] `b3` Ask ChatGPT and Claude for an export of your data (Settings, Data controls or Privacy, Export). The mail with the file can take a day. **Mohamed, about 5 min.**
+- [ ] `b4` Add both exports, check that the secret remover worked, and write the first goal and next steps.
+- [ ] `b5` Ask one question about an old decision in a new Claude chat and in a new ChatGPT chat. Write down if the answers were right. **Mohamed, about 10 min.**
+
+**Stop rule:** Stop if after two weeks you never searched it once.
+
+**Where the code is:** [`src/shared-brain.mjs`](../src/shared-brain.mjs), [`scripts/shared-brain.mjs`](../scripts/shared-brain.mjs). **Evidence:** [`shared-brain.test.mjs`](../tests/shared-brain.test.mjs), [`relay-ask-and-read-answer.test.mjs`](../tests/relay-ask-and-read-answer.test.mjs). **Check:** `node --test tests/shared-brain.test.mjs`.
+
+Chapters: [shared-brain](shared-brain/README.md), [uber-socket](uber-socket/README.md), [phoenix](phoenix/README.md), [relay](relay/README.md).
 
 ## MedSnap on the OnePlus 15
 

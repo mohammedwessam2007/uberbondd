@@ -33,16 +33,16 @@ Shorten the always-loaded imports, after your yes, so that a session starts with
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
-| [code-1.md](code-1.md) | every function explained | 500 |
+| [code-1.md](code-1.md) | every function explained | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 3 functions and constants, 3 are explained in words.
+Of 4 functions and constants, 4 are explained in words.
 
 ## Connections
 
-- **Used by:** [Uber Socket](../uber-socket/README.md).
+- **Used by:** [Shared brain](../shared-brain/README.md), [Uber Socket](../uber-socket/README.md).
 
 ## Handles
 

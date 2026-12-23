@@ -32,8 +32,8 @@ The Chrome extension is a separate road. It does not use the server. It types in
 
 ## Watch out
 
-- Arabic cannot be searched. `uber-socket-shared-content-fabric.mjs:3` keeps only Latin letters and digits as words. Test: after importing an Arabic chat, an Arabic query scored 0 on every document (the search still returns documents, newest first, because the minimum score is 0).
-- Importing the same export a second time fails with `docId-duplicate` (fabric line 25; ids are built at `chatgpt-project-importer.mjs:94`). One old conversation stops the whole import, so new chats after it are not added.
+- Fixed on 23 December 2026: Arabic could not be searched, and importing the same export a second time failed. Both now work and have tests in `tests/shared-brain.test.mjs`.
+- For ChatGPT exports only the branch you ended on is kept, not the answers you regenerated.
 - The importer keeps every message, yours and the assistant's (`chatgpt-project-importer.mjs:26`). Alter Ego and the decision ledger keep only yours.
 - `ask` does not limit the search to the two chats named (fabric line 52). Text from any stored chat can go into the prompt.
 - With a key, registering a chat without a conversation id fails with "openai-api-key-not-configured", which is the wrong message.
@@ -42,4 +42,4 @@ The Chrome extension is a separate road. It does not use the server. It types in
 
 ## If you want to change something
 
-Do not switch the model on by passing the admission only. First decide the spending limit, because the permission check says yes to everything. If you only want memory search, fix the two cheap problems: let the word rule accept Arabic letters, and skip documents that already exist during import. Add a test for both.
+Do not switch the model on by passing the admission only. First decide the spending limit, because the permission check says yes to everything. If you only want memory search, use the [Shared brain](../shared-brain/README.md).

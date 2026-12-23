@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (577 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (581 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -231,6 +231,7 @@ Alphabetical lookup: exported name → defining module (577 entries). Use it to 
 | `IMPLEMENTED_PAYMENT_RAILS` | const | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
 | `IMPLEMENTED_PAYMENT_RAILS` | const | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
 | `importChatGPTProjectExport` | function | [`src/chatgpt-project-importer.mjs`](../../../src/chatgpt-project-importer.mjs) | Claude, ChatGPT and assistant integrations |
+| `importChats` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `importJsonDatabase` | function | [`src/json-import.mjs`](../../../src/json-import.mjs) | Postgres, stores and migrations |
 | `importPhoenixPublicHeads` | function | [`src/phoenix-ten-wave-intake.mjs`](../../../src/phoenix-ten-wave-intake.mjs) | PHOENIX |
 | `importPrior` | function | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
@@ -271,6 +272,7 @@ Alphabetical lookup: exported name → defining module (577 entries). Use it to 
 | `ingestRealityProbeResult` | function | [`src/moonshot-physical-reality-bridge.mjs`](../../../src/moonshot-physical-reality-bridge.mjs) | Founder 890 moonshots |
 | `INGRESS_FENCE_STATES` | const | [`src/uberwarm-ingress-fence.mjs`](../../../src/uberwarm-ingress-fence.mjs) | UberWarm and UberWarm2 |
 | `inheritTaskConstraints` | function | [`src/agent-autonomy-loop.mjs`](../../../src/agent-autonomy-loop.mjs) | Agent mesh and autonomy loop |
+| `initBrain` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `inPoly` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `InputError` | class | [`src/input.mjs`](../../../src/input.mjs) | Server core, shared utilities and test harness |
 | `INQUIRY_FINDINGS_VERSION` | const | [`src/inquiry-findings.mjs`](../../../src/inquiry-findings.mjs) | Inquiry-path audits and verified defects |
@@ -279,6 +281,7 @@ Alphabetical lookup: exported name → defining module (577 entries). Use it to 
 | `INQUIRY_PATH_RUNTIME_WITNESS_VERSION` | const | [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs) | Inquiry-path audits and verified defects |
 | `inquiryLinks` | function | [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs) | Inquiry-path audits and verified defects |
 | `inquiryReprobeVerifier` | function | [`src/inquiry-findings.mjs`](../../../src/inquiry-findings.mjs) | Inquiry-path audits and verified defects |
+| `insidePublicRepo` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `inspectBlindTunnelConfig` | function | [`src/fixed-host-blind-tunnel.mjs`](../../../src/fixed-host-blind-tunnel.mjs) | DNS, domains and fleet |
 | `inspectCapabilityGenome` | function | [`src/capability-genome-doctor.mjs`](../../../src/capability-genome-doctor.mjs) | Capability Genome |
 | `inspectCapabilityTotalState` | function | [`src/capability-total-state.mjs`](../../../src/capability-total-state.mjs) | Capability Genome |
@@ -511,6 +514,7 @@ Alphabetical lookup: exported name → defining module (577 entries). Use it to 
 | `listSendingDomains` | function | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
 | `listSendingMailboxesForDomain` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `listStartedAgentMeshCycleReceipts` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
+| `listTasks` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `listTerminalAgentMeshCycleReceipts` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `listUberStaticDeployments` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
 | `LiteInputError` | class | [`lite/lib/validate.mjs`](../../../lite/lib/validate.mjs) | Cash Engine Lite |

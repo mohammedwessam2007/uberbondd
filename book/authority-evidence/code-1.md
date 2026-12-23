@@ -73,7 +73,7 @@ Canonical vocabulary and normalizer for external-effect ledgers, mapping legacy 
 
 > Canonical vocabulary for "what this did to the world outside UberBond". Historical code writes two shapes: externalEffectLedger / externalEffects -> `spendCents` businessEffectLedger -> `businessSpendCents` They remain accepted at the compatibility boundary, but every new validator can normalize either spelling into one canonical shape. That lets the system migrate without a flag-day rewrite and prevents "zero" from meaning different things depending on which subsystem produced the receipt.
 
-_338 lines · runs in the server or worker · tested by effect-ledger-canonicalization.test.mjs, effect-ledger-vocabulary.test.mjs, effect-state-vocabulary.test.mjs +18_
+_338 lines · runs in the server or worker · tested by effect-ledger-canonicalization.test.mjs, effect-ledger-vocabulary.test.mjs, effect-state-vocabulary.test.mjs +19_
 
 - `CANONICAL_EFFECT_KEYS` (line 12) is a list: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.
 - `ZERO_CANONICAL_EFFECTS` (line 23) is a table: providerCalls, messages, purchases, deployments, credentialChanges, dnsChanges, productionMutations, spendCents.

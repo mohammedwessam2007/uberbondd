@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1175 source modules; 1120 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1449 test files**; 129 import no repository module directly.
+**1176 source modules; 1121 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1451 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -19,6 +19,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Personal Civilization Engine | 27 | 27 | 0 | 42 |
 | Sovereign Option and Outcome Forecast Engine | 9 | 9 | 0 | 29 |
 | UberMind | 32 | 32 | 0 | 51 |
+| Shared brain | 1 | 1 | 0 | 0 |
 | PHOENIX | 17 | 17 | 0 | 45 |
 | Brain, Total Brain and Master Memory | 24 | 24 | 0 | 70 |
 | APOTHEOSIS and orchestration checkpoints | 5 | 5 | 0 | 9 |
@@ -43,16 +44,16 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Reasoning architecture and evaluation | 6 | 5 | 1 | 15 |
 | Agent mesh and autonomy loop | 40 | 40 | 0 | 164 |
 | Relays (ChatGPT, Claude, cloud, GitHub) | 15 | 15 | 0 | 43 |
-| Uber Socket | 9 | 8 | 1 | 7 |
+| Uber Socket | 9 | 8 | 1 | 8 |
 | AI employees and Avengers | 11 | 11 | 0 | 28 |
 | Night Shift, Nightfall and overnight lanes | 17 | 14 | 3 | 16 |
 | Self-maintainer, constitution and recursive governance | 20 | 19 | 1 | 84 |
-| Claude, ChatGPT and assistant integrations | 1 | 0 | 1 | 16 |
+| Claude, ChatGPT and assistant integrations | 1 | 0 | 1 | 17 |
 | Capability Genome | 27 | 24 | 3 | 49 |
 | Wallbreaker | 4 | 4 | 0 | 11 |
 | Skills, plugins and Task Observer | 28 | 26 | 2 | 36 |
 | OMNIA | 52 | 50 | 2 | 60 |
-| Consent, authority, proof and effect ledgers | 16 | 15 | 1 | 106 |
+| Consent, authority, proof and effect ledgers | 16 | 15 | 1 | 107 |
 | Readiness, reachability and coverage audits | 14 | 13 | 1 | 82 |
 | UberWarm and UberWarm2 | 38 | 38 | 0 | 49 |
 | Winnr | 14 | 14 | 0 | 31 |
@@ -84,7 +85,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | UberWatt and energy-compute mesh | 1 | 1 | 0 | 3 |
 | Postgres, stores and migrations | 11 | 10 | 1 | 111 |
 | Platform deployment and providers | 7 | 7 | 0 | 42 |
-| Server core, shared utilities and test harness | 10 | 9 | 1 | 96 |
+| Server core, shared utilities and test harness | 10 | 9 | 1 | 97 |
 | Alter Ego (your Jarvis) | 2 | 2 | 0 | 1 |
 | UberMind Living and Noetic | 2 | 2 | 0 | 12 |
 
@@ -148,8 +149,8 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`tests/helpers/uberskills-atom-contract.mjs`](../../../tests/helpers/uberskills-atom-contract.mjs) | 25 |
 | [`src/agent-code-change-contract.mjs`](../../../src/agent-code-change-contract.mjs) | 24 |
 | [`src/omnia-v9/canonical.mjs`](../../../src/omnia-v9/canonical.mjs) | 22 |
+| [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | 22 |
 | [`src/agent-model-router.mjs`](../../../src/agent-model-router.mjs) | 21 |
-| [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | 21 |
 | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | 18 |
 | [`src/job-handlers.mjs`](../../../src/job-handlers.mjs) | 17 |
 | [`src/omnia-v9/kernel.mjs`](../../../src/omnia-v9/kernel.mjs) | 17 |

@@ -14,19 +14,19 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/oauth/google/callback` | GET | exact | [`server-core.mjs:2442`](../../../server-core.mjs) |
-| `/oauth/google/start` | GET | exact | [`server-core.mjs:1260`](../../../server-core.mjs), [`server-core.mjs:2435`](../../../server-core.mjs) |
+| `/oauth/google/callback` | GET | exact | [`server-core.mjs:2449`](../../../server-core.mjs) |
+| `/oauth/google/start` | GET | exact | [`server-core.mjs:1261`](../../../server-core.mjs), [`server-core.mjs:2442`](../../../server-core.mjs) |
 | `/unsubscribe` | GET | exact | [`server-core.mjs:1213`](../../../server-core.mjs), [`server.mjs:93`](../../../server.mjs) |
 | `/v0` |  | exact | [`server.mjs:852`](../../../server.mjs) |
 | `/v0/*` |  | prefix | [`server.mjs:852`](../../../server.mjs) |
-| `/webhooks/lemonsqueezy` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1410`](../../../server-core.mjs) |
-| `^/api\` | GET | pattern | [`server-core.mjs:1281`](../../../server-core.mjs), [`server-core.mjs:1460`](../../../server-core.mjs), [`server-core.mjs:1470`](../../../server-core.mjs), [`server-core.mjs:1601`](../../../server-core.mjs), … |
+| `/webhooks/lemonsqueezy` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1411`](../../../server-core.mjs) |
+| `^/api\` | GET | pattern | [`server-core.mjs:1282`](../../../server-core.mjs), [`server-core.mjs:1461`](../../../server-core.mjs), [`server-core.mjs:1467`](../../../server-core.mjs), [`server-core.mjs:1477`](../../../server-core.mjs), … |
 
 ## /api/
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/*` |  | prefix | [`server-core.mjs:1260`](../../../server-core.mjs) |
+| `/api/*` |  | prefix | [`server-core.mjs:1261`](../../../server-core.mjs) |
 
 ## /api/admin
 
@@ -60,41 +60,41 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/agent-relay*` |  | prefix | [`server-core.mjs:1421`](../../../server-core.mjs) |
-| `/api/agent-relay/health` | GET | exact | [`server-core.mjs:1249`](../../../server-core.mjs), [`server-core.mjs:1422`](../../../server-core.mjs) |
-| `/api/agent-relay/tasks` | POST, GET | exact | [`server-core.mjs:1250`](../../../server-core.mjs), [`server-core.mjs:1437`](../../../server-core.mjs), [`server-core.mjs:1441`](../../../server-core.mjs) |
-| `/api/agent-relay/tasks/claim` | POST | exact | [`server-core.mjs:1251`](../../../server-core.mjs), [`server-core.mjs:1450`](../../../server-core.mjs) |
+| `/api/agent-relay*` |  | prefix | [`server-core.mjs:1422`](../../../server-core.mjs) |
+| `/api/agent-relay/health` | GET | exact | [`server-core.mjs:1249`](../../../server-core.mjs), [`server-core.mjs:1423`](../../../server-core.mjs) |
+| `/api/agent-relay/tasks` | POST, GET | exact | [`server-core.mjs:1250`](../../../server-core.mjs), [`server-core.mjs:1438`](../../../server-core.mjs), [`server-core.mjs:1442`](../../../server-core.mjs) |
+| `/api/agent-relay/tasks/claim` | POST | exact | [`server-core.mjs:1251`](../../../server-core.mjs), [`server-core.mjs:1451`](../../../server-core.mjs) |
 
 ## /api/campaigns
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/campaigns` | POST | exact | [`server-core.mjs:2279`](../../../server-core.mjs) |
+| `/api/campaigns` | POST | exact | [`server-core.mjs:2286`](../../../server-core.mjs) |
 
 ## /api/discovery
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/discovery/config` | GET | exact | [`server-core.mjs:1931`](../../../server-core.mjs) |
-| `/api/discovery/run` | POST | exact | [`server-core.mjs:2338`](../../../server-core.mjs) |
+| `/api/discovery/config` | GET | exact | [`server-core.mjs:1938`](../../../server-core.mjs) |
+| `/api/discovery/run` | POST | exact | [`server-core.mjs:2345`](../../../server-core.mjs) |
 
 ## /api/export.csv
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/export.csv` | GET | exact | [`server-core.mjs:2418`](../../../server-core.mjs) |
+| `/api/export.csv` | GET | exact | [`server-core.mjs:2425`](../../../server-core.mjs) |
 
 ## /api/export.json
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/export.json` | GET | exact | [`server-core.mjs:2427`](../../../server-core.mjs) |
+| `/api/export.json` | GET | exact | [`server-core.mjs:2434`](../../../server-core.mjs) |
 
 ## /api/health
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/health` | GET | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1292`](../../../server-core.mjs) |
+| `/api/health` | GET | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1293`](../../../server-core.mjs) |
 
 ## /api/internal
 
@@ -106,46 +106,46 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/jobs/*` | POST | prefix | [`server-core.mjs:2383`](../../../server-core.mjs) |
+| `/api/jobs/*` | POST | prefix | [`server-core.mjs:2390`](../../../server-core.mjs) |
 
 ## /api/leadgen
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/leadgen/buying-group` | POST | exact | [`server-core.mjs:1563`](../../../server-core.mjs) |
-| `/api/leadgen/capacity-plan` | GET, POST | exact | [`server-core.mjs:1717`](../../../server-core.mjs), [`server-core.mjs:1718`](../../../server-core.mjs) |
-| `/api/leadgen/control-tower` | GET | exact | [`server-core.mjs:1506`](../../../server-core.mjs) |
-| `/api/leadgen/coverage` | POST | exact | [`server-core.mjs:1551`](../../../server-core.mjs) |
-| `/api/leadgen/enrichment/local` | POST | exact | [`server-core.mjs:1689`](../../../server-core.mjs) |
-| `/api/leadgen/enrichment/plan` | POST | exact | [`server-core.mjs:1675`](../../../server-core.mjs) |
-| `/api/leadgen/handoff` | POST | exact | [`server-core.mjs:1907`](../../../server-core.mjs) |
-| `/api/leadgen/intelligence` | GET | exact | [`server-core.mjs:1736`](../../../server-core.mjs) |
-| `/api/leadgen/lists` | GET, POST | exact | [`server-core.mjs:1630`](../../../server-core.mjs), [`server-core.mjs:1635`](../../../server-core.mjs) |
-| `/api/leadgen/lookalike` | POST | exact | [`server-core.mjs:1582`](../../../server-core.mjs) |
-| `/api/leadgen/provider-preflight` | POST | exact | [`server-core.mjs:1539`](../../../server-core.mjs) |
-| `/api/leadgen/providers` | GET | exact | [`server-core.mjs:1528`](../../../server-core.mjs) |
-| `/api/leadgen/target-profiles` | GET, POST | exact | [`server-core.mjs:1611`](../../../server-core.mjs), [`server-core.mjs:1616`](../../../server-core.mjs) |
+| `/api/leadgen/buying-group` | POST | exact | [`server-core.mjs:1570`](../../../server-core.mjs) |
+| `/api/leadgen/capacity-plan` | GET, POST | exact | [`server-core.mjs:1724`](../../../server-core.mjs), [`server-core.mjs:1725`](../../../server-core.mjs) |
+| `/api/leadgen/control-tower` | GET | exact | [`server-core.mjs:1513`](../../../server-core.mjs) |
+| `/api/leadgen/coverage` | POST | exact | [`server-core.mjs:1558`](../../../server-core.mjs) |
+| `/api/leadgen/enrichment/local` | POST | exact | [`server-core.mjs:1696`](../../../server-core.mjs) |
+| `/api/leadgen/enrichment/plan` | POST | exact | [`server-core.mjs:1682`](../../../server-core.mjs) |
+| `/api/leadgen/handoff` | POST | exact | [`server-core.mjs:1914`](../../../server-core.mjs) |
+| `/api/leadgen/intelligence` | GET | exact | [`server-core.mjs:1743`](../../../server-core.mjs) |
+| `/api/leadgen/lists` | GET, POST | exact | [`server-core.mjs:1637`](../../../server-core.mjs), [`server-core.mjs:1642`](../../../server-core.mjs) |
+| `/api/leadgen/lookalike` | POST | exact | [`server-core.mjs:1589`](../../../server-core.mjs) |
+| `/api/leadgen/provider-preflight` | POST | exact | [`server-core.mjs:1546`](../../../server-core.mjs) |
+| `/api/leadgen/providers` | GET | exact | [`server-core.mjs:1535`](../../../server-core.mjs) |
+| `/api/leadgen/target-profiles` | GET, POST | exact | [`server-core.mjs:1618`](../../../server-core.mjs), [`server-core.mjs:1623`](../../../server-core.mjs) |
 
 ## /api/notifications
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/notifications/read` | POST | exact | [`server-core.mjs:2407`](../../../server-core.mjs) |
+| `/api/notifications/read` | POST | exact | [`server-core.mjs:2414`](../../../server-core.mjs) |
 
 ## /api/outbound
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/outbound/approve-prospect` | POST | exact | [`server-core.mjs:2248`](../../../server-core.mjs) |
-| `/api/outbound/canary/start` | POST | exact | [`server-core.mjs:2253`](../../../server-core.mjs) |
-| `/api/outbound/canary/status` | GET | exact | [`server-core.mjs:2245`](../../../server-core.mjs) |
-| `/api/outbound/fleet/expansion-plan` | POST | exact | [`server-core.mjs:1796`](../../../server-core.mjs) |
-| `/api/outbound/imap-forwarding/import` | POST | exact | [`server-core.mjs:2209`](../../../server-core.mjs) |
-| `/api/outbound/pause` | POST | exact | [`server-core.mjs:2260`](../../../server-core.mjs) |
-| `/api/outbound/resume` | POST | exact | [`server-core.mjs:2264`](../../../server-core.mjs) |
-| `/api/outbound/revoke-prospect-approval` | POST | exact | [`server-core.mjs:2256`](../../../server-core.mjs) |
-| `/api/outbound/saas-extinction` | GET | exact | [`server-core.mjs:2241`](../../../server-core.mjs) |
-| `/api/outbound/smtp-accounts/import` | POST | exact | [`server-core.mjs:1939`](../../../server-core.mjs) |
+| `/api/outbound/approve-prospect` | POST | exact | [`server-core.mjs:2255`](../../../server-core.mjs) |
+| `/api/outbound/canary/start` | POST | exact | [`server-core.mjs:2260`](../../../server-core.mjs) |
+| `/api/outbound/canary/status` | GET | exact | [`server-core.mjs:2252`](../../../server-core.mjs) |
+| `/api/outbound/fleet/expansion-plan` | POST | exact | [`server-core.mjs:1803`](../../../server-core.mjs) |
+| `/api/outbound/imap-forwarding/import` | POST | exact | [`server-core.mjs:2216`](../../../server-core.mjs) |
+| `/api/outbound/pause` | POST | exact | [`server-core.mjs:2267`](../../../server-core.mjs) |
+| `/api/outbound/resume` | POST | exact | [`server-core.mjs:2271`](../../../server-core.mjs) |
+| `/api/outbound/revoke-prospect-approval` | POST | exact | [`server-core.mjs:2263`](../../../server-core.mjs) |
+| `/api/outbound/saas-extinction` | GET | exact | [`server-core.mjs:2248`](../../../server-core.mjs) |
+| `/api/outbound/smtp-accounts/import` | POST | exact | [`server-core.mjs:1946`](../../../server-core.mjs) |
 
 ## /api/outreach
 
@@ -153,17 +153,17 @@ Every URL path the server matches, with the source line, plus serverless functio
 |---|---|---|---|
 | `/api/outreach/100k/start` | POST | exact | [`server.mjs:848`](../../../server.mjs) |
 | `/api/outreach/100k/status` | GET | exact | [`server.mjs:847`](../../../server.mjs) |
-| `/api/outreach/economics` | GET | exact | [`server-core.mjs:1760`](../../../server-core.mjs) |
-| `/api/outreach/green-lane/status` | GET | exact | [`server-core.mjs:1768`](../../../server-core.mjs) |
+| `/api/outreach/economics` | GET | exact | [`server-core.mjs:1767`](../../../server-core.mjs) |
+| `/api/outreach/green-lane/status` | GET | exact | [`server-core.mjs:1775`](../../../server-core.mjs) |
 
 ## /api/owner
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/owner/business-identity` | POST | exact | [`server-core.mjs:1495`](../../../server-core.mjs) |
-| `/api/owner/contra-collection-observation` | POST | exact | [`server-core.mjs:1498`](../../../server-core.mjs) |
-| `/api/owner/recipient` | POST | exact | [`server-core.mjs:1501`](../../../server-core.mjs) |
-| `/api/owner/setup` | GET | exact | [`server-core.mjs:1492`](../../../server-core.mjs) |
+| `/api/owner/business-identity` | POST | exact | [`server-core.mjs:1502`](../../../server-core.mjs) |
+| `/api/owner/contra-collection-observation` | POST | exact | [`server-core.mjs:1505`](../../../server-core.mjs) |
+| `/api/owner/recipient` | POST | exact | [`server-core.mjs:1508`](../../../server-core.mjs) |
+| `/api/owner/setup` | GET | exact | [`server-core.mjs:1499`](../../../server-core.mjs) |
 
 ## /api/owner-session
 
@@ -177,93 +177,93 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/phoenix/capsules` | GET, POST | exact | [`server-core.mjs:1267`](../../../server-core.mjs), [`server-core.mjs:1270`](../../../server-core.mjs), [`server-core.mjs:1273`](../../../server-core.mjs) |
-| `/api/phoenix/capsules/*` |  | prefix | [`server-core.mjs:1267`](../../../server-core.mjs) |
+| `/api/phoenix/capsules` | GET, POST | exact | [`server-core.mjs:1268`](../../../server-core.mjs), [`server-core.mjs:1271`](../../../server-core.mjs), [`server-core.mjs:1274`](../../../server-core.mjs) |
+| `/api/phoenix/capsules/*` |  | prefix | [`server-core.mjs:1268`](../../../server-core.mjs) |
 
 ## /api/poll-replies
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/poll-replies` | POST | exact | [`server-core.mjs:2396`](../../../server-core.mjs) |
+| `/api/poll-replies` | POST | exact | [`server-core.mjs:2403`](../../../server-core.mjs) |
 
 ## /api/prospect-preflight
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/prospect-preflight` | POST | exact | [`server-core.mjs:1821`](../../../server-core.mjs) |
-| `/api/prospect-preflight/candidates` | GET | exact | [`server-core.mjs:1788`](../../../server-core.mjs) |
-| `/api/prospect-preflight/contact-history` | GET | exact | [`server-core.mjs:1744`](../../../server-core.mjs) |
+| `/api/prospect-preflight` | POST | exact | [`server-core.mjs:1828`](../../../server-core.mjs) |
+| `/api/prospect-preflight/candidates` | GET | exact | [`server-core.mjs:1795`](../../../server-core.mjs) |
+| `/api/prospect-preflight/contact-history` | GET | exact | [`server-core.mjs:1751`](../../../server-core.mjs) |
 
 ## /api/prospects
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/prospects/*` | GET, POST | prefix | [`server-core.mjs:1927`](../../../server-core.mjs), [`server-core.mjs:2387`](../../../server-core.mjs) |
-| `/api/prospects/import` | POST | exact | [`server-core.mjs:2325`](../../../server-core.mjs) |
-| `/api/prospects/import-csv` | POST | exact | [`server-core.mjs:2332`](../../../server-core.mjs) |
+| `/api/prospects/*` | GET, POST | prefix | [`server-core.mjs:1934`](../../../server-core.mjs), [`server-core.mjs:2394`](../../../server-core.mjs) |
+| `/api/prospects/import` | POST | exact | [`server-core.mjs:2332`](../../../server-core.mjs) |
+| `/api/prospects/import-csv` | POST | exact | [`server-core.mjs:2339`](../../../server-core.mjs) |
 
 ## /api/providers
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/providers/winnr/account` | GET | exact | [`server-core.mjs:2001`](../../../server-core.mjs) |
-| `/api/providers/winnr/export` | POST | exact | [`server-core.mjs:2092`](../../../server-core.mjs) |
-| `/api/providers/winnr/jobs` | GET | exact | [`server-core.mjs:2011`](../../../server-core.mjs) |
-| `/api/providers/winnr/postpurchase/import` | POST | exact | [`server-core.mjs:2105`](../../../server-core.mjs) |
-| `/api/providers/winnr/prepurchase` | GET | exact | [`server-core.mjs:2051`](../../../server-core.mjs) |
-| `/api/providers/winnr/prewarmed` | GET | exact | [`server-core.mjs:2020`](../../../server-core.mjs) |
-| `/api/providers/winnr/prewarmed/my` | GET | exact | [`server-core.mjs:2031`](../../../server-core.mjs) |
-| `/api/providers/winnr/usage` | GET | exact | [`server-core.mjs:2006`](../../../server-core.mjs) |
+| `/api/providers/winnr/account` | GET | exact | [`server-core.mjs:2008`](../../../server-core.mjs) |
+| `/api/providers/winnr/export` | POST | exact | [`server-core.mjs:2099`](../../../server-core.mjs) |
+| `/api/providers/winnr/jobs` | GET | exact | [`server-core.mjs:2018`](../../../server-core.mjs) |
+| `/api/providers/winnr/postpurchase/import` | POST | exact | [`server-core.mjs:2112`](../../../server-core.mjs) |
+| `/api/providers/winnr/prepurchase` | GET | exact | [`server-core.mjs:2058`](../../../server-core.mjs) |
+| `/api/providers/winnr/prewarmed` | GET | exact | [`server-core.mjs:2027`](../../../server-core.mjs) |
+| `/api/providers/winnr/prewarmed/my` | GET | exact | [`server-core.mjs:2038`](../../../server-core.mjs) |
+| `/api/providers/winnr/usage` | GET | exact | [`server-core.mjs:2013`](../../../server-core.mjs) |
 
 ## /api/public
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
 | `/api/public/*` |  | prefix | [`server.mjs:95`](../../../server.mjs) |
-| `/api/public/artifacts/*` | GET | prefix | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1384`](../../../server-core.mjs) |
-| `/api/public/audit` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1376`](../../../server-core.mjs) |
-| `/api/public/checkout` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1398`](../../../server-core.mjs) |
-| `/api/public/config` | GET | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1345`](../../../server-core.mjs) |
-| `/api/public/lead-capture` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1353`](../../../server-core.mjs) |
-| `/api/public/offer-interest` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1405`](../../../server-core.mjs) |
-| `/api/public/report/*` | GET | prefix | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1379`](../../../server-core.mjs) |
+| `/api/public/artifacts/*` | GET | prefix | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1385`](../../../server-core.mjs) |
+| `/api/public/audit` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1377`](../../../server-core.mjs) |
+| `/api/public/checkout` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1399`](../../../server-core.mjs) |
+| `/api/public/config` | GET | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1346`](../../../server-core.mjs) |
+| `/api/public/lead-capture` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1354`](../../../server-core.mjs) |
+| `/api/public/offer-interest` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1406`](../../../server-core.mjs) |
+| `/api/public/report/*` | GET | prefix | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1380`](../../../server-core.mjs) |
 | `/api/public/unsubscribe` | POST | exact | [`server-core.mjs:267`](../../../server-core.mjs), [`server-core.mjs:1218`](../../../server-core.mjs), [`server.mjs:94`](../../../server.mjs) |
 
 ## /api/revenue
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/revenue/*` |  | prefix | [`server-core.mjs:1296`](../../../server-core.mjs) |
+| `/api/revenue/*` |  | prefix | [`server-core.mjs:1297`](../../../server-core.mjs) |
 
 ## /api/run
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/run` | POST | exact | [`server-core.mjs:2364`](../../../server-core.mjs) |
+| `/api/run` | POST | exact | [`server-core.mjs:2371`](../../../server-core.mjs) |
 
 ## /api/run-monitoring
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/run-monitoring` | POST | exact | [`server-core.mjs:2371`](../../../server-core.mjs) |
+| `/api/run-monitoring` | POST | exact | [`server-core.mjs:2378`](../../../server-core.mjs) |
 
 ## /api/summary
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/summary` | GET | exact | [`server-core.mjs:1490`](../../../server-core.mjs) |
+| `/api/summary` | GET | exact | [`server-core.mjs:1497`](../../../server-core.mjs) |
 
 ## /api/suppress
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/suppress` | POST | exact | [`server-core.mjs:2400`](../../../server-core.mjs) |
+| `/api/suppress` | POST | exact | [`server-core.mjs:2407`](../../../server-core.mjs) |
 
 ## /api/test
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/test/unlock` | POST | exact | [`server-core.mjs:2412`](../../../server-core.mjs) |
+| `/api/test/unlock` | POST | exact | [`server-core.mjs:2419`](../../../server-core.mjs) |
 
 ## /api/typingmind
 
@@ -276,8 +276,8 @@ Every URL path the server matches, with the source line, plus serverless functio
 
 | Path | Methods | Match | Source lines |
 |---|---|---|---|
-| `/api/worker/pause` | POST | exact | [`server-core.mjs:2375`](../../../server-core.mjs) |
-| `/api/worker/resume` | POST | exact | [`server-core.mjs:2379`](../../../server-core.mjs) |
+| `/api/worker/pause` | POST | exact | [`server-core.mjs:2382`](../../../server-core.mjs) |
+| `/api/worker/resume` | POST | exact | [`server-core.mjs:2386`](../../../server-core.mjs) |
 
 ## Serverless, edge and standalone handlers
 

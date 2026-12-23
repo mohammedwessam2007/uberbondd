@@ -118,7 +118,7 @@ Groups chats into rooms by project and tag, and asks a room one peer at a time.
 
 Singleton Uber Socket runtime wiring OpenAI conversation adapter, project mesh, content fabric, backplane, whole-brain orchestrator, ChatGPT importer and transport guard. **For:** boot and reload the Uber Socket service.
 
-_154 lines · runs in the server or worker · tested by chatgpt-project-importer.test.mjs, uber-socket-cognitive-backplane.test.mjs, uber-socket-connectome-runtime.test.mjs +1_
+_154 lines · runs in the server or worker · tested by chatgpt-project-importer.test.mjs, shared-brain.test.mjs, uber-socket-cognitive-backplane.test.mjs +2_
 
 Builds one shared runtime from the parts. The server builds it without cost admission, so model calls are blocked.
 
@@ -131,12 +131,13 @@ Builds one shared runtime from the parts. The server builds it without cost admi
 
 Shared content fabric for Uber Socket peers. **For:** share content across connected apps.
 
-_96 lines · runs in the server or worker · tested by uber-socket-connectome-runtime.test.mjs, uber-socket-shared-content-fabric.test.mjs_
+_104 lines · runs in the server or worker · tested by shared-brain.test.mjs, uber-socket-connectome-runtime.test.mjs, uber-socket-shared-content-fabric.test.mjs_
 
 Stores documents per chat and searches them by shared words. Only Latin letters and digits count as words.
 
-- `createSharedContentFabric({ mesh, modelAdapter, maxDocsPerChat, maxDocBytes })` (line 14): Returns ingest, list, search, context building, ask with context and prompt compiling. Refuses a repeated document id, more than 200 documents per chat or more than 200,000 bytes. _Reason codes and errors:_ mesh-required, peer-not-registered, doc-too-large, peer-doc-limit, monster-prompt-empty, peerId-invalid, docId-invalid (+2 more).
-- Inner helpers: `clamp`, `words`, `uniq`, `score`, `outputOf`.
+- `words(s)` (line 7): Cuts text into search words. It writes Arabic letters that people type in different ways in one way.
+- `createSharedContentFabric({ mesh, modelAdapter, maxDocsPerChat, maxDocBytes })` (line 18): Returns ingest, list, search, context building, ask with context and prompt compiling. Refuses a repeated document id, more than 200 documents per chat or more than 200,000 bytes. _Reason codes and errors:_ mesh-required, peer-not-registered, doc-too-large, peer-doc-limit, monster-prompt-empty, peerId-invalid, docId-invalid (+2 more).
+- Inner helpers: `clamp`, `foldArabic` (One spelling per Arabic word: vowel marks and the long line are dropped, and the letters people type in several ways are written…), `uniq`, `score`, `outputOf`.
 
 ## [`src/uber-socket-whole-brain-orchestrator.mjs`](../../src/uber-socket-whole-brain-orchestrator.mjs)
 

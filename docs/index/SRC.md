@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1175 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1176 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 12
+- [Core and uncategorised](#core-and-uncategorised) — 13
 
 ## North Star and life systems
 
@@ -607,7 +607,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`autonomy-command-center-control.mjs`](../../src/autonomy-command-center-control.mjs) — Compiles autonomy commands from a command-center GitHub issue with pause label, help and status markdown · **Use:** founder controls autonomy via an issue _(tested; imported by 1)_
 - [`autonomy-command-center-status.mjs`](../../src/autonomy-command-center-status.mjs) — Builds autonomy command center status report · **Use:** show autonomy state to the founder _(tested; imported by 2)_
 - [`autonomy-compression-ratio.mjs`](../../src/autonomy-compression-ratio.mjs) — Measures autonomy compression across autonomy layers and compares replays · **Use:** quantify how much founder work autonomy removes _(tested; no static importers)_
-- [`chatgpt-project-importer.mjs`](../../src/chatgpt-project-importer.mjs) — Imports a ChatGPT project export · **Use:** bring ChatGPT project history into repository memory _(tested; imported by 1)_
+- [`chatgpt-project-importer.mjs`](../../src/chatgpt-project-importer.mjs) — Imports a ChatGPT project export · **Use:** bring ChatGPT project history into repository memory _(tested; imported by 2)_
 - [`chatgpt-relay-client.mjs`](../../src/chatgpt-relay-client.mjs) — Bounded ChatGPT to UberBond to Claude Code producer/reviewer client compiling one task, sending to relay ingress and polling, using canonical zero-effect check · **Use:** relay client between ChatGPT and Claude workers _(tested; imported by 1)_
 - [`cloud-agent-relay.mjs`](../../src/cloud-agent-relay.mjs) — Cloud relay transport over jobs collection: create, list, claim, heartbeat, submit tasks with canonical zero-effect ledger and secret checks · **Use:** durable task/lease/receipt transport for agents _(tested; imported by 20; npm: `check:vercel-relay`)_
 - [`cloud-inspect-deployment.mjs`](../../src/cloud-inspect-deployment.mjs) — UberSkill atom wrapper for inspecting a cloud deployment · **Use:** skill atom for deployment inspection _(tested; imported by 1)_
@@ -653,7 +653,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`uber-socket-openai-secret.mjs`](../../src/uber-socket-openai-secret.mjs) — Reads, stores and clears the OpenAI API key used by Uber Socket · **Use:** manage Uber Socket model credential locally _(imported by 1)_
 - [`uber-socket-project-mesh.mjs`](../../src/uber-socket-project-mesh.mjs) — Creates a project mesh using the app peer router · **Use:** connect projects/apps inside Uber Socket _(tested; imported by 1)_
 - [`uber-socket-runtime.mjs`](../../src/uber-socket-runtime.mjs) — Singleton Uber Socket runtime wiring OpenAI conversation adapter, project mesh, content fabric, backplane, whole-brain orchestrator, ChatGPT importer and transport guard · **Use:** boot and reload the Uber Socket service _(imported by 2)_
-- [`uber-socket-shared-content-fabric.mjs`](../../src/uber-socket-shared-content-fabric.mjs) — Shared content fabric for Uber Socket peers · **Use:** share content across connected apps _(tested; imported by 1)_
+- [`uber-socket-shared-content-fabric.mjs`](../../src/uber-socket-shared-content-fabric.mjs) — Shared content fabric for Uber Socket peers · **Use:** share content across connected apps _(tested; imported by 2)_
 - [`uber-socket-whole-brain-orchestrator.mjs`](../../src/uber-socket-whole-brain-orchestrator.mjs) — Whole-brain orchestrator for Uber Socket that delegates to the UberMind cognitive exchange · **Use:** route Uber Socket requests through UberMind cognition topology _(imported by 1)_
 - [`uberrelay.mjs`](../../src/uberrelay.mjs) — Compiles provider-neutral truth records for third-party egress routes requiring explicit provider-policy evidence for cold B2B, plus Azure ACS topology facts. · **Use:** Evidence for admitting an egress route _(tested; no static importers)_
 - [`uberswarm-edge-fabric.mjs`](../../src/uberswarm-edge-fabric.mjs) — Admits swarm worker states and compiles an edge swarm plan. · **Use:** Plan edge worker swarm _(imported by 1)_
@@ -687,7 +687,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`recursive-improvement-retention.mjs`](../../src/recursive-improvement-retention.mjs) — Evaluates whether recursive improvements are retained across generations · **Use:** measure retention in intelligence-explosion research _(tested; imported by 1)_
 - [`recursive-revocation-graph.mjs`](../../src/recursive-revocation-graph.mjs) — Compiles delegation graphs, revokes delegation subtrees and checks effective delegation · **Use:** recursive revocation of delegated authority _(tested; imported by 4)_
 - [`sandbox-run-test.mjs`](../../src/sandbox-run-test.mjs) — Tiny UberSkills atom wrapper for compiling and executing a sandbox test run · **Use:** skill atom for running tests in sandbox _(tested; imported by 1)_
-- [`secret-patterns.mjs`](../../src/secret-patterns.mjs) — Single shared vocabulary of credential value patterns (GitHub tokens, PEM, AWS, sk-) with detection and redaction · **Use:** one secret scanner for all modules _(imported by 24)_
+- [`secret-patterns.mjs`](../../src/secret-patterns.mjs) — Single shared vocabulary of credential value patterns (GitHub tokens, PEM, AWS, sk-) with detection and redaction · **Use:** one secret scanner for all modules _(imported by 25)_
 - [`security.mjs`](../../src/security.mjs) — Blocks private/reserved IPs, embedded credentials and bad schemes for public URLs and redirects · **Use:** SSRF protection for crawling and redirects _(imported by 5)_
 - [`self-improvement-causal-admission.mjs`](../../src/self-improvement-causal-admission.mjs) — Admits self-improvement changes using bounded experiments, value-of-information and constraint mutation causal checks · **Use:** require causal evidence before self-improvements _(tested; imported by 2)_
 - [`self-maintainer-continuation-policy.mjs`](../../src/self-maintainer-continuation-policy.mjs) — Decides whether the self-maintainer may continue, refusing waits or reentries counted as new attempts · **Use:** gate self-maintainer pulses _(tested; imported by 5)_
@@ -1250,6 +1250,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`src/commercialization/swarm-admission-gate.mjs`](../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(matched by name only; tested; no static importers)_
 - [`declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(matched by name only; tested; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
+- [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
 - [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(matched by name only; tested; imported by 2)_
 - [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_
 - [`verified-inquiry-report.mjs`](../../src/verified-inquiry-report.mjs) — Deterministic buyer-facing renderer. Source evidence is data, not instructions. _(matched by name only; imported by 1)_

@@ -45,7 +45,7 @@ Run `npm run repo:index` after changing files. When a step ships, mark it done i
 
 ## What is in this chapter
 
-203 files: 7 code, 1 tests, 142 papers, 53 settings and data.
+205 files: 7 code, 1 tests, 143 papers, 54 settings and data.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|

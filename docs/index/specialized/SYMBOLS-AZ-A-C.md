@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2106 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2111 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -45,8 +45,10 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `ADAPTER_OUTCOMES` | const | [`src/omnia-v9/integrations/external-effect-adapter.mjs`](../../../src/omnia-v9/integrations/external-effect-adapter.mjs) | OMNIA |
 | `adaptGamechangerReceipt` | function | [`src/gamechanger-frontier-learning-adapter.mjs`](../../../src/gamechanger-frontier-learning-adapter.mjs) | Gamechanger mesh and frontier sensing |
 | `ADAPTIVE_MASTERY_ENGINE_VERSION` | const | [`src/adaptive-mastery-engine.mjs`](../../../src/adaptive-mastery-engine.mjs) | Personal Civilization Engine |
+| `addNote` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `addNote` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `addressDigest` | function | [`src/outreach-cold-route-policy.mjs`](../../../src/outreach-cold-route-policy.mjs) | Outreach (umbrella) |
+| `addTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `adjudicateAmortization` | function | [`src/omega-private-lab-protocol.mjs`](../../../src/omega-private-lab-protocol.mjs) | Omega private-evidence lab and canaries |
 | `adjudicateCrownTournament` | function | [`src/crown-tournament.mjs`](../../../src/crown-tournament.mjs) | Crown |
 | `adjudicateFrozenGate` | function | [`src/terminal-convergence-adjudicator.mjs`](../../../src/terminal-convergence-adjudicator.mjs) | Semantic closure and execution-leaf kernel |
@@ -183,6 +185,7 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `ANCESTOR_READINESS_CLASSES` | const | [`src/moonshot-technology-tree-compiler.mjs`](../../../src/moonshot-technology-tree-compiler.mjs) | Founder 890 moonshots |
 | `answerFromCount` | function | [`src/memory-truth-boundary.mjs`](../../../src/memory-truth-boundary.mjs) | Brain, Total Brain and Master Memory |
 | `answerMessages` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
+| `answerTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `ANTHROPIC_AGENT_EXECUTOR_POLICY_VERSION` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
 | `ANTHROPIC_AGENT_RESULT_SCHEMA` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
 | `ANTI_FRAGILITY_MAP_VERSION` | const | [`src/anti-fragility-map.mjs`](../../../src/anti-fragility-map.mjs) | Sovereign Cognitive Continuum |
@@ -981,6 +984,7 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `close` | re-export | [`services/uberwarm-callback/railway/index.tsx`](../../../services/uberwarm-callback/railway/index.tsx) | UberWarm and UberWarm2 |
 | `closeCognitiveCapitalLedger` | function | [`src/cognitive-capital-ledger.mjs`](../../../src/cognitive-capital-ledger.mjs) | Cognition ledger and economics |
 | `closeInterpretation` | function | [`src/interpretation-closure.mjs`](../../../src/interpretation-closure.mjs) | Semantic closure and execution-leaf kernel |
+| `closeNote` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `closePacketLoop` | function | [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs) | Personal Civilization Engine |
 | `closePool` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `closeRealityLoop` | function | [`src/nullstar-omega-reality-connection.mjs`](../../../src/nullstar-omega-reality-connection.mjs) | NULLSTAR Omega |
@@ -1848,6 +1852,7 @@ Alphabetical lookup: exported name → defining module (2106 entries). Use it to
 | `contradictions` | function | [`src/life-knowledge-graph.mjs`](../../../src/life-knowledge-graph.mjs) | Personal Civilization Engine |
 | `conveneAlienBoard` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `CONVERGENCE_FLOOR` | const | [`src/forecast-adversarial-ensemble.mjs`](../../../src/forecast-adversarial-ensemble.mjs) | Sovereign Option and Outcome Forecast Engine |
+| `conversationHead` | function | [`src/chatgpt-project-importer.mjs`](../../../src/chatgpt-project-importer.mjs) | Claude, ChatGPT and assistant integrations |
 | `convertCatastropheToCapability` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `cookieHeader` | function | [`src/owner-session.mjs`](../../../src/owner-session.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `CORPUS_STATE_SCHEMA` | const | [`src/capability-genome-harvest.mjs`](../../../src/capability-genome-harvest.mjs) | Capability Genome |

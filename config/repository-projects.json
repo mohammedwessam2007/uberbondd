@@ -44,6 +44,14 @@
   },
   {
    "family": "2. Doctrine, memory and continuity",
+   "id": "shared-brain",
+   "title": "Shared brain",
+   "description": "One private folder shared by all assistants: memory of old chats, the first page a new chat reads, and a task board. Joins Uber Socket, PHOENIX and the relay.",
+   "path": "shared-brain",
+   "mentions": "shared[- ]brain"
+  },
+  {
+   "family": "2. Doctrine, memory and continuity",
    "id": "phoenix",
    "title": "PHOENIX",
    "description": "Context survival: PHOENIX protocol and checkpoints, continuity capsule, chat-first cloud brain, capability waves 3-10, phoenix-mcp connector.",

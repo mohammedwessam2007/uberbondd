@@ -28,8 +28,7 @@ On the GitHub relay the same steps are labels and comments on one issue. An hour
 What is missing:
 
 - **It is off.** `AGENT_RELAY_ENABLED` is false unless set, and `render.yaml` does not set it. It also needs `UBERBOND_AGENT_RELAY_TOKEN`.
-- **The sender cannot read the answer with the relay token.** The task list leaves the result out, and there is no "read result" address. My test confirmed the list shows status "completed" and the task, not the answer. The owner can see jobs through `/api/jobs` with the admin password.
-- **The connector in this repository cannot create tasks.** `uberbond-mcp.mjs` offers poll, claim, heartbeat and submit. `uberbond_prepare_task` only formats text; it sends nothing.
+- Fixed on 23 December 2026: the sender could not read the answer, and the connector could not create tasks. `GET /api/agent-relay/tasks/<id>` now returns one task with its result, and `uberbond-mcp.mjs` has `uberbond_relay_create` and `uberbond_relay_read`. `tests/relay-ask-and-read-answer.test.mjs` runs the whole trip through a real local server.
 - **The GitHub worker does not think.** It runs one of three test commands (syntax, deterministic tests, full check). Any other request gets "unsupported objective".
 - **The client and the server do not match.** `createChatgptRelayClient` sends everything to `/api/agent-relay`. The Node server has no action at that address. In my test it answered "Unauthorized" there, even with the relay token. The client fits `api/agent-relay.mjs` on Vercel.
 - **The mesh worker wants a role on the task.** A task posted by hand has none, so the mesh worker would refuse it (read in code, not tested).
@@ -58,5 +57,4 @@ The workflow `agent-relay-worker.yml` runs every hour and when an issue gets the
 
 ## If you want to change something
 
-- To let the sender read answers, add a "read one task" address that returns the result, in `server-core.mjs`, and a matching connector tool in `uberbond-mcp.mjs`, plus a create tool.
 - To let the GitHub route do real work, change `github-relay-worker.mjs`. Think first: issue text is untrusted, which is why it runs only fixed commands.

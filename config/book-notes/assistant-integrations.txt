@@ -1,3 +1,4 @@
 # src/chatgpt-project-importer.mjs
 > Brings an exported ChatGPT history into the local memory store.
+conversationHead: Reads the source, id, title and dates of one chat, from a ChatGPT or a Claude export.
 importChatGPTProjectExport: Picks UberBond conversations from an export, cuts them into parts and stores them.

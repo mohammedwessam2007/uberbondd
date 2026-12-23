@@ -325,6 +325,23 @@ export async function listCloudRelayTasks({ store, targetAgent = '', status = ''
   };
 }
 
+// The asking side needs the answer, not only the word "completed". One task, by
+// id, with its result. Read-only: it never changes the job.
+export async function readCloudRelayTask({ store, taskId } = {}) {
+  const id = String(taskId || '').trim();
+  if (!id) return errorResult(['task-id-required']);
+  const job = await findRelayJob(store, id);
+  if (!job) return errorResult(['task-not-found']);
+  return {
+    ok: true,
+    policyVersion: CLOUD_AGENT_RELAY_POLICY_VERSION,
+    ...publicJob(job),
+    result: job.status === 'completed' ? (job.result ?? null) : null,
+    failure: ['dead-letter', 'retry'].includes(job.status) ? String(job.lastError || job.error || '').slice(0, 500) || null : null,
+    externalEffectLedger: { ...ZERO_EXTERNAL_EFFECTS }
+  };
+}
+
 export async function claimCloudRelayTask({ store, targetAgent = 'claude-code', workerId = `claude-code:${process.pid}`, lockTimeoutMs = 300000 } = {}) {
   const target = normalizeTargetAgent(targetAgent);
   const worker = normalizeWorkerId(workerId);

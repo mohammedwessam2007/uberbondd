@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-87 chapters, 6021 files. In brackets: the size of the chapter page in tokens, and its state.
+88 chapters, 6027 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -58,6 +58,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 2. Doctrine, memory and continuity
 
 - [UberMind](book/ubermind/README.md) (2.6k, part of others, [deep](book/ubermind/deep.md) 1.4k): The rulebook for how any assistant should think for you, and the arithmetic for how much model spending a question deserves.
+- [Shared brain](book/shared-brain/README.md) (1.1k, finish it, [deep](book/shared-brain/deep.md) 600): One private folder that all your assistants share: your old chats, a page that says where the work stands, and a task board.
 - [PHOENIX](book/phoenix/README.md) (2.2k, finish it, [deep](book/phoenix/deep.md) 900): How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
 - [Brain, Total Brain and Master Memory](book/brain-memory/README.md) (2.9k, use it, [deep](book/brain-memory/deep.md) 1.3k): The repository's memory of itself: a graph of its organs, a journal of events, and the big memory documents that say nothing may be forgotten.
 - [Handoffs and checkpoints](book/handoffs-checkpoints/README.md) (500, use it, [deep](book/handoffs-checkpoints/deep.md) 400): The dated trail of where each session stopped.
@@ -98,8 +99,8 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 6. Agents and automation
 
 - [Agent mesh and autonomy loop](book/agent-mesh/README.md) (3.3k, parked, [deep](book/agent-mesh/deep.md) 1.5k): A team of AI workers that can take tasks, change code in a sandbox and leave a receipt for every cycle, even a crashed one.
-- [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.8k, use it, [deep](book/relay/deep.md) 1.2k): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
-- [Uber Socket](book/uber-socket/README.md) (1.2k, parked, [deep](book/uber-socket/deep.md) 1.2k): A live bridge meant to let separate chats share context as they work.
+- [Relays (ChatGPT, Claude, cloud, GitHub)](book/relay/README.md) (1.8k, use it, [deep](book/relay/deep.md) 1.1k): The post office between assistants: ChatGPT leaves a task, Claude Code picks it up, the result goes back.
+- [Uber Socket](book/uber-socket/README.md) (1.2k, parked, [deep](book/uber-socket/deep.md) 1.1k): A live bridge meant to let separate chats share context as they work.
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked, [deep](book/ai-employees/deep.md) 900): Job descriptions for AI workers, and a planner that picks a squad for a mission.
 - [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed, [deep](book/night/deep.md) 900): The overnight build campaigns from August, and the small distribution tools they produced.
 - [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked, [deep](book/self-maintainer/deep.md) 1.2k): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.

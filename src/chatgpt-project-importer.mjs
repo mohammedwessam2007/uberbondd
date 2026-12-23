@@ -4,7 +4,9 @@ export const CHATGPT_PROJECT_IMPORTER_VERSION='uberbond.chatgpt-project-importer
 
 const text=(v,m=200000)=>{const s=String(v??'').trim();return s&&s.length<=m?s:null;};
 const safeId=v=>String(v||'').toLowerCase().replace(/[^a-z0-9._:-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,120)||crypto.randomUUID();
-const epoch=v=>{const n=Number(v);return Number.isFinite(n)?new Date(n*1000).toISOString():new Date().toISOString();};
+// ChatGPT writes seconds, Claude writes a date.
+const seconds=v=>{if(v===null||v===undefined||v==='') return 0;const n=Number(v);if(Number.isFinite(n)) return n;const d=Date.parse(v);return Number.isFinite(d)?d/1000:0;};
+const epoch=v=>{const n=seconds(v);return n>0?new Date(n*1000).toISOString():new Date().toISOString();};
 
 function messageText(message){
   const content=message?.content;
@@ -15,10 +17,38 @@ function messageText(message){
   return '';
 }
 
+// A Claude export lists plain messages; a ChatGPT export is a tree of nodes.
+function flattenClaude(conv){
+  return conv.chat_messages.map((m,i)=>{
+    const parts=Array.isArray(m?.content)?m.content.filter(c=>c?.type==='text'&&typeof c.text==='string').map(c=>c.text).join('\n'):'';
+    return {role:m?.sender==='human'?'user':String(m?.sender||'unknown').toLowerCase(),body:String(parts||m?.text||'').trim(),created:seconds(m?.created_at||conv?.created_at),id:String(m?.uuid||i),order:i};
+  }).filter(r=>r.body).sort((a,b)=>a.created-b.created||a.order-b.order).map(({order,...r})=>r);
+}
+
+// ChatGPT keeps every edited or regenerated branch. The branch the person ended
+// on is the conversation; without a valid pointer every message is kept.
+function activeNodes(conv,mapping){
+  const path=[];const seen=new Set();let id=conv?.current_node;
+  while(id&&mapping[id]&&!seen.has(id)){seen.add(id);path.push(mapping[id]);id=mapping[id].parent;}
+  return path.length?path.reverse():Object.values(mapping);
+}
+
+export function conversationHead(conv){
+  const claude=Array.isArray(conv?.chat_messages);
+  return {
+    source:claude?'claude':'chatgpt',
+    id:String((claude?conv?.uuid:conv?.id||conv?.conversation_id)||''),
+    title:text(claude?conv?.name:conv?.title,500)||'Untitled conversation',
+    createdAt:epoch(claude?conv?.created_at:conv?.create_time),
+    updatedAt:epoch(claude?(conv?.updated_at||conv?.created_at):(conv?.update_time||conv?.create_time)),
+  };
+}
+
 function flattenConversation(conv){
+  if(Array.isArray(conv?.chat_messages)) return flattenClaude(conv);
   const rows=[];
   const mapping=conv?.mapping&&typeof conv.mapping==='object'?conv.mapping:{};
-  for(const node of Object.values(mapping)){
+  for(const node of activeNodes(conv,mapping)){
     const msg=node?.message;
     if(!msg) continue;
     const body=messageText(msg);
@@ -32,7 +62,7 @@ function flattenConversation(conv){
 }
 
 function conversationHaystack(conv,rows){
-  return `${conv?.title||''}\n${conv?.project?.name||''}\n${conv?.project_name||''}\n${rows.slice(0,80).map(r=>r.body).join('\n')}`.toLowerCase();
+  return `${conv?.title||conv?.name||''}\n${conv?.project?.name||''}\n${conv?.project_name||''}\n${rows.slice(0,80).map(r=>r.body).join('\n')}`.toLowerCase();
 }
 
 function matchConversation(conv,rows,{projectIds=[],selectors=['uberbond'],includeAll=false}={}){
@@ -68,23 +98,24 @@ export async function importChatGPTProjectExport({runtime,exportData,projectIds=
   }
   const receipts=[];
   for(const {conv,rows} of selected){
-    const sourceId=String(conv?.id||conv?.conversation_id||crypto.randomUUID());
-    const peerId=`chatgpt:${safeId(sourceId)}`;
-    const title=text(conv?.title,500)||'Untitled ChatGPT conversation';
+    const head=conversationHead(conv);
+    const sourceId=head.id||crypto.randomUUID();
+    const peerId=`${head.source}:${safeId(sourceId)}`;
+    const title=head.title;
     const active=status.state==='ACTIVE';
     const peer=await runtime.registerChat({
       peerId,
       ...(active?{}:{conversationId:`archive:${safeId(sourceId)}`}),
       projectId:String(conv?.project_id||conv?.project?.id||'uberbond'),
       title,
-      tags:['chatgpt-import','uberbond',...(Array.isArray(conv?.tags)?conv.tags.map(String):[])],
+      tags:[`${head.source}-import`,'uberbond',...(Array.isArray(conv?.tags)?conv.tags.map(String):[])],
       metadata:{
-        source:'chatgpt-export',
+        source:`${head.source}-export`,
         sourceConversationId:sourceId,
         archivalOnly:!active,
         importedAt:new Date().toISOString(),
-        createTime:epoch(conv?.create_time),
-        updateTime:epoch(conv?.update_time||conv?.create_time),
+        createTime:head.createdAt,
+        updateTime:head.updatedAt,
       }
     });
     const chunks=transcriptChunks(rows,{maxChars:maxCharsPerChunk,maxMessages:maxMessagesPerChunk});
@@ -96,11 +127,12 @@ export async function importChatGPTProjectExport({runtime,exportData,projectIds=
       runtime.ingest({
         peerId,
         docId,
+        replace:true,
         title:`${title} · part ${i+1}/${chunks.length}`,
         text:body,
-        tags:['chatgpt-import','uberbond'],
-        createdAt:epoch(chunk[0]?.created||conv?.create_time),
-        metadata:{source:'chatgpt-export',sourceConversationId:sourceId,chunkIndex:i,chunkCount:chunks.length,messageCount:chunk.length}
+        tags:[`${head.source}-import`,'uberbond'],
+        createdAt:chunk[0]?.created?epoch(chunk[0].created):head.createdAt,
+        metadata:{source:`${head.source}-export`,sourceConversationId:sourceId,chunkIndex:i,chunkCount:chunks.length,messageCount:chunk.length}
       });
       docIds.push(docId);
     }

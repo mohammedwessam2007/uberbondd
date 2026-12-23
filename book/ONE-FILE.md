@@ -341,6 +341,36 @@ Most of this chapter is documents. The one part that acts on your own questions 
 
 Freeze new doctrine. Run a blind comparison of twenty real questions, answered with and without the lenses, and delete from the startup files whatever does not win.
 
+## Shared brain
+
+One private folder that all your assistants share: your old chats, a page that says where the work stands, and a task board.
+
+**State:** finish it. The code works; it has never held your real chats.
+
+### The idea
+
+You use several assistants, and each one forgets you. Uber Socket was the memory, PHOENIX was the page a new chat reads first, and the relay passed tasks between assistants. They were built apart and never met. This chapter joins them in the simplest way: plain files in one private folder.
+
+### How it works
+
+You add the export of ChatGPT or Claude. Every chat becomes a readable file, passwords and keys are taken out, and you can search in Arabic or English. Notes and tasks are small files too. From all of this the program writes `NOW.md`, a short first page. Any assistant that can open the folder can use it, even one that cannot run code.
+
+It needs no server, no paid model and no money.
+
+    npm run shared-brain -- start
+    npm run shared-brain -- import export.zip
+    npm run shared-brain -- search "words"
+    npm run shared-brain -- now
+    npm run shared-brain -- ask chatgpt "Check this plan"
+
+### What is true today
+
+Tested with made-up chats from both services, also 2,000 chats at once. The folder is refused anywhere inside this public repository, except in `.shared-brain`, which git ignores. Nothing is sent anywhere. A new chat does not load the page by itself: you say "read NOW.md in the shared brain".
+
+### What is left
+
+It needs a private home that all assistants can open, and your real exports. The steps are in What is left to ship.
+
 ## PHOENIX
 
 How a project survives when a chat runs out of memory: the state is packed into checked capsules that the next chat can open.
@@ -981,11 +1011,11 @@ There are two routes. `cloud-agent-relay.mjs` stores tasks on the server; a work
 
 ### What is true today
 
-Tested. The connector's tools appear in this project's settings; they can take and answer tasks but not create them. The hosted route needs the server to be running with the relay switched on, which `render.yaml` does not do. The separate `relay/` folder is only a stand-in with no queue. See `deep.md`.
+Tested. The connector's tools appear in this project's settings; since 23 December 2026 they can also create a task and read its answer. The hosted route needs the server to be running with the relay switched on, which `render.yaml` does not do. The separate `relay/` folder is only a stand-in with no queue. See `deep.md`.
 
 ### What is left
 
-The easy version needs no code: point both assistants at this repository and give each a chapter. The GitHub route has never worked by the clock: its hourly worker has no good run on record (checked 23 December 2026), because its key is refused. See How it runs.
+The easy version is the task board in the Shared brain, which needs no server. The GitHub route has never worked by the clock: its hourly worker has no good run on record (checked 23 December 2026), because its key is refused. See How it runs.
 
 ## Uber Socket
 
@@ -1005,9 +1035,11 @@ Two chats should feel like one mind: what one learns, the other knows.
 
 All nine modules are connected to the server and tested. But the server cannot call a model through them: the runtime is started without the cost-perimeter admission, so with no OpenAI key it waits, and with a key it reports blocked. Registering, storing and importing still work. The Chrome extension drives the ChatGPT website automatically, which breaks OpenAI's terms and could cost you the account.
 
+Since 23 December 2026 it can search Arabic, take the same export twice, and read Claude exports.
+
 ### What is left
 
-Do not use the tab extension. The server part could become the message channel for Alter Ego. Decide that when Alter Ego needs a channel.
+The memory part lives on in the Shared brain, which needs no server. Do not use the tab extension. The server part could become the message channel for Alter Ego. Decide that when Alter Ego needs a channel.
 
 ## AI employees and Avengers
 

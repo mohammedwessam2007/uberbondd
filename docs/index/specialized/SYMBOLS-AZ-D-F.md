@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (892 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (893 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -728,6 +728,7 @@ Alphabetical lookup: exported name → defining module (892 entries). Use it to 
 | `FINAL_NEURAL_CAPABILITY_TARGET` | const | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
 | `findAbandonedAgentMeshCycles` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `findBottleneck` | function | [`src/human-capability-genome.mjs`](../../../src/human-capability-genome.mjs) | Personal Civilization Engine |
+| `findBrain` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `findCivilizationLeverage` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `findCommonSemanticSubexpressions` | function | [`src/frontier-intelligence-vm.mjs`](../../../src/frontier-intelligence-vm.mjs) | Frontier intelligence runtime |
 | `findDecision` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |

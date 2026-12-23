@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1452 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1454 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -17,7 +17,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [ASI research and evidence programs](#asi-research-and-evidence-programs) — 68
 - [Frontier cognition and model routing](#frontier-cognition-and-model-routing) — 229
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 52
-- [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 145
+- [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 146
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 76
 - [Governance, authority and proof](#governance-authority-and-proof) — 64
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 93
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 43
+- [Core and uncategorised](#core-and-uncategorised) — 44
 
 ## North Star and life systems
 
@@ -750,6 +750,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`pending-relay-reconciliation.test.mjs`](../../tests/pending-relay-reconciliation.test.mjs) — Tests pending-relay-reconciliation (12 tests — e.g. "fresh unresolved task remains pending")
 - [`queue.test.mjs`](../../tests/queue.test.mjs) — Tests store, queue (8 tests — e.g. "durable queue deduplicates, claims, and completes jobs")
 - [`relay-adapter-sovereignty-boundary.test.mjs`](../../tests/relay-adapter-sovereignty-boundary.test.mjs) — Tests agent-code-change-contract (5 tests — e.g. "relay adapters that interpret zero-effect truth are sovereignty-protected")
+- [`relay-ask-and-read-answer.test.mjs`](../../tests/relay-ask-and-read-answer.test.mjs) — Tests effect-ledgers (The whole trip through the real server and the real connector: one assistant)
 - [`relay-deployment-attempt.test.mjs`](../../tests/relay-deployment-attempt.test.mjs) — Tests relay-deployment-attempt, relay-deployment-eligibility (22 tests — e.g. "records one accepted preview attempt and requires verification")
 - [`relay-deployment-eligibility.test.mjs`](../../tests/relay-deployment-eligibility.test.mjs) — Tests relay-deployment-eligibility (17 tests — e.g. "waits before exact reset")
 - [`relay-preview-integration.test.mjs`](../../tests/relay-preview-integration.test.mjs) — Tests relay-deployment-eligibility, relay-preview-proof, relay-preview-runbook (2 tests — e.g. "canonical compiler receipt advances runbook and plans read-only shadow binding")
@@ -1517,6 +1518,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`preflight-unsubscribe-ordering.test.mjs`](../../tests/preflight-unsubscribe-ordering.test.mjs) — Tests prospect-preflight (1 test — e.g. "prepareEffect signs unsubscribe URLs even while sender-side legal authority remains unresolved")
 - [`production-coverage-ratchet.test.mjs`](../../tests/production-coverage-ratchet.test.mjs) — Tests system-readiness, run-tests (5 tests — e.g. "every production-reachable module is executed by some gate")
 - [`r3-candidate-reconciliation.test.mjs`](../../tests/r3-candidate-reconciliation.test.mjs) — Preserves retired R3 candidate reconciliation startup guard; asserts it is metadata-only and cannot retry inference. · **Use:** Prevent retired Crown/R3 hook reinstatement
+- [`shared-brain.test.mjs`](../../tests/shared-brain.test.mjs) — Tests uber-socket-shared-content-fabric, uber-socket-runtime (14 tests — e.g. "Arabic words are found in the ways people really type them")
 - [`smtp-canary-approval-handler.test.mjs`](../../tests/smtp-canary-approval-handler.test.mjs) — Tests store (5 tests — e.g. "permissioned SMTP canary approval binds an existing fleet sender without a provider call")
 - [`sovereignty-proof-closure.test.mjs`](../../tests/sovereignty-proof-closure.test.mjs) — Tests agent-code-change-contract, mutation-war (9 tests — e.g. "the mutation runner is inside the boundary it verifies")
 - [`sovereignty-self-modification.test.mjs`](../../tests/sovereignty-self-modification.test.mjs) — Tests agent-code-change-contract (A system may not widen its own authority.)

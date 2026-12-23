@@ -2,7 +2,7 @@
 
 # Symbols — Agents and automation
 
-Every exported function, class and constant of each module in this family (542 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (545 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -505,7 +505,7 @@ Bounded ChatGPT to UberBond to Claude Code producer/reviewer client compiling on
 
 Cloud relay transport over jobs collection: create, list, claim, heartbeat, submit tasks with canonical zero-effect ledger and secret checks **Use:** durable task/lease/receipt transport for agents
 
-- **Functions (10):** `sameJson(left, right)` · `hasSecret(value)` · `canonicalZeroEffectLedger(ledger)` · `validResult(result)` · `createCloudRelayTask({ queue, store, input = {}, date = new Date()` · `relayHealthSummary({ store, staleLeaseMs = 300000 } = {})` · `listCloudRelayTasks({ store, targetAgent = '', status = '', limit =…)` · `claimCloudRelayTask({ store, targetAgent = 'claude-code', workerId …)` · `heartbeatCloudRelayTask({ store, taskId, workerId } = {})` · `submitCloudRelayResult({ store, taskId, workerId, status = 'COMPLETED'…)`
+- **Functions (11):** `sameJson(left, right)` · `hasSecret(value)` · `canonicalZeroEffectLedger(ledger)` · `validResult(result)` · `createCloudRelayTask({ queue, store, input = {}, date = new Date()` · `relayHealthSummary({ store, staleLeaseMs = 300000 } = {})` · `listCloudRelayTasks({ store, targetAgent = '', status = '', limit =…)` · `readCloudRelayTask({ store, taskId } = {})` · `claimCloudRelayTask({ store, targetAgent = 'claude-code', workerId …)` · `heartbeatCloudRelayTask({ store, taskId, workerId } = {})` · `submitCloudRelayResult({ store, taskId, workerId, status = 'COMPLETED'…)`
 - **Constants and re-exports (3):** `AGENT_RELAY_JOB_TYPE` · `CLOUD_AGENT_RELAY_POLICY_VERSION` · `ZERO_EFFECTS`
 - **Imports (4):** [`agent-relay`](../../../src/agent-relay.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs), [`secret-patterns`](../../../src/secret-patterns.mjs), [`ai-employee-relay-result-admission`](../../../src/ai-employee-relay-result-admission.mjs)
 - **Imported by (20):** [`self-maintainer-proposal-dispatch`](../../../.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs), [`server-core`](../../../server-core.mjs), [`agent-autonomy-receipt-ledger`](../../../src/agent-autonomy-receipt-ledger.mjs), [`agent-autonomy-store`](../../../src/agent-autonomy-store.mjs), [`agent-compute-store`](../../../src/agent-compute-store.mjs), [`agent-evolution-wave`](../../../src/agent-evolution-wave.mjs), [`agent-mesh-control-plane`](../../../src/agent-mesh-control-plane.mjs), [`agent-mesh-cycle-receipts`](../../../src/agent-mesh-cycle-receipts.mjs), [`agent-worker-job`](../../../src/agent-worker-job.mjs), [`agent-worker-result-truth`](../../../src/agent-worker-result-truth.mjs), …
@@ -674,15 +674,15 @@ Singleton Uber Socket runtime wiring OpenAI conversation adapter, project mesh, 
 - **Functions (3):** `getUberSocketRuntime(options={})` · `reloadUberSocketRuntime(options={})` · `resetUberSocketRuntimeForTests()`
 - **Imports (9):** [`openai-conversation-model-adapter`](../../../src/openai-conversation-model-adapter.mjs), [`uber-socket-project-mesh`](../../../src/uber-socket-project-mesh.mjs), [`uber-socket-shared-content-fabric`](../../../src/uber-socket-shared-content-fabric.mjs), [`uber-socket-cognitive-backplane`](../../../src/uber-socket-cognitive-backplane.mjs), [`uber-socket-whole-brain-orchestrator`](../../../src/uber-socket-whole-brain-orchestrator.mjs), [`uber-socket-connectome-runtime`](../../../src/uber-socket-connectome-runtime.mjs), [`chatgpt-project-importer`](../../../src/chatgpt-project-importer.mjs), [`uber-socket-openai-secret`](../../../src/uber-socket-openai-secret.mjs), [`cognition-transport-guard`](../../../src/cognition-transport-guard.mjs)
 - **Imported by (2):** [`uber-socket-activation-doctor`](../../../scripts/uber-socket-activation-doctor.mjs), [`server`](../../../server.mjs)
-- **Tests (4):** [`chatgpt-project-importer`](../../../tests/chatgpt-project-importer.test.mjs), [`uber-socket-cognitive-backplane`](../../../tests/uber-socket-cognitive-backplane.test.mjs), [`uber-socket-connectome-runtime`](../../../tests/uber-socket-connectome-runtime.test.mjs), [`uber-socket-durable-state`](../../../tests/uber-socket-durable-state.test.mjs)
+- **Tests (5):** [`chatgpt-project-importer`](../../../tests/chatgpt-project-importer.test.mjs), [`shared-brain`](../../../tests/shared-brain.test.mjs), [`uber-socket-cognitive-backplane`](../../../tests/uber-socket-cognitive-backplane.test.mjs), [`uber-socket-connectome-runtime`](../../../tests/uber-socket-connectome-runtime.test.mjs), [`uber-socket-durable-state`](../../../tests/uber-socket-durable-state.test.mjs)
 
 ### [`src/uber-socket-shared-content-fabric.mjs`](../../../src/uber-socket-shared-content-fabric.mjs)
 
 Shared content fabric for Uber Socket peers **Use:** share content across connected apps
 
-- **Functions (1):** `createSharedContentFabric({mesh,modelAdapter=null,maxDocsPerChat=200,maxD…)`
-- **Imported by (1):** [`uber-socket-runtime`](../../../src/uber-socket-runtime.mjs)
-- **Tests (2):** [`uber-socket-connectome-runtime`](../../../tests/uber-socket-connectome-runtime.test.mjs), [`uber-socket-shared-content-fabric`](../../../tests/uber-socket-shared-content-fabric.test.mjs)
+- **Functions (2):** `createSharedContentFabric({mesh,modelAdapter=null,maxDocsPerChat=200,maxD…)` · `words(s)`
+- **Imported by (2):** [`shared-brain`](../../../src/shared-brain.mjs), [`uber-socket-runtime`](../../../src/uber-socket-runtime.mjs)
+- **Tests (3):** [`shared-brain`](../../../tests/shared-brain.test.mjs), [`uber-socket-connectome-runtime`](../../../tests/uber-socket-connectome-runtime.test.mjs), [`uber-socket-shared-content-fabric`](../../../tests/uber-socket-shared-content-fabric.test.mjs)
 
 ### [`src/uber-socket-whole-brain-orchestrator.mjs`](../../../src/uber-socket-whole-brain-orchestrator.mjs)
 
@@ -1277,8 +1277,8 @@ Compiles UberDNA software genome from feature genome and gates mutations on sand
 
 Imports a ChatGPT project export **Use:** bring ChatGPT project history into repository memory
 
-- **Functions (1):** `importChatGPTProjectExport({runtime,exportData,projectIds=[],selectors=['u…)`
+- **Functions (2):** `conversationHead(conv)` · `importChatGPTProjectExport({runtime,exportData,projectIds=[],selectors=['u…)`
 - **Constants and re-exports (2):** `CHATGPT_PROJECT_IMPORTER_VERSION` · `flattenConversation`
-- **Imported by (1):** [`uber-socket-runtime`](../../../src/uber-socket-runtime.mjs)
+- **Imported by (2):** [`shared-brain`](../../../src/shared-brain.mjs), [`uber-socket-runtime`](../../../src/uber-socket-runtime.mjs)
 - **Tests (0):** none import it directly
 

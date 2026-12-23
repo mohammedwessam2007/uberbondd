@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**6021 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**6027 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -18,12 +18,12 @@
 | Folder | Files | What it holds |
 |---|---:|---|
 | [Repository root](docs/index/ROOT.md) | 43 | Entry points, constitutions, server/worker processes and platform manifests. |
-| [src/ — source modules](docs/index/SRC.md) | 1175 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
-| [tests/ — test suite](docs/index/TESTS.md) | 1452 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
-| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 445 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
+| [src/ — source modules](docs/index/SRC.md) | 1176 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
+| [tests/ — test suite](docs/index/TESTS.md) | 1454 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
+| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 446 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
 | [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 834 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
-| [config/](docs/index/CONFIG.md) | 159 | Checked-in configuration and registries read by src and scripts. |
+| [config/](docs/index/CONFIG.md) | 161 | Checked-in configuration and registries read by src and scripts. |
 | [api/](docs/index/API.md) | 18 | Serverless route handlers (Vercel-style). |
 | [public/](docs/index/PUBLIC.md) | 47 | Browser assets: command center, admin and constellation UI. |
 | [ops/](docs/index/OPS.md) | 76 | Host installation, systemd units and operator shell scripts for the self-hosted stack. |
@@ -38,7 +38,7 @@
 
 ## 3. Understand, then look up
 
-- **The book:** [`BOOK.md`](BOOK.md) — start here. 87 chapters: what each program is, how it works, every function explained, and what is left to ship.
+- **The book:** [`BOOK.md`](BOOK.md) — start here. 88 chapters: what each program is, how it works, every function explained, and what is left to ship.
 - **How the programs connect:** [`book/CONNECTIONS.md`](book/CONNECTIONS.md) — dependencies, wiring, timeline.
 - **Exact lookups:** [`docs/index/specialized/README.md`](docs/index/specialized/README.md) — a function, URL, environment variable, table, job, external host, founder idea by number, canon concept or date.
 - **Outside main:** [`docs/index/branches/README.md`](docs/index/branches/README.md) — every remote branch, projects that were never merged, pull requests and issues.
@@ -58,7 +58,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 384 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
 | [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 820 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
 | [Capability Genome, skills and Wallbreaker](docs/index/DOMAINS.md#capability-genome-skills-and-wallbreaker) | 236 | World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner. |
-| [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 380 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
+| [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 381 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
 | [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 188 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |
 | [Governance, authority and proof](docs/index/DOMAINS.md#governance-authority-and-proof) | 176 | OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law. |
 | [Email infrastructure and warmup](docs/index/DOMAINS.md#email-infrastructure-and-warmup) | 301 | UberWarm/UberWarm2, Winnr, UberMail, UberDoso, DNS and domain/mailbox fleet, placement and reputation. |
@@ -67,7 +67,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 148 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
 | [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 665 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
 | [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 124 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 639 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 644 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

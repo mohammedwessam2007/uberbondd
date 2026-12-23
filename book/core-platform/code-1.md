@@ -108,12 +108,12 @@ Protects the server from being tricked into opening addresses inside a private n
 
 Main HTTP request handler: owner sessions, canary prospect approval with idempotency keys, green-lane router, PHOENIX vault, Revenue Singularity, pipeline and Gmail routes. **For:** core web API serving founder console and governed outreach.
 
-_2500 lines · tested by frozen-prospect-effect-route.test.mjs, server-request-handler.test.mjs, smtp-canary-approval-handler.test.mjs_
+_2507 lines · tested by frozen-prospect-effect-route.test.mjs, server-request-handler.test.mjs, smtp-canary-approval-handler.test.mjs_
 
 The main server: login, about 100 routes, the canary approval, campaigns, leads, mailbox imports and exports. In production it only puts jobs in the queue; the worker runs them.
 
 - `class HttpError` (line 85): An error that carries the web status code to answer with.
-- `requestHandler(req, res)` (line 1203): Receives every request: checks login, limits and body, then runs the matching route. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, OWNER_SESSION_ACTIVE, OWNER_SESSION_ENDED, PHOENIX_OWNER_AUTH_UNCONFIGURED, PHOENIX_OWNER_ONLY, PHOENIX_INVALID_CAPSULE, PHOENIX_METHOD_NOT_ALLOWED (+24 more). _Reason codes and errors:_ task-not-found, lease-owner-mismatch, lease-lost-before-heartbeat, configured-winnr-client-required, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account, provider-entitlement-receipt-digest-required (+25 more). _Uses:_ revenueSingularity, savePhoenixLocalDraft, listPhoenixCapsules, readPhoenixCapsule, authorizeOwnerCookie, cookieHeader, clearCookieHeader (+62 more). _Touches:_ the database (getSettings, updateSettingAtomically, get, add, getArtifact (+7 more)).
+- `requestHandler(req, res)` (line 1203): Receives every request: checks login, limits and body, then runs the matching route. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, OWNER_SESSION_ACTIVE, OWNER_SESSION_ENDED, PHOENIX_OWNER_AUTH_UNCONFIGURED, PHOENIX_OWNER_ONLY, PHOENIX_INVALID_CAPSULE, PHOENIX_METHOD_NOT_ALLOWED (+24 more). _Reason codes and errors:_ task-not-found, lease-owner-mismatch, lease-lost-before-heartbeat, configured-winnr-client-required, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account, provider-entitlement-receipt-digest-required (+25 more). _Uses:_ revenueSingularity, savePhoenixLocalDraft, listPhoenixCapsules, readPhoenixCapsule, authorizeOwnerCookie, cookieHeader, clearCookieHeader (+63 more). _Touches:_ the database (getSettings, updateSettingAtomically, get, add, getArtifact (+7 more)).
 - Inner helpers: `enqueueResearch`, `stopScheduler`, `json`, `text`, `bodyText`, `parseBody`, `idempotencyKey`, `ownerBusinessIdentity`, `configWithOwnerIdentity`, `digestCampaignRequest`, `digestNativeLeadRequest`, `safeEqual`, `bearerOk`, `auth`, `ownerLoginLimited`, `cookieSecure` (+31 more).
 
 ## [`server.mjs`](../../server.mjs)

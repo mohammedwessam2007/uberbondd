@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1015 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1019 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -67,6 +67,7 @@ Alphabetical lookup: exported name → defining module (1015 entries). Use it to
 | `reachableNodes` | function | [`src/uberbond-cognitive-graph.mjs`](../../../src/uberbond-cognitive-graph.mjs) | Brain, Total Brain and Master Memory |
 | `readAuditRequestCounts` | function | [`lite/lib/queue-diagnostics.mjs`](../../../lite/lib/queue-diagnostics.mjs) | Cash Engine Lite |
 | `readAvengersArtifact` | function | [`src/avengers-artifact-input.mjs`](../../../src/avengers-artifact-input.mjs) | AI employees and Avengers |
+| `readCloudRelayTask` | function | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `readCognitiveJournal` | function | [`src/cognitive-event-journal.mjs`](../../../src/cognitive-event-journal.mjs) | Brain, Total Brain and Master Memory |
 | `readContactHistoryReads` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
 | `readContextJournalRuntime` | function | [`src/context-journal-runtime.mjs`](../../../src/context-journal-runtime.mjs) | PHOENIX |
@@ -87,6 +88,7 @@ Alphabetical lookup: exported name → defining module (1015 entries). Use it to
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
 | `readPhoenixCapsule` | function | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
+| `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `readUberLitPointer` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `readUberLitProcess` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `readUberLitTypeSafeKey` | function | [`src/uberlit-typesafe-secret.mjs`](../../../src/uberlit-typesafe-secret.mjs) | Jev and UberLit |
@@ -226,6 +228,7 @@ Alphabetical lookup: exported name → defining module (1015 entries). Use it to
 | `reflect` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `reflexivity` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
 | `refresh` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
+| `refresh` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `REFUSED_ECONOMIC_DECIDERS` | const | [`src/nullstar-omega-transfer-bindings.mjs`](../../../src/nullstar-omega-transfer-bindings.mjs) | NULLSTAR Omega |
 | `refuseOutboundRoute` | function | [`src/outbound-send-authorization.mjs`](../../../src/outbound-send-authorization.mjs) | Outreach (umbrella) |
 | `REGIME_CAUSES` | const | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
@@ -664,6 +667,7 @@ Alphabetical lookup: exported name → defining module (1015 entries). Use it to
 | `sealInboundTokens` | function | [`src/gmail-inbound.mjs`](../../../src/gmail-inbound.mjs) | Inboxes, placement and reputation |
 | `sealTokens` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
 | `search` | re-export | [`tools/ubermind-vault-tool.mjs`](../../../tools/ubermind-vault-tool.mjs) | UberMind |
+| `searchBrain` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `searchCapabilityChimeras` | function | [`src/capability-chimera-compiler.mjs`](../../../src/capability-chimera-compiler.mjs) | Capability Genome |
 | `searchConceptualWormholes` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `searchLocalLeadCorpus` | function | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |

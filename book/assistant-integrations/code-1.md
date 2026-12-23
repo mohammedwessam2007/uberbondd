@@ -8,20 +8,21 @@ What every function takes, gives back, refuses, uses and touches, read from the 
 
 Imports a ChatGPT project export. **For:** bring ChatGPT project history into repository memory.
 
-_121 lines · runs in the server or worker_
+_153 lines · runs in the server or worker_
 
 Brings an exported ChatGPT history into the local memory store.
 
 - `CHATGPT_PROJECT_IMPORTER_VERSION` (line 3) = "uberbond.chatgpt-project-importer.v1".
-- `flattenConversation(conv)` (line 18): Flatten conversation (15 lines, pure calculation).
-- `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 57): Picks UberBond conversations from an export, cuts them into parts and stores them. _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
-- Inner helpers: `text`, `safeId`, `epoch`, `messageText`, `conversationHaystack`, `matchConversation`, `transcriptChunks`.
+- `conversationHead(conv)` (line 36): Reads the source, id, title and dates of one chat, from a ChatGPT or a Claude export. _Gives back:_ source, id, title, createdAt, updatedAt.
+- `flattenConversation(conv)` (line 47): Flatten conversation (16 lines, pure calculation).
+- `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 87): Picks UberBond conversations from an export, cuts them into parts and stores them. _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
+- Inner helpers: `text`, `safeId`, `seconds` (ChatGPT writes seconds, Claude writes a date.), `epoch`, `messageText`, `flattenClaude` (A Claude export lists plain messages; a ChatGPT export is a tree of nodes.), `activeNodes` (ChatGPT keeps every edited or regenerated branch. The branch the person ended on is the conversation; without a valid pointer eve…), `conversationHaystack`, `matchConversation`, `transcriptChunks`.
 
 ## [`scripts/uberbond-mcp.mjs`](../../scripts/uberbond-mcp.mjs)
 
 MCP stdio server exposing UberBond tools (state, relay) to Claude via the project directory. **For:** Claude Code integration of UberBond tools.
 
-_323 lines · runs from a command_
+_362 lines · runs from a command_
 
-- When run: accepts `--show-current`, `--short`. _Gives back:_ content. _Reason codes and errors:_ uberbond_relay_poll, claude-review-or-repair, cloud relay response exceeded the size limit, cloud relay disabled or not configured, cloud relay URL is invalid, cloud relay URL must use https except for loopback testing, cloud relay route rejected (+5 more). _Touches:_ the network; files (reads); another program; settings (CLAUDE_PROJECT_DIR, UBERBOND_AGENT_RELAY_URL, UBERBOND_AGENT_RELAY_TOKEN, UBERBOND_AGENT_RELAY_ENABLED, UBERBOND_RELAY_AGENT).
+- When run: accepts `--show-current`, `--short`. _Gives back:_ content. _Reason codes and errors:_ uberbond_relay_poll, uberbond_relay_claim, claude-review-or-repair, cloud relay response exceeded the size limit, cloud relay disabled or not configured, cloud relay URL is invalid, cloud relay URL must use https except for loopback testing (+6 more). _Touches:_ the network; files (reads); another program; settings (CLAUDE_PROJECT_DIR, UBERBOND_AGENT_RELAY_URL, UBERBOND_AGENT_RELAY_TOKEN, UBERBOND_AGENT_RELAY_ENABLED, UBERBOND_RELAY_AGENT).
 - Inner helpers: `reply`, `failure`, `textResult`, `readBoundedResponse`, `command`, `safeRelativeFiles`, `relayRequest`, `callTool`, `handle`.

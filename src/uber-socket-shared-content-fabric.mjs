@@ -1,6 +1,10 @@
 const ID=/^[a-z0-9][a-z0-9._:-]{0,127}$/i;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-const words=s=>String(s||'').toLowerCase().match(/[a-z0-9_:-]{2,}/g)||[];
+// One spelling per Arabic word: vowel marks and the long line are dropped, and
+// the letters people type in several ways are written in one way. The Arabic
+// "the" (and "and/with/for" before it) is removed so both forms are found.
+const foldArabic=s=>s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x0660));
+export const words=s=>(foldArabic(String(s||'').normalize('NFKC').toLowerCase()).match(/[\p{L}\p{N}_:-]{2,}/gu)||[]).map(w=>/^[\u0600-\u06FF]+$/.test(w)?w.replace(/^(?:[وفبك]?ال|لل)(?=.{3,})/,''):w);
 const uniq=a=>[...new Set(a)];
 
 function score(query,doc){
@@ -16,17 +20,21 @@ export function createSharedContentFabric({mesh,modelAdapter=null,maxDocsPerChat
  const docsByPeer=new Map();
  const docIds=new Set();
 
- function ingest({peerId,docId,title='',text='',tags=[],createdAt=new Date().toISOString(),metadata={}}={}){
+ // replace:true updates a document that the same chat already owns. Without it a
+ // repeated id is still an error, so an accident cannot overwrite anything.
+ function ingest({peerId,docId,title='',text='',tags=[],createdAt=new Date().toISOString(),metadata={},replace=false}={}){
   if(!ID.test(String(peerId||''))) throw new Error('peerId-invalid');
   if(!ID.test(String(docId||''))) throw new Error('docId-invalid');
   if(!mesh.getPeer(peerId)) throw new Error('peer-not-registered');
   const body=String(text||'');
   if(Buffer.byteLength(body,'utf8')>maxDocBytes) throw new Error('doc-too-large');
-  if(docIds.has(docId)) throw new Error('docId-duplicate');
   const list=docsByPeer.get(peerId)||[];
-  if(list.length>=maxDocsPerChat) throw new Error('peer-doc-limit');
+  const at=list.findIndex(d=>d.docId===String(docId));
+  if(docIds.has(docId)&&!(replace===true&&at>=0)) throw new Error('docId-duplicate');
+  if(at<0&&list.length>=maxDocsPerChat) throw new Error('peer-doc-limit');
   const doc=Object.freeze({peerId:String(peerId),docId:String(docId),title:String(title),text:body,tags:uniq(tags.map(String)),createdAt:String(createdAt),metadata:{...metadata}});
-  list.push(doc); docsByPeer.set(peerId,list); docIds.add(doc.docId); return doc;
+  if(at>=0) list[at]=doc; else list.push(doc);
+  docsByPeer.set(peerId,list); docIds.add(doc.docId); return doc;
  }
 
  function listPeerDocs(peerId){ return [...(docsByPeer.get(String(peerId))||[])]; }

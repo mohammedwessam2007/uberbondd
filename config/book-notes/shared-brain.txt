@@ -1,0 +1,20 @@
+# src/shared-brain.mjs
+> Keeps chats, notes and tasks as plain files in one private folder, and writes the first page from them. It uses no network.
+NOTE_KINDS: The six kinds of note: goal, decision, next, blocker, done and fact.
+findBrain: Finds the folder, from a setting or in the two usual places. Returns nothing if there is none.
+insidePublicRepo: Says if a folder would land inside this public repository. Only `.shared-brain` is allowed.
+initBrain: Makes the folder with its rules page. It refuses a place inside the public repository.
+importChats: Adds chats from a ChatGPT or Claude export, removes keys, and counts what was new, changed or skipped.
+searchBrain: Finds the messages, notes and tasks that fit your words best, with a short piece of text.
+addNote: Saves one note. It refuses text that looks like a password or key.
+closeNote: Takes a note off the first page. The file stays.
+readTask: Reads one task with its answer.
+addTask: Leaves a task for one assistant, or for any.
+takeTask: Marks a task as taken for two hours, so two assistants do not do the same work.
+answerTask: Saves the answer and closes the task.
+listTasks: Lists tasks, newest first, for everyone or for one name.
+nowPage: Writes the short page that a new chat reads first.
+refresh: Writes the three made pages again.
+# scripts/shared-brain.mjs
+readExport: Opens an export file, or the conversation files inside a zip.
+main: Runs one command, such as import, search or ask.

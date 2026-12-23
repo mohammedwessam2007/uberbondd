@@ -24,6 +24,7 @@ This book now does most of the job PHOENIX was built for. What is still missing 
 
 ## Part of what is left to ship
 
+- **Shared brain: one memory for all assistants** needs this chapter. Steps: [shared-brain](../shared-brain/README.md).
 - **A repository that stays organised** needs this chapter. Steps: [repository-book](../repository-book/README.md).
 - **October PHOENIX and UberWarm stack** needs this chapter. Steps: [uberwarm](../uberwarm/README.md).
 

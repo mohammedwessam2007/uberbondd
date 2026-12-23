@@ -176,7 +176,7 @@ Commands: `npm run avengers:doctor` · `npm run avengers:doctor:probe` · `npm r
 
 Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes.
 
-**380 files** — [root 2](ROOT.md) · [src 100](SRC.md) · [tests 145](TESTS.md) · [scripts 19](SCRIPTS.md) · [docs 35](DOCS.md) · [artifacts 53](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 2](API.md) · [.github 5](GITHUB.md) · [other 12](OTHER.md)
+**381 files** — [root 2](ROOT.md) · [src 100](SRC.md) · [tests 146](TESTS.md) · [scripts 19](SCRIPTS.md) · [docs 35](DOCS.md) · [artifacts 53](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 2](API.md) · [.github 5](GITHUB.md) · [other 12](OTHER.md)
 
 Most-imported modules: [`cloud-agent-relay`](../../src/cloud-agent-relay.mjs) (20), [`github-relay`](../../src/github-relay.mjs) (11), [`agent-code-change-contract`](../../src/agent-code-change-contract.mjs) (10), [`agent-model-executor-factory`](../../src/agent-model-executor-factory.mjs) (10), [`agent-relay`](../../src/agent-relay.mjs) (10), [`queue`](../../src/queue.mjs) (8), [`agent-autonomy-store`](../../src/agent-autonomy-store.mjs) (5), [`ai-compute-budget`](../../src/ai-compute-budget.mjs) (5)
 
@@ -199,7 +199,7 @@ Self-maintainer, recursive governance, constitution compiler, mutation testing, 
 
 **188 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 6](DOCS.md) · [artifacts 5](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md) · [other 27](OTHER.md)
 
-Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (381), [`secret-patterns`](../../src/secret-patterns.mjs) (24), [`security`](../../src/security.mjs) (5), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3)
+Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (381), [`secret-patterns`](../../src/secret-patterns.mjs) (25), [`security`](../../src/security.mjs) (5), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**639 files** — [root 9](ROOT.md) · [src 12](SRC.md) · [tests 43](TESTS.md) · [scripts 20](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 26](CONFIG.md) · [other 372](OTHER.md)
+**644 files** — [root 9](ROOT.md) · [src 13](SRC.md) · [tests 44](TESTS.md) · [scripts 21](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 28](CONFIG.md) · [other 372](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
 
@@ -370,5 +370,5 @@ Key documents (canon first, then newest):
 - [`docs/commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — 2026-10-22 · Work packet CP-01: Verified Website Inquiry Audit _(matched by name only)_
 - [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
 
-Commands: `npm run alter-ego` · `npm run oracle:record-free-evidence` · `npm run test:alter-ego`
+Commands: `npm run alter-ego` · `npm run oracle:record-free-evidence` · `npm run shared-brain` · `npm run test:alter-ego`
 

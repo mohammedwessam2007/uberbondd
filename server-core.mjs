@@ -21,7 +21,7 @@ import { DurableQueue } from './src/queue.mjs';
 import { DiscoveryRunner } from './src/discovery-runner.mjs';
 import { importProspects } from './src/prospect-import.mjs';
 import { createJobHandlers } from './src/job-handlers.mjs';
-import { AGENT_RELAY_JOB_TYPE, CLOUD_AGENT_RELAY_POLICY_VERSION, claimCloudRelayTask, createCloudRelayTask, heartbeatCloudRelayTask, listCloudRelayTasks, relayHealthSummary, submitCloudRelayResult } from './src/cloud-agent-relay.mjs';
+import { AGENT_RELAY_JOB_TYPE, CLOUD_AGENT_RELAY_POLICY_VERSION, claimCloudRelayTask, createCloudRelayTask, heartbeatCloudRelayTask, listCloudRelayTasks, readCloudRelayTask, relayHealthSummary, submitCloudRelayResult } from './src/cloud-agent-relay.mjs';
 import { normalizeCountryList } from './src/send-safety.mjs';
 import { inspectInfiniteOpusActivationEnvironment } from './src/infinite-opus-activation-diagnostic.mjs';
 import { verifyUnsubscribeToken, preparedRecipientUnsubscribeUrls } from './src/unsubscribe.mjs';
@@ -1249,6 +1249,7 @@ export const requestHandler = async (req, res) => {
     const relayPath = url.pathname === '/api/agent-relay/health'
       || url.pathname === '/api/agent-relay/tasks'
       || url.pathname === '/api/agent-relay/tasks/claim'
+      || (method === 'GET' && /^\/api\/agent-relay\/tasks\/[^/]+$/.test(url.pathname))
       || /^\/api\/agent-relay\/tasks\/[^/]+\/heartbeat$/.test(url.pathname)
       || /^\/api\/agent-relay\/tasks\/[^/]+\/result$/.test(url.pathname);
     if (relayPath && !relayAuth(req)) {
@@ -1456,6 +1457,12 @@ export const requestHandler = async (req, res) => {
         });
         if (result.ok) return json(res, 200, result);
         return json(res, result.status === 'EMPTY' ? 404 : 409, result);
+      }
+      const readMatch = url.pathname.match(/^\/api\/agent-relay\/tasks\/([^/]+)$/);
+      if (method === 'GET' && readMatch) {
+        const result = await readCloudRelayTask({ store, taskId: decodeURIComponent(readMatch[1]) });
+        if (result.ok) return json(res, 200, result);
+        return json(res, result.reasonCodes?.includes('task-not-found') ? 404 : 400, result);
       }
       const heartbeatMatch = url.pathname.match(/^\/api\/agent-relay\/tasks\/([^/]+)\/heartbeat$/);
       if (method === 'POST' && heartbeatMatch) {

@@ -36,6 +36,7 @@ getUberSocketRuntime: Returns the single runtime, building it on first call. Lat
 reloadUberSocketRuntime: Builds a fresh runtime, which drops everything held in memory.
 # src/uber-socket-shared-content-fabric.mjs
 > Stores documents per chat and searches them by shared words. Only Latin letters and digits count as words.
+words: Cuts text into search words. It writes Arabic letters that people type in different ways in one way.
 createSharedContentFabric: Returns ingest, list, search, context building, ask with context and prompt compiling. Refuses a repeated document id, more than 200 documents per chat or more than 200,000 bytes.
 # src/uber-socket-whole-brain-orchestrator.mjs
 > Picks related chats for a mission, asks them for a joint prompt and labels the result with a reasoning tier.

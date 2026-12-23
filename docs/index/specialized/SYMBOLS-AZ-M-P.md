@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (976 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (978 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -386,10 +386,12 @@ Alphabetical lookup: exported name → defining module (976 entries). Use it to 
 | `NORTH_STAR_INITIATIVE_DISPATCH_VERSION` | const | [`src/north-star-initiative-dispatch.mjs`](../../../src/north-star-initiative-dispatch.mjs) | Agent mesh and autonomy loop |
 | `NORTH_STAR_INITIATIVE_RUNTIME_VERSION` | const | [`src/north-star-initiative-runtime.mjs`](../../../src/north-star-initiative-runtime.mjs) | Agent mesh and autonomy loop |
 | `NOT_AUTHORITY` | const | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
+| `NOTE_KINDS` | const | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `notObservedEffectLedger` | function | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
 | `noUberBondView` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `noul` | function | [`src/system-one-decision-adapter.mjs`](../../../src/system-one-decision-adapter.mjs) | Cognition ledger and economics |
 | `now` | function | [`src/utils.mjs`](../../../src/utils.mjs) | Server core, shared utilities and test harness |
+| `nowPage` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `NULL_SINK_RESULT` | const | [`src/omnia-v9/integrations/null-consequence-adapter.mjs`](../../../src/omnia-v9/integrations/null-consequence-adapter.mjs) | OMNIA |
 | `NullConsequenceAdapter` | class | [`src/omnia-v9/integrations/null-consequence-adapter.mjs`](../../../src/omnia-v9/integrations/null-consequence-adapter.mjs) | OMNIA |
 | `NullConsequenceAdapterError` | class | [`src/omnia-v9/integrations/null-consequence-adapter.mjs`](../../../src/omnia-v9/integrations/null-consequence-adapter.mjs) | OMNIA |

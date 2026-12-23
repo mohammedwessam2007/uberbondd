@@ -10,6 +10,7 @@ makePeerMessage: Builds one message between two chats, checking names, kind and 
 # src/chatgpt-relay-client.mjs
 createChatgptRelayClient: Makes a web client that creates a task, reads it and waits for its result at an "/api/agent-relay" address over HTTPS.
 # src/cloud-agent-relay.mjs
+readCloudRelayTask: Returns one task by its id, with the answer once it is finished. It changes nothing.
 validResult: Accepts a result only with the six required fields and a list showing zero outside effects and no secrets.
 createCloudRelayTask: Saves a task as a job in the local database; the same task twice does not make two jobs.
 listCloudRelayTasks: Lists relay tasks by assistant or status, at most 50; the listing does not include the answer.

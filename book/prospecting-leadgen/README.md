@@ -10,11 +10,11 @@ Ten people with a real problem are better than a thousand addresses.
 
 ## How it works
 
-`discovery.mjs` finds businesses on OpenStreetMap. `company-registry-adapter.mjs` reads free public company registers. `lead-generation.mjs` scores signals. `prospect-evidence-reconciliation.mjs` lowers the grade of a fact when its source is weak. `prospect-contact-history.mjs` looks through every record for an earlier contact or a stop request, and holds if it cannot tell. `prospect-import.mjs` brings in a list.
+`discovery.mjs` finds businesses on OpenStreetMap. `company-registry-adapter.mjs` defines how a company register is read. Only one is wired in: UK Companies House, which needs a free key. `lead-generation.mjs` scores signals. `prospect-evidence-reconciliation.mjs` lowers the grade of a fact when its source is weak. `prospect-contact-history.mjs` looks through every record for an earlier contact or a stop request, and holds if it cannot tell. `prospect-import.mjs` brings in a list.
 
 ## What is true today
 
-Tested and mostly connected. Free sources rarely contain an email address that may be used, which is the real limit.
+Tested and mostly connected. Free sources rarely contain an email address that may be used, and the code blocks any address that has no trusted check. Hunter is off by default. See deep.md.
 
 ## What is left
 
@@ -32,15 +32,16 @@ Only the 40-site sample from the money line. Do not build another lead source fi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … profile-discovery-provenance.mjs | 8.9k |
-| [code-2.md](code-2.md) | every function explained: prospect-contact-history.mjs … ubersupply-public-contact-capacity.mjs | 9.0k |
-| [code-3.md](code-3.md) | every function explained: uberverify-contact-hygiene.mjs … review-probes.mjs | 1.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.0k |
+| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … lead-intelligence-v3.mjs | 8.6k |
+| [code-2.md](code-2.md) | every function explained: lead-operations.mjs … prospect-qualification.mjs | 8.6k |
+| [code-3.md](code-3.md) | every function explained: prospect-verification-intake.mjs … review-probes.mjs | 5.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 7.7k |
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 208 functions and constants, 115 are explained in words, 91 only by facts read from the code (what they answer, refuse and touch) and 2 only by name, so open the source for those.
+Of 208 functions and constants, 208 are explained in words.
 
 ## Connections
 
@@ -74,10 +75,10 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **lead-generation-benchmark.mjs** (code-1): Benchmark references of lead-generation platform patterns per aspect (outbound platform, identity context, intent, account prioritization).
 - ○ **lead-generation.mjs** (code-1): Lead query/signal normalization, signal stacking, scoring, local corpus search, enrichment plans and handoff with suppression handling and GREEN_LANE_ONLY.
 - **lead-intelligence-v3.mjs** (code-1): Lead intake normalization, local enrichment, action queue, attribution snapshot and capture specs.
-- **lead-operations.mjs** (code-1): Target profiles, field ledger, coverage map, buying group, lookalike plans, provider preflight and lead control tower.
-- **leadgen-live-snapshot.mjs** (code-1): Builds live lead generation snapshot and handoff.
-- ● **overpass-throttle.mjs** (code-1): Throttled fetch policy for the Overpass API with test reset.
-- **profile-discovery-provenance.mjs** (code-1): Normalizes and reconciles public profile discovery records requiring HTTPS sources and timestamps; builds handoff.
+- **lead-operations.mjs** (code-2): Target profiles, field ledger, coverage map, buying group, lookalike plans, provider preflight and lead control tower.
+- **leadgen-live-snapshot.mjs** (code-2): Builds live lead generation snapshot and handoff.
+- ● **overpass-throttle.mjs** (code-2): Throttled fetch policy for the Overpass API with test reset.
+- **profile-discovery-provenance.mjs** (code-2): Normalizes and reconciles public profile discovery records requiring HTTPS sources and timestamps; builds handoff.
 - ● **prospect-contact-history.mjs** (code-2): Read-only, fail-closed compiler of suppression and prior-contact history for one recipient and domain across production ledgers; signs receipts.
 - **prospect-enrichment-budget-gate.mjs** (code-2): Evaluates whether a prospect enrichment request stays within budget.
 - **prospect-enrichment-planner.mjs** (code-2): Normalizes enrichment provider descriptors and plans an enrichment waterfall over fields.
@@ -90,13 +91,13 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **prospect-qualification-gate.mjs** (code-2): Applies contact, identity and conflict gates on top of a prospect fit score.
 - ● **prospect-qualification-pipeline.mjs** (code-2): Composes qualification scorer and gate so the gate can only narrow eligibility.
 - ● **prospect-qualification.mjs** (code-2): Nine-dimension prospect fit scoring where model assessment is weakest-class evidence; deterministic disposition.
-- ● **prospect-verification-intake.mjs** (code-2): Classifies an externally fetched agency record as VERIFIED_CANDIDATE, REJECTED or INCOMPLETE using evidence classes, roles and negative recipient signals.
-- ● **recipient-address-classifier.mjs** (code-2): Classifies a recipient email as role inbox, named person, consumer, system, ambiguous or guess by combining publication and page evidence.
-- **uberbond-native-lead-ops.mjs** (code-2): Native lead ops: canonical lead identity, corpus dedupe, target profiles, lead lists, enrichment plans, capacity plans and CSV export.
-- ○ **uberlead-launch-fusion.mjs** (code-2): Compiles public-discovery lead corpus and Apollo-style lead layer and fuses with UberLaunch.
-- ○ **uberlookalike-account-expander.mjs** (code-2): Ranks lookalike accounts from seeds with explainable features excluding contact routes.
-- ○ **uberprospect-forge.mjs** (code-2): Compiles a prospect portfolio per offer, requiring legal eligibility to be the PASSED decision from the eligibility compiler, not a boolean.
-- **ubersupply-public-contact-capacity.mjs** (code-2): Compiles the capacity of public contact supply.
+- ● **prospect-verification-intake.mjs** (code-3): Classifies an externally fetched agency record as VERIFIED_CANDIDATE, REJECTED or INCOMPLETE using evidence classes, roles and negative recipient signals.
+- ● **recipient-address-classifier.mjs** (code-3): Classifies a recipient email as role inbox, named person, consumer, system, ambiguous or guess by combining publication and page evidence.
+- **uberbond-native-lead-ops.mjs** (code-3): Native lead ops: canonical lead identity, corpus dedupe, target profiles, lead lists, enrichment plans, capacity plans and CSV export.
+- ○ **uberlead-launch-fusion.mjs** (code-3): Compiles public-discovery lead corpus and Apollo-style lead layer and fuses with UberLaunch.
+- ○ **uberlookalike-account-expander.mjs** (code-3): Ranks lookalike accounts from seeds with explainable features excluding contact routes.
+- ○ **uberprospect-forge.mjs** (code-3): Compiles a prospect portfolio per offer, requiring legal eligibility to be the PASSED decision from the eligibility compiler, not a boolean.
+- **ubersupply-public-contact-capacity.mjs** (code-3): Compiles the capacity of public contact supply.
 - ○ **uberverify-contact-hygiene.mjs** (code-3): Provider-neutral contact hygiene gate reconciling supplied source evidence and verification receipts; discovers nothing and sends nothing.
 - **web-context-extraction-contract.mjs** (code-3): Provider-neutral web extraction contract: compiles extraction requests, normalizes and folds results (COMPLETED/PARTIAL/REJECTED/UNCERTAIN), hashes content, validates adapters.
 - ○ **discovery-smoke.mjs** (code-3): Smoke test spawning the app against a mock OpenStreetMap-style endpoint returning clinic nodes to exercise prospect discovery end to end.

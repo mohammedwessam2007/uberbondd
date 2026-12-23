@@ -10,8 +10,10 @@ Central runtime config and startup validation, including trusted proxy hops for 
 
 _354 lines · runs in the server or worker · tested by cleared-revenue-truth.test.mjs, founder-ops-view.test.mjs, input-config.test.mjs +1_
 
+Every setting of the product in one place, read from environment variables, with the safe choice as default.
+
 - `config` (line 9) is a table: version, nodeEnv, port, processRole, baseUrl, dataDir, screenshotDir, storeBackend, databaseUrl, databaseSsl, adminToken, agentRelay, encryptionKey, unsubscribeSecret (+18 more).
-- `validateStartupConfig(cfg)` (line 309): Checks startup config. _Reason codes and errors:_ smtp-relay, PROCESS_ROLE must be web, worker, or all, STORE_BACKEND must be, DATABASE_URL is required when STORE_BACKEND=postgres, Production requires STORE_BACKEND=postgres, Production requires separate PROCESS_ROLE=web or PROCESS_ROLE=worker, Production requires DATABASE_URL (+16 more).
+- `validateStartupConfig(cfg)` (line 309): Refuses to start with a dangerous combination, for example production without a strong admin token, or live sending without a postal address and an unsubscribe secret. _Reason codes and errors:_ smtp-relay, PROCESS_ROLE must be web, worker, or all, STORE_BACKEND must be, DATABASE_URL is required when STORE_BACKEND=postgres, Production requires STORE_BACKEND=postgres, Production requires separate PROCESS_ROLE=web or PROCESS_ROLE=worker, Production requires DATABASE_URL (+16 more).
 - Inner helpers: `num`, `bool`.
 
 ## [`src/crypto.mjs`](../../src/crypto.mjs)
@@ -30,7 +32,7 @@ CSV parser. **For:** shared CSV parsing utility.
 
 _21 lines · runs from a command · tested by core.test.mjs_
 
-- `parseCsv(text)` (line 1): Parses csv.
+- `parseCsv(text)` (line 1): Reads a CSV text into rows, with quotes and line breaks inside fields; each row remembers its line number.
 
 ## [`src/http-retry.mjs`](../../src/http-retry.mjs)
 
@@ -38,9 +40,11 @@ UberSkills atom wrapper compiling and executing HTTP retry. **For:** Shared HTTP
 
 _5 lines · runs from a command · tested by http-retry.test.mjs_
 
+Two thin wrappers around the UberSkills rule for repeating a failed web request.
+
 - `HTTP_RETRY_ATOM_ID` (line 2) = "http.retry".
-- `compileHttpRetry(input)` (line 3): Builds http retry. _Uses:_ compileUberSkillAtomPlan.
-- `executeHttpRetry(input)` (line 4): Runs http retry. _Uses:_ executeUberSkillAtom.
+- `compileHttpRetry(input)` (line 3): Prepares the plan for repeating a web request. _Uses:_ compileUberSkillAtomPlan.
+- `executeHttpRetry(input)` (line 4): Runs such a plan. _Uses:_ executeUberSkillAtom.
 
 ## [`src/input.mjs`](../../src/input.mjs)
 
@@ -48,8 +52,8 @@ Strict boolean parsing for inputs; only real JSON false can disable dry-run prev
 
 _26 lines · runs in the server or worker · tested by input-config.test.mjs, revenue.test.mjs_
 
-- `class InputError` (line 1): 1 methods.
-- `parseStrictBoolean(value, name, fallback)` (line 9): Parses strict boolean.
+- `class InputError` (line 1): An error that means "you sent something wrong" (code 400).
+- `parseStrictBoolean(value, name, fallback)` (line 9): Accepts only true or false, as value or as word; anything else is an error instead of a guess.
 - `parseDryRunBoolean(value, fallback)` (line 20): Parses dry run boolean.
 
 ## [`src/recurrence-map.mjs`](../../src/recurrence-map.mjs)
@@ -58,7 +62,7 @@ Small builder of a recurrence map. **For:** map recurring items or revenue patte
 
 _12 lines · runs in the server or worker · tested by infinite-opus-live-closure.test.mjs_
 
-- `buildRecurrenceMap(records)` (line 4): Builds recurrence map. _Reason codes and errors:_ records-required.
+- `buildRecurrenceMap(records)` (line 4): Counts which questions, claims and steps come back in past work, so that the most repeated ones can be turned into code first. _Reason codes and errors:_ records-required.
 - Inner helpers: `h`, `key`.
 
 ## [`src/resolve-chromium.mjs`](../../src/resolve-chromium.mjs)
@@ -93,8 +97,10 @@ Blocks private/reserved IPs, embedded credentials and bad schemes for public URL
 
 _61 lines · runs in the server or worker · tested by core.test.mjs_
 
+Protects the server from being tricked into opening addresses inside a private network.
+
 - `isPrivateIp(ip)` (line 17): Tells whether it is private ip.
-- `assertPublicUrl(input, { allowLocal })` (line 34): Insists on public url. _Reason codes and errors:_ Invalid website URL, Only HTTP and HTTPS URLs are allowed, URLs with embedded credentials are not allowed, Website hostname is missing, Local addresses are blocked, Private and reserved IP addresses are blocked, Hostname did not resolve (+1 more).
+- `assertPublicUrl(input, { allowLocal })` (line 34): Accepts only a public http or https address: no password in it, no local name, and no private number behind the name. _Reason codes and errors:_ Invalid website URL, Only HTTP and HTTPS URLs are allowed, URLs with embedded credentials are not allowed, Website hostname is missing, Local addresses are blocked, Private and reserved IP addresses are blocked, Hostname did not resolve (+1 more).
 - `safeRedirectTarget(input, options)` (line 58): In code: `assertPublicUrl(input, options)`
 - Inner helpers: `v4ToInt`, `inCidr`.
 
@@ -104,8 +110,10 @@ Main HTTP request handler: owner sessions, canary prospect approval with idempot
 
 _2500 lines · tested by frozen-prospect-effect-route.test.mjs, server-request-handler.test.mjs, smtp-canary-approval-handler.test.mjs_
 
-- `class HttpError` (line 85): 1 methods.
-- `requestHandler(req, res)` (line 1203): _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, OWNER_SESSION_ACTIVE, OWNER_SESSION_ENDED, PHOENIX_OWNER_AUTH_UNCONFIGURED, PHOENIX_OWNER_ONLY, PHOENIX_INVALID_CAPSULE, PHOENIX_METHOD_NOT_ALLOWED (+24 more). _Reason codes and errors:_ task-not-found, lease-owner-mismatch, lease-lost-before-heartbeat, configured-winnr-client-required, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account, provider-entitlement-receipt-digest-required (+25 more). _Uses:_ revenueSingularity, savePhoenixLocalDraft, listPhoenixCapsules, readPhoenixCapsule, authorizeOwnerCookie, cookieHeader, clearCookieHeader (+62 more). _Touches:_ the database (getSettings, updateSettingAtomically, get, add, getArtifact (+7 more)).
+The main server: login, about 100 routes, the canary approval, campaigns, leads, mailbox imports and exports. In production it only puts jobs in the queue; the worker runs them.
+
+- `class HttpError` (line 85): An error that carries the web status code to answer with.
+- `requestHandler(req, res)` (line 1203): Receives every request: checks login, limits and body, then runs the matching route. _Answers:_ OWNER_SESSION_DISABLED_NO_ADMIN_TOKEN, OWNER_SESSION_ACTIVE, OWNER_SESSION_ENDED, PHOENIX_OWNER_AUTH_UNCONFIGURED, PHOENIX_OWNER_ONLY, PHOENIX_INVALID_CAPSULE, PHOENIX_METHOD_NOT_ALLOWED (+24 more). _Reason codes and errors:_ task-not-found, lease-owner-mismatch, lease-lost-before-heartbeat, configured-winnr-client-required, provider-owned-prewarmed-read-required, credential-export-domain-not-observed-in-provider-account, provider-entitlement-receipt-digest-required (+25 more). _Uses:_ revenueSingularity, savePhoenixLocalDraft, listPhoenixCapsules, readPhoenixCapsule, authorizeOwnerCookie, cookieHeader, clearCookieHeader (+62 more). _Touches:_ the database (getSettings, updateSettingAtomically, get, add, getArtifact (+7 more)).
 - Inner helpers: `enqueueResearch`, `stopScheduler`, `json`, `text`, `bodyText`, `parseBody`, `idempotencyKey`, `ownerBusinessIdentity`, `configWithOwnerIdentity`, `digestCampaignRequest`, `digestNativeLeadRequest`, `safeEqual`, `bearerOk`, `auth`, `ownerLoginLimited`, `cookieSecure` (+31 more).
 
 ## [`server.mjs`](../../server.mjs)
@@ -115,6 +123,8 @@ Deployment entrypoint request handler wiring Winnr bootstrap and canaries, outre
 > Keep this safety dependency explicit in the deployment entrypoint trace.
 
 _1369 lines · runs in the server or worker · tested by green-lane-routes.test.mjs, outreach-economics-route.test.mjs, outreach-surfaces-route.test.mjs +5_
+
+The front door. It adds its own checks and routes before `server-core.mjs`: the 100,000 button, Uber Socket, UberMail, the TypingMind chat door and the Infinite Opus admin pages. It also runs the UberMind and Winnr start-up jobs, some of which can spend money or send mail when their switches are set.
 
 - `requestHandler` (line 1356) is worked out when the module loads.
 - Inner helpers: `admitTypingMindGatewayRequest`, `rememberTypingMindGatewayCompletion`, `publicCapabilityPath`, `sendJson`, `captureResponse`, `readSmallJsonBody`, `getUberMailRuntime`, `brokerUberMailStatus`, `brokerUberMailBootstrap`, `brokerUberMail`, `adminSummary`, `requireAdmin`, `withUberSocketStore`, `ensureUberSocketRestored`, `persistUberSocket`, `compile100kStatus` (+16 more).
@@ -145,6 +155,8 @@ Background worker entry: runs scheduler, pipeline, revenue, queue handlers, foun
 
 _400 lines · runs in the server or worker_
 
+The background program. It opens the database, runs the start-up checks, logs in to the bought mailboxes once an hour, starts the timetable when autopilot is on, and works through the queue until it is told to stop.
+
 - When run: _Answers:_ PROTECTED_SOURCE_WORK_CHECKPOINT_UNAVAILABLE, LIVE_GITHUB_SOURCE_READ_INCOMPLETE, EXISTING_REAL_SOURCE_JEV_SHADOW_PRECOMMIT, JEV_SHADOW_PRECOMMIT_VERSION_ARCHIVE_REQUIRED, NEW_REAL_SOURCE_JEV_SHADOW_PRECOMMIT, SOURCE_DISCOVERY_UNAVAILABLE, READ_ONLY_EVIDENCE_CYCLE_UNAVAILABLE. _Reason codes and errors:_ worker.mjs requires PROCESS_ROLE=worker in production. _Uses:_ config, validateStartupConfig, createStore, Pipeline, RevenueEngine, DurableQueue, DiscoveryRunner (+26 more). _Touches:_ the database (init, deleteExpiredArtifacts, transaction, close); settings (WINNR_PLACEMENT_QUARANTINE_ORDINALS, REVENUE_REAL_CANARY).
 - Inner helpers: `executeUberMindSourceWorkAtStartup` (W13: one genuine, bounded, zero-inference source-work execution per deployed source snapshot. Keep its immutable/version-deduped…), `tickUberMindPublicIssueBacklog`, `tickUberMindProofFlywheel`, `refreshWinnrSmtpReadiness`, `enqueueJob`, `enqueueResearch`, `shutdown`.
 
@@ -172,9 +184,9 @@ _38 lines · runs from a command · `npm run smoke`_
 
 Shows how deep the book really goes. `npm run repo:depth` lists every chapter; `npm run repo:depth -- <chapter>`.
 
-_32 lines · runs from a command · `npm run repo:depth`_
+_33 lines · runs from a command · `npm run repo:depth`_
 
-- `depthOf(dir)` (line 10): Counts explained and unexplained functions on the code pages of one chapter. _Uses:_ factsOnly, hollow. _Touches:_ files (reads).
+- `depthOf(dir)` (line 10): Counts explained and unexplained functions on the code pages of one chapter. _Uses:_ factsOnly, hollow, noted, notesOf. _Touches:_ files (reads).
 
 ## [`scripts/run-tests.mjs`](../../scripts/run-tests.mjs)
 

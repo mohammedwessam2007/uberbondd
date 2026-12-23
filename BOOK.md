@@ -52,8 +52,8 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 - [Wessam Singularity](book/wessam-singularity/README.md) (600, compass): The founder-level goal that sits above UberBond itself: can the machinery that produces Mohamed's future options go through a real change of kind, not just get a bit bet…
 - [Sovereign Cognitive Continuum](book/sovereign-continuum/README.md) (2.3k, compass): The identity of UberBond: Mohamed gives the will, the system gives intelligence, reality gives the feedback.
-- [Personal Civilization Engine](book/personal-civilization/README.md) (2.4k, part of others): The life layer: a private record of your life, a map of what leads to what, and tools that compare choices without boiling them down to one number.
-- [Sovereign Option and Outcome Forecast Engine](book/forecast-engine/README.md) (1.3k, part of others): A way to make forecasts honestly: several methods compete, copies of the same opinion are counted once, and every forecast is sealed and scored later.
+- [Personal Civilization Engine](book/personal-civilization/README.md) (2.4k, part of others, [deep](book/personal-civilization/deep.md) 2.1k): The life layer: a private record of your life, a map of what leads to what, and tools that compare choices without boiling them down to one number.
+- [Sovereign Option and Outcome Forecast Engine](book/forecast-engine/README.md) (1.3k, part of others, [deep](book/forecast-engine/deep.md) 1.3k): A way to make forecasts honestly: several methods compete, copies of the same opinion are counted once, and every forecast is sealed and scored later.
 
 ### Part 2. Doctrine, memory and continuity
 
@@ -127,8 +127,8 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 10. Outreach and distribution
 
-- [Outreach (umbrella)](book/outreach/README.md) (3.4k, finish it, [deep](book/outreach/deep.md) 1.6k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
-- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it): Finds companies to contact, checks the facts and removes anyone you must not contact.
+- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.6k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
+- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.3k, part of others): What happens after somebody answers.
 - [Distribution OS and channels](book/distribution-os/README.md) (1.5k, parked): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
@@ -140,12 +140,12 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [First cash and first customer](book/first-cash/README.md) (1.1k, part of others): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.4k, part of others): What is for sale, and how an order becomes a delivery that the customer accepts.
 - [Economic reliability and wealth engines](book/economic-engines/README.md) (2.4k, parked): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
-- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (2.7k, finish it): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
+- [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (2.8k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
 - [Client engagements (Powerhouse, Contra, Halfteck)](book/client-engagements/README.md) (700, use it): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.3k, parked): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed): A research bench for trading ideas that cannot place a trade.
-- [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed): The searches for a first income in October and November, including the ones that ended in a clear no.
-- [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
+- [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
+- [Agency Revenue Leak scanner](book/agency-leak/README.md) (600, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
 
@@ -164,21 +164,21 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [UberCel, UberCloud and UberOcean](book/ubercel-cloud/README.md) (1.3k, parked): Your own small version of Vercel: publish, move and roll back a service on any provider.
 - [UBER/OS](book/uberos/README.md) (800, parked): The long dream: an operating system in which permission is built in from the start.
 - [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
-- [Postgres, stores and migrations](book/data-stores/README.md) (2.0k, part of others): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
+- [Postgres, stores and migrations](book/data-stores/README.md) (2.1k, part of others, [deep](book/data-stores/deep.md) 1.6k): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
 - [Platform deployment and providers](book/platform-deploy/README.md) (1.3k, use it): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
-- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others): The base: the server, the worker, the settings and the small tools everyone uses.
+- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others, [deep](book/core-platform/deep.md) 1.8k): The base: the server, the worker, the settings and the small tools everyone uses.
 
 ### Part 16. Personal products
 
-- [NEU205 ONE](book/neu205/README.md) (4.3k, finish it): A study tutor for your neuroscience course that works offline on your phone and answers from your own book, with the page.
-- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.3k, finish it): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
-- [UberMind Living and Noetic](book/noetic-living/README.md) (1.8k, finish it): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
-- [MedSnap for OnePlus 15](book/medsnap/README.md) (800, finish it): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
-- [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.
-- [Muse](book/muse-android/README.md) (2.3k, finish it): A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode…
-- [Pocket-Ergo](book/pocket-ergo/README.md) (800, parked): A switch on the phone that sends easy questions to a small local model and hard ones to a big model elsewhere, plus research on running the big one from the phone's stor…
+- [NEU205 ONE](book/neu205/README.md) (4.4k, finish it, [deep](book/neu205/deep.md) 2.0k): A study tutor for your neuroscience course that works offline on your phone and answers from your own book, with the page.
+- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.4k, finish it, [deep](book/alter-ego/deep.md) 2.1k): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
+- [UberMind Living and Noetic](book/noetic-living/README.md) (1.9k, finish it, [deep](book/noetic-living/deep.md) 1.6k): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
+- [MedSnap for OnePlus 15](book/medsnap/README.md) (800, finish it, [deep](book/medsnap/deep.md) 1.7k): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
+- [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it, [deep](book/farm-agent/deep.md) 1.2k): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.
+- [Muse](book/muse-android/README.md) (2.4k, finish it, [deep](book/muse-android/deep.md) 1.5k): A full AI agent that lives on your phone: it chats, researches the web, works with files, operates other apps and takes plugins. It also has a private brainstorming mode…
+- [Pocket-Ergo](book/pocket-ergo/README.md) (800, parked, [deep](book/pocket-ergo/deep.md) 1.5k): A switch on the phone that sends easy questions to a small local model and hard ones to a big model elsewhere, plus research on running the big one from the phone's stor…
 - [CHIMERA Final Boss](book/chimera-final-boss/README.md) (1.4k, finish it): A chess engine with a character: it wants attacks, sacrifices and chaos, and it still has to win.
-- [ToothLink](book/toothlink/README.md) (700, parked): A study for the smallest possible device that plays sound through the teeth.
+- [ToothLink](book/toothlink/README.md) (700, parked, [deep](book/toothlink/deep.md) 1.3k): A study for the smallest possible device that plays sound through the teeth.
 
 ### Lookup pages
 

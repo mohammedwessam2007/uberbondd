@@ -10,7 +10,7 @@ You have built many parts that never speak to you. Alter Ego is the one that doe
 
 ## How it works
 
-`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is prepared separately in `src/alter-ego/model.mjs`, so any model can be used. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film.
+`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
 
 ## What is true today
 
@@ -50,12 +50,13 @@ One message channel and two weeks of real use. Before building a channel, try [M
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 1.1k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.1k |
+| [code-1.md](code-1.md) | every function explained | 1.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 24 functions and constants, 14 are explained in words, 10 only by facts read from the code (what they answer, refuse and touch).
+Of 24 functions and constants, 24 are explained in words.
 
 ## Connections
 

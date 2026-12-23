@@ -4,6 +4,133 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/prepare-embedded-postgres-fixture.mjs`](../../scripts/prepare-embedded-postgres-fixture.mjs)
+
+Prepares embedded Postgres fixture for the platform. **For:** test database fixture setup.
+
+_250 lines · runs from a command · tested by embedded-postgres-libpq-soname.test.mjs, embedded-postgres-platform.test.mjs, vercel-terminal-postgres-fixture.test.mjs_
+
+- `prepareEmbeddedPostgresFixture({ packageRoot, mirrorBaseDir, forceMirror, probeIdentity, platform, arch })` (line 183): Makes the throwaway Postgres runnable: file rights, missing library names, and a test start. _Answers:_ NOT_APPLICABLE, READY, POSTGRES_UID_GID, CURRENT_PROCESS. _Reason codes and errors:_ embedded Postgres fixture version drift: expected, embedded Postgres execution probe failed:, embedded Postgres fixture bin directory is empty, embedded Postgres pinned runtime payload missing:. _Uses:_ resolveEmbeddedPostgresPlatform. _Touches:_ files (reads).
+- Inner helpers: `makeBinExecutable`, `makeNativeTreeChildReadable`, `ensureRuntimeSonames`, `prependRuntimeLibraryPath`, `makeAncestorsSearchable`, `resolvePostgresIdentity`, `probeBinDir`, `mirrorNativeTree`.
+
+## [`scripts/queue-smoke.mjs`](../../scripts/queue-smoke.mjs)
+
+Smoke test of DurableQueue on embedded Postgres: abandoned job reclaim and cross-process heartbeat visibility. **For:** verify durable queue recovery.
+
+_80 lines · runs from a command · `npm run smoke:queue` · needs embedded-postgres_
+
+- When run: _Gives back:_ worker. _Reason codes and errors:_ dedupe-one, first failure, second failure. _Uses:_ PostgresStore, DurableQueue. _Touches:_ the database; files (writes).
+- Inner helpers: `assert`.
+
+## [`scripts/run-real-postgres-tests.mjs`](../../scripts/run-real-postgres-tests.mjs)
+
+Runs ~42 real-Postgres-requiring suites serially each in its own database. **For:** execute crash recovery and race tests.
+
+> Run the suites that need a real PostgreSQL, serially. These are the ~42 tests that skip themselves without OMNIA_V9_TEST_DATABASE_URL: crash recovery, concurrent recovery workers, double-spend races, sub-second expiry boundaries. PGlite cannot stand in for them -- they are about what two real connections do to one real row -- so they had never been executed at all. Serially, and each in its own database. Serial execution alone was not enough. These suites recover *stuck* rows, and they find them by sweeping the shared tables with deliberately broad limits (1000, 500, 50) -- which is right, because in production a recovery worker does not know which rows are its own. Pointed at one shared da…
+
+_104 lines · runs from a command · `npm run test:postgres-real`_
+
+- `realPostgresTestFiles()` (line 40): Finds the tests that need a real Postgres by looking for its setting in their text. _Touches:_ files (reads).
+
+## [`scripts/with-real-postgres.mjs`](../../scripts/with-real-postgres.mjs)
+
+Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping. **For:** collect real-Postgres evidence in any environment.
+
+> Run a command against a real, disposable PostgreSQL. `npm run test:postgres-real` and the PostgreSQL half of the mutation war both need OMNIA_V9_TEST_DATABASE_URL, and both honestly refuse without it -- which is right, because a suite that skips itself proves nothing. The consequence was that in any environment without a database server, roughly 180 tests about what two real connections do to one real row were never executed, and the mutation war reported SKIPPED_NEEDS_POSTGRES for every guard those tests hold up. `embedded-postgres` is already a devDependency and the smoke scripts already start one per run. This wraps that in something a gate can call, so the answer to "was the real-databa…
+
+_115 lines · runs from a command · `npm run test:postgres-real:embedded` · needs embedded-postgres_
+
+- When run: _Reason codes and errors:_ embedded-postgres. _Touches:_ files (writes); another program.
+
+## [`migrations/001_initial.sql`](../../migrations/001_initial.sql)
+
+Initial Postgres migration: schema_migrations, campaigns, leads, prospects and core tables. **For:** base production database schema.
+
+> leads.prospect_id is indexed in JSON and intentionally has no FK because inbound lead/prospect records are created as a circular pair. prospects.lead_id retains the safe historical FK to leads.
+
+_215 lines_
+
+- Creates table `schema_migrations` with version, applied_at.
+- Creates table `campaigns` with id, system_key, idempotency_key, approved, auto_send, created_at, updated_at, data.
+- Creates table `leads` with id, prospect_id, access_token_hash, status, payment_status, created_at, updated_at, data.
+- Creates table `prospects` with id, domain, campaign_id, lead_id, monitoring_run_id, status, next_followup_at, thread_id, created_at, updated_at, data.
+- Creates table `jobs` with id, type, status, scheduled_at, started_at, completed_at, created_at, updated_at, data.
+- Creates table `messages` with id, prospect_id, campaign_id, inbox, gmail_id, thread_id, sent_at, created_at, updated_at, data.
+- Creates table `replies` with id, prospect_id, gmail_id, thread_id, received_at, created_at, updated_at, data.
+- Creates table `suppressions` with id, value, created_at, updated_at, data.
+- Creates table `social_tasks` with id, prospect_id, status, created_at, updated_at, data.
+- Creates table `accounts` with id, slot, connected, created_at, updated_at, data.
+- Creates table `audit_log` with id, type, detail, created_at, data.
+- Creates table `settings` with key, value, updated_at.
+- Creates table `orders` with id, provider, provider_event_id, event_name, lead_id, prospect_id, status, created_at, updated_at, data.
+- Creates table `subscriptions` with id, lead_id, prospect_id, provider_id, status, next_run_at, created_at, updated_at, data.
+- Creates table `monitoring_runs` with id, subscription_id, lead_id, prospect_id, status, created_at, completed_at, updated_at, data.
+- Creates table `notifications` with id, type, lead_id, prospect_id, status, created_at, updated_at, data.
+- Creates table `revenue_events` with id, provider_event_id, lead_id, prospect_id, created_at, data.
+- Creates table `discovery_runs` with id, provider, campaign_id, status, run_date, imported_count, started_at, completed_at, created_at, updated_at, data.
+
+## [`migrations/002_durable_queue.sql`](../../migrations/002_durable_queue.sql)
+
+Migration adding durable queue columns (priority, attempts, locks, heartbeat) to jobs. **For:** durable job queue for worker.
+
+_50 lines_
+
+- Creates table `worker_heartbeats` with id, role, hostname, pid, version, started_at, heartbeat_at, created_at, updated_at, data.
+- Adds column `queue` to `jobs`.
+- Adds column `priority` to `jobs`.
+- Adds column `attempts` to `jobs`.
+- Adds column `max_attempts` to `jobs`.
+- Adds column `run_at` to `jobs`.
+- Adds column `locked_at` to `jobs`.
+- Adds column `locked_by` to `jobs`.
+- Adds column `heartbeat_at` to `jobs`.
+- Adds column `last_error` to `jobs`.
+- Adds column `dedupe_key` to `jobs`.
+- Adds column `singleton_key` to `jobs`.
+- Adds column `dead_lettered_at` to `jobs`.
+- Adds column `result` to `jobs`.
+
+## [`migrations/003_shared_artifacts.sql`](../../migrations/003_shared_artifacts.sql)
+
+Migration creating shared artifacts table storing content bytes with sha256 and expiry. **For:** store generated artifacts in Postgres.
+
+_18 lines_
+
+- Creates table `artifacts` with id, content_type, byte_size, sha256, created_at, expires_at, metadata, content.
+
+## [`migrations/004_unattended_send_safety.sql`](../../migrations/004_unattended_send_safety.sql)
+
+Migration creating outbound_reservations and related tables for unattended send idempotency. **For:** prevent duplicate sends.
+
+_61 lines_
+
+- Creates table `outbound_reservations` with id, idempotency_key, prospect_id, campaign_id, inbox, recipient_email, kind, followup, status, reserved_at, dispatched_at, sent_at, completed_at, created_at, updated_at, data.
+- Creates table `sender_health` with id, inbox, paused, hard_bounces_today, complaints_today, failure_streak, health_date, last_event_at, created_at, updated_at, data.
+- Creates table `outbound_events` with id, inbox, event_type, prospect_id, recipient_email, occurred_at, created_at, updated_at, data.
+
+## [`migrations/101_autonomy_operations_hygiene.sql`](../../migrations/101_autonomy_operations_hygiene.sql)
+
+Migration adding egress route health and autonomy hygiene tables. **For:** track egress route state and quarantine.
+
+_68 lines_
+
+- Creates table `egress_route_health` with route_ref, policy_ref, state, allowed_purposes, latency_ms, success_count, failure_count, failure_streak, blocked_count, captcha_count, last_outcome, observed_at, updated_at.
+- Creates table `prospect_identity_keys` with identity_kind, identity_digest, canonical_value, prospect_ref, created_at.
+- Creates table `outbound_contact_guard` with guard_key, guard_day, channel, offer_ref, campaign_ref, prospect_ref, primary_identity_digest, contact_digest, created_at.
+- Creates table `billing_webhook_inbox` with provider_event_key, provider, event_name, object_type, object_id, payload_hash, custom_data, status, received_at, claimed_at, claimed_by, canonical_receipt_ref, error_code, completed_at, updated_at.
+
+## [`migrations/103_external_artifact_storage.sql`](../../migrations/103_external_artifact_storage.sql)
+
+Migration adding external object storage backend columns to artifacts. **For:** allow artifacts in object storage.
+
+> Preserve legacy PostgreSQL artifact bytes by default while allowing future private object-backed rows to carry integrity metadata without duplicating the object bytes in PostgreSQL.
+
+_36 lines_
+
+- Adds column `storage_backend` to `artifacts`.
+- Adds column `storage_key` to `artifacts`.
+- Adds column `provider_etag` to `artifacts`.
+
 ## [`migrations/105_campaign_idempotency.sql`](../../migrations/105_campaign_idempotency.sql)
 
 Migration adding unique idempotency_key to campaigns. **For:** prevent duplicate campaign creation.

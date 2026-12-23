@@ -4,6 +4,24 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/relationship-opportunity-graph.mjs`](../../src/relationship-opportunity-graph.mjs)
+
+Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions. **For:** life-level relationship intelligence.
+
+> Sovereign relationship opportunity graph. Relationship quality is not a lead score: trust, reciprocity and consent remain first-class.
+
+_96 lines · nothing starts it yet · tested by life-altering-frontier-gap.test.mjs_
+
+A relationship map with trust, reciprocity and consent as first-class fields. Nothing calls it except tests, and it cannot contact anyone.
+
+- `RELATIONSHIP_OPPORTUNITY_GRAPH_VERSION` (line 3) = "uberbond.relationship-opportunity-graph.v1". Sovereign relationship opportunity graph. Relationship quality is not a lead score: trust, reciprocity and consent remain first-class.
+- `contactNode(input)` (line 14): Cleans one contact record and keeps the consent-to-contact flag. Refused without an id. _Answers:_ CONTACT_INVALID, CONTACT_READY. _Reason codes and errors:_ id-required.
+- `relationshipEdge(input)` (line 36): Cleans one link between two different people with strength, trust and reciprocity. Refused when the ends are the same or missing. _Answers:_ RELATIONSHIP_EDGE_INVALID, RELATIONSHIP_EDGE_READY. _Reason codes and errors:_ distinct-endpoints-required.
+- `bridgeCandidates({ contacts, edges, targetDomains })` (line 54): Ranks people by 45 percent fit to target domains, 25 percent for having few links, and 30 percent for trust and reciprocity. _Answers:_ BRIDGE_CANDIDATES_READY.
+- `mentorApprenticeshipCandidates({ contacts, capabilityGaps })` (line 72): Ranks people who have a skill you lack by 55 percent skill match, 25 percent trust and 20 percent reciprocity; leaves out people with no match. _Answers:_ MENTOR_CANDIDATES_READY.
+- `proposeRelationshipAction({ contact, purpose, channel })` (line 83): Makes a draft only when there is consent to contact, otherwise asks for owner review; always requires owner approval and never contacts anyone. _Answers:_ RELATIONSHIP_ACTION_INVALID, RELATIONSHIP_ACTION_DRAFT_READY, RELATIONSHIP_ACTION_OWNER_REVIEW_REQUIRED. _Reason codes and errors:_ purpose-required.
+- Inner helpers: `clamp`, `text`, `list`, `uniq`, `envelope`.
+
 ## [`src/temporal-civilization.mjs`](../../src/temporal-civilization.mjs)
 
 Holds observations with tense across decades, applies them to the present, finds long-range themes and records transformations. **For:** lifetime memory without identity prison.
@@ -38,12 +56,14 @@ Private reality cycle runtime: founder presence check, compile/close private rea
 
 _113 lines · runs from a command · tested by personal-civilization-private-operator.test.mjs, personal-civilization-private-reality-cycle.test.mjs, personal-civilization-private-reality-forecast-v2.test.mjs +1_
 
+The only command allowed to open the private store, guarded by a real terminal and a typed phrase. It also holds the private reality cycle: compile a decision, record your chosen forecast, then score the outcome.
+
 - `PRIVATE_OPERATOR_CONFIRMATION` (line 23) = "OPEN MY PRIVATE LIFE STATE".
 - `PERSONAL_CIVILIZATION_PRIVATE_REALITY_CYCLE_VERSION` (line 24) = "uberbond.personal-civilization-private-reality-cycle.v1".
 - `PERSONAL_CIVILIZATION_PRIVATE_REALITY_RUNTIME_VERSION` (line 25) = "uberbond.personal-civilization-private-reality-runtime.v1".
 - `founderPresenceSatisfied({ stdinIsTTY, stdoutIsTTY, confirmation })` (line 32): In code: `stdinIsTTY === true && stdoutIsTTY === true && String(confirmation || '').trim() === PRIVATE_OPERATOR_CONFIRMATION`
-- `compilePrivateRealityCycle({ store, authorization, privateDestination, sourceRecordIds, scientificExperiment, decision, founderChoice, choiceForecast, observedOutcome, now })` (line 42): Builds private reality cycle. _Answers:_ PCE_PRIVATE_REALITY_READY_FOR_FOUNDER_CHOICE, PCE_PRIVATE_REALITY_WAITING_FOR_OBSERVED_OUTCOME, PCE_SCIENTIFIC_EXPERIMENT_DOSSIER_V1, PCE_DECISION_PACKET_SNAPSHOT_V1, PCE_CHOSEN_FORECAST_V1. _Reason codes and errors:_ founder-authorization-required, valid-clock-required, scientific-experiment-refused, dossier-private-record-refused, decision-packet-refused, decision-private-record-refused, packet-snapshot-refused (+7 more). _Uses:_ founderAuthorized, composeDecisionPacket, derivePacketAsPrivateRecord, recordPacketOutcomeForecast, compilePersonalScientificExperiment.
-- `closePrivateRealityCycle({ store, authorization, privateDestination, forecastRecordId, observedOutcome })` (line 63): Closes private reality cycle. _Answers:_ PCE_PRIVATE_REALITY_CYCLE_REHYDRATED_AND_CLOSED, PCE_OUTCOME_CALIBRATION_V1. _Reason codes and errors:_ founder-authorization-required, forecast-record-id-required, forecast-record-not-found, forecast-record-provenance-required, persisted-packet-and-forecast-required, observed-outcome-with-time-and-provenance-required, packet-loop-not-scorable (+5 more). _Uses:_ founderAuthorized, closePacketLoop.
-- `runPrivateRealityCommand({ command, authorization, privateKey, filePath, repoRoot, now })` (line 75): Runs private reality command. _Answers:_ START_REALITY_CYCLE. _Reason codes and errors:_ action-must-be-start-or-close-reality-cycle. _Uses:_ loadPrivateState, savePrivateState.
-- `runFounderInteractiveSession({ stdin, stdout, privateFilePath, privateKey, rlFactory })` (line 96): Runs founder interactive session. _Answers:_ FOUNDER_PRESENCE_REQUIRED, PRIVATE_SESSION_CLOSED, PRIVATE_COMMAND_REFUSED. _Reason codes and errors:_ interactive-tty-required, founder-confirmation-mismatch, authorization-clock-invalid, valid-json-command-required, private-command-failed. _Uses:_ founderAuthorization, runPrivateCommand.
+- `compilePrivateRealityCycle({ store, authorization, privateDestination, sourceRecordIds, scientificExperiment, decision, founderChoice, choiceForecast, observedOutcome, now })` (line 42): Builds an experiment dossier and a decision packet from records you cite, saves them as derived private records, and stops at "ready for founder choice". With your recorded choice and forecast it saves the forecast, and with an observed outcome it closes the cycle. _Answers:_ PCE_PRIVATE_REALITY_READY_FOR_FOUNDER_CHOICE, PCE_PRIVATE_REALITY_WAITING_FOR_OBSERVED_OUTCOME, PCE_SCIENTIFIC_EXPERIMENT_DOSSIER_V1, PCE_DECISION_PACKET_SNAPSHOT_V1, PCE_CHOSEN_FORECAST_V1. _Reason codes and errors:_ founder-authorization-required, valid-clock-required, scientific-experiment-refused, dossier-private-record-refused, decision-packet-refused, decision-private-record-refused, packet-snapshot-refused (+7 more). _Uses:_ founderAuthorized, composeDecisionPacket, derivePacketAsPrivateRecord, recordPacketOutcomeForecast, compilePersonalScientificExperiment.
+- `closePrivateRealityCycle({ store, authorization, privateDestination, forecastRecordId, observedOutcome })` (line 63): Finds the saved forecast record, reads it back, scores it against the observed outcome you supply with a time and evidence, and saves a calibration record. _Answers:_ PCE_PRIVATE_REALITY_CYCLE_REHYDRATED_AND_CLOSED, PCE_OUTCOME_CALIBRATION_V1. _Reason codes and errors:_ founder-authorization-required, forecast-record-id-required, forecast-record-not-found, forecast-record-provenance-required, persisted-packet-and-forecast-required, observed-outcome-with-time-and-provenance-required, packet-loop-not-scorable (+5 more). _Uses:_ founderAuthorized, closePacketLoop.
+- `runPrivateRealityCommand({ command, authorization, privateKey, filePath, repoRoot, now })` (line 75): Loads the encrypted state, runs the start or close action, saves the new state, and returns only ids, counts and the calibration, never text. _Answers:_ START_REALITY_CYCLE. _Reason codes and errors:_ action-must-be-start-or-close-reality-cycle. _Uses:_ loadPrivateState, savePrivateState.
+- `runFounderInteractiveSession({ stdin, stdout, privateFilePath, privateKey, rlFactory })` (line 96): Refuses without a real terminal for input and output, then asks you to type the exact phrase, creates the authorization for that process, and runs one-line JSON commands until you type quit. _Answers:_ FOUNDER_PRESENCE_REQUIRED, PRIVATE_SESSION_CLOSED, PRIVATE_COMMAND_REFUSED. _Reason codes and errors:_ interactive-tty-required, founder-confirmation-mismatch, authorization-clock-invalid, valid-json-command-required, private-command-failed. _Uses:_ founderAuthorization, runPrivateCommand.
 - Inner helpers: `text`, `iso`, `realityFail`, `compactPacket`, `appendJsonRecord`, `requireSources`, `parseTypedRecord`, `safeRealityReceipt`, `publicView`.

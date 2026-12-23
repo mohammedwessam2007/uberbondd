@@ -10,7 +10,7 @@ Money and software are organs. This is the body they serve: skills, health, peop
 
 ## How it works
 
-- `personal-civilization-core.mjs` keeps the private record. It can export everything and can delete a fact together with everything that was derived from it. It refuses to write private data inside the repository.
+- `personal-civilization-core.mjs` keeps the private record. It can export everything and can delete a fact together with everything that was derived from it. It refuses to write private data inside the repository, but its own check only looks for folder names such as `src` or `docs`; the real repository test is in the private operator.
 - `personal-civilization-private-operator.mjs` encrypts that record on your own machine.
 - `life-knowledge-graph.mjs` links experiences, skills and people with the evidence for each link.
 - `life-decision-dimensions.mjs` scores options one dimension at a time and refuses to add them into a total.
@@ -19,7 +19,7 @@ Money and software are organs. This is the body they serve: skills, health, peop
 
 ## What is true today
 
-The core, encryption and decision tools are tested. Around a third of the modules are not started by anything. There is no real life data in it.
+The core, encryption and decision tools are tested. Around a third of the modules are not started by anything. The worker does start one job from this chapter every 15 minutes when autopilot is on; it does nothing until a private input file exists. There is no real life data in it.
 
 ## What is left
 
@@ -38,15 +38,16 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: experience-compiler.mjs … life-knowledge-graph.mjs | 8.8k |
-| [code-2.md](code-2.md) | every function explained: life-possibility-engine.mjs … personal-civilization-job-handler.mjs | 7.7k |
-| [code-3.md](code-3.md) | every function explained: personal-civilization-kernel.mjs … relationship-opportunity-graph.mjs | 8.2k |
-| [code-4.md](code-4.md) | every function explained: temporal-civilization.mjs … personal-civilization-private.mjs | 2.2k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.1k |
+| [code-1.md](code-1.md) | every function explained: experience-compiler.mjs … life-decision-dimensions.mjs | 8.3k |
+| [code-2.md](code-2.md) | every function explained: life-knowledge-graph.mjs … personal-civilization-job-handler.mjs | 8.9k |
+| [code-3.md](code-3.md) | every function explained: personal-civilization-kernel.mjs … reachable-futures.mjs | 8.9k |
+| [code-4.md](code-4.md) | every function explained: relationship-opportunity-graph.mjs … personal-civilization-private.mjs | 3.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 6.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 234 functions and constants, 175 are explained in words, 59 only by facts read from the code (what they answer, refuse and touch).
+Of 234 functions and constants, 234 are explained in words.
 
 ## Connections
 
@@ -72,7 +73,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **life-autopoiesis.mjs** (code-1): Finds reinforcing loops among life domains plus window-of-life, scarcity physics, mortal horizon, mystery preservation, serendipity and explore/exploit.
 - ○ **life-compression-engine.mjs** (code-1): Compresses facts into principles that must survive counterexamples; unattacked principles stay unfalsified and compression debt is tracked.
 - ● **life-decision-dimensions.mjs** (code-1): Scores life options per dimension without totaling, reporting dominance, tradeoffs and Goodhart risk.
-- ● **life-knowledge-graph.mjs** (code-1): Provenance-carrying life graph edges with basis and freshness, weak-edge refusal, stored contradictions, content authentication and identity branches.
+- ● **life-knowledge-graph.mjs** (code-2): Provenance-carrying life graph edges with basis and freshness, weak-edge refusal, stored contradictions, content authentication and identity branches.
 - ○ **life-possibility-engine.mjs** (code-2): Branch inventory across life dimensions; decisions classify closures as deliberate or unnecessary, no scalar optionality.
 - ○ **n-of-1-personal-science.mjs** (code-2): Segments personal series at regime changes, grades claim strength requiring within-person baselines, imports population priors with explicit transfer assumptions.
 - ○ **personal-civilization-capture.mjs** (code-2): Captures raw founder utterances as typed Will Events with consent flags; promotion to goal requires the founder's own commitment wording.
@@ -86,7 +87,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **personal-civilization-scientific-experiment.mjs** (code-3): Compiles one founder-chosen life possibility into the smallest scientific reality-contact experiment with value-of-information and commitment checks; never executes.
 - **possibility-civilization-kernel.mjs** (code-3): Evaluates human-authority kernel, possibility-set measures, sovereign future kernel, civilizational invariants and a possibility constitution.
 - ● **reachable-futures.mjs** (code-3): Projects futures counted by lineage, finds ancestors across independent lineages, time telescope and council of future selves without authority.
-- **relationship-opportunity-graph.mjs** (code-3): Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions.
+- **relationship-opportunity-graph.mjs** (code-4): Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions.
 - ○ **temporal-civilization.mjs** (code-4): Holds observations with tense across decades, applies them to the present, finds long-range themes and records transformations.
 - ○ **personal-civilization-doctor.mjs** (code-4): Runs life loop end to end (possibility, compression, gamechanger for life, genesis for life, freedom gradient, antifragility) on synthetic or supplied situation.
 - ○ **personal-civilization-private.mjs** (code-4): Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive session.

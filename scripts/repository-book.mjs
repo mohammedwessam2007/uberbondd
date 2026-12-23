@@ -61,6 +61,8 @@ export function notesOf(text) {
   }
   return all;
 }
+/** Has a person written this function's sentence? */
+export function noted(line, file, notes) { const n = line.match(ENTRY)?.[2]; return Boolean(n && (notes.get(file)?.fn.get(n) ?? notes.get('*')?.fn.get(n))); }
 const ENTRY = /^(\s*- `(?:class |interface |object |enum )?)([\w$]+)((?:\([^`]*\))?`(?: \(line \d+\))?:?) ?(.*)$/;
 const plainName = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Is this entry only the name again, or a verb and the name? */
@@ -113,7 +115,7 @@ export function renderBook(root, index, PROJECTS, projectsFor, spec) {
       L.push(`_${lines} lines${s ? ` · ${s}` : ''}${e.npm?.length ? ` · \`npm run ${e.npm[0]}\`` : ''}${tb.length ? ` · tested by ${tb.slice(0, 3).map(p => path.posix.basename(p)).join(', ')}${tb.length > 3 ? ` +${tb.length - 3}` : ''}` : ''}${x.packs.length ? ` · needs ${x.packs.slice(0, 5).join(', ')}` : ''}_`, '');
       const said = notes.get(e.path)?.head; if (said) L.push(said, '');
       const nm = path.posix.basename(e.path); const out = []; let cur = [...L];
-      for (const raw of x.lines) { const l = applyNote(raw, e.path, notes); if (ENTRY.test(l)) { depth.entries++; if (hollow(l)) depth.hollow++; else if (factsOnly(l)) depth.facts++; } if (tokens(cur.join('\n')) + tokens(l) > PAGE_TOKENS - 600) { out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); cur = [`## ${lk(`${dir}/x.md`, e.path)}, continued`, '']; } cur.push(l); }
+      for (const raw of x.lines) { const l = applyNote(raw, e.path, notes); if (ENTRY.test(l)) { depth.entries++; if (l !== raw || noted(raw, e.path, notes)); else if (hollow(l)) depth.hollow++; else if (factsOnly(l)) depth.facts++; } if (tokens(cur.join('\n')) + tokens(l) > PAGE_TOKENS - 600) { out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); cur = [`## ${lk(`${dir}/x.md`, e.path)}, continued`, '']; } cur.push(l); }
       out.push({ name: nm, path: e.path, text: `${cur.join('\n')}\n` }); return out;
     });
     const testBlocks = g.test.map(e => { const tt = testTitles(e.path, read(e.path)); const shown = tt.slice(0, 14); return { name: path.posix.basename(e.path), text: `## ${lk(`${dir}/x.md`, e.path)} (${tt.length || 'helper'})\n\n${shown.length ? shown.map(s => `- ${clip(s, 170)}`).join('\n') : about(e)}${tt.length > 14 ? `\n- and ${tt.length - 14} more` : ''}\n` }; });

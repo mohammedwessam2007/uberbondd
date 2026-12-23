@@ -10,8 +10,10 @@ Check that the offline viewer still uses the E bench model's envelopes.
 
 _21 lines_
 
-- `class Offline` (line 7): offline
-  - `handle_starttag(tag, attrs)` (line 8): Handles starttag.
+Checks that the offline 3D viewer page loads nothing from the internet and that its part sizes and outside size equal those made by fit_e.py. Run it from its own folder; it fails if started in Python's isolated mode.
+
+- `class Offline` (line 7): An HTML reader that raises an error if the page has an iframe, object, embed, link or any src address.
+  - `handle_starttag(tag, attrs)` (line 8): Called for each tag on the page; raises if the tag could load something from outside.
 
 ## [`docs/research/toothlink/check.py`](../../docs/research/toothlink/check.py)
 
@@ -19,8 +21,10 @@ Verify saved packing bounds, the D drawing and test audio without external packa
 
 _69 lines_
 
-- `check(condition, label)` (line 10): check
-- `fit(rectangles, width, height, edge, gap)` (line 15): fit
+Checks the saved packing results and the test sound with simple geometry. Raises an error with a short label on the first fault; prints one line if all pass.
+
+- `check(condition, label)` (line 10): Raises an error with the given label if the condition is false.
+- `fit(rectangles, width, height, edge, gap)` (line 15): For a list of rectangles, requires each to be inside the border by the edge amount and each pair to be at least the gap apart.
 
 ## [`docs/research/toothlink/fit_e.py`](../../docs/research/toothlink/fit_e.py)
 
@@ -30,11 +34,13 @@ Unpowered bench envelope study, millimetres.
 
 _106 lines_
 
+Builds layout E from rules and checks that its parts do not collide. Prints box size, volume and the height at which it equals the old drawing. Also holds the stress cases that must give 9.5, 9.4, 12 and 10 mm and the faults that must be refused.
+
 - When run: Uses itertools.
-- `layout(gap, low, speaker, socket, depth, receiver, amp, switch, pack)` (line 8): x,y start at top left. z starts at the open driver face.
-- `validate(size, parts, gap)` (line 41): validate
-- `run()` (line 59): run
-- `export_scad(filename, gap, **measured)` (line 89): Write an editable clearance model, not a fabrication solid.
+- `layout(gap, low, speaker, socket, depth, receiver, amp, switch, pack)` (line 8): Gives the outside size and the position and size of nine parts for a chosen gap and part heights. Thickness is the highest part top plus 1 mm.
+- `validate(size, parts, gap)` (line 41): Raises an error naming a part that is outside the border by less than 1.5 mm, too low or too high, or too close to another part. The charger and its port count as one board.
+- `run()` (line 59): Runs the three gap cases, four stress cases and three fault cases, and raises an error if any result is not as expected.
+- `export_scad(filename, gap, **measured)` (line 89): Writes an OpenSCAD file of the part boxes after validating them. It is a clearance model, not a drawing for making.
 
 ## [`docs/research/toothlink/search.cpp`](../../docs/research/toothlink/search.cpp)
 
@@ -44,7 +50,9 @@ Deterministic replay with libstdc++.
 
 _97 lines_
 
-- `inventory` (line 16): inventory
-- `accessible` (line 33): accessible
-- `search` (line 41): search
-- `main` (line 88): main
+A fixed-seed random packing search in C++. It tries many shuffles of the part rectangles and keeps the smallest outer box where the USB, Bluetooth and switch parts touch the right edge. Its output is the saved file search-results.txt.
+
+- `inventory` (line 16): Gives the list of parts for a case. The first five cases use different groupings of speaker, amplifier, receiver and piezo; the revised set has five parts.
+- `accessible` (line 33): True if the USB, Bluetooth or switch part sits on the edge it must touch.
+- `search` (line 41): Runs the given number of random trials for one case and gap, and prints the smallest complete layout found; throws an error if no trial was complete.
+- `main` (line 88): Runs the three groups (60,000, 300,000 and 200,000 trials) with seed 13 and prints 38 lines.

@@ -4,7 +4,7 @@
   "rank": 5,
   "state": "next",
   "finish": "\"Check this phone\" passes on your OnePlus and you use it for one study week without a blocking bug.",
-  "today": "Version 1.2.7 is built and hands off cleanly. Speech errors on drug-heavy questions fell from 20% to 7% on a test computer. Nothing has been measured on the phone. Source and APK are in your private Drive.",
+  "today": "Version 1.2.7 is built and hands off cleanly. On a test computer, speech errors on 8 drug-heavy sentences fell from 11.1% to 4.4%; the 20% to 7% written in the version notes has no table behind it. Nothing has been measured on the phone. Source and APK are in your private Drive.",
   "evidence": [
     "medsnap-handoff/1.2.7-oneplus/README.txt",
     "medsnap-handoff/1.2-oneplus/VERIFICATION.md"

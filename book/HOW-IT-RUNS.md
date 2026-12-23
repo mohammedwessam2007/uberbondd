@@ -18,8 +18,8 @@ Everything else is a library, a command or a separate app. The phone apps, the c
 All of this is in `src/pipeline.mjs`.
 
 1. **Find.** `discovery.run` looks for businesses, or a list is imported.
-2. **Look.** `processProspect` crawls the site, applies the audit rules and runs the defect probe.
-3. **Prove.** Only a defect that shows up in a second check becomes evidence.
+2. **Look.** `processProspect` crawls the site, and applies the audit rules. The defect probe is connected here but switched off.
+3. **Prove.** Only a defect that shows up in a second check becomes evidence. No setting turns this step on yet, so today the older audit rules are used alone.
 4. **Write.** A draft is built from that evidence.
 5. **Ask.** The draft waits for approval. The approval is tied to the exact text.
 6. **Check.** `maybeSend` goes through every gate listed below.
@@ -48,7 +48,7 @@ Changing any of these on a live service needs Mohamed's yes.
 
 With autopilot on, these jobs repeat:
 
-- every second: the wealth engine's planning pulse. It plans and does nothing outside, so it costs effort for no result;
+- every second: the wealth engine's planning pulse. It plans and does nothing outside, but it adds about 86,000 finished jobs a day that nothing deletes, and the worker reads all of them on every look. Slow it down before you switch autopilot on;
 - every 5 minutes: the outbound queue, frontier learning and the mail registry check;
 - every 15 minutes: research, follow-ups, recovery of stuck reservations, the Personal Civilization pulse;
 - every few minutes, as set: reading replies;

@@ -41,11 +41,12 @@ Measure the real parts with calipers and choose a layout. Do not put a battery i
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 400 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained | 900 |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 12 functions and constants, 2 are explained in words and 10 only by name, so open the source for those.
+Of 12 functions and constants, 12 are explained in words.
 
 ## Every code file in one line
 

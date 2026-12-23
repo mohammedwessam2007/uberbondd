@@ -14,7 +14,7 @@ Each hunt has a folder with its plan, its sources and its verdict. The code is s
 
 ## What is true today
 
-Both predictions failed on old data and were stopped. The email verifier works, but Apify blocks the network port it needs, so it cannot run there. The search for broken tools gave a list, not a business.
+Both predictions failed on old data and were stopped. The email verifier code works on made-up data. A planning note says Apify did not reach the mail port (25) it needs, and the code then marks mailbox checks unknown. I did not see the run log. More in deep.md. The search for broken tools gave a list, not a business.
 
 ## What is left
 
@@ -32,12 +32,13 @@ Nothing here. The surviving idea is the proven defect report.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 5.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.7k |
+| [code-1.md](code-1.md) | every function explained | 7.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.4k |
 | [papers-1.md](papers-1.md) | the documents | 3.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.7k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 83 functions and constants, 54 are explained in words, 18 only by facts read from the code (what they answer, refuse and touch) and 11 only by name, so open the source for those.
+Of 83 functions and constants, 83 are explained in words.
 
 ## Connections
 

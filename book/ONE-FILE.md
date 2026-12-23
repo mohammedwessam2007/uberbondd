@@ -90,7 +90,7 @@ The audit also found habits to avoid: building a new system beside an old one in
 
 ### What is really good
 
-- **The proven defect engine.** It finds a broken contact path, checks it again, and charges nothing to run because no AI is needed.
+- **The defect engine.** It finds a broken contact path, checks it again, and costs almost nothing to run because no AI is needed. The outreach program contains it but has no switch to turn it on yet.
 - **Payment truth.** It cannot be fooled by a link, an invoice or a repeated message.
 - **The sending gates.** Stop requests, local law, local time, exact approval, and a pause when the result is unclear.
 - **Sealed testing.** NEU205 and the trading lab wrote the test first and accepted a bad result.
@@ -131,8 +131,8 @@ Everything else is a library, a command or a separate app. The phone apps, the c
 All of this is in `src/pipeline.mjs`.
 
 1. **Find.** `discovery.run` looks for businesses, or a list is imported.
-2. **Look.** `processProspect` crawls the site, applies the audit rules and runs the defect probe.
-3. **Prove.** Only a defect that shows up in a second check becomes evidence.
+2. **Look.** `processProspect` crawls the site, and applies the audit rules. The defect probe is connected here but switched off.
+3. **Prove.** Only a defect that shows up in a second check becomes evidence. No setting turns this step on yet, so today the older audit rules are used alone.
 4. **Write.** A draft is built from that evidence.
 5. **Ask.** The draft waits for approval. The approval is tied to the exact text.
 6. **Check.** `maybeSend` goes through every gate listed below.
@@ -161,7 +161,7 @@ Changing any of these on a live service needs Mohamed's yes.
 
 With autopilot on, these jobs repeat:
 
-- every second: the wealth engine's planning pulse. It plans and does nothing outside, so it costs effort for no result;
+- every second: the wealth engine's planning pulse. It plans and does nothing outside, but it adds about 86,000 finished jobs a day that nothing deletes, and the worker reads all of them on every look. Slow it down before you switch autopilot on;
 - every 5 minutes: the outbound queue, frontier learning and the mail registry check;
 - every 15 minutes: research, follow-ups, recovery of stuck reservations, the Personal Civilization pulse;
 - every few minutes, as set: reading replies;
@@ -249,7 +249,7 @@ Money and software are organs. This is the body they serve: skills, health, peop
 
 ### How it works
 
-- `personal-civilization-core.mjs` keeps the private record. It can export everything and can delete a fact together with everything that was derived from it. It refuses to write private data inside the repository.
+- `personal-civilization-core.mjs` keeps the private record. It can export everything and can delete a fact together with everything that was derived from it. It refuses to write private data inside the repository, but its own check only looks for folder names such as `src` or `docs`; the real repository test is in the private operator.
 - `personal-civilization-private-operator.mjs` encrypts that record on your own machine.
 - `life-knowledge-graph.mjs` links experiences, skills and people with the evidence for each link.
 - `life-decision-dimensions.mjs` scores options one dimension at a time and refuses to add them into a total.
@@ -258,7 +258,7 @@ Money and software are organs. This is the body they serve: skills, health, peop
 
 ### What is true today
 
-The core, encryption and decision tools are tested. Around a third of the modules are not started by anything. There is no real life data in it.
+The core, encryption and decision tools are tested. Around a third of the modules are not started by anything. The worker does start one job from this chapter every 15 minutes when autopilot is on; it does nothing until a private input file exists. There is no real life data in it.
 
 ### What is left
 
@@ -1336,11 +1336,11 @@ A cold email may go out only when it is true, the person is not on the stop list
 
 ### What is true today
 
-The most connected program in the repository. Sending is switched to dry run by default (`OUTBOUND_DRY_RUN`). If the result of a send is unclear, it pauses that sender and does not try again. Three messages in September got no reply, and one in October has an unknown result.
+The most connected program in the repository, but it cannot run a real campaign today. A bought mailbox is always refused, because its daily limit is read as zero. During the first phase (`canary`) an ordinary cold contact is refused too: only an invited application, written consent, requested information or a business that publicly invites proposals passes. The one-message path from October has one fixed recipient written into the code. The proofs are in the deep page. Sending is switched to dry run by default (`OUTBOUND_DRY_RUN`). If the result of a send is unclear, it pauses that sender and does not try again. Three messages in September got no reply, and one in October has an unknown result.
 
 ### What is left
 
-The program is ready. It needs a proven problem to write about, a working payout and your yes. The steps are in the inquiry audit chapter.
+Repair the points above first (step m11 of the money line). After that it needs a proven problem to write about, a working payout and your yes. The steps are in the inquiry audit chapter.
 
 ## Prospecting and lead generation
 
@@ -1354,11 +1354,11 @@ Ten people with a real problem are better than a thousand addresses.
 
 ### How it works
 
-`discovery.mjs` finds businesses on OpenStreetMap. `company-registry-adapter.mjs` reads free public company registers. `lead-generation.mjs` scores signals. `prospect-evidence-reconciliation.mjs` lowers the grade of a fact when its source is weak. `prospect-contact-history.mjs` looks through every record for an earlier contact or a stop request, and holds if it cannot tell. `prospect-import.mjs` brings in a list.
+`discovery.mjs` finds businesses on OpenStreetMap. `company-registry-adapter.mjs` defines how a company register is read. Only one is wired in: UK Companies House, which needs a free key. `lead-generation.mjs` scores signals. `prospect-evidence-reconciliation.mjs` lowers the grade of a fact when its source is weak. `prospect-contact-history.mjs` looks through every record for an earlier contact or a stop request, and holds if it cannot tell. `prospect-import.mjs` brings in a list.
 
 ### What is true today
 
-Tested and mostly connected. Free sources rarely contain an email address that may be used, which is the real limit.
+Tested and mostly connected. Free sources rarely contain an email address that may be used, and the code blocks any address that has no trusted check. Hunter is off by default. See deep.md.
 
 ### What is left
 
@@ -1557,7 +1557,7 @@ A clinic whose phone link calls the wrong number loses patients every day and do
 1. `inquiry-path-probe.mjs` visits public pages slowly, only reads, and respects robots rules.
 2. `inquiry-path-coherence.mjs` looks for contradictions: a shown number that differs from the link behind it, wrong opening hours, a dead form.
 3. `inquiry-path-runtime-witness.mjs` opens the page in a real browser to rule out a false alarm.
-4. `inquiry-findings.mjs` gives each defect an identity and checks it again later. `verified-defect-evidence.mjs` lets only a repeated defect through to outreach.
+4. `inquiry-findings.mjs` gives each defect an identity and checks it again later. `verified-defect-evidence.mjs` lets only a repeated defect through to outreach, but only when `cfg.evidence.verifiedDefects` is true, and no setting in `config.mjs` turns that on (see deep.md). The "second" probe is the same code run again, not a different reader.
 5. The same probe feeds an Apify actor in `actors/verified-inquiry-defects` and the scanner in the agency chapter. Each keeps its own list of defects that count.
 
 No AI is needed, so checking a site costs almost nothing.
@@ -1654,7 +1654,7 @@ Each hunt has a folder with its plan, its sources and its verdict. The code is s
 
 ### What is true today
 
-Both predictions failed on old data and were stopped. The email verifier works, but Apify blocks the network port it needs, so it cannot run there. The search for broken tools gave a list, not a business.
+Both predictions failed on old data and were stopped. The email verifier code works on made-up data. A planning note says Apify did not reach the mail port (25) it needs, and the code then marks mailbox checks unknown. I did not see the run log. More in deep.md. The search for broken tools gave a list, not a business.
 
 ### What is left
 
@@ -1902,7 +1902,7 @@ Data must survive a crash, and two workers must never take the same job.
 
 ### What is true today
 
-Strong and widely used. Some migrations are marked as pending and have not been applied to a live database. One known danger came from sending before its table existed; that happened on 4 October.
+Strong and widely used. Three things can lose data on your own machine: a damaged `db.json` is replaced by an empty one, `npm run seed` overwrites it, and the move from file to Postgres copies only 16 of 32 collections. The queue also reads its whole table every second. See the deep page. Some migrations are marked as pending and have not been applied to a live database. One known danger came from sending before its table existed; that happened on 4 October.
 
 ### What is left
 
@@ -1946,11 +1946,11 @@ One place for settings, secrets, input checks and safety limits, so that each pr
 
 ### What is true today
 
-The sound part of the repository; almost 400 modules are started from here. Sending email is off unless you change a setting. When autopilot is on, many planning jobs run that produce nothing useful.
+The sound part of the repository; almost 400 modules are started from here. Sending email is off unless you change a setting. When autopilot is on, a planning job runs every second and fills the database, and nothing cleans up after it. Of 66 job types, 38 are never started by anything. The measurements are in the deep page.
 
 ### What is left
 
-Keep autopilot off. If the server stays small, switch off the job groups of the parked chapters.
+Keep autopilot off until the one-second job is slowed down and old jobs are deleted. If the server stays small, switch off the job groups of the parked chapters.
 
 # Part 16. Personal products
 
@@ -1966,11 +1966,11 @@ A normal AI answers from memory and can be wrong with great confidence. This one
 
 ### How it works
 
-An Android app in `neu205-one/` runs Qwen, a small language model, on the phone. A question first goes to a search over the whole book. The best passages are given to Qwen, which must answer from them or say NOT_IN_BOOK. Whisper hears spoken questions. A sealed set of 437 questions, which nobody may tune on, measures the result: 336 that the book answers and 101 that it does not.
+An Android app in `neu205-one/` runs Qwen, a small language model, on the phone. A question first goes to a search over the whole book. The best passages are given to Qwen, which must answer from them or say it could not find the answer in the book. The first refusal is made before Qwen runs: a word-match check that finds too little evidence. (The literal token NOT_IN_BOOK exists only in an early research script.) Whisper hears spoken questions. A sealed set of 437 questions, which nobody may tune on, measures the result: 336 that the book answers and 101 that it does not.
 
 ### What is true today
 
-296 of the 336 answerable questions were fully right (88.1%); the target is 303. Four were wrong with confidence. It refused all 101 questions that the book does not cover. These numbers come from a computer, not from the phone, and a small model took about ten seconds or more to begin an answer there. The book, the answer key, the model file and the signing key are private and are not in this repository.
+296 of the 336 answerable questions were fully right (88.1%); the target is 303. Four were wrong with confidence. It refused all 101 questions that the book does not cover. These numbers come from a computer, using the Python helper server and not the in-app model code. The in-app path scored 81.8% on a different 437-question set. No number comes from the phone, and a small model took about ten seconds or more to begin an answer there. The book, the answer key, the model file and the signing key are private and are not in this repository.
 
 ### What is left
 
@@ -1988,7 +1988,7 @@ You have built many parts that never speak to you. Alter Ego is the one that doe
 
 ### How it works
 
-`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is prepared separately in `src/alter-ego/model.mjs`, so any model can be used. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film.
+`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
 
 ### What is true today
 
@@ -2012,7 +2012,7 @@ You learn how good your judgement is only if you write down the forecast before 
 
 ### How it works
 
-In Claude Code, start a message with `um:`. `ubermind-living.mjs` stores the question, the options, the forecast and the answer on your own machine, asks later what happened, and scores it. `thought-ocean.mjs` reads your exported chats and keeps only your words, so you can see which themes return. `chat-export-parsers.mjs` understands ChatGPT and Claude exports. The Noetic page in `public/noetic` shows it. The files in `phone/` run the same tools on the OnePlus.
+In Claude Code, start a message with `um:`. This works only after a vault has been built in `~/.ubermind/vault`; without it the hook does nothing. `ubermind-living.mjs` stores the question, the options and the answer in a plain, unencrypted file, `~/.ubermind/living.json`. You add your forecast yourself with the `expect` command. It asks later what happened, and scores it. `chat-export-parsers.mjs` reads ChatGPT and Claude exports and keeps only your own messages. The `import-chats` command puts them into the same plain ledger as notes. `thought-ocean.mjs` is a separate, stricter path that goes through the private life core and builds a theme map; the ledger commands do not use it. The Noetic page in `public/noetic` shows it. The files in `phone/` run the same tools on the OnePlus.
 
 ### What is true today
 
@@ -2038,7 +2038,7 @@ Reading the picture and hearing the question both happen on the phone. Speech go
 
 ### What is true today
 
-Version 1.2.7 is built. On a test computer, wrong words in spoken questions full of drug names fell from 20% to 7%. The app is 947 MB. Nothing has been measured on the phone.
+Version 1.2.7 is built. On a test computer, wrong words in spoken questions full of drug names fell from 11% to 4% on 8 test sentences (the 1.2.6 and 1.2.7 notes say 20% to 7%, but I found no test that shows it). The app is 947 MB. Nothing has been measured on the phone.
 
 ### What is left
 
@@ -2078,7 +2078,7 @@ It began as an offline app for strange ideas. From version 4 it grew into someth
 
 ### How it works
 
-- **The agent.** `Agent.kt` runs the loop: a main model plans, calls a tool, reads the result and repeats. It can ask a coder, a scientist, a writer and a critic, or a group of models at once. `AgentSession.kt` keeps the chats and the limits: 0.25 dollars for one task and 10 dollars a month unless you change them.
+- **The agent.** `Agent.kt` runs the loop: a main model plans, calls a tool, reads the result and repeats. It can ask a coder, a scientist, a writer and a critic, or a group of models at once. `AgentSession.kt` keeps the chats and the limits: 0.25 dollars for one task and 10 dollars a month unless you change them. These limits count money only with Venice, OpenRouter and Claude. With DeepSeek and the others every call counts as 0, so they do not protect you.
 - **Any model.** `Providers.kt` has settings for Venice, OpenRouter, Claude, Gemini, DeepSeek, Groq, xAI, Mistral and a computer at home. The default models are on Venice and cost money per use.
 - **Hands on the phone.** `MuseAccessibility.kt` reads the screen as numbered items, then taps, types and scrolls, once you allow it in Android's settings. `Shell.kt` and `Termux.kt` run commands. `Workspace.kt` reads and edits files.
 - **Research.** `Research.kt` finds links, reads the pages on the phone and follows the best ones.
@@ -2090,7 +2090,7 @@ It began as an offline app for strange ideas. From version 4 it grew into someth
 
 Version 5.5. The source holds 109 tests, which were not run for this book. The README still describes the early version and counts 24. Nobody has started the app on a real phone, so speed, heat and stability are unknown.
 
-Look at two settings before the first run. It has access to all files on the phone by default. An agent that can tap in any app can also tap the wrong thing, so begin with an app that does not matter.
+Look at three things before the first run. Use Venice, OpenRouter or Claude, or set a limit at the provider itself, because of the counting problem above. It has access to all files on the phone by default. An agent that can tap in any app can also tap the wrong thing, and no code asks you first, so begin with an app that does not matter.
 
 ### What is left
 
@@ -2116,7 +2116,7 @@ The router and the calculator are tested. The big model does not run on the phon
 
 ### What is left
 
-Run the storage test once. The number decides whether the research continues.
+Run the storage test once. Note that the calculator predicts about an hour or more per answer even at very fast storage, and the weight study found no hidden shortcut, so a fast result alone will not make this usable.
 
 ## CHIMERA Final Boss
 

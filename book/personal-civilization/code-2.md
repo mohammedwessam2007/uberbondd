@@ -4,6 +4,27 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/life-knowledge-graph.mjs`](../../src/life-knowledge-graph.mjs)
+
+Provenance-carrying life graph edges with basis and freshness, weak-edge refusal, stored contradictions, content authentication and identity branches. **For:** Life Knowledge Graph store and queries.
+
+> A graph of a life, where every edge knows how it got there. The naive version of this is a knowledge graph, and the naive version is where personal systems go wrong quietly. An edge asserted from one anecdote looks identical to an edge established across a decade, and once both are in the graph every query treats them the same. The graph then produces confident structure over a person, most of which nobody checked. So provenance is not metadata here. An edge carries how it was established and how fresh that is, queries can refuse to traverse weak edges, and a contradiction is stored as a contradiction rather than resolved by whichever claim arrived second. The other half is provenance of th…
+
+_247 lines · runs in the server or worker · tested by life-knowledge-graph.test.mjs_
+
+- `LIFE_KNOWLEDGE_GRAPH_VERSION` (line 17) = "uberbond.life-knowledge-graph.v1". A graph of a life, where every edge knows how it got there. The naive version of this is a knowledge graph, and the naive version is where personal systems go wrong quietly. An edge asserted from one anecdote looks identical to an edge established across a decade, and once both are in the graph every query treats them the same. The graph then produces confident structure over a person, most of which nobody checked.…
+- `EDGE_KINDS` (line 20) is a list: CAUSES, ENABLES, PREVENTS, CONTRADICTS, SUPPORTS, REQUIRES, CHANGED_MOHAMED, REPEATEDLY_ATTRACTS, EXPANDS_FUTURES, CLOSES_FUTURES, RESONATES_WITH, MAY_EXPLAIN, TRANSFERS_CAPABILITY_TO, REMAINS_UNEXPLAINED. What an edge asserts.
+- `EDGE_BASIS` (line 27) is a list: SINGLE_ANECDOTE, INFERRED, SELF_REPORTED, REPEATED_OBSERVATION, LONGITUDINAL, DIRECTLY_MEASURED. How an edge was established, weakest first.
+- `CONTENT_ORIGINS` (line 33) is a list: PRIMARY_OBSERVATION, NAMED_HUMAN_SOURCE, PUBLISHED_RECORD, AGGREGATOR, UNATTRIBUTED, PLAUSIBLY_GENERATED. Where a claim about the world came from.
+- `traversable(edge)` (line 49): Whether an edge is strong enough to reason across.
+- `edge(input)` (line 58): One edge, refused without a stated basis. An edge with no basis is the one that does the damage: it enters the graph looking like every other edge and every later query inherits its confidence. _Answers:_ EDGE_RECORDED, EDGE_INVALID. _Reason codes and errors:_ from-and-to-required, valid-edge-kind-required, edge-basis-required.
+- `traverse({ edges, from, strictOnly, maxDepth })` (line 88): Walks the graph, optionally refusing weak edges. 'strictOnly' defaults on. A path that crossed one anecdote is an anecdote, however many well-established edges surround it, and the default that lets that through is the one nobody reviews. _Answers:_ TRAVERSED, TRAVERSAL_INVALID. _Reason codes and errors:_ start-node-required.
+- `contradictions(edges)` (line 131): Contradictions held open rather than resolved by arrival order. The default behaviour of most stores is last-write-wins, which silently makes recency the arbiter of truth about a person. Here both sides stay, and the stronger basis is reported without deleting the weaker claim. _Answers:_ CONTRADICTIONS_HELD_OPEN, NO_CONTRADICTIONS_FOUND.
+- `authenticate({ claim, origin, corroboratedBy, syntheticRisk })` (line 169): Whether a claim about the world can be traced to anything. Provenance is a sensory organ once generated content is everywhere: an unattributed claim and a primary observation read identically as text, and only the chain distinguishes them. _Answers:_ UNTRACEABLE, PROVENANCE_RECORDED, ORIGIN_MAY_BE_GENERATED, AUTHENTICATION_INVALID. _Reason codes and errors:_ claim-required.
+- `identityBranches(branches)` (line 198): Identities that coexist rather than collapsing into one label. Premature collapse is the same error as identity compression, one level up: a person is asked which of their lives is the real one long before anything has established that only one can be. _Answers:_ ACTIVE, BRANCHES_RECORDED.
+- `narrative({ story, claimedAsCausal, causalEvidence })` (line 227): A story about a life, kept apart from a causal claim about it. Both are valuable and they are not the same object. A meaningful narrative that gets treated as a mechanism produces confident predictions from a story somebody told themselves. _Answers:_ CAUSAL_CLAIM_WITH_EVIDENCE, NARRATIVE_HELD_AS_MEANING, NARRATIVE_INVALID, NARRATIVE_CAUSAL_CLAIM_REFUSED. _Reason codes and errors:_ story-required, causal-claim-requires-evidence-beyond-the-story.
+- Inner helpers: `text`, `fail`.
+
 ## [`src/life-possibility-engine.mjs`](../../src/life-possibility-engine.mjs)
 
 Branch inventory across life dimensions; decisions classify closures as deliberate or unnecessary, no scalar optionality. **For:** Evaluate how decisions open or close futures.
@@ -113,6 +134,8 @@ Small job handler that runs the personal civilization kernel as a scheduled job.
 
 _46 lines · runs in the server or worker · tested by personal-civilization.test.mjs_
 
+The only piece of this chapter the worker starts by itself.
+
 - `PERSONAL_CIVILIZATION_JOB_VERSION` (line 6) = "uberbond.personal-civilization-job.v1".
-- `runPersonalCivilizationJob({ root, snapshot, privateSnapshotPath, persist, overrides })` (line 23): Runs personal civilization job. _Answers:_ PERSONAL_CIVILIZATION_NO_PRIVATE_SNAPSHOT, PERSONAL_CIVILIZATION_PULSE_RECORDED. _Reason codes and errors:_ personal-civilization-private-snapshot-path-refused. _Uses:_ buildPersonalCivilizationPulse. _Touches:_ files (writes).
+- `runPersonalCivilizationJob({ root, snapshot, privateSnapshotPath, persist, overrides })` (line 23): Reads `private/personal-civilization-input.json` under the runtime root, or takes a snapshot given by the caller. With neither it returns "no private snapshot". Otherwise it builds the pulse and writes a receipt with digests only (no text) to `artifacts/personal-civilization-latest.json`. It refuses to read outside the root. _Answers:_ PERSONAL_CIVILIZATION_NO_PRIVATE_SNAPSHOT, PERSONAL_CIVILIZATION_PULSE_RECORDED. _Reason codes and errors:_ personal-civilization-private-snapshot-path-refused. _Uses:_ buildPersonalCivilizationPulse. _Touches:_ files (writes).
 - Inner helpers: `digest`, `readPrivateSnapshot`.

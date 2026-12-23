@@ -4,6 +4,23 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/ruin-firewall.mjs`](../../src/ruin-firewall.mjs)
+
+Screens options for absorbing ruin across domains before scoring, compiles recovery and correlated exposure. **For:** veto options that can end recovery regardless of expected value.
+
+> Whether an option can destroy the chooser's ability to choose again. Expected value is the wrong instrument here and gets this wrong in a specific way: it averages over paths, and ruin is not a path you average over -- it is the path where there are no further paths. A bet with excellent expected value and a 3% chance of ending the game is not a good bet made 33 times; it is a game you lose. So this module does not score. It answers a different question, and answers it before the scoring runs: can this end the ability to recover? If yes, no expected value clears it. That is the firewall, and it is a firewall rather than a penalty term precisely because a penalty term can always be outweighe…
+
+_190 lines · runs in the server or worker · tested by ruin-firewall.test.mjs_
+
+- `RUIN_FIREWALL_VERSION` (line 17) = "uberbond.ruin-firewall.v1". Whether an option can destroy the chooser's ability to choose again. Expected value is the wrong instrument here and gets this wrong in a specific way: it averages over paths, and ruin is not a path you average over -- it is the path where there are no further paths. A bet with excellent expected value and a 3% chance of ending the game is not a good bet made 33 times; it is a game you lose. So this module does not…
+- `RECOVERABILITY` (line 20) is a list of 5. How far from recoverable an outcome sits. Ordered; the last two are absorbing.
+- `RUIN_DOMAINS` (line 29) is a list: HEALTH, LIFE, LEGAL_STANDING, FINANCIAL_SOLVENCY, RELATIONSHIPS, REPUTATION, CAPABILITY, FREEDOM_OF_MOVEMENT. Domains where an absorbing state means something different in kind.
+- `absorbing(level)` (line 44): In code: `level === 'PRACTICALLY_IRREVERSIBLE' || level === 'ABSORBING';`
+- `screenForRuin({ option, outcomes, correlatedWith })` (line 55): Screens an option for ruin before any expected value is computed. 'probability' is recorded and deliberately does not gate the verdict. A 0.1% chance of an absorbing outcome is still a chance of an absorbing outcome, and a threshold here would be a number someone tunes downward under pressure. What probability is for is telling the founder how likely the thing is -- not for deciding whether he gets told. _Answers:_ RUIN_POSSIBLE, NO_ABSORBING_OUTCOME_IDENTIFIED, RUIN_SCREEN_INVALID, RUIN_SCREEN_INCOMPLETE. _Reason codes and errors:_ option-required, every-outcome-requires-a-recoverability-class.
+- `compileRecovery({ undertaking, detection, containment, fallback, reentry })` (line 126): The recovery path an undertaking needs before it starts. Risk is partly recoverability, so a plan with no detection step has an unbounded one: you cannot begin recovering from something you have not noticed. Detection is therefore required and the others are reported. _Answers:_ RECOVERY_PLAN_PARTIAL, RECOVERY_PLAN_COMPLETE, RECOVERY_PLAN_INVALID. _Reason codes and errors:_ undertaking-required, detection-step-required.
+- `correlatedExposure(positions)` (line 162): Whether a set of exposures is as diversified as its count suggests. The same shape as correlated forecasts, applied to consequences instead of evidence: five positions sharing one dependency are one position, and the count is exactly the number that makes it look like five. _Answers:_ EXPOSURE_ASSESSED, POSITIONS_SHARING_A_DEPENDENCY_FAIL_TOGETHER_AND_ARE_ONE_POSITION.
+- Inner helpers: `text`, `fail`.
+
 ## [`src/sovereign-decision-packet.mjs`](../../src/sovereign-decision-packet.mjs)
 
 Builds option universes deduped by causal signature, forecasts each option only from named evidence, compiles decision packets. **For:** Sovereign Decision Packet generation.
@@ -28,8 +45,10 @@ Evaluates whether observing more evidence is worth it for a decision given a uni
 
 _23 lines · runs from a command · tested by c03-transfer-voi.test.mjs_
 
+Decides whether one more observation is worth making before acting.
+
 - `VALUE_OF_INFORMATION_GOVERNOR_VERSION` (line 1) = "uberbond.value-of-information-governor.v1".
-- `evaluateValueOfInformation({ decision, unit, budgetUnits, currentEvidenceSufficient, observe, defer })` (line 7): Judges value of information. _Answers:_ ABSTAIN__NO_INFORMATION_ACTION_DOMINATES, OBSERVE_ONE_JUSTIFIED, DEFER_JUSTIFIED, ACT_NOW_INFORMATIONALLY_SUFFICIENT, OBSERVATION_REQUIRES_SEPARATE_BOUNDED_EXPERIMENT_AND_AUTHORITY_ADMISSION, VOI_PROTOCOL_INVALID. _Reason codes and errors:_ decision-unit-and-budget-required, nonnegative-commensurable-values-required.
+- `evaluateValueOfInformation({ decision, unit, budgetUnits, currentEvidenceSufficient, observe, defer })` (line 7): Answers observe, defer, act now or abstain. It recommends observing only if the observation can change the decision, tells the options apart, fits the budget and has a net value above waiting. _Answers:_ ABSTAIN__NO_INFORMATION_ACTION_DOMINATES, OBSERVE_ONE_JUSTIFIED, DEFER_JUSTIFIED, ACT_NOW_INFORMATIONALLY_SUFFICIENT, OBSERVATION_REQUIRES_SEPARATE_BOUNDED_EXPERIMENT_AND_AUTHORITY_ADMISSION, VOI_PROTOCOL_INVALID. _Reason codes and errors:_ decision-unit-and-budget-required, nonnegative-commensurable-values-required.
 - Inner helpers: `text`, `num`, `fail`.
 
 ## [`scripts/value-of-information-doctor.mjs`](../../scripts/value-of-information-doctor.mjs)
@@ -38,4 +57,6 @@ Doctor wrapping the value-of-information governor. **For:** check VOI governor t
 
 _22 lines · runs from a command · tested by value-of-information-operator-reachability.test.mjs_
 
-- `runValueOfInformationDoctor()` (line 7): Runs value of information doctor. _Answers:_ VOI_DOCTOR_REFUSED, VOI_ZERO_EFFECT_OPERATOR_PATH_READY. _Reason codes and errors:_ voi-governor-refused. _Uses:_ evaluateValueOfInformation.
+A health check that runs one made-up case through the governor.
+
+- `runValueOfInformationDoctor()` (line 7): Runs one synthetic case and reports the result with a zero-effect ledger. It tests the shape of the output, not real decisions. _Answers:_ VOI_DOCTOR_REFUSED, VOI_ZERO_EFFECT_OPERATOR_PATH_READY. _Reason codes and errors:_ voi-governor-refused. _Uses:_ evaluateValueOfInformation.

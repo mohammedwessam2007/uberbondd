@@ -10,8 +10,10 @@ Python script defining load.
 
 _35 lines_
 
-- `load(name, e, rows, cols)` (line 4): load
-  - `spec(A)` (line 19): spec
+Measures whether the 256 experts of one Ergo layer share a hidden core. It reads dumped weights, rebuilds the numbers, and prints the share of energy in the mean expert, how alike pairs are, and how much a low-rank copy would keep. It needs numpy and several GB of memory, and was not run by me.
+
+- `load(name, e, rows, cols)` (line 4): Reads one expert's packed 4-bit weights and its scale bytes from the folder and rebuilds a full number matrix.
+  - `spec(A)` (line 19): Gives the share of a matrix's energy kept by its first 64, 256, 512, 1024 and 2048 singular directions.
 
 ## [`pocket-ergo/bench_flash.py`](../../pocket-ergo/bench_flash.py)
 
@@ -19,12 +21,14 @@ Sustained random-read test of the phone's storage, the make-or-break number for 
 
 _113 lines_
 
+Measures how fast the phone's storage reads random 16 MB pieces, which sets the speed limit of the on-phone plan. It writes a test file once, reads for 10 minutes, and takes the median of the second half as the sustained speed. Verdict words: 2.5 GB/s or more promising, 1.2 or more marginal, else too slow.
+
 - When run: plain script.
-- `batt_c()` (line 20): batt c
-- `drop_cache(fd)` (line 28): drop cache
-- `ensure_file(path, size_gb)` (line 35): ensure file
-- `run(bench, quick)` (line 54): run
-- `main(argv)` (line 90): main
+- `batt_c()` (line 20): Reads the battery temperature in degrees from the Android file, or nothing if it is missing.
+- `drop_cache(fd)` (line 28): Asks the system to forget cached pages of the file so the test reads real storage. It ignores errors, so it may do nothing.
+- `ensure_file(path, size_gb)` (line 35): Creates the test file if it is missing or too small, filled with random bytes where every block differs.
+- `run(bench, quick)` (line 54): Does the timed random reading and returns the peak and sustained speeds and every window.
+- `main(argv)` (line 90): Handles the options --quick, --save and --clean, prints the verdict, and with --save writes the speed into pocket.config.json.
 
 ## [`pocket-ergo/budget.py`](../../pocket-ergo/budget.py)
 
@@ -32,11 +36,13 @@ Pocket-Ergo budget: will Ergo fit and how fast would it run on this phone?
 
 _98 lines_
 
+Arithmetic only. From Ergo's published shape and the phone settings it predicts memory use, storage use, flash reading per token, tokens per second, and minutes per answer. It does not download or run the model.
+
 - When run: plain script.
-- `load(path)` (line 14): load
-- `ergo_shapes(c)` (line 19): ergo shapes
-- `budget(ergo_cfg, pocket)` (line 44): budget
-- `main(argv)` (line 79): main
+- `load(path)` (line 14): Reads a JSON file.
+- `ergo_shapes(c)` (line 19): Works out parameter counts (total, active, always-on, one expert's size) and the number of layers that use global attention.
+- `budget(ergo_cfg, pocket)` (line 44): Turns shapes and settings into the predictions. Time per token is flash time plus compute time. Flash time is the bytes read per token, reduced by the cache hit rate, divided by speed times a heat factor of 0.6.
+- `main(argv)` (line 79): Prints the five summary lines and a warning that quality after pruning is not measured.
 
 ## [`pocket-ergo/research/fetch.py`](../../pocket-ergo/research/fetch.py)
 
@@ -44,7 +50,9 @@ Python script defining get.
 
 _22 lines_
 
-- `get(j)` (line 15): get
+Downloads only the expert weight pieces needed for the study from Hugging Face by byte range, using curl, instead of whole shards.
+
+- `get(j)` (line 15): Downloads one byte range to a file, retries up to 4 times and skips a file that is already the right size.
 
 ## [`pocket-ergo/install.sh`](../../pocket-ergo/install.sh)
 
@@ -52,8 +60,10 @@ Pocket-Ergo installer for Termux on Android (built for OnePlus 15 / ColorOS 17).
 
 _34 lines_
 
+Termux installer: installs build tools, builds the llama.cpp server, and downloads the local model named in the config (about 4.7 GB, no hash check). Safe to run again.
+
 - When run: uses pkg, git, cmake, curl.
-- `read_cfg`: shell function.
+- `read_cfg`: Prints one value from the local_model section of pocket.config.json, with the home folder expanded.
 
 ## [`pocket-ergo/router.py`](../../pocket-ergo/router.py)
 
@@ -61,19 +71,21 @@ Pocket-Ergo router: one OpenAI-compatible endpoint on the phone.
 
 _250 lines_
 
+The Pocket-Ergo router. One chat address on the phone that sends each message to the local model or to Ergo through OpenRouter, keeps a monthly spend ledger, and falls back to local when remote is blocked or fails.
+
 - When run: Uses datetime, http.
-- `load_cfg(path)` (line 18): Loads cfg.
-- `class Ledger` (line 23): ledger
-  - `month_spend(month)` (line 28): month spend
-  - `add(usd, tokens_in, tokens_out, model)` (line 42): add
-- `last_user_text(body)` (line 50): last user text
-- `strip_prefix(body, prefix)` (line 61): strip prefix
-- `decide(body, rc)` (line 69): Return 'local' or 'remote' and why.
-- `estimate_usd(body, rc)` (line 92): Estimates usd.
-- `usage_usd(usage, rc)` (line 99): usage usd
-- `make_handler(cfg, ledger)` (line 105): Makes handler.
-  - `class H` (line 108): h
-- `serve(cfg)` (line 241): serve
+- `load_cfg(path)` (line 18): Reads the config file next to the script, or the path given.
+- `class Ledger` (line 23): The spending record, one JSON line per paid call.
+  - `month_spend(month)` (line 28): Adds up the dollars of the current month from the ledger, skipping broken lines.
+  - `add(usd, tokens_in, tokens_out, model)` (line 42): Appends one line with time, month, dollars, tokens and model.
+- `last_user_text(body)` (line 50): Returns the text of the last user message, joining parts if the content is a list.
+- `strip_prefix(body, prefix)` (line 61): Removes the /local or /ergo prefix from the last user message, but only when its content is a plain string.
+- `decide(body, rc)` (line 69): Chooses local or remote, and the reason, by prefix, model name, prompt length over 6,000 characters of plain strings, or keyword.
+- `estimate_usd(body, rc)` (line 92): Worst-case price of a request: characters divided by 3 as input tokens plus max_tokens (default 8,000) as output tokens.
+- `usage_usd(usage, rc)` (line 99): Real price from the token counts the provider reported.
+- `make_handler(cfg, ledger)` (line 105): Builds the request handler class around the config and ledger.
+  - `class H` (line 108): The handler: answers /v1/models and /status, and posts to /v1/chat/completions. It adds an any-origin header to every reply.
+- `serve(cfg)` (line 241): Creates the server on the configured host and port and returns it; the caller starts it.
 
 ## [`pocket-ergo/start.sh`](../../pocket-ergo/start.sh)
 
@@ -81,8 +93,10 @@ Starts the local model server and the Pocket-Ergo router in the background.
 
 _21 lines_
 
+Starts the llama.cpp server and the router in the background, saves their process numbers, and holds the phone awake.
+
 - When run: uses termux-wake-lock, python. Can be changed with OPENROUTER_API_KEY.
-- `cfg`: shell function.
+- `cfg`: Prints one value from the local_model section of the config.
 
 ## [`pocket-ergo/stop.sh`](../../pocket-ergo/stop.sh)
 

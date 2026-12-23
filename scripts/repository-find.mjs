@@ -53,13 +53,13 @@ export function bookSections(root = ROOT) {
   for (const page of pages) {
     const text = fs.readFileSync(path.join(root, page), 'utf8');
     if (page.endsWith('/README.md')) { const top = text.split('<!-- Everything below')[0]; out.push({ kind: 'chapter', page, title: top.match(/^# (.*)$/m)?.[1] ?? page, text: top }); continue; }
-    for (const part of text.split(/^## /m).slice(1)) { const head = part.split('\n')[0]; const file = head.match(/^\[`([^`]+)`\]/)?.[1]; out.push({ kind: file ? 'file' : 'page', page, title: file ?? head, file, text: part }); }
+    for (const part of text.split(/^## /m).slice(1)) { const head = part.split('\n')[0]; const file = head.match(/^\[`([^`]+)`\]/)?.[1]; out.push({ kind: file ? 'file' : page.endsWith('/deep.md') ? 'deep' : 'page', page, title: file ?? head, file, text: part }); }
     if (/\/(papers|data|history)-/.test(page)) for (const m of text.matchAll(/^- \[`([^`]+)`\]/gm)) out.push({ kind: 'listed', page, title: m[1], file: m[1], text: '' });
   }
   return out;
 }
 export function searchBook(terms, sections) {
-  const weight = { chapter: 3, page: 2, file: 1 };
+  const weight = { chapter: 3, page: 2, deep: 1.5, file: 1 }; // overview pages first, the deep pages right after
   return sections.filter(s => weight[s.kind]).map(s => ({ r: s, s: score(terms, [[s.title, 5], [s.text, 2]]) * weight[s.kind] })).filter(x => x.s).sort((a, b) => b.s - a.s || a.r.page.localeCompare(b.r.page) || a.r.title.localeCompare(b.r.title));
 }
 // Files whose text holds every word, for terms no description mentions. Frozen exports are skipped.

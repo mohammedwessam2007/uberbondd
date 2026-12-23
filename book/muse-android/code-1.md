@@ -10,13 +10,15 @@ Re-reads permission state whenever the app comes back from system Settings.
 
 _206 lines_
 
-- `rememberResumeTick()` (line 23): remember resume tick
-- `AccessBanner(vm, openSetup)` (line 37): access banner
+The setup steps and the switches for phone access.
+
+- `rememberResumeTick()` (line 23): lets a screen check the permissions again when the owner returns from Android's settings
+- `AccessBanner(vm, openSetup)` (line 37): a reminder on the chat screen while setup steps are open
 - `class SetupStep(key, title, why, done, open)` (line 53): One thing Android makes the owner switch on by hand.
-- `setupSteps(ctx, vm, askNotifications)` (line 64): Everything the app needs, in the order it's easiest to grant.
-- `SetupScreen(vm, onDone)` (line 87): setup screen
-  - `finish()` (line 96): finish
-- `AccessSettings(vm)` (line 148): access settings
+- `setupSteps(ctx, vm, askNotifications)` (line 64): lists what is still to be switched on: key, notifications, files, screen control, battery
+- `SetupScreen(vm, onDone)` (line 87): the first screen: one button opens each needed Android switch in turn
+  - `finish()` (line 96): marks setup as done and opens the chat
+- `AccessSettings(vm)` (line 148): the page with full access, Termux, screen control, notifications and background running
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt)
 
@@ -24,33 +26,35 @@ Which pay-as-you-go model does which job.
 
 _501 lines_
 
+The brain of the app: the list of tools, the instructions given to the model, and the loop that runs until the job is done, the money is used up or the steps are over.
+
 - `class AgentRoles(brain, coder, scientist, writer, critic, swarm)` (line 14): Which pay-as-you-go model does which job. Defaults are Venice model ids (verified Dec 2026).
-- `interface AgentEvent` (line 23): agent event
-- `class Say(agent, text)` (line 24): say
+- `interface AgentEvent` (line 23): everything the agent reports to the screen while it works
+- `class Say(agent, text)` (line 24): a sentence from the agent between two tool steps
 - `class Delta(agent, text)` (line 26): A piece of the brain's reply as it streams in.
 - `class Thinking(agent)` (line 28): The brain starts a new reply (stream deltas that follow belong to it).
-- `class ToolStart(agent, id, name, summary)` (line 29): tool start
-- `class ToolDone(agent, id, name, summary, detail, sources)` (line 30): tool done
-- `class Spend(usd)` (line 31): spend
-- `class Final(text)` (line 32): final
-- `class Failed(error)` (line 33): failed
+- `class ToolStart(agent, id, name, summary)` (line 29): a tool has begun, with a short line saying what it does
+- `class ToolDone(agent, id, name, summary, detail, sources)` (line 30): a tool has finished, with its result and the sources it used
+- `class Spend(usd)` (line 31): the money used so far for this task
+- `class Final(text)` (line 32): the finished answer
+- `class Failed(error)` (line 33): the task stopped with an error
 - `class Todos(items)` (line 35): The agent's task checklist changed (TodoWrite).
 - `class Plan(text)` (line 37): Plan mode: the agent proposes this plan and waits for approval.
 - `class Image(path)` (line 39): A picture the agent made (absolute file path).
-- `class Todo(content, status)` (line 42): todo
-- `interface Notes` (line 47): notes
-  - `save(title, text)` (line 48): save
-  - `search(query)` (line 49): search
-- `class FileNotes(val dir)` (line 52): file notes
-  - `save(title, text)` (line 53): save
-  - `search(query)` (line 59): search
+- `class Todo(content, status)` (line 42): one line of the agent's checklist with its status
+- `interface Notes` (line 47): what a notebook must be able to do: save a note and find one
+  - `save(title, text)` (line 48): writes a note as a small text file named after its title
+  - `search(query)` (line 49): gives back the three notes that share most words with the question, and the names of all others
+- `class FileNotes(val dir)` (line 52): the notebook kept as files in the app's private folder
+  - `save(title, text)` (line 53): writes a note as a small text file named after its title
+  - `search(query)` (line 59): gives back the three notes that share most words with the question, and the names of all others
 - `class Agent(val client, val research, val roles, val budget, val notes, val onEvent, val cancelled, val maxSteps, val nam…)` (line 74): A Claude-Code-style agent loop on pay-as-you-go models: the brain plans, calls tools (search, read, crawl, parallel deep research, specialists, a creative swarm, notes), observes and repeats until it can answer. Every call is metered again…
-  - `compact(convo, limit)` (line 114): Shrinks tool results older than the last [KEEP_RECENT] messages when the conversation is too long.
-  - `rawImageDataUrl(f)` (line 149): raw image data url
-  - `run(history, user, images)` (line 293): Runs one user turn. Returns the full updated conversation (without the system message).
-  - `finish(reason)` (line 302): finish
-  - `list(key)` (line 343): list
-  - `toMsgs(ts)` (line 487): to msgs
+  - `compact(convo, limit)` (line 114): when a conversation is longer than 240,000 characters, cuts old tool results to 500 characters; the last 8 messages stay whole
+  - `rawImageDataUrl(f)` (line 149): turns a picture file into text that can be sent to a model
+  - `run(history, user, images)` (line 293): works on one message: ask the model, run every tool it asks for at the same time, give back the results, repeat; ends at 85 percent of the budget with a closing answer
+  - `finish(reason)` (line 302): asks for the best answer from what was found when money or steps run out; this last call may go slightly over the limit
+  - `list(key)` (line 343): reads a list from the arguments the model sent
+  - `toMsgs(ts)` (line 487): changes the idea machine's turns into chat messages
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/AgentSession.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AgentSession.kt)
 
@@ -58,40 +62,42 @@ Kotlin ChatMode: toJson, fromJson, migrate, shells, stop (+41).
 
 _651 lines_
 
-- `class ChatMode(title)` (line 20): chat mode
-- `class AgentRow(id, kind, text, tool, agent, running, sources, callId, attachments, /** Pictures in this row (absolute paths))` (line 23): One row in the Brain tab: the user's message, a tool step, or the agent's answer.
-  - `toJson()` (line 31): to json
-  - `fromJson(o)` (line 36): from json
-- `class Attachment(name, path, size, image)` (line 43): attachment
-- `class ChatSummary(id, title, time, mode)` (line 44): chat summary
+Everything around the agent: chats, attachments, spending limits, modes, plan approval, characters, plugins and the commands that start with a slash.
+
+- `class ChatMode(title)` (line 20): Chat looks things up, Plan only proposes, Agent does the work
+- `class AgentRow(id, kind, text, tool, agent, running, sources, callId, attachments, /** Pictures in this row (absolute paths))` (line 23): one line on the chat screen: a message, a tool step or an answer
+  - `toJson()` (line 31): turns the row into text for the saved chat
+  - `fromJson(o)` (line 36): rebuilds the row from a saved chat
+- `class Attachment(name, path, size, image)` (line 43): a file added to a message, already copied into the workspace
+- `class ChatSummary(id, title, time, mode)` (line 44): title, date and mode of a saved chat for the side menu
 - `class AgentSession(val app, val scope, val settings, val saveSettings)` (line 50): UI state + lifecycle for the pay-as-you-go agent: Chat and Agent modes, file uploads into the workspace, saved conversations, and the per-task and monthly spend caps.
-  - `stop()` (line 148): Stops immediately: the screen is released at once; the background call is cut at its next chunk.
-  - `retry()` (line 159): Re-runs the last question (after an error, a stop, or to get another answer).
-  - `editLast()` (line 167): Takes back the last question so it can be edited; returns its text.
+  - `stop()` (line 148): frees the screen at once and marks the turn as stopped; a running command is not killed
+  - `retry()` (line 159): takes the last question back and sends it again
+  - `editLast()` (line 167): takes the last question back so it can be changed
   - `preview(rowsIn, runningIn, errorIn, spent, todosIn, plan)` (line 183): For screenshot tests only: show a conversation in a given state without calling any API.
-  - `newChat()` (line 190): new chat
-  - `greetings(card)` (line 199): greetings
-  - `startCharacter(card, greeting)` (line 202): New chat with a character; it opens with its greeting (alternate greetings via [nextGreeting]).
-  - `nextGreeting()` (line 210): Swipe to the card's next greeting before the first message.
-  - `importCharacter(uri)` (line 219): import character
-  - `deleteCharacter(id)` (line 225): delete character
-  - `saveCharacter(card)` (line 227): Saves character.
-  - `addKnowledge(uris, done)` (line 230): Adds documents to Knowledge; returns a short report.
-  - `removeKnowledge(name)` (line 243): remove knowledge
-  - `attach(uris)` (line 251): attach
-  - `removeAttachment(a)` (line 275): remove attachment
-  - `send(text)` (line 303): send
-  - `receive(intent)` (line 445): Text or files shared from another app (share sheet, or "Ask Muse" on selected text).
-  - `approvePlan()` (line 462): approve plan
-  - `rejectPlan()` (line 468): reject plan
-  - `installPlugin(input)` (line 485): install plugin
-  - `removePack(id)` (line 505): remove pack
-  - `togglePlugin(id, name, on)` (line 506): toggle plugin
-- `class SlashItem(name, hint, description)` (line 510): slash item
-  - `slashSuggestions(input)` (line 524): Commands matching what he is typing after "/": built-ins, plugin commands, then skills.
-  - `openChat(id)` (line 623): open chat
-  - `deleteChat(id)` (line 635): delete chat
-- `parseImagePrices(json)` (line 642): Venice image model prices (1K or flat generation price, USD).
+  - `newChat()` (line 190): empties the screen and starts a new saved chat, not possible while a task runs
+  - `greetings(card)` (line 199): the first message of a character and its alternatives
+  - `startCharacter(card, greeting)` (line 202): opens a new chat in which a character speaks first
+  - `nextGreeting()` (line 210): swaps the character's first message before the owner has answered
+  - `importCharacter(uri)` (line 219): reads a character card from a picture or text file
+  - `deleteCharacter(id)` (line 225): removes a character and its picture
+  - `saveCharacter(card)` (line 227): stores a character after editing
+  - `addKnowledge(uris, done)` (line 230): puts documents into the searchable library and reports how many passages each gave
+  - `removeKnowledge(name)` (line 243): takes a document out of the library
+  - `attach(uris)` (line 251): copies chosen files into the workspace's uploads folder
+  - `removeAttachment(a)` (line 275): takes a file off the message before sending; the copied file stays
+  - `send(text)` (line 303): checks the key and the month's money, sets the budget, picks tools and steps by mode, and starts the agent; answers false when it cannot start
+  - `receive(intent)` (line 445): takes text or files shared from another app
+  - `approvePlan()` (line 462): switches to Agent mode and orders the approved plan to be carried out
+  - `rejectPlan()` (line 468): stays in Plan mode
+  - `installPlugin(input)` (line 485): downloads a public GitHub repository and installs the plugin files in it; nothing is run
+  - `removePack(id)` (line 505): deletes an installed plugin package
+  - `togglePlugin(id, name, on)` (line 506): switches one plugin on or off
+- `class SlashItem(name, hint, description)` (line 510): one command in the list that opens after typing a slash
+  - `slashSuggestions(input)` (line 524): commands that match what was typed, built-in ones first
+  - `openChat(id)` (line 623): loads a saved chat, not possible while a task runs
+  - `deleteChat(id)` (line 635): deletes a saved chat's file
+- `parseImagePrices(json)` (line 642): reads the price per picture from Venice's list
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidPhone.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidPhone.kt)
 
@@ -99,18 +105,20 @@ Android implementation of the agent's phone tools.
 
 _186 lines_
 
+What the agent can do on the phone itself. Messages and calls are only prepared; the owner presses send.
+
 - `class AndroidPhone(val ctx, val workspace, val baseUrl, val apiKey, val http, val imagePrices, Double>)` (line 36): Android implementation of the agent's phone tools.
-- `class App(label, pkg)` (line 50): app
-  - `apps()` (line 52): apps
-  - `findApp(name)` (line 58): Finds app.
-  - `launch(name)` (line 64): launch
-  - `act(action, args)` (line 74): act
-  - `s(k)` (line 75): s
-  - `screen(action, args)` (line 145): screen
-  - `imagePrice(model)` (line 153): image price
-  - `image(prompt, model, width, height)` (line 155): image
-  - `channel(ctx)` (line 172): channel
-  - `notify(ctx, title, text, id)` (line 176): notify
+- `class App(label, pkg)` (line 50): name and internal id of an installed app
+  - `apps()` (line 52): all apps that can be started, by name
+  - `findApp(name)` (line 58): finds an app by exact name first, then by the beginning, then by any part
+  - `launch(name)` (line 64): opens an app or says that it is not installed
+  - `act(action, args)` (line 74): carries out one phone action, for example an alarm, a timer, a prepared message, the torch or the volume
+  - `s(k)` (line 75): reads one text value from the arguments
+  - `screen(action, args)` (line 145): passes a screen action on, or explains how to switch screen control on
+  - `imagePrice(model)` (line 153): price of one picture, or 0.02 dollars when it is not known
+  - `image(prompt, model, width, height)` (line 155): makes a picture at Venice, with its safety filter off, and saves it in the workspace
+  - `channel(ctx)` (line 172): prepares Android's notification group
+  - `notify(ctx, title, text, id)` (line 176): shows a notification if the owner allowed them
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidTools.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AndroidTools.kt)
 
@@ -118,13 +126,15 @@ Android-only helpers for the agent: offline JavaScript sandbox, PDF text, image 
 
 _86 lines_
 
+Three helpers that need Android: a closed box for JavaScript, text from PDF files, and smaller pictures.
+
 - `object AndroidTools` (line 22): Android-only helpers for the agent: offline JavaScript sandbox, PDF text, image shrinking.
-  - `init(ctx)` (line 25): init
-  - `imageDataUrl(f)` (line 37): Downscale to at most 1600 px and JPEG-encode, so a phone photo costs a few hundred tokens' worth instead of megabytes.
+  - `init(ctx)` (line 25): prepares PDF reading, up to 400 pages; a scanned PDF without text is reported as such
+  - `imageDataUrl(f)` (line 37): shrinks a photo to 1,600 pixels so that it costs little to send
 - `class WebViewRunner(val ctx)` (line 51): JavaScript in a WebView with network, file and content access all blocked.
-  - `run(code, timeoutMs)` (line 53): run
-  - `wrap(code)` (line 70): wrap
-  - `decode(raw)` (line 76): evaluateJavascript hands back the returned string JSON-encoded.
+  - `run(code, timeoutMs)` (line 53): runs JavaScript in a hidden browser without network or file access and gives back what it printed
+  - `wrap(code)` (line 70): puts the owner's code into a frame that catches its output and errors
+  - `decode(raw)` (line 76): turns the browser's answer into readable text
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Antislop.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Antislop.kt)
 
@@ -132,8 +142,10 @@ Phrases the native sampler is never allowed to produce.
 
 _37 lines_
 
+33 worn-out phrases and 36 worn-out ideas that the offline model may not write.
+
 - `object Antislop` (line 14): Phrases the native sampler is never allowed to produce. When the model starts one, generation backtracks and resamples (Paech et al., "Antislop", arXiv 2510.15061). Two lists: - PROSE: the stock phrases that make AI text sound like AI. - T…
-  - `forTopic(topic, prose, tropes, extra)` (line 30): for topic
+  - `forTopic(topic, prose, tropes, extra)` (line 30): the blocked list for this topic; a word the owner used in the topic is allowed again
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/AppShell.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/AppShell.kt)
 
@@ -141,11 +153,13 @@ Kotlin Page: MuseApp, go, PageHeader, chatGroup, MuseDrawer (+1).
 
 _155 lines_
 
-- `class Page(title)` (line 26): page
-- `MuseApp(vm, applySecure)` (line 30): muse app
-  - `go(p)` (line 42): go
-- `PageHeader(title, back)` (line 76): page header
-- `chatGroup(time, today)` (line 84): Groups chats like "Today / Yesterday / Previous 7 days / …".
+The frame of the app: the side menu and the pages.
+
+- `class Page(title)` (line 26): the pages of the app
+- `MuseApp(vm, applySecure)` (line 30): shows the current page and the side menu, and opens setup first on a new phone
+  - `go(p)` (line 42): changes the page and closes the menu
+- `PageHeader(title, back)` (line 76): title and back arrow of a page
+- `chatGroup(time, today)` (line 84): sorts chats under Today, Yesterday, Previous 7 days and so on
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/BrainScreen.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/BrainScreen.kt)
 
@@ -153,13 +167,15 @@ What the chat list shows: a message, or a folded group of consecutive tool steps
 
 _511 lines_
 
+The chat screen: messages, folded tool steps, plan approval, checklist, voice input and the running cost.
+
 - `interface ChatItem` (line 79): What the chat list shows: a message, or a folded group of consecutive tool steps (like the Claude app).
-- `class Message(row)` (line 81): message
-- `class Steps(rows)` (line 82): steps
-- `groupRows(rows)` (line 85): group rows
-  - `flush()` (line 87): flush
-- `BrainScreen(vm, openSettings, openDrawer, openSetup)` (line 102): brain screen
-- `FilesDialog(vm, close)` (line 456): files dialog
+- `class Message(row)` (line 81): a normal message in the list
+- `class Steps(rows)` (line 82): several tool steps folded into one line
+- `groupRows(rows)` (line 85): folds neighbouring tool steps together
+  - `flush()` (line 87): closes the group that is being collected
+- `BrainScreen(vm, openSettings, openDrawer, openSetup)` (line 102): draws the chat and passes button presses to the session; it follows new text only while you are at the bottom
+- `FilesDialog(vm, close)` (line 456): a window that shows the files in the workspace
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Characters.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Characters.kt)
 
@@ -167,22 +183,24 @@ A roleplay character in the SillyTavern / Character Card V1-V3 format.
 
 _128 lines_
 
+Role-play characters in the common SillyTavern format.
+
 - `class CharacterCard(id, name, description, personality, scenario, firstMes, mesExample, systemPrompt, postHistory, alternateGreet…)` (line 12): A roleplay character in the SillyTavern / Character Card V1-V3 format.
-  - `toJson()` (line 18): to json
-- `object Cards` (line 26): cards
-  - `parse(bytes, fallbackName)` (line 28): Reads a card from PNG (tEXt/iTXt/zTXt "chara" or "ccv3"), JSON, or CharX-free plain JSON text.
+  - `toJson()` (line 18): writes a character in the version 2 card format
+- `object Cards` (line 26): reads and prepares character cards
+  - `parse(bytes, fallbackName)` (line 28): reads a card hidden in a PNG picture or a JSON file; no answer when it is neither
   - `isPng(b)` (line 33): Tells whether it is png.
-  - `pngText(b)` (line 39): The card text from a PNG: V3 ("ccv3") wins over V2 ("chara").
-  - `fromJson(o, fallbackName)` (line 69): from json
-  - `f(k, v1)` (line 71): f
-  - `fill(s, card, user)` (line 91): {{char}}, {{user}} and <BOT>/<USER> macros.
-  - `systemPrompt(card, user, recent)` (line 95): System prompt for a roleplay: the card's own system prompt (if any) plus its description, world and examples.
+  - `pngText(b)` (line 39): finds the card text inside a picture; version 3 is preferred over version 2
+  - `fromJson(o, fallbackName)` (line 69): reads card versions 1 to 3 into one form
+  - `f(k, v1)` (line 71): reads one field under its new or its old name
+  - `fill(s, card, user)` (line 91): replaces the placeholders with the names of the character and the owner
+  - `systemPrompt(card, user, recent)` (line 95): builds the instructions for the role; up to 12 background notes are added when their keywords appear in the talk
 - `class CharacterStore(val dir)` (line 110): Saved characters: one JSON card + optional avatar PNG each.
-  - `all()` (line 111): all
-  - `get(id)` (line 114): get
-  - `avatar(id)` (line 116): avatar
-  - `save(card, png)` (line 118): save
-  - `delete(id)` (line 123): delete
+  - `all()` (line 111): all saved characters by name
+  - `get(id)` (line 114): one character by its id
+  - `avatar(id)` (line 116): the character's picture if there is one
+  - `save(card, png)` (line 118): stores the card and its picture
+  - `delete(id)` (line 123): removes both
   - `import(bytes, name)` (line 126): Imports a .png or .json card. Returns the card, or null when the file isn't one.
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/ClaudeBackend.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/ClaudeBackend.kt)
@@ -191,19 +209,21 @@ Claude through Anthropic's official Java SDK.
 
 _166 lines_
 
+Talks to Claude through Anthropic's own library and keeps its answers unchanged for the next turn.
+
 - `class ClaudeBackend(apiKey, val client)` (line 28): Claude through Anthropic's official Java SDK. Muse keeps its conversation in OpenAI shape; this turns it into Messages API requests (tools, tool results, images) and back. Claude's own content blocks (including thinking) are kept in [ChatM…
-  - `listModels()` (line 30): list models
-  - `chat(model, messages, tools, maxTokens, budget, onDelta, cancelled)` (line 38): chat
-- `object Claude` (line 64): claude
+  - `listModels()` (line 30): the models this key can use, with prices where they are known
+  - `chat(model, messages, tools, maxTokens, budget, onDelta, cancelled)` (line 38): sends one request, streams the words and adds the cost to the budget
+- `object Claude` (line 64): prices and translation between the two message formats
   - `isClaude(baseUrl)` (line 65): Tells whether it is claude.
-  - `num(d)` (line 73): num
+  - `num(d)` (line 73): writes a price without needless zeros
   - `plain(v)` (line 80): org.json value -> plain Kotlin maps/lists that JsonValue understands.
-  - `tool(t)` (line 87): tool
+  - `tool(t)` (line 87): translates a tool description into Claude's format
   - `assistantBlocks(m)` (line 106): Claude's blocks from a stored reply, or rebuilt from text + tool calls.
-  - `messages(msgs)` (line 124): OpenAI-shaped history -> Messages API turns: system text, merged user turns, tool results as user blocks.
-  - `flush()` (line 128): flush
-  - `params(model, msgs, tools, maxTokens)` (line 141): params
-  - `result(model, msg)` (line 154): result
+  - `messages(msgs)` (line 124): translates the talk; tool results become part of the next user message
+  - `flush()` (line 128): closes a collected user message
+  - `params(model, msgs, tools, maxTokens)` (line 141): builds the request; asks the server to use another model when some models refuse
+  - `result(model, msg)` (line 154): reads the answer and works out the cost; an unknown model costs 0
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/CloudClient.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/CloudClient.kt)
 
@@ -211,33 +231,35 @@ Minimal HTTP seam so every network path can be unit-tested with fakes.
 
 _298 lines_
 
+All other model providers. Costs are known only if the reply states them or the provider is Venice.
+
 - `interface Http` (line 10): Minimal HTTP seam so every network path can be unit-tested with fakes. Returns (status, body) or null on I/O failure.
-  - `get(url, headers, String> = emptyMap(), maxBytes, timeoutMs)` (line 11): get
-  - `post(url, headers, String>, body, timeoutMs)` (line 12): post
-  - `postStream(url, headers, String>, body, onLine)` (line 17): POST and hand each response line to [onLine] as it arrives (server-sent events). [onLine] returns false to abort. Returns (status, body) where body is only filled for error responses; null on I/O failure.
-  - `postWithHeaders(url, headers, String>, body, timeoutMs)` (line 25): POST returning response headers too (MCP needs Mcp-Session-Id). Fakes fall back to [post].
-- `class HttpReply(code, body, headers, String>)` (line 29): http reply
-- `object RealHttp` (line 31): real http
-  - `get(url, headers, String>, maxBytes, timeoutMs)` (line 43): get
-  - `post(url, headers, String>, body, timeoutMs)` (line 51): post
-  - `postWithHeaders(url, headers, String>, body, timeoutMs)` (line 60): post with headers
-  - `postStream(url, headers, String>, body, onLine)` (line 71): post stream
-- `class ToolCall(id, name, arguments)` (line 88): tool call
-- `class ChatMsg(role, content, toolCalls, toolCallId, /** Images as data, /** Provider-native reply blocks (Claude), replayed…)` (line 90): chat msg
-  - `toJson()` (line 98): to json
+  - `get(url, headers, String> = emptyMap(), maxBytes, timeoutMs)` (line 11): fetches a page; no answer on a network fault
+  - `post(url, headers, String>, body, timeoutMs)` (line 12): sends a request and waits for the whole answer
+  - `postStream(url, headers, String>, body, onLine)` (line 17): sends a request and hands over the answer line by line until told to stop
+  - `postWithHeaders(url, headers, String>, body, timeoutMs)` (line 25): like post, but keeps the headers that tool servers need
+- `class HttpReply(code, body, headers, String>)` (line 29): status, text and headers of an answer
+- `object RealHttp` (line 31): the real network; tests use a fake one
+  - `get(url, headers, String>, maxBytes, timeoutMs)` (line 43): fetches a page; no answer on a network fault
+  - `post(url, headers, String>, body, timeoutMs)` (line 51): sends a request and waits for the whole answer
+  - `postWithHeaders(url, headers, String>, body, timeoutMs)` (line 60): like post, but keeps the headers that tool servers need
+  - `postStream(url, headers, String>, body, onLine)` (line 71): sends a request and hands over the answer line by line until told to stop
+- `class ToolCall(id, name, arguments)` (line 88): one tool request from a model
+- `class ChatMsg(role, content, toolCalls, toolCallId, /** Images as data, /** Provider-native reply blocks (Claude), replayed…)` (line 90): one message of the talk with its tool calls and pictures
+  - `toJson()` (line 98): the message in the format most providers understand
 - `toStore()` (line 112): Lossless storage form (for saved chats).
-- `chatMsgFromStore(o)` (line 116): chat msg from store
-- `class ToolSpec(name, description, parameters)` (line 124): tool spec
-  - `toJson()` (line 125): to json
-- `class ChatResult(content, reasoning, toolCalls, promptTokens, completionTokens, costUsd, citations, error, /** Provider-native…)` (line 129): chat result
-- `class Budget(capUsd)` (line 138): Spend guard shared by everything one task does. Thread-safe.
+- `chatMsgFromStore(o)` (line 116): rebuilds a message from a saved chat
+- `class ToolSpec(name, description, parameters)` (line 124): name, description and fields of a tool
+  - `toJson()` (line 125): the message in the format most providers understand
+- `class ChatResult(content, reasoning, toolCalls, promptTokens, completionTokens, costUsd, citations, error, /** Provider-native…)` (line 129): the model's answer with token counts, cost and error
+- `class Budget(capUsd)` (line 138): the money limit that everything in one task shares
 - `class CloudClient(baseUrl, val apiKey, val http, val prices, Pair<Double, Double>> = emptyMap(), val claudeBackend)` (line 148): Pay-as-you-go client for any OpenAI-compatible API. Defaults target Venice (uncensored models, per-token billing); OpenRouter works too. Venice extras: web search with citations, thinking control.
-  - `body(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch)` (line 157): body
-  - `chat(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch, budget, onDelta, cancelled)` (line 174): chat
-  - `parse(model, text)` (line 258): parse
-  - `stripThink(s)` (line 278): strip think
-  - `parseCitations(arr)` (line 280): Parses citations.
-  - `parseVenicePrices(json)` (line 287): Model id -> (USD per 1M input, USD per 1M output) from a Venice /models response.
+  - `body(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch)` (line 157): builds the request, with extra settings for Venice and OpenRouter
+  - `chat(model, messages, tools, maxTokens, temperature, reasoningEffort, webSearch, budget, onDelta, cancelled)` (line 174): refuses when the budget is used up, otherwise asks the model; tries three times when the server is busy
+  - `parse(model, text)` (line 258): reads a whole answer; the cost is the stated one, else price times tokens, else 0
+  - `stripThink(s)` (line 278): removes the model's visible thinking
+  - `parseCitations(arr)` (line 280): sources from Venice's paid search
+  - `parseVenicePrices(json)` (line 287): price per million tokens (word parts) for each Venice model
 
 ## [`apps/muse-android/app/src/main/cpp/engine.cpp`](../../apps/muse-android/app/src/main/cpp/engine.cpp)
 
@@ -245,13 +267,15 @@ C++ source with muse_utf8_complete_prefix, llama_log_set, word_char, muse_find_b
 
 _220 lines_
 
-- `muse_utf8_complete_prefix` (line 12): muse utf8 complete prefix
+The offline writer, built on llama.cpp. It uses the processor only, not the graphics chip.
+
+- `muse_utf8_complete_prefix` (line 12): finds where a text can be cut without breaking a letter, important for Arabic
 - `MuseEngine::load` (line 33): muse engine::load
-- `llama_log_set` (line 36): llama log set
+- `llama_log_set` (line 36): silences the library's messages
 - `MuseEngine::description` (line 58): muse engine::description
-- `word_char` (line 60): word char
-- `muse_find_banned` (line 62): muse find banned
-- `lower` (line 78): lower
+- `word_char` (line 60): tells whether a sign belongs to a word
+- `muse_find_banned` (line 62): finds the first blocked phrase as a whole word
+- `lower` (line 78): small letters for comparing
 - `MuseEngine::generate` (line 83): muse engine::generate
 
 ## [`apps/muse-android/app/src/main/cpp/engine.h`](../../apps/muse-android/app/src/main/cpp/engine.h)
@@ -260,8 +284,8 @@ Muse on-device engine: thin, stateless wrapper over llama.cpp.
 
 _56 lines_
 
-- `loaded` (line 39): loaded
-- `last_backtracks` (line 41): last backtracks
+- `loaded` (line 39): tells whether a model is open
+- `last_backtracks` (line 41): how often the writer went back in the last text
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Evolve.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Evolve.kt)
 
@@ -269,29 +293,31 @@ Evolve: on-device quality-diversity search for ideas.
 
 _302 lines_
 
-- `class Idea(name, text, origin, o, v, c, gen, /** Web prior-art verdict)` (line 17): Evolve: on-device quality-diversity search for ideas. 1. Seed with Verbalized Sampling: the model lists ideas together with how likely a typical AI would propose them, and keeps only the tails (Zhang et al., ICML 2026: 1.6-2.1x more divers…
-- `class EvolveConfig(generations, population, elites)` (line 25): evolve config
-- `object Evolve` (line 29): evolve
-  - `minePrompt(topic, domains, persona)` (line 61): Step 0: mine real, little-known mechanisms as collision fuel (works offline from the model's own knowledge).
-  - `seedPrompt(topic, n, persona, evidence, material)` (line 76): seed prompt
-  - `judgePrompt(topic, ideas)` (line 87): judge prompt
-  - `breedPrompt(topic, elites, n, persona, rnd, customDomains)` (line 101): breed prompt
-  - `rankPrompt(topic, ideas)` (line 131): Ranks prompt.
-  - `priorArtPrompt(idea, results)` (line 140): prior art prompt
-  - `searchQuery(x)` (line 152): Invented names are useless as queries; search the idea's content words instead.
-  - `parsePriorArt(out)` (line 154): Parses prior art.
-  - `developPrompt(topic, champion, persona)` (line 160): develop prompt
-  - `parseIdeas(out, origins, gen)` (line 173): Parses ideas.
-  - `applyScores(ideas, out)` (line 185): Applies scores.
-  - `parseRanking(out, n)` (line 196): Parses ranking.
-  - `words(s)` (line 208): words
-  - `similarity(a, b)` (line 210): similarity
-  - `admit(archive, incoming, threshold)` (line 217): Adds ideas that are not near-duplicates of anything already archived. Returns (archive, culled count).
-  - `selectElites(archive, k, maxSim)` (line 224): Best-scoring ideas that are also different from each other; incoherent ideas are dropped.
-- `class Result(ranked, champion, development, archiveSize, culled)` (line 234): result
-  - `run(topic, persona, sampling, cfg, llm, customDomains, evidence, rnd, cancelled, progress, /** Judge model; pass…)` (line 236): run
-  - `judge(xs)` (line 247): judge
-  - `report(topic, r, cfg)` (line 293): report
+The idea machine: make, judge, remove copies, change the best, repeat, check the web, develop one winner.
+
+- `class Idea(name, text, origin, o, v, c, gen, /** Web prior-art verdict)` (line 17): an idea with its three scores and where it came from
+- `class EvolveConfig(generations, population, elites)` (line 25): 4 generations of 8 ideas from 4 parents unless changed
+- `object Evolve` (line 29): the whole machine, usable with an offline or a cloud model
+  - `minePrompt(topic, domains, persona)` (line 61): asks for real, little-known mechanisms from three random fields
+  - `seedPrompt(topic, n, persona, evidence, material)` (line 76): asks for ideas an ordinary assistant would give less than 5 times in 100
+  - `judgePrompt(topic, ideas)` (line 87): asks a strict judge for originality, value and logic from 1 to 10
+  - `breedPrompt(topic, elites, n, persona, rnd, customDomains)` (line 101): orders children: three quarters small changes of a parent, one quarter a cross with a far field
+  - `rankPrompt(topic, ideas)` (line 131): asks the judge to put the finalists in order
+  - `priorArtPrompt(idea, results)` (line 140): asks whether an idea already exists, given web results
+  - `searchQuery(x)` (line 152): searches with the idea's own words, not its invented name
+  - `parsePriorArt(out)` (line 154): reads the answer NEW, PARTIAL or EXISTS
+  - `developPrompt(topic, champion, persona)` (line 160): asks for a plan of the winning idea with a cheap first test and the best reason it could fail
+  - `parseIdeas(out, origins, gen)` (line 173): reads the numbered ideas out of the model's text
+  - `applyScores(ideas, out)` (line 185): puts the judge's numbers on the ideas
+  - `parseRanking(out, n)` (line 196): reads the order; ideas the judge forgot go to the end
+  - `words(s)` (line 208): the meaningful words of a text
+  - `similarity(a, b)` (line 210): share of common words between two ideas, 0 to 1
+  - `admit(archive, incoming, threshold)` (line 217): keeps an idea only if it shares less than 45 percent of its words with every earlier one
+  - `selectElites(archive, k, maxSim)` (line 224): the best ideas that differ from each other; logic below 4 is out
+- `class Result(ranked, champion, development, archiveSize, culled)` (line 234): the ranked ideas, the winner, its plan and the counts
+  - `run(topic, persona, sampling, cfg, llm, customDomains, evidence, rnd, cancelled, progress, /** Judge model; pass…)` (line 236): the full cycle; can be stopped between steps
+  - `judge(xs)` (line 247): scores a group of ideas in one call
+  - `report(topic, r, cfg)` (line 293): writes the result as readable text
 
 ## [`apps/muse-android/app/src/main/cpp/jni.cpp`](../../apps/muse-android/app/src/main/cpp/jni.cpp)
 
@@ -299,7 +325,9 @@ C++ source with str.
 
 _75 lines_
 
-- `str` (line 10): str
+Passes calls between Kotlin and C++, one at a time.
+
+- `str` (line 10): turns a Java text into a C++ text
 
 ## [`apps/muse-android/app/src/main/assets/render/katex.min.js`](../../apps/muse-android/app/src/main/assets/render/katex.min.js)
 
@@ -314,11 +342,13 @@ Your own documents, searchable offline.
 
 _87 lines_
 
+The owner's documents, searchable without internet. Only matching passages go to the model.
+
 - `class KnowledgeBase(dir)` (line 11): Your own documents, searchable offline. Files are copied in, turned into text (PDF, Word, slides, spreadsheets, EPUB, code, notes…), split into overlapping passages and ranked with BM25. Nothing is uploaded anywhere: only the passages a qu…
-- `class Chunk(file, part, text)` (line 12): chunk
-- `class Doc(name, parts, chars)` (line 13): doc
-  - `format(hits)` (line 61): format
-  - `split(text, size, overlap)` (line 68): ~1400-character passages on paragraph or sentence boundaries, with a little overlap.
+- `class Chunk(file, part, text)` (line 12): one passage of a document
+- `class Doc(name, parts, chars)` (line 13): a document with its number of passages
+  - `format(hits)` (line 61): writes passages with file names, or tells the model not to guess
+  - `split(text, size, overlap)` (line 68): cuts at paragraph or sentence ends with 200 characters of overlap
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/LibraryScreens.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/LibraryScreens.kt)
 
@@ -326,9 +356,11 @@ Kotlin LibraryScreens: Avatar, CharactersContent, CharacterEditor, KnowledgeCont
 
 _156 lines_
 
-- `Avatar(file, name, size)` (line 30): avatar
-- `CharactersContent(vm, open)` (line 41): characters content
-- `KnowledgeContent(vm)` (line 112): knowledge content
+Pages for characters and documents.
+
+- `Avatar(file, name, size)` (line 30): a round picture, or the first letter of the name
+- `CharactersContent(vm, open)` (line 41): import, write, edit, delete and start characters
+- `KnowledgeContent(vm)` (line 112): add documents, try a search, see how many passages there are
 
 ## [`apps/muse-android/hosttest/main.cpp`](../../apps/muse-android/hosttest/main.cpp)
 
@@ -336,7 +368,7 @@ Host-side test of the Muse engine with a tiny real model.
 
 _65 lines_
 
-- `main` (line 8): main
+- `main` (line 8): tests the engine on a computer with a small real model
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/MainActivity.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MainActivity.kt)
 
@@ -344,16 +376,18 @@ Kotlin MainActivity: onResume, onPause, onNewIntent, handleShare, onCreate (+10)
 
 _408 lines_
 
-- `class MainActivity` (line 45): main activity
-  - `onResume()` (line 49): on resume
-  - `onPause()` (line 50): on pause
-  - `onNewIntent(intent)` (line 51): on new intent
-  - `onCreate(savedInstanceState)` (line 58): on create
-  - `applySecure(on)` (line 81): Applies secure.
-- `MuseScreen(vm, openSettings)` (line 110): muse screen
-- `rich(s)` (line 210): Renders **bold** spans; everything else stays plain text.
-- `VaultScreen(vm)` (line 229): vault screen
-- `SettingsScreen(vm, applySecure, openSetup)` (line 268): settings screen
+Start of the app, the lock, the offline idea screen, the saved ideas and the settings.
+
+- `class MainActivity` (line 45): the app's window
+  - `onResume()` (line 49): notes that the owner is looking at the app
+  - `onPause()` (line 50): notes that the owner left, so a finished task will send a notification
+  - `onNewIntent(intent)` (line 51): takes text or files shared while the app is open
+  - `onCreate(savedInstanceState)` (line 58): applies the screenshot block and the fingerprint lock, then shows the app
+  - `applySecure(on)` (line 81): blocks or allows screenshots
+- `MuseScreen(vm, openSettings)` (line 110): the offline idea screen with its modes and the Chaos dial
+- `rich(s)` (line 210): shows bold text
+- `VaultScreen(vm)` (line 229): the saved ideas, with copy, delete and export
+- `SettingsScreen(vm, applySecure, openSetup)` (line 268): every setting: key, provider, limits, models, offline model, creativity, web and privacy
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Markdown.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Markdown.kt)
 
@@ -361,24 +395,26 @@ Markdown blocks the chat renders.
 
 _247 lines_
 
+Turns the model's marked-up text into headings, lists, tables, code and formulas.
+
 - `interface MdBlock` (line 31): Markdown blocks the chat renders. Parsing is pure so it can be unit-tested.
-- `class Heading(level, text)` (line 32): heading
-- `class Para(text)` (line 33): para
-- `class Item(marker, indent, text)` (line 34): item
-- `class Code(lang, code, closed)` (line 35): code
-- `class Quote(text)` (line 36): quote
-- `class Table(header, rows)` (line 37): table
-- `class Math(tex)` (line 38): math
-- `object Rule` (line 39): rule
-- `object Md` (line 42): md
-  - `cells(l)` (line 46): cells
-  - `parse(md)` (line 48): parse
-  - `flush()` (line 52): flush
+- `class Heading(level, text)` (line 32): a title line
+- `class Para(text)` (line 33): a paragraph
+- `class Item(marker, indent, text)` (line 34): a list line
+- `class Code(lang, code, closed)` (line 35): a code block
+- `class Quote(text)` (line 36): a quoted line
+- `class Table(header, rows)` (line 37): a table with header and rows
+- `class Math(tex)` (line 38): a formula
+- `object Rule` (line 39): a dividing line
+- `object Md` (line 42): reads the marked-up text
+  - `cells(l)` (line 46): splits a table line into its cells
+  - `parse(md)` (line 48): cuts the text into the blocks above
+  - `flush()` (line 52): closes the paragraph being collected
   - `texToUnicode(tex)` (line 112): Turns a small LaTeX fragment into readable Unicode (x^2 -> x², \\frac{a}{b} -> (a)/(b), \\alpha -> α).
   - `inlineMath(s)` (line 128): Replaces inline maths with Unicode text, leaving code spans alone.
   - `spans(s)` (line 139): Inline spans as (kind, text, url) for testing; kinds: t, b, i, c, l.
-- `linked(s)` (line 157): linked
-- `Markdown(md, streaming, onCopyCode)` (line 175): markdown
+- `linked(s)` (line 157): makes web links tappable
+- `Markdown(md, streaming, onCopyCode)` (line 175): draws the blocks; code gets a copy button
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Mcp.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Mcp.kt)
 
@@ -386,20 +422,22 @@ Kotlin McpTool: headers, rpc, call, exposedName, parseReply (+6).
 
 _137 lines_
 
-- `class McpTool(server, name, description, schema)` (line 7): mcp tool
-- `class McpClient(val http, server)` (line 16): Minimal Model Context Protocol client over Streamable HTTP (JSON-RPC POST; replies are JSON or SSE). Remote servers only: stdio servers need a computer and are reported as unsupported.
-  - `call(tool, args)` (line 58): call
-- `object Mcp` (line 77): mcp
-  - `exposedName(server, tool)` (line 80): exposed name
-  - `parseReply(body, id)` (line 84): The JSON-RPC message with [id] from a plain JSON body or an SSE stream of 'data:' lines.
-  - `parseUserServers(text)` (line 102): "name https://url" or a bare URL per line.
-- `class McpHub(val http, servers)` (line 111): All MCP servers for a run: connects lazily (in parallel) and routes mcp__ tool calls.
-  - `connectAll()` (line 115): connect all
-  - `tools()` (line 122): tools
-  - `specs()` (line 124): specs
-  - `owns(name)` (line 126): owns
-  - `call(exposed, args)` (line 128): call
-  - `status()` (line 133): status
+A small client for remote tool servers. Servers that must run on a computer are not possible.
+
+- `class McpTool(server, name, description, schema)` (line 7): one tool offered by a server
+- `class McpClient(val http, server)` (line 16): the connection to one server
+  - `call(tool, args)` (line 58): runs a tool on the server; connects again once when the session is over
+- `object Mcp` (line 77): naming rules and reading of replies
+  - `exposedName(server, tool)` (line 80): the tool name the model sees, at most 64 characters
+  - `parseReply(body, id)` (line 84): finds the right answer in a plain or a streamed reply
+  - `parseUserServers(text)` (line 102): reads the owner's list, one https address per line
+- `class McpHub(val http, servers)` (line 111): all servers of one task together
+  - `connectAll()` (line 115): connects to all servers at once and waits up to 25 seconds for each
+  - `tools()` (line 122): all tools of all connected servers
+  - `specs()` (line 124): the same tools described for the model
+  - `owns(name)` (line 126): tells whether a tool name belongs to a connected server
+  - `call(exposed, args)` (line 128): runs a tool on the server; connects again once when the session is over
+  - `status()` (line 133): one line per server: number of tools or the error
 
 ## [`apps/muse-android/app/src/main/assets/render/mermaid.min.js`](../../apps/muse-android/app/src/main/assets/render/mermaid.min.js)
 
@@ -414,13 +452,15 @@ One model from a provider's /models list.
 
 _110 lines_
 
+Browses a provider's live list of models.
+
 - `class ModelInfo(id, name, note)` (line 20): One model from a provider's /models list. Price is USD per million input/output tokens, or per image.
-- `object Models` (line 22): models
-  - `parse(json)` (line 24): Parses OpenAI-style /models replies (Venice, OpenRouter, Groq, Together, LM Studio, Ollama…).
-  - `url(base, type)` (line 52): url
-  - `filter(all, q)` (line 54): filter
-- `ModelField(label, value, base, key, type, http, onChange)` (line 62): model field
-- `ModelBrowser(base, key, type, http, close, pick)` (line 70): model browser
+- `object Models` (line 22): reads and filters model lists
+  - `parse(json)` (line 24): reads the list of any common provider, with prices where given
+  - `url(base, type)` (line 52): address of the list
+  - `filter(all, q)` (line 54): models that match the typed words
+- `ModelField(label, value, base, key, type, http, onChange)` (line 62): a field for a model name with a button that opens the list
+- `ModelBrowser(base, key, type, http, close, pick)` (line 70): the searchable list
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseAccessibility.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseAccessibility.kt)
 
@@ -428,16 +468,18 @@ Lets the agent see and operate any app, the way a person does: read the screen a
 
 _132 lines_
 
-- `class MuseAccessibility` (line 21): Lets the agent see and operate any app, the way a person does: read the screen as numbered elements, tap, type, scroll and navigate. Only active after he turns it on in Android's Accessibility settings.
-  - `onServiceConnected()` (line 26): on service connected
-  - `onDestroy()` (line 27): on destroy
-  - `onUnbind(intent)` (line 28): on unbind
-  - `onAccessibilityEvent(event)` (line 29): on accessibility event
-  - `onInterrupt()` (line 30): on interrupt
-  - `read()` (line 33): The visible screen as numbered, actionable elements.
-  - `walk(n, depth)` (line 37): walk
-  - `label(n)` (line 67): label
-  - `run(action, args)` (line 88): run
+Reads and operates the screen of any app after the owner switched it on. No action is blocked here.
+
+- `class MuseAccessibility` (line 21): Android's helper service that sees and touches the screen
+  - `onServiceConnected()` (line 26): marks screen control as on
+  - `onDestroy()` (line 27): marks it as off
+  - `onUnbind(intent)` (line 28): marks it as off when Android disconnects it
+  - `onAccessibilityEvent(event)` (line 29): ignores Android's events; the screen is read only when asked
+  - `onInterrupt()` (line 30): does nothing
+  - `read()` (line 33): writes the visible screen as numbered items, at most 180
+  - `walk(n, depth)` (line 37): goes through the parts of the screen and keeps those with text or a function
+  - `label(n)` (line 67): short name of an item for the report
+  - `run(action, args)` (line 88): taps, types, scrolls or goes back, waits 0.9 seconds and reads the screen again
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseRunService.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseRunService.kt)
 
@@ -445,147 +487,10 @@ Keeps an agent task alive while he leaves the app or turns the screen off (Color
 
 _44 lines_
 
+A notification that stops Android from freezing a long task.
+
 - `class MuseRunService` (line 16): Keeps an agent task alive while he leaves the app or turns the screen off (ColorOS otherwise freezes it), with a progress notification. The work itself runs in the process-wide scope; this service only holds priority.
-  - `onBind(intent)` (line 17): on bind
-  - `onStartCommand(intent, flags, startId)` (line 19): on start command
-  - `start(ctx, text)` (line 37): start
-  - `stop(ctx)` (line 41): stop
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt)
-
-Kotlin Kind: answerQuery, cycleWebMode, update, saveText, pickCritic (+15).
-
-_282 lines_
-
-- `class Kind` (line 19): kind
-- `object AppScope` (line 22): Outlives the screen: an agent task keeps going (with MuseRunService) after he leaves the app.
-- `class FeedItem(id, kind, mode, label, text, topic, done, sources)` (line 24): feed item
-- `class MuseViewModel(app)` (line 29): muse view model
-  - `answerQuery(q)` (line 44): answer query
-  - `cycleWebMode()` (line 46): cycle web mode
-  - `update(s)` (line 60): update
-  - `saveText(label, topic, text)` (line 67): Saves text.
-  - `pickCritic(uri)` (line 74): Picks critic.
-  - `pickModel(uri)` (line 81): Picks model.
-  - `reloadModel()` (line 90): reload model
-  - `copyModelIntoApp()` (line 106): Fallback for file managers whose files can't be memory-mapped in place.
-  - `stop()` (line 143): stop
-  - `send(input)` (line 145): send
-  - `use(key)` (line 180): use
-  - `gen(key)` (line 187): gen
-  - `clearFeed()` (line 268): clear feed
-  - `save(item)` (line 272): save
-  - `delete(idea)` (line 278): delete
-  - `vaultAsText()` (line 280): vault as text
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt)
-
-Callback the native code calls with each complete UTF-8 chunk.
-
-_75 lines_
-
-  - `onText(bytes)` (line 14): on text
-- `object NativeEngine` (line 18): JNI bridge to the llama.cpp engine compiled into libmuse.so. One model at a time.
-  - `lastBacktracks()` (line 28): How many times anti-slop backtracking fired during the last generation.
-  - `loadUri(ctx, uri, nctx, threads)` (line 44): Loads a model picked with the system file picker without copying it: the file descriptor is kept open and llama.cpp memory-maps it through /proc/self/fd. Falls back to [loadPath].
-  - `loadPath(path, nctx, threads)` (line 57): Loads path.
-  - `describe()` (line 62): describe
-  - `generate(turns, sampling, maxTokens, onText)` (line 65): Streams text into [onText]; return false from it to stop. Returns "" or an error.
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt)
-
-The agent's hands on the phone.
-
-_27 lines_
-
-- `interface Phone` (line 6): The agent's hands on the phone. Android implements it; tests use fakes.
-  - `act(action, args)` (line 8): Phone actions: apps, alarms, messages, calendar, clipboard, device info, notifications…
-  - `screen(action, args)` (line 10): Screen control through Accessibility: read the current screen, tap, type, scroll, navigate.
-  - `imagePrice(model)` (line 12): Price of one image with [model] in USD (0 when unknown).
-  - `image(prompt, model, width, height)` (line 14): Generate an image; returns the saved file path or an error starting with "Error".
-- `object PhoneSpec` (line 18): phone spec
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt)
-
-Claude Code-compatible plugins on the phone.
-
-_358 lines_
-
-- `class Skill(plugin, name, description, dir, file)` (line 20): Claude Code-compatible plugins on the phone. Reads the same layout Claude Code uses: .claude-plugin/marketplace.json (a catalogue of plugins inside one repo) .claude-plugin/plugin.json (one plugin) skills/<name>/SKILL.md (skills: YAML fron…
-- `class Command(plugin, name, description, argHint, file)` (line 21): command
-- `class SubAgent(plugin, name, description, model, file)` (line 22): sub agent
-- `class McpServer(plugin, name, url, headers, String> = emptyMap())` (line 23): mcp server
-- `class PluginInfo(name, description, enabled, skills, commands, agents, mcp, unsupported)` (line 25): plugin info
-- `class Pack(id, source, installedAt, plugins)` (line 31): pack
-- `class CatalogEntry(repo, title, what, stars, license, sizeNote)` (line 35): catalog entry
-- `object Frontmatter` (line 37): frontmatter
-  - `parse(text)` (line 39): (key/value map, body) from a markdown file with optional YAML front matter (flat keys; folded/quoted values).
-  - `flush()` (line 45): flush
-- `class PluginStore(root)` (line 58): plugin store
-  - `packs()` (line 63): packs
-  - `enabledPlugins()` (line 64): enabled plugins
-  - `skills()` (line 65): skills
-  - `commands()` (line 66): commands
-  - `agents()` (line 67): agents
-  - `mcpServers()` (line 68): mcp servers
-  - `packDir(id)` (line 70): pack dir
-  - `installZip(id, source, zip, maxFiles)` (line 78): Installs from a GitHub repo zip stream (codeload.github.com/<owner>/<repo>/zip/HEAD), keeping only the small text files plugins are made of. Nothing is executed. Returns the pack or throws with a reason.
-  - `installDir(id, source, from)` (line 101): Installs from an already-extracted folder (used by tests and for local imports).
-  - `license(id)` (line 118): license
-  - `remove(id)` (line 121): remove
-  - `setEnabled(id, plugin, on)` (line 123): set enabled
-  - `read(file)` (line 129): read
-  - `skillBody(s)` (line 132): SKILL.md body (front matter removed) plus the list of supporting files the skill can open.
-  - `skillFile(s, path)` (line 141): skill file
-  - `commandBody(c, args)` (line 148): command body
-  - `agentPrompt(a)` (line 156): agent prompt
-  - `findSkill(name)` (line 160): Finds skill.
-  - `findAgent(name)` (line 166): Finds agent.
-  - `findCommand(name)` (line 171): Finds command.
-  - `search(query, k)` (line 177): Ranked skills/agents for a query: name hits weigh most, then description words.
-  - `score(name, desc)` (line 179): score
-  - `scan(dir)` (line 190): scan
-  - `rel(f)` (line 228): rel
-  - `wanted(path)` (line 306): Keep only what plugins are made of: manifests, skills, commands, agents, MCP config, licences.
-  - `repoId(s)` (line 317): "owner/repo" from a GitHub URL or shorthand, or null.
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt)
-
-Kotlin PluginsScreen: PluginsScreen, PluginsContent, Header, InstalledPack, n.
-
-_132 lines_
-
-- `PluginsScreen(vm, close)` (line 19): plugins screen
-- `PluginsContent(vm, close)` (line 26): plugins content
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt)
-
-One chat turn sent to the on-device model.
-
-_187 lines_
-
-- `class Turn(role, content)` (line 6): One chat turn sent to the on-device model.
-- `class Step(label, turns)` (line 9): A single model call. Council mode chains several of these.
-- `class Mode(title, hint)` (line 11): mode
-- `class Sampling(temperature, minP, topP, xtcProbability, xtcThreshold, repeatPenalty, presencePenalty, dryMultiplier, dryBase…)` (line 22): Sampling knobs, mapped 1:1 onto the native engine.
-  - `toArray()` (line 37): to array
-  - `fromChaos(chaos)` (line 46): One "Chaos" dial (0..1) drives the creativity-relevant knobs together: hotter temperature, looser min-p floor, and XTC, which removes the most predictable candidate tokens so the model is pushed off the obvious path.
-- `object Prompts` (line 63): prompts
-  - `allDomains(custom)` (line 113): all domains
-  - `pickDomains(custom, rnd)` (line 116): Picks domains.
-  - `build(mode, input, persona, customDomains, chatHistory, rnd)` (line 122): Builds the model calls for one user request.
-  - `one(label, user)` (line 131): one
-  - `fillCouncilNotes(step, notes, String>>)` (line 182): Fills the synthesis step with the council members' actual outputs.
-
-## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt)
-
-A preset API. [model] is filled into every role when you switch to it (blank = keep yours).
-
-_72 lines_
-
-- `class Provider(name, url, keyHint, model, note)` (line 10): A preset API. [model] is filled into every role when you switch to it (blank = keep yours).
-- `object Providers` (line 12): providers
-  - `of(url)` (line 26): of
-  - `isLocal(url)` (line 30): Private-network address over plain http (home Wi-Fi).
-  - `insecure(url)` (line 37): Plain http to a public host would send your key unencrypted.
-- `ProviderPicker(vm)` (line 42): provider picker
+  - `onBind(intent)` (line 17): other apps cannot connect
+  - `onStartCommand(intent, flags, startId)` (line 19): shows the notification; Android does not restart it by itself
+  - `start(ctx, text)` (line 37): begins it with the task's first line
+  - `stop(ctx)` (line 41): removes it

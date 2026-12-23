@@ -27,15 +27,17 @@ Noetic Autocompiler: compiles semantic programs, plans/executes via System-One p
 
 _249 lines · runs from a command · tested by noetic-autocompiler.test.mjs_
 
+Turns a list of yes/no, choice and score questions into a program with a hash, and checks if a cheaper tier may take over. All results carry zero business authority. Only two shadow scripts call the run step.
+
 - `NOETIC_AUTOCOMPILER_VERSION` (line 13) = "uberbond.noetic-autocompiler.v1".
 - `SEMANTIC_OPS` (line 14) is a list: NOUL, CHOICE, SCORE.
 - `SEMANTIC_MODES` (line 15) is a list: PLAN_ONLY, SHADOW.
 - `MAX_SEMANTIC_INSTRUCTIONS` (line 16) = 256.
-- `compileSemanticProgram({ programId, version, purpose, instructions })` (line 61): Builds semantic program. _Answers:_ SEMANTIC_PROGRAM_COMPILED, JUDGEMENT_ONLY, SEMANTIC_PROGRAM_REFUSED. _Reason codes and errors:_ program-id-required, purpose-required, at-least-one-instruction-required, instruction-count-exceeds-bound, instruction-ids-must-be-unique.
-- `planSemanticExecution({ program, state, mode })` (line 109): Plans semantic execution. _Answers:_ SEMANTIC_EXECUTION_PLANNED, SEMANTIC_EXECUTION_REFUSED. _Reason codes and errors:_ compiled-program-required, valid-mode-required, state-required.
-- `executeSemanticProgram({ program, state, decisionAdapter, mode, providerCallAuthorized, dataClass, spendCeilingUsd })` (line 133): Runs semantic program. _Answers:_ SEMANTIC_EXECUTION_PLAN_ONLY, SEMANTIC_SHADOW_OBSERVED__FRONTIER_REVIEW_REQUIRED, SEMANTIC_SHADOW_OBSERVED, SEMANTIC_EXECUTION_REFUSED, SEMANTIC_EXECUTION_RESPONSE_REFUSED. _Reason codes and errors:_ decision-adapter-required, complete-register-file-required.
-- `assessRealityDrift({ baseline, recent })` (line 173): Judges reality drift. _Answers:_ REALITY_DRIFT_DETECTED__DECOMPILE, IMMEDIATE_DECOMPILE_TO_FRONTIER_AND_REVALIDATE, NO_MATERIAL_DRIFT_OBSERVED, KEEP_CURRENT_EXECUTION_TIER, DRIFT_ASSESSMENT_REFUSED. _Reason codes and errors:_ complete-baseline-and-recent-metrics-required, at-least-20-recent-outcomes-required. _Uses:_ qualityInvariantAttestation.
-- `proposeCognitiveCompilation({ programDigest, outcomeCount, accuracy, calibrationError, stableWindows, drift, minimumOutcomes, minimumAccuracy, maximumCalibrationError, zeroLossC…)` (line 200): Proposes cognitive compilation. _Answers:_ DETERMINISTIC_COMPILATION_CANDIDATE, KEEP_SEMANTIC_OR_FRONTIER_TIER. _Reason codes and errors:_ program-digest-required, insufficient-reality-outcomes, minimum-accuracy-must-remain-one, maximum-calibration-error-must-remain-zero, accuracy-below-zero-loss-threshold, calibration-error-above-zero-loss-threshold, insufficient-stable-windows (+1 more). _Uses:_ qualityInvariantAttestation, validateCanonicalZeroLossCertificate.
+- `compileSemanticProgram({ programId, version, purpose, instructions })` (line 61): Checks an id, a purpose and up to 256 instructions (kinds NOUL, CHOICE, SCORE; choice and score need 2 or more criteria; ids unique), then returns a frozen program with a SHA-256 digest. Any problem refuses the whole program. _Answers:_ SEMANTIC_PROGRAM_COMPILED, JUDGEMENT_ONLY, SEMANTIC_PROGRAM_REFUSED. _Reason codes and errors:_ program-id-required, purpose-required, at-least-one-instruction-required, instruction-count-exceeds-bound, instruction-ids-must-be-unique.
+- `planSemanticExecution({ program, state, mode })` (line 109): Turns a compiled program and a state into the exact questions to ask, plus a digest of the state. Mode must be PLAN_ONLY or SHADOW. It asks nothing itself. _Answers:_ SEMANTIC_EXECUTION_PLANNED, SEMANTIC_EXECUTION_REFUSED. _Reason codes and errors:_ compiled-program-required, valid-mode-required, state-required.
+- `executeSemanticProgram({ program, state, decisionAdapter, mode, providerCallAuthorized, dataClass, spendCeilingUsd })` (line 133): In PLAN_ONLY it returns the plan. In SHADOW it sends the questions to an adapter you supply, needs a full answer for every instruction, and lists the instructions whose confidence is below their threshold (0.75 by default) as needing frontier review. _Answers:_ SEMANTIC_EXECUTION_PLAN_ONLY, SEMANTIC_SHADOW_OBSERVED__FRONTIER_REVIEW_REQUIRED, SEMANTIC_SHADOW_OBSERVED, SEMANTIC_EXECUTION_REFUSED, SEMANTIC_EXECUTION_RESPONSE_REFUSED. _Reason codes and errors:_ decision-adapter-required, complete-register-file-required.
+- `assessRealityDrift({ baseline, recent })` (line 173): Needs at least 20 recent outcomes, then reports drift on any fall in accuracy or any rise in calibration error, with no tolerance (a drop of 0.0001 counts). Drift means go back to the frontier model. _Answers:_ REALITY_DRIFT_DETECTED__DECOMPILE, IMMEDIATE_DECOMPILE_TO_FRONTIER_AND_REVALIDATE, NO_MATERIAL_DRIFT_OBSERVED, KEEP_CURRENT_EXECUTION_TIER, DRIFT_ASSESSMENT_REFUSED. _Reason codes and errors:_ complete-baseline-and-recent-metrics-required, at-least-20-recent-outcomes-required. _Uses:_ qualityInvariantAttestation.
+- `proposeCognitiveCompilation({ programDigest, outcomeCount, accuracy, calibrationError, stableWindows, drift, minimumOutcomes, minimumAccuracy, maximumCalibrationError, zeroLossC…)` (line 200): Says a program may be frozen into plain code only if 100 outcomes show accuracy exactly 1 and calibration error exactly 0 for 3 stable windows, with no drift and a valid zero-loss certificate. It never changes code itself. _Answers:_ DETERMINISTIC_COMPILATION_CANDIDATE, KEEP_SEMANTIC_OR_FRONTIER_TIER. _Reason codes and errors:_ program-digest-required, insufficient-reality-outcomes, minimum-accuracy-must-remain-one, maximum-calibration-error-must-remain-zero, accuracy-below-zero-loss-threshold, calibration-error-above-zero-loss-threshold, insufficient-stable-windows (+1 more). _Uses:_ qualityInvariantAttestation, validateCanonicalZeroLossCertificate.
 - Inner helpers: `text`, `finite`, `digest`, `unique`, `fail`, `questionFor`, `validateInstruction`, `normalizedRegisters`.
 
 ## [`public/noetic/noetic.js`](../../public/noetic/noetic.js)
@@ -70,10 +72,12 @@ Thought Ocean: the founder's own words from AI chats and notes, held.
 
 _400 lines · runs from a command · tested by thought-ocean.test.mjs, ubermind-living-gaps.test.mjs_
 
+Reads exported chats and notes, keeps only the owner's own words, builds a theme map, and makes a hash proof that thoughts existed. It goes through the private life core, so it is a different path from the ledger notes.
+
 - `THOUGHT_OCEAN_VERSION` (line 31) = "uberbond.thought-ocean.v1".
 - `MAX_UTTERANCE_CHARS` (line 32) = 20000.
 - `parseChatGPTExport(data)` (line 39): Parsers live in chat-export-parsers.mjs (browser-safe). Here the fallback conversation id stays SHA-256. _Uses:_ parseChatGPT.
-- `parseClaudeExport(data)` (line 40): Parses claude export. _Uses:_ parseClaude.
+- `parseClaudeExport(data)` (line 40): Reads a Claude export and keeps only messages whose sender is human. It shares the parser with chat-export-parsers.mjs and adds a SHA-256 id for each message. _Uses:_ parseClaude.
 - `oceanDestinationAllowed(destination, { repoRoot })` (line 52): Whether an output directory is safe for private life data. The core refuses known repository folder names; this also refuses anywhere inside the repository root itself, so '<repo>/my-brain' cannot slip past by name. _Gives back:_ allowed, reasonCodes. _Reason codes and errors:_ absolute-private-destination-required, private-data-may-not-enter-repository-path. _Uses:_ cleanText.
 - `importUtterances({ store, utterances, consent, authorization, destination, repoRoot, now })` (line 70): Captures parsed utterances into the private store via the capture layer. Re-importing the same export is idempotent: ids are content-addressed. An utterance longer than the core accepts is split into numbered parts rather than silently truncated. _Answers:_ OCEAN_IMPORT_PARTIAL, OCEAN_IMPORTED, OCEAN_FOUNDER_AUTHORITY_REQUIRED, OCEAN_DESTINATION_REFUSED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ captureWillEvent, founderAuthorized, fail.
 - `tokenize(body)` (line 117): Tokenize (5 lines, pure calculation).
@@ -165,6 +169,8 @@ UberMind executor: makes an AI *apply* the doctrines, not just see them.
 
 _334 lines · runs from a command · tested by ubermind-ai-pack.test.mjs, ubermind-executor.test.mjs, ubermind-meaning.test.mjs_
 
+Routes a question to cards and lenses, writes the long protocol Claude must follow, and audits the reply for form.
+
 - `EXECUTOR_VERSION` (line 15) = "uberbond.ubermind-executor.v2".
 - `SITUATIONS` (line 23) is a list of 17: Negotiation, Competition, Pricing and value, Partner or cofounder conflict, Investing and risk, Persuasion and influence, Reputation under attack, Leadership and team, Law and contracts, Security threat (+7 more). Situation archetypes: everyday triggers -> the doctrines (card numbers), Greene topic slots and Ω46 sources that situation demands. DERIVED routing table written for the executor; it decides what must be applied, not what any author said.
 - `stemWord(w)` (line 46): Small suffix stemmer shared by the executor, the hooks, the vault and the brain page: negotiate/negotiating/negotiation -> negotiat; overreacting stays apart from overreached.
@@ -179,7 +185,7 @@ _334 lines · runs from a command · tested by ubermind-ai-pack.test.mjs, ubermi
 - `extractQuotes(text)` (line 202): Double-quoted spans of 40+ characters, pairing quote marks in order on each line (so text between two separate quotes is never read as a quote).
 - `auditEmotionalRead(text)` (line 214): Checks the "Emotional read:" section: parties and their labelled fields. _Gives back:_ ok, parties, why.
 - `auditUnderstanding(text, route)` (line 238): Checks the "Understanding:" section and returns the lens codes the AI selected by meaning. _Gives back:_ ok, selected, why.
-- `auditAnswer(answer, route, { verifyQuote })` (line 254): _Gives back:_ pass, score, understanding, primary, counter, emotional, ideas, sweep, decision (+2 more).
+- `auditAnswer(answer, route, { verifyQuote })` (line 254): Scores a reply out of 100 for form: each lens block needs a verdict, 25 or more words, a falsifier with a stated result, no copy of another block (overlap under 0.45), words from the question, and its own method. It also checks the emotional read, the sweep letters, the decision and that quoted passages exist in the library. It does not check that claims are true. _Gives back:_ pass, score, understanding, primary, counter, emotional, ideas, sweep, decision (+2 more).
 - `quoteVerifier(passageTexts)` (line 325): Builds a quote verifier over library passages (whitespace/punctuation-insensitive).
 - `repairInstruction(report)` (line 331): Short instruction for the AI when the audit fails.
 - Inner helpers: `code`, `shingles`, `jaccard`, `norm`.
@@ -190,17 +196,19 @@ UberMind living ledger: decisions -> answers -> audits -> real outcomes -> learn
 
 _242 lines · runs from a command · tested by ubermind-living-gaps.test.mjs, ubermind-living.test.mjs_
 
+The decision notebook. Plain JSON, no model: decisions, notes, your forecast, the outcome, and a calibration check that can show overconfidence.
+
 - `LIVING_VERSION` (line 8) = "uberbond.ubermind-living.v1".
 - `FOLLOW_UP_DAYS` (line 9) = 21.
 - `RESULTS` (line 10) is a list: better, as-expected, worse, unknown.
-- `emptyLedger()` (line 17): _Gives back:_ version, decisions, notes, meta.
+- `emptyLedger()` (line 17): Returns a new empty ledger with version, decisions, notes and meta. _Gives back:_ version, decisions, notes, meta.
 - `normalizeLedger(x)` (line 20): Accepts anything parsed from disk or an import file; returns a valid ledger without throwing.
 - `createDecision(ledger, { question, route, source, now, followUpDays })` (line 30): A routed question becomes a decision record (what UberMind selected, not what was applied).
-- `findDecision(ledger, id)` (line 46): Finds decision.
+- `findDecision(ledger, id)` (line 46): Finds a decision by its id, with or without the D- prefix, or returns null.
 - `recordAnswer(ledger, id, { answer, audit, model, now })` (line 49): Stores the answer's audit, an excerpt and a hash; the full answer stays where it was written.
 - `recordOutcome(ledger, id, { result, rating, helped, misled, note, now })` (line 58): What actually happened, in the founder's words. helped/misled are lens codes. _Reason codes and errors:_ result must be one of.
 - `snooze(ledger, id, days, now)` (line 69): Postpones a follow-up (the decision has not played out yet).
-- `addNote(ledger, { text, tags, links, source, now })` (line 74): Adds note.
+- `addNote(ledger, { text, tags, links, source, now })` (line 74): Adds a note (up to 8,000 characters, tags, up to 12 links) with an id from a hash of the text and time. An empty text returns null.
 - `dueFollowUps(ledger, now)` (line 81): In code: `ledger.decisions.filter(d => !d.outcome && Date.parse(d.followUpAt) <= now).sort((a, b) => Date.parse(a.followUpAt) - Date.parse(b.followUpAt));`
 - `learnedLenses(ledger)` (line 88): What the founder's own outcomes say about each lens. Beta(1,1) prior: one helped and one misled cancel out; evidence counts only from recorded outcomes. 'lift' in [-1, 1] is shrunk toward 0 until 5 outcomes exist, so two lucky results cannot dominate. _Gives back:_ evidence, mean, lift.
 - `historyForRoute(ledger, route, { max })` (line 108): The founder's history for this route, as text the answering AI must weigh. It never reorders routing silently: it states the evidence and lets the answer engage it. _Gives back:_ lines, routed, elsewhere, similar.
@@ -221,6 +229,8 @@ UberMind meaning layer: match questions to lenses and passages by what they.
 
 _397 lines · runs from a command · tested by ubermind-meaning.test.mjs_
 
+Reads a question in Arabic, Latin-letter Arabic or English and turns it into concept words for routing.
+
 - `MEANING_VERSION` (line 17) = "uberbond.ubermind-meaning.v2".
 - `hasArabic(t)` (line 22): Arabic normalisation and the bilingual concept dictionary
 - `normalizeArabic(t)` (line 24): Cleans and checks arabic. In code: `String(t || '') .replace(/[ً-ْٰـ]/g, '') // diacritics, tatweel .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')`
@@ -236,7 +246,7 @@ _397 lines · runs from a command · tested by ubermind-meaning.test.mjs_
 - `hasArabizi(t)` (line 337): Tells whether it has arabizi. In code: `i.test(String(t || '')) || /\b(msh|mesh|ana|enta|enty|howa|heya|3ayez|3ayza|keda|leh|ezay|bta3|bta3y|delwa2ty)\b/i.test(String(t || ''));`
 - `arabiziToConcepts(text)` (line 362): English concepts for an Arabizi question (empty string if none).
 - `maskNegatedEmotions(text)` (line 382): Removes emotion words that a negator cancels ("not angry"), so neither the router nor the concepts hear them.
-- `understandQuestion(question)` (line 387): _Gives back:_ text, arabicConcepts, englishConcepts, impliedConcepts, arabic, arabizi.
+- `understandQuestion(question)` (line 387): Removes negated feelings, finds concepts in Arabic script, in Latin-letter Arabic and in English, adds related concepts, and returns one joined text. One Latin-letter test sentence found no concepts. _Gives back:_ text, arabicConcepts, englishConcepts, impliedConcepts, arabic, arabizi.
 - Inner helpers: `collapse`, `skeletonDict`, `pickSense` (One sense for an ambiguous skeleton: a final -a/-ah/-eh in the Latin spelling means ة.).
 
 ## [`src/ubermind-noetic-build.mjs`](../../src/ubermind-noetic-build.mjs)
@@ -262,10 +272,12 @@ UberMind personal library: lets the owner add books they legally own.
 
 _78 lines · runs from a command · tested by ubermind-personal-library.test.mjs_
 
+Lets the owner add books they own (EPUB, PDF, TXT, MD) to a local vault, marked do-not-share.
+
 - `PERSONAL_RIGHTS` (line 14) = "PERSONAL_COPY_LOCAL_ONLY: owner-supplied copy; do not share or publish this vault.".
 - `htmlToText(html)` (line 19): HTML/XHTML to plain text with paragraph breaks kept.
 - `epubToText(file)` (line 35): EPUB text in reading (spine) order, plus title/author from the OPF. _Gives back:_ text, title, author.
-- `pdfToText(file)` (line 49): _Gives back:_ text, title, author. _Touches:_ another program.
+- `pdfToText(file)` (line 49): Runs the external pdftotext program and returns the text with page breaks as blank lines. It returns no title or author, and fails if the program is missing. _Gives back:_ text, title, author. _Touches:_ another program.
 - `loadPersonalLibrary(dir, { log })` (line 60): Reads every supported book under 'dir' (recursively). Filenames like "Author - Title.epub" give author/title when the book has no metadata. Returns [{id, title, author, source, format, bytes, sha256, text, file}]. _Touches:_ files (reads).
 - Inner helpers: `sha256`, `unzipList`, `unzipRead`, `slug`.
 
@@ -275,9 +287,11 @@ Vault intelligence layer: turns the UberMind Obsidian vault into something an AI
 
 _183 lines · runs from a command · tested by ubermind-vault-intelligence.test.mjs_
 
+Writes the agent rules, skills, review decks and a search tool into an Obsidian vault.
+
 - `VAULT_INTELLIGENCE_VERSION` (line 11) = "ubermind-vault-intelligence-1".
 - `vaultToolSource()` (line 17): The tool shares the cortex tokenizer so the vault, the live page and the eval agree on what a word is. _Reason codes and errors:_ vault tool: tokenizer lines not found in cortex atlas. _Touches:_ files (reads).
-- `installVaultIntelligence(vault)` (line 156): _Gives back:_ cards, cases, reviewCards, types. _Touches:_ files (writes).
+- `installVaultIntelligence(vault)` (line 156): Writes AGENTS.md, CLAUDE.md, GEMINI.md, a reasoning protocol, skills, a retrieval test set and spaced-review decks into the vault, and adds a session-start hook only if the vault has no settings file. _Gives back:_ cards, cases, reviewCards, types. _Touches:_ files (writes).
 - Inner helpers: `typeCounts`, `agents`, `retrievalMap`, `schema`, `skillNote`, `clean`, `reviewDecks`.
 
 ## [`tools/ubermind-vault-tool.mjs`](../../tools/ubermind-vault-tool.mjs)
@@ -286,59 +300,11 @@ UberMind vault tool. Zero dependencies, offline, read-only except `log`, `feedba
 
 _146 lines · runs from a command_
 
-- `index(withBooks)` (line 32): _Gives back:_ n, tf, len, kind. _Reason codes and errors:_ book-passage. _Touches:_ files (reads).
-- `search(q, { k, books })` (line 56): _Gives back:_ terms, hits. _Reason codes and errors:_ book-passage.
-- `cmdEval(args)` (line 107): _Touches:_ files (writes).
-- `cards()` (line 114): _Touches:_ files (reads).
+A zero-dependency command tool that is copied into the vault. The file here is a template: the word-splitting lines are filled in when it is installed.
+
+- `index(withBooks)` (line 32): Reads every note in the vault, its links and backlinks, and builds word counts for search. Raw book text is added only when asked. _Gives back:_ n, tf, len, kind. _Reason codes and errors:_ book-passage. _Touches:_ files (reads).
+- `search(q, { k, books })` (line 56): Ranks notes with a BM25 score times a coverage factor plus a small backlink bonus, and says NOT IN VAULT when nothing matches. _Gives back:_ terms, hits. _Reason codes and errors:_ book-passage.
+- `cmdEval(args)` (line 107): Runs the saved test cases and reports recall at 1, recall at 5 and mean reciprocal rank, and appends the result to a log unless told not to. _Touches:_ files (writes).
+- `cards()` (line 114): Reads the review decks and returns each question, answer and deck from lines of the form question::answer. _Touches:_ files (reads).
 - `due()` (line 119): Due (4 lines, pure calculation).
 - Inner helpers: `today`, `walk`, `frontmatter`, `snippet`, `find`, `out`, `cmdSearch`, `cmdRelated`, `cmdPath`, `cmdCheck`, `attempts`, `cmdReview`, `cmdBrief`, `appendLine`.
-
-## [`src/ubermind-vault.mjs`](../../src/ubermind-vault.mjs)
-
-UberMind vault compiler: turns the UberMind source pack into a lossless,.
-
-_903 lines · runs from a command · tested by ubermind-vault.test.mjs_
-
-- `UBERMIND_VAULT_VERSION` (line 22) = "uberbond.ubermind-vault.v1".
-- `OMEGA_GROUPS` (line 23) is a table: Ω47, Ω49, Ω50, Ω51, Ω52.
-- `EVIDENCE_LEVELS` (line 24) is a list: SOURCE_TEXT_PRESENT, REFERENCE_ONLY, SOURCE_GUIDE_ONLY, DERIVED_ANALYSIS, HYPOTHESIS, REPORTED_TEST, VERIFIED_LOCAL_TEST, EXTERNAL_EVIDENCE, UNKNOWN.
-- `SOURCE` (line 26) is a table: v7, atlas, greene, reader, manifest, research, v9, lab, books, proposed.
-- `sha256(data)` (line 43): In code: `createHash('sha256').update(data).digest('hex');`
-- `slice(text, a, b)` (line 46): Lines a..b (1-based, inclusive) exactly as in the file.
-- `parseAtlas(text)` (line 54): V8 atlas: '## 01 | Ω47 | machiavelli' blocks with labelled fields. _Gives back:_ num, omega, id, heading, method, falsifier, bookStatus, realUse, lineStart (+1 more).
-- `parseCardIndex(v7)` (line 71): V7 '## Machine-readable 52 conceptual doctrine card index (original JSON)'.
-- `parseIdeas(v7)` (line 80): The 890 founder ideas: '## 0001. TITLE' blocks under the verbatim section. _Gives back:_ n, id, title, fictionalIq, originalLocator, text, lineStart, lineEnd.
-- `parseGreene(text)` (line 108): Greene topic router: '### G48-01: Title' / '### G33-01: Title'. _Gives back:_ key, book, n, title, text, lineStart, lineEnd.
-- `parseEditions(text, file)` (line 121): Book volumes: navigation table + BEGIN/END FULL ORIGINAL EDITION blocks. _Gives back:_ nav, editions.
-- `parseResearch(text)` (line 141): Modern research: '## ORIGINAL SOURCE: \'path\'' blocks. _Gives back:_ path, recordedSha256, omega, urls, text, lineStart, lineEnd.
-- `locateFounderPassages(v7, cards)` (line 156): Founder passages for each card from the original directive section of V7. _Gives back:_ id, i.
-- `THINKERS` (line 185) is a list of 22.
-- `CARD_EDITIONS` (line 196) is a table: 1, 5, 6, 9, 20. Which edition(s) a card's book-status line names as included full text.
-- `THINKER_EDITIONS` (line 197) is a table: machiavelli, sun-tzu, max-stirner, schopenhauer, holmes, adam-smith.
-- `INDEX_ONLY_EDITIONS` (line 199) is a list of 1. Gutenberg ebooks whose content is an index of other works, not a book.
-- `CARD_TRIGGERS` (line 206) is a table: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (+38 more). Plain-language triggers per card: everyday words a person would use for the situation a card covers. DERIVED routing vocabulary written for the retriever, not founder text; it only decides which card is offered.
-- `OMEGA46_TRIGGERS` (line 260) is a table: 1, 2, 3, 4, 5, 6.
-- `TENSIONS` (line 266) is a list of 4. Card pairs in honest tension; written for navigation (DERIVED_ANALYSIS).
-- `originalBlock(file, a, b, text)` (line 293): Original block (one long line, pure calculation).
-- `cardName(c)` (line 296): Card name (one long line, pure calculation).
-- `ideaName(i)` (line 297): Idea name (one long line, pure calculation).
-- `greeneName(g)` (line 298): Greene name (one long line, pure calculation).
-- `editionName(e)` (line 299): Edition name (one long line, pure calculation).
-- `readExtensions(read)` (line 334): Reads pack/extensions/MANIFEST.json when the pack carries the extension library. _Reason codes and errors:_ extensions/MANIFEST.json is malformed.
-- `buildVault({ read, inventory, builtAt, personal })` (line 342): Builds vault. _Answers:_ PRIMARY_SOURCE, PERSONAL_COPY_LOCAL_ONLY, SOURCE_TEXT_PRESENT, NOT_LOCATED, SOURCE_GUIDE_ONLY, REFERENCE_ONLY, DERIVED_ANALYSIS (+1 more). _Reason codes and errors:_ missing-sources-ledger, duplicate output path. _Uses:_ EQ_LENSES.
-- `validateVault({ model, files, inventory, readPack, readOut })` (line 663): Deterministic checks over the built vault. 'readOut(path)' returns the written file as a Buffer (so the check reads what is on disk, not memory). _Answers:_ REFERENCE_ONLY.
-- `retrieve(router, query, { cards, ideas, greene, omega46 })` (line 762): Returns the router entries most relevant to a query, by kind. Lexical (TF-IDF cosine) and deterministic; the caller then opens each entry's note for the exact text. Retrieval is not application: the session still has to apply or reject each lens and say which. _Gives back:_ query, queryTerms, cards, ideas, greene, omega46, method, boundary.
-- `BRAIN_REGIONS` (line 780) is a list of 10: Ω47, Ω49, Ω50, Ω51, Ω52, Ω46, G, EQ, LIB, FM.
-- `buildBrainData(model, { read, passageChars, extensionChars })` (line 792): Compact graph for the viewer: one node per card, idea, Greene slot, Ω46 source and edition; links are the vault's typed relations. Each node keeps the text the viewer retrieves on and quotes, so the page needs no network. _Gives back:_ version, regions, nodes, links, tensions, counts, migration. _Reason codes and errors:_ applies-to.
-- `libraryWorks(model, read)` (line 853): The full-text works the brain cuts into passages.
-- `chunkPassages(text, firstLine, […])` (line 879): Cuts text into passages of roughly [min, max] characters on paragraph and sentence boundaries. Passage text is the source words with whitespace collapsed; lineStart/lineEnd point at the exact source lines.
-- Inner helpers: `lines`, `trimEnd`, `safe`, `yamlStr`, `frontmatter`, `ORIGINAL_OPEN`, `link`, `thinkerName`, `researchName`, `tfidf`, `cos`, `topTerms`.
-
-## [`scripts/thought-ocean.mjs`](../../scripts/thought-ocean.mjs)
-
-Thought Ocean CLI. Everything runs locally; no network, no model call.
-
-_128 lines · runs from a command_
-
-- When run: _Answers:_ PRIVATE_LIFE_STATE. _Uses:_ parseChatGPTExport, parseClaudeExport, parseMarkdownNotes, importUtterances, buildThoughtGraph, buildPriorThoughtProof, renderVault (+1 more). _Touches:_ the database (map); files (writes).
-- Inner helpers: `opt`, `flag`, `die`, `readNotes`, `demoUtterances`.

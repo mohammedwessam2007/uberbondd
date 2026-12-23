@@ -14,7 +14,7 @@ Data must survive a crash, and two workers must never take the same job.
 
 ## What is true today
 
-Strong and widely used. Some migrations are marked as pending and have not been applied to a live database. One known danger came from sending before its table existed; that happened on 4 October.
+Strong and widely used. Three things can lose data on your own machine: a damaged `db.json` is replaced by an empty one, `npm run seed` overwrites it, and the move from file to Postgres copies only 16 of 32 collections. The queue also reads its whole table every second. See [the deep page](deep.md). Some migrations are marked as pending and have not been applied to a live database. One known danger came from sending before its table existed; that happened on 4 October.
 
 ## What is left
 
@@ -32,12 +32,13 @@ Join the safer file saving and the Postgres startup check from the October stack
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: artifact-storage-contract.mjs … 103_external_artifact_storage.sql | 9.1k |
-| [code-2.md](code-2.md) | every function explained: 105_campaign_idempotency.sql … 20261004_outbound_events_provider_event_id.sql | 700 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained: artifact-storage-contract.mjs … postgres-smoke.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: prepare-embedded-postgres-fixture.mjs … 20261004_outbound_events_provider_event_id.sql | 3.2k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.7k |
 | [history-1.md](history-1.md) | frozen old records | 200 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 176 functions and constants, 25 are explained in words, 76 only by facts read from the code (what they answer, refuse and touch) and 75 only by name, so open the source for those.
+Of 176 functions and constants, 176 are explained in words.
 
 ## Connections
 
@@ -74,16 +75,16 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **postgres-app-smoke.mjs** (code-1): Smoke test booting app on embedded Postgres and checking summary backend and revenue event recording.
 - ○ **postgres-backup-restore-rehearsal.mjs** (code-1): Runs Postgres backup and restore rehearsal through pg adapter, tagged with git head.
 - ○ **postgres-smoke.mjs** (code-1): Smoke test of PostgresStore on embedded Postgres including JSON import and conflict errors.
-- ○ **prepare-embedded-postgres-fixture.mjs** (code-1): Prepares embedded Postgres fixture for the platform.
-- ○ **queue-smoke.mjs** (code-1): Smoke test of DurableQueue on embedded Postgres: abandoned job reclaim and cross-process heartbeat visibility.
-- ○ **run-real-postgres-tests.mjs** (code-1): Runs ~42 real-Postgres-requiring suites serially each in its own database.
-- ○ **with-real-postgres.mjs** (code-1): Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping.
-- **001_initial.sql** (code-1): Initial Postgres migration: schema_migrations, campaigns, leads, prospects and core tables.
-- **002_durable_queue.sql** (code-1): Migration adding durable queue columns (priority, attempts, locks, heartbeat) to jobs.
-- **003_shared_artifacts.sql** (code-1): Migration creating shared artifacts table storing content bytes with sha256 and expiry.
-- **004_unattended_send_safety.sql** (code-1): Migration creating outbound_reservations and related tables for unattended send idempotency.
-- **101_autonomy_operations_hygiene.sql** (code-1): Migration adding egress route health and autonomy hygiene tables.
-- **103_external_artifact_storage.sql** (code-1): Migration adding external object storage backend columns to artifacts.
+- ○ **prepare-embedded-postgres-fixture.mjs** (code-2): Prepares embedded Postgres fixture for the platform.
+- ○ **queue-smoke.mjs** (code-2): Smoke test of DurableQueue on embedded Postgres: abandoned job reclaim and cross-process heartbeat visibility.
+- ○ **run-real-postgres-tests.mjs** (code-2): Runs ~42 real-Postgres-requiring suites serially each in its own database.
+- ○ **with-real-postgres.mjs** (code-2): Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping.
+- **001_initial.sql** (code-2): Initial Postgres migration: schema_migrations, campaigns, leads, prospects and core tables.
+- **002_durable_queue.sql** (code-2): Migration adding durable queue columns (priority, attempts, locks, heartbeat) to jobs.
+- **003_shared_artifacts.sql** (code-2): Migration creating shared artifacts table storing content bytes with sha256 and expiry.
+- **004_unattended_send_safety.sql** (code-2): Migration creating outbound_reservations and related tables for unattended send idempotency.
+- **101_autonomy_operations_hygiene.sql** (code-2): Migration adding egress route health and autonomy hygiene tables.
+- **103_external_artifact_storage.sql** (code-2): Migration adding external object storage backend columns to artifacts.
 - **105_campaign_idempotency.sql** (code-2): Migration adding unique idempotency_key to campaigns.
 - **106_lead_intelligence_collections.sql** (code-2): Migration creating provider_events and other lead-intelligence collections in Postgres.
 - **20261004_outbound_events_provider_event_id.sql** (code-2): Migration adding missing provider_event_id column to outbound_events.

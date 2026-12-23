@@ -10,5 +10,7 @@ Python script defining rec, dec.
 
 _15 lines_
 
-- `rec(t)` (line 5): rec
-- `dec(r, y)` (line 6): dec
+Times the Parakeet speech model on a test computer: for 1, 2 and 4 threads it measures the time for each of 44 test sentences and for 11 s and 30 s clips, and fits a line of fixed time plus time per second of audio. It uses a path from another computer's temporary folder and a test-audio folder that is not in this repository. Not run by me.
+
+- `rec(t)` (line 5): Builds a Parakeet recogniser for a given number of threads from the model files.
+- `dec(r, y)` (line 6): Times one decode of one sound clip, in seconds.

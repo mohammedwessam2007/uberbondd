@@ -10,7 +10,7 @@ It began as an offline app for strange ideas. From version 4 it grew into someth
 
 ## How it works
 
-- **The agent.** `Agent.kt` runs the loop: a main model plans, calls a tool, reads the result and repeats. It can ask a coder, a scientist, a writer and a critic, or a group of models at once. `AgentSession.kt` keeps the chats and the limits: 0.25 dollars for one task and 10 dollars a month unless you change them.
+- **The agent.** `Agent.kt` runs the loop: a main model plans, calls a tool, reads the result and repeats. It can ask a coder, a scientist, a writer and a critic, or a group of models at once. `AgentSession.kt` keeps the chats and the limits: 0.25 dollars for one task and 10 dollars a month unless you change them. These limits count money only with Venice, OpenRouter and Claude. With DeepSeek and the others every call counts as 0, so they do not protect you.
 - **Any model.** `Providers.kt` has settings for Venice, OpenRouter, Claude, Gemini, DeepSeek, Groq, xAI, Mistral and a computer at home. The default models are on Venice and cost money per use.
 - **Hands on the phone.** `MuseAccessibility.kt` reads the screen as numbered items, then taps, types and scrolls, once you allow it in Android's settings. `Shell.kt` and `Termux.kt` run commands. `Workspace.kt` reads and edits files.
 - **Research.** `Research.kt` finds links, reads the pages on the phone and follows the best ones.
@@ -22,7 +22,7 @@ It began as an offline app for strange ideas. From version 4 it grew into someth
 
 Version 5.5. The source holds 109 tests, which were not run for this book. The README still describes the early version and counts 24. Nobody has started the app on a real phone, so speed, heat and stability are unknown.
 
-Look at two settings before the first run. It has access to all files on the phone by default. An agent that can tap in any app can also tap the wrong thing, so begin with an app that does not matter.
+Look at three things before the first run. Use Venice, OpenRouter or Claude, or set a limit at the provider itself, because of the counting problem above. It has access to all files on the phone by default. An agent that can tap in any app can also tap the wrong thing, and no code asks you first, so begin with an app that does not matter.
 
 ## What is left
 
@@ -34,17 +34,18 @@ Build it, install it and give it one small job. If that works, Muse may be the s
 
 **Finished means:** It runs on your OnePlus and finishes three real jobs you give it in one week.
 
-**Today:** Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model, spending caps. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.
+**Today:** Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model. Its spending limits only count money for Venice, OpenRouter and Claude; with DeepSeek, Gemini, xAI, Mistral or Groq the cost is written down as zero, so no limit stops it. It does not ask before it acts on the screen. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.
 
 - [ ] `u1` Run its tests, build a fresh APK and hand it over with a checksum.
 - [ ] `u2` Rewrite its README for version 5.5: what it can do, what it may touch, what it costs.
-- [ ] `u3` Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job. **Mohamed, about 20 min.** After u1. Needs a yes for: money for the model key; a free or local model also works.
+- [ ] `u6` Make the spending limit work for every model: a price table for DeepSeek and the others, and a stop when the price is unknown. Add a yes or no question before paying, sending or deleting.
+- [ ] `u3` Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job. **Mohamed, about 20 min.** After u1, u6. Needs a yes for: money for the model key; a free or local model also works.
 - [ ] `u4` Fix what broke on the real phone. After u3.
 - [ ] `u5` Try Alter Ego's morning message as a Muse skill or plugin instead of a separate app. After u4.
 
 **Stop rule:** If it crashes or taps wrong in 3 of the first 5 jobs, switch screen control off and keep chat and research.
 
-**Where the code is:** [`apps/muse-android`](../../apps/muse-android). **Evidence:** [`README.md`](../../apps/muse-android/README.md).
+**Where the code is:** [`apps/muse-android`](../../apps/muse-android). **Evidence:** [`README.md`](../../apps/muse-android/README.md), [`deep.md`](deep.md).
 
 ## What is in this chapter
 
@@ -52,13 +53,14 @@ Build it, install it and give it one small job. If that works, Muse may be the s
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: AccessUi.kt … Providers.kt | 8.6k |
-| [code-2.md](code-2.md) | every function explained: Research.kt … Workspace.kt | 3.0k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
+| [code-1.md](code-1.md) | every function explained: AccessUi.kt … MuseRunService.kt | 8.7k |
+| [code-2.md](code-2.md) | every function explained: MuseViewModel.kt … Workspace.kt | 5.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 2.0k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 463 functions and constants, 138 are explained in words and 325 only by name, so open the source for those.
+Of 463 functions and constants, 463 are explained in words.
 
 ## Handles
 
@@ -94,13 +96,13 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **ModelPicker.kt** (code-1): One model from a provider's /models list.
 - **MuseAccessibility.kt** (code-1): Lets the agent see and operate any app, the way a person does: read the screen as numbered elements, tap, type, scroll and navigate.
 - **MuseRunService.kt** (code-1): Keeps an agent task alive while he leaves the app or turns the screen off (ColorOS otherwise freezes it), with a progress notification.
-- **MuseViewModel.kt** (code-1): Kotlin Kind: answerQuery, cycleWebMode, update, saveText, pickCritic (+15).
-- **NativeEngine.kt** (code-1): Callback the native code calls with each complete UTF-8 chunk.
-- **Phone.kt** (code-1): The agent's hands on the phone.
-- **Plugins.kt** (code-1): Claude Code-compatible plugins on the phone.
-- **PluginsScreen.kt** (code-1): Kotlin PluginsScreen: PluginsScreen, PluginsContent, Header, InstalledPack, n.
-- **Prompts.kt** (code-1): One chat turn sent to the on-device model.
-- **Providers.kt** (code-1): A preset API. [model] is filled into every role when you switch to it (blank = keep yours).
+- **MuseViewModel.kt** (code-2): Kotlin Kind: answerQuery, cycleWebMode, update, saveText, pickCritic (+15).
+- **NativeEngine.kt** (code-2): Callback the native code calls with each complete UTF-8 chunk.
+- **Phone.kt** (code-2): The agent's hands on the phone.
+- **Plugins.kt** (code-2): Claude Code-compatible plugins on the phone.
+- **PluginsScreen.kt** (code-2): Kotlin PluginsScreen: PluginsScreen, PluginsContent, Header, InstalledPack, n.
+- **Prompts.kt** (code-2): One chat turn sent to the on-device model.
+- **Providers.kt** (code-2): A preset API. [model] is filled into every role when you switch to it (blank = keep yours).
 - **Research.kt** (code-2): Muse's own research engine.
 - **RichRender.kt** (code-2): Pages for the bundled offline renderers (KaTeX, Mermaid).
 - **Shell.kt** (code-2): Runs a shell command and returns "exit N" plus combined output.

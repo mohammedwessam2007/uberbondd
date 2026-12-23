@@ -4,16 +4,68 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/ubermind-vault.mjs`](../../src/ubermind-vault.mjs)
+
+UberMind vault compiler: turns the UberMind source pack into a lossless,.
+
+_903 lines · runs from a command · tested by ubermind-vault.test.mjs_
+
+- `UBERMIND_VAULT_VERSION` (line 22) = "uberbond.ubermind-vault.v1".
+- `OMEGA_GROUPS` (line 23) is a table: Ω47, Ω49, Ω50, Ω51, Ω52.
+- `EVIDENCE_LEVELS` (line 24) is a list: SOURCE_TEXT_PRESENT, REFERENCE_ONLY, SOURCE_GUIDE_ONLY, DERIVED_ANALYSIS, HYPOTHESIS, REPORTED_TEST, VERIFIED_LOCAL_TEST, EXTERNAL_EVIDENCE, UNKNOWN.
+- `SOURCE` (line 26) is a table: v7, atlas, greene, reader, manifest, research, v9, lab, books, proposed.
+- `sha256(data)` (line 43): In code: `createHash('sha256').update(data).digest('hex');`
+- `slice(text, a, b)` (line 46): Lines a..b (1-based, inclusive) exactly as in the file.
+- `parseAtlas(text)` (line 54): V8 atlas: '## 01 | Ω47 | machiavelli' blocks with labelled fields. _Gives back:_ num, omega, id, heading, method, falsifier, bookStatus, realUse, lineStart (+1 more).
+- `parseCardIndex(v7)` (line 71): V7 '## Machine-readable 52 conceptual doctrine card index (original JSON)'.
+- `parseIdeas(v7)` (line 80): The 890 founder ideas: '## 0001. TITLE' blocks under the verbatim section. _Gives back:_ n, id, title, fictionalIq, originalLocator, text, lineStart, lineEnd.
+- `parseGreene(text)` (line 108): Greene topic router: '### G48-01: Title' / '### G33-01: Title'. _Gives back:_ key, book, n, title, text, lineStart, lineEnd.
+- `parseEditions(text, file)` (line 121): Book volumes: navigation table + BEGIN/END FULL ORIGINAL EDITION blocks. _Gives back:_ nav, editions.
+- `parseResearch(text)` (line 141): Modern research: '## ORIGINAL SOURCE: \'path\'' blocks. _Gives back:_ path, recordedSha256, omega, urls, text, lineStart, lineEnd.
+- `locateFounderPassages(v7, cards)` (line 156): Founder passages for each card from the original directive section of V7. _Gives back:_ id, i.
+- `THINKERS` (line 185) is a list of 22.
+- `CARD_EDITIONS` (line 196) is a table: 1, 5, 6, 9, 20. Which edition(s) a card's book-status line names as included full text.
+- `THINKER_EDITIONS` (line 197) is a table: machiavelli, sun-tzu, max-stirner, schopenhauer, holmes, adam-smith.
+- `INDEX_ONLY_EDITIONS` (line 199) is a list of 1. Gutenberg ebooks whose content is an index of other works, not a book.
+- `CARD_TRIGGERS` (line 206) is a table: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (+38 more). Plain-language triggers per card: everyday words a person would use for the situation a card covers. DERIVED routing vocabulary written for the retriever, not founder text; it only decides which card is offered.
+- `OMEGA46_TRIGGERS` (line 260) is a table: 1, 2, 3, 4, 5, 6.
+- `TENSIONS` (line 266) is a list of 4. Card pairs in honest tension; written for navigation (DERIVED_ANALYSIS).
+- `originalBlock(file, a, b, text)` (line 293): Original block (one long line, pure calculation).
+- `cardName(c)` (line 296): Card name (one long line, pure calculation).
+- `ideaName(i)` (line 297): Idea name (one long line, pure calculation).
+- `greeneName(g)` (line 298): Greene name (one long line, pure calculation).
+- `editionName(e)` (line 299): Edition name (one long line, pure calculation).
+- `readExtensions(read)` (line 334): Reads pack/extensions/MANIFEST.json when the pack carries the extension library. _Reason codes and errors:_ extensions/MANIFEST.json is malformed.
+- `buildVault({ read, inventory, builtAt, personal })` (line 342): Builds vault. _Answers:_ PRIMARY_SOURCE, PERSONAL_COPY_LOCAL_ONLY, SOURCE_TEXT_PRESENT, NOT_LOCATED, SOURCE_GUIDE_ONLY, REFERENCE_ONLY, DERIVED_ANALYSIS (+1 more). _Reason codes and errors:_ missing-sources-ledger, duplicate output path. _Uses:_ EQ_LENSES.
+- `validateVault({ model, files, inventory, readPack, readOut })` (line 663): Deterministic checks over the built vault. 'readOut(path)' returns the written file as a Buffer (so the check reads what is on disk, not memory). _Answers:_ REFERENCE_ONLY.
+- `retrieve(router, query, { cards, ideas, greene, omega46 })` (line 762): Returns the router entries most relevant to a query, by kind. Lexical (TF-IDF cosine) and deterministic; the caller then opens each entry's note for the exact text. Retrieval is not application: the session still has to apply or reject each lens and say which. _Gives back:_ query, queryTerms, cards, ideas, greene, omega46, method, boundary.
+- `BRAIN_REGIONS` (line 780) is a list of 10: Ω47, Ω49, Ω50, Ω51, Ω52, Ω46, G, EQ, LIB, FM.
+- `buildBrainData(model, { read, passageChars, extensionChars })` (line 792): Compact graph for the viewer: one node per card, idea, Greene slot, Ω46 source and edition; links are the vault's typed relations. Each node keeps the text the viewer retrieves on and quotes, so the page needs no network. _Gives back:_ version, regions, nodes, links, tensions, counts, migration. _Reason codes and errors:_ applies-to.
+- `libraryWorks(model, read)` (line 853): The full-text works the brain cuts into passages.
+- `chunkPassages(text, firstLine, […])` (line 879): Cuts text into passages of roughly [min, max] characters on paragraph and sentence boundaries. Passage text is the source words with whitespace collapsed; lineStart/lineEnd point at the exact source lines.
+- Inner helpers: `lines`, `trimEnd`, `safe`, `yamlStr`, `frontmatter`, `ORIGINAL_OPEN`, `link`, `thinkerName`, `researchName`, `tfidf`, `cos`, `topTerms`.
+
+## [`scripts/thought-ocean.mjs`](../../scripts/thought-ocean.mjs)
+
+Thought Ocean CLI. Everything runs locally; no network, no model call.
+
+_128 lines · runs from a command_
+
+- When run: _Answers:_ PRIVATE_LIFE_STATE. _Uses:_ parseChatGPTExport, parseClaudeExport, parseMarkdownNotes, importUtterances, buildThoughtGraph, buildPriorThoughtProof, renderVault (+1 more). _Touches:_ the database (map); files (writes).
+- Inner helpers: `opt`, `flag`, `die`, `readNotes`, `demoUtterances`.
+
 ## [`scripts/ubermind-ask.mjs`](../../scripts/ubermind-ask.mjs)
 
 Ask UberMind and get the answer from YOUR subscriptions, audited and recorded.
 
 _104 lines · runs from a command_
 
+Asks the question through your own claude, codex or gemini command, audits the answer, tries one repair round, and records the decision.
+
 - `DEFAULT_ENGINES` (line 28) is a table: claude, codex, gemini.
 - `AUTO_ORDER` (line 33) is a list: claude, codex, gemini.
 - `loadEngines(home)` (line 35): Loads engines. _Touches:_ files (reads).
-- `installed(cmd)` (line 41): _Touches:_ another program.
+- `installed(cmd)` (line 41): Returns true if the named program is found on the machine (which or where). _Touches:_ another program.
 - `runEngine(engine, prompt, { timeoutMs, env })` (line 44): Runs one engine on a prompt. Returns { ok, text, error }. Never throws. _Gives back:_ ok, text. _Touches:_ another program.
 - `ask(question, { withEngine, engines, run, lib, verifyQuote, record, log })` (line 61): Full loop. 'run' is injectable for tests. Returns { decision, engine, answer, audit, repaired, tried }. _Gives back:_ decision, engine, answer, audit, repaired, tried, history. _Uses:_ routeQuestion, loadLedger, saveLedger, buildProtocol, auditAnswer, repairInstruction, createDecision (+3 more).
 - Inner helpers: `asPrompt`.
@@ -42,12 +94,14 @@ UberMind enforcement for Claude Code, plus a CLI for any other AI.
 
 _201 lines · runs from a command · tested by ubermind-meaning.test.mjs_
 
+The Claude Code hook. It does nothing unless a vault exists and the message starts with um: or the ACTIVE file exists.
+
 - `loadLibrary()` (line 29): Loads library. _Gives back:_ brain, router, cards, greene, o46, eq, ideas, tensions, passages. _Touches:_ files (reads).
 - `searchPassages(lib, question, k, { expand, boostWorks })` (line 69): Passage search: the question's own words count double; the routed lenses' trigger words widen recall; passages from works that a routed lens is built on (its library edition) get a boost. Exact text is returned unchanged. _Uses:_ words.
 - `hear(question)` (line 94): What the router hears: the question plus its Arabic and everyday-phrasing concepts. _Gives back:_ all. _Uses:_ understandQuestion.
-- `routeQuestion(question, lib)` (line 99): _Uses:_ routeExecution, retrieve.
+- `routeQuestion(question, lib)` (line 99): Reads the question for meaning, finds matching cards, topics, ideas and book passages, and returns the route used to build the protocol. _Uses:_ routeExecution, retrieve.
 - `needsProtocol(question, route, { forced })` (line 123): Light-touch gate for always-on mode: a short question that matches no situation (e.g. "what time is it in Tokyo") does not get the full lens protocol. A forced 'um:' prompt is always executed in full. _Uses:_ words.
-- `auditWithLibrary(answer, route, lib)` (line 128): _Uses:_ auditAnswer, quoteVerifier.
+- `auditWithLibrary(answer, route, lib)` (line 128): Runs the answer audit with a quote checker that accepts only text found in the vault passages. _Uses:_ auditAnswer, quoteVerifier.
 - Inner helpers: `passageIndex` (Inverted index over passages, cached next to the vault.), `matchEq` (Emotional-intelligence lenses whose triggers or name share words with the question.), `readStdin`, `stateFile`, `lastAssistantText`.
 
 ## [`scripts/ubermind-living.mjs`](../../scripts/ubermind-living.mjs)
@@ -56,11 +110,13 @@ UberMind living ledger CLI (Claude Code, terminal, any AI with a shell).
 
 _143 lines · runs from a command_
 
-- `LEDGER_PATH()` (line 30): _Touches:_ settings (UBERMIND_LIVING).
+The command line for the notebook: ask, expect, outcome, calibration, brief, import-chats and more.
+
+- `LEDGER_PATH()` (line 30): Returns the ledger file path, from UBERMIND_LIVING or ~/.ubermind/living.json. The file is plain, not encrypted. _Touches:_ settings (UBERMIND_LIVING).
 - `loadLedger(path)` (line 33): Loads ledger. _Uses:_ emptyLedger, normalizeLedger. _Touches:_ files (writes).
 - `saveLedger(ledger, path)` (line 38): Saves ledger. _Touches:_ files (writes).
 - `linkText(text)` (line 49): Links a note to the doctrines and founder ideas that share its vocabulary (lexical, labelled as such). _Uses:_ retrieve.
-- `pickIdeaFromVault(terms, day)` (line 56): Picks idea from vault. _Uses:_ seededPick, words.
+- `pickIdeaFromVault(terms, day)` (line 56): Picks a founder idea for the day, scored by word overlap with your recent questions and notes and a seed from the date. Returns null if no vault exists. _Uses:_ seededPick, words.
 - `readNotesFolder(dir)` (line 62): Markdown files under a folder (an Obsidian vault or any notes folder); hidden folders are skipped. _Touches:_ files (reads).
 - `collectUtterances({ chatgpt, claude, notes, file })` (line 69): Parses every requested source; returns { utterances, report[] }. A refused source is reported, not fatal. _Gives back:_ utterances, report. _Uses:_ parseChatGPTExport, parseClaudeExport, parseMarkdownNotes, parseAnyExport. _Touches:_ files (reads).
 - Inner helpers: `VAULT`, `router`, `ideas`, `flag`, `csv`, `main`.
@@ -71,7 +127,9 @@ Builds the Noetic Singularity application into <vault>/Noetic from <vault>/brain
 
 _53 lines · runs from a command_
 
-- `buildNoeticApp(vault, { brain, log })` (line 13): Builds noetic app. _Gives back:_ out, report, cortex. _Uses:_ compileNoetic, asLoader, buildCortexData, cortexLoader. _Touches:_ files (writes).
+Builds the offline Noetic page into the vault folder. It refuses to write inside the repository.
+
+- `buildNoeticApp(vault, { brain, log })` (line 13): Reads brain.json, writes data shards, a core file and the cortex data, copies the page files and docs, and adds code from the meaning, executor, living and parser sources. It deletes the old Noetic folder first. _Gives back:_ out, report, cortex. _Uses:_ compileNoetic, asLoader, buildCortexData, cortexLoader. _Touches:_ files (writes).
 
 ## [`scripts/ubermind-serve.mjs`](../../scripts/ubermind-serve.mjs)
 
@@ -79,7 +137,9 @@ Serves your UberMind vault on your own Wi-Fi so your phone can open and install 
 
 _76 lines · runs from a command · tested by ubermind-living-gaps.test.mjs, ubermind-living.test.mjs_
 
-- `resolveSafe(root, urlPath)` (line 27): Works out safe.
+Serves the vault read-only to the phone on the same Wi-Fi. By default it listens on every network address.
+
+- `resolveSafe(root, urlPath)` (line 27): Decodes the URL path, refuses a path with a null byte or any path that leaves the vault folder, and returns the full file path. It does not follow symbolic links into account.
 - `SYNC_PATH` (line 35) = "/api/living-sync".
 - `makeServer(root, { sync })` (line 58): Makes server. _Touches:_ files (reads).
 - Inner helpers: `opt`, `sameCode`, `handleSync` (Pairing-code-protected ledger merge. 'sync' = { code, ledgerPath } or null to disable.).
@@ -90,7 +150,9 @@ One command to get UberMind working on this computer, then a checklist of what i
 
 _58 lines · runs from a command · tested by ubermind-living-gaps.test.mjs_
 
-- `checklist({ home, vault, engines, has })` (line 18): _Gives back:_ ready, items. _Uses:_ loadLedger. _Touches:_ files (reads); settings (UBERMIND_LIVING).
+One command to check that UberMind is ready on this computer.
+
+- `checklist({ home, vault, engines, has })` (line 18): Checks the vault files, the Noetic page, whether the hook is listed in .claude/settings.json, the mode, which engines are installed and whether the ledger can be read. _Gives back:_ ready, items. _Uses:_ loadLedger. _Touches:_ files (reads); settings (UBERMIND_LIVING).
 
 ## [`scripts/ubermind-vault.mjs`](../../scripts/ubermind-vault.mjs)
 

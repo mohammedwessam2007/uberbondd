@@ -25,7 +25,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 **Finished means:** One stranger pays through Contra and accepts the delivered report.
 
-**Today:** The full chain is connected and tested without sending: crawl, second probe, eligibility, send gates, reply handling, opt-out, payment step. Since the defect engine was joined, nothing has been sent. Earlier, three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.
+**Today:** The parts exist and are tested without sending, but the chain cannot send a real campaign yet: bought mailboxes are always refused (their limit reads as zero), the first phase refuses ordinary cold contacts, the only path that sent has one fixed recipient, and no setting turns the defect engine on. Three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.
 
 - [x] `m1` Feed the second-probe defect engine into the outreach pipeline. Done 2026-12-03: commit 89616d8; tests/pipeline-verified-defect-e2e.test.mjs.
 - [x] `m2` Attach a ready Contra payment step after a yes or a price question. Done 2026-12-03: tests/contra-payment-step.test.mjs.
@@ -35,12 +35,13 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 - [ ] `m6` Mark each defect real or not real. **Mohamed, about 20 min.** After m5.
 - [ ] `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep the best rules and retire the rest.
 - [ ] `m8` Log in to Contra and confirm payout to your bank works. **Mohamed, about 15 min.**
-- [ ] `m9` Recheck Winnr mailbox health and warm-up. After m6.
+- [ ] `m9` Recheck Winnr mailbox health and warm-up. After m6, m11.
 - [ ] `m10` Approve the first 10 messages. **Mohamed, about 15 min.** After m6, m8, m9. Needs a yes for: outreach.
+- [ ] `m11` Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.
 
 **Stop rule:** Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.
 
-**Where the code is:** [`src/pipeline.mjs`](../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../tests/pipeline-verified-defect-e2e.test.mjs). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
+**Where the code is:** [`src/pipeline.mjs`](../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../tests/pipeline-verified-defect-e2e.test.mjs), [`deep.md`](outreach/deep.md). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
 
 Chapters: [inquiry-audit-product](inquiry-audit-product/README.md), [outreach](outreach/README.md), [winnr](winnr/README.md), [uberwarm](uberwarm/README.md), [uberreach-uberoutbound](uberreach-uberoutbound/README.md), [reply-closing](reply-closing/README.md), [offers-fulfilment](offers-fulfilment/README.md), [revenue-payments](revenue-payments/README.md), [revenue-constellation](revenue-constellation/README.md), [first-cash](first-cash/README.md), [prospecting-leadgen](prospecting-leadgen/README.md), [inboxes-placement](inboxes-placement/README.md), [dns-domains](dns-domains/README.md), [client-engagements](client-engagements/README.md), [distribution-os](distribution-os/README.md), [money-hunts](money-hunts/README.md).
 
@@ -90,7 +91,7 @@ Chapters: [neu205](neu205/README.md).
 
 **Finished means:** "Check this phone" passes on your OnePlus and you use it for one study week without a blocking bug.
 
-**Today:** Version 1.2.7 is built and hands off cleanly. Speech errors on drug-heavy questions fell from 20% to 7% on a test computer. Nothing has been measured on the phone. Source and APK are in your private Drive.
+**Today:** Version 1.2.7 is built and hands off cleanly. On a test computer, speech errors on 8 drug-heavy sentences fell from 11.1% to 4.4%; the 20% to 7% written in the version notes has no table behind it. Nothing has been measured on the phone. Source and APK are in your private Drive.
 
 - [ ] `s1` Install 1.2.7 from Drive, tap "Check this phone" in Settings and paste the report here. **Mohamed, about 15 min.**
 - [ ] `s2` Fix whatever the report shows. After s1.
@@ -107,17 +108,18 @@ Chapters: [medsnap](medsnap/README.md).
 
 **Finished means:** It runs on your OnePlus and finishes three real jobs you give it in one week.
 
-**Today:** Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model, spending caps. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.
+**Today:** Version 5.5 is a full agent: tools, research, files, screen control, plugins, any model. Its spending limits only count money for Venice, OpenRouter and Claude; with DeepSeek, Gemini, xAI, Mistral or Groq the cost is written down as zero, so no limit stops it. It does not ask before it acts on the screen. The source holds 109 tests. It has never run on a real phone, and its README describes an old version.
 
 - [ ] `u1` Run its tests, build a fresh APK and hand it over with a checksum.
 - [ ] `u2` Rewrite its README for version 5.5: what it can do, what it may touch, what it costs.
-- [ ] `u3` Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job. **Mohamed, about 20 min.** After u1. Needs a yes for: money for the model key; a free or local model also works.
+- [ ] `u6` Make the spending limit work for every model: a price table for DeepSeek and the others, and a stop when the price is unknown. Add a yes or no question before paying, sending or deleting.
+- [ ] `u3` Install it, add one model key in the app's own settings, set the monthly limit and give it one harmless job. **Mohamed, about 20 min.** After u1, u6. Needs a yes for: money for the model key; a free or local model also works.
 - [ ] `u4` Fix what broke on the real phone. After u3.
 - [ ] `u5` Try Alter Ego's morning message as a Muse skill or plugin instead of a separate app. After u4.
 
 **Stop rule:** If it crashes or taps wrong in 3 of the first 5 jobs, switch screen control off and keep chat and research.
 
-**Where the code is:** [`apps/muse-android`](../apps/muse-android). **Evidence:** [`README.md`](../apps/muse-android/README.md).
+**Where the code is:** [`apps/muse-android`](../apps/muse-android). **Evidence:** [`README.md`](../apps/muse-android/README.md), [`deep.md`](muse-android/deep.md).
 
 Chapters: [muse-android](muse-android/README.md).
 

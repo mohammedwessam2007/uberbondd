@@ -64,12 +64,14 @@ Compares geographic/licensure pathways with expiring source-authority evidence r
 
 _90 lines · nothing starts it yet · tested by life-altering-frontier-gap.test.mjs_
 
+Compares ways to live or work in another country. Each pathway carries evidence records that expire, so an old legal fact cannot pass as current. Nothing in the repository calls it except tests.
+
 - `GEOGRAPHIC_SOVEREIGNTY_ENGINE_VERSION` (line 3) = "uberbond.geographic-sovereignty-engine.v1". Geographic sovereignty engine. Time-sensitive legal/licensure facts expire instead of becoming silent permanent truth.
 - `SOURCE_AUTHORITY` (line 12) is a list: PRIMARY_AUTHORITY, INTERGOVERNMENTAL, PROFESSIONAL_BODY, SECONDARY.
-- `evidenceRecord(input, { now })` (line 14): _Answers:_ EVIDENCE_INVALID, EVIDENCE_STALE, EVIDENCE_CURRENT.
-- `pathway(input, opts)` (line 25): _Answers:_ PATHWAY_INVALID, MET, UNKNOWN, PATHWAY_EVIDENCE_INSUFFICIENT, PATHWAY_READY. _Reason codes and errors:_ id-and-destination-required.
-- `nextPathwayBlockers({ route })` (line 57): _Answers:_ MET, PATHWAY_BLOCKERS_READY.
-- `comparePathways({ pathways, weights })` (line 68): Compares pathways. _Answers:_ PATHWAYS_COMPARED.
+- `evidenceRecord(input, { now })` (line 14): Accepts one source (address, check date, authority class) and says whether it is current or stale against its maximum age (30 days by default). Refused without address, date and a known authority class. _Answers:_ EVIDENCE_INVALID, EVIDENCE_STALE, EVIDENCE_CURRENT.
+- `pathway(input, opts)` (line 25): Builds one route (destination, profession, requirements, six 0-to-1 scores). Its status is insufficient when there is no evidence or any record is stale. _Answers:_ PATHWAY_INVALID, MET, UNKNOWN, PATHWAY_EVIDENCE_INSUFFICIENT, PATHWAY_READY. _Reason codes and errors:_ id-and-destination-required.
+- `nextPathwayBlockers({ route })` (line 57): Lists the requirements that are not met but whose own dependencies are all met, so it shows what to do next and not everything that is missing. _Answers:_ MET, PATHWAY_BLOCKERS_READY.
+- `comparePathways({ pathways, weights })` (line 68): Ranks routes by a weighted mix of cost, time, career, language, stability and reversibility, then multiplies by 0.35 when evidence is missing or any record is stale. It states that it supports a decision and that official sources decide legal questions. _Answers:_ PATHWAYS_COMPARED.
 - Inner helpers: `text`, `list`, `clamp`, `envelope`.
 
 ## [`src/health-recommendation-boundary.mjs`](../../src/health-recommendation-boundary.mjs)
@@ -78,8 +80,10 @@ Compiles a boundary separating general health-supporting recommendations from pe
 
 _22 lines · runs from a command · tested by health-recommendation-boundary.test.mjs_
 
+A gate for health advice text, not a medical tool. It checks that the class, evidence, stated uncertainty and stated caution are present and never gives medical authority.
+
 - `HEALTH_RECOMMENDATION_BOUNDARY_VERSION` (line 3) = "uberbond.health-recommendation-boundary.v1".
-- `compileHealthRecommendationBoundary(input)` (line 9): Builds health recommendation boundary. _Answers:_ HEALTH_RECOMMENDATION_BLOCKED, PROFESSIONAL_REVIEW_REQUIRED, HEALTH_INFORMATION_BOUNDARY_READY. _Reason codes and errors:_ recognized-health-recommendation-class-required, health-evidence-required, health-uncertainty-must-be-stated, health-caution-must-be-stated.
+- `compileHealthRecommendationBoundary(input)` (line 9): Blocks a recommendation with no known class, no evidence, or no stated uncertainty and caution. Medical-decision and treatment classes are only marked as needing professional review; general information and wellness planning are marked ready. Every answer carries no medical, business or external authority. _Answers:_ HEALTH_RECOMMENDATION_BLOCKED, PROFESSIONAL_REVIEW_REQUIRED, HEALTH_INFORMATION_BOUNDARY_READY. _Reason codes and errors:_ recognized-health-recommendation-class-required, health-evidence-required, health-uncertainty-must-be-stated, health-caution-must-be-stated.
 - Inner helpers: `text`, `refs`, `envelope`.
 
 ## [`src/human-capability-genome.mjs`](../../src/human-capability-genome.mjs)
@@ -90,15 +94,17 @@ Human capability dependency graph with evidence-relative scores, goal-relative b
 
 _488 lines · runs in the server or worker · tested by human-capability-bottleneck-hostile.test.mjs, human-capability-genome.test.mjs_
 
+Skills as a dependency graph. A low score is never turned into a verdict about the person: it must say how it was assessed, and a "lasting limit" needs varied or long-term evidence.
+
 - `HUMAN_CAPABILITY_GENOME_VERSION` (line 3) = "uberbond.human-capability-genome.v1.2". Human capability as a dependency graph, and what growing it costs elsewhere. Low scores remain evidence-relative observations, never silent trait verdicts.
 - `ASSESSMENT_BASIS` (line 5) is a list: SINGLE_OBSERVATION, SELF_REPORT, REPEATED_OBSERVATION, VARIED_CONDITIONS, LONGITUDINAL.
 - `LOW_SCORE_EXPLANATIONS` (line 10) is a list: INSUFFICIENT_EXPOSURE, ENVIRONMENT_EFFECT, TEMPORARY_STATE, SKILL_GAP, DURABLE_LIMIT.
 - `CAPABILITY_TRAJECTORY` (line 15) is a list: STRENGTHENING, MAINTAINED, DELEGATED, ATROPHYING, ABANDONED_ON_PURPOSE.
 - `supportsDurableClaim(basis)` (line 36): In code: `ASSESSMENT_BASIS.indexOf(basis) >= ASSESSMENT_BASIS.indexOf('VARIED_CONDITIONS');`
-- `capabilityAtom(input)` (line 39): _Answers:_ CAPABILITY_RECORDED, CAPABILITY_INVALID, CAPABILITY_CLAIM_REFUSED. _Reason codes and errors:_ capability-name-required, assessment-basis-required, level-must-be-zero-to-one, durable-limit-requires-varied-or-longitudinal-evidence.
+- `capabilityAtom(input)` (line 39): Records one skill with a 0-to-1 level and a required basis (one observation, self-report, repeated, varied conditions, long-term). Refuses a "durable limit" explanation unless the basis is varied or long-term, and marks weaker records as provisional. _Answers:_ CAPABILITY_RECORDED, CAPABILITY_INVALID, CAPABILITY_CLAIM_REFUSED. _Reason codes and errors:_ capability-name-required, assessment-basis-required, level-must-be-zero-to-one, durable-limit-requires-varied-or-longitudinal-evidence.
 - `findBottleneck({ goal, capabilities, required })` (line 234): Find the goal-relative binding constraint. Simple string requirements retain the historical API. Structured contracts add substitutes, ANY_OF routes, ALL_OF joint prerequisites, goal thresholds, criticality and dependency traversal. Array order is never allowed to become causal evidence. _Answers:_ UNSATISFIED, JOINT_UNSATISFIED, BOTTLENECK_UNDERDETERMINED, BOTTLENECK_IDENTIFIED, ALTERNATIVE_SET_ABSENT, GOAL_THRESHOLD_DEFICIT, ROUTE_SATISFIED (+9 more). _Reason codes and errors:_ goal-required, required-capabilities-required, required-capability-contract-invalid.
-- `agencyDebt(capabilities)` (line 444): _Answers:_ AGENCY_DEBT_ASSESSED.
-- `growSkeleton({ future, required, capabilities })` (line 462): _Answers:_ SKELETON_HAS_GAPS, SKELETON_COMPLETE, SKELETON_INVALID. _Reason codes and errors:_ future-required.
+- `agencyDebt(capabilities)` (line 444): Counts skills that are fading, delegated or dropped on purpose; only the fading ones are counted as debt, because a deliberate choice is not a cost nobody priced. _Answers:_ AGENCY_DEBT_ASSESSED.
+- `growSkeleton({ future, required, capabilities })` (line 462): Lists the skills a future needs that are missing or below 0.5. It names gaps only and says it does not decide whether the future is worth growing toward. _Answers:_ SKELETON_HAS_GAPS, SKELETON_COMPLETE, SKELETON_INVALID. _Reason codes and errors:_ future-required.
 - Inner helpers: `text`, `fail`, `uniqueText`, `normalizeRequirement`, `rankClass`, `rankTuple`, `compareRank`, `sameRank`, `dependencyConstraints`, `routeSeverity`, `compareAlternativeRoutes`.
 
 ## [`src/legacy-institution-engine.mjs`](../../src/legacy-institution-engine.mjs)
@@ -109,10 +115,12 @@ Converts long-horizon intent into reversible institution specs, knowledge capita
 
 _36 lines · nothing starts it yet · tested by life-altering-frontier-gap.test.mjs_
 
+Three small record makers for long-term intent. They validate and tidy input and grant no authority. Only tests call them.
+
 - `LEGACY_INSTITUTION_ENGINE_VERSION` (line 3) = "uberbond.legacy-institution-engine.v1". Durable legacy and institution capital compiler. Converts long-horizon intent into reversible, evidenced institution specs without pretending software can create real-world legacy.
-- `knowledgeCapitalRecord(input)` (line 8): _Answers:_ KNOWLEDGE_CAPITAL_INVALID, KNOWLEDGE_CAPITAL_READY. _Reason codes and errors:_ id-and-title-required.
-- `institutionSpec(input)` (line 17): _Answers:_ INSTITUTION_SPEC_INVALID, INSTITUTION_SPEC_READY. _Reason codes and errors:_ mission-required.
-- `patronageCandidate({ candidate, missionNeeds })` (line 29): _Answers:_ PATRONAGE_INVALID, PATRONAGE_CANDIDATE_READY. _Reason codes and errors:_ candidate-id-required.
+- `knowledgeCapitalRecord(input)` (line 8): Makes a lesson record with sorted source references and a privacy label (private by default). Refused without id and title. _Answers:_ KNOWLEDGE_CAPITAL_INVALID, KNOWLEDGE_CAPITAL_READY. _Reason codes and errors:_ id-and-title-required.
+- `institutionSpec(input)` (line 17): Makes an institution specification with mission, years, rules that must hold and conditions for ending it. Refused without a mission. Governance defaults to founder review and it says it activates nothing. _Answers:_ INSTITUTION_SPEC_INVALID, INSTITUTION_SPEC_READY. _Reason codes and errors:_ mission-required.
+- `patronageCandidate({ candidate, missionNeeds })` (line 29): Measures how much of a mission's needs a candidate's strengths cover, as a share. It always requires owner approval. _Answers:_ PATRONAGE_INVALID, PATRONAGE_CANDIDATE_READY. _Reason codes and errors:_ candidate-id-required.
 - Inner helpers: `text`, `list`, `envelope`.
 
 ## [`src/life-autopoiesis.mjs`](../../src/life-autopoiesis.mjs)
@@ -167,24 +175,3 @@ _155 lines · runs in the server or worker · tested by life-decision-dimensions
 - `compareLifeOptions(options)` (line 83): Compares options without producing a total. Dominance is the only comparison that needs no exchange rate: A dominates B when it is at least as good everywhere both were scored and better somewhere. Everything else is a tradeoff, and a tradeoff is reported as one rather than resolved. _Answers:_ LIFE_OPTIONS_COMPARED, LIFE_COMPARISON_INVALID. _Reason codes and errors:_ at-least-two-options-required.
 - `goodhartRisk({ metric, standsFor, optimizedBy })` (line 137): Asks how optimizing a proxy could destroy the thing it stands for. Applied to the system's own preferred measures too, which is the only version that helps -- a Goodhart check that exempts the metrics you like is a way of feeling careful. _Answers:_ PROXY_DIVERGENCE_POSSIBLE, NO_DIVERGENCE_ROUTE_IDENTIFIED, GOODHART_CHECK_INVALID. _Reason codes and errors:_ metric-and-what-it-stands-for-required.
 - Inner helpers: `text`, `fail`, `better`.
-
-## [`src/life-knowledge-graph.mjs`](../../src/life-knowledge-graph.mjs)
-
-Provenance-carrying life graph edges with basis and freshness, weak-edge refusal, stored contradictions, content authentication and identity branches. **For:** Life Knowledge Graph store and queries.
-
-> A graph of a life, where every edge knows how it got there. The naive version of this is a knowledge graph, and the naive version is where personal systems go wrong quietly. An edge asserted from one anecdote looks identical to an edge established across a decade, and once both are in the graph every query treats them the same. The graph then produces confident structure over a person, most of which nobody checked. So provenance is not metadata here. An edge carries how it was established and how fresh that is, queries can refuse to traverse weak edges, and a contradiction is stored as a contradiction rather than resolved by whichever claim arrived second. The other half is provenance of th…
-
-_247 lines · runs in the server or worker · tested by life-knowledge-graph.test.mjs_
-
-- `LIFE_KNOWLEDGE_GRAPH_VERSION` (line 17) = "uberbond.life-knowledge-graph.v1". A graph of a life, where every edge knows how it got there. The naive version of this is a knowledge graph, and the naive version is where personal systems go wrong quietly. An edge asserted from one anecdote looks identical to an edge established across a decade, and once both are in the graph every query treats them the same. The graph then produces confident structure over a person, most of which nobody checked.…
-- `EDGE_KINDS` (line 20) is a list: CAUSES, ENABLES, PREVENTS, CONTRADICTS, SUPPORTS, REQUIRES, CHANGED_MOHAMED, REPEATEDLY_ATTRACTS, EXPANDS_FUTURES, CLOSES_FUTURES, RESONATES_WITH, MAY_EXPLAIN, TRANSFERS_CAPABILITY_TO, REMAINS_UNEXPLAINED. What an edge asserts.
-- `EDGE_BASIS` (line 27) is a list: SINGLE_ANECDOTE, INFERRED, SELF_REPORTED, REPEATED_OBSERVATION, LONGITUDINAL, DIRECTLY_MEASURED. How an edge was established, weakest first.
-- `CONTENT_ORIGINS` (line 33) is a list: PRIMARY_OBSERVATION, NAMED_HUMAN_SOURCE, PUBLISHED_RECORD, AGGREGATOR, UNATTRIBUTED, PLAUSIBLY_GENERATED. Where a claim about the world came from.
-- `traversable(edge)` (line 49): Whether an edge is strong enough to reason across.
-- `edge(input)` (line 58): One edge, refused without a stated basis. An edge with no basis is the one that does the damage: it enters the graph looking like every other edge and every later query inherits its confidence. _Answers:_ EDGE_RECORDED, EDGE_INVALID. _Reason codes and errors:_ from-and-to-required, valid-edge-kind-required, edge-basis-required.
-- `traverse({ edges, from, strictOnly, maxDepth })` (line 88): Walks the graph, optionally refusing weak edges. 'strictOnly' defaults on. A path that crossed one anecdote is an anecdote, however many well-established edges surround it, and the default that lets that through is the one nobody reviews. _Answers:_ TRAVERSED, TRAVERSAL_INVALID. _Reason codes and errors:_ start-node-required.
-- `contradictions(edges)` (line 131): Contradictions held open rather than resolved by arrival order. The default behaviour of most stores is last-write-wins, which silently makes recency the arbiter of truth about a person. Here both sides stay, and the stronger basis is reported without deleting the weaker claim. _Answers:_ CONTRADICTIONS_HELD_OPEN, NO_CONTRADICTIONS_FOUND.
-- `authenticate({ claim, origin, corroboratedBy, syntheticRisk })` (line 169): Whether a claim about the world can be traced to anything. Provenance is a sensory organ once generated content is everywhere: an unattributed claim and a primary observation read identically as text, and only the chain distinguishes them. _Answers:_ UNTRACEABLE, PROVENANCE_RECORDED, ORIGIN_MAY_BE_GENERATED, AUTHENTICATION_INVALID. _Reason codes and errors:_ claim-required.
-- `identityBranches(branches)` (line 198): Identities that coexist rather than collapsing into one label. Premature collapse is the same error as identity compression, one level up: a person is asked which of their lives is the real one long before anything has established that only one can be. _Answers:_ ACTIVE, BRANCHES_RECORDED.
-- `narrative({ story, claimedAsCausal, causalEvidence })` (line 227): A story about a life, kept apart from a causal claim about it. Both are valuable and they are not the same object. A meaningful narrative that gets treated as a mechanism produces confident predictions from a story somebody told themselves. _Answers:_ CAUSAL_CLAIM_WITH_EVIDENCE, NARRATIVE_HELD_AS_MEANING, NARRATIVE_INVALID, NARRATIVE_CAUSAL_CLAIM_REFUSED. _Reason codes and errors:_ story-required, causal-claim-requires-evidence-beyond-the-story.
-- Inner helpers: `text`, `fail`.

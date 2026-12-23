@@ -10,9 +10,11 @@ Address parsing and offline classification. Pure: no network, no clock.
 
 _64 lines · runs from a command · tested by definitive-email-verifier.test.mjs_
 
+Checks the shape of an email address and flags role names, free mail hosts, throw-away domains and common typos, without any network call.
+
 - `ROLE_LOCALS` (line 8) is a list: abuse, accounts, accounting, admin, administrator, billing, careers, contact, customerservice, enquiries, enquiry, finance, hello, help (+25 more).
 - `FREE_PROVIDERS` (line 9) is a list: gmail.com, googlemail.com, yahoo.com, yahoo.co.uk, yahoo.fr, yahoo.de, ymail.com, rocketmail.com, outlook.com, hotmail.com, hotmail.co.uk, hotmail.fr, live.com, msn.com (+23 more).
-- `loadDisposableDomains(file)` (line 20): Loads disposable domains. _Touches:_ files (reads).
+- `loadDisposableDomains(file)` (line 20): Reads the list of throw-away mail domains from disposable-domains.txt once and keeps it in memory. Lines that start with # are skipped. _Touches:_ files (reads).
 - `isDisposableDomain(domain, list)` (line 24): Tells whether it is disposable domain. In code: `const parts = String(domain).toLowerCase().split('.'); for (let i = 0; i < parts.length - 1; i += 1) if (list.has(parts.slice(i).join('.'))) return true; return false`
 - `parseAddress(raw)` (line 33): Returns { ok, reason, local, domain, normalized }. 'normalized' lower-cases the domain only: the local part is case-preserved because RFC 5321 leaves its case to the receiving host. Dedupe keys lower-case both (see dedupeKey). _Answers:_ CONTAINS_WHITESPACE, MISSING_AT_OR_PART, QUOTED_LOCAL_UNSUPPORTED, INVALID_LOCAL_PART, IP_LITERAL_UNSUPPORTED, INVALID_DOMAIN, INVALID_TLD (+1 more).
 - `dedupeKey(parsed)` (line 53): Removes duplicates from key.
@@ -24,15 +26,17 @@ Apify Store breakage observatory (experiment X2, pre-registered in.
 
 _127 lines · runs from a command · tested by apify-breakage-observatory.test.mjs_
 
+Counts how many paid tools exist in the public Apify Store and how many break often. Experiment X2 uses it to decide if a replacement tool could earn money.
+
 - `DEFINITIONS` (line 5) is a table: leader, substitute, h2aMinBrokenLeaders, h2bMaxAbsorbedShare, absorbingSubstituteUserRatio.
 - `titleTokens(title)` (line 15): In code: `new Set(String(title).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(t => t.length > 1 && !STOPWORDS.has(t)))`
-- `compactActor(item)` (line 19): _Gives back:_ id, title, categories, pricingModel, notice, users7, users30, users90, totalUsers (+8 more).
+- `compactActor(item)` (line 19): Keeps only the few fields of one store listing that the analysis needs, such as users and failed runs in the last 30 days. _Gives back:_ id, title, categories, pricingModel, notice, users7, users30, users90, totalUsers (+8 more).
 - `failShare(actor)` (line 43): In code: `actor.runs30 > 0 ? (actor.failed30 + actor.timedOut30) / actor.runs30 : null`
 - `dedupeActors(actors)` (line 47): Removes duplicates from actors. In code: `const byId = new Map(); for (const actor of actors) if (!byId.has(actor.id)) byId.set(actor.id, actor); return [...byId.values()]`
 - `STORE_OFFSET_CAP` (line 55) = 15_000.
 - `completeness(partitions, defs)` (line 60): Amendment X2-A1: a partition that reached the offset cap is complete for this experiment only if its last page has no Actor at the substitute floor. partitions: [{ name, reachedCap, lastPageMaxUsers30 }] _Gives back:_ complete, floor, failingPartitions.
 - `enumerationCompleteness(partitions, { minCalibrationTotal, tolerance })` (line 70): Amendment X2-A2: completeness by direct enumeration. The Store reports items it never returns, so the attainable coverage is calibrated on categories that were fully enumerated (never reached the cap). partitions: [{ name, reachedCap, reportedTotal, distinct }] _Gives back:_ complete, visibleFraction, needed, coverage, failingPartitions.
-- `analyzeStore(actors, defs, { complete })` (line 82): _Answers:_ INCOMPLETE_NOT_SCORED, KILL_H2A_BREAKAGE_NOT_MATERIAL, KILL_H2B_SUBSTITUTES_ABSORB, CONTINUE_BUILD_CANDIDATES.
+- `analyzeStore(actors, defs, { complete })` (line 82): Finds "leaders" (many users, many runs, high failure share) and healthy substitutes, then applies the stop rules. It refuses to score if the listing was not complete. _Answers:_ INCOMPLETE_NOT_SCORED, KILL_H2A_BREAKAGE_NOT_MATERIAL, KILL_H2B_SUBSTITUTES_ABSORB, CONTINUE_BUILD_CANDIDATES.
 - Inner helpers: `round`.
 
 ## [`src/auditor-change-hindcast.mjs`](../../src/auditor-change-hindcast.mjs)
@@ -41,10 +45,12 @@ Successor S1: can public FAC fields predict an auditor change a year ahead?
 
 _93 lines · runs from a command · tested by auditor-change-hindcast.test.mjs_
 
+Experiment S1. Tests on old filings whether a change of auditor predicts that a charity files again. Stops the idea if the model barely beats the base rate.
+
 - `buildAuditorChangeRows(rows)` (line 17): rows: FAC general rows with auditee_uei, audit_year, auditor_ein, entity_type, total_amount_expended, is_going_concern_included, is_internal_control_material_weakness_disclosed, is_low_risk_auditee, auditee_state, auditor_state. Later rows for the same UEI-year win. _Uses:_ PLACEHOLDER_UEIS.
 - `isTrain(uei)` (line 51): Tells whether it is train. In code: `parseInt(crypto.createHash('sha256').update(uei).digest('hex')[0], 16) % 2 === 0;`
-- `fitBackoff(train)` (line 59): _Gives back:_ base, predict.
-- `evaluate(test, model, { minSkill, minLift })` (line 77): _Answers:_ KILL, CONTINUE.
+- `fitBackoff(train)` (line 59): Learns the filing rate for groups of organisations. It uses the most detailed group that has at least 30 cases and falls back to coarser groups. _Gives back:_ base, predict.
+- `evaluate(test, model, { minSkill, minLift })` (line 77): Splits organisations into training and test halves, scores the test half, and reports Brier skill and top-decile lift. Decision is CONTINUE only if skill is at least 0.05 and lift at least 2. _Answers:_ KILL, CONTINUE.
 - Inner helpers: `validEin`, `yes`, `portfolioBucket`, `expendedBucket`.
 
 ## [`src/declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs)
@@ -53,10 +59,12 @@ Buyer-declared phone truth for a buyer-nominated inquiry-path check.
 
 _149 lines · runs from a command · tested by declared-number-reconciliation.test.mjs_
 
-- `normalizeDeclaration(entries)` (line 13): Cleans and checks declaration. _Gives back:_ numbers, rejected. _Uses:_ normalizeTelHref.
-- `reconcileDeclaredNumbers({ pages, declared })` (line 27): Reconciles declared numbers. _Answers:_ NEEDS_CONFIRMATION, VERIFIED_AGAINST_DECLARATION, NOT_OBSERVABLE, STATIC_HTML_READABLE, DIALS_UNDECLARED_NUMBER, SHOWS_UNDECLARED_NUMBER, SCHEMA_UNDECLARED_NUMBER (+1 more). _Reason codes and errors:_ declaration must contain at least one valid North American number. _Uses:_ formatNanp.
+Compares the phone numbers a business says it owns with the numbers its site actually dials. It belongs to the inquiry product, not to a money hunt.
+
+- `normalizeDeclaration(entries)` (line 13): Cleans the list of numbers the buyer declared, keeps valid North American numbers, and throws if none is valid. _Gives back:_ numbers, rejected. _Uses:_ normalizeTelHref.
+- `reconcileDeclaredNumbers({ pages, declared })` (line 27): Checks each call link, schema phone and printed number against the declared list. A call link that dials an undeclared number is a finding, or needs confirmation if call tracking is present. _Answers:_ NEEDS_CONFIRMATION, VERIFIED_AGAINST_DECLARATION, NOT_OBSERVABLE, STATIC_HTML_READABLE, DIALS_UNDECLARED_NUMBER, SHOWS_UNDECLARED_NUMBER, SCHEMA_UNDECLARED_NUMBER (+1 more). _Reason codes and errors:_ declaration must contain at least one valid North American number. _Uses:_ formatNanp.
 - `PATH_DEFECT_CODES` (line 117) is a list: TEL_LINK_MALFORMED, FORM_SUBMITS_TO_NONEXISTENT_HOST, PHONE_SHOWN_BUT_NOT_TAPPABLE, STRUCTURED_DATA_UNPARSEABLE. Standard-check findings that stay meaningful next to a declaration. Phone comparisons are superseded by the declaration; the rest are path defects.
-- `renderDeclaredNumberReport(result, { site, checkedAt, label, pathDefects })` (line 119): Renders declared number report. _Answers:_ NOT_OBSERVABLE, VERIFIED_AGAINST_DECLARATION.
+- `renderDeclaredNumberReport(result, { site, checkedAt, label, pathDefects })` (line 119): Writes the findings as plain text for a person to read. _Answers:_ NOT_OBSERVABLE, VERIFIED_AGAINST_DECLARATION.
 - Inner helpers: `clip`, `ev`, `esc`.
 
 ## [`actors/definitive-email-verifier/src/dns.mjs`](../../actors/definitive-email-verifier/src/dns.mjs)
@@ -67,8 +75,10 @@ Mail-routing lookup with two independent witnesses.
 
 _104 lines · runs from a command · tested by definitive-email-verifier.test.mjs_
 
+Finds where a domain receives mail, using more than one DNS resolver so that one wrong answer cannot become a paid verdict.
+
 - `MAIL_STATUS` (line 11) is a table: MX, IMPLICIT_A, NULL_MX, NO_MAIL, NXDOMAIN, DNS_ERROR.
-- `nativeResolver({ dns, timeoutMs })` (line 23): _Gives back:_ status, hosts, via.
+- `nativeResolver({ dns, timeoutMs })` (line 23): Asks the machine's own DNS for mail servers, then for an address record as a fallback. It returns a status such as MX, no such domain, or a DNS error. _Gives back:_ status, hosts, via.
 - `dohResolver({ endpoint, name, fetchImpl, timeoutMs })` (line 49): RFC 8484 JSON form, as served by dns.google and cloudflare-dns.com. _Gives back:_ status, hosts, via, error. _Touches:_ the network.
 - `trustedResolvers(candidates, canary)` (line 80): Keeps only resolvers that correctly answer a domain known to have MX records.
 - `witnessedMailLookup(resolvers)` (line 86): Positive answers need one trusted witness; negatives need two that agree. _Gives back:_ status, hosts, error, witnesses. _Reason codes and errors:_ NO_TRUSTED_DNS_RESOLVER.
@@ -96,7 +106,9 @@ Delivery and billing rules, kept apart from the Apify SDK so they can be tested.
 
 _33 lines · runs from a command · tested by definitive-email-verifier.test.mjs_
 
-- `runVerificationSale({ rows, verifyOptions, pushCharged, pushFree, verify })` (line 11): Runs verification sale. _Gives back:_ summary.
+Decides what is charged and what is free. Only results the network proved are charged, and work stops at the buyer's spending limit.
+
+- `runVerificationSale({ rows, verifyOptions, pushCharged, pushFree, verify })` (line 11): Runs the check for every row. A proven result is sent as a charged event, anything else is sent free. If the spending limit is reached, it stops and counts the unprocessed rows. _Gives back:_ summary.
 - `extractEmails(item, field)` (line 28): Reads a (possibly nested) field such as "email" or "contact.email"; arrays are flattened.
 - Inner helpers: `STOP`.
 
@@ -108,15 +120,17 @@ Forecasts US entities likely to cross the $1M Single Audit threshold from USAspe
 
 _169 lines · runs from a command · tested by single-audit-forecast-ledger.test.mjs_
 
+A tamper-evident list of dated forecasts that a charity will pass the federal audit spending threshold, with scoring only after the outcome is known.
+
 - `SINGLE_AUDIT_FORECAST_VERSION` (line 20) = "uberbond.single-audit-forecast-ledger-1.0.0".
 - `SINGLE_AUDIT_THRESHOLD_USD` (line 21) = 1_000_000.
 - `estimateFiscalYearExpenditure(awards, { fyStart, fyEnd, asOf })` (line 31): Expected federal expenditure inside [fyStart, fyEnd] for one recipient. Assumption (stated, to be graded by the ledger): each award's outlays are spread evenly over its period of performance, and the not-yet-outlaid obligation is spent evenly over the remaining period from 'asOf'. _Gives back:_ expectedUsd, awardsCounted.
 - `crossingProbability(expectedUsd, { thresholdUsd, sigma })` (line 51): P(expenditure >= threshold) under log-normal estimation error with dispersion sigma. _Uses:_ normalCdf.
 - `groupByRecipient(rows)` (line 57): Group award rows by recipient UEI.
 - `LIKELY_PARENT_COVERED` (line 79) is worked out when the module loads. Turn recipients into forecasts. Only entities with no FAC filing under their own UEI are forecast as "new obligation" candidates; filers are recorded as already-known so the ledger shows what was excluded and why. facFilers: Set of UEIs with any FAC report. Public bodies and university affiliates are almost always audited inside a parent report (statewide or university-system Single Audit) under another UEI. Falsifi…
-- `compileForecasts({ recipients, facFilers, fiscalYear, asOf, state, minProbability, sigma, bandMinUsd, bandMaxUsd })` (line 81): Builds forecasts. _Answers:_ ALREADY_IN_FAC_OWN_OR_ADDITIONAL_UEI, LIKELY_COVERED_BY_PARENT_AUDIT, OUTSIDE_NEAR_THRESHOLD_BAND, BELOW_MIN_PROBABILITY.
+- `compileForecasts({ recipients, facFilers, fiscalYear, asOf, state, minProbability, sigma, bandMinUsd, bandMaxUsd })` (line 81): Turns award data into one forecast per organisation. It drops organisations that already filed and ones likely covered by a parent's audit, and keeps probabilities of 0.2 or more. _Answers:_ ALREADY_IN_FAC_OWN_OR_ADDITIONAL_UEI, LIKELY_COVERED_BY_PARENT_AUDIT, OUTSIDE_NEAR_THRESHOLD_BAND, BELOW_MIN_PROBABILITY.
 - `appendForecasts(chain, forecasts)` (line 112): Append forecasts to a hash chain; resolved later, never edited.
-- `resolveForecast(chain, { forecastId, outcome, evidence, resolvedAt })` (line 122): Works out forecast. _Answers:_ YES. _Reason codes and errors:_ unknown forecast, already resolved, a NO resolution must wait for the filing window to close, outcome YES|NO with evidence required.
+- `resolveForecast(chain, { forecastId, outcome, evidence, resolvedAt })` (line 122): Records the real outcome. A NO answer is refused until the filing window has closed, so a late filer cannot be scored as a miss. _Answers:_ YES. _Reason codes and errors:_ unknown forecast, already resolved, a NO resolution must wait for the filing window to close, outcome YES|NO with evidence required.
 - `ledgerScore(chain, { asOf })` (line 139): Track record over matured forecasts only (resolvesAfter <= asOf). Early YES resolutions are recorded but not scored, because NO cannot resolve early: scoring them would select for hits. If any matured forecast is unresolved, the record is INCOMPLETE and no hit rate or Brier score is reported, so leaving the misses unresolved cannot make the record look better. _Answers:_ NO_MATURED_FORECASTS, YES, INCOMPLETE_OVERDUE_FORECASTS_UNRESOLVED.
 - Inner helpers: `sha256`.
 
@@ -126,15 +140,17 @@ Single Audit radar hindcast (experiment X1, pre-registered in.
 
 _178 lines · runs from a command · tested by single-audit-hindcast.test.mjs_
 
+Experiment X1. Replays fiscal year 2023 to see if the radar would have found real new audit filers.
+
 - `PRE_2024_THRESHOLD_USD` (line 9) = 750_000.
 - `PLACEHOLDER_UEIS` (line 13) is a list: GSA_MIGRATION, XXXXXXXXXXXX. FAC rows migrated from the Census clearinghouse carry these instead of a real UEI (every 2016-2021 row is GSA_MIGRATION), so they identify nothing.
 - `csvRecords(chunks)` (line 16): Streaming RFC 4180 reader: yields each record as an array of strings.
-- `csvObjects(chunks, columns)` (line 44): _Reason codes and errors:_ csv column missing:.
+- `csvObjects(chunks, columns)` (line 44): Reads a large CSV file as a stream and returns rows as objects, keeping only the columns asked for. _Reason codes and errors:_ csv column missing:.
 - `normalizeEntityName(name)` (line 64): Cleans and checks entity name. In code: `String(name).toUpperCase().replace(/&/g, ' AND ').replace(/[^A-Z0-9 ]+/g, ' ') .split(/\s+/).filter(word => word && !NAME_NOISE.has(word)).join(' ')`
 - `nameStateKey(name, state)` (line 69): Name state key (one long line, pure calculation).
 - `buildFacIndex(generalRows, additionalRows)` (line 73): general rows: { report_id, auditee_uei, audit_year, auditee_name, auditee_state, auditor_firm_name, fac_accepted_date } additional rows: { report_id, additional_uei } _Gives back:_ reports, byUei, byNameState.
 - `runHindcast({ recipients, index, thresholdUsd, forecastDate, historyYears, primaryOutcomeYears, strictOutcomeYears, laterYears, coreCapUsd })` (line 96): recipients: [{ uei, name, state, amount }] with amount = FY direct obligations. _Answers:_ FILED_PRIMARY, FILED_LATER_ONLY, NEVER_FILED.
-- `summarizeHindcast(flagged, { states, killPrecision, thinYieldMedian })` (line 120): Sums up hindcast. _Answers:_ FILED_PRIMARY, FILED_LATER_ONLY, NEVER_FILED, KILL, PRECISE_BUT_THIN, CONTINUE.
+- `summarizeHindcast(flagged, { states, killPrecision, thinYieldMedian })` (line 120): Counts how many flagged organisations really filed. It decides KILL if core precision is below 0.35, and PRECISE_BUT_THIN if the median yield per state is below 5. _Answers:_ FILED_PRIMARY, FILED_LATER_ONLY, NEVER_FILED, KILL, PRECISE_BUT_THIN, CONTINUE.
 - `facMarketFacts(generalRows, additionalUeis, { years })` (line 141): Descriptive market facts from FAC alone. general rows as in buildFacIndex.
 - Inner helpers: `matchingReports`, `ratio`.
 
@@ -156,9 +172,11 @@ PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money 
 
 _52 lines · nothing starts it yet · tested by swarm-admission-gate.test.mjs_
 
+Checks the paperwork of the 20-worker swarm. It can only hold admission, never grant it.
+
 - `SWARM_ID_PREFIX` (line 2) = "A". PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt.
-- `validateSwarmManifest(manifest)` (line 7): Checks swarm manifest. _Answers:_ REQUIRE_EXACTLY_20_AGENTS, DUPLICATE_OR_MISSING_AGENT_ID, INCOMPLETE_AGENT_SPEC, WORKTREE_OR_BRANCH_COLLISION, MANIFEST_VALID.
-- `evaluateSwarmAdmission({ manifest, receipts, redTeamVerdict, operatorApproval, observedAt })` (line 33): Judges swarm admission. _Answers:_ HOLD_INVALID_MANIFEST, HOLD_ADMISSION, LOCAL_SCHEMA_ADMISSION_NOT_LIVE_CI_OR_BANK_PROOF, NOT_EVIDENCED_BY_SWARM_ADMISSION.
+- `validateSwarmManifest(manifest)` (line 7): Checks that the manifest lists exactly 20 distinct workers with branches and files. _Answers:_ REQUIRE_EXACTLY_20_AGENTS, DUPLICATE_OR_MISSING_AGENT_ID, INCOMPLETE_AGENT_SPEC, WORKTREE_OR_BRANCH_COLLISION, MANIFEST_VALID.
+- `evaluateSwarmAdmission({ manifest, receipts, redTeamVerdict, operatorApproval, observedAt })` (line 33): Checks each worker's receipt. Its result always ends as HOLD_ADMISSION with zero admitted, because outside test and review proof is marked as not verified. _Answers:_ HOLD_INVALID_MANIFEST, HOLD_ADMISSION, LOCAL_SCHEMA_ADMISSION_NOT_LIVE_CI_OR_BANK_PROOF, NOT_EVIDENCED_BY_SWARM_ADMISSION.
 - Inner helpers: `workerCheck`.
 
 ## [`actors/definitive-email-verifier/src/verify.mjs`](../../actors/definitive-email-verifier/src/verify.mjs)
@@ -167,10 +185,12 @@ Turns DNS and SMTP observations into one record per address.
 
 _102 lines · runs from a command · tested by definitive-email-verifier.test.mjs_
 
+Turns DNS and mail-server answers into one record per address. Only three facts are billable: mailbox confirmed, mailbox rejected, domain cannot receive mail.
+
 - `VERIFIER_VERSION` (line 14) = "definitive-email-verifier/1.0.0".
 - `BILLABLE` (line 15) is a list: MAILBOX_CONFIRMED, MAILBOX_REJECTED, DOMAIN_CANNOT_RECEIVE.
 - `verifyRows(rows, { lookupMail, smtpAvailable, probe, heloName, mailFrom, smtpPort, timeoutMs, domainConcurrency, batchSize, maxHosts, now, onRecord })` (line 31): rows: [{ email }]. Returns records in input order. Duplicates point at the first occurrence. _Answers:_ INVALID_SYNTAX, DOMAIN_CANNOT_RECEIVE, DNS_UNRESOLVED, DNS_ERROR, SMTP_UNAVAILABLE, SMTP_NO_ANSWER, NO_REPLY (+5 more). _Uses:_ classifyOffline, dedupeKey, parseAddress, MAIL_STATUS, RCPT.
-- `summarize(records)` (line 88): _Gives back:_ verifier, rowsIn, rowsProcessed, uniqueAddresses, duplicates, deliverable, undeliverable, risky, unknown (+5 more).
+- `summarize(records)` (line 88): Counts the records by status and by reason, and gives percentages of the unique addresses. It adds a note that unknown and risky are not predictions of a bounce. _Gives back:_ verifier, rowsIn, rowsProcessed, uniqueAddresses, duplicates, deliverable, undeliverable, risky, unknown (+5 more).
 - Inner helpers: `smtpEvidence`, `randomLocal`, `record`.
 
 ## [`scripts/apify-breakage-observatory.mjs`](../../scripts/apify-breakage-observatory.mjs)
@@ -188,6 +208,8 @@ Apify Store demand observatory. Reads the public, keyless Store listing and.
 
 _140 lines · runs from a command · tested by apify-store-observatory.test.mjs_
 
+Plan-only by default. With --execute it reads the public Apify Store and writes a receipt of niche statistics.
+
 - `OBSERVATORY_SCHEMA` (line 15) = "uberbond.apify-store-observatory.v1".
 - `NICHE_SEARCH` (line 20) is a table: email verification, contact or email from website, lead lists (Apollo-style), google maps, screenshot, phone validation, company enrichment, ai search visibility, sales triggers and intent, dns, whois, domain, tech stack detection, seo or site audit, url status and broken links, government contracts and grants. Each niche: a title pattern, plus the store search term that finds its full population. Niche rates must be computed over the full search population: the popular-sample listing omits the many young Actors with no users, which inflates entrant rates (2026-11-15: email verification measured 12.5% on the sample, 2.7% on full search).
 - `NICHES` (line 26) is a table: email verification, contact or email from website, lead lists (Apollo-style), google maps, screenshot, phone validation, company enrichment, ai search visibility, sales triggers and intent, dns, whois, domain, tech stack detection, seo or site audit, url status and broken links, government contracts and grants.
@@ -195,7 +217,7 @@ _140 lines · runs from a command · tested by apify-store-observatory.test.mjs_
 - `normalizeItem(i)` (line 65): Cleans and checks item.
 - `harvestSearch(term, { fetchImpl, pageSize, maxPages, pauseMs })` (line 68): Every Actor the store search returns for one term (complete population for that term). _Answers:_ RATE_LIMITED_NO_BLIND_RETRY, EMPTY_PAGE, PAGE_CEILING. _Touches:_ the network.
 - `analyzeNichePopulations(populations, { niches })` (line 84): Entrant traction over the full search population of each niche. A niche is only reported when its search completed; otherwise the rate would be biased. _Answers:_ UPPER_BOUND, NOT_MEASURED.
-- `harvest({ fetchImpl, pageSize, maxPages, pauseMs })` (line 98): _Answers:_ RATE_LIMITED_NO_BLIND_RETRY, EMPTY_PAGE, PAGE_CEILING. _Touches:_ the network.
+- `harvest({ fetchImpl, pageSize, maxPages, pauseMs })` (line 98): Pages through the store listing sorted by popularity, pausing between calls. It stops at once on a 403 or 429 and reports partial progress instead of retrying. _Answers:_ RATE_LIMITED_NO_BLIND_RETRY, EMPTY_PAGE, PAGE_CEILING. _Touches:_ the network.
 
 ## [`scripts/auditor-change-hindcast.mjs`](../../scripts/auditor-change-hindcast.mjs)
 
@@ -232,8 +254,10 @@ Durably restore 20 independent Wealth Swarm source lanes; NOT 20 live AI session
 
 _62 lines_
 
-- `run(*v, cwd, check)` (line 14): run
-- `g(*v, check)` (line 19): g
+Recreates one git working folder per swarm worker and, only with flags, commits a profile file and pushes the worker branch.
+
+- `run(*v, cwd, check)` (line 14): Runs one command with a time limit and returns its output. It raises an error on failure unless told not to.
+- `g(*v, check)` (line 19): Runs a git command inside the repository.
 
 ## [`scripts/swarm-sync-remote-20261024.py`](../../scripts/swarm-sync-remote-20261024.py)
 
@@ -241,8 +265,10 @@ Safely align restored local worktrees to remote isolated startup branches.
 
 _48 lines_
 
-- `run(*v, cwd, check)` (line 9): run
-- `g(*v, check)` (line 14): g
+Aligns the local worker folders with their remote branches. It never rewrites a remote.
+
+- `run(*v, cwd, check)` (line 9): Runs one command with a time limit and returns its output or nothing.
+- `g(*v, check)` (line 14): Runs a git command inside the repository.
 
 ## [`scripts/wealth-swarm-recover-20261024.py`](../../scripts/wealth-swarm-recover-20261024.py)
 
@@ -250,11 +276,13 @@ Recover the 20-lane UberBond Wealth Swarm on its ORIGINAL Codespace.
 
 _188 lines_
 
-- `cmd(*argv, cwd, required)` (line 15): cmd
-- `git(*args, required)` (line 22): git
-- `remote_head(a)` (line 38): remote head
+Audits the 20 worker folders and, only with --resume, starts at most two Copilot processes at a time after a model access check.
+
+- `cmd(*argv, cwd, required)` (line 15): Runs a command with a 90 second limit and returns its output.
+- `git(*args, required)` (line 22): Runs a git command in the main repository.
+- `remote_head(a)` (line 38): Returns the commit id of a worker's remote branch, or nothing.
 - `has_receipt(a)` (line 42): Tells whether it has receipt.
-- `witnessed(a)` (line 47): witnessed
-- `save()` (line 50): save
-- `copilot_env()` (line 85): copilot env
-- `prepare(a)` (line 121): prepare
+- `witnessed(a)` (line 47): True if the worker has a final receipt in its folder or a known remote receipt.
+- `save()` (line 50): Writes the status file with the time, the limit of two parallel workers and zero money cleared.
+- `copilot_env()` (line 85): Builds the environment for the model process. In OAuth mode it removes the automatic tokens so a separately approved login is used.
+- `prepare(a)` (line 121): Makes sure the worker folder exists on its own branch and has its agent profile file, and refuses a folder on another branch.

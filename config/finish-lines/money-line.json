@@ -4,11 +4,12 @@
   "rank": 2,
   "state": "now",
   "finish": "One stranger pays through Contra and accepts the delivered report.",
-  "today": "The full chain is connected and tested without sending: crawl, second probe, eligibility, send gates, reply handling, opt-out, payment step. Since the defect engine was joined, nothing has been sent. Earlier, three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.",
+  "today": "The parts exist and are tested without sending, but the chain cannot send a real campaign yet: bought mailboxes are always refused (their limit reads as zero), the first phase refuses ordinary cold contacts, the only path that sent has one fixed recipient, and no setting turns the defect engine on. Three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.",
   "evidence": [
     "docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md",
     "docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md",
-    "tests/pipeline-verified-defect-e2e.test.mjs"
+    "tests/pipeline-verified-defect-e2e.test.mjs",
+    "book/outreach/deep.md"
   ],
   "kill": "Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.",
   "programs": [
@@ -105,7 +106,8 @@
       "do": "Recheck Winnr mailbox health and warm-up.",
       "who": "agent",
       "after": [
-        "m6"
+        "m6",
+        "m11"
       ]
     },
     {
@@ -119,6 +121,11 @@
         "m9"
       ],
       "needs": "outreach"
+    },
+    {
+      "id": "m11",
+      "do": "Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.",
+      "who": "agent"
     }
   ]
 }

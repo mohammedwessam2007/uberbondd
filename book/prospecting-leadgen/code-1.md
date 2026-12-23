@@ -12,12 +12,14 @@ Free UK Companies House API adapter with fixed host, request budget under rate l
 
 _193 lines · runs in the server or worker · tested by companies-house-adapter.test.mjs, green-lane-static-invariants.test.mjs_
 
+The only register wired in: UK Companies House, which needs a free key.
+
 - `COMPANIES_HOUSE_REGISTRY_ID` (line 24) = "UK_COMPANIES_HOUSE".
 - `COMPANIES_HOUSE_BASE_URL` (line 25) = "https://api.company-information.service.gov.uk".
 - `COMPANIES_HOUSE_RATE_LIMIT` (line 26) is a table: published, windowMs, budget.
 - `COMPANIES_HOUSE_FORM_CLASSES` (line 35) is a table: ltd, plc, llp, private-limited-guarant-nsc, private-limited-guarant-nsc-limited-exemption, private-unlimited, private-unlimited-nsc, old-public-company, european-public-limited-liability-company-se, scottish-partnership, charitable-incorporated-organisation, scottish-charitable-incorporated-organisation, royal-charter, industrial-and-provident-society (+3 more). Companies House 'type' values mapped to PECR subscriber classes by UberBond's conservative policy. Anything not listed is AMBIGUOUS: the router must never assume every legal form belongs in the same policy class.
 - `COMPANIES_HOUSE_ACTIVE_STATUSES` (line 61) is a list: active. Statuses meaning the entity currently exists and trades as a registered body.
-- `createCompaniesHouseAdapter({ apiKey, fetchImpl, cache, rateLimiter, baseUrl, timeoutMs, now })` (line 96): Creates companies house adapter. _Gives back:_ evidence. _Reason codes and errors:_ companies-house-base-url-must-be-https, local-request-budget-exhausted, registry-http-429, registry-credential-rejected, registry-http-404, registry-response-not-json, registry-request-failed (+6 more). _Uses:_ normalizeCompanyName, registryResult, REGISTRY_STATUS. _Touches:_ the network.
+- `createCompaniesHouseAdapter({ apiKey, fetchImpl, cache, rateLimiter, baseUrl, timeoutMs, now })` (line 96): Searches or looks up a UK company. It keeps under 550 requests per 5 minutes, never follows redirects, and returns CREDENTIAL_MISSING without a key. Only final answers are cached. _Gives back:_ evidence. _Reason codes and errors:_ companies-house-base-url-must-be-https, local-request-budget-exhausted, registry-http-429, registry-credential-rejected, registry-http-404, registry-response-not-json, registry-request-failed (+6 more). _Uses:_ normalizeCompanyName, registryResult, REGISTRY_STATUS. _Touches:_ the network.
 - Inner helpers: `clean`, `sha256`, `validateProfile`, `validateSearchItems`.
 
 ## [`src/company-registry-adapter.mjs`](../../src/company-registry-adapter.mjs)
@@ -28,12 +30,14 @@ Provider-neutral public company registry contract requiring zero-cost adapters, 
 
 _171 lines · runs in the server or worker · tested by companies-house-adapter.test.mjs, green-lane-static-invariants.test.mjs, prospect-preflight-global-route.test.mjs_
 
+A common shape for official company registers, with a cache and a request limiter.
+
 - `REGISTRY_ADAPTER_VERSION` (line 29) = "uberbond.company-registry-adapter.v1".
 - `REGISTRY_STATUS` (line 31) is a table: FOUND, AMBIGUOUS, NOT_FOUND, UNAVAILABLE, RATE_LIMITED, CREDENTIAL_MISSING, NO_ADAPTER, INVALID_REQUEST, INVALID_RESPONSE.
 - `normalizeCompanyName(value)` (line 57): Normalize a legal name for reconciliation. Legal-form words and punctuation are removed; what remains must be EQUAL, never "similar".
 - `createRegistryResultCache({ ttlMs, maxEntries, now })` (line 70): In-memory TTL cache whose entries are digest-checked on every read. _Gives back:_ get, set, size.
 - `createRateLimiter({ max, windowMs, now })` (line 99): Sliding-window request budget so an adapter never exceeds a registry's published limit. _Gives back:_ tryAcquire, remaining.
-- `registryResult({ registryId, jurisdiction, status, query, candidates, record, evidence, reasons })` (line 116): _Gives back:_ version, registryId, jurisdiction, status, query, candidates, record, evidence, reasons (+4 more).
+- `registryResult({ registryId, jurisdiction, status, query, candidates, record, evidence, reasons })` (line 116): Builds one standard answer with status, the matched record, evidence and zero external effects. _Gives back:_ version, registryId, jurisdiction, status, query, candidates, record, evidence, reasons (+4 more).
 - `createRegistryAdapterRegistry(adapters)` (line 135): Registry of adapters keyed by jurisdiction. Refuses anything that is not zero-cost. _Reason codes and errors:_ adapter-contract-incomplete, paid-registry-dependency-refused.
 - `resolveCompanyViaRegistry({ registry, jurisdiction, name, companyNumber })` (line 157): Resolve an entity through the adapter for its jurisdiction. Always returns a typed result; a missing adapter is NO_ADAPTER (the jurisdiction's legal form stays unverified), and an adapter that throws is UNAVAILABLE. _Reason codes and errors:_ adapter-returned-untyped-result, adapter-threw.
 - Inner helpers: `clean`, `sha256`, `zeroLedger`, `iso2`.
@@ -61,8 +65,10 @@ Seals adapter verification results and checks contact verification is from owned
 
 _24 lines · runs in the server or worker · tested by revenue-singularity-evidence-bridge.test.mjs, uberreach-control-plane.test.mjs, uberreach-missing-layers.test.mjs_
 
+Decides which email check results the system will believe.
+
 - `sealAdapterVerification(receipt, key)` (line 8): Seals adapter verification. In code: `key?.length >= 16 ? {...receipt,receiptSignature:signature(receipt,key)} : receipt`
-- `isTrustedContactVerification(receipt, key)` (line 11): Tells whether it is trusted contact verification. _Answers:_ VALID. _Touches:_ files (reads).
+- `isTrustedContactVerification(receipt, key)` (line 11): Trusts a Hunter result only if its signature, made with the admin token, matches. Trusts a ClearBounce result only if it is identical to one saved observation file in artifacts/outreach and a screenshot file exists. Everything else is not trusted. _Answers:_ VALID. _Touches:_ files (reads).
 - Inner helpers: `payload`, `signature`.
 
 ## [`src/contacts.mjs`](../../src/contacts.mjs)
@@ -71,7 +77,9 @@ Discovers contacts and verifies email using trusted verification and prospect ev
 
 _55 lines · runs in the server or worker · tested by contacts.test.mjs_
 
-- `discoverContacts(prospect, crawl, hunterKey)` (line 19): _Gives back:_ domain, candidates, selected. _Reason codes and errors:_ Hunter. _Uses:_ isEmail, normalizeDomain.
+Chooses which email address to use for a prospect, from addresses found on the crawled site and optionally from Hunter.
+
+- `discoverContacts(prospect, crawl, hunterKey)` (line 19): Keeps only addresses on the prospect's own domain that appeared on its pages. It adds Hunter results when a key is given. It ranks general inboxes (info, contact and similar) at 35 and others at 60, adds 25 for an owner-type job title, and sets system names such as noreply, privacy, abuse and webmaster to 0. _Gives back:_ domain, candidates, selected. _Reason codes and errors:_ Hunter. _Uses:_ isEmail, normalizeDomain.
 - `verifyEmail(email, hunterKey)` (line 45): Checks email. _Answers:_ VALID, CATCH_ALL, LICENSED_PROVIDER. _Reason codes and errors:_ Hunter. _Uses:_ isEmail, sealAdapterVerification, normalizeContactVerification.
 - Inner helpers: `rank`, `hunter`.
 
@@ -83,11 +91,13 @@ Verifies recipient is an active corporate body from registry plus site claims, f
 
 _169 lines · runs in the server or worker · tested by corporate-legal-form-verifier.test.mjs_
 
+Decides whether a recipient is a verified company, which matters for UK rules.
+
 - `LEGAL_FORM_VERIFIER_VERSION` (line 27) = "uberbond.corporate-legal-form-verifier.v1".
 - `REGISTRY_EVIDENCE_MAX_AGE_DAYS` (line 28) = 7.
 - `LEGAL_FORM_STATUS` (line 30) is a table: CORPORATE_VERIFIED, NOT_CORPORATE, AMBIGUOUS, INACTIVE_ENTITY, IDENTITY_MISMATCH, UNVERIFIED, REGISTRY_UNAVAILABLE, NO_REGISTRY_FOR_JURISDICTION, NOT_REQUIRED_FOR_JURISDICTION.
 - `LEGAL_FORM_REQUIRED_JURISDICTIONS` (line 45) is a list: GB. Jurisdictions whose cold-email rule turns on the recipient being a verified corporate body. Others do not need legal-form evidence to evaluate their (consent or opt-out based) rule, so the verifier reports NOT_REQUIRED.
-- `compileLegalFormClaims(input)` (line 58): Builds legal form claims. _Gives back:_ legalName, companyNumber, formText, siteHost, emailDomain, claimsNonCorporate, claimsCorporate.
+- `compileLegalFormClaims(input)` (line 58): Reads what the company's own site says about its name, number and form. These are claims and can never verify anything. _Gives back:_ legalName, companyNumber, formText, siteHost, emailDomain, claimsNonCorporate, claimsCorporate.
 - `verifyCorporateLegalForm({ jurisdiction, claims, registryResult, now })` (line 78): @param {object} input @param {string} input.jurisdiction recipient jurisdiction (ISO2) @param {object} input.claims what the entity's own site publishes (claims only) @param {object} [input.registryResult] typed result from the registry adapter (in-process, trusted) @param {Date} [input.now] _Answers:_ CORPORATE, SOLE_TRADER_OR_PARTNERSHIP, SOLE_TRADER. _Reason codes and errors:_ recipient-jurisdiction-unresolved, legal-form-not-required-by-the-encoded-rule-for-this-jurisdiction, registry-multiple-entities-share-the-name, claimed-corporate-form-not-found-in-registry, entity-not-found-in-registry, registry-result-not-usable, registry-evidence-missing-retrieval-time-or-digest (+7 more). _Uses:_ canonicalSha256, REGISTRY_STATUS, normalizeCompanyName, sameDomainFamily, COMPANIES_HOUSE_ACTIVE_STATUSES.
 - Inner helpers: `clean`, `iso2`.
 
@@ -97,12 +107,14 @@ Evidence source tiers, acquisition plans, cache entries and SQL schema plus repo
 
 _83 lines · nothing starts it yet · tested by cost-stage-fulfill-learn-spine.test.mjs_
 
+Orders evidence sources from cheapest to dearest: cache, DNS, official registry, public web page, browser, licensed API, model guess.
+
 - `PUBLIC_EVIDENCE_TIER_POLICY_VERSION` (line 3) = "uberbond.public-evidence-cost-tier.v1".
 - `EVIDENCE_SOURCE_TIERS` (line 4) is a list: CACHE, DNS_PUBLIC, OFFICIAL_REGISTRY, PUBLIC_HTTP, PUBLIC_BROWSER, LICENSED_API, MODEL_INFERENCE.
-- `compileEvidenceAcquisitionPlan(input)` (line 23): Builds evidence acquisition plan. _Answers:_ PUBLIC_BROWSER, LICENSED_API, CACHE, USE_CACHE, MODEL_INFERENCE, CACHE_SATISFIES_FIRST_TIER, CALL_ONLY_IF_LOWER_TIERS_INSUFFICIENT (+3 more). _Reason codes and errors:_ target-ref-required, field-required, occurrence-key-required, secret-or-private-credential-prohibited, prohibited-source-access, unsupported-tier, source-not-configured (+6 more).
-- `compileEvidenceCacheEntry({ targetRef, field, sourceId, sourcePolicyRef, contentHash, observedAt, expiresAt, evidenceRef })` (line 55): Builds evidence cache entry. _Answers:_ CACHE_ENTRY_READY. _Reason codes and errors:_ target-ref-required, field-required, source-id-required, source-policy-ref-required, sha256-content-hash-required, evidence-ref-required, valid-cache-window-required.
+- `compileEvidenceAcquisitionPlan(input)` (line 23): Blocks a source that lacks a configured state, a purpose, a terms reference or a robots decision. Refuses requests that hold secrets or ask to bypass CAPTCHA. A browser step needs proof that plain HTTP was not enough. _Answers:_ PUBLIC_BROWSER, LICENSED_API, CACHE, USE_CACHE, MODEL_INFERENCE, CACHE_SATISFIES_FIRST_TIER, CALL_ONLY_IF_LOWER_TIERS_INSUFFICIENT (+3 more). _Reason codes and errors:_ target-ref-required, field-required, occurrence-key-required, secret-or-private-credential-prohibited, prohibited-source-access, unsupported-tier, source-not-configured (+6 more).
+- `compileEvidenceCacheEntry({ targetRef, field, sourceId, sourcePolicyRef, contentHash, observedAt, expiresAt, evidenceRef })` (line 55): Builds a cache row with a 64-character content hash, source policy reference, time and expiry. _Answers:_ CACHE_ENTRY_READY. _Reason codes and errors:_ target-ref-required, field-required, source-id-required, source-policy-ref-required, sha256-content-hash-required, evidence-ref-required, valid-cache-window-required.
 - `publicEvidenceCacheSchemaSql()` (line 64): Public evidence cache schema sql (3 lines, pure calculation).
-- `createPublicEvidenceCacheRepository(pool)` (line 68): Creates public evidence cache repository. _Gives back:_ ok, cacheKey. _Reason codes and errors:_ PostgreSQL pool with query() required, valid public evidence cache entry required. _Touches:_ the database.
+- `createPublicEvidenceCacheRepository(pool)` (line 68): Reads and writes the public_evidence_cache table in Postgres. _Gives back:_ ok, cacheKey. _Reason codes and errors:_ PostgreSQL pool with query() required, valid public evidence cache entry required. _Touches:_ the database.
 - Inner helpers: `text`, `sha`, `uniq`, `bad`, `sensitiveKeys`.
 
 ## [`src/discovery-runner.mjs`](../../src/discovery-runner.mjs)
@@ -111,8 +123,10 @@ Runs business discovery queries and imports resulting prospects using the discov
 
 _70 lines · runs in the server or worker · tested by discovery-runner-refusals.test.mjs_
 
-- `class DiscoveryRunner` (line 12): 2 methods.
-  - `run(options)`  _Reason codes and errors:_ discovery_failed. _Uses:_ id, now, discoverBusinesses, parseStrictBoolean, parseDryRunBoolean, importProspects. _Touches:_ the database (get, add, reserveDiscoveryCapacity, patch, log).
+Runs one discovery job and records it in the store, including failures.
+
+- `class DiscoveryRunner` (line 12): Holds the store and the settings. It exists so the server and the worker share one job path.
+  - `run(options)` Needs an approved campaign and a map box. In dry run it only previews. Otherwise it reserves part of the daily cap, discovers, and imports the result as new prospects. The run record keeps counts and any error. _Reason codes and errors:_ discovery_failed. _Uses:_ id, now, discoverBusinesses, parseStrictBoolean, parseDryRunBoolean, importProspects. _Touches:_ the database (get, add, reserveDiscoveryCapacity, patch, log).
 - Inner helpers: `permanentDiscoveryError`.
 
 ## [`src/discovery.mjs`](../../src/discovery.mjs)
@@ -121,12 +135,14 @@ Builds Overpass (OpenStreetMap) queries from a bounding box and categories, pars
 
 _176 lines · runs in the server or worker · tested by discovery.test.mjs_
 
+Finds businesses that have a website in OpenStreetMap, inside a small map box and a list of 13 business types. It returns company, website, city and the source record, and nothing about contacts.
+
 - `DISCOVERY_CATEGORIES` (line 4) is a table: clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real_estate.
 - `parseBbox(input, maxSpan)` (line 41): Parses bbox. _Reason codes and errors:_ Bounding box must contain south,west,north,east, Bounding box coordinates are outside valid latitude/longitude limits, Bounding box south/west values must be smaller than north/east values, Bounding box is too large. Maximum span is.
-- `normalizeCategories(input)` (line 51): Cleans and checks categories. _Reason codes and errors:_ Choose at least one discovery category, Unsupported discovery categories:. _Uses:_ uniq.
-- `buildOverpassQuery({ bbox, categories, timeoutSeconds, maxSpan })` (line 64): Builds overpass query. _Uses:_ uniq.
-- `parseOverpassElements(elements, options)` (line 105): Parses overpass elements. _Uses:_ normalizeDomain.
-- `discoverBusinesses(config, options, fetcher)` (line 143): _Gives back:_ provider, attribution, query, bbox, categories, rawCount, prospects. _Uses:_ fetchOverpassWithPolicy.
+- `normalizeCategories(input)` (line 51): Checks the list of business types against the 13 allowed ones (clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real estate). It throws on an unknown type or an empty list. _Reason codes and errors:_ Choose at least one discovery category, Unsupported discovery categories:. _Uses:_ uniq.
+- `buildOverpassQuery({ bbox, categories, timeoutSeconds, maxSpan })` (line 64): Writes the map query text. The box is limited to 5 degrees per side and the time limit is held between 5 and 60 seconds. _Uses:_ uniq.
+- `parseOverpassElements(elements, options)` (line 105): Turns map records into prospects. It drops records with no name or no web address, ignores non-web links such as tel:, and keeps one record for each domain. _Uses:_ normalizeDomain.
+- `discoverBusinesses(config, options, fetcher)` (line 143): Sends the query to the map service through the throttle, parses the answer, and cuts the list to the daily cap. It does not import anything. _Gives back:_ provider, attribution, query, bbox, categories, rawCount, prospects. _Uses:_ fetchOverpassWithPolicy.
 - Inner helpers: `number`, `escapeRegex`, `normalizeWebsite`, `firstTag`, `categoryFor`.
 
 ## [`src/dossier.mjs`](../../src/dossier.mjs)
@@ -145,9 +161,11 @@ Evaluates whether a contact falls in a narrow Egypt corporate-role scope using a
 
 _40 lines · runs in the server or worker · tested by egypt-corporate-role-scope.test.mjs_
 
+A narrow check for an Egyptian sender writing to a company outside Egypt at a company-only inbox.
+
 - `EGYPT_SCOPE_RULE` (line 8) = "sender:EG:corporate-role-no-personal-data".
 - `EGYPT_SCOPE_GUIDANCE` (line 9) = "sender:EG:natural-person-scope-guidance".
-- `evaluateEgyptCorporateRoleScope({ senderSide, proof, now, message })` (line 12): Judges egypt corporate role scope. _Answers:_ FRESH, OUTSIDE_SCOPE, NOT_APPLICABLE_BY_MATERIAL_SCOPE, EGYPT_PDPL_OUTSIDE_SCOPE_CORPORATE_ROLE_NO_PERSONAL_DATA, EGYPTIAN_ACTOR_NEXUS_PRESERVED_MATERIAL_ELEMENTS_ABSENT. _Reason codes and errors:_ scope-not-reviewed-for-these-sender-facts, company-level-scope-review-missing, personal-data-or-ambiguous-scope, scope-review-missing-or-stale, foreign-corporation-not-established, corporate-identity-source-not-bound, recipient-is-not-a-company-only-role-inbox (+8 more). _Uses:_ sha256, createPolicyEvidenceRegistry, classifyRecipientInbox, classifyInvitedContact, httpsHostOf, sameDomainFamily, compileContactSourceBinding.
+- `evaluateEgyptCorporateRoleScope({ senderSide, proof, now, message })` (line 12): Passes only when every proof item is present and fresh: no personal data, a foreign corporation, a company role inbox, a strong first-party invitation, fresh policy records and a reviewed message that has not changed. _Answers:_ FRESH, OUTSIDE_SCOPE, NOT_APPLICABLE_BY_MATERIAL_SCOPE, EGYPT_PDPL_OUTSIDE_SCOPE_CORPORATE_ROLE_NO_PERSONAL_DATA, EGYPTIAN_ACTOR_NEXUS_PRESERVED_MATERIAL_ELEMENTS_ABSENT. _Reason codes and errors:_ scope-not-reviewed-for-these-sender-facts, company-level-scope-review-missing, personal-data-or-ambiguous-scope, scope-review-missing-or-stale, foreign-corporation-not-established, corporate-identity-source-not-bound, recipient-is-not-a-company-only-role-inbox (+8 more). _Uses:_ sha256, createPolicyEvidenceRegistry, classifyRecipientInbox, classifyInvitedContact, httpsHostOf, sameDomainFamily, compileContactSourceBinding.
 - Inner helpers: `fresh`.
 
 ## [`src/enrichment-cost-tier-composer.mjs`](../../src/enrichment-cost-tier-composer.mjs)
@@ -156,8 +174,10 @@ Composes a cost-tiered enrichment plan from a public-evidence tier and a budgete
 
 _151 lines · nothing starts it yet · tested by enrichment-cost-tier-composer.test.mjs_
 
+Adds the rule that free public evidence must be used up before any licensed provider.
+
 - `COST_TIERED_ENRICHMENT_COMPOSER_VERSION` (line 5) = "uberbond.cost-tiered-enrichment-composer.v1".
-- `composeCostTieredEnrichmentPlan(input)` (line 34): _Answers:_ PUBLIC_EVIDENCE_PLAN_BLOCKED, CACHE_REUSE_REQUIRED_BEFORE_PROVIDER_WORK, LOWER_TIER_EXHAUSTED__BOUNDED_WATERFALL_ADMITTED, LOWER_COST_EVIDENCE_PENDING, LOWER_TIER_EXHAUSTION_RECEIPT_REQUIRED_BEFORE_PAID_PROVIDER, ALLOW_PLAN_ONLY, NOT_RUN. _Reason codes and errors:_ fresh-cache-must-be-consumed-before-provider-work, lower-cost-evidence-work-remains, lower-tier-exhaustion-evidence-required, accountId is required, fields are required, valid now required, invalid-lower-tier-exhaustion-status (+4 more). _Uses:_ compileEvidenceAcquisitionPlan, planBudgetedEnrichmentWaterfall.
+- `composeCostTieredEnrichmentPlan(input)` (line 34): A paid provider is allowed into the plan only when a dated receipt says the cheaper tiers are exhausted. A fresh cache entry must be used first. Its best result is a plan, never a call. _Answers:_ PUBLIC_EVIDENCE_PLAN_BLOCKED, CACHE_REUSE_REQUIRED_BEFORE_PROVIDER_WORK, LOWER_TIER_EXHAUSTED__BOUNDED_WATERFALL_ADMITTED, LOWER_COST_EVIDENCE_PENDING, LOWER_TIER_EXHAUSTION_RECEIPT_REQUIRED_BEFORE_PAID_PROVIDER, ALLOW_PLAN_ONLY, NOT_RUN. _Reason codes and errors:_ fresh-cache-must-be-consumed-before-provider-work, lower-cost-evidence-work-remains, lower-tier-exhaustion-evidence-required, accountId is required, fields are required, valid now required, invalid-lower-tier-exhaustion-status (+4 more). _Uses:_ compileEvidenceAcquisitionPlan, planBudgetedEnrichmentWaterfall.
 - Inner helpers: `text`, `sha`, `fields`, `zeroEffects`, `normalizeExhaustion`, `lowerTierPending`.
 
 ## [`src/host-family.mjs`](../../src/host-family.mjs)
@@ -178,9 +198,11 @@ Benchmark references of lead-generation platform patterns per aspect (outbound p
 
 _79 lines · nothing starts it yet · tested by lead-generation-benchmark.test.mjs_
 
+A list of 48 aspects of lead tools with a named best product for each, taken from vendor documents.
+
 - `LEAD_GENERATION_BENCHMARK_VERSION` (line 1) = "uberbond.lead-generation-benchmark.v2".
 - `LEAD_GENERATION_BENCHMARK` (line 7) is a list of 48: overall-outbound, natural-language-search, precision-filters, professional-graph, lookalikes, tam-mapping, job-change, company-activity-signals, technographic-targeting, signal-fusion (+38 more). These are benchmark references, not endorsements or claims of independent accuracy. The winner is the strongest documented pattern for the aspect.
-- `buildLeadGenerationBenchmark()` (line 58): Builds lead generation benchmark. _Gives back:_ version, method, rowCount, categories, winners, rows, policy, providerCalls, externalEffects.
+- `buildLeadGenerationBenchmark()` (line 58): Counts rows by category and by winner. A winner here means the best documented pattern, not a measured test. _Gives back:_ version, method, rowCount, categories, winners, rows, policy, providerCalls, externalEffects.
 - Inner helpers: `source`.
 
 ## [`src/lead-generation.mjs`](../../src/lead-generation.mjs)
@@ -189,21 +211,23 @@ Lead query/signal normalization, signal stacking, scoring, local corpus search, 
 
 _636 lines · runs from a command · tested by green-lane-discovery.test.mjs, lead-contact-gate.test.mjs, lead-generation.test.mjs +1_
 
+Scores and searches the saved prospects. The score is fit up to 40, evidence up to 30, intent up to 15, contact up to 10 and safety 5, so the top is 100.
+
 - `LEAD_GENERATION_VERSION` (line 5) = "uberbond.lead-generation.v1".
 - `LEAD_SIGNAL_TYPES` (line 7) is a list: job_change, new_hire, promotion, funding, news, technology, website_change, public_pain_point, manual, website_visit, form_submission, product_usage, community_activity, job_listing (+10 more).
 - `LEAD_SOURCE_TYPES` (line 16) is a list: local_prospect, owner_import, public_website, csv_import, provider_api, licensed_export, first_party_export, openstreetmap.
 - `ENRICHMENT_FIELDS` (line 21) is a list: company_profile, work_email, email_verification, phone, technology, funding, news, job_change, website_evidence.
 - `LEAD_GENERATION_POLICY` (line 26) is a table: externalEffects, providerCalls, contactRule, sourceRule, linkedinRule, handoffRule.
 - `normalizeLeadQuery(input)` (line 147): Cleans and checks lead query.
-- `normalizeLeadSignal(input, { now })` (line 188): Cleans and checks lead signal. _Reason codes and errors:_ Unsupported lead signal type:, Unsupported lead signal source:, Lead signal sourceUrl must be an HTTPS URL, Lead signal prospectId is required, Lead signal needs a material title and excerpt. _Uses:_ sha256.
-- `buildLeadSignalStack({ signals, now })` (line 351): Builds lead signal stack. _Gives back:_ score, stage, signalCount, distinctSignalTypes, signalTypes, sourceTypes, diversityBonus, stacked, whyNow (+2 more).
-- `scoreLeadCandidate({ candidate, query, signals, suppressions, now })` (line 378): Scores lead candidate. _Gives back:_ total, fit, evidence, intent, contactability, safety, eligible, blocks, reasons (+6 more). _Reason codes and errors:_ already-owned-or-contacted, evidence-below-threshold, intent-below-threshold, evidence-stale, score-below-threshold, contact-route-invalid.
-- `searchLocalLeadCorpus({ prospects, signals, suppressions, query, limit, greenLane, now })` (line 421): _Gives back:_ version, query, results, returned, totalScanned, totalMatched, excluded, policy, providerCalls (+1 more). _Reason codes and errors:_ already-owned-or-contacted, evidence-below-threshold. _Uses:_ evaluateGreenLaneCandidate.
-- `buildLeadAccountIntelligence({ prospects, signals, suppressions, query, limit, now })` (line 487): Builds lead account intelligence. _Gives back:_ version, query, accounts, totalAccounts, totalProspects, policy, providerCalls, externalEffects.
-- `buildLeadSearchRecord({ name, query, owner, now })` (line 536): Builds lead search record. _Gives back:_ id, name, owner, query, status, createdAt, updatedAt. _Uses:_ sha256.
-- `buildEnrichmentPlan({ prospect, fields, providers, now })` (line 546): Builds enrichment plan. _Gives back:_ version, id, prospectId, company, domain, requestedFields, steps, status, createdAt (+5 more). _Reason codes and errors:_ work_email. _Uses:_ sha256.
-- `buildLeadGenerationWorkspace({ prospects, leadLists, searches, signals, enrichmentRuns, suppressions, now })` (line 587): Builds lead generation workspace. _Gives back:_ version, stats, topLeads, topAccounts, recentSignals, recentSearches, recentEnrichmentRuns, providerContract, policy (+2 more).
-- `buildLeadHandoffPlan({ prospects, signals, suppressions, campaign, query, now })` (line 623): Builds lead handoff plan. _Gives back:_ campaign, rows, counts, policy, providerCalls, externalEffects. _Reason codes and errors:_ owner-plan-ready.
+- `normalizeLeadSignal(input, { now })` (line 188): Cleans one reason-to-act-now signal. It needs a known type, an https source if any, a title and an excerpt. It expires after 90 days by default. _Reason codes and errors:_ Unsupported lead signal type:, Unsupported lead signal source:, Lead signal sourceUrl must be an HTTPS URL, Lead signal prospectId is required, Lead signal needs a material title and excerpt. _Uses:_ sha256.
+- `buildLeadSignalStack({ signals, now })` (line 351): Adds up signals by type weight, confidence, age and source trust, with a small bonus for different types, capped at 30. It names a stage from awareness to decision. _Gives back:_ score, stage, signalCount, distinctSignalTypes, signalTypes, sourceTypes, diversityBonus, stacked, whyNow (+2 more).
+- `scoreLeadCandidate({ candidate, query, signals, suppressions, now })` (line 378): Scores one prospect and lists blocks: suppressed, already contacted, weak or old evidence, an unverified or bad email route, or a total under 55. _Gives back:_ total, fit, evidence, intent, contactability, safety, eligible, blocks, reasons (+6 more). _Reason codes and errors:_ already-owned-or-contacted, evidence-below-threshold, intent-below-threshold, evidence-stale, score-below-threshold, contact-route-invalid.
+- `searchLocalLeadCorpus({ prospects, signals, suppressions, query, limit, greenLane, now })` (line 421): Filters and scores all prospects and removes suppressed, contacted, evidence-poor, contact-blocked and duplicate ones. It ranks the rest and counts what it excluded. _Gives back:_ version, query, results, returned, totalScanned, totalMatched, excluded, policy, providerCalls (+1 more). _Reason codes and errors:_ already-owned-or-contacted, evidence-below-threshold. _Uses:_ evaluateGreenLaneCandidate.
+- `buildLeadAccountIntelligence({ prospects, signals, suppressions, query, limit, now })` (line 487): Groups prospects by domain and gives each account a score, a buying stage, the number of verified contacts and the job titles seen. _Gives back:_ version, query, accounts, totalAccounts, totalProspects, policy, providerCalls, externalEffects.
+- `buildLeadSearchRecord({ name, query, owner, now })` (line 536): Makes a saved search record with a stable id. _Gives back:_ id, name, owner, query, status, createdAt, updatedAt. _Uses:_ sha256.
+- `buildEnrichmentPlan({ prospect, fields, providers, now })` (line 546): Lists, for each wanted field, which sources could supply it. Only local evidence is available. Apollo, Clay, Instantly and Hunter are shown as not configured. _Gives back:_ version, id, prospectId, company, domain, requestedFields, steps, status, createdAt (+5 more). _Reason codes and errors:_ work_email. _Uses:_ sha256.
+- `buildLeadGenerationWorkspace({ prospects, leadLists, searches, signals, enrichmentRuns, suppressions, now })` (line 587): Builds the dashboard numbers: records, eligible, with email, signals, accounts and source counts. _Gives back:_ version, stats, topLeads, topAccounts, recentSignals, recentSearches, recentEnrichmentRuns, providerContract, policy (+2 more).
+- `buildLeadHandoffPlan({ prospects, signals, suppressions, campaign, query, now })` (line 623): Lists each result as owner-plan-ready or blocked-until-resolved. It sends nothing. _Gives back:_ campaign, rows, counts, policy, providerCalls, externalEffects. _Reason codes and errors:_ owner-plan-ready.
 - Inner helpers: `text`, `number`, `integer`, `unique`, `uniqueOriginal`, `tokens`, `clamp01`, `iso`, `validHttps`, `daysSince`, `recencyFactor`, `candidateEmail`, `candidateDomain`, `candidateText`, `isOwned`, `suppressionSet` (+12 more).
 
 ## [`src/lead-intelligence-v3.mjs`](../../src/lead-intelligence-v3.mjs)
@@ -212,70 +236,18 @@ Lead intake normalization, local enrichment, action queue, attribution snapshot 
 
 _429 lines · nothing starts it yet · tested by lead-intelligence-v3.test.mjs_
 
+Takes in lead events (forms, visits, replies), checks them locally and makes a to-do list for the owner.
+
 - `LEAD_INTELLIGENCE_VERSION` (line 18) = "uberbond.lead-intelligence.v3".
 - `LEAD_INTAKE_KINDS` (line 20) is a list: form_submission, first_party_inquiry, visitor_event, owner_import, licensed_import, provider_export.
 - `LEAD_TASK_TYPES` (line 25) is a list: owner_response, review_first_party_intent, resolve_conflict, verify_contact, refresh_evidence, research_signal, run_local_enrichment, approve_handoff, review_account.
 - `LEAD_INTELLIGENCE_POLICY` (line 31) is a table: version, intakeRule, visitorRule, enrichmentRule, taskRule, learningRule, privacyRule.
-- `normalizeLeadIntake(input, { now })` (line 111): Cleans and checks lead intake. _Gives back:_ version, id, digest, idempotencyKey, kind, sourceType, accountKey, company, website (+12 more). _Reason codes and errors:_ visitor_event, account-activity, needs_owner_review, Unsupported lead-intake kind:, Unsupported lead-intake source type:, Lead-intake website must be an HTTPS URL, Lead-intake pageUrl must be an HTTPS URL (+4 more). _Uses:_ sha256, normalizeDomain.
-- `buildLeadIntakeRecord(input, { now, prospectId })` (line 165): Builds lead intake record. _Gives back:_ prospectId, createdAt, updatedAt.
-- `runLocalEnrichment({ prospect, fields, signals, now })` (line 202): Runs local enrichment. _Gives back:_ version, prospectId, company, requestedFields, results, observations, summary, status, generatedAt (+3 more). _Reason codes and errors:_ website_evidence, work_email, exact-contact-required, email_verification, negative-verification-state, needs_verification, needs_owner_review (+2 more).
-- `buildLeadActionQueue({ prospects, signals, suppressions, intakeEvents, profile, now, limit })` (line 315): Builds lead action queue. _Gives back:_ version, generatedAt, tasks, summary, policy, providerCalls, externalEffects. _Reason codes and errors:_ visitor_event, privacy-basis-review, verify_contact, refresh_evidence. _Uses:_ sha256, scoreLeadCandidate, buildLeadFieldLedger, normalizeTargetProfile.
-- `buildLeadAttributionSnapshot({ prospects, intakeEvents, signals, now })` (line 369): Builds lead attribution snapshot. _Gives back:_ version, generatedAt, totalProspects, funnel, bySource, successfulSignalTypes, learning, policy, providerCalls (+1 more).
-- `buildLeadCaptureSpec({ publicRoute, enabled })` (line 396): Builds lead capture spec. _Gives back:_ version, route, method, enabled, eventKinds, required, optional, response, privacy (+1 more).
-- `buildLeadIntelligenceWorkspace({ prospects, leadLists, searches, signals, enrichmentRuns, suppressions, intakeEvents, fieldResults, targetProfiles, profile, now })` (line 408): Builds lead intelligence workspace. _Gives back:_ version, generatedAt, generation, controlTower, actionQueue, attribution, intake, enrichment, nextBestAction (+3 more). _Reason codes and errors:_ needs_verification. _Uses:_ buildLeadGenerationWorkspace, buildLeadControlTower.
+- `normalizeLeadIntake(input, { now })` (line 111): Cleans one intake event, including its privacy basis (explicit, not required, unknown or withdrawn). _Gives back:_ version, id, digest, idempotencyKey, kind, sourceType, accountKey, company, website (+12 more). _Reason codes and errors:_ visitor_event, account-activity, needs_owner_review, Unsupported lead-intake kind:, Unsupported lead-intake source type:, Lead-intake website must be an HTTPS URL, Lead-intake pageUrl must be an HTTPS URL (+4 more). _Uses:_ sha256, normalizeDomain.
+- `buildLeadIntakeRecord(input, { now, prospectId })` (line 165): Makes the stored record for an intake event. _Gives back:_ prospectId, createdAt, updatedAt.
+- `runLocalEnrichment({ prospect, fields, signals, now })` (line 202): Checks each field only against what is already on the record. An inferred or private email is blocked, and an email with no check is marked needs_verification. _Gives back:_ version, prospectId, company, requestedFields, results, observations, summary, status, generatedAt (+3 more). _Reason codes and errors:_ website_evidence, work_email, exact-contact-required, email_verification, negative-verification-state, needs_verification, needs_owner_review (+2 more).
+- `buildLeadActionQueue({ prospects, signals, suppressions, intakeEvents, profile, now, limit })` (line 315): Makes a ranked task list: reply, review first-party interest, resolve a conflict, verify a contact, refresh evidence, add a signal, approve a handoff. An intake event with unknown consent is blocked. _Gives back:_ version, generatedAt, tasks, summary, policy, providerCalls, externalEffects. _Reason codes and errors:_ visitor_event, privacy-basis-review, verify_contact, refresh_evidence. _Uses:_ sha256, scoreLeadCandidate, buildLeadFieldLedger, normalizeTargetProfile.
+- `buildLeadAttributionSnapshot({ prospects, intakeEvents, signals, now })` (line 369): Counts outcomes by source. It says there are too few outcomes to learn from until 30 exist. _Gives back:_ version, generatedAt, totalProspects, funnel, bySource, successfulSignalTypes, learning, policy, providerCalls (+1 more).
+- `buildLeadCaptureSpec({ publicRoute, enabled })` (line 396): Describes the public lead-capture route and whether it is enabled. It is off unless asked. _Gives back:_ version, route, method, enabled, eventKinds, required, optional, response, privacy (+1 more).
+- `buildLeadIntelligenceWorkspace({ prospects, leadLists, searches, signals, enrichmentRuns, suppressions, intakeEvents, fieldResults, targetProfiles, profile, now })` (line 408): Combines the above into one dashboard record. _Gives back:_ version, generatedAt, generation, controlTower, actionQueue, attribution, intake, enrichment, nextBestAction (+3 more). _Reason codes and errors:_ needs_verification. _Uses:_ buildLeadGenerationWorkspace, buildLeadControlTower.
 - `isSupportedLeadTaskType(value)` (line 428): Tells whether it is supported lead task type. In code: `TASK_SET.has(String(value || '').trim())`
 - Inner helpers: `text`, `lower`, `unique`, `iso`, `number`, `validHttps`, `validEmail`, `emailDomain`, `emailOf`, `domainOf`, `ageDays`, `rate`, `eventCore`, `normalizeUtm`, `normalizeKind`, `sourceForProspect` (+10 more).
-
-## [`src/lead-operations.mjs`](../../src/lead-operations.mjs)
-
-Target profiles, field ledger, coverage map, buying group, lookalike plans, provider preflight and lead control tower. **For:** Operate lead targeting with owner review.
-
-_428 lines · nothing starts it yet · tested by lead-operations.test.mjs_
-
-- `LEAD_OPERATIONS_VERSION` (line 13) = "uberbond.lead-operations.v2".
-- `LEAD_OPERATIONS_POLICY` (line 15) is a table: dataBoundary, provenanceRule, conflictRule, providerRule, identityRule, aiRule.
-- `LEAD_PROVIDER_CATALOG` (line 56) is a list of 12: local-evidence, owner-import, apollo, clay, instantly-supersearch, hunter, zerobounce, dropcontact, cognism, common-room (+2 more).
-- `normalizeTargetProfile(input)` (line 143): Cleans and checks target profile. _Gives back:_ id, name, query, requiredPersonas, requiredSignalTypes, requiredFields, targetAccounts, targetLeads, minStackedSignals (+4 more). _Reason codes and errors:_ company_profile, website_evidence, work_email, email_verification. _Uses:_ normalizeLeadQuery.
-- `buildTargetProfileRecord({ name, profile, owner, now })` (line 167): Builds target profile record. _Gives back:_ id, kind, name, owner, status, query, profile, createdAt, updatedAt (+2 more). _Uses:_ sha256.
-- `buildLeadFieldLedger({ prospect, signals, now, freshWithinDays })` (line 189): Builds lead field ledger. _Gives back:_ version, prospectId, company, accountKey, fields, conflicts, blockers, qualityScore, signalCount (+4 more). _Reason codes and errors:_ blocked-inferred, source-backed.
-- `buildLeadCoverageMap({ prospects, signals, suppressions, profile, now })` (line 274): Builds lead coverage map. _Gives back:_ version, profile, totals, segments, bottlenecks, recommendedActions, policy, providerCalls, externalEffects. _Reason codes and errors:_ evidence-stale. _Uses:_ scoreLeadCandidate.
-- `buildBuyingGroupPlan({ accounts, prospects, requiredRoles, now })` (line 329): Builds buying group plan. _Gives back:_ version, requiredRoles, accounts, summary, policy, providerCalls, externalEffects. _Reason codes and errors:_ economic_buyer. _Uses:_ buildLeadAccountIntelligence.
-- `buildLookalikePlan({ seeds, candidates, signals, suppressions, query, limit, now })` (line 357): Builds lookalike plan. _Gives back:_ version, status, seeds, results, policy, providerCalls, externalEffects. _Reason codes and errors:_ already-owned-or-contacted. _Uses:_ scoreLeadCandidate.
-- `buildProviderPreflight({ fields, providers, configuredProviders, volume, maxProviderCalls })` (line 385): Builds provider preflight. _Gives back:_ version, requestedFields, selectedProviders, configuredProviders, volume, routes, estimate, safeToRun, blockingReasons (+3 more).
-- `buildLeadControlTower({ prospects, signals, suppressions, searches, enrichmentRuns, targetProfiles, profile, now })` (line 411): Builds lead control tower. _Gives back:_ version, profile, savedProfiles, coverage, buyingGroups, fieldQuality, fieldLedgers, providerPreflight, priorityQueue (+4 more). _Uses:_ buildLeadAccountIntelligence, searchLocalLeadCorpus.
-- Inner helpers: `text`, `unique`, `lowerUnique`, `number`, `integer`, `iso`, `daysSince`, `freshness`, `emailOf`, `domainOf`, `candidateSource`, `sourceUrlOf`, `observedAtOf`, `trustOf`, `isVerified`, `isOwned` (+9 more).
-
-## [`src/leadgen-live-snapshot.mjs`](../../src/leadgen-live-snapshot.mjs)
-
-Builds live lead generation snapshot and handoff. **For:** Show current lead generation state.
-
-_63 lines · nothing starts it yet · tested by leadgen-live-snapshot.test.mjs_
-
-- `LIVE_LEAD_GENERATION_VERSION` (line 3) = "uberbond.lead-generation-live.v1".
-- `buildLiveLeadGenerationSnapshot({ store, now })` (line 25): Builds live lead generation snapshot. _Gives back:_ liveVersion, liveSource, sourceAuthority, runtime, handoff. _Reason codes and errors:_ A durable store is required. _Uses:_ buildLeadGenerationWorkspace.
-- `buildLiveLeadHandoff({ store, campaign, query, now })` (line 53): Builds live lead handoff. _Gives back:_ liveVersion, liveSource, mutatesRecords, requiresCertification. _Reason codes and errors:_ A durable store is required.
-- Inner helpers: `loadDurableLeadSources`.
-
-## [`src/overpass-throttle.mjs`](../../src/overpass-throttle.mjs)
-
-Throttled fetch policy for the Overpass API with test reset. **For:** Rate-limit map discovery calls.
-
-_84 lines · runs in the server or worker · tested by overpass-throttle.test.mjs_
-
-- `OVERPASS_THROTTLE_POLICY_VERSION` (line 1) = "uberbond.overpass-throttle.v1".
-- `fetchOverpassWithPolicy(fetcher, endpoint, requestInit, options)` (line 34): Fetches overpass with policy. _Reason codes and errors:_ overpass-fetcher-required, overpass-retries-exhausted.
-- `resetOverpassThrottleForTests()` (line 83): In code: `gates.clear()`
-- Inner helpers: `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`.
-
-## [`src/profile-discovery-provenance.mjs`](../../src/profile-discovery-provenance.mjs)
-
-Normalizes and reconciles public profile discovery records requiring HTTPS sources and timestamps; builds handoff. **For:** provenance for discovered prospect profiles.
-
-_209 lines · nothing starts it yet · tested by profile-discovery-provenance.test.mjs_
-
-- `PROFILE_DISCOVERY_VERSION` (line 3) = "uberbond.profile-discovery-provenance.v1".
-- `PROFILE_DISCOVERY_SOURCE_TYPES` (line 5) is a list: public_search, public_profile, public_website, licensed_export, provider_api, owner_import.
-- `normalizeProfileDiscoveryRecord(input, { now })` (line 64): Cleans and checks profile discovery record. _Answers:_ UNVERIFIED_PERSON_CANDIDATE. _Reason codes and errors:_ Profile discovery requires an HTTPS source URL, Profile discovery requires companyId, Profile discovery requires a name or HTTPS public profile URL, Licensed/provider profile discovery requires sourceLicense, Profile discovery observedAt must be a valid timestamp, Unsupported profile discovery source type:. _Uses:_ sha256.
-- `reconcileProfileDiscovery(records, { now })` (line 120): Reconciles profile discovery. _Answers:_ CONFLICT, CORROBORATED_CANDIDATE, SINGLE_SOURCE_CANDIDATE. _Reason codes and errors:_ company-identity-conflict, direct-role-conflict.
-- `buildProfileDiscoveryHandoff(records, options)` (line 183): Builds profile discovery handoff. _Answers:_ CONFLICT.
-- Inner helpers: `text`, `clamp`, `iso`, `https`, `sourceType`, `evidenceClass`, `sourceRank`, `identityKey`.

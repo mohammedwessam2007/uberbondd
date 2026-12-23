@@ -44,4 +44,5 @@ Voice note in, a written diary line out, one evening summary. Two weeks with the
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.2k |
 | [papers-1.md](papers-1.md) | the documents | 400 |

@@ -3,16 +3,17 @@
 // lists the functions of that chapter that have no real explanation yet, file by file, so a reader knows what to open.
 import fs from 'node:fs';
 import path from 'node:path';
-import { factsOnly, hollow } from './repository-book.mjs';
+import { factsOnly, hollow, noted, notesOf } from './repository-book.mjs';
 
 const root = process.cwd(); const book = path.join(root, 'book');
 /** Counts explained and unexplained functions on the code pages of one chapter. */
 export function depthOf(dir) {
   const out = { entries: 0, missing: [], named: 0 }; let file = '';
+  const own = path.join(root, 'config/book-notes', `${path.basename(dir)}.txt`), notes = notesOf(fs.existsSync(own) ? fs.readFileSync(own, 'utf8') : '');
   for (const f of fs.readdirSync(dir).filter(x => /^code-\d+\.md$/.test(x)).sort((a, b) => parseInt(a.slice(5), 10) - parseInt(b.slice(5), 10))) {
     for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
       const h = l.match(/^## \[`([^`]+)`\]/); if (h) { file = h[1]; continue; }
-      if (!/^\s*- `/.test(l)) continue; out.entries++; if (hollow(l)) out.named++; if (hollow(l) || factsOnly(l)) out.missing.push([file, l.match(/`(?:class |interface |object |enum )?([\w$]+)/)?.[1] ?? '?']);
+      if (!/^\s*- `/.test(l)) continue; out.entries++; if (noted(l, file, notes)) continue; if (hollow(l)) out.named++; if (hollow(l) || factsOnly(l)) out.missing.push([file, l.match(/`(?:class |interface |object |enum )?([\w$]+)/)?.[1] ?? '?']);
     }
   }
   return out;

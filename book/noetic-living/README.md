@@ -10,7 +10,7 @@ You learn how good your judgement is only if you write down the forecast before 
 
 ## How it works
 
-In Claude Code, start a message with `um:`. `ubermind-living.mjs` stores the question, the options, the forecast and the answer on your own machine, asks later what happened, and scores it. `thought-ocean.mjs` reads your exported chats and keeps only your words, so you can see which themes return. `chat-export-parsers.mjs` understands ChatGPT and Claude exports. The Noetic page in `public/noetic` shows it. The files in `phone/` run the same tools on the OnePlus.
+In Claude Code, start a message with `um:`. This works only after a vault has been built in `~/.ubermind/vault`; without it the hook does nothing. `ubermind-living.mjs` stores the question, the options and the answer in a plain, unencrypted file, `~/.ubermind/living.json`. You add your forecast yourself with the `expect` command. It asks later what happened, and scores it. `chat-export-parsers.mjs` reads ChatGPT and Claude exports and keeps only your own messages. The `import-chats` command puts them into the same plain ledger as notes. `thought-ocean.mjs` is a separate, stricter path that goes through the private life core and builds a theme map; the ledger commands do not use it. The Noetic page in `public/noetic` shows it. The files in `phone/` run the same tools on the OnePlus.
 
 ## What is true today
 
@@ -44,13 +44,14 @@ Log five decisions in the next three weeks. No code is needed for that.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … thought-ocean.mjs | 9.0k |
-| [code-2.md](code-2.md) | every function explained: ubermind-ask.mjs … ubermind-vault.mjs | 1.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … ubermind-vault-tool.mjs | 8.5k |
+| [code-2.md](code-2.md) | every function explained: ubermind-vault.mjs … ubermind-vault.mjs | 3.6k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.7k |
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 216 functions and constants, 191 are explained in words, 22 only by facts read from the code (what they answer, refuse and touch) and 3 only by name, so open the source for those.
+Of 216 functions and constants, 216 are explained in words.
 
 ## Connections
 
@@ -77,8 +78,8 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **ubermind-personal-library.mjs** (code-1): UberMind personal library: lets the owner add books they legally own.
 - ○ **ubermind-vault-intelligence.mjs** (code-1): Vault intelligence layer: turns the UberMind Obsidian vault into something an AI agent can use.
 - ○ **ubermind-vault-tool.mjs** (code-1): UberMind vault tool. Zero dependencies, offline, read-only except `log`, `feedback` and `review grade`.
-- ○ **ubermind-vault.mjs** (code-1): UberMind vault compiler: turns the UberMind source pack into a lossless,.
-- ○ **thought-ocean.mjs** (code-1): Thought Ocean CLI. Everything runs locally; no network, no model call.
+- ○ **ubermind-vault.mjs** (code-2): UberMind vault compiler: turns the UberMind source pack into a lossless,.
+- ○ **thought-ocean.mjs** (code-2): Thought Ocean CLI. Everything runs locally; no network, no model call.
 - ○ **ubermind-ask.mjs** (code-2): Ask UberMind and get the answer from YOUR subscriptions, audited and recorded.
 - ○ **ubermind-brain-visuals.mjs** (code-2): Draw an existing UberMind vault as a brain and spinal cord for Obsidian.
 - ○ **ubermind-cortex-data.mjs** (code-2): Build Noetic/data/cortex.js (the compact data the live cortex needs) from Noetic/data/core.js.

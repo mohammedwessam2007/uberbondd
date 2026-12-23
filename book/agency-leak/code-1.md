@@ -10,6 +10,8 @@ Agency Revenue Leak scan: turns a list of web-design/marketing agency websites.
 
 _197 lines · runs from a command · tested by agency-leak-pipeline.test.mjs_
 
+Reads a list of marketing agency sites and, for each, finds a published company inbox and a home-service client in the portfolio. It probes the client twice and keeps only three hard defects. It writes a review file and drafts. It sends nothing.
+
 - `SCAN_VERSION` (line 30) = "uberbond.agency-leak-scan.v1".
 - `PITCHABLE_CODES` (line 32) is a list: FORM_SUBMITS_TO_NONEXISTENT_HOST, STRUCTURED_DATA_UNPARSEABLE, TEL_LINK_MALFORMED. Only defects a stranger can state without knowing the business's call tracking.
 - `extractLinks(html, baseUrl)` (line 40): Extracts links. _Uses:_ visibleText, decodeEntities.
@@ -17,13 +19,13 @@ _197 lines · runs from a command · tested by agency-leak-pipeline.test.mjs_
 - `contactPages(links, agencyHost, limit)` (line 52): In code: `links.filter(l => hostOf(l.href) === agencyHost && (CONTACT.test(new URL(l.href).pathname) || CONTACT.test(l.text))).slice(0, limit).map(l => l.href);`
 - `projectPages(links, portfolioUrl, agencyHost, limit)` (line 54): Project pages one level below a portfolio page (e.g. /portfolio/acme-plumbing).
 - `externalSites(links, agencyHost)` (line 58): External sites (9 lines, pure calculation).
-- `isHomeServiceSite(html)` (line 67): Tells whether it is home service site. _Uses:_ visibleText.
+- `isHomeServiceSite(html)` (line 67): Says yes when the page title or the first 4,000 characters of text contain one of the home-service words (heating, plumbing, roofing, and so on). It is loose: "rooftop" and "drain" in other meanings also match. _Uses:_ visibleText.
 - `companyInboxes(html, pageUrl, agencyHost, observedAt)` (line 70): Generic company inboxes the agency itself publishes on its own pages. _Answers:_ OWN_SITE_PAGE. _Uses:_ visibleText, classifyRecipientInbox.
 - `pitchableFindings(receipt)` (line 83): In code: `(receipt?.analysis?.findings ?? []).filter(f => f.firstTouchUse === 'MAY_STATE_AS_OBSERVED_FACT' && PITCHABLE_CODES.includes(f.code));`
-- `draftEmail({ agencyName, clientHost, finding, senderName })` (line 90): _Gives back:_ subject, body, words.
+- `draftEmail({ agencyName, clientHost, finding, senderName })` (line 90): Builds a fixed short email to the agency about one client site, in plain words for each of the three defect types, with the offer "Want me to send it?". It returns the subject, body and word count. _Gives back:_ subject, body, words.
 - `evidenceArtifact({ agencyName, clientSite, finding, observedAt, reproducedAt })` (line 96): Evidence artifact (3 lines, pure calculation).
-- `politeFetcher({ fetchImpl, urlGuard, delayMs })` (line 100): _Answers:_ ROBOTS_DISALLOW. _Uses:_ robotsDisallows. _Touches:_ the network.
-- `scanAgency(agencyUrl, { fetcher, probe, now, maxClients })` (line 123): _Answers:_ DO_NOT_SEND, SEND_CANDIDATE. _Uses:_ decodeEntities, claimKeyOf.
+- `politeFetcher({ fetchImpl, urlGuard, delayMs })` (line 100): A page reader that checks each address is public, follows at most five redirects, reads robots.txt once for each site, treats an unreadable robots file as closed, and waits one second before each page. It counts requests. _Answers:_ ROBOTS_DISALLOW. _Uses:_ robotsDisallows. _Touches:_ the network.
+- `scanAgency(agencyUrl, { fetcher, probe, now, maxClients })` (line 123): Runs the whole scan for one agency: reads the home page, finds an inbox, finds portfolio pages, collects up to 12 candidate sites, keeps up to 4 home-service clients, probes each twice, and returns SEND_CANDIDATE only when a defect repeats; otherwise DO_NOT_SEND with a reason. _Answers:_ DO_NOT_SEND, SEND_CANDIDATE. _Uses:_ decodeEntities, claimKeyOf.
 - `writeOutputs(results, outDir, senderName)` (line 164): Writes outputs. _Answers:_ SEND_CANDIDATE. _Reason codes and errors:_ draft_file, artifact_file. _Touches:_ files (writes).
 - Inner helpers: `hostOf`, `sleep`, `csvCell`.
 
@@ -35,10 +37,12 @@ Send founder-approved first-touch emails from review.csv.
 
 _160 lines_
 
+A stand-alone sender for the approved rows of the review file. It uses its own SMTP login and rules, not the app's send checks. It is a dry run unless asked to send.
+
 - When run: accepts --out, --config, --send, --insecure-local-test, --no-delay. Uses argparse, email.
-- `load_config(path)` (line 23): Loads config.
-- `read_log(path)` (line 40): Reads log.
-- `footer(cfg)` (line 47): footer
-- `build_message(row, body, mailbox, cfg)` (line 53): Builds message.
-- `smtp_send(mailbox, msg, insecure_local_test)` (line 64): smtp send
-- `main(argv)` (line 85): main
+- `load_config(path)` (line 23): Reads the sender's settings file (name, postal address, mailboxes) and refuses to start if any are missing. It limits the daily cap per mailbox to 15 and the run cap to 30 whatever the file says.
+- `read_log(path)` (line 40): Reads the sent log file, one record per line, or an empty list if there is none.
+- `footer(cfg)` (line 47): Returns the closing lines added to every message: sender name, postal address and a stop instruction.
+- `build_message(row, body, mailbox, cfg)` (line 53): Makes the email with sender, recipient, subject, date, a message id on the mailbox's domain, and the draft body plus the footer.
+- `smtp_send(mailbox, msg, insecure_local_test)` (line 64): Logs in to the mailbox over SSL or STARTTLS and sends one message; a test flag allows an unencrypted local server.
+- `main(argv)` (line 85): Chooses rows that are SEND_CANDIDATE and typed SEND, skips suppressed or already sent addresses, then sends in turn from the first mailbox under its daily cap with a random pause. It stops at the first login failure and logs every attempt. A failed attempt is not treated as sent.

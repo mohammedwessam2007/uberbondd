@@ -41,7 +41,7 @@ The audit also found habits to avoid: building a new system beside an old one in
 
 ## What is really good
 
-- **The proven defect engine.** It finds a broken contact path, checks it again, and charges nothing to run because no AI is needed.
+- **The defect engine.** It finds a broken contact path, checks it again, and costs almost nothing to run because no AI is needed. The outreach program contains it but has no switch to turn it on yet.
 - **Payment truth.** It cannot be fooled by a link, an invoice or a repeated message.
 - **The sending gates.** Stop requests, local law, local time, exact approval, and a pause when the result is unclear.
 - **Sealed testing.** NEU205 and the trading lab wrote the test first and accepted a bad result.

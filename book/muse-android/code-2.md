@@ -4,35 +4,190 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/MuseViewModel.kt)
+
+Kotlin Kind: answerQuery, cycleWebMode, update, saveText, pickCritic (+15).
+
+_282 lines_
+
+The offline idea screen's logic and the app's settings.
+
+- `class Kind` (line 19): who a line is from: the owner, Muse, or a note
+- `object AppScope` (line 22): lets a task go on after the screen is closed
+- `class FeedItem(id, kind, mode, label, text, topic, done, sources)` (line 24): one card on the idea screen
+- `class MuseViewModel(app)` (line 29): holds settings, saved ideas and the offline model
+  - `answerQuery(q)` (line 44): passes on the owner's edit or refusal of a web search
+  - `cycleWebMode()` (line 46): switches web use between off, automatic and always
+  - `update(s)` (line 60): saves changed settings
+  - `saveText(label, topic, text)` (line 67): keeps a text in the saved ideas, once
+  - `pickCritic(uri)` (line 74): chooses a second model that judges ideas
+  - `pickModel(uri)` (line 81): remembers the chosen model file and loads it
+  - `reloadModel()` (line 90): loads the model file, only when nothing is running
+  - `copyModelIntoApp()` (line 106): copies the model into the app when it cannot be opened in place
+  - `stop()` (line 143): ends the current offline answer
+  - `send(input)` (line 145): runs the chosen idea mode, with a web search first if allowed
+  - `use(key)` (line 180): loads the needed model if it is not loaded
+  - `gen(key)` (line 187): makes a writer out of a model file
+  - `clearFeed()` (line 268): empties the idea screen
+  - `save(item)` (line 272): keeps an idea
+  - `delete(idea)` (line 278): removes a saved idea
+  - `vaultAsText()` (line 280): all saved ideas as one text for export
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/NativeEngine.kt)
+
+Callback the native code calls with each complete UTF-8 chunk.
+
+_75 lines_
+
+The bridge to the C++ engine. One model at a time, one task at a time.
+
+  - `onText(bytes)` (line 14): receives each piece of text; answering no stops the writing
+- `object NativeEngine` (line 18): JNI bridge to the llama.cpp engine compiled into libmuse.so. One model at a time.
+  - `lastBacktracks()` (line 28): How many times anti-slop backtracking fired during the last generation.
+  - `loadUri(ctx, uri, nctx, threads)` (line 44): opens a chosen model file without copying it
+  - `loadPath(path, nctx, threads)` (line 57): opens a model file inside the app
+  - `describe()` (line 62): name and size of the loaded model
+  - `generate(turns, sampling, maxTokens, onText)` (line 65): writes text and hands it over piece by piece
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Phone.kt)
+
+The agent's hands on the phone.
+
+_27 lines_
+
+The list of 19 phone actions, and what a phone must be able to do.
+
+- `interface Phone` (line 6): the connection between agent and phone; tests use a fake phone
+  - `act(action, args)` (line 8): Phone actions: apps, alarms, messages, calendar, clipboard, device info, notifications…
+  - `screen(action, args)` (line 10): Screen control through Accessibility: read the current screen, tap, type, scroll, navigate.
+  - `imagePrice(model)` (line 12): Price of one image with [model] in USD (0 when unknown).
+  - `image(prompt, model, width, height)` (line 14): Generate an image; returns the saved file path or an error starting with "Error".
+- `object PhoneSpec` (line 18): the actions as the model sees them, with the note that the owner presses send
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Plugins.kt)
+
+Claude Code-compatible plugins on the phone.
+
+_358 lines_
+
+Installs Claude Code plugins as text. Scripts and hooks are counted and reported, never run by this file.
+
+- `class Skill(plugin, name, description, dir, file)` (line 20): instructions for one kind of work
+- `class Command(plugin, name, description, argHint, file)` (line 21): a slash command from a plugin
+- `class SubAgent(plugin, name, description, model, file)` (line 22): a helper with its own instructions
+- `class McpServer(plugin, name, url, headers, String> = emptyMap())` (line 23): address of a remote tool server
+- `class PluginInfo(name, description, enabled, skills, commands, agents, mcp, unsupported)` (line 25): one plugin and what it contains
+- `class Pack(id, source, installedAt, plugins)` (line 31): one installed repository with its plugins
+- `class CatalogEntry(repo, title, what, stars, license, sizeNote)` (line 35): a suggested plugin in the built-in list of 12
+- `object Frontmatter` (line 37): reads the header of a plugin text
+  - `parse(text)` (line 39): splits a text into header fields and body
+  - `flush()` (line 45): closes the field being read
+- `class PluginStore(root)` (line 58): all installed plugins
+  - `packs()` (line 63): installed repositories
+  - `enabledPlugins()` (line 64): only the switched-on ones
+  - `skills()` (line 65): all usable skills
+  - `commands()` (line 66): all usable commands
+  - `agents()` (line 67): all usable subagents
+  - `mcpServers()` (line 68): all remote servers from plugins
+  - `packDir(id)` (line 70): folder of one repository
+  - `installZip(id, source, zip, maxFiles)` (line 78): unpacks a GitHub download, keeps only plugin texts up to 400 KB each, and blocks files that point outside the folder
+  - `installDir(id, source, from)` (line 101): installs from a folder, used by tests
+  - `license(id)` (line 118): first line of the licence, or a note that there is none
+  - `remove(id)` (line 121): deletes a repository
+  - `setEnabled(id, plugin, on)` (line 123): switches a plugin on or off
+  - `read(file)` (line 129): opens an installed text
+  - `skillBody(s)` (line 132): a skill's instructions plus the names of its extra files
+  - `skillFile(s, path)` (line 141): one extra file, only from inside the skill's own folder
+  - `commandBody(c, args)` (line 148): a command with the owner's words filled in
+  - `agentPrompt(a)` (line 156): a subagent's instructions
+  - `findSkill(name)` (line 160): finds a skill by its name or plugin:name
+  - `findAgent(name)` (line 166): finds a subagent the same way
+  - `findCommand(name)` (line 171): finds a command the same way
+  - `search(query, k)` (line 177): ranks skills and subagents for a question; a hit in the name counts three times
+  - `score(name, desc)` (line 179): points for one skill
+  - `scan(dir)` (line 190): finds the plugins in a repository; more than 12 at once start switched off
+  - `rel(f)` (line 228): path of a file inside the plugin folder
+  - `wanted(path)` (line 306): decides whether a file belongs to a plugin
+  - `repoId(s)` (line 317): reads owner/name from a GitHub address
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/PluginsScreen.kt)
+
+Kotlin PluginsScreen: PluginsScreen, PluginsContent, Header, InstalledPack, n.
+
+_132 lines_
+
+The page to install, switch and remove plugins.
+
+- `PluginsScreen(vm, close)` (line 19): the page as a full window
+- `PluginsContent(vm, close)` (line 26): installed plugins, suggestions, an address field and the tool servers
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Prompts.kt)
+
+One chat turn sent to the on-device model.
+
+_187 lines_
+
+The offline modes: Storm, Collide, Invert, Mutate, Council, Chat and Evolve.
+
+- `class Turn(role, content)` (line 6): one message to the offline model
+- `class Step(label, turns)` (line 9): one call to the offline model
+- `class Mode(title, hint)` (line 11): the idea modes with their hints
+- `class Sampling(temperature, minP, topP, xtcProbability, xtcThreshold, repeatPenalty, presencePenalty, dryMultiplier, dryBase…)` (line 22): Sampling knobs, mapped 1:1 onto the native engine.
+  - `toArray()` (line 37): passes the writing settings to the C++ engine
+  - `fromChaos(chaos)` (line 46): turns the one Chaos dial into all writing settings
+- `object Prompts` (line 63): the texts of every mode
+  - `allDomains(custom)` (line 113): the built-in far fields plus the owner's own
+  - `pickDomains(custom, rnd)` (line 116): two random fields for a collision
+  - `build(mode, input, persona, customDomains, chatHistory, rnd)` (line 122): the calls for one request; Council makes six, the others one
+  - `one(label, user)` (line 131): a mode that needs a single call
+  - `fillCouncilNotes(step, notes, String>>)` (line 182): gives the five council answers to the last step
+
+## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Providers.kt)
+
+A preset API. [model] is filled into every role when you switch to it (blank = keep yours).
+
+_72 lines_
+
+Nine ready providers and the choice of a custom address.
+
+- `class Provider(name, url, keyHint, model, note)` (line 10): name, address and key hint of a provider
+- `object Providers` (line 12): the list and its checks
+  - `of(url)` (line 26): recognises the provider from an address
+  - `isLocal(url)` (line 30): tells whether an address is on the home network
+  - `insecure(url)` (line 37): warns when a key would travel unprotected
+- `ProviderPicker(vm)` (line 42): the choice in the settings; changing to Claude also changes all model names
+
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Research.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Research.kt)
 
 Muse's own research engine.
 
 _292 lines_
 
-- `class ResearchConfig(braveKey, searxUrl, marginaliaKey, webSearchModel, /** Also use Venice's paid web search (about $0.01 per que…)` (line 28): Muse's own research engine. A search source finds links; the phone itself then reads the pages and follows the best links (a focused crawler), so the model gets far more real text than a search API's snippets. Sources: web free: DuckDuckGo…
-- `class Research(val http, val cloud, val cfg, val budget, val index)` (line 35): research
-  - `parseOpenAlex(json)` (line 48): Parses open alex.
-  - `invertAbstract(idx)` (line 59): invert abstract
-  - `parseArxiv(xml)` (line 65): Parses arxiv.
-  - `parseGithub(json)` (line 71): Parses github.
-  - `parseDdg(html)` (line 85): Results from html.duckduckgo.com (the no-JavaScript page; its robots.txt allows all paths). If DuckDuckGo shows a bot check instead, this returns nothing: Muse never tries to get past it.
-  - `parseMarginalia(json)` (line 97): Parses marginalia.
-  - `robotsDisallow(robots)` (line 107): Paths disallowed for all crawlers ("User-agent: *" groups) in a robots.txt.
-  - `allowed(path, disallow)` (line 121): allowed
-  - `extractLinks(html, base)` (line 126): (absolute url, anchor text) for every http(s) link in a page.
-  - `linkScore(url, anchor, terms)` (line 137): link score
-  - `terms(focus)` (line 143): terms
-  - `format(results)` (line 145): format
-  - `webSearch(q)` (line 155): web search
-  - `search(query, kinds)` (line 161): search
-  - `robotsAllows(url)` (line 193): robots allows
-  - `fetch(url, focus, budgetChars)` (line 203): Fetches a page and returns (passages focused on [focus], raw html) or null.
-  - `read(url, focus, budgetChars)` (line 212): read
-  - `crawl(start, focus, maxPages, anywhere, perPage)` (line 218): Focused crawl: starts at [start], follows the links whose text/URL best match [focus] (best-first), stays on the same site unless [anywhere], obeys robots.txt.
-- `class LocalIndex(val file, val maxDocs)` (line 244): Muse's own search index: every page the agent reads is kept (text only, capped) in the app's private storage and becomes searchable offline with kind "local". It grows with use.
-  - `add(url, title, text)` (line 265): add
-  - `search(query, k)` (line 275): BM25-style ranking over titles and text.
+Searching, reading and following links, all from the phone.
+
+- `class ResearchConfig(braveKey, searxUrl, marginaliaKey, webSearchModel, /** Also use Venice's paid web search (about $0.01 per que…)` (line 28): optional keys; the paid Venice search is off
+- `class Research(val http, val cloud, val cfg, val budget, val index)` (line 35): the search engine of the app
+  - `parseOpenAlex(json)` (line 48): reads scientific papers with their number of citations
+  - `invertAbstract(idx)` (line 59): puts a paper's summary back into word order
+  - `parseArxiv(xml)` (line 65): reads arXiv papers
+  - `parseGithub(json)` (line 71): reads code projects
+  - `parseDdg(html)` (line 85): reads DuckDuckGo results; gives nothing when a robot check appears
+  - `parseMarginalia(json)` (line 97): reads results from a small independent index
+  - `robotsDisallow(robots)` (line 107): paths a site closes to all crawlers
+  - `allowed(path, disallow)` (line 121): tells whether a path is open
+  - `extractLinks(html, base)` (line 126): links of a page with their text
+  - `linkScore(url, anchor, terms)` (line 137): points for a link by matching words; login, shop and media links are skipped
+  - `terms(focus)` (line 143): the meaningful words of a question
+  - `format(results)` (line 145): results as numbered text for the model
+  - `webSearch(q)` (line 155): the paid Venice search
+  - `search(query, kinds)` (line 161): asks all chosen sources at once, waits up to 60 seconds and removes doubles
+  - `robotsAllows(url)` (line 193): checks a site's rules, once per site
+  - `fetch(url, focus, budgetChars)` (line 203): loads a page, keeps it in the offline index and returns the fitting passages
+  - `read(url, focus, budgetChars)` (line 212): the passages of one page; does not check robots.txt
+  - `crawl(start, focus, maxPages, anywhere, perPage)` (line 218): reads the best links of one site first, at most 25 pages, and respects robots.txt
+- `class LocalIndex(val file, val maxDocs)` (line 244): up to 3,000 pages Muse has read, searchable offline
+  - `add(url, title, text)` (line 265): keeps a page with up to 12,000 characters
+  - `search(query, k)` (line 275): asks all chosen sources at once, waits up to 60 seconds and removes doubles
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/RichRender.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/RichRender.kt)
 
@@ -40,19 +195,21 @@ Pages for the bundled offline renderers (KaTeX, Mermaid).
 
 _144 lines_
 
-- `object Rich` (line 25): Pages for the bundled offline renderers (KaTeX, Mermaid). Pure so they can be tested.
-  - `esc(s)` (line 28): esc
-  - `mathPage(tex, fg, dark)` (line 38): math page
-  - `mermaidPage(src, fg, dark)` (line 43): mermaid page
-  - `quote(s)` (line 49): JS string literal.
-  - `previewable(lang)` (line 52): previewable
+Formulas, diagrams and previews.
+
+- `object Rich` (line 25): builds the small pages for formulas and diagrams
+  - `esc(s)` (line 28): makes text safe inside a page
+  - `mathPage(tex, fg, dark)` (line 38): page for a formula
+  - `mermaidPage(src, fg, dark)` (line 43): page for a diagram
+  - `quote(s)` (line 49): text as a JavaScript string
+  - `previewable(lang)` (line 52): tells whether code can be shown as a page
   - `isMermaid(lang)` (line 53): Tells whether it is mermaid.
-- `RichWebBlock(html, key)` (line 63): rich web block
-- `MathBlock(tex)` (line 91): math block
-- `MermaidBlock(src)` (line 99): mermaid block
-- `HtmlPreviewDialog(code, lang, close)` (line 111): html preview dialog
-- `PreviewButton(onClick)` (line 135): preview button
-- `cssColor(argb)` (line 141): css color
+- `RichWebBlock(html, key)` (line 63): a small offline browser that fits its content
+- `MathBlock(tex)` (line 91): shows a formula
+- `MermaidBlock(src)` (line 99): shows a diagram
+- `HtmlPreviewDialog(code, lang, close)` (line 111): runs a page the model wrote; this one may load from the internet
+- `PreviewButton(onClick)` (line 135): opens that preview
+- `cssColor(argb)` (line 141): a colour as page code
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Shell.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Shell.kt)
 
@@ -60,9 +217,11 @@ Runs a shell command and returns "exit N" plus combined output.
 
 _33 lines_
 
-- `class LocalShell(val sh, val env, String> = emptyMap())` (line 12): The phone's own shell (/system/bin/sh with toybox: ls, cp, mv, grep, sed, find, tar, sha256sum, …), running as the app.
-  - `run(command, cwd, timeoutMs)` (line 13): run
-  - `trimOut(t)` (line 30): trim out
+Runs a command on the phone, with a time limit.
+
+- `class LocalShell(val sh, val env, String> = emptyMap())` (line 12): Android's own simple shell
+  - `run(command, cwd, timeoutMs)` (line 13): runs the command, ends it after the time limit and returns its code and output
+  - `trimOut(t)` (line 30): keeps the first and last 12,000 characters of a long output
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Slop.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Slop.kt)
 
@@ -70,9 +229,11 @@ Keeps the agent's writing free of AI slop: hard style rules in every prompt, plu
 
 _42 lines_
 
+Writing rules for the agent and a last clean-up.
+
 - `object Slop` (line 7): Keeps the agent's writing free of AI slop: hard style rules in every prompt, plus a final pass that removes the stock openers and sign-offs models add anyway. The pass never touches code blocks and never rewrites the middle.
-  - `clean(text)` (line 23): Removes a stock opener and trailing sign-off lines; leaves code and the body untouched.
-  - `score(text)` (line 37): Count of slop markers, for tests and quick checks.
+  - `clean(text)` (line 23): removes stock openings and closings, never inside code
+  - `score(text)` (line 37): counts stock phrases, for tests
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Speech.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Speech.kt)
 
@@ -80,13 +241,15 @@ Read-aloud with the phone's own voices (free, offline when the voice pack is ins
 
 _87 lines_
 
-- `object Speaker` (line 16): Read-aloud with the phone's own voices (free, offline when the voice pack is installed).
-  - `toggle(ctx, id, markdown)` (line 23): toggle
-  - `stop()` (line 50): stop
-  - `isArabic(s)` (line 52): Tells whether it is arabic.
-  - `plain(md)` (line 58): Markdown to speakable text: no code blocks, symbols, links or table pipes.
-  - `chunks(s, max)` (line 69): TTS engines cap one utterance (~4000 chars); split on sentence ends.
-- `loadPreview(path, maxPx)` (line 81): Decodes a phone image at roughly [maxPx] wide without loading the full bitmap.
+Reads answers aloud with the phone's own voice, Arabic included.
+
+- `object Speaker` (line 16): the reading voice
+  - `toggle(ctx, id, markdown)` (line 23): starts or stops reading a message
+  - `stop()` (line 50): goes silent
+  - `isArabic(s)` (line 52): true when at least half of the letters are Arabic
+  - `plain(md)` (line 58): removes code, links and signs that should not be spoken
+  - `chunks(s, max)` (line 69): cuts long text at sentence ends
+- `loadPreview(path, maxPx)` (line 81): a small version of a picture for the screen
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Store.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Store.kt)
 
@@ -94,21 +257,23 @@ Kotlin SavedIdea: roles, researchConfig, spentThisMonth, bans, evolveConfig (+6)
 
 _192 lines_
 
-- `class SavedIdea(id, time, mode, topic, text)` (line 8): saved idea
-- `class WebMode` (line 10): web mode
-- `class Settings(modelUri, modelPath, contextSize, threads, maxTokens, chaos, advanced, temperature, minP, topP, xtcProbabilit…)` (line 12): settings
-  - `roles()` (line 72): roles
-  - `researchConfig()` (line 74): research config
-  - `spentThisMonth(month)` (line 76): Spend so far in the current calendar month (resets when the month changes).
-  - `bans(topic)` (line 77): bans
-  - `evolveConfig()` (line 78): evolve config
-  - `webConfig()` (line 79): web config
-  - `sampling()` (line 81): sampling
-- `class Store(val ctx)` (line 86): Everything lives in the app's private storage. Nothing is synced or backed up.
-  - `loadSettings()` (line 90): Loads settings.
-  - `saveSettings(s)` (line 147): Saves settings.
-  - `loadVault()` (line 172): Loads vault.
-  - `saveVault(items)` (line 182): Saves vault.
+Settings and saved ideas in the app's private storage. The API key is stored there as plain text.
+
+- `class SavedIdea(id, time, mode, topic, text)` (line 8): an idea the owner kept
+- `class WebMode` (line 10): web use off, automatic or always
+- `class Settings(modelUri, modelPath, contextSize, threads, maxTokens, chaos, advanced, temperature, minP, topP, xtcProbabilit…)` (line 12): every setting with its starting value, for example 0.25 dollars per task, 10 per month and full access on
+  - `roles()` (line 72): which model does which job
+  - `researchConfig()` (line 74): search settings for the agent
+  - `spentThisMonth(month)` (line 76): this month's money; starts again at 0 in a new month
+  - `bans(topic)` (line 77): blocked phrases for this topic
+  - `evolveConfig()` (line 78): settings of the idea machine
+  - `webConfig()` (line 79): search settings of the offline side
+  - `sampling()` (line 81): writing settings from the dial or from the advanced page
+- `class Store(val ctx)` (line 86): reads and writes all of this
+  - `loadSettings()` (line 90): reads the settings
+  - `saveSettings(s)` (line 147): writes the settings
+  - `loadVault()` (line 172): reads the saved ideas
+  - `saveVault(items)` (line 182): writes the saved ideas
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Termux.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Termux.kt)
 
@@ -116,14 +281,16 @@ Real Linux on the phone through Termux (bash, python, node, git, curl, ffmpeg, �
 
 _71 lines_
 
-- `class TermuxShell(val ctx)` (line 20): Real Linux on the phone through Termux (bash, python, node, git, curl, ffmpeg, … whatever he installs there). Uses Termux's documented RUN_COMMAND service; the result comes back through a PendingIntent. Setup, once: install Termux (F-Droid…
-  - `run(command, cwd, timeoutMs)` (line 21): run
-  - `installed(ctx)` (line 49): installed
-  - `permitted(ctx)` (line 50): permitted
-  - `ready(ctx)` (line 51): ready
-  - `format(stdout, stderr, exit, err, errmsg)` (line 54): Termux result bundle → "exit N" + stdout/stderr.
-- `class TermuxResultReceiver` (line 62): termux result receiver
-  - `onReceive(context, intent)` (line 63): on receive
+Real Linux commands through the separate Termux app, after three setup steps by the owner.
+
+- `class TermuxShell(val ctx)` (line 20): passes commands to Termux
+  - `run(command, cwd, timeoutMs)` (line 21): sends the command and waits; after the time limit it may still be running there
+  - `installed(ctx)` (line 49): tells whether Termux is on the phone
+  - `permitted(ctx)` (line 50): tells whether the owner allowed it
+  - `ready(ctx)` (line 51): both of them
+  - `format(stdout, stderr, exit, err, errmsg)` (line 54): turns Termux's answer into code and output
+- `class TermuxResultReceiver` (line 62): receives the answer
+  - `onReceive(context, intent)` (line 63): gives the answer to the waiting command
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Theme.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Theme.kt)
 
@@ -131,7 +298,7 @@ Kotlin Theme: MuseTheme.
 
 _47 lines_
 
-- `MuseTheme(dark, content)` (line 39): muse theme
+- `MuseTheme(dark, content)` (line 39): colours and fonts, light and dark
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/WebSearch.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/WebSearch.kt)
 
@@ -139,31 +306,33 @@ The ONLY code in Muse that touches the network.
 
 _245 lines_
 
-- `class WebResult(title, url, snippet, date, source)` (line 21): The ONLY code in Muse that touches the network. What leaves the phone: the search query (to the enabled search sources) and plain GET requests for the result pages, exactly like opening them in a browser. Nothing else: no ideas, vault, con…
-- `class WebContext(query, sources, text)` (line 23): web context
-- `class WebConfig(braveKey, searxUrl, useWikipedia, useNews, useHackerNews, pagesToRead, budgetChars)` (line 25): web config
-- `object WebSearch` (line 35): web search
-  - `decisionPrompt(userText, today)` (line 42): decision prompt
-  - `parseDecision(output)` (line 55): Parses the model's one-line decision. Returns the query, or null for no search.
-  - `httpGet(url, headers, String> = emptyMap(), maxBytes, timeoutMs)` (line 69): http get
+Web search for the offline side. Its first comment says it is the only file that uses the network, which is no longer true.
+
+- `class WebResult(title, url, snippet, date, source)` (line 21): one search result
+- `class WebContext(query, sources, text)` (line 23): the results that go to the model
+- `class WebConfig(braveKey, searxUrl, useWikipedia, useNews, useHackerNews, pagesToRead, budgetChars)` (line 25): which sources are on
+- `object WebSearch` (line 35): search and page reading
+  - `decisionPrompt(userText, today)` (line 42): asks the offline model whether a question needs a search
+  - `parseDecision(output)` (line 55): reads that answer; anything unclear means no search
+  - `httpGet(url, headers, String> = emptyMap(), maxBytes, timeoutMs)` (line 69): loads a page or gives nothing
   - `hasArabic(s)` (line 89): Tells whether it has arabic.
-  - `parseWikiSearch(json)` (line 93): Parses wiki search.
-  - `parseWikiExtracts(json, lang)` (line 98): Parses wiki extracts.
-  - `parseGdelt(json)` (line 108): Parses gdelt.
-  - `parseHackerNews(json)` (line 117): Parses hacker news.
-  - `parseBrave(json)` (line 126): Parses brave.
-  - `parseSearx(json)` (line 134): Parses searx.
-  - `htmlToText(html)` (line 145): Readable text from HTML: drops scripts/styles/navigation, tags and entities.
-  - `selectPassages(text, query, budget)` (line 156): Keeps the paragraphs that share the most words with the query, in original order.
-  - `wikipedia(query)` (line 176): wikipedia
-  - `news(query)` (line 185): news
-  - `hackerNews(query)` (line 193): hacker news
-  - `brave(query, key)` (line 196): brave
-  - `searx(query, base)` (line 200): searx
-  - `readPage(url, query, budget)` (line 203): Reads page.
-  - `gather(query, cfg)` (line 210): Runs the enabled sources, reads the best pages and builds the context block for the model.
-  - `formatContext(read, String>>)` (line 231): Formats context.
-  - `augment(userContent, ctx, today)` (line 237): Prepends fresh web evidence to the user's request.
+  - `parseWikiSearch(json)` (line 93): titles from Wikipedia
+  - `parseWikiExtracts(json, lang)` (line 98): texts from Wikipedia
+  - `parseGdelt(json)` (line 108): world news of the last three months
+  - `parseHackerNews(json)` (line 117): technology news
+  - `parseBrave(json)` (line 126): results from Brave, needs the owner's key
+  - `parseSearx(json)` (line 134): results from the owner's own search server
+  - `htmlToText(html)` (line 145): readable text from a page
+  - `selectPassages(text, query, budget)` (line 156): the paragraphs that share most words with the question
+  - `wikipedia(query)` (line 176): searches Wikipedia, in Arabic for Arabic questions
+  - `news(query)` (line 185): world news, at most one request in five seconds
+  - `hackerNews(query)` (line 193): technology news search
+  - `brave(query, key)` (line 196): Brave search
+  - `searx(query, base)` (line 200): search on the owner's own server
+  - `readPage(url, query, budget)` (line 203): the fitting passages of a page
+  - `gather(query, cfg)` (line 210): asks the sources, reads up to three pages and numbers them
+  - `formatContext(read, String>>)` (line 231): writes the results with numbers
+  - `augment(userContent, ctx, today)` (line 237): puts the fresh facts in front of the question
 
 ## [`apps/muse-android/app/src/main/java/com/uberbond/muse/Workspace.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Workspace.kt)
 
@@ -171,16 +340,18 @@ The agent's private folder on the phone: uploads land here, and the agent can li
 
 _170 lines_
 
-- `class Workspace(root, fullAccess)` (line 11): The agent's private folder on the phone: uploads land here, and the agent can list, read, write, edit and search files in it, the way Claude Code works in a project. Paths can never leave the root.
-  - `resolve(path)` (line 17): Relative paths live in the workspace. With [fullAccess], absolute paths (and ~/) reach the whole phone.
-  - `rel(f)` (line 27): rel
-  - `list(path)` (line 29): list
-  - `read(path, offset, limit, extractor)` (line 38): Text of any supported file, with line numbers, from line [offset] (1-based) for [limit] lines.
-  - `write(path, content)` (line 46): write
-  - `edit(path, old, new, all)` (line 53): Exact string replacement, like Claude Code's Edit: [old] must match once unless [all].
-  - `delete(path)` (line 66): Inside the workspace: deleted. Anywhere else on the phone: moved to .trash in the workspace, so a bad call is recoverable.
-  - `search(pattern, path, maxHits)` (line 78): grep: regex over text files; returns path:line: text.
-  - `human(n)` (line 101): human
-  - `extractText(f)` (line 104): Best-effort plain text of any file.
-  - `looksLikeText(b)` (line 120): looks like text
-  - `officeText(bytes, ext)` (line 126): Text from zipped-XML documents: Word, PowerPoint, Excel, OpenDocument, EPUB.
+The folder the agent works in. With full access it can also reach every file the phone lets the app touch.
+
+- `class Workspace(root, fullAccess)` (line 11): the folder and its rules
+  - `resolve(path)` (line 17): turns a name into a real file; refuses paths outside the folder unless full access is on
+  - `rel(f)` (line 27): short name of a file
+  - `list(path)` (line 29): up to 300 files, four levels deep
+  - `read(path, offset, limit, extractor)` (line 38): any supported file as numbered lines, 400 at a time
+  - `write(path, content)` (line 46): writes a whole file and says whether one was replaced
+  - `edit(path, old, new, all)` (line 53): replaces a text only when it is found exactly once, unless told otherwise
+  - `delete(path)` (line 66): deletes inside the folder; elsewhere moves to .trash and refuses top-level folders
+  - `search(pattern, path, maxHits)` (line 78): finds a pattern in all files, at most 80 hits
+  - `human(n)` (line 101): a file size in KB or MB
+  - `extractText(f)` (line 104): text of PDF, Office, e-book, web and code files
+  - `looksLikeText(b)` (line 120): tells text from binary data
+  - `officeText(bytes, ext)` (line 126): text from Word, Excel, slides and e-books

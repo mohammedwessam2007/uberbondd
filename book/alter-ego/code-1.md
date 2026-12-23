@@ -10,26 +10,28 @@ Alter Ego heartbeat: capture -> private memory -> reflection -> morning.
 
 _281 lines · runs from a command · tested by alter-ego.test.mjs_
 
+The whole memory logic of Alter Ego as plain functions over one state object: store thoughts, search them, keep calm-self rules, ask a model for a reflection and filter what comes back. It does no file or network work; the caller saves. The fact filter, `verifyLines`, is the strongest part.
+
 - `ALTER_EGO_VERSION` (line 17) = "uberbond.alter-ego.heartbeat.v1".
-- `tokenize(text)` (line 26): Tokenize (10 lines, pure calculation).
-- `emptyState()` (line 37): _Gives back:_ schemaVersion, records, hypotheses, edges, updatedAt.
-- `capture(state, text, { source, ref, origin, now })` (line 48): Store a thought exactly as said. Returns reminders and related past thoughts. _Answers:_ EMPTY_CAPTURE, ALREADY_REMEMBERED, REMEMBERED.
-- `recall(state, query, { limit, kinds })` (line 62): _Gives back:_ id, kind, text, at, score.
-- `commit(state, rule, { when, now })` (line 87): _Answers:_ EMPTY_COMMITMENT, TRIGGER_REQUIRED, COMMITTED.
-- `triggeredCommitments(state, text)` (line 98): Triggered commitments (6 lines, pure calculation).
-- `proposeHypotheses(state, proposals, { model, now })` (line 108): Add model-proposed hypotheses; each must cite existing memories. _Answers:_ NO_VALID_SOURCE, OWNER_REJECTED_BEFORE.
-- `confirmHypothesis(state, id, { now })` (line 125): _Answers:_ NO_SUCH_HYPOTHESIS, CONFIRMED.
-- `rejectHypothesis(state, id, correction, { now })` (line 133): The owner says a guess is wrong. The guess is retired; his words become a stated memory. _Answers:_ NO_SUCH_HYPOTHESIS, REJECTED.
-- `profile(state)` (line 145): _Gives back:_ confirmed, inferred, rejected, memories, commitments.
-- `forget(state, id)` (line 152): _Answers:_ NOT_FOUND, FORGOTTEN.
-- `verifyLines(state, lines)` (line 164): Keep only lines whose sources exist and whose numbers appear in those sources. _Answers:_ NUMBER_NOT_IN_SOURCES.
-- `buildReflectionRequest(state, { now, days, limit })` (line 194): Builds reflection request. _Gives back:_ system, user, recentCount.
-- `reflect(state, model, { now, days })` (line 217): Run one reflection with an injected model; returns verified output and the updated state. _Answers:_ NOTHING_NEW_TO_REFLECT_ON, MODEL_OUTPUT_NOT_JSON, REFLECTED.
-- `latestReflection(state)` (line 240): In code: `state.records.filter(r => r.kind === 'reflection').sort((a, b) => a.at.localeCompare(b.at)).at(-1) || null`
-- `renderMorning(state)` (line 245): Plain text of the morning message, with guesses to confirm or reject.
-- `seedChunks(text, ref, { max })` (line 260): Split a document into paragraph-sized memories marked origin "document".
-- `seed(state, chunks, { now })` (line 267): _Answers:_ REMEMBERED.
-- `stats(state)` (line 277): _Gives back:_ memories, commitments, reflections, hypotheses, updatedAt.
+- `tokenize(text)` (line 26): Turns text into search words: lower case, Arabic marks removed, letter variants merged, common words dropped, and the Arabic article cut off.
+- `emptyState()` (line 37): Returns a new empty state with no thoughts, guesses or links. It is the same shape the private store expects, so a new file starts from it. _Gives back:_ schemaVersion, records, hypotheses, edges, updatedAt.
+- `capture(state, text, { source, ref, origin, now })` (line 48): Stores one thought under a short id made from the text, so the same sentence is not stored twice. Returns calm-self rules triggered by its words and up to three older thoughts that match well. Refuses empty text. _Answers:_ EMPTY_CAPTURE, ALREADY_REMEMBERED, REMEMBERED.
+- `recall(state, query, { limit, kinds })` (line 62): Ranks stored thoughts and rules against a question with BM25 word weighting and returns the best matches with a score. Returns nothing when there is nothing stored or no usable word. _Gives back:_ id, kind, text, at, score.
+- `commit(state, rule, { when, now })` (line 87): Saves a rule you made when calm, with the words that should bring it back. Refused without text or without at least one trigger word. The same rule text replaces itself. _Answers:_ EMPTY_COMMITMENT, TRIGGER_REQUIRED, COMMITTED.
+- `triggeredCommitments(state, text)` (line 98): Finds active rules whose trigger words appear in some text and phrases each as "On <date>, calm you said: ...".
+- `proposeHypotheses(state, proposals, { model, now })` (line 108): Accepts model guesses about you only if each cites a real memory (not a rule or another guess) and you did not reject the same claim before. Everything else is returned with a reason. _Answers:_ NO_VALID_SOURCE, OWNER_REJECTED_BEFORE.
+- `confirmHypothesis(state, id, { now })` (line 125): Marks one guess as confirmed by you. Refuses an unknown id. _Answers:_ NO_SUCH_HYPOTHESIS, CONFIRMED.
+- `rejectHypothesis(state, id, correction, { now })` (line 133): Marks a guess as rejected for good and, if you give a correction, saves your words as a new stated memory that points to the guess. _Answers:_ NO_SUCH_HYPOTHESIS, REJECTED.
+- `profile(state)` (line 145): Counts what is confirmed, inferred, rejected, stored and committed, and lists the confirmed and inferred guesses. _Gives back:_ confirmed, inferred, rejected, memories, commitments.
+- `forget(state, id)` (line 152): Removes one thought or rule, every correction that pointed at it, every guess that cited it, and any link to it. Cannot remove a guess by its own id. _Answers:_ NOT_FOUND, FORGOTTEN.
+- `verifyLines(state, lines)` (line 164): The fact filter. Keeps a line only if it cites a record or live guess that exists and every number written in digits also appears in what it cites. Drops the rest with a reason. It does not check words. _Answers:_ NUMBER_NOT_IN_SOURCES.
+- `buildReflectionRequest(state, { now, days, limit })` (line 194): Writes the question for the model: recent thoughts with your own words first, related older ones, your rules, confirmed facts, guesses you rejected, and the JSON shape to answer in. Also returns the voice rules. _Gives back:_ system, user, recentCount.
+- `reflect(state, model, { now, days })` (line 217): Sends that question to the injected model, parses the JSON answer, filters every line, stores the result as a reflection and any accepted guesses. Ends without saving if there is nothing new or the answer is not JSON. _Answers:_ NOTHING_NEW_TO_REFLECT_ON, MODEL_OUTPUT_NOT_JSON, REFLECTED.
+- `latestReflection(state)` (line 240): Returns the newest saved reflection or nothing.
+- `renderMorning(state)` (line 245): Turns the newest reflection into plain text: date, lines, one pushback, unfinished threads, new guesses to confirm, and how many lines the filter blocked.
+- `seedChunks(text, ref, { max })` (line 260): Cuts a document into passages of at most 700 characters, skipping passages with fewer than five real words.
+- `seed(state, chunks, { now })` (line 267): Stores those passages as memories marked "document" and counts how many were new. _Answers:_ REMEMBERED.
+- `stats(state)` (line 277): Counts memories, rules, reflections and guesses and shows the last save time. _Gives back:_ memories, commitments, reflections, hypotheses, updatedAt.
 - Inner helpers: `nowIso`, `hashId`, `clean`, `memories`, `commitments`, `findRecord`, `numbersIn`, `recentMemories`.
 
 ## [`src/alter-ego/model.mjs`](../../src/alter-ego/model.mjs)
@@ -38,16 +40,20 @@ Model adapters for the alter ego. Jobs, not models: the model id is config.
 
 _52 lines · runs from a command · tested by alter-ego.test.mjs_
 
+Where the model is chosen and called. By default nothing leaves the machine: a stand-in answers from your own records. Only `ALTER_EGO_LIVE=1` sends the question to a model through openrouter.ai. The live path was not run.
+
 - `DEFAULT_MODEL` (line 8) is worked out when the module loads.
-- `openRouterModel({ model, apiKey, fetchImpl, maxTokens })` (line 10): _Gives back:_ text, model, usage. _Reason codes and errors:_ model call failed: HTTP. _Touches:_ the network.
-- `offlineModel(state)` (line 32): Deterministic stand-in: echoes the owner's own recent records back, cited. _Gives back:_ text, model, usage. _Uses:_ recall.
-- `pickModel(state, env)` (line 49): Picks model. _Touches:_ settings (ALTER_EGO_LIVE, ALTER_EGO_MODEL).
+- `openRouterModel({ model, apiKey, fetchImpl, maxTokens })` (line 10): Builds a model object that posts the system and user text to openrouter.ai with a 1,200 token limit and asks for JSON. Throws on any non-success status. The key comes from the environment and defaults to a placeholder text for a sandbox that injects the real key. _Gives back:_ text, model, usage. _Reason codes and errors:_ model call failed: HTTP. _Touches:_ the network.
+- `offlineModel(state)` (line 32): A stand-in that answers without any network: it takes your three newest thoughts from the question, prints each as "Still on my mind", and adds "connects to" lines using search. It never proposes guesses. _Gives back:_ text, model, usage. _Uses:_ recall.
+- `pickModel(state, env)` (line 49): Uses the live model only when the environment says `ALTER_EGO_LIVE=1`; otherwise the offline stand-in. _Touches:_ settings (ALTER_EGO_LIVE, ALTER_EGO_MODEL).
 
 ## [`scripts/alter-ego.mjs`](../../scripts/alter-ego.mjs)
 
 Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json.
 
 _91 lines · runs from a command · `npm run alter-ego`_
+
+The command line. Each command loads the whole encrypted state, changes it and saves it again. It makes its own founder authorization on each load and save, with no check that a person is present.
 
 - When run: accepts `--when`. _Answers:_ PRIVATE_STATE_KEY_REQUIRED. _Reason codes and errors:_ node:fs. _Uses:_ loadPrivateState, savePrivateState, founderAuthorization, H, pickModel. _Touches:_ files (reads); settings (ALTER_EGO_STATE_FILE).
 - Inner helpers: `die`, `flag`, `load`, `save`, `out`.

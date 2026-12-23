@@ -36,13 +36,14 @@ Record real decisions with `ubermind-living` and score them. Then see whether th
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: bounded-experiment-compiler.mjs … ruin-firewall.mjs | 8.9k |
-| [code-2.md](code-2.md) | every function explained: sovereign-decision-packet.mjs … value-of-information-doctor.mjs | 1.5k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained: bounded-experiment-compiler.mjs … reality-calibration-ledger.mjs | 8.2k |
+| [code-2.md](code-2.md) | every function explained: ruin-firewall.mjs … value-of-information-doctor.mjs | 2.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 77 functions and constants, 71 are explained in words, 6 only by facts read from the code (what they answer, refuse and touch).
+Of 77 functions and constants, 77 are explained in words.
 
 ## Connections
 
@@ -59,7 +60,7 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ○ **forecast-parent-organ.mjs** (code-1): Assembles reference classes, scenario distributions, hindcasts and calibration ledger entries into a calibrated forecast that earns a number only with independent sources.
 - ● **forecast-stack.mjs** (code-1): Defines forecast methods competing by hindcast accuracy, strength profiles, half-life, value of information, regret geometry and adversarial future selves.
 - ● **reality-calibration-ledger.mjs** (code-1): Records sealed forecasts, scores them against outcomes, separates forecast accuracy from decision quality and summarizes calibration.
-- ● **ruin-firewall.mjs** (code-1): Screens options for absorbing ruin across domains before scoring, compiles recovery and correlated exposure.
+- ● **ruin-firewall.mjs** (code-2): Screens options for absorbing ruin across domains before scoring, compiles recovery and correlated exposure.
 - ● **sovereign-decision-packet.mjs** (code-2): Builds option universes deduped by causal signature, forecasts each option only from named evidence, compiles decision packets.
 - ○ **value-of-information-governor.mjs** (code-2): Evaluates whether observing more evidence is worth it for a decision given a unit budget, current sufficiency, observe and defer options; zero-effect refusals.
 - ○ **value-of-information-doctor.mjs** (code-2): Doctor wrapping the value-of-information governor.

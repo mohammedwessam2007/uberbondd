@@ -10,11 +10,11 @@ A normal AI answers from memory and can be wrong with great confidence. This one
 
 ## How it works
 
-An Android app in `neu205-one/` runs Qwen, a small language model, on the phone. A question first goes to a search over the whole book. The best passages are given to Qwen, which must answer from them or say NOT_IN_BOOK. Whisper hears spoken questions. A sealed set of 437 questions, which nobody may tune on, measures the result: 336 that the book answers and 101 that it does not.
+An Android app in `neu205-one/` runs Qwen, a small language model, on the phone. A question first goes to a search over the whole book. The best passages are given to Qwen, which must answer from them or say it could not find the answer in the book. The first refusal is made before Qwen runs: a word-match check that finds too little evidence. (The literal token NOT_IN_BOOK exists only in an early research script.) Whisper hears spoken questions. A sealed set of 437 questions, which nobody may tune on, measures the result: 336 that the book answers and 101 that it does not.
 
 ## What is true today
 
-296 of the 336 answerable questions were fully right (88.1%); the target is 303. Four were wrong with confidence. It refused all 101 questions that the book does not cover. These numbers come from a computer, not from the phone, and a small model took about ten seconds or more to begin an answer there. The book, the answer key, the model file and the signing key are private and are not in this repository.
+296 of the 336 answerable questions were fully right (88.1%); the target is 303. Four were wrong with confidence. It refused all 101 questions that the book does not cover. These numbers come from a computer, using the Python helper server and not the in-app model code. The in-app path scored 81.8% on a different 437-question set. No number comes from the phone, and a small model took about ten seconds or more to begin an answer there. The book, the answer key, the model file and the signing key are private and are not in this repository.
 
 ## What is left
 
@@ -46,13 +46,15 @@ Seven more right answers, then the test on your phone. After that the same machi
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained: AcceptanceInstrumentation.java … gguf_identity.py | 9.0k |
-| [code-2.md](code-2.md) | every function explained: GgufReferenceValidator.java … neu205-codex-v11.yml | 8.2k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.0k |
+| [code-1.md](code-1.md) | every function explained: AcceptanceInstrumentation.java … ConversationService.java | 9.0k |
+| [code-2.md](code-2.md) | every function explained: ConversationState.java … prepare_model_identity.py | 9.0k |
+| [code-3.md](code-3.md) | every function explained: probe_eval.py … neu205-codex-v11.yml | 6.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 4.2k |
 | [papers-1.md](papers-1.md) | the documents | 2.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 1.3k |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 523 functions and constants, 117 are explained in words, 5 only by facts read from the code (what they answer, refuse and touch) and 401 only by name, so open the source for those.
+Of 523 functions and constants, 523 are explained in words.
 
 ## Every code file in one line
 
@@ -95,26 +97,26 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **compile_sealed_drafts.py** (code-1): Compile independent author drafts into sealed_source_eval.py gold + question-only files.
 - **Conversation.java** (code-1): One-tap conversation controller.
 - **ConversationService.java** (code-1): Foreground half-duplex companion.
-- **ConversationState.java** (code-1): Shared generation clock: stopping invalidates every asynchronous callback.
-- **corpus.py** (code-1): Structure-aware evidence chunks for the NEU205 book (owner-private output).
-- **CorpusAssets.java** (code-1): Source-derived corpus pinned by the signed candidate, distinct from the original PDF hash.
-- **DenseIndex.java** (code-1): Precomputed L2-normalised passage vectors (float32 little-endian, row-major, rows aligned with corpus.jsonl order) + exact dot-product search.
-- **Dialogue.java** (code-1): Source-grounded conversational answerer.
-- **e2e_host.py** (code-1): Host G2: WAV -> Whisper-small (device config: window max(8s, len+1s), no prompt) -> Java dialogue.
-- **encoders.py** (code-1): Pretrained ONNX text encoders for evidence ranking (never for answering).
-- **Engine.java** (code-1): Process-wide warm engine: study pack + Whisper sessions are loaded once (first launch shows "Preparing") and stay warm across Start/Stop so later Sta…
-- **EvalCli.java** (code-1): EvalCli kb.json questions.tsv -> per-question kind and whether the cited chapter matches.
-- **evidence_adapter.py** (code-1): HTTP companion adapter to Claude's frozen Evidence API v1.
-- **EvidenceIndex.java** (code-1): In-process implementation of neu205.evidence.v1 (docs/NEU205_EVIDENCE_API_V1.md).
-- **exam_qwen.py** (code-1): Qwen + book-evidence MCQ solver for the sealed exam (solver side; never reads any key).
-- **ExamRunner.java** (code-1): ExamRunner kb.json blind_items.json out_prefix Runs the actual NEU205 core on answer-free items, one fresh isolated conversation per item.
-- **export_tokens.py** (code-1): Vocab.json + added_tokens.json -> tokens.txt (line i = token string of id i).
-- **fetch_verified_qwen.py** (code-1): Fetch baseline Qwen only through authorized HTTPS; independently pin Hub LFS metadata.
-- **fetch_verified_whisper.py** (code-1): Recover public Whisper assets from the custody-pinned npm archive.
-- **frozen_bm25.py** (code-1): Dependency-free BM25 with a deterministic light stemmer (mirrored by the Java port).
-- **frozen_gguf_identity.py** (code-1): Read a GGUF file's identity without loading weights (stdlib only).
-- **gate_diagnostics.py** (code-1): Ungraded fixed diagnostic queries: source/routing parity, never medical accuracy.
-- **gguf_identity.py** (code-1): Read a GGUF file's identity without loading weights (stdlib only).
+- **ConversationState.java** (code-2): Shared generation clock: stopping invalidates every asynchronous callback.
+- **corpus.py** (code-2): Structure-aware evidence chunks for the NEU205 book (owner-private output).
+- **CorpusAssets.java** (code-2): Source-derived corpus pinned by the signed candidate, distinct from the original PDF hash.
+- **DenseIndex.java** (code-2): Precomputed L2-normalised passage vectors (float32 little-endian, row-major, rows aligned with corpus.jsonl order) + exact dot-product search.
+- **Dialogue.java** (code-2): Source-grounded conversational answerer.
+- **e2e_host.py** (code-2): Host G2: WAV -> Whisper-small (device config: window max(8s, len+1s), no prompt) -> Java dialogue.
+- **encoders.py** (code-2): Pretrained ONNX text encoders for evidence ranking (never for answering).
+- **Engine.java** (code-2): Process-wide warm engine: study pack + Whisper sessions are loaded once (first launch shows "Preparing") and stay warm across Start/Stop so later Sta…
+- **EvalCli.java** (code-2): EvalCli kb.json questions.tsv -> per-question kind and whether the cited chapter matches.
+- **evidence_adapter.py** (code-2): HTTP companion adapter to Claude's frozen Evidence API v1.
+- **EvidenceIndex.java** (code-2): In-process implementation of neu205.evidence.v1 (docs/NEU205_EVIDENCE_API_V1.md).
+- **exam_qwen.py** (code-2): Qwen + book-evidence MCQ solver for the sealed exam (solver side; never reads any key).
+- **ExamRunner.java** (code-2): ExamRunner kb.json blind_items.json out_prefix Runs the actual NEU205 core on answer-free items, one fresh isolated conversation per item.
+- **export_tokens.py** (code-2): Vocab.json + added_tokens.json -> tokens.txt (line i = token string of id i).
+- **fetch_verified_qwen.py** (code-2): Fetch baseline Qwen only through authorized HTTPS; independently pin Hub LFS metadata.
+- **fetch_verified_whisper.py** (code-2): Recover public Whisper assets from the custody-pinned npm archive.
+- **frozen_bm25.py** (code-2): Dependency-free BM25 with a deterministic light stemmer (mirrored by the Java port).
+- **frozen_gguf_identity.py** (code-2): Read a GGUF file's identity without loading weights (stdlib only).
+- **gate_diagnostics.py** (code-2): Ungraded fixed diagnostic queries: source/routing parity, never medical accuracy.
+- **gguf_identity.py** (code-2): Read a GGUF file's identity without loading weights (stdlib only).
 - **GgufReferenceValidator.java** (code-2): Reads an owner-selected stream once.
 - **grade_probe_eval.py** (code-2): Lexical DEV/regression grader for EXPOSED probe sets (must_contain_any + refusal detection).
 - **Hub.java** (code-2): In-process UI bus + metadata-only diagnostics (memory only; nothing is written to disk and no audio is retained).
@@ -141,34 +143,34 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - **patch_encoder_dynamic_ctx.py** (code-2): Make a Whisper ONNX encoder accept < 3000 mel frames (whisper.cpp 'audio_ctx' idea).
 - **PhoneSpeaker.java** (code-2): Speech output through the platform TTS engine using ONLY an installed, offline English voice (voice-selection rule reused from the v8 donor, relaxed…
 - **prepare_model_identity.py** (code-2): Read-only actual GGUF verification; writes a new owner-only deployment receipt.
-- **probe_eval.py** (code-2): Score the NEU205 engine on independently written book probes.
-- **publication_scan.py** (code-2): Conservative code-publication guard; emits filenames/reasons, never secret values.
-- **qwen_eval.py** (code-2): Qwen grounded-answer benchmark (host).
-- **qwen_jni.cpp** (code-2): C++ source with micros, stopped, engine, LoadProgress, loading.
-- **real_book_eval.py** (code-2): Run questions through the PRODUCTION Brain (real PDF hash, real 299-page corpus, real Qwen).
-- **register_visual_evidence.py** (code-2): Register owner-approved visual source custody; never invent diagram interpretation.
-- **rescore.py** (code-2): Re-score qwen_eval outputs with a stem-level lenient matcher alongside the strict phrase scorer.
-- **run_frozen_predictions.py** (code-2): Freeze real local Qwen predictions without opening an evaluation key or assigning grades.
-- **RuntimePolicy.java** (code-2): Conservative runtime exit policy; does not change system battery/thermal settings.
-- **sealed_source_eval.py** (code-2): Source-only integrity and human-grade arithmetic.
-- **SpeechClauses.java** (code-2): Incremental reasoning filter; markup can span tokens or share a token with speech.
-- **start-companion.sh** (code-2): Owner-opted, fixed-path RUN_COMMAND target. No arguments and no arbitrary shell extras.
-- **StreamingUtf8.java** (code-2): Strict incremental decoder for model byte pieces, which may split a UTF-8 code point.
-- **test_core.sh** (code-2): Host tests for the pure-Java core. Usage: tools/test_core.sh [private/kb.json private/kb_expectations.tsv].
-- **Text.java** (code-2): Tokenisation, light stemming, relation-intent detection and speech shaping.
-- **tournament.py** (code-2): Retrieval tournament over independently authored book probes (see docs/PREREGISTRATION_RETRIEVAL_v1.md).
-- **triage_results.py** (code-2): Strict, offline aggregate triage of an already-reviewed NEU205 evaluation.
-- **TurnMemory.java** (code-2): Six bounded history messages matches the frozen companion contract.
-- **UtteranceSegmenter.java** (code-2): Experimental adaptive energy endpointing.
-- **UtteranceSegmenter.java** (code-2): Adaptive energy endpointing, ported from the v8 donor (ai.neu205.pocket.UtteranceSegmenter, whose synthetic low-amplitude endpoint fix is preserved).
-- **VerifiedPackStore.java** (code-2): Signed, size-bounded, versioned private assets.
-- **VoiceService.java** (code-2): Microphone foreground service started only from a visible user tap (Android 14+ while-in-use rule; no boot/background starts).
-- **warp2_offline_page_index.py** (code-2): WARP v0.2, reproducible offline source-page candidate index (SOURCE CODE ONLY).
-- **warp3_evidence_packets.py** (code-2): NEU205 WARP v0.3 opt-in proof packet, code only.
-- **whisper_host.py** (code-2): Reference Whisper (HF/transformers.js ONNX export) runner for host benchmarking.
-- **WhisperOnnx.java** (code-2): On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU.
-- **WhisperOnnx.java** (code-2): On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU.
-- **WhisperTokens.java** (code-2): Byte-level BPE *decoding* for Whisper (ids -> text).
-- **window_sweep.py** (code-2): Python script in neu205-one/tools.
-- **WordPiece.java** (code-2): BERT-uncased WordPiece tokenizer (port of retrieval/encoders.py WordPiece; ids parity-tested).
-- **zipalign.py** (code-2): Minimal zipalign: rewrite an APK so every STORED entry's data starts on a 4-byte boundary (16 KiB for .so, Android 15+ page-size safe).
+- **probe_eval.py** (code-3): Score the NEU205 engine on independently written book probes.
+- **publication_scan.py** (code-3): Conservative code-publication guard; emits filenames/reasons, never secret values.
+- **qwen_eval.py** (code-3): Qwen grounded-answer benchmark (host).
+- **qwen_jni.cpp** (code-3): C++ source with micros, stopped, engine, LoadProgress, loading.
+- **real_book_eval.py** (code-3): Run questions through the PRODUCTION Brain (real PDF hash, real 299-page corpus, real Qwen).
+- **register_visual_evidence.py** (code-3): Register owner-approved visual source custody; never invent diagram interpretation.
+- **rescore.py** (code-3): Re-score qwen_eval outputs with a stem-level lenient matcher alongside the strict phrase scorer.
+- **run_frozen_predictions.py** (code-3): Freeze real local Qwen predictions without opening an evaluation key or assigning grades.
+- **RuntimePolicy.java** (code-3): Conservative runtime exit policy; does not change system battery/thermal settings.
+- **sealed_source_eval.py** (code-3): Source-only integrity and human-grade arithmetic.
+- **SpeechClauses.java** (code-3): Incremental reasoning filter; markup can span tokens or share a token with speech.
+- **start-companion.sh** (code-3): Owner-opted, fixed-path RUN_COMMAND target. No arguments and no arbitrary shell extras.
+- **StreamingUtf8.java** (code-3): Strict incremental decoder for model byte pieces, which may split a UTF-8 code point.
+- **test_core.sh** (code-3): Host tests for the pure-Java core. Usage: tools/test_core.sh [private/kb.json private/kb_expectations.tsv].
+- **Text.java** (code-3): Tokenisation, light stemming, relation-intent detection and speech shaping.
+- **tournament.py** (code-3): Retrieval tournament over independently authored book probes (see docs/PREREGISTRATION_RETRIEVAL_v1.md).
+- **triage_results.py** (code-3): Strict, offline aggregate triage of an already-reviewed NEU205 evaluation.
+- **TurnMemory.java** (code-3): Six bounded history messages matches the frozen companion contract.
+- **UtteranceSegmenter.java** (code-3): Experimental adaptive energy endpointing.
+- **UtteranceSegmenter.java** (code-3): Adaptive energy endpointing, ported from the v8 donor (ai.neu205.pocket.UtteranceSegmenter, whose synthetic low-amplitude endpoint fix is preserved).
+- **VerifiedPackStore.java** (code-3): Signed, size-bounded, versioned private assets.
+- **VoiceService.java** (code-3): Microphone foreground service started only from a visible user tap (Android 14+ while-in-use rule; no boot/background starts).
+- **warp2_offline_page_index.py** (code-3): WARP v0.2, reproducible offline source-page candidate index (SOURCE CODE ONLY).
+- **warp3_evidence_packets.py** (code-3): NEU205 WARP v0.3 opt-in proof packet, code only.
+- **whisper_host.py** (code-3): Reference Whisper (HF/transformers.js ONNX export) runner for host benchmarking.
+- **WhisperOnnx.java** (code-3): On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU.
+- **WhisperOnnx.java** (code-3): On-device Whisper (HF/transformers.js ONNX export, q8) via ONNX Runtime CPU.
+- **WhisperTokens.java** (code-3): Byte-level BPE *decoding* for Whisper (ids -> text).
+- **window_sweep.py** (code-3): Python script in neu205-one/tools.
+- **WordPiece.java** (code-3): BERT-uncased WordPiece tokenizer (port of retrieval/encoders.py WordPiece; ids parity-tested).
+- **zipalign.py** (code-3): Minimal zipalign: rewrite an APK so every STORED entry's data starts on a 4-byte boundary (16 KiB for .so, Android 15+ page-size safe).

@@ -13,7 +13,7 @@ A clinic whose phone link calls the wrong number loses patients every day and do
 1. `inquiry-path-probe.mjs` visits public pages slowly, only reads, and respects robots rules.
 2. `inquiry-path-coherence.mjs` looks for contradictions: a shown number that differs from the link behind it, wrong opening hours, a dead form.
 3. `inquiry-path-runtime-witness.mjs` opens the page in a real browser to rule out a false alarm.
-4. `inquiry-findings.mjs` gives each defect an identity and checks it again later. `verified-defect-evidence.mjs` lets only a repeated defect through to outreach.
+4. `inquiry-findings.mjs` gives each defect an identity and checks it again later. `verified-defect-evidence.mjs` lets only a repeated defect through to outreach, but only when `cfg.evidence.verifiedDefects` is true, and no setting in `config.mjs` turns that on (see [deep.md](deep.md)). The "second" probe is the same code run again, not a different reader.
 5. The same probe feeds an Apify actor in `actors/verified-inquiry-defects` and the scanner in the agency chapter. Each keeps its own list of defects that count.
 
 No AI is needed, so checking a site costs almost nothing.
@@ -34,7 +34,7 @@ Make the findings right before anything else. The steps are below.
 
 **Finished means:** One stranger pays through Contra and accepts the delivered report.
 
-**Today:** The full chain is connected and tested without sending: crawl, second probe, eligibility, send gates, reply handling, opt-out, payment step. Since the defect engine was joined, nothing has been sent. Earlier, three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.
+**Today:** The parts exist and are tested without sending, but the chain cannot send a real campaign yet: bought mailboxes are always refused (their limit reads as zero), the first phase refuses ordinary cold contacts, the only path that sent has one fixed recipient, and no setting turns the defect engine on. Three test emails in September got no reply and one in October has an unknown delivery. The first sample of 40 sites gave 7 possible defects, and no person has confirmed any of them.
 
 - [x] `m1` Feed the second-probe defect engine into the outreach pipeline. Done 2026-12-03: commit 89616d8; tests/pipeline-verified-defect-e2e.test.mjs.
 - [x] `m2` Attach a ready Contra payment step after a yes or a price question. Done 2026-12-03: tests/contra-payment-step.test.mjs.
@@ -44,12 +44,13 @@ Make the findings right before anything else. The steps are below.
 - [ ] `m6` Mark each defect real or not real. **Mohamed, about 20 min.** After m5.
 - [ ] `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep the best rules and retire the rest.
 - [ ] `m8` Log in to Contra and confirm payout to your bank works. **Mohamed, about 15 min.**
-- [ ] `m9` Recheck Winnr mailbox health and warm-up. After m6.
+- [ ] `m9` Recheck Winnr mailbox health and warm-up. After m6, m11.
 - [ ] `m10` Approve the first 10 messages. **Mohamed, about 15 min.** After m6, m8, m9. Needs a yes for: outreach.
+- [ ] `m11` Repair what stops a send: give bought mailboxes a real daily limit, decide the rule for cold contacts in the first phase, replace the one fixed recipient with an approved one, and add a setting for the defect engine.
 
 **Stop rule:** Stop if a second sample of 40 sites gives fewer than 3 defects a person agrees are real.
 
-**Where the code is:** [`src/pipeline.mjs`](../../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../../tests/pipeline-verified-defect-e2e.test.mjs). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
+**Where the code is:** [`src/pipeline.mjs`](../../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../../tests/pipeline-verified-defect-e2e.test.mjs), [`deep.md`](../outreach/deep.md). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
 
 ## What is in this chapter
 
@@ -57,13 +58,15 @@ Make the findings right before anything else. The steps are below.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 7.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.9k |
+| [code-1.md](code-1.md) | every function explained: artifacts.mjs … verified-inquiry-report.mjs | 9.0k |
+| [code-2.md](code-2.md) | every function explained: independent-inquiry-html.py … verified-inquiry-unit-economics.mjs | 1.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 2.3k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 99 functions and constants, 47 are explained in words, 40 only by facts read from the code (what they answer, refuse and touch) and 12 only by name, so open the source for those.
+Of 99 functions and constants, 99 are explained in words.
 
 ## Connections
 
@@ -97,13 +100,13 @@ Nobody has written a deep page for this chapter yet: the text at the top is an o
 - ● **robots.mjs** (code-1): Parses robots.txt and stops crawling when robots fetch fails or is malformed.
 - ● **verified-defect-evidence.mjs** (code-1): Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it.
 - ○ **verified-inquiry-report.mjs** (code-1): Deterministic buyer-facing renderer. Source evidence is data, not instructions.
-- **independent-inquiry-html.py** (code-1): Independent stdlib HTMLParser cross-check, separate from UberBond's JS extractor.
-- ○ **independent-inquiry-quality.mjs** (code-1): JavaScript: independent inquiry quality (scripts).
-- ○ **inquiry-path-check-sample.mjs** (code-1): Deterministic sample deliverable for the inquiry-path check, generated by the.
-- ○ **inquiry-path-check.mjs** (code-1): Buyer-nominated inquiry-path check against the buyer's declared numbers.
-- ○ **inquiry-path-probe.mjs** (code-1): Read-only Inquiry Path Coherence probe for a website or cohort, writing JSON receipt and Markdown snapshot; optional headless browser witness.
-- ○ **measure-inquiry-cohort.mjs** (code-1): JavaScript: measure inquiry cohort (scripts).
-- ○ **render-inquiry-sample.mjs** (code-1): JavaScript: render inquiry sample (scripts).
-- ○ **verified-defects-rehearsal.mjs** (code-1): Runs the Verified Inquiry-Path Defects sale protocol against real public websites with a recording ledger, re-verifying a first-seen finding registry for decay.
-- ○ **verified-inquiry-actor-package.mjs** (code-1): JavaScript: verified inquiry actor package (scripts).
-- ○ **verified-inquiry-unit-economics.mjs** (code-1): JavaScript: verified inquiry unit economics (scripts).
+- **independent-inquiry-html.py** (code-2): Independent stdlib HTMLParser cross-check, separate from UberBond's JS extractor.
+- ○ **independent-inquiry-quality.mjs** (code-2): JavaScript: independent inquiry quality (scripts).
+- ○ **inquiry-path-check-sample.mjs** (code-2): Deterministic sample deliverable for the inquiry-path check, generated by the.
+- ○ **inquiry-path-check.mjs** (code-2): Buyer-nominated inquiry-path check against the buyer's declared numbers.
+- ○ **inquiry-path-probe.mjs** (code-2): Read-only Inquiry Path Coherence probe for a website or cohort, writing JSON receipt and Markdown snapshot; optional headless browser witness.
+- ○ **measure-inquiry-cohort.mjs** (code-2): JavaScript: measure inquiry cohort (scripts).
+- ○ **render-inquiry-sample.mjs** (code-2): JavaScript: render inquiry sample (scripts).
+- ○ **verified-defects-rehearsal.mjs** (code-2): Runs the Verified Inquiry-Path Defects sale protocol against real public websites with a recording ledger, re-verifying a first-seen finding registry for decay.
+- ○ **verified-inquiry-actor-package.mjs** (code-2): JavaScript: verified inquiry actor package (scripts).
+- ○ **verified-inquiry-unit-economics.mjs** (code-2): JavaScript: verified inquiry unit economics (scripts).

@@ -4,6 +4,116 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/prospect-verification-intake.mjs`](../../src/prospect-verification-intake.mjs)
+
+Classifies an externally fetched agency record as VERIFIED_CANDIDATE, REJECTED or INCOMPLETE using evidence classes, roles and negative recipient signals. **For:** intake gate for externally observed prospect evidence.
+
+> Deterministic intake for externally fetched prospect evidence. STATUS: INERT and pure. It decides whether one externally observed agency record is a VERIFIED_CANDIDATE, REJECTED, or INCOMPLETE. It sends nothing, grants no authority, and never replaces the sender-side legal gate: every result reports `legalAuthorityStatus: HOLD_SENDER_SIDE_UNRESOLVED`. The recipient-side check reuses the existing recipient-eligibility compiler.
+
+_235 lines · runs in the server or worker · tested by powerhouse-intake-projection.test.mjs, prospect-effect-package.test.mjs, prospect-intake-contact-history.test.mjs +2_
+
+- `PROSPECT_INTAKE_VERSION` (line 14) = "uberbond.prospect-verification-intake.v1".
+- `PROSPECT_STATUSES` (line 15) is a table: VERIFIED_CANDIDATE, REJECTED, INCOMPLETE.
+- `SALES_ELIGIBLE_ROLES` (line 16) is a list: GENERAL_BUSINESS_INQUIRIES, GENERAL_BUSINESS_AND_PARTNERSHIP_CONTACT, SALES_OR_PARTNERSHIPS, OWNER_OR_EXECUTIVE.
+- `NON_SALES_ROLES` (line 17) is a list: PRIVACY_ONLY, LEGAL_ONLY, CAREERS_ONLY, CUSTOMER_SUPPORT_ONLY, ABUSE_OR_SECURITY.
+- `ACCEPTED_EVIDENCE_CLASSES` (line 20) is a list: PAGE_FETCH_VERIFIED, EXTERNAL_LANE_REPORT_WITH_EXCERPT. Only these evidence classes can support VERIFIED_CANDIDATE. A search-engine summary never can: it does not retain the page text the address came from.
+- `NEGATIVE_RECIPIENT_SIGNAL_KINDS` (line 24) is a list: PUBLISHED_ANTI_UNSOLICITED_STANCE, CONSENT_REQUIRED_STANCE, NO_VENDOR_SOLICITATION. A published stance against unsolicited or unconsented marketing is a negative recipient signal. It is a reputational and fit rejection even where the law would allow the message (REJECT_NEGATIVE_RECIPIENT_SIGNAL).
+- `OFFER_IDS` (line 30) is worked out when the module loads. The existing flagship offer quartet, resolved from the canonical production genome (UBERREPLY_OFFER_PORTFOLIO) so there is exactly one offer-id namespace. October-2026 public names, former public names and the labels used by earlier intake artifacts are accepted as aliases and always normalise to the canonical id. A new offer is never invented here.
+- `resolveOfferId(value)` (line 42): Works out offer id. In code: `OFFER_ALIAS_INDEX.get(String(value ?? '').trim().toUpperCase()) || null`
+- `compileProspectVerification(record, { now, excludedRecipients, contactHistoryTrust, receiptMaxAgeMs, jurisdictionPolicy })` (line 66): @param record externally observed facts (see artifacts/outreach/prospect-verification-request-20261002.json) @param opts { now, excludedRecipients: string[], contactHistoryTrust: { inProcess: true } | { secret }, receiptMaxAgeMs } Contact history comes from 'record.contactHistoryReceipt', a typed receipt compiled by src/prospect-contact-history.mjs from the production ledgers (RUNTIME_RECEIPT provenance). A receipt… _Answers:_ UBERPOSTAL_IDENTITY_READY, PUBLISHED_BUSINESS_CONTACT, PROSPECT_SYSTEM, GLOBAL_GREEN_LANE_ROUTER, HOLD_SENDER_SIDE_UNRESOLVED. _Reason codes and errors:_ company-https-website-missing, current-ownership-unverified, recipient-address-invalid, personal-mailbox-not-a-business-recipient, address-not-published-on-the-agencys-own-site, excerpt-does-not-contain-the-address, recipient-observation-in-future (+1 more). _Uses:_ compileRecipientEligibility, classifyRecipientAddress, UBERREPLY_OFFER_PORTFOLIO, contactHistoryReceiptUsable, verifyContactHistorySignature, domainOfEmail, CONTACT_HISTORY_STATUS.
+- Inner helpers: `text`, `lower`.
+
+## [`src/recipient-address-classifier.mjs`](../../src/recipient-address-classifier.mjs)
+
+Classifies a recipient email as role inbox, named person, consumer, system, ambiguous or guess by combining publication and page evidence. **For:** decide what kind of inbox a cold email targets.
+
+> GENERIC CORPORATE INBOX CLASSIFIER. Types a recipient address by COMBINING evidence, never from the local-part prefix alone: mailbox local part + official publication source + company-domain match + page context + named-person evidence + company identity Typed results: GENERIC_CORPORATE_ROLE_INBOX company-level mailbox published by the company NAMED_BUSINESS_PERSON an identifiable individual at a business PERSONAL_OR_CONSUMER_ADDRESS free-mail / consumer mailbox provider SYSTEM_ADDRESS noreply/postmaster/abuse/... AMBIGUOUS evidence does not settle the type GUESS_OR_UNVERIFIED guessed, unpublished, or provenance missing An `info@` prefix can still be a named individual (a page that says "em…
+
+_148 lines · runs in the server or worker · tested by recipient-address-classifier.test.mjs_
+
+Types an address as company inbox, named person, personal mailbox, system address, ambiguous or guessed, using the source page and not only the first word.
+
+- `RECIPIENT_ADDRESS_CLASSIFIER_VERSION` (line 29) = "uberbond.recipient-address-classifier.v1".
+- `INBOX_CLASSES` (line 31) is a table: GENERIC_CORPORATE_ROLE_INBOX, NAMED_BUSINESS_PERSON, PERSONAL_OR_CONSUMER_ADDRESS, SYSTEM_ADDRESS, AMBIGUOUS, GUESS_OR_UNVERIFIED.
+- `OFFICIAL_PUBLICATION_TYPES` (line 40) is a list: OWN_SITE_PAGE, OFFICIAL_REGISTER.
+- `PUBLICATION_TYPES` (line 41) is a list: OWN_SITE_PAGE, OFFICIAL_REGISTER, DIRECTORY, SOCIAL, PRIVATE, UNKNOWN.
+- `publicationIsOfficial(publicationType)` (line 58): In code: `OFFICIAL_PUBLICATION_TYPES.includes(clean(publicationType, 40).toUpperCase())`
+- `classifyRecipientInbox({ email, company, source, namedPersonEvidence })` (line 70): Checks in order: invalid, system, free mail, guessed or private source, missing page link or time or excerpt, source not official, domain not the company's, a named person beside the address, role prefix. Only the company inbox and the named person count as usable contacts. _Answers:_ COMPANY_LEVEL, PERSONAL_DATA. _Reason codes and errors:_ address-invalid, system-address-not-a-marketing-recipient, personal-mailbox-provider-domain, address-was-guessed-or-pattern-derived, address-came-from-a-private-or-forbidden-source, publication-source-url-missing, publication-capture-time-missing (+7 more). _Uses:_ classifyRecipientAddress, sameDomainFamily.
+- Inner helpers: `clean`, `lower`, `anyCase` (A person named next to the address in the retained excerpt. Keywords match in any case; the NAME stays case-sensitive so ordinary…), `windowAround` (The excerpt window around the first occurrence of the address (case-insensitive).).
+
+## [`src/uberbond-native-lead-ops.mjs`](../../src/uberbond-native-lead-ops.mjs)
+
+Native lead ops: canonical lead identity, corpus dedupe, target profiles, lead lists, enrichment plans, capacity plans and CSV export. **For:** Apollo-style lead list building in-house.
+
+_414 lines · nothing starts it yet · tested by uberbond-native-lead-ops.test.mjs_
+
+The same lead work done only on the saved data: dedupe by domain, make a list, plan enrichment, and check capacity.
+
+- `UBERBOND_NATIVE_LEAD_OPS_VERSION` (line 13) = "uberbond.native-lead-ops.v1".
+- `UBERBOND_NATIVE_LEAD_OPS_POLICY` (line 15) is a table: cleanRoomRule, corpusRule, listRule, enrichmentRule, capacityRule, identityRule.
+- `canonicalLeadIdentity(record)` (line 99): Uses the domain as the account key, or a cleaned company name if there is none. _Gives back:_ accountKey, contactKey, domain, email, identityQuality.
+- `deduplicateLeadCorpus({ prospects, suppressions, now })` (line 112): Drops suppressed records, then keeps the best record for each domain (source rank plus evidence, contact and freshness) and records the others as duplicates. _Gives back:_ version, records, duplicates, excluded, stats, providerCalls, externalEffects, policy. _Reason codes and errors:_ canonical-account-duplicate.
+- `buildNativeTargetProfileRecord({ name, profile, owner, now })` (line 178): Saves a target profile with a stable digest. _Gives back:_ id, kind, name, owner, status, query, profile, digest, createdAt (+4 more). _Uses:_ sha256, normalizeTargetProfile.
+- `compileNativeLeadList({ name, profile, prospects, signals, suppressions, campaignId, limit, idempotencyKey, now })` (line 199): Builds a list from the deduplicated prospects with an idempotency key. Nothing is sent. _Answers:_ OWNER_PLAN_READY_NOT_AUTHORIZED, BLOCKED_UNTIL_RESOLVED, NOT_PERFORMED, NOT_AUTHORIZED, NOT_PROVEN. _Uses:_ sha256, normalizeLeadQuery, searchLocalLeadCorpus, normalizeTargetProfile.
+- `compileNativeEnrichmentPlan({ prospect, fields, providers, now })` (line 287): Plans enrichment fields without calling any provider. _Answers:_ LOCAL_ONLY_UNTIL_ADAPTER_AUTHORIZED. _Uses:_ sha256, buildEnrichmentPlan.
+- `compileNativeLocalEnrichment({ prospect, fields, signals, now })` (line 305): Runs the local-only enrichment and records the result with a ledger and a digest. _Gives back:_ id, planId, prospectId, provider, status, result, fieldResults, ledger, digest (+6 more). _Uses:_ sha256, runLocalEnrichment, buildLeadFieldLedger.
+- `buildNativeCapacityPlan({ monthlyMessages, activeDaysPerMonth, senderCells, targetReplyRate, targetCloseRate, averagePriceUsd, now })` (line 340): Works out how many sender mailboxes a monthly message goal needs (default 100,000 a month, 2 percent replies, 5 percent closes, 450 dollars a sale). It always lists blockers such as terms evidence and a proven payment loop. _Answers:_ CAPACITY_PLAN_ONLY. _Reason codes and errors:_ provider-terms-and-capacity-evidence-required, authenticated-sender-domains-and-reputation-evidence-required, lawful-verified-deduplicated-unsuppressed-recipient-corpus-required, bounce-complaint-unsubscribe-pause-and-reconciliation-controls-required, cleared-payment-and-accepted-delivery-loop-not-proven, planned-daily-capacity-below-target, sender-cell-evidence-incomplete.
+- `nativeLeadListCsv(list)` (line 402): Native lead list csv (12 lines, pure calculation).
+- Inner helpers: `text`, `lower`, `iso`, `integer`, `validEmail`, `emailOf`, `domainOf`, `sourceOf`, `companyKey`, `freshnessScore`, `evidenceScore`, `contactScore`, `recordQuality`, `suppressionValues`, `suppressionReason`, `csv`.
+
+## [`src/uberlead-launch-fusion.mjs`](../../src/uberlead-launch-fusion.mjs)
+
+Compiles public-discovery lead corpus and Apollo-style lead layer and fuses with UberLaunch. **For:** feed leads into one-button launch.
+
+_186 lines · runs from a command · tested by uberlead-launch-fusion.test.mjs_
+
+Joins discovery, ranking and enrichment planning into one pre-launch package.
+
+- `UBERLEAD_LAUNCH_FUSION_VERSION` (line 12) = "uberbond.uberlead-launch-fusion.v1".
+- `compilePublicDiscoveryLeadCorpus({ discovery, now })` (line 26): Turns map discoveries into prospects with no contact. Its only evidence is that the business has a public website. _Gives back:_ version, prospects, sourceClass, provider, evidenceRef, privateDataInference, protectedSource, captchaBypass, externalEffectAuthority (+2 more).
+- `compileApolloStyleLeadLayer({ corpus, leadQuery, suppressions, signals, limit, now })` (line 67): Ranks and groups that corpus with no contact required. It uses UberBond's own scoring, not Apollo data. _Gives back:_ version, query, rankedLeads, rankedAccounts, enrichmentPlans, counts, providerCalls, externalEffects, externalEffectAuthority (+2 more). _Uses:_ searchLocalLeadCorpus, buildLeadAccountIntelligence, buildEnrichmentPlan.
+- `prepareUberLeadLaunchFusion({ sourceReadiness, discoveryConfig, discoveryOptions, leadQuery, suppressions, signals, substrate, launchInputs, ownerAuthorization, fetcher, now })` (line 121): Runs discovery and the layer above, then builds the launch manifest. It is only called from uberlaunch-runtime-evidence.mjs. _Answers:_ READY. _Uses:_ prepareUberLaunchDiscovery, compileUberLaunchManifest.
+- Inner helpers: `sha256`, `clean`, `prospectId`.
+
+## [`src/uberlookalike-account-expander.mjs`](../../src/uberlookalike-account-expander.mjs)
+
+Ranks lookalike accounts from seeds with explainable features excluding contact routes. **For:** expand target account lists.
+
+> UberLookalike: bounded, explainable account-similarity expansion. This is candidate generation only. It intentionally excludes email/phone and other contact-route material from its feature vocabulary, preserves source provenance, and never grants permission to enrich or contact a candidate.
+
+_152 lines · runs from a command · tested by uberreach-missing-layers.test.mjs_
+
+Ranks accounts that resemble chosen seeds. It ignores email and phone fields.
+
+- `UBERLOOKALIKE_VERSION` (line 7) = "uberbond.uberlookalike.v1".
+- `rankUberLookalikes({ seeds, candidates, minScore, limit })` (line 101): Scores similarity as 55 percent tag overlap, 40 percent shared feature values and 5 percent domain type. It keeps results of at least 0.25 and at most 100 by default. _Gives back:_ version, seedCount, candidateCount, returnedCount, candidates, forbiddenContactFeaturesIgnored, providerCalls, externalEffects, businessEffectAuthority (+1 more). _Reason codes and errors:_ UberLookalike requires at least one seed account, UberLookalike accountId is required.
+- Inner helpers: `text`, `clamp`, `normalizeTags`, `sanitizeFeatures`, `jaccard`, `featureSimilarity`, `normalizeAccount`, `pairScore`.
+
+## [`src/uberprospect-forge.mjs`](../../src/uberprospect-forge.mjs)
+
+Compiles a prospect portfolio per offer, requiring legal eligibility to be the PASSED decision from the eligibility compiler, not a boolean. **For:** Assemble eligible prospect portfolios.
+
+_44 lines · runs from a command · tested by uberlaunch-closure.test.mjs, uberoutbound-recipient-eligibility.test.mjs_
+
+Builds the target list of 2,000 prospects, 500 for each of four offers.
+
+- `UBERPROSPECT_VERSION` (line 3) = "uberbond.uberprospect.v1.1".
+- `UBERPROSPECT_OFFERS` (line 6) is a list: LEAD_TO_BOOKING_LEAK_AUDIT, AI_AGENT_RELEASE_GATE, CLIENT_ROI_PROOF_SPRINT, BILINGUAL_BOOKING_LEAK_AUDIT.
+- `compileUberProspectPortfolio({ records, target, perOfferTarget, now })` (line 13): Accepts a row only with an endpoint, a source or evidence, no suppression, safe-for-outreach set and a passed legal decision. Offers are assigned in turn. If fewer than 2,000 pass, the status is WAIT_INVENTORY. _Answers:_ UBERPROSPECT_WAIT_INVENTORY, UBERPROSPECT_PORTFOLIO_READY. _Reason codes and errors:_ reachable-endpoint-required, public-source-or-verification-evidence-required, suppressed-recipient, safe-for-outreach-required, legal-eligibility-evidence-required, duplicate-recipient, insufficient-governed-prospect-inventory.
+- Inner helpers: `clean`, `sha`.
+
+## [`src/ubersupply-public-contact-capacity.mjs`](../../src/ubersupply-public-contact-capacity.mjs)
+
+Compiles the capacity of public contact supply. **For:** Estimate lead supply for outreach.
+
+_91 lines · nothing starts it yet · tested by ubersupply-public-contact-capacity.test.mjs_
+
+Counts how many usable email routes the saved prospects hold, against a goal.
+
+- `UBERSUPPLY_VERSION` (line 3) = "uberbond.ubersupply-public-contact-capacity.v1".
+- `compilePublicContactSupply({ prospects, eligibilityByProspect, suppressions, targetDailyFirstTouches, targetBusinessDays })` (line 25): Counts public routes, role and personal routes, verified and eligible routes, suppressed routes and contact forms. It compares eligible routes with a goal of 1,000 first messages a day for 20 days, and reports a shortfall. _Answers:_ PASSED, OBSERVED_MONTH_COVERED, EMPIRICAL_SUPPLY_SHORTFALL, OBSERVED_ONE_DAY_COVERED, UNKNOWN_NOT_PROVEN.
+- Inner helpers: `arr`, `clean`, `lower`, `sha`, `emailOk`, `contactRows`.
+
 ## [`src/uberverify-contact-hygiene.mjs`](../../src/uberverify-contact-hygiene.mjs)
 
 Provider-neutral contact hygiene gate reconciling supplied source evidence and verification receipts; discovers nothing and sends nothing. **For:** Decide if a contact route may advance.
@@ -12,9 +122,11 @@ Provider-neutral contact hygiene gate reconciling supplied source evidence and v
 
 _177 lines · runs from a command · tested by uberreach-missing-layers.test.mjs_
 
+One decision per email route using source evidence, checks and suppression.
+
 - `UBERVERIFY_VERSION` (line 16) = "uberbond.uberverify.v1".
-- `buildUberVerifyDecision({ route, sourceEvidence, verifications, suppressions, now })` (line 30): Builds uber verify decision. _Answers:_ REJECT_INVALID_ROUTE, REVIEW_INVALID_ROUTE, BLOCKED_SUPPRESSED, REJECT_SUPPRESSED, INVALID, SUPPRESSED, CONFLICT (+3 more). _Reason codes and errors:_ syntactically-invalid-email-route, route-evaluation-failed, suppression-dominates-all-other-evidence, source-evidence-invalid, conflicting-source-evidence, inferred-private-address-never-satisfies-route, verification-invalid (+2 more). _Uses:_ canonicalContactRoute, evaluateContactRoute, normalizeContactVerification, normalizeEnrichmentObservation, reconcileFieldObservations.
-- `compileUberVerifyBatch({ contacts, suppressions, now })` (line 158): Builds uber verify batch. _Answers:_ VERIFIED_FOR_AUTHORIZATION_GATE, REVIEW_REQUIRED.
+- `buildUberVerifyDecision({ route, sourceEvidence, verifications, suppressions, now })` (line 30): Rejects a bad or suppressed route. Otherwise it needs direct source evidence and a valid check. The best status, VERIFIED_FOR_AUTHORIZATION_GATE, is not permission to write to anyone. _Answers:_ REJECT_INVALID_ROUTE, REVIEW_INVALID_ROUTE, BLOCKED_SUPPRESSED, REJECT_SUPPRESSED, INVALID, SUPPRESSED, CONFLICT (+3 more). _Reason codes and errors:_ syntactically-invalid-email-route, route-evaluation-failed, suppression-dominates-all-other-evidence, source-evidence-invalid, conflicting-source-evidence, inferred-private-address-never-satisfies-route, verification-invalid (+2 more). _Uses:_ canonicalContactRoute, evaluateContactRoute, normalizeContactVerification, normalizeEnrichmentObservation, reconcileFieldObservations.
+- `compileUberVerifyBatch({ contacts, suppressions, now })` (line 158): Runs that decision for a list and counts verified, review and rejected. _Answers:_ VERIFIED_FOR_AUTHORIZATION_GATE, REVIEW_REQUIRED.
 - Inner helpers: `text`, `validEmail`.
 
 ## [`src/web-context-extraction-contract.mjs`](../../src/web-context-extraction-contract.mjs)
@@ -23,15 +135,17 @@ Provider-neutral web extraction contract: compiles extraction requests, normaliz
 
 _177 lines · nothing starts it yet · tested by web-context-extraction-contract.test.mjs_
 
+A rule set for searching, crawling and extracting pages through an outside provider. No provider is configured.
+
 - `WEB_CONTEXT_EXTRACTION_POLICY_VERSION` (line 3) = "web-context-extraction-contract-1.0.0".
 - `WEB_EXTRACTION_OPERATIONS` (line 4) is a list: SEARCH, CRAWL, EXTRACT.
 - `WEB_EXTRACTION_PROVIDER_CAPABILITIES` (line 5) is a list: identity, authenticationMethod, termsAndAllowedPurposes, dryRunSupported, liveSupported, search, crawl, extract, status, resume, receipts, cancel.
-- `compileWebExtractionRequest(input)` (line 40): Builds web extraction request. _Answers:_ WEB_EXTRACTION_REQUEST_PREPARED, PUBLIC_EVIDENCE_RESEARCH, PUBLIC_SOURCE_EVIDENCE_ONLY, REFERENCE_ONLY_NO_RAW_CONTENT_OR_CREDENTIALS. _Reason codes and errors:_ web-extraction-request-object-required, invalid-web-extraction-operation, occurrence-key-required-or-too-long, target-ref-required, source-policy-ref-required, robots-decision-ref-required, terms-purpose-ref-required (+12 more).
-- `normalizeWebExtractionResult(input)` (line 90): Cleans and checks web extraction result. _Answers:_ WEB_EXTRACTION_EVIDENCE_NOT_BUYER_PAYMENT_OR_REVENUE_TRUTH, REFERENCE_ONLY_NO_RAW_CONTENT_OR_CREDENTIALS. _Reason codes and errors:_ web-extraction-result-object-required, provider-required, provider-event-id-required-or-too-long, request-id-required, provider-receipt-ref-required-for-extraction-truth, invalid-extraction-result-status, sha256-content-hash-required-for-extracted-evidence (+7 more).
-- `foldWebExtractionResults(results)` (line 134): _Answers:_ UNCERTAIN_EXTERNAL_STATE, WEB_EXTRACTION_LIFECYCLE_FOLDED, COMPLETED, REJECTED, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ web-extraction-results-array-required, invalid-web-extraction-result, conflicting-provider-event-identity, web-extraction-result-required, mixed-web-extraction-request-results, contradictory-extraction-terminal-truth.
+- `compileWebExtractionRequest(input)` (line 40): Checks a search, crawl or extract request and returns a prepared request with no effects. _Answers:_ WEB_EXTRACTION_REQUEST_PREPARED, PUBLIC_EVIDENCE_RESEARCH, PUBLIC_SOURCE_EVIDENCE_ONLY, REFERENCE_ONLY_NO_RAW_CONTENT_OR_CREDENTIALS. _Reason codes and errors:_ web-extraction-request-object-required, invalid-web-extraction-operation, occurrence-key-required-or-too-long, target-ref-required, source-policy-ref-required, robots-decision-ref-required, terms-purpose-ref-required (+12 more).
+- `normalizeWebExtractionResult(input)` (line 90): Cleans one provider result and its status. _Answers:_ WEB_EXTRACTION_EVIDENCE_NOT_BUYER_PAYMENT_OR_REVENUE_TRUTH, REFERENCE_ONLY_NO_RAW_CONTENT_OR_CREDENTIALS. _Reason codes and errors:_ web-extraction-result-object-required, provider-required, provider-event-id-required-or-too-long, request-id-required, provider-receipt-ref-required-for-extraction-truth, invalid-extraction-result-status, sha256-content-hash-required-for-extracted-evidence (+7 more).
+- `foldWebExtractionResults(results)` (line 134): Combines results for one request. Conflicting ids or final states give UNCERTAIN_EXTERNAL_STATE. _Answers:_ UNCERTAIN_EXTERNAL_STATE, WEB_EXTRACTION_LIFECYCLE_FOLDED, COMPLETED, REJECTED, ALREADY_COMPLETED, SAFE_TO_REEVALUATE, BLOCK_RETRY_UNTIL_RECONCILED. _Reason codes and errors:_ web-extraction-results-array-required, invalid-web-extraction-result, conflicting-provider-event-identity, web-extraction-result-required, mixed-web-extraction-request-results, contradictory-extraction-terminal-truth.
 - `hashExtractedContent(content)` (line 162): In code: `sha256(content)`
-- `createUnconfiguredWebExtractionAdapter(providerName)` (line 167): Creates unconfigured web extraction adapter. _Answers:_ DRY_RUN_ONLY.
-- `validateWebExtractionAdapter(adapter)` (line 173): Checks web extraction adapter. _Gives back:_ ok, policyVersion, missing.
+- `createUnconfiguredWebExtractionAdapter(providerName)` (line 167): A stand-in that answers not configured for every call. _Answers:_ DRY_RUN_ONLY.
+- `validateWebExtractionAdapter(adapter)` (line 173): Checks that an adapter has the methods the contract needs. _Gives back:_ ok, policyVersion, missing.
 - Inner helpers: `clone`, `text`, `slug`, `iso`, `sha256`, `digest`, `invalid`, `sensitiveKeys`, `boundedInteger`, `unconfigured`.
 
 ## [`scripts/discovery-smoke.mjs`](../../scripts/discovery-smoke.mjs)

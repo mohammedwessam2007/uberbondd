@@ -14,7 +14,7 @@ Reading the picture and hearing the question both happen on the phone. Speech go
 
 ## What is true today
 
-Version 1.2.7 is built. On a test computer, wrong words in spoken questions full of drug names fell from 20% to 7%. The app is 947 MB. Nothing has been measured on the phone.
+Version 1.2.7 is built. On a test computer, wrong words in spoken questions full of drug names fell from 11% to 4% on 8 test sentences (the 1.2.6 and 1.2.7 notes say 20% to 7%, but I found no test that shows it). The app is 947 MB. Nothing has been measured on the phone.
 
 ## What is left
 
@@ -26,7 +26,7 @@ Install it, press "Check this phone", and use it for a week.
 
 **Finished means:** "Check this phone" passes on your OnePlus and you use it for one study week without a blocking bug.
 
-**Today:** Version 1.2.7 is built and hands off cleanly. Speech errors on drug-heavy questions fell from 20% to 7% on a test computer. Nothing has been measured on the phone. Source and APK are in your private Drive.
+**Today:** Version 1.2.7 is built and hands off cleanly. On a test computer, speech errors on 8 drug-heavy sentences fell from 11.1% to 4.4%; the 20% to 7% written in the version notes has no table behind it. Nothing has been measured on the phone. Source and APK are in your private Drive.
 
 - [ ] `s1` Install 1.2.7 from Drive, tap "Check this phone" in Settings and paste the report here. **Mohamed, about 15 min.**
 - [ ] `s2` Fix whatever the report shows. After s1.
@@ -43,11 +43,12 @@ Install it, press "Check this phone", and use it for a week.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [code-1.md](code-1.md) | every function explained | 100 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.7k |
+| [code-1.md](code-1.md) | every function explained | 200 |
 | [papers-1.md](papers-1.md) | the documents | 2.1k |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 
-Nobody has written a deep page for this chapter yet: the text at the top is an overview. Of 2 functions and constants, 0 are explained in words and 2 only by name, so open the source for those.
+Of 2 functions and constants, 2 are explained in words.
 
 ## Every code file in one line
 

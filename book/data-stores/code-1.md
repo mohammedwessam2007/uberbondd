@@ -10,9 +10,11 @@ Compiles artifact storage writes and normalizes object storage receipts. **For:*
 
 _102 lines · nothing starts it yet · tested by artifact-storage-contract.test.mjs_
 
+Rules for saving pictures outside Postgres one day. Nothing uses it yet.
+
 - `ARTIFACT_STORAGE_POLICY_VERSION` (line 3) = "uberbond.artifact-storage-contract.v1".
-- `compileArtifactStorageWrite(input)` (line 19): Builds artifact storage write. _Answers:_ LEGACY_POSTGRES_WRITE, OBJECT_STORAGE_WRITE_PLAN, INTERNAL_DB_ONLY, OBJECT_WRITE_REQUIRES_CONFIGURED_ADAPTER. _Reason codes and errors:_ artifact-id-required, sha256-required, valid-byte-size-required, unsupported-storage-backend, sensitive-metadata-key-prohibited, object-storage-adapter-not-configured.
-- `normalizeArtifactObjectReceipt(input)` (line 73): Cleans and checks artifact object receipt. _Answers:_ OBJECT_STORAGE_RECEIPT_NORMALIZED. _Reason codes and errors:_ storage-key-required, provider-etag-required, sha256-required, public-object-default-prohibited, valid-observed-at-required.
+- `compileArtifactStorageWrite(input)` (line 19): Plans where a file would go, and refuses missing fingerprints or secrets in the labels. _Answers:_ LEGACY_POSTGRES_WRITE, OBJECT_STORAGE_WRITE_PLAN, INTERNAL_DB_ONLY, OBJECT_WRITE_REQUIRES_CONFIGURED_ADAPTER. _Reason codes and errors:_ artifact-id-required, sha256-required, valid-byte-size-required, unsupported-storage-backend, sensitive-metadata-key-prohibited, object-storage-adapter-not-configured.
+- `normalizeArtifactObjectReceipt(input)` (line 73): Checks the outside store's answer; a public file is refused. _Answers:_ OBJECT_STORAGE_RECEIPT_NORMALIZED. _Reason codes and errors:_ storage-key-required, provider-etag-required, sha256-required, public-object-default-prohibited, valid-observed-at-required.
 - Inner helpers: `safeText`, `hash`, `fail`.
 
 ## [`src/database-hygiene-maintenance.mjs`](../../src/database-hygiene-maintenance.mjs)
@@ -22,7 +24,7 @@ Compiles a database maintenance plan. **For:** plan safe database cleanup.
 _22 lines · nothing starts it yet · tested by audit-agent-five-holes.test.mjs_
 
 - `DATABASE_HYGIENE_POLICY_VERSION` (line 1) = "uberbond.database-hygiene-maintenance.v1".
-- `compileMaintenancePlan(input)` (line 6): Builds maintenance plan. _Answers:_ BLOCKED, MAINTENANCE_PLAN_PREPARED, BOUNDED_DELETE_OR_EXTERNAL_ARCHIVE. _Reason codes and errors:_ valid-now-required.
+- `compileMaintenancePlan(input)` (line 6): Turns cleanup rules into a plan. Payments, permissions, refunds and customer approvals can never be on it. _Answers:_ BLOCKED, MAINTENANCE_PLAN_PREPARED, BOUNDED_DELETE_OR_EXTERNAL_ARCHIVE. _Reason codes and errors:_ valid-now-required.
 - Inner helpers: `clamp`.
 
 ## [`src/database-hygiene-repository.mjs`](../../src/database-hygiene-repository.mjs)
@@ -32,7 +34,7 @@ Runs safe database hygiene operations. **For:** execute database maintenance.
 _17 lines · runs in the server or worker · tested by database-hygiene-postgres-real.test.mjs_
 
 - `DATABASE_HYGIENE_REPOSITORY_VERSION` (line 1) = "uberbond.database-hygiene-repository.v1".
-- `runSafeDatabaseHygiene(pool, { now, cacheRetentionDays, stagedRetentionDays, batchSize })` (line 9): Runs safe database hygiene. _Answers:_ BOUNDED_HYGIENE_COMPLETE, NONE_AUTOVACUUM_EXPECTED. _Reason codes and errors:_ postgres-pool-required.
+- `runSafeDatabaseHygiene(pool, { now, cacheRetentionDays, stagedRetentionDays, batchSize })` (line 9): Deletes old public evidence (7 days) and used-up staged content (14 days), 500 rows at a time. Jobs and history are not touched. _Answers:_ BOUNDED_HYGIENE_COMPLETE, NONE_AUTOVACUUM_EXPECTED. _Reason codes and errors:_ postgres-pool-required.
 - Inner helpers: `boundedDelete`.
 
 ## [`api/database-maintenance.mjs`](../../api/database-maintenance.mjs)
@@ -66,7 +68,7 @@ Resolves the embedded Postgres platform package and approved build scripts for a
 _46 lines · runs from a command · tested by embedded-postgres-platform.test.mjs_
 
 - `APPROVED_EMBEDDED_POSTGRES_VERSION` (line 3) = "18.4.0-beta.17".
-- `resolveEmbeddedPostgresPlatform({ platform, arch, cwd })` (line 10): Works out embedded postgres platform. _Answers:_ UNREVIEWED_EMBEDDED_POSTGRES_PLATFORM.
+- `resolveEmbeddedPostgresPlatform({ platform, arch, cwd })` (line 10): Finds the right throwaway Postgres package for Linux on Intel or ARM; every other system is refused. _Answers:_ UNREVIEWED_EMBEDDED_POSTGRES_PLATFORM.
 - `approvedEmbeddedPostgresBuildScripts()` (line 40): Approved embedded postgres build scripts (6 lines, pure calculation).
 
 ## [`src/json-import.mjs`](../../src/json-import.mjs)
@@ -75,8 +77,10 @@ Loads and imports a JSON database into the store. **For:** Migrate JSON store da
 
 _107 lines · runs from a command · tested by json-import.test.mjs_
 
-- `loadJsonDatabase(file)` (line 20): Loads json database. _Gives back:_ absolute, data. _Reason codes and errors:_ JSON database validation failed:\n-. _Touches:_ files (reads).
-- `importJsonDatabase(store, file, { dryRun })` (line 51): _Touches:_ the database (transaction).
+Moves a `db.json` into Postgres. It copies 16 of the 32 collections; reservations and mailbox health are not among them.
+
+- `loadJsonDatabase(file)` (line 20): Reads the file and checks that each collection is a list of records with an id. _Gives back:_ absolute, data. _Reason codes and errors:_ JSON database validation failed:\n-. _Touches:_ files (reads).
+- `importJsonDatabase(store, file, { dryRun })` (line 51): Copies the records in one transaction and counts new, changed and duplicate ones. With `dryRun` it only counts. _Touches:_ the database (transaction).
 - Inner helpers: `emptyReport`.
 
 ## [`src/postgres-backup-restore-pg-adapter.mjs`](../../src/postgres-backup-restore-pg-adapter.mjs)
@@ -85,7 +89,7 @@ Pg adapter used by Postgres backup/restore rehearsal. **For:** run backup/restor
 
 _162 lines · runs from a command · needs pg_
 
-- `createPostgresBackupRestorePgAdapter()` (line 89): Creates postgres backup restore pg adapter. _Gives back:_ ok. _Reason codes and errors:_ unsafe restore database name, postgres URL required, database name required. _Touches:_ the database; files (writes).
+- `createPostgresBackupRestorePgAdapter()` (line 89): The hands of the backup rehearsal: runs `pg_dump` and `pg_restore`, compares tables and row counts, and cleans up. _Gives back:_ ok. _Reason codes and errors:_ unsafe restore database name, postgres URL required, database name required. _Touches:_ the database; files (writes).
 - Inner helpers: `hash`, `quoteIdentifier`, `parsed`, `cliEnv`, `runCli`, `databaseUrlWithName`, `withPool`, `tableRows`, `schemaRows`, `migrationRows`.
 
 ## [`src/postgres-backup-restore-receipt.mjs`](../../src/postgres-backup-restore-receipt.mjs)
@@ -95,7 +99,7 @@ Compiles a receipt describing a Postgres backup/restore rehearsal. **For:** evid
 _133 lines · runs from a command · tested by provider-neutral-runtime-acceptance.test.mjs_
 
 - `POSTGRES_BACKUP_RESTORE_RECEIPT_VERSION` (line 3) = "uberbond.postgres-backup-restore.v1".
-- `compilePostgresBackupRestoreReceipt(input)` (line 37): Builds postgres backup restore receipt. _Answers:_ POSTGRES_BACKUP_RESTORE_REHEARSAL_INDEPENDENTLY_VERIFIED, OBSERVED_RUNTIME. _Reason codes and errors:_ exact-source-commit-required, postgres-environment-required, primary-database-identity-required, restore-database-identity-required, restore-must-target-isolated-database, backup-sha256-required, source-fingerprint-required (+17 more).
+- `compilePostgresBackupRestoreReceipt(input)` (line 37): Writes the rehearsal's result, and refuses it when one check is missing or both databases are the same. _Answers:_ POSTGRES_BACKUP_RESTORE_REHEARSAL_INDEPENDENTLY_VERIFIED, OBSERVED_RUNTIME. _Reason codes and errors:_ exact-source-commit-required, postgres-environment-required, primary-database-identity-required, restore-database-identity-required, restore-must-target-isolated-database, backup-sha256-required, source-fingerprint-required (+17 more).
 - Inner helpers: `text`, `integer`, `unique`, `digest`, `fail`.
 
 ## [`src/postgres-backup-restore-runner.mjs`](../../src/postgres-backup-restore-runner.mjs)
@@ -106,7 +110,7 @@ _168 lines · runs from a command · tested by postgres-backup-restore-runner.te
 
 - `POSTGRES_BACKUP_RESTORE_RUNNER_VERSION` (line 4) = "uberbond.postgres-backup-restore-runner.v1.1".
 - `databaseIdentity(databaseUrl)` (line 22): Database identity (11 lines, pure calculation).
-- `runPostgresBackupRestoreRehearsal({ sourceCommit, primaryDatabaseUrl, runtimeIdentity, observerRef, evidenceRef, rollbackRef, manifestDigest, adapter, restoreName })` (line 34): Runs postgres backup restore rehearsal. _Answers:_ OBSERVED_RUNTIME. _Reason codes and errors:_ exact-source-commit-required, valid-postgres-primary-url-required, runtime-identity-required, observer-reference-required, evidence-reference-required, rollback-reference-required, safe-isolated-restore-name-required (+8 more). _Uses:_ compilePostgresBackupRestoreReceipt.
+- `runPostgresBackupRestoreRehearsal({ sourceCommit, primaryDatabaseUrl, runtimeIdentity, observerRef, evidenceRef, rollbackRef, manifestDigest, adapter, restoreName })` (line 34): Dumps, restores into a second database, compares, tries a write, then deletes the dump and the copy. _Answers:_ OBSERVED_RUNTIME. _Reason codes and errors:_ exact-source-commit-required, valid-postgres-primary-url-required, runtime-identity-required, observer-reference-required, evidence-reference-required, rollback-reference-required, safe-isolated-restore-name-required (+8 more). _Uses:_ compilePostgresBackupRestoreReceipt.
 - Inner helpers: `digest`, `safeText`, `fail`.
 
 ## [`src/queue.mjs`](../../src/queue.mjs)
@@ -115,22 +119,24 @@ DurableQueue with job leases and queue reconciliation receipts. **For:** durable
 
 _450 lines · runs in the server or worker · tested by agent-model-failover.test.mjs, night-runtime-lease-reconciliation.test.mjs, night-runtime-quarantine-heartbeat-race.test.mjs +4_
 
+The job queue: saves jobs, runs them with a time limit, retries the safe ones, and parks the unclear ones until someone proves that nothing was sent.
+
 - `QUEUE_RECONCILIATION_RECEIPT_VERSION` (line 52) = "uberbond.queue-reconciliation.v1".
-- `validateQueueReconciliationReceipt(job, receipt, { date })` (line 78): Checks queue reconciliation receipt. _Gives back:_ ok, reasonCodes, receipt. _Reason codes and errors:_ dead-letter, dead-letter-job-required, structured-reconciliation-receipt-required, reconciliation-schema-version-required, reconciliation-job-id-mismatch, verified-no-external-effect-required, recognized-reconciliation-source-class-required (+7 more).
-- `class DurableQueue` (line 137): 14 methods.
-  - `enqueue(type, payload, options)`  _Reason codes and errors:_ Invalid queue runAt value. _Uses:_ id, now. _Touches:_ the database (add, findOne, list).
-  - `stats()`  _Touches:_ the database (queueStats).
-  - `isPaused()` Tells whether it is paused. _Touches:_ the database (getSettings).
-  - `setPaused(paused, actor)`  _Uses:_ now. _Touches:_ the database (setSetting, log).
-  - `pausedState()`  _Touches:_ the database (getSettings).
-  - `recordWorkerHeartbeat(extra)` Records worker heartbeat. _Uses:_ now. _Touches:_ the database (upsert).
-  - `liveWorkers(maxAgeMs)`  _Touches:_ the database (list).
-  - `quarantineUncertainStaleJobs(lockTimeoutMs)`  _Answers:_ JOB_STALE_NON_IDEMPOTENT_UNCERTAIN. _Touches:_ the database (list, recoverStaleJobs, get, patch, log).
-  - `runJob(job, handlers)` Runs job. _Reason codes and errors:_ dead-letter, queue_job_lease_lost_during_execution, queue_job_lease_lost_before_failure, queue_job_dead_lettered, queue_job_retry_scheduled, queue-job-finished. _Touches:_ the database (failJobIfOwned, patch, log, heartbeatJob, completeJobIfOwned).
-  - `runOnce(handlers, options)` Runs once. _Gives back:_ paused, claimed. _Touches:_ the database (claimJobs).
-  - `startWorker(handlers, options)` Starts worker. _Touches:_ the database (recoverStaleJobs).
-  - `stopWorker()`
-  - `requeueDeadLetter(jobId, options)`  _Reason codes and errors:_ reconciliation-receipt-conflict. _Uses:_ now. _Touches:_ the database (get, patch, log, list).
+- `validateQueueReconciliationReceipt(job, receipt, { date })` (line 78): Checks the paper that allows a parked job to run again: right job, right try, right reason, and evidence that nothing left the system. _Gives back:_ ok, reasonCodes, receipt. _Reason codes and errors:_ dead-letter, dead-letter-job-required, structured-reconciliation-receipt-required, reconciliation-schema-version-required, reconciliation-job-id-mismatch, verified-no-external-effect-required, recognized-reconciliation-source-class-required (+7 more).
+- `class DurableQueue` (line 137): One worker's view of the queue.
+  - `enqueue(type, payload, options)` Saves a job. With a `dedupeKey` or `singletonKey` a duplicate gets the first job back. It ignores the word `idempotencyKey`, which three callers use by mistake. _Reason codes and errors:_ Invalid queue runAt value. _Uses:_ id, now. _Touches:_ the database (add, findOne, list).
+  - `stats()` Counts jobs by state. _Touches:_ the database (queueStats).
+  - `isPaused()` True when you stopped the worker. _Touches:_ the database (getSettings).
+  - `setPaused(paused, actor)` Stops or restarts the worker and writes it to the history. _Uses:_ now. _Touches:_ the database (setSetting, log).
+  - `pausedState()` Tells whether the worker is stopped, by whom and since when. _Touches:_ the database (getSettings).
+  - `recordWorkerHeartbeat(extra)` Writes "this worker is alive". _Uses:_ now. _Touches:_ the database (upsert).
+  - `liveWorkers(maxAgeMs)` Lists the workers that were alive in the last 90 seconds. _Touches:_ the database (list).
+  - `quarantineUncertainStaleJobs(lockTimeoutMs)` Parks outside-world jobs whose worker died. It reads the whole job table, on every look. _Answers:_ JOB_STALE_NON_IDEMPOTENT_UNCERTAIN. _Touches:_ the database (list, recoverStaleJobs, get, patch, log).
+  - `runJob(job, handlers)` Runs one job with a heartbeat and a 15 minute limit, then saves the result or the failure. _Reason codes and errors:_ dead-letter, queue_job_lease_lost_during_execution, queue_job_lease_lost_before_failure, queue_job_dead_lettered, queue_job_retry_scheduled, queue-job-finished. _Touches:_ the database (failJobIfOwned, patch, log, heartbeatJob, completeJobIfOwned).
+  - `runOnce(handlers, options)` One look: stops if paused, parks unclear jobs, takes up to two jobs and runs them. _Gives back:_ paused, claimed. _Touches:_ the database (claimJobs).
+  - `startWorker(handlers, options)` Repeats `runOnce` until it is told to stop. _Touches:_ the database (recoverStaleJobs).
+  - `stopWorker()` Finishes the running jobs, then stops.
+  - `requeueDeadLetter(jobId, options)` Puts a dead job back in the queue. An unclear one needs its receipt first. _Reason codes and errors:_ reconciliation-receipt-conflict. _Uses:_ now. _Touches:_ the database (get, patch, log, list).
 - Inner helpers: `sleep`, `normalizeRecoveryPolicy`, `uncertainTimeoutError`, `leaseLostError`, `reconciliationRequiredError`, `reconcileReplayFenceError`, `reconciliationReceiptInvalidError`, `queueText`, `reconciliationReasonCode`.
 
 ## [`src/store.mjs`](../../src/store.mjs)
@@ -139,135 +145,137 @@ JsonStore and PostgresStore implementing all collections, reservation transactio
 
 _1157 lines · runs in the server or worker · tested by agent-model-failover.test.mjs, billing-backlog-postgres-real.test.mjs, cleared-revenue-truth.test.mjs +61 · needs pg_
 
+The whole database layer: the same functions on a JSON file (your machine) and on Postgres (real use), plus the rules for reserving a message and for pausing a sick mailbox.
+
 - `COLLECTIONS` (line 8) is a list: prospects, campaigns, jobs, messages, replies, suppressions, socialTasks, accounts, auditLog, leads, orders, subscriptions, monitoringRuns, notifications (+18 more).
-- `class StoreError` (line 149): 1 methods.
-- `class ConflictError` (line 157): 1 methods.
-- `class JsonTransactionStore` (line 221): 29 methods.
-  - `list(key, options)`
-  - `get(key, id)`
-  - `findOne(key, filters)` Finds one.
-  - `count(key, filters)`
-  - `add(key, item)`
-  - `upsert(key, item)`
-  - `patch(key, id, patch)`
-  - `getSettings()` Gets settings.
-  - `setSetting(key, value)`
-  - `updateSettingAtomically(key, update)`
-  - `log(type, detail)`  _Uses:_ now.
-  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Reserves discovery capacity.
-  - `claimProspects(limit)`
-  - `claimProspect(id)`
-  - `claimJobs(workerId, limit, lockTimeoutMs, options)`
-  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)`
-  - `completeJob(id, result)`
-  - `completeJobIfOwned(id, workerId, result)`
-  - `failJob(id, error, options)`
-  - `failJobIfOwned(id, workerId, error, options)`
-  - `heartbeatJob(id, workerId)`
-  - `recoverStaleJobs(lockTimeoutMs)` Recovers stale jobs.
-  - `queueStats()`
-  - `reserveOutboundSend(input)` Reserves outbound send.
-  - `markOutboundReservation(id, status, patch)`
-  - `recordOutboundEvent(input, thresholds)` Records outbound event.
-  - `transaction(fn)`
-  - `tx(fn)`
-- `class JsonStore` (line 253): 58 methods.
-  - `init()`  _Touches:_ files (writes).
-  - `close()`
-  - `save()`  _Touches:_ files (writes).
-  - `transaction(fn)`
-  - `tx(fn)`
-  - `_listDirect(key, options)`  _Reason codes and errors:_ Unknown collection:, Unsupported filter.
-  - `_getDirect(key, id)` Gets direct.
-  - `_checkUnique(key, record, excludeId)` Checks unique. _Reason codes and errors:_ Duplicate, Duplicate prospect domain:, Duplicate suppression:, Duplicate reply:, Duplicate account slot:, Duplicate payment event:, Duplicate revenue event: (+12 more).
-  - `_addDirect(key, item)` Adds direct.
-  - `_upsertDirect(key, item)`
-  - `_patchDirect(key, id, patch)`  _Uses:_ now.
-  - `_reserveDiscoveryCapacityDirect(date, cap, requested, runId)` Reserves discovery capacity direct. _Uses:_ now.
-  - `_claimProspectsDirect(limit)`  _Uses:_ now.
-  - `_claimProspectDirect(id)`  _Uses:_ now.
-  - `_recoverStaleJobsDirect(lockTimeoutMs)` Recovers stale jobs direct. _Gives back:_ recovered, deadLettered. _Uses:_ now.
-  - `_claimJobsDirect(workerId, limit, lockTimeoutMs, options)`  _Uses:_ now.
-  - `_claimJobsByTypeDirect(type, targetAgent, workerId, limit, lockTimeoutMs)`  _Uses:_ now.
-  - `_completeJobDirect(id, result)`  _Uses:_ now.
-  - `_completeJobIfOwnedDirect(id, workerId, result)`
-  - `_failJobIfOwnedDirect(id, workerId, error, options)`
-  - `_failJobDirect(id, error, options)`  _Uses:_ now.
-  - `_heartbeatJobDirect(id, workerId)`  _Uses:_ now.
-  - `_queueStatsDirect()`  _Gives back:_ counts, nextRunAt, total.
-  - `_reserveOutboundSendDirect(input)` Reserves outbound send direct. _Gives back:_ ok, reservation. _Reason codes and errors:_ global-outbound-paused, sender-paused, daily-cap, hourly-cap, cadence-gap. _Uses:_ outboundVolumeWindow, countActiveOutboundReservations.
-  - `_markOutboundReservationDirect(id, status, patch)`  _Uses:_ now.
-  - `_recordOutboundEventDirect(input, thresholds)` Records outbound event direct. _Reason codes and errors:_ send_uncertain, hard_bounce, complaint-threshold, hard-bounce-threshold, send-failure-threshold. _Uses:_ now.
-  - `putArtifact()`
-  - `getArtifact()` Gets artifact.
-  - `deleteExpiredArtifacts()`
-  - `list(key, options)`
-  - `get(key, id)`
-  - `findOne(key, filters)` Finds one.
-  - `count(key, filters)`
-  - `add(key, item)`
-  - `upsert(key, item)`
-  - `patch(key, id, patch)`
-  - `getSettings()` Gets settings.
-  - `setSetting(key, value)`
-  - `updateSettingAtomically(key, update)`
-  - `log(type, detail)`  _Uses:_ now.
-  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Reserves discovery capacity.
-  - `claimProspects(limit)`
-  - `claimProspect(id)`
-  - `claimJobs(workerId, limit, lockTimeoutMs, options)`
-  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)`
-  - `completeJob(id, result)`
-  - `completeJobIfOwned(id, workerId, result)`
-  - `failJob(id, error, options)`
-  - `failJobIfOwned(id, workerId, error, options)`
-  - `heartbeatJob(id, workerId)`
-  - `recoverStaleJobs(lockTimeoutMs)` Recovers stale jobs.
-  - `queueStats()`
-  - `reserveOutboundSend(input)` Reserves outbound send.
-  - `markOutboundReservation(id, status, patch)`
-  - `recordOutboundEvent(input, thresholds)` Records outbound event.
-  - `setOutboundPaused(paused, reason)`  _Gives back:_ paused, reason.
-  - `setSenderPaused(inbox, paused, reason)`  _Uses:_ now.
-- `class PostgresStore` (line 651): 37 methods.
-  - `init()`
-  - `close()`
-  - `migrate()`  _Touches:_ the database; files (reads).
-  - `transaction(fn)`  _Touches:_ the database.
-  - `tx(fn)`
-  - `list(key, options)`  _Touches:_ the database.
-  - `get(key, id)`  _Touches:_ the database.
-  - `findOne(key, filters)` Finds one.
-  - `count(key, filters)`  _Touches:_ the database.
-  - `add(key, item)`  _Touches:_ the database.
-  - `upsert(key, item)`  _Touches:_ the database.
-  - `patch(key, id, patch)`  _Uses:_ now. _Touches:_ the database.
-  - `getSettings()` Gets settings. _Touches:_ the database.
-  - `setSetting(key, value)`  _Touches:_ the database.
-  - `updateSettingAtomically(key, update)`  _Touches:_ the database.
-  - `log(type, detail)`  _Uses:_ now.
-  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Reserves discovery capacity. _Uses:_ now. _Touches:_ the database.
-  - `claimProspects(limit)`  _Touches:_ the database.
-  - `claimProspect(id)`  _Touches:_ the database.
-  - `recoverStaleJobs(lockTimeoutMs)` Recovers stale jobs. _Gives back:_ recovered, deadLettered. _Touches:_ the database.
-  - `claimJobs(workerId, limit, lockTimeoutMs, options)`  _Touches:_ the database.
-  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)`  _Touches:_ the database.
-  - `completeJobIfOwned(id, workerId, result)`  _Touches:_ the database.
-  - `failJobIfOwned(id, workerId, error, options)`  _Touches:_ the database.
-  - `completeJob(id, result)`  _Touches:_ the database.
-  - `failJob(id, error, options)`  _Touches:_ the database.
-  - `heartbeatJob(id, workerId)`  _Touches:_ the database.
-  - `reserveOutboundSend(input)` Reserves outbound send. _Gives back:_ ok, reservation. _Reason codes and errors:_ global-outbound-paused, sender-paused, daily-cap, hourly-cap, cadence-gap. _Touches:_ the database.
-  - `markOutboundReservation(id, status, patch)`  _Uses:_ now.
-  - `recordOutboundEvent(input, thresholds)` Records outbound event. _Reason codes and errors:_ send_uncertain, hard_bounce, complaint-threshold, hard-bounce-threshold, send-failure-threshold. _Uses:_ now. _Touches:_ the database.
-  - `setOutboundPaused(paused, reason)`  _Gives back:_ paused, reason.
-  - `setSenderPaused(inbox, paused, reason)`  _Uses:_ now.
-  - `putArtifact({ id, contentType, content, sha256, expiresAt, metadata })`  _Reason codes and errors:_ Artifact id and Buffer content are required. _Touches:_ the database.
-  - `getArtifact(id)` Gets artifact. _Gives back:_ id, contentType, byteSize, sha256, createdAt, expiresAt, metadata, content. _Touches:_ the database.
-  - `deleteExpiredArtifacts()`  _Touches:_ the database.
-  - `queueStats()`  _Gives back:_ counts, nextRunAt, total. _Touches:_ the database.
-- `class Store` (line 1149): Backward-compatible test/development name.
-- `createStore(config)` (line 1151): Creates store. In code: `if (config.storeBackend === 'postgres') { return new PostgresStore({ databaseUrl: config.databaseUrl, ssl: config.databaseSsl }); } return new JsonStore(config.dataDir)`
+- `class StoreError` (line 149): An error from the database layer, with a code.
+- `class ConflictError` (line 157): "This already exists": a rule such as one prospect per domain said no.
+- `class JsonTransactionStore` (line 221): The file version as seen inside one transaction.
+  - `list(key, options)` Answers records, with filter, order and limit. Without a limit it answers all of them.
+  - `get(key, id)` Answers one record by its id, or nothing.
+  - `findOne(key, filters)` Answers the first record that fits.
+  - `count(key, filters)` Counts the records that fit.
+  - `add(key, item)` Saves a new record and refuses a duplicate.
+  - `upsert(key, item)` Saves a record, new or existing.
+  - `patch(key, id, patch)` Changes some fields of one record while it is locked.
+  - `getSettings()` Answers all saved settings.
+  - `setSetting(key, value)` Saves one setting.
+  - `updateSettingAtomically(key, update)` Changes one setting based on its old value, without another worker coming in between.
+  - `log(type, detail)` Adds one line to the history (`auditLog`). _Uses:_ now.
+  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Gives out part of today's limit for newly found companies.
+  - `claimProspects(limit)` Takes some waiting companies for research, so that no other worker takes them.
+  - `claimProspect(id)` The same for one given company.
+  - `claimJobs(workerId, limit, lockTimeoutMs, options)` Takes the next due jobs, highest priority first, and marks them with the worker's name.
+  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)` Takes jobs of one type only, for example for one outside agent.
+  - `completeJob(id, result)` Marks a job as done, whoever holds it.
+  - `completeJobIfOwned(id, workerId, result)` Marks a job as done only when this worker still holds it.
+  - `failJob(id, error, options)` Plans the next try with a growing wait, or moves the job to the dead letters after the last one.
+  - `failJobIfOwned(id, workerId, error, options)` The same, only when this worker still holds the job.
+  - `heartbeatJob(id, workerId)` Writes "still working" on a job; answers nothing when another worker has it.
+  - `recoverStaleJobs(lockTimeoutMs)` Frees jobs whose worker went silent.
+  - `queueStats()` Counts jobs by state and tells when the next one is due.
+  - `reserveOutboundSend(input)` The database's own check before a message: pauses, duplicates, day and hour limit, gap. Then it writes the reservation.
+  - `markOutboundReservation(id, status, patch)` Moves a reservation on: being sent, sent, unclear or cancelled.
+  - `recordOutboundEvent(input, thresholds)` Writes down what happened to a message and pauses the mailbox after too many bounces, complaints or failures.
+  - `transaction(fn)` Runs several changes as one: all of them are saved, or none.
+  - `tx(fn)` The short old name for a transaction.
+- `class JsonStore` (line 253): The file version: everything in `db.json`, one change after the other. An unreadable file is replaced by an empty one.
+  - `init()` Opens the store. On Postgres it applies missing migrations; on a file it creates or repairs the file. _Touches:_ files (writes).
+  - `close()` Closes the connection.
+  - `save()` Writes the whole file to a temporary name first and then swaps it in, so a crash cannot leave half a file. _Touches:_ files (writes).
+  - `transaction(fn)` Runs several changes as one: all of them are saved, or none.
+  - `tx(fn)` The short old name for a transaction.
+  - `_listDirect(key, options)` The work behind `list` in the file version; an unknown collection or filter is an error here too. _Reason codes and errors:_ Unknown collection:, Unsupported filter.
+  - `_getDirect(key, id)` The work behind `get` in the file version.
+  - `_checkUnique(key, record, excludeId)` The file version of the "no duplicates" rules that Postgres keeps with indexes. _Reason codes and errors:_ Duplicate, Duplicate prospect domain:, Duplicate suppression:, Duplicate reply:, Duplicate account slot:, Duplicate payment event:, Duplicate revenue event: (+12 more).
+  - `_addDirect(key, item)` The work behind `add` in the file version.
+  - `_upsertDirect(key, item)` The work behind `upsert` in the file version.
+  - `_patchDirect(key, id, patch)` The work behind `patch` in the file version. _Uses:_ now.
+  - `_reserveDiscoveryCapacityDirect(date, cap, requested, runId)` The work behind `reserveDiscoveryCapacity` in the file version. _Uses:_ now.
+  - `_claimProspectsDirect(limit)` The work behind `claimProspects` in the file version. _Uses:_ now.
+  - `_claimProspectDirect(id)` The work behind `claimProspect` in the file version. _Uses:_ now.
+  - `_recoverStaleJobsDirect(lockTimeoutMs)` The work behind `recoverStaleJobs` in the file version. _Gives back:_ recovered, deadLettered. _Uses:_ now.
+  - `_claimJobsDirect(workerId, limit, lockTimeoutMs, options)` The work behind `claimJobs` in the file version. _Uses:_ now.
+  - `_claimJobsByTypeDirect(type, targetAgent, workerId, limit, lockTimeoutMs)` The work behind `claimJobsByType` in the file version. _Uses:_ now.
+  - `_completeJobDirect(id, result)` The work behind `completeJob` in the file version. _Uses:_ now.
+  - `_completeJobIfOwnedDirect(id, workerId, result)` The work behind `completeJobIfOwned` in the file version.
+  - `_failJobIfOwnedDirect(id, workerId, error, options)` The work behind `failJobIfOwned` in the file version.
+  - `_failJobDirect(id, error, options)` The work behind `failJob` in the file version: 30 seconds, then double each time, at most one hour. _Uses:_ now.
+  - `_heartbeatJobDirect(id, workerId)` The work behind `heartbeatJob` in the file version. _Uses:_ now.
+  - `_queueStatsDirect()` The work behind `queueStats` in the file version. _Gives back:_ counts, nextRunAt, total.
+  - `_reserveOutboundSendDirect(input)` The work behind `reserveOutboundSend` in the file version. _Gives back:_ ok, reservation. _Reason codes and errors:_ global-outbound-paused, sender-paused, daily-cap, hourly-cap, cadence-gap. _Uses:_ outboundVolumeWindow, countActiveOutboundReservations.
+  - `_markOutboundReservationDirect(id, status, patch)` The work behind `markOutboundReservation` in the file version. _Uses:_ now.
+  - `_recordOutboundEventDirect(input, thresholds)` The work behind `recordOutboundEvent` in the file version. _Reason codes and errors:_ send_uncertain, hard_bounce, complaint-threshold, hard-bounce-threshold, send-failure-threshold. _Uses:_ now.
+  - `putArtifact()` Saves a picture or file with its fingerprint and end date. The file version saves nothing.
+  - `getArtifact()` Answers a saved file that has not expired. The file version always answers nothing.
+  - `deleteExpiredArtifacts()` Removes saved files past their end date.
+  - `list(key, options)` Answers records, with filter, order and limit. Without a limit it answers all of them.
+  - `get(key, id)` Answers one record by its id, or nothing.
+  - `findOne(key, filters)` Answers the first record that fits.
+  - `count(key, filters)` Counts the records that fit.
+  - `add(key, item)` Saves a new record and refuses a duplicate.
+  - `upsert(key, item)` Saves a record, new or existing.
+  - `patch(key, id, patch)` Changes some fields of one record while it is locked.
+  - `getSettings()` Answers all saved settings.
+  - `setSetting(key, value)` Saves one setting.
+  - `updateSettingAtomically(key, update)` Changes one setting based on its old value, without another worker coming in between.
+  - `log(type, detail)` Adds one line to the history (`auditLog`). _Uses:_ now.
+  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Gives out part of today's limit for newly found companies.
+  - `claimProspects(limit)` Takes some waiting companies for research, so that no other worker takes them.
+  - `claimProspect(id)` The same for one given company.
+  - `claimJobs(workerId, limit, lockTimeoutMs, options)` Takes the next due jobs, highest priority first, and marks them with the worker's name.
+  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)` Takes jobs of one type only, for example for one outside agent.
+  - `completeJob(id, result)` Marks a job as done, whoever holds it.
+  - `completeJobIfOwned(id, workerId, result)` Marks a job as done only when this worker still holds it.
+  - `failJob(id, error, options)` Plans the next try with a growing wait, or moves the job to the dead letters after the last one.
+  - `failJobIfOwned(id, workerId, error, options)` The same, only when this worker still holds the job.
+  - `heartbeatJob(id, workerId)` Writes "still working" on a job; answers nothing when another worker has it.
+  - `recoverStaleJobs(lockTimeoutMs)` Frees jobs whose worker went silent.
+  - `queueStats()` Counts jobs by state and tells when the next one is due.
+  - `reserveOutboundSend(input)` The database's own check before a message: pauses, duplicates, day and hour limit, gap. Then it writes the reservation.
+  - `markOutboundReservation(id, status, patch)` Moves a reservation on: being sent, sent, unclear or cancelled.
+  - `recordOutboundEvent(input, thresholds)` Writes down what happened to a message and pauses the mailbox after too many bounces, complaints or failures.
+  - `setOutboundPaused(paused, reason)` Stops or allows all sending. _Gives back:_ paused, reason.
+  - `setSenderPaused(inbox, paused, reason)` Stops or allows one mailbox. _Uses:_ now.
+- `class PostgresStore` (line 651): The real version, on a Postgres server.
+  - `init()` Opens the store. On Postgres it applies missing migrations; on a file it creates or repairs the file.
+  - `close()` Closes the connection.
+  - `migrate()` Applies each file in `migrations/` that was not applied before, one worker at a time. _Touches:_ the database; files (reads).
+  - `transaction(fn)` Runs several changes as one: all of them are saved, or none. _Touches:_ the database.
+  - `tx(fn)` The short old name for a transaction.
+  - `list(key, options)` Answers records, with filter, order and limit. Without a limit it answers all of them. _Touches:_ the database.
+  - `get(key, id)` Answers one record by its id, or nothing. _Touches:_ the database.
+  - `findOne(key, filters)` Answers the first record that fits.
+  - `count(key, filters)` Counts the records that fit. _Touches:_ the database.
+  - `add(key, item)` Saves a new record and refuses a duplicate. _Touches:_ the database.
+  - `upsert(key, item)` Saves a record, new or existing. _Touches:_ the database.
+  - `patch(key, id, patch)` Changes some fields of one record while it is locked. _Uses:_ now. _Touches:_ the database.
+  - `getSettings()` Answers all saved settings. _Touches:_ the database.
+  - `setSetting(key, value)` Saves one setting. _Touches:_ the database.
+  - `updateSettingAtomically(key, update)` Changes one setting based on its old value, without another worker coming in between. _Touches:_ the database.
+  - `log(type, detail)` Adds one line to the history (`auditLog`). _Uses:_ now.
+  - `reserveDiscoveryCapacity(date, cap, requested, runId)` Gives out part of today's limit for newly found companies. _Uses:_ now. _Touches:_ the database.
+  - `claimProspects(limit)` Takes some waiting companies for research, so that no other worker takes them. _Touches:_ the database.
+  - `claimProspect(id)` The same for one given company. _Touches:_ the database.
+  - `recoverStaleJobs(lockTimeoutMs)` Frees jobs whose worker went silent. _Gives back:_ recovered, deadLettered. _Touches:_ the database.
+  - `claimJobs(workerId, limit, lockTimeoutMs, options)` Takes the next due jobs, highest priority first, and marks them with the worker's name. _Touches:_ the database.
+  - `claimJobsByType(type, targetAgent, workerId, limit, lockTimeoutMs)` Takes jobs of one type only, for example for one outside agent. _Touches:_ the database.
+  - `completeJobIfOwned(id, workerId, result)` Marks a job as done only when this worker still holds it. _Touches:_ the database.
+  - `failJobIfOwned(id, workerId, error, options)` The same, only when this worker still holds the job. _Touches:_ the database.
+  - `completeJob(id, result)` Marks a job as done, whoever holds it. _Touches:_ the database.
+  - `failJob(id, error, options)` Plans the next try with a growing wait, or moves the job to the dead letters after the last one. _Touches:_ the database.
+  - `heartbeatJob(id, workerId)` Writes "still working" on a job; answers nothing when another worker has it. _Touches:_ the database.
+  - `reserveOutboundSend(input)` The database's own check before a message: pauses, duplicates, day and hour limit, gap. Then it writes the reservation. _Gives back:_ ok, reservation. _Reason codes and errors:_ global-outbound-paused, sender-paused, daily-cap, hourly-cap, cadence-gap. _Touches:_ the database.
+  - `markOutboundReservation(id, status, patch)` Moves a reservation on: being sent, sent, unclear or cancelled. _Uses:_ now.
+  - `recordOutboundEvent(input, thresholds)` Writes down what happened to a message and pauses the mailbox after too many bounces, complaints or failures. _Reason codes and errors:_ send_uncertain, hard_bounce, complaint-threshold, hard-bounce-threshold, send-failure-threshold. _Uses:_ now. _Touches:_ the database.
+  - `setOutboundPaused(paused, reason)` Stops or allows all sending. _Gives back:_ paused, reason.
+  - `setSenderPaused(inbox, paused, reason)` Stops or allows one mailbox. _Uses:_ now.
+  - `putArtifact({ id, contentType, content, sha256, expiresAt, metadata })` Saves a picture or file with its fingerprint and end date. The file version saves nothing. _Reason codes and errors:_ Artifact id and Buffer content are required. _Touches:_ the database.
+  - `getArtifact(id)` Answers a saved file that has not expired. The file version always answers nothing. _Gives back:_ id, contentType, byteSize, sha256, createdAt, expiresAt, metadata, content. _Touches:_ the database.
+  - `deleteExpiredArtifacts()` Removes saved files past their end date. _Touches:_ the database.
+  - `queueStats()` Counts jobs by state and tells when the next one is due. _Gives back:_ counts, nextRunAt, total. _Touches:_ the database.
+- `class Store` (line 1149): The old name of the file version, kept for tests.
+- `createStore(config)` (line 1151): Answers the Postgres or the file version, as the setting says.
 - Inner helpers: `definition` (Object.hasOwn, not truthiness. 'MAP[key]' walks the prototype chain, so 'definition('constructor')' returned Object -- truthy, pa…), `columnFor` (Resolve a caller-supplied property to a real column, or refuse.), `dateOnly`, `normalizeRecord`, `postgresValues`, `duplicateError`.
 
 ## [`scripts/deploy-restart-recovery-drill.mjs`](../../scripts/deploy-restart-recovery-drill.mjs)
@@ -299,7 +307,7 @@ _72 lines · runs from a command · tested by hydrate-embedded-postgres-fixture.
 
 - `APPROVED_EMBEDDED_POSTGRES_VERSION` (line 8) = "18.4.0-beta.17".
 - `APPROVED_EMBEDDED_POSTGRES_SPEC` (line 9) = "@embedded-postgres/linux-x64@${APPROVED_EMBEDDED_POSTGRES_VERSION}".
-- `hydratePinnedEmbeddedPostgresFixture({ packageRoot, runner })` (line 22): _Answers:_ NOT_APPLICABLE, ALREADY_PRESENT, HYDRATED, PINNED_NPM_SPEC. _Reason codes and errors:_ embedded Postgres platform package version drift: expected, failed to hydrate pinned embedded Postgres fixture: npm exit, embedded Postgres hydration identity mismatch: expected.
+- `hydratePinnedEmbeddedPostgresFixture({ packageRoot, runner })` (line 22): Installs the one approved version of the throwaway Postgres, on Linux with Intel only. _Answers:_ NOT_APPLICABLE, ALREADY_PRESENT, HYDRATED, PINNED_NPM_SPEC. _Reason codes and errors:_ embedded Postgres platform package version drift: expected, failed to hydrate pinned embedded Postgres fixture: npm exit, embedded Postgres hydration identity mismatch: expected.
 - Inner helpers: `readInstalledVersion`.
 
 ## [`scripts/import-json.mjs`](../../scripts/import-json.mjs)
@@ -344,130 +352,3 @@ Smoke test of PostgresStore on embedded Postgres including JSON import and confl
 _95 lines · runs from a command · `npm run smoke:postgres` · needs embedded-postgres_
 
 - When run: _Reason codes and errors:_ pros_2, sup_rollback, force rollback. _Uses:_ PostgresStore, importJsonDatabase. _Touches:_ the database (init, add, get, transaction, findOne (+3 more)); files (writes).
-
-## [`scripts/prepare-embedded-postgres-fixture.mjs`](../../scripts/prepare-embedded-postgres-fixture.mjs)
-
-Prepares embedded Postgres fixture for the platform. **For:** test database fixture setup.
-
-_250 lines · runs from a command · tested by embedded-postgres-libpq-soname.test.mjs, embedded-postgres-platform.test.mjs, vercel-terminal-postgres-fixture.test.mjs_
-
-- `prepareEmbeddedPostgresFixture({ packageRoot, mirrorBaseDir, forceMirror, probeIdentity, platform, arch })` (line 183): Prepares embedded postgres fixture. _Answers:_ NOT_APPLICABLE, READY, POSTGRES_UID_GID, CURRENT_PROCESS. _Reason codes and errors:_ embedded Postgres fixture version drift: expected, embedded Postgres execution probe failed:, embedded Postgres fixture bin directory is empty, embedded Postgres pinned runtime payload missing:. _Uses:_ resolveEmbeddedPostgresPlatform. _Touches:_ files (reads).
-- Inner helpers: `makeBinExecutable`, `makeNativeTreeChildReadable`, `ensureRuntimeSonames`, `prependRuntimeLibraryPath`, `makeAncestorsSearchable`, `resolvePostgresIdentity`, `probeBinDir`, `mirrorNativeTree`.
-
-## [`scripts/queue-smoke.mjs`](../../scripts/queue-smoke.mjs)
-
-Smoke test of DurableQueue on embedded Postgres: abandoned job reclaim and cross-process heartbeat visibility. **For:** verify durable queue recovery.
-
-_80 lines · runs from a command · `npm run smoke:queue` · needs embedded-postgres_
-
-- When run: _Gives back:_ worker. _Reason codes and errors:_ dedupe-one, first failure, second failure. _Uses:_ PostgresStore, DurableQueue. _Touches:_ the database; files (writes).
-- Inner helpers: `assert`.
-
-## [`scripts/run-real-postgres-tests.mjs`](../../scripts/run-real-postgres-tests.mjs)
-
-Runs ~42 real-Postgres-requiring suites serially each in its own database. **For:** execute crash recovery and race tests.
-
-> Run the suites that need a real PostgreSQL, serially. These are the ~42 tests that skip themselves without OMNIA_V9_TEST_DATABASE_URL: crash recovery, concurrent recovery workers, double-spend races, sub-second expiry boundaries. PGlite cannot stand in for them -- they are about what two real connections do to one real row -- so they had never been executed at all. Serially, and each in its own database. Serial execution alone was not enough. These suites recover *stuck* rows, and they find them by sweeping the shared tables with deliberately broad limits (1000, 500, 50) -- which is right, because in production a recovery worker does not know which rows are its own. Pointed at one shared da…
-
-_104 lines · runs from a command · `npm run test:postgres-real`_
-
-- `realPostgresTestFiles()` (line 40): _Touches:_ files (reads).
-
-## [`scripts/with-real-postgres.mjs`](../../scripts/with-real-postgres.mjs)
-
-Wraps a command with a disposable embedded PostgreSQL so real-database tests and mutation war guards run instead of skipping. **For:** collect real-Postgres evidence in any environment.
-
-> Run a command against a real, disposable PostgreSQL. `npm run test:postgres-real` and the PostgreSQL half of the mutation war both need OMNIA_V9_TEST_DATABASE_URL, and both honestly refuse without it -- which is right, because a suite that skips itself proves nothing. The consequence was that in any environment without a database server, roughly 180 tests about what two real connections do to one real row were never executed, and the mutation war reported SKIPPED_NEEDS_POSTGRES for every guard those tests hold up. `embedded-postgres` is already a devDependency and the smoke scripts already start one per run. This wraps that in something a gate can call, so the answer to "was the real-databa…
-
-_115 lines · runs from a command · `npm run test:postgres-real:embedded` · needs embedded-postgres_
-
-- When run: _Reason codes and errors:_ embedded-postgres. _Touches:_ files (writes); another program.
-
-## [`migrations/001_initial.sql`](../../migrations/001_initial.sql)
-
-Initial Postgres migration: schema_migrations, campaigns, leads, prospects and core tables. **For:** base production database schema.
-
-> leads.prospect_id is indexed in JSON and intentionally has no FK because inbound lead/prospect records are created as a circular pair. prospects.lead_id retains the safe historical FK to leads.
-
-_215 lines_
-
-- Creates table `schema_migrations` with version, applied_at.
-- Creates table `campaigns` with id, system_key, idempotency_key, approved, auto_send, created_at, updated_at, data.
-- Creates table `leads` with id, prospect_id, access_token_hash, status, payment_status, created_at, updated_at, data.
-- Creates table `prospects` with id, domain, campaign_id, lead_id, monitoring_run_id, status, next_followup_at, thread_id, created_at, updated_at, data.
-- Creates table `jobs` with id, type, status, scheduled_at, started_at, completed_at, created_at, updated_at, data.
-- Creates table `messages` with id, prospect_id, campaign_id, inbox, gmail_id, thread_id, sent_at, created_at, updated_at, data.
-- Creates table `replies` with id, prospect_id, gmail_id, thread_id, received_at, created_at, updated_at, data.
-- Creates table `suppressions` with id, value, created_at, updated_at, data.
-- Creates table `social_tasks` with id, prospect_id, status, created_at, updated_at, data.
-- Creates table `accounts` with id, slot, connected, created_at, updated_at, data.
-- Creates table `audit_log` with id, type, detail, created_at, data.
-- Creates table `settings` with key, value, updated_at.
-- Creates table `orders` with id, provider, provider_event_id, event_name, lead_id, prospect_id, status, created_at, updated_at, data.
-- Creates table `subscriptions` with id, lead_id, prospect_id, provider_id, status, next_run_at, created_at, updated_at, data.
-- Creates table `monitoring_runs` with id, subscription_id, lead_id, prospect_id, status, created_at, completed_at, updated_at, data.
-- Creates table `notifications` with id, type, lead_id, prospect_id, status, created_at, updated_at, data.
-- Creates table `revenue_events` with id, provider_event_id, lead_id, prospect_id, created_at, data.
-- Creates table `discovery_runs` with id, provider, campaign_id, status, run_date, imported_count, started_at, completed_at, created_at, updated_at, data.
-
-## [`migrations/002_durable_queue.sql`](../../migrations/002_durable_queue.sql)
-
-Migration adding durable queue columns (priority, attempts, locks, heartbeat) to jobs. **For:** durable job queue for worker.
-
-_50 lines_
-
-- Creates table `worker_heartbeats` with id, role, hostname, pid, version, started_at, heartbeat_at, created_at, updated_at, data.
-- Adds column `queue` to `jobs`.
-- Adds column `priority` to `jobs`.
-- Adds column `attempts` to `jobs`.
-- Adds column `max_attempts` to `jobs`.
-- Adds column `run_at` to `jobs`.
-- Adds column `locked_at` to `jobs`.
-- Adds column `locked_by` to `jobs`.
-- Adds column `heartbeat_at` to `jobs`.
-- Adds column `last_error` to `jobs`.
-- Adds column `dedupe_key` to `jobs`.
-- Adds column `singleton_key` to `jobs`.
-- Adds column `dead_lettered_at` to `jobs`.
-- Adds column `result` to `jobs`.
-
-## [`migrations/003_shared_artifacts.sql`](../../migrations/003_shared_artifacts.sql)
-
-Migration creating shared artifacts table storing content bytes with sha256 and expiry. **For:** store generated artifacts in Postgres.
-
-_18 lines_
-
-- Creates table `artifacts` with id, content_type, byte_size, sha256, created_at, expires_at, metadata, content.
-
-## [`migrations/004_unattended_send_safety.sql`](../../migrations/004_unattended_send_safety.sql)
-
-Migration creating outbound_reservations and related tables for unattended send idempotency. **For:** prevent duplicate sends.
-
-_61 lines_
-
-- Creates table `outbound_reservations` with id, idempotency_key, prospect_id, campaign_id, inbox, recipient_email, kind, followup, status, reserved_at, dispatched_at, sent_at, completed_at, created_at, updated_at, data.
-- Creates table `sender_health` with id, inbox, paused, hard_bounces_today, complaints_today, failure_streak, health_date, last_event_at, created_at, updated_at, data.
-- Creates table `outbound_events` with id, inbox, event_type, prospect_id, recipient_email, occurred_at, created_at, updated_at, data.
-
-## [`migrations/101_autonomy_operations_hygiene.sql`](../../migrations/101_autonomy_operations_hygiene.sql)
-
-Migration adding egress route health and autonomy hygiene tables. **For:** track egress route state and quarantine.
-
-_68 lines_
-
-- Creates table `egress_route_health` with route_ref, policy_ref, state, allowed_purposes, latency_ms, success_count, failure_count, failure_streak, blocked_count, captcha_count, last_outcome, observed_at, updated_at.
-- Creates table `prospect_identity_keys` with identity_kind, identity_digest, canonical_value, prospect_ref, created_at.
-- Creates table `outbound_contact_guard` with guard_key, guard_day, channel, offer_ref, campaign_ref, prospect_ref, primary_identity_digest, contact_digest, created_at.
-- Creates table `billing_webhook_inbox` with provider_event_key, provider, event_name, object_type, object_id, payload_hash, custom_data, status, received_at, claimed_at, claimed_by, canonical_receipt_ref, error_code, completed_at, updated_at.
-
-## [`migrations/103_external_artifact_storage.sql`](../../migrations/103_external_artifact_storage.sql)
-
-Migration adding external object storage backend columns to artifacts. **For:** allow artifacts in object storage.
-
-> Preserve legacy PostgreSQL artifact bytes by default while allowing future private object-backed rows to carry integrity metadata without duplicating the object bytes in PostgreSQL.
-
-_36 lines_
-
-- Adds column `storage_backend` to `artifacts`.
-- Adds column `storage_key` to `artifacts`.
-- Adds column `provider_etag` to `artifacts`.

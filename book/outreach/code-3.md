@@ -15,24 +15,24 @@ _1024 lines · nothing starts it yet · tested by outreach-workbench.test.mjs_
 - `MAX_VARIANTS_PER_STEP` (line 13) = 26.
 - `OUTREACH_STAGES` (line 15) is a list: new, researched, contacted, replied, opportunity, meeting, offer, invoice, paid, delivery, accepted, recurring, lost.
 - `defaultSequence(campaign)` (line 54): A ready three-step sequence: observation, useful follow-up after 3 days, polite end after 5 more. _Gives back:_ schemaVersion, version, settings, steps.
-- `normalizeSequence(input, options)` (line 165): Cleans and checks sequence. _Gives back:_ schemaVersion, version, steps, settings. _Reason codes and errors:_ A sequence needs at least one step, Duplicate sequence step id:, Unsupported sequence step kind:, Unsupported sequence condition:, A step may contain at most, Duplicate variant id in, Sequence variant (+1 more).
-- `renderMergeTags(template, prospect, campaign, sender, options)` (line 318): Renders merge tags. _Gives back:_ text, usedTags, missingTags, placeholderTags.
+- `normalizeSequence(input, options)` (line 165): Cleans a sequence of messages and fills missing settings such as send hours and gaps. Without steps it uses the ready default. _Gives back:_ schemaVersion, version, steps, settings. _Reason codes and errors:_ A sequence needs at least one step, Duplicate sequence step id:, Unsupported sequence step kind:, Unsupported sequence condition:, A step may contain at most, Duplicate variant id in, Sequence variant (+1 more).
+- `renderMergeTags(template, prospect, campaign, sender, options)` (line 318): Puts the prospect's details into a template and lists the tags it could not fill. _Gives back:_ text, usedTags, missingTags, placeholderTags.
 - `nextSendWindowAt(value, sendWindow, timeZone)` (line 393): Next send window at (20 lines, pure calculation).
-- `previewSequence({ sequence, prospect, campaign, sender, startAt })` (line 414): _Gives back:_ steps.
-- `stopReason({ prospect, suppressions, settings })` (line 448): _Uses:_ normalizeDomain.
-- `enrollProspect({ prospect, campaign, now, sender })` (line 463): _Gives back:_ schemaVersion, campaignId, sequenceVersion, status, enrolledAt, currentStepIndex, nextStepAt, selectedVariants, stepStates (+1 more).
-- `advanceSequence({ state, sequence, prospect, campaign, suppressions, now, sender })` (line 499): _Gives back:_ action, reason, step, state. _Reason codes and errors:_ campaign-not-approved, recipient-missing, evidence-not-ready, ready_for_review, not-due.
+- `previewSequence({ sequence, prospect, campaign, sender, startAt })` (line 414): Shows every step with its text and planned time for one prospect. Nothing is saved. _Gives back:_ steps.
+- `stopReason({ prospect, suppressions, settings })` (line 448): Says why a prospect must get no more messages, for example a stop request, a reply or an open deal. Empty text means go on. _Uses:_ normalizeDomain.
+- `enrollProspect({ prospect, campaign, now, sender })` (line 463): Makes the starting record of a prospect in a sequence, with the chosen text for each step. _Gives back:_ schemaVersion, campaignId, sequenceVersion, status, enrolledAt, currentStepIndex, nextStepAt, selectedVariants, stepStates (+1 more).
+- `advanceSequence({ state, sequence, prospect, campaign, suppressions, now, sender })` (line 499): Moves a prospect one step. A step that is due becomes "ready for review"; it does not send. _Gives back:_ action, reason, step, state. _Reason codes and errors:_ campaign-not-approved, recipient-missing, evidence-not-ready, ready_for_review, not-due.
 - `markSequenceStepSent({ state, sequence, prospect, campaign, sender, stepIndex, sentAt, message, approvalId })` (line 583): Advances durable sequence state after a provider result has been observed. This helper deliberately does not call a provider and is safe to replay after a worker restart; the caller supplies the exact step and result metadata that was authorized by the send path. _Gives back:_ schemaVersion, campaignId, sequenceVersion, status, currentStepIndex, nextStepAt, approvedStepIndex, approvedAt, approvedVariantId (+3 more). _Reason codes and errors:_ Sequence step index is out of bounds.
-- `buildSequencePlan({ campaign, prospects, suppressions, now, sender })` (line 657): Builds sequence plan. _Gives back:_ prospectId, company, recipientEmail, eligible, reasons, externalEffects, steps. _Reason codes and errors:_ campaign-not-approved, recipient-missing, evidence-not-ready, score-below-campaign-threshold.
-- `buildRevenueWeightedAnalytics({ prospects, messages, replies, orders, subscriptions, revenueEvents })` (line 694): Builds revenue weighted analytics. _Gives back:_ counts, rates, clearedRevenueUsd, weightedOutcomeScore, metricOrder.
-- `buildVariantAnalytics({ campaignId, campaign, prospects, messages, replies, orders, revenueEvents, outboundEvents })` (line 749): Builds variant analytics. _Gives back:_ campaignId, campaignName, metric, minimumSamples, totals, steps, recommendation.
-- `buildCampaignSendingStatus({ campaign, prospects, accounts, senderHealth, globalPaused, now })` (line 831): Builds campaign sending status. _Gives back:_ campaignId, status, reasons, issueTracking, assignedLeads, due, uncertain, connectedSenders, progress (+4 more). _Reason codes and errors:_ provider-result-uncertain, owner-plan-only, plan_only.
-- `buildOwnerReplyDraft({ prospect, reply, sender, offer })` (line 871): Builds owner reply draft. _Gives back:_ label, safeToSend, reason, subject, body. _Reason codes and errors:_ suppression-or-negative-reply, out-of-office-needs-return-date, owner-must-confirm-commercial-terms, ambiguous-reply-requires-owner-review.
-- `buildInboxThreads({ prospects, messages, replies })` (line 881): Builds inbox threads. _Gives back:_ archived, archivedAt, snoozed, snoozedUntil, needsAction, replyLabel.
+- `buildSequencePlan({ campaign, prospects, suppressions, now, sender })` (line 657): Lists for every prospect the planned texts and times, or the reason to stop. _Gives back:_ prospectId, company, recipientEmail, eligible, reasons, externalEffects, steps. _Reason codes and errors:_ campaign-not-approved, recipient-missing, evidence-not-ready, score-below-campaign-threshold.
+- `buildRevenueWeightedAnalytics({ prospects, messages, replies, orders, subscriptions, revenueEvents })` (line 694): Counts results with cleared money first and sends last, and gives one combined score. _Gives back:_ counts, rates, clearedRevenueUsd, weightedOutcomeScore, metricOrder.
+- `buildVariantAnalytics({ campaignId, campaign, prospects, messages, replies, orders, revenueEvents, outboundEvents })` (line 749): Compares the texts of a campaign. It names a winner only with enough data, and then asks the owner to decide. _Gives back:_ campaignId, campaignName, metric, minimumSamples, totals, steps, recommendation.
+- `buildCampaignSendingStatus({ campaign, prospects, accounts, senderHealth, globalPaused, now })` (line 831): Explains why a campaign is sending or standing still. It contacts no provider. _Gives back:_ campaignId, status, reasons, issueTracking, assignedLeads, due, uncertain, connectedSenders, progress (+4 more). _Reason codes and errors:_ provider-result-uncertain, owner-plan-only, plan_only.
+- `buildOwnerReplyDraft({ prospect, reply, sender, offer })` (line 871): Writes a short reply draft that fits the label of the answer. You edit and send it yourself. _Gives back:_ label, safeToSend, reason, subject, body. _Reason codes and errors:_ suppression-or-negative-reply, out-of-office-needs-return-date, owner-must-confirm-commercial-terms, ambiguous-reply-requires-owner-review.
+- `buildInboxThreads({ prospects, messages, replies })` (line 881): Joins messages and answers into conversations, newest first, and marks those that need you. _Gives back:_ archived, archivedAt, snoozed, snoozedUntil, needsAction, replyLabel.
 - `INBOX_ACTIONS` (line 927) is a list: archive, unarchive, snooze, clear_snooze, mark_positive, mark_negative, mark_neutral, create_opportunity.
-- `normalizeInboxAction(action, { snoozedUntil, now })` (line 932): Cleans and checks inbox action. _Gives back:_ action, snoozedUntil. _Reason codes and errors:_ Unsupported inbox action:, Snooze requires a future timestamp, Snooze may not exceed 90 days.
-- `buildInboxActionPatch({ action, prospect, snoozedUntil, now })` (line 943): Builds inbox action patch. _Gives back:_ action, outcome, patch, externalEffects, providerCalls. _Reason codes and errors:_ owner-created-opportunity.
-- `buildDeliverabilitySnapshot({ accounts, senderHealth, outboundEvents, outboundReservations, prospects })` (line 979): Builds deliverability snapshot. _Gives back:_ mailboxes, domains, uncertain, policy.
+- `normalizeInboxAction(action, { snoozedUntil, now })` (line 932): Accepts only known inbox actions. A snooze must be in the future and at most 90 days away. _Gives back:_ action, snoozedUntil. _Reason codes and errors:_ Unsupported inbox action:, Snooze requires a future timestamp, Snooze may not exceed 90 days.
+- `buildInboxActionPatch({ action, prospect, snoozedUntil, now })` (line 943): Works out which prospect fields change after an inbox action. The caller saves them. _Gives back:_ action, outcome, patch, externalEffects, providerCalls. _Reason codes and errors:_ owner-created-opportunity.
+- `buildDeliverabilitySnapshot({ accounts, senderHealth, outboundEvents, outboundReservations, prospects })` (line 979): Shows for each mailbox its sends, bounces, complaints and unclear results from saved records. _Gives back:_ mailboxes, domains, uncertain, policy.
 - `sanitizeTags(tags)` (line 1016): In code: `unique(asArray(tags).map(tag => text(tag, 40).toLowerCase().replace(/[^a-z0-9_-]/g, '')).filter(Boolean)).slice(0, 30)`
 - `normalizeOpportunityStage(value)` (line 1020): Cleans and checks opportunity stage. In code: `const stage = lower(value); return OUTREACH_STAGES.includes(stage) ? stage : 'new'`
 - Inner helpers: `text`, `unique`, `asArray`, `finiteNumber`, `bool`, `iso`, `emailDomain`, `normalizeVariant`, `normalizeWeights`, `customVariableNames`, `validateMergeTags`, `mergeValues`, `deterministicSpintax`, `renderConditionals`, `variantFor`, `addDays` (+7 more).
@@ -43,8 +43,8 @@ Compiles zero-barrier outreach readiness combining 100K launch contract, mail ca
 
 _103 lines · runs from a command · tested by outreach-zero-barrier-fabric.test.mjs_
 
-- `hardenCertificateInput(input)` (line 27): _Gives back:_ input, reasonCodes, unknownUsage, duplicateCounts. _Reason codes and errors:_ duplicate-egress-route-evidence, duplicate-recipient-provider-evidence, duplicate-mailbox-evidence, duplicate-domain-evidence, observed-usage-required.
-- `compileZeroBarrierOutreachReadiness({ launchInput, mailExchange, swarm, reach, zeroCostResources, now })` (line 58): Builds zero barrier outreach readiness. _Answers:_ CERTIFIED_100K_READY, SMTP_100K_CERTIFIED, NOT_YET_SMTP_100K_CERTIFIED. _Reason codes and errors:_ duplicate-egress-route-evidence, duplicate-recipient-provider-evidence, duplicate-mailbox-evidence, duplicate-domain-evidence, observed-usage-required. _Uses:_ compileOutreach100kLaunchCertificate, compileUberMailExchange, compileUberSwarmPlan, compileUniversalReachPlan, compileZeroCostPortfolio.
+- `hardenCertificateInput(input)` (line 27): Removes repeated mailboxes, domains and routes, so that nothing is counted twice. _Gives back:_ input, reasonCodes, unknownUsage, duplicateCounts. _Reason codes and errors:_ duplicate-egress-route-evidence, duplicate-recipient-provider-evidence, duplicate-mailbox-evidence, duplicate-domain-evidence, observed-usage-required.
+- `compileZeroBarrierOutreachReadiness({ launchInput, mailExchange, swarm, reach, zeroCostResources, now })` (line 58): Joins the 100,000 certificate with free resources and other channels in one report. Only the certificate can open the button. _Answers:_ CERTIFIED_100K_READY, SMTP_100K_CERTIFIED, NOT_YET_SMTP_100K_CERTIFIED. _Reason codes and errors:_ duplicate-egress-route-evidence, duplicate-recipient-provider-evidence, duplicate-mailbox-evidence, duplicate-domain-evidence, observed-usage-required. _Uses:_ compileOutreach100kLaunchCertificate, compileUberMailExchange, compileUberSwarmPlan, compileUniversalReachPlan, compileZeroCostPortfolio.
 - Inner helpers: `sha256`, `clean`, `rejectDuplicateRows`.
 
 ## [`src/pipeline.mjs`](../../src/pipeline.mjs)
@@ -55,7 +55,7 @@ _1150 lines · runs in the server or worker · tested by omnia-v9-outbound-shado
 
 The spine of the money machine. `processProspect` turns a website into evidence, a score and a draft; `maybeSend` is the only door to a mailbox and passes eight checks; `pollReplies` turns answers into states. It never throws a send away silently: every refusal is saved on the prospect with its reason.
 
-- `class Pipeline` (line 31): 22 methods.
+- `class Pipeline` (line 31): The object that carries one prospect from website visit to sent message. The worker makes one and calls its methods.
   - `selectFleetInbox(prospect, audit)` Chooses the sending mailbox. For Gmail it is `A` for health and science companies and `B` for all others; for bought mailboxes it asks the fleet for the healthiest one. _Uses:_ routeInbox, selectFleetMailbox. _Touches:_ the database (list).
   - `refreshOwnerSender()` Reads your company name and postal address from the saved settings, so a change in the control room is used at once. _Touches:_ the database (getSettings).
   - `isSuppressed(prospect, email)` True when the website or the address is on the stop list. _Uses:_ suppressionLookup.
@@ -107,7 +107,7 @@ _309 lines · runs in the server or worker · tested by prospect-effect-package.
 - `V5_LIMITS` (line 25) is a table: subjectWords, bodyWords, sentencesExcludingGreeting.
 - `BANNED_LANGUAGE` (line 29) is a list of 26. Hard language critics. Anything that asserts money, causation, urgency, flattery, a meeting, tracking, or an unverifiable claim about the recipient.
 - `validateMessageSlots({ slots, observationExcerpt })` (line 65): The evidence lane supplies grounded slots; this checks them mechanically. Every grounding phrase must occur verbatim (case-insensitively) in the retained observation excerpt AND in the sentence text that will carry it. _Gives back:_ ok, reasons. _Reason codes and errors:_ observation-clause-required, subject-noun-required, grounding-phrases-required, slot-text-contains-banned-language.
-- `compilePreworkSpec({ intake, record, slots, artifactPrepared, artifactRef })` (line 84): Builds prework spec. _Gives back:_ offerId, prework, slots, slotCheck, artifact. _Reason codes and errors:_ known-offer-required. _Uses:_ getUberReplyOffer, compileUberReplyPreworkArtifact.
+- `compilePreworkSpec({ intake, record, slots, artifactPrepared, artifactRef })` (line 84): Describes the small free piece of work for one prospect and says if it is really prepared. _Gives back:_ offerId, prework, slots, slotCheck, artifact. _Reason codes and errors:_ known-offer-required. _Uses:_ getUberReplyOffer, compileUberReplyPreworkArtifact.
 - `generateV5Candidates({ record, intake, spec })` (line 121): Deterministic candidate generation from grounded slots.
 - `runProspectMessageTournament({ intake, record, slots, artifactPrepared, artifactRef, extraCandidates, now })` (line 227): @param {object} input @param {object} input.intake result of compileProspectVerification (must be VERIFIED_CANDIDATE with RUNTIME_RECEIPT contact history) @param {object} input.record the evidence record that produced the intake @param {object} input.slots grounded message slots from the evidence lane @param {boolean} input.artifactPrepared whether the described artifact really exists @param {object[]} [input.extraC… _Answers:_ DO_NOT_SEND, WINNER_SELECTED. _Reason codes and errors:_ prospect-not-verified-candidate, contact-history-not-a-runtime-receipt, evidence-record-missing, known-offer-required, prework-artifact-insufficient-evidence, message-policy-refused, subject-word-count (+11 more). _Uses:_ compileUberReplyMessagePolicy, scoreUberReplyMessageCandidate.
 - Inner helpers: `clean`, `words`, `sentencesOf`, `canonical`, `sha`, `possessive`, `clientShort`, `critique`, `featuresFor`.
@@ -166,7 +166,7 @@ Evidence-weighted purchase planner listing what outreach infrastructure to buy, 
 _116 lines · nothing starts it yet · tested by uberbuy-outreach-bom.test.mjs_
 
 - `UBERBUY_VERSION` (line 3) = "uberbond.uberbuy-outreach-bom.v1".
-- `compileOutreachBuyList({ domainsOwned, controlPlaneOwned, outboundSubstrate, paymentRail, regulatory, publicContactSupply, optionalModelProvider })` (line 33): Builds outreach buy list. _Answers:_ BUY_REQUIRED, ACQUIRE_OR_ACTIVATE_REQUIRED, EXTERNAL_PURCHASE_REMAINS, BUY_OR_ACTIVATE_REQUIRED, OPTIONAL_AVAILABLE, OPTIONAL_NOT_REQUIRED, ACTIVATE_BEFORE_COLLECTION (+8 more). _Reason codes and errors:_ control_plane, authorized_outbound_substrate, provider_warmup_addon, payment_rail, regulatory_clearance, paid_lead_data, placement_seed_inboxes (+1 more).
+- `compileOutreachBuyList({ domainsOwned, controlPlaneOwned, outboundSubstrate, paymentRail, regulatory, publicContactSupply, optionalModelProvider })` (line 33): Lists what you already own and what must still be bought or obtained for outreach. It buys nothing. _Answers:_ BUY_REQUIRED, ACQUIRE_OR_ACTIVATE_REQUIRED, EXTERNAL_PURCHASE_REMAINS, BUY_OR_ACTIVATE_REQUIRED, OPTIONAL_AVAILABLE, OPTIONAL_NOT_REQUIRED, ACTIVATE_BEFORE_COLLECTION (+8 more). _Reason codes and errors:_ control_plane, authorized_outbound_substrate, provider_warmup_addon, payment_rail, regulatory_clearance, paid_lead_data, placement_seed_inboxes (+1 more).
 - Inner helpers: `clean`, `sha`, `row`.
 
 ## [`src/ubereconomics-outreach.mjs`](../../src/ubereconomics-outreach.mjs)
@@ -176,7 +176,7 @@ Compiles outreach economics. **For:** estimate cost/benefit of outreach.
 _51 lines · nothing starts it yet · tested by ubereconomics-outreach.test.mjs_
 
 - `UBERECONOMICS_OUTREACH_VERSION` (line 1) = "uberbond.ubereconomics-outreach.v1".
-- `compileOutreachEconomics({ prospects, messages, replies, orders, costReceipts, ownerMinutes })` (line 7): Builds outreach economics. _Answers:_ NO_COST_RECEIPTS, PARTIAL_COST_COVERAGE, COST_RECEIPTS_COMPLETE_FOR_SUPPLIED_EVENTS.
+- `compileOutreachEconomics({ prospects, messages, replies, orders, costReceipts, ownerMinutes })` (line 7): Adds known costs and paid orders and divides them by sends, answers and your minutes. _Answers:_ NO_COST_RECEIPTS, PARTIAL_COST_COVERAGE, COST_RECEIPTS_COMPLETE_FOR_SUPPLIED_EVENTS.
 - Inner helpers: `asArray`, `cents`, `lower`, `divide`.
 
 ## [`src/ubertruth-outreach.mjs`](../../src/ubertruth-outreach.mjs)
@@ -186,7 +186,7 @@ Evaluates whether outreach personalization is truthful by checking subject and b
 _51 lines · runs in the server or worker · tested by ubertruth-outreach.test.mjs_
 
 - `UBERTRUTH_OUTREACH_VERSION` (line 3) = "uberbond.ubertruth-outreach.v1".
-- `evaluateOutreachPersonalization({ prospect, issue, contact, subject, body, claimEvidence, minEvidenceConfidence })` (line 13): Judges outreach personalization. _Answers:_ DENY, PASS. _Reason codes and errors:_ company-identity-required, issue-not-safe-for-outreach, issue-evidence-excerpt-required, issue-confidence-below-auto-send-threshold, personal-name-used-without-exact-first-name, personal-name-does-not-match-contact-evidence, subject-required (+1 more).
+- `evaluateOutreachPersonalization({ prospect, issue, contact, subject, body, claimEvidence, minEvidenceConfidence })` (line 13): Refuses a message whose claim has no secure link, no quoted proof or too little confidence. _Answers:_ DENY, PASS. _Reason codes and errors:_ company-identity-required, issue-not-safe-for-outreach, issue-evidence-excerpt-required, issue-confidence-below-auto-send-threshold, personal-name-used-without-exact-first-name, personal-name-does-not-match-contact-evidence, subject-required (+1 more).
 - Inner helpers: `clean`, `https`, `digest`.
 
 ## [`src/unsubscribe.mjs`](../../src/unsubscribe.mjs)
@@ -195,8 +195,8 @@ Creates and verifies signed per-recipient unsubscribe tokens and one-click URLs 
 
 _60 lines · runs in the server or worker · tested by egypt-corporate-role-scope.test.mjs, prospect-preflight-route.test.mjs, send-safety.test.mjs_
 
-- `createUnsubscribeToken(prospectId, secret, expiresAt)` (line 6): Creates unsubscribe token.
-- `verifyUnsubscribeToken(token, secret, currentTime)` (line 13): Checks unsubscribe token. _Gives back:_ prospectId, expiresAt.
+- `createUnsubscribeToken(prospectId, secret, expiresAt)` (line 6): Makes the signed code for a stop link. It is valid for one year.
+- `verifyUnsubscribeToken(token, secret, currentTime)` (line 13): Accepts the code only if it is unchanged and not expired, and returns who wants to stop. _Gives back:_ prospectId, expiresAt.
 - `unsubscribeUrl(baseUrl, prospectId, secret)` (line 32): Unsubscribe url (7 lines, pure calculation).
 - `oneClickUnsubscribeUrl(baseUrl, prospectId, secret)` (line 40): One click unsubscribe url (7 lines, pure calculation).
 - `preparedRecipientUnsubscribeUrls(baseUrl, recipientEmail, secret, expiresAt)` (line 50): Preparation needs no prospect write, campaign approval, credential extraction, or send. The signature authorizes ONLY opt-out for this exact recipient. _Answers:_ RECIPIENT_OPTOUT.
@@ -210,9 +210,9 @@ Read-only doctor separating ~75,100 monthly policy transport capacity across six
 
 _142 lines · runs from a command · `npm run outreach:free-first:doctor` · tested by free-first-outreach-doctor.test.mjs_
 
-- `readOutreachArtifacts(root)` (line 33): Reads outreach artifacts. _Gives back:_ registry, receipts. _Touches:_ files (reads).
+- `readOutreachArtifacts(root)` (line 33): Reads the saved list of free providers and their activation records. _Gives back:_ registry, receipts. _Touches:_ files (reads).
 - `ownerActionQueue({ registry, providerStates, maxOwnerActions })` (line 47): The smallest atomic owner action per provider still short of LIVE. Ordered by the capacity actually at stake, so the three surfaced are the three worth a founder minute. Never more than 'maxOwnerActions': a queue nobody can finish in one sitting is a backlog wearing a queue's clothes. _Uses:_ isLiveReadyProviderState.
-- `buildFreeFirstOutreachDoctor({ registry, receipts, at, maxOwnerActions })` (line 81): Builds free first outreach doctor. _Answers:_ OPT_IN_MARKETING, COLD_B2B, FREE_FIRST_ROUTER_LIVE_PROVIDERS_PRESENT, FREE_FIRST_ROUTER_PLAN_ONLY__NO_ACTIVATED_PROVIDER. _Uses:_ aggregateFreeCapacity, liveUsableCapacity, selectFreeRoute, deriveProviderStatesFromReceipts, isLiveReadyProviderState, summarizeActivationReceipts.
+- `buildFreeFirstOutreachDoctor({ registry, receipts, at, maxOwnerActions })` (line 81): Reports how many free emails you could send and the next steps for you. Without a date it uses 1 September 2026. _Answers:_ OPT_IN_MARKETING, COLD_B2B, FREE_FIRST_ROUTER_LIVE_PROVIDERS_PRESENT, FREE_FIRST_ROUTER_PLAN_ONLY__NO_ACTIVATED_PROVIDER. _Uses:_ aggregateFreeCapacity, liveUsableCapacity, selectFreeRoute, deriveProviderStatesFromReceipts, isLiveReadyProviderState, summarizeActivationReceipts.
 
 ## [`scripts/outbound-probes.mjs`](../../scripts/outbound-probes.mjs)
 
@@ -238,21 +238,3 @@ Prints outreach drift report and exits non-zero on drift. **For:** detect drift 
 _5 lines · runs from a command · `npm run outreach:drift-doctor`_
 
 - When run: _Uses:_ compileOutreachDriftReport.
-
-## [`scripts/outreach-launch-doctor.mjs`](../../scripts/outreach-launch-doctor.mjs)
-
-Doctor evaluating outreach launch gate with synthetic genome and domain state, then governed outreach dispatch. **For:** check launch gate and dispatch logic.
-
-_72 lines · runs from a command_
-
-- When run: _Answers:_ VERIFIED_SOURCE_READY, READY_FOR_LIMITED_OUTREACH, READY, PASSED, CLEAR, OUTREACH_SOURCE_LAUNCH_PATH_VERIFIED, WARMUP_COMPLETE. _Uses:_ evaluateOutreachLaunchGate, dispatchGovernedOutreach.
-
-## [`scripts/outreach-launch-facts.mjs`](../../scripts/outreach-launch-facts.mjs)
-
-Initializes or compiles a private launch facts file (incl. postal address) outside repo, reporting what is missing. **For:** single owner action to supply launch facts.
-
-> One owner action: fill one facts file, then let the machine report what is missing. node scripts/outreach-launch-facts.mjs --init # writes a template to ~/.uberbond/launch-facts.json (0600) node scripts/outreach-launch-facts.mjs [path] # compiles it; exit 0 complete, 2 incomplete The file holds the founder's postal address; keep it outside the repository.
-
-_26 lines · runs from a command · `npm run outreach:launch-facts`_
-
-- When run: accepts `--init`. _Answers:_ LAUNCH_FACTS_COMPLETE. _Reason codes and errors:_ node:fs. _Uses:_ compileOutreachLaunchFacts. _Touches:_ files (writes).

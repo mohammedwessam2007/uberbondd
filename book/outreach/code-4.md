@@ -4,6 +4,24 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/outreach-launch-doctor.mjs`](../../scripts/outreach-launch-doctor.mjs)
+
+Doctor evaluating outreach launch gate with synthetic genome and domain state, then governed outreach dispatch. **For:** check launch gate and dispatch logic.
+
+_72 lines · runs from a command_
+
+- When run: _Answers:_ VERIFIED_SOURCE_READY, READY_FOR_LIMITED_OUTREACH, READY, PASSED, CLEAR, OUTREACH_SOURCE_LAUNCH_PATH_VERIFIED, WARMUP_COMPLETE. _Uses:_ evaluateOutreachLaunchGate, dispatchGovernedOutreach.
+
+## [`scripts/outreach-launch-facts.mjs`](../../scripts/outreach-launch-facts.mjs)
+
+Initializes or compiles a private launch facts file (incl. postal address) outside repo, reporting what is missing. **For:** single owner action to supply launch facts.
+
+> One owner action: fill one facts file, then let the machine report what is missing. node scripts/outreach-launch-facts.mjs --init # writes a template to ~/.uberbond/launch-facts.json (0600) node scripts/outreach-launch-facts.mjs [path] # compiles it; exit 0 complete, 2 incomplete The file holds the founder's postal address; keep it outside the repository.
+
+_26 lines · runs from a command · `npm run outreach:launch-facts`_
+
+- When run: accepts `--init`. _Answers:_ LAUNCH_FACTS_COMPLETE. _Reason codes and errors:_ node:fs. _Uses:_ compileOutreachLaunchFacts. _Touches:_ files (writes).
+
 ## [`scripts/outreach-reachability-audit.mjs`](../../scripts/outreach-reachability-audit.mjs)
 
 Forensic gap compiler classifying outreach/lead-gen modules by real static import callers. **For:** find unwired outreach modules.
@@ -13,7 +31,7 @@ Forensic gap compiler classifying outreach/lead-gen modules by real static impor
 _114 lines · runs from a command · `npm run outreach:reachability-audit`_
 
 - `OUTREACH_MODULE_GLOBS` (line 28) is a list: uberlaunch-runtime-evidence, uberlaunch-one-button, uberlaunch-closure, outreach-automation, ubereconomics-outreach, uberreply-taxonomy, uberreply-tournament, uberreply-four-offer-genome, uberreply-prework-artifact, outreach-cold-route-policy, prospect-verification-intake, prospect-contact-history, prospect-message-tournament, prospect-effect-package (+43 more).
-- `auditOutreachReachability()` (line 44): _Answers:_ LIVE_COMPUTED_FROM_IMPORT_GRAPH. _Uses:_ reachableFromEntryPoints, FOUNDER_INTERACTIVE_ENTRY_POINTS. _Touches:_ files (reads).
+- `auditOutreachReachability()` (line 44): Says for each outreach file if the running program, an operator command or nothing uses it. _Answers:_ LIVE_COMPUTED_FROM_IMPORT_GRAPH. _Uses:_ reachableFromEntryPoints, FOUNDER_INTERACTIVE_ENTRY_POINTS. _Touches:_ files (reads).
 - Inner helpers: `walk`.
 
 ## [`scripts/outreach-reality-doctor.mjs`](../../scripts/outreach-reality-doctor.mjs)
@@ -23,7 +41,7 @@ Doctor combining DNS verification, UberDoso kernel/activation and UberLaunch run
 _24 lines · runs from a command · tested by outreach-reality-doctor.test.mjs_
 
 - `OUTREACH_REALITY_DOCTOR_VERSION` (line 7) = "uberbond.outreach-reality-doctor.v1".
-- `runOutreachRealityDoctor({ paths, resolver, now })` (line 11): Runs outreach reality doctor. _Answers:_ WAIT_EXTERNAL_REALITY, REALITY_INPUTS_PRESENT__RUN_CANONICAL_100K_PREPARER. _Reason codes and errors:_ runtime-evidence-file-missing, precleared-candidates-file-missing. _Uses:_ verifySendingDomainDns, compileUberDosoActivation, compileUberLaunchRuntimeEvidence.
+- `runOutreachRealityDoctor({ paths, resolver, now })` (line 11): Checks the public mail records of the main domains and local evidence files. It needs the network and changes nothing. _Answers:_ WAIT_EXTERNAL_REALITY, REALITY_INPUTS_PRESENT__RUN_CANONICAL_100K_PREPARER. _Reason codes and errors:_ runtime-evidence-file-missing, precleared-candidates-file-missing. _Uses:_ verifySendingDomainDns, compileUberDosoActivation, compileUberLaunchRuntimeEvidence.
 - Inner helpers: `regular`, `json`.
 
 ## [`scripts/zero-barrier-outreach-doctor.mjs`](../../scripts/zero-barrier-outreach-doctor.mjs)
@@ -32,7 +50,7 @@ Checks the zero-barrier outreach fabric combining DePIN gateway, reputation cred
 
 _58 lines · runs from a command_
 
-- `runZeroBarrierOutreachDoctor({ now, fixture })` (line 13): Runs zero barrier outreach doctor. _Answers:_ SMTP_100K_CERTIFIED, NOT_YET_SMTP_100K_CERTIFIED. _Uses:_ compileZeroBarrierOutreachReadiness, admitPermissionedGateway, compileReputationCredential, compileJitProvisioningPlan, compileAttentionStake, issueRecipientAttentionPermit, evaluateAttentionRequest (+2 more).
+- `runZeroBarrierOutreachDoctor({ now, fixture })` (line 13): Runs the joined readiness report on the data you give it. With no data it lists what is missing. _Answers:_ SMTP_100K_CERTIFIED, NOT_YET_SMTP_100K_CERTIFIED. _Uses:_ compileZeroBarrierOutreachReadiness, admitPermissionedGateway, compileReputationCredential, compileJitProvisioningPlan, compileAttentionStake, issueRecipientAttentionPermit, evaluateAttentionRequest (+2 more).
 
 ## [`migrations/20261005_preserve_owner_footer_authorization.sql`](../../migrations/20261005_preserve_owner_footer_authorization.sql)
 

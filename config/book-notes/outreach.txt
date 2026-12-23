@@ -1,5 +1,6 @@
 # src/pipeline.mjs
 > The spine of the money machine. `processProspect` turns a website into evidence, a score and a draft; `maybeSend` is the only door to a mailbox and passes eight checks; `pollReplies` turns answers into states. It never throws a send away silently: every refusal is saved on the prospect with its reason.
+Pipeline: The object that carries one prospect from website visit to sent message. The worker makes one and calls its methods.
 selectFleetInbox: Chooses the sending mailbox. For Gmail it is `A` for health and science companies and `B` for all others; for bought mailboxes it asks the fleet for the healthiest one.
 refreshOwnerSender: Reads your company name and postal address from the saved settings, so a change in the control room is used at once.
 isSuppressed: True when the website or the address is on the stop list.
@@ -42,6 +43,7 @@ suppressionLookup: Looks for the exact address or the company's domain on the st
 sendIdempotencyKey: One name per message, so the same message cannot be sent twice.
 classifyDeliverySignal: Recognises bounces, spam complaints and automatic replies by their words.
 # src/outreach-governance.mjs
+OutreachGovernanceError: The error type used when a campaign rule is broken. It carries a short code and details.
 normalizeOutreachEmail: Trims an address and makes it lower case.
 verifyInvitedBusinessContact: Checks again, from the saved evidence, that a company really invites proposals at this address and that the mail provider's rules allow it.
 providerRoutePolicy: Which reasons for writing each mail provider accepts. Ordinary cold contact is refused for all of them.
@@ -82,3 +84,99 @@ verifyFrozenProspectAuthorization: Checks the signed permission for that one mes
 executeFrozenProspectEffect: Validates again, reserves, sends once, and records the result. Refuses any recipient other than the one written in the code.
 # src/outreach-workbench.mjs
 defaultSequence: A ready three-step sequence: observation, useful follow-up after 3 days, polite end after 5 more.
+normalizeSequence: Cleans a sequence of messages and fills missing settings such as send hours and gaps. Without steps it uses the ready default.
+renderMergeTags: Puts the prospect's details into a template and lists the tags it could not fill.
+previewSequence: Shows every step with its text and planned time for one prospect. Nothing is saved.
+stopReason: Says why a prospect must get no more messages, for example a stop request, a reply or an open deal. Empty text means go on.
+enrollProspect: Makes the starting record of a prospect in a sequence, with the chosen text for each step.
+advanceSequence: Moves a prospect one step. A step that is due becomes "ready for review"; it does not send.
+buildSequencePlan: Lists for every prospect the planned texts and times, or the reason to stop.
+buildRevenueWeightedAnalytics: Counts results with cleared money first and sends last, and gives one combined score.
+buildVariantAnalytics: Compares the texts of a campaign. It names a winner only with enough data, and then asks the owner to decide.
+buildCampaignSendingStatus: Explains why a campaign is sending or standing still. It contacts no provider.
+buildOwnerReplyDraft: Writes a short reply draft that fits the label of the answer. You edit and send it yourself.
+buildInboxThreads: Joins messages and answers into conversations, newest first, and marks those that need you.
+normalizeInboxAction: Accepts only known inbox actions. A snooze must be in the future and at most 90 days away.
+buildInboxActionPatch: Works out which prospect fields change after an inbox action. The caller saves them.
+buildDeliverabilitySnapshot: Shows for each mailbox its sends, bounces, complaints and unclear results from saved records.
+# src/consent-bridge-letter.mjs
+compileBridgeLetter: Builds the printable page for one business from checked findings, with its code. It prints and sends nothing.
+# src/consent-bridge.mjs
+revokeInvitation: Marks one invitation as withdrawn and returns the changed record. The caller must save it.
+# src/free-first-outreach-router.mjs
+normalizeFreeProvider: Brings the description of a free email provider into one shape.
+validateFreeProvider: Refuses a provider entry without identity, date of the policy check or a real free limit.
+freeCapacityForDays: Works out how many free emails one provider allows in a number of days.
+aggregateFreeCapacity: Adds the free limits of several providers for one purpose and lists those that do not fit.
+selectFreeRoute: Picks a free provider allowed for the purpose, with a fresh policy check and room left. It gives no right to send.
+# src/gmail.mjs
+openTokens: Opens the encrypted Gmail login keys with the secret key of the server.
+sendEmail: Really sends one plain-text email through Gmail, after the privacy firewall has checked it.
+getMessage: Reads one full message from Gmail.
+parseGmailMessage: Takes sender, subject, ids and plain text out of a Gmail message. Without plain text it uses the short preview.
+# src/outreach-100k-artifact-preparer.mjs
+prepareOutreach100kArtifacts: Turns two files, candidates and evidence, into the two files that the 100,000 run needs. It creates no permission.
+# src/outreach-100k-corpus-materializer.mjs
+materializeOutreach100kPacketCorpus: Writes the ready messages with mailbox and send time into one file, then checks that file again before keeping it.
+# src/outreach-100k-launch-contract.mjs
+compileOutreach100kLaunchCertificate: Decides if exactly 100,000 sends today are possible with the given evidence, and lists what must wait and what forbids it.
+compileOutreach100kCompletion: Counts only unique sends that a provider confirmed on that day. Tries and unclear results do not count.
+# src/outreach-100k-packet-compiler.mjs
+compileOutreach100kPacket: Joins recipient, legal check, stop list check, text and permission into one message record. It checks that they are there, not that they are true.
+compileOutreach100kPackets: Does the same for a list and keeps the refused ones with their reasons.
+# src/outreach-100k-packet-corpus.mjs
+inspectOutreach100kPacketCorpus: Reads the message file line by line and checks count, repeated recipients, limits of each mailbox and office hours.
+# src/outreach-100k-runtime-bundle.mjs
+compileOutreach100kRuntimeBundle: Checks the evidence for domains, mailboxes and routes and packs it into the settings of the 100,000 run.
+writeOutreach100kRuntimeBundle: Does the same and saves the result to a file safely, first beside it and then in place.
+# src/outreach-100k-runtime-control.mjs
+buildLiveOutreach100kSummary: Reads from the store if outreach is on, paused or unclear, and how many sends were confirmed today.
+prepareOutreach100kRuntime: Checks both files together and says if the 100,000 button may be pressed.
+runOutreach100kBatch: Runs one part of the 100,000 run and queues the next. It checks everything again and stops the stream after an unclear result. It can really send when all gates pass.
+# src/outreach-automation.mjs
+normalizeAutomationPlan: Cleans a rule of the form "when this happens, do that". A rule is off unless switched on.
+evaluateAutomationPlan: Says if a rule fits an event and if you must look first. It carries out nothing.
+# src/outreach-cold-route-policy.mjs
+createColdRouteEvidence: Records where a public business address was found, with a fingerprint of the quoted text.
+verifyColdRouteEnvelope: Refuses that record if it was changed, has unknown fields, or is too old.
+verifyColdRouteAuthorization: Checks your signed permission for cold contact: its signature, dates, limits, postal address and sender country.
+# src/outreach-drift-doctor.mjs
+compileOutreachDriftReport: Finds places where the "current" outreach files disagree with each other or point to missing files.
+# src/outreach-economics-snapshot.mjs
+compileOutreachEconomicsSnapshot: Works out cost for each send, answer and sale. A missing cost stays unknown and is never counted as zero.
+buildOutreachEconomicsSnapshot: Reads the stored records and calls the function above.
+# src/outreach-launch-facts.mjs
+compileOutreachLaunchFacts: Lists which of your own facts are missing before a launch, such as legal name and postal address.
+# src/outreach-operator.mjs
+buildDetailedComparison: Compares UberBond with a paid outreach service point by point. The scores are written by hand in the code.
+buildOwnerUseCaseScorecard: Scores both for your own jobs, with weights that are also written by hand. It is an opinion, not a measurement.
+buildOwnerEdgePlan: Puts mailbox routing, priorities and next steps on one planning page. It changes nothing.
+buildEvidenceLeadSearch: Searches only your saved prospects and leaves out people on the stop list. It never invents a contact.
+# src/outreach-provider-events.mjs
+verifyWebhookSignature: Checks that a message from the mail provider is signed with the shared secret and is recent.
+normalizeProviderEvent: Brings events of different providers into one shape.
+internalReplyFromProviderEvent: Turns an answer event into a saved reply. Its meaning stays "unknown" until something else reads it.
+providerWebhookHeaders: Finds the signature and time in the headers, under several possible names.
+# src/outreach-zero-barrier-fabric.mjs
+hardenCertificateInput: Removes repeated mailboxes, domains and routes, so that nothing is counted twice.
+compileZeroBarrierOutreachReadiness: Joins the 100,000 certificate with free resources and other channels in one report. Only the certificate can open the button.
+# src/prospect-message-tournament.mjs
+compilePreworkSpec: Describes the small free piece of work for one prospect and says if it is really prepared.
+# src/uberbuy-outreach-bom.mjs
+compileOutreachBuyList: Lists what you already own and what must still be bought or obtained for outreach. It buys nothing.
+# src/ubereconomics-outreach.mjs
+compileOutreachEconomics: Adds known costs and paid orders and divides them by sends, answers and your minutes.
+# src/ubertruth-outreach.mjs
+evaluateOutreachPersonalization: Refuses a message whose claim has no secure link, no quoted proof or too little confidence.
+# src/unsubscribe.mjs
+createUnsubscribeToken: Makes the signed code for a stop link. It is valid for one year.
+verifyUnsubscribeToken: Accepts the code only if it is unchanged and not expired, and returns who wants to stop.
+# scripts/free-first-outreach-doctor.mjs
+readOutreachArtifacts: Reads the saved list of free providers and their activation records.
+buildFreeFirstOutreachDoctor: Reports how many free emails you could send and the next steps for you. Without a date it uses 1 September 2026.
+# scripts/outreach-reachability-audit.mjs
+auditOutreachReachability: Says for each outreach file if the running program, an operator command or nothing uses it.
+# scripts/outreach-reality-doctor.mjs
+runOutreachRealityDoctor: Checks the public mail records of the main domains and local evidence files. It needs the network and changes nothing.
+# scripts/zero-barrier-outreach-doctor.mjs
+runZeroBarrierOutreachDoctor: Runs the joined readiness report on the data you give it. With no data it lists what is missing.

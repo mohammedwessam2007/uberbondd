@@ -56,51 +56,6 @@ _26 lines · runs in the server or worker · tested by input-config.test.mjs, re
 - `parseStrictBoolean(value, name, fallback)` (line 9): Accepts only true or false, as value or as word; anything else is an error instead of a guess.
 - `parseDryRunBoolean(value, fallback)` (line 20): Parses dry run boolean.
 
-## [`src/leak-video.mjs`](../../src/leak-video.mjs)
-
-Turns one visit into a short film: a title, what happened, and the fix.
-
-_52 lines · runs from a command · tested by phone-engine-desk.test.mjs_
-
-- `frameList(frames, endMs)` (line 26): How long each picture stays. Waiting time while the page loads is kept, up to four seconds.
-- `filmProblem({ url, target, say, output, day, guard, open, settleMs })` (line 34): Visit a website, film it and write one mp4. Returns the facts of the visit. 'say' holds the words: name, problem, fix. _Gives back:_ frames, film, bytes. _Uses:_ SCREEN, cardPicture, visitAsPhone. _Touches:_ files (writes).
-- Inner helpers: `esc`, `even`, `card`, `strip`, `ffmpeg`.
-
-## [`src/message-desk.mjs`](../../src/message-desk.mjs)
-
-Keeps order in the messages a person sends: who was written to, who answered,.
-
-_36 lines · runs from a command · tested by phone-engine-desk.test.mjs_
-
-- `ANSWERS` (line 7) is a table: yes, no, paid, stop.
-- `contactKey(name)` (line 9): _Uses:_ companyKey.
-- `sentToday(engine, now)` (line 10): In code: `Object.values(engine.state.sent).filter(item => now - item.at < DAY_MS).length;`
-- `whyNot(engine, name, now)` (line 12): Why a message must wait, or null.
-- `markSent(engine, { name, about }, now)` (line 19): Mark sent (5 lines, pure calculation).
-- `markAnswer(engine, name, status, now)` (line 24): Mark answer (5 lines, pure calculation).
-- `deskSummary(engine)` (line 29): _Gives back:_ sent, yes, no, paid, stop, warnings, list.
-- `mailLink({ to, subject, body })` (line 35): A link that opens the email app with everything filled in.
-
-## [`src/phone-page.mjs`](../../src/phone-page.mjs)
-
-The private page of the engine. Only this phone can open it.
-
-_106 lines · runs from a command · tested by phone-engine-desk.test.mjs, phone-engine.test.mjs_
-
-- `renderPage(engine, token, now, view, { search, note })` (line 16): Renders page. _Gives back:_ html, csp. _Uses:_ builderMessage, businessMessage, fixSheet, howToCheck, overview, plainProblem, deskSummary (+14 more).
-- `pageHandler(engine, { token, port, wake, now })` (line 85): Request handler for the page. It answers only on this phone's own address. _Touches:_ files (reads).
-- Inner helpers: `esc`, `act` (Everything a tap can do. Returns true, false, or a text to show.).
-
-## [`src/public-desk.mjs`](../../src/public-desk.mjs)
-
-The small public website on the phone. It knows only the pages meant for.
-
-_74 lines · runs from a command · tested by phone-engine-desk.test.mjs_
-
-- `filmFile(engine, id)` (line 13): Film file (one long line, pure calculation).
-- `publicHandler(engine, { alert, now, perMinute })` (line 29): 'alert' is told about the first time each thing happens on a proof page. _Uses:_ addRequest, consentText, badge, proofPage, reportNumbers, reportPage, requestPage (+1 more).
-- Inner helpers: `sendFilm` (Send a file, in parts when the browser asks for parts.).
-
 ## [`src/recurrence-map.mjs`](../../src/recurrence-map.mjs)
 
 Small builder of a recurrence map. **For:** map recurring items or revenue patterns.
@@ -173,19 +128,6 @@ The front door. It adds its own checks and routes before `server-core.mjs`: the 
 
 - `requestHandler` (line 1356) is worked out when the module loads.
 - Inner helpers: `admitTypingMindGatewayRequest`, `rememberTypingMindGatewayCompletion`, `publicCapabilityPath`, `sendJson`, `captureResponse`, `readSmallJsonBody`, `getUberMailRuntime`, `brokerUberMailStatus`, `brokerUberMailBootstrap`, `brokerUberMail`, `adminSummary`, `requireAdmin`, `withUberSocketStore`, `ensureUberSocketRestored`, `persistUberSocket`, `compile100kStatus` (+16 more).
-
-## [`src/site-watch.mjs`](../../src/site-watch.mjs)
-
-Watches the websites of paying clients and says what changed.
-
-_48 lines · runs from a command · tested by phone-engine-desk.test.mjs_
-
-- `CONFIRM_AFTER_MS` (line 5) = 60 * 60 * 1000. Watches the websites of paying clients and says what changed. A change is reported only after a second look at least an hour later, so a short break or a slow server does not cause a false alarm.
-- `snapshot({ readable, paths, problems, fixes })` (line 8): What matters about a website on one day.
-- `changes(before, after, words)` (line 11): The differences in plain words. 'worse' marks those that can cost customers.
-- `watchDue(item, now)` (line 26): In code: `item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS;`
-- `recordLook(item, seen, now, words)` (line 29): Put one look into the record. Returns the confirmed changes.
-- `watchReport(item, { senderName, now, words, days })` (line 42): The report for the client.
 
 ## [`src/utils.mjs`](../../src/utils.mjs)
 

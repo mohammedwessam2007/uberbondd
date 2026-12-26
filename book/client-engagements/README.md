@@ -43,7 +43,7 @@ Of 10 functions and constants, 10 are explained in words.
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md).
-- **Used by:** [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
+- **Used by:** [Phone engine](../phone-engine/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
 
 ## Every code file in one line
 

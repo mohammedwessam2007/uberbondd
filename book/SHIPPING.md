@@ -25,11 +25,11 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 ## Phone engine: finds buyers while the phone is in your pocket
 
-**Finished means:** One company pays for something the engine found: a bid draft, or the check of the websites it built.
+**Finished means:** One company pays for something the engine found: a bid draft, a website repair, or a client to watch.
 
-**Today:** The engine found five real open contracts and their earlier winners. The website half works on made-up pages; the free map was busy when it was tried. It has not run on your phone.
+**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.
 
-- [x] `n1` Build one engine for the phone that finds open contracts with their earlier winners, and broken websites with their builders. Done 2026-12-26: tests/phone-engine.test.mjs.
+- [x] `n1` Build one engine for the phone: contracts, websites with films and proof pages, messages, client watch, requests, plugins, and a tool for AI agents. Done 2026-12-26: tests/phone-engine.test.mjs.
 - [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
 - [ ] `n3` Leave it on for two days. Tap Real, Not real or Not for me, and pick the one contract that looks easiest. **Mohamed, about 20 min.**
 - [ ] `n4` Prepare the full checklist and a sample draft for that contract from its real documents.
@@ -40,7 +40,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 **Stop rule:** Websites: stop if fewer than 2 in 40 have a problem you marked real. Contracts: stop if none of the first 20 companies you write to wants to see the checklist.
 
-**Where the code is:** [`src/phone-engine.mjs`](../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../scripts/phone-engine.mjs), [`apps/phone-engine`](../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../tests/phone-engine.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
+**Where the code is:** [`src/phone-engine.mjs`](../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../scripts/phone-engine.mjs), [`apps/phone-engine`](../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../tests/phone-engine.test.mjs), [`phone-engine-desk.test.mjs`](../tests/phone-engine-desk.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
 
 Chapters: [phone-engine](phone-engine/README.md), [agency-leak](agency-leak/README.md), [inquiry-audit-product](inquiry-audit-product/README.md).
 

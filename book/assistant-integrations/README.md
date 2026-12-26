@@ -38,12 +38,12 @@ Shorten the always-loaded imports, after your yes, so that a session starts with
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 6 functions and constants, 6 are explained in words.
+Of 7 functions and constants, 7 are explained in words.
 
 ## Connections
 
 - **Builds on:** [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Phone engine](../phone-engine/README.md).
-- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md), [Shared brain](../shared-brain/README.md), [Uber Socket](../uber-socket/README.md).
+- **Used by:** [Phone engine](../phone-engine/README.md), [Shared brain](../shared-brain/README.md), [Uber Socket](../uber-socket/README.md).
 
 ## Handles
 

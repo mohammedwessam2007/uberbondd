@@ -39,7 +39,7 @@ function world(pages, options = {}) {
 const businesses = hosts => hosts.map(host => ({ website: `https://${host}/`, company: `Shop ${host}`, niche: 'trades' }));
 function engineWith(config = {}) {
   const dir = temporary();
-  fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ areas: ['austin'], tenders: false, ...config }));
+  fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ areas: ['austin'], tenders: false, plugins: false, markets: false, ...config }));
   return openEngine(dir);
 }
 

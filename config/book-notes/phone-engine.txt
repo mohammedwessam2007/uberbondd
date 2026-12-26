@@ -7,6 +7,13 @@ DEFAULT_CONFIG: The settings of a new folder: cities, business types and daily l
 plainProblem: Says a problem in one plain sentence.
 assertPrivateFolder: Refuses a folder inside a git repository, because the results name real businesses.
 openEngine: Opens the private folder with its settings and saved state, and keeps the limits within bounds.
+PHONE_ENGINE_VERSION: The version of the saved data.
+howToCheck: How a person can check one kind of problem.
+checkOnce: One look at one website, without saving.
+filmTarget: What the film should end on.
+readWatchList: Reads the websites of clients from `watch.txt`.
+removeProof: Deletes a proof page and its film.
+businessMessage: The message for a business whose website names no builder.
 MAP_AGAIN_AFTER_MS: How long it leaves the map alone after a busy answer: three hours.
 readOwnList: Adds the websites that you wrote in `sites.txt`.
 hideTender: Hides a contract that you do not want.
@@ -34,6 +41,13 @@ daysLeft: Days until bids close.
 money: The value in words, or that it was not published.
 tenderMessage: The message for one earlier winner.
 bidTask: A task for Claude to draft the bid from the real documents, with a rule against invented facts.
+readDetails: Reads the rules, the scoring and the forms from the notice.
+readAward: Turns an award into a small record.
+usualBids: The usual number of bids, when at least five are known.
+renewalQuery: Writes the question for contracts that end soon.
+companyKey: One name for all spellings of a company.
+renewalMessage: The message about a contract that ends soon.
+bidChecklist: The list of what a bidder needs, and what only the documents can say.
 # src/site-fixes.mjs
 > Notes small problems that anyone can see in the page code or in public DNS, each with a ready fix.
 FIX_TITLES: Each small problem in plain words.
@@ -52,3 +66,101 @@ sourcesOf: Lists every file that the engine imports.
 # apps/phone-engine/engine.mjs
 > The whole engine packed into one file for the phone. Built from the files above; do not edit it.
 extends: Not a function. It is the error class for a refused website read, as the packing tool writes it.
+# src/phone-page.mjs
+> The private page on the phone: today, contracts, websites, messages and more.
+renderPage: Draws one view of the page.
+pageHandler: Answers the browser on this phone and carries out a tap, but only with the secret of the page.
+# src/phone-browser.mjs
+> Opens a website on a phone-size screen in Chromium and films it. It never fills in or presses anything.
+SCREEN: The size of the screen.
+findBrowser: Looks for Chromium on the phone or computer.
+openBrowser: Starts Chromium with an empty profile and removes the profile at the end.
+visitAsPhone: Loads one page, measures it, scrolls and marks the problem.
+cardPicture: Makes a picture for the title and the end of the film.
+# src/leak-video.mjs
+> Puts one visit together as a short film with a title, the problem and the fix.
+frameList: Decides how long each picture stays.
+filmProblem: Visits, films and writes one mp4 file.
+# src/contact-paths.mjs
+> Reads how customers can reach a business and finds paths that are dead.
+contactPaths: Reads phone numbers, addresses, booking links, forms and advertising tags from a page.
+joinPaths: Puts the paths of several pages together.
+generalEmail: Gives a shared address such as info@, never the address of one person.
+deadPaths: Finds booking pages that say "not found" and impossible WhatsApp numbers.
+pageFacts: Takes plain sentences from a page for the answers example.
+# src/contract-graph.mjs
+> A map of who buys what from whom, built from contract awards.
+GRAPH_LIMIT: The largest number of awards that stay on the phone.
+addAwards: Adds new awards and drops the oldest when it is full.
+profile: Shows what one company won, for whom, and against whom.
+searchNames: Finds companies and buyers by words.
+graphSummary: Counts awards, companies and buyers.
+# src/message-desk.mjs
+> Keeps order in the messages that a person sends.
+ANSWERS: The answers that you can mark.
+contactKey: One name for all spellings of a company.
+sentToday: Counts the messages of the last day.
+whyNot: Says why a message must wait: written before, asked to stop, or too many today.
+markSent: Remembers that you sent a message.
+markAnswer: Remembers the answer.
+deskSummary: Counts the results and warns when a message does not work.
+mailLink: Opens the email app with the text ready.
+# src/buyer-desk.mjs
+> Requests of people who want an offer and agreed to be contacted.
+KEEP_DAYS: Days until a request is deleted.
+consentText: The sentence that a person agrees to.
+addRequest: Saves a request, but only with a yes.
+forgetOldRequests: Deletes requests after thirty days.
+deleteRequest: Deletes one request now.
+offerText: The request for a business, without name and contact.
+introduce: Gives the contact to one business, three at most.
+introduction: The text of that message.
+# src/site-watch.mjs
+> Watches the websites of paying clients.
+CONFIRM_AFTER_MS: The wait before the second look.
+snapshot: What matters about a website on one day.
+changes: The differences between two days in plain words.
+watchDue: Says if a website should be looked at now.
+recordLook: Saves a look, and reports a change only when it is seen twice.
+watchReport: The report for the client.
+# src/proof-pages.mjs
+> The pages that other people see.
+PROBLEM_FIX: The fix for each problem.
+proofPage: The proof for one business, with film, fix and an example form.
+reportNumbers: Counts problems over at least forty websites, without names.
+reportPage: The public report.
+badge: A badge for a website where nothing was found.
+requestPage: The form for people who want offers.
+# src/public-desk.mjs
+> The small public website on the phone. It cannot reach the private page.
+filmFile: Where the film of a proof is saved.
+publicHandler: Answers visitors, counts openings and limits the speed.
+# src/engine-mcp.mjs
+> Lets AI agents use the contract data as a tool.
+makeKey: Makes a key for a number of paid calls and saves only its fingerprint.
+answerAgent: Answers one message of an agent.
+serveAgent: Talks with an agent on the same phone.
+# src/market-gaps.mjs
+> Measures if prediction markets have gaps without risk. It reads prices and cannot trade.
+buyerFee: The fee for one share.
+dateOf: Reads a date and checks it against the closing time.
+baskets: Finds sets of shares that must pay a known sum.
+fillBasket: Counts how much the order book really offers after fees.
+studyGaps: One study of the busiest events.
+gapVerdict: The answer after seven studies.
+# src/orphan-radar.mjs
+> Finds WordPress plugins with many users and nobody who looks after them.
+readPlugin: Turns an entry of the official list into a small record.
+isOrphan: Many users, no update for a year and no company behind it, or an owner who looks for someone.
+orphanScore: Puts the most promising first.
+scanPlugins: Reads one page of the official list.
+orphanMessage: The message to the owner.
+# src/dataset-export.mjs
+> Writes the contract data as files for a data buyer.
+COLUMNS: Every column and what it means.
+rowsOf: One row for each winner.
+cell: One safe cell of the table.
+checkRows: Looks for mistakes that a buyer would find.
+exportDataset: Writes the files and the facts about them, and refuses bad data.
+# tests/phone-engine-desk.test.mjs
+> Attacks everything that other people meet: messages, proof pages, requests, reports, keys and the film.

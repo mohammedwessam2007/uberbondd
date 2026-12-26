@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (590 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (595 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -26,6 +26,7 @@ Alphabetical lookup: exported name → defining module (590 entries). Use it to 
 | `GAMECHANGER_MESH_VERSION` | const | [`src/gamechanger-mesh.mjs`](../../../src/gamechanger-mesh.mjs) | Gamechanger mesh and frontier sensing |
 | `GAMECHANGER_SOURCE_TIERS` | const | [`src/gamechanger-mesh.mjs`](../../../src/gamechanger-mesh.mjs) | Gamechanger mesh and frontier sensing |
 | `GAP_STATUSES` | const | [`src/v7-gap-ledger.mjs`](../../../src/v7-gap-ledger.mjs) | OMNIA |
+| `gapVerdict` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `gardenReasoningSpecies` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `gateOption` | function | [`src/freedom-gradient.mjs`](../../../src/freedom-gradient.mjs) | Sovereign Cognitive Continuum |
 | `gateOutboundRoute` | function | [`src/outbound-send-authorization.mjs`](../../../src/outbound-send-authorization.mjs) | Outreach (umbrella) |
@@ -327,6 +328,7 @@ Alphabetical lookup: exported name → defining module (590 entries). Use it to 
 | `INSTITUTIONAL_EVIDENCE_CLASSES` | const | [`src/institutional-financial-sovereignty.mjs`](../../../src/institutional-financial-sovereignty.mjs) | Revenue and payments (umbrella) |
 | `INSTITUTIONAL_FINANCIAL_SOVEREIGNTY_VERSION` | const | [`src/institutional-financial-sovereignty.mjs`](../../../src/institutional-financial-sovereignty.mjs) | Revenue and payments (umbrella) |
 | `institutionSpec` | function | [`src/legacy-institution-engine.mjs`](../../../src/legacy-institution-engine.mjs) | Personal Civilization Engine |
+| `instruction` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `intelligenceDensity` | function | [`src/million-wormhole-tournament.mjs`](../../../src/million-wormhole-tournament.mjs) | Million-branch ideation and Wormhole |
 | `INTENT_COMPILER_VERSION` | const | [`src/intent-compiler.mjs`](../../../src/intent-compiler.mjs) | Sovereign Cognitive Continuum |
 | `INTER_SOVEREIGN_VERSION` | const | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
@@ -379,6 +381,7 @@ Alphabetical lookup: exported name → defining module (590 entries). Use it to 
 | `isOmniaV9Active` | function | [`src/omnia-v9/integrations/config.mjs`](../../../src/omnia-v9/integrations/config.mjs) | OMNIA |
 | `isOmniaV9CanaryNullMode` | function | [`src/omnia-v9/integrations/config.mjs`](../../../src/omnia-v9/integrations/config.mjs) | OMNIA |
 | `isOmniaV9CompareMode` | function | [`src/omnia-v9/integrations/config.mjs`](../../../src/omnia-v9/integrations/config.mjs) | OMNIA |
+| `isOrphan` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `isOutreachFleetDomain` | function | [`src/outreach-domain-fleet.mjs`](../../../src/outreach-domain-fleet.mjs) | DNS, domains and fleet |
 | `isOwnedOutreachDomain` | function | [`src/outreach-domain-fleet.mjs`](../../../src/outreach-domain-fleet.mjs) | DNS, domains and fleet |
 | `isPaymentRailLiveReady` | function | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
@@ -431,6 +434,7 @@ Alphabetical lookup: exported name → defining module (590 entries). Use it to 
 | `JOURNEY_STEP_STATUSES` | const | [`src/overnight/journey/observation.mjs`](../../../src/overnight/journey/observation.mjs) | Night Shift, Nightfall and overnight lanes |
 | `JOURNEY_STEP_TYPES` | const | [`src/overnight/journey/observation.mjs`](../../../src/overnight/journey/observation.mjs) | Night Shift, Nightfall and overnight lanes |
 | `JsonStore` | class | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
+| `judge` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `judgeExitDrill` | function | [`src/supplier-exit-drill.mjs`](../../../src/supplier-exit-drill.mjs) | Consent, authority, proof and effect ledgers |
 | `judgeFrontierOutcome` | function | [`src/autonomous-frontier-intelligence.mjs`](../../../src/autonomous-frontier-intelligence.mjs) | Gamechanger mesh and frontier sensing |
 | `k1OneMorePattern` | re-export | [`src/nullstar-ga5-candidates.mjs`](../../../src/nullstar-ga5-candidates.mjs) | NULLSTAR Omega |
@@ -500,6 +504,7 @@ Alphabetical lookup: exported name → defining module (590 entries). Use it to 
 | `LIFECYCLE_FLAGS` | const | [`src/omnia-v9/schema.mjs`](../../../src/omnia-v9/schema.mjs) | OMNIA |
 | `LIFETIME_CONTEXT_VERSION` | const | [`src/lifetime-context-memory.mjs`](../../../src/lifetime-context-memory.mjs) | Brain, Total Brain and Master Memory |
 | `LIKELY_PARENT_COVERED` | const | [`src/single-audit-forecast-ledger.mjs`](../../../src/single-audit-forecast-ledger.mjs) | Opportunity factory, Event Horizon and World Brain |
+| `LIMITS` | const | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `LINK_ORIGIN` | const | [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
 | `linkMutationGuards` | function | [`src/constitution-compiler.mjs`](../../../src/constitution-compiler.mjs) | Self-maintainer, constitution and recursive governance |
 | `linkTests` | function | [`src/constitution-compiler.mjs`](../../../src/constitution-compiler.mjs) | Self-maintainer, constitution and recursive governance |

@@ -292,7 +292,7 @@ Commands: `npm run firstcash:packet` · `npm run inquiry:probe` · `npm run paym
 
 Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research.
 
-**149 files** — [src 41](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 9](OTHER.md)
+**150 files** — [src 42](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 9](OTHER.md)
 
 Most-imported modules: [`opportunity-registry`](../../src/opportunity-registry.mjs) (8), [`company-registry-adapter`](../../src/company-registry-adapter.mjs) (5), [`market-signal`](../../src/market-signal.mjs) (4), [`browser-crawler`](../../src/browser-crawler.mjs) (3), [`companies-house-adapter`](../../src/companies-house-adapter.mjs) (3), [`web-runtime-host-receipt`](../../src/web-runtime-host-receipt.mjs) (3), [`browser-runtime-pool`](../../src/browser-runtime-pool.mjs) (2), [`egypt-corporate-role-scope`](../../src/egypt-corporate-role-scope.mjs) (2)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**658 files** — [root 9](ROOT.md) · [src 22](SRC.md) · [tests 46](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
+**664 files** — [root 9](ROOT.md) · [src 25](SRC.md) · [tests 47](TESTS.md) · [scripts 23](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 31](CONFIG.md) · [other 372](OTHER.md)
 
-Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (5), [`phone-engine`](../../src/phone-engine.mjs) (3), [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`engine-mcp`](../../src/engine-mcp.mjs) (2), [`message-desk`](../../src/message-desk.mjs) (2)
+Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (6), [`phone-engine`](../../src/phone-engine.mjs) (4), [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`engine-mcp`](../../src/engine-mcp.mjs) (2), [`message-desk`](../../src/message-desk.mjs) (2)
 
 Key documents (canon first, then newest):
 
@@ -370,5 +370,5 @@ Key documents (canon first, then newest):
 - [`docs/commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — 2026-10-22 · Work packet CP-01: Verified Website Inquiry Audit _(matched by name only)_
 - [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
 
-Commands: `npm run alter-ego` · `npm run oracle:record-free-evidence` · `npm run phone:engine` · `npm run shared-brain` · `npm run test:alter-ego`
+Commands: `npm run alter-ego` · `npm run gym` · `npm run oracle:record-free-evidence` · `npm run phone:engine` · `npm run shared-brain` · `npm run test:alter-ego`
 

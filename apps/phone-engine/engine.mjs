@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 53313b9a3f34fa8bacb0f976689e03bd
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source e9637009fb9f271283c7b9d3fa2a8370
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
@@ -141,7 +141,7 @@ async function openBrowser({ file = findBrowser(), startMs = 3e4 } = {}) {
         fs.rmSync(profile2, { recursive: true, force: true });
         return;
       } catch {
-        await wait2(150);
+        await wait3(150);
       }
     }
   };
@@ -333,9 +333,9 @@ async function visitAsPhone(browser, url, { film = null, target = null, guard = 
     if (film) await page.call("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: Math.round(SCREEN.width * SCREEN.scale), maxHeight: Math.round(SCREEN.height * SCREEN.scale), everyNthFrame: 1 });
     const opened = await page.call("Page.navigate", { url }, loadMs).catch((error) => ({ errorText: error.message }));
     if (opened.errorText) return { ok: false, reason: opened.errorText, url, frames };
-    while (!loaded && Date.now() - started < loadMs) await wait2(100);
+    while (!loaded && Date.now() - started < loadMs) await wait3(100);
     const loadedAfter = loaded ? Date.now() - started : null;
-    await wait2(settleMs);
+    await wait3(settleMs);
     const facts = await page.run(measure);
     const last = (await page.call("Page.getFrameTree")).frameTree.frame.url;
     let shown = false;
@@ -343,11 +343,11 @@ async function visitAsPhone(browser, url, { film = null, target = null, guard = 
       const far = Math.min(facts.height - SCREEN.height, SCREEN.height * 4);
       for (let step = 1; step <= 16 && far > 0; step += 1) {
         await page.run((top) => scrollTo({ top, behavior: "instant" }), far * step / 16);
-        await wait2(150);
+        await wait3(150);
       }
       if (target) {
         shown = await page.run(pointAt, target);
-        await wait2(3500);
+        await wait3(3500);
       }
       await page.call("Page.stopScreencast").catch(() => {
       });
@@ -390,12 +390,12 @@ async function cardPicture(browser, html, file) {
     await page.close();
   }
 }
-var SCREEN, wait2, COUNTERS, PRIVATE, AD_TAGS, WATCH;
+var SCREEN, wait3, COUNTERS, PRIVATE, AD_TAGS, WATCH;
 var init_phone_browser = __esm({
   "src/phone-browser.mjs"() {
     init_security();
     SCREEN = Object.freeze({ width: 412, height: 832, scale: 1.75 });
-    wait2 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    wait3 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     COUNTERS = ["*google-analytics.com/*collect*", "*analytics.google.com/*", "*facebook.com/tr*", "*doubleclick.net/*", "*googleadservices.com/pagead/conversion*", "*analytics.tiktok.com/api/*", "*clarity.ms/collect*", "*hotjar.com/api/*"];
     PRIVATE = ["*://127.*", "*://localhost*", "*://10.*", "*://192.168.*", "*://169.254.*", "*://[::1]*", "*://0.0.0.0*", "file:*"];
     AD_TAGS = [["Meta ads", /connect\.facebook\.net\/[^/]+\/fbevents\.js/i], ["Google Ads", /googletagmanager\.com\/gtag\/(?:js|destination)\?[^#]*\bid=AW-|googleadservices\.com/i], ["TikTok ads", /analytics\.tiktok\.com\/i18n\/pixel/i]];
@@ -452,9 +452,9 @@ async function filmProblem({ url, target, say: say2, output, day, guard, open: o
     const first = await picture("first.png", card({ small: "Website check on a phone-size screen", big: say2.name, text: say2.problem }));
     const top = await picture("strip.png", strip(say2.problem, day));
     const end = await picture("end.png", card({ small: "How to fix it", big: "The fix", text: say2.fix }));
-    const list2 = path2.join(work, "frames.txt");
+    const list3 = path2.join(work, "frames.txt");
     const items = frameList(visit.frames);
-    fs2.writeFileSync(list2, `ffconcat version 1.0
+    fs2.writeFileSync(list3, `ffconcat version 1.0
 ${items.map((item) => `file '${path2.basename(item.file)}'
 duration ${item.seconds.toFixed(3)}`).join("\n")}
 file '${path2.basename(items.at(-1).file)}'
@@ -474,7 +474,7 @@ file '${path2.basename(items.at(-1).file)}'
       "-safe",
       "0",
       "-i",
-      list2,
+      list3,
       "-loop",
       "1",
       "-t",
@@ -519,12 +519,12 @@ var init_leak_video = __esm({
 });
 
 // scripts/phone-engine.mjs
-import crypto7 from "node:crypto";
+import crypto9 from "node:crypto";
 import dns4 from "node:dns/promises";
-import fs6 from "node:fs";
+import fs7 from "node:fs";
 import http2 from "node:http";
 import os3 from "node:os";
-import path6 from "node:path";
+import path7 from "node:path";
 import { spawn as spawn3 } from "node:child_process";
 
 // src/phone-engine.mjs
@@ -1082,7 +1082,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
     ...[...source.matchAll(/\b(?:src|href|action|class|data-[a-z-]+)\s*=\s*["']([^"']*)["']/gi)].map((match) => match[1]),
     ...[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((match) => match[1])
   ].join("\n");
-  const fingerprint = (list2) => list2.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
+  const fingerprint = (list3) => list3.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
   const title = clip(decodeEntities((source.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i) ?? [])[1] ?? ""), 160);
   const forms = extractForms(source, url);
   const empty = text2.length < 200 && !telLinks.length && !forms.length && !blocks.length && !visiblePhones.length;
@@ -1440,7 +1440,7 @@ import http from "node:http";
 import https from "node:https";
 import dns2 from "node:dns/promises";
 var LIMIT = 2e6;
-async function fetchPublicPinned(input, { method = "GET", signal, headers = {} } = {}) {
+async function fetchPublicPinned(input, { method = "GET", signal, headers: headers2 = {} } = {}) {
   if (method !== "GET") throw Error("ONLY_READ_ONLY_GET_SUPPORTED");
   const url = await abortable(assertPublicUrl(input), signal);
   const records = await abortable(dns2.lookup(url.hostname, { all: true, verbatim: true }), signal);
@@ -1449,7 +1449,7 @@ async function fetchPublicPinned(input, { method = "GET", signal, headers = {} }
   return abortable(new Promise((resolve, reject) => {
     const request = (url.protocol === "https:" ? https : http).request(url, {
       method: "GET",
-      headers: { "User-Agent": "UberBondInquiryPathProbe/1.0 (read-only)", Accept: "text/html,*/*;q=0.8", ...Object.fromEntries(Object.entries(headers).filter(([name]) => /^(?:user-agent|accept)$/i.test(name))) },
+      headers: { "User-Agent": "UberBondInquiryPathProbe/1.0 (read-only)", Accept: "text/html,*/*;q=0.8", ...Object.fromEntries(Object.entries(headers2).filter(([name]) => /^(?:user-agent|accept)$/i.test(name))) },
       lookup: (_hostname, options, callback) => options?.all ? callback(null, [pinned]) : callback(null, pinned.address, pinned.family),
       rejectUnauthorized: true,
       timeout: 2e4,
@@ -1496,7 +1496,7 @@ var INQUIRY_PATH_PROBE_VERSION = "uberbond.inquiry-path-probe-1.0.0";
 var PROBE_USER_AGENT = "Mozilla/5.0 (compatible; UberBondInquiryPathProbe/1.0; read-only; no form submission)";
 var INQUIRY_LINK_RX = /contact|book|schedul|appointment|quote|estimate|request|call|emergency|service-area|locations?\b|get-started|free-/i;
 var MAX_BYTES = 2e6;
-function robotsDisallows(robotsText, path7) {
+function robotsDisallows(robotsText, path8) {
   const rules = [];
   let applies = false;
   let sawRule = false;
@@ -1516,7 +1516,7 @@ function robotsDisallows(robotsText, path7) {
       if (applies && match[2].trim()) rules.push({ allow: field === "allow", prefix: match[2].trim() });
     }
   }
-  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path7);
+  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path8);
   const matching = rules.filter((rule) => matches(rule.prefix));
   if (!matching.length) return false;
   const longest = matching.sort((a, b) => b.prefix.length - a.prefix.length || Number(b.allow) - Number(a.allow))[0];
@@ -1857,6 +1857,7 @@ function readAward(notice) {
   const values = list(notice["tender-value"]).map(Number);
   const currencies = new Set(list(notice["tender-value-cur"]));
   const ends = list(notice["contract-duration-end-date-lot"]).map((day) => String(day).slice(0, 10)).sort();
+  const value = values.length === 1 && values[0] > 0 && currencies.size === 1 ? values[0] : null;
   return {
     number: number2,
     day: String(notice["publication-date"] ?? "").slice(0, 10),
@@ -1866,15 +1867,15 @@ function readAward(notice) {
     buyer: inWords(notice["buyer-name"]).slice(0, 160),
     winners: [...new Set(names)].slice(0, 20),
     bids: bids.length === 1 ? bids[0] : null,
-    value: values.length === 1 && values[0] > 0 ? values[0] : null,
-    currency: values.length === 1 && currencies.size === 1 ? [...currencies][0] : null,
+    value,
+    currency: value === null ? null : [...currencies][0],
     ends: ends[0] ?? null
   };
 }
 var AWARD_FIELDS = ["publication-number", "publication-date", "notice-title", "main-classification-proc", "buyer-name", "buyer-country", "winner-name", "winner-size", "winner-internet-address", "received-submissions-type-code", "received-submissions-type-val", "tender-value", "tender-value-cur", "contract-duration-end-date-lot"];
 function usualBids(awards) {
-  const known = awards.map((award) => award.bids).filter(Boolean).sort((a, b) => a - b);
-  return known.length < 5 ? null : known[Math.floor((known.length - 1) / 2)];
+  const known2 = awards.map((award) => award.bids).filter(Boolean).sort((a, b) => a - b);
+  return known2.length < 5 ? null : known2[Math.floor((known2.length - 1) / 2)];
 }
 function readWinners(notices) {
   const companies = /* @__PURE__ */ new Map();
@@ -1905,8 +1906,8 @@ function readWinners(notices) {
   const rank = (company) => company.small === true ? 0 : company.small === null ? 1 : 2;
   return [...companies.values()].sort((a, b) => rank(a) - rank(b) || b.wins - a.wins || String(b.last).localeCompare(String(a.last)) || a.name.localeCompare(b.name));
 }
-async function findTenders({ config, known = {}, knownRenewals = {}, ask = askTed, pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now() }) {
-  const fresh = (await ask({ query: openTenderQuery(config), fields: TENDER_FIELDS, limit: 60 })).map(readTender).filter((tender) => tender && !Object.hasOwn(known, tender.number) && daysLeft(tender, now) >= config.tenderMinDays).slice(0, config.tendersPerDay);
+async function findTenders({ config, known: known2 = {}, knownRenewals = {}, ask = askTed, pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now() }) {
+  const fresh = (await ask({ query: openTenderQuery(config), fields: TENDER_FIELDS, limit: 60 })).map(readTender).filter((tender) => tender && !Object.hasOwn(known2, tender.number) && daysLeft(tender, now) >= config.tenderMinDays).slice(0, config.tendersPerDay);
   const found = { tenders: [], renewals: [], awards: [], problem: null };
   const past = /* @__PURE__ */ new Map();
   const pastOf = async (type, country) => {
@@ -2085,19 +2086,19 @@ function searchNames(graph, words, limit = 20) {
 }
 function graphSummary(graph) {
   const awards = Object.values(graph.awards);
-  const known = awards.filter((award) => award.bids);
+  const known2 = awards.filter((award) => award.bids);
   return {
     awards: awards.length,
     companies: countNames(awards.flatMap((award) => award.winners)).length,
     buyers: countNames(awards.map((award) => award.buyer)).length,
-    oneBid: known.length >= 20 ? Math.round(known.filter((award) => award.bids === 1).length / known.length * 100) : null
+    oneBid: known2.length >= 20 ? Math.round(known2.filter((award) => award.bids === 1).length / known2.length * 100) : null
   };
 }
 
 // src/contact-paths.mjs
 var BOOKING = /(^|\.)(calendly\.com|cal\.com|acuityscheduling\.com|as\.me|setmore\.com|simplybook\.me|youcanbook\.me|appointlet\.com|zcal\.co|savvycal\.com)$/i;
 var GENERAL = /^(info|contact|hello|hi|office|sales|support|admin|enquiries|inquiries|mail|team|service|bookings?|studio)@/i;
-var unique = (list2) => [...new Set(list2)];
+var unique = (list3) => [...new Set(list3)];
 function contactPaths(html, pageUrl) {
   const code = String(html ?? "").replace(/<!--[\s\S]*?-->/g, "");
   const phones = [];
@@ -2218,7 +2219,7 @@ var introduction = (request, business, senderName) => [`Hi ${business},`, "", `$
 var esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 var inScript = (value) => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`);
 var longDay = (at) => new Date(at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-var LOOK = `:root{color-scheme:light dark;--bg:#f7f6f2;--card:#fff;--ink:#1b1b1d;--dim:#5f5e5a;--line:#d9d6cd;--go:#13603f;--on:#fff;--bad:#a81720}@media(prefers-color-scheme:dark){:root{--bg:#141415;--card:#1f1f21;--ink:#f1efe9;--dim:#aaa79f;--line:#3a393b;--go:#7fd0a6;--on:#0d1f16;--bad:#ff8f8f}}*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:28px 18px 60px;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:36px 0 8px}p{margin:8px 0}.dim{color:var(--dim);font-size:15px}.bad{color:var(--bad);font-weight:600}video{width:100%;max-height:80vh;border-radius:12px;background:#17171a;margin:14px 0}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}label{display:block;margin:12px 0 4px}input,textarea,button,.button{width:100%;min-height:48px;padding:12px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}input[type=checkbox]{width:24px;min-height:24px;margin:0;flex:none}.check{display:flex;gap:12px;align-items:flex-start}button,.button{display:block;text-align:center;text-decoration:none;background:var(--go);color:var(--on);border-color:var(--go);margin-top:12px}code{white-space:pre-wrap;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}table{width:100%;border-collapse:collapse}.trap{position:absolute;left:-9999px}`;
+var LOOK = `:root{color-scheme:light dark;--bg:#f7f6f2;--card:#fff;--ink:#1b1b1d;--dim:#5f5e5a;--line:#d9d6cd;--go:#13603f;--on:#fff;--bad:#a81720}@media(prefers-color-scheme:dark){:root{--bg:#141415;--card:#1f1f21;--ink:#f1efe9;--dim:#aaa79f;--line:#3a393b;--go:#7fd0a6;--on:#0d1f16;--bad:#ff8f8f}}*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:28px 18px 60px;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:36px 0 8px}p{margin:8px 0}.dim{color:var(--dim);font-size:15px}.bad{color:var(--bad);font-weight:600}video{width:100%;max-height:80vh;border-radius:12px;background:#17171a;margin:14px 0}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}label{display:block;margin:12px 0 4px}input,textarea,button,.button{width:100%;min-height:48px;padding:12px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}input[type=checkbox]{width:24px;min-height:24px;margin:0;flex:none}.check{display:flex;gap:12px;align-items:flex-start}.check label{margin:0}button,.button{display:block;text-align:center;text-decoration:none;background:var(--go);color:var(--on);border-color:var(--go);margin-top:12px}code{white-space:pre-wrap;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}table{width:100%;border-collapse:collapse}.trap{position:absolute;left:-9999px}`;
 var shell = ({ title, body, script = "", nonce, hidden = true }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${hidden ? '<meta name="robots" content="noindex,nofollow">' : ""}<title>${esc(title)}</title><style nonce="${nonce}">${LOOK}</style></head><body>${body}${script ? `<script nonce="${nonce}">${script}</script>` : ""}</body></html>`;
 var PROBLEM_FIX = Object.freeze({
   FORM_SUBMITS_TO_NONEXISTENT_HOST: "Point the form to an address that exists. Then send one test message and check that it arrives.",
@@ -2266,10 +2267,10 @@ Message: ${data.get("message")}`;
     tell("ask");
   };
 }
-function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain }) {
+function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain: plain2 }) {
   const safePay = /^https:\/\//.test(payLink ?? "") ? payLink : null;
   const body = `<h1>${esc(site.name)}: a problem on the website</h1><p class="dim">A check by ${esc(senderName)}, not a page of ${esc(site.name)}. ${esc(site.host)}, seen on ${longDay(site.confirmedAt)}, two times at least an hour apart.</p>
-${site.found.map((item) => `<p class="bad">${esc(plain(item.code))}</p>`).join("")}${film ? '<video controls playsinline muted preload="metadata" src="film.mp4"></video>' : ""}
+${site.found.map((item) => `<p class="bad">${esc(plain2(item.code))}</p>`).join("")}${film ? '<video controls playsinline muted preload="metadata" src="film.mp4"></video>' : ""}
 ${site.found.map((item) => `<section><h2>What I saw</h2><p>${esc(item.title)}</p><p class="dim">On ${esc(item.page)}</p><code>${esc(item.excerpt)}</code><h2>The fix</h2><p>${esc(PROBLEM_FIX[item.code])}</p></section>`).join("")}
 <h2>Check it yourself</h2><p>Send yourself one test message, or press the button on your own phone. I looked from outside, so only you can see if a message arrives another way.</p>
 <h2>Try a form that works</h2><p class="dim">This is an example. It sends nothing. It only shows what you would receive.</p><section><form id="try"><label for="n">Name</label><input id="n" name="name" required maxlength="60"><label for="c">Phone or email</label><input id="c" name="contact" required maxlength="80"><label for="m">Message</label><textarea id="m" name="message" rows="3" required maxlength="400"></textarea><button>Send the example</button></form><p><code id="arrived" role="status"></code></p></section>
@@ -2294,9 +2295,9 @@ function reportNumbers(engine) {
   const days = sites.map((site) => site.checkedAt);
   return { websites: sites.length, from: Math.min(...days), to: Math.max(...days), clean: Math.round(sites.filter((site) => site.verdict !== "real" && !site.fixes.length).length / sites.length * 100), rows };
 }
-function reportPage({ numbers, senderName, nonce, plain }) {
+function reportPage({ numbers, senderName, nonce, plain: plain2 }) {
   if (!numbers) return shell({ title: "Report", nonce, body: "<h1>The report is not ready</h1><p>It appears after 40 websites.</p>" });
-  return shell({ title: "How small businesses can be reached online", nonce, hidden: false, body: `<h1>I checked ${numbers.websites} small business websites</h1><p>${numbers.clean}% had none of the problems I look for.</p><table><thead><tr><th>Problem</th><th>Share</th></tr></thead><tbody>${numbers.rows.map((row) => `<tr><td>${esc(row.kind === "problem" ? plain(row.code) : FIX_TITLES[row.code])}</td><td>${row.percent}%</td></tr>`).join("")}</tbody></table><h2>How I counted</h2><p>Checked from ${longDay(numbers.from)} to ${longDay(numbers.to)}. The businesses come from OpenStreetMap or from a list of mine. They are not a random sample, so this does not describe all businesses. A problem in contact paths was seen twice and confirmed by a person. Problems on fewer than three websites are left out. No business is named.</p><p class="dim">By ${esc(senderName)}. Business list \xA9 OpenStreetMap contributors, ODbL.</p>` });
+  return shell({ title: "How small businesses can be reached online", nonce, hidden: false, body: `<h1>I checked ${numbers.websites} small business websites</h1><p>${numbers.clean}% had none of the problems I look for.</p><table><thead><tr><th>Problem</th><th>Share</th></tr></thead><tbody>${numbers.rows.map((row) => `<tr><td>${esc(row.kind === "problem" ? plain2(row.code) : FIX_TITLES[row.code])}</td><td>${row.percent}%</td></tr>`).join("")}</tbody></table><h2>How I counted</h2><p>Checked from ${longDay(numbers.from)} to ${longDay(numbers.to)}. The businesses come from OpenStreetMap or from a list of mine. They are not a random sample, so this does not describe all businesses. A problem in contact paths was seen twice and confirmed by a person. Problems on fewer than three websites are left out. No business is named.</p><p class="dim">By ${esc(senderName)}. Business list \xA9 OpenStreetMap contributors, ODbL.</p>` });
 }
 function badge(site) {
   if (site?.status !== "fine" || !site.fixes || site.fixes.length) return null;
@@ -2307,27 +2308,151 @@ function requestPage({ consent, senderName, nonce, message = "", done = false, v
   return shell({ title: "Ask for offers", nonce, hidden: false, body: done ? "<h1>Thank you</h1><p>I have your request. I will pass it to three businesses at most. I delete it after 30 days, or earlier when you ask.</p>" : `<h1>Tell me what you need</h1><p>${esc(senderName)} passes your request to up to three businesses. You choose if you want one of them. It is free for you. A business may pay ${esc(senderName)} for the contact.</p>${message ? `<p class="bad" role="alert">${esc(message)}</p>` : ""}<form method="post" action="/request"><label for="need">What do you need?</label><textarea id="need" name="need" rows="4" maxlength="400" required>${esc(values.need)}</textarea>${field("area", "Which city or area?", 80, "required")}${field("when", "When? (optional)", 60)}${field("budget", "Budget? (optional)", 60)}${field("name", "Your name", 80, 'required autocomplete="name"')}${field("contact", "Email or phone", 120, "required")}<div class="trap" aria-hidden="true"><label for="website">Leave empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><p class="check"><input type="checkbox" id="consent" name="consent" value="yes" required><label for="consent">${esc(consent)}</label></p><button>Send my request</button></form>` });
 }
 
+// src/orphan-radar.mjs
+var API = "https://api.wordpress.org/plugins/info/1.2/";
+var DAY_MS3 = 24 * 60 * 60 * 1e3;
+var COMPANIES = /\b(automattic|wordpress\.org|woocommerce|woothemes|wordpress contributors|sakurainternet|yoast|google|facebook|meta|microsoft|paypal|stripe|mailchimp|godaddy|hubspot|elementor|syed balkhi|awesome motive|wpdeveloper|themeisle|jetpack|godaddy|cloudflare|bluehost|siteground|hostinger)\b/i;
+var plain = (value) => String(value ?? "").replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+function readPlugin(item, now) {
+  const updated = Date.parse(String(item.last_updated ?? "").slice(0, 10));
+  if (!/^[a-z0-9-]{1,200}$/.test(item.slug ?? "") || !Number.isFinite(updated)) return null;
+  const votes = Number(item.num_ratings) || 0;
+  const bad = Object.entries(item.ratings ?? {}).filter(([stars]) => Number(stars) <= 2).reduce((sum, [, count2]) => sum + Number(count2), 0);
+  return { slug: item.slug, name: plain(item.name).slice(0, 120), author: plain(item.author).slice(0, 80), profile: /^https:\/\/profiles\.wordpress\.org\//.test(item.author_profile ?? "") ? item.author_profile : null, installs: Number(item.active_installs) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: String(item.last_updated).slice(0, 10), tested: String(item.tested ?? "").slice(0, 12), votes, bad, unanswered: Math.max(0, (Number(item.support_threads) || 0) - (Number(item.support_threads_resolved) || 0)), wanted: Object.hasOwn(item.tags ?? {}, "adopt-me"), page: `https://wordpress.org/plugins/${item.slug}/` };
+}
+var isOrphan = (plugin) => plugin.wanted ? plugin.installs >= 200 : plugin.installs >= 5e3 && plugin.days >= 365 && !COMPANIES.test(plugin.author);
+var orphanScore = (plugin) => Math.log10(plugin.installs + 1) * 20 + Math.min(plugin.days / 365, 4) * 8 + Math.min(plugin.unanswered, 10) * 2 + (plugin.wanted ? 40 : 0);
+async function scanPlugins({ page, fetchImpl = fetch, now = Date.now() }) {
+  const ask = async (fields) => {
+    const query = new URLSearchParams({ action: "query_plugins", "request[per_page]": "100", ...Object.fromEntries(["description", "sections", "icons", "banners", "versions", "screenshots"].map((name) => [`request[fields][${name}]`, "0"])), ...fields });
+    const response = await fetchImpl(`${API}?${query}`, { headers: { accept: "application/json", "user-agent": "UberBondPluginRadar/1.0" }, signal: AbortSignal.timeout(3e4) });
+    if (!response.ok) throw new Error(`WordPress answered ${response.status}`);
+    return (await response.json()).plugins ?? [];
+  };
+  const found = await ask({ "request[browse]": "popular", "request[page]": String(page) });
+  const wanted = page === 1 ? await ask({ "request[tag]": "adopt-me" }) : [];
+  const read = [...wanted.map((item) => ({ ...item, tags: { ...item.tags, "adopt-me": "adopt-me" } })), ...found].map((item) => readPlugin(item, now)).filter(Boolean);
+  return { orphans: read.filter(isOrphan), read: read.length, smallest: found.length ? Math.min(...found.map((item) => Number(item.active_installs) || 0)) : 0 };
+}
+function orphanMessage(plugin, senderName) {
+  return ["Hi,", "", `Your plugin ${plugin.name} still runs on more than ${plugin.installs.toLocaleString("en-US")} websites. The last update was on ${plugin.updated}.`, "", plugin.wanted ? "I saw that you look for someone to take it over. I would like to." : "If you no longer have time for it, I would like to look after it: first a version that works with the current WordPress, then the open support questions.", "", "You keep the credit as the first author. If a paid version ever earns money, we can agree on a share for you in writing. Users would be told about the new owner.", "", "Would you like to talk about it?", "", senderName].join("\n");
+}
+
+// src/market-gaps.mjs
+var EVENTS = "https://gamma-api.polymarket.com/events";
+var BOOKS = "https://clob.polymarket.com/books";
+var wait2 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+var headers = { accept: "application/json", "content-type": "application/json", "user-agent": "UberBondMarketStudy/1.0 (read-only)" };
+var list2 = (value) => {
+  if (Array.isArray(value)) return value;
+  try {
+    return JSON.parse(value ?? "[]");
+  } catch {
+    return [];
+  }
+};
+var known = (value) => value !== null && value !== void 0 && value !== "" && Number.isFinite(Number(value));
+var buyerFee = (price, rate) => rate * price * (1 - price);
+var rateOf = (market) => market.feesEnabled === false ? 0 : known(market.feeSchedule?.rate) ? Number(market.feeSchedule.rate) : 0.05;
+var MONTHS = "january february march april may june july august september october november december".split(" ");
+function dateOf(text2, endDate) {
+  const found = String(text2 ?? "").trim().match(/^(?:by |before )?([A-Za-z]+)\.? (\d{1,2})(?:,? (\d{4}))?[?.]?$/i);
+  const month = found ? MONTHS.findIndex((name) => name === found[1].toLowerCase() || found[1].length >= 3 && name.startsWith(found[1].toLowerCase())) : -1;
+  if (month < 0) return null;
+  const close = Date.parse(endDate ?? "") - 12 * 36e5;
+  if (!Number.isFinite(close)) return null;
+  const date = Date.UTC(found[3] ? Number(found[3]) : new Date(close).getUTCFullYear(), month, Number(found[2]));
+  return Math.abs(date - close) <= 3 * 864e5 ? date : null;
+}
+function baskets(event) {
+  const open2 = (event.markets ?? []).filter((market) => market.active && !market.closed && market.acceptingOrders !== false && market.enableOrderBook !== false).map((market) => ({ market, tokens: list2(market.clobTokenIds), names: list2(market.outcomes) })).filter((item) => item.tokens.length === 2 && item.names[0] === "Yes" && item.names[1] === "No");
+  const leg = (item, side) => ({ token: item.tokens[side === "Yes" ? 0 : 1], side, name: item.market.question, rate: rateOf(item.market), guess: side === "Yes" ? known(item.market.bestAsk) ? Number(item.market.bestAsk) : null : known(item.market.bestBid) ? 1 - Number(item.market.bestBid) : null });
+  const found = [];
+  if (event.negRisk && open2.length >= 2) {
+    found.push({ kind: "ONE_WINNER_BUY_ALL_NO", pays: open2.length - 1, legs: open2.map((item) => leg(item, "No")) });
+    if (!event.negRiskAugmented && open2.length === (event.markets ?? []).length) found.push({ kind: "ONE_WINNER_BUY_ALL_YES", pays: 1, legs: open2.map((item) => leg(item, "Yes")) });
+  } else if (!event.negRisk) {
+    const dated = open2.filter((item) => /\bby\b|\bbefore\b/i.test(item.market.question)).map((item) => ({ ...item, date: dateOf(item.market.groupItemTitle, item.market.endDate) })).filter((item) => item.date).sort((a, b) => a.date - b.date);
+    for (let index = 1; index < dated.length; index += 1) if (dated[index].date > dated[index - 1].date) found.push({ kind: "EARLY_DATE_ABOVE_LATE_DATE", pays: 1, legs: [leg(dated[index - 1], "No"), leg(dated[index], "Yes")] });
+  }
+  return found.map((item) => ({ ...item, event: event.title, slug: event.slug, ends: event.endDate ?? null }));
+}
+var gapOf = (basket, prices) => basket.pays - basket.legs.reduce((sum, leg, index) => sum + prices[index] + buyerFee(prices[index], leg.rate), 0);
+function fillBasket(basket, books) {
+  const asks = basket.legs.map((leg) => (books.get(leg.token)?.asks ?? []).map((level) => ({ price: Number(level.price), size: Number(level.size) })).filter((level) => level.price > 0 && level.price < 1 && level.size > 0).sort((a, b) => a.price - b.price));
+  if (asks.some((levels) => !levels.length)) return null;
+  const at = asks.map(() => 0);
+  const top = gapOf(basket, asks.map((levels) => levels[0].price));
+  let shares = 0;
+  let profit = 0;
+  let cost = 0;
+  while (at.every((index, leg) => index < asks[leg].length)) {
+    const prices = at.map((index, leg) => asks[leg][index].price);
+    const gap = gapOf(basket, prices);
+    if (gap <= 1e-9) break;
+    const size = Math.min(...at.map((index, leg) => asks[leg][index].size));
+    shares += size;
+    profit += gap * size;
+    cost += (basket.pays - gap) * size;
+    at.forEach((index, leg) => {
+      asks[leg][index].size -= size;
+      if (asks[leg][index].size <= 1e-9) at[leg] += 1;
+    });
+  }
+  return { gap: top, shares, profit, cost };
+}
+async function studyGaps({ fetchImpl = fetch, pages = 3, pause = wait2, now = Date.now() } = {}) {
+  const ask = async (url, options) => {
+    const response = await fetchImpl(url, { headers, signal: AbortSignal.timeout(3e4), ...options });
+    if (!response.ok) throw new Error(`The market answered ${response.status}`);
+    return response.json();
+  };
+  const all = [];
+  let events = 0;
+  for (let page = 0; page < pages; page += 1) {
+    if (page) await pause(1e3);
+    const some = await ask(`${EVENTS}?closed=false&active=true&limit=100&offset=${page * 100}&order=volume24hr&ascending=false`);
+    events += some.length;
+    all.push(...some.flatMap(baskets));
+    if (some.length < 100) break;
+  }
+  const near = all.map((basket) => ({ basket, guess: basket.legs.some((leg) => leg.guess === null) ? null : gapOf(basket, basket.legs.map((leg) => leg.guess)) })).filter((item) => item.guess !== null && item.guess > -0.01 && item.basket.legs.length <= 60).sort((a, b) => b.guess - a.guess).slice(0, 30);
+  const books = /* @__PURE__ */ new Map();
+  const tokens = [...new Set(near.flatMap((item) => item.basket.legs.map((leg) => leg.token)))];
+  for (let index = 0; index < tokens.length; index += 100) {
+    await pause(500);
+    for (const book of await ask(BOOKS, { method: "POST", body: JSON.stringify(tokens.slice(index, index + 100).map((token_id) => ({ token_id }))) })) books.set(book.asset_id, book);
+  }
+  const real = near.map(({ basket }) => ({ ...basket, ...fillBasket(basket, books) })).filter((item) => item.profit > 0).sort((a, b) => b.profit - a.profit);
+  return { at: now, events, baskets: all.length, looked: near.length, real: real.map((item) => ({ kind: item.kind, event: item.event, slug: item.slug, ends: item.ends, legs: item.legs.length, gap: item.gap, shares: item.shares, profit: item.profit, cost: item.cost })), total: real.reduce((sum, item) => sum + item.profit, 0) };
+}
+function gapVerdict(studies) {
+  if (studies.length < 7) return `Too early: ${studies.length} of 7 studies.`;
+  const usual = studies.map((study) => study.total).sort((a, b) => a - b)[Math.floor(studies.length / 2)];
+  return usual < 50 ? `Not a business: a usual study finds $${usual.toFixed(2)} in total, before the delay of your own orders.` : `Worth a closer look: a usual study finds $${usual.toFixed(2)}. Check the rules of your country before anything else.`;
+}
+
 // src/site-watch.mjs
 var CONFIRM_AFTER_MS = 60 * 60 * 1e3;
-var DAY_MS3 = 24 * 60 * 60 * 1e3;
+var DAY_MS4 = 24 * 60 * 60 * 1e3;
 var snapshot = ({ readable, paths, problems, fixes }) => readable ? { up: true, phones: paths.phones, emails: paths.emails, booking: paths.booking, forms: paths.forms > 0, problems: problems.map((item) => item.code).sort(), fixes: fixes.map((item) => item.code).sort() } : { up: false };
 function changes(before, after, words = (code) => code) {
   if (!after.up) return before.up ? [{ worse: true, text: "The website does not open." }] : [];
   if (!before.up) return [{ worse: false, text: "The website opens again." }];
-  const list2 = [];
+  const list3 = [];
   const lost = (a, b) => a.filter((item) => !b.includes(item));
   for (const [key, name] of [["phones", "phone number"], ["emails", "email address"], ["booking", "booking link"]]) {
-    for (const item of lost(before[key], after[key])) list2.push({ worse: after[key].length === 0, text: `The ${name} ${item} is gone from the website.` });
-    for (const item of lost(after[key], before[key])) list2.push({ worse: false, text: `There is a new ${name}: ${item}.` });
+    for (const item of lost(before[key], after[key])) list3.push({ worse: after[key].length === 0, text: `The ${name} ${item} is gone from the website.` });
+    for (const item of lost(after[key], before[key])) list3.push({ worse: false, text: `There is a new ${name}: ${item}.` });
   }
-  if (before.forms !== after.forms) list2.push(after.forms ? { worse: false, text: "There is a contact form again." } : { worse: true, text: "The contact form is gone." });
-  for (const code of lost(after.problems, before.problems)) list2.push({ worse: true, text: `New problem: ${words(code)}` });
-  for (const code of lost(before.problems, after.problems)) list2.push({ worse: false, text: `Solved: ${words(code)}` });
-  for (const code of lost(after.fixes, before.fixes)) list2.push({ worse: false, text: `New small problem: ${words(code)}` });
-  for (const code of lost(before.fixes, after.fixes)) list2.push({ worse: false, text: `Solved: ${words(code)}` });
-  return list2;
+  if (before.forms !== after.forms) list3.push(after.forms ? { worse: false, text: "There is a contact form again." } : { worse: true, text: "The contact form is gone." });
+  for (const code of lost(after.problems, before.problems)) list3.push({ worse: true, text: `New problem: ${words(code)}` });
+  for (const code of lost(before.problems, after.problems)) list3.push({ worse: false, text: `Solved: ${words(code)}` });
+  for (const code of lost(after.fixes, before.fixes)) list3.push({ worse: false, text: `New small problem: ${words(code)}` });
+  for (const code of lost(before.fixes, after.fixes)) list3.push({ worse: false, text: `Solved: ${words(code)}` });
+  return list3;
 }
-var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS3;
+var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS4;
 function recordLook(item, seen, now, words) {
   item.looks = (item.looks ?? 0) + 1;
   item.since ??= now;
@@ -2354,12 +2479,12 @@ function recordLook(item, seen, now, words) {
 }
 function watchReport(item, { senderName, now, words = (code) => code, days = 30 }) {
   const day = (at) => new Date(at).toISOString().slice(0, 10);
-  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS3);
+  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS4);
   const seen = item.last?.seen;
   if (!seen) return null;
   return [
     `Website report for ${item.host}`,
-    `${day(Math.max(item.since, now - days * DAY_MS3))} to ${day(now)}. Looked ${item.looks} times since ${day(item.since)}.`,
+    `${day(Math.max(item.since, now - days * DAY_MS4))} to ${day(now)}. Looked ${item.looks} times since ${day(item.since)}.`,
     "",
     "NOW",
     seen.up ? `- The website opens. ${seen.phones.length} phone number${seen.phones.length === 1 ? "" : "s"}, ${seen.booking.length} booking link${seen.booking.length === 1 ? "" : "s"}, contact form: ${seen.forms ? "yes" : "none found"}.` : "- The website does not open.",
@@ -2379,7 +2504,7 @@ var PHONE_ENGINE_VERSION = "uberbond.phone-engine.v1";
 var COUNTED_CODES = Object.freeze(["FORM_SUBMITS_TO_NONEXISTENT_HOST", "STRUCTURED_DATA_UNPARSEABLE", "TEL_LINK_MALFORMED", "BOOKING_PAGE_GONE", "WHATSAPP_NUMBER_BROKEN"]);
 var RECHECK_AFTER_MS = 60 * 60 * 1e3;
 var MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1e3;
-var DAY_MS4 = 24 * 60 * 60 * 1e3;
+var DAY_MS5 = 24 * 60 * 60 * 1e3;
 var AREAS = Object.freeze({
   austin: [30, -98.1, 30.6, -97.4],
   houston: [29.5, -95.9, 30.1, -95],
@@ -2404,6 +2529,8 @@ var DEFAULT_CONFIG = Object.freeze({
   websites: true,
   tenders: true,
   films: true,
+  plugins: true,
+  markets: true,
   messagesPerDay: 10,
   contact: "",
   payLink: "",
@@ -2438,7 +2565,7 @@ function saveJson(file, value) {
 `, { mode: 384 });
   fs3.renameSync(temporary, file);
 }
-var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {} });
+var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
 function openEngine(dir2) {
   assertPrivateFolder(dir2);
   const read = (name) => {
@@ -2609,7 +2736,7 @@ function readWatchList(engine) {
   for (const { host, url } of listed) if (!Object.hasOwn(watch, host)) watch[host] = { host, url };
   return Object.values(watch);
 }
-async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: "" };
   const tools = { probe, mail, dead, film, now };
@@ -2646,7 +2773,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   };
   for (const [number2, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number2];
   for (const [number2, renewal] of Object.entries(state.renewals)) if (renewal.ends < dayOf(now())) delete state.renewals[number2];
-  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS4) {
+  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS5) {
     state.tendersAskedAt = now();
     engine.save();
     try {
@@ -2678,6 +2805,30 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     if (changed.length) result.watched.push({ host: item.host, changes: changed });
     engine.save();
   }
+  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS5 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
+    state.pluginsAskedAt = now();
+    try {
+      const found = await plugins({ page: state.pluginPage, now: now() });
+      for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? "open" };
+      state.pluginPage += 1;
+      if (found.smallest < 5e3 || state.pluginPage > 40) {
+        state.pluginPage = 1;
+        state.pluginsDoneAt = now();
+      }
+    } catch (error) {
+      result.pluginError = String(error?.message ?? error).slice(0, 120);
+    }
+    engine.save();
+  }
+  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS5) {
+    state.studiedAt = now();
+    try {
+      state.studies = [...state.studies, await study({ now: now() })].slice(-60);
+    } catch (error) {
+      result.marketError = String(error?.message ?? error).slice(0, 120);
+    }
+    engine.save();
+  }
   if (!config.websites) return finish(contracts || "Nothing new right now.");
   for (const site of sites().filter((item) => item.status === "recheck" && now() - item.checkedAt >= RECHECK_AFTER_MS)) {
     if (left() <= 0 || stopped()) break;
@@ -2696,7 +2847,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     engine.save();
   }
   result.added += readOwnList(engine);
-  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS4)) {
+  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS5)) {
     state.mapAskedAt = now();
     state.mapWasBusy = true;
     result.asked = true;
@@ -2760,9 +2911,9 @@ function removeProof(engine, host) {
   return true;
 }
 function hideTender(engine, number2) {
-  const list2 = [engine.state.tenders, engine.state.renewals].find((item) => Object.hasOwn(item, number2));
-  if (!list2) return false;
-  list2[number2].status = "hidden";
+  const list3 = [engine.state.tenders, engine.state.renewals, engine.state.plugins].find((item) => Object.hasOwn(item, number2));
+  if (!list3) return false;
+  list3[number2].status = "hidden";
   engine.save();
   return true;
 }
@@ -2794,6 +2945,7 @@ function overview(engine) {
     tenders: Object.values(engine.state.tenders).filter((tender) => tender.status === "open").sort((a, b) => a.deadline.localeCompare(b.deadline)),
     renewals: Object.values(engine.state.renewals).filter((item) => item.status === "open").sort((a, b) => a.ends.localeCompare(b.ends)),
     watch: Object.values(engine.state.watch),
+    plugins: Object.values(engine.state.plugins).filter((item) => item.status === "open").sort((a, b) => orphanScore(b) - orphanScore(a)),
     requests: Object.values(engine.state.requests).sort((a, b) => b.at - a.at),
     alone: real.filter((site) => !site.builder),
     decision: decide(seen.length, real.length, problems.some((site) => site.verdict === null))
@@ -2843,10 +2995,10 @@ import fs4 from "node:fs";
 import path4 from "node:path";
 
 // src/message-desk.mjs
-var DAY_MS5 = 24 * 60 * 60 * 1e3;
+var DAY_MS6 = 24 * 60 * 60 * 1e3;
 var ANSWERS = Object.freeze({ yes: "Interested", no: "Said no", paid: "Paid", stop: "Never write again" });
 var contactKey = (name) => companyKey(name);
-var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS5).length;
+var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS6).length;
 function whyNot(engine, name, now) {
   const key = contactKey(name);
   const before = Object.hasOwn(engine.state.sent, key) ? engine.state.sent[key] : null;
@@ -2876,7 +3028,7 @@ function deskSummary(engine) {
     const good = some.filter((item) => ["yes", "paid"].includes(item.status)).length;
     return some.length >= 20 && good === 0 ? `Stop or change the ${about} message: ${some.length} sent and nobody was interested.` : null;
   };
-  return { sent: all.length, yes: of("yes"), no: of("no"), paid: of("paid"), stop: of("stop"), warnings: ["contract", "renewal", "website"].map(rule).filter(Boolean), list: all.sort((a, b) => b.at - a.at) };
+  return { sent: all.length, yes: of("yes"), no: of("no"), paid: of("paid"), stop: of("stop"), warnings: ["contract", "renewal", "website", "plugin"].map(rule).filter(Boolean), list: all.sort((a, b) => b.at - a.at) };
 }
 var mailLink = ({ to = "", subject, body }) => `mailto:${encodeURIComponent(to).replace("%40", "@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
 
@@ -2894,8 +3046,8 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const fold = (title, inside) => `<details><summary>${esc3(title)}</summary>${inside}</details>`;
   const none = (text2) => `<p class="dim">${esc3(text2)}</p>`;
   const write = ({ name, about, subject, body, to = "" }) => {
-    const wait3 = whyNot(engine, name, now);
-    return wait3 ? none(wait3) : `${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
+    const wait4 = whyNot(engine, name, now);
+    return wait4 ? none(wait4) : `${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
   };
   const person = (company) => `${company.name} \xB7 won ${company.wins}${company.small ? " \xB7 small" : ""}`;
   const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender) })}${company.website ? link(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
@@ -2922,11 +3074,12 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
     return `<article><h3>${esc3(item.host)}</h3>${report ? `<p>${item.last.seen.up ? "Opens" : "Does not open"} \xB7 ${(item.log ?? []).length} changes so far</p>${fold("Report for the client", copyBox(report, "Copy report"))}` : none("The first look comes soon.")}</article>`;
   };
   const request = (item) => `<article><h3>${esc3(item.need)}</h3><p class="dim">${esc3(item.area)}${item.when ? ` \xB7 ${esc3(item.when)}` : ""}${item.budget ? ` \xB7 ${esc3(item.budget)}` : ""} \xB7 given to ${item.given.length} of 3</p>${fold("Offer for a business, without the name", copyBox(offerText(item, sender), "Copy offer"))}${fold("Person", `<p>${esc3(item.name)}<br>${esc3(item.contact)}</p>${none(`Agreed on ${new Date(item.consent.at).toISOString().slice(0, 10)}: \u201C${item.consent.text}\u201D`)}`)}${item.given.length < 3 ? `<form method="post" action="/do"><input type="hidden" name="token" value="${esc3(token)}"><input type="hidden" name="view" value="more"><input type="hidden" name="action" value="introduce"><input type="hidden" name="id" value="${esc3(item.id)}"><label>Business that said yes<input name="business" required maxlength="120"></label><button>Make the introduction</button></form>` : ""}${item.given.map((given) => none(`Given to ${given.name}`)).join("")}${button({ action: "delete-request", id: item.id }, "Delete this request")}</article>`;
+  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} websites \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""} \xB7 tested up to WordPress ${esc3(item.tested)}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link(item.page, "Open the plugin")}${item.profile ? link(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
   const sentCard = (item) => `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.about)} \xB7 ${new Date(item.at).toISOString().slice(0, 10)}${ANSWERS[item.status] ? ` \xB7 ${ANSWERS[item.status]}` : " \xB7 no answer yet"}</p><div class="row wrap">${Object.entries(ANSWERS).filter(([key]) => key !== item.status).map(([key, label]) => button({ action: "answer", name: item.name, status: key }, label)).join("")}</div></article>`;
   const parts = {
     "": () => {
-      const jobs = [[all.toJudge.length, "problems to judge", "websites"], [all.tenders.length, "open contracts", "contracts"], [all.renewals.length, "contracts that end soon", "contracts"], [all.requests.length, "people who want an offer", "more"]].filter(([count2]) => count2);
-      return `<p><strong>${esc3(all.decision)}</strong></p>${desk.warnings.map((text2) => `<p class="bad">${esc3(text2)}</p>`).join("")}<h2>Next</h2>${jobs.map(([count2, label, to]) => `<a class="open" href="/${to}">${count2} ${label}</a>`).join("") || none("Nothing needs you right now.")}<h2>So far</h2><p>Messages: ${desk.sent} sent, ${desk.yes} interested, ${desk.paid} paid. Today ${sentToday(engine, now)} of ${config.messagesPerDay}.</p><p class="dim">Read ${all.read} \xB7 waiting ${all.waitingToCheck} \xB7 second check due ${all.secondCheckDue} \xB7 could not read ${all.unreadable} \xB7 today ${state.checkedToday} of ${config.sitesPerDay}</p>${engine.address ? `<h2>Your public address</h2>${copyBox(engine.address, "Copy address")}${config.publicAddress === engine.address ? "" : none("It changes when you restart. Send the film itself, not this link.")}` : ""}`;
+      const jobs = [[all.toJudge.length, "Problems to judge", "websites"], [all.tenders.length, "Open contracts", "contracts"], [all.renewals.length, "Contracts that end soon", "contracts"], [all.requests.length, "People who want an offer", "more"]].filter(([count2]) => count2);
+      return `<p><strong>${esc3(all.decision)}</strong></p>${desk.warnings.map((text2) => `<p class="bad">${esc3(text2)}</p>`).join("")}<h2>Next</h2>${jobs.map(([count2, label, to]) => `<a class="open" href="/${to}">${label}: ${count2}</a>`).join("") || none("Nothing needs you right now.")}<h2>So far</h2><p>Messages: ${desk.sent} sent, ${desk.yes} interested, ${desk.paid} paid. Today ${sentToday(engine, now)} of ${config.messagesPerDay}.</p><p class="dim">Read ${all.read} \xB7 waiting ${all.waitingToCheck} \xB7 second check due ${all.secondCheckDue} \xB7 could not read ${all.unreadable} \xB7 today ${state.checkedToday} of ${config.sitesPerDay}</p>${engine.address ? `<h2>Your public address</h2>${copyBox(engine.address, "Copy address")}${config.publicAddress === engine.address ? "" : none("It changes when you restart. Send the film itself, not this link.")}` : ""}`;
     },
     contracts: () => `<h2>Open contracts (${all.tenders.length})</h2>${all.tenders.slice(0, 20).map(contract).join("") || none("No open contract yet.")}<h2>Ending soon (${all.renewals.length})</h2>${none("Public contracts are often offered again when they end, but not always.")}${all.renewals.slice(0, 20).map(renewal).join("")}`,
     websites: () => `<h2>Your turn (${all.toJudge.length})</h2>${all.toJudge.slice(0, 20).map(judge).join("") || none("No problem is waiting for you.")}<h2>Businesses to write to (${all.alone.length})</h2>${all.alone.slice(0, 20).map(alone).join("") || none("None yet.")}<h2>Who built these websites (${all.builders.length})</h2>${all.builders.slice(0, 20).map(builder).join("") || none("No builder found yet. Only some websites name theirs.")}`,
@@ -2936,8 +3089,8 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
       const found = search ? profile(engine.graph, search) : null;
       const names = search && !found ? searchNames(engine.graph, search) : [];
       const ready = Object.values(state.sites).filter(badge);
-      const rows = (title, list2) => list2.length ? `<p class="dim">${title}</p><p>${list2.map((item) => `${esc3(item.name)} (${item.times})`).join("<br>")}</p>` : "";
-      return `<h2>People who want an offer (${all.requests.length})</h2>${all.requests.slice(0, 30).map(request).join("") || none("Nobody yet. They write on your public address, under /request.")}<h2>Clients you watch (${all.watch.length})</h2>${all.watch.map(watched).join("") || none("Write client websites in watch.txt, one on each line.")}<h2>Look up a company</h2>${none(`${sum.awards} contracts, ${sum.companies} companies, ${sum.buyers} public buyers.${sum.oneBid === null ? "" : ` In ${sum.oneBid}% only one company bid.`}`)}<form method="get" action="/more"><label>Company or public buyer<input name="q" value="${esc3(search)}" maxlength="150"></label><button>Look up</button></form>${found ? `<article><h3>${esc3(found.name)}</h3><p>Won ${found.won}${found.alone ? `, ${found.alone} without a rival` : ""}. Bought ${found.bought}.</p>${rows("Works for", found.buyers)}${rows("Buys from", found.suppliers)}${rows("Others who win the same work", found.rivals)}${found.ending.length ? `<p class="dim">Contracts with an end date</p><p>${found.ending.map((item) => `${esc3(item.ends)}: ${esc3(item.title)}`).join("<br>")}</p>` : ""}</article>` : names.length ? `<p>${names.map((item) => `<a href="/more?q=${encodeURIComponent(item.name)}">${esc3(item.name)}</a> (${item.times})`).join("<br>")}</p>` : search ? none("Not on the map yet.") : ""}<h2>Websites that passed (${ready.length})</h2>${none(engine.address ? `Their badge is at ${engine.address}/badge/WEBSITE.svg` : "They can get a badge when you share your public address.")}`;
+      const rows = (title, list3) => list3.length ? `<p class="dim">${title}</p><p>${list3.map((item) => `${esc3(item.name)} (${item.times})`).join("<br>")}</p>` : "";
+      return `<h2>People who want an offer (${all.requests.length})</h2>${all.requests.slice(0, 30).map(request).join("") || none("Nobody yet. They write on your public address, under /request.")}<h2>Clients you watch (${all.watch.length})</h2>${all.watch.map(watched).join("") || none("Write client websites in watch.txt, one on each line.")}<h2>Look up a company</h2>${none(`${sum.awards} contracts, ${sum.companies} companies, ${sum.buyers} public buyers.${sum.oneBid === null ? "" : ` In ${sum.oneBid}% only one company bid.`}`)}<form method="get" action="/more"><label>Company or public buyer<input name="q" value="${esc3(search)}" maxlength="150"></label><button>Look up</button></form>${found ? `<article><h3>${esc3(found.name)}</h3><p>Won ${found.won}${found.alone ? `, ${found.alone} without a rival` : ""}. Bought ${found.bought}.</p>${rows("Works for", found.buyers)}${rows("Buys from", found.suppliers)}${rows("Others who win the same work", found.rivals)}${found.ending.length ? `<p class="dim">Contracts with an end date</p><p>${found.ending.map((item) => `${esc3(item.ends)}: ${esc3(item.title)}`).join("<br>")}</p>` : ""}</article>` : names.length ? `<p>${names.map((item) => `<a href="/more?q=${encodeURIComponent(item.name)}">${esc3(item.name)}</a> (${item.times})`).join("<br>")}</p>` : search ? none("Not on the map yet.") : ""}<h2>Plugins that nobody looks after (${all.plugins.length})</h2>${none("Many websites use them. Some are simply finished and need nothing, so read the open questions first.")}${all.plugins.length ? fold("Show the best 20", all.plugins.slice(0, 20).map(plugin).join("")) : ""}<h2>Are there free gaps on prediction markets?</h2><p>${esc3(gapVerdict(state.studies))}</p>${state.studies.length ? none(`Last study: ${state.studies.at(-1).baskets} baskets in ${state.studies.at(-1).events} events, $${state.studies.at(-1).total.toFixed(2)} after fees. This part only reads prices. It cannot trade.`) : ""}<h2>Websites that passed (${ready.length})</h2>${none(engine.address ? `Their badge is at ${engine.address}/badge/WEBSITE.svg` : "They can get a badge when you share your public address.")}`;
     }
   };
   const minutes = state.lastRoundAt ? Math.max(0, Math.round((now - state.lastRoundAt) / 6e4)) : null;
@@ -2947,7 +3100,7 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
 @media(prefers-color-scheme:dark){:root{--bg:#141412;--card:#1f1e1b;--ink:#f0ede5;--dim:#a8a398;--line:#38352f;--go:#7fd0a6;--on:#0d1f16;--bad:#ff8f8f}}
 *{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:20px 16px 60px;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:17px;margin:0}p{margin:6px 0}a{color:inherit}.dim{color:var(--dim);font-size:14px}.bad{color:var(--bad);font-weight:600}
-nav{display:flex;gap:4px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 8px;border-bottom:1px solid var(--line)}nav a{flex:none;min-height:44px;padding:10px 12px;border-radius:10px;text-decoration:none}nav a[aria-current]{background:var(--go);color:var(--on)}
+nav{display:flex;justify-content:space-between;overflow-x:auto;margin:14px -8px 0;padding:0 0 8px;border-bottom:1px solid var(--line)}nav a{flex:none;min-height:44px;padding:11px 9px;border-radius:10px;text-decoration:none;font-size:15px}nav a[aria-current]{background:var(--go);color:var(--on)}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}.row{display:flex;gap:10px;margin-top:12px}.row form{flex:1}.wrap{flex-wrap:wrap}.wrap form{flex:1 1 40%}
 button,.open{display:block;width:100%;min-height:48px;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:center;text-decoration:none;margin-top:8px}
 .real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea,input{width:100%;font:16px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}video{width:100%;max-height:70vh;border-radius:10px;background:#17171a;margin-top:8px}summary{min-height:40px;padding:8px 0;color:var(--dim)}
@@ -2981,8 +3134,8 @@ function act(engine, fields, now) {
 function pageHandler(engine, { token, port, wake = () => {
 }, now = () => Date.now() }) {
   const allowedHosts = /* @__PURE__ */ new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
-  const send = (response, status, body, headers = {}) => {
-    response.writeHead(status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", ...headers });
+  const send = (response, status, body, headers2 = {}) => {
+    response.writeHead(status, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", ...headers2 });
     response.end(body);
   };
   const show = (response, view, extra) => {
@@ -3017,11 +3170,12 @@ function pageHandler(engine, { token, port, wake = () => {
 }
 
 // src/public-desk.mjs
-import crypto6 from "node:crypto";
+import crypto7 from "node:crypto";
 import fs5 from "node:fs";
 import path5 from "node:path";
 
 // src/engine-mcp.mjs
+import crypto6 from "node:crypto";
 var VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 var text = (description, extra = {}) => ({ type: "string", description, ...extra });
 var tool = (name, title, description, properties, required, run, own = false) => ({ name, title, description, own, run, inputSchema: { type: "object", properties, required, additionalProperties: false }, annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: own } });
@@ -3037,7 +3191,15 @@ var TOOLS = [
   tool("company_record", "Company or buyer record", "What a company won, which public buyers it works for and who else wins the same work. Only awards that this engine has seen.", { name: text("Company or public buyer", { minLength: 2, maxLength: 150 }) }, ["name"], (engine, { name }) => profile(engine.graph, name) ?? { found: false, similar_names: searchNames(engine.graph, name, 10).map((item) => item.name), record: graphSummary(engine.graph) }),
   tool("check_website", "Check a website", "Read up to four public pages of one website and report broken contact paths and small problems with fixes. Sends nothing. One look only, so confirm a problem before you act on it.", { website: text("Web address", { maxLength: 300 }) }, ["website"], (engine, { website }, now, { check }) => check(website), true)
 ];
-async function answerAgent(engine, body, { visitor = false, now = Date.now(), check = null } = {}) {
+var hashOf = (key) => crypto6.createHash("sha256").update(String(key)).digest("hex");
+function makeKey(engine, name, calls) {
+  if (!String(name ?? "").trim() || !Number.isInteger(calls) || calls < 1 || calls > 1e6) throw new Error('Write a name and a number of calls, such as: key "Acme" 1000');
+  const key = `ube_${crypto6.randomBytes(24).toString("base64url")}`;
+  engine.state.keys[hashOf(key)] = { name: String(name).trim().slice(0, 80), left: calls, used: 0, made: Date.now() };
+  engine.save();
+  return key;
+}
+async function answerAgent(engine, body, { visitor = false, key = null, now = Date.now(), check = null } = {}) {
   const fail = (id2, code, message2) => ({ jsonrpc: "2.0", id: id2 ?? null, error: { code, message: message2 } });
   let message;
   try {
@@ -3057,12 +3219,28 @@ async function answerAgent(engine, body, { visitor = false, now = Date.now(), ch
   if (!found) return fail(id, -32602, "Unknown tool");
   const input = params.arguments ?? {};
   const shape = found.inputSchema;
-  const wrong = typeof input !== "object" || Array.isArray(input) ? "Arguments must be an object" : Object.keys(input).find((key) => !Object.hasOwn(shape.properties, key)) ? "Unknown argument" : shape.required.find((key) => input[key] === void 0) ? `Missing: ${shape.required.join(", ")}` : Object.entries(input).some(([key, value]) => {
-    const rule = shape.properties[key];
+  const wrong = typeof input !== "object" || Array.isArray(input) ? "Arguments must be an object" : Object.keys(input).find((key2) => !Object.hasOwn(shape.properties, key2)) ? "Unknown argument" : shape.required.find((key2) => input[key2] === void 0) ? `Missing: ${shape.required.join(", ")}` : Object.entries(input).some(([key2, value]) => {
+    const rule = shape.properties[key2];
     return typeof value !== "string" || value.length > (rule.maxLength ?? 500) || value.length < (rule.minLength ?? 0) || rule.pattern && !new RegExp(rule.pattern).test(value);
   }) ? "An argument has the wrong form" : null;
   const result = (value, isError = false) => ({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value, null, 1) }], isError } });
   if (wrong) return result(wrong, true);
+  if (visitor && key) {
+    const paid = Object.hasOwn(engine.state.keys, hashOf(key)) ? engine.state.keys[hashOf(key)] : null;
+    if (!paid) return result("This key is not known.", true);
+    if (paid.left < 1) return result("This key has no calls left.", true);
+    paid.left -= 1;
+    paid.used += 1;
+    engine.save();
+    try {
+      return result(await found.run(engine, input, now, { check }));
+    } catch (error) {
+      paid.left += 1;
+      paid.used -= 1;
+      engine.save();
+      return result(String(error?.message ?? error).slice(0, 300), true);
+    }
+  }
   if (visitor) {
     const day = new Date(now).toISOString().slice(0, 10);
     const used = engine.state.toolUse ?? {};
@@ -3123,7 +3301,7 @@ function publicHandler(engine, { alert = () => {
   let minute = 0;
   let count2 = 0;
   return async (request, response) => {
-    const nonce = crypto6.randomBytes(16).toString("base64url");
+    const nonce = crypto7.randomBytes(16).toString("base64url");
     const send = (status, body, type = "text/html; charset=utf-8", extra = {}) => {
       response.writeHead(status, { "content-type": type, "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "content-security-policy": `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`, ...extra });
       response.end(request.method === "HEAD" ? void 0 : body);
@@ -3195,7 +3373,7 @@ function publicHandler(engine, { alert = () => {
         if (request.method !== "POST") return text2(405, "Not allowed");
         const body = await read(2e4);
         if (body === null) return text2(413, "Too long");
-        const answer = await answerAgent(engine, body, { visitor: true, now: now() });
+        const answer = await answerAgent(engine, body, { visitor: true, key: /^Bearer (ube_[\w-]{20,60})$/.exec(request.headers.authorization ?? "")?.[1] ?? null, now: now() });
         return answer ? send(200, JSON.stringify(answer), "application/json") : send(202, "");
       }
       return text2(404, "Not found");
@@ -3203,6 +3381,82 @@ function publicHandler(engine, { alert = () => {
       return response.headersSent ? response.destroy() : text2(500, "Something went wrong");
     }
   };
+}
+
+// src/dataset-export.mjs
+import crypto8 from "node:crypto";
+import fs6 from "node:fs";
+import path6 from "node:path";
+var COLUMNS = Object.freeze([
+  ["notice", "TED notice number, the key together with winner_position"],
+  ["published", "Day of publication"],
+  ["type", "Contract type, 8-digit CPV number"],
+  ["country", "Country of the buyer, ISO 3166 alpha-3"],
+  ["buyer", "Public buyer as published"],
+  ["buyer_key", "Buyer name without capitals, accents and dots"],
+  ["winner_position", "Place in the list of winners, from 1"],
+  ["winner", "Winner as published"],
+  ["winner_key", "Winner name without capitals, accents and dots. Not a company number."],
+  ["bids", "Number of bids. Empty when the notice gives none or several"],
+  ["value", "Contract value. Empty when the notice gives none or several"],
+  ["currency", "Currency of the value"],
+  ["ends", "First day on which a part of the contract ends"],
+  ["title", "Title"],
+  ["source", "Address of the official notice"]
+]);
+function rowsOf(graph) {
+  return Object.values(graph.awards).sort((a, b) => a.day.localeCompare(b.day) || a.number.localeCompare(b.number)).flatMap((award) => award.winners.map((winner, index) => ({ notice: award.number, published: award.day, type: award.type, country: award.country, buyer: award.buyer, buyer_key: companyKey(award.buyer), winner_position: index + 1, winner, winner_key: companyKey(winner), bids: award.bids, value: award.value ?? null, currency: award.currency ?? null, ends: award.ends, title: award.title, source: `https://ted.europa.eu/en/notice/-/detail/${award.number}` })));
+}
+function cell(value) {
+  if (value === null || value === void 0) return "";
+  const text2 = typeof value === "string" && /^[=+\-@\t\r]/.test(value) ? `'${value}` : String(value);
+  return /[",\n\r]/.test(text2) ? `"${text2.replace(/"/g, '""')}"` : text2;
+}
+function checkRows(rows) {
+  const wrong = [];
+  const keys = /* @__PURE__ */ new Set();
+  for (const row of rows) {
+    const key = `${row.notice}/${row.winner_position}`;
+    if (keys.has(key)) wrong.push(`${key} appears twice`);
+    keys.add(key);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(row.published)) wrong.push(`${key} has no day`);
+    if (!row.winner_key || !row.buyer_key) wrong.push(`${key} has no name`);
+    if (row.bids !== null && !(Number.isInteger(row.bids) && row.bids > 0)) wrong.push(`${key} has a wrong number of bids`);
+    if (row.value === null !== (row.currency === null)) wrong.push(`${key} has a value without a currency`);
+  }
+  return wrong;
+}
+function exportDataset(engine, folder, now = Date.now()) {
+  const all = rowsOf(engine.graph);
+  const left = all.filter((row) => !row.buyer_key || !row.winner_key || !/^\d{4}-\d{2}-\d{2}$/.test(row.published)).length;
+  const rows = all.filter((row) => row.buyer_key && row.winner_key && /^\d{4}-\d{2}-\d{2}$/.test(row.published)).map((row) => row.value === null || row.currency === null ? { ...row, value: null, currency: null } : row);
+  if (!rows.length) throw new Error("There is no contract data yet. Run the engine once first.");
+  const wrong = checkRows(rows);
+  if (wrong.length) throw new Error(`The data has mistakes: ${wrong.slice(0, 3).join("; ")}`);
+  fs6.mkdirSync(folder, { recursive: true });
+  const names = COLUMNS.map(([name]) => name);
+  const files = { "awards.csv": `${names.join(",")}
+${rows.map((row) => names.map((name) => cell(row[name])).join(",")).join("\n")}
+`, "awards.jsonl": `${rows.map((row) => JSON.stringify(row)).join("\n")}
+` };
+  const filled = (name) => Math.round(rows.filter((row) => row[name] !== null && row[name] !== "").length / rows.length * 100);
+  const facts = {
+    made: new Date(now).toISOString(),
+    rows: rows.length,
+    notices: new Set(rows.map((row) => row.notice)).size,
+    left_out: left,
+    from: rows[0].published,
+    to: rows.at(-1).published,
+    countries: [...new Set(rows.map((row) => row.country))].sort(),
+    filled_percent: { bids: filled("bids"), value: filled("value"), ends: filled("ends") },
+    columns: Object.fromEntries(COLUMNS),
+    files: Object.fromEntries(Object.entries(files).map(([name, text2]) => [name, { bytes: Buffer.byteLength(text2), sha256: crypto8.createHash("sha256").update(text2).digest("hex") }])),
+    limits: ["Not every contract in Europe: only the types and countries that this engine asked for.", "Company names are cleaned but not matched to company numbers.", "A notice can be corrected later by its buyer."],
+    source: "TED, Tenders Electronic Daily, \xA9 European Union. Reuse is allowed. The European Union does not endorse this file."
+  };
+  for (const [name, text2] of Object.entries({ ...files, "about.json": `${JSON.stringify(facts, null, 1)}
+` })) fs6.writeFileSync(path6.join(folder, name), text2, { mode: 384 });
+  return facts;
 }
 
 // scripts/phone-engine.mjs
@@ -3215,7 +3469,7 @@ var option = (name) => {
   const at = args.indexOf(name);
   return at >= 0 ? args[at + 1] : null;
 };
-var dir = path6.resolve(option("--folder") ?? process.env.UBERBOND_ENGINE_DIR ?? path6.join(os3.homedir(), "uberbond-engine"));
+var dir = path7.resolve(option("--folder") ?? process.env.UBERBOND_ENGINE_DIR ?? path7.join(os3.homedir(), "uberbond-engine"));
 var online = () => dns4.lookup("www.openstreetmap.org").then(() => true, () => false);
 var phone = (tool2, ...values) => new Promise((resolve) => {
   const child = spawn3(tool2, values, { stdio: "ignore" });
@@ -3226,7 +3480,7 @@ var notify = (id, title, text2) => phone("termux-notification", "--id", id, "--t
 var say = (text2) => console.log(`${(/* @__PURE__ */ new Date()).toLocaleTimeString("en-GB")}  ${text2}`);
 var many = (count2, word) => count2 ? `${count2} ${word}${count2 > 1 ? "s" : ""}` : null;
 function lock() {
-  const file = path6.join(dir, "running.pid");
+  const file = path7.join(dir, "running.pid");
   const alive = (pid) => {
     try {
       process.kill(pid, 0);
@@ -3235,14 +3489,14 @@ function lock() {
       return error.code === "EPERM";
     }
   };
-  if (fs6.existsSync(file)) {
-    const pid = Number(fs6.readFileSync(file, "utf8"));
+  if (fs7.existsSync(file)) {
+    const pid = Number(fs7.readFileSync(file, "utf8"));
     if (pid && pid !== process.pid && alive(pid)) throw new Error(`The engine is already running (process ${pid}).`);
-    fs6.rmSync(file, { force: true });
+    fs7.rmSync(file, { force: true });
   }
-  fs6.writeFileSync(file, String(process.pid), { flag: "wx" });
+  fs7.writeFileSync(file, String(process.pid), { flag: "wx" });
   process.on("exit", () => {
-    fs6.rmSync(file, { force: true });
+    fs7.rmSync(file, { force: true });
   });
 }
 var listen = (handler, port) => new Promise((resolve, reject) => {
@@ -3283,7 +3537,7 @@ async function publicAddress(engine) {
   return tunnel;
 }
 async function main() {
-  if (!["start", "share", "once", "check", "status", "mcp"].includes(command)) {
+  if (!["start", "share", "once", "check", "status", "export", "key", "mcp"].includes(command)) {
     console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.
 
   start          keep working and show the page
@@ -3291,6 +3545,8 @@ async function main() {
   once           one round
   check WEBSITE  look at one website
   status         the numbers
+  export         the contract data as files
+  key NAME CALLS a key for an agent that paid
   mcp            a tool for an AI agent
 
 Private folder: ${dir}
@@ -3316,7 +3572,20 @@ Open contracts ${view.tenders.length}, ending soon ${view.renewals.length}.
 Messages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
     return;
   }
+  if (command === "export") {
+    const folder = path7.join(dir, "export");
+    const facts = exportDataset(engine, folder);
+    console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.
+Files: ${folder}`);
+    return;
+  }
   lock();
+  if (command === "key") {
+    const [, name, calls] = args.filter((arg) => !arg.startsWith("--"));
+    console.log(`Give this key to ${name}. I show it only now:
+${makeKey(engine, name, Number(calls))}`);
+    return;
+  }
   let stopping = false;
   const round = async () => {
     const result = await runRound(engine, { online, stopped: () => stopping });
@@ -3334,7 +3603,7 @@ Messages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
   let wake = () => {
   };
   let again = false;
-  const servers = [await listen(pageHandler(engine, { token: crypto7.randomBytes(24).toString("hex"), port: PORT, wake: () => {
+  const servers = [await listen(pageHandler(engine, { token: crypto9.randomBytes(24).toString("hex"), port: PORT, wake: () => {
     again = true;
     wake();
   } }), PORT)];

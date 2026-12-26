@@ -29,6 +29,8 @@ import { addAwards } from './contract-graph.mjs';
 import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from './contact-paths.mjs';
 import { forgetOldRequests } from './buyer-desk.mjs';
 import { PROBLEM_FIX } from './proof-pages.mjs';
+import { orphanScore, scanPlugins } from './orphan-radar.mjs';
+import { studyGaps } from './market-gaps.mjs';
 import { recordLook, snapshot, watchDue } from './site-watch.mjs';
 
 export const PHONE_ENGINE_VERSION = 'uberbond.phone-engine.v1';
@@ -47,7 +49,7 @@ export const AREAS = Object.freeze({
 });
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
-  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true,
+  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true, plugins: true, markets: true,
   messagesPerDay: 10, contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
 });
 
@@ -81,7 +83,7 @@ function saveJson(file, value) {
   fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
   fs.renameSync(temporary, file);
 }
-const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {} });
+const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
 
 export function openEngine(dir) {
   assertPrivateFolder(dir);
@@ -230,7 +232,7 @@ export function readWatchList(engine) {
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: '' };
   const tools = { probe, mail, dead, film, now };
@@ -276,6 +278,22 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     const fixes = seen.readable ? [...seen.fixes, ...await mail(item.host)] : [];
     const changed = recordLook(item, snapshot({ ...seen, problems: seen.findings ?? [], fixes }), now(), plainProblem);
     if (changed.length) result.watched.push({ host: item.host, changes: changed });
+    engine.save();
+  }
+  // One page of the plugin list in each round, and the whole list again after a month.
+  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1000) {
+    state.pluginsAskedAt = now();
+    try {
+      const found = await plugins({ page: state.pluginPage, now: now() });
+      for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? 'open' };
+      state.pluginPage += 1; if (found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; state.pluginsDoneAt = now(); }
+    } catch (error) { result.pluginError = String(error?.message ?? error).slice(0, 120); }
+    engine.save();
+  }
+  // Seven daily studies answer the question. After that once a week is enough.
+  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS) {
+    state.studiedAt = now();
+    try { state.studies = [...state.studies, await study({ now: now() })].slice(-60); } catch (error) { result.marketError = String(error?.message ?? error).slice(0, 120); }
     engine.save();
   }
   if (!config.websites) return finish(contracts || 'Nothing new right now.');
@@ -357,7 +375,7 @@ export function removeProof(engine, host) {
 }
 /** Hide a contract or a renewal. It stays known, so it does not come back. */
 export function hideTender(engine, number) {
-  const list = [engine.state.tenders, engine.state.renewals].find(item => Object.hasOwn(item, number)); if (!list) return false;
+  const list = [engine.state.tenders, engine.state.renewals, engine.state.plugins].find(item => Object.hasOwn(item, number)); if (!list) return false;
   list[number].status = 'hidden'; engine.save();
   return true;
 }
@@ -384,7 +402,7 @@ export function overview(engine) {
     toJudge: problems.filter(site => site.verdict === null), real, notReal: problems.length - real.length - problems.filter(site => site.verdict === null).length,
     builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.fixable.length - a.fixable.length || b.sites - a.sites || a.host.localeCompare(b.host)),
     tenders: Object.values(engine.state.tenders).filter(tender => tender.status === 'open').sort((a, b) => a.deadline.localeCompare(b.deadline)),
-    renewals: Object.values(engine.state.renewals).filter(item => item.status === 'open').sort((a, b) => a.ends.localeCompare(b.ends)), watch: Object.values(engine.state.watch), requests: Object.values(engine.state.requests).sort((a, b) => b.at - a.at),
+    renewals: Object.values(engine.state.renewals).filter(item => item.status === 'open').sort((a, b) => a.ends.localeCompare(b.ends)), watch: Object.values(engine.state.watch), plugins: Object.values(engine.state.plugins).filter(item => item.status === 'open').sort((a, b) => orphanScore(b) - orphanScore(a)), requests: Object.values(engine.state.requests).sort((a, b) => b.at - a.at),
     alone: real.filter(site => !site.builder),
     decision: decide(seen.length, real.length, problems.some(site => site.verdict === null))
   };

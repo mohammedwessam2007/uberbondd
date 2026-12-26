@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (999 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1003 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -14,10 +14,11 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `MAILBOX_AUTHENTICATION_STATUSES` | const | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `mailFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `MAILHUB_CONTROL_PLANE_POLICY_VERSION` | const | [`src/mailhub-control-plane.mjs`](../../../src/mailhub-control-plane.mjs) | DNS, domains and fleet |
-| `mailLink` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `mailLink` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `maintainEpistemicImmuneMemory` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `maintainMoonshotSeedVault` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `makeFinding` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
+| `makeKey` | function | [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs) | Claude, ChatGPT and assistant integrations |
 | `makePeerMessage` | function | [`src/chat-peer-envelope.mjs`](../../../src/chat-peer-envelope.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `MAP_AGAIN_AFTER_MS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `mapClaim` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
@@ -26,7 +27,7 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `mapIncentiveFractures` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `mapRedundancy` | function | [`src/anti-fragility-map.mjs`](../../../src/anti-fragility-map.mjs) | Sovereign Cognitive Continuum |
 | `mapValueChainPhases` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
-| `markAnswer` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `markAnswer` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `markCognitionDispatched` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |
 | `markCognitionDispatched` | function | [`src/cognition-ledger.mjs`](../../../src/cognition-ledger.mjs) | Cognition ledger and economics |
 | `MARKET_CAPABILITY_REGISTRY` | const | [`src/overnight/control/market-capability-registry.mjs`](../../../src/overnight/control/market-capability-registry.mjs) | Night Shift, Nightfall and overnight lanes |
@@ -37,7 +38,7 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `marketEscape` | function | [`src/revenue-reliability.mjs`](../../../src/revenue-reliability.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `markLeadNotified` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `markPaperDecision` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
-| `markSent` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `markSent` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `markSequenceStepSent` | function | [`src/outreach-workbench.mjs`](../../../src/outreach-workbench.mjs) | Outreach (umbrella) |
 | `maskNegatedEmotions` | function | [`src/ubermind-meaning.mjs`](../../../src/ubermind-meaning.mjs) | UberMind |
 | `matchCanonicalConcepts` | function | [`src/founder-directive-reconciler.mjs`](../../../src/founder-directive-reconciler.mjs) | Readiness, reachability and coverage audits |
@@ -572,6 +573,8 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `ORGAN_CALLABILITY_INVENTORY_VERSION` | const | [`src/organ-callability-inventory.mjs`](../../../src/organ-callability-inventory.mjs) | Readiness, reachability and coverage audits |
 | `ORGANISM_METABOLISM_VERSION` | const | [`src/organism-metabolism.mjs`](../../../src/organism-metabolism.mjs) | Economic reliability and wealth engines |
 | `originalBlock` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
+| `orphanMessage` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
+| `orphanScore` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `osteogenesisForPossibility` | function | [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) | Personal Civilization Engine |
 | `OTHER_MIND_BASIS` | const | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
 | `OUTBOUND_AUTHORIZATION_PACKAGE_MISSING` | const | [`src/outbound-send-authorization.mjs`](../../../src/outbound-send-authorization.mjs) | Outreach (umbrella) |
@@ -636,7 +639,7 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `PAGE_AUDIT_TYPE` | const | [`src/operator-escalation-transport.mjs`](../../../src/operator-escalation-transport.mjs) | Kilimanjaro and founder absence |
 | `pageFacts` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `pageFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
-| `pageHandler` | function | [`src/phone-page.mjs`](../../../src/phone-page.mjs) |  |
+| `pageHandler` | function | [`src/phone-page.mjs`](../../../src/phone-page.mjs) | Phone engine |
 | `PAID_REVENUE_OFFER_IDS` | const | [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs) | Inquiry-path audits and verified defects |
 | `paperSummary` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
 | `PARAMETERIZED_MULTIPLICITY_DEPTH_V10_VERSION` | const | [`src/parameterized-multiplicity-depth-v10.mjs`](../../../src/parameterized-multiplicity-depth-v10.mjs) | Omega private-evidence lab and canaries |
@@ -904,6 +907,7 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `PRIVATE_RECORD_KINDS` | const | [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs) | Personal Civilization Engine |
 | `PRIVATE_STATE_SCHEMA` | const | [`src/personal-civilization-private-operator.mjs`](../../../src/personal-civilization-private-operator.mjs) | Personal Civilization Engine |
 | `privateDestinationAllowed` | function | [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs) | Personal Civilization Engine |
+| `privateParts` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `privateRecordId` | function | [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs) | Personal Civilization Engine |
 | `PROBE_SURFACE` | const | [`src/nullstar-out-of-pattern-probes.mjs`](../../../src/nullstar-out-of-pattern-probes.mjs) | NULLSTAR Omega |
 | `PROBE_USER_AGENT` | const | [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs) | Inquiry-path audits and verified defects |
@@ -1004,7 +1008,7 @@ Alphabetical lookup: exported name → defining module (999 entries). Use it to 
 | `publicCronResult` | function | [`src/agent-mesh-cron-boundary.mjs`](../../../src/agent-mesh-cron-boundary.mjs) | Agent mesh and autonomy loop |
 | `publicDns` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `publicEvidenceCacheSchemaSql` | function | [`src/cost-aware-public-evidence-tier.mjs`](../../../src/cost-aware-public-evidence-tier.mjs) | Prospecting and lead generation |
-| `publicHandler` | function | [`src/public-desk.mjs`](../../../src/public-desk.mjs) |  |
+| `publicHandler` | function | [`src/public-desk.mjs`](../../../src/public-desk.mjs) | Phone engine |
 | `publicHttpsUrl` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
 | `PURPOSE_RULES` | const | [`src/free-first-outreach-router.mjs`](../../../src/free-first-outreach-router.mjs) | Outreach (umbrella) |
 | `putExactResponse` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |

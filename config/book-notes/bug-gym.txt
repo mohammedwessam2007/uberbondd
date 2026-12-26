@@ -1,0 +1,16 @@
+# src/bug-gym.mjs
+> Judges old bug fixes and writes the good ones as practice tasks for AI agents.
+LIMITS: The largest task and the longest test run.
+readHistory: Picks commits with one or two code files and a test out of the git log.
+closure: Follows the imports, so that a task holds every file it needs and no other.
+privateParts: Finds keys and email addresses that must not be sold.
+runTests: Runs the tests alone, without internet when the computer allows it, and returns each result.
+judge: Puts one fix through every check and gives the task or the reason for a no.
+VERIFIER: The small program inside a task that gives the reward.
+instruction: The text that the agent reads.
+writeTask: Writes one task folder.
+auditTask: Checks a written folder the way a buyer would, with four attempts to fool it.
+# scripts/bug-gym.mjs
+> The command: reads the history, runs several judges at once and prints how many tasks passed and why others did not.
+# tests/bug-gym.test.mjs
+> Proves that a good fix becomes a task and that seven kinds of bad ones are refused.

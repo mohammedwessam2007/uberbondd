@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1190 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1194 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -23,10 +23,10 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 96
 - [Outreach and distribution](#outreach-and-distribution) — 104
 - [Commerce, payments and economics](#commerce-payments-and-economics) — 99
-- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 41
+- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 42
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 22
+- [Core and uncategorised](#core-and-uncategorised) — 25
 
 ## North Star and life systems
 
@@ -1101,6 +1101,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`egypt-corporate-role-scope.mjs`](../../src/egypt-corporate-role-scope.mjs) — Evaluates whether a contact falls in a narrow Egypt corporate-role scope using address classifiers and source verification; not a territorial exemption nor send authority. · **Use:** Eligibility scoping for Egypt contacts _(tested; imported by 2)_
 - [`event-horizon-cognitive-adapter.mjs`](../../src/event-horizon-cognitive-adapter.mjs) — Converts an Event Horizon doctor result into a cognitive bus event. · **Use:** Publish Event Horizon status to the cognitive bus _(tested; imported by 1)_
 - [`event-horizon.mjs`](../../src/event-horizon.mjs) — Scores and validates Event Horizon opportunity candidates, checking source host against URL and canonical opportunity identity to prevent double counting. · **Use:** Commercial-allocation tournament validation _(tested; imported by 2)_
+- [`market-gaps.mjs`](../../src/market-gaps.mjs) — Measures whether "risk-free" gaps on a prediction market are real. _(matched by name only; imported by 2)_
 - [`market-signal-registry.mjs`](../../src/market-signal-registry.mjs) — Bounded MarketSignal ingestion over the audit log from adapter-supplied candidates; no network I/O. · **Use:** Ingest market signals into Prometheus _(tested; imported by 2)_
 - [`market-signal.mjs`](../../src/market-signal.mjs) — Source-neutral market signal schema with evidence classes, verification states, payload digest, dedupe and staleness. · **Use:** Universal shape for world observations _(tested; imported by 4)_
 - [`opportunity-factory.mjs`](../../src/opportunity-factory.mjs) — Normalizes opportunities and profiles, scores fit, evaluates, compiles opportunity packets and canary prospect drafts and tracks funnel states; EMAIL opportunities need exact recipients. · **Use:** Evaluate submit-style opportunities into packets _(tested; imported by 1)_
@@ -1110,7 +1111,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`overpass-throttle.mjs`](../../src/overpass-throttle.mjs) — Throttled fetch policy for the Overpass API with test reset. · **Use:** Rate-limit map discovery calls _(tested; imported by 1)_
 - [`prometheus-control-tower.mjs`](../../src/prometheus-control-tower.mjs) — Read-and-summarize morning report over command center, audits, payment truth, learning and capability records; reports UNKNOWN for missing sources · **Use:** founder-facing daily control tower _(tested; imported by 2)_
 - [`prometheus-economic-spine.mjs`](../../src/prometheus-economic-spine.mjs) — Composes signal -> business genome -> opportunity score -> offer packet -> dry-run experiment; local-only receipt via audit writer · **Use:** prepare opportunity experiments without side effects _(tested; imported by 1)_
-- [`public-desk.mjs`](../../src/public-desk.mjs) — The small public website on the phone. It knows only the pages meant for _(imported by 1)_
+- [`public-desk.mjs`](../../src/public-desk.mjs) — The small public website on the phone. It knows only the pages meant for _(matched by name only; imported by 1)_
 - [`public-research-adapter-mesh.mjs`](../../src/public-research-adapter-mesh.mjs) — Searches across public research adapters individually or as a mesh with zero effects · **Use:** public web/world research queries _(no static importers)_
 - [`public-signal-harvester.mjs`](../../src/public-signal-harvester.mjs) — Plans X listening, extracts links, normalizes and dedupes public posts and turns them into Gamechanger observations · **Use:** harvest public social signals for frontier sensing _(tested; imported by 1)_
 - [`quant-backtest.mjs`](../../src/quant-backtest.mjs) — Backtest engine with no lookahead, explicit costs, walk-forward selection, deflated Sharpe and sealed holdout · **Use:** kill false trading edges in the research lab _(imported by 2)_
@@ -1251,20 +1252,23 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`apify-ppe-billing.mjs`](../../src/apify-ppe-billing.mjs) — Adapter from Apify pay-per-event charging to the sale's charge contract _(matched by name only; no static importers)_
 - [`apify-store-observatory.mjs`](../../src/apify-store-observatory.mjs) — Apify Store breakage observatory (experiment X2, pre-registered in _(matched by name only; tested; imported by 1)_
 - [`auditor-change-hindcast.mjs`](../../src/auditor-change-hindcast.mjs) — Successor S1: can public FAC fields predict an auditor change a year ahead? _(matched by name only; tested; imported by 1)_
+- [`bug-gym.mjs`](../../src/bug-gym.mjs) — Turns real bug fixes from a git history into practice tasks for AI agents. _(matched by name only; tested; imported by 1)_
 - [`charge-reservations.mjs`](../../src/charge-reservations.mjs) — Charge reservations: the guard behind "never charge the same buyer, finding _(matched by name only; imported by 2)_
 - [`src/commercialization/swarm-admission-gate.mjs`](../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(matched by name only; tested; no static importers)_
+- [`dataset-export.mjs`](../../src/dataset-export.mjs) — Turns the public contract data into files that a data buyer can test: who won _(matched by name only; imported by 1)_
 - [`declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(matched by name only; tested; imported by 2)_
 - [`engine-mcp.mjs`](../../src/engine-mcp.mjs) — Lets another AI agent use the engine as a tool, over the Model Context _(matched by name only; imported by 2)_
-- [`leak-video.mjs`](../../src/leak-video.mjs) — Turns one visit into a short film: a title, what happened, and the fix. _(imported by 1)_
-- [`message-desk.mjs`](../../src/message-desk.mjs) — Keeps order in the messages a person sends: who was written to, who answered, _(imported by 2)_
+- [`leak-video.mjs`](../../src/leak-video.mjs) — Turns one visit into a short film: a title, what happened, and the fix. _(matched by name only; imported by 1)_
+- [`message-desk.mjs`](../../src/message-desk.mjs) — Keeps order in the messages a person sends: who was written to, who answered, _(matched by name only; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
+- [`orphan-radar.mjs`](../../src/orphan-radar.mjs) — Finds WordPress plugins that many websites use and nobody looks after. _(matched by name only; imported by 2)_
 - [`phone-browser.mjs`](../../src/phone-browser.mjs) — Opens a website the way a customer's phone does, and films it. _(matched by name only; imported by 1)_
-- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 3)_
-- [`phone-page.mjs`](../../src/phone-page.mjs) — The private page of the engine. Only this phone can open it. _(imported by 1)_
+- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 4)_
+- [`phone-page.mjs`](../../src/phone-page.mjs) — The private page of the engine. Only this phone can open it. _(matched by name only; imported by 1)_
 - [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
 - [`site-fixes.mjs`](../../src/site-fixes.mjs) — Small facts about a website that anyone can see, each with a ready fix. _(matched by name only; imported by 2)_
-- [`site-watch.mjs`](../../src/site-watch.mjs) — Watches the websites of paying clients and says what changed. _(imported by 2)_
-- [`tender-engine.mjs`](../../src/tender-engine.mjs) — The tender engine: open public contracts, matched to companies that won the _(matched by name only; imported by 5)_
+- [`site-watch.mjs`](../../src/site-watch.mjs) — Watches the websites of paying clients and says what changed. _(matched by name only; imported by 2)_
+- [`tender-engine.mjs`](../../src/tender-engine.mjs) — The tender engine: open public contracts, matched to companies that won the _(matched by name only; imported by 6)_
 - [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(matched by name only; tested; imported by 2)_
 - [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_
 - [`verified-inquiry-report.mjs`](../../src/verified-inquiry-report.mjs) — Deterministic buyer-facing renderer. Source evidence is data, not instructions. _(matched by name only; imported by 1)_

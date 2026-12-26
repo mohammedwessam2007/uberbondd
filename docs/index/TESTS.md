@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1456 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1457 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 46
+- [Core and uncategorised](#core-and-uncategorised) — 47
 
 ## North Star and life systems
 
@@ -1496,6 +1496,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`apify-breakage-observatory.test.mjs`](../../tests/apify-breakage-observatory.test.mjs) — 6 tests — e.g. "fail share counts FAILED and TIMED-OUT but not user ABORTED runs" _(matched by name only)_
 - [`apify-store-observatory.test.mjs`](../../tests/apify-store-observatory.test.mjs) — Apify Store observatory: the analysis is pure; the harvest is read-only and stops on rate limits. _(matched by name only)_
 - [`auditor-change-hindcast.test.mjs`](../../tests/auditor-change-hindcast.test.mjs) — 3 tests — e.g. "rows need four years of valid EINs; tenure and outcome come from EIN sequences" _(matched by name only)_
+- [`bug-gym.test.mjs`](../../tests/bug-gym.test.mjs) — The task factory: only fixes that prove themselves become tasks. _(matched by name only)_
 - [`c03-transfer-voi.test.mjs`](../../tests/c03-transfer-voi.test.mjs) — Tests cross-domain-transfer-evaluator, value-of-information-governor (14 tests — e.g. "matched-budget multi-domain gains support transfer feasibility but not generality")
 - [`c13-c21-real-integration.test.mjs`](../../tests/c13-c21-real-integration.test.mjs) — Tests compound-intelligence-evaluation, system-level-asi-evidence (2 tests — e.g. "real C13 return authenticates directly in C21 under exact identity")
 - [`client-identity-trust.test.mjs`](../../tests/client-identity-trust.test.mjs) — Tests rate-limit client identity ignores spoofed X-Forwarded-For unless TRUST_PROXY_HOPS declares proxies. · **Use:** Prevent rate-limit bypass on public intake

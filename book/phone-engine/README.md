@@ -2,7 +2,7 @@
 
 A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 
-**State:** finish it. The contract half works on real data. The website half was tested on made-up websites only. It has never run on the phone.
+**State:** finish it. Contracts, plugins and market prices work on real data. The website part read and filmed three public websites, but has not found a real broken business yet. It has never run on the phone.
 
 ## The idea
 
@@ -12,7 +12,9 @@ Cold email is not an advantage any more, because everyone has the same robots. A
 
 **Contracts.** Once a day it asks the official European tender service for open public contracts with bids in English. For each new one it asks who won the same kind of contract in that country in the last three years. Those companies know how to bid. It writes a message for each, and a task that Claude can continue with the real documents.
 
-**Websites.** Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself. Next to that it keeps a sheet of small problems, such as a missing mail record, each with the exact fix.
+**Websites.** Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself. Then it films the problem on a phone-size screen and makes a proof page. Next to that it keeps a sheet of small problems, such as a missing mail record, each with the exact fix.
+
+**What follows.** It remembers every message, stops at ten a day and respects a no. It looks at the websites of paying clients each day and writes their report. It collects people who want an offer and agreed to be contacted. It finds plugins with many users and nobody who looks after them. Other AI agents can use its contract data as a tool, free or with a paid key.
 
 It reuses the map search, the website checker and the rules of the agency scan. It needs no server, no account, no paid model and no money.
 
@@ -23,7 +25,14 @@ The guide for the phone is `apps/phone-engine/README.md`.
 
 ## What is true today
 
-On 26 December 2026 it found five real open contracts worth about 0.8 to 3 million euros, each with 12 earlier winners. The free map was busy each time it was asked, so no real business website was read. It used about 60 MB of memory on a computer. Not tested: a real phone, and whether anybody pays.
+Measured on 26 December 2026:
+
+- five open contracts worth about 0.8 to 3 million euros, each with 12 earlier winners, and five contracts that end soon;
+- 1,010 rows of contract data from 19 countries, ready as a file for a data buyer;
+- 104 neglected plugins on about 7.9 million websites, in a list of 1,417;
+- 350 possible baskets in 500 prediction-market events, and not one with a profit after fees.
+
+The free map was busy each time it was asked, so no real business website was judged. Not tested: a real phone, the public address, and whether anybody pays.
 
 ## What is left
 
@@ -33,11 +42,11 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 ## What is left to ship: Phone engine: finds buyers while the phone is in your pocket
 
-**Finished means:** One company pays for something the engine found: a bid draft, or the check of the websites it built.
+**Finished means:** One company pays for something the engine found: a bid draft, a website repair, or a client to watch.
 
-**Today:** The engine found five real open contracts and their earlier winners. The website half works on made-up pages; the free map was busy when it was tried. It has not run on your phone.
+**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.
 
-- [x] `n1` Build one engine for the phone that finds open contracts with their earlier winners, and broken websites with their builders. Done 2026-12-26: tests/phone-engine.test.mjs.
+- [x] `n1` Build one engine for the phone: contracts, websites with films and proof pages, messages, client watch, requests, plugins, and a tool for AI agents. Done 2026-12-26: tests/phone-engine.test.mjs.
 - [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
 - [ ] `n3` Leave it on for two days. Tap Real, Not real or Not for me, and pick the one contract that looks easiest. **Mohamed, about 20 min.**
 - [ ] `n4` Prepare the full checklist and a sample draft for that contract from its real documents.
@@ -48,40 +57,48 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 **Stop rule:** Websites: stop if fewer than 2 in 40 have a problem you marked real. Contracts: stop if none of the first 20 companies you write to wants to see the checklist.
 
-**Where the code is:** [`src/phone-engine.mjs`](../../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../../scripts/phone-engine.mjs), [`apps/phone-engine`](../../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../../tests/phone-engine.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
+**Where the code is:** [`src/phone-engine.mjs`](../../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../../scripts/phone-engine.mjs), [`apps/phone-engine`](../../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../../tests/phone-engine.test.mjs), [`phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
 
 ## What is in this chapter
 
-8 files: 6 code, 1 tests, 1 papers. Of 3 modules, 0 run in the server or worker, 3 run from a command and 0 are not started by anything yet.
+16 files: 14 code, 1 tests, 1 papers. Of 11 modules, 0 run in the server or worker, 11 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
-| [code-1.md](code-1.md) | every function explained | 2.8k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
+| [code-1.md](code-1.md) | every function explained | 4.4k |
 | [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 
-Of 50 functions and constants, 50 are explained in words.
+Of 86 functions and constants, 86 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [UberReply, replies and async closing](../reply-closing/README.md).
-- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md).
+- **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md).
+- **Used by:** [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Bug gym](../bug-gym/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md).
 
 ## Handles
 
 - **Commands:** `npm run phone:build`, `npm run phone:engine`.
 - **Settings it reads:** `HTTPS_PROXY`, `PATH`, `UBERBOND_BROWSER`, `UBERBOND_ENGINE_DIR`.
 - **Tables it touches:** `messages`.
-- **Outside services in its code:** `api.ted.europa.eu`, `cloudflare-dns.com`, `overpass.private.coffee`, `ted.europa.eu`, `www.openstreetmap.org`, `www.w3.org`.
+- **Outside services in its code:** `api.ted.europa.eu`, `api.wordpress.org`, `clob.polymarket.com`, `cloudflare-dns.com`, `gamma-api.polymarket.com`, `overpass.private.coffee`, `ted.europa.eu`, `wordpress.org`, `www.openstreetmap.org`, `www.w3.org`.
 
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 53313b9a3f34fa8bacb0f976689e03bd.
+- ○ **dataset-export.mjs** (code-1): Turns the public contract data into files that a data buyer can test: who won.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source e9637009fb9f271283c7b9d3fa2a8370.
+- ○ **leak-video.mjs** (code-1): Turns one visit into a short film: a title, what happened, and the fix.
+- ○ **market-gaps.mjs** (code-1): Measures whether "risk-free" gaps on a prediction market are real.
+- ○ **message-desk.mjs** (code-1): Keeps order in the messages a person sends: who was written to, who answered,.
+- ○ **orphan-radar.mjs** (code-1): Finds WordPress plugins that many websites use and nobody looks after.
 - ○ **phone-engine.mjs** (code-1): The phone engine: a distribution engine small enough to live on a phone.
+- ○ **phone-page.mjs** (code-1): The private page of the engine. Only this phone can open it.
+- ○ **public-desk.mjs** (code-1): The small public website on the phone. It knows only the pages meant for.
 - ○ **site-fixes.mjs** (code-1): Small facts about a website that anyone can see, each with a ready fix.
+- ○ **site-watch.mjs** (code-1): Watches the websites of paying clients and says what changed.
 - ○ **tender-engine.mjs** (code-1): The tender engine: open public contracts, matched to companies that won the.
 - ○ **build-phone-engine.mjs** (code-1): Packs the phone engine into one file that needs only Node.
 - ○ **phone-engine.mjs** (code-1): Runs the phone engine. On the phone this is one file: `node engine.mjs start`.

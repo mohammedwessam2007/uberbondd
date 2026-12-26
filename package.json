@@ -81,6 +81,7 @@
     "repo:depth": "node scripts/repository-depth.mjs",
     "shared-brain": "node scripts/shared-brain.mjs",
     "phone:engine": "node scripts/phone-engine.mjs",
+    "gym": "node scripts/bug-gym.mjs",
     "phone:build": "node scripts/build-phone-engine.mjs",
     "repo:find": "node scripts/repository-find.mjs",
     "brain:features": "node scripts/uberbond-feature-genome.mjs",

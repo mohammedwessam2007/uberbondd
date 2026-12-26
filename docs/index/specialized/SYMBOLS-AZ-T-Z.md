@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (743 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (745 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -541,6 +541,7 @@ Alphabetical lookup: exported name → defining module (743 entries). Use it to 
 | `VERIFIED_DEFECT_EVIDENCE_VERSION` | const | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
 | `VERIFIED_FINDING_EVENT` | const | [`src/apify-ppe-billing.mjs`](../../../src/apify-ppe-billing.mjs) | Revenue and payments (umbrella) |
 | `verifiedDefectAuditItems` | function | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
+| `VERIFIER` | const | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `VERIFIER_VERSION` | const | [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `verifierMayCertify` | function | [`src/verifier-trust.mjs`](../../../src/verifier-trust.mjs) | Consent, authority, proof and effect ledgers |
 | `verifyAbsorptionClaim` | function | [`src/frontier-absorption-proof.mjs`](../../../src/frontier-absorption-proof.mjs) | Frontier intelligence runtime |
@@ -685,8 +686,8 @@ Alphabetical lookup: exported name → defining module (743 entries). Use it to 
 | `WARMUP_ORCHESTRATOR_POLICY_VERSION` | const | [`src/warmup-orchestrator.mjs`](../../../src/warmup-orchestrator.mjs) | UberWarm and UberWarm2 |
 | `WARMUP_STATES` | const | [`src/warmup-orchestrator.mjs`](../../../src/warmup-orchestrator.mjs) | UberWarm and UberWarm2 |
 | `wasDispatchAttempted` | function | [`src/omnia-v9/integrations/external-effect-state-machine.mjs`](../../../src/omnia-v9/integrations/external-effect-state-machine.mjs) | OMNIA |
-| `watchDue` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
-| `watchReport` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `watchDue` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
+| `watchReport` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
 | `WEAK_MIND_BASIS` | const | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
 | `WEALTH_GRAMMAR` | const | [`src/universal-wealth-engine.mjs`](../../../src/universal-wealth-engine.mjs) | Economic reliability and wealth engines |
 | `WEB_CONTEXT_EXTRACTION_POLICY_VERSION` | const | [`src/web-context-extraction-contract.mjs`](../../../src/web-context-extraction-contract.mjs) | Prospecting and lead generation |
@@ -703,7 +704,7 @@ Alphabetical lookup: exported name → defining module (743 entries). Use it to 
 | `WESSAM_CONTINUITY_VERSION` | const | [`src/wessam-continuity.mjs`](../../../src/wessam-continuity.mjs) | Wessam Singularity |
 | `WESSAM_ROOT_IDENTITY` | const | [`src/wessam-continuity.mjs`](../../../src/wessam-continuity.mjs) | Wessam Singularity |
 | `WHOLE_BRAIN_COGNITIVE_ADAPTER_VERSION` | const | [`src/whole-brain-cognitive-adapters.mjs`](../../../src/whole-brain-cognitive-adapters.mjs) | Brain, Total Brain and Master Memory |
-| `whyNot` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `whyNot` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `WILL_EVENT_TYPES` | const | [`src/personal-civilization-capture.mjs`](../../../src/personal-civilization-capture.mjs) | Personal Civilization Engine |
 | `wilson` | function | [`src/revenue-reliability.mjs`](../../../src/revenue-reliability.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `wilsonLowerBound` | function | [`src/economic-route-calibration.mjs`](../../../src/economic-route-calibration.mjs) | Economic reliability and wealth engines |
@@ -738,6 +739,7 @@ Alphabetical lookup: exported name → defining module (743 entries). Use it to 
 | `writeNeuralHarvestState` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `writeOutreach100kRuntimeBundle` | function | [`src/outreach-100k-runtime-bundle.mjs`](../../../src/outreach-100k-runtime-bundle.mjs) | Outreach (umbrella) |
 | `writeRedactedAtlasJSON` | function | [`src/uberbond-atlas-stream-writer.mjs`](../../../src/uberbond-atlas-stream-writer.mjs) | Brain, Total Brain and Master Memory |
+| `writeTask` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `writeUberStaticDeployment` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
 | `xray` | function | [`src/revenue-constellation.mjs`](../../../src/revenue-constellation.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `xrayFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |

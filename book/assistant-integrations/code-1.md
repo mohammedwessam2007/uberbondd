@@ -22,11 +22,12 @@ Brings an exported ChatGPT history into the local memory store.
 
 Lets another AI agent use the engine as a tool, over the Model Context.
 
-_47 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+_61 lines · runs from a command · tested by phone-engine-desk.test.mjs_
 
-- `answerAgent(engine, body, { visitor, now, check })` (line 20): Answer one message. Returns null when the message needs no answer. _Gives back:_ jsonrpc, id, result.
-- `serveAgent(engine, { input, output, check })` (line 40): Talk over standard input and output, one JSON message on each line.
-- Inner helpers: `text`, `tool`, `open`.
+- `makeKey(engine, name, calls)` (line 22): Make a key for someone who paid for a number of calls. Only its fingerprint is saved. _Reason codes and errors:_ Write a name and a number of calls, such as: key.
+- `answerAgent(engine, body, { visitor, key, now, check })` (line 29): Answer one message. Returns null when the message needs no answer. _Gives back:_ jsonrpc, id, result.
+- `serveAgent(engine, { input, output, check })` (line 54): Talk over standard input and output, one JSON message on each line.
+- Inner helpers: `text`, `tool`, `open`, `hashOf`.
 
 ## [`scripts/uberbond-mcp.mjs`](../../scripts/uberbond-mcp.mjs)
 

@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1041 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1047 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -78,6 +78,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `readExactResponse` | function | [`src/cognition-ledger.mjs`](../../../src/cognition-ledger.mjs) | Cognition ledger and economics |
 | `readExtensions` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `readGithubRelayTask` | function | [`src/github-relay.mjs`](../../../src/github-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
+| `readHistory` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `READINESS_REACHABILITY_CONSERVATION_VERSION` | const | [`src/readiness-reachability-conservation.mjs`](../../../src/readiness-reachability-conservation.mjs) | Readiness, reachability and coverage audits |
 | `readIngressHealth` | function | [`src/uberwarm-ingress-fence.mjs`](../../../src/uberwarm-ingress-fence.mjs) | UberWarm and UberWarm2 |
 | `readJevCalibrationSummary` | function | [`src/jev-calibration-vault.mjs`](../../../src/jev-calibration-vault.mjs) | Jev and UberLit |
@@ -90,6 +91,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
 | `readPhoenixCapsule` | function | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
+| `readPlugin` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
 | `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `readTender` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
@@ -186,7 +188,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `recordGeneration` | function | [`src/nullstar-omega-generation.mjs`](../../../src/nullstar-omega-generation.mjs) | NULLSTAR Omega |
 | `recordHealthObservation` | function | [`src/ubercel-health-evidence.mjs`](../../../src/ubercel-health-evidence.mjs) | UberCel, UberCloud and UberOcean |
 | `recordJevCalibrationObservation` | function | [`src/jev-calibration-vault.mjs`](../../../src/jev-calibration-vault.mjs) | Jev and UberLit |
-| `recordLook` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `recordLook` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
 | `recordMailboxAuthentication` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `recordMailboxLinked` | function | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
 | `recordMailboxPause` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
@@ -299,7 +301,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `renderMillionWormholeCandidate` | function | [`src/million-wormhole-universe.mjs`](../../../src/million-wormhole-universe.mjs) | Million-branch ideation and Wormhole |
 | `renderMorning` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `renderOmega42AgentTreeHtml` | function | [`src/ubermind-omega42-agent-tree-console.mjs`](../../../src/ubermind-omega42-agent-tree-console.mjs) | UberMind |
-| `renderPage` | function | [`src/phone-page.mjs`](../../../src/phone-page.mjs) |  |
+| `renderPage` | function | [`src/phone-page.mjs`](../../../src/phone-page.mjs) | Phone engine |
 | `renderVault` | function | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
 | `renewalMessage` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `renewalQuery` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
@@ -468,6 +470,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `routeUberWarmNodePublicCapability` | const | [`src/uberwarm-node-public-router.mjs`](../../../src/uberwarm-node-public-router.mjs) | UberWarm and UberWarm2 |
 | `routeUpgradeDecision` | function | [`src/self-upgrade.mjs`](../../../src/self-upgrade.mjs) | Self-maintainer, constitution and recursive governance |
 | `routeWorkersByTargetAgent` | function | [`src/agent-model-routing-integration.mjs`](../../../src/agent-model-routing-integration.mjs) | OpenRouter and Open Model Universe |
+| `rowsOf` | function | [`src/dataset-export.mjs`](../../../src/dataset-export.mjs) | Phone engine |
 | `RUIN_DOMAINS` | const | [`src/ruin-firewall.mjs`](../../../src/ruin-firewall.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `RUIN_FIREWALL_VERSION` | const | [`src/ruin-firewall.mjs`](../../../src/ruin-firewall.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `runAgentLaborMarket` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -544,6 +547,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `runSelfMaintainerProposalDispatch` | function | [`.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs`](../../../.github/workflows/runtime/self-maintainer-proposal-dispatch.mjs) | Self-maintainer, constitution and recursive governance |
 | `runShadowForkDarwinism` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `runSovereignReleaseCourier` | function | [`ops/sovereign/sovereign-release-courier.mjs`](../../../ops/sovereign/sovereign-release-courier.mjs) | Sovereign self-host stack |
+| `runTests` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `runTheoryTournament` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `RUNTIME_CUT_EVIDENCE_OVERLAY_VERSION` | const | [`src/runtime-cut-evidence-overlay.mjs`](../../../src/runtime-cut-evidence-overlay.mjs) | Semantic closure and execution-leaf kernel |
 | `RUNTIME_EVIDENCE_ATTESTATION_VERSION` | const | [`src/runtime-evidence-attestation.mjs`](../../../src/runtime-evidence-attestation.mjs) | Consent, authority, proof and effect ledgers |
@@ -612,6 +616,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `saveReceiverBinding` | function | [`src/uberwarm2-receiver-binding.mjs`](../../../src/uberwarm2-receiver-binding.mjs) | UberWarm and UberWarm2 |
 | `scaleBridge` | function | [`src/world-intelligence.mjs`](../../../src/world-intelligence.mjs) | Sovereign Cognitive Continuum |
 | `scanCapabilityInstructions` | function | [`src/capability-genome-admission.mjs`](../../../src/capability-genome-admission.mjs) | Capability Genome |
+| `scanPlugins` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `scanReceiptForSecrets` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `scanTrustFriction` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `SCARCE_RESOURCES` | const | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
@@ -800,7 +805,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `sendJson` | function | [`lite/lib/http.mjs`](../../../lite/lib/http.mjs) | Cash Engine Lite |
 | `sendJson` | function | [`relay/lib/contract.mjs`](../../../relay/lib/contract.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `sendOwnerEmail` | function | [`lite/lib/email.mjs`](../../../lite/lib/email.mjs) | Cash Engine Lite |
-| `sentToday` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `sentToday` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `separability` | function | [`src/nullstar-tie-resolution.mjs`](../../../src/nullstar-tie-resolution.mjs) | NULLSTAR Omega |
 | `serendipitySurface` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
 | `serveAgent` | function | [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs) | Claude, ChatGPT and assistant integrations |
@@ -866,7 +871,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `smtpProbe` | function | [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs) | Money hunts and hindcasts |
 | `smtpReachable` | function | [`actors/definitive-email-verifier/src/smtp.mjs`](../../../actors/definitive-email-verifier/src/smtp.mjs) | Money hunts and hindcasts |
 | `snapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
-| `snapshot` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `snapshot` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
 | `snapshotUberSocketState` | function | [`src/uber-socket-durable-state.mjs`](../../../src/uber-socket-durable-state.mjs) | Uber Socket |
 | `SNIPPET` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `snooze` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
@@ -984,6 +989,7 @@ Alphabetical lookup: exported name → defining module (1041 entries). Use it to
 | `stricterColdRule` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `stripHtml` | function | [`src/utils.mjs`](../../../src/utils.mjs) | Server core, shared utilities and test harness |
 | `STRUCTURAL_CLASSES` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
+| `studyGaps` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `SUBMISSION_MECHANISMS` | const | [`src/opportunity-factory.mjs`](../../../src/opportunity-factory.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `submitCloudRelayResult` | function | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `submitGithubRelayResult` | function | [`src/github-relay.mjs`](../../../src/github-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |

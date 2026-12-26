@@ -3,10 +3,11 @@
  "title": "Phone engine: finds buyers while the phone is in your pocket",
  "rank": 1,
  "state": "now",
- "finish": "One company pays for something the engine found: a bid draft, or the check of the websites it built.",
- "today": "The engine found five real open contracts and their earlier winners. The website half works on made-up pages; the free map was busy when it was tried. It has not run on your phone.",
+ "finish": "One company pays for something the engine found: a bid draft, a website repair, or a client to watch.",
+ "today": "All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.",
  "evidence": [
-  "tests/phone-engine.test.mjs"
+  "tests/phone-engine.test.mjs",
+  "tests/phone-engine-desk.test.mjs"
  ],
  "kill": "Websites: stop if fewer than 2 in 40 have a problem you marked real. Contracts: stop if none of the first 20 companies you write to wants to see the checklist.",
  "programs": [
@@ -23,7 +24,7 @@
  "steps": [
   {
    "id": "n1",
-   "do": "Build one engine for the phone that finds open contracts with their earlier winners, and broken websites with their builders.",
+   "do": "Build one engine for the phone: contracts, websites with films and proof pages, messages, client watch, requests, plugins, and a tool for AI agents.",
    "who": "agent",
    "done": {
     "on": "2026-12-26",

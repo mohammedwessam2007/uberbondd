@@ -65,7 +65,7 @@ export function publicHandler(engine, { alert = () => {}, now = () => Date.now()
       if (url.pathname === '/mcp' && engine.config.shareTools) {
         if (request.method !== 'POST') return text(405, 'Not allowed');
         const body = await read(20_000); if (body === null) return text(413, 'Too long');
-        const answer = await answerAgent(engine, body, { visitor: true, now: now() }); return answer ? send(200, JSON.stringify(answer), 'application/json') : send(202, '');
+        const answer = await answerAgent(engine, body, { visitor: true, key: /^Bearer (ube_[\w-]{20,60})$/.exec(request.headers.authorization ?? '')?.[1] ?? null, now: now() }); return answer ? send(200, JSON.stringify(answer), 'application/json') : send(202, '');
       }
       return text(404, 'Not found');
     } catch { return response.headersSent ? response.destroy() : text(500, 'Something went wrong'); }

@@ -2,7 +2,7 @@
 
 # Symbols — Agents and automation
 
-Every exported function, class and constant of each module in this family (547 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (548 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1284,7 +1284,7 @@ Imports a ChatGPT project export **Use:** bring ChatGPT project history into rep
 
 ### [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs)
 
-- **Functions (2):** `answerAgent(engine, body, { visitor = false, now = Date.now()` · `serveAgent(engine, { input, output, check })`
+- **Functions (3):** `makeKey(engine, name, calls)` · `answerAgent(engine, body, { visitor = false, key = null, no…)` · `serveAgent(engine, { input, output, check })`
 - **Imports (2):** [`contract-graph`](../../../src/contract-graph.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
 - **Imported by (2):** [`phone-engine`](../../../scripts/phone-engine.mjs), [`public-desk`](../../../src/public-desk.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)

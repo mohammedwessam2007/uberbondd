@@ -13,7 +13,10 @@ import { addRequest, forgetOldRequests, introduce, offerText } from '../src/buye
 import { CONFIRM_AFTER_MS, recordLook, snapshot, watchDue, watchReport } from '../src/site-watch.mjs';
 import { badge, proofPage, reportNumbers, reportPage } from '../src/proof-pages.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
-import { answerAgent, serveAgent } from '../src/engine-mcp.mjs';
+import { baskets, buyerFee, dateOf, fillBasket, gapVerdict, studyGaps } from '../src/market-gaps.mjs';
+import { isOrphan, orphanMessage, readPlugin, scanPlugins } from '../src/orphan-radar.mjs';
+import { cell, checkRows, exportDataset } from '../src/dataset-export.mjs';
+import { answerAgent, makeKey, serveAgent } from '../src/engine-mcp.mjs';
 import { addAwards, GRAPH_LIMIT, profile, searchNames } from '../src/contract-graph.mjs';
 import { businessMessage, checkOnce, openEngine, overview, plainProblem, removeProof, runRound, setVerdict } from '../src/phone-engine.mjs';
 import { pageHandler, renderPage } from '../src/phone-page.mjs';
@@ -23,7 +26,7 @@ import { filmProblem, frameList } from '../src/leak-video.mjs';
 const HOUR = 3_600_000; const DAY = 24 * HOUR; const START = Date.parse('2026-12-26T08:00:00Z');
 function engineWith(config = {}, files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phone-desk-'));
-  for (const [name, text] of Object.entries({ 'config.json': JSON.stringify({ areas: ['austin'], tenders: false, senderName: 'Mohamed', ...config }), ...files })) fs.writeFileSync(path.join(dir, name), text);
+  for (const [name, text] of Object.entries({ 'config.json': JSON.stringify({ areas: ['austin'], tenders: false, plugins: false, markets: false, senderName: 'Mohamed', ...config }), ...files })) fs.writeFileSync(path.join(dir, name), text);
   return openEngine(dir);
 }
 const problemSite = (host = 'a.example', extra = {}) => ({ host, url: `https://${host}/`, name: 'Blue <Pipe>', kind: 'trades', area: 'austin', status: 'problem', verdict: null, checkedAt: START, confirmedAt: START + HOUR, builder: null, fixes: [], found: [{ code: 'BOOKING_PAGE_GONE', key: 'https://calendly.com/gone', title: 'The booking page answers 404', page: `https://${host}/`, excerpt: '</script><b>x' }], ...extra });
@@ -179,4 +182,48 @@ test('the film shows the real problem and leaves nothing behind', { skip: findBr
     const lost = await filmProblem({ url: 'http://127.0.0.1:1/', guard: async () => {}, output, day: '', target: null, say: {} }); assert.deepEqual([lost.ok, lost.film], [false, null]);
   } finally { site.close(); }
   assert.equal(fs.readdirSync(os.tmpdir()).filter(name => /^uberbond-(film|browser)-/.test(name)).length, before);
+});
+
+const market = (question, date, end, bid, ask, id, extra = {}) => ({ question, groupItemTitle: date, endDate: end, active: true, closed: false, outcomes: '["Yes", "No"]', clobTokenIds: JSON.stringify([`${id}y`, `${id}n`]), bestBid: bid, bestAsk: ask, feesEnabled: true, feeSchedule: { rate: 0.05 }, ...extra });
+const book = (asset_id, asks) => ({ asset_id, asks: asks.map(([price, size]) => ({ price: String(price), size: String(size) })) });
+
+test('December 31 comes before June 30 of the next year', () => {
+  // The first version read the closing time in January as the next year and "found" 67,000 dollars.
+  assert.ok(dateOf('December 31', '2027-01-01T04:59:00Z') < dateOf('June 30', '2027-07-01T03:59:00Z')); assert.equal(dateOf('June 30, 2026', '2027-07-01T03:59:00Z'), null, 'words and closing time disagree'); assert.equal(dateOf('Trump', '2027-01-01T04:59:00Z'), null); assert.equal(dateOf('June 30', null), null);
+  const event = { title: 't', slug: 's', markets: [market('Out by December 31?', 'December 31', '2027-01-01T04:59:00Z', 0.1, 0.12, 'a'), market('Out by June 30?', 'June 30', '2027-07-01T03:59:00Z', 0.4, 0.45, 'b')] };
+  assert.deepEqual(baskets(event)[0].legs.map(leg => [leg.token, leg.side]), [['an', 'No'], ['by', 'Yes']]);
+});
+
+test('a gap counts after fees, for the shares that are really offered', async () => {
+  const event = { title: 't', slug: 's', markets: [market('Out by December 31?', 'December 31', '2027-01-01T04:59:00Z', 0.5, 0.52, 'a'), market('Out by June 30?', 'June 30', '2027-07-01T03:59:00Z', 0.3, 0.4, 'b')] }; const [basket] = baskets(event);
+  const books = asks => new Map(asks.map(item => [item.asset_id, item])); const good = fillBasket(basket, books([book('an', [[0.7, 500], [0.5, 100]]), book('by', [[0.4, 60], [0.45, 100]])]));
+  const gap = (one, two) => 1 - one - two - buyerFee(one, 0.05) - buyerFee(two, 0.05); assert.equal(good.shares, 100); assert.ok(Math.abs(good.profit - (gap(0.5, 0.4) * 60 + gap(0.5, 0.45) * 40)) < 1e-9); assert.ok(Math.abs(good.cost + good.profit - 100) < 1e-9);
+  assert.equal(fillBasket(basket, books([book('an', [[0.5, 100]]), book('by', [[0.49, 100]])])).profit, 0, 'one cent is less than the fee'); assert.equal(fillBasket(basket, books([book('an', [[0.5, 100]])])), null);
+  const choice = (extra, all = {}) => baskets({ negRisk: true, ...all, markets: ['a', 'b', 'c'].map(id => market(`${id} wins?`, id, '2027-01-01T04:59:00Z', 0.3, 0.31, id, extra?.[id])) }).map(item => [item.kind, item.pays]);
+  assert.deepEqual(choice(), [['ONE_WINNER_BUY_ALL_NO', 2], ['ONE_WINNER_BUY_ALL_YES', 1]]); assert.deepEqual(choice(null, { negRiskAugmented: true }), [['ONE_WINNER_BUY_ALL_NO', 2]], 'an open list can have another winner'); assert.deepEqual(choice({ c: { closed: true } }).map(([kind]) => kind), ['ONE_WINNER_BUY_ALL_NO']);
+  const study = await studyGaps({ pause: async () => {}, now: 5, fetchImpl: async url => new Response(JSON.stringify(url.includes('/books') ? [book('an', [[0.5, 100]]), book('by', [[0.4, 60]])] : [event])) }); assert.deepEqual([study.baskets, study.real.length, study.real[0].shares], [1, 1, 60]);
+  assert.match(gapVerdict([study]), /Too early/); assert.match(gapVerdict(Array(7).fill({ total: 2 })), /Not a business/); await assert.rejects(studyGaps({ fetchImpl: async () => new Response('', { status: 429 }) }), /429/);
+});
+
+test('a plugin is an orphan only when many use it, nobody updates it and no company owns it', async () => {
+  const item = extra => ({ slug: 'old-one', name: 'Old &#8211; One', author: '<a href="x">Jane</a>', active_installs: 6000, last_updated: '2024-01-01 9:00am GMT', num_ratings: 3, ratings: { 1: 2, 5: 1 }, support_threads: 4, support_threads_resolved: 1, tags: [], author_profile: 'javascript:x', ...extra }); const orphan = extra => isOrphan(readPlugin(item(extra), START));
+  assert.deepEqual([orphan(), orphan({ active_installs: 4000 }), orphan({ last_updated: '2026-06-01' }), orphan({ author: 'Automattic' }), orphan({ active_installs: 300, tags: { 'adopt-me': 'x' } })], [true, false, false, false, true]);
+  const plugin = readPlugin(item(), START); assert.deepEqual([plugin.name, plugin.author, plugin.unanswered, plugin.bad, plugin.profile], ['Old – One', 'Jane', 3, 2, null]); assert.equal(readPlugin(item({ slug: '../x' }), START), null); assert.match(orphanMessage(plugin, 'M'), /Users would be told about the new owner/);
+  const engine = engineWith({ plugins: true, markets: true, websites: false }); const pages = []; const plugins = options => { pages.push(options.page); return scanPlugins({ ...options, fetchImpl: async () => new Response(JSON.stringify({ plugins: [item({ active_installs: options.page === 2 ? 4000 : 6000 })] })) }); }; const study = async () => ({ at: 1, events: 1, baskets: 1, real: [], total: 0 });
+  for (let step = 0; step < 5; step += 1) await runRound(engine, { plugins, study, now: () => START + step * HOUR }); assert.deepEqual(pages, [1, 2], 'stops where plugins get small'); assert.equal(engine.state.studies.length, 1); assert.equal(overview(engine).plugins[0].slug, 'old-one');
+  const { html } = renderPage(engine, 's', START, 'more'); assert.match(html, /Old – One/); assert.match(html, /Too early: 1 of 7 studies/);
+});
+
+test('the data files pass the checks of a buyer', () => {
+  const engine = engineWith(); assert.throws(() => exportDataset(engine, path.join(engine.dir, 'x')), /no contract data/);
+  const award = (number, extra) => ({ number, day: '2026-01-02', type: '79530000', country: 'IRL', title: 'a, "b"\nc', buyer: 'City', winners: ['=cmd()', 'Two'], bids: 2, value: 5, currency: 'EUR', ends: null, ...extra }); addAwards(engine.graph, [award('2-2026'), award('1-2026', { day: '2026-01-01', winners: ['Old'], value: 3, currency: null }), award('3-2026', { buyer: '' })]);
+  const facts = exportDataset(engine, path.join(engine.dir, 'x'), START); assert.deepEqual([facts.rows, facts.notices, facts.left_out, facts.from, facts.filled_percent.value], [3, 2, 2, '2026-01-01', 67]);
+  const csv = fs.readFileSync(path.join(engine.dir, 'x', 'awards.csv'), 'utf8'); assert.match(csv, /,'=cmd\(\),/); assert.match(csv, /"a, ""b""\nc"/); assert.equal(fs.readFileSync(path.join(engine.dir, 'x', 'awards.jsonl'), 'utf8').trim().split('\n').length, 3);
+  assert.equal(cell(-5), '-5'); assert.equal(cell(null), ''); const row = { notice: 'a', winner_position: 1, published: '2026-01-01', winner_key: 'x', buyer_key: 'y', bids: null, value: null, currency: null }; assert.deepEqual(checkRows([row, row]), ['a/1 appears twice']);
+});
+
+test('a paid key counts down, is saved only as a fingerprint, and works over the public address', async () => {
+  const engine = engineWith({ shareTools: true }); const key = makeKey(engine, 'Acme', 1); assert.doesNotMatch(fs.readFileSync(path.join(engine.dir, 'state.json'), 'utf8'), new RegExp(key)); assert.throws(() => makeKey(engine, 'x', 0)); assert.throws(() => makeKey(engine, '', 5));
+  const { base, close } = await listen(publicHandler(engine)); const call = async (authorization, name = 'open_contracts', input = {}) => { const { result } = await (await fetch(`${base}/mcp`, { method: 'POST', headers: { authorization }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: input } }) })).json(); return [result.isError, result.content[0].text]; };
+  try { assert.equal((await call(`Bearer ${key}`, 'bid_checklist', { number: '9-2026' }))[0], true, 'a failed call is not charged'); assert.equal((await call(`Bearer ${key}`))[0], false); assert.match((await call(`Bearer ${key}`))[1], /no calls left/); assert.match((await call(`Bearer ube_${'x'.repeat(30)}`))[1], /not known/); assert.equal((await call(''))[0], false, 'the free calls still work'); assert.equal((await fetch(`${base}/mcp`)).status, 405); } finally { close(); }
 });

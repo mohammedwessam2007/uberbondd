@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2135 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2142 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -188,7 +188,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `answerAgent` | function | [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs) | Claude, ChatGPT and assistant integrations |
 | `answerFromCount` | function | [`src/memory-truth-boundary.mjs`](../../../src/memory-truth-boundary.mjs) | Brain, Total Brain and Master Memory |
 | `answerMessages` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
-| `ANSWERS` | const | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `ANSWERS` | const | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `answerTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `ANTHROPIC_AGENT_EXECUTOR_POLICY_VERSION` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
 | `ANTHROPIC_AGENT_RESULT_SCHEMA` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
@@ -323,6 +323,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `auditEmotionalRead` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `auditHumanWriting` | function | [`src/proposal-acceptance-engine.mjs`](../../../src/proposal-acceptance-engine.mjs) | UberReply, replies and async closing |
 | `auditOwnedDependencyGraph` | function | [`src/ubermind-omega51-evidence.mjs`](../../../src/ubermind-omega51-evidence.mjs) | UberMind |
+| `auditTask` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `auditUberBondConnectome` | function | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |
 | `auditUnderstanding` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `augmentCognitiveCycleWithSynapticMap` | function | [`src/uberbond-synaptic-cycle-binding.mjs`](../../../src/uberbond-synaptic-cycle-binding.mjs) | Brain, Total Brain and Master Memory |
@@ -376,6 +377,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `baselineContradictions` | function | [`src/v7-frontier-state.mjs`](../../../src/v7-frontier-state.mjs) | OMNIA |
 | `baselineEntry` | function | [`src/v7-frontier-state.mjs`](../../../src/v7-frontier-state.mjs) | OMNIA |
 | `baseReceipt` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
+| `baskets` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `BEACON_MAX_AGE_DAYS` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
 | `BEACON_MAX_FINDINGS` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
 | `BEACON_MIN_CONFIDENCE` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
@@ -730,6 +732,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `businessMessage` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `buyAndHold` | function | [`src/quant-strategies.mjs`](../../../src/quant-strategies.mjs) | Quant research lab |
 | `BUYER_CLASSIFY_INTENT_ATOM_ID` | const | [`src/buyer-classify-intent.mjs`](../../../src/buyer-classify-intent.mjs) | Skills, plugins and Task Observer |
+| `buyerFee` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `buyerFromStoredProspect` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `c1PolynomialDifference` | function | [`src/nullstar-ga1-candidates.mjs`](../../../src/nullstar-ga1-candidates.mjs) | NULLSTAR Omega |
 | `C21_CURRENT_HEAD_TRIBUNAL_VERSION` | const | [`src/c21-current-head-tribunal.mjs`](../../../src/c21-current-head-tribunal.mjs) | C21 and ASI evidence tribunals |
@@ -880,6 +883,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `causalSignature` | function | [`src/genesis-mechanism-compiler.mjs`](../../../src/genesis-mechanism-compiler.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `CedarAdapterError` | class | [`src/omnia-v9/cedar-adapter.mjs`](../../../src/omnia-v9/cedar-adapter.mjs) | OMNIA |
 | `cedarRuntimeIdentity` | function | [`src/omnia-v9/cedar-adapter.mjs`](../../../src/omnia-v9/cedar-adapter.mjs) | OMNIA |
+| `cell` | function | [`src/dataset-export.mjs`](../../../src/dataset-export.mjs) | Phone engine |
 | `CENTURY_GRADE_CONTINUITY_VERSION` | const | [`src/century-grade-continuity.mjs`](../../../src/century-grade-continuity.mjs) | Sovereign Cognitive Continuum |
 | `CEREBELLUM` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `CEREBRUM` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
@@ -887,7 +891,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `certifyCanonicalZeroLoss` | function | [`src/canonical-zero-loss-certificate.mjs`](../../../src/canonical-zero-loss-certificate.mjs) | Infinite Opus and Frontier-Max |
 | `certifyExhaustiveCrownDecisionFranchise` | function | [`src/decision-franchise-certifier.mjs`](../../../src/decision-franchise-certifier.mjs) | Semantic closure and execution-leaf kernel |
 | `certifyPairedZeroLoss` | function | [`src/absolute-frontier-quality-invariant.mjs`](../../../src/absolute-frontier-quality-invariant.mjs) | Infinite Opus and Frontier-Max |
-| `changes` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `changes` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
 | `CHARGE_RESERVATION_DDL` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `CHARGE_RESERVATION_TABLE` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `CHARGE_RESERVATIONS_VERSION` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
@@ -901,6 +905,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `checkOnce` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `checkoutUrl` | function | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
 | `checkpointRecord` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
+| `checkRows` | function | [`src/dataset-export.mjs`](../../../src/dataset-export.mjs) | Phone engine |
 | `choice` | function | [`src/system-one-decision-adapter.mjs`](../../../src/system-one-decision-adapter.mjs) | Cognition ledger and economics |
 | `chooseAdaptiveCandidateWriter` | function | [`open router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs`](../../../open%20router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs) | OpenRouter and Open Model Universe |
 | `chooseAdaptiveCandidateWriter` | function | [`src/openrouter-processor-auction-v5.mjs`](../../../src/openrouter-processor-auction-v5.mjs) | Infinite Opus and Frontier-Max |
@@ -1006,6 +1011,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `closePool` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `closeRealityLoop` | function | [`src/nullstar-omega-reality-connection.mjs`](../../../src/nullstar-omega-reality-connection.mjs) | NULLSTAR Omega |
 | `closeSharedBrowserRuntimes` | function | [`src/browser-runtime-pool.mjs`](../../../src/browser-runtime-pool.mjs) | Inquiry-path audits and verified defects |
+| `closure` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `CLOSURE_CLASSES` | const | [`src/frontier-capability-closure-router.mjs`](../../../src/frontier-capability-closure-router.mjs) | Frontier intelligence runtime |
 | `CLOSURE_KINDS` | const | [`src/life-possibility-engine.mjs`](../../../src/life-possibility-engine.mjs) | Personal Civilization Engine |
 | `CLOUD_AGENT_RELAY_POLICY_VERSION` | const | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
@@ -1058,6 +1064,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `collectEvents` | function | [`src/revenue-constellation.mjs`](../../../src/revenue-constellation.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `COLLECTION_METHODS` | const | [`src/uberoutbound-recipient-eligibility.mjs`](../../../src/uberoutbound-recipient-eligibility.mjs) | UberReach, UberOutbound and UberLaunch |
 | `COLLECTIONS` | const | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
+| `COLUMNS` | const | [`src/dataset-export.mjs`](../../../src/dataset-export.mjs) | Phone engine |
 | `COMMAND_CENTER_CACHE_SCHEMA` | const | [`src/command-center-client-policy.mjs`](../../../src/command-center-client-policy.mjs) | Command center and founder console |
 | `COMMAND_CENTER_CLIENT_POLICY_VERSION` | const | [`src/command-center-client-policy.mjs`](../../../src/command-center-client-policy.mjs) | Command center and founder console |
 | `COMMAND_CENTER_GRAPH_LIMITS` | const | [`src/command-center-client-policy.mjs`](../../../src/command-center-client-policy.mjs) | Command center and founder console |
@@ -1789,7 +1796,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `config` | const | [`api/webhooks/winnr.mjs`](../../../api/webhooks/winnr.mjs) | Winnr |
 | `config` | const | [`services/uberwarm-callback/api/webhooks/winnr.mjs`](../../../services/uberwarm-callback/api/webhooks/winnr.mjs) | UberWarm and UberWarm2 |
 | `config` | const | [`src/config.mjs`](../../../src/config.mjs) | Server core, shared utilities and test harness |
-| `CONFIRM_AFTER_MS` | const | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `CONFIRM_AFTER_MS` | const | [`src/site-watch.mjs`](../../../src/site-watch.mjs) | Phone engine |
 | `CONFIRMATION_WINDOW_HOURS` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmConsentReceipt` | function | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmHypothesis` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
@@ -1834,7 +1841,7 @@ Alphabetical lookup: exported name → defining module (2135 entries). Use it to
 | `CONTACT_VERIFICATION_STATES` | const | [`src/prospect-evidence-reconciliation.mjs`](../../../src/prospect-evidence-reconciliation.mjs) | Prospecting and lead generation |
 | `contactEligibility` | function | [`src/send-safety.mjs`](../../../src/send-safety.mjs) | Outreach (umbrella) |
 | `contactHistoryReceiptUsable` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
-| `contactKey` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `contactKey` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `contactNode` | function | [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) | Personal Civilization Engine |
 | `contactPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `containsSecretValue` | function | [`src/secret-patterns.mjs`](../../../src/secret-patterns.mjs) | Server core, shared utilities and test harness |

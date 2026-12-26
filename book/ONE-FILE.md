@@ -1721,11 +1721,42 @@ Both predictions failed on old data and were stopped. The email verifier code wo
 
 Nothing here. The surviving idea is the proven defect report.
 
+## Bug gym
+
+Turns the bug fixes in this repository's history into practice tasks that AI labs use to train and test coding agents.
+
+**State:** finish it. The first version works. It made 55 proven tasks from 309 fixes. Nobody has bought or tried one yet.
+
+### The idea
+
+An AI agent learns from tasks that a program can grade. Good ones are rare, because a real bug, its real answer and a fair test must fit together. This repository holds hundreds of such fixes. The hard part is not making tasks but throwing away the bad ones.
+
+### How it works
+
+It reads each commit that changed one or two code files together with a test. The gate keeps it only when the test fails on the old code, passes three times on the repaired code without internet, and cannot be fooled by leaving at once, emptying the file or replacing the test. Files with an email address or a key are refused. Then it writes a folder in the open Harbor format: what to do, the broken code, the hidden test, the answer. At the end it checks the written folder again from its files alone.
+
+    npm run gym -- --out ~/bug-gym --count 400
+
+The folder must be outside every git repository.
+
+### What is true today
+
+On 26 December 2026: 309 fixes, 55 good tasks. Refused: 168 where the code file was new, 32 that need other packages, 19 whose answer failed alone, 19 that did not load before, 13 with private data, 2 too slow, 1 whose test did not see the bug.
+
+Not known: how hard they are for a strong agent, because measuring it costs model calls. Not tested: the Docker file, because there is no Docker in the place where this was built.
+
+### What is left
+
+- **The repository is public.** A task that a model may already have read is worth little. Make the repository private before you offer anything.
+- Read each task as a person. Some describe a new wish more than a bug, and are then hard to guess.
+- Measure how often an agent solves each task.
+- Ask a buyer before making more. One marketplace is reported to pay about 5,000 dollars for a whole codebase. This is a report of a seller in the same market and was not checked.
+
 ## Phone engine
 
 A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 
-**State:** finish it. The contract half works on real data. The website half was tested on made-up websites only. It has never run on the phone.
+**State:** finish it. Contracts, plugins and market prices work on real data. The website part read and filmed three public websites, but has not found a real broken business yet. It has never run on the phone.
 
 ### The idea
 
@@ -1735,7 +1766,9 @@ Cold email is not an advantage any more, because everyone has the same robots. A
 
 **Contracts.** Once a day it asks the official European tender service for open public contracts with bids in English. For each new one it asks who won the same kind of contract in that country in the last three years. Those companies know how to bid. It writes a message for each, and a task that Claude can continue with the real documents.
 
-**Websites.** Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself. Next to that it keeps a sheet of small problems, such as a missing mail record, each with the exact fix.
+**Websites.** Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself. Then it films the problem on a phone-size screen and makes a proof page. Next to that it keeps a sheet of small problems, such as a missing mail record, each with the exact fix.
+
+**What follows.** It remembers every message, stops at ten a day and respects a no. It looks at the websites of paying clients each day and writes their report. It collects people who want an offer and agreed to be contacted. It finds plugins with many users and nobody who looks after them. Other AI agents can use its contract data as a tool, free or with a paid key.
 
 It reuses the map search, the website checker and the rules of the agency scan. It needs no server, no account, no paid model and no money.
 
@@ -1746,7 +1779,14 @@ The guide for the phone is `apps/phone-engine/README.md`.
 
 ### What is true today
 
-On 26 December 2026 it found five real open contracts worth about 0.8 to 3 million euros, each with 12 earlier winners. The free map was busy each time it was asked, so no real business website was read. It used about 60 MB of memory on a computer. Not tested: a real phone, and whether anybody pays.
+Measured on 26 December 2026:
+
+- five open contracts worth about 0.8 to 3 million euros, each with 12 earlier winners, and five contracts that end soon;
+- 1,010 rows of contract data from 19 countries, ready as a file for a data buyer;
+- 104 neglected plugins on about 7.9 million websites, in a list of 1,417;
+- 350 possible baskets in 500 prediction-market events, and not one with a profit after fees.
+
+The free map was busy each time it was asked, so no real business website was judged. Not tested: a real phone, the public address, and whether anybody pays.
 
 ### What is left
 

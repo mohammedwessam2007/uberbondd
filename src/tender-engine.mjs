@@ -72,8 +72,9 @@ export function readAward(notice) {
   const bids = codes.length === counts.length ? counts.filter((_, index) => codes[index] === 'tenders').map(Number).filter(count => count > 0) : [];
   const values = list(notice['tender-value']).map(Number); const currencies = new Set(list(notice['tender-value-cur']));
   const ends = list(notice['contract-duration-end-date-lot']).map(day => String(day).slice(0, 10)).sort();
+  const value = values.length === 1 && values[0] > 0 && currencies.size === 1 ? values[0] : null;
   return { number, day: String(notice['publication-date'] ?? '').slice(0, 10), type, country, title: inWords(notice['notice-title']).slice(0, 220), buyer: inWords(notice['buyer-name']).slice(0, 160), winners: [...new Set(names)].slice(0, 20),
-    bids: bids.length === 1 ? bids[0] : null, value: values.length === 1 && values[0] > 0 ? values[0] : null, currency: values.length === 1 && currencies.size === 1 ? [...currencies][0] : null, ends: ends[0] ?? null };
+    bids: bids.length === 1 ? bids[0] : null, value, currency: value === null ? null : [...currencies][0], ends: ends[0] ?? null };
 }
 const AWARD_FIELDS = ['publication-number', 'publication-date', 'notice-title', 'main-classification-proc', 'buyer-name', 'buyer-country', 'winner-name', 'winner-size', 'winner-internet-address', 'received-submissions-type-code', 'received-submissions-type-val', 'tender-value', 'tender-value-cur', 'contract-duration-end-date-lot'];
 

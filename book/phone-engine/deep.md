@@ -1,6 +1,6 @@
 # Phone engine, read from the source
 
-Date: 2026-12-26. Written by the session that built it. The contracts were tested with the real service, the websites with made-up pages.
+Date: 2026-12-26. Written by the session that built it. Contracts, plugins and market prices were tested with the real services, websites with made-up pages and three public ones.
 
 ## One website, step by step
 
@@ -18,7 +18,9 @@ Your answer is saved as `real` or `not_real`. All of it is in `~/uberbond-engine
 
 - a form that points to an address that does not exist;
 - a call button that is written wrongly;
-- business details for Google that are broken code.
+- business details for Google that are broken code;
+- a booking link whose page answers "not found";
+- a WhatsApp link with an impossible number.
 
 It does not count a button that shows one number and dials another. In October the same button dialled different numbers in two runs, which looks like call tracking.
 
@@ -38,18 +40,38 @@ It does not count a button that shows one number and dials another. In October t
 
 ## The ideas behind it, and what became of them
 
-On 26 December Mohamed brought eight ideas from Gemini and asked for them to be made real.
+On 26 December Mohamed brought four sets of ideas from Gemini and asked for them to be made real.
 
-| Idea | Here now | Next, or changed |
+| Idea | Here now | What was changed, and why |
 |---|---|---|
-| Tender sniper | yes, for Europe | add other countries when a first bid is sold |
-| Compliance scanner | mail records and four page checks, with fixes | it states what is missing, never a threat of a lawsuit or "your mail goes to spam" |
-| Live upgraded copy | the ready fix | no copy of a brand on another address: it looks like a fake site |
-| Public score list | private results for each builder | a public report without names after 40 websites |
-| Industry data graph | who built which website | grows by itself; publish only after a check of the map licence |
-| Tool for AI agents | no | wrap the checker when people already use it |
-| Mystery shopper | only passive reading | no fake customers, forms or calls: it wastes the time of real staff and breaks platform rules |
-| Selling ready buyers | no | needs real consent of each buyer; the last to try |
+| Tender sniper | contracts, checklist, earlier winners, contracts that end soon | earlier winners instead of guesses; no claim that a bid is "80% written" |
+| Compliance scanner | mail records and four page checks, with fixes | it states what is missing, never a threat |
+| Live upgraded copy | proof page with an example form and answers from the own website | no copy of a brand: it looks like a fake website |
+| Public score list | report without names after 40 websites, and a badge for those who passed | nobody is shamed in public |
+| Industry data graph | the map of awards, and `export` | public contracts, because their reuse is allowed |
+| Tool for AI agents, paid oracle | `mcp`, `/mcp`, free calls and paid keys | payment is arranged by hand until someone pays |
+| Mystery shopper | the film: it opens, looks and scrolls | no fake customers, forms or calls |
+| Selling ready buyers | request page with a clear yes, three businesses at most, deleted after 30 days | nobody is collected without knowing |
+| Leak factory | all five parts, on the phone | Chromium and FFmpeg from Termux instead of six paid or online services; a person presses send |
+| Neglected plugins | the radar for WordPress, and a message to the owner | WordPress has an official list; other shops have none |
+| Prediction markets | the study | reads prices only; measured no gap; it has no way to trade |
+
+## The film
+
+`phone-browser.mjs` speaks to Chromium directly. Each visit uses an empty profile that is deleted. It blocks the calls that count visitors and addresses inside the home network. It marks the form or link in red, and `leak-video.mjs` puts the words on a strip above the picture, so nothing of the page is hidden. The time to load is measured but never used as a problem, because it depends on your own connection.
+
+## Two servers
+
+| Address | Who | What |
+|---|---|---|
+| `127.0.0.1:8787` | only you | everything |
+| `127.0.0.1:8788`, with `share` | the public, through a tunnel | proof pages with a secret address, film, report, badge, request form, tool |
+
+The public one can only show a proof that you marked Real. It counts openings, and the page says so.
+
+## A mistake to remember
+
+The first market study "found" 67,000 dollars without risk. A market for "December 31" closes on January 1 in universal time, so the program put it a year too late and compared the dates in the wrong order. Now the words and the closing time must agree. When a program finds free money, look for the mistake first.
 
 ## The stop rule
 

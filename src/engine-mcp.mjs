@@ -1,6 +1,7 @@
 // Lets another AI agent use the engine as a tool, over the Model Context
 // Protocol. Every tool only reads. Your own agent on this phone can also check
 // one website. Visitors from outside get the public contract data only.
+import crypto from 'node:crypto';
 import { graphSummary, profile, searchNames } from './contract-graph.mjs';
 import { bidChecklist, bidTask, daysLeft } from './tender-engine.mjs';
 
@@ -16,8 +17,16 @@ const TOOLS = [
   tool('check_website', 'Check a website', 'Read up to four public pages of one website and report broken contact paths and small problems with fixes. Sends nothing. One look only, so confirm a problem before you act on it.', { website: text('Web address', { maxLength: 300 }) }, ['website'], (engine, { website }, now, { check }) => check(website), true)
 ];
 
+const hashOf = key => crypto.createHash('sha256').update(String(key)).digest('hex');
+/** Make a key for someone who paid for a number of calls. Only its fingerprint is saved. */
+export function makeKey(engine, name, calls) {
+  if (!String(name ?? '').trim() || !Number.isInteger(calls) || calls < 1 || calls > 1_000_000) throw new Error('Write a name and a number of calls, such as: key "Acme" 1000');
+  const key = `ube_${crypto.randomBytes(24).toString('base64url')}`; engine.state.keys[hashOf(key)] = { name: String(name).trim().slice(0, 80), left: calls, used: 0, made: Date.now() }; engine.save();
+  return key;
+}
+
 /** Answer one message. Returns null when the message needs no answer. */
-export async function answerAgent(engine, body, { visitor = false, now = Date.now(), check = null } = {}) {
+export async function answerAgent(engine, body, { visitor = false, key = null, now = Date.now(), check = null } = {}) {
   const fail = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
   let message; try { message = typeof body === 'string' ? JSON.parse(body) : body; } catch { return fail(null, -32700, 'Not JSON'); }
   if (!message || typeof message !== 'object' || Array.isArray(message) || message.jsonrpc !== '2.0' || typeof message.method !== 'string') return fail(message?.id, -32600, 'Not a request');
@@ -32,6 +41,11 @@ export async function answerAgent(engine, body, { visitor = false, now = Date.no
   const wrong = typeof input !== 'object' || Array.isArray(input) ? 'Arguments must be an object' : Object.keys(input).find(key => !Object.hasOwn(shape.properties, key)) ? 'Unknown argument' : shape.required.find(key => input[key] === undefined) ? `Missing: ${shape.required.join(', ')}` : Object.entries(input).some(([key, value]) => { const rule = shape.properties[key]; return typeof value !== 'string' || value.length > (rule.maxLength ?? 500) || value.length < (rule.minLength ?? 0) || (rule.pattern && !new RegExp(rule.pattern).test(value)); }) ? 'An argument has the wrong form' : null;
   const result = (value, isError = false) => ({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 1) }], isError } });
   if (wrong) return result(wrong, true);
+  if (visitor && key) {
+    const paid = Object.hasOwn(engine.state.keys, hashOf(key)) ? engine.state.keys[hashOf(key)] : null; if (!paid) return result('This key is not known.', true); if (paid.left < 1) return result('This key has no calls left.', true);
+    paid.left -= 1; paid.used += 1; engine.save();
+    try { return result(await found.run(engine, input, now, { check })); } catch (error) { paid.left += 1; paid.used -= 1; engine.save(); return result(String(error?.message ?? error).slice(0, 300), true); }
+  }
   if (visitor) { const day = new Date(now).toISOString().slice(0, 10); const used = engine.state.toolUse ?? {}; engine.state.toolUse = { day, count: used.day === day ? used.count + 1 : 1 }; if (engine.state.toolUse.count > engine.config.toolCallsPerDay) return result('The free calls of today are used. Try again tomorrow.', true); engine.save(); }
   try { return result(await found.run(engine, input, now, { check })); } catch (error) { return result(String(error?.message ?? error).slice(0, 300), true); }
 }

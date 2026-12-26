@@ -43,7 +43,7 @@ Of 81 functions and constants, 81 are explained in words.
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [Outreach (umbrella)](../outreach/README.md).
-- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Distribution OS and channels](../distribution-os/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Phone engine](../phone-engine/README.md).
+- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Phone engine](../phone-engine/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Distribution OS and channels](../distribution-os/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md).
 
 ## Handles
 

@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (908 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (911 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -20,6 +20,7 @@ Alphabetical lookup: exported name → defining module (908 entries). Use it to 
 | `databaseIdentity` | function | [`src/postgres-backup-restore-runner.mjs`](../../../src/postgres-backup-restore-runner.mjs) | Postgres, stores and migrations |
 | `DATASET_LABELS` | const | [`src/omnia-v9/integrations/reality-shadow-dataset.mjs`](../../../src/omnia-v9/integrations/reality-shadow-dataset.mjs) | OMNIA |
 | `datasetAsset` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
+| `dateOf` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `daysLeft` | const | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `deadPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `DEAL_STAGES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |
@@ -161,7 +162,7 @@ Alphabetical lookup: exported name → defining module (908 entries). Use it to 
 | `designObservation` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `DESIGNS` | const | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
 | `designSensorGenesis` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
-| `deskSummary` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
+| `deskSummary` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `destroyEphemeralGitSandbox` | function | [`src/claude-code-sandbox-provisioner.mjs`](../../../src/claude-code-sandbox-provisioner.mjs) | Agent mesh and autonomy loop |
 | `detectAgentCollusion` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `detectCausalAnomaly` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -666,6 +667,7 @@ Alphabetical lookup: exported name → defining module (908 entries). Use it to 
 | `experiencePlan` | function | [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) | Personal Civilization Engine |
 | `expireIfPastDeadline` | function | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `exploreExploit` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
+| `exportDataset` | function | [`src/dataset-export.mjs`](../../../src/dataset-export.mjs) | Phone engine |
 | `exportOrDeleteDecisionHistory` | function | [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs) | Personal Civilization Engine |
 | `exportPrivateState` | function | [`src/personal-civilization-core.mjs`](../../../src/personal-civilization-core.mjs) | Personal Civilization Engine |
 | `EXTENDED_AUTOMATION_CANDIDATES` | const | [`src/overnight/control/automation-acquisition-frontier.mjs`](../../../src/overnight/control/automation-acquisition-frontier.mjs) | Night Shift, Nightfall and overnight lanes |
@@ -730,8 +732,9 @@ Alphabetical lookup: exported name → defining module (908 entries). Use it to 
 | `fetchVerifiedMonth` | function | [`src/quant-data-vault.mjs`](../../../src/quant-data-vault.mjs) | Quant research lab |
 | `FIELD_CLASSES` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
 | `FIFTH_POWER_FREE_V11_VERSION` | const | [`src/fifth-power-free-v11.mjs`](../../../src/fifth-power-free-v11.mjs) | Omega private-evidence lab and canaries |
-| `filmFile` | function | [`src/public-desk.mjs`](../../../src/public-desk.mjs) |  |
-| `filmProblem` | function | [`src/leak-video.mjs`](../../../src/leak-video.mjs) |  |
+| `fillBasket` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
+| `filmFile` | function | [`src/public-desk.mjs`](../../../src/public-desk.mjs) | Phone engine |
+| `filmProblem` | function | [`src/leak-video.mjs`](../../../src/leak-video.mjs) | Phone engine |
 | `filmTarget` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `filterFreshPreparedActions` | function | [`src/economic-reliability-preparation-memory.mjs`](../../../src/economic-reliability-preparation-memory.mjs) | Economic reliability and wealth engines |
 | `FINAL_NEURAL_CAPABILITY_TARGET` | const | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
@@ -842,7 +845,7 @@ Alphabetical lookup: exported name → defining module (908 entries). Use it to 
 | `FOURTH_POWER_FREE_V9_VERSION` | const | [`src/fourth-power-free-v9.mjs`](../../../src/fourth-power-free-v9.mjs) | Omega private-evidence lab and canaries |
 | `FRAGILITY_CLASSES` | const | [`src/anti-fragility-map.mjs`](../../../src/anti-fragility-map.mjs) | Sovereign Cognitive Continuum |
 | `frameDependence` | function | [`src/salience-sovereignty.mjs`](../../../src/salience-sovereignty.mjs) | Sovereign Cognitive Continuum |
-| `frameList` | function | [`src/leak-video.mjs`](../../../src/leak-video.mjs) |  |
+| `frameList` | function | [`src/leak-video.mjs`](../../../src/leak-video.mjs) | Phone engine |
 | `FREE_FIRST_ROUTER_VERSION` | const | [`src/free-first-outreach-router.mjs`](../../../src/free-first-outreach-router.mjs) | Outreach (umbrella) |
 | `FREE_MISSION_CLOCK_VERSION` | const | [`deploy/cloudflare-free-runtime/src/policy.js`](../../../deploy/cloudflare-free-runtime/src/policy.js) | Global green lane and free routing |
 | `FREE_MISSION_CLOCK_VERSION` | const | [`src/free-mission-clock-policy.mjs`](../../../src/free-mission-clock-policy.mjs) | Global green lane and free routing |

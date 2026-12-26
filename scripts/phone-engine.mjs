@@ -5,6 +5,8 @@
 //   once    do one round and stop
 //   check   look at one website and print what is wrong
 //   status  print the numbers
+//   export  write the contract data as files for a data buyer
+//   key     make a key for an agent that paid for calls
 //   mcp     be a tool for an AI agent on this phone
 import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
@@ -16,7 +18,8 @@ import { spawn } from 'node:child_process';
 import { AREAS, checkOnce, openEngine, overview, runRound } from '../src/phone-engine.mjs';
 import { pageHandler } from '../src/phone-page.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
-import { serveAgent } from '../src/engine-mcp.mjs';
+import { makeKey, serveAgent } from '../src/engine-mcp.mjs';
+import { exportDataset } from '../src/dataset-export.mjs';
 import { deskSummary } from '../src/message-desk.mjs';
 
 const PORT = 8787; const PUBLIC_PORT = 8788; const ROUND_EVERY_MS = 30 * 60 * 1000;
@@ -61,8 +64,8 @@ async function publicAddress(engine) {
 }
 
 async function main() {
-  if (!['start', 'share', 'once', 'check', 'status', 'mcp'].includes(command)) {
-    console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.\n\n  start          keep working and show the page\n  share          the same, with a public address for proof pages\n  once           one round\n  check WEBSITE  look at one website\n  status         the numbers\n  mcp            a tool for an AI agent\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
+  if (!['start', 'share', 'once', 'check', 'status', 'export', 'key', 'mcp'].includes(command)) {
+    console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.\n\n  start          keep working and show the page\n  share          the same, with a public address for proof pages\n  once           one round\n  check WEBSITE  look at one website\n  status         the numbers\n  export         the contract data as files\n  key NAME CALLS a key for an agent that paid\n  mcp            a tool for an AI agent\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
     return;
   }
   if (command === 'check') { console.log(JSON.stringify(await checkOnce(args.filter(arg => !arg.startsWith('--'))[1] ?? ''), null, 1)); return; }
@@ -73,7 +76,9 @@ async function main() {
     console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}.\nOpen contracts ${view.tenders.length}, ending soon ${view.renewals.length}.\nMessages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
     return;
   }
+  if (command === 'export') { const folder = path.join(dir, 'export'); const facts = exportDataset(engine, folder); console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.\nFiles: ${folder}`); return; }
   lock();
+  if (command === 'key') { const [, name, calls] = args.filter(arg => !arg.startsWith('--')); console.log(`Give this key to ${name}. I show it only now:\n${makeKey(engine, name, Number(calls))}`); return; }
   let stopping = false;
   const round = async () => {
     const result = await runRound(engine, { online, stopped: () => stopping });

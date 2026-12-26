@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Card payments through Paddle with a signed webhook, PayPal as the spare way.",
+  "description": "Card payments through Paddle with a signed webhook, Contra or PayPal as the spare way.",
   "main": "index.mjs",
   "bin": {
     "payments": "index.mjs"

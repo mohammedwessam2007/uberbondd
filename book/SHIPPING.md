@@ -27,7 +27,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 **Finished means:** One company pays for something the engine found: a bid draft, a website repair, or a client to watch.
 
-**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.
+**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, 60 neglected plugins to write to, and seven business websites with a real problem, four of them filmed. The shop is built but has no Paddle account behind it. It has not run on your phone.
 
 - [x] `n1` Build one engine for the phone: contracts, websites with films and proof pages, messages, client watch, requests, plugins, and a tool for AI agents. Done 2026-12-26: tests/phone-engine.test.mjs.
 - [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**

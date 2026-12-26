@@ -196,16 +196,17 @@ crawl: Walks from page to page, the most useful first, and stops when the shop s
 asPlugin: The same record as for the other two shops.
 scanChrome: A small part of the walk, with its place kept in a file.
 # src/plugin-shop.mjs
-> Sells software from the phone through Paddle, with PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
-paypalLink: Accepts only a real PayPal address.
+> Sells software from the phone through Paddle, with Contra or PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
+spareLink: Accepts only a real Contra or PayPal address.
+spareName: The name of that service for the buyer.
 shopProblems: Names every wrong setting.
 openShop: Reads the settings and the books.
 startShop: Writes the first settings file.
 verifyPaddle: Checks the signature and the age of a message from Paddle.
 applyPaddle: Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
 checkKey: Says if a key is good now.
-askPaypal: Gives a PayPal buyer an order number.
-confirmPaypal: Opens the key after you saw the money.
+askSpare: Gives a buyer who does not use Paddle an order number.
+confirmSpare: Opens the key after you saw the money.
 buyPage: The page with the two payment buttons.
 shopRoute: Answers the addresses of the shop.
 # src/phone-health.mjs

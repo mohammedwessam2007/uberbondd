@@ -51,7 +51,7 @@ Of 136 functions and constants, 136 are explained in words.
 - **Commands:** `npm run payment:doctor`.
 - **Settings it reads:** `UBERBOND_CONTROL_DIR`.
 - **Tables it touches:** `auditLog`, `leads`, `orders`, `revenueEvents`.
-- **Outside services in its code:** `api-m.paypal.com`, `api-m.sandbox.paypal.com`, `buy.paddle.com`, `cdn.paddle.com`, `developer.paddle.com`, `docs.apify.com`, `eg.andersen.com`, `paypal.me`, `sandbox-cdn.paddle.com`, `thecondia.com` and 4 more.
+- **Outside services in its code:** `api-m.paypal.com`, `api-m.sandbox.paypal.com`, `buy.paddle.com`, `cdn.paddle.com`, `contra.com`, `developer.paddle.com`, `docs.apify.com`, `eg.andersen.com`, `paypal.me`, `sandbox-cdn.paddle.com` and 5 more.
 
 ## Every code file in one line
 
@@ -66,7 +66,7 @@ Of 136 functions and constants, 136 are explained in words.
 - **commercial-execution-path-materializer.mjs** (code-1): Materializes commercial execution paths across opportunity, offer, distribution, payment, fulfilment, acceptance, renewal, reconciliation stages.
 - ● **commercial-outcome.mjs** (code-1): Normalizes commercial outcomes, accepting cleared payment only with payment classifier decision and provider event proof.
 - ● **contra-payment-step.mjs** (code-1): Turns an async-close decision into a Contra payment step for the founder to send.
-- **index.mjs** (code-1): Only the shop: card payments through Paddle, PayPal as the spare way.
+- **index.mjs** (code-1): Only the shop: card payments through Paddle, Contra or PayPal as the spare way.
 - ○ **institutional-financial-sovereignty.mjs** (code-1): Institutional financial ledger with evidence classes, effect admission and evidence reconciliation.
 - ○ **money-entry-rails.mjs** (code-1): Registry of payment rails with dated status for an Egypt-resident founder; classifies mechanism rails, blocked rails block mechanisms.
 - ● **payment-compression.mjs** (code-1): Chooses the shortest lawful path from yes to payable request from ready rails and assesses evidence; cannot mark anything paid.
@@ -78,7 +78,7 @@ Of 136 functions and constants, 136 are explained in words.
 - ● **payment-reconciliation-worker.mjs** (code-1): Worker driving reconciliation by leasing billing events, running the planner and verifying with providers, connecting previously uncalled pieces; cannot decide cleared alone.
 - ● **payment-renewal-truth.mjs** (code-1): Reconciles canonical payment and renewal facts from store rows including refunds with negative revenue sign, with a declared extended effect ledger.
 - ○ **payment-verify-cleared.mjs** (code-1): UberSkills atom wrapper that compiles and executes cleared-payment verification.
-- **payments.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7d91ca1dd18365ed5e235fd638514a6c.
+- **payments.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8f2af55ff6ccbe1679b3a1abd579a289.
 - ● **payments.mjs** (code-2): Lemon Squeezy event taxonomy and signature verification classifying which events represent cleared charges, excluding trials and metadata-only updates; defines the first-cash sprint product.
 - ● **paypal-capture.mjs** (code-2): GET handler capturing a PayPal order through paypal-payment-truth.
 - ● **paypal-order.mjs** (code-2): POST handler creating a PayPal order via paypal-payment-truth.

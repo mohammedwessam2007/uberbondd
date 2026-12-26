@@ -4,7 +4,7 @@
  "rank": 1,
  "state": "now",
  "finish": "One company pays for something the engine found: a bid draft, a website repair, or a client to watch.",
- "today": "All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.",
+ "today": "All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, 60 neglected plugins to write to, and seven business websites with a real problem, four of them filmed. The shop is built but has no Paddle account behind it. It has not run on your phone.",
  "evidence": [
   "tests/phone-engine.test.mjs",
   "tests/phone-engine-desk.test.mjs"

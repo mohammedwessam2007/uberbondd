@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Only the shop: card payments through Paddle, PayPal as the spare way.
+// Only the shop: card payments through Paddle, Contra or PayPal as the spare way.
 //   node payments.mjs [--folder F] [--port 8788]
 // Put it behind your own https address. Paddle calls /paddle/webhook.
 import crypto from 'node:crypto';

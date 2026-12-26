@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1078 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1080 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -967,6 +967,8 @@ Alphabetical lookup: exported name → defining module (1078 entries). Use it to
 | `SOVEREIGNTY_PROTECTED_PATHS` | const | [`src/agent-code-change-contract.mjs`](../../../src/agent-code-change-contract.mjs) | Agent mesh and autonomy loop |
 | `SOVEREIGNTY_TYPE_SYSTEM_VERSION` | const | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
 | `SOVEREIGNTY_TYPES` | const | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
+| `spareLink` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `spareName` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `spawnArchitectureEmbryos` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `spawnEntrepreneurPopulation` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `spawnEphemeralCompany` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |

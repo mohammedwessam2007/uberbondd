@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**170 hosts** in 1284 runtime files.
+**171 hosts** in 1284 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -28,6 +28,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `chicityclerkelms.chicago.gov` | 3 | 1 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs), [`land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `chromewebstore.google.com` | 3 | 1 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`orphan-sniper.mjs`](../../../apps/phone-engine/parts/orphan-sniper.mjs), [`chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `cloudflare-dns.com` | 3 | 1 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs), [`site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
+| `contra.com` | 3 | 3 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`payments.mjs`](../../../apps/phone-engine/parts/payments.mjs), [`plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine, Revenue and payments (umbrella) |
 | `overpass.private.coffee` | 3 | 1 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs), [`phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `sandbox-cdn.paddle.com` | 3 | 3 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`payments.mjs`](../../../apps/phone-engine/parts/payments.mjs), [`plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine, Revenue and payments (umbrella) |
 | `ted.europa.eu` | 3 | 1 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`dataset-export.mjs`](../../../src/dataset-export.mjs), [`tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |

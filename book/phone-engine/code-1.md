@@ -38,15 +38,15 @@ Writes the contract data as files for a data buyer.
 
 ## [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs)
 
-Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53.
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 2d602835ffe90ac29ded660d4f7802be.
 
-_4360 lines_
+_4365 lines_
 
 The whole engine packed into one file for the phone. Built from the files above; do not edit it.
 
 - When run: accepts `--headless`, `--remote-debugging-port`, `--user-data-dir`, `--no-first-run`, `--no-default-browser-check`, `--disable-gpu`, `--mute-audio`, `--disable-extensions`, `--disable-background-networking`, `--disable-dev-shm-usage` (+11 more). _Answers:_ ASSERTABLE_DEFECT_OBSERVED, NOT_OBSERVABLE_FROM_STATIC_HTML, ROBOTS_UNAVAILABLE, COMPLETED, NOT_OBSERVED, ZERO_EFFECT, EFFECT_OCCURRED (+42 more). _Reason codes and errors:_ overpass-fetcher-required, overpass-retries-exhausted, aria-required, verified_finding_charge_reservations, node:http, guarantee-required-description-lot, duration-period-value-lot (+38 more). _Touches:_ the network; files (writes); another program; settings (UBERBOND_BROWSER, PATH, HTTPS_PROXY, UBERBOND_ENGINE_DIR).
 - `class extends` (line 1131): Not a function. It is the error class for a refused website read, as the packing tool writes it.
-- Inner helpers: `normalizeDomain` (src/utils.mjs), `uniq`, `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`, `fetchOverpassWithPolicy`, `number`, `parseBbox`, `normalizeCategories`, `escapeRegex`, `buildOverpassQuery`, `normalizeWebsite`, `firstTag`, `categoryFor` (+257 more).
+- Inner helpers: `normalizeDomain` (src/utils.mjs), `uniq`, `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`, `fetchOverpassWithPolicy`, `number`, `parseBbox`, `normalizeCategories`, `escapeRegex`, `buildOverpassQuery`, `normalizeWebsite`, `firstTag`, `categoryFor` (+258 more).
 
 ## [`packages/leak-auditor/index.mjs`](../../packages/leak-auditor/index.mjs)
 
@@ -253,23 +253,24 @@ The private page on the phone: today, contracts, websites, messages and more.
 
 Sells software from the phone. Paddle takes the card, tells us with a signed.
 
-_131 lines · runs from a command · tested by plugin-shop.test.mjs_
+_133 lines · runs from a command · tested by plugin-shop.test.mjs_
 
-Sells software from the phone through Paddle, with PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
+Sells software from the phone through Paddle, with Contra or PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
 
 - `SHOP_FILE` (line 11) = "shop.json".
 - `SALES_FILE` (line 11) = "sales.json".
-- `paypalLink(value)` (line 18): Accepts only a real PayPal address.
-- `shopProblems(shop)` (line 21): Names every wrong setting.
-- `openShop(dir)` (line 35): Reads the settings and the books. _Gives back:_ dir, shop, books, problems, save. _Touches:_ files (reads).
-- `startShop(dir)` (line 40): Writes the first settings file.
-- `verifyPaddle(raw, header, webhookSecret, { now, toleranceSeconds })` (line 47): Checks the signature and the age of a message from Paddle.
-- `applyPaddle(desk, event, now)` (line 57): Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
-- `checkKey(desk, key, now)` (line 77): Says if a key is good now. _Gives back:_ active, product, until.
-- `askPaypal(desk, product, ticket, now)` (line 84): Gives a PayPal buyer an order number.
-- `confirmPaypal(desk, id, now)` (line 90): Opens the key after you saw the money.
-- `buyPage(desk, id, { nonce, ticket, senderName })` (line 96): The page with the two payment buttons.
-- `shopRoute(dir, { method, url, headers, readRaw, send, nonce, senderName, alert, now })` (line 117): Answers the addresses of the shop.
+- `spareLink(value)` (line 18): Accepts only a real Contra or PayPal address.
+- `spareName(value)` (line 20): The name of that service for the buyer.
+- `shopProblems(shop)` (line 23): Names every wrong setting.
+- `openShop(dir)` (line 37): Reads the settings and the books. _Gives back:_ dir, shop, books, problems, save. _Touches:_ files (reads).
+- `startShop(dir)` (line 42): Writes the first settings file.
+- `verifyPaddle(raw, header, webhookSecret, { now, toleranceSeconds })` (line 49): Checks the signature and the age of a message from Paddle.
+- `applyPaddle(desk, event, now)` (line 59): Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
+- `checkKey(desk, key, now)` (line 79): Says if a key is good now. _Gives back:_ active, product, until.
+- `askSpare(desk, product, ticket, now)` (line 86): Gives a buyer who does not use Paddle an order number.
+- `confirmSpare(desk, id, now)` (line 92): Opens the key after you saw the money.
+- `buyPage(desk, id, { nonce, ticket, senderName })` (line 98): The page with the two payment buttons.
+- `shopRoute(dir, { method, url, headers, readRaw, send, nonce, senderName, alert, now })` (line 119): Answers the addresses of the shop.
 - Inner helpers: `esc`, `write`, `same`, `secret`, `viaPaddle`, `newKey`, `keyWhere`, `POLICY`.
 
 ## [`src/public-desk.mjs`](../../src/public-desk.mjs)

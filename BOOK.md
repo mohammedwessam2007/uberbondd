@@ -150,7 +150,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Parity harness](book/parity-harness/README.md) (700, finish it): Shows whether a rewritten program answers like the old one.
 - [Bounty desk](book/bounty-desk/README.md) (800, finish it): Finds programs that pay for security mistakes, and proves a finding before anyone reports it.
 - [Bug gym](book/bug-gym/README.md) (800, finish it, [deep](book/bug-gym/deep.md) 400): Turns the bug fixes in this repository's history into practice tasks that AI labs use to train and test coding agents.
-- [Phone engine](book/phone-engine/README.md) (2.5k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
+- [Phone engine](book/phone-engine/README.md) (2.6k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (700, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
@@ -195,7 +195,7 @@ Big lists for exact questions. Search them; do not read them from top to bottom.
 - [Settings](docs/index/specialized/ENV.md) (16k): every environment variable and who reads it
 - [Tables](docs/index/specialized/DATA.md) (8.1k): every table and collection
 - [Jobs](docs/index/specialized/JOBS.md) (3.2k): every queue job and timetable
-- [Outside services](docs/index/specialized/PROVIDERS.md) (8.0k): every host the code mentions
+- [Outside services](docs/index/specialized/PROVIDERS.md) (8.1k): every host the code mentions
 - [The 890 ideas](docs/index/specialized/MOONSHOTS-890.md) (123k): every original idea by number
 - [The 52 concepts](docs/index/specialized/FOUNDER-52.md) (4.8k): the founder thinking lenses
 - [Dates](docs/index/specialized/CHRONOLOGY.md) (200): every dated file in order

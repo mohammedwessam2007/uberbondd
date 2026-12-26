@@ -143,7 +143,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 **Commerce, payments and economics**
 
-- [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7d91ca1dd18365ed5e235fd638514a6c _(matched by name only)_
+- [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8f2af55ff6ccbe1679b3a1abd579a289 _(matched by name only)_
 
 **Opportunity and world intelligence**
 
@@ -267,7 +267,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
 - [`apps/phone-engine/README.md`](../../apps/phone-engine/README.md) — Phone engine _(matched by name only)_
-- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53 _(matched by name only)_
+- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 2d602835ffe90ac29ded660d4f7802be _(matched by name only)_
 - [`apps/phone-engine/parts/leak-auditor.mjs`](../../apps/phone-engine/parts/leak-auditor.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source aa4c76d07a5476e01ce19357e1e4f9ff _(matched by name only)_
 - [`apps/phone-engine/parts/orphan-sniper.mjs`](../../apps/phone-engine/parts/orphan-sniper.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 61adb4301cb5a373712977821c9dc5ef _(matched by name only)_
 
@@ -774,7 +774,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`packages/orphan-sniper/package.json`](../../packages/orphan-sniper/package.json) — @uberbond/orphan-sniper _(matched by name only)_
 - [`packages/outreach/index.mjs`](../../packages/outreach/index.mjs) — Up to ten messages a day from a list, one by one, ready in your email app. _(matched by name only)_
 - [`packages/outreach/package.json`](../../packages/outreach/package.json) — @uberbond/outreach _(matched by name only)_
-- [`packages/payments/index.mjs`](../../packages/payments/index.mjs) — Only the shop: card payments through Paddle, PayPal as the spare way. _(matched by name only)_
+- [`packages/payments/index.mjs`](../../packages/payments/index.mjs) — Only the shop: card payments through Paddle, Contra or PayPal as the spare way. _(matched by name only)_
 - [`packages/payments/package.json`](../../packages/payments/package.json) — @uberbond/payments _(matched by name only)_
 
 ## phone

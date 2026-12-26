@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 2d602835ffe90ac29ded660d4f7802be
 
 // scripts/phone-engine.mjs
 import crypto10 from "node:crypto";
@@ -3575,7 +3575,7 @@ import fs6 from "node:fs";
 import path5 from "node:path";
 var SHOP_FILE = "shop.json";
 var SALES_FILE = "sales.json";
-var NEW_SHOP = { environment: "sandbox", clientToken: "", webhookSecret: "", paypal: "", products: { "example-plugin": { kind: "software", name: "Example plugin", price: "$9 a month", what: "One sentence that says what the buyer gets.", priceId: "" } } };
+var NEW_SHOP = { environment: "sandbox", clientToken: "", webhookSecret: "", payLink: "", products: { "example-plugin": { kind: "software", name: "Example plugin", price: "$9 a month", what: "One sentence that says what the buyer gets.", priceId: "" } } };
 var esc4 = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 var write = (file, value) => {
   const temporary = `${file}.${process.pid}.tmp`;
@@ -3589,13 +3589,17 @@ var same = (a, b) => {
   return x.length === y.length && crypto7.timingSafeEqual(x, y);
 };
 var secret = (prefix) => `${prefix}_${crypto7.randomBytes(18).toString("base64url")}`;
-var paypalLink = (value) => {
+var spareLink = (value) => {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && /^(www\.)?(paypal\.com|paypal\.me)$/.test(url.hostname) ? url.href : null;
+    return url.protocol === "https:" && /^(www\.)?(contra\.com|paypal\.com|paypal\.me)$/.test(url.hostname) ? url.href : null;
   } catch {
     return null;
   }
+};
+var spareName = (value) => {
+  const link2 = spareLink(value);
+  return !link2 ? null : new URL(link2).hostname.endsWith("contra.com") ? "Contra" : "PayPal";
 };
 function shopProblems(shop) {
   const problems = [];
@@ -3603,11 +3607,11 @@ function shopProblems(shop) {
   if (!["sandbox", "live"].includes(shop.environment)) problems.push('environment must be "sandbox" or "live".');
   if (shop.clientToken && !shop.clientToken.startsWith(live2 ? "live_" : "test_")) problems.push(`The client-side token must start with ${live2 ? "live_" : "test_"} in ${shop.environment}. Never put an API key there.`);
   if (shop.clientToken && !shop.webhookSecret.startsWith("pdl_ntfset_")) problems.push("The webhook secret must start with pdl_ntfset_. Without it no payment can be trusted.");
-  if (shop.paypal && !paypalLink(shop.paypal)) problems.push("The PayPal link must start with https://www.paypal.com/ or https://paypal.me/.");
+  if (shop.payLink && !spareLink(shop.payLink)) problems.push("The payLink must start with https://contra.com/, https://www.paypal.com/ or https://paypal.me/.");
   for (const [id, product] of Object.entries(shop.products ?? {})) {
     if (!/^[a-z0-9-]{2,60}$/.test(id)) problems.push(`${id}: use small letters, digits and - in the name.`);
     if (!["software", "service"].includes(product.kind)) problems.push(`${id}: kind must be "software" or "service".`);
-    if (product.kind === "service" && product.priceId) problems.push(`${id}: Paddle does not allow services. Remove the priceId and use the PayPal link.`);
+    if (product.kind === "service" && product.priceId) problems.push(`${id}: Paddle does not allow services. Remove the priceId and use the payLink.`);
     if (product.priceId && !/^pri_[a-z0-9]{10,}$/.test(product.priceId)) problems.push(`${id}: a Paddle price starts with pri_.`);
   }
   return problems;
@@ -3701,7 +3705,7 @@ function checkKey(desk, key, now = Date.now()) {
   if (item.until && now >= Date.parse(item.until)) return { active: false, reason: "ended" };
   return { active: true, product: item.product, until: item.until ?? null };
 }
-function askPaypal(desk, product, ticket, now = Date.now()) {
+function askSpare(desk, product, ticket, now = Date.now()) {
   for (const [id2, order] of Object.entries(desk.books.orders)) if (now - order.at > 14 * 864e5) delete desk.books.orders[id2];
   if (!Object.hasOwn(desk.shop.products, product) || !/^[\w-]{16,40}$/.test(ticket) || Object.keys(desk.books.orders).length >= 500) return null;
   const old = Object.entries(desk.books.orders).find(([, order]) => order.ticket === ticket);
@@ -3711,28 +3715,29 @@ function askPaypal(desk, product, ticket, now = Date.now()) {
   desk.save();
   return id;
 }
-function confirmPaypal(desk, id, now = Date.now()) {
+function confirmSpare(desk, id, now = Date.now()) {
   const order = Object.hasOwn(desk.books.orders, id) ? desk.books.orders[id] : null;
   if (!order) return null;
   delete desk.books.orders[id];
-  const key = newKey(desk.books, { product: order.product, by: "paypal", test: false, ticket: order.ticket, sales: [{ id: `paypal-${id}`, amount: null, currency: null, at: new Date(now).toISOString() }], since: now });
+  const key = newKey(desk.books, { product: order.product, by: (spareName(desk.shop.payLink) ?? "by hand").toLowerCase(), test: false, ticket: order.ticket, sales: [{ id: `order-${id}`, amount: null, currency: null, at: new Date(now).toISOString() }], since: now });
   desk.save();
   return key;
 }
 function buyPage(desk, id, { nonce, ticket, senderName = "" }) {
   const product = desk.shop.products[id];
   const paddle = viaPaddle(desk, product);
-  const paypal = paypalLink(desk.shop.paypal);
+  const spare = spareLink(desk.shop.payLink);
+  const spareBy = spareName(desk.shop.payLink);
   const sandbox = desk.shop.environment !== "live";
-  const facts = JSON.stringify({ paddle, sandbox, token: paddle ? desk.shop.clientToken : "", price: paddle ? product.priceId : "", ticket, paypal: paypal ?? "" }).replaceAll("<", "\\u003c");
+  const facts = JSON.stringify({ paddle, sandbox, token: paddle ? desk.shop.clientToken : "", price: paddle ? product.priceId : "", ticket, spare: spare ?? "" }).replaceAll("<", "\\u003c");
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc4(product.name)}</title><style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:480px;margin:0 auto;padding:28px 20px;background:Canvas;color:CanvasText}h1{font-size:26px;line-height:1.2;margin:0 0 8px}.price{font-size:22px;font-weight:650;margin:16px 0}button{display:block;width:100%;font:600 17px system-ui,sans-serif;padding:15px;margin:10px 0;border:0;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer}button.second{background:transparent;color:inherit;border:1px solid #8886}.note{border:1px solid #d97706;border-radius:10px;padding:8px 12px;font-size:15px}code{display:block;font-size:16px;overflow-wrap:anywhere;border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}small{opacity:.75}</style>
 ${sandbox && paddle ? '<p class="note">Test shop. No real money moves here.</p>' : ""}<h1>${esc4(product.name)}</h1><p>${esc4(product.what)}</p><p class="price">${esc4(product.price)}</p>
-${paddle ? '<button id="card">Pay by card</button>' : ""}${paypal ? '<button id="paypal" class="second">Pay with PayPal</button>' : ""}${paddle || paypal ? "" : '<p class="note">This product cannot be bought yet.</p>'}<div id="say" role="status" aria-live="polite"></div><p><small>${paddle ? "Paddle sells this and sends the invoice. " : ""}Sold by ${esc4(senderName || "the maker")}.</small></p>
+${paddle ? '<button id="card">Pay by card</button>' : ""}${spare ? `<button id="spare" class="second">Pay with ${spareBy}</button>` : ""}${paddle || spare ? "" : '<p class="note">This product cannot be bought yet.</p>'}<div id="say" role="status" aria-live="polite"></div><p><small>${paddle ? "Paddle sells this and sends the invoice. " : ""}Sold by ${esc4(senderName || "the maker")}.</small></p>
 <script nonce="${nonce}">const f=${facts};const say=document.getElementById('say');const put=(text,code)=>{say.textContent='';const p=document.createElement('p');p.textContent=text;say.append(p);if(code){const c=document.createElement('code');c.textContent=code;say.append(c)}};
 let tries=0;const wait=async()=>{try{const r=await fetch('/unlock?ticket='+encodeURIComponent(f.ticket));if(r.ok){const a=await r.json();put('Thank you. This is your key. Keep it:',a.key);return}}catch{}tries+=1;if(tries<400)setTimeout(wait,tries<40?3000:15000)};
 const card=document.getElementById('card');if(card)card.onclick=()=>{if(!window.Paddle){put('The payment window did not load. Check your connection and reload the page.');return}Paddle.Checkout.open({items:[{priceId:f.price,quantity:1}],customData:{ticket:f.ticket}})};
 window.startPaddle=()=>{if(f.sandbox)Paddle.Environment.set('sandbox');Paddle.Initialize({token:f.token,eventCallback:e=>{if(e.name==='checkout.completed'){put('Paid. Your key comes in a moment.');wait()}if(e.name==='checkout.error')put('Paddle could not open the payment. Nothing was charged. Please try again later.')}})};
-const pp=document.getElementById('paypal');if(pp)pp.onclick=async()=>{const r=await fetch('/order',{method:'POST',body:new URLSearchParams({product:${JSON.stringify(id)},ticket:f.ticket})});if(!r.ok){put('That did not work. Try again later.');return}const a=await r.json();put('Write this number in the PayPal note, so we can find your payment. Your key appears on this page after we have seen it. Keep the page open or come back to it.',a.order);const link=document.createElement('a');link.href=f.paypal;link.target='_blank';link.rel='noopener';link.textContent='Open PayPal';say.append(link);wait()};</script>${paddle ? `<script nonce="${nonce}" src="https://cdn.paddle.com/paddle/v2/paddle.js"></script><script nonce="${nonce}">if(window.Paddle)startPaddle()</script>` : ""}</html>`;
+const other=document.getElementById('spare');if(other)other.onclick=async()=>{const r=await fetch('/order',{method:'POST',body:new URLSearchParams({product:${JSON.stringify(id)},ticket:f.ticket})});if(!r.ok){put('That did not work. Try again later.');return}const a=await r.json();put('Write this number in your message on ${spareBy}, so we can find your payment. Your key appears on this page after we have seen it. Keep the page open or come back to it.',a.order);const link=document.createElement('a');link.href=f.spare;link.target='_blank';link.rel='noopener';link.textContent='Open ${spareBy}';say.append(link);wait()};</script>${paddle ? `<script nonce="${nonce}" src="https://cdn.paddle.com/paddle/v2/paddle.js"></script><script nonce="${nonce}">if(window.Paddle)startPaddle()</script>` : ""}</html>`;
 }
 var PADDLE_FILES = "https://cdn.paddle.com https://sandbox-cdn.paddle.com";
 var POLICY = (nonce) => `default-src 'none'; script-src 'nonce-${nonce}' ${PADDLE_FILES}; style-src 'unsafe-inline' ${PADDLE_FILES}; img-src data: ${PADDLE_FILES}; font-src ${PADDLE_FILES}; frame-src https://buy.paddle.com https://sandbox-buy.paddle.com; connect-src 'self' https://*.paddle.com; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`;
@@ -3773,9 +3778,9 @@ async function shopRoute(dir2, { method, url, headers: headers2, readRaw, send, 
     return found ? json(200, { key: found[0], product: found[1].product }) : json(404, { waiting: true });
   }
   if (url.pathname === "/order" && method === "POST") {
-    if (!paypalLink(desk.shop.paypal)) return json(404, { error: "no PayPal" });
+    if (!spareLink(desk.shop.payLink)) return json(404, { error: "no other way to pay" });
     const body = new URLSearchParams(String(raw ?? "").slice(0, 500));
-    const order = askPaypal(desk, body.get("product") ?? "", body.get("ticket") ?? "", now);
+    const order = askSpare(desk, body.get("product") ?? "", body.get("ticket") ?? "", now);
     return order ? json(200, { order }) : json(400, { error: "order" });
   }
   const licence = /^\/license\/(key_[\w-]{10,60})$/.exec(url.pathname);
@@ -4187,8 +4192,8 @@ async function main() {
   mcp            a tool for an AI agent
   health         what this phone still needs
   boot           start again after a restart of the phone
-  shop           card payments and PayPal for your software
-  paid ORDER     open a key after you saw the PayPal money
+  shop           card payments and Contra for your software
+  paid ORDER     open a key after you saw the money on Contra
 
 Private folder: ${dir}
 Areas: ${Object.keys(AREAS).join(", ")}`);
@@ -4218,7 +4223,7 @@ Install the app Termux:Boot from F-Droid and open it one time.`);
     console.log(`Your shop: ${file}
 Pages: ${Object.keys(desk.shop.products).map((id) => `/buy/${id}`).join(", ")}
 Paddle sends its messages to: YOUR ADDRESS/paddle/webhook
-Keys sold: ${Object.values(desk.books.keys).filter((item) => !item.test).length}, test keys: ${Object.values(desk.books.keys).filter((item) => item.test).length}, PayPal orders that wait for you: ${Object.keys(desk.books.orders).join(", ") || "none"}
+Keys sold: ${Object.values(desk.books.keys).filter((item) => !item.test).length}, test keys: ${Object.values(desk.books.keys).filter((item) => item.test).length}, orders by hand that wait for you: ${Object.keys(desk.books.orders).join(", ") || "none"}
 ${desk.problems.length ? `To repair:
 - ${desk.problems.join("\n- ")}` : "Nothing to repair."}`);
     return;
@@ -4226,7 +4231,7 @@ ${desk.problems.length ? `To repair:
   if (command === "paid") {
     const id = String(args.filter((arg) => !arg.startsWith("--"))[1] ?? "").toUpperCase();
     const desk = openShop(dir);
-    const key = desk && confirmPaypal(desk, id);
+    const key = desk && confirmSpare(desk, id);
     console.log(key ? `Done. The buyer sees the key on the page now:
 ${key}` : "I do not know this order number.");
     if (!key) process.exitCode = 1;

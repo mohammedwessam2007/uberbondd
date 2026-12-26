@@ -118,7 +118,7 @@ _40 lines · runs in the server or worker · tested by contra-payment-step.test.
 
 ## [`packages/payments/index.mjs`](../../packages/payments/index.mjs)
 
-Only the shop: card payments through Paddle, PayPal as the spare way.
+Only the shop: card payments through Paddle, Contra or PayPal as the spare way.
 
 _18 lines_
 
@@ -289,9 +289,9 @@ A thin wrapper that lets the skills system run the "is this payment cleared" che
 
 ## [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs)
 
-Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7d91ca1dd18365ed5e235fd638514a6c.
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8f2af55ff6ccbe1679b3a1abd579a289.
 
-_254 lines_
+_259 lines_
 
 - When run: accepts `--folder`, `--port`. _Gives back:_ active, product, until. _Touches:_ files (writes).
-- Inner helpers: `esc`, `write`, `same`, `secret`, `paypalLink`, `shopProblems`, `openShop`, `startShop`, `viaPaddle`, `verifyPaddle`, `newKey`, `keyWhere`, `applyPaddle`, `checkKey`, `askPaypal`, `buyPage` (+3 more).
+- Inner helpers: `esc`, `write`, `same`, `secret`, `spareLink`, `spareName`, `shopProblems`, `openShop`, `startShop`, `viaPaddle`, `verifyPaddle`, `newKey`, `keyWhere`, `applyPaddle`, `checkKey`, `askSpare` (+4 more).

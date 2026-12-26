@@ -45,6 +45,6 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - a payment opens one key, a renewal keeps it and a refund closes it
 - nothing opens for another product, an unpaid sale, a refund that came first or a test payment in the live shop
 - a service never goes through Paddle, and wrong settings are named
-- PayPal opens a key only after a person confirmed the money
+- Contra or PayPal opens a key only after a person confirmed the money
 - the whole way over the internet: page, signed message, key, check
 - the payments package runs alone

@@ -6,12 +6,12 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { applyPaddle, askPaypal, checkKey, confirmPaypal, openShop, paypalLink, shopProblems, startShop, verifyPaddle } from '../src/plugin-shop.mjs';
+import { applyPaddle, askSpare, checkKey, confirmSpare, openShop, spareLink, shopProblems, spareName, startShop, verifyPaddle } from '../src/plugin-shop.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
 import { openEngine } from '../src/phone-engine.mjs';
 
 const SECRET = 'pdl_ntfset_fixture'; const NOW = Date.parse('2026-12-26T12:00:00Z'); const PRICE = 'pri_01fixtureprice'; const TICKET = 'ticket-fixture-0001';
-const settings = extra => ({ environment: 'sandbox', clientToken: 'test_fixture', webhookSecret: SECRET, paypal: 'https://paypal.me/example', products: { tool: { kind: 'software', name: 'Tool <1>', price: '$9 a month', what: 'It works.', priceId: PRICE }, repair: { kind: 'service', name: 'Repair', price: '$150', what: 'I repair it.' } }, ...extra });
+const settings = extra => ({ environment: 'sandbox', clientToken: 'test_fixture', webhookSecret: SECRET, payLink: 'https://paypal.me/example', products: { tool: { kind: 'software', name: 'Tool <1>', price: '$9 a month', what: 'It works.', priceId: PRICE }, repair: { kind: 'service', name: 'Repair', price: '$150', what: 'I repair it.' } }, ...extra });
 const shopIn = (dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shop-')), extra) => { fs.writeFileSync(path.join(dir, 'shop.json'), JSON.stringify(settings(extra))); return openShop(dir); };
 const sign = (raw, now = NOW, secret = SECRET) => { const ts = Math.floor(now / 1000); return `ts=${ts};h1=${crypto.createHmac('sha256', secret).update(`${ts}:${raw}`).digest('hex')}`; };
 const paid = (extra = {}, data = {}) => ({ event_id: 'evt_1', event_type: 'transaction.completed', occurred_at: '2026-12-26T12:00:00Z', ...extra, data: { id: 'txn_1', status: 'completed', subscription_id: 'sub_1', currency_code: 'USD', custom_data: { ticket: TICKET }, items: [{ price: { id: PRICE } }], details: { totals: { grand_total: '900' } }, ...data } });
@@ -36,20 +36,20 @@ test('nothing opens for another product, an unpaid sale, a refund that came firs
 });
 
 test('a service never goes through Paddle, and wrong settings are named', () => {
-  const wrong = settings({ environment: 'live', webhookSecret: 'x', paypal: 'https://paypal.me.evil.example/x' }); wrong.products.repair.priceId = PRICE; const text = shopProblems(wrong).join('\n'); for (const part of [/live_/, /pdl_ntfset_/, /PayPal link/, /Paddle does not allow services/]) assert.match(text, part); assert.deepEqual(shopProblems(settings()), []);
-  assert.equal(paypalLink('http://paypal.me/x'), null); assert.equal(paypalLink('javascript:alert(1)'), null); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shop-')); assert.equal(openShop(dir), null); startShop(dir); assert.deepEqual(openShop(dir).problems, []); assert.equal(fs.statSync(path.join(dir, 'shop.json')).mode & 0o077, 0, 'nobody else on the phone can read the secret');
+  const wrong = settings({ environment: 'live', webhookSecret: 'x', payLink: 'https://paypal.me.evil.example/x' }); wrong.products.repair.priceId = PRICE; const text = shopProblems(wrong).join('\n'); for (const part of [/live_/, /pdl_ntfset_/, /payLink must/, /Paddle does not allow services/]) assert.match(text, part); assert.deepEqual(shopProblems(settings()), []);
+  assert.equal(spareLink('http://paypal.me/x'), null); assert.equal(spareName('https://contra.com/p/x'), 'Contra'); assert.equal(spareName('https://paypal.me/x'), 'PayPal'); assert.equal(spareName('https://contra.com.evil.example/x'), null); assert.equal(spareLink('javascript:alert(1)'), null); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shop-')); assert.equal(openShop(dir), null); startShop(dir); assert.deepEqual(openShop(dir).problems, []); assert.equal(fs.statSync(path.join(dir, 'shop.json')).mode & 0o077, 0, 'nobody else on the phone can read the secret');
 });
 
-test('PayPal opens a key only after a person confirmed the money', () => {
-  const desk = shopIn(); const order = askPaypal(desk, 'repair', TICKET, NOW); assert.equal(askPaypal(desk, 'repair', TICKET, NOW), order, 'the same buyer keeps the number'); assert.equal(askPaypal(desk, 'none', TICKET, NOW), null); assert.equal(Object.keys(desk.books.keys).length, 0);
-  assert.equal(confirmPaypal(desk, 'WRONG'), null); const key = confirmPaypal(desk, order, NOW); assert.equal(checkKey(desk, key, NOW).product, 'repair'); assert.equal(confirmPaypal(desk, order), null, 'only one time');
+test('Contra or PayPal opens a key only after a person confirmed the money', () => {
+  const desk = shopIn(); const order = askSpare(desk, 'repair', TICKET, NOW); assert.equal(askSpare(desk, 'repair', TICKET, NOW), order, 'the same buyer keeps the number'); assert.equal(askSpare(desk, 'none', TICKET, NOW), null); assert.equal(Object.keys(desk.books.keys).length, 0);
+  assert.equal(confirmSpare(desk, 'WRONG'), null); const key = confirmSpare(desk, order, NOW); assert.equal(checkKey(desk, key, NOW).product, 'repair'); assert.equal(confirmSpare(desk, order), null, 'only one time');
 });
 
 test('the whole way over the internet: page, signed message, key, check', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shop-')); shopIn(dir); const told = []; const server = http.createServer(publicHandler(openEngine(dir), { alert: (site, what) => told.push(what) })); await new Promise(resolve => { server.listen(0, '127.0.0.1', resolve); }); const home = `http://127.0.0.1:${server.address().port}`;
   try {
     const page = await fetch(`${home}/buy/tool`); const html = await page.text(); const cookie = page.headers.get('set-cookie').split(';')[0]; const ticket = cookie.split('=')[1]; assert.match(html, /Tool &#60;1&#62;/); assert.match(html, /https:\/\/cdn\.paddle\.com\/paddle\/v2\/paddle\.js/); assert.match(html, /Test shop/); assert.doesNotMatch(html, new RegExp(SECRET)); assert.match(await (await fetch(`${home}/buy/tool`, { headers: { cookie } })).text(), new RegExp(ticket), 'the same buyer comes back');
-    const service = await (await fetch(`${home}/buy/repair`)).text(); assert.doesNotMatch(service, /paddle\.js/); assert.match(service, /Pay with PayPal/); assert.equal((await fetch(`${home}/buy/nothing`)).status, 404);
+    const service = await (await fetch(`${home}/buy/repair`)).text(); assert.doesNotMatch(service, /paddle\.js/); assert.match(service, /Pay with PayPal/); fs.writeFileSync(path.join(dir, 'shop.json'), JSON.stringify(settings({ payLink: 'https://contra.com/p/example' }))); const contra = await (await fetch(`${home}/buy/repair`)).text(); assert.match(contra, /Pay with Contra/); assert.doesNotMatch(contra, /PayPal/); assert.equal((await fetch(`${home}/buy/nothing`)).status, 404);
     const raw = JSON.stringify(paid({ note: 'Zoë 漢字'.repeat(20_000) }, { custom_data: { ticket } })); const send = signature => fetch(`${home}/paddle/webhook`, { method: 'POST', headers: { 'paddle-signature': signature }, body: raw }); const unlock = () => fetch(`${home}/unlock?ticket=${ticket}`);
     assert.equal((await send(sign(raw, Date.now(), 'wrong'))).status, 401); assert.equal((await unlock()).status, 404); assert.deepEqual(told, []); const both = await Promise.all([send(sign(raw, Date.now())), send(sign(raw, Date.now()))]); assert.deepEqual((await Promise.all(both.map(item => item.json()))).map(item => item.result).sort(), ['seen before', 'unlocked'], 'two at once give one key'); assert.deepEqual(told, ['sale']);
     const { key } = await (await unlock()).json(); assert.equal((await (await fetch(`${home}/license/${key}`)).json()).active, true); assert.equal((await (await fetch(`${home}/license/key_unknown0000`)).json()).active, false); assert.equal((await fetch(`${home}/unlock?ticket=${'x'.repeat(24)}`)).status, 404);

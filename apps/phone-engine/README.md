@@ -10,7 +10,7 @@ One file for an Android phone. It looks for people who have a reason to pay you 
 | Clients | Looks at the websites of your clients every day and writes a report |
 | Requests | Collects people who want an offer and agreed to be contacted |
 | Plugins | Finds Chrome extensions, Firefox add-ons and WordPress plugins with many users and nobody who looks after them |
-| Shop | Sells your software with Paddle (card) and PayPal, and opens the buyer's key by itself |
+| Shop | Sells your software with Paddle (card) and Contra, and opens the buyer's key by itself |
 | Land | Finds large building plans and zoning decisions in five cities, once a day |
 | Agents | Is a tool that other AI agents can use, free or with a paid key |
 | Markets | Measures if prediction markets have free gaps. It cannot trade |
@@ -59,7 +59,7 @@ To get a newer version, stop with Ctrl+C, run the `curl` line again and start ag
 | `node engine.mjs health` | What this phone still needs, and how the last run ended |
 | `node engine.mjs boot` | Start again after a restart of the phone or a crash |
 | `node engine.mjs shop` | Set up the shop, and see what is wrong with it |
-| `node engine.mjs paid ORDER` | Open a key after you saw the PayPal money |
+| `node engine.mjs paid ORDER` | Open a key after you saw the money on Contra |
 
 ## Four small programs
 
@@ -71,7 +71,7 @@ The same parts, each alone in one small file in the folder [`parts`](parts): `or
 2. `node engine.mjs shop` writes `shop.json`. Put the token, the webhook secret and the price in it. Never send them in a chat.
 3. `node engine.mjs share`, open `/buy/your-product` and pay with a Paddle test card. Then change `environment` to `live` with the live values.
 
-Paddle needs a fixed address for real sales. It does **not** allow services, so repairs of websites go through PayPal or your own payment link.
+Paddle needs a fixed address for real sales. It does **not** allow services, so repairs of websites go through a Contra link: put it in `payLink`. PayPal links also work, but PayPal closed Mohamed's account for good.
 
 `share` makes proof pages, the report (`/report`), the badge and the request form (`/request`) public. The free address changes at every start, so send the film itself and not the link, until you have a fixed address. Your private page and your data are never public.
 

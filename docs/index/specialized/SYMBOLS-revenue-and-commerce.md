@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (819 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (820 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1419,7 +1419,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs)
 
-- **Functions (11):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `askPaypal(desk, product, ticket, now = Date.now()` · `confirmPaypal(desk, id, now = Date.now()` · `buyPage(desk, id, { nonce, ticket, senderName = '' })` · `shopRoute(dir, { method, url, headers, readRaw, send, non…)` · `paypalLink(value)`
+- **Functions (12):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `askSpare(desk, product, ticket, now = Date.now()` · `confirmSpare(desk, id, now = Date.now()` · `buyPage(desk, id, { nonce, ticket, senderName = '' })` · `shopRoute(dir, { method, url, headers, readRaw, send, non…)` · `spareLink(value)` · `spareName(value)`
 - **Constants and re-exports (1):** `SHOP_FILE`
 - **Imported by (3):** [`index`](../../../packages/payments/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`public-desk`](../../../src/public-desk.mjs)
 - **Tests (1):** [`plugin-shop`](../../../tests/plugin-shop.test.mjs)

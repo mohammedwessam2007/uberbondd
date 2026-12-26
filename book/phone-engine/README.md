@@ -44,7 +44,7 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 **Finished means:** One company pays for something the engine found: a bid draft, a website repair, or a client to watch.
 
-**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, and it filmed a real website. It has not run on your phone, and no real broken business website was found yet.
+**Today:** All parts are built and tested on a computer. On real data it found open contracts, contracts that end soon and 104 neglected plugins, 60 neglected plugins to write to, and seven business websites with a real problem, four of them filmed. The shop is built but has no Paddle account behind it. It has not run on your phone.
 
 - [x] `n1` Build one engine for the phone: contracts, websites with films and proof pages, messages, client watch, requests, plugins, and a tool for AI agents. Done 2026-12-26: tests/phone-engine.test.mjs.
 - [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
@@ -66,12 +66,12 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
-| [code-1.md](code-1.md) | every function explained | 6.8k |
+| [code-1.md](code-1.md) | every function explained | 6.9k |
 | [tests-1.md](tests-1.md) | what the tests promise | 600 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 131 functions and constants, 130 are explained in words and 1 only by name, so open the source for those.
+Of 132 functions and constants, 131 are explained in words and 1 only by name, so open the source for those.
 
 ## Connections
 
@@ -83,7 +83,7 @@ Of 131 functions and constants, 130 are explained in words and 1 only by name, s
 - **Commands:** `npm run phone:build`, `npm run phone:engine`.
 - **Settings it reads:** `HTTPS_PROXY`, `PATH`, `UBERBOND_BROWSER`, `UBERBOND_ENGINE_DIR`.
 - **Tables it touches:** `messages`.
-- **Outside services in its code:** `addons.mozilla.org`, `api.chicityclerkelms.chicago.gov`, `api.ted.europa.eu`, `api.wordpress.org`, `buy.paddle.com`, `cdn.paddle.com`, `chicityclerkelms.chicago.gov`, `chromewebstore.google.com`, `clob.polymarket.com`, `cloudflare-dns.com` and 10 more.
+- **Outside services in its code:** `addons.mozilla.org`, `api.chicityclerkelms.chicago.gov`, `api.ted.europa.eu`, `api.wordpress.org`, `buy.paddle.com`, `cdn.paddle.com`, `chicityclerkelms.chicago.gov`, `chromewebstore.google.com`, `clob.polymarket.com`, `cloudflare-dns.com` and 11 more.
 
 ## Every code file in one line
 
@@ -91,7 +91,7 @@ Of 131 functions and constants, 130 are explained in words and 1 only by name, s
 
 - ○ **chrome-radar.mjs** (code-1): Finds Chrome extensions that many people use and nobody looks after.
 - ○ **dataset-export.mjs** (code-1): Turns the public contract data into files that a data buyer can test: who won.
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 2d602835ffe90ac29ded660d4f7802be.
 - **index.mjs** (code-1): Checks a list of websites. It only reads, and only what robots.txt allows.
 - **index.mjs** (code-1): Finds plugins with many users and nobody who looks after them.
 - ○ **land-radar.mjs** (code-1): Watches decisions about land in cities that publish them as open data:

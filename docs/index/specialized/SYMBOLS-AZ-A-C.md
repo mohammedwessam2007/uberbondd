@@ -265,7 +265,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `ARTICLE_DISCIPLINES` | const | [`src/sovereign-institutional-harness.mjs`](../../../src/sovereign-institutional-harness.mjs) | Sovereign self-host stack |
 | `ARTIFACT_STORAGE_POLICY_VERSION` | const | [`src/artifact-storage-contract.mjs`](../../../src/artifact-storage-contract.mjs) | Postgres, stores and migrations |
 | `askFreeMap` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
-| `askPaypal` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `askSpare` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `askTed` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `asLoader` | function | [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
 | `asPlugin` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
@@ -1812,7 +1812,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `CONFIRMATION_WINDOW_HOURS` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmConsentReceipt` | function | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmHypothesis` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
-| `confirmPaypal` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `confirmSpare` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `ConflictError` | class | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
 | `connectImapSocket` | function | [`src/uberimap.mjs`](../../../src/uberimap.mjs) | Inboxes, placement and reputation |
 | `CONNECTOME_AUTOPOIESIS_VERSION` | const | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |

@@ -28,27 +28,28 @@ Log in to Contra and confirm that a payout reaches your bank. It is a step of th
 
 ## What is in this chapter
 
-19 files: 3 code, 3 tests, 10 papers, 3 settings and data. Of 1 modules, 1 run in the server or worker, 0 run from a command and 0 are not started by anything yet.
+20 files: 4 code, 3 tests, 10 papers, 3 settings and data. Of 2 modules, 1 run in the server or worker, 1 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 600 |
-| [code-1.md](code-1.md) | every function explained | 900 |
+| [code-1.md](code-1.md) | every function explained | 1.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 500 |
 | [papers-1.md](papers-1.md) | the documents | 800 |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 
-Of 5 functions and constants, 5 are explained in words.
+Of 10 functions and constants, 10 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).
-- **Used by:** [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
+- **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md).
+- **Used by:** [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
 
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
 - ● **contra-collection-readiness.mjs** (code-1): Compiles Contra collection readiness states and default Contra first-cash project plan.
+- ○ **contract-graph.mjs** (code-1): A small map of who buys what from whom, built from public contract awards.
 - ○ **contra-collection-doctor.mjs** (code-1): CLI evaluating Contra account observation JSON for collection readiness and default first-cash project plan.
 - **20261006_powerhouse_sender_scope_resolution.sql** (code-1): Migration recording Powerhouse sender-side scope resolution on that prospect's preflight context.

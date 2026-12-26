@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1179 source modules; 1124 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1452 test files**; 129 import no repository module directly.
+**1190 source modules; 1135 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1453 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -48,12 +48,12 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | AI employees and Avengers | 11 | 11 | 0 | 28 |
 | Night Shift, Nightfall and overnight lanes | 17 | 14 | 3 | 16 |
 | Self-maintainer, constitution and recursive governance | 20 | 19 | 1 | 84 |
-| Claude, ChatGPT and assistant integrations | 1 | 0 | 1 | 17 |
+| Claude, ChatGPT and assistant integrations | 2 | 1 | 1 | 17 |
 | Capability Genome | 27 | 24 | 3 | 49 |
 | Wallbreaker | 4 | 4 | 0 | 11 |
 | Skills, plugins and Task Observer | 28 | 26 | 2 | 36 |
 | OMNIA | 52 | 50 | 2 | 60 |
-| Consent, authority, proof and effect ledgers | 16 | 15 | 1 | 107 |
+| Consent, authority, proof and effect ledgers | 17 | 16 | 1 | 107 |
 | Readiness, reachability and coverage audits | 14 | 13 | 1 | 82 |
 | UberWarm and UberWarm2 | 38 | 38 | 0 | 49 |
 | Winnr | 14 | 14 | 0 | 31 |
@@ -61,9 +61,9 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Inboxes, placement and reputation | 15 | 15 | 0 | 41 |
 | DNS, domains and fleet | 19 | 19 | 0 | 43 |
 | Outreach (umbrella) | 40 | 40 | 0 | 124 |
-| Prospecting and lead generation | 40 | 37 | 3 | 71 |
+| Prospecting and lead generation | 42 | 39 | 3 | 71 |
 | UberReach, UberOutbound and UberLaunch | 14 | 14 | 0 | 42 |
-| UberReply, replies and async closing | 12 | 12 | 0 | 32 |
+| UberReply, replies and async closing | 13 | 13 | 0 | 32 |
 | Distribution OS and channels | 15 | 14 | 1 | 17 |
 | Revenue and payments (umbrella) | 26 | 24 | 2 | 65 |
 | Revenue Singularity, Constellation and G-SPOT | 9 | 9 | 0 | 14 |
@@ -71,10 +71,10 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Offers, services and fulfilment | 13 | 13 | 0 | 30 |
 | Economic reliability and wealth engines | 30 | 29 | 1 | 44 |
 | Inquiry-path audits and verified defects | 15 | 12 | 3 | 35 |
-| Client engagements (first client, Contra project, supplier) | 1 | 1 | 0 | 4 |
+| Client engagements (first client, Contra project, supplier) | 2 | 2 | 0 | 4 |
 | Quant research lab | 5 | 5 | 0 | 4 |
 | Money hunts and hindcasts | 4 | 4 | 0 | 6 |
-| Phone engine | 3 | 3 | 0 | 0 |
+| Phone engine | 3 | 3 | 0 | 1 |
 | Prometheus | 10 | 10 | 0 | 25 |
 | Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |

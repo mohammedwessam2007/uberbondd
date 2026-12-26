@@ -2,7 +2,7 @@
 
 # Symbols — Outreach and distribution
 
-Every exported function, class and constant of each module in this family (697 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (715 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -413,6 +413,13 @@ Provider-neutral public company registry contract requiring zero-cost adapters, 
 - **Imported by (5):** [`server-core`](../../../server-core.mjs), [`companies-house-adapter`](../../../src/companies-house-adapter.mjs), [`corporate-legal-form-verifier`](../../../src/corporate-legal-form-verifier.mjs), [`prospect-preflight`](../../../src/prospect-preflight.mjs), [`worker`](../../../worker.mjs)
 - **Tests (3):** [`companies-house-adapter`](../../../tests/companies-house-adapter.test.mjs), [`green-lane-static-invariants`](../../../tests/green-lane-static-invariants.test.mjs), [`prospect-preflight-global-route`](../../../tests/prospect-preflight-global-route.test.mjs)
 
+### [`src/contact-paths.mjs`](../../../src/contact-paths.mjs)
+
+- **Functions (5):** `contactPaths(html, pageUrl)` · `joinPaths(all)` · `deadPaths(paths, { fetchImpl = fetchPublicPinned } = {})` · `pageFacts(html, limit = 80)` · `generalEmail(paths)`
+- **Imports (2):** [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs)
+- **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
+- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+
 ### [`src/contact-source-verifier.mjs`](../../../src/contact-source-verifier.mjs)
 
 Binds each contact to its public source evidence and rejects guessed, private, ambiguous or no-solicitation contacts **Use:** gate contacts before any outreach route
@@ -572,6 +579,14 @@ Throttled fetch policy for the Overpass API with test reset. **Use:** Rate-limit
 - **Constants and re-exports (1):** `OVERPASS_THROTTLE_POLICY_VERSION`
 - **Imported by (1):** [`discovery`](../../../src/discovery.mjs)
 - **Tests (1):** [`overpass-throttle`](../../../tests/overpass-throttle.test.mjs)
+
+### [`src/phone-browser.mjs`](../../../src/phone-browser.mjs)
+
+- **Functions (4):** `findBrowser()` · `openBrowser({ file = findBrowser()` · `visitAsPhone(browser, url, { film = null, target = null, gua…)` · `cardPicture(browser, html, file)`
+- **Constants and re-exports (1):** `SCREEN`
+- **Imports (1):** [`security`](../../../src/security.mjs)
+- **Imported by (1):** [`leak-video`](../../../src/leak-video.mjs)
+- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/profile-discovery-provenance.mjs`](../../../src/profile-discovery-provenance.mjs)
 
@@ -932,6 +947,13 @@ Enhances audits and classifies replies using the reply taxonomy behind the cogni
 - **Imports (3):** [`cognition-transport-guard`](../../../src/cognition-transport-guard.mjs), [`uberreply-taxonomy`](../../../src/uberreply-taxonomy.mjs), [`utils`](../../../src/utils.mjs)
 - **Imported by (1):** [`pipeline`](../../../src/pipeline.mjs)
 - **Tests (2):** [`infinite-opus-live-closure`](../../../tests/infinite-opus-live-closure.test.mjs), [`uberreply-taxonomy-live-path`](../../../tests/uberreply-taxonomy-live-path.test.mjs)
+
+### [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs)
+
+- **Functions (7):** `addRequest(engine, fields, now)` · `forgetOldRequests(engine, now)` · `deleteRequest(engine, id)` · `offerText(request, senderName)` · `introduce(engine, id, business, now)` · `consentText(sender)` · `introduction(request, business, senderName)`
+- **Constants and re-exports (1):** `KEEP_DAYS`
+- **Imported by (3):** [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/decision-twin.mjs`](../../../src/decision-twin.mjs)
 

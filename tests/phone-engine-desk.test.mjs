@@ -1,0 +1,182 @@
+// The parts of the phone engine that other people meet: messages, proof pages,
+// requests, client reports and the tool for AI agents.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { PassThrough } from 'node:stream';
+import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from '../src/contact-paths.mjs';
+import { mailLink, markAnswer, markSent, whyNot, deskSummary } from '../src/message-desk.mjs';
+import { addRequest, forgetOldRequests, introduce, offerText } from '../src/buyer-desk.mjs';
+import { CONFIRM_AFTER_MS, recordLook, snapshot, watchDue, watchReport } from '../src/site-watch.mjs';
+import { badge, proofPage, reportNumbers, reportPage } from '../src/proof-pages.mjs';
+import { publicHandler } from '../src/public-desk.mjs';
+import { answerAgent, serveAgent } from '../src/engine-mcp.mjs';
+import { addAwards, GRAPH_LIMIT, profile, searchNames } from '../src/contract-graph.mjs';
+import { businessMessage, checkOnce, openEngine, overview, plainProblem, removeProof, runRound, setVerdict } from '../src/phone-engine.mjs';
+import { pageHandler, renderPage } from '../src/phone-page.mjs';
+import { findBrowser } from '../src/phone-browser.mjs';
+import { filmProblem, frameList } from '../src/leak-video.mjs';
+
+const HOUR = 3_600_000; const DAY = 24 * HOUR; const START = Date.parse('2026-12-26T08:00:00Z');
+function engineWith(config = {}, files = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phone-desk-'));
+  for (const [name, text] of Object.entries({ 'config.json': JSON.stringify({ areas: ['austin'], tenders: false, senderName: 'Mohamed', ...config }), ...files })) fs.writeFileSync(path.join(dir, name), text);
+  return openEngine(dir);
+}
+const problemSite = (host = 'a.example', extra = {}) => ({ host, url: `https://${host}/`, name: 'Blue <Pipe>', kind: 'trades', area: 'austin', status: 'problem', verdict: null, checkedAt: START, confirmedAt: START + HOUR, builder: null, fixes: [], found: [{ code: 'BOOKING_PAGE_GONE', key: 'https://calendly.com/gone', title: 'The booking page answers 404', page: `https://${host}/`, excerpt: '</script><b>x' }], ...extra });
+const listen = async handler => { const server = http.createServer(handler); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); return { base: `http://127.0.0.1:${server.address().port}`, close: () => { server.close(); server.closeAllConnections(); } }; };
+const reading = html => async ({ website, onPage }) => { onPage({ url: website, html }); return { ok: true, pages: [{ status: 200 }], analysis: { findings: [] }, refusals: [] }; };
+
+test('contact paths are read from real links only, and personal addresses are left alone', () => {
+  const paths = contactPaths('<!-- <a href="tel:1"> --><a href="tel:+1 (512) 555-0100">x</a><a href=mailto:jane.doe@a.example>j</a><a href="mailto:Info@A.example?subject=x">i</a><a href="https://wa.me/0100">w</a><a href="https://calendly.com/shop/visit">b</a><a href="https://calendly.com.evil.example/x">e</a><a href="https://calendly.com/">home</a><form><input type="search"></form><form><textarea></textarea></form><script>fbq("init","1")</script>', 'https://a.example/');
+  assert.deepEqual(paths, { phones: ['+15125550100'], emails: ['info@a.example', 'jane.doe@a.example'], booking: ['https://calendly.com/shop/visit'], whatsapp: ['https://wa.me/0100'], forms: 1, adTags: ['Meta ads'] });
+  assert.equal(generalEmail(paths), 'info@a.example'); assert.equal(generalEmail(contactPaths('<a href="mailto:jane@a.example">', 'https://a.example/')), null);
+});
+
+test('a booking page counts as dead only when it says so', async () => {
+  const paths = { ...joinPaths([]), booking: ['https://calendly.com/a'], whatsapp: ['https://wa.me/0100555', 'https://wa.me/15125550100', 'https://wa.me/message/ABC123', 'https://wa.me/123'] };
+  const codes = async answer => (await deadPaths(paths, { fetchImpl: answer })).map(item => item.code);
+  const whatsapp = ['WHATSAPP_NUMBER_BROKEN', 'WHATSAPP_NUMBER_BROKEN'];
+  for (const status of [200, 302, 403, 429, 500, 503]) assert.deepEqual(await codes(async () => new Response(null, { status })), whatsapp, String(status));
+  for (const status of [404, 410]) assert.deepEqual(await codes(async () => new Response(null, { status })), [...whatsapp, 'BOOKING_PAGE_GONE']);
+  assert.deepEqual(await codes(async () => { throw new Error('timeout'); }), whatsapp);
+});
+
+test('nobody is written to twice, after a no, or above the daily number', () => {
+  const engine = engineWith({ messagesPerDay: 2 }); const about = 'contract';
+  assert.equal(markSent(engine, { name: 'Sample Ltd.', about }, START), true); assert.equal(markSent(engine, { name: 'SAMPLE LTD', about }, START), false);
+  assert.equal(markSent(engine, { name: 'B', about }, START), true); assert.match(whyNot(engine, 'C', START), /2 messages are done/); assert.equal(whyNot(engine, 'C', START + DAY), null);
+  assert.equal(markAnswer(engine, 'sample ltd', 'stop', START), true); assert.match(whyNot(engine, 'Sample Ltd', START + 400 * DAY), /no more messages/);
+  assert.equal(markAnswer(engine, 'B', 'constructor', START), false); assert.equal(markAnswer(engine, 'constructor', 'yes', START), false); assert.equal(markSent(engine, { name: '  ', about }, START + DAY), false);
+  for (let index = 0; index < 18; index += 1) markSent(engine, { name: `x${index}`, about }, START + (index + 1) * 2 * DAY);
+  assert.match(deskSummary(engine).warnings[0], /20 sent and nobody/); markAnswer(engine, 'x3', 'paid', START); assert.deepEqual(deskSummary(engine).warnings, []);
+  const link = mailLink({ to: 'info@a.example', subject: 'A & B', body: 'one\ntwo?&cc=x@y.example' }); assert.equal(link, 'mailto:info@a.example?subject=A%20%26%20B&body=one%0D%0Atwo%3F%26cc%3Dx%40y.example');
+});
+
+test('a request needs a yes, hides the person, reaches three businesses and is deleted', () => {
+  const engine = engineWith(); const fields = { need: 'New roof, call Sara Ali on +1 512 555 0100 or sara@mail.example', area: 'Austin', name: 'Sara Ali', contact: 'sara@mail.example', consent: 'yes' };
+  assert.match(addRequest(engine, { ...fields, consent: '' }, START).refused, /Without your yes/); assert.match(addRequest(engine, { ...fields, contact: 'x' }, START).refused, /email address/); assert.equal(addRequest(engine, { ...fields, website: 'spam' }, START).refused, 'spam');
+  assert.equal(Object.keys(engine.state.requests).length, 0);
+  const saved = addRequest(engine, fields, START); assert.match(saved.consent.text, /up to 3 businesses/); assert.match(addRequest(engine, fields, START).refused, /already/);
+  const offer = offerText(saved, 'M'); assert.doesNotMatch(offer, /Sara|Ali|512|mail\.example/); assert.match(offer, /New roof/);
+  assert.match(introduce(engine, saved.id, 'Roof One', START), /sara@mail\.example/); assert.equal(introduce(engine, saved.id, 'roof one', START), null);
+  introduce(engine, saved.id, 'Two', START); introduce(engine, saved.id, 'Three', START); assert.equal(introduce(engine, saved.id, 'Four', START), null); assert.equal(introduce(engine, 'constructor', 'X', START), null);
+  assert.equal(forgetOldRequests(engine, START + 29 * DAY), 0); assert.equal(forgetOldRequests(engine, START + 30 * DAY), 1);
+});
+
+test('a client hears about a change only after a second look', () => {
+  const good = snapshot({ readable: true, paths: { phones: ['1'], emails: [], booking: [], forms: 1 }, problems: [], fixes: [] }); const bad = { ...good, phones: [], forms: false }; const item = { host: 'c.example' };
+  assert.deepEqual(recordLook(item, good, START), []); assert.equal(watchDue(item, START + HOUR), false); assert.equal(watchDue(item, START + DAY), true);
+  assert.deepEqual(recordLook(item, { up: false }, START + DAY), []); assert.equal(watchDue(item, START + DAY + CONFIRM_AFTER_MS), true);
+  assert.deepEqual(recordLook(item, good, START + DAY + HOUR), [], 'a short break is no news'); assert.equal(item.maybe, undefined);
+  recordLook(item, bad, START + 2 * DAY); const changed = recordLook(item, bad, START + 2 * DAY + HOUR);
+  assert.deepEqual(changed.map(change => [change.worse, change.text]), [[true, 'The phone number 1 is gone from the website.'], [true, 'The contact form is gone.']]);
+  const report = watchReport(item, { senderName: 'M', now: START + 3 * DAY }); assert.match(report, /2026-12-28: The contact form is gone/); assert.match(report, /cannot see if a form message arrives/);
+});
+
+test('watched clients are read before others, and a page that failed to load is not a change', async () => {
+  const engine = engineWith({ websites: false }, { 'watch.txt': 'https://c.example/x, 14\n' }); let html = '<a href="tel:+15125550100">x</a>'; let refusals = [];
+  const probe = async ({ website, onPage }) => { onPage({ url: website, html }); return { ok: true, pages: [{ status: 200 }], analysis: { findings: [] }, refusals }; }; const tools = { probe, mail: async () => [], dead: async () => [] };
+  await runRound(engine, { ...tools, now: () => START }); html = ''; refusals = [{ reason: 'FETCH_FAILED' }];
+  await runRound(engine, { ...tools, now: () => START + DAY }); assert.equal(engine.state.watch['c.example'].maybe, undefined);
+  refusals = []; await runRound(engine, { ...tools, now: () => START + DAY }); const result = await runRound(engine, { ...tools, now: () => START + DAY + HOUR }); assert.equal(result.watched[0].host, 'c.example');
+  fs.writeFileSync(path.join(engine.dir, 'watch.txt'), ''); await runRound(engine, { ...tools, now: () => START + 2 * DAY }); assert.deepEqual(engine.state.watch, {});
+});
+
+test('Real makes a proof page; a repaired website loses it', async () => {
+  const engine = engineWith({ sitesPerDay: 1 }); engine.state.sites = { 'a.example': problemSite(), 'b.example': problemSite('b.example') }; engine.state.mapAskedAt = START;
+  for (const host of ['a.example', 'b.example']) assert.equal(setVerdict(engine, host, 'real'), true);
+  const filmed = []; const dead = async () => []; const film = async options => { filmed.push(options); fs.mkdirSync(path.dirname(options.output), { recursive: true }); fs.writeFileSync(options.output, 'x'); return { ok: true, film: options.output, bytes: 1, filmedTarget: true, covered: [], missing: [], errors: [], sideways: 0, adTags: [] }; };
+  const probe = reading('<p>We repair roofs in Austin every day of the week.</p>');
+  await runRound(engine, { probe, film, dead: async () => [{ code: 'BOOKING_PAGE_GONE', key: 'https://calendly.com/gone', title: 't', excerpt: 'e' }], mail: async () => [], now: () => START });
+  const { proof } = engine.state.sites['a.example']; assert.deepEqual([proof.state, proof.film.bytes, proof.facts.length], ['ready', 1, 1]); assert.deepEqual(filmed[0].target, { link: 'https://calendly.com/gone' });
+  engine.state.sites['b.example'].proof.state = 'wanted'; await runRound(engine, { probe, film, dead, mail: async () => [], now: () => START }); assert.deepEqual([engine.state.sites['b.example'].status, engine.state.sites['b.example'].proof], ['fine', undefined]);
+  assert.match(businessMessage(engine.state.sites['a.example'], 'M'), /booking link opens a page that does not exist/); assert.equal(removeProof(engine, 'a.example'), true); assert.equal(fs.existsSync(filmed[0].output), false); assert.equal(removeProof(engine, 'constructor'), false);
+});
+
+test('the public website shows only what is meant for others', async () => {
+  const engine = engineWith({ contact: 'me@m.example', payLink: 'javascript:alert(1)' }); engine.state.sites['a.example'] = problemSite(); setVerdict(engine, 'a.example', 'real'); engine.state.sites['b.example'] = problemSite('b.example');
+  const { proof } = engine.state.sites['a.example']; Object.assign(proof, { state: 'ready', facts: ['</script><script>alert(1)</script>', 'We open at nine every day.', 'We repair all kinds of roofs.', 'Our office is in Austin, Texas.', 'Every quote is free of charge.'] });
+  fs.mkdirSync(path.join(engine.dir, 'films')); fs.writeFileSync(path.join(engine.dir, 'films', `${proof.id}.mp4`), '0123456789'); const alerts = [];
+  const { base, close } = await listen(publicHandler(engine, { alert: (site, what) => alerts.push(`${site?.host ?? ''} ${what}`) }));
+  try {
+    const page = await fetch(`${base}/p/${proof.id}/`); const html = await page.text(); assert.equal(page.status, 200); assert.match(html, /noindex/); assert.match(html, /not a page of Blue &#60;Pipe&#62;/); assert.doesNotMatch(html, /<script>alert|<b>x|javascript:alert/); assert.match(page.headers.get('content-security-policy'), /default-src 'none'/);
+    for (const address of ['/', '/more', '/state.json', '/p/', '/p/000000000000000000000000/', `/p/${proof.id}/../../state.json`, '/badge/a.example.svg', '/badge/constructor.svg', '/mcp', '//x', '/%2e%2e/config.json']) assert.equal((await fetch(base + address)).status, 404, address);
+    assert.equal((await fetch(`${base}/p/null/`)).status, 404);
+    const part = await fetch(`${base}/p/${proof.id}/film.mp4`, { headers: { range: 'bytes=2-4' } }); assert.deepEqual([part.status, await part.text(), part.headers.get('content-range')], [206, '234', 'bytes 2-4/10']);
+    assert.equal(await (await fetch(`${base}/p/${proof.id}/film.mp4`, { headers: { range: 'bytes=-3' } })).text(), '789'); assert.equal((await fetch(`${base}/p/${proof.id}/film.mp4`, { headers: { range: 'bytes=99-' } })).status, 416);
+    for (const what of ['open', 'open', 'play', 'hack']) await fetch(`${base}/p/${proof.id}/seen`, { method: 'POST', body: what }); assert.deepEqual(alerts, ['a.example open', 'a.example play']); assert.equal(proof.seen.open.times, 2); assert.equal(proof.seen.hack, undefined);
+    const ask = body => fetch(`${base}/request`, { method: 'POST', body: new URLSearchParams(body) }); const fields = { need: 'A new roof <b>please</b>', area: 'Austin', name: 'Sara', contact: '+1 512 555 0100' };
+    const refused = await ask(fields); assert.equal(refused.status, 422); assert.match(await refused.text(), /A new roof &#60;b&#62;/); assert.equal((await ask({ ...fields, consent: 'yes' })).status, 200); assert.equal(alerts.at(-1), ' request'); assert.equal((await ask({ need: 'x'.repeat(7000) })).status, 413);
+    removeProof(engine, 'a.example'); assert.equal((await fetch(`${base}/p/${proof.id}/`)).status, 404);
+  } finally { close(); }
+  const slow = await listen(publicHandler(engine, { perMinute: 2, now: () => START })); try { assert.deepEqual([(await fetch(slow.base)).status, (await fetch(slow.base)).status, (await fetch(slow.base)).status], [404, 404, 429]); } finally { slow.close(); }
+});
+
+test('the report needs forty websites, names nobody and leaves out rare problems', () => {
+  const engine = engineWith(); for (let index = 0; index < 39; index += 1) engine.state.sites[`s${index}.example`] = problemSite(`s${index}.example`, { status: 'fine', verdict: undefined, found: [], fixes: index < 4 ? [{ code: 'NO_SPF', count: 1, fix: 'f' }] : [] });
+  assert.equal(reportNumbers(engine), null); engine.state.sites['z.example'] = problemSite('z.example'); assert.equal(reportNumbers(engine), null, 'a problem that nobody judged is not counted'); engine.state.sites['z.example'].verdict = 'real';
+  const numbers = reportNumbers(engine); assert.deepEqual([numbers.websites, numbers.clean, numbers.rows.map(row => [row.code, row.percent])], [40, 88, [['NO_SPF', 10]]]);
+  assert.doesNotMatch(reportPage({ numbers, senderName: 'M', nonce: 'n', plain: plainProblem }), /\.example|Blue/);
+  assert.match(badge(engine.state.sites['s9.example']), /26 December 2026/); assert.equal(badge(engine.state.sites['s1.example']), null); assert.equal(badge(engine.state.sites['z.example']), null);
+});
+
+test('an agent gets clear answers and cannot break the tool', async () => {
+  const engine = engineWith({ toolCallsPerDay: 2 }); engine.state.tenders['1-2026'] = { number: '1-2026', title: 'Translation', buyer: 'City', country: 'IRL', value: null, deadline: '2027-02-01', page: 'https://ted.europa.eu/x', documents: null, winners: [], status: 'open', details: null };
+  const call = (method, params, options) => answerAgent(engine, JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), { now: START, ...options }); const use = (name, input, options) => call('tools/call', { name, arguments: input }, options);
+  assert.equal((await call('initialize', { protocolVersion: '2025-06-18' })).result.protocolVersion, '2025-06-18'); assert.equal((await call('initialize', { protocolVersion: '1900' })).result.protocolVersion, '2025-11-25');
+  const names = async options => (await call('tools/list', {}, options)).result.tools.map(tool => tool.name); assert.equal((await names({ check: async () => 1 })).includes('check_website'), true); assert.equal((await names({ check: async () => 1, visitor: true })).includes('check_website'), false);
+  assert.match((await use('open_contracts', { words: 'transl' })).result.content[0].text, /1-2026/); assert.match((await use('bid_checklist', { number: '1-2026' })).result.content[0].text, /FIRST: CAN YOU BID/);
+  for (const input of [{ number: '../x' }, {}, { number: 1 }, { number: '1-2026', extra: 'x' }, []]) assert.equal((await use('bid_checklist', input)).result.isError, true);
+  assert.equal((await use('constructor', {})).error.code, -32602); assert.equal((await answerAgent(engine, '{')).error.code, -32700); assert.equal((await answerAgent(engine, '[]')).error.code, -32600); assert.equal(await answerAgent(engine, '{"jsonrpc":"2.0","method":"notifications/initialized"}'), null);
+  const visits = []; for (let index = 0; index < 3; index += 1) visits.push((await use('open_contracts', {}, { visitor: true })).result.isError); assert.deepEqual(visits, [false, false, true]);
+  const input = new PassThrough(); const output = new PassThrough(); const done = serveAgent(engine, { input, output }); input.write('{"jsonrpc":"2.0","id":7,'); input.end('"method":"ping"}\n'); await done; assert.deepEqual(JSON.parse(output.read()), { jsonrpc: '2.0', id: 7, result: {} });
+});
+
+test('the map of awards joins names, stays small and never guesses', () => {
+  const award = (number, winners, buyer, extra = {}) => ({ number, day: '2026-01-01', type: '79530000', country: 'IRL', title: 't', buyer, winners, bids: 1, ends: null, ...extra }); const graph = { awards: {} };
+  assert.equal(addAwards(graph, [award('1-2026', ['Café Ltd'], 'City'), award('2-2026', ['CAFE LTD.'], 'Town'), award('2-2026', ['x'], 'y'), award('3-2026', ['Other'], 'City')]), 3);
+  const found = profile(graph, 'cafe ltd'); assert.deepEqual([found.won, found.alone, found.rivals.map(item => item.name)], [2, 2, ['Other']]); assert.equal(profile(graph, 'caf'), null); assert.equal(searchNames(graph, 'caf')[0].name, 'Café Ltd'); assert.equal(profile(graph, 'City').suppliers.length, 2);
+  addAwards(graph, Array.from({ length: GRAPH_LIMIT }, (_, index) => award(`${index}-2027`, ['n'], 'b', { day: '2027-01-01' }))); assert.equal(Object.keys(graph.awards).length, GRAPH_LIMIT);
+});
+
+test('every view of the private page works, escapes, and asks for the secret', async () => {
+  const engine = engineWith(); const evil = '"><script>alert(1)</script>'; engine.address = 'https://x.example';
+  engine.state.sites = { 'a.example': problemSite('a.example', { name: evil }), 'b.example': problemSite('b.example', { name: evil, builder: { host: 'w.example', url: 'https://w.example/', name: evil }, fixes: [{ code: 'NO_SPF', count: 1, fix: evil }] }), 'c.example': problemSite('c.example') }; setVerdict(engine, 'b.example', 'real'); setVerdict(engine, 'c.example', 'real'); engine.state.sites['c.example'].proof.state = 'ready';
+  const company = { name: evil, wins: 1, small: true, website: 'https://w.example', proof: [], last: '2026-01-01' }; const item = { number: '1-2026', title: evil, buyer: evil, country: 'IRL', value: 5, currency: 'EUR', page: 'https://t.example', status: 'open' };
+  engine.state.tenders['1-2026'] = { ...item, deadline: '2027-02-01', documents: null, winners: [company], details: null }; engine.state.renewals['2-2026'] = { ...item, number: '2-2026', winners: [evil], ends: '2027-05-01', bids: 1, rivals: [company] };
+  const { id } = addRequest(engine, { need: evil, area: evil, name: evil, contact: 'a@b.example', consent: 'yes' }, START); markSent(engine, { name: evil, about: 'contract' }, START); engine.state.watch['d.example'] = { host: 'd.example' };
+  for (const view of ['', 'contracts', 'websites', 'messages', 'more']) { const { html } = renderPage(engine, 'secret', START, view, { search: evil, note: evil }); assert.doesNotMatch(html, /<script>alert/, view); assert.doesNotMatch(html, />undefined|undefined</, view); }
+  const server = http.createServer((request, response) => handler(request, response)); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); const { port } = server.address(); let woke = 0; const handler = pageHandler(engine, { token: 'secret', port, wake: () => { woke += 1; }, now: () => START });
+  try {
+    const post = async fields => { const response = await fetch(`http://127.0.0.1:${port}/do`, { method: 'POST', redirect: 'manual', body: new URLSearchParams({ token: 'secret', ...fields }) }); return [response.status, response.headers.get('location'), await response.text()]; };
+    assert.equal((await post({ token: 'x', action: 'delete-request', id }))[0], 403); assert.equal((await post({ action: 'constructor' }))[0], 409);
+    assert.deepEqual((await post({ action: 'verdict', host: 'a.example', verdict: 'real', view: 'websites' })).slice(0, 2), [303, '/websites']); assert.equal(woke, 1);
+    const shown = await post({ action: 'introduce', id, business: 'Roof One', view: 'more' }); assert.equal(shown[0], 200); assert.match(shown[2], /a@b\.example/);
+    assert.equal((await post({ action: 'delete-request', id, view: '//evil.example' }))[1], '/'); assert.equal((await fetch(`http://127.0.0.1:${port}/film/${'0'.repeat(24)}.mp4`)).status, 404); assert.equal((await fetch(`http://127.0.0.1:${port}/film/../state.json`)).status, 404);
+  } finally { server.close(); server.closeAllConnections(); }
+});
+
+test('one look at one website for an agent', async () => {
+  const seen = await checkOnce('a.example/contact', { probe: reading('<html><a href="tel:+15125550100">x</a></html>'), mail: async () => [], dead: async () => [{ code: 'BOOKING_PAGE_GONE', key: 'k', title: 't', excerpt: 'e' }] });
+  assert.deepEqual([seen.website, seen.problems.length, seen.small_problems.length, seen.contact_paths.phones], ['a.example', 1, 1, 1]); await assert.rejects(checkOnce(''));
+});
+
+test('sentences for the answers example come from the visible page', () => {
+  assert.deepEqual(pageFacts('<nav>Home About us and the team</nav><p>We open at nine. Our team is in Austin, Texas.</p><script>var a = "We never sleep at all here";</script><p>Short.</p>'), ['Our team is in Austin, Texas.']);
+  assert.deepEqual(frameList([{ file: 'a', at: 0 }, { file: 'b', at: 9000 }]).map(item => item.seconds), [4, 3.5]);
+});
+
+test('the film shows the real problem and leaves nothing behind', { skip: findBrowser() ? false : 'no browser here' }, async () => {
+  const posts = []; const site = await listen((request, response) => { if (request.method !== 'GET') posts.push(request.url); response.writeHead(request.url === '/' ? 200 : 404, { 'content-type': 'text/html' }); response.end(request.url === '/' ? '<html><head><meta name="viewport" content="width=device-width"></head><body><p>Pipes</p><div style="position:relative"><a href="tel:+15125550100">Call</a><div style="position:absolute;inset:0"></div></div><script src="/gone.js"></script><script>alert(1);nope()</script><form action="https://dead-form.example/send"><input name="x"><button>Send</button></form></body></html>' : ''); });
+  const before = fs.readdirSync(os.tmpdir()).filter(name => /^uberbond-(film|browser)-/.test(name)).length; const output = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'phone-film-')), 'o.mp4');
+  try {
+    const seen = await filmProblem({ url: `${site.base}/`, guard: async () => {}, settleMs: 300, output, day: '26 December 2026', target: { formText: '<form action="https://dead-form.example/send">' }, say: { name: 'A', problem: 'p', fix: 'f' } });
+    assert.deepEqual([seen.ok, seen.filmedTarget, seen.covered.length, seen.missing.length, seen.errors.length, posts], [true, true, 1, 1, 1, []]); assert.equal(fs.readFileSync(output).subarray(4, 8).toString(), 'ftyp');
+    const lost = await filmProblem({ url: 'http://127.0.0.1:1/', guard: async () => {}, output, day: '', target: null, say: {} }); assert.deepEqual([lost.ok, lost.film], [false, null]);
+  } finally { site.close(); }
+  assert.equal(fs.readdirSync(os.tmpdir()).filter(name => /^uberbond-(film|browser)-/.test(name)).length, before);
+});

@@ -42,6 +42,19 @@ A common shape for official company registers, with a cache and a request limite
 - `resolveCompanyViaRegistry({ registry, jurisdiction, name, companyNumber })` (line 157): Resolve an entity through the adapter for its jurisdiction. Always returns a typed result; a missing adapter is NO_ADAPTER (the jurisdiction's legal form stays unverified), and an adapter that throws is UNAVAILABLE. _Reason codes and errors:_ adapter-returned-untyped-result, adapter-threw.
 - Inner helpers: `clean`, `sha256`, `zeroLedger`, `iso2`.
 
+## [`src/contact-paths.mjs`](../../src/contact-paths.mjs)
+
+The ways a customer can reach a business from its website, and which of them.
+
+_56 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+
+- `contactPaths(html, pageUrl)` (line 11): _Gives back:_ phones, emails, booking, whatsapp, forms, adTags. _Uses:_ decodeEntities.
+- `joinPaths(all)` (line 26): _Gives back:_ phones, emails, booking, whatsapp, forms, adTags.
+- `generalEmail(paths)` (line 31): A shared address such as info@. Addresses of single people are left alone.
+- `deadPaths(paths, { fetchImpl })` (line 34): Booking pages that say they do not exist, and WhatsApp links with an impossible number. _Answers:_ WHATSAPP_NUMBER_BROKEN, BOOKING_PAGE_GONE. _Touches:_ the network.
+- `pageFacts(html, limit)` (line 52): Plain sentences of a page, for the answers demo. _Uses:_ visibleText.
+- Inner helpers: `unique`.
+
 ## [`src/contact-source-verifier.mjs`](../../src/contact-source-verifier.mjs)
 
 Binds each contact to its public source evidence and rejects guessed, private, ambiguous or no-solicitation contacts. **For:** gate contacts before any outreach route.

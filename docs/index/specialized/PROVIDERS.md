@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**157 hosts** in 1253 runtime files.
+**157 hosts** in 1264 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -16,12 +16,12 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 |---|---:|---:|---|---|
 | `openrouter.ai` | 10 | 1 | [`server.mjs`](../../../server.mjs), [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`model.mjs`](../../../src/alter-ego/model.mjs), [`infinite-opus-market.mjs`](../../../src/infinite-opus-market.mjs), … | Server core, shared utilities and test harness, Opportunity factory, Event Horizon and World Brain, Alter Ego (your Jarvis) |
 | `api.github.com` | 7 | 2 | [`agent-relay.mjs`](../../../api/agent-relay.mjs), [`cloudflare-worker.mjs`](../../../runtime/free-mesh/cloudflare-worker.mjs), [`index.ts`](../../../runtime/supabase/functions/genesis-reality/index.ts), [`capability-genome-body-fetch.mjs`](../../../src/capability-genome-body-fetch.mjs), … | Relays (ChatGPT, Claude, cloud, GitHub), Global green lane and free routing, GENESIS, GENESIS2 and Ontogenesis |
+| `www.w3.org` | 4 | 1 | [`katex.min.js`](../../../apps/muse-android/app/src/main/assets/render/katex.min.js), [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`proof-pages.mjs`](../../../src/proof-pages.mjs), [`ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | Muse, Phone engine, Consent, authority, proof and effect ledgers |
 | `api.openai.com` | 3 | 2 | [`ai.mjs`](../../../src/ai.mjs), [`openai-agent-executor.mjs`](../../../src/openai-agent-executor.mjs), [`openai-conversation-model-adapter.mjs`](../../../src/openai-conversation-model-adapter.mjs) | UberReply, replies and async closing, Agent mesh and autonomy loop, OpenRouter and Open Model Universe |
 | `api.anthropic.com` | 2 | 1 | [`ai.mjs`](../../../src/ai.mjs), [`anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | UberReply, replies and async closing, OpenRouter and Open Model Universe |
 | `api.hunter.io` | 2 | 1 | [`contact-verification-trust.mjs`](../../../src/contact-verification-trust.mjs), [`contacts.mjs`](../../../src/contacts.mjs) | Prospecting and lead generation |
 | `br-long-glade-at2hwz37-uberwarmoptout.compute.c-9.us-east-1.aws.neon.tech` | 2 | 2 | [`railway-entry.mjs`](../../../services/uberwarm-callback/railway-entry.mjs), [`index.tsx`](../../../services/uberwarm-callback/railway/index.tsx) | UberWarm and UberWarm2 |
 | `raw.githubusercontent.com` | 2 | 1 | [`index.ts`](../../../runtime/supabase/functions/genesis-reality/index.ts), [`capability-genome-body-fetch.mjs`](../../../src/capability-genome-body-fetch.mjs) | GENESIS, GENESIS2 and Ontogenesis, Capability Genome |
-| `www.w3.org` | 2 | 1 | [`katex.min.js`](../../../apps/muse-android/app/src/main/assets/render/katex.min.js), [`ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | Muse, UberMind |
 | `typingmind.com` | 1 | 1 | [`server.mjs`](../../../server.mjs) | Server core, shared utilities and test harness |
 | `www.typingmind.com` | 1 | 1 | [`server.mjs`](../../../server.mjs) | Server core, shared utilities and test harness |
 

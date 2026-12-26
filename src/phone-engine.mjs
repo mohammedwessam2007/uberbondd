@@ -24,11 +24,16 @@ import { decodeEntities, visibleText } from './inquiry-path-coherence.mjs';
 import { claimKeyOf } from './inquiry-findings.mjs';
 import { probeInquiryPath } from './inquiry-path-probe.mjs';
 import { FIX_TITLES, mailFixes, pageFixes } from './site-fixes.mjs';
-import { TENDER_DEFAULTS, bidTask, daysLeft, findTenders, money, tenderMessage } from './tender-engine.mjs';
+import { TENDER_DEFAULTS, daysLeft, findTenders } from './tender-engine.mjs';
+import { addAwards } from './contract-graph.mjs';
+import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from './contact-paths.mjs';
+import { forgetOldRequests } from './buyer-desk.mjs';
+import { PROBLEM_FIX } from './proof-pages.mjs';
+import { recordLook, snapshot, watchDue } from './site-watch.mjs';
 
 export const PHONE_ENGINE_VERSION = 'uberbond.phone-engine.v1';
 // Wrong-number labels are left out on purpose: call tracking causes them.
-export const COUNTED_CODES = Object.freeze(['FORM_SUBMITS_TO_NONEXISTENT_HOST', 'STRUCTURED_DATA_UNPARSEABLE', 'TEL_LINK_MALFORMED']);
+export const COUNTED_CODES = Object.freeze(['FORM_SUBMITS_TO_NONEXISTENT_HOST', 'STRUCTURED_DATA_UNPARSEABLE', 'TEL_LINK_MALFORMED', 'BOOKING_PAGE_GONE', 'WHATSAPP_NUMBER_BROKEN']);
 export const RECHECK_AFTER_MS = 60 * 60 * 1000;
 export const MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -42,15 +47,19 @@ export const AREAS = Object.freeze({
 });
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
-  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, ...TENDER_DEFAULTS
+  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true,
+  messagesPerDay: 10, contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
 });
 
 const PLAIN = {
   FORM_SUBMITS_TO_NONEXISTENT_HOST: ['The contact form points to a web address that does not exist.', 'Do not fill in the form. A script on the page can still send it another way, so only the owner can be fully sure: ask when the last message from this form arrived.'],
   STRUCTURED_DATA_UNPARSEABLE: ['The business details written for Google are broken code, so Google cannot read them.', 'Paste the page address into Google\'s Rich Results Test. If it shows no error, tap Not real.'],
-  TEL_LINK_MALFORMED: ['A call button is written wrongly.', 'Open the page on your phone and tap the call button. If your dialer opens with the right number, tap Not real. Do not place the call.']
+  TEL_LINK_MALFORMED: ['A call button is written wrongly.', 'Open the page on your phone and tap the call button. If your dialer opens with the right number, tap Not real. Do not place the call.'],
+  BOOKING_PAGE_GONE: ['The booking link opens a page that does not exist.', 'Open the page and tap the booking link. If you can see free times, tap Not real. Do not book.'],
+  WHATSAPP_NUMBER_BROKEN: ['The WhatsApp button has a number that cannot work.', 'Open the page and tap the WhatsApp button. If the right chat opens, tap Not real. Do not write.']
 };
-export const plainProblem = code => PLAIN[code]?.[0] ?? 'A contact path on the website is broken.';
+export const howToCheck = code => PLAIN[code]?.[1] ?? 'Open the page and look.';
+export const plainProblem = code => PLAIN[code]?.[0] ?? FIX_TITLES[code] ?? 'A contact path on the website is broken.';
 
 const hostOf = url => new URL(url).hostname.toLowerCase().replace(/^www\./, '');
 const dayOf = now => new Date(now).toISOString().slice(0, 10);
@@ -72,7 +81,7 @@ function saveJson(file, value) {
   fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
   fs.renameSync(temporary, file);
 }
-const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {} });
+const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {} });
 
 export function openEngine(dir) {
   assertPrivateFolder(dir);
@@ -87,8 +96,12 @@ export function openEngine(dir) {
   if (!config.areas.length) throw new Error(`No known area in config.json. Choose from: ${Object.keys(AREAS).join(', ')}`);
   config.tendersPerDay = bounded(config.tendersPerDay, 5, 10);
   config.tenderMinDays = bounded(config.tenderMinDays, 14, 60);
+  config.messagesPerDay = bounded(config.messagesPerDay, 10, 25);
+  config.toolCallsPerDay = bounded(config.toolCallsPerDay, 200, 2000);
   const state = { ...newState(), ...read('state.json') };
-  return { dir, config, state, save: () => saveJson(path.join(dir, 'state.json'), state) };
+  // The map of awards is large and changes once a day, so it has its own file.
+  let graph = null;
+  return { dir, config, state, get graph() { return graph ??= { awards: {}, ...read('graph.json') }; }, saveGraph: () => saveJson(path.join(dir, 'graph.json'), graph), save: () => saveJson(path.join(dir, 'state.json'), state) };
 }
 
 /* ---------- who built the site ---------- */
@@ -123,59 +136,107 @@ export function builderCredit(html, siteUrl) {
 export const countedFindings = receipt => (receipt?.analysis?.findings ?? [])
   .filter(finding => finding.firstTouchUse === 'MAY_STATE_AS_OBSERVED_FACT' && COUNTED_CODES.includes(finding.code));
 
-async function look(site, probe) {
-  let credit = null; let fixes = null;
-  const receipt = await probe({ website: site.url, maxPages: 4, onPage: page => { credit ??= builderCredit(page.html, page.url); fixes ??= pageFixes(page.html); } });
-  return { receipt, credit, fixes: fixes ?? [], readable: receipt.ok === true && receipt.pages.some(page => page.status >= 200 && page.status < 300) };
+async function look(site, probe, dead) {
+  let credit = null; let fixes = null; const seen = []; let facts = [];
+  const receipt = await probe({ website: site.url, maxPages: 4, onPage: page => { credit ??= builderCredit(page.html, page.url); fixes ??= pageFixes(page.html); seen.push(contactPaths(page.html, page.url)); facts = [...new Set([...facts, ...pageFacts(page.html)])].slice(0, 80); } });
+  const paths = joinPaths(seen); const readable = receipt.ok === true && receipt.pages.some(page => page.status >= 200 && page.status < 300);
+  const findings = countedFindings(receipt).map(finding => ({ code: finding.code, key: claimKeyOf(finding), title: finding.title, page: finding.evidence?.[0]?.url ?? site.url, excerpt: String(finding.evidence?.[0]?.excerpt ?? '').slice(0, 300) }));
+  if (readable) findings.push(...(await dead(paths)).map(item => ({ ...item, page: site.url })));
+  // Without every page, a missing phone number proves nothing.
+  const whole = !(receipt.refusals ?? []).some(item => ['FETCH_FAILED', 'SITE_RATE_LIMITED_OR_UNAVAILABLE'].includes(item.reason));
+  return { receipt, credit, fixes: fixes ?? [], paths, facts, findings, readable, whole };
 }
 
-async function firstCheck(site, probe, now, mail) {
-  const { receipt, credit, fixes, readable } = await look(site, probe);
-  site.checkedAt = now;
+async function firstCheck(site, { probe, mail, dead, now }) {
+  const { receipt, credit, fixes, paths, findings, readable } = await look(site, probe, dead);
+  site.checkedAt = now();
   if (!readable) { site.status = 'unreadable'; site.reason = receipt.refusals?.[0]?.reason ?? 'UNREADABLE'; return; }
-  site.builder = credit;
+  site.builder = credit; site.email = generalEmail(paths); site.adTags = paths.adTags;
   site.fixes = [...fixes, ...await mail(site.host)];
-  const findings = countedFindings(receipt);
   site.status = findings.length ? 'recheck' : 'fine';
-  site.found = findings.map(finding => ({ code: finding.code, key: claimKeyOf(finding), title: finding.title, page: finding.evidence?.[0]?.url ?? site.url, excerpt: String(finding.evidence?.[0]?.excerpt ?? '').slice(0, 300) }));
+  site.found = findings;
 }
 
-async function secondCheck(site, probe, now) {
-  const { receipt, credit, readable } = await look(site, probe);
+async function secondCheck(site, { probe, dead, now }) {
+  const { credit, findings, readable } = await look(site, probe, dead);
   if (!readable) { site.status = 'unreadable'; site.reason = 'SECOND_CHECK_UNREADABLE'; return false; }
   site.builder ??= credit;
-  const again = new Set(countedFindings(receipt).map(finding => `${finding.code}|${claimKeyOf(finding)}`));
+  const again = new Set(findings.map(finding => `${finding.code}|${finding.key}`));
   site.found = site.found.filter(item => again.has(`${item.code}|${item.key}`));
-  site.confirmedAt = now;
+  site.confirmedAt = now();
   site.status = site.found.length ? 'problem' : 'fine';
   if (site.status === 'problem') site.verdict = null;
   return site.status === 'problem';
 }
 
+/** One look at a website for another program. Sends and saves nothing. */
+export async function checkOnce(website, { probe = probeInquiryPath, mail = mailFixes, dead = deadPaths } = {}) {
+  const url = new URL(/^https?:\/\//i.test(website) ? website : `https://${website}`); const site = { host: hostOf(url.href), url: `${url.origin}/` };
+  const { receipt, findings, fixes, paths, readable } = await look(site, probe, dead);
+  if (!readable) return { website: site.host, readable: false, reason: receipt.refusals?.[0]?.reason ?? 'UNREADABLE' };
+  return { website: site.host, readable: true, problems: findings.map(item => ({ problem: plainProblem(item.code), seen: item.title, page: item.page, evidence: item.excerpt })), small_problems: [...fixes, ...await mail(site.host)].map(item => ({ problem: FIX_TITLES[item.code], times: item.count, fix: item.fix })), contact_paths: { phones: paths.phones.length, emails: paths.emails.length, booking_links: paths.booking.length, forms: paths.forms } };
+}
+
+/** What the film should end on. */
+export function filmTarget(item) {
+  if (['BOOKING_PAGE_GONE', 'WHATSAPP_NUMBER_BROKEN'].includes(item.code)) return { link: item.key };
+  if (item.code === 'TEL_LINK_MALFORMED') return { linkStart: 'tel:', text: item.excerpt };
+  return item.code === 'FORM_SUBMITS_TO_NONEXISTENT_HOST' ? { formText: `${item.key} ${item.excerpt} ${item.title}` } : null;
+}
+
+/** Collect what the proof page needs, and film the problem when the phone can. */
+async function makeProof(engine, site, { probe, dead, film, now }) {
+  const { state, config } = engine; const { facts, readable, findings } = await look(site, probe, dead);
+  // The owner may have repaired it since. Then there is nothing left to show.
+  if (readable && !site.found.some(item => findings.some(found => found.code === item.code && found.key === item.key))) { site.status = 'fine'; site.repairedAt = now(); delete site.proof; delete site.verdict; return 'repaired'; }
+  site.proof.facts = facts;
+  if (site.builder && !Object.hasOwn(state.builderMail, site.builder.host)) {
+    const paths = []; await probe({ website: site.builder.url, maxPages: 2, onPage: page => paths.push(contactPaths(page.html, page.url)) }).catch(() => {});
+    state.builderMail[site.builder.host] = generalEmail(joinPaths(paths));
+  }
+  site.proof.state = 'ready'; if (!config.films) return 'ready';
+  try {
+    const item = site.found[0]; const done = await film({ url: item.page, target: filmTarget(item), day: new Date(now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), say: { name: site.name, problem: plainProblem(item.code), fix: PROBLEM_FIX[item.code] }, output: path.join(engine.dir, 'films', `${site.proof.id}.mp4`) });
+    if (done.film) site.proof.film = { bytes: done.bytes, at: now(), marked: done.filmedTarget }; else site.proof.noFilm = `The browser could not open the page (${done.reason ?? 'no picture'}).`;
+    if (done.ok) site.phone = { covered: done.covered.map(link => link.label), sideways: done.sideways, missing: done.missing.length, errors: done.errors.length, adTags: done.adTags };
+  } catch (error) { site.proof.noFilm = String(error?.message ?? error).slice(0, 160); }
+  return 'ready';
+}
+
 /* ---------- one round ---------- */
 
-/** Your own websites, one address on each line of `sites.txt`. New ones are added. */
+/** Website addresses from a text file, one on each line. */
+function listFile(engine, name) {
+  const file = path.join(engine.dir, name); if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map(text => text.split(/[,;\t]/)[0].trim()).filter(text => text && !text.startsWith('#')).slice(0, 5000).flatMap(line => {
+    try { const url = new URL(/^https?:\/\//i.test(line) ? line : `https://${line}`); const host = hostOf(url.href); return host.includes('.') ? [{ host, url: `${url.origin}/` }] : []; } catch { return []; }
+  });
+}
+/** Your own list in `sites.txt`. New websites are added. */
 export function readOwnList(engine) {
-  const file = path.join(engine.dir, 'sites.txt'); let added = 0;
-  if (!fs.existsSync(file)) return 0;
-  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/).map(text => text.trim()).filter(text => text && !text.startsWith('#')).slice(0, 5000)) {
-    let url; try { url = new URL(/^https?:\/\//i.test(line) ? line : `https://${line}`); } catch { continue; }
-    const host = hostOf(url.href);
-    if (!host.includes('.') || Object.hasOwn(engine.state.sites, host)) continue;
-    engine.state.sites[host] = { host, url: `${url.origin}/`, name: host, kind: 'your list', area: 'your list', status: 'new' }; added += 1;
-  }
+  let added = 0;
+  for (const { host, url } of listFile(engine, 'sites.txt')) { if (Object.hasOwn(engine.state.sites, host)) continue; engine.state.sites[host] = { host, url, name: host, kind: 'your list', area: 'your list', status: 'new' }; added += 1; }
   return added;
+}
+/** Clients in `watch.txt`. A name that you remove is no longer watched. */
+export function readWatchList(engine) {
+  const listed = listFile(engine, 'watch.txt'); const { watch } = engine.state;
+  for (const host of Object.keys(watch)) if (!listed.some(item => item.host === host)) delete watch[host];
+  for (const { host, url } of listed) if (!Object.hasOwn(watch, host)) watch[host] = { host, url };
+  return Object.values(watch);
 }
 
 /**
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, tenders = findTenders, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
-  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, note: '' };
+  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: '' };
+  const tools = { probe, mail, dead, film, now };
   const finish = note => { result.note = note; state.lastNote = note; state.lastRoundAt = now(); engine.save(); return result; };
   if (!await online()) return finish('No internet. I will try again later.');
+  forgetOldRequests(engine, now());
   if (state.day !== dayOf(now())) { state.day = dayOf(now()); state.checkedToday = 0; }
 
   const sites = () => Object.values(state.sites);
@@ -183,7 +244,7 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
   // A network that drops in the middle must not mark good websites as unreadable.
   const attempt = async (site, check) => {
     const before = structuredClone(site);
-    const outcome = await check(site, probe, now(), mail).catch(error => { site.status = 'unreadable'; site.reason = String(error?.message ?? error).slice(0, 80); return false; });
+    const outcome = await check(site, tools).catch(error => { site.status = 'unreadable'; site.reason = String(error?.message ?? error).slice(0, 80); return false; });
     if (site.status === 'unreadable' && !await online()) { for (const key of Object.keys(site)) delete site[key]; Object.assign(site, before); return 'offline'; }
     state.checkedToday += 1;
     engine.save();
@@ -191,14 +252,33 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
   };
 
   for (const [number, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number];
+  for (const [number, renewal] of Object.entries(state.renewals)) if (renewal.ends < dayOf(now())) delete state.renewals[number];
   if (config.tenders && now() - state.tendersAskedAt >= DAY_MS) {
     state.tendersAskedAt = now(); engine.save();
     try {
-      for (const tender of await tenders({ config, known: state.tenders, now: now() })) { state.tenders[tender.number] = tender; result.newTenders += 1; }
+      const found = await tenders({ config, known: state.tenders, knownRenewals: state.renewals, now: now() });
+      for (const tender of found.tenders) { state.tenders[tender.number] = tender; result.newTenders += 1; }
+      for (const renewal of found.renewals) { state.renewals[renewal.number] = renewal; result.newRenewals += 1; }
+      if (found.awards.length && addAwards(engine.graph, found.awards)) engine.saveGraph();
+      if (found.problem) result.tenderError = found.problem;
     } catch (error) { result.tenderError = String(error?.message ?? error).slice(0, 120); }
     engine.save();
   }
-  if (!config.websites) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : 'Nothing new right now.');
+  const newContracts = [result.newTenders && `${result.newTenders} new contracts`, result.newRenewals && `${result.newRenewals} that end soon`].filter(Boolean).join(' and ');
+  const contracts = newContracts ? `Found ${newContracts}.` : '';
+
+  // Paying clients come first, and do not use up the daily number.
+  for (const item of readWatchList(engine).filter(entry => watchDue(entry, now())).slice(0, 10)) {
+    if (stopped()) break;
+    const seen = await look(item, probe, dead).catch(() => ({ readable: false, whole: true }));
+    if (!seen.readable && !await online()) return finish('The internet stopped. I will try again later.');
+    if (seen.readable && !seen.whole) continue;
+    const fixes = seen.readable ? [...seen.fixes, ...await mail(item.host)] : [];
+    const changed = recordLook(item, snapshot({ ...seen, problems: seen.findings ?? [], fixes }), now(), plainProblem);
+    if (changed.length) result.watched.push({ host: item.host, changes: changed });
+    engine.save();
+  }
+  if (!config.websites) return finish(contracts || 'Nothing new right now.');
 
   for (const site of sites().filter(item => item.status === 'recheck' && now() - item.checkedAt >= RECHECK_AFTER_MS)) {
     if (left() <= 0 || stopped()) break;
@@ -206,6 +286,12 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     if (outcome === 'offline') return finish('The internet stopped. I will try again later.');
     result.rechecked += 1;
     if (outcome) result.newProblems.push(site);
+  }
+
+  for (const site of sites().filter(item => item.verdict === 'real' && item.proof?.state === 'wanted').slice(0, 2)) {
+    if (stopped()) break;
+    await makeProof(engine, site, tools).catch(error => { site.proof.state = 'ready'; site.proof.noFilm = String(error?.message ?? error).slice(0, 160); });
+    result.proofs += 1; engine.save();
   }
 
   result.added += readOwnList(engine);
@@ -235,11 +321,14 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     result.checked += 1;
   }
 
-  if (result.mapError) return finish(`The free map was busy. I will ask again in three hours.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ''}`);
+  if (result.mapError) return finish(`The free map was busy. I will ask again in three hours. ${contracts}`.trim());
   if (left() <= 0) return finish(`Today's ${config.sitesPerDay} checks are done. I continue tomorrow.`);
-  if (!result.checked && !result.rechecked) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : 'Nothing to check right now.');
-  return finish(`Checked ${result.checked + result.rechecked} websites in this round.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ''}`);
+  if (!result.checked && !result.rechecked) return finish(contracts || (result.proofs ? 'The proof is ready.' : 'Nothing to check right now.'));
+  return finish(`Checked ${result.checked + result.rechecked} websites in this round. ${contracts}`.trim());
 }
+
+// The film maker is loaded only when it is needed.
+const filmLater = async options => (await import('./leak-video.mjs')).filmProblem(options);
 
 export async function askFreeMap({ area, bbox, config }) {
   const answer = await discoverBusinesses({
@@ -254,13 +343,22 @@ export async function askFreeMap({ area, bbox, config }) {
 export function setVerdict(engine, host, verdict) {
   const site = Object.hasOwn(engine.state.sites, host) ? engine.state.sites[host] : null;
   if (site?.status !== 'problem' || !['real', 'not_real'].includes(verdict)) return false;
-  site.verdict = verdict; engine.save();
+  site.verdict = verdict;
+  if (verdict === 'real') site.proof ??= { id: crypto.randomBytes(12).toString('hex'), state: 'wanted', facts: [] };
+  engine.save();
   return true;
 }
 
+/** Take a proof page and its film away for good. */
+export function removeProof(engine, host) {
+  const site = Object.hasOwn(engine.state.sites, host) ? engine.state.sites[host] : null; if (!site?.proof) return false;
+  fs.rmSync(path.join(engine.dir, 'films', `${site.proof.id}.mp4`), { force: true }); site.proof = { id: null, state: 'removed', facts: [] }; engine.save();
+  return true;
+}
+/** Hide a contract or a renewal. It stays known, so it does not come back. */
 export function hideTender(engine, number) {
-  if (!Object.hasOwn(engine.state.tenders, number)) return false;
-  engine.state.tenders[number].status = 'hidden'; engine.save();
+  const list = [engine.state.tenders, engine.state.renewals].find(item => Object.hasOwn(item, number)); if (!list) return false;
+  list[number].status = 'hidden'; engine.save();
   return true;
 }
 
@@ -286,6 +384,8 @@ export function overview(engine) {
     toJudge: problems.filter(site => site.verdict === null), real, notReal: problems.length - real.length - problems.filter(site => site.verdict === null).length,
     builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.fixable.length - a.fixable.length || b.sites - a.sites || a.host.localeCompare(b.host)),
     tenders: Object.values(engine.state.tenders).filter(tender => tender.status === 'open').sort((a, b) => a.deadline.localeCompare(b.deadline)),
+    renewals: Object.values(engine.state.renewals).filter(item => item.status === 'open').sort((a, b) => a.ends.localeCompare(b.ends)), watch: Object.values(engine.state.watch), requests: Object.values(engine.state.requests).sort((a, b) => b.at - a.at),
+    alone: real.filter(site => !site.builder),
     decision: decide(seen.length, real.length, problems.some(site => site.verdict === null))
   };
 }
@@ -309,57 +409,16 @@ export function builderMessage(builder, senderName) {
     `I saw ${many ? 'each one' : 'it'} twice, at least an hour apart, and I have the proof for each page. Do you want me to send it?`, '', senderName].join('\n');
 }
 
+/** A message for the business itself, when its website names no builder. */
+export function businessMessage(site, senderName, link = null) {
+  if (site.verdict !== 'real') return null;
+  return ['Hi,', '', `I looked at ${site.host} and saw a problem that can cost you customers: ${site.found.map(item => plainProblem(item.code)).join(' ')}`, '', 'I saw it twice, at least an hour apart. I have a short film and the exact fix.', ...(link ? ['', link] : []), '', link ? 'If it is already solved, you can ignore this.' : 'Do you want me to send them?', '', senderName].join('\n');
+}
+
 /** Every small problem on the websites of one builder, with the fix to paste. */
 export function fixSheet(builder) {
   if (!builder.fixable.length) return null;
   return [`Small fixes for ${builder.fixable.length} website${builder.fixable.length > 1 ? 's' : ''} that name${builder.fixable.length > 1 ? '' : 's'} ${builder.name} as the builder`, '',
     ...builder.fixable.flatMap(site => [site.host, ...site.fixes.map(item => `- ${item.count > 1 ? `(${item.count}) ` : ''}${FIX_TITLES[item.code]}. Fix: ${item.fix}`), '']),
     'Seen in the public page code and public DNS records. Check each one before you change anything.'].join('\n');
-}
-
-const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-
-export function renderPage(engine, token, now = Date.now()) {
-  const view = overview(engine); const { state, config } = engine;
-  const form = (host, verdict, label) => `<form method="post" action="/verdict"><input type="hidden" name="token" value="${esc(token)}"><input type="hidden" name="host" value="${esc(host)}"><button class="${verdict}" name="verdict" value="${verdict}">${label}</button></form>`;
-  const card = site => `<article><h3>${esc(site.name)}</h3><p class="dim">${esc(site.host)} · ${esc(site.kind)} · ${esc(site.area)}${site.builder ? ` · built by ${esc(site.builder.name)}` : ''}</p>${site.found.map(item => `<p>${esc(plainProblem(item.code))}</p><p class="dim">How to check: ${esc(PLAIN[item.code]?.[1])}</p><details><summary>What I saw</summary><p>${esc(item.title)}</p><code>${esc(item.excerpt)}</code></details><a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the page</a>`).join('')}<div class="row">${form(site.host, 'real', 'Real')}${form(site.host, 'not_real', 'Not real')}</div></article>`;
-  const builder = item => { const text = builderMessage(item, config.senderName); const sheet = fixSheet(item); return `<article><h3>${esc(item.name)}</h3><p class="dim">${esc(item.host)} · ${item.sites} read · ${item.real.length} real · ${item.waiting} to judge · ${item.fixable.length} with small fixes</p>${text ? copyBox(text, 'Copy message') : ''}${sheet ? `<details><summary>Ready fixes</summary>${copyBox(sheet, 'Copy fix sheet')}</details>` : ''}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.url)}">Open their website</a></article>`; };
-  const copyBox = (text, label) => `<textarea readonly rows="9">${esc(text)}</textarea><button type="button" class="copy">${label}</button>`;
-  const contract = item => `<article><h3>${esc(item.title)}</h3><p>${esc(money(item))} · ${daysLeft(item, now)} days left</p><p class="dim">${esc(item.buyer)} · ${esc(item.country)} · closes ${esc(item.deadline)}</p>${item.winners.length ? `<details><summary>Companies that won this kind before: ${item.winners.length}</summary>${item.winners.map(company => `<details><summary>${esc(company.name)} · won ${company.wins}${company.small ? ' · small' : ''}</summary>${copyBox(tenderMessage(item, company, config.senderName), 'Copy message')}${copyBox(bidTask(item, company), 'Copy task for Claude')}</details>`).join('')}</details>` : '<p class="dim">No earlier winner found in this country.</p>'}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the contract</a><form method="post" action="/tender"><input type="hidden" name="token" value="${esc(token)}"><input type="hidden" name="number" value="${esc(item.number)}"><button>Not for me</button></form></article>`;
-  const minutes = state.lastRoundAt ? Math.max(0, Math.round((now - state.lastRoundAt) / 60000)) : null;
-  const nonce = crypto.createHash('sha256').update(`style:${token}`).digest('base64url').slice(0, 22);
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phone engine</title><style nonce="${nonce}">
-:root{color-scheme:light dark;--bg:#f6f5f1;--card:#fff;--ink:#1c1b19;--dim:#66625a;--line:#dcd8ce;--go:#13603f;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#141412;--card:#1f1e1b;--ink:#f0ede5;--dim:#a8a398;--line:#38352f;--go:#7fd0a6;--on:#0d1f16}}
-*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:20px 16px 60px;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:17px;margin:0}p{margin:6px 0}.dim{color:var(--dim);font-size:14px}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}.row{display:flex;gap:10px;margin-top:12px}.row form{flex:1}
-button,.open{display:block;width:100%;min-height:48px;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:center;text-decoration:none;margin-top:8px}
-.real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea{width:100%;font:15px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}summary{min-height:32px;color:var(--dim)}
-</style></head><body><h1>Phone engine</h1><p>${esc(state.lastNote)}${minutes === null ? '' : ` <span class="dim">${minutes} min ago</span>`}</p><p><strong>${esc(view.decision)}</strong></p>
-<p class="dim">Read ${view.read} · waiting ${view.waitingToCheck} · second check due ${view.secondCheckDue} · could not read ${view.unreadable} · today ${state.checkedToday} of ${config.sitesPerDay}</p>
-<h2>Open contracts (${view.tenders.length})</h2>${view.tenders.slice(0, 20).map(contract).join('') || '<p class="dim">No open contract yet.</p>'}
-<h2>Your turn (${view.toJudge.length})</h2>${view.toJudge.slice(0, 20).map(card).join('') || '<p class="dim">No problem is waiting for you.</p>'}
-<h2>Who built these websites (${view.builders.length})</h2>${view.builders.slice(0, 20).map(builder).join('') || '<p class="dim">No builder found yet. Only some websites name theirs.</p>'}
-<p class="dim">This engine sends nothing. Before you send a message, check the rules for the country you write to. Map data © OpenStreetMap contributors. Contracts from TED, © European Union.</p>
-<script nonce="${nonce}">for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{const t=b.previousElementSibling;try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Copied'}</script></body></html>`;
-  return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` };
-}
-
-/** Request handler for the page. It answers only on this phone's own address. */
-export function pageHandler(engine, { token, port }) {
-  const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
-  const send = (response, status, body, headers = {}) => { response.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', ...headers }); response.end(body); };
-  return async (request, response) => {
-    if (!allowedHosts.has(request.headers.host)) return send(response, 403, 'Refused');
-    if (request.method === 'GET' && request.url === '/') { const page = renderPage(engine, token); return send(response, 200, page.html, { 'content-security-policy': page.csp }); }
-    if (request.method !== 'POST' || !['/verdict', '/tender'].includes(request.url)) return send(response, 404, 'Not found');
-    let body = '';
-    for await (const chunk of request) { body += chunk; if (body.length > 4000) return send(response, 413, 'Too large', { connection: 'close' }); }
-    const fields = new URLSearchParams(body);
-    if (fields.get('token') !== token) return send(response, 403, 'Refused');
-    if (request.url === '/tender') return hideTender(engine, fields.get('number') ?? '') ? send(response, 303, '', { location: '/' }) : send(response, 409, 'That contract is gone');
-    if (!setVerdict(engine, fields.get('host') ?? '', fields.get('verdict'))) return send(response, 409, 'That problem is no longer waiting');
-    return send(response, 303, '', { location: '/' });
-  };
 }

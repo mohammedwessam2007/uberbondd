@@ -109,7 +109,7 @@ Fixtures for overnight journey tests: authorization, zero-effect receipts, step 
 - the journey module contains no browser or provider invocation surface
 - the public status vocabulary remains finite and explicit
 
-## [`tests/phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) (19)
+## [`tests/phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) (20)
 
 - the whole path: map, check, second check, tap, message
 - a problem that is gone at the second check is dropped
@@ -125,7 +125,7 @@ Fixtures for overnight journey tests: authorization, zero-effect receipts, step 
 - the single file for the phone is built from the current code and starts alone
 - contracts: the earliest closing day, only safe links, incomplete notices left out
 - past winners: counted once per notice, joined by name, size only when it is certain
-- and 5 more
+- and 6 more
 
 ## [`tests/revenue-offers.test.mjs`](../../tests/revenue-offers.test.mjs) (2)
 

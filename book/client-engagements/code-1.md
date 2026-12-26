@@ -17,6 +17,19 @@ _203 lines · runs in the server or worker · tested by contra-collection-readin
 - `defaultContraFirstCashProjectPlan({ priceUsd, currency })` (line 188): Gives the default one-time fixed price project plan; it grants no right to request payment. _Answers:_ ONE_TIME_FIXED_ESCROW, CONTRA_TEMPLATE_WITH_UBERBOND_SCOPE_SCHEDULE, TOTAL_PROJECT_FEE_UPFRONT_IN_ESCROW, CLIENT_APPROVAL_OF_DEFINED_DELIVERABLES.
 - Inner helpers: `safeText`, `strictDate`, `cleanRefs`, `normalize`, `base`.
 
+## [`src/contract-graph.mjs`](../../src/contract-graph.mjs)
+
+A small map of who buys what from whom, built from public contract awards.
+
+_49 lines · runs from a command · tested by phone-engine-desk.test.mjs, phone-engine.test.mjs_
+
+- `GRAPH_LIMIT` (line 8) = 5000.
+- `addAwards(graph, awards)` (line 11): Add awards. The newest stay when the map is full. Returns how many were new.
+- `profile(graph, name)` (line 23): One company or buyer, by its whole name. Null when it is not on the map. _Gives back:_ name, won, bought, buyers, suppliers, rivals, ending, alone. _Uses:_ companyKey.
+- `searchNames(graph, words, limit)` (line 38): Names that contain all the words. Whole-name matches first, then the busiest. _Uses:_ companyKey.
+- `graphSummary(graph)` (line 44): The busiest companies, buyers, and how often only one company bid. _Gives back:_ awards, companies, buyers, oneBid.
+- Inner helpers: `count`, `countNames` (Names that differ only in capitals, accents or dots are the same name.).
+
 ## [`scripts/contra-collection-doctor.mjs`](../../scripts/contra-collection-doctor.mjs)
 
 CLI evaluating Contra account observation JSON for collection readiness and default first-cash project plan. **For:** check readiness to collect payment via Contra.

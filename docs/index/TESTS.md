@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1455 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1456 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 45
+- [Core and uncategorised](#core-and-uncategorised) — 46
 
 ## North Star and life systems
 
@@ -1515,6 +1515,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`nervous-system-integration.test.mjs`](../../tests/nervous-system-integration.test.mjs) — Tests inbound-classify, gmail-inbound, inbound-feedback-kernel (29 tests — e.g. "MIME parser extracts simple plain text deterministically")
 - [`operational-world-resource-admission.test.mjs`](../../tests/operational-world-resource-admission.test.mjs) — Tests operational-world-resource-admission (18 tests — e.g. "discovered API is not operational without current availability evidence")
 - [`paid-amount-buys-what-it-paid-for.test.mjs`](../../tests/paid-amount-buys-what-it-paid-for.test.mjs) — Tests store, revenue, payments (8 tests — e.g. "the product claim travels in a link the buyer holds")
+- [`phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) — The parts of the phone engine that other people meet: messages, proof pages, _(matched by name only)_
 - [`phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) — Tests inquiry-path-probe (The phone engine, run with the real website checker on made-up websites.)
 - [`preflight-unsubscribe-ordering.test.mjs`](../../tests/preflight-unsubscribe-ordering.test.mjs) — Tests prospect-preflight (1 test — e.g. "prepareEffect signs unsubscribe URLs even while sender-side legal authority remains unresolved")
 - [`production-coverage-ratchet.test.mjs`](../../tests/production-coverage-ratchet.test.mjs) — Tests system-readiness, run-tests (5 tests — e.g. "every production-reachable module is executed by some gate")

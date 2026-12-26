@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-89 chapters, 6037 files. In brackets: the size of the chapter page in tokens, and its state.
+89 chapters, 6049 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -104,7 +104,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [AI employees and Avengers](book/ai-employees/README.md) (1.2k, parked, [deep](book/ai-employees/deep.md) 900): Job descriptions for AI workers, and a planner that picks a squad for a mission.
 - [Night Shift, Nightfall and overnight lanes](book/night/README.md) (1.5k, closed, [deep](book/night/deep.md) 900): The overnight build campaigns from August, and the small distribution tools they produced.
 - [Self-maintainer, constitution and recursive governance](book/self-maintainer/README.md) (2.4k, parked, [deep](book/self-maintainer/deep.md) 1.2k): A system that finds its own weak points, proposes a fix and opens a pull request, without being able to weaken its own checks.
-- [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (600, use it, [deep](book/assistant-integrations/deep.md) 400): How each assistant finds its way into this repository.
+- [Claude, ChatGPT and assistant integrations](book/assistant-integrations/README.md) (700, use it, [deep](book/assistant-integrations/deep.md) 400): How each assistant finds its way into this repository.
 
 ### Part 7. Capabilities and skills
 
@@ -115,7 +115,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 8. Governance, authority and proof
 
 - [OMNIA](book/omnia/README.md) (3.4k, part of others, [deep](book/omnia/deep.md) 1.5k): The gate in front of any action with consequences. It answers allow, review or deny, and says why.
-- [Consent, authority, proof and effect ledgers](book/authority-evidence/README.md) (1.7k, part of others, [deep](book/authority-evidence/deep.md) 1.1k): The shared records of trust: who agreed to what, what was done outside, and what proves it.
+- [Consent, authority, proof and effect ledgers](book/authority-evidence/README.md) (1.8k, part of others, [deep](book/authority-evidence/deep.md) 1.1k): The shared records of trust: who agreed to what, what was done outside, and what proves it.
 - [Readiness, reachability and coverage audits](book/readiness-audits/README.md) (2.4k, use it, [deep](book/readiness-audits/deep.md) 900): Tools that check the repository's claims about itself.
 
 ### Part 9. Email infrastructure
@@ -129,7 +129,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 10. Outreach and distribution
 
 - [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.8k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
-- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.8k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
+- [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.9k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others, [deep](book/uberreach-uberoutbound/deep.md) 1.1k): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.4k, part of others, [deep](book/reply-closing/deep.md) 1.5k): What happens after somebody answers.
 - [Distribution OS and channels](book/distribution-os/README.md) (1.6k, parked, [deep](book/distribution-os/deep.md) 900): Chooses where the next hour of selling should go: email, partners, marketplaces, content.
@@ -142,11 +142,11 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
 - [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
 - [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.2k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
-- [Client engagements (first client, Contra project, supplier)](book/client-engagements/README.md) (700, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
+- [Client engagements (first client, Contra project, supplier)](book/client-engagements/README.md) (800, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.3k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
 - [Quant research lab](book/quant-lab/README.md) (800, closed, [deep](book/quant-lab/deep.md) 600): A research bench for trading ideas that cannot place a trade.
 - [Money hunts and hindcasts](book/money-hunts/README.md) (1.3k, closed, [deep](book/money-hunts/deep.md) 1.7k): The searches for a first income in October and November, including the ones that ended in a clear no.
-- [Phone engine](book/phone-engine/README.md) (1.5k, finish it, [deep](book/phone-engine/deep.md) 900): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
+- [Phone engine](book/phone-engine/README.md) (1.8k, finish it, [deep](book/phone-engine/deep.md) 900): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (700, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
@@ -168,7 +168,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [UberWatt and energy-compute mesh](book/uberwatt/README.md) (500, parked, [deep](book/uberwatt/deep.md) 400): Measures how much electricity computing really uses, so that saved energy could pay for local AI.
 - [Postgres, stores and migrations](book/data-stores/README.md) (2.1k, part of others, [deep](book/data-stores/deep.md) 1.6k): Where everything is saved: a simple file version and a Postgres version with the same behaviour, plus the job queue.
 - [Platform deployment and providers](book/platform-deploy/README.md) (1.4k, use it, [deep](book/platform-deploy/deep.md) 1.0k): How the service gets onto the internet: Render, Vercel, Railway, Docker, Cloudflare, and the GitHub workflows.
-- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.6k, part of others, [deep](book/core-platform/deep.md) 1.8k): The base: the server, the worker, the settings and the small tools everyone uses.
+- [Server core, shared utilities and test harness](book/core-platform/README.md) (1.7k, part of others, [deep](book/core-platform/deep.md) 1.8k): The base: the server, the worker, the settings and the small tools everyone uses.
 
 ### Part 16. Personal products
 

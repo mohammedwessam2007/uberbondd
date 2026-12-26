@@ -28,30 +28,30 @@ Only the 40-site sample from the money line. Do not build another lead source fi
 
 ## What is in this chapter
 
-109 files: 43 code, 44 tests, 9 papers, 8 settings and data, 5 frozen history. Of 40 modules, 20 run in the server or worker, 5 run from a command and 15 are not started by anything yet.
+111 files: 45 code, 44 tests, 9 papers, 8 settings and data, 5 frozen history. Of 42 modules, 20 run in the server or worker, 7 run from a command and 15 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.0k |
-| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … lead-intelligence-v3.mjs | 8.6k |
-| [code-2.md](code-2.md) | every function explained: lead-operations.mjs … prospect-qualification.mjs | 8.6k |
+| [code-1.md](code-1.md) | every function explained: companies-house-adapter.mjs … lead-intelligence-v3.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: lead-operations.mjs … prospect-qualification.mjs | 8.9k |
 | [code-3.md](code-3.md) | every function explained: prospect-verification-intake.mjs … review-probes.mjs | 5.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 7.7k |
 | [papers-1.md](papers-1.md) | the documents | 700 |
 | [data-1.md](data-1.md) | settings, data, assets | 600 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
-Of 208 functions and constants, 208 are explained in words.
+Of 218 functions and constants, 216 are explained in words, 2 only by facts read from the code (what they answer, refuse and touch).
 
 ## Connections
 
-- **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [OMNIA](../omnia/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md).
-- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md), [Command center and founder console](../command-center/README.md).
+- **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [OMNIA](../omnia/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Postgres, stores and migrations](../data-stores/README.md).
+- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md), [Phone engine](../phone-engine/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md).
 
 ## Handles
 
 - **Commands:** `npm run probes`, `npm run smoke:discovery`.
-- **Settings it reads:** `ADMIN_TOKEN`.
+- **Settings it reads:** `ADMIN_TOKEN`, `HTTPS_PROXY`, `PATH`, `UBERBOND_BROWSER`.
 - **Tables it touches:** `campaigns`, `discoveryRuns`, `leadEnrichmentRuns`, `leadLists`, `leadSearches`, `leadSignals`, `messages`, `outboundEvents`, `outboundReservations`, `prospects`, `providerEvents`, `replies` and 1 more.
 - **Outside services in its code:** `6sense.com`, `api.company-information.service.gov.uk`, `api.hunter.io`, `bombora.com`, `business.linkedin.com`, `help.hunter.io`, `help.instantly.ai`, `help.usergems.com`, `hunter.io`, `knowledge.apollo.io` and 17 more.
 
@@ -61,6 +61,7 @@ Of 208 functions and constants, 208 are explained in words.
 
 - ● **companies-house-adapter.mjs** (code-1): Free UK Companies House API adapter with fixed host, request budget under rate limit, no retry on 429, CREDENTIAL_MISSING without key.
 - ● **company-registry-adapter.mjs** (code-1): Provider-neutral public company registry contract requiring zero-cost adapters, caching, rate limiting and fail-closed ambiguity.
+- ○ **contact-paths.mjs** (code-1): The ways a customer can reach a business from its website, and which of them.
 - ● **contact-source-verifier.mjs** (code-1): Binds each contact to its public source evidence and rejects guessed, private, ambiguous or no-solicitation contacts.
 - ● **contact-verification-trust.mjs** (code-1): Seals adapter verification results and checks contact verification is from owned adapter or retained observation.
 - ● **contacts.mjs** (code-1): Discovers contacts and verifies email using trusted verification and prospect evidence reconciliation.
@@ -78,6 +79,7 @@ Of 208 functions and constants, 208 are explained in words.
 - **lead-operations.mjs** (code-2): Target profiles, field ledger, coverage map, buying group, lookalike plans, provider preflight and lead control tower.
 - **leadgen-live-snapshot.mjs** (code-2): Builds live lead generation snapshot and handoff.
 - ● **overpass-throttle.mjs** (code-2): Throttled fetch policy for the Overpass API with test reset.
+- ○ **phone-browser.mjs** (code-2): Opens a website the way a customer's phone does, and films it.
 - **profile-discovery-provenance.mjs** (code-2): Normalizes and reconciles public profile discovery records requiring HTTPS sources and timestamps; builds handoff.
 - ● **prospect-contact-history.mjs** (code-2): Read-only, fail-closed compiler of suppression and prior-contact history for one recipient and domain across production ledgers; signs receipts.
 - **prospect-enrichment-budget-gate.mjs** (code-2): Evaluates whether a prospect enrichment request stays within budget.

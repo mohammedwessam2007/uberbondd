@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (738 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (743 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -409,6 +409,7 @@ Alphabetical lookup: exported name → defining module (738 entries). Use it to 
 | `updateReputationCapital` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `UPGRADE_DECISIONS` | const | [`src/self-upgrade.mjs`](../../../src/self-upgrade.mjs) | Self-maintainer, constitution and recursive governance |
 | `UPGRADE_STATUSES` | const | [`src/self-upgrade.mjs`](../../../src/self-upgrade.mjs) | Self-maintainer, constitution and recursive governance |
+| `usualBids` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `V5_CTA` | const | [`src/prospect-message-tournament.mjs`](../../../src/prospect-message-tournament.mjs) | Outreach (umbrella) |
 | `V5_GENOTYPE` | const | [`src/prospect-message-tournament.mjs`](../../../src/prospect-message-tournament.mjs) | Outreach (umbrella) |
 | `V5_LIMITS` | const | [`src/prospect-message-tournament.mjs`](../../../src/prospect-message-tournament.mjs) | Outreach (umbrella) |
@@ -666,6 +667,7 @@ Alphabetical lookup: exported name → defining module (738 entries). Use it to 
 | `VERSION` | const | [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `VIDEO` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `visibleText` | function | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
+| `visitAsPhone` | function | [`src/phone-browser.mjs`](../../../src/phone-browser.mjs) | Prospecting and lead generation |
 | `VOICE_DIRECTIONS` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
 | `VOICE_EVENT_ORIGINS` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
 | `VOICE_EVENT_TYPES` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
@@ -683,6 +685,8 @@ Alphabetical lookup: exported name → defining module (738 entries). Use it to 
 | `WARMUP_ORCHESTRATOR_POLICY_VERSION` | const | [`src/warmup-orchestrator.mjs`](../../../src/warmup-orchestrator.mjs) | UberWarm and UberWarm2 |
 | `WARMUP_STATES` | const | [`src/warmup-orchestrator.mjs`](../../../src/warmup-orchestrator.mjs) | UberWarm and UberWarm2 |
 | `wasDispatchAttempted` | function | [`src/omnia-v9/integrations/external-effect-state-machine.mjs`](../../../src/omnia-v9/integrations/external-effect-state-machine.mjs) | OMNIA |
+| `watchDue` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
+| `watchReport` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
 | `WEAK_MIND_BASIS` | const | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
 | `WEALTH_GRAMMAR` | const | [`src/universal-wealth-engine.mjs`](../../../src/universal-wealth-engine.mjs) | Economic reliability and wealth engines |
 | `WEB_CONTEXT_EXTRACTION_POLICY_VERSION` | const | [`src/web-context-extraction-contract.mjs`](../../../src/web-context-extraction-contract.mjs) | Prospecting and lead generation |
@@ -699,6 +703,7 @@ Alphabetical lookup: exported name → defining module (738 entries). Use it to 
 | `WESSAM_CONTINUITY_VERSION` | const | [`src/wessam-continuity.mjs`](../../../src/wessam-continuity.mjs) | Wessam Singularity |
 | `WESSAM_ROOT_IDENTITY` | const | [`src/wessam-continuity.mjs`](../../../src/wessam-continuity.mjs) | Wessam Singularity |
 | `WHOLE_BRAIN_COGNITIVE_ADAPTER_VERSION` | const | [`src/whole-brain-cognitive-adapters.mjs`](../../../src/whole-brain-cognitive-adapters.mjs) | Brain, Total Brain and Master Memory |
+| `whyNot` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
 | `WILL_EVENT_TYPES` | const | [`src/personal-civilization-capture.mjs`](../../../src/personal-civilization-capture.mjs) | Personal Civilization Engine |
 | `wilson` | function | [`src/revenue-reliability.mjs`](../../../src/revenue-reliability.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `wilsonLowerBound` | function | [`src/economic-route-calibration.mjs`](../../../src/economic-route-calibration.mjs) | Economic reliability and wealth engines |

@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1179 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1190 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -19,14 +19,14 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Capability Genome, skills and Wallbreaker](#capability-genome-skills-and-wallbreaker) — 49
 - [Agent mesh, relay and autonomy](#agent-mesh-relay-and-autonomy) — 100
 - [Self-maintenance and verification](#self-maintenance-and-verification) — 39
-- [Governance, authority and proof](#governance-authority-and-proof) — 71
+- [Governance, authority and proof](#governance-authority-and-proof) — 72
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 96
-- [Outreach and distribution](#outreach-and-distribution) — 102
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 98
-- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
+- [Outreach and distribution](#outreach-and-distribution) — 104
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 99
+- [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 41
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 16
+- [Core and uncategorised](#core-and-uncategorised) — 22
 
 ## North Star and life systems
 
@@ -688,7 +688,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`recursive-revocation-graph.mjs`](../../src/recursive-revocation-graph.mjs) — Compiles delegation graphs, revokes delegation subtrees and checks effective delegation · **Use:** recursive revocation of delegated authority _(tested; imported by 4)_
 - [`sandbox-run-test.mjs`](../../src/sandbox-run-test.mjs) — Tiny UberSkills atom wrapper for compiling and executing a sandbox test run · **Use:** skill atom for running tests in sandbox _(tested; imported by 1)_
 - [`secret-patterns.mjs`](../../src/secret-patterns.mjs) — Single shared vocabulary of credential value patterns (GitHub tokens, PEM, AWS, sk-) with detection and redaction · **Use:** one secret scanner for all modules _(imported by 25)_
-- [`security.mjs`](../../src/security.mjs) — Blocks private/reserved IPs, embedded credentials and bad schemes for public URLs and redirects · **Use:** SSRF protection for crawling and redirects _(imported by 5)_
+- [`security.mjs`](../../src/security.mjs) — Blocks private/reserved IPs, embedded credentials and bad schemes for public URLs and redirects · **Use:** SSRF protection for crawling and redirects _(imported by 6)_
 - [`self-improvement-causal-admission.mjs`](../../src/self-improvement-causal-admission.mjs) — Admits self-improvement changes using bounded experiments, value-of-information and constraint mutation causal checks · **Use:** require causal evidence before self-improvements _(tested; imported by 2)_
 - [`self-maintainer-continuation-policy.mjs`](../../src/self-maintainer-continuation-policy.mjs) — Decides whether the self-maintainer may continue, refusing waits or reentries counted as new attempts · **Use:** gate self-maintainer pulses _(tested; imported by 5)_
 - [`self-maintenance-receipt-provenance.mjs`](../../src/self-maintenance-receipt-provenance.mjs) — Issues verified self-maintenance receipts bound in a WeakMap so copies lose promotion authority · **Use:** prevent forged receipts from triggering repo promotion _(imported by 2)_
@@ -764,6 +764,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`src/overnight/distribution/policy.mjs`](../../src/overnight/distribution/policy.mjs) — Shared helpers and constants for overnight distribution modules: evidence classes, zero effects, disabled authority, normalizers, suppression set. · **Use:** Common policy for overnight distribution lane _(imported by 3)_
 - [`proof-carrying-renderer.mjs`](../../src/proof-carrying-renderer.mjs) — Small verifier of a rendered surface against its proof · **Use:** check rendered output carries its evidence _(imported by 1)_
 - [`proof-factory.mjs`](../../src/proof-factory.mjs) — Content-addressed claim lineage over prework artifacts plus adversarial message critics that can only narrow PASS to REVISE/REFUSE · **Use:** trace every outbound sentence to evidence before sending _(tested; imported by 1)_
+- [`proof-pages.mjs`](../../src/proof-pages.mjs) — The pages other people see: the proof for one business, the public report _(matched by name only; imported by 3)_
 - [`provable-execution-ledger.mjs`](../../src/provable-execution-ledger.mjs) — Creates and appends provable execution records and summarizes them via reference economics · **Use:** ledger of cognition work for reference-cost accounting _(tested; imported by 2)_
 - [`provable-reference-economics.mjs`](../../src/provable-reference-economics.mjs) — Counterfactual arithmetic estimator of direct-frontier reference cost from caller-declared work items; never mints real-dollar multipliers · **Use:** planning estimates of Frontier-Max compression economics _(tested; imported by 2)_
 - [`reservation-recovery.mjs`](../../src/reservation-recovery.mjs) — Compare-and-transition recovery of stuck outbound reservations using the existing store state machine · **Use:** recover interrupted sends without overwriting newer truth _(tested; imported by 2)_
@@ -877,6 +878,8 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 - [`agentmail-adapter.mjs`](../../src/agentmail-adapter.mjs) — Clean-room AgentMail inbox API adapter with idempotent provisioning, send/reply, bounded reads, redacted receipts; sends refused as non-admitted route · **Use:** optional AgentMail inbox provider integration _(tested; imported by 1)_
 - [`buyer-classify-intent.mjs`](../../src/buyer-classify-intent.mjs) — UberSkill atom wrapper compiling and executing buyer intent classification · **Use:** skill atom for classifying buyer intent _(tested; imported by 1)_
+- [`buyer-desk.mjs`](../../src/buyer-desk.mjs) — Requests from real people who want an offer, and who agreed to be contacted. _(matched by name only; imported by 3)_
+- [`contact-paths.mjs`](../../src/contact-paths.mjs) — The ways a customer can reach a business from its website, and which of them _(matched by name only; imported by 1)_
 - [`contact-source-verifier.mjs`](../../src/contact-source-verifier.mjs) — Binds each contact to its public source evidence and rejects guessed, private, ambiguous or no-solicitation contacts · **Use:** gate contacts before any outreach route _(tested; imported by 3)_
 - [`contact-validate-email.mjs`](../../src/contact-validate-email.mjs) — UberSkill atom wrapper for email validation · **Use:** skill atom for validating contact email _(tested; imported by 1)_
 - [`contact-verification-trust.mjs`](../../src/contact-verification-trust.mjs) — Seals adapter verification results and checks contact verification is from owned adapter or retained observation · **Use:** trust boundary for contact route validity _(imported by 3)_
@@ -999,6 +1002,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`commercial-signature-contract.mjs`](../../src/commercial-signature-contract.mjs) — E-signature provider contract: commands, events (viewed, signed, declined), folding and unconfigured adapter · **Use:** provider-neutral contract signing _(tested; no static importers)_
 - [`contra-collection-readiness.mjs`](../../src/contra-collection-readiness.mjs) — Compiles Contra collection readiness states and default Contra first-cash project plan · **Use:** readiness to collect payment through Contra _(tested; imported by 3)_
 - [`contra-payment-step.mjs`](../../src/contra-payment-step.mjs) — Turns an async-close decision into a Contra payment step for the founder to send. · **Use:** Payment step when a buyer says yes; sends nothing itself. _(tested; imported by 1)_
+- [`contract-graph.mjs`](../../src/contract-graph.mjs) — A small map of who buys what from whom, built from public contract awards. _(matched by name only; imported by 3)_
 - [`creator-ai-automation-service-bundle.mjs`](../../src/creator-ai-automation-service-bundle.mjs) — Structured capture of a creator social post listing ten AI automation services totalling 14,750 dollars per month as creator claims only · **Use:** research reference for service offers _(tested; no static importers)_
 - [`delivery-loop.mjs`](../../src/delivery-loop.mjs) — Forward-only state machine from delivery to accepted result, case evidence, referral, renewal and expansion, each step evidence-gated; records and recommends only. · **Use:** Track post-payment delivery and retention stages truthfully _(imported by 1)_
 - [`delivery-transport-contract.mjs`](../../src/delivery-transport-contract.mjs) — Contract for attempting fulfillment delivery, compiling delivery events, evaluating acceptance windows and late customer events. · **Use:** Define how deliverables are handed over and acceptance timed _(tested; imported by 1)_
@@ -1025,11 +1029,11 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`future-capital-reserve.mjs`](../../src/future-capital-reserve.mjs) — Thin wrapper exporting compileFutureCapitalReserve via uber-genesis-foundry. · **Use:** Compile a future capital reserve candidate in GENESIS foundry _(tested; imported by 1)_
 - [`gspot.mjs`](../../src/gspot.mjs) — G-SPOT one-button durable idempotent pipeline sequencing with stage evidence, human-reply halts, single-use batch-digest authorization and reserved effects. · **Use:** Orchestrate commercial pipeline over existing gates _(imported by 1)_
 - [`inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 5)_
-- [`inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 7)_
+- [`inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 8)_
 - [`inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 9)_
 - [`inquiry-path-runtime-witness.mjs`](../../src/inquiry-path-runtime-witness.mjs) — Headless Chromium witness reading tel links after scripts run, confirming static mismatches without clicking or submitting. · **Use:** Second witness for call-tracking phone mismatches _(imported by 3)_
 - [`inquiry-probe-budget.mjs`](../../src/inquiry-probe-budget.mjs) — Bounded, abortable operations used by both the static and browser witnesses. _(matched by name only; imported by 3)_
-- [`inquiry-public-http.mjs`](../../src/inquiry-public-http.mjs) — GET-only pinned-IP HTTP client: DNS rebinding cannot redirect an established _(matched by name only; imported by 3)_
+- [`inquiry-public-http.mjs`](../../src/inquiry-public-http.mjs) — GET-only pinned-IP HTTP client: DNS rebinding cannot redirect an established _(matched by name only; imported by 4)_
 - [`invoice-parse.mjs`](../../src/invoice-parse.mjs) — UberSkills atom wrapper for invoice parsing. · **Use:** Invoice parsing capability atom _(tested; imported by 1)_
 - [`money-entry-rails.mjs`](../../src/money-entry-rails.mjs) — Registry of payment rails with dated status for an Egypt-resident founder; classifies mechanism rails, blocked rails block mechanisms. · **Use:** Reject ideas whose money cannot arrive _(imported by 1)_
 - [`money-queue.mjs`](../../src/money-queue.mjs) — Canonical Money Queue ranking admissible prospects by decaying demand signals, offer fit and contact history; ranking is not permission. · **Use:** Decide who gets the next governed first touch _(imported by 1)_
@@ -1106,6 +1110,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`overpass-throttle.mjs`](../../src/overpass-throttle.mjs) — Throttled fetch policy for the Overpass API with test reset. · **Use:** Rate-limit map discovery calls _(tested; imported by 1)_
 - [`prometheus-control-tower.mjs`](../../src/prometheus-control-tower.mjs) — Read-and-summarize morning report over command center, audits, payment truth, learning and capability records; reports UNKNOWN for missing sources · **Use:** founder-facing daily control tower _(tested; imported by 2)_
 - [`prometheus-economic-spine.mjs`](../../src/prometheus-economic-spine.mjs) — Composes signal -> business genome -> opportunity score -> offer packet -> dry-run experiment; local-only receipt via audit writer · **Use:** prepare opportunity experiments without side effects _(tested; imported by 1)_
+- [`public-desk.mjs`](../../src/public-desk.mjs) — The small public website on the phone. It knows only the pages meant for _(imported by 1)_
 - [`public-research-adapter-mesh.mjs`](../../src/public-research-adapter-mesh.mjs) — Searches across public research adapters individually or as a mesh with zero effects · **Use:** public web/world research queries _(no static importers)_
 - [`public-signal-harvester.mjs`](../../src/public-signal-harvester.mjs) — Plans X listening, extracts links, normalizes and dedupes public posts and turns them into Gamechanger observations · **Use:** harvest public social signals for frontier sensing _(tested; imported by 1)_
 - [`quant-backtest.mjs`](../../src/quant-backtest.mjs) — Backtest engine with no lookahead, explicit costs, walk-forward selection, deflated Sharpe and sealed holdout · **Use:** kill false trading edges in the research lab _(imported by 2)_
@@ -1249,11 +1254,17 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`charge-reservations.mjs`](../../src/charge-reservations.mjs) — Charge reservations: the guard behind "never charge the same buyer, finding _(matched by name only; imported by 2)_
 - [`src/commercialization/swarm-admission-gate.mjs`](../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(matched by name only; tested; no static importers)_
 - [`declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(matched by name only; tested; imported by 2)_
+- [`engine-mcp.mjs`](../../src/engine-mcp.mjs) — Lets another AI agent use the engine as a tool, over the Model Context _(matched by name only; imported by 2)_
+- [`leak-video.mjs`](../../src/leak-video.mjs) — Turns one visit into a short film: a title, what happened, and the fix. _(imported by 1)_
+- [`message-desk.mjs`](../../src/message-desk.mjs) — Keeps order in the messages a person sends: who was written to, who answered, _(imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
-- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 1)_
+- [`phone-browser.mjs`](../../src/phone-browser.mjs) — Opens a website the way a customer's phone does, and films it. _(matched by name only; imported by 1)_
+- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 3)_
+- [`phone-page.mjs`](../../src/phone-page.mjs) — The private page of the engine. Only this phone can open it. _(imported by 1)_
 - [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
-- [`site-fixes.mjs`](../../src/site-fixes.mjs) — Small facts about a website that anyone can see, each with a ready fix. _(matched by name only; imported by 1)_
-- [`tender-engine.mjs`](../../src/tender-engine.mjs) — The tender engine: open public contracts, matched to companies that won the _(matched by name only; imported by 1)_
+- [`site-fixes.mjs`](../../src/site-fixes.mjs) — Small facts about a website that anyone can see, each with a ready fix. _(matched by name only; imported by 2)_
+- [`site-watch.mjs`](../../src/site-watch.mjs) — Watches the websites of paying clients and says what changed. _(imported by 2)_
+- [`tender-engine.mjs`](../../src/tender-engine.mjs) — The tender engine: open public contracts, matched to companies that won the _(matched by name only; imported by 5)_
 - [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(matched by name only; tested; imported by 2)_
 - [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_
 - [`verified-inquiry-report.mjs`](../../src/verified-inquiry-report.mjs) — Deterministic buyer-facing renderer. Source evidence is data, not instructions. _(matched by name only; imported by 1)_

@@ -28,22 +28,22 @@ Repair the stop-request reader before the first message. See [the deep page](dee
 
 ## What is in this chapter
 
-31 files: 13 code, 11 tests, 6 papers, 1 settings and data. Of 12 modules, 8 run in the server or worker, 2 run from a command and 2 are not started by anything yet.
+32 files: 14 code, 11 tests, 6 papers, 1 settings and data. Of 13 modules, 8 run in the server or worker, 3 run from a command and 2 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
-| [code-1.md](code-1.md) | every function explained | 6.7k |
+| [code-1.md](code-1.md) | every function explained | 7.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 500 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 72 functions and constants, 72 are explained in words.
+Of 81 functions and constants, 81 are explained in words.
 
 ## Connections
 
 - **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Economic reliability and wealth engines](../economic-engines/README.md), [Outreach (umbrella)](../outreach/README.md).
-- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Distribution OS and channels](../distribution-os/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
+- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Distribution OS and channels](../distribution-os/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Phone engine](../phone-engine/README.md).
 
 ## Handles
 
@@ -54,6 +54,7 @@ Of 72 functions and constants, 72 are explained in words.
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
 - ● **ai.mjs** (code-1): Enhances audits and classifies replies using the reply taxonomy behind the cognition transport guard.
+- ○ **buyer-desk.mjs** (code-1): Requests from real people who want an offer, and who agreed to be contacted.
 - ● **decision-twin.mjs** (code-1): Models the buying group for one opportunity and compiles next-best-action support for closing; inferred roles stay inferred, nothing is sent.
 - ○ **evidence-beacon.mjs** (code-1): Compiles a private packet of recent, excerpted findings from the prospect's own domain as proof-of-value; no revenue figures, else NO_QUALIFYING_FINDINGS.
 - ● **inbound-classify.mjs** (code-1): Pure network-free helpers bounding headers, parsing inbound MIME and classifying inbound email events; no send or mutate capability.

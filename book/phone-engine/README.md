@@ -52,32 +52,34 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 ## What is in this chapter
 
-7 files: 6 code, 1 papers. Of 3 modules, 0 run in the server or worker, 3 run from a command and 0 are not started by anything yet.
+8 files: 6 code, 1 tests, 1 papers. Of 3 modules, 0 run in the server or worker, 3 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 900 |
-| [code-1.md](code-1.md) | every function explained | 2.2k |
+| [code-1.md](code-1.md) | every function explained | 2.8k |
+| [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 
-Of 39 functions and constants, 39 are explained in words.
+Of 50 functions and constants, 50 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md).
+- **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [UberReply, replies and async closing](../reply-closing/README.md).
+- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md).
 
 ## Handles
 
 - **Commands:** `npm run phone:build`, `npm run phone:engine`.
-- **Settings it reads:** `UBERBOND_ENGINE_DIR`.
+- **Settings it reads:** `HTTPS_PROXY`, `PATH`, `UBERBOND_BROWSER`, `UBERBOND_ENGINE_DIR`.
 - **Tables it touches:** `messages`.
-- **Outside services in its code:** `api.ted.europa.eu`, `cloudflare-dns.com`, `overpass.private.coffee`, `ted.europa.eu`, `www.openstreetmap.org`.
+- **Outside services in its code:** `api.ted.europa.eu`, `cloudflare-dns.com`, `overpass.private.coffee`, `ted.europa.eu`, `www.openstreetmap.org`, `www.w3.org`.
 
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 9c835ce6c61ccc983b41e34f9df43ba1.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 53313b9a3f34fa8bacb0f976689e03bd.
 - ○ **phone-engine.mjs** (code-1): The phone engine: a distribution engine small enough to live on a phone.
 - ○ **site-fixes.mjs** (code-1): Small facts about a website that anyone can see, each with a ready fix.
 - ○ **tender-engine.mjs** (code-1): The tender engine: open public contracts, matched to companies that won the.

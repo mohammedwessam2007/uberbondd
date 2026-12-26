@@ -8,7 +8,7 @@ Every environment variable the code reads, whether it is documented, and where i
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**292 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
+**293 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
 
 ## AGENT_*
 
@@ -157,6 +157,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBERBOND_AGENT_RELAY_URL` |  | 1 | 0 | [`uberbond-mcp.mjs`](../../../scripts/uberbond-mcp.mjs) | Claude, ChatGPT and assistant integrations |
 | `UBERBOND_AUTHORCTL` |  | 1 | 0 | [`sovereign-founder-console-server.mjs`](../../../scripts/sovereign-founder-console-server.mjs) | Command center and founder console |
 | `UBERBOND_BRAINSTATE_PATH` |  | 5 | 0 | [`sovereign-context-checkpoint.mjs`](../../../scripts/sovereign-context-checkpoint.mjs), [`sovereign-context-mount.mjs`](../../../scripts/sovereign-context-mount.mjs), [`sovereign-context-project-worker.mjs`](../../../scripts/sovereign-context-project-worker.mjs), [`sovereign-context-replication-bundle.mjs`](../../../scripts/sovereign-context-replication-bundle.mjs), … | Brain, Total Brain and Master Memory |
+| `UBERBOND_BROWSER` |  | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`phone-browser.mjs`](../../../src/phone-browser.mjs) | Phone engine, Prospecting and lead generation |
 | `UBERBOND_C21_CANDIDATE_REVISION` |  | 1 | 0 | [`c21-current-head.mjs`](../../../scripts/c21-current-head.mjs) | C21 and ASI evidence tribunals |
 | `UBERBOND_C21_FROZEN_AT` |  | 1 | 0 | [`c21-current-head.mjs`](../../../scripts/c21-current-head.mjs) | C21 and ASI evidence tribunals |
 | `UBERBOND_C21_OBSERVED_AT` |  | 1 | 0 | [`c21-current-head.mjs`](../../../scripts/c21-current-head.mjs) | C21 and ASI evidence tribunals |
@@ -371,7 +372,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `GODADDY_PAT` |  | 1 | 0 | [`uberdoso-dns-publish.mjs`](../../../scripts/uberdoso-dns-publish.mjs) | UberMail and UberDoso |
 | `HOME` |  | 3 | 0 | [`sovereign-initiative-selection-runtime.mjs`](../../../scripts/sovereign-initiative-selection-runtime.mjs), [`ubermind-eval.mjs`](../../../scripts/ubermind-eval.mjs), [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Sovereign Cognitive Continuum, UberMind, Jev and UberLit |
 | `HOST` |  | 1 | 0 | [`uberstatic.mjs`](../../../scripts/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
-| `HTTPS_PROXY` |  | 4 | 0 | [`github-relay-roundtrip.mjs`](../../../scripts/github-relay-roundtrip.mjs), [`github-relay-worker.mjs`](../../../scripts/github-relay-worker.mjs), [`pr-reconcile.mjs`](../../../scripts/pr-reconcile.mjs), [`relay-status.mjs`](../../../scripts/relay-status.mjs) | Relays (ChatGPT, Claude, cloud, GitHub), Handoffs and checkpoints |
+| `HTTPS_PROXY` |  | 6 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`github-relay-roundtrip.mjs`](../../../scripts/github-relay-roundtrip.mjs), [`github-relay-worker.mjs`](../../../scripts/github-relay-worker.mjs), [`pr-reconcile.mjs`](../../../scripts/pr-reconcile.mjs), … | Phone engine, Relays (ChatGPT, Claude, cloud, GitHub), Handoffs and checkpoints |
 | `LANG` |  | 3 | 0 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Self-maintainer, constitution and recursive governance, Jev and UberLit |
 | `LD_LIBRARY_PATH` |  | 2 | 1 | [`prepare-embedded-postgres-fixture.mjs`](../../../scripts/prepare-embedded-postgres-fixture.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs) | Postgres, stores and migrations, Jev and UberLit |
 | `LEMONSQUEEZY_WEBHOOK_SECRET` | yes | 0 | 1 |  |  |
@@ -387,7 +388,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `ORIGIN_SECRET` |  | 1 | 0 | [`neon-private-entry.mjs`](../../../services/uberwarm-callback/neon-private-entry.mjs) | UberWarm and UberWarm2 |
 | `OUTBOUND_EMERGENCY_STOP` |  | 0 | 1 |  |  |
 | `OUTBOUND_ENABLED` | yes | 2 | 0 | [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit-worker-supervisor.mjs`](../../../scripts/uberlit-worker-supervisor.mjs) | Jev and UberLit |
-| `PATH` |  | 13 | 7 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs`](../../../open%20router/55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs), [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs), [`infinite-opus-preowner-doctor.mjs`](../../../scripts/infinite-opus-preowner-doctor.mjs), … | Self-maintainer, constitution and recursive governance, Infinite Opus and Frontier-Max, Skills, plugins and Task Observer |
+| `PATH` |  | 15 | 7 | [`vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs), [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs`](../../../open%20router/55_INFINITE_OPUS_PREOWNER_DOCTOR_2026-09-30.mjs), [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs), … | Self-maintainer, constitution and recursive governance, Phone engine, Infinite Opus and Frontier-Max |
 | `PATHEXT` |  | 1 | 0 | [`external-capability-doctor.mjs`](../../../scripts/external-capability-doctor.mjs) | Skills, plugins and Task Observer |
 | `PORT` | yes | 5 | 1 | [`uberlit-run-uberbond.mjs`](../../../scripts/uberlit-run-uberbond.mjs), [`uberlit-supervisor.mjs`](../../../scripts/uberlit-supervisor.mjs), [`uberlit.mjs`](../../../scripts/uberlit.mjs), [`ubermind-mcp-server.mjs`](../../../scripts/ubermind-mcp-server.mjs), … | Jev and UberLit, UberMind, UberCel, UberCloud and UberOcean |
 | `PROCESS_ROLE` | yes | 1 | 4 | [`browser-runtime-pool.mjs`](../../../src/browser-runtime-pool.mjs) | Inquiry-path audits and verified defects |

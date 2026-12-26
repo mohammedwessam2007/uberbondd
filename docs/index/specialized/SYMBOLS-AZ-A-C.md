@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2120 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2135 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -45,8 +45,10 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `ADAPTER_OUTCOMES` | const | [`src/omnia-v9/integrations/external-effect-adapter.mjs`](../../../src/omnia-v9/integrations/external-effect-adapter.mjs) | OMNIA |
 | `adaptGamechangerReceipt` | function | [`src/gamechanger-frontier-learning-adapter.mjs`](../../../src/gamechanger-frontier-learning-adapter.mjs) | Gamechanger mesh and frontier sensing |
 | `ADAPTIVE_MASTERY_ENGINE_VERSION` | const | [`src/adaptive-mastery-engine.mjs`](../../../src/adaptive-mastery-engine.mjs) | Personal Civilization Engine |
+| `addAwards` | function | [`src/contract-graph.mjs`](../../../src/contract-graph.mjs) | Client engagements (first client, Contra project, supplier) |
 | `addNote` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `addNote` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
+| `addRequest` | function | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
 | `addressDigest` | function | [`src/outreach-cold-route-policy.mjs`](../../../src/outreach-cold-route-policy.mjs) | Outreach (umbrella) |
 | `addTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `adjudicateAmortization` | function | [`src/omega-private-lab-protocol.mjs`](../../../src/omega-private-lab-protocol.mjs) | Omega private-evidence lab and canaries |
@@ -183,8 +185,10 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `analyzeStore` | function | [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs) | Money hunts and hindcasts |
 | `analyzeTimelineTopology` | function | [`src/timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
 | `ANCESTOR_READINESS_CLASSES` | const | [`src/moonshot-technology-tree-compiler.mjs`](../../../src/moonshot-technology-tree-compiler.mjs) | Founder 890 moonshots |
+| `answerAgent` | function | [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs) | Claude, ChatGPT and assistant integrations |
 | `answerFromCount` | function | [`src/memory-truth-boundary.mjs`](../../../src/memory-truth-boundary.mjs) | Brain, Total Brain and Master Memory |
 | `answerMessages` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
+| `ANSWERS` | const | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
 | `answerTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `ANTHROPIC_AGENT_EXECUTOR_POLICY_VERSION` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
 | `ANTHROPIC_AGENT_RESULT_SCHEMA` | const | [`src/anthropic-agent-executor.mjs`](../../../src/anthropic-agent-executor.mjs) | OpenRouter and Open Model Universe |
@@ -362,6 +366,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `AVENGERS_READINESS_SCHEMA` | const | [`src/avengers-arsenal.mjs`](../../../src/avengers-arsenal.mjs) | AI employees and Avengers |
 | `AVENGERS_REGISTRY_SCHEMA` | const | [`src/avengers-arsenal.mjs`](../../../src/avengers-arsenal.mjs) | AI employees and Avengers |
 | `AVENGERS_SQUAD_PLANNER_VERSION` | const | [`src/avengers-squad-planner.mjs`](../../../src/avengers-squad-planner.mjs) | AI employees and Avengers |
+| `badge` | function | [`src/proof-pages.mjs`](../../../src/proof-pages.mjs) | Consent, authority, proof and effect ledgers |
 | `bankruptAndRebirthCognition` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `BANNED_LANGUAGE` | const | [`src/prospect-message-tournament.mjs`](../../../src/prospect-message-tournament.mjs) | Outreach (umbrella) |
 | `BASELINE_DEFINITIONS` | const | [`src/nullstar-omega-baselines.mjs`](../../../src/nullstar-omega-baselines.mjs) | NULLSTAR Omega |
@@ -378,6 +383,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `BENCHMARK_EVIDENCE_LEDGER_VERSION` | const | [`src/benchmark-evidence-ledger.mjs`](../../../src/benchmark-evidence-ledger.mjs) | C21 and ASI evidence tribunals |
 | `benchmarkStructuralCrystallization` | function | [`src/omega-lawspace-canary.mjs`](../../../src/omega-lawspace-canary.mjs) | Omega private-evidence lab and canaries |
 | `BIAS_ATTACKS` | const | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
+| `bidChecklist` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `bidTask` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `BILLABLE` | const | [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `BILLING_WEBHOOK_POLICY_VERSION` | const | [`src/billing-webhook-boundary.mjs`](../../../src/billing-webhook-boundary.mjs) | Revenue and payments (umbrella) |
@@ -721,6 +727,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `BUSINESS_FITNESS_EXTERNAL_EFFECTS` | re-export | [`src/business-model-fitness.mjs`](../../../src/business-model-fitness.mjs) | Economic reliability and wealth engines |
 | `BUSINESS_FITNESS_POLICY_VERSION` | const | [`src/business-model-fitness.mjs`](../../../src/business-model-fitness.mjs) | Economic reliability and wealth engines |
 | `BUSINESS_KEY_RELEASING_STATES` | const | [`src/omnia-v9/integrations/external-effect-state-machine.mjs`](../../../src/omnia-v9/integrations/external-effect-state-machine.mjs) | OMNIA |
+| `businessMessage` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `buyAndHold` | function | [`src/quant-strategies.mjs`](../../../src/quant-strategies.mjs) | Quant research lab |
 | `BUYER_CLASSIFY_INTENT_ATOM_ID` | const | [`src/buyer-classify-intent.mjs`](../../../src/buyer-classify-intent.mjs) | Skills, plugins and Task Observer |
 | `buyerFromStoredProspect` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
@@ -858,6 +865,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `CARD_EDITIONS` | const | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `CARD_TRIGGERS` | const | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `cardName` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
+| `cardPicture` | function | [`src/phone-browser.mjs`](../../../src/phone-browser.mjs) | Prospecting and lead generation |
 | `cards` | re-export | [`tools/ubermind-vault-tool.mjs`](../../../tools/ubermind-vault-tool.mjs) | UberMind |
 | `CAUSAL_ATTRIBUTION_EXTERNAL_EFFECTS` | const | [`src/causal-attribution-spine.mjs`](../../../src/causal-attribution-spine.mjs) | Revenue and payments (umbrella) |
 | `CAUSAL_ATTRIBUTION_POLICY_VERSION` | const | [`src/causal-attribution-spine.mjs`](../../../src/causal-attribution-spine.mjs) | Revenue and payments (umbrella) |
@@ -879,6 +887,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `certifyCanonicalZeroLoss` | function | [`src/canonical-zero-loss-certificate.mjs`](../../../src/canonical-zero-loss-certificate.mjs) | Infinite Opus and Frontier-Max |
 | `certifyExhaustiveCrownDecisionFranchise` | function | [`src/decision-franchise-certifier.mjs`](../../../src/decision-franchise-certifier.mjs) | Semantic closure and execution-leaf kernel |
 | `certifyPairedZeroLoss` | function | [`src/absolute-frontier-quality-invariant.mjs`](../../../src/absolute-frontier-quality-invariant.mjs) | Infinite Opus and Frontier-Max |
+| `changes` | function | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
 | `CHARGE_RESERVATION_DDL` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `CHARGE_RESERVATION_TABLE` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `CHARGE_RESERVATIONS_VERSION` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
@@ -889,6 +898,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `checkContactHistory` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
 | `checkCrownClosure` | function | [`src/crown-closure.mjs`](../../../src/crown-closure.mjs) | Crown |
 | `checkMoneyClaim` | function | [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) | Revenue and payments (umbrella) |
+| `checkOnce` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `checkoutUrl` | function | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
 | `checkpointRecord` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
 | `choice` | function | [`src/system-one-decision-adapter.mjs`](../../../src/system-one-decision-adapter.mjs) | Cognition ledger and economics |
@@ -1091,6 +1101,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `COMPANIES_HOUSE_FORM_CLASSES` | const | [`src/companies-house-adapter.mjs`](../../../src/companies-house-adapter.mjs) | Prospecting and lead generation |
 | `COMPANIES_HOUSE_RATE_LIMIT` | const | [`src/companies-house-adapter.mjs`](../../../src/companies-house-adapter.mjs) | Prospecting and lead generation |
 | `COMPANIES_HOUSE_REGISTRY_ID` | const | [`src/companies-house-adapter.mjs`](../../../src/companies-house-adapter.mjs) | Prospecting and lead generation |
+| `companyKey` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `compareApotheosisArmsAssured` | function | [`src/apotheosis-final-orchestrator.mjs`](../../../src/apotheosis-final-orchestrator.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `compareApotheosisOrchestrationArms` | function | [`src/apotheosis-orchestration-runtime.mjs`](../../../src/apotheosis-orchestration-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `compareAutonomyCompressionReplay` | function | [`src/autonomy-compression-ratio.mjs`](../../../src/autonomy-compression-ratio.mjs) | Kilimanjaro and founder absence |
@@ -1778,6 +1789,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `config` | const | [`api/webhooks/winnr.mjs`](../../../api/webhooks/winnr.mjs) | Winnr |
 | `config` | const | [`services/uberwarm-callback/api/webhooks/winnr.mjs`](../../../services/uberwarm-callback/api/webhooks/winnr.mjs) | UberWarm and UberWarm2 |
 | `config` | const | [`src/config.mjs`](../../../src/config.mjs) | Server core, shared utilities and test harness |
+| `CONFIRM_AFTER_MS` | const | [`src/site-watch.mjs`](../../../src/site-watch.mjs) |  |
 | `CONFIRMATION_WINDOW_HOURS` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmConsentReceipt` | function | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmHypothesis` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
@@ -1793,6 +1805,7 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `CONSENT_STATES` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `CONSENT_WORDINGS` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `consentRelationshipFor` | function | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
+| `consentText` | function | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
 | `CONSEQUENCE_BOUNDARY_POLICY_VERSION` | const | [`src/consequence-boundary.mjs`](../../../src/consequence-boundary.mjs) | OMNIA |
 | `CONSEQUENCE_EFFECT_KEYS` | const | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
 | `consequenceLedger` | function | [`src/intent-compiler.mjs`](../../../src/intent-compiler.mjs) | Sovereign Cognitive Continuum |
@@ -1821,7 +1834,9 @@ Alphabetical lookup: exported name → defining module (2120 entries). Use it to
 | `CONTACT_VERIFICATION_STATES` | const | [`src/prospect-evidence-reconciliation.mjs`](../../../src/prospect-evidence-reconciliation.mjs) | Prospecting and lead generation |
 | `contactEligibility` | function | [`src/send-safety.mjs`](../../../src/send-safety.mjs) | Outreach (umbrella) |
 | `contactHistoryReceiptUsable` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
+| `contactKey` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) |  |
 | `contactNode` | function | [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) | Personal Civilization Engine |
+| `contactPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `containsSecretValue` | function | [`src/secret-patterns.mjs`](../../../src/secret-patterns.mjs) | Server core, shared utilities and test harness |
 | `CONTENT_ADDRESSED_PROOF_DAG_VERSION` | const | [`src/content-addressed-proof-dag.mjs`](../../../src/content-addressed-proof-dag.mjs) | Consent, authority, proof and effect ledgers |
 | `CONTENT_FORMATS` | const | [`src/evidence-to-content-compiler.mjs`](../../../src/evidence-to-content-compiler.mjs) | Distribution OS and channels |

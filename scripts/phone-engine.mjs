@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Runs the phone engine. On the phone this is one file: `node engine.mjs start`.
 //   start   keep working, and show the page on http://127.0.0.1:8787
+//   share   the same, and give proof pages a public address
 //   once    do one round and stop
+//   check   look at one website and print what is wrong
 //   status  print the numbers
+//   mcp     be a tool for an AI agent on this phone
 import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
@@ -10,9 +13,13 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { AREAS, openEngine, overview, pageHandler, runRound } from '../src/phone-engine.mjs';
+import { AREAS, checkOnce, openEngine, overview, runRound } from '../src/phone-engine.mjs';
+import { pageHandler } from '../src/phone-page.mjs';
+import { publicHandler } from '../src/public-desk.mjs';
+import { serveAgent } from '../src/engine-mcp.mjs';
+import { deskSummary } from '../src/message-desk.mjs';
 
-const PORT = 8787; const ROUND_EVERY_MS = 30 * 60 * 1000;
+const PORT = 8787; const PUBLIC_PORT = 8788; const ROUND_EVERY_MS = 30 * 60 * 1000;
 const args = process.argv.slice(2);
 const command = args.find(arg => !arg.startsWith('--')) ?? 'help';
 const option = name => { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : null; };
@@ -21,7 +28,9 @@ const dir = path.resolve(option('--folder') ?? process.env.UBERBOND_ENGINE_DIR ?
 const online = () => dns.lookup('www.openstreetmap.org').then(() => true, () => false);
 // Termux tools are optional. Without them the page still shows everything.
 const phone = (tool, ...values) => new Promise(resolve => { const child = spawn(tool, values, { stdio: 'ignore' }); child.once('error', () => resolve(false)); child.once('close', code => resolve(code === 0)); });
+const notify = (id, title, text) => phone('termux-notification', '--id', id, '--title', title, '--content', text, '--action', `termux-open-url http://127.0.0.1:${PORT}/`);
 const say = text => console.log(`${new Date().toLocaleTimeString('en-GB')}  ${text}`);
+const many = (count, word) => count ? `${count} ${word}${count > 1 ? 's' : ''}` : null;
 
 /** Two engines on one folder would overwrite each other. */
 function lock() {
@@ -36,39 +45,62 @@ function lock() {
   process.on('exit', () => { fs.rmSync(file, { force: true }); });
 }
 
+const listen = (handler, port) => new Promise((resolve, reject) => { const server = http.createServer(handler); server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve(server)); });
+
+/** A free temporary address from Cloudflare, or your own fixed one. */
+async function publicAddress(engine) {
+  if (engine.config.publicAddress) { engine.address = engine.config.publicAddress.replace(/\/$/, ''); return null; }
+  const tunnel = spawn('cloudflared', ['tunnel', '--no-autoupdate', '--url', `http://127.0.0.1:${PUBLIC_PORT}`], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const address = await new Promise(resolve => {
+    let text = ''; const timer = setTimeout(() => resolve(null), 40_000);
+    tunnel.once('error', () => { clearTimeout(timer); say('No cloudflared. In Termux run: pkg install cloudflared'); resolve(null); }); tunnel.once('exit', () => { clearTimeout(timer); engine.address = null; resolve(null); });
+    tunnel.stderr.on('data', chunk => { text = (text + chunk).slice(-8000); const found = text.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/); if (found) { clearTimeout(timer); resolve(found[0]); } });
+  });
+  engine.address = address; if (!address) tunnel.kill();
+  return tunnel;
+}
+
 async function main() {
-  if (!['start', 'once', 'status'].includes(command)) {
-    console.log(`Phone engine. It reads public websites and contracts, and sends nothing.\n\n  start    keep working and show the page\n  once     one round\n  status   the numbers\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
+  if (!['start', 'share', 'once', 'check', 'status', 'mcp'].includes(command)) {
+    console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.\n\n  start          keep working and show the page\n  share          the same, with a public address for proof pages\n  once           one round\n  check WEBSITE  look at one website\n  status         the numbers\n  mcp            a tool for an AI agent\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
     return;
   }
+  if (command === 'check') { console.log(JSON.stringify(await checkOnce(args.filter(arg => !arg.startsWith('--'))[1] ?? ''), null, 1)); return; }
   const engine = openEngine(dir);
+  if (command === 'mcp') { await serveAgent(engine, { input: process.stdin, output: process.stdout, check: checkOnce }); return; }
   if (command === 'status') {
-    const view = overview(engine);
-    console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}, open contracts ${view.tenders.length}.`);
+    const view = overview(engine); const desk = deskSummary(engine);
+    console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}.\nOpen contracts ${view.tenders.length}, ending soon ${view.renewals.length}.\nMessages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
     return;
   }
   lock();
   let stopping = false;
   const round = async () => {
     const result = await runRound(engine, { online, stopped: () => stopping });
-    say(result.note);
-    const news = [result.newTenders && `${result.newTenders} new contract${result.newTenders > 1 ? 's' : ''}`, result.newProblems.length && `${result.newProblems.length} website problem${result.newProblems.length > 1 ? 's' : ''}`].filter(Boolean);
-    if (news.length) await phone('termux-notification', '--id', 'uberbond-engine', '--title', news.join(', '), '--content', 'Tap to open', '--action', `termux-open-url http://127.0.0.1:${PORT}/`);
+    say(result.note); if (result.tenderError) say(`The contract service did not answer everything: ${result.tenderError}`);
+    const news = [many(result.newTenders, 'new contract'), many(result.newProblems.length, 'website problem')].filter(Boolean);
+    if (news.length) await notify('uberbond-engine', news.join(', '), 'Tap to open');
+    const bad = result.watched.filter(item => item.changes.some(change => change.worse));
+    if (bad.length) await notify('uberbond-watch', `Client website: ${bad[0].host}`, bad[0].changes.find(change => change.worse).text);
   };
   if (command === 'once') { await round(); return; }
 
-  const server = http.createServer(pageHandler(engine, { token: crypto.randomBytes(24).toString('hex'), port: PORT }));
-  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(PORT, '127.0.0.1', resolve); });
+  let wake = () => {}; let again = false;
+  const servers = [await listen(pageHandler(engine, { token: crypto.randomBytes(24).toString('hex'), port: PORT, wake: () => { again = true; wake(); } }), PORT)]; let tunnel = null;
   await phone('termux-wake-lock');
   say(`Open http://127.0.0.1:${PORT}/ in the phone's browser. Press Ctrl+C to stop.`);
-  let wake = () => {};
   const stop = () => { if (stopping) process.exit(0); stopping = true; say('Stopping after this website. Press again to stop now.'); wake(); };
-  process.on('SIGINT', stop); process.on('SIGTERM', stop);
-  while (!stopping) {
-    await round().catch(error => say(`This round failed: ${error.message}`));
-    if (!stopping) await new Promise(resolve => { const timer = setTimeout(resolve, ROUND_EVERY_MS); wake = () => { clearTimeout(timer); resolve(); }; });
+  process.on('SIGINT', stop); process.on('SIGTERM', stop); process.on('exit', () => tunnel?.kill());
+  if (command === 'share') {
+    const words = { open: 'opened your proof page', play: 'played the film', try: 'tried the example form', ask: 'asked a question', request: 'Someone wants an offer' };
+    servers.push(await listen(publicHandler(engine, { alert: (site, what) => { const text = site ? `Someone ${words[what]}: ${site.host}` : words[what]; say(text); void notify('uberbond-visit', text, 'Tap to open'); } }), PUBLIC_PORT));
+    tunnel = await publicAddress(engine); say(engine.address ? `Your public address: ${engine.address}` : 'No public address. Everything else works.');
   }
-  server.close(); server.closeAllConnections();
+  while (!stopping) {
+    again = false; await round().catch(error => say(`This round failed: ${error.message}`));
+    if (!stopping && !again) await new Promise(resolve => { const timer = setTimeout(resolve, ROUND_EVERY_MS); wake = () => { clearTimeout(timer); resolve(); }; });
+  }
+  tunnel?.kill(); for (const server of servers) { server.close(); server.closeAllConnections(); }
   await phone('termux-wake-unlock');
 }
 main().then(() => {}, error => { console.error(error.message); process.exitCode = 1; });

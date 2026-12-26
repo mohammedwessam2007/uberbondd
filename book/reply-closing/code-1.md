@@ -16,6 +16,23 @@ Asks a model to add audit findings or to label an unclear reply. By default no m
 - `classifyReply(cfg, text)` (line 36): Uses the fixed reply rules; asks a model only when they are unsure, and falls back to the rules if the model fails. _Gives back:_ reason, source. _Reason codes and errors:_ deterministic-fallback, Anthropic, OpenAI. _Uses:_ classifyUberReply, normalizeAiReplyClassification.
 - Inner helpers: `extractJson`, `promptFor`, `anthropic`, `openai`.
 
+## [`src/buyer-desk.mjs`](../../src/buyer-desk.mjs)
+
+Requests from real people who want an offer, and who agreed to be contacted.
+
+_48 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+
+- `KEEP_DAYS` (line 10) = 30.
+- `MOST_BUSINESSES` (line 10) = 3.
+- `consentText(sender)` (line 12): Consent text (one long line, pure calculation).
+- `addRequest(engine, fields, now)` (line 15): Save a request. Returns why it was refused, or the request. _Gives back:_ refused.
+- `forgetOldRequests(engine, now)` (line 28): Forget old requests (4 lines, pure calculation).
+- `deleteRequest(engine, id)` (line 32): In code: `if (!Object.hasOwn(engine.state.requests, id)) return false; delete engine.state.requests[id]; engine.save(); return true`
+- `offerText(request, senderName)` (line 35): The request as a business may see it before it says yes.
+- `introduce(engine, id, business, now)` (line 41): Hand the contact to one business. Null without consent, twice, or after three.
+- `introduction(request, business, senderName)` (line 47): Introduction (one long line, pure calculation).
+- Inner helpers: `clean`.
+
 ## [`src/decision-twin.mjs`](../../src/decision-twin.mjs)
 
 Models the buying group for one opportunity and compiles next-best-action support for closing; inferred roles stay inferred, nothing is sent. **For:** Help Mohamed close a deal manually with role and stage guidance.

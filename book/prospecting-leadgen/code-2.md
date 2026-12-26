@@ -51,6 +51,19 @@ Politeness rules for the OpenStreetMap service: one request at a time per endpoi
 - `resetOverpassThrottleForTests()` (line 83): In code: `gates.clear()`
 - Inner helpers: `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`.
 
+## [`src/phone-browser.mjs`](../../src/phone-browser.mjs)
+
+Opens a website the way a customer's phone does, and films it.
+
+_176 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+
+- `SCREEN` (line 13) is a table: width, height, scale.
+- `findBrowser()` (line 19): Finds browser. _Touches:_ settings (UBERBOND_BROWSER, PATH).
+- `openBrowser({ file, startMs })` (line 29): Start Chromium with an empty profile. 'close' ends it and removes the profile. _Gives back:_ call, listen, close, run. _Reason codes and errors:_ No browser. In Termux run: pkg install x11-repo && pkg install chromium ffmpeg. _Touches:_ files (writes); another program; settings (HTTPS_PROXY).
+- `visitAsPhone(browser, url, { film, target, guard, settleMs, loadMs })` (line 118): Open one page on a phone-size screen. With 'film', pictures are written to that folder. 'target' is what the film should end on: a form or a link. _Gives back:_ ok, url, status, loadedAfter, errors, missing, failures, adTags, frames (+2 more). _Touches:_ files (writes).
+- `cardPicture(browser, html, file)` (line 168): A picture of some html, for the title cards of the film. _Touches:_ files (writes).
+- Inner helpers: `wait`, `measure`, `pointAt`.
+
 ## [`src/profile-discovery-provenance.mjs`](../../src/profile-discovery-provenance.mjs)
 
 Normalizes and reconciles public profile discovery records requiring HTTPS sources and timestamps; builds handoff. **For:** provenance for discovered prospect profiles.

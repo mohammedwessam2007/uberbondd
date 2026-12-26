@@ -28,23 +28,23 @@ Keep autopilot off until the one-second job is slowed down and old jobs are dele
 
 ## What is in this chapter
 
-51 files: 19 code, 16 tests, 3 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
+56 files: 24 code, 16 tests, 3 papers, 8 settings and data, 5 frozen history. Of 18 modules, 10 run in the server or worker, 7 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.8k |
-| [code-1.md](code-1.md) | every function explained | 4.8k |
+| [code-1.md](code-1.md) | every function explained | 5.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |
 
-Of 42 functions and constants, 42 are explained in words.
+Of 62 functions and constants, 60 are explained in words, 2 only by facts read from the code (what they answer, refuse and touch).
 
 ## Connections
 
 - **Builds on:** [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Outreach (umbrella)](../outreach/README.md), [Jev and UberLit](../jev-uberlit/README.md), [Winnr](../winnr/README.md), [Crown](../crown/README.md), [Postgres, stores and migrations](../data-stores/README.md), [OMNIA](../omnia/README.md).
-- **Used by:** [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Outreach (umbrella)](../outreach/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Command center and founder console](../command-center/README.md), [Frontier intelligence runtime](../frontier/README.md).
+- **Used by:** [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Outreach (umbrella)](../outreach/README.md), [Phone engine](../phone-engine/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Command center and founder console](../command-center/README.md).
 
 ## Handles
 
@@ -61,12 +61,17 @@ Of 42 functions and constants, 42 are explained in words.
 - ○ **csv.mjs** (code-1): CSV parser.
 - ○ **http-retry.mjs** (code-1): UberSkills atom wrapper compiling and executing HTTP retry.
 - ● **input.mjs** (code-1): Strict boolean parsing for inputs; only real JSON false can disable dry-run preview mode.
+- ○ **leak-video.mjs** (code-1): Turns one visit into a short film: a title, what happened, and the fix.
+- ○ **message-desk.mjs** (code-1): Keeps order in the messages a person sends: who was written to, who answered,.
+- ○ **phone-page.mjs** (code-1): The private page of the engine. Only this phone can open it.
+- ○ **public-desk.mjs** (code-1): The small public website on the phone. It knows only the pages meant for.
 - ● **recurrence-map.mjs** (code-1): Small builder of a recurrence map.
 - ● **resolve-chromium.mjs** (code-1): Finds an existing Chromium binary when CHROMIUM_PATH is unset.
 - ● **secret-patterns.mjs** (code-1): Single shared vocabulary of credential value patterns (GitHub tokens, PEM, AWS, sk-) with detection and redaction.
 - ● **security.mjs** (code-1): Blocks private/reserved IPs, embedded credentials and bad schemes for public URLs and redirects.
 - **server-core.mjs** (code-1): Main HTTP request handler: owner sessions, canary prospect approval with idempotency keys, green-lane router, PHOENIX vault, Revenue Singularity, pipeline and Gmail routes.
 - ● **server.mjs** (code-1): Deployment entrypoint request handler wiring Winnr bootstrap and canaries, outreach 100K runtime, Uber Socket, UberMail, OpenRouter Jev metadata lookup.
+- ○ **site-watch.mjs** (code-1): Watches the websites of paying clients and says what changed.
 - ● **utils.mjs** (code-1): Generic helpers: sleep, id, clamp, safe JSON, domain normalization, HTML stripping, email regex, CSV escaping, redaction.
 - ● **worker.mjs** (code-1): Background worker entry: runs scheduler, pipeline, revenue, queue handlers, founder outcome jobs, outreach admission and 100K control, and zero-spend UberMind GitHub-issue evidence monitors.
 - ○ **check-syntax.mjs** (code-1): Walks owned source directories and parse-checks every file, replacing a broken 8,000-char chained node --check script.

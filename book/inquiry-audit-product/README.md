@@ -80,7 +80,7 @@ Of 99 functions and constants, 99 are explained in words.
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Money hunts and hindcasts](../money-hunts/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
-- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md), [Phone engine](../phone-engine/README.md), [Distribution OS and channels](../distribution-os/README.md), [Cash Engine Lite](../lite-cash-engine/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Capability Genome](../capability-genome/README.md).
+- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md), [Phone engine](../phone-engine/README.md), [Distribution OS and channels](../distribution-os/README.md), [Cash Engine Lite](../lite-cash-engine/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Prospecting and lead generation](../prospecting-leadgen/README.md).
 
 ## Handles
 

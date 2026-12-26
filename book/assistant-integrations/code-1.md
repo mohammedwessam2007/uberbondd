@@ -18,6 +18,16 @@ Brings an exported ChatGPT history into the local memory store.
 - `importChatGPTProjectExport({ runtime, exportData, projectIds, selectors, includeAll, maxConversations, maxCharsPerChunk, maxMessagesPerChunk })` (line 87): Picks UberBond conversations from an export, cuts them into parts and stores them. _Answers:_ ACTIVE. _Reason codes and errors:_ uber-socket-runtime-required, chatgpt-conversations-array-required.
 - Inner helpers: `text`, `safeId`, `seconds` (ChatGPT writes seconds, Claude writes a date.), `epoch`, `messageText`, `flattenClaude` (A Claude export lists plain messages; a ChatGPT export is a tree of nodes.), `activeNodes` (ChatGPT keeps every edited or regenerated branch. The branch the person ended on is the conversation; without a valid pointer eve…), `conversationHaystack`, `matchConversation`, `transcriptChunks`.
 
+## [`src/engine-mcp.mjs`](../../src/engine-mcp.mjs)
+
+Lets another AI agent use the engine as a tool, over the Model Context.
+
+_47 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+
+- `answerAgent(engine, body, { visitor, now, check })` (line 20): Answer one message. Returns null when the message needs no answer. _Gives back:_ jsonrpc, id, result.
+- `serveAgent(engine, { input, output, check })` (line 40): Talk over standard input and output, one JSON message on each line.
+- Inner helpers: `text`, `tool`, `open`.
+
 ## [`scripts/uberbond-mcp.mjs`](../../scripts/uberbond-mcp.mjs)
 
 MCP stdio server exposing UberBond tools (state, relay) to Claude via the project directory. **For:** Claude Code integration of UberBond tools.

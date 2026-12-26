@@ -38,27 +38,28 @@ Leave the core alone. The consent receipt and the agent action receipt are the t
 
 ## What is in this chapter
 
-44 files: 20 code, 21 tests, 2 papers, 1 frozen history. Of 16 modules, 6 run in the server or worker, 9 run from a command and 1 are not started by anything yet.
+45 files: 21 code, 21 tests, 2 papers, 1 frozen history. Of 17 modules, 6 run in the server or worker, 10 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
-| [code-1.md](code-1.md) | every function explained | 8.0k |
+| [code-1.md](code-1.md) | every function explained | 8.3k |
 | [tests-1.md](tests-1.md) | what the tests promise | 3.3k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Of 78 functions and constants, 78 are explained in words.
+Of 84 functions and constants, 84 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Inboxes, placement and reputation](../inboxes-placement/README.md), [Platform deployment and providers](../platform-deploy/README.md).
+- **Builds on:** [Inboxes, placement and reputation](../inboxes-placement/README.md), [Phone engine](../phone-engine/README.md), [Platform deployment and providers](../platform-deploy/README.md).
 - **Used by:** [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Omega private-evidence lab and canaries](../omega-lab/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Capability Genome](../capability-genome/README.md), [Founder 890 moonshots](../moonshot-890/README.md), [Self-maintainer, constitution and recursive governance](../self-maintainer/README.md), [Frontier intelligence runtime](../frontier/README.md), [PHOENIX](../phoenix/README.md).
 
 ## Handles
 
 - **Settings it reads:** `UBERBOND_RUNTIME_EVIDENCE_HOST`, `UBERBOND_SOURCE_PRIMARY_HOST`.
 - **Tables it touches:** `messages`.
+- **Outside services in its code:** `www.w3.org`.
 
 ## Every code file in one line
 
@@ -74,6 +75,7 @@ Of 78 functions and constants, 78 are explained in words.
 - ○ **external-reality-action-law.mjs** (code-1): Evaluates whether an action crosses the external reality boundary, with effect ledger.
 - ○ **operational-world-resource-admission.mjs** (code-1): Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization.
 - ● **proof-carrying-renderer.mjs** (code-1): Small verifier of a rendered surface against its proof.
+- ○ **proof-pages.mjs** (code-1): The pages other people see: the proof for one business, the public report.
 - ● **provider-receipt-redaction.mjs** (code-1): Drops secret-shaped fields and bounds depth/size of provider payloads before receipts.
 - ○ **runtime-evidence-attestation.mjs** (code-1): Builds runtime evidence attestation payloads, public key fingerprints and verifies signed attestations.
 - **shadow-canary-contract.mjs** (code-1): Shadow comparison of current vs candidate functions and canary promotion gate needing owner approval plus real economic proof.

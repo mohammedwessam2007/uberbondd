@@ -28,21 +28,22 @@ Shorten the always-loaded imports, after your yes, so that a session starts with
 
 ## What is in this chapter
 
-11 files: 2 code, 1 tests, 6 papers, 2 settings and data. Of 1 modules, 1 run in the server or worker, 0 run from a command and 0 are not started by anything yet.
+12 files: 3 code, 1 tests, 6 papers, 2 settings and data. Of 2 modules, 1 run in the server or worker, 1 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
-| [code-1.md](code-1.md) | every function explained | 700 |
+| [code-1.md](code-1.md) | every function explained | 800 |
 | [tests-1.md](tests-1.md) | what the tests promise | 200 |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 4 functions and constants, 4 are explained in words.
+Of 6 functions and constants, 6 are explained in words.
 
 ## Connections
 
-- **Used by:** [Shared brain](../shared-brain/README.md), [Uber Socket](../uber-socket/README.md).
+- **Builds on:** [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Phone engine](../phone-engine/README.md).
+- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Phone engine](../phone-engine/README.md), [Shared brain](../shared-brain/README.md), [Uber Socket](../uber-socket/README.md).
 
 ## Handles
 
@@ -53,4 +54,5 @@ Of 4 functions and constants, 4 are explained in words.
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
 - ● **chatgpt-project-importer.mjs** (code-1): Imports a ChatGPT project export.
+- ○ **engine-mcp.mjs** (code-1): Lets another AI agent use the engine as a tool, over the Model Context.
 - ○ **uberbond-mcp.mjs** (code-1): MCP stdio server exposing UberBond tools (state, relay) to Claude via the project directory.

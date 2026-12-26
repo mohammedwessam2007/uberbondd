@@ -8,10 +8,12 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { probeInquiryPath } from '../src/inquiry-path-probe.mjs';
 import { mailFixes, pageFixes, publicDns } from '../src/site-fixes.mjs';
-import { bidTask, findTenders, openTenderQuery, readTender, readWinners, tenderMessage, TENDER_DEFAULTS } from '../src/tender-engine.mjs';
-import { builderCredit, builderMessage, decide, fixSheet, hideTender, openEngine, overview, pageHandler, renderPage, runRound as realRound, setVerdict, RECHECK_AFTER_MS } from '../src/phone-engine.mjs';
+import { bidChecklist, bidTask, renewalMessage, findTenders, openTenderQuery, readTender, readWinners, tenderMessage, TENDER_DEFAULTS } from '../src/tender-engine.mjs';
+import { profile } from '../src/contract-graph.mjs';
+import { builderCredit, builderMessage, decide, fixSheet, hideTender, openEngine, overview, runRound as realRound, setVerdict, RECHECK_AFTER_MS } from '../src/phone-engine.mjs';
+import { pageHandler, renderPage } from '../src/phone-page.mjs';
 
-const runRound = (engine, options) => realRound(engine, { mail: async () => [], tenders: async () => { throw new Error('not in this test'); }, ...options });
+const runRound = (engine, options) => realRound(engine, { mail: async () => [], dead: async () => [], film: async () => ({ ok: true, film: null, reason: 'test', covered: [], missing: [], errors: [] }), tenders: async () => { throw new Error('not in this test'); }, ...options });
 
 const HOUR = 60 * 60 * 1000; const START = Date.parse('2026-12-26T08:00:00Z');
 const page = (body, credit = '') => `<html><head><title>Pipes</title></head><body><p>Plumbing</p>${body}<footer>${credit}</footer></body></html>`;
@@ -142,10 +144,10 @@ test('results cannot be saved inside a git repository', () => {
 test('the page escapes website text and refuses other senders', async () => {
   const engine = engineWith(); const evil = '<script>alert(1)</script>';
   engine.state.sites['a.example'] = { host: 'a.example', url: 'https://a.example/', name: evil, kind: 'trades', area: 'austin', status: 'problem', verdict: null, builder: { host: 'w.example', url: 'https://w.example/', name: evil }, found: [{ code: 'TEL_LINK_MALFORMED', key: 'k', title: evil, page: 'https://a.example/', excerpt: evil }] };
-  assert.doesNotMatch(renderPage(engine, 'secret').html, /<script>alert/);
+  assert.doesNotMatch(renderPage(engine, 'secret', Date.now(), 'websites').html, /<script>alert/);
   const server = http.createServer((request, response) => handler(request, response)); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address(); const handler = pageHandler(engine, { token: 'secret', port }); const base = `http://127.0.0.1:${port}`;
-  const post = fields => fetch(`${base}/verdict`, { method: 'POST', redirect: 'manual', body: new URLSearchParams({ host: 'a.example', verdict: 'real', token: 'secret', ...fields }) }).then(response => response.status);
+  const post = fields => fetch(`${base}/do`, { method: 'POST', redirect: 'manual', body: new URLSearchParams({ action: 'verdict', host: 'a.example', verdict: 'real', token: 'secret', ...fields }) }).then(response => response.status);
   try {
     assert.equal((await fetch(base)).status, 200);
     assert.equal(await post({ token: 'guess' }), 403); assert.equal(await post({ host: '__proto__' }), 409); assert.equal(await post({ verdict: 'maybe' }), 409);
@@ -183,17 +185,33 @@ test('past winners: counted once per notice, joined by name, size only when it i
 
 test('contracts are looked for once a day, saved, shown, and hidden with a tap', async () => {
   const engine = engineWith({ websites: false, tenders: true }); const questions = [];
-  const ask = async question => { questions.push(question); return question.query.includes('can-standard') ? [won('1-2025', ['Sample Words Ltd'], { 'winner-size': ['sme'] })] : [notice(), notice({ 'publication-number': '101-2026', 'deadline-receipt-tender-date-lot': ['2026-12-30Z'] })]; };
+  const past = won('1-2025', ['Sample Words Ltd'], { 'winner-size': ['sme'], 'buyer-country': ['IRL'], 'main-classification-proc': ['79530000'], 'buyer-name': { eng: ['City Council'] } });
+  const ending = { ...past, 'publication-number': '7-2026', 'winner-name': { eng: ['Old Holder Ltd'] }, 'contract-duration-end-date-lot': ['2027-05-01Z'], 'received-submissions-type-code': ['tenders'], 'received-submissions-type-val': ['1'] };
+  const ask = async question => { questions.push(question.query);
+    if (question.query.startsWith('publication-number IN')) return [{ 'publication-number': '100-2026', 'award-criterion-description-lot': { eng: ['Quality of the team'] }, 'identifier-lot': ['LOT-1', 'LOT-2'], 'selection-criteria-source': ['epo-sub-espd'], 'submission-url-lot': ['javascript:x', 'https://bids.example/'] }];
+    if (question.query.includes('contract-duration-end-date-lot>=')) return [ending];
+    return question.query.includes('can-standard') ? [past] : [notice(), notice({ 'publication-number': '101-2026', 'deadline-receipt-tender-date-lot': ['2026-12-30Z'] })]; };
   const tenders = options => findTenders({ ...options, ask, pause: async () => {} });
-  assert.equal((await runRound(engine, { tenders, now: () => START })).newTenders, 1, 'a contract that closes in 4 days is too late');
-  await runRound(openEngine(engine.dir), { tenders, now: () => START + 23 * HOUR }); assert.equal(questions.length, 2);
+  const first = await runRound(engine, { tenders, now: () => START });
+  assert.deepEqual([first.newTenders, first.newRenewals, first.tenderError], [1, 1, undefined], 'a contract that closes in 4 days is too late');
+  await runRound(openEngine(engine.dir), { tenders, now: () => START + 23 * HOUR }); assert.equal(questions.length, 4, 'open, details, past winners once, ending soon');
   const [tender] = overview(engine).tenders; const message = tenderMessage(tender, tender.winners[0], 'Mohamed');
   assert.match(message, /you won a public contract of this kind in the last three years/); assert.match(message, /EUR 250,000/);
+  const list = bidChecklist(tender); assert.match(list, /Quality of the team/); assert.match(list, /2 lots/); assert.match(list, /ESPD/); assert.match(list, /https:\/\/bids\.example/); assert.doesNotMatch(list, /javascript/); assert.match(list, /The must-haves\. The notice does not list them/);
   assert.match(bidTask(tender, tender.winners[0]), /Never invent a certificate/);
-  assert.match(renderPage(engine, 'secret', START).html, /36 days left[\s\S]*Companies that won this kind before: 1/);
+  const [renewal] = overview(engine).renewals; assert.deepEqual([renewal.bids, renewal.ends, renewal.rivals.map(item => item.name)], [1, '2027-05-01', ['Sample Words Ltd']], 'the holder is not its own rival');
+  assert.match(renewalMessage(renewal, renewal.rivals[0], 'M'), /If the buyer offers it again/);
+  const record = profile(openEngine(engine.dir).graph, 'sample words LTD.'); assert.deepEqual([record.won, record.buyers[0].name, record.rivals[0].name], [1, 'City Council', 'Old Holder Ltd']);
+  assert.match(renderPage(engine, 'secret', START, 'contracts').html, /36 days left[\s\S]*Companies that won this kind before: 1[\s\S]*Ending soon \(1\)/);
   assert.equal(hideTender(engine, 'constructor'), false); assert.equal(hideTender(engine, tender.number), true);
   assert.equal(overview(engine).tenders.length, 0); assert.equal((await runRound(engine, { tenders, now: () => START + 25 * HOUR })).newTenders, 0, 'a hidden contract does not come back');
-  await runRound(engine, { tenders, now: () => Date.parse('2027-02-03T00:00:00Z') }); assert.equal(engine.state.tenders['100-2026']?.deadline ?? null, null, 'a closed contract is removed');
+  await runRound(engine, { tenders, now: () => Date.parse('2027-05-02T00:00:00Z') }); assert.deepEqual([Object.keys(engine.state.tenders), Object.keys(engine.state.renewals).filter(key => key !== '7-2026')], [[], []], 'closed contracts are removed');
+});
+
+test('a question that fails in the middle keeps what was found before it', async () => {
+  let count = 0; const ask = async () => { count += 1; if (count === 4) throw new Error('TED answered 429'); return count === 1 ? [notice()] : []; };
+  const found = await findTenders({ config: TENDER_DEFAULTS, ask, pause: async () => {}, now: START });
+  assert.deepEqual([found.tenders.length, found.problem], [1, 'TED answered 429']);
 });
 
 test('a tender service that fails does not stop the websites', async () => {

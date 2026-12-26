@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (582 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (590 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -34,6 +34,7 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `gatewayStatus` | function | [`open router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs`](../../../open%20router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs) | Infinite Opus and Frontier-Max |
 | `gatewayStatus` | function | [`src/infinite-opus-typingmind-gateway.mjs`](../../../src/infinite-opus-typingmind-gateway.mjs) | Infinite Opus and Frontier-Max |
 | `GATING_PROBES` | const | [`src/nullstar-out-of-pattern-probes.mjs`](../../../src/nullstar-out-of-pattern-probes.mjs) | NULLSTAR Omega |
+| `generalEmail` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `generateAllDifferent` | function | [`src/omega-private-benchmark-generators.mjs`](../../../src/omega-private-benchmark-generators.mjs) | Omega private-evidence lab and canaries |
 | `generateBalance` | function | [`src/omega-private-benchmark-generators.mjs`](../../../src/omega-private-benchmark-generators.mjs) | Omega private-evidence lab and canaries |
 | `generateBatch` | function | [`src/genesis-for-life.mjs`](../../../src/genesis-for-life.mjs) | Personal Civilization Engine |
@@ -151,7 +152,9 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `governMonthlyCognitionBudget` | function | [`src/frontier-quality-market-compiler.mjs`](../../../src/frontier-quality-market-compiler.mjs) | Infinite Opus and Frontier-Max |
 | `governRecursionLoops` | function | [`src/recursion-civilization-stack.mjs`](../../../src/recursion-civilization-stack.mjs) | Self-maintainer, constitution and recursive governance |
 | `GRAPH_ASSERTION_KINDS` | const | [`src/personal-civilization-model-graph.mjs`](../../../src/personal-civilization-model-graph.mjs) | Personal Civilization Engine |
+| `GRAPH_LIMIT` | const | [`src/contract-graph.mjs`](../../../src/contract-graph.mjs) | Client engagements (first client, Contra project, supplier) |
 | `graphColorGroups` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `graphSummary` | function | [`src/contract-graph.mjs`](../../../src/contract-graph.mjs) | Client engagements (first client, Contra project, supplier) |
 | `GREEN_LANE_ACTIVATION_TRUTH_VERSION` | const | [`src/green-lane-activation-truth.mjs`](../../../src/green-lane-activation-truth.mjs) | Global green lane and free routing |
 | `GREEN_LANE_DISCOVERY_VERSION` | const | [`src/green-lane-discovery.mjs`](../../../src/green-lane-discovery.mjs) | Global green lane and free routing |
 | `GREEN_LANE_ONLY` | const | [`src/green-lane-discovery.mjs`](../../../src/green-lane-discovery.mjs) | Global green lane and free routing |
@@ -207,6 +210,7 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `HOLDING_OR_TERMINAL_STATES` | const | [`src/moonshot-reality-compiler.mjs`](../../../src/moonshot-reality-compiler.mjs) | Founder 890 moonshots |
 | `HOME` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `HORIZONS` | const | [`src/reachable-futures.mjs`](../../../src/reachable-futures.mjs) | Personal Civilization Engine |
+| `howToCheck` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `htmlToText` | function | [`src/ubermind-personal-library.mjs`](../../../src/ubermind-personal-library.mjs) | UberMind |
 | `HTTP_RETRY_ATOM_ID` | const | [`src/http-retry.mjs`](../../../src/http-retry.mjs) | Server core, shared utilities and test harness |
 | `httpsHostOf` | function | [`src/host-family.mjs`](../../../src/host-family.mjs) | Prospecting and lead generation |
@@ -332,6 +336,8 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `INTERRUPTED_GENERATION` | const | [`src/crown-resume-checkpoint.mjs`](../../../src/crown-resume-checkpoint.mjs) | Crown |
 | `INTERRUPTED_RESUME_KEY` | const | [`src/crown-resume-checkpoint.mjs`](../../../src/crown-resume-checkpoint.mjs) | Crown |
 | `intertemporalLockIn` | function | [`src/intent-compiler.mjs`](../../../src/intent-compiler.mjs) | Sovereign Cognitive Continuum |
+| `introduce` | function | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
+| `introduction` | function | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
 | `invalidatedDescendants` | function | [`src/crown-closure.mjs`](../../../src/crown-closure.mjs) | Crown |
 | `INVALIDATION_KINDS` | const | [`src/forecast-parent-organ.mjs`](../../../src/forecast-parent-organ.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `INVARIANT_COGNITION_AUTHORITY` | const | [`src/invariant-cognition-compiler.mjs`](../../../src/invariant-cognition-compiler.mjs) | Reasoning architecture and evaluation |
@@ -415,6 +421,7 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `JEV_PROMOTION_FOUNDRY_SCHEMA` | const | [`src/jev-promotion-foundry.mjs`](../../../src/jev-promotion-foundry.mjs) | Jev and UberLit |
 | `JEV_SCALED_PREFLIGHT_SCHEMA` | const | [`src/jev-scaled-preflight.mjs`](../../../src/jev-scaled-preflight.mjs) | Jev and UberLit |
 | `JEV_TENSOR_SCHEMA` | const | [`src/jev-shared-state-tensor.mjs`](../../../src/jev-shared-state-tensor.mjs) | Jev and UberLit |
+| `joinPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `JOURNEY_CHANNELS` | const | [`src/enterprise-journey-orchestrator.mjs`](../../../src/enterprise-journey-orchestrator.mjs) | Distribution OS and channels |
 | `JOURNEY_DIAGNOSTIC_POLICY_VERSION` | const | [`src/overnight/journey/diagnosis.mjs`](../../../src/overnight/journey/diagnosis.mjs) | Night Shift, Nightfall and overnight lanes |
 | `JOURNEY_EVIDENCE_VERSION` | const | [`src/overnight/journey/epistemic.mjs`](../../../src/overnight/journey/epistemic.mjs) | Night Shift, Nightfall and overnight lanes |
@@ -430,6 +437,7 @@ Alphabetical lookup: exported name → defining module (582 entries). Use it to 
 | `k2OperatorRepaired` | function | [`src/nullstar-ga5-candidates.mjs`](../../../src/nullstar-ga5-candidates.mjs) | NULLSTAR Omega |
 | `k3CompositionalStrict` | function | [`src/nullstar-ga5-candidates.mjs`](../../../src/nullstar-ga5-candidates.mjs) | NULLSTAR Omega |
 | `k4StructuralParse` | function | [`src/nullstar-ga5-candidates.mjs`](../../../src/nullstar-ga5-candidates.mjs) | NULLSTAR Omega |
+| `KEEP_DAYS` | const | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
 | `KERNEL_CLASSES` | const | [`src/uberos/kernel-adapter.mjs`](../../../src/uberos/kernel-adapter.mjs) | UBER/OS |
 | `key` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
 | `KILIMANJARO_EVIDENCE_VERSION` | const | [`src/kilimanjaro-evidence.mjs`](../../../src/kilimanjaro-evidence.mjs) | Kilimanjaro and founder absence |

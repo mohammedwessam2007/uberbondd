@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (685 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (701 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -931,7 +931,7 @@ Analyzes fetched HTML for contradictions between header phones, tel links, JSON-
 - **Functions (11):** `decodeEntities(value)` · `visibleText(html)` · `normalizeTelHref(href)` · `phonesInText(text)` · `diagnoseJsonLd(body, error)` · `schemaDeclaresAlwaysOpen(entities)` · `extractInquirySurface({ url, html, fetchedAt = null, status = null } …)` · `nearMissTypo(a, b)` · `analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne…)` · `compileCoherenceSnapshot({ analysis, observedAt, preparedFor = null } = …)` · `formatNanp(key)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_COHERENCE_VERSION` · `FINDING_CLASSES`
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
-- **Imported by (7):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`declared-number-reconciliation`](../../../src/declared-number-reconciliation.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
+- **Imported by (8):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`declared-number-reconciliation`](../../../src/declared-number-reconciliation.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
 - **Tests (4):** [`declared-number-reconciliation`](../../../tests/declared-number-reconciliation.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs), [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs)
@@ -964,7 +964,7 @@ Headless Chromium witness reading tel links after scripts run, confirming static
 
 - **Functions (1):** `fetchPublicPinned(input, { method = 'GET', signal, headers = {} }…)`
 - **Imports (2):** [`security`](../../../src/security.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs)
-- **Imported by (3):** [`independent-inquiry-quality`](../../../scripts/independent-inquiry-quality.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Imported by (4):** [`independent-inquiry-quality`](../../../scripts/independent-inquiry-quality.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
 - **Tests (0):** none import it directly
 
 ### [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs)
@@ -1023,6 +1023,14 @@ Compiles Contra collection readiness states and default Contra first-cash projec
 - **Imports (2):** [`secret-patterns`](../../../src/secret-patterns.mjs), [`effect-ledgers`](../../../src/effect-ledgers.mjs)
 - **Imported by (3):** [`contra-collection-doctor`](../../../scripts/contra-collection-doctor.mjs), [`contra-payment-step`](../../../src/contra-payment-step.mjs), [`revenue-singularity-service`](../../../src/revenue-singularity-service.mjs)
 - **Tests (1):** [`contra-collection-readiness`](../../../tests/contra-collection-readiness.test.mjs)
+
+### [`src/contract-graph.mjs`](../../../src/contract-graph.mjs)
+
+- **Functions (4):** `addAwards(graph, awards)` · `profile(graph, name)` · `searchNames(graph, words, limit = 20)` · `graphSummary(graph)`
+- **Constants and re-exports (1):** `GRAPH_LIMIT`
+- **Imports (1):** [`tender-engine`](../../../src/tender-engine.mjs)
+- **Imported by (3):** [`engine-mcp`](../../../src/engine-mcp.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
+- **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
 ## Cash Engine Lite
 
@@ -1279,23 +1287,23 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
 
-- **Functions (16):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `readOwnList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `fixSheet(builder)` · `renderPage(engine, token, now = Date.now()` · `pageHandler(engine, { token, port })` · `plainProblem(code)` · `countedFindings(receipt)`
+- **Functions (20):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
 - **Constants and re-exports (6):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
-- **Imports (6):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
-- **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
-- **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
+- **Imports (12):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`site-watch`](../../../src/site-watch.mjs), [`leak-video`](../../../src/leak-video.mjs)
+- **Imported by (3):** [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
 ### [`src/site-fixes.mjs`](../../../src/site-fixes.mjs)
 
 - **Functions (3):** `pageFixes(html)` · `publicDns(name, type, fetchImpl = fetch)` · `mailFixes(host, dns = publicDns)`
 - **Constants and re-exports (1):** `FIX_TITLES`
-- **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
+- **Imported by (2):** [`phone-engine`](../../../src/phone-engine.mjs), [`proof-pages`](../../../src/proof-pages.mjs)
 - **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
 ### [`src/tender-engine.mjs`](../../../src/tender-engine.mjs)
 
-- **Functions (8):** `askTed({ query, fields, limit = 50, scope = 'ACTIVE' }…)` · `openTenderQuery(config)` · `readTender(notice)` · `readWinners(notices)` · `findTenders({ config, known = {}, ask = askTed, pause = ms …)` · `tenderMessage(tender, company, senderName)` · `bidTask(tender, company = null)` · `money(tender)`
+- **Functions (15):** `askTed({ query, fields, limit = 50, scope = 'ACTIVE' }…)` · `openTenderQuery(config)` · `readTender(notice)` · `readDetails(notice)` · `readAward(notice)` · `usualBids(awards)` · `readWinners(notices)` · `findTenders({ config, known = {}, knownRenewals = {}, ask =…)` · `renewalQuery(config)` · `tenderMessage(tender, company, senderName)` · `renewalMessage(renewal, company, senderName)` · `bidChecklist(tender)` · `bidTask(tender, company = null)` · `companyKey(name)` · `money(tender)`
 - **Constants and re-exports (3):** `TED_SEARCH` · `TENDER_DEFAULTS` · `daysLeft`
-- **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
+- **Imported by (5):** [`contract-graph`](../../../src/contract-graph.mjs), [`engine-mcp`](../../../src/engine-mcp.mjs), [`message-desk`](../../../src/message-desk.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
 - **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
 

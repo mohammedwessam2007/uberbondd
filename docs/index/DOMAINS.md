@@ -199,7 +199,7 @@ Self-maintainer, recursive governance, constitution compiler, mutation testing, 
 
 **188 files** — [src 39](SRC.md) · [tests 76](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 6](DOCS.md) · [artifacts 5](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 1](API.md) · [.github 11](GITHUB.md) · [other 27](OTHER.md)
 
-Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (381), [`secret-patterns`](../../src/secret-patterns.mjs) (25), [`security`](../../src/security.mjs) (5), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3)
+Most-imported modules: [`effect-ledgers`](../../src/effect-ledgers.mjs) (381), [`secret-patterns`](../../src/secret-patterns.mjs) (25), [`security`](../../src/security.mjs) (6), [`self-maintainer-continuation-policy`](../../src/self-maintainer-continuation-policy.mjs) (5), [`audit-rules`](../../src/audit-rules.mjs) (4), [`recursive-revocation-graph`](../../src/recursive-revocation-graph.mjs) (4), [`coverage-state-evidence-integrity`](../../src/coverage-state-evidence-integrity.mjs) (3), [`github-actions-oidc-verifier`](../../src/github-actions-oidc-verifier.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -214,7 +214,7 @@ Commands: `npm run check:syntax` · `npm run constitution:doctor` · `npm run or
 
 OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law.
 
-**176 files** — [src 71](SRC.md) · [tests 64](TESTS.md) · [scripts 10](SCRIPTS.md) · [docs 2](DOCS.md) · [artifacts 20](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 5](OTHER.md)
+**177 files** — [src 72](SRC.md) · [tests 64](TESTS.md) · [scripts 10](SCRIPTS.md) · [docs 2](DOCS.md) · [artifacts 20](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`canonical`](../../src/omnia-v9/canonical.mjs) (38), [`kernel`](../../src/omnia-v9/kernel.mjs) (11), [`content-addressed-proof-dag`](../../src/content-addressed-proof-dag.mjs) (7), [`external-effect-adapter`](../../src/omnia-v9/integrations/external-effect-adapter.mjs) (6), [`external-proof-router`](../../src/external-proof-router.mjs) (4), [`institution-cell-compiler`](../../src/institution-cell-compiler.mjs) (4), [`outbound-admission`](../../src/omnia-v9/integrations/outbound-admission.mjs) (4), [`consent-bridge`](../../src/consent-bridge.mjs) (3)
 
@@ -250,7 +250,7 @@ Commands: `npm run domain:plan` · `npm run outreach:winnr:doctor` · `npm run u
 
 Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS.
 
-**339 files** — [root 3](ROOT.md) · [src 102](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 5](OTHER.md)
+**341 files** — [root 3](ROOT.md) · [src 104](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`uberreply-four-offer-genome`](../../src/uberreply-four-offer-genome.mjs) (13), [`outreach-governance`](../../src/outreach-governance.mjs) (10), [`prospect-contact-history`](../../src/prospect-contact-history.mjs) (9), [`uberoutbound-genome`](../../src/uberoutbound-genome.mjs) (9), [`uberoutbound-recipient-eligibility`](../../src/uberoutbound-recipient-eligibility.mjs) (9), [`outreach-domain-fleet`](../../src/outreach-domain-fleet.mjs) (7), [`lead-generation`](../../src/lead-generation.mjs) (6), [`lead-path-sprint-fulfillment`](../../src/lead-path-sprint-fulfillment.mjs) (6)
 
@@ -271,9 +271,9 @@ Commands: `npm run outreach:drift-doctor` · `npm run outreach:eligibility` · `
 
 Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine.
 
-**382 files** — [src 98](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
+**383 files** — [src 99](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
 
-Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (9), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (7), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-findings`](../../src/inquiry-findings.mjs) (5), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4)
+Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (9), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (8), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-findings`](../../src/inquiry-findings.mjs) (5), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4)
 
 Key documents (canon first, then newest):
 
@@ -292,7 +292,7 @@ Commands: `npm run firstcash:packet` · `npm run inquiry:probe` · `npm run paym
 
 Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research.
 
-**148 files** — [src 40](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 9](OTHER.md)
+**149 files** — [src 41](SRC.md) · [tests 34](TESTS.md) · [scripts 6](SCRIPTS.md) · [docs 33](DOCS.md) · [artifacts 22](ARTIFACTS.md) · [config 4](CONFIG.md) · [other 9](OTHER.md)
 
 Most-imported modules: [`opportunity-registry`](../../src/opportunity-registry.mjs) (8), [`company-registry-adapter`](../../src/company-registry-adapter.mjs) (5), [`market-signal`](../../src/market-signal.mjs) (4), [`browser-crawler`](../../src/browser-crawler.mjs) (3), [`companies-house-adapter`](../../src/companies-house-adapter.mjs) (3), [`web-runtime-host-receipt`](../../src/web-runtime-host-receipt.mjs) (3), [`browser-runtime-pool`](../../src/browser-runtime-pool.mjs) (2), [`egypt-corporate-role-scope`](../../src/egypt-corporate-role-scope.mjs) (2)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**651 files** — [root 9](ROOT.md) · [src 16](SRC.md) · [tests 45](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
+**658 files** — [root 9](ROOT.md) · [src 22](SRC.md) · [tests 46](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
 
-Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
+Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (5), [`phone-engine`](../../src/phone-engine.mjs) (3), [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`engine-mcp`](../../src/engine-mcp.mjs) (2), [`message-desk`](../../src/message-desk.mjs) (2)
 
 Key documents (canon first, then newest):
 

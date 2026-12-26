@@ -10,7 +10,7 @@ How the 89 programs depend on each other, how much of each is started by somethi
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1179 source modules: 403 reachable from the server/worker, 227 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1185 source modules: 403 reachable from the server/worker, 233 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -38,16 +38,16 @@ flowchart LR
   F6 -->|51| F8
   F10 -->|49| F8
   F14 -->|41| F5
-  F11 -->|36| F8
+  F11 -->|37| F8
   F5 -->|35| F8
   F14 -->|35| F8
   F14 -->|34| F10
   F7 -->|34| F8
   F4 -->|33| F8
   F11 -->|28| F14
-  F11 -->|25| F10
+  F11 -->|27| F10
+  F10 -->|24| F14
   F10 -->|24| F9
-  F10 -->|23| F14
   F6 -->|21| F14
   F13 -->|21| F8
   F14 -->|21| F9
@@ -62,12 +62,12 @@ flowchart LR
   F13 -->|13| F14
   F6 -->|13| F9
   F6 -->|13| F12
+  F6 -->|12| F11
+  F8 -->|12| F11
   F8 -->|12| F14
+  F10 -->|12| F11
   F6 -->|11| F3
   F6 -->|11| F2
-  F8 -->|11| F11
-  F6 -->|10| F11
-  F10 -->|10| F11
   F14 -->|10| F11
   F13 -->|9| F11
   F14 -->|9| F6
@@ -82,8 +82,8 @@ flowchart LR
 
 | Project | Relied on by (projects) | Incoming imports |
 |---|---:|---:|
-| [Consent, authority, proof and effect ledgers](authority-evidence/README.md) | 55 | 408 |
-| [Server core, shared utilities and test harness](core-platform/README.md) | 30 | 80 |
+| [Consent, authority, proof and effect ledgers](authority-evidence/README.md) | 56 | 409 |
+| [Server core, shared utilities and test harness](core-platform/README.md) | 30 | 81 |
 | [Outreach (umbrella)](outreach/README.md) | 17 | 43 |
 | [Postgres, stores and migrations](data-stores/README.md) | 16 | 45 |
 | [OMNIA](omnia/README.md) | 12 | 47 |
@@ -92,8 +92,8 @@ flowchart LR
 | [Sovereign Cognitive Continuum](sovereign-continuum/README.md) | 12 | 15 |
 | [Cognition ledger and economics](cognition-ledger/README.md) | 11 | 38 |
 | [Agent mesh and autonomy loop](agent-mesh/README.md) | 11 | 32 |
+| [Inquiry-path audits and verified defects](inquiry-audit-product/README.md) | 11 | 26 |
 | [Brain, Total Brain and Master Memory](brain-memory/README.md) | 11 | 25 |
-| [Prospecting and lead generation](prospecting-leadgen/README.md) | 10 | 54 |
 
 ## 4. Wiring: built versus connected
 
@@ -104,24 +104,24 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Prometheus](prometheus/README.md) | 10 | 10 | 0 | 0 | 25 |
 | [Uber Socket](uber-socket/README.md) | 9 | 9 | 0 | 0 | 8 |
 | [Revenue Singularity, Constellation and G-SPOT](revenue-constellation/README.md) | 9 | 9 | 0 | 0 | 14 |
-| [Claude, ChatGPT and assistant integrations](assistant-integrations/README.md) | 1 | 1 | 0 | 0 | 17 |
-| [Client engagements (first client, Contra project, supplier)](client-engagements/README.md) | 1 | 1 | 0 | 0 | 4 |
 | [Winnr](winnr/README.md) | 14 | 13 | 0 | 1 | 31 |
 | [Crown](crown/README.md) | 13 | 12 | 0 | 1 | 36 |
 | [Server core, shared utilities and test harness](core-platform/README.md) | 10 | 9 | 0 | 1 | 97 |
 | [Inquiry-path audits and verified defects](inquiry-audit-product/README.md) | 15 | 13 | 1 | 1 | 35 |
 | [First cash and first customer](first-cash/README.md) | 7 | 6 | 1 | 0 | 23 |
 | [Outreach (umbrella)](outreach/README.md) | 40 | 30 | 4 | 6 | 124 |
-| [Prospecting and lead generation](prospecting-leadgen/README.md) | 40 | 27 | 0 | 13 | 71 |
-| [UberReply, replies and async closing](reply-closing/README.md) | 12 | 8 | 1 | 3 | 32 |
 | [Revenue and payments (umbrella)](revenue-payments/README.md) | 26 | 17 | 0 | 9 | 65 |
 | [Infinite Opus and Frontier-Max](infinite-opus/README.md) | 31 | 20 | 2 | 9 | 85 |
+| [Prospecting and lead generation](prospecting-leadgen/README.md) | 42 | 27 | 2 | 13 | 71 |
 | [DNS, domains and fleet](dns-domains/README.md) | 19 | 12 | 2 | 5 | 43 |
 | [Cognition ledger and economics](cognition-ledger/README.md) | 13 | 8 | 3 | 2 | 56 |
+| [UberReply, replies and async closing](reply-closing/README.md) | 13 | 8 | 2 | 3 | 32 |
 | [Global green lane and free routing](green-lane/README.md) | 13 | 8 | 0 | 5 | 28 |
 | [Jev and UberLit](jev-uberlit/README.md) | 17 | 10 | 4 | 3 | 42 |
 | [UberMail and UberDoso](ubermail-uberdoso/README.md) | 17 | 10 | 2 | 5 | 38 |
 | [Sovereign Cognitive Continuum](sovereign-continuum/README.md) | 22 | 12 | 7 | 3 | 56 |
+| [Claude, ChatGPT and assistant integrations](assistant-integrations/README.md) | 2 | 1 | 1 | 0 | 17 |
+| [Client engagements (first client, Contra project, supplier)](client-engagements/README.md) | 2 | 1 | 1 | 0 | 4 |
 | [Offers, services and fulfilment](offers-fulfilment/README.md) | 13 | 6 | 0 | 7 | 30 |
 | [Command center and founder console](command-center/README.md) | 13 | 6 | 3 | 4 | 37 |
 | [OpenRouter and Open Model Universe](model-routing/README.md) | 22 | 10 | 6 | 6 | 83 |
@@ -129,8 +129,8 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Sovereign Option and Outcome Forecast Engine](forecast-engine/README.md) | 9 | 4 | 0 | 5 | 29 |
 | [Economic reliability and wealth engines](economic-engines/README.md) | 30 | 13 | 1 | 16 | 44 |
 | [Inboxes, placement and reputation](inboxes-placement/README.md) | 15 | 6 | 0 | 9 | 41 |
-| [Consent, authority, proof and effect ledgers](authority-evidence/README.md) | 16 | 6 | 3 | 7 | 107 |
 | [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound/README.md) | 14 | 5 | 1 | 8 | 42 |
+| [Consent, authority, proof and effect ledgers](authority-evidence/README.md) | 17 | 6 | 4 | 7 | 107 |
 | [OMNIA](omnia/README.md) | 52 | 16 | 3 | 33 | 60 |
 | [Personal Civilization Engine](personal-civilization/README.md) | 27 | 8 | 11 | 8 | 42 |
 | [Platform deployment and providers](platform-deploy/README.md) | 7 | 2 | 0 | 5 | 42 |
@@ -170,7 +170,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Temporal Foundry and timeline topology](temporal-foundry/README.md) | 4 | 0 | 0 | 4 | 4 |
 | [APEX campaigns](apex/README.md) | 4 | 0 | 4 | 0 | 15 |
 | [Money hunts and hindcasts](money-hunts/README.md) | 4 | 0 | 0 | 4 | 6 |
-| [Phone engine](phone-engine/README.md) | 3 | 0 | 3 | 0 | 0 |
+| [Phone engine](phone-engine/README.md) | 3 | 0 | 3 | 0 | 1 |
 | [Alter Ego (your Jarvis)](alter-ego/README.md) | 2 | 0 | 2 | 0 | 1 |
 | [UberMind Living and Noetic](noetic-living/README.md) | 2 | 0 | 0 | 2 | 12 |
 | [Wessam Singularity](wessam-singularity/README.md) | 1 | 0 | 1 | 0 | 1 |

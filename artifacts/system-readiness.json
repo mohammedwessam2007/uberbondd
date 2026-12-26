@@ -1,13 +1,13 @@
 {
   "schema": "uberbond.system-readiness.v1",
-  "generatedAt": "2026-12-26T22:53:43.010Z",
+  "generatedAt": "2026-12-26T22:54:30.578Z",
   "generatedBy": "scripts/system-readiness.mjs",
   "repository": {
-    "head": "13162f0182b4d0cf1e46664eb6ea92f2193020bb",
+    "head": "d0debe989172937736843414955ba53bca2da124",
     "branch": "claude/elegant-mccarthy-uhw9r4",
     "sourceModules": 1208,
     "testSuites": 1438,
-    "workingTreeClean": true
+    "workingTreeClean": false
   },
   "measurements": {
     "check:syntax": {

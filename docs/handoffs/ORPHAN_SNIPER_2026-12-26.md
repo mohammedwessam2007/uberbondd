@@ -5,7 +5,7 @@ Follows `CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt`. Branch `claude/elegant-mccarthy
 ## Gate
 
 - 24/24 PASS on commit 1e4a2de2176b1d5d49864772547d39acefb439b8: 1,438 test files, 11,189 passed, 0 failed, 6 not run (they need private UberMind files). Later commits only add this note and generated files.
-- The gate needs the private folder. Without it the checks of the list, letters, proofs, patches, send page and zip (M9 to M12, M15, M17, M19, M20, M22 to M24) cannot pass. Ask Mohamed for private-handoff-ready.zip; it has the letters, patches and logs, but not the published packages (.crx), which M12, M19 and M20 need.
+- The gate needs the private folder. Without it the checks of the list, letters, proofs, patches, send page and zip (M9 to M12, M15, M17, M19, M20, M22 to M24) cannot pass. Ask Mohamed for two files: private-handoff-ready.zip (letters, patches, logs) and private-proof-kit.zip (the list, the published packages and every test script). Unzip both into one folder outside git, unpack each package.crx into `original/` beside it, and copy private-handoff-ready.zip in there too.
 
 ## Open
 
@@ -30,7 +30,7 @@ packages/mv3-license-kit goes into an extension after its owner says yes. The sh
 
 ## Private, never in git
 
- F has addresses of developers and their code. Keep private-handoff-ready.zip.
+F has addresses of developers and their code. Keep both zips.
 
 ## Lesson for the next proof
 

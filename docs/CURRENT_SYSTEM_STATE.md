@@ -4,7 +4,7 @@
 
 Last reconciled: **2026-12-26**
 Branch: `claude/elegant-mccarthy-uhw9r4`
-Reconciled from current head: `13162f0182b4d0cf1e46664eb6ea92f2193020bb`
+Reconciled from current head: `d0debe989172937736843414955ba53bca2da124`
 
 This document is a compact checkpoint over that verified source ancestor. The commit that stores this checkpoint is necessarily a descendant, so every new session must refresh live `main` before making exact-source claims. Do not hand-edit this file merely to chase HEAD; `scripts/system-readiness.mjs` owns the source-identity markers during executable truth regeneration.
 

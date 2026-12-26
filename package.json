@@ -268,7 +268,8 @@
     "infinite-opus:equivalence:doctor": "node scripts/infinite-opus-achieved-equivalence-doctor.mjs",
     "test:infinite-opus:equivalence": "node --test tests/achieved-opus-equivalence-island.test.mjs",
     "capabilities:phoenix:import": "node scripts/phoenix-ten-wave-import.mjs",
-    "alter-ego": "node scripts/alter-ego.mjs",
+    "alter-ego": "node scripts/personal-civilization-private.mjs alter-ego",
+    "thought-ocean": "node scripts/personal-civilization-private.mjs thought-ocean",
     "test:alter-ego": "node --test tests/alter-ego.test.mjs"
   },
   "dependencies": {

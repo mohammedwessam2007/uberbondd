@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (790 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (819 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1337,6 +1337,14 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ## Phone engine
 
+### [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs)
+
+- **Functions (7):** `readCards(html)` · `readDetail(html, id, now = Date.now()` · `crawl({ state = { seen: {}, queue: {}, pages: 0 }, bu…)` · `scanChrome({ file, budget = 40, wholeWalk = 1600, now = Da…)` · `allowed(path)` · `isTarget(item, { least = 15_000, most = 300_000, days = …)` · `asPlugin(item)`
+- **Constants and re-exports (1):** `SEEDS`
+- **Imports (1):** [`orphan-radar`](../../../src/orphan-radar.mjs)
+- **Imported by (2):** [`index`](../../../packages/orphan-sniper/index.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
+- **Tests (1):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs)
+
 ### [`src/dataset-export.mjs`](../../../src/dataset-export.mjs)
 
 - **Functions (4):** `rowsOf(graph)` · `cell(value)` · `checkRows(rows)` · `exportDataset(engine, folder, now = Date.now()`
@@ -1377,22 +1385,30 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Functions (7):** `whyNot(engine, name, now)` · `markSent(engine, { name, about }, now)` · `markAnswer(engine, name, status, now)` · `deskSummary(engine)` · `contactKey(name)` · `sentToday(engine, now)` · `mailLink({ to = '', subject, body })`
 - **Constants and re-exports (1):** `ANSWERS`
 - **Imports (1):** [`tender-engine`](../../../src/tender-engine.mjs)
-- **Imported by (2):** [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
+- **Imported by (3):** [`index`](../../../packages/outreach/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs)
 
-- **Functions (7):** `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `orphanMessage(plugin, senderName)` · `isOrphan(plugin)` · `orphanScore(plugin)`
-- **Imported by (2):** [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
-- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+- **Functions (9):** `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `orphanMessage(plugin, senderName)` · `readComplaints(plugin, { fetchImpl = fetch, now = Date.now()` · `isLargeOwner(owner, name)` · `isOrphan(plugin)` · `orphanScore(plugin)`
+- **Imported by (4):** [`index`](../../../packages/orphan-sniper/index.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
+- **Tests (2):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
 
-- **Functions (21):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
+- **Functions (22):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readTargets(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
 - **Constants and re-exports (6):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
-- **Imports (15):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`land-radar`](../../../src/land-radar.mjs), …
-- **Imported by (4):** [`bug-gym`](../../../scripts/bug-gym.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
-- **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
+- **Imports (16):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), …
+- **Imported by (5):** [`index`](../../../packages/leak-auditor/index.mjs), [`bug-gym`](../../../scripts/bug-gym.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Tests (4):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs), [`phone-health`](../../../tests/phone-health.test.mjs), [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
+
+### [`src/phone-health.mjs`](../../../src/phone-health.mjs)
+
+- **Functions (5):** `lastRun(dir, now = Date.now()` · `healthReport(dir, { now = Date.now()` · `writeBoot({ engine, dir, home = os.homedir()` · `findTool(name, places = process.env.PATH ?? '')` · `runTool(tool, args = [], limitMs = 5000)`
+- **Constants and re-exports (1):** `beat`
+- **Imports (1):** [`phone-browser`](../../../src/phone-browser.mjs)
+- **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
+- **Tests (1):** [`phone-health`](../../../tests/phone-health.test.mjs)
 
 ### [`src/phone-page.mjs`](../../../src/phone-page.mjs)
 
@@ -1401,12 +1417,19 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
 - **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
+### [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs)
+
+- **Functions (11):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `askPaypal(desk, product, ticket, now = Date.now()` · `confirmPaypal(desk, id, now = Date.now()` · `buyPage(desk, id, { nonce, ticket, senderName = '' })` · `shopRoute(dir, { method, url, headers, readRaw, send, non…)` · `paypalLink(value)`
+- **Constants and re-exports (1):** `SHOP_FILE`
+- **Imported by (3):** [`index`](../../../packages/payments/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Tests (1):** [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
+
 ### [`src/public-desk.mjs`](../../../src/public-desk.mjs)
 
 - **Functions (2):** `publicHandler(engine, { alert = ()` · `filmFile(engine, id)`
-- **Imports (4):** [`phone-engine`](../../../src/phone-engine.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`engine-mcp`](../../../src/engine-mcp.mjs)
+- **Imports (5):** [`phone-engine`](../../../src/phone-engine.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`engine-mcp`](../../../src/engine-mcp.mjs), [`plugin-shop`](../../../src/plugin-shop.mjs)
 - **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
-- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+- **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
 
 ### [`src/site-fixes.mjs`](../../../src/site-fixes.mjs)
 

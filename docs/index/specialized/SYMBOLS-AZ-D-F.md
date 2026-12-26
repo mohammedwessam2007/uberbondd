@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (915 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (916 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -754,6 +754,7 @@ Alphabetical lookup: exported name → defining module (915 entries). Use it to 
 | `FINDING_CLASSES` | const | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
 | `findReinforcingLoops` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
 | `findTenders` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
+| `findTool` | function | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `fingerprintGamechangerObservation` | function | [`src/gamechanger-mesh.mjs`](../../../src/gamechanger-mesh.mjs) | Gamechanger mesh and frontier sensing |
 | `finishAgentMeshCycleReceipt` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `finishBillingEvent` | function | [`src/billing-webhook-repository.mjs`](../../../src/billing-webhook-repository.mjs) | Revenue and payments (umbrella) |

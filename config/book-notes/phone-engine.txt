@@ -127,7 +127,8 @@ watchReport: The report for the client.
 # src/proof-pages.mjs
 > The pages that other people see.
 PROBLEM_FIX: The fix for each problem.
-proofPage: The proof for one business, with film, fix and an example form.
+shownNumber: The full number that the page shows next to a call link that does not work.
+proofPage: The proof for one business, with film, fix, a labelled concept of the repaired button and an example form.
 reportNumbers: Counts problems over at least forty websites, without names.
 reportPage: The public report.
 badge: A badge for a website where nothing was found.
@@ -157,7 +158,9 @@ orphanScore: Puts the most promising first.
 scanPlugins: Reads one page of the official list.
 readAddon: The same for an entry of the Firefox list.
 scanAddons: Reads one page of the Firefox list.
-orphanMessage: The message to the owner.
+orphanMessage: The message to the owner: no money up front, 30% of what a paid version earns, in writing.
+readComplaints: Recent one and two star comments from the official services, without the names of the writers.
+isLargeOwner: Says if a large company or a search changer is behind a plugin.
 # src/dataset-export.mjs
 > Writes the contract data as files for a data buyer.
 COLUMNS: Every column and what it means.
@@ -182,3 +185,42 @@ scanCity: Asks one city.
 noteLand: Remembers decisions and marks what is new.
 landLine: One decision in one line.
 landReport: A report for a client.
+# src/chrome-radar.mjs
+> Finds Chrome extensions with many users and nobody who looks after them. It opens only the pages that the shop allows for programs, so it never reads reviews.
+SEEDS: The first pages.
+allowed: Says if a page may be opened.
+readCards: All extensions that a page shows.
+readDetail: The facts, the owner and the related extensions of one page.
+isTarget: 15,000 to 300,000 users, a year without an update and no large company.
+crawl: Walks from page to page, the most useful first, and stops when the shop says no.
+asPlugin: The same record as for the other two shops.
+scanChrome: A small part of the walk, with its place kept in a file.
+# src/plugin-shop.mjs
+> Sells software from the phone through Paddle, with PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
+paypalLink: Accepts only a real PayPal address.
+shopProblems: Names every wrong setting.
+openShop: Reads the settings and the books.
+startShop: Writes the first settings file.
+verifyPaddle: Checks the signature and the age of a message from Paddle.
+applyPaddle: Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
+checkKey: Says if a key is good now.
+askPaypal: Gives a PayPal buyer an order number.
+confirmPaypal: Opens the key after you saw the money.
+buyPage: The page with the two payment buttons.
+shopRoute: Answers the addresses of the shop.
+# src/phone-health.mjs
+> Says what this phone still needs to keep the engine alive, and how the last run ended.
+findTool: Finds a program on the phone.
+beat: Leaves a sign of life every minute.
+lastRun: Says if you stopped the engine or Android did.
+runTool: Runs a Termux tool with a time limit.
+healthReport: All checks, with the repair for each.
+writeBoot: Writes the file that starts the engine again after a restart or a crash.
+# packages/orphan-sniper/index.mjs
+> Only the plugin radar for the three shops. It writes targets.json and targets.csv.
+# packages/leak-auditor/index.mjs
+> Only the website check, for a list of addresses. Run it again to go on.
+# packages/payments/index.mjs
+> Only the shop.
+# packages/outreach/index.mjs
+> Up to ten messages a day, ready in your email app. It sends nothing.

@@ -45,15 +45,6 @@ _903 lines · runs from a command · tested by ubermind-vault.test.mjs_
 - `chunkPassages(text, firstLine, […])` (line 879): Cuts text into passages of roughly [min, max] characters on paragraph and sentence boundaries. Passage text is the source words with whitespace collapsed; lineStart/lineEnd point at the exact source lines.
 - Inner helpers: `lines`, `trimEnd`, `safe`, `yamlStr`, `frontmatter`, `ORIGINAL_OPEN`, `link`, `thinkerName`, `researchName`, `tfidf`, `cos`, `topTerms`.
 
-## [`scripts/thought-ocean.mjs`](../../scripts/thought-ocean.mjs)
-
-Thought Ocean CLI. Everything runs locally; no network, no model call.
-
-_128 lines · runs from a command_
-
-- When run: _Answers:_ PRIVATE_LIFE_STATE. _Uses:_ parseChatGPTExport, parseClaudeExport, parseMarkdownNotes, importUtterances, buildThoughtGraph, buildPriorThoughtProof, renderVault (+1 more). _Touches:_ the database (map); files (writes).
-- Inner helpers: `opt`, `flag`, `die`, `readNotes`, `demoUtterances`.
-
 ## [`scripts/ubermind-ask.mjs`](../../scripts/ubermind-ask.mjs)
 
 Ask UberMind and get the answer from YOUR subscriptions, audited and recorded.

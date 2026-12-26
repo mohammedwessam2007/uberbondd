@@ -47,6 +47,15 @@ _103 lines · runs from a command · tested by outreach-zero-barrier-fabric.test
 - `compileZeroBarrierOutreachReadiness({ launchInput, mailExchange, swarm, reach, zeroCostResources, now })` (line 58): Joins the 100,000 certificate with free resources and other channels in one report. Only the certificate can open the button. _Answers:_ CERTIFIED_100K_READY, SMTP_100K_CERTIFIED, NOT_YET_SMTP_100K_CERTIFIED. _Reason codes and errors:_ duplicate-egress-route-evidence, duplicate-recipient-provider-evidence, duplicate-mailbox-evidence, duplicate-domain-evidence, observed-usage-required. _Uses:_ compileOutreach100kLaunchCertificate, compileUberMailExchange, compileUberSwarmPlan, compileUniversalReachPlan, compileZeroCostPortfolio.
 - Inner helpers: `sha256`, `clean`, `rejectDuplicateRows`.
 
+## [`apps/phone-engine/parts/outreach.mjs`](../../apps/phone-engine/parts/outreach.mjs)
+
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source c555263e7876afd1a8bbe4f292f73d19.
+
+_107 lines_
+
+- When run: _Gives back:_ sent, yes, no, paid, stop, warnings, list. _Touches:_ files (writes); settings (SENDER_NAME).
+- Inner helpers: `companyKey`, `contactKey`, `sentToday`, `whyNot`, `markSent`, `markAnswer`, `deskSummary`, `mailLink`, `who`, `esc`, `text`.
+
 ## [`src/pipeline.mjs`](../../src/pipeline.mjs)
 
 Main outbound Pipeline class: crawl, audit rules, dossier, copy, contacts, Gmail send with send-safety, deliverability guard, consequence gate and optional V9 admission. **For:** core audit-to-outreach send pipeline.
@@ -230,11 +239,3 @@ Smoke test with embedded Postgres exercising pipeline outbound safety behavior. 
 _92 lines · runs from a command · `npm run smoke:outbound` · needs embedded-postgres_
 
 - When run: _Gives back:_ data. _Reason codes and errors:_ sender-paused. _Uses:_ PostgresStore, Pipeline. _Touches:_ the database (init, add, reserveOutboundSend, recordOutboundEvent); files (writes).
-
-## [`scripts/outreach-drift-doctor.mjs`](../../scripts/outreach-drift-doctor.mjs)
-
-Prints outreach drift report and exits non-zero on drift. **For:** detect drift in outreach configuration.
-
-_5 lines · runs from a command · `npm run outreach:drift-doctor`_
-
-- When run: _Uses:_ compileOutreachDriftReport.

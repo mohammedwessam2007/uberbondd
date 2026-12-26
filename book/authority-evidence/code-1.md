@@ -149,14 +149,15 @@ _12 lines · runs in the server or worker · tested by infinite-opus-live-closur
 
 The pages other people see: the proof for one business, the public report.
 
-_78 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+_84 lines · runs from a command · tested by phone-engine-desk.test.mjs_
 
 - `PROBLEM_FIX` (line 12) is a table: FORM_SUBMITS_TO_NONEXISTENT_HOST, STRUCTURED_DATA_UNPARSEABLE, TEL_LINK_MALFORMED, BOOKING_PAGE_GONE, WHATSAPP_NUMBER_BROKEN.
-- `proofPage({ site, facts, film, senderName, contact, payLink, nonce, plain })` (line 39): The proof page for one business. 'film' says if a film exists next to it.
-- `reportNumbers(engine)` (line 53): Numbers without names, or null before there are enough websites. _Gives back:_ websites, from, to, clean, rows.
-- `reportPage({ numbers, senderName, nonce, plain })` (line 62): Report page (4 lines, pure calculation).
-- `badge(site)` (line 68): A badge for a website where nothing was found. Null for all others.
-- `requestPage({ consent, senderName, nonce, message, done, values })` (line 74): The form for people who want offers.
+- `shownNumber(item)` (line 39): The full number that the page shows next to a call link that does not work, or null. _Gives back:_ href, text.
+- `proofPage({ site, facts, film, senderName, contact, payLink, nonce, plain, local })` (line 43): The proof page for one business. 'film' says if a film exists next to it.
+- `reportNumbers(engine)` (line 59): Numbers without names, or null before there are enough websites. _Gives back:_ websites, from, to, clean, rows.
+- `reportPage({ numbers, senderName, nonce, plain })` (line 68): Report page (4 lines, pure calculation).
+- `badge(site)` (line 74): A badge for a website where nothing was found. Null for all others.
+- `requestPage({ consent, senderName, nonce, message, done, values })` (line 80): The form for people who want offers.
 - Inner helpers: `esc`, `inScript` (Safe inside a script tag.), `longDay`, `shell`, `live` (Runs in the visitor's browser.).
 
 ## [`src/provider-receipt-redaction.mjs`](../../src/provider-receipt-redaction.mjs)

@@ -2,7 +2,7 @@
 
 # Symbols — Governance, authority and proof
 
-Every exported function, class and constant of each module in this family (366 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (367 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -580,7 +580,7 @@ Small verifier of a rendered surface against its proof **Use:** check rendered o
 
 ### [`src/proof-pages.mjs`](../../../src/proof-pages.mjs)
 
-- **Functions (5):** `proofPage({ site, facts = [], film, senderName, contact, …)` · `reportNumbers(engine)` · `reportPage({ numbers, senderName, nonce, plain })` · `badge(site)` · `requestPage({ consent, senderName, nonce, message = '', don…)`
+- **Functions (6):** `shownNumber(item)` · `proofPage({ site, facts = [], film, senderName, contact, …)` · `reportNumbers(engine)` · `reportPage({ numbers, senderName, nonce, plain })` · `badge(site)` · `requestPage({ consent, senderName, nonce, message = '', don…)`
 - **Constants and re-exports (1):** `PROBLEM_FIX`
 - **Imports (1):** [`site-fixes`](../../../src/site-fixes.mjs)
 - **Imported by (3):** [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)

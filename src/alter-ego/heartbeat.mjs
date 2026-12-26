@@ -2,7 +2,7 @@
 // message in the owner's voice -> correction -> updated self-model.
 //
 // Pure functions over a plain state object. Persistence lives in
-// scripts/alter-ego.mjs (encrypted, outside the repository). Model calls are
+// src/alter-ego/cli.mjs (encrypted, outside the repository). Model calls are
 // injected, so every rule here is testable offline.
 //
 // Laws enforced in code, not prompts:

@@ -15,7 +15,7 @@
 // No network, no model calls. The corpus is private to the founder: this
 // module never decides where output goes; the CLI refuses repository paths.
 import { createHash } from 'node:crypto';
-import { tokenize } from './thought-ocean.mjs';
+import { tokenize } from './chat-export-parsers.mjs';
 import { EQ_LENSES } from './ubermind-eq.mjs';
 import { stemWord } from './ubermind-executor.mjs';
 

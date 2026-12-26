@@ -4,6 +4,13 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
+## [`tests/chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) (4)
+
+- it opens only the pages that the shop allows for programs
+- one page gives the facts, the owner and the related extensions
+- the walk stops when the shop says no, and goes on where it was
+- complaints are recent, low and without the name of the writer
+
 ## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (22)
 
 - contact paths are read from real links only, and personal addresses are left alone
@@ -21,3 +28,23 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - one look at one website for an agent
 - sentences for the answers example come from the visible page
 - and 8 more
+
+## [`tests/phone-health.test.mjs`](../../tests/phone-health.test.mjs) (7)
+
+- health names what stops the phone, and what can wait
+- it knows if you stopped it or Android did
+- damaged data is replaced by the last good copy and kept for you
+- a hard stop in the middle of saving loses nothing
+- the start file runs again after a crash and stops when you stop it
+- your own lists replace the map, and a bad list breaks nothing
+- the outreach package stops at ten and never writes twice
+
+## [`tests/plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) (7)
+
+- only the exact message with a fresh signature of Paddle counts
+- a payment opens one key, a renewal keeps it and a refund closes it
+- nothing opens for another product, an unpaid sale, a refund that came first or a test payment in the live shop
+- a service never goes through Paddle, and wrong settings are named
+- PayPal opens a key only after a person confirmed the money
+- the whole way over the internet: page, signed message, key, check
+- the payments package runs alone

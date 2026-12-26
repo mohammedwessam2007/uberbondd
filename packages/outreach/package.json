@@ -1,0 +1,14 @@
+{
+  "name": "@uberbond/outreach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Up to ten messages a day, ready in your email app. It sends nothing.",
+  "main": "index.mjs",
+  "bin": {
+    "outreach": "index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

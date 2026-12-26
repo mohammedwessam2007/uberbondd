@@ -30,4 +30,5 @@ Everything that is not code, a test or a paper. [Back to the chapter](README.md)
 - [`artifacts/outreach/work-live-reality-closure-20261002.json`](../../artifacts/outreach/work-live-reality-closure-20261002.json) (2026-10-02): Live reality closure for a checked recipient: production history unknown, Winnr bootstrap consumed, identity fact required, remaining blockers and terminal state.
 - [`docs/OUTREACH_ONE_BUTTON_ACTIVATION_RECEIPT_2026-09-15.json`](../../docs/OUTREACH_ONE_BUTTON_ACTIVATION_RECEIPT_2026-09-15.json) (2026-09-15): Receipt of one-button source integration with sequence and pulse limit; states it proves no live sending.
 - [`docs/outreach/OUTREACH_APPROVAL_REQUEST.example.json`](../../docs/outreach/OUTREACH_APPROVAL_REQUEST.example.json): Example JSON request body for outreach approval: prospectId, followup, subject, body, routeEvidence.
+- [`packages/outreach/package.json`](../../packages/outreach/package.json): @uberbond/outreach.
 - [`policy/outreach/global-policy-evidence.json`](../../policy/outreach/global-policy-evidence.json): JSON table of global outreach policy evidence rows by jurisdiction.

@@ -83,7 +83,7 @@ Analyzes fetched HTML for contradictions between header phones, tel links, JSON-
 
 > Inquiry Path Coherence Engine. A home-service business publishes the same facts about itself through many channels at once: the phone number painted in the header, the number a `tel:` button actually dials, the number in schema.org JSON-LD that search engines and AI answer agents read, the hours it claims, and the forms it asks visitors to fill. When those channels disagree, the disagreement is a verifiable fact rather than an opinion about design, and it is usually the kind that loses a booked job: a caller taps "Call (512) 555-0100" and the dialer opens a different number. This module only reads HTML that a caller already fetched. It never fetches, submits a form, places a call, or contac…
 
-_550 lines · runs in the server or worker · tested by declared-number-reconciliation.test.mjs, inquiry-path-coherence.test.mjs, self-verifying-findings.test.mjs +1_
+_567 lines · runs in the server or worker · tested by declared-number-reconciliation.test.mjs, inquiry-path-coherence.test.mjs, self-verifying-findings.test.mjs +1_
 
 The rule engine. It reads HTML that someone else already fetched and compares phone buttons, printed numbers, structured data, hours and forms. Each finding has a class, a confidence, evidence with the page hash, and a sentence telling the owner how to prove it wrong. Only findings at 0.85 or more without a call-tracking warning may be stated as fact.
 
@@ -91,16 +91,16 @@ The rule engine. It reads HTML that someone else already fetched and compares ph
 - `FINDING_CLASSES` (line 28) is a list: CONTRADICTION, MALFORMATION, ABSENCE, OBSERVATION.
 - `decodeEntities(value)` (line 81): Decode entities (9 lines, pure calculation).
 - `visibleText(html)` (line 105): In code: `clip(decodeEntities(stripInvisible(html).replace(/<[^>]+>/g, ' ')), 2_000_000)`
-- `normalizeTelHref(href)` (line 110): Ten-digit NANP key, or a structured reason the value is not one. _Answers:_ LETTERS_IN_TEL_HREF, NON_NANP_NOT_ANALYZED, TOO_FEW_DIGITS, TOO_MANY_DIGITS, INVALID_NANP_DIGITS.
-- `phonesInText(text)` (line 124): Phones in text (9 lines, pure calculation).
-- `formatNanp(key)` (line 134): Turns ten digits into the form (512) 555-0100 so a finding is readable; anything that is not ten digits is returned unchanged.
-- `diagnoseJsonLd(body, error)` (line 139): When a block is valid JSON followed by stray characters (the common copy-paste accident: one extra '}'), the valid prefix shows exactly what machines are throwing away and the stray tail is the whole repair. _Gives back:_ repair, discarded.
-- `schemaDeclaresAlwaysOpen(entities)` (line 177): true = schema declares always-open, false = schema declares hours that are not always-open, null = no hours declared.
-- `extractInquirySurface({ url, html, fetchedAt, status })` (line 235): Extract the published inquiry surface of one fetched page. 'html' is the exact server-delivered body; its hash anchors every finding. _Answers:_ REGULATORY_OR_FAX, BOT_CHALLENGE_OR_INTERSTITIAL, REDIRECT_STUB, NO_STATIC_CONTENT, STATIC_HTML_READABLE. _Reason codes and errors:_ aria-required.
-- `nearMissTypo(a, b)` (line 312): 'one digit substituted' / 'two adjacent digits swapped', else null.
-- `analyzeInquiryCoherence({ pages, hostResolution, runtimeWitness, business })` (line 320): Takes the pages from the extractor, optional DNS answers and optional browser results, and produces the findings, the verdict (assertable defect, a question, observations only, nothing found, or not observable), and the surface summary. A button that dials a number the site also lists as its own becomes a non-assertable observation. _Answers:_ ASSERTABLE_DEFECT_OBSERVED, STATIC_HTML_READABLE, TEL_LABEL_DIALS_DIFFERENT_NUMBER, TEL_LINK_MALFORMED, PHONE_SHOWN_BUT_NOT_TAPPABLE, MACHINE_READABLE_PHONE_DIVERGES, ALWAYS_OPEN_CLAIM_VS_DECLARED_HOURS (+8 more).
-- `compileCoherenceSnapshot({ analysis, observedAt, preparedFor })` (line 525): Buyer-readable one-page snapshot. Contains only what the analysis observed. _Reason codes and errors:_ analysis required.
-- Inner helpers: `sha256`, `clip`, `clone`, `parseAttributes`, `stripInvisible`, `collectJsonLd`, `fullDayCode`, `coversWholeDay`, `extractForms`, `finding`.
+- `normalizeTelHref(href)` (line 121): Ten-digit NANP key, or a structured reason the value is not one. _Answers:_ LETTERS_IN_TEL_HREF, NON_NANP_NOT_ANALYZED, TOO_FEW_DIGITS, TOO_MANY_DIGITS, INVALID_NANP_DIGITS.
+- `phonesInText(text)` (line 135): Phones in text (9 lines, pure calculation).
+- `formatNanp(key)` (line 145): Turns ten digits into the form (512) 555-0100 so a finding is readable; anything that is not ten digits is returned unchanged.
+- `diagnoseJsonLd(body, error)` (line 150): When a block is valid JSON followed by stray characters (the common copy-paste accident: one extra '}'), the valid prefix shows exactly what machines are throwing away and the stray tail is the whole repair. _Gives back:_ repair, discarded.
+- `schemaDeclaresAlwaysOpen(entities)` (line 188): true = schema declares always-open, false = schema declares hours that are not always-open, null = no hours declared.
+- `extractInquirySurface({ url, html, fetchedAt, status })` (line 246): Extract the published inquiry surface of one fetched page. 'html' is the exact server-delivered body; its hash anchors every finding. _Answers:_ REGULATORY_OR_FAX, BOT_CHALLENGE_OR_INTERSTITIAL, REDIRECT_STUB, NO_STATIC_CONTENT, STATIC_HTML_READABLE. _Reason codes and errors:_ aria-required.
+- `nearMissTypo(a, b)` (line 329): 'one digit substituted' / 'two adjacent digits swapped', else null.
+- `analyzeInquiryCoherence({ pages, hostResolution, runtimeWitness, business })` (line 337): Takes the pages from the extractor, optional DNS answers and optional browser results, and produces the findings, the verdict (assertable defect, a question, observations only, nothing found, or not observable), and the surface summary. A button that dials a number the site also lists as its own becomes a non-assertable observation. _Answers:_ ASSERTABLE_DEFECT_OBSERVED, STATIC_HTML_READABLE, TEL_LABEL_DIALS_DIFFERENT_NUMBER, TEL_LINK_MALFORMED, PHONE_SHOWN_BUT_NOT_TAPPABLE, MACHINE_READABLE_PHONE_DIVERGES, ALWAYS_OPEN_CLAIM_VS_DECLARED_HOURS (+8 more).
+- `compileCoherenceSnapshot({ analysis, observedAt, preparedFor })` (line 542): Buyer-readable one-page snapshot. Contains only what the analysis observed. _Reason codes and errors:_ analysis required.
+- Inner helpers: `sha256`, `clip`, `clone`, `parseAttributes`, `stripInvisible`, `dialsAnyway` (Links that look wrong and still work on a phone: numbers written with letters (1-800-FLOWERS), one digit too many after a toll-fr…), `collectJsonLd`, `fullDayCode`, `coversWholeDay`, `extractForms`, `finding`.
 
 ## [`src/inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs)
 

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
+import { PRIVATE_OPERATOR_CONFIRMATION, runAlterEgoSession } from '../scripts/personal-civilization-private.mjs';
 import * as H from '../src/alter-ego/heartbeat.mjs';
 import { offlineModel } from '../src/alter-ego/model.mjs';
 
@@ -107,17 +108,25 @@ test('reflect drops a lying model\'s output', async () => {
   assert.equal(r.state.hypotheses.length, 0);
 });
 
-test('CLI round trip stores encrypted state outside the repo', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alter-ego-'));
-  const env = { ...process.env, ALTER_EGO_STATE_FILE: path.join(dir, 'state.json'), UBERBOND_PRIVATE_LIFE_KEY: 'a'.repeat(64), ALTER_EGO_LIVE: '' };
-  const run = (...a) => execFileSync(process.execPath, ['scripts/alter-ego.mjs', ...a], { env, encoding: 'utf8' });
-  run('commit', 'Sleep before exams, no all-nighters', '--when', 'all-nighter,allnighter');
-  run('capture', 'Thinking of an all-nighter for pharma');
-  assert.match(run('capture', 'Maybe one more all-nighter tonight'), /calm you said/);
-  assert.match(run('reflect'), /Still on my mind/);
-  const raw = fs.readFileSync(path.join(dir, 'state.json'), 'utf8');
-  assert.ok(!raw.includes('pharma'), 'state on disk must be encrypted');
-  assert.match(raw, /AES-256-GCM/);
-  const inRepo = { ...env, ALTER_EGO_STATE_FILE: path.resolve('alter-ego/state.json') };
-  assert.throws(() => execFileSync(process.execPath, ['scripts/alter-ego.mjs', 'capture', 'x'], { env: inRepo, encoding: 'utf8', stdio: 'pipe' }));
+test('commands store encrypted state outside the repo, and only behind the protected door', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'alter-ego-')); const file = path.join(dir, 'state.json'); const said = []; const terminal = answers => { const stream = { isTTY: true, write: text => { said.push(text); return true; } }; return { stdin: { isTTY: true }, stdout: stream, privateKey: 'a'.repeat(64), file, rlFactory: () => ({ question: async () => answers.shift() ?? 'quit', close() {} }) }; };
+  const live = process.env.ALTER_EGO_LIVE; delete process.env.ALTER_EGO_LIVE;
+  try {
+    const result = await runAlterEgoSession(terminal([PRIVATE_OPERATOR_CONFIRMATION, 'commit "Sleep before exams, no all-nighters" --when "all-nighter,allnighter"', 'capture Thinking of an all-nighter for pharma', 'capture Maybe one more all-nighter tonight', 'forget m_nothing', 'reflect', 'quit'])); assert.equal(result.ok, true);
+    const text = said.join(''); assert.match(text, /calm you said/); assert.match(text, /Still on my mind/);
+    const raw = fs.readFileSync(file, 'utf8'); assert.ok(!raw.includes('pharma'), 'state on disk must be encrypted'); assert.match(raw, /AES-256-GCM/);
+    said.length = 0; assert.equal((await runAlterEgoSession({ ...terminal(['wrong words', 'recall pharma']) })).status, 'FOUNDER_PRESENCE_REQUIRED'); assert.doesNotMatch(said.join(''), /pharma/);
+    assert.equal((await runAlterEgoSession({ ...terminal([PRIVATE_OPERATOR_CONFIRMATION]), args: ['recall', 'pharma'] })).ok, true); assert.match(said.join(''), /pharma/);
+    said.length = 0; assert.equal((await runAlterEgoSession({ ...terminal([PRIVATE_OPERATOR_CONFIRMATION]), file: path.resolve('alter-ego/state.json'), args: ['capture', 'x'] })).ok, false); assert.match(said.join(''), /Cannot open|Could not save/);
+  } finally { if (live !== undefined) process.env.ALTER_EGO_LIVE = live; }
+  const env = { ...process.env, ALTER_EGO_STATE_FILE: file, UBERBOND_PRIVATE_LIFE_KEY: 'a'.repeat(64) }; const program = spawnSync(process.execPath, ['scripts/personal-civilization-private.mjs', 'alter-ego', 'recall', 'pharma'], { env, encoding: 'utf8', input: `${PRIVATE_OPERATOR_CONFIRMATION}\n` });
+  assert.equal(program.status, 1, 'a program in the background is refused, also with the key and the sentence'); assert.doesNotMatch(program.stdout + program.stderr, /all-nighter/); assert.match(program.stderr, /interactive-tty-required/);
+});
+
+test('Thought Ocean starts only behind the same door', async () => {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ocean-')), 'out'); const said = []; const open = (answer, args) => runAlterEgoSession({ program: 'thought-ocean', args, stdin: { isTTY: true }, stdout: { isTTY: true, write: text => said.push(text) }, rlFactory: () => ({ question: async () => answer, close() {} }) });
+  assert.equal((await open('no', ['demo', '--out', out])).ok, false); assert.equal(fs.existsSync(out), false);
+  assert.equal((await open(PRIVATE_OPERATOR_CONFIRMATION, ['demo', '--out', out])).ok, true, said.join('')); assert.ok(fs.existsSync(path.join(out, 'viewer.html'))); assert.match(said.join(''), /100 new/);
+  assert.equal((await open(PRIVATE_OPERATOR_CONFIRMATION, ['demo', '--out', path.resolve('ocean')])).ok, false, 'never inside the repository'); assert.equal((await open(PRIVATE_OPERATOR_CONFIRMATION, [])).ok, false);
+  assert.equal(spawnSync(process.execPath, ['scripts/personal-civilization-private.mjs', 'thought-ocean', 'demo', '--out', out], { input: `${PRIVATE_OPERATOR_CONFIRMATION}\n` }).status, 1);
 });

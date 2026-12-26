@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1460 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1463 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 50
+- [Core and uncategorised](#core-and-uncategorised) — 53
 
 ## North Star and life systems
 
@@ -1492,7 +1492,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`admin-ephemeral-client-hostile.test.mjs`](../../tests/admin-ephemeral-client-hostile.test.mjs) — Hostile tests ensuring admin bearer never persists in browser storage or query URLs and server rejects query-token auth. · **Use:** Guard admin authentication against token leakage
 - [`admin-health-route.test.mjs`](../../tests/admin-health-route.test.mjs) — Tests the admin health route bearer check, method restriction, unconfigured refusal and that telemetry carries no addresses. · **Use:** Protect operational health telemetry endpoint
 - [`agency-leak-pipeline.test.mjs`](../../tests/agency-leak-pipeline.test.mjs) — Agency Revenue Leak pipeline: scanner rules (stubbed web) and the Python sender (fake local SMTP). _(matched by name only)_
-- [`alter-ego.test.mjs`](../../tests/alter-ego.test.mjs) — 11 tests — e.g. "capture stores the exact words and dedupes" _(matched by name only; npm: `test:alter-ego`)_
+- [`alter-ego.test.mjs`](../../tests/alter-ego.test.mjs) — Tests personal-civilization-private (12 tests — e.g. "capture stores the exact words and dedupes") _(npm: `test:alter-ego`)_
 - [`apify-breakage-observatory.test.mjs`](../../tests/apify-breakage-observatory.test.mjs) — 6 tests — e.g. "fail share counts FAILED and TIMED-OUT but not user ABORTED runs" _(matched by name only)_
 - [`apify-store-observatory.test.mjs`](../../tests/apify-store-observatory.test.mjs) — Apify Store observatory: the analysis is pure; the harvest is read-only and stops on rate limits. _(matched by name only)_
 - [`auditor-change-hindcast.test.mjs`](../../tests/auditor-change-hindcast.test.mjs) — 3 tests — e.g. "rows need four years of valid EINs; tenure and outcome come from EIN sequences" _(matched by name only)_
@@ -1500,6 +1500,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`bug-gym.test.mjs`](../../tests/bug-gym.test.mjs) — The task factory: only fixes that prove themselves become tasks. _(matched by name only)_
 - [`c03-transfer-voi.test.mjs`](../../tests/c03-transfer-voi.test.mjs) — Tests cross-domain-transfer-evaluator, value-of-information-governor (14 tests — e.g. "matched-budget multi-domain gains support transfer feasibility but not generality")
 - [`c13-c21-real-integration.test.mjs`](../../tests/c13-c21-real-integration.test.mjs) — Tests compound-intelligence-evaluation, system-level-asi-evidence (2 tests — e.g. "real C13 return authenticates directly in C21 under exact identity")
+- [`chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) — 4 tests — e.g. "it opens only the pages that the shop allows for programs" _(matched by name only)_
 - [`client-identity-trust.test.mjs`](../../tests/client-identity-trust.test.mjs) — Tests rate-limit client identity ignores spoofed X-Forwarded-For unless TRUST_PROXY_HOPS declares proxies. · **Use:** Prevent rate-limit bypass on public intake
 - [`commercialization-browser-adversarial.test.mjs`](../../tests/commercialization-browser-adversarial.test.mjs) — Tests inquiry-path-runtime-witness (Hostile-route matrix for the production browser witness's request interceptor.)
 - [`commercialization-economics-policy.test.mjs`](../../tests/commercialization-economics-policy.test.mjs) — 2 tests — e.g. "creator charges ONLY compute usage attributable to Apify paid-plan runs" _(matched by name only)_
@@ -1521,6 +1522,8 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`parity-harness.test.mjs`](../../tests/parity-harness.test.mjs) — Old program and new program on the same inputs. _(matched by name only)_
 - [`phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) — The parts of the phone engine that other people meet: messages, proof pages, _(matched by name only)_
 - [`phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) — Tests inquiry-path-probe (The phone engine, run with the real website checker on made-up websites.)
+- [`phone-health.test.mjs`](../../tests/phone-health.test.mjs) — 7 tests — e.g. "health names what stops the phone, and what can wait" _(matched by name only)_
+- [`plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) — 7 tests — e.g. "only the exact message with a fresh signature of Paddle counts" _(matched by name only)_
 - [`preflight-unsubscribe-ordering.test.mjs`](../../tests/preflight-unsubscribe-ordering.test.mjs) — Tests prospect-preflight (1 test — e.g. "prepareEffect signs unsubscribe URLs even while sender-side legal authority remains unresolved")
 - [`production-coverage-ratchet.test.mjs`](../../tests/production-coverage-ratchet.test.mjs) — Tests system-readiness, run-tests (5 tests — e.g. "every production-reachable module is executed by some gate")
 - [`r3-candidate-reconciliation.test.mjs`](../../tests/r3-candidate-reconciliation.test.mjs) — Preserves retired R3 candidate reconciliation startup guard; asserts it is metadata-only and cannot retry inference. · **Use:** Prevent retired Crown/R3 hook reinstatement

@@ -30,6 +30,8 @@ import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from './c
 import { forgetOldRequests } from './buyer-desk.mjs';
 import { PROBLEM_FIX } from './proof-pages.mjs';
 import { orphanScore, scanAddons, scanPlugins } from './orphan-radar.mjs';
+import { scanChrome } from './chrome-radar.mjs';
+import { filmProblem } from './leak-video.mjs';
 import { CITIES, noteLand, scanCity } from './land-radar.mjs';
 import { studyGaps } from './market-gaps.mjs';
 import { recordLook, snapshot, watchDue } from './site-watch.mjs';
@@ -83,8 +85,16 @@ export function assertPrivateFolder(dir) {
 function saveJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
+  // Written to the disk in full first, then swapped. A phone that dies in the
+  // middle keeps the old file.
+  const handle = fs.openSync(temporary, 'w', 0o600); try { fs.writeFileSync(handle, `${JSON.stringify(value, null, 1)}\n`); fs.fsyncSync(handle); } finally { fs.closeSync(handle); }
   fs.renameSync(temporary, file);
+}
+const readJson = file => { try { const value = JSON.parse(fs.readFileSync(file, 'utf8')); return value && typeof value === 'object' && !Array.isArray(value) ? value : null; } catch { return null; } };
+/** The saved state, or yesterday's copy when the file is damaged. The damaged file is kept. */
+function readState(dir) {
+  const file = path.join(dir, 'state.json'); const copy = path.join(dir, 'state.backup.json'); if (!fs.existsSync(file)) return { state: null, repaired: false }; const state = readJson(file); if (state) return { state, repaired: false };
+  const backup = readJson(copy); fs.renameSync(file, path.join(dir, `state.broken-${Date.now()}.json`)); if (backup) saveJson(file, backup); return { state: backup, repaired: true };
 }
 const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: 'wordpress', pluginsDoneAt: 0, land: {}, landAt: 0, studies: [], studiedAt: 0, keys: {} });
 
@@ -103,10 +113,11 @@ export function openEngine(dir) {
   config.tenderMinDays = bounded(config.tenderMinDays, 14, 60);
   config.messagesPerDay = bounded(config.messagesPerDay, 10, 25);
   config.toolCallsPerDay = bounded(config.toolCallsPerDay, 200, 2000);
-  const state = { ...newState(), ...read('state.json') };
+  const kept = readState(dir); const state = { ...newState(), ...kept.state };
+  const backup = () => { const file = path.join(dir, 'state.json'); if (readJson(file)) { fs.copyFileSync(file, path.join(dir, 'state.backup.tmp')); fs.renameSync(path.join(dir, 'state.backup.tmp'), path.join(dir, 'state.backup.json')); } };
   // The map of awards is large and changes once a day, so it has its own file.
   let graph = null;
-  return { dir, config, state, get graph() { return graph ??= { awards: {}, ...read('graph.json') }; }, saveGraph: () => saveJson(path.join(dir, 'graph.json'), graph), save: () => saveJson(path.join(dir, 'state.json'), state) };
+  return { dir, config, state, repaired: kept.repaired, backup, get graph() { return graph ??= { awards: {}, ...read('graph.json') }; }, saveGraph: () => saveJson(path.join(dir, 'graph.json'), graph), save: () => saveJson(path.join(dir, 'state.json'), state) };
 }
 
 /* ---------- who built the site ---------- */
@@ -223,6 +234,15 @@ export function readOwnList(engine) {
   for (const { host, url } of listFile(engine, 'sites.txt')) { if (Object.hasOwn(engine.state.sites, host)) continue; engine.state.sites[host] = { host, url, name: host, kind: 'your list', area: 'your list', status: 'new' }; added += 1; }
   return added;
 }
+/** Plugins in `targets.json`, a list that was made somewhere else. */
+export function readTargets(engine) {
+  const file = path.join(engine.dir, 'targets.json'); if (!fs.existsSync(file)) return 0; let list; try { list = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return 0; } let added = 0;
+  for (const item of Array.isArray(list) ? list.slice(0, 1000) : []) {
+    if (!/^[a-z0-9][\w./-]{1,120}$/i.test(item?.slug ?? '') || !item.name || !(item.installs > 0) || !/^https:\/\//.test(item.page ?? '') || Object.hasOwn(engine.state.plugins, item.slug)) continue;
+    engine.state.plugins[item.slug] = { wanted: false, unanswered: 0, bad: 0, votes: 0, days: 365, author: '', updated: '', ...item, profile: /^https:\/\//.test(item.profile ?? '') ? item.profile : null, status: 'open' }; added += 1;
+  }
+  return added;
+}
 /** Clients in `watch.txt`. A name that you remove is no longer watched. */
 export function readWatchList(engine) {
   const listed = listFile(engine, 'watch.txt'); const { watch } = engine.state;
@@ -235,14 +255,14 @@ export function readWatchList(engine) {
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, land = scanCity, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmProblem, plugins = scanPlugins, addons = scanAddons, chrome = scanChrome, land = scanCity, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: '' };
   const tools = { probe, mail, dead, film, now };
   const finish = note => { result.note = note; state.lastNote = note; state.lastRoundAt = now(); engine.save(); return result; };
   if (!await online()) return finish('No internet. I will try again later.');
-  forgetOldRequests(engine, now());
-  if (state.day !== dayOf(now())) { state.day = dayOf(now()); state.checkedToday = 0; }
+  forgetOldRequests(engine, now()); readTargets(engine);
+  if (state.day !== dayOf(now())) { engine.backup?.(); state.day = dayOf(now()); state.checkedToday = 0; }
 
   const sites = () => Object.values(state.sites);
   const left = () => config.sitesPerDay - state.checkedToday;
@@ -287,9 +307,9 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
   if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1000) {
     state.pluginsAskedAt = now();
     try {
-      const found = await (state.pluginShop === 'firefox' ? addons : plugins)({ page: state.pluginPage, now: now() });
+      const file = path.join(engine.dir, 'chrome.json'); const found = state.pluginShop === 'chrome' ? await chrome({ file, now: now(), stopped }) : await (state.pluginShop === 'firefox' ? addons : plugins)({ page: state.pluginPage, now: now() });
       for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? 'open' };
-      state.pluginPage += 1; if (found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; if (state.pluginShop === 'firefox') { state.pluginShop = 'wordpress'; state.pluginsDoneAt = now(); } else state.pluginShop = 'firefox'; }
+      state.pluginPage += 1; if (state.pluginShop === 'chrome' ? found.done : found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; state.pluginShop = { wordpress: 'firefox', firefox: 'chrome', chrome: 'wordpress' }[state.pluginShop]; if (state.pluginShop === 'wordpress') state.pluginsDoneAt = now(); }
     } catch (error) { result.pluginError = String(error?.message ?? error).slice(0, 120); }
     engine.save();
   }
@@ -321,8 +341,9 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     result.proofs += 1; engine.save();
   }
 
-  result.added += readOwnList(engine);
-  if (!sites().some(site => site.status === 'new') && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS)) {
+  // Your own list replaces the free map, which is often too busy to answer.
+  result.added += readOwnList(engine); const ownList = fs.existsSync(path.join(engine.dir, 'sites.txt'));
+  if (!ownList && !sites().some(site => site.status === 'new') && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS)) {
     // Save the time first, so that a restart never asks again sooner.
     state.mapAskedAt = now(); state.mapWasBusy = true; result.asked = true;
     const area = config.areas[state.areaIndex % config.areas.length];
@@ -355,7 +376,6 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
 }
 
 // The film maker is loaded only when it is needed.
-const filmLater = async options => (await import('./leak-video.mjs')).filmProblem(options);
 
 export async function askFreeMap({ area, bbox, config }) {
   const answer = await discoverBusinesses({

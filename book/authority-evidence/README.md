@@ -48,7 +48,7 @@ Leave the core alone. The consent receipt and the agent action receipt are the t
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 
-Of 84 functions and constants, 84 are explained in words.
+Of 85 functions and constants, 85 are explained in words.
 
 ## Connections
 

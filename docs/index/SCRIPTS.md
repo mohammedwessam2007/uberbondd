@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**452 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**450 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,14 +26,14 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 90
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 26
+- [Core and uncategorised](#core-and-uncategorised) — 24
 
 ## North Star and life systems
 
 - [`century-grade-continuity-doctor.mjs`](../../scripts/century-grade-continuity-doctor.mjs) — Doctor compiling a century continuity plan for synthetic encrypted private assets and verifying a rehearsal. · **Use:** check long-term portable continuity planning logic
 - [`institutional-financial-sovereignty-doctor.mjs`](../../scripts/institutional-financial-sovereignty-doctor.mjs) — Doctor compiling institutional financial ledger of entity obligations, admitting effects and reconciling evidence on synthetic data. · **Use:** check legal/financial obligation ledger logic
 - [`personal-civilization-doctor.mjs`](../../scripts/personal-civilization-doctor.mjs) — Runs life loop end to end (possibility, compression, gamechanger for life, genesis for life, freedom gradient, antifragility) on synthetic or supplied situation. · **Use:** exercise Personal Civilization organs as one pass _(npm: `life:doctor`)_
-- [`personal-civilization-private.mjs`](../../scripts/personal-civilization-private.mjs) — Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive session. · **Use:** founder-run private life decision cycles
+- [`personal-civilization-private.mjs`](../../scripts/personal-civilization-private.mjs) — Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive session. · **Use:** founder-run private life decision cycles _(npm: `alter-ego`, `thought-ocean`)_
 - [`sovereign-initiative-host.mjs`](../../scripts/sovereign-initiative-host.mjs) — Host pumping the initiative agent mesh and running the sovereign initiative runtime. · **Use:** Runs initiative dispatch loop.
 - [`sovereign-initiative-runtime.mjs`](../../scripts/sovereign-initiative-runtime.mjs) — Thin CLI entry re-exporting the initiative selection runtime and running the host. · **Use:** Launcher for initiative runtime.
 - [`sovereign-initiative-selection-runtime.mjs`](../../scripts/sovereign-initiative-selection-runtime.mjs) — Runtime selecting north-star initiatives with context mount and finite-completion seed. · **Use:** Chooses which initiative to dispatch.
@@ -404,7 +404,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 ## Sovereign infrastructure and runtime
 
 - [`bootstrap-external-capabilities.mjs`](../../scripts/bootstrap-external-capabilities.mjs) — Host package bootstrap for external capabilities; refuses plans that grow credential-configuring or service-starting steps before spawning, using effect ledgers. · **Use:** capabilities:bootstrap installing approved host runtimes _(npm: `capabilities:bootstrap`, `capabilities:bootstrap:apply`)_
-- [`build-phone-engine.mjs`](../../scripts/build-phone-engine.mjs) — Packs the phone engine into one file that needs only Node. _(matched by name only; npm: `phone:build`)_
+- [`build-phone-engine.mjs`](../../scripts/build-phone-engine.mjs) — Packs the phone engine into one file that needs only Node, and each of the _(matched by name only; npm: `phone:build`)_
 - [`build-ubermind-knowledge-archives.py`](../../scripts/build-ubermind-knowledge-archives.py) — Python script building UberMind knowledge ZIP archives from tracked scoped source and canon assets, excluding env, credentials and logs. · **Use:** produce Grand Library ZIPs for ChatGPT Project upload
 - [`build-ubermind-library-index.py`](../../scripts/build-ubermind-library-index.py) — Python script generating a searchable index of the UberMind Grand Library archives with truth notes about 890 ideas and archive names. · **Use:** searchable companion index for ChatGPT Project sources
 - [`compute-sovereignty-doctor.mjs`](../../scripts/compute-sovereignty-doctor.mjs) — CLI normalizing compute offers and allocating sovereign compute from args. · **Use:** choose compute providers under sovereignty constraints _(npm: `compute:doctor`)_
@@ -506,7 +506,6 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 - [`agency-leak-scan.mjs`](../../scripts/agency-leak-scan.mjs) — Agency Revenue Leak scan: turns a list of web-design/marketing agency websites _(matched by name only)_
 - [`agency-leak-send.py`](../../scripts/agency-leak-send.py) — Send founder-approved first-touch emails from review.csv. _(matched by name only)_
-- [`alter-ego.mjs`](../../scripts/alter-ego.mjs) — Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json _(matched by name only; npm: `alter-ego`)_
 - [`apify-breakage-observatory.mjs`](../../scripts/apify-breakage-observatory.mjs) — Experiment X2: snapshot the public Apify Store listing and test the _(matched by name only)_
 - [`apify-store-observatory.mjs`](../../scripts/apify-store-observatory.mjs) — Apify Store demand observatory. Reads the public, keyless Store listing and _(matched by name only)_
 - [`auditor-change-hindcast.mjs`](../../scripts/auditor-change-hindcast.mjs) — Successor S1: auditor-change early-warning hindcast on keyless FAC bulk data. _(matched by name only)_
@@ -527,6 +526,5 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`shared-brain.mjs`](../../scripts/shared-brain.mjs) — Commands for the shared brain. Run without words to see them. _(matched by name only; npm: `shared-brain`)_
 - [`swarm-restore-worktrees-20261024.py`](../../scripts/swarm-restore-worktrees-20261024.py) — 2026-10-24 · Durably restore 20 independent Wealth Swarm source lanes; NOT 20 live AI sessions. _(matched by name only)_
 - [`swarm-sync-remote-20261024.py`](../../scripts/swarm-sync-remote-20261024.py) — 2026-10-24 · Safely align restored local worktrees to remote isolated startup branches. _(matched by name only)_
-- [`thought-ocean.mjs`](../../scripts/thought-ocean.mjs) — Thought Ocean CLI. Everything runs locally; no network, no model call. _(matched by name only)_
 - [`verified-inquiry-actor-package.mjs`](../../scripts/verified-inquiry-actor-package.mjs) — JavaScript: verified inquiry actor package (scripts) _(matched by name only)_
 - [`verified-inquiry-unit-economics.mjs`](../../scripts/verified-inquiry-unit-economics.mjs) — JavaScript: verified inquiry unit economics (scripts) _(matched by name only)_

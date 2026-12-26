@@ -4,7 +4,7 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
-## [`tests/alter-ego.test.mjs`](../../tests/alter-ego.test.mjs) (11)
+## [`tests/alter-ego.test.mjs`](../../tests/alter-ego.test.mjs) (12)
 
 - capture stores the exact words and dedupes
 - capture links a new thought to older related ones
@@ -16,4 +16,5 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - reflect with the offline model produces only verified, cited lines
 - reflection puts the owner's own words before seeded documents
 - reflect drops a lying model's output
-- CLI round trip stores encrypted state outside the repo
+- commands store encrypted state outside the repo, and only behind the protected door
+- Thought Ocean starts only behind the same door

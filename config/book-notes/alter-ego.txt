@@ -25,9 +25,10 @@ stats: Counts memories, rules, reflections and guesses and shows the last save t
 openRouterModel: Builds a model object that posts the system and user text to openrouter.ai with a 1,200 token limit and asks for JSON. Throws on any non-success status. The key comes from the environment and defaults to a placeholder text for a sandbox that injects the real key.
 offlineModel: A stand-in that answers without any network: it takes your three newest thoughts from the question, prints each as "Still on my mind", and adds "connects to" lines using search. It never proposes guesses.
 pickModel: Uses the live model only when the environment says `ALTER_EGO_LIVE=1`; otherwise the offline stand-in.
-# scripts/alter-ego.mjs
-> The command line. Each command loads the whole encrypted state, changes it and saves it again. It makes its own founder authorization on each load and save, with no check that a person is present.
-die: Prints a message and ends the program with an error code.
-flag: Removes a named option and its value from the argument list and returns the value.
-load: Opens the encrypted state through the private operator; stops with the reason if the key, path, permissions or decryption fail.
-save: Writes the state back encrypted; stops with the reason if refused.
+# src/alter-ego/cli.mjs
+> The commands. This file has no door of its own: it runs only behind `scripts/personal-civilization-private.mjs`, which checks that a person sits at the keyboard. Each command loads the whole encrypted state, changes it and saves it again.
+Refused: The kind of error that becomes a plain sentence for you.
+fail: Stops a command with a reason.
+flag: Removes a named option and its value from the words and returns the value.
+runAlterEgo: Runs one command with the authorization that the protected door gave. Returns true when it worked.
+words: Splits a typed line into words and keeps quoted words together.

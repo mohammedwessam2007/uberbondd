@@ -1,0 +1,14 @@
+{
+  "name": "@uberbond/payments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Card payments through Paddle with a signed webhook, PayPal as the spare way.",
+  "main": "index.mjs",
+  "bin": {
+    "payments": "index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

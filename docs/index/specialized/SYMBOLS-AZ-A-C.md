@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2147 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2157 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -172,6 +172,8 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `allocateSenderInfrastructure` | function | [`src/sender-infrastructure-mesh.mjs`](../../../src/sender-infrastructure-mesh.mjs) | Distribution OS and channels |
 | `allocateSovereignCells` | function | [`src/sovereign-compute-cell-fabric.mjs`](../../../src/sovereign-compute-cell-fabric.mjs) | Sovereign self-host stack |
 | `allocateSovereignCompute` | function | [`src/compute-sovereignty.mjs`](../../../src/compute-sovereignty.mjs) | Sovereign self-host stack |
+| `allowed` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
+| `ALTER_EGO_STATE` | const | [`src/alter-ego/cli.mjs`](../../../src/alter-ego/cli.mjs) | Alter Ego (your Jarvis) |
 | `ALTER_EGO_VERSION` | const | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `amendConstitution` | function | [`src/constitutional-governance.mjs`](../../../src/constitutional-governance.mjs) | Sovereign Cognitive Continuum |
 | `amplificationTrend` | function | [`src/free-will-amplification.mjs`](../../../src/free-will-amplification.mjs) | Sovereign Cognitive Continuum |
@@ -227,6 +229,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `applyFulfillmentEvent` | function | [`src/service-fulfillment.mjs`](../../../src/service-fulfillment.mjs) | Offers, services and fulfilment |
 | `applyLivingEvidenceDelta` | function | [`src/living-evidence-graph.mjs`](../../../src/living-evidence-graph.mjs) | Semantic closure and execution-leaf kernel |
 | `applyOwnerResponse` | function | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
+| `applyPaddle` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `applyProviderCutEvidenceOverlay` | function | [`src/provider-cut-evidence-overlay.mjs`](../../../src/provider-cut-evidence-overlay.mjs) | Semantic closure and execution-leaf kernel |
 | `applyRemainingCutEvidenceOverlay` | function | [`src/remaining-cut-evidence-overlay.mjs`](../../../src/remaining-cut-evidence-overlay.mjs) | Semantic closure and execution-leaf kernel |
 | `applyRuntimeCutEvidenceOverlay` | function | [`src/runtime-cut-evidence-overlay.mjs`](../../../src/runtime-cut-evidence-overlay.mjs) | Semantic closure and execution-leaf kernel |
@@ -262,8 +265,10 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `ARTICLE_DISCIPLINES` | const | [`src/sovereign-institutional-harness.mjs`](../../../src/sovereign-institutional-harness.mjs) | Sovereign self-host stack |
 | `ARTIFACT_STORAGE_POLICY_VERSION` | const | [`src/artifact-storage-contract.mjs`](../../../src/artifact-storage-contract.mjs) | Postgres, stores and migrations |
 | `askFreeMap` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
+| `askPaypal` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `askTed` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `asLoader` | function | [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
+| `asPlugin` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `assertCedarModule` | function | [`src/omnia-v9/cedar-adapter.mjs`](../../../src/omnia-v9/cedar-adapter.mjs) | OMNIA |
 | `assertCognitionPerimeterAdmission` | function | [`src/cognition-transport-guard.mjs`](../../../src/cognition-transport-guard.mjs) | Cognition ledger and economics |
 | `assertNoAccountFarming` | function | [`src/ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
@@ -381,6 +386,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `BEACON_MAX_AGE_DAYS` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
 | `BEACON_MAX_FINDINGS` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
 | `BEACON_MIN_CONFIDENCE` | const | [`src/evidence-beacon.mjs`](../../../src/evidence-beacon.mjs) | UberReply, replies and async closing |
+| `beat` | const | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `beginAgentMeshCycleReceipt` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `BENCHMARK_EVIDENCE_LEDGER_VERSION` | const | [`src/benchmark-evidence-ledger.mjs`](../../../src/benchmark-evidence-ledger.mjs) | C21 and ASI evidence tribunals |
 | `benchmarkStructuralCrystallization` | function | [`src/omega-lawspace-canary.mjs`](../../../src/omega-lawspace-canary.mjs) | Omega private-evidence lab and canaries |
@@ -734,6 +740,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `BUYER_CLASSIFY_INTENT_ATOM_ID` | const | [`src/buyer-classify-intent.mjs`](../../../src/buyer-classify-intent.mjs) | Skills, plugins and Task Observer |
 | `buyerFee` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `buyerFromStoredProspect` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `buyPage` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `c1PolynomialDifference` | function | [`src/nullstar-ga1-candidates.mjs`](../../../src/nullstar-ga1-candidates.mjs) | NULLSTAR Omega |
 | `C21_CURRENT_HEAD_TRIBUNAL_VERSION` | const | [`src/c21-current-head-tribunal.mjs`](../../../src/c21-current-head-tribunal.mjs) | C21 and ASI evidence tribunals |
 | `C21_DIMENSION_EVIDENCE_PRODUCER_VERSION` | const | [`src/c21-dimension-evidence-producer.mjs`](../../../src/c21-dimension-evidence-producer.mjs) | C21 and ASI evidence tribunals |
@@ -902,6 +909,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `checkBill` | function | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
 | `checkContactHistory` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
 | `checkCrownClosure` | function | [`src/crown-closure.mjs`](../../../src/crown-closure.mjs) | Crown |
+| `checkKey` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `checkMoneyClaim` | function | [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) | Revenue and payments (umbrella) |
 | `checkOnce` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `checkoutUrl` | function | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
@@ -1804,6 +1812,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `CONFIRMATION_WINDOW_HOURS` | const | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmConsentReceipt` | function | [`src/consent-receipt.mjs`](../../../src/consent-receipt.mjs) | Consent, authority, proof and effect ledgers |
 | `confirmHypothesis` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
+| `confirmPaypal` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `ConflictError` | class | [`src/store.mjs`](../../../src/store.mjs) | Postgres, stores and migrations |
 | `connectImapSocket` | function | [`src/uberimap.mjs`](../../../src/uberimap.mjs) | Inboxes, placement and reputation |
 | `CONNECTOME_AUTOPOIESIS_VERSION` | const | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |
@@ -1915,6 +1924,7 @@ Alphabetical lookup: exported name → defining module (2147 entries). Use it to
 | `COVERAGE_STATES` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
 | `CRASH_POINTS` | const | [`src/omnia-v9/integrations/external-effect-dispatcher.mjs`](../../../src/omnia-v9/integrations/external-effect-dispatcher.mjs) | OMNIA |
 | `CrashInjected` | class | [`src/omnia-v9/integrations/external-effect-dispatcher.mjs`](../../../src/omnia-v9/integrations/external-effect-dispatcher.mjs) | OMNIA |
+| `crawl` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `crawlOpenModelRegistry` | function | [`src/open-model-registry-crawler.mjs`](../../../src/open-model-registry-crawler.mjs) | OpenRouter and Open Model Universe |
 | `crawlSiteBrowser` | function | [`src/browser-crawler.mjs`](../../../src/browser-crawler.mjs) | Inquiry-path audits and verified defects |
 | `createActionIntent` | function | [`src/omnia-v9/kernel.mjs`](../../../src/omnia-v9/kernel.mjs) | OMNIA |

@@ -98,10 +98,11 @@ function measure() {
 }
 function pointAt(target) {
   // The contact form named in the proof, or the link by its address.
-  const links = [...document.querySelectorAll('a[href]')];
+  // The same wrong link may stand twice, once where nobody sees it.
+  const links = [...document.querySelectorAll('a[href]')]; const best = list => list.find(link => { const box = link.getBoundingClientRect(); return box.width >= 2 && box.height >= 2; }) ?? list[0];
   const element = target.formText ? [...document.forms].find(form => form.getAttribute('action') && target.formText.includes(form.getAttribute('action')))
     ?? [...document.forms].find(form => { try { const { hostname } = new URL(form.getAttribute('action'), location.href); return hostname !== location.hostname && target.formText.includes(hostname); } catch { return false; } })
-    : target.link ? links.find(link => link.getAttribute('href') === target.link || link.href === target.link) : links.find(link => link.getAttribute('href').startsWith(target.linkStart) && target.text.includes(link.getAttribute('href')));
+    : best(target.link ? links.filter(link => link.getAttribute('href') === target.link || link.href === target.link) : links.filter(link => link.getAttribute('href').startsWith(target.linkStart) && target.text.includes(link.getAttribute('href'))));
   if (!element) return false;
   element.scrollIntoView({ block: 'center', behavior: 'instant' });
   const box = element.getBoundingClientRect(); if (box.width < 2 || box.height < 2) return false;

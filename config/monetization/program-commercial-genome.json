@@ -728,6 +728,54 @@
    "externalEvidence": "NONE",
    "buyer": "UNKNOWN",
    "nextTest": "none"
+  },
+  "phone-engine": {
+   "assetClass": "DISTRIBUTION_INFRA",
+   "disposition": "UNKNOWN_NEEDS_EVIDENCE",
+   "role": "Finds people with a reason to pay and prepares the proof, the message and the payment page on a phone.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "Send ten approved messages and count the answers."
+  },
+  "shared-brain": {
+   "assetClass": "PRODUCT_COMPONENT",
+   "disposition": "INTERNAL_LEVERAGE",
+   "role": "Shared memory and rules that the other programs read.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "paper-audit": {
+   "assetClass": "FULFILLMENT_INFRA",
+   "disposition": "UNKNOWN_NEEDS_EVIDENCE",
+   "role": "Reads leases and customs records for money that can be claimed back.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "One real document from an owner who agreed."
+  },
+  "parity-harness": {
+   "assetClass": "FULFILLMENT_INFRA",
+   "disposition": "UNKNOWN_NEEDS_EVIDENCE",
+   "role": "Shows whether moved code still gives the same answers as the old code.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "One paid move of a small old program."
+  },
+  "bounty-desk": {
+   "assetClass": "RESEARCH_OPTION",
+   "disposition": "RESEARCH_OPTION",
+   "role": "Lists security reward programs that a person can read and enter lawfully.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
+  },
+  "bug-gym": {
+   "assetClass": "RESEARCH_OPTION",
+   "disposition": "RESEARCH_OPTION",
+   "role": "Makes tasks with a planted bug and a hidden test, for people who train or test coding models.",
+   "externalEvidence": "NONE",
+   "buyer": "UNKNOWN",
+   "nextTest": "none"
   }
  },
  "revisedOn": "2026-12-22"

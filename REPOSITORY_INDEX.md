@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**6072 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**6090 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -18,9 +18,9 @@
 | Folder | Files | What it holds |
 |---|---:|---|
 | [Repository root](docs/index/ROOT.md) | 43 | Entry points, constitutions, server/worker processes and platform manifests. |
-| [src/ — source modules](docs/index/SRC.md) | 1201 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
-| [tests/ — test suite](docs/index/TESTS.md) | 1460 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
-| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 452 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
+| [src/ — source modules](docs/index/SRC.md) | 1206 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
+| [tests/ — test suite](docs/index/TESTS.md) | 1463 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
+| [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 450 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
 | [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 834 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
 | [config/](docs/index/CONFIG.md) | 167 | Checked-in configuration and registries read by src and scripts. |
@@ -34,7 +34,7 @@
 | [.claude/](docs/index/CLAUDE.md) | 65 | Claude Code project instructions, skills, agents and settings. |
 | [services/](docs/index/SERVICES.md) | 23 | Separately deployed small services (UberWarm callbacks, Neon functions). |
 | [migrations/](docs/index/MIGRATIONS.md) | 23 | SQL schema migrations. |
-| [Other top-level directories](docs/index/OTHER.md) | 682 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
+| [Other top-level directories](docs/index/OTHER.md) | 694 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
 
 ## 3. Understand, then look up
 
@@ -62,12 +62,12 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 188 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |
 | [Governance, authority and proof](docs/index/DOMAINS.md#governance-authority-and-proof) | 177 | OMNIA admission kernel, consent and authority receipts, proof DAGs, evidence integrity and external-effect law. |
 | [Email infrastructure and warmup](docs/index/DOMAINS.md#email-infrastructure-and-warmup) | 301 | UberWarm/UberWarm2, Winnr, UberMail, UberDoso, DNS and domain/mailbox fleet, placement and reputation. |
-| [Outreach and distribution](docs/index/DOMAINS.md#outreach-and-distribution) | 341 | Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS. |
-| [Commerce, payments and economics](docs/index/DOMAINS.md#commerce-payments-and-economics) | 383 | Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine. |
+| [Outreach and distribution](docs/index/DOMAINS.md#outreach-and-distribution) | 342 | Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS. |
+| [Commerce, payments and economics](docs/index/DOMAINS.md#commerce-payments-and-economics) | 384 | Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine. |
 | [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 150 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
-| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 668 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
+| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 674 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
 | [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 124 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 680 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 690 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

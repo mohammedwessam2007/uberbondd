@@ -40,23 +40,23 @@ Log five decisions in the next three weeks. No code is needed for that.
 
 ## What is in this chapter
 
-69 files: 27 code, 12 tests, 15 papers, 15 settings and data. Of 13 modules, 0 run in the server or worker, 13 run from a command and 0 are not started by anything yet.
+69 files: 27 code, 12 tests, 15 papers, 15 settings and data. Of 14 modules, 0 run in the server or worker, 14 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
-| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … ubermind-vault-tool.mjs | 8.5k |
-| [code-2.md](code-2.md) | every function explained: ubermind-vault.mjs … ubermind-vault.mjs | 3.6k |
+| [code-1.md](code-1.md) | every function explained: chat-export-parsers.mjs … ubermind-vault-tool.mjs | 8.8k |
+| [code-2.md](code-2.md) | every function explained: ubermind-vault.mjs … ubermind-vault.mjs | 3.5k |
 | [tests-1.md](tests-1.md) | what the tests promise | 1.7k |
 | [papers-1.md](papers-1.md) | the documents | 600 |
 | [data-1.md](data-1.md) | settings, data, assets | 500 |
 
-Of 216 functions and constants, 216 are explained in words.
+Of 218 functions and constants, 218 are explained in words.
 
 ## Connections
 
 - **Builds on:** [Infinite Opus and Frontier-Max](../infinite-opus/README.md), [Personal Civilization Engine](../personal-civilization/README.md), [Cognition ledger and economics](../cognition-ledger/README.md).
-- **Used by:** [UberMind](../ubermind/README.md), [Jev and UberLit](../jev-uberlit/README.md), [APEX campaigns](../apex/README.md), [Cognition ledger and economics](../cognition-ledger/README.md).
+- **Used by:** [UberMind](../ubermind/README.md), [Jev and UberLit](../jev-uberlit/README.md), [APEX campaigns](../apex/README.md), [Cognition ledger and economics](../cognition-ledger/README.md), [Personal Civilization Engine](../personal-civilization/README.md).
 
 ## Every code file in one line
 
@@ -67,6 +67,7 @@ Of 216 functions and constants, 216 are explained in words.
 - **noetic.js** (code-1): UberMind · Noetic Singularity — the application.
 - **start-ubermind.sh** (code-1): Starts the UberMind connector on this phone (Termux). Run: bash ~/ubermind/start-ubermind.sh.
 - **sw.js** (code-1): Offline support when the vault is served over http(s) (phone home-screen install).
+- ○ **thought-ocean-cli.mjs** (code-1): Thought Ocean commands. Everything runs locally; no network, no model call.
 - ○ **thought-ocean.mjs** (code-1): Thought Ocean: the founder's own words from AI chats and notes, held.
 - ○ **ubermind-brain-visuals.mjs** (code-1): UberMind vault drawn as a nervous system. With the rendered cortex media (docs/ubermind-cortex:
 - ○ **ubermind-cortex-atlas.mjs** (code-1): The UberMind cortex atlas: which part of the brain each record lives in. Shared by the live.
@@ -79,7 +80,6 @@ Of 216 functions and constants, 216 are explained in words.
 - ○ **ubermind-vault-intelligence.mjs** (code-1): Vault intelligence layer: turns the UberMind Obsidian vault into something an AI agent can use.
 - ○ **ubermind-vault-tool.mjs** (code-1): UberMind vault tool. Zero dependencies, offline, read-only except `log`, `feedback` and `review grade`.
 - ○ **ubermind-vault.mjs** (code-2): UberMind vault compiler: turns the UberMind source pack into a lossless,.
-- ○ **thought-ocean.mjs** (code-2): Thought Ocean CLI. Everything runs locally; no network, no model call.
 - ○ **ubermind-ask.mjs** (code-2): Ask UberMind and get the answer from YOUR subscriptions, audited and recorded.
 - ○ **ubermind-brain-visuals.mjs** (code-2): Draw an existing UberMind vault as a brain and spinal cord for Obsidian.
 - ○ **ubermind-cortex-data.mjs** (code-2): Build Noetic/data/cortex.js (the compact data the live cortex needs) from Noetic/data/core.js.

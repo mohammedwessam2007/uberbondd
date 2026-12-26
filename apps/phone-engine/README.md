@@ -9,7 +9,8 @@ One file for an Android phone. It looks for people who have a reason to pay you 
 | Messages | Remembers who you wrote to, stops at 10 a day, and never lets you write to someone who said no |
 | Clients | Looks at the websites of your clients every day and writes a report |
 | Requests | Collects people who want an offer and agreed to be contacted |
-| Plugins | Finds WordPress plugins and Firefox add-ons with many users and nobody who looks after them |
+| Plugins | Finds Chrome extensions, Firefox add-ons and WordPress plugins with many users and nobody who looks after them |
+| Shop | Sells your software with Paddle (card) and PayPal, and opens the buyer's key by itself |
 | Land | Finds large building plans and zoning decisions in five cities, once a day |
 | Agents | Is a tool that other AI agents can use, free or with a paid key |
 | Markets | Measures if prediction markets have free gaps. It cannot trade |
@@ -27,6 +28,7 @@ node engine.mjs start
 
 3. Open `http://127.0.0.1:8787/` in the browser of the phone.
 4. Android settings, Apps, Termux, Battery: choose **Unrestricted**.
+5. `node engine.mjs health` says what is still missing. For a start after every restart of the phone: install **Termux:Boot**, then `node engine.mjs boot`.
 
 For films, also run this once (about 500 MB):
 
@@ -54,6 +56,22 @@ To get a newer version, stop with Ctrl+C, run the `curl` line again and start ag
 | `node engine.mjs key NAME CALLS` | Make a key for someone who paid for tool calls |
 | `node engine.mjs status` | The numbers |
 | `node engine.mjs mcp` | Be a tool for an AI agent on this phone |
+| `node engine.mjs health` | What this phone still needs, and how the last run ended |
+| `node engine.mjs boot` | Start again after a restart of the phone or a crash |
+| `node engine.mjs shop` | Set up the shop, and see what is wrong with it |
+| `node engine.mjs paid ORDER` | Open a key after you saw the PayPal money |
+
+## Four small programs
+
+The same parts, each alone in one small file in the folder [`parts`](parts): `orphan-sniper.mjs` (plugins), `leak-auditor.mjs` (websites), `outreach.mjs` (messages), `payments.mjs` (shop). The top of each file says how to use it.
+
+## Shop
+
+1. Make a **sandbox** account at Paddle, a product with a price, a client-side token and a notification address `YOUR ADDRESS/paddle/webhook` for `transaction.completed`, `subscription.*` and `adjustment.*`.
+2. `node engine.mjs shop` writes `shop.json`. Put the token, the webhook secret and the price in it. Never send them in a chat.
+3. `node engine.mjs share`, open `/buy/your-product` and pay with a Paddle test card. Then change `environment` to `live` with the live values.
+
+Paddle needs a fixed address for real sales. It does **not** allow services, so repairs of websites go through PayPal or your own payment link.
 
 `share` makes proof pages, the report (`/report`), the badge and the request form (`/request`) public. The free address changes at every start, so send the film itself and not the link, until you have a fixed address. Your private page and your data are never public.
 
@@ -67,7 +85,7 @@ Everything is in the folder `~/uberbond-engine`. Edit `config.json` and start ag
 - Websites: `areas`, `categories`, `sitesPerDay` (40, never above 200).
 - `messagesPerDay`: 10, never above 25.
 - `publicAddress`: your own fixed address. `shareTools`: `true` lets other agents use the tool at `/mcp`. `toolCallsPerDay`: free calls for all visitors together.
-- `sites.txt`: websites that you want to check, one on each line. `watch.txt`: websites of your clients.
+- `sites.txt`: websites that you want to check, one on each line. With this file the free map is not used. `targets.json`: a list of plugins from the plugin radar. `watch.txt`: websites of your clients.
 
 ## What it does not do
 

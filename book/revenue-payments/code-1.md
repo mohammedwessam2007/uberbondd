@@ -116,6 +116,15 @@ _40 lines · runs in the server or worker · tested by contra-payment-step.test.
 - `buildContraPaymentStep({ prospect, decision, at })` (line 13): After a yes or a price question, prepares the title, scope and price of a Contra project for you to create by hand. It contacts nobody. _Answers:_ OWNER_ACTION_REQUIRED. _Uses:_ getUberReplyOffer, defaultContraFirstCashProjectPlan.
 - Inner helpers: `text`.
 
+## [`packages/payments/index.mjs`](../../packages/payments/index.mjs)
+
+Only the shop: card payments through Paddle, PayPal as the spare way.
+
+_18 lines_
+
+- When run: accepts `--folder`, `--port`. _Uses:_ openShop, shopRoute, startShop. _Touches:_ files (writes).
+- Inner helpers: `option`.
+
 ## [`src/institutional-financial-sovereignty.mjs`](../../src/institutional-financial-sovereignty.mjs)
 
 Institutional financial ledger with evidence classes, effect admission and evidence reconciliation. **For:** Govern institutional financial effects with evidence.
@@ -277,3 +286,12 @@ A thin wrapper that lets the skills system run the "is this payment cleared" che
 - `PAYMENT_VERIFY_CLEARED_ATOM_ID` (line 2) = "payment.verify-cleared".
 - `compilePaymentVerifyCleared(input)` (line 3): Prepares that check as a skill plan. _Uses:_ compileUberSkillAtomPlan.
 - `executePaymentVerifyCleared(input)` (line 4): Runs the prepared plan. _Uses:_ executeUberSkillAtom.
+
+## [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs)
+
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7d91ca1dd18365ed5e235fd638514a6c.
+
+_254 lines_
+
+- When run: accepts `--folder`, `--port`. _Gives back:_ active, product, until. _Touches:_ files (writes).
+- Inner helpers: `esc`, `write`, `same`, `secret`, `paypalLink`, `shopProblems`, `openShop`, `startShop`, `viaPaddle`, `verifyPaddle`, `newKey`, `keyWhere`, `applyPaddle`, `checkKey`, `askPaypal`, `buyPage` (+3 more).

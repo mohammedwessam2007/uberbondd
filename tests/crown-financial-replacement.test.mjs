@@ -1,9 +1,13 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCognitionLedger, reserveCognitionCall, markCognitionDispatched } from '../src/cognition-ledger.mjs';
 import { reconcileOriginalCrownFinancialState, validateOriginalGeneration, ORIGINAL_CLAIM, ORIGINAL_CALL, ORIGINAL_GENERATION, UNDISPATCHED, RECOVERY_KEY } from '../scripts/infinite-opus-crown-financial-recovery.mjs';
 import { validReplacementAuthority, REPLACEMENT_KEY } from '../src/crown-replacement-authority.mjs';
 import { runCrownAutoFinish } from '../scripts/infinite-opus-crown-autofinish.mjs';
+
+// The evidence in these examples has a date and becomes too old on purpose.
+// So the test runs on the day of the examples, not on today's date.
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-10-01T22:00:00Z') });
 const meta={id:ORIGINAL_GENERATION,request_id:'req-1790807964-Ve3fJIrYt0PXl3LqGRb0',created_at:'2026-09-30T22:39:24.829Z',model:'anthropic/claude-opus-5.5-20260921',provider_name:'Amazon Bedrock',total_cost:.011224,native_tokens_prompt:681,native_tokens_completion:425};
 const auth={operation:'replacement-sealed-general-crown-evaluation',attemptKey:REPLACEMENT_KEY,maxIncrementalMicrousd:450000,monthlyCapMicrousd:20000000,evidenceRef:'owner-finish-it-all-20261001T215158Z',historicalBillingEvidenceRef:'docs/receipts/UBERMIND_CROWN_BILLING_RECOVERY_2026-10-01.json',authorizedAt:'2026-10-01T21:51:58Z',expiresAt:'2026-10-02T00:00:00Z'};
 function fixture(){

@@ -135,6 +135,15 @@ _125 lines · runs in the server or worker · tested by governed-outreach-dispat
 - `dispatchGovernedOutreach({ launchDecision, authorization, message, transportAdapter, idempotencyKey, now })` (line 33): Sends one message through a given sender only with a ready launch decision and a matching, unexpired permission. Anything without a clear receipt is called uncertain and never repeated. _Answers:_ DISPATCH_OUTCOME_UNCERTAIN, PROVIDER_CONFIRMED_SEND. _Reason codes and errors:_ ready-launch-decision-required, launch-decision-id-required, message-recipient-required, message-campaign-required, message-subject-required, message-body-required, authorization-recipient-mismatch (+5 more). _Uses:_ OUTREACH_LAUNCH_STATES.
 - Inner helpers: `sha256`, `clean`, `failure`, `authorizationValid`.
 
+## [`packages/outreach/index.mjs`](../../packages/outreach/index.mjs)
+
+Up to ten messages a day from a list, one by one, ready in your email app.
+
+_21 lines_
+
+- When run: _Uses:_ deskSummary, mailLink, markAnswer, markSent, sentToday, whyNot. _Touches:_ files (writes); settings (SENDER_NAME).
+- Inner helpers: `who`, `esc`, `text`.
+
 ## [`src/outbound-operator-summary.mjs`](../../src/outbound-operator-summary.mjs)
 
 Read-only deterministic summary of outbound reservations, sender health, audit log, campaigns and settings for a human operator. **For:** Operator view of outbound state.

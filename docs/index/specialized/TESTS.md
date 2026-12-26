@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1201 source modules; 1146 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1457 test files**; 129 import no repository module directly.
+**1206 source modules; 1149 are imported directly by at least one test, 57 are not** (they may still be exercised indirectly). **1460 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -16,8 +16,8 @@ Which modules are loaded by which tests, and which are not loaded by any.
 |---|---:|---:|---:|---:|
 | Wessam Singularity | 1 | 1 | 0 | 1 |
 | Sovereign Cognitive Continuum | 22 | 22 | 0 | 56 |
-| Personal Civilization Engine | 27 | 27 | 0 | 42 |
-| Sovereign Option and Outcome Forecast Engine | 9 | 9 | 0 | 29 |
+| Personal Civilization Engine | 27 | 27 | 0 | 43 |
+| Sovereign Option and Outcome Forecast Engine | 9 | 9 | 0 | 30 |
 | UberMind | 32 | 32 | 0 | 51 |
 | Shared brain | 1 | 1 | 0 | 0 |
 | PHOENIX | 17 | 17 | 0 | 45 |
@@ -78,7 +78,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Parity harness | 1 | 1 | 0 | 1 |
 | Bounty desk | 1 | 1 | 0 | 1 |
 | Bug gym | 1 | 1 | 0 | 1 |
-| Phone engine | 13 | 13 | 0 | 1 |
+| Phone engine | 16 | 16 | 0 | 4 |
 | Prometheus | 10 | 10 | 0 | 25 |
 | Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |
@@ -91,10 +91,10 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Postgres, stores and migrations | 11 | 10 | 1 | 111 |
 | Platform deployment and providers | 7 | 7 | 0 | 42 |
 | Server core, shared utilities and test harness | 10 | 9 | 1 | 97 |
-| Alter Ego (your Jarvis) | 2 | 2 | 0 | 1 |
-| UberMind Living and Noetic | 2 | 2 | 0 | 12 |
+| Alter Ego (your Jarvis) | 3 | 2 | 1 | 0 |
+| UberMind Living and Noetic | 3 | 2 | 1 | 12 |
 
-## Modules no test imports directly (55)
+## Modules no test imports directly (57)
 
 **GENESIS, GENESIS2 and Ontogenesis:** [`genesis-economic-physics-evidence`](../../../src/genesis-economic-physics-evidence.mjs), [`genesis-final-frontier-evidence`](../../../src/genesis-final-frontier-evidence.mjs), [`genesis-frontier-deepening-evidence`](../../../src/genesis-frontier-deepening-evidence.mjs), [`genesis-mechanism-compiler-core`](../../../src/genesis-mechanism-compiler-core.mjs), [`genesis-sensing-cognition-evidence`](../../../src/genesis-sensing-cognition-evidence.mjs), [`genesis-venture-organism-evidence`](../../../src/genesis-venture-organism-evidence.mjs), [`genesis-world-resilience-evidence`](../../../src/genesis-world-resilience-evidence.mjs), [`uber-genesis-foundry`](../../../src/uber-genesis-foundry.mjs), [`uber-genesis-orchestrator`](../../../src/uber-genesis-orchestrator.mjs)
 
@@ -145,6 +145,10 @@ Which modules are loaded by which tests, and which are not loaded by any.
 **Postgres, stores and migrations:** [`postgres-backup-restore-pg-adapter`](../../../src/postgres-backup-restore-pg-adapter.mjs)
 
 **Server core, shared utilities and test harness:** [`utils`](../../../src/utils.mjs)
+
+**Alter Ego (your Jarvis):** [`cli`](../../../src/alter-ego/cli.mjs)
+
+**UberMind Living and Noetic:** [`thought-ocean-cli`](../../../src/thought-ocean-cli.mjs)
 
 ## Most-tested modules
 

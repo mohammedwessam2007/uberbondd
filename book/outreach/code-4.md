@@ -4,6 +4,14 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`scripts/outreach-drift-doctor.mjs`](../../scripts/outreach-drift-doctor.mjs)
+
+Prints outreach drift report and exits non-zero on drift. **For:** detect drift in outreach configuration.
+
+_5 lines · runs from a command · `npm run outreach:drift-doctor`_
+
+- When run: _Uses:_ compileOutreachDriftReport.
+
 ## [`scripts/outreach-launch-doctor.mjs`](../../scripts/outreach-launch-doctor.mjs)
 
 Doctor evaluating outreach launch gate with synthetic genome and domain state, then governed outreach dispatch. **For:** check launch gate and dispatch logic.

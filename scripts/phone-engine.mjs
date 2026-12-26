@@ -8,6 +8,10 @@
 //   export  write the contract data as files for a data buyer
 //   key     make a key for an agent that paid for calls
 //   mcp     be a tool for an AI agent on this phone
+//   health  say what this phone still needs
+//   boot    start again after a restart of the phone
+//   shop    set up card payments (Paddle) and PayPal for software
+//   paid    open a buyer's key after you saw the PayPal money
 import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
@@ -22,6 +26,8 @@ import { makeKey, serveAgent } from '../src/engine-mcp.mjs';
 import { CITIES, landReport } from '../src/land-radar.mjs';
 import { exportDataset } from '../src/dataset-export.mjs';
 import { deskSummary } from '../src/message-desk.mjs';
+import { beat, healthReport, lastRun, writeBoot } from '../src/phone-health.mjs';
+import { confirmPaypal, openShop, startShop } from '../src/plugin-shop.mjs';
 
 const PORT = 8787; const PUBLIC_PORT = 8788; const ROUND_EVERY_MS = 30 * 60 * 1000;
 const args = process.argv.slice(2);
@@ -42,7 +48,7 @@ function lock() {
   const alive = pid => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === 'EPERM'; } };
   if (fs.existsSync(file)) {
     const pid = Number(fs.readFileSync(file, 'utf8'));
-    if (pid && pid !== process.pid && alive(pid)) throw new Error(`The engine is already running (process ${pid}).`);
+    if (pid && pid !== process.pid && alive(pid)) throw Object.assign(new Error(`The engine is already running (process ${pid}).`), { exitCode: 3 });
     fs.rmSync(file, { force: true });
   }
   fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
@@ -65,12 +71,16 @@ async function publicAddress(engine) {
 }
 
 async function main() {
-  if (!['start', 'share', 'once', 'check', 'status', 'export', 'key', 'mcp'].includes(command)) {
-    console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.\n\n  start          keep working and show the page\n  share          the same, with a public address for proof pages\n  once           one round\n  check WEBSITE  look at one website\n  status         the numbers\n  export         the contract data as files\n  key NAME CALLS a key for an agent that paid\n  mcp            a tool for an AI agent\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
+  if (!['start', 'share', 'once', 'check', 'status', 'export', 'key', 'mcp', 'health', 'boot', 'shop', 'paid'].includes(command)) {
+    console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.\n\n  start          keep working and show the page\n  share          the same, with a public address for proof pages\n  once           one round\n  check WEBSITE  look at one website\n  status         the numbers\n  export         the contract data as files\n  key NAME CALLS a key for an agent that paid\n  mcp            a tool for an AI agent\n  health         what this phone still needs\n  boot           start again after a restart of the phone\n  shop           card payments and PayPal for your software\n  paid ORDER     open a key after you saw the PayPal money\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
     return;
   }
   if (command === 'check') { console.log(JSON.stringify(await checkOnce(args.filter(arg => !arg.startsWith('--'))[1] ?? ''), null, 1)); return; }
-  const engine = openEngine(dir);
+  if (command === 'health') { const { ready, list } = await healthReport(dir); for (const item of list) console.log(`${item.ok ? 'OK  ' : item.must ? 'FIX ' : 'LATER'} ${item.name}: ${item.text}`); console.log(ready ? 'This phone is ready.' : 'Repair the lines with FIX first.'); if (!ready) process.exitCode = 1; return; }
+  const engine = openEngine(dir); if (engine.repaired) console.log('The saved data was damaged. I use the copy from the last good day and kept the damaged file.');
+  if (command === 'boot') { console.log(`Written: ${writeBoot({ engine: path.resolve(process.argv[1]), dir })}\nInstall the app Termux:Boot from F-Droid and open it one time.`); return; }
+  if (command === 'shop') { const file = startShop(dir); const desk = openShop(dir); console.log(`Your shop: ${file}\nPages: ${Object.keys(desk.shop.products).map(id => `/buy/${id}`).join(', ')}\nPaddle sends its messages to: YOUR ADDRESS/paddle/webhook\nKeys sold: ${Object.values(desk.books.keys).filter(item => !item.test).length}, test keys: ${Object.values(desk.books.keys).filter(item => item.test).length}, PayPal orders that wait for you: ${Object.keys(desk.books.orders).join(', ') || 'none'}\n${desk.problems.length ? `To repair:\n- ${desk.problems.join('\n- ')}` : 'Nothing to repair.'}`); return; }
+  if (command === 'paid') { const id = String(args.filter(arg => !arg.startsWith('--'))[1] ?? '').toUpperCase(); const desk = openShop(dir); const key = desk && confirmPaypal(desk, id); console.log(key ? `Done. The buyer sees the key on the page now:\n${key}` : 'I do not know this order number.'); if (!key) process.exitCode = 1; return; }
   if (command === 'mcp') { await serveAgent(engine, { input: process.stdin, output: process.stdout, check: checkOnce }); return; }
   if (command === 'status') {
     const view = overview(engine); const desk = deskSummary(engine);
@@ -98,12 +108,13 @@ async function main() {
 
   let wake = () => {}; let again = false;
   const servers = [await listen(pageHandler(engine, { token: crypto.randomBytes(24).toString('hex'), port: PORT, wake: () => { again = true; wake(); } }), PORT)]; let tunnel = null;
-  await phone('termux-wake-lock');
+  const awake = await phone('termux-wake-lock'); const startedAt = Date.now(); const last = lastRun(dir); if (last.state === 'killed') say(last.text); if (!awake) say('I cannot keep the phone awake. Run: node engine.mjs health');
+  const alive = clean => { try { beat(dir, { startedAt, clean }); } catch { /* a full disk is reported by health */ } }; alive(false); setInterval(() => alive(false), 60_000).unref();
   say(`Open http://127.0.0.1:${PORT}/ in the phone's browser. Press Ctrl+C to stop.`);
   const stop = () => { if (stopping) process.exit(0); stopping = true; say('Stopping after this website. Press again to stop now.'); wake(); };
   process.on('SIGINT', stop); process.on('SIGTERM', stop); process.on('exit', () => tunnel?.kill());
   if (command === 'share') {
-    const words = { open: 'opened your proof page', play: 'played the film', try: 'tried the example form', ask: 'asked a question', request: 'Someone wants an offer' };
+    const words = { open: 'opened your proof page', play: 'played the film', try: 'tried the example form', ask: 'asked a question', request: 'Someone wants an offer', sale: 'A sale or a refund arrived' };
     servers.push(await listen(publicHandler(engine, { alert: (site, what) => { const text = site ? `Someone ${words[what]}: ${site.host}` : words[what]; say(text); void notify('uberbond-visit', text, 'Tap to open'); } }), PUBLIC_PORT));
     tunnel = await publicAddress(engine); say(engine.address ? `Your public address: ${engine.address}` : 'No public address. Everything else works.');
   }
@@ -112,6 +123,6 @@ async function main() {
     if (!stopping && !again) await new Promise(resolve => { const timer = setTimeout(resolve, ROUND_EVERY_MS); wake = () => { clearTimeout(timer); resolve(); }; });
   }
   tunnel?.kill(); for (const server of servers) { server.close(); server.closeAllConnections(); }
-  await phone('termux-wake-unlock');
+  alive(true); await phone('termux-wake-unlock');
 }
-main().then(() => {}, error => { console.error(error.message); process.exitCode = 1; });
+main().then(() => {}, error => { console.error(error.message); process.exitCode = error.exitCode ?? 1; });

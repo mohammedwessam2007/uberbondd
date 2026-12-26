@@ -19,6 +19,8 @@ import {
   closePacketLoop
 } from '../src/personal-civilization-decision-loop.mjs';
 import { compilePersonalScientificExperiment } from '../src/personal-civilization-scientific-experiment.mjs';
+import { runAlterEgo, words } from '../src/alter-ego/cli.mjs';
+import { runThoughtOcean } from '../src/thought-ocean-cli.mjs';
 
 export const PRIVATE_OPERATOR_CONFIRMATION = 'OPEN MY PRIVATE LIFE STATE';
 export const PERSONAL_CIVILIZATION_PRIVATE_REALITY_CYCLE_VERSION = 'uberbond.personal-civilization-private-reality-cycle.v1';
@@ -108,5 +110,20 @@ export async function runFounderInteractiveSession({stdin=input,stdout=output,pr
   } finally { rl.close(); }
 }
 
+/** Alter Ego and Thought Ocean behind the same door: a person at a keyboard who types the same sentence. */
+export async function runAlterEgoSession({args=[],program='alter-ego',stdin=input,stdout=output,privateKey=process.env[PRIVATE_LIFE_KEY_ENV]||null,file=undefined,rlFactory=options=>readline.createInterface(options)}={}) {
+  if (stdin?.isTTY !== true || stdout?.isTTY !== true) return { ok:false,status:'FOUNDER_PRESENCE_REQUIRED',reasonCodes:['interactive-tty-required'],businessEffectAuthority:'NONE' };
+  const rl=rlFactory({input:stdin,output:stdout,terminal:true}); const print=text=>stdout.write(`${text}\n`);
+  try {
+    print(`${program==='alter-ego'?'Alter Ego':'Thought Ocean'}. Your private memory is locked.\nType exactly: ${PRIVATE_OPERATOR_CONFIRMATION}`);
+    if(!founderPresenceSatisfied({stdinIsTTY:stdin.isTTY,stdoutIsTTY:stdout.isTTY,confirmation:await rl.question('> ')}))return{ok:false,status:'FOUNDER_PRESENCE_REQUIRED',reasonCodes:['founder-confirmation-mismatch'],businessEffectAuthority:'NONE'};
+    const options={authorization:founderAuthorization(new Date()),privateKey,print,...(file?{file}:{})};
+    if(program==='thought-ocean')return{ok:await runThoughtOcean(args,options),status:'THOUGHT_OCEAN_COMMAND_DONE',businessEffectAuthority:'NONE'};
+    if(args.length)return{ok:await runAlterEgo(args,options),status:'ALTER_EGO_COMMAND_DONE',businessEffectAuthority:'NONE'};
+    print('Open. Type help for the commands, quit to lock.');
+    for(;;){const line=words(await rl.question('you> '));if(!line.length)continue;if(line[0].toLowerCase()==='quit')return{ok:true,status:'PRIVATE_SESSION_CLOSED',businessEffectAuthority:'NONE'};await runAlterEgo(line,options);}
+  } finally { rl.close(); }
+}
+
 const isEntryPoint=Boolean(process.argv[1])&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url);
-if(isEntryPoint){const result=await runFounderInteractiveSession();if(!result.ok){console.error(JSON.stringify(result));process.exitCode=1;}}
+if(isEntryPoint){const result=['alter-ego','thought-ocean'].includes(process.argv[2])?await runAlterEgoSession({program:process.argv[2],args:process.argv.slice(3)}):await runFounderInteractiveSession();if(!result.ok){console.error(JSON.stringify(result));process.exitCode=1;}}

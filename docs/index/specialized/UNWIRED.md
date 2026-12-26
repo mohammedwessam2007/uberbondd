@@ -8,7 +8,7 @@ Source modules that no running entry point statically imports, grouped by projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**549 modules** are not statically imported by the server, worker, any API route or any npm command; **249** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**543 modules** are not statically imported by the server, worker, any API route or any npm command; **260** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 
@@ -18,24 +18,20 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/context-privacy.mjs`](../../../src/context-privacy.mjs) — Founder context authorization and suppression compiled and applied as privacy views over journal _(tests: 1; imported by 3 other modules)_
 - [`src/volitional-integrity.mjs`](../../../src/volitional-integrity.mjs) — Consequence gate checking whether a recommendation may be presented as an option without treating inferred, system or social influence as present will; requires fresh ex… _(tests: 1; imported by 1 other module)_
 
-### Personal Civilization Engine (8)
+### Personal Civilization Engine (6)
 
 - [`src/adaptive-mastery-engine.mjs`](../../../src/adaptive-mastery-engine.mjs) — Knowledge-state diagnosis, prerequisite graph, spaced-retrieval scheduling and curriculum from capability gaps with independent decay model _(tests: 1; imported by 0 other modules)_
 - [`src/geographic-sovereignty-engine.mjs`](../../../src/geographic-sovereignty-engine.mjs) — Compares geographic/licensure pathways with expiring source-authority evidence records and next blockers. _(tests: 1; imported by 0 other modules)_
 - [`src/health-recommendation-boundary.mjs`](../../../src/health-recommendation-boundary.mjs) — Compiles a boundary separating general health-supporting recommendations from personal medical advice. _(tests: 1; imported by 1 other module)_
 - [`src/legacy-institution-engine.mjs`](../../../src/legacy-institution-engine.mjs) — Converts long-horizon intent into reversible institution specs, knowledge capital records and patronage candidates. _(tests: 1; imported by 0 other modules)_
-- [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) — Generates portfolios of causally distinct life possibilities, compares them, derives osteogenesis skeletons and smallest reversible experience plans _(tests: 1; imported by 1 other module)_
-- [`src/personal-civilization-scientific-experiment.mjs`](../../../src/personal-civilization-scientific-experiment.mjs) — Compiles one founder-chosen life possibility into the smallest scientific reality-contact experiment with value-of-information and commitment checks; never executes _(tests: 1; imported by 1 other module)_
 - [`src/possibility-civilization-kernel.mjs`](../../../src/possibility-civilization-kernel.mjs) — Evaluates human-authority kernel, possibility-set measures, sovereign future kernel, civilizational invariants and a possibility constitution _(tests: 1; imported by 1 other module)_
 - [`src/relationship-opportunity-graph.mjs`](../../../src/relationship-opportunity-graph.mjs) — Relationship graph with trust, reciprocity and consent edges, bridge and mentor candidates and proposed actions _(tests: 1; imported by 0 other modules)_
 
-### Sovereign Option and Outcome Forecast Engine (5)
+### Sovereign Option and Outcome Forecast Engine (3)
 
-- [`src/bounded-experiment-compiler.mjs`](../../../src/bounded-experiment-compiler.mjs) — Assesses budget, discrimination and reversibility of proposed experiments and delegates permission to the Intent Compiler _(tests: 1; imported by 3 other modules)_
 - [`src/forecast-adversarial-ensemble.mjs`](../../../src/forecast-adversarial-ensemble.mjs) — Collapses forecasters sharing evidence ancestry into effective votes, runs adversarial attacks and bias review so agreeing models do not inflate confidence. _(tests: 1; imported by 2 other modules)_
 - [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) — Determines when reasoning stops: fragility via flip thresholds, Knightian uncertainty class, value incomparability and terminal epistemic states instead of forced winner… _(tests: 1; imported by 1 other module)_
 - [`src/forecast-parent-organ.mjs`](../../../src/forecast-parent-organ.mjs) — Assembles reference classes, scenario distributions, hindcasts and calibration ledger entries into a calibrated forecast that earns a number only with independent source… _(tests: 1; imported by 1 other module)_
-- [`src/value-of-information-governor.mjs`](../../../src/value-of-information-governor.mjs) — Evaluates whether observing more evidence is worth it for a decision given a unit budget, current sufficiency, observe and defer options; zero-effect refusals. _(tests: 1; imported by 3 other modules)_
 
 ## 2. Doctrine, memory and continuity
 
@@ -767,11 +763,4 @@ Source modules that no running entry point statically imports, grouped by projec
 ### Server core, shared utilities and test harness (1)
 
 - [`src/http-retry.mjs`](../../../src/http-retry.mjs) — UberSkills atom wrapper compiling and executing HTTP retry. _(tests: 1; imported by 1 other module)_
-
-## 16. Personal products
-
-### UberMind Living and Noetic (2)
-
-- [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) — Chat-export parsers shared by the Thought Ocean (Node) and the UberMind living loop _(tests: 1; imported by 2 other modules)_
-- [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(tests: 2; imported by 2 other modules)_
 

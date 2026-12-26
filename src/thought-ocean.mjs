@@ -33,7 +33,8 @@ export const MAX_UTTERANCE_CHARS = 20000;
 
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 
-import { iso, fail, cleanText, parseChatGPTExport as parseChatGPT, parseClaudeExport as parseClaude, parseMarkdownNotes } from './chat-export-parsers.mjs';
+export { tokenize };
+import { iso, fail, cleanText, tokenize, parseChatGPTExport as parseChatGPT, parseClaudeExport as parseClaude, parseMarkdownNotes } from './chat-export-parsers.mjs';
 
 // Parsers live in chat-export-parsers.mjs (browser-safe). Here the fallback conversation id stays SHA-256.
 export function parseChatGPTExport(data) { return parseChatGPT(data, { hashId: sha256 }); }
@@ -111,14 +112,6 @@ export function importUtterances({ store = [], utterances = [], consent = null, 
 // ---------------------------------------------------------------------------
 // The map
 // ---------------------------------------------------------------------------
-
-const STOPWORDS = new Set(`a about above after again against all am an and any are aren't as at be because been before being below between both but by can can't cannot could couldn't did didn't do does doesn't doing don't down during each few for from further had hadn't has hasn't have haven't having he her here hers herself him himself his how i i'd i'll i'm i've if in into is isn't it it's its itself let's me more most mustn't my myself no nor not of off on once only or other ought our ours ourselves out over own same she should shouldn't so some such than that that's the their theirs them themselves then there there's these they they're this those through to too under until up very was wasn't we we're were weren't what what's when where which while who whom why will with won't would wouldn't you you'd you'll you're you've your yours yourself yourselves also just like get got make want need know think really thing things one way use using used can could would please thanks thank yes okay ok hi hello help tell give write show explain lot much many even still well good new now going go see say said also maybe something anything everything im dont`.split(/\s+/));
-
-export function tokenize(body) {
-  return (String(body).toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}][\p{L}\p{N}'_-]{2,}/gu) || [])
-    .map(token => token.replace(/^'+|'+$/g, ''))
-    .filter(token => token.length >= 3 && token.length <= 40 && !STOPWORDS.has(token) && !/^\d+$/.test(token));
-}
 
 function cosine(a, b) {
   let dot = 0;

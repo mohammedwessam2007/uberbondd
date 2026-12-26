@@ -8,6 +8,7 @@ import { plainProblem } from './phone-engine.mjs';
 import { addRequest, consentText } from './buyer-desk.mjs';
 import { badge, proofPage, reportNumbers, reportPage, requestPage } from './proof-pages.mjs';
 import { answerAgent } from './engine-mcp.mjs';
+import { shopRoute } from './plugin-shop.mjs';
 
 const SEEN = new Set(['open', 'play', 'try', 'ask']);
 export const filmFile = (engine, id) => path.join(engine.dir, 'films', `${id}.mp4`);
@@ -35,7 +36,8 @@ export function publicHandler(engine, { alert = () => {}, now = () => Date.now()
     const at = Math.floor(now() / 60_000); if (at !== minute) { minute = at; count = 0; }
     if ((count += 1) > perMinute) return text(429, 'Too many visits. Try again in a minute.');
     let url; try { url = new URL(request.url, 'http://phone'); } catch { return text(400, 'Bad address'); }
-    const read = async max => { let body = ''; for await (const chunk of request) { body += chunk; if (body.length > max) return null; } return body; };
+    const readRaw = async max => { const parts = []; let size = 0; for await (const chunk of request) { parts.push(Buffer.from(chunk)); size += chunk.length; if (size > max) return null; } return Buffer.concat(parts); };
+    const read = async max => { const raw = await readRaw(max); return raw && raw.toString('utf8'); };
     const get = ['GET', 'HEAD'].includes(request.method); const { senderName, contact, payLink } = engine.config;
     try {
       const proof = /^\/p\/([a-f0-9]{24})(\/|\/film\.mp4|\/seen)?$/.exec(url.pathname);
@@ -67,6 +69,7 @@ export function publicHandler(engine, { alert = () => {}, now = () => Date.now()
         const body = await read(20_000); if (body === null) return text(413, 'Too long');
         const answer = await answerAgent(engine, body, { visitor: true, key: /^Bearer (ube_[\w-]{20,60})$/.exec(request.headers.authorization ?? '')?.[1] ?? null, now: now() }); return answer ? send(200, JSON.stringify(answer), 'application/json') : send(202, '');
       }
+      if (await shopRoute(engine.dir, { method: request.method, url, headers: request.headers, readRaw, send, nonce, senderName, alert, now: now() })) return undefined;
       return text(404, 'Not found');
     } catch { return response.headersSent ? response.destroy() : text(500, 'Something went wrong'); }
   };

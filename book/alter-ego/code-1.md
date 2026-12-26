@@ -4,6 +4,21 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/alter-ego/cli.mjs`](../../src/alter-ego/cli.mjs)
+
+The commands of Alter Ego. This file has no door of its own.
+
+_81 lines · runs from a command_
+
+The commands. This file has no door of its own: it runs only behind `scripts/personal-civilization-private.mjs`, which checks that a person sits at the keyboard. Each command loads the whole encrypted state, changes it and saves it again.
+
+- `HELP` (line 13) = "capture "thought" remember a thought (voice transcript or text) commit "rule" --when "w1,w2" a calm-self rule…".
+- `ALTER_EGO_STATE` (line 20) is worked out when the module loads.
+- `class Refused` (line 21): The kind of error that becomes a plain sentence for you.
+- `runAlterEgo([…], { authorization, privateKey, file, print, model })` (line 26): Runs one command with the authorization that the protected door gave. Returns true when it worked. _Answers:_ PRIVATE_STATE_KEY_REQUIRED. _Uses:_ loadPrivateState, savePrivateState, H. _Touches:_ files (reads).
+- `words(line)` (line 80): Splits a typed line into words and keeps quoted words together.
+- Inner helpers: `fail`, `flag`.
+
 ## [`src/alter-ego/heartbeat.mjs`](../../src/alter-ego/heartbeat.mjs)
 
 Alter Ego heartbeat: capture -> private memory -> reflection -> morning.
@@ -46,14 +61,3 @@ Where the model is chosen and called. By default nothing leaves the machine: a s
 - `openRouterModel({ model, apiKey, fetchImpl, maxTokens })` (line 10): Builds a model object that posts the system and user text to openrouter.ai with a 1,200 token limit and asks for JSON. Throws on any non-success status. The key comes from the environment and defaults to a placeholder text for a sandbox that injects the real key. _Gives back:_ text, model, usage. _Reason codes and errors:_ model call failed: HTTP. _Touches:_ the network.
 - `offlineModel(state)` (line 32): A stand-in that answers without any network: it takes your three newest thoughts from the question, prints each as "Still on my mind", and adds "connects to" lines using search. It never proposes guesses. _Gives back:_ text, model, usage. _Uses:_ recall.
 - `pickModel(state, env)` (line 49): Uses the live model only when the environment says `ALTER_EGO_LIVE=1`; otherwise the offline stand-in. _Touches:_ settings (ALTER_EGO_LIVE, ALTER_EGO_MODEL).
-
-## [`scripts/alter-ego.mjs`](../../scripts/alter-ego.mjs)
-
-Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json.
-
-_91 lines · runs from a command · `npm run alter-ego`_
-
-The command line. Each command loads the whole encrypted state, changes it and saves it again. It makes its own founder authorization on each load and save, with no check that a person is present.
-
-- When run: accepts `--when`. _Answers:_ PRIVATE_STATE_KEY_REQUIRED. _Reason codes and errors:_ node:fs. _Uses:_ loadPrivateState, savePrivateState, founderAuthorization, H, pickModel. _Touches:_ files (reads); settings (ALTER_EGO_STATE_FILE).
-- Inner helpers: `die`, `flag`, `load`, `save`, `out`.

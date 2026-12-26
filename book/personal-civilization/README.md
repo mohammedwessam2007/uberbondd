@@ -42,21 +42,21 @@ Do not extend it. Feed it through Alter Ego, then connect only the parts that a 
 | [code-1.md](code-1.md) | every function explained: experience-compiler.mjs … life-decision-dimensions.mjs | 8.3k |
 | [code-2.md](code-2.md) | every function explained: life-knowledge-graph.mjs … personal-civilization-job-handler.mjs | 8.9k |
 | [code-3.md](code-3.md) | every function explained: personal-civilization-kernel.mjs … reachable-futures.mjs | 8.9k |
-| [code-4.md](code-4.md) | every function explained: relationship-opportunity-graph.mjs … personal-civilization-private.mjs | 3.0k |
+| [code-4.md](code-4.md) | every function explained: relationship-opportunity-graph.mjs … personal-civilization-private.mjs | 3.1k |
 | [tests-1.md](tests-1.md) | what the tests promise | 6.1k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 200 |
 
-Of 234 functions and constants, 234 are explained in words.
+Of 235 functions and constants, 235 are explained in words.
 
 ## Connections
 
-- **Builds on:** [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md), [Server core, shared utilities and test harness](../core-platform/README.md).
+- **Builds on:** [Sovereign Option and Outcome Forecast Engine](../forecast-engine/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Sovereign Cognitive Continuum](../sovereign-continuum/README.md), [Alter Ego (your Jarvis)](../alter-ego/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [UberMind Living and Noetic](../noetic-living/README.md).
 - **Used by:** [Sovereign Cognitive Continuum](../sovereign-continuum/README.md), [UberMind Living and Noetic](../noetic-living/README.md), [Agent mesh and autonomy loop](../agent-mesh/README.md), [Alter Ego (your Jarvis)](../alter-ego/README.md), [Brain, Total Brain and Master Memory](../brain-memory/README.md), [Founder 890 moonshots](../moonshot-890/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Reasoning architecture and evaluation](../reasoning-lab/README.md).
 
 ## Handles
 
-- **Commands:** `npm run life:doctor`.
+- **Commands:** `npm run alter-ego`, `npm run life:doctor`, `npm run thought-ocean`.
 - **Settings it reads:** `UBERBOND_PRIVATE_LIFE_STORE`.
 
 ## Every code file in one line

@@ -1,0 +1,14 @@
+{
+  "name": "@uberbond/leak-auditor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks a list of websites for broken call buttons, forms and booking links.",
+  "main": "index.mjs",
+  "bin": {
+    "leak-auditor": "index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

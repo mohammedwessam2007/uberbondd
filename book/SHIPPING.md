@@ -8,7 +8,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 |---|---|---|---|
 | [Phone engine: finds buyers while the phone is in your pocket](#phone-engine-finds-buyers-while-the-phone-is-in-your-pocket) | now | `n4` Prepare the full checklist and a sample draft for that contract from its real documents. | `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 publi… |
 | [Proof-first website defect reports](#proof-first-website-defect-reports) | now | `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep t… | `m4` Say yes to a read-only check of 40 public business sites, robots rules respected. |
-| [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a0` Decide one privacy rule. A test says that only one command, which needs you present, may… |
+| [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a2` Choose the channel: the Muse app on your phone (most of it exists), Telegram (simplest to… |
 | [NEU205 One: offline neurology tutor](#neu205-one-offline-neurology-tutor) | next | `n3` Run the Python and Java checks in one place and record what passes without private files. | `n2` Tell me your next neuro exam date. Under 8 weeks moves this to NOW. |
 | [Shared brain: one memory for all assistants](#shared-brain-one-memory-for-all-assistants) | now | `b4` Add both exports, check that the secret remover worked, and write the first goal and next steps. | `b2` Say yes to one new private GitHub repository for the folder. It is free. Every assistant… |
 | [MedSnap on the OnePlus 15](#medsnap-on-the-oneplus-15) | next | nothing until his step | `s1` Install 1.2.7 from Drive, tap "Check this phone" in Settings and paste the report here. |
@@ -79,19 +79,19 @@ Chapters: [inquiry-audit-product](inquiry-audit-product/README.md), [outreach](o
 
 **Today:** The offline core works: capture, encrypted memory, reflection, morning message, commitments. The JARVIS-style page exists. It has no phone channel and has never held real data.
 
-- [ ] `a0` Decide one privacy rule. A test says that only one command, which needs you present, may open your private life store. Alter Ego opens it too, and a daily morning message would open it while you are away. Allow Alter Ego on your own machine, or keep the rule and start it by hand. **Mohamed, about 2 min.** Needs a yes for: changing a privacy guard.
+- [x] `a0` Keep the privacy rule: only one command, which needs you at the keyboard, opens your private life store. Alter Ego now starts through that command. Done 2026-12-26: tests/alter-ego.test.mjs; tests/reachability-ratchet.test.mjs.
 - [ ] `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you.
 - [ ] `a2` Choose the channel: the Muse app on your phone (most of it exists), Telegram (simplest to build), WhatsApp or Claude. **Mohamed, about 1 min.**
 - [ ] `a3` Build the channel for one person only: brief out, voice or text in, yes/no buttons. After a2.
 - [ ] `a4` Create the bot and enter its token in the host settings, never in chat. **Mohamed, about 10 min.** After a3.
 - [ ] `a5` Choose what it may learn from: founder docs, chat exports, notes, voice notes. **Mohamed, about 3 min.**
 - [ ] `a6` Import the allowed sources into the encrypted store and draft "you as I understand you" for correction. After a5.
-- [ ] `a7` Choose where it runs every morning. Free options first. After a0, a3.
+- [ ] `a7` Choose how the morning message is made without opening the private store while you are away: you type one command each morning, or a small copy that you approve goes to your phone. After a0, a3.
 - [ ] `a8` Run it for 14 days and record each brief sent and answered. After a0, a4, a6, a7.
 
 **Stop rule:** Stop adding features if you ignore 5 briefs in a row; ask why first.
 
-**Where the code is:** [`alter-ego`](../alter-ego), [`src/alter-ego`](../src/alter-ego), [`scripts/alter-ego.mjs`](../scripts/alter-ego.mjs). **Evidence:** [`README.md`](../alter-ego/README.md), [`RECOVERY_AND_PLAN.md`](../alter-ego/RECOVERY_AND_PLAN.md). **Check:** `node --test tests/alter-ego.test.mjs`.
+**Where the code is:** [`alter-ego`](../alter-ego), [`src/alter-ego`](../src/alter-ego), [`scripts/personal-civilization-private.mjs`](../scripts/personal-civilization-private.mjs). **Evidence:** [`README.md`](../alter-ego/README.md), [`RECOVERY_AND_PLAN.md`](../alter-ego/RECOVERY_AND_PLAN.md). **Check:** `node --test tests/alter-ego.test.mjs`.
 
 Chapters: [alter-ego](alter-ego/README.md), [personal-civilization](personal-civilization/README.md), [sovereign-continuum](sovereign-continuum/README.md), [command-center](command-center/README.md), [uber-socket](uber-socket/README.md).
 

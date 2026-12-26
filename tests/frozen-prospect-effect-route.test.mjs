@@ -1,10 +1,14 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Store } from '../src/store.mjs';
 import { powerhouseRecord, POWERHOUSE_SLOTS, POWERHOUSE_ARTIFACT_REF } from './fixtures/outreach/powerhouse.fixture.mjs';
+// The provider rules in the evidence were read on 3 October 2026 and count for 30
+// days. The test runs inside that time. Real sending stays blocked until a person
+// reads the rules again.
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-10-10T12:00:00Z') });
 const token = 'frozen-effect-http-test-admin-0000000000000';
 let handler, dir, request;
 test.before(async () => {

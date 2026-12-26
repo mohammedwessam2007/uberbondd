@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (1011 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1013 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -546,6 +546,7 @@ Alphabetical lookup: exported name → defining module (1011 entries). Use it to
 | `OPENROUTER_MARKET_CATALOG_VERSION` | const | [`src/openrouter-market-catalog.mjs`](../../../src/openrouter-market-catalog.mjs) | Infinite Opus and Frontier-Max |
 | `OPENROUTER_MODELS_ENDPOINT` | const | [`src/openrouter-market-catalog.mjs`](../../../src/openrouter-market-catalog.mjs) | Infinite Opus and Frontier-Max |
 | `openRouterModel` | function | [`src/alter-ego/model.mjs`](../../../src/alter-ego/model.mjs) | Alter Ego (your Jarvis) |
+| `openShop` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `openSmtpAccountCredential` | function | [`src/uberfleet.mjs`](../../../src/uberfleet.mjs) | DNS, domains and fleet |
 | `openTenderQuery` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `openTokens` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
@@ -731,6 +732,7 @@ Alphabetical lookup: exported name → defining module (1011 entries). Use it to
 | `PAYPAL_SANDBOX_ADAPTER_VERSION` | const | [`src/paypal-sandbox-adapter.mjs`](../../../src/paypal-sandbox-adapter.mjs) | Revenue and payments (umbrella) |
 | `PAYPAL_SANDBOX_API` | const | [`src/paypal-payment-truth-core.mjs`](../../../src/paypal-payment-truth-core.mjs) | Revenue and payments (umbrella) |
 | `PAYPAL_SANDBOX_API` | const | [`src/paypal-sandbox-adapter.mjs`](../../../src/paypal-sandbox-adapter.mjs) | Revenue and payments (umbrella) |
+| `paypalLink` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `pdfToText` | function | [`src/ubermind-personal-library.mjs`](../../../src/ubermind-personal-library.mjs) | UberMind |
 | `PEER_SCHEMA` | const | [`src/chat-peer-envelope.mjs`](../../../src/chat-peer-envelope.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `PENDING_RELAY_RECONCILIATION_POLICY_VERSION` | const | [`src/pending-relay-reconciliation.mjs`](../../../src/pending-relay-reconciliation.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |

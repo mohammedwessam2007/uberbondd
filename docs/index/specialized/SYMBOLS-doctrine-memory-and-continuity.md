@@ -257,7 +257,7 @@ Deterministic zero-inference selector compiling pointers to strategic evidence s
 
 - **Functions (21):** `parseAtlas(text)` · `parseCardIndex(v7)` · `parseIdeas(v7)` · `parseGreene(text)` · `parseEditions(text, file)` · `parseResearch(text)` · `locateFounderPassages(v7, cards)` · `readExtensions(read)` · `buildVault({ read, inventory, builtAt, personal = [] })` · `validateVault({ model, files, inventory, readPack, readOut })` · `retrieve(router, query, { cards = 6, ideas = 4, greene =…)` · `buildBrainData(model, { read = null, passageChars = [160, 340]…)` · `libraryWorks(model, read)` · `chunkPassages(text, firstLine, [min, max] = [220, 460])` · `sha256(data)` · `slice(text, a, b)` · `originalBlock(file, a, b, text)` · `cardName(c)` · `ideaName(i)` · `greeneName(g)` · `editionName(e)`
 - **Constants and re-exports (12):** `UBERMIND_VAULT_VERSION` · `OMEGA_GROUPS` · `EVIDENCE_LEVELS` · `SOURCE` · `THINKERS` · `CARD_EDITIONS` · `THINKER_EDITIONS` · `INDEX_ONLY_EDITIONS` · `CARD_TRIGGERS` · `OMEGA46_TRIGGERS` · `TENSIONS` · `BRAIN_REGIONS`
-- **Imports (3):** [`thought-ocean`](../../../src/thought-ocean.mjs), [`ubermind-eq`](../../../src/ubermind-eq.mjs), [`ubermind-executor`](../../../src/ubermind-executor.mjs)
+- **Imports (3):** [`chat-export-parsers`](../../../src/chat-export-parsers.mjs), [`ubermind-eq`](../../../src/ubermind-eq.mjs), [`ubermind-executor`](../../../src/ubermind-executor.mjs)
 - **Imported by (4):** [`ubermind-hook`](../../../scripts/ubermind-hook.mjs), [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`ubermind-mcp-server`](../../../scripts/ubermind-mcp-server.mjs), [`ubermind-vault`](../../../scripts/ubermind-vault.mjs)
 - **Tests (1):** [`ubermind-vault`](../../../tests/ubermind-vault.test.mjs)
 

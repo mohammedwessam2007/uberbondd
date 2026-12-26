@@ -1,0 +1,14 @@
+{
+  "name": "@uberbond/orphan-sniper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds plugins with many users and nobody who looks after them.",
+  "main": "index.mjs",
+  "bin": {
+    "orphan-sniper": "index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -106,6 +106,17 @@ export function visibleText(html) {
   return clip(decodeEntities(stripInvisible(html).replace(/<[^>]+>/g, ' ')), 2_000_000);
 }
 
+/**
+ * Links that look wrong and still work on a phone: numbers written with letters
+ * (1-800-FLOWERS), one digit too many after a toll-free number, and the short
+ * service numbers such as 911.
+ */
+function dialsAnyway(raw) {
+  const text = String(raw ?? '').trim(); if (/^[2-9]11$|^988$/.test(text)) return true; const plain = text.replace(/[^\da-z]/gi, '').replace(/^1(?=\d{3})/, '');
+  if (/^\d{3}[\da-z]{7}$/i.test(plain) && /[a-z]/i.test(plain) && /^\d{3}\d*[a-z]+\d*$/i.test(plain)) return true;
+  return /^8(?:00|33|44|55|66|77|88)[\da-z]{7,9}$/i.test(plain);
+}
+
 /** Ten-digit NANP key, or a structured reason the value is not one. */
 export function normalizeTelHref(href) {
   let raw = String(href ?? '').trim().replace(/^tel:/i, '').replace(/^\/\//, '');
@@ -237,10 +248,16 @@ export function extractInquirySurface({ url, html, fetchedAt = null, status = nu
   const sourceSha256 = sha256(source);
   const telLinks = [];
   const mailtoLinks = [];
-  for (const match of source.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
+  // Links inside a script are text that a program still has to fill in.
+  const markup = source.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');
+  for (const match of markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
     const attributes = parseAttributes(match[1]);
     const href = String(attributes.href ?? '').trim();
     const anchorText = clip(visibleText(match[2]) || attributes['aria-label'] || attributes.title || '', 160);
+    // A link with nothing inside cannot be seen or tapped, so nobody is harmed by it.
+    if (!anchorText && !/<\w/.test(match[2])) continue;
+    // A template that a program fills in later, such as tel:{{phone}}.
+    if (/\{\{|\$\{|<|\[|%5B|'/i.test(href)) continue;
     if (/^tel:/i.test(href)) telLinks.push({ href: clip(href, 120), anchorText, normalized: normalizeTelHref(href), textPhones: phonesInText(anchorText).map(phone => phone.key) });
     else if (/^mailto:/i.test(href)) mailtoLinks.push({ href: clip(href, 160), anchorText });
   }
@@ -382,7 +399,7 @@ export function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runti
   }
 
   // 2. Malformed tap-to-call targets (letters, missing digits).
-  const malformed = usable.flatMap(page => page.telLinks.filter(link => !link.normalized.ok && link.normalized.reason !== 'NON_NANP_NOT_ANALYZED').map(link => ({ page, link })));
+  const malformed = usable.flatMap(page => page.telLinks.filter(link => !link.normalized.ok && link.normalized.reason !== 'NON_NANP_NOT_ANALYZED' && !dialsAnyway(link.normalized.raw)).map(link => ({ page, link })));
   if (malformed.length) {
     findings.push(finding({
       code: 'TEL_LINK_MALFORMED', findingClass: 'MALFORMATION', severity: 5, confidence: 0.95,

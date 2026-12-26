@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (748 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (752 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -58,7 +58,8 @@ Alphabetical lookup: exported name → defining module (748 entries). Use it to 
 | `timeTelescope` | function | [`src/reachable-futures.mjs`](../../../src/reachable-futures.mjs) | Personal Civilization Engine |
 | `titleTokens` | function | [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs) | Money hunts and hindcasts |
 | `tokenize` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
-| `tokenize` | function | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
+| `tokenize` | function | [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) | UberMind Living and Noetic |
+| `tokenize` | re-export | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
 | `toks` | function | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
 | `toLegacyBusinessEffectLedger` | function | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
 | `toMillis` | function | [`src/quant-data-vault.mjs`](../../../src/quant-data-vault.mjs) | Quant research lab |
@@ -618,6 +619,7 @@ Alphabetical lookup: exported name → defining module (748 entries). Use it to 
 | `verifyOutreachApproval` | function | [`src/outreach-governance.mjs`](../../../src/outreach-governance.mjs) | Outreach (umbrella) |
 | `verifyOutreachRouteEvidence` | function | [`src/outreach-governance.mjs`](../../../src/outreach-governance.mjs) | Outreach (umbrella) |
 | `verifyOwnedTarget` | function | [`src/owned-target-security-verifier.mjs`](../../../src/owned-target-security-verifier.mjs) | Skills, plugins and Task Observer |
+| `verifyPaddle` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `verifyPaperChain` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
 | `verifyPhoenixCapsule` | function | [`src/phoenix-continuity-capsule.mjs`](../../../src/phoenix-continuity-capsule.mjs) | PHOENIX |
 | `verifyPostalWebhookSignature` | function | [`src/omnia-v9/integrations/providers/postal-webhook-evidence.mjs`](../../../src/omnia-v9/integrations/providers/postal-webhook-evidence.mjs) | OMNIA |
@@ -723,6 +725,7 @@ Alphabetical lookup: exported name → defining module (748 entries). Use it to 
 | `WINNR_WEBHOOK_EVENTS` | const | [`src/uberwinnr-adapter.mjs`](../../../src/uberwinnr-adapter.mjs) | Winnr |
 | `witnessedMailLookup` | function | [`actors/definitive-email-verifier/src/dns.mjs`](../../../actors/definitive-email-verifier/src/dns.mjs) | DNS, domains and fleet |
 | `witnessRuntimeTelLinks` | function | [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs) | Inquiry-path audits and verified defects |
+| `words` | function | [`src/alter-ego/cli.mjs`](../../../src/alter-ego/cli.mjs) | Alter Ego (your Jarvis) |
 | `words` | function | [`src/uber-socket-shared-content-fabric.mjs`](../../../src/uber-socket-shared-content-fabric.mjs) | Uber Socket |
 | `words` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `WORK_AREA` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
@@ -737,6 +740,7 @@ Alphabetical lookup: exported name → defining module (748 entries). Use it to 
 | `WORMHOLE_EVIDENCE_CLASSES` | const | [`src/timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
 | `WORMHOLE_MECHANISM_CLASSES` | const | [`src/timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
 | `WRITABLE` | const | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
+| `writeBoot` | function | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `writeMeasuredCorpusBatch` | function | [`src/capability-genome-harvest.mjs`](../../../src/capability-genome-harvest.mjs) | Capability Genome |
 | `writeNeuralHarvestBatch` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `writeNeuralHarvestState` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |

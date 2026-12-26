@@ -28,15 +28,15 @@ Repair the points above first (step m11 of the money line). After that it needs 
 
 ## What is in this chapter
 
-178 files: 51 code, 55 tests, 41 papers, 27 settings and data, 4 frozen history. Of 40 modules, 25 run in the server or worker, 5 run from a command and 10 are not started by anything yet.
+181 files: 53 code, 55 tests, 41 papers, 28 settings and data, 4 frozen history. Of 40 modules, 25 run in the server or worker, 5 run from a command and 10 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.8k |
-| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-bundle.mjs | 8.5k |
+| [code-1.md](code-1.md) | every function explained: consent-bridge-letter.mjs … outreach-100k-runtime-bundle.mjs | 8.6k |
 | [code-2.md](code-2.md) | every function explained: outreach-100k-runtime-control.mjs … outreach-upgrades.mjs | 8.9k |
-| [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outreach-drift-doctor.mjs | 9.0k |
-| [code-4.md](code-4.md) | every function explained: outreach-launch-doctor.mjs … 20261005_preserve_owner_footer_authorization.sql | 1.4k |
+| [code-3.md](code-3.md) | every function explained: outreach-workbench.mjs … outbound-safety-smoke.mjs | 9.0k |
+| [code-4.md](code-4.md) | every function explained: outreach-drift-doctor.mjs … 20261005_preserve_owner_footer_authorization.sql | 1.5k |
 | [tests-1.md](tests-1.md) | what the tests promise: consent-bridge-letter.test.mjs … ubertruth-outreach.test.mjs | 9.0k |
 | [tests-2.md](tests-2.md) | what the tests promise: volume-quota.test.mjs … volume-quota.test.mjs | 300 |
 | [papers-1.md](papers-1.md) | the documents | 2.6k |
@@ -53,7 +53,7 @@ Of 265 functions and constants, 265 are explained in words.
 ## Handles
 
 - **Commands:** `npm run outreach:drift-doctor`, `npm run outreach:free-first:doctor`, `npm run outreach:launch-facts`, `npm run outreach:reachability-audit`, `npm run probes:outbound`, `npm run smoke:outbound`.
-- **Settings it reads:** `OUTREACH_100K_BUNDLE_PATH`, `OUTREACH_100K_CANDIDATES_PATH`, `OUTREACH_100K_CORPUS_PATH`, `OUTREACH_100K_EVIDENCE_PATH`.
+- **Settings it reads:** `OUTREACH_100K_BUNDLE_PATH`, `OUTREACH_100K_CANDIDATES_PATH`, `OUTREACH_100K_CORPUS_PATH`, `OUTREACH_100K_EVIDENCE_PATH`, `SENDER_NAME`.
 - **Tables it touches:** `accounts`, `auditLog`, `campaigns`, `leads`, `messages`, `orders`, `outboundEvents`, `outboundReservations`, `prospects`, `replies`, `senderHealth`, `socialTasks` and 1 more.
 - **Outside services in its code:** `accounts.google.com`, `gmail.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`.
 
@@ -70,6 +70,7 @@ Of 265 functions and constants, 265 are explained in words.
 - **frozen-prospect-effect.mjs** (code-1): Validates and durably prepares a frozen prospect effect under advisory lock; never signs authority, queues jobs or calls providers.
 - ● **gmail.mjs** (code-1): Gmail OAuth, token sealing, profile, sendEmail with optional caller Message-ID and injectable fetch, list and parse messages.
 - ● **governed-outreach-dispatch.mjs** (code-1): Dispatches outreach only through the outreach launch gate.
+- **index.mjs** (code-1): Up to ten messages a day from a list, one by one, ready in your email app.
 - ● **outbound-operator-summary.mjs** (code-1): Read-only deterministic summary of outbound reservations, sender health, audit log, campaigns and settings for a human operator.
 - ● **outbound-send-authorization.mjs** (code-1): Fail-closed pre-send authorization for SMTP fleet dispatch per exact message and sender slot, with canonical recipient keys for suppression and an emergency stop.
 - ● **outreach-100k-artifact-preparer.mjs** (code-1): Prepares 100K outreach artifacts by calling the packet compiler, corpus materializer and runtime bundle.
@@ -92,6 +93,7 @@ Of 265 functions and constants, 265 are explained in words.
 - **outreach-upgrades.mjs** (code-2): Local planning helpers for campaign send controls, deliverability preflight, provider integration spec and portable campaign export, comparing with Instantly options.
 - **outreach-workbench.mjs** (code-3): Single-user provider-neutral workbench handling sequences, previews, send windows, variant and revenue-weighted analytics, inbox threads and reply drafts; never sends.
 - ○ **outreach-zero-barrier-fabric.mjs** (code-3): Compiles zero-barrier outreach readiness combining 100K launch contract, mail capacity exchange, swarm edge fabric, universal transport and zero-cost registry.
+- **outreach.mjs** (code-3): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source c555263e7876afd1a8bbe4f292f73d19.
 - ● **pipeline.mjs** (code-3): Main outbound Pipeline class: crawl, audit rules, dossier, copy, contacts, Gmail send with send-safety, deliverability guard, consequence gate and optional V9 admission.
 - ● **prospect-effect-package.mjs** (code-3): Assembles all facts into an immutable effect digest for a verified prospect, refusing placeholders; stops at READY_FOR_AUTHORIZATION.
 - ● **prospect-message-tournament.mjs** (code-3): Generates V5 cold-email candidates from grounded evidence slots, applies hard critics and selects a recomputable winner; sends nothing.
@@ -105,7 +107,7 @@ Of 265 functions and constants, 265 are explained in words.
 - ○ **free-first-outreach-doctor.mjs** (code-3): Read-only doctor separating ~75,100 monthly policy transport capacity across sixteen providers from zero live sendable, listing smallest owner actions.
 - ○ **outbound-probes.mjs** (code-3): Probes send safety functions: send eligibility, contact eligibility and delivery signal classification against a store.
 - ○ **outbound-safety-smoke.mjs** (code-3): Smoke test with embedded Postgres exercising pipeline outbound safety behavior.
-- ○ **outreach-drift-doctor.mjs** (code-3): Prints outreach drift report and exits non-zero on drift.
+- ○ **outreach-drift-doctor.mjs** (code-4): Prints outreach drift report and exits non-zero on drift.
 - ○ **outreach-launch-doctor.mjs** (code-4): Doctor evaluating outreach launch gate with synthetic genome and domain state, then governed outreach dispatch.
 - ○ **outreach-launch-facts.mjs** (code-4): Initializes or compiles a private launch facts file (incl. postal address) outside repo, reporting what is missing.
 - ○ **outreach-reachability-audit.mjs** (code-4): Forensic gap compiler classifying outreach/lead-gen modules by real static import callers.

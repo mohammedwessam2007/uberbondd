@@ -10,13 +10,13 @@ You have built many parts that never speak to you. Alter Ego is the one that doe
 
 ## How it works
 
-`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
+`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `src/alter-ego/cli.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
 
 ## What is true today
 
 The core works offline and is tested. It holds no real data, it cannot reach your phone, and it has never sent a real morning message.
 
-One test fails because of it, on purpose. `tests/reachability-ratchet.test.mjs` lets only one command open your private life store, and Alter Ego is a second one. The rule protects you, so no assistant should switch it off without your decision.
+Your private life store has one door, and it opens only when a person sits at the keyboard and types a sentence. Since 26 December 2026 Alter Ego goes through that same door: `npm run alter-ego`. A program that runs alone is refused, even with the key. So a message that arrives by itself each morning needs another plan, see step `a7`.
 
 ## What is left
 
@@ -30,41 +30,42 @@ One message channel and two weeks of real use. Before building a channel, try [M
 
 **Today:** The offline core works: capture, encrypted memory, reflection, morning message, commitments. The JARVIS-style page exists. It has no phone channel and has never held real data.
 
-- [ ] `a0` Decide one privacy rule. A test says that only one command, which needs you present, may open your private life store. Alter Ego opens it too, and a daily morning message would open it while you are away. Allow Alter Ego on your own machine, or keep the rule and start it by hand. **Mohamed, about 2 min.** Needs a yes for: changing a privacy guard.
+- [x] `a0` Keep the privacy rule: only one command, which needs you at the keyboard, opens your private life store. Alter Ego now starts through that command. Done 2026-12-26: tests/alter-ego.test.mjs; tests/reachability-ratchet.test.mjs.
 - [ ] `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you.
 - [ ] `a2` Choose the channel: the Muse app on your phone (most of it exists), Telegram (simplest to build), WhatsApp or Claude. **Mohamed, about 1 min.**
 - [ ] `a3` Build the channel for one person only: brief out, voice or text in, yes/no buttons. After a2.
 - [ ] `a4` Create the bot and enter its token in the host settings, never in chat. **Mohamed, about 10 min.** After a3.
 - [ ] `a5` Choose what it may learn from: founder docs, chat exports, notes, voice notes. **Mohamed, about 3 min.**
 - [ ] `a6` Import the allowed sources into the encrypted store and draft "you as I understand you" for correction. After a5.
-- [ ] `a7` Choose where it runs every morning. Free options first. After a0, a3.
+- [ ] `a7` Choose how the morning message is made without opening the private store while you are away: you type one command each morning, or a small copy that you approve goes to your phone. After a0, a3.
 - [ ] `a8` Run it for 14 days and record each brief sent and answered. After a0, a4, a6, a7.
 
 **Stop rule:** Stop adding features if you ignore 5 briefs in a row; ask why first.
 
-**Where the code is:** [`alter-ego`](../../alter-ego), [`src/alter-ego`](../../src/alter-ego), [`scripts/alter-ego.mjs`](../../scripts/alter-ego.mjs). **Evidence:** [`README.md`](../../alter-ego/README.md), [`RECOVERY_AND_PLAN.md`](../../alter-ego/RECOVERY_AND_PLAN.md). **Check:** `node --test tests/alter-ego.test.mjs`.
+**Where the code is:** [`alter-ego`](../../alter-ego), [`src/alter-ego`](../../src/alter-ego), [`scripts/personal-civilization-private.mjs`](../../scripts/personal-civilization-private.mjs). **Evidence:** [`README.md`](../../alter-ego/README.md), [`RECOVERY_AND_PLAN.md`](../../alter-ego/RECOVERY_AND_PLAN.md). **Check:** `node --test tests/alter-ego.test.mjs`.
 
 ## What is in this chapter
 
-12 files: 3 code, 1 tests, 6 papers, 2 settings and data. Of 2 modules, 0 run in the server or worker, 2 run from a command and 0 are not started by anything yet.
+12 files: 3 code, 1 tests, 6 papers, 2 settings and data. Of 3 modules, 0 run in the server or worker, 3 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.1k |
-| [code-1.md](code-1.md) | every function explained | 1.8k |
-| [tests-1.md](tests-1.md) | what the tests promise | 200 |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 2.2k |
+| [code-1.md](code-1.md) | every function explained | 1.9k |
+| [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 24 functions and constants, 24 are explained in words.
+Of 29 functions and constants, 29 are explained in words.
 
 ## Connections
 
 - **Builds on:** [Personal Civilization Engine](../personal-civilization/README.md).
+- **Used by:** [Personal Civilization Engine](../personal-civilization/README.md).
 
 ## Handles
 
-- **Commands:** `npm run alter-ego`, `npm run test:alter-ego`.
+- **Commands:** `npm run test:alter-ego`.
 - **Settings it reads:** `ALTER_EGO_MODEL`, `ALTER_EGO_STATE_FILE`, `OPENROUTER_API_KEY`.
 - **Outside services in its code:** `openrouter.ai`.
 
@@ -72,6 +73,6 @@ Of 24 functions and constants, 24 are explained in words.
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
+- ○ **cli.mjs** (code-1): The commands of Alter Ego. This file has no door of its own.
 - ○ **heartbeat.mjs** (code-1): Alter Ego heartbeat: capture -> private memory -> reflection -> morning.
 - ○ **model.mjs** (code-1): Model adapters for the alter ego. Jobs, not models: the model id is config.
-- ○ **alter-ego.mjs** (code-1): Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json.

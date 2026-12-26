@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,6 +28,10 @@ import {
   normalizeDiscoveryArtifact,
   planIncrementalDiscovery
 } from '../src/capability-genome-discovery.mjs';
+
+// The evidence in these examples has a date and becomes too old on purpose.
+// So the test runs on the day of the examples, not on today's date.
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-08-31T12:00:00Z') });
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const read = relative => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));

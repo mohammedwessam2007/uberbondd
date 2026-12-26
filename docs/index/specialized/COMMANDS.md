@@ -8,7 +8,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**263 commands** in 52 groups.
+**264 commands** in 52 groups.
 
 ## (single-word commands)
 
@@ -32,7 +32,8 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run readiness` | [`scripts/system-readiness.mjs`](../../../scripts/system-readiness.mjs) | Script producing artifacts/system-readiness.json from measured facts with proof levels 0-7. | Readiness, reachability and coverage audits |
 | `npm run wallbreaker` | [`scripts/wallbreaker-plan.mjs`](../../../scripts/wallbreaker-plan.mjs) | Reads a problem JSON from file or stdin and runs planWallbreakerCycle | Wallbreaker |
 | `npm run postinstall` | `PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js instal…` | PLAYWRIGHT_BROWSERS_PATH=0 node node_modules/playwright/cli.js install chromium |  |
-| `npm run alter-ego` | [`scripts/alter-ego.mjs`](../../../scripts/alter-ego.mjs) | Alter Ego CLI. State is AES-256-GCM encrypted at ~/.uberbond-private/alter-ego-state.json | Alter Ego (your Jarvis) |
+| `npm run alter-ego` | [`scripts/personal-civilization-private.mjs`](../../../scripts/personal-civilization-private.mjs) | Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive sessio… | Personal Civilization Engine |
+| `npm run thought-ocean` | [`scripts/personal-civilization-private.mjs`](../../../scripts/personal-civilization-private.mjs) | Private reality cycle runtime: founder presence check, compile/close private reality cycles, decision loop and N-of-1 experiments, interactive sessio… | Personal Civilization Engine |
 
 ## absence
 
@@ -373,7 +374,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | Command | Runs | What it does | Project |
 |---|---|---|---|
 | `npm run phone:engine` | [`scripts/phone-engine.mjs`](../../../scripts/phone-engine.mjs) | Runs the phone engine. On the phone this is one file: `node engine.mjs start`. | Phone engine |
-| `npm run phone:build` | [`scripts/build-phone-engine.mjs`](../../../scripts/build-phone-engine.mjs) | Packs the phone engine into one file that needs only Node. | Phone engine |
+| `npm run phone:build` | [`scripts/build-phone-engine.mjs`](../../../scripts/build-phone-engine.mjs) | Packs the phone engine into one file that needs only Node, and each of the | Phone engine |
 
 ## probes
 
@@ -500,7 +501,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run test:infinite-opus:ghost-runtime` | [`tests/native-runtime-decision-franchise.test.mjs`](../../../tests/native-runtime-decision-franchise.test.mjs) | Tests infinite-opus-native-runtime, semantic-closure-kernel (4 tests — e.g. "native runtime closes franchise task before any model and records E3 pro… | Cognition ledger and economics |
 | `npm run test:open-router:canon` | [`tests/open-router-canon-doctor.test.mjs`](../../../tests/open-router-canon-doctor.test.mjs) | Tests open-router-canon-doctor (2 tests — e.g. "Open Router vault is current, complete and source-bound") | Infinite Opus and Frontier-Max |
 | `npm run test:infinite-opus:equivalence` | [`tests/achieved-opus-equivalence-island.test.mjs`](../../../tests/achieved-opus-equivalence-island.test.mjs) | Tests achieved-opus-equivalence-island (4 tests — e.g. "exact source-grounded workload achieves zero-model-cost equality on every admitted leaf") | Infinite Opus and Frontier-Max |
-| `npm run test:alter-ego` | [`tests/alter-ego.test.mjs`](../../../tests/alter-ego.test.mjs) | 11 tests — e.g. "capture stores the exact words and dedupes" | Alter Ego (your Jarvis) |
+| `npm run test:alter-ego` | [`tests/alter-ego.test.mjs`](../../../tests/alter-ego.test.mjs) | Tests personal-civilization-private (12 tests — e.g. "capture stores the exact words and dedupes") | Personal Civilization Engine |
 
 ## ubercel
 

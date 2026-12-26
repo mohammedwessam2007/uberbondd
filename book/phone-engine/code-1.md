@@ -4,6 +4,24 @@
 
 What every function takes, gives back, refuses, uses and touches, read from the source. [Back to the chapter](README.md).
 
+## [`src/chrome-radar.mjs`](../../src/chrome-radar.mjs)
+
+Finds Chrome extensions that many people use and nobody looks after.
+
+_53 lines · runs from a command · tested by chrome-radar.test.mjs_
+
+Finds Chrome extensions with many users and nobody who looks after them. It opens only the pages that the shop allows for programs, so it never reads reviews.
+
+- `SEEDS` (line 11) The first pages.
+- `allowed(path)` (line 13): Says if a page may be opened.
+- `readCards(html)` (line 18): All extensions that a page shows.
+- `readDetail(html, id, now)` (line 20): The facts, the owner and the related extensions of one page. _Gives back:_ updated, days, owner, company, trader, email, website, page, related.
+- `isTarget(item, { least, most, days })` (line 26): 15,000 to 300,000 users, a year without an update and no large company. _Uses:_ isLargeOwner.
+- `crawl({ state, budget, jobs, pauseMs, fetchImpl, now, least, most, save, stopped })` (line 28): Walks from page to page, the most useful first, and stops when the shop says no. _Gives back:_ state, refused, targets. _Reason codes and errors:_ This page is not allowed. _Touches:_ the network.
+- `asPlugin(item)` (line 44): The same record as for the other two shops.
+- `scanChrome({ file, budget, wholeWalk, now, ...rest })` (line 46): A small part of the walk, with its place kept in a file. _Gives back:_ orphans, read, done, refused. _Touches:_ files (writes).
+- Inner helpers: `blocks`, `time`, `clean`, `card`.
+
 ## [`src/dataset-export.mjs`](../../src/dataset-export.mjs)
 
 Turns the public contract data into files that a data buyer can test: who won.
@@ -20,15 +38,37 @@ Writes the contract data as files for a data buyer.
 
 ## [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs)
 
-Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 67048c23da7cd02b5c1b3b1d5be2c72d.
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53.
 
-_3810 lines_
+_4360 lines_
 
 The whole engine packed into one file for the phone. Built from the files above; do not edit it.
 
-- When run: accepts `--headless`, `--remote-debugging-port`, `--user-data-dir`, `--no-first-run`, `--no-default-browser-check`, `--disable-gpu`, `--mute-audio`, `--disable-extensions`, `--disable-background-networking`, `--disable-dev-shm-usage` (+11 more). _Answers:_ ASSERTABLE_DEFECT_OBSERVED, NOT_OBSERVABLE_FROM_STATIC_HTML, ROBOTS_UNAVAILABLE, COMPLETED, NOT_OBSERVED, ZERO_EFFECT, EFFECT_OCCURRED (+42 more). _Reason codes and errors:_ overpass-fetcher-required, overpass-retries-exhausted, aria-required, verified_finding_charge_reservations, node:http, guarantee-required-description-lot, duration-period-value-lot (+35 more). _Touches:_ the network; files (writes); another program; settings (UBERBOND_BROWSER, PATH, HTTPS_PROXY, UBERBOND_ENGINE_DIR).
-- `class extends` (line 1578): Not a function. It is the error class for a refused website read, as the packing tool writes it.
-- Inner helpers: `__esm`, `__init`, `__export`, `v4ToInt`, `inCidr`, `isPrivateIp`, `assertPublicUrl`, `findBrowser`, `openBrowser`, `measure`, `pointAt`, `visitAsPhone`, `cardPicture`, `ffmpeg`, `frameList`, `filmProblem` (+212 more).
+- When run: accepts `--headless`, `--remote-debugging-port`, `--user-data-dir`, `--no-first-run`, `--no-default-browser-check`, `--disable-gpu`, `--mute-audio`, `--disable-extensions`, `--disable-background-networking`, `--disable-dev-shm-usage` (+11 more). _Answers:_ ASSERTABLE_DEFECT_OBSERVED, NOT_OBSERVABLE_FROM_STATIC_HTML, ROBOTS_UNAVAILABLE, COMPLETED, NOT_OBSERVED, ZERO_EFFECT, EFFECT_OCCURRED (+42 more). _Reason codes and errors:_ overpass-fetcher-required, overpass-retries-exhausted, aria-required, verified_finding_charge_reservations, node:http, guarantee-required-description-lot, duration-period-value-lot (+38 more). _Touches:_ the network; files (writes); another program; settings (UBERBOND_BROWSER, PATH, HTTPS_PROXY, UBERBOND_ENGINE_DIR).
+- `class extends` (line 1131): Not a function. It is the error class for a refused website read, as the packing tool writes it.
+- Inner helpers: `normalizeDomain` (src/utils.mjs), `uniq`, `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`, `fetchOverpassWithPolicy`, `number`, `parseBbox`, `normalizeCategories`, `escapeRegex`, `buildOverpassQuery`, `normalizeWebsite`, `firstTag`, `categoryFor` (+257 more).
+
+## [`packages/leak-auditor/index.mjs`](../../packages/leak-auditor/index.mjs)
+
+Checks a list of websites. It only reads, and only what robots.txt allows.
+
+_19 lines_
+
+Only the website check, for a list of addresses. Run it again to go on.
+
+- When run: accepts `--out`, `--jobs`. _Uses:_ checkOnce. _Touches:_ files (writes).
+- Inner helpers: `option`, `cell`.
+
+## [`packages/orphan-sniper/index.mjs`](../../packages/orphan-sniper/index.mjs)
+
+Finds plugins with many users and nobody who looks after them.
+
+_21 lines_
+
+Only the plugin radar for the three shops. It writes targets.json and targets.csv.
+
+- When run: accepts `--folder`, `--pages`. _Uses:_ scanChrome, orphanMessage, orphanScore, readComplaints. _Touches:_ files (writes).
+- Inner helpers: `option`, `wait`, `shop`, `cell`.
 
 ## [`src/land-radar.mjs`](../../src/land-radar.mjs)
 
@@ -46,6 +86,16 @@ Watches land decisions in five cities that publish them.
 - `landLine(item)` (line 31): One decision in one line.
 - `landReport(items, { city, days, now, least })` (line 33): A report for a client.
 - Inner helpers: `day` (Watches decisions about land in cities that publish them as open data: new requests, hearing dates, approvals and refusals. It ke…), `clean`, `open`, `stateOf`, `link`, `acres`, `unitsIn`, `floors`.
+
+## [`apps/phone-engine/parts/leak-auditor.mjs`](../../apps/phone-engine/parts/leak-auditor.mjs)
+
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source aa4c76d07a5476e01ce19357e1e4f9ff.
+
+_1376 lines_
+
+- When run: accepts `--out`, `--jobs`. _Answers:_ ASSERTABLE_DEFECT_OBSERVED, NOT_OBSERVABLE_FROM_STATIC_HTML, ROBOTS_UNAVAILABLE, COMPLETED, NOT_OBSERVED, ZERO_EFFECT, EFFECT_OCCURRED (+38 more). _Reason codes and errors:_ aria-required, verified_finding_charge_reservations, node:http, analysis required, Invalid website URL, Only HTTP and HTTPS URLs are allowed, URLs with embedded credentials are not allowed (+7 more). _Touches:_ the network; files (writes).
+- `class extends` (line 887): 1 methods.
+- Inner helpers: `sha256`, `clip`, `clone`, `decodeEntities`, `parseAttributes`, `stripInvisible`, `visibleText`, `dialsAnyway`, `normalizeTelHref`, `phonesInText`, `formatNanp`, `diagnoseJsonLd`, `collectJsonLd`, `fullDayCode`, `coversWholeDay`, `schemaDeclaresAlwaysOpen` (+45 more).
 
 ## [`src/leak-video.mjs`](../../src/leak-video.mjs)
 
@@ -109,55 +159,83 @@ Keeps order in the messages that a person sends.
 
 Finds WordPress plugins and Firefox add-ons that many people use and nobody.
 
-_48 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+_59 lines · runs from a command · tested by chrome-radar.test.mjs, phone-engine-desk.test.mjs_
 
 Finds WordPress plugins and Firefox add-ons with many users and nobody who looks after them.
 
-- `readPlugin(item, now)` (line 14): Turns an entry of the official list into a small record. _Gives back:_ slug, name, author, profile, unit, shop, installs, days, updated (+6 more).
-- `isOrphan(plugin)` (line 20): Many users, no update for a year and no company behind it, or an owner who looks for someone.
-- `orphanScore(plugin)` (line 21): Puts the most promising first.
-- `scanPlugins({ page, fetchImpl, now })` (line 24): Reads one page of the official list. _Gives back:_ orphans, read, smallest. _Reason codes and errors:_ WordPress answered. _Touches:_ the network.
-- `readAddon(item, now)` (line 35): The same for an entry of the Firefox list. _Gives back:_ slug, name, author, profile, unit, shop, installs, days, updated (+8 more).
-- `scanAddons({ page, fetchImpl, now })` (line 40): Reads one page of the Firefox list. _Gives back:_ orphans, read, smallest. _Reason codes and errors:_ Firefox answered. _Touches:_ the network.
-- `orphanMessage(plugin, senderName)` (line 45): The message to the owner.
+- `isLargeOwner(owner, name)` (line 12): Says if a large company or a search changer is behind a plugin.
+- `readPlugin(item, now)` (line 15): Turns an entry of the official list into a small record. _Gives back:_ slug, name, author, profile, unit, shop, installs, days, updated (+6 more).
+- `isOrphan(plugin)` (line 21): Many users, no update for a year and no company behind it, or an owner who looks for someone.
+- `orphanScore(plugin)` (line 22): Puts the most promising first.
+- `scanPlugins({ page, fetchImpl, now })` (line 25): Reads one page of the official list. _Gives back:_ orphans, read, smallest. _Reason codes and errors:_ WordPress answered. _Touches:_ the network.
+- `readAddon(item, now)` (line 36): The same for an entry of the Firefox list. _Gives back:_ slug, name, email, website, author, profile, unit, shop, installs (+10 more).
+- `scanAddons({ page, fetchImpl, now })` (line 41): Reads one page of the Firefox list. _Gives back:_ orphans, read, smallest. _Reason codes and errors:_ Firefox answered. _Touches:_ the network.
+- `orphanMessage(plugin, senderName)` (line 46): The message to the owner: no money up front, 30% of what a paid version earns, in writing.
+- `readComplaints(plugin, { fetchImpl, now, most })` (line 53): Recent one and two star comments from the official services, without the names of the writers. _Touches:_ the network.
 - Inner helpers: `plain`.
+
+## [`apps/phone-engine/parts/orphan-sniper.mjs`](../../apps/phone-engine/parts/orphan-sniper.mjs)
+
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 61adb4301cb5a373712977821c9dc5ef.
+
+_236 lines_
+
+- When run: accepts `--folder`, `--pages`. _Gives back:_ orphans, read, done, refused. _Reason codes and errors:_ WordPress answered, Firefox answered, This page is not allowed. _Touches:_ the network; files (writes).
+- Inner helpers: `isLargeOwner`, `plain`, `readPlugin`, `isOrphan`, `orphanScore`, `scanPlugins`, `readAddon`, `scanAddons`, `orphanMessage`, `readComplaints`, `allowed`, `blocks`, `time`, `clean`, `card`, `readCards` (+9 more).
 
 ## [`src/phone-engine.mjs`](../../src/phone-engine.mjs)
 
 The phone engine: a distribution engine small enough to live on a phone.
 
-_452 lines · runs from a command · tested by phone-engine-desk.test.mjs, phone-engine.test.mjs_
+_472 lines · runs from a command · tested by phone-engine-desk.test.mjs, phone-engine.test.mjs, phone-health.test.mjs +1_
 
 Finds businesses on a free map, checks their websites twice, and groups the problems by the company that built the site. It sends nothing.
 
-- `PHONE_ENGINE_VERSION` (line 37) The version of the saved data.
-- `COUNTED_CODES` (line 39) The three problem types it counts. A wrong-number label is left out, because call tracking causes it.
-- `RECHECK_AFTER_MS` (line 40) How long it waits before the second check: one hour.
-- `MAP_AGAIN_AFTER_MS` (line 41) How long it leaves the map alone after a busy answer: three hours.
-- `AREAS` (line 45) The cities it knows, as map rectangles.
-- `countryOfArea(area)` (line 52): The country of a map area, which decides about email.
-- `DEFAULT_CONFIG` (line 53) The settings of a new folder: cities, business types and daily limits.
-- `howToCheck(code)` (line 66): How a person can check one kind of problem.
-- `plainProblem(code)` (line 67): Says a problem in one plain sentence.
-- `assertPrivateFolder(dir)` (line 75): Refuses a folder inside a git repository, because the results name real businesses. _Reason codes and errors:_ This folder is inside a git repository. Choose a private folder outside it..
-- `openEngine(dir)` (line 91): Opens the private folder with its settings and saved state, and keeps the limits within bounds. _Gives back:_ dir, config, state, get, saveGraph, save. _Reason codes and errors:_ No known area in config.json. Choose from:. _Touches:_ files (reads).
-- `builderCredit(html, siteUrl)` (line 119): Reads "Website by ..." from the bottom of a page. Gives nothing if the page does not say it. _Gives back:_ host, url, name. _Uses:_ decodeEntities, visibleText.
-- `countedFindings(receipt)` (line 141): Keeps only findings that may be stated as fact and that the engine counts.
-- `checkOnce(website, { probe, mail, dead })` (line 178): One look at one website, without saving. _Gives back:_ website, readable, problems, small_problems, contact_paths.
-- `filmTarget(item)` (line 186): What the film should end on. _Gives back:_ linkStart, text.
-- `readOwnList(engine)` (line 221): Adds the websites that you wrote in `sites.txt`.
-- `readWatchList(engine)` (line 227): Reads the websites of clients from `watch.txt`.
-- `runRound(engine, { probe, askMap, mail, dead, tenders, film, plugins, addons, land, study, online, now, stopped })` (line 238): Does one small piece of work: second checks first, then the map, then a few new websites. Contracts are looked for once a day. _Uses:_ daysLeft, addAwards, forgetOldRequests, noteLand, recordLook, snapshot, watchDue.
-- `askFreeMap({ area, bbox, config })` (line 360): Asks the free map server one time. _Uses:_ discoverBusinesses.
-- `setVerdict(engine, host, verdict)` (line 370): Saves your answer, real or not real.
-- `removeProof(engine, host)` (line 380): Deletes a proof page and its film. _Touches:_ files (writes).
-- `hideTender(engine, number)` (line 386): Hides a contract that you do not want.
-- `overview(engine)` (line 393): Gives the counts, the problems that wait for you and the builders, best first. _Gives back:_ waitingToCheck, read, unreadable, secondCheckDue, credited, toJudge, real, notReal, builders (+7 more). _Uses:_ orphanScore.
-- `decide(read, real, unjudged)` (line 421): The stop rule: how many real problems in 40 websites are worth selling.
-- `builderMessage(builder, senderName)` (line 431): Writes a message for a web agency. It gives nothing until you marked a problem real.
-- `businessMessage(site, senderName, link)` (line 440): The message for a business whose website names no builder.
-- `fixSheet(builder)` (line 446): Lists the small problems on the websites of one builder, each with its ready fix.
-- Inner helpers: `hostOf`, `dayOf`, `saveJson`, `newState`, `look`, `firstCheck`, `secondCheck`, `makeProof` (Collect what the proof page needs, and film the problem when the phone can.), `listFile` (Website addresses from a text file, one on each line.), `filmLater` (The film maker is loaded only when it is needed.).
+- `PHONE_ENGINE_VERSION` (line 39) The version of the saved data.
+- `COUNTED_CODES` (line 41) The three problem types it counts. A wrong-number label is left out, because call tracking causes it.
+- `RECHECK_AFTER_MS` (line 42) How long it waits before the second check: one hour.
+- `MAP_AGAIN_AFTER_MS` (line 43) How long it leaves the map alone after a busy answer: three hours.
+- `AREAS` (line 47) The cities it knows, as map rectangles.
+- `countryOfArea(area)` (line 54): The country of a map area, which decides about email.
+- `DEFAULT_CONFIG` (line 55) The settings of a new folder: cities, business types and daily limits.
+- `howToCheck(code)` (line 68): How a person can check one kind of problem.
+- `plainProblem(code)` (line 69): Says a problem in one plain sentence.
+- `assertPrivateFolder(dir)` (line 77): Refuses a folder inside a git repository, because the results name real businesses. _Reason codes and errors:_ This folder is inside a git repository. Choose a private folder outside it..
+- `openEngine(dir)` (line 101): Opens the private folder with its settings and saved state, and keeps the limits within bounds. _Gives back:_ dir, config, state, repaired, backup, get, saveGraph, save. _Reason codes and errors:_ No known area in config.json. Choose from:. _Touches:_ files (writes).
+- `builderCredit(html, siteUrl)` (line 130): Reads "Website by ..." from the bottom of a page. Gives nothing if the page does not say it. _Gives back:_ host, url, name. _Uses:_ decodeEntities, visibleText.
+- `countedFindings(receipt)` (line 152): Keeps only findings that may be stated as fact and that the engine counts.
+- `checkOnce(website, { probe, mail, dead })` (line 189): One look at one website, without saving. _Gives back:_ website, readable, problems, small_problems, contact_paths.
+- `filmTarget(item)` (line 197): What the film should end on. _Gives back:_ linkStart, text.
+- `readOwnList(engine)` (line 232): Adds the websites that you wrote in `sites.txt`.
+- `readTargets(engine)` (line 238): Plugins in 'targets.json', a list that was made somewhere else. _Touches:_ files (reads).
+- `readWatchList(engine)` (line 247): Reads the websites of clients from `watch.txt`.
+- `runRound(engine, { probe, askMap, mail, dead, tenders, film, plugins, addons, chrome, land, study, online, now, stopped })` (line 258): Does one small piece of work: second checks first, then the map, then a few new websites. Contracts are looked for once a day. _Uses:_ daysLeft, addAwards, forgetOldRequests, noteLand, recordLook, snapshot, watchDue.
+- `askFreeMap({ area, bbox, config })` (line 380): Asks the free map server one time. _Uses:_ discoverBusinesses.
+- `setVerdict(engine, host, verdict)` (line 390): Saves your answer, real or not real.
+- `removeProof(engine, host)` (line 400): Deletes a proof page and its film. _Touches:_ files (writes).
+- `hideTender(engine, number)` (line 406): Hides a contract that you do not want.
+- `overview(engine)` (line 413): Gives the counts, the problems that wait for you and the builders, best first. _Gives back:_ waitingToCheck, read, unreadable, secondCheckDue, credited, toJudge, real, notReal, builders (+7 more). _Uses:_ orphanScore.
+- `decide(read, real, unjudged)` (line 441): The stop rule: how many real problems in 40 websites are worth selling.
+- `builderMessage(builder, senderName)` (line 451): Writes a message for a web agency. It gives nothing until you marked a problem real.
+- `businessMessage(site, senderName, link)` (line 460): The message for a business whose website names no builder.
+- `fixSheet(builder)` (line 466): Lists the small problems on the websites of one builder, each with its ready fix.
+- Inner helpers: `hostOf`, `dayOf`, `saveJson`, `readJson`, `readState` (The saved state, or yesterday's copy when the file is damaged. The damaged file is kept.), `newState`, `look`, `firstCheck`, `secondCheck`, `makeProof` (Collect what the proof page needs, and film the problem when the phone can.), `listFile` (Website addresses from a text file, one on each line.).
+
+## [`src/phone-health.mjs`](../../src/phone-health.mjs)
+
+Says whether this phone can keep the engine alive, in words a person can act.
+
+_50 lines · runs from a command · tested by phone-health.test.mjs_
+
+Says what this phone still needs to keep the engine alive, and how the last run ended.
+
+- `findTool(name, places)` (line 12): Finds a program on the phone.
+- `beat(dir, { startedAt, clean, now })` (line 14): Leaves a sign of life every minute.
+- `lastRun(dir, now)` (line 17): Says if you stopped the engine or Android did. _Gives back:_ state, at, text.
+- `runTool(tool, args, limitMs)` (line 24): Runs a Termux tool with a time limit. _Touches:_ another program.
+- `healthReport(dir, { now, tool, run, browser, home, node, space })` (line 29): All checks, with the repair for each. _Gives back:_ ready, list. _Reason codes and errors:_ termux-wake-lock. _Touches:_ files (writes).
+- `writeBoot({ engine, dir, home, node })` (line 46): Writes the file that starts the engine again after a restart or a crash.
+- Inner helpers: `write`, `readBeat`.
 
 ## [`src/phone-page.mjs`](../../src/phone-page.mjs)
 
@@ -171,16 +249,39 @@ The private page on the phone: today, contracts, websites, messages and more.
 - `pageHandler(engine, { token, port, wake, now })` (line 90): Answers the browser on this phone and carries out a tap, but only with the secret of the page. _Touches:_ files (reads).
 - Inner helpers: `esc`, `act` (Everything a tap can do. Returns true, false, or a text to show.).
 
+## [`src/plugin-shop.mjs`](../../src/plugin-shop.mjs)
+
+Sells software from the phone. Paddle takes the card, tells us with a signed.
+
+_131 lines · runs from a command · tested by plugin-shop.test.mjs_
+
+Sells software from the phone through Paddle, with PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
+
+- `SHOP_FILE` (line 11) = "shop.json".
+- `SALES_FILE` (line 11) = "sales.json".
+- `paypalLink(value)` (line 18): Accepts only a real PayPal address.
+- `shopProblems(shop)` (line 21): Names every wrong setting.
+- `openShop(dir)` (line 35): Reads the settings and the books. _Gives back:_ dir, shop, books, problems, save. _Touches:_ files (reads).
+- `startShop(dir)` (line 40): Writes the first settings file.
+- `verifyPaddle(raw, header, webhookSecret, { now, toleranceSeconds })` (line 47): Checks the signature and the age of a message from Paddle.
+- `applyPaddle(desk, event, now)` (line 57): Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
+- `checkKey(desk, key, now)` (line 77): Says if a key is good now. _Gives back:_ active, product, until.
+- `askPaypal(desk, product, ticket, now)` (line 84): Gives a PayPal buyer an order number.
+- `confirmPaypal(desk, id, now)` (line 90): Opens the key after you saw the money.
+- `buyPage(desk, id, { nonce, ticket, senderName })` (line 96): The page with the two payment buttons.
+- `shopRoute(dir, { method, url, headers, readRaw, send, nonce, senderName, alert, now })` (line 117): Answers the addresses of the shop.
+- Inner helpers: `esc`, `write`, `same`, `secret`, `viaPaddle`, `newKey`, `keyWhere`, `POLICY`.
+
 ## [`src/public-desk.mjs`](../../src/public-desk.mjs)
 
 The small public website on the phone. It knows only the pages meant for.
 
-_74 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+_77 lines · runs from a command · tested by phone-engine-desk.test.mjs, plugin-shop.test.mjs_
 
 The small public website on the phone. It cannot reach the private page.
 
-- `filmFile(engine, id)` (line 13): Where the film of a proof is saved.
-- `publicHandler(engine, { alert, now, perMinute })` (line 29): Answers visitors, counts openings and limits the speed. _Uses:_ addRequest, consentText, badge, proofPage, reportNumbers, reportPage, requestPage (+1 more).
+- `filmFile(engine, id)` (line 14): Where the film of a proof is saved.
+- `publicHandler(engine, { alert, now, perMinute })` (line 30): Answers visitors, counts openings and limits the speed. _Uses:_ addRequest, consentText, badge, proofPage, reportNumbers, reportPage, requestPage (+2 more).
 - Inner helpers: `sendFilm` (Send a file, in parts when the browser asks for parts.).
 
 ## [`src/site-fixes.mjs`](../../src/site-fixes.mjs)
@@ -242,22 +343,22 @@ Finds open public contracts in Europe and the companies that won the same kind b
 
 ## [`scripts/build-phone-engine.mjs`](../../scripts/build-phone-engine.mjs)
 
-Packs the phone engine into one file that needs only Node.
+Packs the phone engine into one file that needs only Node, and each of the.
 
-_37 lines · runs from a command · `npm run phone:build`_
+_39 lines · runs from a command · `npm run phone:build`_
 
 Packs the engine into one file, or says if that file is older than the code.
 
-- `sourcesOf(entry, found)` (line 15): Lists every file that the engine imports. _Touches:_ files (reads).
-- Inner helpers: `fingerprint`.
+- `sourcesOf(entry, found)` (line 16): Lists every file that the engine imports. _Touches:_ files (reads).
+- Inner helpers: `markOf`.
 
 ## [`scripts/phone-engine.mjs`](../../scripts/phone-engine.mjs)
 
 Runs the phone engine. On the phone this is one file: `node engine.mjs start`.
 
-_118 lines · runs from a command · `npm run phone:engine`_
+_129 lines · runs from a command · `npm run phone:engine`_
 
 The command on the phone: start, once or status.
 
-- When run: accepts `--folder`, `--id`, `--title`, `--content`, `--action`, `--no-autoupdate`, `--url`. _Reason codes and errors:_ The engine is already running (process. _Uses:_ checkOnce, openEngine, overview, runRound, pageHandler, publicHandler, makeKey (+4 more). _Touches:_ files (writes); another program; settings (UBERBOND_ENGINE_DIR).
+- When run: accepts `--folder`, `--id`, `--title`, `--content`, `--action`, `--no-autoupdate`, `--url`. _Uses:_ checkOnce, openEngine, overview, runRound, pageHandler, publicHandler, makeKey (+11 more). _Touches:_ files (writes); another program; settings (UBERBOND_ENGINE_DIR).
 - Inner helpers: `option`, `online`, `phone` (Termux tools are optional. Without them the page still shows everything.), `notify`, `say`, `many`, `lock` (Two engines on one folder would overwrite each other.), `listen`, `publicAddress` (A free temporary address from Cloudflare, or your own fixed one.), `main`.

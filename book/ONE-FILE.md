@@ -2221,13 +2221,13 @@ You have built many parts that never speak to you. Alter Ego is the one that doe
 
 ### How it works
 
-`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `scripts/alter-ego.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
+`capture` saves a thought in an encrypted file on your machine, outside the repository. `commit` saves a rule you made when calm, with the words that should bring it back. `seed` learns from your own writing. `reflect` looks for patterns and open promises, and you confirm, correct or delete what it believes about you. `morning` writes the message. The question for a model is written in `src/alter-ego/heartbeat.mjs`; `src/alter-ego/model.mjs` only sends it, so any model can be used. Without `ALTER_EGO_LIVE=1` no model is called and the morning message is your own recent sentences read back. `src/alter-ego/cli.mjs` runs all of it, and there is a page in the style of the film. The page is separate code: it keeps its memories in the Claude app's database, not in the encrypted file.
 
 ### What is true today
 
 The core works offline and is tested. It holds no real data, it cannot reach your phone, and it has never sent a real morning message.
 
-One test fails because of it, on purpose. `tests/reachability-ratchet.test.mjs` lets only one command open your private life store, and Alter Ego is a second one. The rule protects you, so no assistant should switch it off without your decision.
+Your private life store has one door, and it opens only when a person sits at the keyboard and types a sentence. Since 26 December 2026 Alter Ego goes through that same door: `npm run alter-ego`. A program that runs alone is refused, even with the key. So a message that arrives by itself each morning needs another plan, see step `a7`.
 
 ### What is left
 

@@ -61,6 +61,11 @@ test('a matching button, schema and footer produce no incoherence', () => {
 test('malformed tel links, untappable numbers and unparseable schema are each named', () => {
   const malformed = analyzeInquiryCoherence({ pages: [page('<a href="tel:512-867-530">Call now</a><p>(512) 867-5309</p>')] });
   assert.ok(codes(malformed).includes('TEL_LINK_MALFORMED'));
+  const harmless = analyzeInquiryCoherence({ pages: [page('<a href="tel:512-867-5309">(512) 867-5309</a><a href="tel:"></a><a href="tel:1-800-FLOWERS">1-800-FLOWERS</a><a href="tel:80035569377">1-800-FLOWERSS</a><a href="tel:512-555-ROOF">Call us</a><a href="tel:911">911</a><script>x=\'<a href="tel:\'+N+\'">Call</a>\'</script>')] });
+  assert.ok(!codes(harmless).includes('TEL_LINK_MALFORMED'), 'invisible links, letters, 911 and text inside a program are not problems');
+  for (const wrong of ['tel:tel:5125550100', 'tel:w', 'tel:(770)', 'tel:5121234567', 'tel:512-555-0100.html']) assert.ok(codes(analyzeInquiryCoherence({ pages: [page(`<a href="${wrong}">(512) 867-5309</a>`)] })).includes('TEL_LINK_MALFORMED'), wrong);
+  assert.ok(codes(analyzeInquiryCoherence({ pages: [page('<a href="tel:#">(512) 867-5309</a>')] })).includes('TEL_LINK_MALFORMED'));
+  assert.ok(codes(analyzeInquiryCoherence({ pages: [page('<a href="tel:"><img src="call.png"></a>')] })).includes('TEL_LINK_MALFORMED'), 'a picture can be tapped');
   const untappable = analyzeInquiryCoherence({ pages: [page('<p>Emergency? Call (512) 867-5309</p>')] });
   assert.ok(codes(untappable).includes('PHONE_SHOWN_BUT_NOT_TAPPABLE'));
   const broken = analyzeInquiryCoherence({ pages: [page('<script type="application/ld+json">{"@type":"Plumber",}</script>')] });

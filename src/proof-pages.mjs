@@ -35,17 +35,23 @@ function live(facts, business) {
   };
 }
 
+/** The full number that the page shows next to a call link that does not work, or null. */
+export function shownNumber(item) {
+  if (item.code !== 'TEL_LINK_MALFORMED') return null; const digits = String(item.excerpt ?? '').replace(/^.*?\]/, '').match(/(?:\+?1[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]?[2-9]\d{2}[\s.-]\d{4}(?!\d)/)?.[0]; if (!digits) return null; const all = digits.replace(/\D/g, '').slice(-10); return { href: `tel:+1${all}`, text: `(${all.slice(0, 3)}) ${all.slice(3, 6)}-${all.slice(6)}` };
+}
 /** The proof page for one business. `film` says if a film exists next to it. */
-export function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain }) {
+export function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain, local = false }) {
+  const numbers = [...new Map(site.found.map(shownNumber).filter(Boolean).map(item => [item.href, item])).values()].slice(0, 3);
   const safePay = /^https:\/\//.test(payLink ?? '') ? payLink : null;
   const body = `<h1>${esc(site.name)}: a problem on the website</h1><p class="dim">A check by ${esc(senderName)}, not a page of ${esc(site.name)}. ${esc(site.host)}, seen on ${longDay(site.confirmedAt)}, two times at least an hour apart.</p>
 ${site.found.map(item => `<p class="bad">${esc(plain(item.code))}</p>`).join('')}${film ? '<video controls playsinline muted preload="metadata" src="film.mp4"></video>' : ''}
-${site.found.map(item => `<section><h2>What I saw</h2><p>${esc(item.title)}</p><p class="dim">On ${esc(item.page)}</p><code>${esc(item.excerpt)}</code><h2>The fix</h2><p>${esc(PROBLEM_FIX[item.code])}</p></section>`).join('')}
+${site.found.map(item => `<section><h2>What I saw</h2><p>${esc(item.title)}</p><p class="dim">On ${esc(item.page)}</p><code>${esc(String(item.excerpt ?? '').replace(/ \[[A-Z_]+\] ?/, ' behind '))}</code><h2>The fix</h2><p>${esc(PROBLEM_FIX[item.code])}</p></section>`).join('')}
+${numbers.length ? `<h2>Concept of the fix</h2><section><p><b>This is an example made by ${esc(senderName)}. It is not the website of ${esc(site.name)}, and ${esc(site.name)} did not order it.</b></p>${numbers.map(item => `<a class="button" href="${esc(item.href)}">Call ${esc(item.text)}</a><p class="dim">The link behind the button:</p><code>&lt;a href="${esc(item.href)}"&gt;${esc(item.text)}&lt;/a&gt;</code>`).join('')}<p class="dim">The button really dials that business. Look at the number in your phone app and close it again.</p></section>` : ''}
 <h2>Check it yourself</h2><p>Send yourself one test message, or press the button on your own phone. I looked from outside, so only you can see if a message arrives another way.</p>
 <h2>Try a form that works</h2><p class="dim">This is an example. It sends nothing. It only shows what you would receive.</p><section><form id="try"><label for="n">Name</label><input id="n" name="name" required maxlength="60"><label for="c">Phone or email</label><input id="c" name="contact" required maxlength="80"><label for="m">Message</label><textarea id="m" name="message" rows="3" required maxlength="400"></textarea><button>Send the example</button></form><p><code id="arrived" role="status"></code></p></section>
 ${facts.length >= 5 ? '<h2>Try answers from your own website</h2><p class="dim">An example that repeats sentences from the public website. It is a program, not a person, and it never invents an answer.</p><section><form id="ask"><label for="q">Ask what a customer would ask</label><input id="q" name="question" required maxlength="160"><button>Ask</button></form><p id="answer" role="status"></p></section>' : ''}
 ${contact || safePay ? `<h2>Want me to fix it?</h2>${safePay ? `<a class="button" rel="noopener" href="${esc(safePay)}">Order the fix</a>` : ''}${contact ? `<p>Write to ${esc(contact)}.</p>` : ''}` : ''}
-<p class="dim">${esc(senderName)} can see that this page was opened, that the film was played and that the examples were tried. No name, address or message is saved. This page is not in search engines and is removed when you ask.</p>`;
+<p class="dim">${local ? 'This page is only a file. Nothing here is reported to anyone.' : `${esc(senderName)} can see that this page was opened, that the film was played and that the examples were tried. No name, address or message is saved. This page is not in search engines and is removed when you ask.`}</p>`;
   return shell({ title: `Website check for ${site.name}`, body, nonce, script: `(${live})(${inScript(facts)},${inScript(site.name)})` });
 }
 

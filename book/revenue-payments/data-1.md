@@ -7,3 +7,4 @@ Everything that is not code, a test or a paper. [Back to the chapter](README.md)
 - [`artifacts/world-brain-field-mission-2026-09-01/paypal-egypt-activation-report.json`](../../artifacts/world-brain-field-mission-2026-09-01/paypal-egypt-activation-report.json): Report on PayPal account truth in Egypt: sandbox, live, canonical integration, minimum activation plan and a blocked attempt.
 - [`docs/prompts/.sleep-to-noon-smoke-test-ready`](../../docs/prompts/.sleep-to-noon-smoke-test-ready): 13-byte smoke test marker for a sleep-to-noon prompt.
 - [`docs/prompts/UBERBOND_SLEEP_TO_NOON_REVENUE_SINGULARITY_2026-09-11.bundle.json`](../../docs/prompts/UBERBOND_SLEEP_TO_NOON_REVENUE_SINGULARITY_2026-09-11.bundle.json) (2026-09-11): JSON bundle with keys mission, command, contract, deadline, paymentDestination, sourceExecutionClaim for the sleep-to-noon mission.
+- [`packages/payments/package.json`](../../packages/payments/package.json): @uberbond/payments.

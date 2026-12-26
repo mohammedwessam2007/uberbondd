@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { normalizeNeuralCapabilityObservation } from '../src/neural-exocortex-genome.mjs';
@@ -6,6 +6,10 @@ import {
   compileNeuralCapabilityAcquisitionRequest,
   selectCapabilityGenomeBackedNeuralCortex
 } from '../src/neural-exocortex-admission.mjs';
+
+// The evidence in these examples has a date and becomes too old on purpose.
+// So the test runs on the day of the examples, not on today's date.
+mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-09-14T00:00:00Z') });
 
 const sourceHash = 'a'.repeat(64);
 const now = '2026-09-14T00:00:00.000Z';

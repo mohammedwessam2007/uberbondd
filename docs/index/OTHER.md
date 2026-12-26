@@ -6,7 +6,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**682 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**694 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -16,7 +16,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [.nous](#-nous) — 16
 - [actors](#actors) — 24
 - [alter-ego](#alter-ego) — 6
-- [apps](#apps) — 121
+- [apps](#apps) — 125
 - [chess](#chess) — 97
 - [data](#data) — 9
 - [deploy](#deploy) — 6
@@ -27,6 +27,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [mind activation](#mind-activation) — 7
 - [neu205-one](#neu205-one) — 236
 - [operator-tools](#operator-tools) — 1
+- [packages](#packages) — 8
 - [phone](#phone) — 2
 - [plugins](#plugins) — 2
 - [pocket-ergo](#pocket-ergo) — 13
@@ -135,6 +136,14 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 - [`apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt`](../../apps/muse-android/app/src/main/java/com/uberbond/muse/Agent.kt) — Which pay-as-you-go model does which job. _(matched by name only)_
 - [`apps/muse-android/app/src/test/resources/github.json`](../../apps/muse-android/app/src/test/resources/github.json) — React Native binding of llama.cpp _(matched by name only)_
+
+**Outreach and distribution**
+
+- [`apps/phone-engine/parts/outreach.mjs`](../../apps/phone-engine/parts/outreach.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source c555263e7876afd1a8bbe4f292f73d19 _(matched by name only)_
+
+**Commerce, payments and economics**
+
+- [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7d91ca1dd18365ed5e235fd638514a6c _(matched by name only)_
 
 **Opportunity and world intelligence**
 
@@ -258,7 +267,9 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
 - [`apps/phone-engine/README.md`](../../apps/phone-engine/README.md) — Phone engine _(matched by name only)_
-- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 67048c23da7cd02b5c1b3b1d5be2c72d _(matched by name only)_
+- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53 _(matched by name only)_
+- [`apps/phone-engine/parts/leak-auditor.mjs`](../../apps/phone-engine/parts/leak-auditor.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source aa4c76d07a5476e01ce19357e1e4f9ff _(matched by name only)_
+- [`apps/phone-engine/parts/orphan-sniper.mjs`](../../apps/phone-engine/parts/orphan-sniper.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 61adb4301cb5a373712977821c9dc5ef _(matched by name only)_
 
 ## chess
 
@@ -754,6 +765,17 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 ## operator-tools
 
 - [`uberwarm2-execute-approved-once.mjs`](../../operator-tools/uberwarm2-execute-approved-once.mjs) — Manual single-run CLI executing one approved UberWarm2 seed probe, requiring signed evidence readers, recipient consent, owner-HMAC batch and atomic Postgres claim. · **Use:** Only sanctioned path to send one placement probe; denies by default.
+
+## packages
+
+- [`packages/leak-auditor/index.mjs`](../../packages/leak-auditor/index.mjs) — Checks a list of websites. It only reads, and only what robots.txt allows. _(matched by name only)_
+- [`packages/leak-auditor/package.json`](../../packages/leak-auditor/package.json) — @uberbond/leak-auditor _(matched by name only)_
+- [`packages/orphan-sniper/index.mjs`](../../packages/orphan-sniper/index.mjs) — Finds plugins with many users and nobody who looks after them. _(matched by name only)_
+- [`packages/orphan-sniper/package.json`](../../packages/orphan-sniper/package.json) — @uberbond/orphan-sniper _(matched by name only)_
+- [`packages/outreach/index.mjs`](../../packages/outreach/index.mjs) — Up to ten messages a day from a list, one by one, ready in your email app. _(matched by name only)_
+- [`packages/outreach/package.json`](../../packages/outreach/package.json) — @uberbond/outreach _(matched by name only)_
+- [`packages/payments/index.mjs`](../../packages/payments/index.mjs) — Only the shop: card payments through Paddle, PayPal as the spare way. _(matched by name only)_
+- [`packages/payments/package.json`](../../packages/payments/package.json) — @uberbond/payments _(matched by name only)_
 
 ## phone
 

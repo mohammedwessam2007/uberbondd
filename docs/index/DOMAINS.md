@@ -27,7 +27,7 @@ Key documents (canon first, then newest):
 - [`docs/WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md`](../WESSAM_SINGULARITY_TOTAL_NORTH_STAR.md) — Founder-level meta North Star defining Wessam Singularity as falsifiable personal regime change above UberBond, with null hypothesis kept. · **Use:** top of founder hierarchy
 - [`NORTH_STAR.md`](../../NORTH_STAR.md) — Root North Star: Wessam Singularity overlay, Sovereign Cognitive Continuum definition, no-drop, option/forecast, sovereignty and ASI aspiration laws. · **Use:** terminal objective read before mission selection
 
-Commands: `npm run life:doctor`
+Commands: `npm run alter-ego` · `npm run life:doctor` · `npm run thought-ocean`
 
 ## UberMind doctrine and library
 
@@ -56,7 +56,7 @@ Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals,
 
 **418 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 9](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
 
-Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (2)
+Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (3), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -250,7 +250,7 @@ Commands: `npm run domain:plan` · `npm run outreach:winnr:doctor` · `npm run u
 
 Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS.
 
-**341 files** — [root 3](ROOT.md) · [src 104](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 5](OTHER.md)
+**342 files** — [root 3](ROOT.md) · [src 104](SRC.md) · [tests 127](TESTS.md) · [scripts 17](SCRIPTS.md) · [docs 51](DOCS.md) · [artifacts 24](ARTIFACTS.md) · [config 5](CONFIG.md) · [api 2](API.md) · [public 2](PUBLIC.md) · [.github 1](GITHUB.md) · [other 6](OTHER.md)
 
 Most-imported modules: [`uberreply-four-offer-genome`](../../src/uberreply-four-offer-genome.mjs) (13), [`outreach-governance`](../../src/outreach-governance.mjs) (10), [`prospect-contact-history`](../../src/prospect-contact-history.mjs) (9), [`uberoutbound-genome`](../../src/uberoutbound-genome.mjs) (9), [`uberoutbound-recipient-eligibility`](../../src/uberoutbound-recipient-eligibility.mjs) (9), [`outreach-domain-fleet`](../../src/outreach-domain-fleet.mjs) (7), [`lead-generation`](../../src/lead-generation.mjs) (6), [`lead-path-sprint-fulfillment`](../../src/lead-path-sprint-fulfillment.mjs) (6)
 
@@ -271,7 +271,7 @@ Commands: `npm run outreach:drift-doctor` · `npm run outreach:eligibility` · `
 
 Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine.
 
-**383 files** — [src 99](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
+**384 files** — [src 99](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 2](OTHER.md)
 
 Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (9), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (8), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-findings`](../../src/inquiry-findings.mjs) (5), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4)
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**668 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 90](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 182](OTHER.md)
+**674 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 90](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 188](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**680 files** — [root 9](ROOT.md) · [src 32](SRC.md) · [tests 50](TESTS.md) · [scripts 26](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 372](OTHER.md)
+**690 files** — [root 9](ROOT.md) · [src 37](SRC.md) · [tests 53](TESTS.md) · [scripts 24](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 376](OTHER.md)
 
-Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (6), [`phone-engine`](../../src/phone-engine.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3), [`land-radar`](../../src/land-radar.mjs) (3), [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2)
+Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (6), [`phone-engine`](../../src/phone-engine.mjs) (5), [`orphan-radar`](../../src/orphan-radar.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3), [`land-radar`](../../src/land-radar.mjs) (3), [`message-desk`](../../src/message-desk.mjs) (3), [`plugin-shop`](../../src/plugin-shop.mjs) (3)
 
 Key documents (canon first, then newest):
 
@@ -370,5 +370,5 @@ Key documents (canon first, then newest):
 - [`docs/commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — 2026-10-22 · Work packet CP-01: Verified Website Inquiry Audit _(matched by name only)_
 - [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
 
-Commands: `npm run alter-ego` · `npm run bounty` · `npm run gym` · `npm run oracle:record-free-evidence` · `npm run paper` · `npm run parity` · `npm run phone:engine` · `npm run shared-brain` · `npm run test:alter-ego`
+Commands: `npm run bounty` · `npm run gym` · `npm run oracle:record-free-evidence` · `npm run paper` · `npm run parity` · `npm run phone:engine` · `npm run shared-brain` · `npm run test:alter-ego`
 

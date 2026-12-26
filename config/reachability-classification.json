@@ -1389,6 +1389,26 @@
       "category": "RESEARCH_ONLY",
       "gate": null,
       "reason": "Builds a file pack for a Claude project from UberMind sources. Run by hand or by its own test; the book's single file now covers the same need."
+    },
+    "src/alter-ego/cli.mjs": {
+      "category": "DELIBERATELY_UNREACHABLE",
+      "reason": "The commands of Alter Ego open the private life store. They run only behind scripts/personal-civilization-private.mjs, which checks that a person sits at a terminal. Any other entry point would let a program read private memories."
+    },
+    "src/alter-ego/heartbeat.mjs": {
+      "category": "DELIBERATELY_UNREACHABLE",
+      "reason": "Alter Ego's memory and reflection work on private life data and are reachable only through the founder-present command. A timer that calls them would open the private store while nobody is there."
+    },
+    "src/alter-ego/model.mjs": {
+      "category": "DELIBERATELY_UNREACHABLE",
+      "reason": "Chooses the model that may read private memories. It is reachable only through the founder-present command, so no unattended program can send private text anywhere."
+    },
+    "src/thought-ocean-cli.mjs": {
+      "category": "DELIBERATELY_UNREACHABLE",
+      "reason": "The commands of Thought Ocean read and write the founder's own thoughts. They run only behind scripts/personal-civilization-private.mjs, which checks that a person sits at a terminal."
+    },
+    "src/thought-ocean.mjs": {
+      "category": "DELIBERATELY_UNREACHABLE",
+      "reason": "It imports private thoughts through the private capture layer. A program that runs alone must never do that, so only the founder-present command reaches it."
     }
   }
 }

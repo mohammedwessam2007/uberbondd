@@ -51,3 +51,9 @@ resolveSafe: Decodes the URL path, refuses a path with a null byte or any path t
 # scripts/ubermind-setup.mjs
 > One command to check that UberMind is ready on this computer.
 checklist: Checks the vault files, the Noetic page, whether the hook is listed in .claude/settings.json, the mode, which engines are installed and whether the ledger can be read.
+# src/thought-ocean-cli.mjs
+> The commands of Thought Ocean. They read private thoughts, so they run only behind `scripts/personal-civilization-private.mjs`, which checks that a person is there: `npm run thought-ocean`.
+Refused: The kind of error that becomes a plain sentence for you.
+readNotes: Reads all markdown files of a folder.
+demoUtterances: The thoughts of an invented person, to show the viewer.
+runThoughtOcean: Runs one command with the authorization that the protected door gave.

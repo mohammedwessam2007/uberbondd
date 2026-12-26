@@ -36,6 +36,9 @@ test('W28 refuses path escaping root and external import paths',async()=>{
  }finally{await rm(root,{recursive:true,force:true});}
 });
 
+// The original 18, and the seven cards that the founder added on 24 October 2026.
+const FOUNDER_CARDS=['library/ubermind/LIBRARY_BOOTSTRAP.md',...[50,51,52].map(number=>`docs/architecture/UBERMIND_OMEGA${number}_RESIDENT_CARD.md`),'docs/architecture/UBERMIND_V4_RESIDENT_PRINCIPLE_RECEIPT.md','docs/architecture/UBERMIND_V5_QUALITY_FIRST_FULL_52_ACTIVATION_CARD.md','library/ubermind/FOUNDER_52_SOURCE_STARTUP_CARD.md'];
+const withoutCards=imports=>{assert.deepEqual(FOUNDER_CARDS.filter(card=>!imports.includes(card)),[],'a founder card disappeared');return imports.filter(source=>!FOUNDER_CARDS.includes(source));};
 test('W28 main bootstrap preserves both original long missions as on-demand sources',async()=>{
  const root=process.cwd();
  const contents=await readFile(join(root,'CLAUDE.md'),'utf8');
@@ -44,7 +47,7 @@ test('W28 main bootstrap preserves both original long missions as on-demand sour
   'docs/prompts/CLAUDE_OPUS55_WINNR_FIRST_CASH_OPEN_ENDED_MEGA_MISSION_2026-10-02.md',
   'docs/prompts/CLAUDE_OPUS55_WINNR_FIRST_CASH_MEGA_MISSION_2026-10-02.md'
  ];
- assert.ok(imports.length<=18,'unnecessary unconditional import fanout reintroduced');
+ assert.ok(withoutCards(imports).length<=18,'unnecessary unconditional import fanout reintroduced');
  for(const original of originals){
   assert.equal(imports.includes(original),false,'original should be preserved but loaded only for relevant missions');
   assert.ok(contents.includes(original),'mandatory founder mission pointer disappeared');
@@ -60,7 +63,7 @@ test('W30 retains complete engineering canon and precise historical replay point
  const imports=parseDirectClaudeImports(claude);
  const factory='docs/prompts/CLAUDE_OPUS_MAX_SOFTWARE_FACTORY.md';
  const historical='docs/memory/CLAUDE_CODE_RESUME_2026-08-30.md';
- assert.equal(imports.length,18);
+ assert.equal(withoutCards(imports).length,18);
  for(const source of [factory,historical]){
   assert.equal(imports.includes(source),false,'cold source should not be auto-imported');
   assert.ok(claude.includes(source),'source pointer must remain discoverable');

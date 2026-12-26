@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (601 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (606 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -197,8 +197,10 @@ Alphabetical lookup: exported name → defining module (601 entries). Use it to 
 | `HAZARD_CLASSES` | const | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `HEALTH_RECOMMENDATION_BOUNDARY_VERSION` | const | [`src/health-recommendation-boundary.mjs`](../../../src/health-recommendation-boundary.mjs) | Personal Civilization Engine |
 | `HEALTH_STATES` | const | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
+| `healthReport` | function | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `heartbeatCloudRelayTask` | function | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `heartbeatGithubRelayTask` | function | [`src/github-relay.mjs`](../../../src/github-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
+| `HELP` | const | [`src/alter-ego/cli.mjs`](../../../src/alter-ego/cli.mjs) | Alter Ego (your Jarvis) |
 | `helpMarkdown` | function | [`src/autonomy-command-center-control.mjs`](../../../src/autonomy-command-center-control.mjs) | Command center and founder console |
 | `HERO` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `heroNote` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
@@ -375,6 +377,7 @@ Alphabetical lookup: exported name → defining module (601 entries). Use it to 
 | `isHostileTestTitle` | function | [`src/semantic-test-title-evidence.mjs`](../../../src/semantic-test-title-evidence.mjs) | Semantic closure and execution-leaf kernel |
 | `isKnowledge` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
 | `isKnownEffectLedgerField` | function | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
+| `isLargeOwner` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `isLegalTransition` | function | [`src/omnia-v9/integrations/external-effect-state-machine.mjs`](../../../src/omnia-v9/integrations/external-effect-state-machine.mjs) | OMNIA |
 | `isLiveReadyProviderState` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
 | `iso` | function | [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) | UberMind Living and Noetic |
@@ -412,6 +415,7 @@ Alphabetical lookup: exported name → defining module (601 entries). Use it to 
 | `issueVerifiedSelfMaintenanceReceipt` | function | [`src/self-maintenance-receipt-provenance.mjs`](../../../src/self-maintenance-receipt-provenance.mjs) | Self-maintainer, constitution and recursive governance |
 | `isSupportedLeadTaskType` | function | [`src/lead-intelligence-v3.mjs`](../../../src/lead-intelligence-v3.mjs) | Prospecting and lead generation |
 | `isSuppressed` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
+| `isTarget` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `isTerminal` | function | [`src/omnia-v9/integrations/external-effect-state-machine.mjs`](../../../src/omnia-v9/integrations/external-effect-state-machine.mjs) | OMNIA |
 | `isTokenShape` | function | [`lite/lib/tokens.mjs`](../../../lite/lib/tokens.mjs) | Cash Engine Lite |
 | `isTrain` | function | [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs) | Money hunts and hindcasts |
@@ -458,6 +462,7 @@ Alphabetical lookup: exported name → defining module (601 entries). Use it to 
 | `landLine` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `landReport` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `landSize` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
+| `lastRun` | function | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `latestReflection` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `LAUNCH_FACTS_TEMPLATE` | const | [`src/outreach-launch-facts.mjs`](../../../src/outreach-launch-facts.mjs) | Outreach (umbrella) |
 | `launchAntiLocalMaximum` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |

@@ -1,535 +1,18 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 67048c23da7cd02b5c1b3b1d5be2c72d
-var __defProp = Object.defineProperty;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __esm = (fn, res, err) => function __init() {
-  if (err) throw err[0];
-  try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-  } catch (e) {
-    throw err = [e], e;
-  }
-};
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-
-// src/security.mjs
-import dns from "node:dns/promises";
-import net from "node:net";
-function v4ToInt(ip) {
-  return ip.split(".").reduce((n, x) => (n << 8) + Number(x) >>> 0, 0);
-}
-function inCidr(ip, base, bits) {
-  const mask = bits === 0 ? 0 : 4294967295 << 32 - bits >>> 0;
-  return (v4ToInt(ip) & mask) === (v4ToInt(base) & mask);
-}
-function isPrivateIp(ip) {
-  if (net.isIPv4(ip)) return PRIVATE_V4.some(([base, bits]) => inCidr(ip, base, bits));
-  if (net.isIPv6(ip)) {
-    const x = ip.toLowerCase();
-    return x.includes(".") || x.startsWith("::ffff:") || x === "::1" || x === "::" || x.startsWith("fc") || x.startsWith("fd") || x.startsWith("fe8") || x.startsWith("fe9") || x.startsWith("fea") || x.startsWith("feb") || x.startsWith("2001:db8");
-  }
-  return true;
-}
-async function assertPublicUrl(input, { allowLocal = false } = {}) {
-  const raw = String(input);
-  let url;
-  try {
-    url = new URL(HAS_SCHEME.test(raw) ? raw : `https://${raw}`);
-  } catch {
-    throw new Error("Invalid website URL");
-  }
-  if (!["http:", "https:"].includes(url.protocol)) throw new Error("Only HTTP and HTTPS URLs are allowed");
-  if (url.username || url.password) throw new Error("URLs with embedded credentials are not allowed");
-  const host = url.hostname.toLowerCase();
-  if (!host) throw new Error("Website hostname is missing");
-  if (allowLocal && ["localhost", "127.0.0.1", "::1"].includes(host)) return url;
-  if (host === "localhost" || host.endsWith(".local")) throw new Error("Local addresses are blocked");
-  if (net.isIP(host) && isPrivateIp(host)) throw new Error("Private and reserved IP addresses are blocked");
-  let lookupTimer;
-  const records = await Promise.race([
-    dns.lookup(host, { all: true, verbatim: true }),
-    new Promise((_, reject) => {
-      lookupTimer = setTimeout(() => reject(new Error("Hostname lookup timed out")), 5e3);
-    })
-  ]).finally(() => clearTimeout(lookupTimer));
-  if (!records.length) throw new Error("Hostname did not resolve");
-  if (records.some((r) => isPrivateIp(r.address))) throw new Error("Hostname resolves to a private or reserved IP");
-  return url;
-}
-var PRIVATE_V4, HAS_SCHEME;
-var init_security = __esm({
-  "src/security.mjs"() {
-    PRIVATE_V4 = [
-      ["0.0.0.0", 8],
-      ["10.0.0.0", 8],
-      ["100.64.0.0", 10],
-      ["127.0.0.0", 8],
-      ["169.254.0.0", 16],
-      ["172.16.0.0", 12],
-      ["192.0.0.0", 24],
-      ["192.0.2.0", 24],
-      ["192.168.0.0", 16],
-      ["198.18.0.0", 15],
-      ["198.51.100.0", 24],
-      ["203.0.113.0", 24],
-      ["224.0.0.0", 4],
-      ["240.0.0.0", 4]
-    ];
-    HAS_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//i;
-  }
-});
-
-// src/phone-browser.mjs
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { spawn } from "node:child_process";
-function findBrowser() {
-  const names = [process.env.UBERBOND_BROWSER, "chromium-browser", "chromium", "google-chrome", "chrome"].filter(Boolean);
-  for (const name of names) {
-    if (path.isAbsolute(name)) {
-      if (fs.existsSync(name) && fs.statSync(name).isFile()) return name;
-      continue;
-    }
-    for (const dir2 of (process.env.PATH ?? "").split(path.delimiter)) {
-      const file = path.join(dir2, name);
-      if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
-    }
-  }
-  return null;
-}
-async function openBrowser({ file = findBrowser(), startMs = 3e4 } = {}) {
-  if (!file) throw new Error("No browser. In Termux run: pkg install x11-repo && pkg install chromium ffmpeg");
-  const profile2 = fs.mkdtempSync(path.join(os.tmpdir(), "uberbond-browser-"));
-  const child = spawn(file, [
-    "--headless=new",
-    "--remote-debugging-port=0",
-    `--user-data-dir=${profile2}`,
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--disable-gpu",
-    "--mute-audio",
-    "--disable-extensions",
-    "--disable-background-networking",
-    "--disable-dev-shm-usage",
-    "--hide-scrollbars",
-    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-    // Android and root shells have no user namespaces, so the inner sandbox cannot start there.
-    ...process.platform === "android" || process.getuid?.() === 0 ? ["--no-sandbox"] : [],
-    ...process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [],
-    "about:blank"
-  ], { stdio: ["ignore", "ignore", "pipe"] });
-  let socket = null;
-  let closed = false;
-  const close = async () => {
-    if (closed) return;
-    closed = true;
-    try {
-      socket?.close();
-    } catch {
-    }
-    const gone = child.exitCode !== null || child.signalCode !== null ? Promise.resolve() : new Promise((resolve) => child.once("exit", resolve));
-    if (child.exitCode === null) child.kill("SIGTERM");
-    const force = setTimeout(() => child.kill("SIGKILL"), 3e3);
-    await gone;
-    clearTimeout(force);
-    for (let tries = 0; tries < 20; tries += 1) {
-      try {
-        fs.rmSync(profile2, { recursive: true, force: true });
-        return;
-      } catch {
-        await wait3(150);
-      }
-    }
-  };
-  try {
-    const address = await new Promise((resolve, reject) => {
-      let text2 = "";
-      const timer = setTimeout(() => reject(new Error("The browser did not start in time")), startMs);
-      child.once("error", (error) => {
-        clearTimeout(timer);
-        reject(error);
-      });
-      child.once("exit", (code) => {
-        clearTimeout(timer);
-        reject(new Error(`The browser closed at once (${code})`));
-      });
-      child.stderr.on("data", (chunk) => {
-        text2 = (text2 + chunk).slice(-8e3);
-        const found = text2.match(/ws:\/\/[^\s]+/);
-        if (found) {
-          clearTimeout(timer);
-          resolve(found[0]);
-        }
-      });
-    });
-    socket = new WebSocket(address);
-    await new Promise((resolve, reject) => {
-      socket.onopen = resolve;
-      socket.onerror = () => reject(new Error("No connection to the browser"));
-    });
-  } catch (error) {
-    await close();
-    throw error;
-  }
-  let number2 = 0;
-  const waiting = /* @__PURE__ */ new Map();
-  const listeners = /* @__PURE__ */ new Map();
-  socket.onmessage = (event) => {
-    const message = JSON.parse(event.data);
-    if (message.id) {
-      const call = waiting.get(message.id);
-      waiting.delete(message.id);
-      if (!call) return;
-      clearTimeout(call.timer);
-      if (message.error) call.reject(new Error(message.error.message));
-      else call.resolve(message.result);
-      return;
-    }
-    for (const listener of listeners.get(message.sessionId) ?? []) listener(message.method, message.params);
-  };
-  socket.onclose = () => {
-    for (const call of waiting.values()) {
-      clearTimeout(call.timer);
-      call.reject(new Error("The browser closed"));
-    }
-    waiting.clear();
-  };
-  const send = (method, params = {}, sessionId = void 0, timeoutMs = 3e4) => new Promise((resolve, reject) => {
-    const id = number2 += 1;
-    const timer = setTimeout(() => {
-      waiting.delete(id);
-      reject(new Error(`${method} took too long`));
-    }, timeoutMs);
-    waiting.set(id, { resolve, reject, timer });
-    try {
-      socket.send(JSON.stringify({ id, method, params, sessionId }));
-    } catch (error) {
-      clearTimeout(timer);
-      waiting.delete(id);
-      reject(error);
-    }
-  });
-  return {
-    close,
-    async openPage() {
-      const { targetId } = await send("Target.createTarget", { url: "about:blank" });
-      const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-      const call = (method, params, timeoutMs) => send(method, params, sessionId, timeoutMs);
-      return {
-        call,
-        listen: (listener) => listeners.set(sessionId, [...listeners.get(sessionId) ?? [], listener]),
-        close: async () => {
-          listeners.delete(sessionId);
-          await send("Target.closeTarget", { targetId }).catch(() => {
-          });
-        },
-        run: async (fn, ...values) => {
-          const { result, exceptionDetails } = await call("Runtime.evaluate", { expression: `(${fn})(...${JSON.stringify(values)})`, awaitPromise: true, returnByValue: true });
-          if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
-          return result.value;
-        }
-      };
-    }
-  };
-}
-function measure() {
-  const visible = (element) => {
-    const box = element.getBoundingClientRect();
-    const style = getComputedStyle(element);
-    return box.width > 1 && box.height > 1 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;
-  };
-  const floating = (element) => {
-    for (let at = element; at && at !== document.documentElement; at = at.parentElement) {
-      if (["fixed", "sticky"].includes(getComputedStyle(at).position) || at.getAttribute("role") === "dialog" || at.tagName === "DIALOG") return true;
-    }
-    return false;
-  };
-  const links = [...document.querySelectorAll("a[href]")].filter((link2) => /^(tel:|mailto:|sms:)|wa\.me\/|whatsapp\.com\/send|calendly\.com|cal\.com\/|acuityscheduling|squareup\.com\/appointments/i.test(link2.getAttribute("href")) && visible(link2)).slice(0, 12);
-  const home = scrollY;
-  const covered = [];
-  const small = [];
-  for (const link2 of links) {
-    link2.scrollIntoView({ block: "center", behavior: "instant" });
-    const box = link2.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
-    const top = document.elementFromPoint(x, y);
-    const label = (link2.innerText || link2.getAttribute("aria-label") || link2.getAttribute("href")).trim().slice(0, 60);
-    if (top && top !== link2 && !link2.contains(top) && !top.contains(link2) && !floating(top)) covered.push({ label, href: link2.getAttribute("href").slice(0, 200), y: Math.round(box.top + scrollY) });
-    if (box.height < 24 && box.width < 24) small.push(label);
-  }
-  scrollTo({ top: home, behavior: "instant" });
-  const wide = Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0) - document.documentElement.clientWidth;
-  const free = !["hidden", "clip"].includes(getComputedStyle(document.documentElement).overflowX) && !["hidden", "clip"].includes(document.body ? getComputedStyle(document.body).overflowX : "");
-  return { title: document.title.slice(0, 200), contactLinks: links.length, covered, small, sideways: free && wide > 8 ? Math.round(wide) : 0, height: document.documentElement.scrollHeight, lcp: Math.round(window.__uberbond?.lcp ?? 0), words: (document.body?.innerText ?? "").trim().split(/\s+/).length };
-}
-function pointAt(target) {
-  const links = [...document.querySelectorAll("a[href]")];
-  const element = target.formText ? [...document.forms].find((form) => form.getAttribute("action") && target.formText.includes(form.getAttribute("action"))) ?? [...document.forms].find((form) => {
-    try {
-      const { hostname } = new URL(form.getAttribute("action"), location.href);
-      return hostname !== location.hostname && target.formText.includes(hostname);
-    } catch {
-      return false;
-    }
-  }) : target.link ? links.find((link2) => link2.getAttribute("href") === target.link || link2.href === target.link) : links.find((link2) => link2.getAttribute("href").startsWith(target.linkStart) && target.text.includes(link2.getAttribute("href")));
-  if (!element) return false;
-  element.scrollIntoView({ block: "center", behavior: "instant" });
-  const box = element.getBoundingClientRect();
-  if (box.width < 2 || box.height < 2) return false;
-  const mark = document.createElement("div");
-  mark.style.cssText = `all:initial;position:absolute;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:5px solid #d3202a;border-radius:10px;left:${Math.max(2, box.left + scrollX - 8)}px;top:${box.top + scrollY - 8}px;width:${Math.min(innerWidth - 4, box.width + 16)}px;height:${box.height + 16}px`;
-  document.body.appendChild(mark);
-  return true;
-}
-async function visitAsPhone(browser, url, { film = null, target = null, guard = assertPublicUrl, settleMs = 3500, loadMs = 25e3 } = {}) {
-  await guard(url);
-  const page = await browser.openPage();
-  const requests = /* @__PURE__ */ new Map();
-  const failures = [];
-  const errors = [];
-  const frames = [];
-  const started = Date.now();
-  let status = 0;
-  let loaded = false;
-  let mainFrame = null;
-  try {
-    page.listen((method, data) => {
-      if (method === "Network.requestWillBeSent") requests.set(data.requestId, { url: data.request.url, type: data.type, frame: data.frameId, first: data.requestId === data.loaderId });
-      else if (method === "Network.responseReceived") {
-        const request = requests.get(data.requestId);
-        if (request?.first && data.frameId === mainFrame) status = data.response.status;
-        else if (data.response.status >= 400) failures.push({ url: data.response.url.slice(0, 300), status: data.response.status, type: data.type });
-      } else if (method === "Runtime.exceptionThrown") errors.push(String(data.exceptionDetails.exception?.description ?? data.exceptionDetails.text).split("\n")[0].slice(0, 200));
-      else if (method === "Page.loadEventFired") loaded = true;
-      else if (method === "Page.javascriptDialogOpening") page.call("Page.handleJavaScriptDialog", { accept: false }).catch(() => {
-      });
-      else if (method === "Page.screencastFrame") {
-        page.call("Page.screencastFrameAck", { sessionId: data.sessionId }).catch(() => {
-        });
-        if (film && frames.length < 400) {
-          const file = path.join(film, `f${String(frames.length).padStart(4, "0")}.jpg`);
-          fs.writeFileSync(file, Buffer.from(data.data, "base64"));
-          frames.push({ file, at: Date.now() - started });
-        }
-      }
-    });
-    for (const method of ["Page.enable", "Network.enable", "Runtime.enable"]) await page.call(method);
-    await page.call("Network.setBlockedURLs", { urls: guard === assertPublicUrl ? [...COUNTERS, ...PRIVATE] : COUNTERS });
-    await page.call("Browser.setDownloadBehavior", { behavior: "deny" }).catch(() => {
-    });
-    await page.call("Emulation.setDeviceMetricsOverride", { width: SCREEN.width, height: SCREEN.height, deviceScaleFactor: SCREEN.scale, mobile: true });
-    await page.call("Emulation.setTouchEmulationEnabled", { enabled: true });
-    const { userAgent } = await page.call("Browser.getVersion").catch(() => ({ userAgent: "" }));
-    const chrome = userAgent.match(/Chrome\/(\d+)/)?.[1] ?? "150";
-    await page.call("Emulation.setUserAgentOverride", { userAgent: `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chrome}.0.0.0 Mobile Safari/537.36` });
-    await page.call("Page.addScriptToEvaluateOnNewDocument", { source: WATCH });
-    mainFrame = (await page.call("Page.getFrameTree")).frameTree.frame.id;
-    if (film) await page.call("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: Math.round(SCREEN.width * SCREEN.scale), maxHeight: Math.round(SCREEN.height * SCREEN.scale), everyNthFrame: 1 });
-    const opened = await page.call("Page.navigate", { url }, loadMs).catch((error) => ({ errorText: error.message }));
-    if (opened.errorText) return { ok: false, reason: opened.errorText, url, frames };
-    while (!loaded && Date.now() - started < loadMs) await wait3(100);
-    const loadedAfter = loaded ? Date.now() - started : null;
-    await wait3(settleMs);
-    const facts = await page.run(measure);
-    const last = (await page.call("Page.getFrameTree")).frameTree.frame.url;
-    let shown = false;
-    if (film) {
-      const far = Math.min(facts.height - SCREEN.height, SCREEN.height * 4);
-      for (let step = 1; step <= 16 && far > 0; step += 1) {
-        await page.run((top) => scrollTo({ top, behavior: "instant" }), far * step / 16);
-        await wait3(150);
-      }
-      if (target) {
-        shown = await page.run(pointAt, target);
-        await wait3(3500);
-      }
-      await page.call("Page.stopScreencast").catch(() => {
-      });
-    }
-    const own = new URL(last).hostname.replace(/^www\./, "");
-    const mine = failures.filter((item) => {
-      try {
-        const host = new URL(item.url).hostname.replace(/^www\./, "");
-        return host === own || host.endsWith(`.${own}`);
-      } catch {
-        return false;
-      }
-    });
-    return {
-      ok: true,
-      url: last,
-      status,
-      loadedAfter,
-      ...facts,
-      errors: [...new Set(errors)].slice(0, 10),
-      missing: mine.filter((item) => ["Script", "Stylesheet"].includes(item.type)).slice(0, 10),
-      failures: failures.length,
-      adTags: AD_TAGS.filter(([, pattern]) => [...requests.values()].some((request) => pattern.test(request.url))).map(([name]) => name),
-      frames,
-      filmedTarget: shown,
-      tookMs: Date.now() - started
-    };
-  } finally {
-    await page.close();
-  }
-}
-async function cardPicture(browser, html, file) {
-  const page = await browser.openPage();
-  try {
-    await page.call("Emulation.setDeviceMetricsOverride", { width: SCREEN.width, height: SCREEN.height, deviceScaleFactor: SCREEN.scale, mobile: true });
-    await page.call("Page.setDocumentContent", { frameId: (await page.call("Page.getFrameTree")).frameTree.frame.id, html });
-    const { data } = await page.call("Page.captureScreenshot", { format: "png" });
-    fs.writeFileSync(file, Buffer.from(data, "base64"));
-  } finally {
-    await page.close();
-  }
-}
-var SCREEN, wait3, COUNTERS, PRIVATE, AD_TAGS, WATCH;
-var init_phone_browser = __esm({
-  "src/phone-browser.mjs"() {
-    init_security();
-    SCREEN = Object.freeze({ width: 412, height: 832, scale: 1.75 });
-    wait3 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    COUNTERS = ["*google-analytics.com/*collect*", "*analytics.google.com/*", "*facebook.com/tr*", "*doubleclick.net/*", "*googleadservices.com/pagead/conversion*", "*analytics.tiktok.com/api/*", "*clarity.ms/collect*", "*hotjar.com/api/*"];
-    PRIVATE = ["*://127.*", "*://localhost*", "*://10.*", "*://192.168.*", "*://169.254.*", "*://[::1]*", "*://0.0.0.0*", "file:*"];
-    AD_TAGS = [["Meta ads", /connect\.facebook\.net\/[^/]+\/fbevents\.js/i], ["Google Ads", /googletagmanager\.com\/gtag\/(?:js|destination)\?[^#]*\bid=AW-|googleadservices\.com/i], ["TikTok ads", /analytics\.tiktok\.com\/i18n\/pixel/i]];
-    WATCH = `(() => { const seen = window.__uberbond = { lcp: 0 }; try { new PerformanceObserver(list => { for (const item of list.getEntries()) seen.lcp = item.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch {} })()`;
-  }
-});
-
-// src/leak-video.mjs
-var leak_video_exports = {};
-__export(leak_video_exports, {
-  filmProblem: () => filmProblem,
-  frameList: () => frameList
-});
-import fs2 from "node:fs";
-import os2 from "node:os";
-import path2 from "node:path";
-import { spawn as spawn2 } from "node:child_process";
-function ffmpeg(args2, timeoutMs = 18e4) {
-  return new Promise((resolve, reject) => {
-    const child = spawn2("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args2], { stdio: ["ignore", "ignore", "pipe"] });
-    let text2 = "";
-    const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
-    child.stderr.on("data", (chunk) => {
-      text2 = (text2 + chunk).slice(-2e3);
-    });
-    child.once("error", (error) => {
-      clearTimeout(timer);
-      reject(error.code === "ENOENT" ? new Error("No ffmpeg. In Termux run: pkg install ffmpeg") : error);
-    });
-    child.once("close", (code) => {
-      clearTimeout(timer);
-      if (code === 0) resolve();
-      else reject(new Error(`The film could not be made: ${text2.trim().split("\n").pop()}`));
-    });
-  });
-}
-function frameList(frames, endMs = 3500) {
-  return frames.map((frame, index) => ({ file: frame.file, seconds: Math.max(0.04, Math.min(4, ((frames[index + 1]?.at ?? frame.at + endMs) - frame.at) / 1e3)) }));
-}
-async function filmProblem({ url, target, say: say2, output, day: day2, guard, open: open3 = openBrowser, settleMs }) {
-  const work = fs2.mkdtempSync(path2.join(os2.tmpdir(), "uberbond-film-"));
-  const browser = await open3();
-  try {
-    const visit = await visitAsPhone(browser, url, { film: work, target, ...guard ? { guard } : {}, ...settleMs ? { settleMs } : {} });
-    if (!visit.ok || visit.frames.length < 3) return { ...visit, frames: void 0, film: null };
-    const width = even(SCREEN.width * SCREEN.scale);
-    const height = even((SCREEN.height + STRIP) * SCREEN.scale);
-    const stripHeight = even(STRIP * SCREEN.scale);
-    const picture = async (name, html) => {
-      const file = path2.join(work, name);
-      await cardPicture(browser, html, file);
-      return file;
-    };
-    const first = await picture("first.png", card({ small: "Website check on a phone-size screen", big: say2.name, text: say2.problem }));
-    const top = await picture("strip.png", strip(say2.problem, day2));
-    const end = await picture("end.png", card({ small: "How to fix it", big: "The fix", text: say2.fix }));
-    const list3 = path2.join(work, "frames.txt");
-    const items = frameList(visit.frames);
-    fs2.writeFileSync(list3, `ffconcat version 1.0
-${items.map((item) => `file '${path2.basename(item.file)}'
-duration ${item.seconds.toFixed(3)}`).join("\n")}
-file '${path2.basename(items.at(-1).file)}'
-`);
-    const temporary = path2.join(work, "film.mp4");
-    const size = `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:0:color=0x17171a`;
-    const same = "fps=12,format=yuv420p,setsar=1";
-    await ffmpeg([
-      "-loop",
-      "1",
-      "-t",
-      "3",
-      "-i",
-      first,
-      "-f",
-      "concat",
-      "-safe",
-      "0",
-      "-i",
-      list3,
-      "-loop",
-      "1",
-      "-t",
-      "4",
-      "-i",
-      end,
-      "-i",
-      top,
-      "-filter_complex",
-      `[0:v]${size},${same}[a];[1:v]scale=${width}:${height - stripHeight}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:${stripHeight}:color=0x17171a[m];[3:v]crop=iw:${stripHeight}:0:0,scale=${width}:${stripHeight}[s];[m][s]overlay=0:0:eof_action=repeat,${same}[b];[2:v]${size},${same}[c];[a][b][c]concat=n=3:v=1[v]`,
-      "-map",
-      "[v]",
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "30",
-      "-movflags",
-      "+faststart",
-      "-an",
-      temporary
-    ]);
-    fs2.mkdirSync(path2.dirname(output), { recursive: true });
-    fs2.copyFileSync(temporary, output);
-    return { ...visit, frames: visit.frames.length, film: output, bytes: fs2.statSync(output).size };
-  } finally {
-    await browser.close();
-    fs2.rmSync(work, { recursive: true, force: true });
-  }
-}
-var esc2, even, STRIP, card, strip;
-var init_leak_video = __esm({
-  "src/leak-video.mjs"() {
-    init_phone_browser();
-    esc2 = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
-    even = (value) => Math.round(value / 2) * 2;
-    STRIP = 104;
-    card = ({ small, big, text: text2 }) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${SCREEN.height + STRIP}px;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#17171a;color:#fff;font:21px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}small{color:#b9b9c2;font-size:16px}h1{font-size:32px;line-height:1.2;margin:14px 0}</style><small>${esc2(small)}</small><h1>${esc2(big)}</h1><p>${esc2(text2)}</p>`;
-    strip = (problem, day2) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${STRIP}px;padding:0 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#b3131d;color:#fff;font:600 18px/1.25 system-ui,sans-serif;overflow:hidden}small{font-weight:400;font-size:14px}</style><div>${esc2(problem)}</div><small>Seen ${esc2(day2)}. Nothing was sent or changed.</small>`;
-  }
-});
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source ccfcdc9365a38e0131779e8fbee02c53
 
 // scripts/phone-engine.mjs
-import crypto9 from "node:crypto";
+import crypto10 from "node:crypto";
 import dns4 from "node:dns/promises";
-import fs7 from "node:fs";
+import fs10 from "node:fs";
 import http2 from "node:http";
-import os3 from "node:os";
-import path7 from "node:path";
-import { spawn as spawn3 } from "node:child_process";
+import os4 from "node:os";
+import path9 from "node:path";
+import { spawn as spawn4 } from "node:child_process";
 
 // src/phone-engine.mjs
 import crypto4 from "node:crypto";
-import fs3 from "node:fs";
+import fs4 from "node:fs";
 import path3 from "node:path";
 
 // src/utils.mjs
@@ -929,6 +412,13 @@ function stripInvisible(html) {
 function visibleText(html) {
   return clip(decodeEntities(stripInvisible(html).replace(/<[^>]+>/g, " ")), 2e6);
 }
+function dialsAnyway(raw) {
+  const text2 = String(raw ?? "").trim();
+  if (/^[2-9]11$|^988$/.test(text2)) return true;
+  const plain2 = text2.replace(/[^\da-z]/gi, "").replace(/^1(?=\d{3})/, "");
+  if (/^\d{3}[\da-z]{7}$/i.test(plain2) && /[a-z]/i.test(plain2) && /^\d{3}\d*[a-z]+\d*$/i.test(plain2)) return true;
+  return /^8(?:00|33|44|55|66|77|88)[\da-z]{7,9}$/i.test(plain2);
+}
 function normalizeTelHref(href) {
   let raw = String(href ?? "").trim().replace(/^tel:/i, "").replace(/^\/\//, "");
   try {
@@ -972,13 +462,13 @@ function diagnoseJsonLd(body, error) {
   };
 }
 function collectJsonLd(html) {
-  const blocks = [];
+  const blocks2 = [];
   for (const match of String(html ?? "").matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (!/application\/ld\+json/i.test(parseAttributes(match[1]).type ?? "")) continue;
     try {
-      blocks.push({ ok: true, value: JSON.parse(match[2].trim()) });
+      blocks2.push({ ok: true, value: JSON.parse(match[2].trim()) });
     } catch (error) {
-      blocks.push({ ok: false, error: clip(error.message, 120), excerpt: clip(match[2], 160), ...diagnoseJsonLd(match[2].trim(), error) });
+      blocks2.push({ ok: false, error: clip(error.message, 120), excerpt: clip(match[2], 160), ...diagnoseJsonLd(match[2].trim(), error) });
     }
   }
   const entities = [];
@@ -991,8 +481,8 @@ function collectJsonLd(html) {
     if (node.telephone || node.openingHours || node.openingHoursSpecification) entities.push(node);
     for (const value of Object.values(node)) walk(value, depth + 1);
   };
-  blocks.filter((block) => block.ok).forEach((block) => walk(block.value));
-  return { blocks, entities };
+  blocks2.filter((block) => block.ok).forEach((block) => walk(block.value));
+  return { blocks: blocks2, entities };
 }
 var DAY_CODES = ["mo", "tu", "we", "th", "fr", "sa", "su"];
 var FULL_DAYS = { monday: "mo", tuesday: "tu", wednesday: "we", thursday: "th", friday: "fr", saturday: "sa", sunday: "su" };
@@ -1063,10 +553,13 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
   const sourceSha256 = sha256(source);
   const telLinks = [];
   const mailtoLinks = [];
-  for (const match of source.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
+  const markup = source.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, " ");
+  for (const match of markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
     const attributes = parseAttributes(match[1]);
     const href = String(attributes.href ?? "").trim();
     const anchorText = clip(visibleText(match[2]) || attributes["aria-label"] || attributes.title || "", 160);
+    if (!anchorText && !/<\w/.test(match[2])) continue;
+    if (/\{\{|\$\{|<|\[|%5B|'/i.test(href)) continue;
     if (/^tel:/i.test(href)) telLinks.push({ href: clip(href, 120), anchorText, normalized: normalizeTelHref(href), textPhones: phonesInText(anchorText).map((phone2) => phone2.key) });
     else if (/^mailto:/i.test(href)) mailtoLinks.push({ href: clip(href, 160), anchorText });
   }
@@ -1075,7 +568,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
     const before = text2.slice(Math.max(0, phone2.index - 80), phone2.index);
     return { ...phone2, role: NON_BUSINESS_NUMBER_RX.test(before) ? "REGULATORY_OR_FAX" : "BUSINESS", excerpt: clip(text2.slice(Math.max(0, phone2.index - 60), phone2.index + phone2.display.length + 60), 180) };
   });
-  const { blocks, entities } = collectJsonLd(source);
+  const { blocks: blocks2, entities } = collectJsonLd(source);
   const schemaPhones = entities.flatMap((entity) => [].concat(entity.telephone ?? []).map((value) => ({ raw: clip(value, 60), normalized: normalizeTelHref(String(value)), entityType: clip([].concat(entity["@type"] ?? "Thing").join("/"), 60), entityName: clip(entity.name, 80) })));
   const alwaysOpenMatch = text2.match(ALWAYS_OPEN_RX);
   const technical = [
@@ -1085,7 +578,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
   const fingerprint = (list3) => list3.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
   const title = clip(decodeEntities((source.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i) ?? [])[1] ?? ""), 160);
   const forms = extractForms(source, url);
-  const empty = text2.length < 200 && !telLinks.length && !forms.length && !blocks.length && !visiblePhones.length;
+  const empty = text2.length < 200 && !telLinks.length && !forms.length && !blocks2.length && !visiblePhones.length;
   const observability = SHELL_TITLE_RX.test(title) ? "BOT_CHALLENGE_OR_INTERSTITIAL" : empty && /location(?:\.href)?\s*=|http-equiv=["']?refresh/i.test(source) ? "REDIRECT_STUB" : empty ? "NO_STATIC_CONTENT" : "STATIC_HTML_READABLE";
   return {
     url: String(url ?? ""),
@@ -1098,7 +591,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
     telLinks,
     mailtoLinks,
     visiblePhones,
-    schema: { blockCount: blocks.length, invalidBlocks: blocks.filter((block) => !block.ok), phones: schemaPhones, alwaysOpen: schemaDeclaresAlwaysOpen(entities) },
+    schema: { blockCount: blocks2.length, invalidBlocks: blocks2.filter((block) => !block.ok), phones: schemaPhones, alwaysOpen: schemaDeclaresAlwaysOpen(entities) },
     alwaysOpenClaim: alwaysOpenMatch ? clip(text2.slice(Math.max(0, alwaysOpenMatch.index - 60), alwaysOpenMatch.index + alwaysOpenMatch[0].length + 60), 180) : null,
     forms,
     callTracking: fingerprint(CALL_TRACKING_FINGERPRINTS),
@@ -1188,7 +681,7 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
     }));
     findings.at(-1).witnesses = persists ? ["STATIC_HTML", "RUNTIME_MOBILE_BROWSER"] : ["STATIC_HTML"];
   }
-  const malformed = usable.flatMap((page) => page.telLinks.filter((link2) => !link2.normalized.ok && link2.normalized.reason !== "NON_NANP_NOT_ANALYZED").map((link2) => ({ page, link: link2 })));
+  const malformed = usable.flatMap((page) => page.telLinks.filter((link2) => !link2.normalized.ok && link2.normalized.reason !== "NON_NANP_NOT_ANALYZED" && !dialsAnyway(link2.normalized.raw)).map((link2) => ({ page, link: link2 })));
   if (malformed.length) {
     findings.push(finding({
       code: "TEL_LINK_MALFORMED",
@@ -1395,8 +888,69 @@ function claimKeyOf(finding2) {
 }
 
 // src/inquiry-path-probe.mjs
-init_security();
 import dns3 from "node:dns/promises";
+
+// src/security.mjs
+import dns from "node:dns/promises";
+import net from "node:net";
+var PRIVATE_V4 = [
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.0.2.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["198.51.100.0", 24],
+  ["203.0.113.0", 24],
+  ["224.0.0.0", 4],
+  ["240.0.0.0", 4]
+];
+function v4ToInt(ip) {
+  return ip.split(".").reduce((n, x) => (n << 8) + Number(x) >>> 0, 0);
+}
+function inCidr(ip, base, bits) {
+  const mask = bits === 0 ? 0 : 4294967295 << 32 - bits >>> 0;
+  return (v4ToInt(ip) & mask) === (v4ToInt(base) & mask);
+}
+function isPrivateIp(ip) {
+  if (net.isIPv4(ip)) return PRIVATE_V4.some(([base, bits]) => inCidr(ip, base, bits));
+  if (net.isIPv6(ip)) {
+    const x = ip.toLowerCase();
+    return x.includes(".") || x.startsWith("::ffff:") || x === "::1" || x === "::" || x.startsWith("fc") || x.startsWith("fd") || x.startsWith("fe8") || x.startsWith("fe9") || x.startsWith("fea") || x.startsWith("feb") || x.startsWith("2001:db8");
+  }
+  return true;
+}
+var HAS_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//i;
+async function assertPublicUrl(input, { allowLocal = false } = {}) {
+  const raw = String(input);
+  let url;
+  try {
+    url = new URL(HAS_SCHEME.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    throw new Error("Invalid website URL");
+  }
+  if (!["http:", "https:"].includes(url.protocol)) throw new Error("Only HTTP and HTTPS URLs are allowed");
+  if (url.username || url.password) throw new Error("URLs with embedded credentials are not allowed");
+  const host = url.hostname.toLowerCase();
+  if (!host) throw new Error("Website hostname is missing");
+  if (allowLocal && ["localhost", "127.0.0.1", "::1"].includes(host)) return url;
+  if (host === "localhost" || host.endsWith(".local")) throw new Error("Local addresses are blocked");
+  if (net.isIP(host) && isPrivateIp(host)) throw new Error("Private and reserved IP addresses are blocked");
+  let lookupTimer;
+  const records = await Promise.race([
+    dns.lookup(host, { all: true, verbatim: true }),
+    new Promise((_, reject) => {
+      lookupTimer = setTimeout(() => reject(new Error("Hostname lookup timed out")), 5e3);
+    })
+  ]).finally(() => clearTimeout(lookupTimer));
+  if (!records.length) throw new Error("Hostname did not resolve");
+  if (records.some((r) => isPrivateIp(r.address))) throw new Error("Hostname resolves to a private or reserved IP");
+  return url;
+}
 
 // src/inquiry-probe-budget.mjs
 function boundedSignal(parent, milliseconds) {
@@ -1435,7 +989,6 @@ function unobservableProbe(website, reason, elapsedMs = 0) {
 }
 
 // src/inquiry-public-http.mjs
-init_security();
 import http from "node:http";
 import https from "node:https";
 import dns2 from "node:dns/promises";
@@ -1496,7 +1049,7 @@ var INQUIRY_PATH_PROBE_VERSION = "uberbond.inquiry-path-probe-1.0.0";
 var PROBE_USER_AGENT = "Mozilla/5.0 (compatible; UberBondInquiryPathProbe/1.0; read-only; no form submission)";
 var INQUIRY_LINK_RX = /contact|book|schedul|appointment|quote|estimate|request|call|emergency|service-area|locations?\b|get-started|free-/i;
 var MAX_BYTES = 2e6;
-function robotsDisallows(robotsText, path8) {
+function robotsDisallows(robotsText, path10) {
   const rules = [];
   let applies = false;
   let sawRule = false;
@@ -1516,7 +1069,7 @@ function robotsDisallows(robotsText, path8) {
       if (applies && match[2].trim()) rules.push({ allow: field === "allow", prefix: match[2].trim() });
     }
   }
-  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path8);
+  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path10);
   const matching = rules.filter((rule) => matches(rule.prefix));
   if (!matching.length) return false;
   const longest = matching.sort((a, b) => b.prefix.length - a.prefix.length || Number(b.allow) - Number(a.allow))[0];
@@ -2296,16 +1849,25 @@ Message: ${data.get("message")}`;
     tell("ask");
   };
 }
-function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain: plain2 }) {
+function shownNumber(item) {
+  if (item.code !== "TEL_LINK_MALFORMED") return null;
+  const digits = String(item.excerpt ?? "").replace(/^.*?\]/, "").match(/(?:\+?1[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]?[2-9]\d{2}[\s.-]\d{4}(?!\d)/)?.[0];
+  if (!digits) return null;
+  const all = digits.replace(/\D/g, "").slice(-10);
+  return { href: `tel:+1${all}`, text: `(${all.slice(0, 3)}) ${all.slice(3, 6)}-${all.slice(6)}` };
+}
+function proofPage({ site, facts = [], film, senderName, contact, payLink, nonce, plain: plain2, local = false }) {
+  const numbers = [...new Map(site.found.map(shownNumber).filter(Boolean).map((item) => [item.href, item])).values()].slice(0, 3);
   const safePay = /^https:\/\//.test(payLink ?? "") ? payLink : null;
   const body = `<h1>${esc(site.name)}: a problem on the website</h1><p class="dim">A check by ${esc(senderName)}, not a page of ${esc(site.name)}. ${esc(site.host)}, seen on ${longDay(site.confirmedAt)}, two times at least an hour apart.</p>
 ${site.found.map((item) => `<p class="bad">${esc(plain2(item.code))}</p>`).join("")}${film ? '<video controls playsinline muted preload="metadata" src="film.mp4"></video>' : ""}
-${site.found.map((item) => `<section><h2>What I saw</h2><p>${esc(item.title)}</p><p class="dim">On ${esc(item.page)}</p><code>${esc(item.excerpt)}</code><h2>The fix</h2><p>${esc(PROBLEM_FIX[item.code])}</p></section>`).join("")}
+${site.found.map((item) => `<section><h2>What I saw</h2><p>${esc(item.title)}</p><p class="dim">On ${esc(item.page)}</p><code>${esc(String(item.excerpt ?? "").replace(/ \[[A-Z_]+\] ?/, " behind "))}</code><h2>The fix</h2><p>${esc(PROBLEM_FIX[item.code])}</p></section>`).join("")}
+${numbers.length ? `<h2>Concept of the fix</h2><section><p><b>This is an example made by ${esc(senderName)}. It is not the website of ${esc(site.name)}, and ${esc(site.name)} did not order it.</b></p>${numbers.map((item) => `<a class="button" href="${esc(item.href)}">Call ${esc(item.text)}</a><p class="dim">The link behind the button:</p><code>&lt;a href="${esc(item.href)}"&gt;${esc(item.text)}&lt;/a&gt;</code>`).join("")}<p class="dim">The button really dials that business. Look at the number in your phone app and close it again.</p></section>` : ""}
 <h2>Check it yourself</h2><p>Send yourself one test message, or press the button on your own phone. I looked from outside, so only you can see if a message arrives another way.</p>
 <h2>Try a form that works</h2><p class="dim">This is an example. It sends nothing. It only shows what you would receive.</p><section><form id="try"><label for="n">Name</label><input id="n" name="name" required maxlength="60"><label for="c">Phone or email</label><input id="c" name="contact" required maxlength="80"><label for="m">Message</label><textarea id="m" name="message" rows="3" required maxlength="400"></textarea><button>Send the example</button></form><p><code id="arrived" role="status"></code></p></section>
 ${facts.length >= 5 ? '<h2>Try answers from your own website</h2><p class="dim">An example that repeats sentences from the public website. It is a program, not a person, and it never invents an answer.</p><section><form id="ask"><label for="q">Ask what a customer would ask</label><input id="q" name="question" required maxlength="160"><button>Ask</button></form><p id="answer" role="status"></p></section>' : ""}
 ${contact || safePay ? `<h2>Want me to fix it?</h2>${safePay ? `<a class="button" rel="noopener" href="${esc(safePay)}">Order the fix</a>` : ""}${contact ? `<p>Write to ${esc(contact)}.</p>` : ""}` : ""}
-<p class="dim">${esc(senderName)} can see that this page was opened, that the film was played and that the examples were tried. No name, address or message is saved. This page is not in search engines and is removed when you ask.</p>`;
+<p class="dim">${local ? "This page is only a file. Nothing here is reported to anyone." : `${esc(senderName)} can see that this page was opened, that the film was played and that the examples were tried. No name, address or message is saved. This page is not in search engines and is removed when you ask.`}</p>`;
   return shell({ title: `Website check for ${site.name}`, body, nonce, script: `(${live})(${inScript(facts)},${inScript(site.name)})` });
 }
 function reportNumbers(engine) {
@@ -2340,8 +1902,9 @@ function requestPage({ consent, senderName, nonce, message = "", done = false, v
 // src/orphan-radar.mjs
 var API = "https://api.wordpress.org/plugins/info/1.2/";
 var DAY_MS3 = 24 * 60 * 60 * 1e3;
-var COMPANIES = /\b(automattic|wordpress\.org|woocommerce|woothemes|wordpress contributors|sakurainternet|yoast|google|facebook|meta|microsoft|paypal|stripe|mailchimp|godaddy|hubspot|elementor|syed balkhi|awesome motive|wpdeveloper|themeisle|jetpack|godaddy|cloudflare|bluehost|siteground|hostinger|firefox|mozilla|capital one|cisco|norton\w*|honey|apple|bosa|qwant|mendeley|logitech|avira|avast|avg|mcafee|kaspersky|bitdefender|adobe|amazon|ebay|yahoo|duckduckgo|dropbox|evernote|vue\.js|phantom|metamask|opera|samsung|ibm|oracle|zoom|slack|ghostery|grammarly)\b|\b(inc|ltd|llc|gmbh|corp|corporation|limited)\b\.?$/i;
+var COMPANIES = /\b(automattic|wordpress\.org|woocommerce|woothemes|wordpress contributors|sakurainternet|yoast|google|facebook|meta|microsoft|paypal|stripe|mailchimp|godaddy|hubspot|elementor|syed balkhi|awesome motive|wpdeveloper|themeisle|jetpack|godaddy|cloudflare|bluehost|siteground|hostinger|firefox|mozilla|capital one|cisco|norton\w*|honey|apple|bosa|qwant|mendeley|logitech|avira|avast|avg|mcafee|kaspersky|bitdefender|adobe|amazon|ebay|yahoo|duckduckgo|dropbox|evernote|vue\.js|phantom|metamask|opera|samsung|ibm|oracle|zoom|slack|ghostery|grammarly|workona|blackbox ai|zhipu\w*|baidu|tencent|bytedance|alibaba|naver|kakao|yandex)\b|阿里巴巴|百度|腾讯|\b(inc|ltd|llc|gmbh|corp|corporation|limited)\b\.?$/i;
 var SEARCH_CHANGER = /custom web search|(&|and) (web )?search$/i;
+var isLargeOwner = (owner, name) => COMPANIES.test(owner) || SEARCH_CHANGER.test(name);
 var plain = (value) => String(value ?? "").replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 function readPlugin(item, now) {
   const updated = Date.parse(String(item.last_updated ?? "").slice(0, 10));
@@ -2370,7 +1933,7 @@ function readAddon(item, now) {
   const word = (value) => typeof value === "string" ? value : value?.["en-US"] ?? Object.values(value ?? {})[0] ?? "";
   const promoted = Array.isArray(item.promoted) ? item.promoted.length > 0 : Boolean(item.promoted);
   const author = item.authors?.[0];
-  return { slug: `firefox/${item.slug}`, name: plain(word(item.name)).slice(0, 120), author: plain(author?.name).slice(0, 80), profile: /^https:\/\/addons\.mozilla\.org\//.test(author?.url ?? "") ? author.url : null, unit: "daily users", shop: "Firefox", installs: Number(item.average_daily_users) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: item.last_updated.slice(0, 10), tested: null, votes: Number(item.ratings?.count) || 0, bad: 0, rating: Number(item.ratings?.average) || null, unanswered: 0, wanted: false, promoted, page: `https://addons.mozilla.org/en-US/firefox/addon/${encodeURIComponent(item.slug)}/` };
+  return { slug: `firefox/${item.slug}`, name: plain(word(item.name)).slice(0, 120), email: /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(word(item.support_email)) ? word(item.support_email) : null, website: /^https?:\/\//.test(word(item.homepage?.url ?? item.homepage)) ? word(item.homepage?.url ?? item.homepage) : null, author: plain(author?.name).slice(0, 80), profile: /^https:\/\/addons\.mozilla\.org\//.test(author?.url ?? "") ? author.url : null, unit: "daily users", shop: "Firefox", installs: Number(item.average_daily_users) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: item.last_updated.slice(0, 10), tested: null, votes: Number(item.ratings?.count) || 0, bad: 0, rating: Number(item.ratings?.average) || null, unanswered: 0, wanted: false, promoted, page: `https://addons.mozilla.org/en-US/firefox/addon/${encodeURIComponent(item.slug)}/` };
 }
 async function scanAddons({ page, fetchImpl = fetch, now = Date.now() }) {
   const response = await fetchImpl(`https://addons.mozilla.org/api/v5/addons/search/?type=extension&app=firefox&sort=users&page_size=50&page=${page}`, { headers: { accept: "application/json", "user-agent": "UberBondPluginRadar/1.0" }, signal: AbortSignal.timeout(3e4) });
@@ -2380,28 +1943,577 @@ async function scanAddons({ page, fetchImpl = fetch, now = Date.now() }) {
   return { orphans: read.filter((item) => !item.promoted && isOrphan(item)), read: read.length, smallest: found.length ? Math.min(...found.map((item) => Number(item.average_daily_users) || 0)) : 0 };
 }
 function orphanMessage(plugin, senderName) {
-  return ["Hi,", "", `Your plugin ${plugin.name} still has more than ${plugin.installs.toLocaleString("en-US")} ${plugin.unit ?? "websites"}. The last update was on ${plugin.updated}.`, "", plugin.wanted ? "I saw that you look for someone to take it over. I would like to." : `If you no longer have time for it, I would like to look after it: first a version that works with today\u2019s ${plugin.shop ?? "WordPress"}, then the open questions of its users.`, "", "You keep the credit as the first author. If a paid version ever earns money, we can agree on a share for you in writing. Users would be told about the new owner.", "", "Would you like to talk about it?", "", senderName].join("\n");
+  const shop = plugin.shop ?? "WordPress";
+  const said = plugin.complaints?.find((item) => item.broken);
+  const quote = said ? `\u201C${said.text.length > 90 ? `${said.text.slice(0, 90).replace(/\s\S*$/, "")}\u2026` : said.text.replace(/[.\s]+$/, "")}\u201D` : "";
+  const stars = plugin.rating && plugin.votes ? `${plugin.rating.toFixed(1)} stars from ${plugin.votes.toLocaleString("en-US")} votes` : "";
+  return ["Hi,", "", `${plugin.name} still has about ${plugin.installs.toLocaleString("en-US")} ${plugin.unit ?? "websites"}, and its last update was on ${plugin.updated}.`, plugin.wanted ? "I saw that you look for someone to take it over, and I would like to." : quote ? `A recent user wrote: ${quote}.` : stars ? `It stands at ${stars}, so there are users who would be glad about a repair.` : "Some users still wait for answers.", `If you no longer have time for it, I would take over the work: first a version that runs well in today\u2019s ${shop}, then the open questions.`, "There is no payment up front in either direction. You would get 30% of whatever a paid version earns, in writing, and stay named as the first author; users would be told about the change.", "Is that something you would talk about? If not, a short no is enough and I will not write again.", "", senderName].join("\n");
+}
+
+// src/chrome-radar.mjs
+import fs from "node:fs";
+var HOME = "https://chromewebstore.google.com";
+var DAY_MS4 = 864e5;
+var ID = /^[a-p]{32}$/;
+var HEADERS = { "user-agent": "UberBondPluginRadar/1.0", "accept-language": "en" };
+var SEEDS = Object.freeze(["/category/extensions", ...["2025_favorites", "ai_assistants", "deep_work_collection", "games_retro", "spring_cleaning", "tabs_control", "weather_extensions"].map((name) => `/collection/${name}`)]);
+var allowed = (path10) => /^\/(?:category|collection)\/[\w/]+$/.test(path10) || /^\/detail\/[a-p]{32}$/.test(path10) || /^\/sitemap(?:\?shard=\d{1,3})?$/.test(path10);
+var blocks = (html) => [...html.matchAll(/AF_initDataCallback\(\{key: '[^']+', hash: '[^']*', data:([\s\S]*?), sideChannel: \{\}\}\);<\/script>/g)].flatMap((match) => {
+  try {
+    return [JSON.parse(match[1])];
+  } catch {
+    return [];
+  }
+});
+var time = (value) => Array.isArray(value) && Number.isFinite(value[0]) ? value[0] * 1e3 : null;
+var clean2 = (value, size = 200) => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, size);
+var card = (row) => {
+  let manifest = null;
+  try {
+    manifest = JSON.parse(row[18] ?? "null");
+  } catch {
+  }
+  return { id: row[0], name: clean2(row[2], 120), rating: Number(row[3]) || null, votes: Number(row[4]) || 0, summary: clean2(row[6]), category: row[11]?.[0] ?? null, users: Number(row[14]) || 0, created: time(row[17]), manifest: Number(manifest?.manifest_version ?? String(row[18] ?? "").match(/"manifest_version"\s*:\s*(\d)/)?.[1]) || null, sites: manifest ? [...new Set([...manifest.host_permissions ?? [], ...manifest.permissions ?? [], ...(manifest.content_scripts ?? []).flatMap((item) => item.matches ?? [])].filter((item) => typeof item === "string" && /:\/\/|<all_urls>/.test(item)))].slice(0, 12) : [] };
+};
+function readCards(html) {
+  const found = /* @__PURE__ */ new Map();
+  const walk = (value) => {
+    if (!Array.isArray(value)) return;
+    if (typeof value[0] === "string" && ID.test(value[0]) && typeof value[2] === "string" && value.length > 14) {
+      if (!found.has(value[0])) found.set(value[0], card(value));
+    }
+    value.forEach(walk);
+  };
+  blocks(html).forEach(walk);
+  return [...found.values()];
+}
+function readDetail(html, id, now = Date.now()) {
+  const data = blocks(html).find((block) => block?.[0]?.[0] === id);
+  if (!data) return null;
+  const cards = readCards(html);
+  const main2 = cards.find((item) => item.id === id);
+  const updated = time(data[14]);
+  const owner = data[10] ?? [];
+  if (!main2 || !updated) return null;
+  const mail = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(owner[0] ?? "") ? owner[0] : null;
+  const web = (value) => /^https?:\/\//.test(value ?? "") ? value : null;
+  return { ...main2, updated: new Date(updated).toISOString().slice(0, 10), days: Math.floor((now - updated) / DAY_MS4), owner: clean2(owner[5] ?? owner[6], 80), company: clean2(owner[7], 80) || null, trader: owner[3] === 1, email: mail, website: web(data[26]) ?? web(data[0]?.[7]), page: `${HOME}/detail/${id}`, related: cards.filter((item) => item.id !== id) };
+}
+var isTarget = (item, { least = 15e3, most = 3e5, days = 365 } = {}) => item.users >= least && item.users <= most && item.days >= days && !isLargeOwner(`${item.owner} ${item.company ?? ""}`, item.name);
+async function crawl({ state = { seen: {}, queue: {}, pages: 0 }, budget = 200, jobs = 3, pauseMs = 350, fetchImpl = fetch, now = Date.now(), least = 15e3, most = 3e5, save = () => {
+}, stopped = () => false } = {}) {
+  const pause = (ms) => new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+  let refused = null;
+  let left = budget;
+  const get = async (path10) => {
+    if (!allowed(path10)) throw new Error("This page is not allowed");
+    const response = await fetchImpl(`${HOME}${path10}`, { headers: HEADERS, signal: AbortSignal.timeout(3e4) });
+    if ([403, 429].includes(response.status)) {
+      refused = `Chrome Web Store answered ${response.status}`;
+      return null;
+    }
+    return response.ok ? response.text() : null;
+  };
+  const note = (list3) => {
+    for (const item of list3) if (!state.seen[item.id] && item.users >= least / 3 && item.users <= most * 4 && !(item.created && now - item.created < 365 * DAY_MS4)) state.queue[item.id] = item.users >= least && item.users <= most ? 2 + (item.rating ? (5 - item.rating) / 5 : 0) : 1;
+  };
+  if (!state.pages) for (const seed of SEEDS) {
+    const html = await get(seed);
+    if (html) note(readCards(html));
+    if (refused) break;
+    await pause(pauseMs);
+  }
+  const worker = async () => {
+    while (left > 0 && !refused && !stopped()) {
+      const id = Object.keys(state.queue).reduce((best, key) => best === null || state.queue[key] > state.queue[best] ? key : best, null);
+      if (!id) {
+        await pause(pauseMs);
+        if (!Object.keys(state.queue).length) return;
+        continue;
+      }
+      delete state.queue[id];
+      state.seen[id] = 1;
+      left -= 1;
+      try {
+        const html = await get(`/detail/${id}`);
+        state.pages += 1;
+        const item = html && readDetail(html, id, now);
+        if (item) {
+          const { related, ...facts } = item;
+          note(related);
+          state.seen[id] = facts;
+        }
+      } catch {
+      }
+      if (state.pages % 25 === 0) save(state);
+      await pause(pauseMs);
+    }
+  };
+  await Promise.all(Array.from({ length: jobs }, worker));
+  save(state);
+  return { state, refused, targets: Object.values(state.seen).filter((item) => item !== 1 && isTarget(item, { least, most })) };
+}
+var asPlugin = (item) => ({ slug: `chrome/${item.id}`, name: item.name, author: item.owner, email: item.email, website: item.website, profile: null, unit: "users", shop: "Chrome", installs: item.users, days: item.days, updated: item.updated, tested: null, votes: item.votes, rating: item.rating, bad: 0, unanswered: 0, wanted: false, everywhere: item.sites.some((site) => ["<all_urls>", "*://*/*", "http://*/*", "https://*/*"].includes(site)), page: item.page });
+async function scanChrome({ file, budget = 40, wholeWalk = 1600, now = Date.now(), ...rest }) {
+  let state = null;
+  try {
+    state = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+  }
+  if (!state?.seen || state.done) state = { seen: {}, queue: {}, pages: 0 };
+  const walked = await crawl({ state, budget, now, jobs: 2, ...rest });
+  state.done = Boolean(walked.refused) || state.pages >= wholeWalk || !Object.keys(state.queue).length;
+  fs.writeFileSync(`${file}.tmp`, JSON.stringify(state));
+  fs.renameSync(`${file}.tmp`, file);
+  return { orphans: walked.targets.filter((item) => item.email && !item.trader && !item.company).map(asPlugin), read: state.pages, done: state.done, refused: walked.refused };
+}
+
+// src/leak-video.mjs
+import fs3 from "node:fs";
+import os2 from "node:os";
+import path2 from "node:path";
+import { spawn as spawn2 } from "node:child_process";
+
+// src/phone-browser.mjs
+import fs2 from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
+var SCREEN = Object.freeze({ width: 412, height: 832, scale: 1.75 });
+var wait2 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+var COUNTERS = ["*google-analytics.com/*collect*", "*analytics.google.com/*", "*facebook.com/tr*", "*doubleclick.net/*", "*googleadservices.com/pagead/conversion*", "*analytics.tiktok.com/api/*", "*clarity.ms/collect*", "*hotjar.com/api/*"];
+var PRIVATE = ["*://127.*", "*://localhost*", "*://10.*", "*://192.168.*", "*://169.254.*", "*://[::1]*", "*://0.0.0.0*", "file:*"];
+var AD_TAGS = [["Meta ads", /connect\.facebook\.net\/[^/]+\/fbevents\.js/i], ["Google Ads", /googletagmanager\.com\/gtag\/(?:js|destination)\?[^#]*\bid=AW-|googleadservices\.com/i], ["TikTok ads", /analytics\.tiktok\.com\/i18n\/pixel/i]];
+function findBrowser() {
+  const names = [process.env.UBERBOND_BROWSER, "chromium-browser", "chromium", "google-chrome", "chrome"].filter(Boolean);
+  for (const name of names) {
+    if (path.isAbsolute(name)) {
+      if (fs2.existsSync(name) && fs2.statSync(name).isFile()) return name;
+      continue;
+    }
+    for (const dir2 of (process.env.PATH ?? "").split(path.delimiter)) {
+      const file = path.join(dir2, name);
+      if (fs2.existsSync(file) && fs2.statSync(file).isFile()) return file;
+    }
+  }
+  return null;
+}
+async function openBrowser({ file = findBrowser(), startMs = 3e4 } = {}) {
+  if (!file) throw new Error("No browser. In Termux run: pkg install x11-repo && pkg install chromium ffmpeg");
+  const profile2 = fs2.mkdtempSync(path.join(os.tmpdir(), "uberbond-browser-"));
+  const child = spawn(file, [
+    "--headless=new",
+    "--remote-debugging-port=0",
+    `--user-data-dir=${profile2}`,
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-gpu",
+    "--mute-audio",
+    "--disable-extensions",
+    "--disable-background-networking",
+    "--disable-dev-shm-usage",
+    "--hide-scrollbars",
+    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+    // Android and root shells have no user namespaces, so the inner sandbox cannot start there.
+    ...process.platform === "android" || process.getuid?.() === 0 ? ["--no-sandbox"] : [],
+    ...process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [],
+    "about:blank"
+  ], { stdio: ["ignore", "ignore", "pipe"] });
+  let socket = null;
+  let closed = false;
+  const close = async () => {
+    if (closed) return;
+    closed = true;
+    try {
+      socket?.close();
+    } catch {
+    }
+    const gone = child.exitCode !== null || child.signalCode !== null ? Promise.resolve() : new Promise((resolve) => child.once("exit", resolve));
+    if (child.exitCode === null) child.kill("SIGTERM");
+    const force = setTimeout(() => child.kill("SIGKILL"), 3e3);
+    await gone;
+    clearTimeout(force);
+    for (let tries = 0; tries < 20; tries += 1) {
+      try {
+        fs2.rmSync(profile2, { recursive: true, force: true });
+        return;
+      } catch {
+        await wait2(150);
+      }
+    }
+  };
+  try {
+    const address = await new Promise((resolve, reject) => {
+      let text2 = "";
+      const timer = setTimeout(() => reject(new Error("The browser did not start in time")), startMs);
+      child.once("error", (error) => {
+        clearTimeout(timer);
+        reject(error);
+      });
+      child.once("exit", (code) => {
+        clearTimeout(timer);
+        reject(new Error(`The browser closed at once (${code})`));
+      });
+      child.stderr.on("data", (chunk) => {
+        text2 = (text2 + chunk).slice(-8e3);
+        const found = text2.match(/ws:\/\/[^\s]+/);
+        if (found) {
+          clearTimeout(timer);
+          resolve(found[0]);
+        }
+      });
+    });
+    socket = new WebSocket(address);
+    await new Promise((resolve, reject) => {
+      socket.onopen = resolve;
+      socket.onerror = () => reject(new Error("No connection to the browser"));
+    });
+  } catch (error) {
+    await close();
+    throw error;
+  }
+  let number2 = 0;
+  const waiting = /* @__PURE__ */ new Map();
+  const listeners = /* @__PURE__ */ new Map();
+  socket.onmessage = (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id) {
+      const call = waiting.get(message.id);
+      waiting.delete(message.id);
+      if (!call) return;
+      clearTimeout(call.timer);
+      if (message.error) call.reject(new Error(message.error.message));
+      else call.resolve(message.result);
+      return;
+    }
+    for (const listener of listeners.get(message.sessionId) ?? []) listener(message.method, message.params);
+  };
+  socket.onclose = () => {
+    for (const call of waiting.values()) {
+      clearTimeout(call.timer);
+      call.reject(new Error("The browser closed"));
+    }
+    waiting.clear();
+  };
+  const send = (method, params = {}, sessionId = void 0, timeoutMs = 3e4) => new Promise((resolve, reject) => {
+    const id = number2 += 1;
+    const timer = setTimeout(() => {
+      waiting.delete(id);
+      reject(new Error(`${method} took too long`));
+    }, timeoutMs);
+    waiting.set(id, { resolve, reject, timer });
+    try {
+      socket.send(JSON.stringify({ id, method, params, sessionId }));
+    } catch (error) {
+      clearTimeout(timer);
+      waiting.delete(id);
+      reject(error);
+    }
+  });
+  return {
+    close,
+    async openPage() {
+      const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+      const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+      const call = (method, params, timeoutMs) => send(method, params, sessionId, timeoutMs);
+      return {
+        call,
+        listen: (listener) => listeners.set(sessionId, [...listeners.get(sessionId) ?? [], listener]),
+        close: async () => {
+          listeners.delete(sessionId);
+          await send("Target.closeTarget", { targetId }).catch(() => {
+          });
+        },
+        run: async (fn, ...values) => {
+          const { result, exceptionDetails } = await call("Runtime.evaluate", { expression: `(${fn})(...${JSON.stringify(values)})`, awaitPromise: true, returnByValue: true });
+          if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+          return result.value;
+        }
+      };
+    }
+  };
+}
+var WATCH = `(() => { const seen = window.__uberbond = { lcp: 0 }; try { new PerformanceObserver(list => { for (const item of list.getEntries()) seen.lcp = item.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch {} })()`;
+function measure() {
+  const visible = (element) => {
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return box.width > 1 && box.height > 1 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;
+  };
+  const floating = (element) => {
+    for (let at = element; at && at !== document.documentElement; at = at.parentElement) {
+      if (["fixed", "sticky"].includes(getComputedStyle(at).position) || at.getAttribute("role") === "dialog" || at.tagName === "DIALOG") return true;
+    }
+    return false;
+  };
+  const links = [...document.querySelectorAll("a[href]")].filter((link2) => /^(tel:|mailto:|sms:)|wa\.me\/|whatsapp\.com\/send|calendly\.com|cal\.com\/|acuityscheduling|squareup\.com\/appointments/i.test(link2.getAttribute("href")) && visible(link2)).slice(0, 12);
+  const home = scrollY;
+  const covered = [];
+  const small = [];
+  for (const link2 of links) {
+    link2.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = link2.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+    const top = document.elementFromPoint(x, y);
+    const label = (link2.innerText || link2.getAttribute("aria-label") || link2.getAttribute("href")).trim().slice(0, 60);
+    if (top && top !== link2 && !link2.contains(top) && !top.contains(link2) && !floating(top)) covered.push({ label, href: link2.getAttribute("href").slice(0, 200), y: Math.round(box.top + scrollY) });
+    if (box.height < 24 && box.width < 24) small.push(label);
+  }
+  scrollTo({ top: home, behavior: "instant" });
+  const wide = Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0) - document.documentElement.clientWidth;
+  const free = !["hidden", "clip"].includes(getComputedStyle(document.documentElement).overflowX) && !["hidden", "clip"].includes(document.body ? getComputedStyle(document.body).overflowX : "");
+  return { title: document.title.slice(0, 200), contactLinks: links.length, covered, small, sideways: free && wide > 8 ? Math.round(wide) : 0, height: document.documentElement.scrollHeight, lcp: Math.round(window.__uberbond?.lcp ?? 0), words: (document.body?.innerText ?? "").trim().split(/\s+/).length };
+}
+function pointAt(target) {
+  const links = [...document.querySelectorAll("a[href]")];
+  const best = (list3) => list3.find((link2) => {
+    const box2 = link2.getBoundingClientRect();
+    return box2.width >= 2 && box2.height >= 2;
+  }) ?? list3[0];
+  const element = target.formText ? [...document.forms].find((form) => form.getAttribute("action") && target.formText.includes(form.getAttribute("action"))) ?? [...document.forms].find((form) => {
+    try {
+      const { hostname } = new URL(form.getAttribute("action"), location.href);
+      return hostname !== location.hostname && target.formText.includes(hostname);
+    } catch {
+      return false;
+    }
+  }) : best(target.link ? links.filter((link2) => link2.getAttribute("href") === target.link || link2.href === target.link) : links.filter((link2) => link2.getAttribute("href").startsWith(target.linkStart) && target.text.includes(link2.getAttribute("href"))));
+  if (!element) return false;
+  element.scrollIntoView({ block: "center", behavior: "instant" });
+  const box = element.getBoundingClientRect();
+  if (box.width < 2 || box.height < 2) return false;
+  const mark = document.createElement("div");
+  mark.style.cssText = `all:initial;position:absolute;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:5px solid #d3202a;border-radius:10px;left:${Math.max(2, box.left + scrollX - 8)}px;top:${box.top + scrollY - 8}px;width:${Math.min(innerWidth - 4, box.width + 16)}px;height:${box.height + 16}px`;
+  document.body.appendChild(mark);
+  return true;
+}
+async function visitAsPhone(browser, url, { film = null, target = null, guard = assertPublicUrl, settleMs = 3500, loadMs = 25e3 } = {}) {
+  await guard(url);
+  const page = await browser.openPage();
+  const requests = /* @__PURE__ */ new Map();
+  const failures = [];
+  const errors = [];
+  const frames = [];
+  const started = Date.now();
+  let status = 0;
+  let loaded = false;
+  let mainFrame = null;
+  try {
+    page.listen((method, data) => {
+      if (method === "Network.requestWillBeSent") requests.set(data.requestId, { url: data.request.url, type: data.type, frame: data.frameId, first: data.requestId === data.loaderId });
+      else if (method === "Network.responseReceived") {
+        const request = requests.get(data.requestId);
+        if (request?.first && data.frameId === mainFrame) status = data.response.status;
+        else if (data.response.status >= 400) failures.push({ url: data.response.url.slice(0, 300), status: data.response.status, type: data.type });
+      } else if (method === "Runtime.exceptionThrown") errors.push(String(data.exceptionDetails.exception?.description ?? data.exceptionDetails.text).split("\n")[0].slice(0, 200));
+      else if (method === "Page.loadEventFired") loaded = true;
+      else if (method === "Page.javascriptDialogOpening") page.call("Page.handleJavaScriptDialog", { accept: false }).catch(() => {
+      });
+      else if (method === "Page.screencastFrame") {
+        page.call("Page.screencastFrameAck", { sessionId: data.sessionId }).catch(() => {
+        });
+        if (film && frames.length < 400) {
+          const file = path.join(film, `f${String(frames.length).padStart(4, "0")}.jpg`);
+          fs2.writeFileSync(file, Buffer.from(data.data, "base64"));
+          frames.push({ file, at: Date.now() - started });
+        }
+      }
+    });
+    for (const method of ["Page.enable", "Network.enable", "Runtime.enable"]) await page.call(method);
+    await page.call("Network.setBlockedURLs", { urls: guard === assertPublicUrl ? [...COUNTERS, ...PRIVATE] : COUNTERS });
+    await page.call("Browser.setDownloadBehavior", { behavior: "deny" }).catch(() => {
+    });
+    await page.call("Emulation.setDeviceMetricsOverride", { width: SCREEN.width, height: SCREEN.height, deviceScaleFactor: SCREEN.scale, mobile: true });
+    await page.call("Emulation.setTouchEmulationEnabled", { enabled: true });
+    const { userAgent } = await page.call("Browser.getVersion").catch(() => ({ userAgent: "" }));
+    const chrome = userAgent.match(/Chrome\/(\d+)/)?.[1] ?? "150";
+    await page.call("Emulation.setUserAgentOverride", { userAgent: `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chrome}.0.0.0 Mobile Safari/537.36` });
+    await page.call("Page.addScriptToEvaluateOnNewDocument", { source: WATCH });
+    mainFrame = (await page.call("Page.getFrameTree")).frameTree.frame.id;
+    if (film) await page.call("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: Math.round(SCREEN.width * SCREEN.scale), maxHeight: Math.round(SCREEN.height * SCREEN.scale), everyNthFrame: 1 });
+    const opened = await page.call("Page.navigate", { url }, loadMs).catch((error) => ({ errorText: error.message }));
+    if (opened.errorText) return { ok: false, reason: opened.errorText, url, frames };
+    while (!loaded && Date.now() - started < loadMs) await wait2(100);
+    const loadedAfter = loaded ? Date.now() - started : null;
+    await wait2(settleMs);
+    const facts = await page.run(measure);
+    const last = (await page.call("Page.getFrameTree")).frameTree.frame.url;
+    let shown = false;
+    if (film) {
+      const far = Math.min(facts.height - SCREEN.height, SCREEN.height * 4);
+      for (let step = 1; step <= 16 && far > 0; step += 1) {
+        await page.run((top) => scrollTo({ top, behavior: "instant" }), far * step / 16);
+        await wait2(150);
+      }
+      if (target) {
+        shown = await page.run(pointAt, target);
+        await wait2(3500);
+      }
+      await page.call("Page.stopScreencast").catch(() => {
+      });
+    }
+    const own = new URL(last).hostname.replace(/^www\./, "");
+    const mine = failures.filter((item) => {
+      try {
+        const host = new URL(item.url).hostname.replace(/^www\./, "");
+        return host === own || host.endsWith(`.${own}`);
+      } catch {
+        return false;
+      }
+    });
+    return {
+      ok: true,
+      url: last,
+      status,
+      loadedAfter,
+      ...facts,
+      errors: [...new Set(errors)].slice(0, 10),
+      missing: mine.filter((item) => ["Script", "Stylesheet"].includes(item.type)).slice(0, 10),
+      failures: failures.length,
+      adTags: AD_TAGS.filter(([, pattern]) => [...requests.values()].some((request) => pattern.test(request.url))).map(([name]) => name),
+      frames,
+      filmedTarget: shown,
+      tookMs: Date.now() - started
+    };
+  } finally {
+    await page.close();
+  }
+}
+async function cardPicture(browser, html, file) {
+  const page = await browser.openPage();
+  try {
+    await page.call("Emulation.setDeviceMetricsOverride", { width: SCREEN.width, height: SCREEN.height, deviceScaleFactor: SCREEN.scale, mobile: true });
+    await page.call("Page.setDocumentContent", { frameId: (await page.call("Page.getFrameTree")).frameTree.frame.id, html });
+    const { data } = await page.call("Page.captureScreenshot", { format: "png" });
+    fs2.writeFileSync(file, Buffer.from(data, "base64"));
+  } finally {
+    await page.close();
+  }
+}
+
+// src/leak-video.mjs
+var esc2 = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+var even = (value) => Math.round(value / 2) * 2;
+var STRIP = 104;
+var card2 = ({ small, big, text: text2 }) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${SCREEN.height + STRIP}px;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#17171a;color:#fff;font:21px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}small{color:#b9b9c2;font-size:16px}h1{font-size:32px;line-height:1.2;margin:14px 0}</style><small>${esc2(small)}</small><h1>${esc2(big)}</h1><p>${esc2(text2)}</p>`;
+var strip = (problem, day2) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${STRIP}px;padding:0 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#b3131d;color:#fff;font:600 18px/1.25 system-ui,sans-serif;overflow:hidden}small{font-weight:400;font-size:14px}</style><div>${esc2(problem)}</div><small>Seen ${esc2(day2)}. Nothing was sent or changed.</small>`;
+function ffmpeg(args2, timeoutMs = 18e4) {
+  return new Promise((resolve, reject) => {
+    const child = spawn2("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args2], { stdio: ["ignore", "ignore", "pipe"] });
+    let text2 = "";
+    const timer = setTimeout(() => child.kill("SIGKILL"), timeoutMs);
+    child.stderr.on("data", (chunk) => {
+      text2 = (text2 + chunk).slice(-2e3);
+    });
+    child.once("error", (error) => {
+      clearTimeout(timer);
+      reject(error.code === "ENOENT" ? new Error("No ffmpeg. In Termux run: pkg install ffmpeg") : error);
+    });
+    child.once("close", (code) => {
+      clearTimeout(timer);
+      if (code === 0) resolve();
+      else reject(new Error(`The film could not be made: ${text2.trim().split("\n").pop()}`));
+    });
+  });
+}
+function frameList(frames, endMs = 3500) {
+  return frames.map((frame, index) => ({ file: frame.file, seconds: Math.max(0.04, Math.min(4, ((frames[index + 1]?.at ?? frame.at + endMs) - frame.at) / 1e3)) }));
+}
+async function filmProblem({ url, target, say: say2, output, day: day2, guard, open: open3 = openBrowser, settleMs }) {
+  const work = fs3.mkdtempSync(path2.join(os2.tmpdir(), "uberbond-film-"));
+  const browser = await open3();
+  try {
+    const visit = await visitAsPhone(browser, url, { film: work, target, ...guard ? { guard } : {}, ...settleMs ? { settleMs } : {} });
+    if (!visit.ok || visit.frames.length < 3) return { ...visit, frames: void 0, film: null };
+    const width = even(SCREEN.width * SCREEN.scale);
+    const height = even((SCREEN.height + STRIP) * SCREEN.scale);
+    const stripHeight = even(STRIP * SCREEN.scale);
+    const picture = async (name, html) => {
+      const file = path2.join(work, name);
+      await cardPicture(browser, html, file);
+      return file;
+    };
+    const first = await picture("first.png", card2({ small: "Website check on a phone-size screen", big: say2.name, text: say2.problem }));
+    const top = await picture("strip.png", strip(say2.problem, day2));
+    const end = await picture("end.png", card2({ small: "How to fix it", big: "The fix", text: say2.fix }));
+    const list3 = path2.join(work, "frames.txt");
+    const items = frameList(visit.frames);
+    fs3.writeFileSync(list3, `ffconcat version 1.0
+${items.map((item) => `file '${path2.basename(item.file)}'
+duration ${item.seconds.toFixed(3)}`).join("\n")}
+file '${path2.basename(items.at(-1).file)}'
+`);
+    const temporary = path2.join(work, "film.mp4");
+    const size = `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:0:color=0x17171a`;
+    const same2 = "fps=12,format=yuv420p,setsar=1";
+    await ffmpeg([
+      "-loop",
+      "1",
+      "-t",
+      "3",
+      "-i",
+      first,
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      list3,
+      "-loop",
+      "1",
+      "-t",
+      "4",
+      "-i",
+      end,
+      "-i",
+      top,
+      "-filter_complex",
+      `[0:v]${size},${same2}[a];[1:v]scale=${width}:${height - stripHeight}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:${stripHeight}:color=0x17171a[m];[3:v]crop=iw:${stripHeight}:0:0,scale=${width}:${stripHeight}[s];[m][s]overlay=0:0:eof_action=repeat,${same2}[b];[2:v]${size},${same2}[c];[a][b][c]concat=n=3:v=1[v]`,
+      "-map",
+      "[v]",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "30",
+      "-movflags",
+      "+faststart",
+      "-an",
+      temporary
+    ]);
+    fs3.mkdirSync(path2.dirname(output), { recursive: true });
+    fs3.copyFileSync(temporary, output);
+    return { ...visit, frames: visit.frames.length, film: output, bytes: fs3.statSync(output).size };
+  } finally {
+    await browser.close();
+    fs3.rmSync(work, { recursive: true, force: true });
+  }
 }
 
 // src/land-radar.mjs
-var DAY_MS4 = 864e5;
+var DAY_MS5 = 864e5;
 var day = (value) => {
   const text2 = String(value ?? "").slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(text2) ? text2 : null;
 };
-var clean2 = (value, size = 300) => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/[\w.+-]+@[\w.-]+\.\w+|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g, "").replace(/\s+/g, " ").trim().slice(0, size);
-var open = (host, id, date, days) => ({ url: (now) => `https://${host}/resource/${id}.json?$limit=300&$order=${date}%20DESC&$where=${encodeURIComponent(`${date} > '${new Date(now - days * DAY_MS4).toISOString().slice(0, 10)}'`)}`, rows: (data) => data });
+var clean3 = (value, size = 300) => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/[\w.+-]+@[\w.-]+\.\w+|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g, "").replace(/\s+/g, " ").trim().slice(0, size);
+var open = (host, id, date, days) => ({ url: (now) => `https://${host}/resource/${id}.json?$limit=300&$order=${date}%20DESC&$where=${encodeURIComponent(`${date} > '${new Date(now - days * DAY_MS5).toISOString().slice(0, 10)}'`)}`, rows: (data) => data });
 var stateOf = (text2) => /refus|denied|disapprov|failed|rejected/i.test(text2) ? "refused" : /withdraw|cancel|expired/i.test(text2) ? "stopped" : /hearing|agenda|notice sent/i.test(text2) ? "hearing" : /approv|passed|adopted|issued/i.test(text2) ? "approved" : /published|decision/i.test(text2) ? "decided" : "open";
 var link = (value) => {
   const url = value?.url ?? value;
   return /^https:\/\//.test(url ?? "") ? url : null;
 };
 var CITIES = Object.freeze({
-  chicago: { name: "Chicago", ...{ url: () => "https://api.chicityclerkelms.chicago.gov/matter?search=zoning%20reclassification&top=100&sort=lastPublicationDate%20desc", rows: (data) => data.data }, read: (row) => /ZONING RECLASS/i.test(row.matterCategory ?? "") ? { id: row.recordNumber, kind: "Rezoning", place: clean2((row.title ?? "").match(/ at (.+?)(?: - App\b|$)/)?.[1]), text: clean2(row.title), state: stateOf(`${row.subStatus} ${row.status}`), date: day(row.finalActionDate ?? row.introductionDate), link: `https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(row.matterId)}` } : null },
-  austin: { name: "Austin", ...open("data.austintexas.gov", "edir-dcnf", "status_date", 30), read: (row) => row.case_type === "Zoning" ? { id: row.case_number ?? row.permit_number, kind: row.sub_type === "Zoning/Rezoning" ? "Rezoning" : row.sub_type, place: clean2(row.site_address), text: clean2(row.description_of_work), change: row.existing_zoning && row.proposed_zoning ? `${clean2(row.existing_zoning, 40)} to ${clean2(row.proposed_zoning, 40)}` : null, state: stateOf(row.detailed_status ?? ""), date: day(row.status_date), link: link(row.link) } : null },
-  seattle: { name: "Seattle", ...open("data.seattle.gov", "ht3q-kdvx", "decisiondate", 30), read: (row) => ({ id: row.permitnum, kind: "Land use permit", place: clean2(row.originaladdress1), text: clean2(row.description), units: row.permitclassmapped === "Non-Residential" && !unitsIn(row.description ?? "") ? 0 : Number(row.housingunitsadded) || 0, cost: Number(row.estprojectcost) || 0, state: stateOf(`${row.statuscurrent}`), date: day(row.decisiondate), link: link(row.link) }) },
-  sanfrancisco: { name: "San Francisco", ...open("data.sfgov.org", "qvu5-m3a2", "close_date", 30), read: (row) => ({ id: row.record_id, kind: "Planning project", place: clean2(row.project_address), text: clean2(row.description), units: Number(row.number_of_units_net) || 0, state: stateOf(`${row.project_decision ?? ""} ${row.record_status}`), date: day(row.close_date), link: link(row.pim_link) }) },
-  calgary: { name: "Calgary", ...open("data.calgary.ca", "33vi-ew4s", "applieddate", 60), read: (row) => ({ id: row.permitnum, kind: "Land use change", place: clean2(row.address ?? row.locationaddresses), text: clean2(row.description), state: stateOf(row.statuscurrent ?? ""), date: day(row.completeddate ?? row.applieddate), link: null }) }
+  chicago: { name: "Chicago", ...{ url: () => "https://api.chicityclerkelms.chicago.gov/matter?search=zoning%20reclassification&top=100&sort=lastPublicationDate%20desc", rows: (data) => data.data }, read: (row) => /ZONING RECLASS/i.test(row.matterCategory ?? "") ? { id: row.recordNumber, kind: "Rezoning", place: clean3((row.title ?? "").match(/ at (.+?)(?: - App\b|$)/)?.[1]), text: clean3(row.title), state: stateOf(`${row.subStatus} ${row.status}`), date: day(row.finalActionDate ?? row.introductionDate), link: `https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(row.matterId)}` } : null },
+  austin: { name: "Austin", ...open("data.austintexas.gov", "edir-dcnf", "status_date", 30), read: (row) => row.case_type === "Zoning" ? { id: row.case_number ?? row.permit_number, kind: row.sub_type === "Zoning/Rezoning" ? "Rezoning" : row.sub_type, place: clean3(row.site_address), text: clean3(row.description_of_work), change: row.existing_zoning && row.proposed_zoning ? `${clean3(row.existing_zoning, 40)} to ${clean3(row.proposed_zoning, 40)}` : null, state: stateOf(row.detailed_status ?? ""), date: day(row.status_date), link: link(row.link) } : null },
+  seattle: { name: "Seattle", ...open("data.seattle.gov", "ht3q-kdvx", "decisiondate", 30), read: (row) => ({ id: row.permitnum, kind: "Land use permit", place: clean3(row.originaladdress1), text: clean3(row.description), units: row.permitclassmapped === "Non-Residential" && !unitsIn(row.description ?? "") ? 0 : Number(row.housingunitsadded) || 0, cost: Number(row.estprojectcost) || 0, state: stateOf(`${row.statuscurrent}`), date: day(row.decisiondate), link: link(row.link) }) },
+  sanfrancisco: { name: "San Francisco", ...open("data.sfgov.org", "qvu5-m3a2", "close_date", 30), read: (row) => ({ id: row.record_id, kind: "Planning project", place: clean3(row.project_address), text: clean3(row.description), units: Number(row.number_of_units_net) || 0, state: stateOf(`${row.project_decision ?? ""} ${row.record_status}`), date: day(row.close_date), link: link(row.pim_link) }) },
+  calgary: { name: "Calgary", ...open("data.calgary.ca", "33vi-ew4s", "applieddate", 60), read: (row) => ({ id: row.permitnum, kind: "Land use change", place: clean3(row.address ?? row.locationaddresses), text: clean3(row.description), state: stateOf(row.statuscurrent ?? ""), date: day(row.completeddate ?? row.applieddate), link: null }) }
 });
 var acres = (text2) => Math.max(0, ...[...text2.matchAll(/(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(?:-\s*)?acres?/gi)].map((match) => Number(match[1].replaceAll(",", ""))));
 var unitsIn = (text2) => Math.max(0, ...[...text2.matchAll(/(\d[\d,]*)[- ]*(?:new )?(?:residential |dwelling |apartment |housing )*units?\b/gi)].map((match) => Number(match[1].replaceAll(",", ""))).filter((number2) => number2 < 2e4));
@@ -2414,7 +2526,7 @@ function landSize(item) {
 }
 function readCity(key, data, now) {
   const city = CITIES[key];
-  return city.rows(data).map(city.read).filter((item) => item?.id && item.date && item.text && Date.parse(item.date) <= now + 400 * DAY_MS4).map((item) => {
+  return city.rows(data).map(city.read).filter((item) => item?.id && item.date && item.text && Date.parse(item.date) <= now + 400 * DAY_MS5).map((item) => {
     const row = { ...item, id: `${key}/${item.id}`, city: city.name };
     return { ...row, ...landSize(row) };
   });
@@ -2445,14 +2557,14 @@ function noteLand(known2, items, now, { keep = 1500 } = {}) {
 var WORDS = { approved: "approved", refused: "refused", stopped: "withdrawn", hearing: "hearing or notice", decided: "decision published", open: "in review" };
 var landLine = (item) => `${WORDS[item.state]}: ${item.place || item.text.slice(0, 80)}${item.change ? `, ${item.change}` : ""}${item.units ? `, ${item.units} homes` : ""}${item.acres ? `, ${item.acres} acres` : ""}`;
 function landReport(items, { city = null, days = 14, now = Date.now(), least = 20 } = {}) {
-  const list3 = items.filter((item) => (!city || item.city === city) && item.score >= least && Date.parse(item.date) >= now - days * DAY_MS4).sort((a, b) => b.score - a.score).slice(0, 40);
+  const list3 = items.filter((item) => (!city || item.city === city) && item.score >= least && Date.parse(item.date) >= now - days * DAY_MS5).sort((a, b) => b.score - a.score).slice(0, 40);
   return [`# Land decisions${city ? ` in ${city}` : ""}, last ${days} days`, "", list3.length ? "" : "Nothing large in this time.", ...list3.flatMap((item) => [`## ${landLine(item)}`, "", `${item.city}, ${item.kind}, ${item.date}. ${item.text}`, ...item.link ? [`Official record: ${item.link}`] : [`Record number: ${item.id.split("/").slice(1).join("/")}`], ""]), "From official open data of the city. Check the record before you act on it."].join("\n");
 }
 
 // src/market-gaps.mjs
 var EVENTS = "https://gamma-api.polymarket.com/events";
 var BOOKS = "https://clob.polymarket.com/books";
-var wait2 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+var wait3 = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 var headers = { accept: "application/json", "content-type": "application/json", "user-agent": "UberBondMarketStudy/1.0 (read-only)" };
 var list2 = (value) => {
   if (Array.isArray(value)) return value;
@@ -2512,7 +2624,7 @@ function fillBasket(basket, books) {
   }
   return { gap: top, shares, profit, cost };
 }
-async function studyGaps({ fetchImpl = fetch, pages = 3, pause = wait2, now = Date.now() } = {}) {
+async function studyGaps({ fetchImpl = fetch, pages = 3, pause = wait3, now = Date.now() } = {}) {
   const ask = async (url, options) => {
     const response = await fetchImpl(url, { headers, signal: AbortSignal.timeout(3e4), ...options });
     if (!response.ok) throw new Error(`The market answered ${response.status}`);
@@ -2545,7 +2657,7 @@ function gapVerdict(studies) {
 
 // src/site-watch.mjs
 var CONFIRM_AFTER_MS = 60 * 60 * 1e3;
-var DAY_MS5 = 24 * 60 * 60 * 1e3;
+var DAY_MS6 = 24 * 60 * 60 * 1e3;
 var snapshot = ({ readable, paths, problems, fixes }) => readable ? { up: true, phones: paths.phones, emails: paths.emails, booking: paths.booking, forms: paths.forms > 0, problems: problems.map((item) => item.code).sort(), fixes: fixes.map((item) => item.code).sort() } : { up: false };
 function changes(before, after, words = (code) => code) {
   if (!after.up) return before.up ? [{ worse: true, text: "The website does not open." }] : [];
@@ -2563,7 +2675,7 @@ function changes(before, after, words = (code) => code) {
   for (const code of lost(before.fixes, after.fixes)) list3.push({ worse: false, text: `Solved: ${words(code)}` });
   return list3;
 }
-var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS5;
+var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS6;
 function recordLook(item, seen, now, words) {
   item.looks = (item.looks ?? 0) + 1;
   item.since ??= now;
@@ -2590,12 +2702,12 @@ function recordLook(item, seen, now, words) {
 }
 function watchReport(item, { senderName, now, words = (code) => code, days = 30 }) {
   const day2 = (at) => new Date(at).toISOString().slice(0, 10);
-  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS5);
+  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS6);
   const seen = item.last?.seen;
   if (!seen) return null;
   return [
     `Website report for ${item.host}`,
-    `${day2(Math.max(item.since, now - days * DAY_MS5))} to ${day2(now)}. Looked ${item.looks} times since ${day2(item.since)}.`,
+    `${day2(Math.max(item.since, now - days * DAY_MS6))} to ${day2(now)}. Looked ${item.looks} times since ${day2(item.since)}.`,
     "",
     "NOW",
     seen.up ? `- The website opens. ${seen.phones.length} phone number${seen.phones.length === 1 ? "" : "s"}, ${seen.booking.length} booking link${seen.booking.length === 1 ? "" : "s"}, contact form: ${seen.forms ? "yes" : "none found"}.` : "- The website does not open.",
@@ -2615,7 +2727,7 @@ var PHONE_ENGINE_VERSION = "uberbond.phone-engine.v1";
 var COUNTED_CODES = Object.freeze(["FORM_SUBMITS_TO_NONEXISTENT_HOST", "STRUCTURED_DATA_UNPARSEABLE", "TEL_LINK_MALFORMED", "BOOKING_PAGE_GONE", "WHATSAPP_NUMBER_BROKEN"]);
 var RECHECK_AFTER_MS = 60 * 60 * 1e3;
 var MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1e3;
-var DAY_MS6 = 24 * 60 * 60 * 1e3;
+var DAY_MS7 = 24 * 60 * 60 * 1e3;
 var AREAS = Object.freeze({
   austin: [30, -98.1, 30.6, -97.4],
   houston: [29.5, -95.9, 30.1, -95],
@@ -2667,25 +2779,50 @@ var hostOf = (url) => new URL(url).hostname.toLowerCase().replace(/^www\./, "");
 var dayOf = (now) => new Date(now).toISOString().slice(0, 10);
 function assertPrivateFolder(dir2) {
   let at = path3.resolve(dir2);
-  while (!fs3.existsSync(at)) at = path3.dirname(at);
-  for (at = fs3.realpathSync(at); ; at = path3.dirname(at)) {
-    if (fs3.existsSync(path3.join(at, ".git"))) throw new Error("This folder is inside a git repository. Choose a private folder outside it.");
+  while (!fs4.existsSync(at)) at = path3.dirname(at);
+  for (at = fs4.realpathSync(at); ; at = path3.dirname(at)) {
+    if (fs4.existsSync(path3.join(at, ".git"))) throw new Error("This folder is inside a git repository. Choose a private folder outside it.");
     if (path3.dirname(at) === at) return;
   }
 }
 function saveJson(file, value) {
-  fs3.mkdirSync(path3.dirname(file), { recursive: true });
+  fs4.mkdirSync(path3.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;
-  fs3.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}
-`, { mode: 384 });
-  fs3.renameSync(temporary, file);
+  const handle = fs4.openSync(temporary, "w", 384);
+  try {
+    fs4.writeFileSync(handle, `${JSON.stringify(value, null, 1)}
+`);
+    fs4.fsyncSync(handle);
+  } finally {
+    fs4.closeSync(handle);
+  }
+  fs4.renameSync(temporary, file);
+}
+var readJson = (file) => {
+  try {
+    const value = JSON.parse(fs4.readFileSync(file, "utf8"));
+    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+};
+function readState(dir2) {
+  const file = path3.join(dir2, "state.json");
+  const copy = path3.join(dir2, "state.backup.json");
+  if (!fs4.existsSync(file)) return { state: null, repaired: false };
+  const state = readJson(file);
+  if (state) return { state, repaired: false };
+  const backup = readJson(copy);
+  fs4.renameSync(file, path3.join(dir2, `state.broken-${Date.now()}.json`));
+  if (backup) saveJson(file, backup);
+  return { state: backup, repaired: true };
 }
 var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: "wordpress", pluginsDoneAt: 0, land: {}, landAt: 0, studies: [], studiedAt: 0, keys: {} });
 function openEngine(dir2) {
   assertPrivateFolder(dir2);
   const read = (name) => {
     const file = path3.join(dir2, name);
-    return fs3.existsSync(file) ? JSON.parse(fs3.readFileSync(file, "utf8")) : null;
+    return fs4.existsSync(file) ? JSON.parse(fs4.readFileSync(file, "utf8")) : null;
   };
   const saved = read("config.json");
   if (!saved) saveJson(path3.join(dir2, "config.json"), DEFAULT_CONFIG);
@@ -2699,9 +2836,17 @@ function openEngine(dir2) {
   config.tenderMinDays = bounded(config.tenderMinDays, 14, 60);
   config.messagesPerDay = bounded(config.messagesPerDay, 10, 25);
   config.toolCallsPerDay = bounded(config.toolCallsPerDay, 200, 2e3);
-  const state = { ...newState(), ...read("state.json") };
+  const kept = readState(dir2);
+  const state = { ...newState(), ...kept.state };
+  const backup = () => {
+    const file = path3.join(dir2, "state.json");
+    if (readJson(file)) {
+      fs4.copyFileSync(file, path3.join(dir2, "state.backup.tmp"));
+      fs4.renameSync(path3.join(dir2, "state.backup.tmp"), path3.join(dir2, "state.backup.json"));
+    }
+  };
   let graph = null;
-  return { dir: dir2, config, state, get graph() {
+  return { dir: dir2, config, state, repaired: kept.repaired, backup, get graph() {
     return graph ??= { awards: {}, ...read("graph.json") };
   }, saveGraph: () => saveJson(path3.join(dir2, "graph.json"), graph), save: () => saveJson(path3.join(dir2, "state.json"), state) };
 }
@@ -2824,8 +2969,8 @@ async function makeProof(engine, site, { probe, dead, film, now }) {
 }
 function listFile(engine, name) {
   const file = path3.join(engine.dir, name);
-  if (!fs3.existsSync(file)) return [];
-  return fs3.readFileSync(file, "utf8").split(/\r?\n/).map((text2) => text2.split(/[,;\t]/)[0].trim()).filter((text2) => text2 && !text2.startsWith("#")).slice(0, 5e3).flatMap((line) => {
+  if (!fs4.existsSync(file)) return [];
+  return fs4.readFileSync(file, "utf8").split(/\r?\n/).map((text2) => text2.split(/[,;\t]/)[0].trim()).filter((text2) => text2 && !text2.startsWith("#")).slice(0, 5e3).flatMap((line) => {
     try {
       const url = new URL(/^https?:\/\//i.test(line) ? line : `https://${line}`);
       const host = hostOf(url.href);
@@ -2844,6 +2989,23 @@ function readOwnList(engine) {
   }
   return added;
 }
+function readTargets(engine) {
+  const file = path3.join(engine.dir, "targets.json");
+  if (!fs4.existsSync(file)) return 0;
+  let list3;
+  try {
+    list3 = JSON.parse(fs4.readFileSync(file, "utf8"));
+  } catch {
+    return 0;
+  }
+  let added = 0;
+  for (const item of Array.isArray(list3) ? list3.slice(0, 1e3) : []) {
+    if (!/^[a-z0-9][\w./-]{1,120}$/i.test(item?.slug ?? "") || !item.name || !(item.installs > 0) || !/^https:\/\//.test(item.page ?? "") || Object.hasOwn(engine.state.plugins, item.slug)) continue;
+    engine.state.plugins[item.slug] = { wanted: false, unanswered: 0, bad: 0, votes: 0, days: 365, author: "", updated: "", ...item, profile: /^https:\/\//.test(item.profile ?? "") ? item.profile : null, status: "open" };
+    added += 1;
+  }
+  return added;
+}
 function readWatchList(engine) {
   const listed = listFile(engine, "watch.txt");
   const { watch } = engine.state;
@@ -2851,7 +3013,7 @@ function readWatchList(engine) {
   for (const { host, url } of listed) if (!Object.hasOwn(watch, host)) watch[host] = { host, url };
   return Object.values(watch);
 }
-async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, land = scanCity, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmProblem, plugins = scanPlugins, addons = scanAddons, chrome = scanChrome, land = scanCity, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: "" };
   const tools = { probe, mail, dead, film, now };
@@ -2864,7 +3026,9 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   };
   if (!await online2()) return finish("No internet. I will try again later.");
   forgetOldRequests(engine, now());
+  readTargets(engine);
   if (state.day !== dayOf(now())) {
+    engine.backup?.();
     state.day = dayOf(now());
     state.checkedToday = 0;
   }
@@ -2888,7 +3052,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   };
   for (const [number2, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number2];
   for (const [number2, renewal] of Object.entries(state.renewals)) if (renewal.ends < dayOf(now())) delete state.renewals[number2];
-  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS6) {
+  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS7) {
     state.tendersAskedAt = now();
     engine.save();
     try {
@@ -2920,25 +3084,24 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     if (changed.length) result.watched.push({ host: item.host, changes: changed });
     engine.save();
   }
-  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS6 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
+  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS7 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
     state.pluginsAskedAt = now();
     try {
-      const found = await (state.pluginShop === "firefox" ? addons : plugins)({ page: state.pluginPage, now: now() });
+      const file = path3.join(engine.dir, "chrome.json");
+      const found = state.pluginShop === "chrome" ? await chrome({ file, now: now(), stopped }) : await (state.pluginShop === "firefox" ? addons : plugins)({ page: state.pluginPage, now: now() });
       for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? "open" };
       state.pluginPage += 1;
-      if (found.smallest < 5e3 || state.pluginPage > 40) {
+      if (state.pluginShop === "chrome" ? found.done : found.smallest < 5e3 || state.pluginPage > 40) {
         state.pluginPage = 1;
-        if (state.pluginShop === "firefox") {
-          state.pluginShop = "wordpress";
-          state.pluginsDoneAt = now();
-        } else state.pluginShop = "firefox";
+        state.pluginShop = { wordpress: "firefox", firefox: "chrome", chrome: "wordpress" }[state.pluginShop];
+        if (state.pluginShop === "wordpress") state.pluginsDoneAt = now();
       }
     } catch (error) {
       result.pluginError = String(error?.message ?? error).slice(0, 120);
     }
     engine.save();
   }
-  if (config.land && now() - state.landAt >= DAY_MS6) {
+  if (config.land && now() - state.landAt >= DAY_MS7) {
     state.landAt = now();
     for (const key of config.landCities.filter((key2) => Object.hasOwn(CITIES, key2))) {
       try {
@@ -2949,7 +3112,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     }
     engine.save();
   }
-  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS6) {
+  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS7) {
     state.studiedAt = now();
     try {
       state.studies = [...state.studies, await study({ now: now() })].slice(-60);
@@ -2976,7 +3139,8 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     engine.save();
   }
   result.added += readOwnList(engine);
-  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS6)) {
+  const ownList = fs4.existsSync(path3.join(engine.dir, "sites.txt"));
+  if (!ownList && !sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS7)) {
     state.mapAskedAt = now();
     state.mapWasBusy = true;
     result.asked = true;
@@ -3007,7 +3171,6 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   if (!result.checked && !result.rechecked) return finish(contracts || (result.proofs ? "The proof is ready." : "Nothing to check right now."));
   return finish(`Checked ${result.checked + result.rechecked} websites in this round. ${contracts}`.trim());
 }
-var filmLater = async (options) => (await Promise.resolve().then(() => (init_leak_video(), leak_video_exports))).filmProblem(options);
 async function askFreeMap({ area, bbox, config }) {
   const answer = await discoverBusinesses({
     endpoint: config.mapServer,
@@ -3034,7 +3197,7 @@ function setVerdict(engine, host, verdict) {
 function removeProof(engine, host) {
   const site = Object.hasOwn(engine.state.sites, host) ? engine.state.sites[host] : null;
   if (!site?.proof) return false;
-  fs3.rmSync(path3.join(engine.dir, "films", `${site.proof.id}.mp4`), { force: true });
+  fs4.rmSync(path3.join(engine.dir, "films", `${site.proof.id}.mp4`), { force: true });
   site.proof = { id: null, state: "removed", facts: [] };
   engine.save();
   return true;
@@ -3120,14 +3283,14 @@ function fixSheet(builder) {
 
 // src/phone-page.mjs
 import crypto5 from "node:crypto";
-import fs4 from "node:fs";
+import fs5 from "node:fs";
 import path4 from "node:path";
 
 // src/message-desk.mjs
-var DAY_MS7 = 24 * 60 * 60 * 1e3;
+var DAY_MS8 = 24 * 60 * 60 * 1e3;
 var ANSWERS = Object.freeze({ yes: "Interested", no: "Said no", paid: "Paid", stop: "Never write again" });
 var contactKey = (name) => companyKey(name);
-var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS7).length;
+var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS8).length;
 function whyNot(engine, name, now) {
   const key = contactKey(name);
   const before = Object.hasOwn(engine.state.sent, key) ? engine.state.sent[key] : null;
@@ -3174,7 +3337,7 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const link2 = (href, label) => `<a class="open" rel="noreferrer noopener" target="_blank" href="${esc3(href)}">${esc3(label)}</a>`;
   const fold = (title, inside) => `<details><summary>${esc3(title)}</summary>${inside}</details>`;
   const none = (text2) => `<p class="dim">${esc3(text2)}</p>`;
-  const write = ({ name, about, subject, body, to = "", country = null }) => {
+  const write3 = ({ name, about, subject, body, to = "", country = null }) => {
     const wait4 = whyNot(engine, name, now);
     if (wait4) return none(wait4);
     const rule = mailRule(country, config);
@@ -3183,8 +3346,8 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
     return `${none(`${country ?? ""} ${rule.text}`.trim())}${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
   };
   const person = (company) => `${company.name} \xB7 won ${company.wins}${company.small ? " \xB7 small" : ""}`;
-  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender), country: item.country })}${company.website ? link2(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link2(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
-  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender), country: item.country }))).join("")) : ""}${link2(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write3({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender), country: item.country })}${company.website ? link2(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link2(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write3({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender), country: item.country }))).join("")) : ""}${link2(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
   const judge = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 ${esc3(site.kind)} \xB7 ${esc3(site.area)}${site.builder ? ` \xB7 built by ${esc3(site.builder.name)}` : ""}${site.adTags?.length ? ` \xB7 has a tag for ${esc3(site.adTags.join(" and "))}` : ""}</p>${site.found.map((item) => `<p>${esc3(plainProblem(item.code))}</p><p class="dim">How to check: ${esc3(howToCheck(item.code))}</p>${fold("What I saw", `<p>${esc3(item.title)}</p><code>${esc3(item.excerpt)}</code>`)}${link2(item.page, "Open the page")}`).join("")}<div class="row">${button({ action: "verdict", host: site.host, verdict: "real" }, "Real", "real")}${button({ action: "verdict", host: site.host, verdict: "not_real" }, "Not real")}</div></article>`;
   const proofLink = (site) => site.proof?.state === "ready" && engine.address ? `${engine.address}/p/${site.proof.id}/` : null;
   const proof = (site) => {
@@ -3199,15 +3362,15 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const builder = (item) => {
     const text2 = builderMessage(item, sender);
     const sheet = fixSheet(item);
-    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "", country: countryOfArea(item.real[0].area) }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link2(item.url, "Open their website")}</article>`;
+    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write3({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "", country: countryOfArea(item.real[0].area) }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link2(item.url, "Open their website")}</article>`;
   };
-  const alone = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 its website names no builder</p>${write({ name: site.host, about: "website", subject: `A problem on ${site.host}`, body: businessMessage(site, sender, fixedLink(site)), to: site.email ?? "", country: countryOfArea(site.area) })}${fold("Proof", proof(site))}</article>`;
+  const alone = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 its website names no builder</p>${write3({ name: site.host, about: "website", subject: `A problem on ${site.host}`, body: businessMessage(site, sender, fixedLink(site)), to: site.email ?? "", country: countryOfArea(site.area) })}${fold("Proof", proof(site))}</article>`;
   const watched = (item) => {
     const report = watchReport(item, { senderName: sender, now, words: plainProblem });
     return `<article><h3>${esc3(item.host)}</h3>${report ? `<p>${item.last.seen.up ? "Opens" : "Does not open"} \xB7 ${(item.log ?? []).length} changes so far</p>${fold("Report for the client", copyBox(report, "Copy report"))}` : none("The first look comes soon.")}</article>`;
   };
   const request = (item) => `<article><h3>${esc3(item.need)}</h3><p class="dim">${esc3(item.area)}${item.when ? ` \xB7 ${esc3(item.when)}` : ""}${item.budget ? ` \xB7 ${esc3(item.budget)}` : ""} \xB7 given to ${item.given.length} of 3</p>${fold("Offer for a business, without the name", copyBox(offerText(item, sender), "Copy offer"))}${fold("Person", `<p>${esc3(item.name)}<br>${esc3(item.contact)}</p>${none(`Agreed on ${new Date(item.consent.at).toISOString().slice(0, 10)}: \u201C${item.consent.text}\u201D`)}`)}${item.given.length < 3 ? `<form method="post" action="/do"><input type="hidden" name="token" value="${esc3(token)}"><input type="hidden" name="view" value="more"><input type="hidden" name="action" value="introduce"><input type="hidden" name="id" value="${esc3(item.id)}"><label>Business that said yes<input name="business" required maxlength="120"></label><button>Make the introduction</button></form>` : ""}${item.given.map((given) => none(`Given to ${given.name}`)).join("")}${button({ action: "delete-request", id: item.id }, "Delete this request")}</article>`;
-  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} ${esc3(item.unit ?? "websites")} \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""}${item.tested ? ` \xB7 tested up to WordPress ${esc3(item.tested)}` : ""}${item.rating ? ` \xB7 ${item.rating.toFixed(1)} stars` : ""}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link2(item.page, "Open the plugin")}${item.profile ? link2(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
+  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} ${esc3(item.unit ?? "websites")} \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""}${item.tested ? ` \xB7 tested up to WordPress ${esc3(item.tested)}` : ""}${item.rating ? ` \xB7 ${item.rating.toFixed(1)} stars` : ""}</p>${item.complaints?.[0] ? `<p class="dim">A user wrote on ${esc3(item.complaints[0].date)}: \u201C${esc3(item.complaints[0].text)}\u201D</p>` : ""}${item.everywhere ? '<p class="dim">It can read every website that its users open. Buyers and Google look at that closely.</p>' : ""}${fold("Write to the owner", write3({ name: `plugin ${item.slug}`, about: "plugin", to: item.email ?? "", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link2(item.page, "Open the plugin")}${item.profile ? link2(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
   const sentCard = (item) => `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.about)} \xB7 ${new Date(item.at).toISOString().slice(0, 10)}${ANSWERS[item.status] ? ` \xB7 ${ANSWERS[item.status]}` : " \xB7 no answer yet"}</p><div class="row wrap">${Object.entries(ANSWERS).filter(([key]) => key !== item.status).map(([key, label]) => button({ action: "answer", name: item.name, status: key }, label)).join("")}</div></article>`;
   const parts = {
     "": () => {
@@ -3225,8 +3388,8 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
       const rows = (title, list3) => list3.length ? `<p class="dim">${title}</p><p>${list3.map((item) => `${esc3(item.name)} (${item.times})`).join("<br>")}</p>` : "";
       return `<h2>People who want an offer (${all.requests.length})</h2>${all.requests.slice(0, 30).map(request).join("") || none("Nobody yet. They write on your public address, under /request.")}<h2>Clients you watch (${all.watch.length})</h2>${all.watch.map(watched).join("") || none("Write client websites in watch.txt, one on each line.")}<h2>Look up a company</h2>${none(`${sum.awards} contracts, ${sum.companies} companies, ${sum.buyers} public buyers.${sum.oneBid === null ? "" : ` In ${sum.oneBid}% only one company bid.`}`)}<form method="get" action="/more"><label>Company or public buyer<input name="q" value="${esc3(search)}" maxlength="150"></label><button>Look up</button></form>${found ? `<article><h3>${esc3(found.name)}</h3><p>Won ${found.won}${found.alone ? `, ${found.alone} without a rival` : ""}. Bought ${found.bought}.</p>${rows("Works for", found.buyers)}${rows("Buys from", found.suppliers)}${rows("Others who win the same work", found.rivals)}${found.ending.length ? `<p class="dim">Contracts with an end date</p><p>${found.ending.map((item) => `${esc3(item.ends)}: ${esc3(item.title)}`).join("<br>")}</p>` : ""}</article>` : names.length ? `<p>${names.map((item) => `<a href="/more?q=${encodeURIComponent(item.name)}">${esc3(item.name)}</a> (${item.times})`).join("<br>")}</p>` : search ? none("Not on the map yet.") : ""}${(() => {
         const land = Object.values(state.land).filter((item) => item.score >= 20).sort((a, b) => Number(Boolean(b.news)) - Number(Boolean(a.news)) || b.score - a.score);
-        const card2 = (item) => `<article><h3>${esc3(landLine(item))}</h3><p class="dim">${item.news ? `<b>New${item.was ? `, before: ${esc3(item.was)}` : ""}</b> \xB7 ` : ""}${esc3(item.city)} \xB7 ${esc3(item.kind)} \xB7 ${esc3(item.date)}</p><p>${esc3(item.text)}</p>${item.link ? `<p><a href="${esc3(item.link)}" rel="noreferrer">Official record</a></p>` : ""}</article>`;
-        return `<h2>Land decisions (${land.length})</h2>${none("Large plans in cities that publish them. Export writes one report for each city.")}${land.length ? fold("Show the largest 20", land.slice(0, 20).map(card2).join("")) : ""}`;
+        const card3 = (item) => `<article><h3>${esc3(landLine(item))}</h3><p class="dim">${item.news ? `<b>New${item.was ? `, before: ${esc3(item.was)}` : ""}</b> \xB7 ` : ""}${esc3(item.city)} \xB7 ${esc3(item.kind)} \xB7 ${esc3(item.date)}</p><p>${esc3(item.text)}</p>${item.link ? `<p><a href="${esc3(item.link)}" rel="noreferrer">Official record</a></p>` : ""}</article>`;
+        return `<h2>Land decisions (${land.length})</h2>${none("Large plans in cities that publish them. Export writes one report for each city.")}${land.length ? fold("Show the largest 20", land.slice(0, 20).map(card3).join("")) : ""}`;
       })()}<h2>Plugins that nobody looks after (${all.plugins.length})</h2>${none("Many websites use them. Some are simply finished and need nothing, so read the open questions first.")}${all.plugins.length ? fold("Show the best 20", all.plugins.slice(0, 20).map(plugin).join("")) : ""}<h2>Are there free gaps on prediction markets?</h2><p>${esc3(gapVerdict(state.studies))}</p>${state.studies.length ? none(`Last study: ${state.studies.at(-1).baskets} baskets in ${state.studies.at(-1).events} events, $${state.studies.at(-1).total.toFixed(2)} after fees. This part only reads prices. It cannot trade.`) : ""}<h2>Websites that passed (${ready.length})</h2>${none(engine.address ? `Their badge is at ${engine.address}/badge/WEBSITE.svg` : "They can get a badge when you share your public address.")}`;
     }
   };
@@ -3287,8 +3450,8 @@ function pageHandler(engine, { token, port, wake = () => {
     const film = /^film\/([a-f0-9]{24})\.mp4$/.exec(view);
     if (request.method === "GET" && film) {
       const file = path4.join(engine.dir, "films", `${film[1]}.mp4`);
-      if (!fs4.existsSync(file)) return send(response, 404, "No film");
-      return send(response, 200, fs4.readFileSync(file), { "content-type": "video/mp4" });
+      if (!fs5.existsSync(file)) return send(response, 404, "No film");
+      return send(response, 200, fs5.readFileSync(file), { "content-type": "video/mp4" });
     }
     if (request.method !== "POST" || view !== "do") return send(response, 404, "Not found");
     let body = "";
@@ -3307,9 +3470,9 @@ function pageHandler(engine, { token, port, wake = () => {
 }
 
 // src/public-desk.mjs
-import crypto7 from "node:crypto";
-import fs5 from "node:fs";
-import path5 from "node:path";
+import crypto8 from "node:crypto";
+import fs7 from "node:fs";
+import path6 from "node:path";
 
 // src/engine-mcp.mjs
 import crypto6 from "node:crypto";
@@ -3406,11 +3569,225 @@ async function serveAgent(engine, { input, output, check }) {
   }
 }
 
+// src/plugin-shop.mjs
+import crypto7 from "node:crypto";
+import fs6 from "node:fs";
+import path5 from "node:path";
+var SHOP_FILE = "shop.json";
+var SALES_FILE = "sales.json";
+var NEW_SHOP = { environment: "sandbox", clientToken: "", webhookSecret: "", paypal: "", products: { "example-plugin": { kind: "software", name: "Example plugin", price: "$9 a month", what: "One sentence that says what the buyer gets.", priceId: "" } } };
+var esc4 = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+var write = (file, value) => {
+  const temporary = `${file}.${process.pid}.tmp`;
+  fs6.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}
+`, { mode: 384 });
+  fs6.renameSync(temporary, file);
+};
+var same = (a, b) => {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && crypto7.timingSafeEqual(x, y);
+};
+var secret = (prefix) => `${prefix}_${crypto7.randomBytes(18).toString("base64url")}`;
+var paypalLink = (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && /^(www\.)?(paypal\.com|paypal\.me)$/.test(url.hostname) ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+function shopProblems(shop) {
+  const problems = [];
+  const live2 = shop.environment === "live";
+  if (!["sandbox", "live"].includes(shop.environment)) problems.push('environment must be "sandbox" or "live".');
+  if (shop.clientToken && !shop.clientToken.startsWith(live2 ? "live_" : "test_")) problems.push(`The client-side token must start with ${live2 ? "live_" : "test_"} in ${shop.environment}. Never put an API key there.`);
+  if (shop.clientToken && !shop.webhookSecret.startsWith("pdl_ntfset_")) problems.push("The webhook secret must start with pdl_ntfset_. Without it no payment can be trusted.");
+  if (shop.paypal && !paypalLink(shop.paypal)) problems.push("The PayPal link must start with https://www.paypal.com/ or https://paypal.me/.");
+  for (const [id, product] of Object.entries(shop.products ?? {})) {
+    if (!/^[a-z0-9-]{2,60}$/.test(id)) problems.push(`${id}: use small letters, digits and - in the name.`);
+    if (!["software", "service"].includes(product.kind)) problems.push(`${id}: kind must be "software" or "service".`);
+    if (product.kind === "service" && product.priceId) problems.push(`${id}: Paddle does not allow services. Remove the priceId and use the PayPal link.`);
+    if (product.priceId && !/^pri_[a-z0-9]{10,}$/.test(product.priceId)) problems.push(`${id}: a Paddle price starts with pri_.`);
+  }
+  return problems;
+}
+function openShop(dir2) {
+  const read = (name, start) => {
+    const file = path5.join(dir2, name);
+    return fs6.existsSync(file) ? { ...start, ...JSON.parse(fs6.readFileSync(file, "utf8")) } : null;
+  };
+  const shop = read(SHOP_FILE, NEW_SHOP);
+  if (!shop) return null;
+  let books = read(SALES_FILE, {}) ?? {};
+  books = { events: {}, keys: {}, orders: {}, refunded: {}, ...books };
+  return { dir: dir2, shop, books, problems: shopProblems(shop), save: () => write(path5.join(dir2, SALES_FILE), books) };
+}
+function startShop(dir2) {
+  const file = path5.join(dir2, SHOP_FILE);
+  if (!fs6.existsSync(file)) write(file, NEW_SHOP);
+  return file;
+}
+var viaPaddle = (desk, product) => product.kind === "software" && Boolean(product.priceId && desk.shop.clientToken && desk.shop.webhookSecret) && !desk.problems.length;
+function verifyPaddle(raw, header, webhookSecret, { now = Date.now(), toleranceSeconds = 30 } = {}) {
+  const parts = String(header ?? "").split(";").map((part) => part.split("="));
+  const ts = parts.find(([key]) => key === "ts")?.[1];
+  const signatures = parts.filter(([key]) => key === "h1").map(([, value]) => value ?? "");
+  if (!webhookSecret || !/^\d{9,11}$/.test(ts ?? "") || !signatures.length || Math.abs(now / 1e3 - Number(ts)) > toleranceSeconds) return false;
+  const wanted = crypto7.createHmac("sha256", webhookSecret).update(`${ts}:`).update(raw).digest("hex");
+  return signatures.some((value) => same(value, wanted));
+}
+var newKey = (books, facts) => {
+  const key = secret("key");
+  books.keys[key] = { status: "active", sales: [], ...facts };
+  return key;
+};
+var keyWhere = (books, test) => Object.entries(books.keys).find(([, item]) => test(item))?.[0] ?? null;
+function applyPaddle(desk, event, now = Date.now()) {
+  const { books, shop } = desk;
+  const { event_id: id, event_type: type, data = {} } = event ?? {};
+  if (!id || !type) return "not an event";
+  if (books.events[id]) return "seen before";
+  const done = (result) => {
+    books.events[id] = { type, result, at: now };
+    const old = Object.keys(books.events);
+    for (const key of old.slice(0, Math.max(0, old.length - 5e3))) delete books.events[key];
+    desk.save();
+    return result;
+  };
+  if (type === "transaction.completed") {
+    if (data.status !== "completed") return done("not completed");
+    const prices = new Set((data.items ?? []).map((item) => item.price?.id ?? item.price_id));
+    const product = Object.entries(shop.products).find(([, item]) => item.kind === "software" && prices.has(item.priceId))?.[0];
+    if (!product) return done("unknown product");
+    const sale = { id: data.id, amount: data.details?.totals?.grand_total ?? null, currency: data.currency_code ?? null, at: event.occurred_at ?? null };
+    const subscription = data.subscription_id ?? null;
+    let key = subscription && keyWhere(books, (item) => item.subscription === subscription);
+    key ??= keyWhere(books, (item) => item.sales.some((old) => old.id === data.id));
+    if (key) {
+      if (!books.keys[key].sales.some((old) => old.id === data.id)) books.keys[key].sales.push(sale);
+      return done("paid again");
+    }
+    key = newKey(books, { product, by: "paddle", test: shop.environment !== "live", subscription, ticket: String(data.custom_data?.ticket ?? ""), sales: [sale], since: now });
+    if (books.refunded[data.id]) books.keys[key].status = "refunded";
+    return done("unlocked");
+  }
+  if (type === "adjustment.created" || type === "adjustment.updated") {
+    if (data.status !== "approved" || !["refund", "chargeback"].includes(data.action) || data.type === "partial") return done("nothing to do");
+    books.refunded[data.transaction_id] = now;
+    const key = keyWhere(books, (item) => item.sales.some((sale) => sale.id === data.transaction_id));
+    if (key) books.keys[key].status = "refunded";
+    return done(key ? "locked" : "refund noted");
+  }
+  if (type.startsWith("subscription.")) {
+    const key = keyWhere(books, (item2) => item2.subscription === data.id);
+    if (!key) return done("unknown subscription");
+    const item = books.keys[key];
+    if (item.toldAt && String(event.occurred_at) < item.toldAt) return done("older than known");
+    item.toldAt = String(event.occurred_at ?? "");
+    if (item.status === "refunded") return done("stays refunded");
+    const ends = data.current_billing_period?.ends_at ?? null;
+    item.status = data.status === "paused" ? "paused" : "active";
+    item.until = data.status === "canceled" ? data.canceled_at ?? ends : null;
+    return done(`subscription ${data.status}`);
+  }
+  return done("not needed");
+}
+function checkKey(desk, key, now = Date.now()) {
+  const item = Object.hasOwn(desk.books.keys, key) ? desk.books.keys[key] : null;
+  if (!item) return { active: false, reason: "unknown" };
+  if (item.test && desk.shop.environment === "live") return { active: false, reason: "test" };
+  if (item.status !== "active") return { active: false, reason: item.status };
+  if (item.until && now >= Date.parse(item.until)) return { active: false, reason: "ended" };
+  return { active: true, product: item.product, until: item.until ?? null };
+}
+function askPaypal(desk, product, ticket, now = Date.now()) {
+  for (const [id2, order] of Object.entries(desk.books.orders)) if (now - order.at > 14 * 864e5) delete desk.books.orders[id2];
+  if (!Object.hasOwn(desk.shop.products, product) || !/^[\w-]{16,40}$/.test(ticket) || Object.keys(desk.books.orders).length >= 500) return null;
+  const old = Object.entries(desk.books.orders).find(([, order]) => order.ticket === ticket);
+  if (old) return old[0];
+  const id = crypto7.randomBytes(4).toString("hex").toUpperCase();
+  desk.books.orders[id] = { product, ticket, at: now };
+  desk.save();
+  return id;
+}
+function confirmPaypal(desk, id, now = Date.now()) {
+  const order = Object.hasOwn(desk.books.orders, id) ? desk.books.orders[id] : null;
+  if (!order) return null;
+  delete desk.books.orders[id];
+  const key = newKey(desk.books, { product: order.product, by: "paypal", test: false, ticket: order.ticket, sales: [{ id: `paypal-${id}`, amount: null, currency: null, at: new Date(now).toISOString() }], since: now });
+  desk.save();
+  return key;
+}
+function buyPage(desk, id, { nonce, ticket, senderName = "" }) {
+  const product = desk.shop.products[id];
+  const paddle = viaPaddle(desk, product);
+  const paypal = paypalLink(desk.shop.paypal);
+  const sandbox = desk.shop.environment !== "live";
+  const facts = JSON.stringify({ paddle, sandbox, token: paddle ? desk.shop.clientToken : "", price: paddle ? product.priceId : "", ticket, paypal: paypal ?? "" }).replaceAll("<", "\\u003c");
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc4(product.name)}</title><style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:480px;margin:0 auto;padding:28px 20px;background:Canvas;color:CanvasText}h1{font-size:26px;line-height:1.2;margin:0 0 8px}.price{font-size:22px;font-weight:650;margin:16px 0}button{display:block;width:100%;font:600 17px system-ui,sans-serif;padding:15px;margin:10px 0;border:0;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer}button.second{background:transparent;color:inherit;border:1px solid #8886}.note{border:1px solid #d97706;border-radius:10px;padding:8px 12px;font-size:15px}code{display:block;font-size:16px;overflow-wrap:anywhere;border:1px solid #8886;border-radius:10px;padding:12px;margin:8px 0}small{opacity:.75}</style>
+${sandbox && paddle ? '<p class="note">Test shop. No real money moves here.</p>' : ""}<h1>${esc4(product.name)}</h1><p>${esc4(product.what)}</p><p class="price">${esc4(product.price)}</p>
+${paddle ? '<button id="card">Pay by card</button>' : ""}${paypal ? '<button id="paypal" class="second">Pay with PayPal</button>' : ""}${paddle || paypal ? "" : '<p class="note">This product cannot be bought yet.</p>'}<div id="say" role="status" aria-live="polite"></div><p><small>${paddle ? "Paddle sells this and sends the invoice. " : ""}Sold by ${esc4(senderName || "the maker")}.</small></p>
+<script nonce="${nonce}">const f=${facts};const say=document.getElementById('say');const put=(text,code)=>{say.textContent='';const p=document.createElement('p');p.textContent=text;say.append(p);if(code){const c=document.createElement('code');c.textContent=code;say.append(c)}};
+let tries=0;const wait=async()=>{try{const r=await fetch('/unlock?ticket='+encodeURIComponent(f.ticket));if(r.ok){const a=await r.json();put('Thank you. This is your key. Keep it:',a.key);return}}catch{}tries+=1;if(tries<400)setTimeout(wait,tries<40?3000:15000)};
+const card=document.getElementById('card');if(card)card.onclick=()=>{if(!window.Paddle){put('The payment window did not load. Check your connection and reload the page.');return}Paddle.Checkout.open({items:[{priceId:f.price,quantity:1}],customData:{ticket:f.ticket}})};
+window.startPaddle=()=>{if(f.sandbox)Paddle.Environment.set('sandbox');Paddle.Initialize({token:f.token,eventCallback:e=>{if(e.name==='checkout.completed'){put('Paid. Your key comes in a moment.');wait()}if(e.name==='checkout.error')put('Paddle could not open the payment. Nothing was charged. Please try again later.')}})};
+const pp=document.getElementById('paypal');if(pp)pp.onclick=async()=>{const r=await fetch('/order',{method:'POST',body:new URLSearchParams({product:${JSON.stringify(id)},ticket:f.ticket})});if(!r.ok){put('That did not work. Try again later.');return}const a=await r.json();put('Write this number in the PayPal note, so we can find your payment. Your key appears on this page after we have seen it. Keep the page open or come back to it.',a.order);const link=document.createElement('a');link.href=f.paypal;link.target='_blank';link.rel='noopener';link.textContent='Open PayPal';say.append(link);wait()};</script>${paddle ? `<script nonce="${nonce}" src="https://cdn.paddle.com/paddle/v2/paddle.js"></script><script nonce="${nonce}">if(window.Paddle)startPaddle()</script>` : ""}</html>`;
+}
+var PADDLE_FILES = "https://cdn.paddle.com https://sandbox-cdn.paddle.com";
+var POLICY = (nonce) => `default-src 'none'; script-src 'nonce-${nonce}' ${PADDLE_FILES}; style-src 'unsafe-inline' ${PADDLE_FILES}; img-src data: ${PADDLE_FILES}; font-src ${PADDLE_FILES}; frame-src https://buy.paddle.com https://sandbox-buy.paddle.com; connect-src 'self' https://*.paddle.com; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`;
+async function shopRoute(dir2, { method, url, headers: headers2, readRaw, send, nonce, senderName, alert = () => {
+}, now = Date.now() }) {
+  if (!/^\/(buy|license)\/|^\/(paddle\/webhook|unlock|order)$/.test(url.pathname)) return false;
+  const raw = method === "POST" ? await readRaw(3e5) : null;
+  const desk = openShop(dir2);
+  if (!desk) return false;
+  const json = (status, value, extra = {}) => {
+    send(status, JSON.stringify(value), "application/json", extra);
+    return true;
+  };
+  const get = ["GET", "HEAD"].includes(method);
+  const buy = /^\/buy\/([a-z0-9-]{2,60})$/.exec(url.pathname);
+  if (buy && get) {
+    if (!Object.hasOwn(desk.shop.products, buy[1])) return false;
+    const known2 = /(?:^|;\s*)ticket=([\w-]{16,40})/.exec(headers2.cookie ?? "")?.[1];
+    const ticket = known2 ?? crypto7.randomBytes(18).toString("base64url");
+    send(200, buyPage(desk, buy[1], { nonce, ticket, senderName }), void 0, { "content-security-policy": POLICY(nonce), "referrer-policy": "strict-origin-when-cross-origin", "set-cookie": `ticket=${ticket}; Path=/; Max-Age=1209600; HttpOnly; SameSite=Lax` });
+    return true;
+  }
+  if (url.pathname === "/paddle/webhook" && method === "POST") {
+    if (!raw || !verifyPaddle(raw, headers2["paddle-signature"], desk.shop.webhookSecret, { now })) return json(401, { error: "signature" });
+    let event;
+    try {
+      event = JSON.parse(raw.toString("utf8"));
+    } catch {
+      return json(400, { error: "not json" });
+    }
+    const result = applyPaddle(desk, event, now);
+    if (["unlocked", "paid again", "locked"].includes(result)) alert(null, "sale");
+    return json(200, { result });
+  }
+  if (url.pathname === "/unlock" && get) {
+    const ticket = url.searchParams.get("ticket") ?? "";
+    const found = ticket.length >= 16 ? Object.entries(desk.books.keys).filter(([key, item]) => item.ticket && same(item.ticket, ticket) && checkKey({ ...desk, shop: { ...desk.shop, environment: "sandbox" } }, key, now).active).at(-1) : null;
+    return found ? json(200, { key: found[0], product: found[1].product }) : json(404, { waiting: true });
+  }
+  if (url.pathname === "/order" && method === "POST") {
+    if (!paypalLink(desk.shop.paypal)) return json(404, { error: "no PayPal" });
+    const body = new URLSearchParams(String(raw ?? "").slice(0, 500));
+    const order = askPaypal(desk, body.get("product") ?? "", body.get("ticket") ?? "", now);
+    return order ? json(200, { order }) : json(400, { error: "order" });
+  }
+  const licence = /^\/license\/(key_[\w-]{10,60})$/.exec(url.pathname);
+  if (licence && get) return json(200, checkKey(desk, licence[1], now), { "access-control-allow-origin": "*" });
+  return false;
+}
+
 // src/public-desk.mjs
 var SEEN = /* @__PURE__ */ new Set(["open", "play", "try", "ask"]);
-var filmFile = (engine, id) => path5.join(engine.dir, "films", `${id}.mp4`);
+var filmFile = (engine, id) => path6.join(engine.dir, "films", `${id}.mp4`);
 function sendFilm(request, response, file) {
-  const { size } = fs5.statSync(file);
+  const { size } = fs7.statSync(file);
   const wanted = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
   let from = 0;
   let to = size - 1;
@@ -3428,7 +3805,7 @@ function sendFilm(request, response, file) {
   }
   response.writeHead(status, { "content-type": "video/mp4", "accept-ranges": "bytes", "content-length": to - from + 1, "x-content-type-options": "nosniff", "cache-control": "private, max-age=600", ...status === 206 ? { "content-range": `bytes ${from}-${to}/${size}` } : {} });
   if (request.method === "HEAD") return response.end();
-  const stream = fs5.createReadStream(file, { start: from, end: to });
+  const stream = fs7.createReadStream(file, { start: from, end: to });
   stream.on("error", () => response.destroy());
   response.on("close", () => stream.destroy());
   return stream.pipe(response);
@@ -3438,7 +3815,7 @@ function publicHandler(engine, { alert = () => {
   let minute = 0;
   let count2 = 0;
   return async (request, response) => {
-    const nonce = crypto7.randomBytes(16).toString("base64url");
+    const nonce = crypto8.randomBytes(16).toString("base64url");
     const send = (status, body, type = "text/html; charset=utf-8", extra = {}) => {
       response.writeHead(status, { "content-type": type, "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "content-security-policy": `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`, ...extra });
       response.end(request.method === "HEAD" ? void 0 : body);
@@ -3456,13 +3833,19 @@ function publicHandler(engine, { alert = () => {
     } catch {
       return text2(400, "Bad address");
     }
-    const read = async (max) => {
-      let body = "";
+    const readRaw = async (max) => {
+      const parts = [];
+      let size = 0;
       for await (const chunk of request) {
-        body += chunk;
-        if (body.length > max) return null;
+        parts.push(Buffer.from(chunk));
+        size += chunk.length;
+        if (size > max) return null;
       }
-      return body;
+      return Buffer.concat(parts);
+    };
+    const read = async (max) => {
+      const raw = await readRaw(max);
+      return raw && raw.toString("utf8");
     };
     const get = ["GET", "HEAD"].includes(request.method);
     const { senderName, contact, payLink } = engine.config;
@@ -3484,10 +3867,10 @@ function publicHandler(engine, { alert = () => {
         if (!get) return text2(405, "Not allowed");
         if (proof[2] === "/film.mp4") {
           const file = filmFile(engine, proof[1]);
-          return fs5.existsSync(file) ? sendFilm(request, response, file) : text2(404, "No film");
+          return fs7.existsSync(file) ? sendFilm(request, response, file) : text2(404, "No film");
         }
         if (!proof[2]) return send(301, "", void 0, { location: `/p/${proof[1]}/` });
-        return proof[2] === "/" ? send(200, proofPage({ site, facts: site.proof.facts, film: fs5.existsSync(filmFile(engine, proof[1])), senderName, contact, payLink, nonce, plain: plainProblem })) : text2(404, "Not found");
+        return proof[2] === "/" ? send(200, proofPage({ site, facts: site.proof.facts, film: fs7.existsSync(filmFile(engine, proof[1])), senderName, contact, payLink, nonce, plain: plainProblem })) : text2(404, "Not found");
       }
       if (url.pathname === "/report" && get) return send(200, reportPage({ numbers: reportNumbers(engine), senderName, nonce, plain: plainProblem }));
       const mark = /^\/badge\/([a-z0-9.-]{3,253})\.svg$/.exec(url.pathname);
@@ -3513,6 +3896,7 @@ function publicHandler(engine, { alert = () => {
         const answer = await answerAgent(engine, body, { visitor: true, key: /^Bearer (ube_[\w-]{20,60})$/.exec(request.headers.authorization ?? "")?.[1] ?? null, now: now() });
         return answer ? send(200, JSON.stringify(answer), "application/json") : send(202, "");
       }
+      if (await shopRoute(engine.dir, { method: request.method, url, headers: request.headers, readRaw, send, nonce, senderName, alert, now: now() })) return void 0;
       return text2(404, "Not found");
     } catch {
       return response.headersSent ? response.destroy() : text2(500, "Something went wrong");
@@ -3521,9 +3905,9 @@ function publicHandler(engine, { alert = () => {
 }
 
 // src/dataset-export.mjs
-import crypto8 from "node:crypto";
-import fs6 from "node:fs";
-import path6 from "node:path";
+import crypto9 from "node:crypto";
+import fs8 from "node:fs";
+import path7 from "node:path";
 var COLUMNS = Object.freeze([
   ["notice", "TED notice number, the key together with winner_position"],
   ["published", "Day of publication"],
@@ -3570,7 +3954,7 @@ function exportDataset(engine, folder, now = Date.now()) {
   if (!rows.length) throw new Error("There is no contract data yet. Run the engine once first.");
   const wrong = checkRows(rows);
   if (wrong.length) throw new Error(`The data has mistakes: ${wrong.slice(0, 3).join("; ")}`);
-  fs6.mkdirSync(folder, { recursive: true });
+  fs8.mkdirSync(folder, { recursive: true });
   const names = COLUMNS.map(([name]) => name);
   const files = { "awards.csv": `${names.join(",")}
 ${rows.map((row) => names.map((name) => cell(row[name])).join(",")).join("\n")}
@@ -3587,13 +3971,129 @@ ${rows.map((row) => names.map((name) => cell(row[name])).join(",")).join("\n")}
     countries: [...new Set(rows.map((row) => row.country))].sort(),
     filled_percent: { bids: filled("bids"), value: filled("value"), ends: filled("ends") },
     columns: Object.fromEntries(COLUMNS),
-    files: Object.fromEntries(Object.entries(files).map(([name, text2]) => [name, { bytes: Buffer.byteLength(text2), sha256: crypto8.createHash("sha256").update(text2).digest("hex") }])),
+    files: Object.fromEntries(Object.entries(files).map(([name, text2]) => [name, { bytes: Buffer.byteLength(text2), sha256: crypto9.createHash("sha256").update(text2).digest("hex") }])),
     limits: ["Not every contract in Europe: only the types and countries that this engine asked for.", "Company names are cleaned but not matched to company numbers.", "A notice can be corrected later by its buyer."],
     source: "TED, Tenders Electronic Daily, \xA9 European Union. Reuse is allowed. The European Union does not endorse this file."
   };
   for (const [name, text2] of Object.entries({ ...files, "about.json": `${JSON.stringify(facts, null, 1)}
-` })) fs6.writeFileSync(path6.join(folder, name), text2, { mode: 384 });
+` })) fs8.writeFileSync(path7.join(folder, name), text2, { mode: 384 });
   return facts;
+}
+
+// src/phone-health.mjs
+import fs9 from "node:fs";
+import os3 from "node:os";
+import path8 from "node:path";
+import { spawn as spawn3 } from "node:child_process";
+var MINUTE = 6e4;
+var BEAT = "alive.json";
+var write2 = (file, text2, mode = 384) => {
+  fs9.mkdirSync(path8.dirname(file), { recursive: true });
+  fs9.writeFileSync(`${file}.tmp`, text2, { mode });
+  fs9.renameSync(`${file}.tmp`, file);
+};
+var findTool = (name, places = process.env.PATH ?? "") => places.split(path8.delimiter).filter(Boolean).map((place) => path8.join(place, name)).find((file) => {
+  try {
+    fs9.accessSync(file, fs9.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}) ?? null;
+var readBeat = (dir2) => {
+  try {
+    return JSON.parse(fs9.readFileSync(path8.join(dir2, BEAT), "utf8"));
+  } catch {
+    return null;
+  }
+};
+var beat = (dir2, { startedAt, clean: clean4 = false, now = Date.now() }) => write2(path8.join(dir2, BEAT), JSON.stringify({ startedAt, at: now, clean: clean4, pid: process.pid }));
+function lastRun(dir2, now = Date.now()) {
+  const last = readBeat(dir2);
+  if (!last?.at) return { state: "first", text: "This is the first run." };
+  if (last.clean) return { state: "clean", text: "The last run was stopped by you." };
+  if (now - last.at < 3 * MINUTE) return { state: "running", text: "The engine gave a sign of life in the last three minutes." };
+  const hours = (now - last.at) / 36e5;
+  return { state: "killed", at: last.at, text: `The last run was cut off on ${new Date(last.at).toISOString().slice(0, 16).replace("T", " ")} (UTC), ${hours < 1 ? "less than an hour" : `about ${Math.round(hours)} hour${Math.round(hours) === 1 ? "" : "s"}`} ago. Nothing is lost: it goes on where it was.` };
+}
+var runTool = (tool2, args2 = [], limitMs = 5e3) => new Promise((resolve) => {
+  let text2 = "";
+  const child = spawn3(tool2, args2, { stdio: ["ignore", "pipe", "ignore"] });
+  const timer = setTimeout(() => child.kill("SIGKILL"), limitMs);
+  child.stdout.on("data", (chunk) => {
+    text2 += chunk;
+  });
+  child.once("error", () => {
+    clearTimeout(timer);
+    resolve({ ok: false, text: "" });
+  });
+  child.once("close", (code) => {
+    clearTimeout(timer);
+    resolve({ ok: code === 0, text: text2 });
+  });
+});
+async function healthReport(dir2, { now = Date.now(), tool: tool2 = findTool, run = runTool, browser = findBrowser, home = os3.homedir(), node = process.versions.node, space = () => {
+  const { bavail, bsize } = fs9.statfsSync(dir2);
+  return bavail * bsize;
+} } = {}) {
+  const list3 = [];
+  const add = (name, good, bad, ok, must = false) => {
+    list3.push({ name, ok: Boolean(ok), must, text: ok ? good : bad });
+    return Boolean(ok);
+  };
+  add("Node", `Version ${node}.`, `Version ${node} is too old. Run: pkg upgrade nodejs`, Number(node.split(".")[0]) >= 20, true);
+  let canWrite = false;
+  try {
+    fs9.mkdirSync(dir2, { recursive: true });
+    write2(path8.join(dir2, "health.test"), "x");
+    fs9.rmSync(path8.join(dir2, "health.test"));
+    canWrite = true;
+  } catch {
+  }
+  add("Folder", `I can write in ${dir2}.`, `I cannot write in ${dir2}.`, canWrite, true);
+  let free = null;
+  try {
+    free = space();
+  } catch {
+  }
+  if (free !== null) add("Storage", `${(free / 1e9).toFixed(1)} GB free.`, `Only ${(free / 1e6).toFixed(0)} MB free. Delete something, or no film and no data can be saved.`, free > 5e8, true);
+  if (add("Keep awake", "termux-wake-lock is installed.", "Missing. The phone will sleep and stop the engine. Run: pkg install termux-api", tool2("termux-wake-lock"), true)) {
+    const answer = await run("termux-battery-status");
+    let battery = null;
+    try {
+      battery = JSON.parse(answer.text);
+    } catch {
+    }
+    add("Termux:API app", battery ? `It answers. Battery ${battery.percentage}%${battery.plugged && battery.plugged !== "UNPLUGGED" ? ", charging" : ", not charging"}.` : "", "It does not answer, so you get no notifications. Install the app Termux:API from F-Droid.", battery);
+  }
+  let film = null;
+  try {
+    film = browser();
+  } catch {
+  }
+  add("Films", "Browser and ffmpeg are installed.", "No films yet. Run: pkg install -y x11-repo && pkg install -y chromium ffmpeg", film && tool2("ffmpeg"));
+  add("Public address", "cloudflared is installed.", 'Only needed for "share". Run: pkg install cloudflared', tool2("cloudflared"));
+  add("Start after a restart", "The start file is there. It works with the app Termux:Boot.", "Not set up. Run: node engine.mjs boot", fs9.existsSync(path8.join(home, ".termux", "boot", "uberbond.sh")));
+  const last = lastRun(dir2, now);
+  add("Last run", last.text, `${last.text} To stop Android from doing this: Settings, Apps, Termux, Battery, Unrestricted. Then Developer options, switch on "Disable child process restrictions".`, last.state !== "killed");
+  return { ready: list3.every((item) => item.ok || !item.must), list: list3 };
+}
+function writeBoot({ engine, dir: dir2, home = os3.homedir(), node = process.execPath }) {
+  const quote = (value) => `'${String(value).replaceAll("'", "'\\''")}'`;
+  const file = path8.join(home, ".termux", "boot", "uberbond.sh");
+  write2(file, `#!/data/data/com.termux/files/usr/bin/sh
+# Made by the phone engine. Delete this file to switch it off.
+termux-wake-lock
+while :; do
+  ${quote(node)} ${quote(engine)} start --folder ${quote(dir2)} >> ${quote(path8.join(dir2, "engine.log"))} 2>&1
+  code=$?
+  # 0: you stopped it. 3: it runs already.
+  [ $code -eq 0 ] && exit 0
+  [ $code -eq 3 ] && exit 0
+  sleep 30
+done
+`, 448);
+  return file;
 }
 
 // scripts/phone-engine.mjs
@@ -3606,10 +4106,10 @@ var option = (name) => {
   const at = args.indexOf(name);
   return at >= 0 ? args[at + 1] : null;
 };
-var dir = path7.resolve(option("--folder") ?? process.env.UBERBOND_ENGINE_DIR ?? path7.join(os3.homedir(), "uberbond-engine"));
+var dir = path9.resolve(option("--folder") ?? process.env.UBERBOND_ENGINE_DIR ?? path9.join(os4.homedir(), "uberbond-engine"));
 var online = () => dns4.lookup("www.openstreetmap.org").then(() => true, () => false);
 var phone = (tool2, ...values) => new Promise((resolve) => {
-  const child = spawn3(tool2, values, { stdio: "ignore" });
+  const child = spawn4(tool2, values, { stdio: "ignore" });
   child.once("error", () => resolve(false));
   child.once("close", (code) => resolve(code === 0));
 });
@@ -3617,7 +4117,7 @@ var notify = (id, title, text2) => phone("termux-notification", "--id", id, "--t
 var say = (text2) => console.log(`${(/* @__PURE__ */ new Date()).toLocaleTimeString("en-GB")}  ${text2}`);
 var many = (count2, word) => count2 ? `${count2} ${word}${count2 > 1 ? "s" : ""}` : null;
 function lock() {
-  const file = path7.join(dir, "running.pid");
+  const file = path9.join(dir, "running.pid");
   const alive = (pid) => {
     try {
       process.kill(pid, 0);
@@ -3626,14 +4126,14 @@ function lock() {
       return error.code === "EPERM";
     }
   };
-  if (fs7.existsSync(file)) {
-    const pid = Number(fs7.readFileSync(file, "utf8"));
-    if (pid && pid !== process.pid && alive(pid)) throw new Error(`The engine is already running (process ${pid}).`);
-    fs7.rmSync(file, { force: true });
+  if (fs10.existsSync(file)) {
+    const pid = Number(fs10.readFileSync(file, "utf8"));
+    if (pid && pid !== process.pid && alive(pid)) throw Object.assign(new Error(`The engine is already running (process ${pid}).`), { exitCode: 3 });
+    fs10.rmSync(file, { force: true });
   }
-  fs7.writeFileSync(file, String(process.pid), { flag: "wx" });
+  fs10.writeFileSync(file, String(process.pid), { flag: "wx" });
   process.on("exit", () => {
-    fs7.rmSync(file, { force: true });
+    fs10.rmSync(file, { force: true });
   });
 }
 var listen = (handler, port) => new Promise((resolve, reject) => {
@@ -3646,7 +4146,7 @@ async function publicAddress(engine) {
     engine.address = engine.config.publicAddress.replace(/\/$/, "");
     return null;
   }
-  const tunnel = spawn3("cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://127.0.0.1:${PUBLIC_PORT}`], { stdio: ["ignore", "ignore", "pipe"] });
+  const tunnel = spawn4("cloudflared", ["tunnel", "--no-autoupdate", "--url", `http://127.0.0.1:${PUBLIC_PORT}`], { stdio: ["ignore", "ignore", "pipe"] });
   const address = await new Promise((resolve) => {
     let text2 = "";
     const timer = setTimeout(() => resolve(null), 4e4);
@@ -3674,7 +4174,7 @@ async function publicAddress(engine) {
   return tunnel;
 }
 async function main() {
-  if (!["start", "share", "once", "check", "status", "export", "key", "mcp"].includes(command)) {
+  if (!["start", "share", "once", "check", "status", "export", "key", "mcp", "health", "boot", "shop", "paid"].includes(command)) {
     console.log(`Phone engine. It reads public websites and contracts. It sends no message by itself.
 
   start          keep working and show the page
@@ -3685,6 +4185,10 @@ async function main() {
   export         the contract data as files
   key NAME CALLS a key for an agent that paid
   mcp            a tool for an AI agent
+  health         what this phone still needs
+  boot           start again after a restart of the phone
+  shop           card payments and PayPal for your software
+  paid ORDER     open a key after you saw the PayPal money
 
 Private folder: ${dir}
 Areas: ${Object.keys(AREAS).join(", ")}`);
@@ -3694,7 +4198,40 @@ Areas: ${Object.keys(AREAS).join(", ")}`);
     console.log(JSON.stringify(await checkOnce(args.filter((arg) => !arg.startsWith("--"))[1] ?? ""), null, 1));
     return;
   }
+  if (command === "health") {
+    const { ready, list: list3 } = await healthReport(dir);
+    for (const item of list3) console.log(`${item.ok ? "OK  " : item.must ? "FIX " : "LATER"} ${item.name}: ${item.text}`);
+    console.log(ready ? "This phone is ready." : "Repair the lines with FIX first.");
+    if (!ready) process.exitCode = 1;
+    return;
+  }
   const engine = openEngine(dir);
+  if (engine.repaired) console.log("The saved data was damaged. I use the copy from the last good day and kept the damaged file.");
+  if (command === "boot") {
+    console.log(`Written: ${writeBoot({ engine: path9.resolve(process.argv[1]), dir })}
+Install the app Termux:Boot from F-Droid and open it one time.`);
+    return;
+  }
+  if (command === "shop") {
+    const file = startShop(dir);
+    const desk = openShop(dir);
+    console.log(`Your shop: ${file}
+Pages: ${Object.keys(desk.shop.products).map((id) => `/buy/${id}`).join(", ")}
+Paddle sends its messages to: YOUR ADDRESS/paddle/webhook
+Keys sold: ${Object.values(desk.books.keys).filter((item) => !item.test).length}, test keys: ${Object.values(desk.books.keys).filter((item) => item.test).length}, PayPal orders that wait for you: ${Object.keys(desk.books.orders).join(", ") || "none"}
+${desk.problems.length ? `To repair:
+- ${desk.problems.join("\n- ")}` : "Nothing to repair."}`);
+    return;
+  }
+  if (command === "paid") {
+    const id = String(args.filter((arg) => !arg.startsWith("--"))[1] ?? "").toUpperCase();
+    const desk = openShop(dir);
+    const key = desk && confirmPaypal(desk, id);
+    console.log(key ? `Done. The buyer sees the key on the page now:
+${key}` : "I do not know this order number.");
+    if (!key) process.exitCode = 1;
+    return;
+  }
   if (command === "mcp") {
     await serveAgent(engine, { input: process.stdin, output: process.stdout, check: checkOnce });
     return;
@@ -3710,13 +4247,13 @@ Messages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
     return;
   }
   if (command === "export") {
-    const folder = path7.join(dir, "export");
-    fs7.mkdirSync(folder, { recursive: true });
+    const folder = path9.join(dir, "export");
+    fs10.mkdirSync(folder, { recursive: true });
     let written = 0;
     for (const { name } of Object.values(CITIES)) {
       const items = Object.values(engine.state.land).filter((item) => item.city === name);
       if (items.length) {
-        fs7.writeFileSync(path7.join(folder, `land-${name.toLowerCase().replace(/\W+/g, "-")}.md`), landReport(items, { city: name, days: 30 }));
+        fs10.writeFileSync(path9.join(folder, `land-${name.toLowerCase().replace(/\W+/g, "-")}.md`), landReport(items, { city: name, days: 30 }));
         written += 1;
       }
     }
@@ -3758,12 +4295,24 @@ ${makeKey(engine, name, Number(calls))}`);
   let wake = () => {
   };
   let again = false;
-  const servers = [await listen(pageHandler(engine, { token: crypto9.randomBytes(24).toString("hex"), port: PORT, wake: () => {
+  const servers = [await listen(pageHandler(engine, { token: crypto10.randomBytes(24).toString("hex"), port: PORT, wake: () => {
     again = true;
     wake();
   } }), PORT)];
   let tunnel = null;
-  await phone("termux-wake-lock");
+  const awake = await phone("termux-wake-lock");
+  const startedAt = Date.now();
+  const last = lastRun(dir);
+  if (last.state === "killed") say(last.text);
+  if (!awake) say("I cannot keep the phone awake. Run: node engine.mjs health");
+  const alive = (clean4) => {
+    try {
+      beat(dir, { startedAt, clean: clean4 });
+    } catch {
+    }
+  };
+  alive(false);
+  setInterval(() => alive(false), 6e4).unref();
   say(`Open http://127.0.0.1:${PORT}/ in the phone's browser. Press Ctrl+C to stop.`);
   const stop = () => {
     if (stopping) process.exit(0);
@@ -3775,7 +4324,7 @@ ${makeKey(engine, name, Number(calls))}`);
   process.on("SIGTERM", stop);
   process.on("exit", () => tunnel?.kill());
   if (command === "share") {
-    const words = { open: "opened your proof page", play: "played the film", try: "tried the example form", ask: "asked a question", request: "Someone wants an offer" };
+    const words = { open: "opened your proof page", play: "played the film", try: "tried the example form", ask: "asked a question", request: "Someone wants an offer", sale: "A sale or a refund arrived" };
     servers.push(await listen(publicHandler(engine, { alert: (site, what) => {
       const text2 = site ? `Someone ${words[what]}: ${site.host}` : words[what];
       say(text2);
@@ -3800,10 +4349,11 @@ ${makeKey(engine, name, Number(calls))}`);
     server.close();
     server.closeAllConnections();
   }
+  alive(true);
   await phone("termux-wake-unlock");
 }
 main().then(() => {
 }, (error) => {
   console.error(error.message);
-  process.exitCode = 1;
+  process.exitCode = error.exitCode ?? 1;
 });

@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1064 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1078 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -71,11 +71,14 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `readAuditRequestCounts` | function | [`lite/lib/queue-diagnostics.mjs`](../../../lite/lib/queue-diagnostics.mjs) | Cash Engine Lite |
 | `readAvengersArtifact` | function | [`src/avengers-artifact-input.mjs`](../../../src/avengers-artifact-input.mjs) | AI employees and Avengers |
 | `readAward` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
+| `readCards` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `readCity` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `readCloudRelayTask` | function | [`src/cloud-agent-relay.mjs`](../../../src/cloud-agent-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `readCognitiveJournal` | function | [`src/cognitive-event-journal.mjs`](../../../src/cognitive-event-journal.mjs) | Brain, Total Brain and Master Memory |
+| `readComplaints` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `readContactHistoryReads` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
 | `readContextJournalRuntime` | function | [`src/context-journal-runtime.mjs`](../../../src/context-journal-runtime.mjs) | PHOENIX |
+| `readDetail` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `readDetails` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `readEscalationDeliveryState` | function | [`src/operator-escalation.mjs`](../../../src/operator-escalation.mjs) | Kilimanjaro and founder absence |
 | `readExactResponse` | function | [`open router/62_COGNITION_LEDGER_2026-09-30.mjs`](../../../open%20router/62_COGNITION_LEDGER_2026-09-30.mjs) | Cognition ledger and economics |
@@ -100,6 +103,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `readPlugin` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `readProgram` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
+| `readTargets` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `readTender` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `readUberLitPointer` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
@@ -489,6 +493,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `runAgentWorkerOnce` | function | [`src/agent-worker-runtime.mjs`](../../../src/agent-worker-runtime.mjs) | Agent mesh and autonomy loop |
 | `runAgentWorkerTick` | function | [`src/agent-worker-job.mjs`](../../../src/agent-worker-job.mjs) | Agent mesh and autonomy loop |
 | `runAlone` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
+| `runAlterEgo` | function | [`src/alter-ego/cli.mjs`](../../../src/alter-ego/cli.mjs) | Alter Ego (your Jarvis) |
 | `runApotheosisWorkerMission` | function | [`src/apotheosis-agent-mesh-runtime.mjs`](../../../src/apotheosis-agent-mesh-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `runAutomationAcquisitionLoop` | function | [`src/overnight/control/automation-acquisition-loop.mjs`](../../../src/overnight/control/automation-acquisition-loop.mjs) | Night Shift, Nightfall and overnight lanes |
 | `runAutonomyLoop` | function | [`src/agent-autonomy-loop.mjs`](../../../src/agent-autonomy-loop.mjs) | Agent mesh and autonomy loop |
@@ -561,6 +566,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `runSovereignReleaseCourier` | function | [`ops/sovereign/sovereign-release-courier.mjs`](../../../ops/sovereign/sovereign-release-courier.mjs) | Sovereign self-host stack |
 | `runTests` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `runTheoryTournament` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `runThoughtOcean` | function | [`src/thought-ocean-cli.mjs`](../../../src/thought-ocean-cli.mjs) | UberMind Living and Noetic |
 | `RUNTIME_CUT_EVIDENCE_OVERLAY_VERSION` | const | [`src/runtime-cut-evidence-overlay.mjs`](../../../src/runtime-cut-evidence-overlay.mjs) | Semantic closure and execution-leaf kernel |
 | `RUNTIME_EVIDENCE_ATTESTATION_VERSION` | const | [`src/runtime-evidence-attestation.mjs`](../../../src/runtime-evidence-attestation.mjs) | Consent, authority, proof and effect ledgers |
 | `RUNTIME_KEY_LIMIT_USD` | const | [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
@@ -575,6 +581,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `runtimeTransitionIdentityEquivalent` | function | [`src/runtime-transition-receipts.mjs`](../../../src/runtime-transition-receipts.mjs) | Platform deployment and providers |
 | `runtimeTransitionObservedReceiptPreimage` | function | [`src/runtime-transition-receipts.mjs`](../../../src/runtime-transition-receipts.mjs) | Platform deployment and providers |
 | `runtimeTransitionObserverReceiptPreimage` | function | [`src/runtime-transition-receipts.mjs`](../../../src/runtime-transition-receipts.mjs) | Platform deployment and providers |
+| `runTool` | function | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `runTrustedUberBondSelfMaintenance` | function | [`src/uberbond-self-maintainer-trusted-runtime.mjs`](../../../src/uberbond-self-maintainer-trusted-runtime.mjs) | Self-maintainer, constitution and recursive governance |
 | `runUberBondSelfMaintenance` | function | [`src/uberbond-self-maintainer.mjs`](../../../src/uberbond-self-maintainer.mjs) | Self-maintainer, constitution and recursive governance |
 | `runUberDosoJob` | function | [`src/uberdoso-job-handler.mjs`](../../../src/uberdoso-job-handler.mjs) | UberMail and UberDoso |
@@ -629,6 +636,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `scaleBridge` | function | [`src/world-intelligence.mjs`](../../../src/world-intelligence.mjs) | Sovereign Cognitive Continuum |
 | `scanAddons` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `scanCapabilityInstructions` | function | [`src/capability-genome-admission.mjs`](../../../src/capability-genome-admission.mjs) | Capability Genome |
+| `scanChrome` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `scanCity` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `scanPlugins` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `scanReceiptForSecrets` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
@@ -722,6 +730,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `seededPick` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `seededRandom` | function | [`src/nullstar-cognitive-tasks.mjs`](../../../src/nullstar-cognitive-tasks.mjs) | NULLSTAR Omega |
 | `seedInitiativeCycle` | function | [`src/north-star-initiative-dispatch.mjs`](../../../src/north-star-initiative-dispatch.mjs) | Agent mesh and autonomy loop |
+| `SEEDS` | const | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `seedScheduledMission` | function | [`src/agent-mesh-mission-seed.mjs`](../../../src/agent-mesh-mission-seed.mjs) | Agent mesh and autonomy loop |
 | `SEGMENTS` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `segmentSeries` | function | [`src/n-of-1-personal-science.mjs`](../../../src/n-of-1-personal-science.mjs) | Personal Civilization Engine |
@@ -846,12 +855,16 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `shadowRouteMechanism` | function | [`src/system-one-routing-shadow.mjs`](../../../src/system-one-routing-shadow.mjs) | Cognition ledger and economics |
 | `shapeShiftOrganization` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `shardDataSovereignty` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `SHOP_FILE` | const | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `shopProblems` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `shopRoute` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `shortestConnectomePath` | function | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |
 | `shouldConsultV9` | function | [`src/consequence-boundary.mjs`](../../../src/consequence-boundary.mjs) | OMNIA |
 | `shouldContinueReasoning` | function | [`src/meta-rational-boundary.mjs`](../../../src/meta-rational-boundary.mjs) | Sovereign Cognitive Continuum |
 | `shouldRunIndependentCritic` | function | [`open router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs`](../../../open%20router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs) | OpenRouter and Open Model Universe |
 | `shouldRunIndependentCritic` | function | [`src/openrouter-processor-auction-v5.mjs`](../../../src/openrouter-processor-auction-v5.mjs) | Infinite Opus and Frontier-Max |
 | `show` | function | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
+| `shownNumber` | function | [`src/proof-pages.mjs`](../../../src/proof-pages.mjs) | Consent, authority, proof and effect ledgers |
 | `SIGNAL_DECAY_HALF_LIFE_MS` | const | [`src/overnight/intent/account-intent-ledger.mjs`](../../../src/overnight/intent/account-intent-ledger.mjs) | Night Shift, Nightfall and overnight lanes |
 | `SIGNAL_EVIDENCE_CLASSES` | const | [`src/market-signal.mjs`](../../../src/market-signal.mjs) | Prometheus |
 | `SIGNAL_KINDS` | const | [`src/money-queue.mjs`](../../../src/money-queue.mjs) | Revenue Singularity, Constellation and G-SPOT |
@@ -979,6 +992,7 @@ Alphabetical lookup: exported name → defining module (1064 entries). Use it to
 | `startEconomicOutcomeMission` | function | [`api/founder-center.mjs`](../../../api/founder-center.mjs) | Command center and founder console |
 | `startHttp` | function | [`apps/phoenix-mcp/server.mjs`](../../../apps/phoenix-mcp/server.mjs) | PHOENIX |
 | `startScheduler` | function | [`src/scheduler.mjs`](../../../src/scheduler.mjs) | Agent mesh and autonomy loop |
+| `startShop` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `startUberLitRelease` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `startUberStaticServer` | function | [`src/uberstatic-runtime.mjs`](../../../src/uberstatic-runtime.mjs) | UberCel, UberCloud and UberOcean |
 | `STATE_REQUIREMENTS` | const | [`src/nullstar-omega-calibration-ladder.mjs`](../../../src/nullstar-omega-calibration-ladder.mjs) | NULLSTAR Omega |

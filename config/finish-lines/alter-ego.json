@@ -20,16 +20,18 @@
   "home": [
     "alter-ego",
     "src/alter-ego",
-    "scripts/alter-ego.mjs"
+    "scripts/personal-civilization-private.mjs"
   ],
   "check": "tests/alter-ego.test.mjs",
   "steps": [
     {
       "id": "a0",
-      "do": "Decide one privacy rule. A test says that only one command, which needs you present, may open your private life store. Alter Ego opens it too, and a daily morning message would open it while you are away. Allow Alter Ego on your own machine, or keep the rule and start it by hand.",
-      "who": "you",
-      "min": 2,
-      "needs": "changing a privacy guard"
+      "do": "Keep the privacy rule: only one command, which needs you at the keyboard, opens your private life store. Alter Ego now starts through that command.",
+      "who": "agent",
+      "done": {
+        "on": "2026-12-26",
+        "proof": "tests/alter-ego.test.mjs; tests/reachability-ratchet.test.mjs"
+      }
     },
     {
       "id": "a1",
@@ -75,7 +77,7 @@
     },
     {
       "id": "a7",
-      "do": "Choose where it runs every morning. Free options first.",
+      "do": "Choose how the morning message is made without opening the private store while you are away: you type one command each morning, or a small copy that you approve goes to your phone.",
       "who": "agent",
       "after": [
         "a0",

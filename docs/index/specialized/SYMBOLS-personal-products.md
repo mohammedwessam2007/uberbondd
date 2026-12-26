@@ -2,7 +2,7 @@
 
 # Symbols — Personal products
 
-Every exported function, class and constant of each module in this family (44 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (50 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -10,11 +10,19 @@ Every exported function, class and constant of each module in this family (44 sy
 
 ## Alter Ego (your Jarvis)
 
+### [`src/alter-ego/cli.mjs`](../../../src/alter-ego/cli.mjs)
+
+- **Functions (2):** `runAlterEgo([cmd, ...args], { authorization, privateKey, fi…)` · `words(line)`
+- **Constants and re-exports (2):** `HELP` · `ALTER_EGO_STATE`
+- **Imports (3):** [`personal-civilization-private-operator`](../../../src/personal-civilization-private-operator.mjs), [`heartbeat`](../../../src/alter-ego/heartbeat.mjs), [`model`](../../../src/alter-ego/model.mjs)
+- **Imported by (1):** [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs)
+- **Tests (0):** none import it directly
+
 ### [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs)
 
 - **Functions (19):** `tokenize(text)` · `emptyState()` · `capture(state, text, { source = 'capture', ref = null, …)` · `recall(state, query, { limit = 8, kinds = ['memory', '…)` · `commit(state, rule, { when = [], now } = {})` · `triggeredCommitments(state, text)` · `proposeHypotheses(state, proposals, { model = 'unknown', now } = …)` · `confirmHypothesis(state, id, { now } = {})` · `rejectHypothesis(state, id, correction = '', { now } = {})` · `profile(state)` · `forget(state, id)` · `verifyLines(state, lines)` · `buildReflectionRequest(state, { now, days = 7, limit = 40 } = {})` · `reflect(state, model, { now, days = 7 } = {})` · `latestReflection(state)` · `renderMorning(state)` · `seedChunks(text, ref, { max = 700 } = {})` · `seed(state, chunks, { now } = {})` · `stats(state)`
 - **Constants and re-exports (1):** `ALTER_EGO_VERSION`
-- **Imported by (2):** [`alter-ego`](../../../scripts/alter-ego.mjs), [`model`](../../../src/alter-ego/model.mjs)
+- **Imported by (2):** [`cli`](../../../src/alter-ego/cli.mjs), [`model`](../../../src/alter-ego/model.mjs)
 - **Tests (1):** [`alter-ego`](../../../tests/alter-ego.test.mjs)
 
 ### [`src/alter-ego/model.mjs`](../../../src/alter-ego/model.mjs)
@@ -22,22 +30,29 @@ Every exported function, class and constant of each module in this family (44 sy
 - **Functions (3):** `openRouterModel({ model = DEFAULT_MODEL, apiKey = process.env.O…)` · `offlineModel(state)` · `pickModel(state, env = process.env)`
 - **Constants and re-exports (1):** `DEFAULT_MODEL`
 - **Imports (1):** [`heartbeat`](../../../src/alter-ego/heartbeat.mjs)
-- **Imported by (1):** [`alter-ego`](../../../scripts/alter-ego.mjs)
+- **Imported by (1):** [`cli`](../../../src/alter-ego/cli.mjs)
 - **Tests (1):** [`alter-ego`](../../../tests/alter-ego.test.mjs)
 
 ## UberMind Living and Noetic
 
 ### [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs)
 
-- **Functions (7):** `parseChatGPTExport(data, { hashId = fnvId } = {})` · `parseClaudeExport(data, { hashId = fnvId } = {})` · `parseMarkdownNotes(files)` · `parseAnyExport(data, options)` · `iso(value)` · `fail(status, reasonCodes, extra = {})` · `cleanText(value)`
-- **Imported by (2):** [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`thought-ocean`](../../../src/thought-ocean.mjs)
+- **Functions (8):** `parseChatGPTExport(data, { hashId = fnvId } = {})` · `parseClaudeExport(data, { hashId = fnvId } = {})` · `parseMarkdownNotes(files)` · `parseAnyExport(data, options)` · `tokenize(body)` · `iso(value)` · `fail(status, reasonCodes, extra = {})` · `cleanText(value)`
+- **Imported by (3):** [`ubermind-living`](../../../scripts/ubermind-living.mjs), [`thought-ocean`](../../../src/thought-ocean.mjs), [`ubermind-vault`](../../../src/ubermind-vault.mjs)
 - **Tests (1):** [`ubermind-living-gaps`](../../../tests/ubermind-living-gaps.test.mjs)
+
+### [`src/thought-ocean-cli.mjs`](../../../src/thought-ocean-cli.mjs)
+
+- **Functions (1):** `runThoughtOcean(args, { authorization, print = console.log } = …)`
+- **Imports (1):** [`thought-ocean`](../../../src/thought-ocean.mjs)
+- **Imported by (1):** [`personal-civilization-private`](../../../scripts/personal-civilization-private.mjs)
+- **Tests (0):** none import it directly
 
 ### [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs)
 
-- **Functions (10):** `parseChatGPTExport(data)` · `parseClaudeExport(data)` · `oceanDestinationAllowed(destination, { repoRoot = null } = {})` · `importUtterances({ store = [], utterances = [], consent = null, …)` · `tokenize(body)` · `buildThoughtGraph({ store = [], meta = {}, authorization = null, …)` · `thoughtLeaf(record)` · `buildPriorThoughtProof({ store = [], now = new Date()` · `verifyPriorThought({ record, proof, root })` · `renderVault({ graph })`
-- **Constants and re-exports (3):** `THOUGHT_OCEAN_VERSION` · `MAX_UTTERANCE_CHARS` · `parseMarkdownNotes`
+- **Functions (9):** `parseChatGPTExport(data)` · `parseClaudeExport(data)` · `oceanDestinationAllowed(destination, { repoRoot = null } = {})` · `importUtterances({ store = [], utterances = [], consent = null, …)` · `buildThoughtGraph({ store = [], meta = {}, authorization = null, …)` · `thoughtLeaf(record)` · `buildPriorThoughtProof({ store = [], now = new Date()` · `verifyPriorThought({ record, proof, root })` · `renderVault({ graph })`
+- **Constants and re-exports (4):** `THOUGHT_OCEAN_VERSION` · `MAX_UTTERANCE_CHARS` · `tokenize` · `parseMarkdownNotes`
 - **Imports (3):** [`personal-civilization-capture`](../../../src/personal-civilization-capture.mjs), [`personal-civilization-core`](../../../src/personal-civilization-core.mjs), [`chat-export-parsers`](../../../src/chat-export-parsers.mjs)
-- **Imported by (2):** [`thought-ocean`](../../../scripts/thought-ocean.mjs), [`ubermind-vault`](../../../src/ubermind-vault.mjs)
+- **Imported by (1):** [`thought-ocean-cli`](../../../src/thought-ocean-cli.mjs)
 - **Tests (2):** [`thought-ocean`](../../../tests/thought-ocean.test.mjs), [`ubermind-living-gaps`](../../../tests/ubermind-living-gaps.test.mjs)
 

@@ -1,6 +1,6 @@
 # Alter Ego: how it really works
 
-Written on 22 December 2026 after reading the source. Read in full: `src/alter-ego/heartbeat.mjs`, `src/alter-ego/model.mjs`, `scripts/alter-ego.mjs`, `src/personal-civilization-private-operator.mjs`, `scripts/personal-civilization-private.mjs` (the parts that open the store), `tests/reachability-ratchet.test.mjs` (the privacy rule). Read in part: `alter-ego/app/index.html` (storage and start-up code only), `tests/alter-ego.test.mjs` (test titles). Tested: the command line and the functions, with made-up data in a scratch folder, no network, no model. [Back to the chapter](README.md).
+Written on 22 December 2026 after reading the source. On 26 December the script `scripts/alter-ego.mjs` was removed; its commands are in `src/alter-ego/cli.mjs` and start through `scripts/personal-civilization-private.mjs`, which checks that a person is present. Read in full: `src/alter-ego/heartbeat.mjs`, `src/alter-ego/model.mjs`, `scripts/alter-ego.mjs`, `src/personal-civilization-private-operator.mjs`, `scripts/personal-civilization-private.mjs` (the parts that open the store), `tests/reachability-ratchet.test.mjs` (the privacy rule). Read in part: `alter-ego/app/index.html` (storage and start-up code only), `tests/alter-ego.test.mjs` (test titles). Tested: the command line and the functions, with made-up data in a scratch folder, no network, no model. [Back to the chapter](README.md).
 
 ## The short truth
 

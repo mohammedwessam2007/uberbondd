@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-93 chapters, 6072 files. In brackets: the size of the chapter page in tokens, and its state.
+93 chapters, 6090 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -128,7 +128,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ### Part 10. Outreach and distribution
 
-- [Outreach (umbrella)](book/outreach/README.md) (3.5k, finish it, [deep](book/outreach/deep.md) 1.8k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
+- [Outreach (umbrella)](book/outreach/README.md) (3.6k, finish it, [deep](book/outreach/deep.md) 1.8k): The core that decides whether one particular person may get one particular message, and sends it only if every check agrees.
 - [Prospecting and lead generation](book/prospecting-leadgen/README.md) (2.9k, use it, [deep](book/prospecting-leadgen/deep.md) 2.0k): Finds companies to contact, checks the facts and removes anyone you must not contact.
 - [UberReach, UberOutbound and UberLaunch](book/uberreach-uberoutbound/README.md) (1.8k, part of others, [deep](book/uberreach-uberoutbound/deep.md) 1.1k): The rules for what to say, to whom, and whether the law allows it.
 - [UberReply, replies and async closing](book/reply-closing/README.md) (1.4k, part of others, [deep](book/reply-closing/deep.md) 1.5k): What happens after somebody answers.
@@ -150,7 +150,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Parity harness](book/parity-harness/README.md) (700, finish it): Shows whether a rewritten program answers like the old one.
 - [Bounty desk](book/bounty-desk/README.md) (800, finish it): Finds programs that pay for security mistakes, and proves a finding before anyone reports it.
 - [Bug gym](book/bug-gym/README.md) (800, finish it, [deep](book/bug-gym/deep.md) 400): Turns the bug fixes in this repository's history into practice tasks that AI labs use to train and test coding agents.
-- [Phone engine](book/phone-engine/README.md) (2.3k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
+- [Phone engine](book/phone-engine/README.md) (2.5k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (700, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence
@@ -177,7 +177,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 16. Personal products
 
 - [NEU205 ONE](book/neu205/README.md) (4.4k, finish it, [deep](book/neu205/deep.md) 2.0k): A study tutor for your neuroscience course that works offline on your phone and answers from your own book, with the page.
-- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.4k, finish it, [deep](book/alter-ego/deep.md) 2.1k): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
+- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.4k, finish it, [deep](book/alter-ego/deep.md) 2.2k): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
 - [UberMind Living and Noetic](book/noetic-living/README.md) (1.9k, finish it, [deep](book/noetic-living/deep.md) 1.6k): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
 - [MedSnap for OnePlus 15](book/medsnap/README.md) (800, finish it, [deep](book/medsnap/deep.md) 1.7k): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
 - [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it, [deep](book/farm-agent/deep.md) 1.2k): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.
@@ -190,12 +190,12 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 Big lists for exact questions. Search them; do not read them from top to bottom.
 
-- [Web routes](docs/index/specialized/ROUTES.md) (6.5k): every address the server answers
+- [Web routes](docs/index/specialized/ROUTES.md) (6.7k): every address the server answers
 - [Commands](docs/index/specialized/COMMANDS.md) (18k): every npm command and what it does
 - [Settings](docs/index/specialized/ENV.md) (16k): every environment variable and who reads it
 - [Tables](docs/index/specialized/DATA.md) (8.1k): every table and collection
 - [Jobs](docs/index/specialized/JOBS.md) (3.2k): every queue job and timetable
-- [Outside services](docs/index/specialized/PROVIDERS.md) (7.6k): every host the code mentions
+- [Outside services](docs/index/specialized/PROVIDERS.md) (8.0k): every host the code mentions
 - [The 890 ideas](docs/index/specialized/MOONSHOTS-890.md) (123k): every original idea by number
 - [The 52 concepts](docs/index/specialized/FOUNDER-52.md) (4.8k): the founder thinking lenses
 - [Dates](docs/index/specialized/CHRONOLOGY.md) (200): every dated file in order

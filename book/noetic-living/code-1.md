@@ -8,7 +8,7 @@ What every function takes, gives back, refuses, uses and touches, read from the 
 
 Chat-export parsers shared by the Thought Ocean (Node) and the UberMind living loop.
 
-_151 lines · runs from a command · tested by ubermind-living-gaps.test.mjs_
+_160 lines · runs from a command · tested by ubermind-living-gaps.test.mjs_
 
 - `iso(value)` (line 7): Iso (7 lines, pure calculation).
 - `fail(status, reasonCodes, extra)` (line 15): In code: `({ ok: false, status, reasonCodes: [...new Set(reasonCodes.filter(Boolean))], businessEffectAuthority: 'NONE', ...extra });`
@@ -17,6 +17,7 @@ _151 lines · runs from a command · tested by ubermind-living-gaps.test.mjs_
 - `parseClaudeExport(data, { hashId })` (line 82): Claude 'conversations.json': conversations with a flat 'chat_messages' list. _Answers:_ EXPORT_PARSED, EXPORT_INVALID. _Reason codes and errors:_ claude-export-must-be-an-array.
 - `parseMarkdownNotes(files)` (line 114): Markdown notes (an Obsidian vault or any folder). Input is a list of '{ path, content, modifiedAt }'; reading the disk is the script's job. Wikilinks and #tags are kept as the founder's own explicit structure. _Answers:_ EXPORT_PARSED, EXPORT_INVALID. _Reason codes and errors:_ notes-must-be-a-list.
 - `parseAnyExport(data, options)` (line 145): Detects ChatGPT, Claude or a list of {path, content} notes and parses it. _Answers:_ EXPORT_UNRECOGNIZED. _Reason codes and errors:_ not-a-chatgpt-claude-or-notes-export.
+- `tokenize(body)` (line 155): Text to search words. It knows nothing about private data, so other programs may use it.
 - Inner helpers: `fnvId`, `chatgptPartsText`.
 
 ## [`src/noetic-autocompiler.mjs`](../../src/noetic-autocompiler.mjs)
@@ -66,26 +67,37 @@ _16 lines_
 
 - When run: _Touches:_ the network.
 
+## [`src/thought-ocean-cli.mjs`](../../src/thought-ocean-cli.mjs)
+
+Thought Ocean commands. Everything runs locally; no network, no model call.
+
+_134 lines · runs from a command_
+
+The commands of Thought Ocean. They read private thoughts, so they run only behind `scripts/personal-civilization-private.mjs`, which checks that a person is there: `npm run thought-ocean`.
+
+- `class Refused` (line 23): The kind of error that becomes a plain sentence for you.
+- `runThoughtOcean(args, { authorization, print })` (line 70): Runs one command with the authorization that the protected door gave. _Uses:_ parseChatGPTExport, parseClaudeExport, parseMarkdownNotes, importUtterances, buildThoughtGraph, buildPriorThoughtProof, renderVault (+1 more). _Touches:_ the database (map); files (writes).
+- Inner helpers: `readNotes`, `demoUtterances`.
+
 ## [`src/thought-ocean.mjs`](../../src/thought-ocean.mjs)
 
 Thought Ocean: the founder's own words from AI chats and notes, held.
 
-_400 lines · runs from a command · tested by thought-ocean.test.mjs, ubermind-living-gaps.test.mjs_
+_393 lines · runs from a command · tested by thought-ocean.test.mjs, ubermind-living-gaps.test.mjs_
 
 Reads exported chats and notes, keeps only the owner's own words, builds a theme map, and makes a hash proof that thoughts existed. It goes through the private life core, so it is a different path from the ledger notes.
 
 - `THOUGHT_OCEAN_VERSION` (line 31) = "uberbond.thought-ocean.v1".
 - `MAX_UTTERANCE_CHARS` (line 32) = 20000.
-- `parseChatGPTExport(data)` (line 39): Parsers live in chat-export-parsers.mjs (browser-safe). Here the fallback conversation id stays SHA-256. _Uses:_ parseChatGPT.
-- `parseClaudeExport(data)` (line 40): Reads a Claude export and keeps only messages whose sender is human. It shares the parser with chat-export-parsers.mjs and adds a SHA-256 id for each message. _Uses:_ parseClaude.
-- `oceanDestinationAllowed(destination, { repoRoot })` (line 52): Whether an output directory is safe for private life data. The core refuses known repository folder names; this also refuses anywhere inside the repository root itself, so '<repo>/my-brain' cannot slip past by name. _Gives back:_ allowed, reasonCodes. _Reason codes and errors:_ absolute-private-destination-required, private-data-may-not-enter-repository-path. _Uses:_ cleanText.
-- `importUtterances({ store, utterances, consent, authorization, destination, repoRoot, now })` (line 70): Captures parsed utterances into the private store via the capture layer. Re-importing the same export is idempotent: ids are content-addressed. An utterance longer than the core accepts is split into numbered parts rather than silently truncated. _Answers:_ OCEAN_IMPORT_PARTIAL, OCEAN_IMPORTED, OCEAN_FOUNDER_AUTHORITY_REQUIRED, OCEAN_DESTINATION_REFUSED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ captureWillEvent, founderAuthorized, fail.
-- `tokenize(body)` (line 117): Tokenize (5 lines, pure calculation).
-- `buildThoughtGraph({ store, meta, authorization, neighbours, minSimilarity, mergeSimilarity, now })` (line 137): Builds the brain map from records the founder allowed to be modelled. Deterministic: same store, same map. No model or network call. _Answers:_ OCEAN_GRAPH_BUILT, OCEAN_FOUNDER_AUTHORITY_REQUIRED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ recordsEligibleFor, founderAuthorized, iso, fail.
-- `thoughtLeaf(record)` (line 319): The leaf for a record commits to its id, time and exact body.
-- `buildPriorThoughtProof({ store, now })` (line 330): Merkle tree over every THOUGHT in the store (consent does not exclude a record from its own proof: proving is not modelling). Leaves are sorted so the root does not depend on import order. _Answers:_ OCEAN_PROOF_BUILT, OCEAN_PROOF_EMPTY. _Uses:_ iso, fail. _Touches:_ the database (filter).
-- `verifyPriorThought({ record, proof, root })` (line 363): Verifies that a record, exactly as given, is included under a root. _Answers:_ OCEAN_PROOF_MALFORMED, OCEAN_PROOF_RECORD_ALTERED, OCEAN_PROOF_VERIFIED, OCEAN_PROOF_ROOT_MISMATCH.
-- `renderVault({ graph })` (line 378): Renders vault. _Answers:_ OCEAN_VAULT_RENDERED, OCEAN_GRAPH_REQUIRED. _Reason codes and errors:_ graph-required. _Uses:_ fail.
+- `parseChatGPTExport(data)` (line 40): Parsers live in chat-export-parsers.mjs (browser-safe). Here the fallback conversation id stays SHA-256. _Uses:_ parseChatGPT.
+- `parseClaudeExport(data)` (line 41): Reads a Claude export and keeps only messages whose sender is human. It shares the parser with chat-export-parsers.mjs and adds a SHA-256 id for each message. _Uses:_ parseClaude.
+- `oceanDestinationAllowed(destination, { repoRoot })` (line 53): Whether an output directory is safe for private life data. The core refuses known repository folder names; this also refuses anywhere inside the repository root itself, so '<repo>/my-brain' cannot slip past by name. _Gives back:_ allowed, reasonCodes. _Reason codes and errors:_ absolute-private-destination-required, private-data-may-not-enter-repository-path. _Uses:_ cleanText.
+- `importUtterances({ store, utterances, consent, authorization, destination, repoRoot, now })` (line 71): Captures parsed utterances into the private store via the capture layer. Re-importing the same export is idempotent: ids are content-addressed. An utterance longer than the core accepts is split into numbered parts rather than silently truncated. _Answers:_ OCEAN_IMPORT_PARTIAL, OCEAN_IMPORTED, OCEAN_FOUNDER_AUTHORITY_REQUIRED, OCEAN_DESTINATION_REFUSED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ captureWillEvent, founderAuthorized, fail.
+- `buildThoughtGraph({ store, meta, authorization, neighbours, minSimilarity, mergeSimilarity, now })` (line 130): Builds the brain map from records the founder allowed to be modelled. Deterministic: same store, same map. No model or network call. _Answers:_ OCEAN_GRAPH_BUILT, OCEAN_FOUNDER_AUTHORITY_REQUIRED. _Reason codes and errors:_ founder-authorization-required. _Uses:_ recordsEligibleFor, founderAuthorized, iso, fail, tokenize.
+- `thoughtLeaf(record)` (line 312): The leaf for a record commits to its id, time and exact body.
+- `buildPriorThoughtProof({ store, now })` (line 323): Merkle tree over every THOUGHT in the store (consent does not exclude a record from its own proof: proving is not modelling). Leaves are sorted so the root does not depend on import order. _Answers:_ OCEAN_PROOF_BUILT, OCEAN_PROOF_EMPTY. _Uses:_ iso, fail. _Touches:_ the database (filter).
+- `verifyPriorThought({ record, proof, root })` (line 356): Verifies that a record, exactly as given, is included under a root. _Answers:_ OCEAN_PROOF_MALFORMED, OCEAN_PROOF_RECORD_ALTERED, OCEAN_PROOF_VERIFIED, OCEAN_PROOF_ROOT_MISMATCH.
+- `renderVault({ graph })` (line 371): Renders vault. _Answers:_ OCEAN_VAULT_RENDERED, OCEAN_GRAPH_REQUIRED. _Reason codes and errors:_ graph-required. _Uses:_ fail.
 - Inner helpers: `sha256`, `cosine`, `parentHash`.
 
 ## [`src/ubermind-brain-visuals.mjs`](../../src/ubermind-brain-visuals.mjs)

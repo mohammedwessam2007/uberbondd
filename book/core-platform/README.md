@@ -28,13 +28,13 @@ Keep autopilot off until the one-second job is slowed down and old jobs are dele
 
 ## What is in this chapter
 
-51 files: 19 code, 16 tests, 3 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
+52 files: 19 code, 17 tests, 3 papers, 8 settings and data, 5 frozen history. Of 13 modules, 10 run in the server or worker, 2 run from a command and 1 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.8k |
 | [code-1.md](code-1.md) | every function explained | 4.8k |
-| [tests-1.md](tests-1.md) | what the tests promise | 1.6k |
+| [tests-1.md](tests-1.md) | what the tests promise | 1.8k |
 | [papers-1.md](papers-1.md) | the documents | 200 |
 | [data-1.md](data-1.md) | settings, data, assets | 400 |
 | [history-1.md](history-1.md) | frozen old records | 300 |

@@ -35,11 +35,15 @@ import { filmProblem } from './leak-video.mjs';
 import { CITIES, noteLand, scanCity } from './land-radar.mjs';
 import { studyGaps } from './market-gaps.mjs';
 import { recordLook, snapshot, watchDue } from './site-watch.mjs';
+import { politeEnd } from './mail-rules.mjs';
 
 export const PHONE_ENGINE_VERSION = 'uberbond.phone-engine.v1';
 // Wrong-number labels are left out on purpose: call tracking causes them.
 export const COUNTED_CODES = Object.freeze(['FORM_SUBMITS_TO_NONEXISTENT_HOST', 'STRUCTURED_DATA_UNPARSEABLE', 'TEL_LINK_MALFORMED', 'BOOKING_PAGE_GONE', 'WHATSAPP_NUMBER_BROKEN']);
 export const RECHECK_AFTER_MS = 60 * 60 * 1000;
+/** Two looks closer together than this count as one look. */
+export const MIN_LOOK_GAP_MS = 10 * 60 * 1000;
+export const REPAIR_PRICE_USD = 250;
 export const MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -55,7 +59,7 @@ export const countryOfArea = area => area === 'toronto' ? 'CAN' : Object.hasOwn(
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
   sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true, plugins: true, markets: true, land: true, landCities: Object.keys(CITIES),
-  messagesPerDay: 10, postalAddress: '', contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
+  messagesPerDay: 10, postalAddress: '', contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, repairPriceUsd: REPAIR_PRICE_USD, ...TENDER_DEFAULTS
 });
 
 const PLAIN = {
@@ -147,6 +151,16 @@ export function builderCredit(html, siteUrl) {
   return null;
 }
 
+/* ---------- two looks ---------- */
+
+/** Only what was seen twice. Anything unclear is dropped: one look, a missing time, two looks close together, or a second look after `now`. */
+export function verifiedOnly(findings, now = null) {
+  return (Array.isArray(findings) ? findings : []).filter(item => Number.isFinite(item?.checks) && item.checks >= 2 && Number.isFinite(item.firstAt) && Number.isFinite(item.secondAt)
+    && item.secondAt - item.firstAt >= MIN_LOOK_GAP_MS && (now === null || item.secondAt <= now));
+}
+// A site keeps its first look in `checkedAt` and its second in `confirmedAt`.
+const twoLooks = site => verifiedOnly([{ checks: 2, firstAt: site?.checkedAt, secondAt: site?.confirmedAt }]).length === 1;
+
 /* ---------- one site ---------- */
 
 export const countedFindings = receipt => (receipt?.analysis?.findings ?? [])
@@ -190,7 +204,7 @@ export async function checkOnce(website, { probe = probeInquiryPath, mail = mail
   const url = new URL(/^https?:\/\//i.test(website) ? website : `https://${website}`); const site = { host: hostOf(url.href), url: `${url.origin}/` };
   const { receipt, findings, fixes, paths, readable } = await look(site, probe, dead);
   if (!readable) return { website: site.host, readable: false, reason: receipt.refusals?.[0]?.reason ?? 'UNREADABLE' };
-  return { website: site.host, readable: true, problems: findings.map(item => ({ problem: plainProblem(item.code), seen: item.title, page: item.page, evidence: item.excerpt })), small_problems: [...fixes, ...await mail(site.host)].map(item => ({ problem: FIX_TITLES[item.code], times: item.count, fix: item.fix })), contact_paths: { phones: paths.phones.length, emails: paths.emails.length, booking_links: paths.booking.length, forms: paths.forms } };
+  return { website: site.host, readable: true, problems: findings.map(item => ({ id: `${item.code}|${item.key}`, problem: plainProblem(item.code), seen: item.title, page: item.page, evidence: item.excerpt })), small_problems: [...fixes, ...await mail(site.host)].map(item => ({ problem: FIX_TITLES[item.code], times: item.count, fix: item.fix })), contact_paths: { phones: paths.phones.length, emails: paths.emails.length, booking_links: paths.booking.length, forms: paths.forms } };
 }
 
 /** What the film should end on. */
@@ -412,6 +426,8 @@ export function hideTender(engine, number) {
 /** Counts, the problems waiting for a tap, and the builders, best first. */
 export function overview(engine) {
   const sites = Object.values(engine.state.sites);
+  // The message needs the price and the pay link. Not enumerable, so it is never saved.
+  for (const site of sites) Object.defineProperty(site, 'offer', { value: engine.config, configurable: true, writable: true });
   const seen = sites.filter(site => ['fine', 'recheck', 'problem'].includes(site.status));
   const problems = sites.filter(site => site.status === 'problem');
   const real = problems.filter(site => site.verdict === 'real');
@@ -449,17 +465,30 @@ export function decide(read, real, unjudged) {
 
 /** A message for the company that built the sites. Null until a person marked a problem real. */
 export function builderMessage(builder, senderName) {
-  if (!builder.real.length) return null;
-  const lines = builder.real.map(site => `- ${site.host}: ${site.found.map(item => plainProblem(item.code)).join(' ')}`);
-  const many = builder.real.length > 1;
-  return [`Hi ${builder.name} team,`, '', `I checked ${builder.sites === 1 ? 'a website that names' : `${builder.sites} websites that name`} you as the builder. ${many ? `${builder.real.length} have` : 'One has'} a problem in how customers find or reach them:`, '', ...lines, '',
+  const real = builder.real.filter(twoLooks);
+  if (!real.length) return null;
+  const lines = real.map(site => `- ${site.host}: ${site.found.map(item => plainProblem(item.code)).join(' ')}`);
+  const many = real.length > 1;
+  return [`Hi ${builder.name} team,`, '', `I checked ${builder.sites === 1 ? 'a website that names' : `${builder.sites} websites that name`} you as the builder. ${many ? `${real.length} have` : 'One has'} a problem in how customers find or reach them:`, '', ...lines, '',
     `I saw ${many ? 'each one' : 'it'} twice, at least an hour apart, and I have the proof for each page. Do you want me to send it?`, '', senderName].join('\n');
 }
 
-/** A message for the business itself, when its website names no builder. */
-export function businessMessage(site, senderName, link = null) {
-  if (site.verdict !== 'real') return null;
-  return ['Hi,', '', `I looked at ${site.host} and saw a problem that can cost you customers: ${site.found.map(item => plainProblem(item.code)).join(' ')}`, '', 'I saw it twice, at least an hour apart. I have a short film and the exact fix.', ...(link ? ['', link] : []), '', link ? 'If it is already solved, you can ignore this.' : 'Do you want me to send them?', '', senderName].join('\n');
+/** The price of the check and repair: `repairPriceUsd` from 250 to 497, else 250. */
+export const repairPrice = config => { const price = Number(config?.repairPriceUsd); return price >= 250 && price <= 497 ? Math.round(price) : REPAIR_PRICE_USD; };
+
+/**
+ * A message for the business itself, when its website names no builder. Null
+ * unless a person said it is real and it was seen twice. The page of the phone
+ * adds the address and the stop sentence itself; every other caller gets them here.
+ */
+export function businessMessage(site, senderName, link = null, config = null) {
+  if (site.verdict !== 'real' || !twoLooks(site) || !site.found?.length) return null;
+  const settings = config ?? site.offer ?? {}; const when = at => new Date(at).toISOString().slice(0, 16).replace('T', ' '); const more = site.found.length - 2;
+  const body = ['Hi,', '', `On ${site.host}: ${site.found.slice(0, 2).map(item => plainProblem(item.code)).join(' ')}${more > 0 ? ` Plus ${more} more.` : ''}`, '',
+    `Seen twice: ${when(site.checkedAt)} and ${when(site.confirmedAt)} UTC.${site.proof?.film ? ' I have a short film of it.' : ''}`, '',
+    `Fixed price $${repairPrice(settings)}: I check all phone, form and booking paths on phones and repair what is broken.`,
+    ...(link ? ['', `Proof: ${link}`] : []), ...(/^https:\/\/\S+$/.test(settings.payLink ?? '') ? ['', `Pay: ${settings.payLink}`] : []), '', 'Want it? Just reply.', '', senderName].join('\n');
+  return site.offer && !config ? body : politeEnd(body, settings);
 }
 
 /** Every small problem on the websites of one builder, with the fix to paste. */

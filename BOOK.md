@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-93 chapters, 6090 files. In brackets: the size of the chapter page in tokens, and its state.
+93 chapters, 6096 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -65,7 +65,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [APOTHEOSIS and orchestration checkpoints](book/apotheosis-orchestration/README.md) (900, parked, [deep](book/apotheosis-orchestration/deep.md) 600): A plan for running big jobs with many AI workers: strong models think, cheaper ones do the routine work, and the state is handed on safely.
 - [Everest, SUMMIT 100, BLACK SKY, Ragnarok lineage](book/historical-lineage/README.md) (400, closed, [deep](book/historical-lineage/deep.md) 500): The archive of the earlier named campaigns: Everest, SUMMIT 100, BLACK SKY, Reality Activation, Ragnarok, Night War, Kilimanjaro.
 - [Work, Astra and Sol sessions](book/work-astra-sol/README.md) (700, use it, [deep](book/work-astra-sol/deep.md) 700): Prompts and task queues written to start work in ChatGPT Work, Astra, Sol, and long Claude missions.
-- [This book, the index and the finish lines](book/repository-book/README.md) (1.5k, use it, [deep](book/repository-book/deep.md) 500): This book, the search command, and the list of what is left to ship.
+- [This book, the index and the finish lines](book/repository-book/README.md) (1.6k, use it, [deep](book/repository-book/deep.md) 500): This book, the search command, and the list of what is left to ship.
 
 ### Part 3. Invention and frontier
 
@@ -140,7 +140,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Revenue Singularity, Constellation and G-SPOT](book/revenue-constellation/README.md) (1.4k, parked, [deep](book/revenue-constellation/deep.md) 800): A cockpit for the whole sales funnel, with a map of prospects and one button that moves everything a safe step forward.
 - [First cash and first customer](book/first-cash/README.md) (1.2k, part of others, [deep](book/first-cash/deep.md) 700): The checklist and the first small test for the first real payment.
 - [Offers, services and fulfilment](book/offers-fulfilment/README.md) (1.5k, part of others, [deep](book/offers-fulfilment/deep.md) 1.2k): What is for sale, and how an order becomes a delivery that the customer accepts.
-- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.3k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
+- [Economic reliability and wealth engines](book/economic-engines/README.md) (2.4k, parked, [deep](book/economic-engines/deep.md) 1.3k): Tools for choosing which way of making money to try next, and for noticing when two "different" ways share one weak point.
 - [Inquiry-path audits and verified defects](book/inquiry-audit-product/README.md) (3.2k, finish it, [deep](book/inquiry-audit-product/deep.md) 1.9k): The original product: find websites that lose customers because a phone number, link or form is broken, and prove it twice.
 - [Client engagements (first client, Contra project, supplier)](book/client-engagements/README.md) (800, use it, [deep](book/client-engagements/deep.md) 600): Notes about real people and companies: an agency, a Contra project, a supplier.
 - [Cash Engine Lite](book/lite-cash-engine/README.md) (1.5k, parked, [deep](book/lite-cash-engine/deep.md) 1.3k): A small separate version of the website audit that runs on free hosting: a page, a request form, a worker and a report.
@@ -150,7 +150,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Parity harness](book/parity-harness/README.md) (700, finish it): Shows whether a rewritten program answers like the old one.
 - [Bounty desk](book/bounty-desk/README.md) (800, finish it): Finds programs that pay for security mistakes, and proves a finding before anyone reports it.
 - [Bug gym](book/bug-gym/README.md) (800, finish it, [deep](book/bug-gym/deep.md) 400): Turns the bug fixes in this repository's history into practice tasks that AI labs use to train and test coding agents.
-- [Phone engine](book/phone-engine/README.md) (2.6k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
+- [Phone engine](book/phone-engine/README.md) (2.7k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (700, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence

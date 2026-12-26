@@ -66,6 +66,19 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - resident wealth pulse surfaces an authority bottleneck instead of pretending the path is executable
 - resident wealth pulse only records a realized loop after cleared payment and accepted delivery evidence
 
+## [`tests/economic-kernel.test.mjs`](../../tests/economic-kernel.test.mjs) (10)
+
+- a pod needs a name, products and all five parts
+- an empty folder reports zeros and is private
+- targets and messages come from files; deliver only prepares
+- a website counts only with two looks far enough apart
+- money is counted once, by product, and the rest is shown apart
+- a pod is paused after 14 days with spend or 20 messages and nothing back
+- spending is kept, and a damaged ledger is kept aside and said aloud
+- the status command works on an empty folder
+- a sale goes to the worker that its product names, or to the one for its kind
+- a website owner is written to once and the answer is counted
+
 ## [`tests/economic-metabolism.test.mjs`](../../tests/economic-metabolism.test.mjs) (4)
 
 - Economic Metabolism rejects malformed or unbounded interventions
@@ -219,6 +232,18 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - learning without evidence is refused
 - successful outcome cannot be laundered from another candidate id or signature
 - learning refuses unbound outcome even when evidence refs exist
+
+## [`tests/orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) (9)
+
+- addresses that no person reads are refused
+- a company is found by whole words and clear domain parts only
+- warnings come from the listing and the reviews
+- one-click tools and fun have no money in them
+- the shortlist keeps only the worthwhile and says why it dropped the rest
+- a first name is used only when it is surely one
+- the letter is short, honest and offers the Item Manager role
+- every broken rule of a letter is named
+- a tool that a person saw selling already gets no offer of a first paid version
 
 ## [`tests/revenue-method-exchange-operator.test.mjs`](../../tests/revenue-method-exchange-operator.test.mjs) (2)
 

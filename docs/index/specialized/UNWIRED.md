@@ -8,7 +8,7 @@ Source modules that no running entry point statically imports, grouped by projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**543 modules** are not statically imported by the server, worker, any API route or any npm command; **260** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**544 modules** are not statically imported by the server, worker, any API route or any npm command; **260** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 
@@ -634,12 +634,13 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/service-sku.mjs`](../../../src/service-sku.mjs) — Compiles service SKUs with pricing evidence classes and derives fulfilment plans _(tests: 2; imported by 0 other modules)_
 - [`src/staging-content-repository.mjs`](../../../src/staging-content-repository.mjs) — Postgres staging content schema and repository with claim/consume lifecycle states _(tests: 1; imported by 0 other modules)_
 
-### Economic reliability and wealth engines (16)
+### Economic reliability and wealth engines (17)
 
 - [`src/ai-creator-revenue-cell.mjs`](../../../src/ai-creator-revenue-cell.mjs) — Scores creator experiments, validates virtual creators and builds a creator revenue cell recording outcomes _(tests: 1; imported by 1 other module)_
 - [`src/capital-allocation-intelligence.mjs`](../../../src/capital-allocation-intelligence.mjs) — Per capital level, picks portfolio of profit engines maximizing risk-adjusted monthly contribution per founder hour under ruin, hours and one-per-correlation-group limits _(tests: 2; imported by 1 other module)_
 - [`src/commercialization/swarm-admission-gate.mjs`](../../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(tests: 1; imported by 0 other modules)_
 - [`src/economic-feedback-allocator.mjs`](../../../src/economic-feedback-allocator.mjs) — Proposes economic profile weight updates from outcomes, defines the weights SQL schema and applies approved weight proposals. _(tests: 1; imported by 1 other module)_
+- [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) — The economic kernel: it counts, for each money line (a "pod"), what was really _(tests: 1; imported by 2 other modules)_
 - [`src/economic-metabolism.mjs`](../../../src/economic-metabolism.mjs) — Allocates scarce cognition, research, mutation, experiment and attention capacity as a proposal only; provider spend stays separately authorized. _(tests: 1; imported by 1 other module)_
 - [`src/economic-reliability-autoprep.mjs`](../../../src/economic-reliability-autoprep.mjs) — Compiles preparation jobs that raise reliability of economic routes ahead of need. _(tests: 1; imported by 1 other module)_
 - [`src/economic-reliability-control-loop.mjs`](../../../src/economic-reliability-control-loop.mjs) — Runs calibration, reliability evaluation, expansion planning and dependency checks as one control loop over economic routes. _(tests: 1; imported by 1 other module)_

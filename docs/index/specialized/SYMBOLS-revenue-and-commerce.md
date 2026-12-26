@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (820 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (857 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -654,6 +654,14 @@ Compiles an economic execution path across stages opportunity to reconciliation 
 - **Constants and re-exports (4):** `ECONOMIC_INEVITABILITY_VERSION` · `ECONOMIC_STAGES` · `STAGE_STATUSES` · `PUBLIC_SUCCESS_DONOR_ATOMS`
 - **Imported by (1):** [`universal-wealth-job-handler`](../../../src/universal-wealth-job-handler.mjs)
 - **Tests (1):** [`economic-inevitability-engine`](../../../tests/economic-inevitability-engine.test.mjs)
+
+### [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs)
+
+- **Functions (5):** `definePod(pod)` · `recordSpend(folder, name, cents, note = '', { now = Date.no…)` · `noteWebsite(folder, website, answer = null, { now = Date.no…)` · `kernelReport(folder, { now = Date.now()` · `formatReport(report)`
+- **Constants and re-exports (5):** `LEDGER_FILE` · `TRIAL_DAYS` · `orphanSniper` · `leakAuditor` · `PODS`
+- **Imports (3):** [`message-desk`](../../../src/message-desk.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`plugin-shop`](../../../src/plugin-shop.mjs)
+- **Imported by (2):** [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`kernel-status`](../../../scripts/kernel-status.mjs)
+- **Tests (1):** [`economic-kernel`](../../../tests/economic-kernel.test.mjs)
 
 ### [`src/economic-metabolism.mjs`](../../../src/economic-metabolism.mjs)
 
@@ -1337,12 +1345,25 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ## Phone engine
 
+### [`apps/phone-engine/parts/leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs)
+
+- **Constants and re-exports (2):** `audit` · `waitingFile`
+- **Imported by (0):** no non-test file
+- **Tests (0):** none import it directly
+
+### [`packages/leak-auditor/index.mjs`](../../../packages/leak-auditor/index.mjs)
+
+- **Functions (2):** `audit({ list, out = 'results.csv', jobs = 4, againMin…)` · `waitingFile(out)`
+- **Imports (1):** [`phone-engine`](../../../src/phone-engine.mjs)
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`leak-auditor`](../../../tests/leak-auditor.test.mjs)
+
 ### [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs)
 
-- **Functions (7):** `readCards(html)` · `readDetail(html, id, now = Date.now()` · `crawl({ state = { seen: {}, queue: {}, pages: 0 }, bu…)` · `scanChrome({ file, budget = 40, wholeWalk = 1600, now = Da…)` · `allowed(path)` · `isTarget(item, { least = 15_000, most = 300_000, days = …)` · `asPlugin(item)`
+- **Functions (9):** `readCards(html)` · `readDetail(html, id, now = Date.now()` · `crawl({ state = { seen: {}, queue: {}, pages: 0 }, bu…)` · `scanChrome({ file, budget = 40, wholeWalk = 1600, shards =…)` · `readSitemapIndex(xml)` · `readSitemapShard(xml)` · `allowed(path)` · `isTarget(item, { least = 15_000, most = 300_000, days = …)` · `asPlugin(item)`
 - **Constants and re-exports (1):** `SEEDS`
 - **Imports (1):** [`orphan-radar`](../../../src/orphan-radar.mjs)
-- **Imported by (2):** [`index`](../../../packages/orphan-sniper/index.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
+- **Imported by (3):** [`index`](../../../packages/orphan-sniper/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
 - **Tests (1):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs)
 
 ### [`src/dataset-export.mjs`](../../../src/dataset-export.mjs)
@@ -1371,7 +1392,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 - **Functions (2):** `mailRule(country, config = {})` · `politeEnd(body, config)`
 - **Constants and re-exports (2):** `MAIL_RULES` · `WRITABLE`
-- **Imported by (2):** [`phone-page`](../../../src/phone-page.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
+- **Imported by (3):** [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/market-gaps.mjs`](../../../src/market-gaps.mjs)
@@ -1385,29 +1406,29 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Functions (7):** `whyNot(engine, name, now)` · `markSent(engine, { name, about }, now)` · `markAnswer(engine, name, status, now)` · `deskSummary(engine)` · `contactKey(name)` · `sentToday(engine, now)` · `mailLink({ to = '', subject, body })`
 - **Constants and re-exports (1):** `ANSWERS`
 - **Imports (1):** [`tender-engine`](../../../src/tender-engine.mjs)
-- **Imported by (3):** [`index`](../../../packages/outreach/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
+- **Imported by (4):** [`index`](../../../packages/outreach/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`phone-page`](../../../src/phone-page.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs)
 
-- **Functions (9):** `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `orphanMessage(plugin, senderName)` · `readComplaints(plugin, { fetchImpl = fetch, now = Date.now()` · `isLargeOwner(owner, name)` · `isOrphan(plugin)` · `orphanScore(plugin)`
-- **Imported by (4):** [`index`](../../../packages/orphan-sniper/index.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
-- **Tests (2):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+- **Functions (18):** `ownerReason(owner, name, { company = null, website = null, …)` · `badEmail(email)` · `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `flags(plugin)` · `niche(plugin)` · `moneyScore(plugin)` · `shortlist(list, { least = 15_000, most = 300_000, days = …)` · `firstName(author)` · `orphanMessage(plugin, senderName)` · `messageProblems(text, plugin = {})` · `readComplaints(plugin, { fetchImpl = fetch, now = Date.now()` · `isLargeOwner(owner, name, extra)` · `isOrphan(plugin)` · `orphanScore(plugin)` · `commodity(plugin)`
+- **Imported by (5):** [`index`](../../../packages/orphan-sniper/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
+- **Tests (3):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs), [`orphan-commercial`](../../../tests/orphan-commercial.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
 
-- **Functions (22):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readTargets(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
-- **Constants and re-exports (6):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
-- **Imports (16):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), …
-- **Imported by (5):** [`index`](../../../packages/leak-auditor/index.mjs), [`bug-gym`](../../../scripts/bug-gym.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
-- **Tests (4):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs), [`phone-health`](../../../tests/phone-health.test.mjs), [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
+- **Functions (24):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `verifiedOnly(findings, now = null)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readTargets(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null, config = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)` · `repairPrice(config)`
+- **Constants and re-exports (8):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MIN_LOOK_GAP_MS` · `REPAIR_PRICE_USD` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
+- **Imports (17):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), …
+- **Imported by (7):** [`index`](../../../packages/leak-auditor/index.mjs), [`bug-gym`](../../../scripts/bug-gym.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Tests (5):** [`leak-auditor`](../../../tests/leak-auditor.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs), [`phone-health`](../../../tests/phone-health.test.mjs), [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
 
 ### [`src/phone-health.mjs`](../../../src/phone-health.mjs)
 
 - **Functions (5):** `lastRun(dir, now = Date.now()` · `healthReport(dir, { now = Date.now()` · `writeBoot({ engine, dir, home = os.homedir()` · `findTool(name, places = process.env.PATH ?? '')` · `runTool(tool, args = [], limitMs = 5000)`
-- **Constants and re-exports (1):** `beat`
+- **Constants and re-exports (2):** `EMAIL_RULES_READ` · `beat`
 - **Imports (1):** [`phone-browser`](../../../src/phone-browser.mjs)
-- **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
+- **Imported by (2):** [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs)
 - **Tests (1):** [`phone-health`](../../../tests/phone-health.test.mjs)
 
 ### [`src/phone-page.mjs`](../../../src/phone-page.mjs)
@@ -1419,9 +1440,9 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs)
 
-- **Functions (12):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `askSpare(desk, product, ticket, now = Date.now()` · `confirmSpare(desk, id, now = Date.now()` · `buyPage(desk, id, { nonce, ticket, senderName = '' })` · `shopRoute(dir, { method, url, headers, readRaw, send, non…)` · `spareLink(value)` · `spareName(value)`
+- **Functions (19):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `activateDevice(desk, key, { product, deviceId } = {}, now = Da…)` · `resetDevices(desk, key)` · `lookupKeys(desk, query, now = Date.now()` · `askSpare(desk, product, ticket, now = Date.now()` · `confirmSpare(desk, id, now = Date.now()` · `clearedSales(books)` · `visitorLimits(limits = LIMITS)` · `visitorIp(request)` · `buyPage(desk, id, { nonce, ref, senderName = '' })` · `shopRoute(dir, { method, url, headers, ip, limit, readRaw…)` · `spareLink(value)` · `spareName(value)` · `refOf(ticket)`
 - **Constants and re-exports (1):** `SHOP_FILE`
-- **Imported by (3):** [`index`](../../../packages/payments/index.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Imported by (5):** [`index`](../../../packages/payments/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`public-desk`](../../../src/public-desk.mjs)
 - **Tests (1):** [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
 
 ### [`src/public-desk.mjs`](../../../src/public-desk.mjs)

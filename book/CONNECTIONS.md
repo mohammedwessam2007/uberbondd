@@ -10,7 +10,7 @@ How the 93 programs depend on each other, how much of each is started by somethi
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1206 source modules: 403 reachable from the server/worker, 260 only from CLI commands, and 543 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1207 source modules: 403 reachable from the server/worker, 260 only from CLI commands, and 544 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -109,14 +109,14 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Server core, shared utilities and test harness](core-platform/README.md) | 10 | 9 | 0 | 1 | 97 |
 | [Inquiry-path audits and verified defects](inquiry-audit-product/README.md) | 15 | 13 | 1 | 1 | 35 |
 | [First cash and first customer](first-cash/README.md) | 7 | 6 | 1 | 0 | 23 |
-| [Outreach (umbrella)](outreach/README.md) | 40 | 30 | 4 | 6 | 124 |
+| [Outreach (umbrella)](outreach/README.md) | 40 | 30 | 4 | 6 | 125 |
 | [Revenue and payments (umbrella)](revenue-payments/README.md) | 26 | 17 | 0 | 9 | 65 |
 | [Infinite Opus and Frontier-Max](infinite-opus/README.md) | 31 | 20 | 2 | 9 | 85 |
 | [Prospecting and lead generation](prospecting-leadgen/README.md) | 42 | 27 | 2 | 13 | 71 |
 | [DNS, domains and fleet](dns-domains/README.md) | 19 | 12 | 2 | 5 | 43 |
 | [Cognition ledger and economics](cognition-ledger/README.md) | 13 | 8 | 3 | 2 | 56 |
 | [UberReply, replies and async closing](reply-closing/README.md) | 13 | 8 | 2 | 3 | 32 |
-| [Global green lane and free routing](green-lane/README.md) | 13 | 8 | 0 | 5 | 28 |
+| [Global green lane and free routing](green-lane/README.md) | 13 | 8 | 0 | 5 | 29 |
 | [Jev and UberLit](jev-uberlit/README.md) | 17 | 10 | 4 | 3 | 42 |
 | [UberMail and UberDoso](ubermail-uberdoso/README.md) | 17 | 10 | 2 | 5 | 38 |
 | [Sovereign Cognitive Continuum](sovereign-continuum/README.md) | 22 | 12 | 7 | 3 | 56 |
@@ -127,7 +127,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [OpenRouter and Open Model Universe](model-routing/README.md) | 22 | 10 | 6 | 6 | 83 |
 | [Opportunity factory, Event Horizon and World Brain](opportunity-factory/README.md) | 11 | 5 | 2 | 4 | 27 |
 | [Sovereign Option and Outcome Forecast Engine](forecast-engine/README.md) | 9 | 4 | 2 | 3 | 30 |
-| [Economic reliability and wealth engines](economic-engines/README.md) | 30 | 13 | 1 | 16 | 44 |
+| [Economic reliability and wealth engines](economic-engines/README.md) | 31 | 13 | 1 | 17 | 46 |
 | [Inboxes, placement and reputation](inboxes-placement/README.md) | 15 | 6 | 0 | 9 | 41 |
 | [UberReach, UberOutbound and UberLaunch](uberreach-uberoutbound/README.md) | 14 | 5 | 1 | 8 | 42 |
 | [Consent, authority, proof and effect ledgers](authority-evidence/README.md) | 17 | 6 | 4 | 7 | 107 |

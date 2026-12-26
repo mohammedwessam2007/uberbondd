@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1463 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1466 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -22,11 +22,11 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Governance, authority and proof](#governance-authority-and-proof) — 64
 - [Email infrastructure and warmup](#email-infrastructure-and-warmup) — 93
 - [Outreach and distribution](#outreach-and-distribution) — 127
-- [Commerce, payments and economics](#commerce-payments-and-economics) — 121
+- [Commerce, payments and economics](#commerce-payments-and-economics) — 122
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 53
+- [Core and uncategorised](#core-and-uncategorised) — 55
 
 ## North Star and life systems
 
@@ -555,7 +555,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`ubermind-real-issue-jev-shadow.test.mjs`](../../tests/ubermind-real-issue-jev-shadow.test.mjs) — Tests ubermind-public-issue-intake, ubermind-real-issue-jev-shadow (6 tests — e.g. "twelve observed distinct historical public issue sources compile into three bounded Jev plans")
 - [`ubermind-real-work-counter.test.mjs`](../../tests/ubermind-real-work-counter.test.mjs) — Tests ubermind-real-work-counter (6 tests — e.g. "read-only counter observes one already-stored materialized E3 output, not invented novel work")
 - [`ubermind-sealed-reference-bridge.test.mjs`](../../tests/ubermind-sealed-reference-bridge.test.mjs) — Tests ubermind-sealed-reference-bridge, ubermind-890-evidence-cycle (6 tests — e.g. "historical two-task trial is imported with exact costs and zero fresh admissions")
-- [`ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) — Tests ubermind-startup-context-audit (5 tests — e.g. "W28 parses unique direct import paths without claiming recursively loaded context")
+- [`ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) — Tests ubermind-startup-context-audit (6 tests — e.g. "W28 parses unique direct import paths without claiming recursively loaded context")
 - [`ubermind-strategy-brief.test.mjs`](../../tests/ubermind-strategy-brief.test.mjs) — Tests ubermind-strategy-brief (10 tests — e.g. "preserves complete owner nine-thinker, seven-domain inventory")
 - [`ubermind-ultralean-skill.test.mjs`](../../tests/ubermind-ultralean-skill.test.mjs) — Tests ubermind-lean project skill frontmatter, CLAUDE.md imports intact, 890 lineage, Pro-usage minimization, no paid fallback. · **Use:** Guard ubermind-lean skill
 - [`ubermind-vault-intelligence.test.mjs`](../../tests/ubermind-vault-intelligence.test.mjs) — 3 tests — e.g. "installs one agent contract, pointers, tool, skills, eval and review decks" _(matched by name only)_
@@ -1171,6 +1171,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`economic-asset-atlas.test.mjs`](../../tests/economic-asset-atlas.test.mjs) — Economic Asset Atlas: coverage is computed, never asserted by hand. _(matched by name only)_
 - [`economic-inevitability-engine.test.mjs`](../../tests/economic-inevitability-engine.test.mjs) — Tests economic-inevitability-engine (10 tests — e.g. "fully ready path is executable but not money until payment and delivery are observed")
 - [`economic-inevitability-resident.test.mjs`](../../tests/economic-inevitability-resident.test.mjs) — Tests universal-wealth-job-handler (3 tests — e.g. "resident wealth pulse exposes multipath execution readiness without leaking private path identities")
+- [`economic-kernel.test.mjs`](../../tests/economic-kernel.test.mjs) — 10 tests — e.g. "a pod needs a name, products and all five parts" _(matched by name only)_
 - [`economic-metabolism.test.mjs`](../../tests/economic-metabolism.test.mjs) — Tests economic-metabolism (4 tests — e.g. "Economic Metabolism rejects malformed or unbounded interventions")
 - [`economic-reliability-autoprep.test.mjs`](../../tests/economic-reliability-autoprep.test.mjs) — Tests economic-reliability-autoprep (7 tests — e.g. "safe commercial reliability actions map to existing local preparation handler")
 - [`economic-reliability-control-loop.test.mjs`](../../tests/economic-reliability-control-loop.test.mjs) — Tests economic-reliability-control-loop, economic-route-dependency (10 tests — e.g. "dependency proof is requested before trials when route structure is unproven")
@@ -1500,7 +1501,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`bug-gym.test.mjs`](../../tests/bug-gym.test.mjs) — The task factory: only fixes that prove themselves become tasks. _(matched by name only)_
 - [`c03-transfer-voi.test.mjs`](../../tests/c03-transfer-voi.test.mjs) — Tests cross-domain-transfer-evaluator, value-of-information-governor (14 tests — e.g. "matched-budget multi-domain gains support transfer feasibility but not generality")
 - [`c13-c21-real-integration.test.mjs`](../../tests/c13-c21-real-integration.test.mjs) — Tests compound-intelligence-evaluation, system-level-asi-evidence (2 tests — e.g. "real C13 return authenticates directly in C21 under exact identity")
-- [`chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) — 4 tests — e.g. "it opens only the pages that the shop allows for programs" _(matched by name only)_
+- [`chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) — 7 tests — e.g. "it opens only the pages that the shop allows for programs" _(matched by name only)_
 - [`client-identity-trust.test.mjs`](../../tests/client-identity-trust.test.mjs) — Tests rate-limit client identity ignores spoofed X-Forwarded-For unless TRUST_PROXY_HOPS declares proxies. · **Use:** Prevent rate-limit bypass on public intake
 - [`commercialization-browser-adversarial.test.mjs`](../../tests/commercialization-browser-adversarial.test.mjs) — Tests inquiry-path-runtime-witness (Hostile-route matrix for the production browser witness's request interceptor.)
 - [`commercialization-economics-policy.test.mjs`](../../tests/commercialization-economics-policy.test.mjs) — 2 tests — e.g. "creator charges ONLY compute usage attributable to Apify paid-plan runs" _(matched by name only)_
@@ -1515,15 +1516,17 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`tests/helpers/fake-gmail-transport.mjs`](../../tests/helpers/fake-gmail-transport.mjs) — Fake Gmail HTTP transport with isolated mailbox state implementing OAuth, send, list and get for adapter contract tests. · **Use:** Test OMNIA Gmail effect adapter without real Gmail
 - [`hostile-worker-and-provider-sweep.test.mjs`](../../tests/hostile-worker-and-provider-sweep.test.mjs) — Tests agent-autonomy-loop, agent-autonomy-pump, agent-worker-result-truth (Sections 57 and 58 as one suite: a worker that is malicious or incompetent,)
 - [`independent-sweep-regressions.test.mjs`](../../tests/independent-sweep-regressions.test.mjs) — Tests cloud-agent-relay, agent-worker-result-truth, prospect-evidence-reconciliation (The two independent hostile sweeps, kept as tests.)
+- [`leak-auditor.test.mjs`](../../tests/leak-auditor.test.mjs) — 5 tests — e.g. "only findings with two looks, far enough apart, are verified"
 - [`nervous-system-integration.test.mjs`](../../tests/nervous-system-integration.test.mjs) — Tests inbound-classify, gmail-inbound, inbound-feedback-kernel (29 tests — e.g. "MIME parser extracts simple plain text deterministically")
 - [`operational-world-resource-admission.test.mjs`](../../tests/operational-world-resource-admission.test.mjs) — Tests operational-world-resource-admission (18 tests — e.g. "discovered API is not operational without current availability evidence")
+- [`orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) — 9 tests — e.g. "addresses that no person reads are refused" _(matched by name only)_
 - [`paid-amount-buys-what-it-paid-for.test.mjs`](../../tests/paid-amount-buys-what-it-paid-for.test.mjs) — Tests store, revenue, payments (8 tests — e.g. "the product claim travels in a link the buyer holds")
 - [`paper-audit.test.mjs`](../../tests/paper-audit.test.mjs) — Lease checks and deal papers. Every company, person and amount here is made up. _(matched by name only)_
 - [`parity-harness.test.mjs`](../../tests/parity-harness.test.mjs) — Old program and new program on the same inputs. _(matched by name only)_
 - [`phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) — The parts of the phone engine that other people meet: messages, proof pages, _(matched by name only)_
 - [`phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) — Tests inquiry-path-probe (The phone engine, run with the real website checker on made-up websites.)
-- [`phone-health.test.mjs`](../../tests/phone-health.test.mjs) — 7 tests — e.g. "health names what stops the phone, and what can wait" _(matched by name only)_
-- [`plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) — 7 tests — e.g. "only the exact message with a fresh signature of Paddle counts" _(matched by name only)_
+- [`phone-health.test.mjs`](../../tests/phone-health.test.mjs) — Tests global-policy-evidence (9 tests — e.g. "health names what stops the phone, and what can wait")
+- [`plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) — 28 tests — e.g. "only the exact message with a fresh signature of Paddle counts" _(matched by name only)_
 - [`preflight-unsubscribe-ordering.test.mjs`](../../tests/preflight-unsubscribe-ordering.test.mjs) — Tests prospect-preflight (1 test — e.g. "prepareEffect signs unsubscribe URLs even while sender-side legal authority remains unresolved")
 - [`production-coverage-ratchet.test.mjs`](../../tests/production-coverage-ratchet.test.mjs) — Tests system-readiness, run-tests (5 tests — e.g. "every production-reachable module is executed by some gate")
 - [`r3-candidate-reconciliation.test.mjs`](../../tests/r3-candidate-reconciliation.test.mjs) — Preserves retired R3 candidate reconciliation startup guard; asserts it is metadata-only and cannot retry inference. · **Use:** Prevent retired Crown/R3 hook reinstatement

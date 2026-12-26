@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { beat, healthReport, lastRun, runTool, writeBoot } from '../src/phone-health.mjs';
+import { EMAIL_RULES_READ, beat, healthReport, lastRun, runTool, writeBoot } from '../src/phone-health.mjs';
 import { openEngine, readTargets, runRound } from '../src/phone-engine.mjs';
+import { POLICY_FRESHNESS_DAYS } from '../src/global-policy-evidence.mjs';
 
 const folder = () => fs.mkdtempSync(path.join(os.tmpdir(), 'phone-')); const NOW = Date.parse('2026-12-26T12:00:00Z'); const root = path.join(import.meta.dirname, '..'); const wait = ms => new Promise(resolve => { setTimeout(resolve, ms); });
 
@@ -14,6 +15,21 @@ test('health names what stops the phone, and what can wait', async () => {
   assert.equal((await healthReport(dir, all)).ready, true); assert.match((await lines())['Termux:API app'].text, /80%, not charging/);
   assert.equal((await healthReport(dir, { ...all, tool: name => name === 'termux-wake-lock' ? null : 'x' })).ready, false); assert.match((await lines({ tool: () => null }))['Keep awake'].text, /termux-api/); assert.equal((await lines({ space: () => 1e6 })).Storage.ok, false); assert.equal((await lines({ node: '18.1.0' })).Node.ok, false); assert.equal((await lines({ run: async () => ({ ok: false, text: '' }) }))['Termux:API app'].ok, false);
   const slow = Date.now(); assert.equal((await runTool('sleep', ['30'], 200)).ok, false); assert.ok(Date.now() - slow < 5000, 'a tool that hangs does not hang the check');
+});
+
+test('old email rules are said first and loudly, and never stop the engine', async () => {
+  const report = now => healthReport(folder(), { now: Date.parse(now), tool: name => `/bin/${name}`, browser: () => '/bin/chromium', run: async () => ({ ok: true, text: '{}' }), space: () => 9e9, home: folder() });
+  const old = await report('2026-12-26T12:00:00Z'); assert.equal(old.ready, true); assert.equal(old.list[0].name, 'Email rules'); assert.equal(old.list[0].ok, false); assert.equal(old.warnings.length, 1); assert.match(old.warnings[0], /do not send cold email.*email provider rules \(read 2026-10-03\).*read the old rules again/s); assert.doesNotMatch(old.warnings[0], /country guide \(read/);
+  for (const wrong of ['2020-01-01T00:00:00Z', '2030-01-01T00:00:00Z']) assert.match((await report(wrong)).warnings[0], /country guide.*email provider/s, wrong);
+  assert.equal((await report('2026-12-26T12:00:00Z')).list.filter(item => item.name === 'Email rules').length, 1);
+});
+
+test('the dates of the rules are the dates in their sources', () => {
+  const [, day, month, year] = /read on\s*(?:\/\/\s*)?(\d{1,2}) (\w+) (\d{4})/.exec(fs.readFileSync(path.join(root, 'src', 'mail-rules.mjs'), 'utf8'));
+  assert.equal(new Date(`${day} ${month} ${year} UTC`).toISOString().slice(0, 10), EMAIL_RULES_READ.countryGuide);
+  const rows = JSON.parse(fs.readFileSync(path.join(root, 'policy', 'outreach', 'global-policy-evidence.json'), 'utf8')).rows.filter(row => row.authorityType === 'PROVIDER_POLICY' && row.ruleId.startsWith('provider:'));
+  assert.ok(rows.length); assert.equal(rows.map(row => row.lastVerifiedAt.slice(0, 10)).sort()[0], EMAIL_RULES_READ.emailProvider, 'the oldest provider reading counts');
+  assert.equal(EMAIL_RULES_READ.validDays, POLICY_FRESHNESS_DAYS.PROVIDER_POLICY);
 });
 
 test('it knows if you stopped it or Android did', () => {

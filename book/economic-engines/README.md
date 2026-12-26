@@ -28,23 +28,23 @@ Leave autopilot off. The shared-weak-point question is worth asking by hand: tod
 
 ## What is in this chapter
 
-82 files: 35 code, 28 tests, 6 papers, 13 settings and data. Of 29 modules, 13 run in the server or worker, 14 run from a command and 2 are not started by anything yet.
+85 files: 36 code, 30 tests, 6 papers, 13 settings and data. Of 30 modules, 13 run in the server or worker, 15 run from a command and 2 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
-| [code-1.md](code-1.md) | every function explained: ai-creator-revenue-cell.mjs … founder-outcome-mission.mjs | 8.5k |
+| [code-1.md](code-1.md) | every function explained: ai-creator-revenue-cell.mjs … founder-outcome-mission.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: organism-metabolism.mjs … revenue-method-exchange.mjs | 4.9k |
-| [tests-1.md](tests-1.md) | what the tests promise | 4.0k |
+| [tests-1.md](tests-1.md) | what the tests promise | 4.3k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 
-Of 134 functions and constants, 134 are explained in words.
+Of 144 functions and constants, 143 are explained in words and 1 only by name, so open the source for those.
 
 ## Connections
 
-- **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Quant research lab](../quant-lab/README.md), [Wallbreaker](../wallbreaker/README.md).
-- **Used by:** [Agent mesh and autonomy loop](../agent-mesh/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Command center and founder console](../command-center/README.md), [Kilimanjaro and founder absence](../kilimanjaro/README.md), [UberReply, replies and async closing](../reply-closing/README.md).
+- **Builds on:** [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Opportunity factory, Event Horizon and World Brain](../opportunity-factory/README.md), [Phone engine](../phone-engine/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [GENESIS, GENESIS2 and Ontogenesis](../genesis/README.md), [Quant research lab](../quant-lab/README.md).
+- **Used by:** [Agent mesh and autonomy loop](../agent-mesh/README.md), [Readiness, reachability and coverage audits](../readiness-audits/README.md), [Phone engine](../phone-engine/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md), [Command center and founder console](../command-center/README.md), [Kilimanjaro and founder absence](../kilimanjaro/README.md), [UberReply, replies and async closing](../reply-closing/README.md).
 
 ## Handles
 
@@ -61,6 +61,7 @@ Of 134 functions and constants, 134 are explained in words.
 - ● **capital-allocator.mjs** (code-1): Ranks measured opportunities for allocation but returns DO_NOT_ALLOCATE without enough cleared-payment evidence; never moves money.
 - ○ **economic-feedback-allocator.mjs** (code-1): Proposes economic profile weight updates from outcomes, defines the weights SQL schema and applies approved weight proposals.
 - ● **economic-inevitability-engine.mjs** (code-1): Compiles an economic execution path across stages opportunity to reconciliation with stage statuses and public-success donor atoms.
+- ○ **economic-kernel.mjs** (code-1): The economic kernel: it counts, for each money line (a "pod"), what was really.
 - ○ **economic-metabolism.mjs** (code-1): Allocates scarce cognition, research, mutation, experiment and attention capacity as a proposal only; provider spend stays separately authorized.
 - ○ **economic-reliability-autoprep.mjs** (code-1): Compiles preparation jobs that raise reliability of economic routes ahead of need.
 - ○ **economic-reliability-control-loop.mjs** (code-1): Runs calibration, reliability evaluation, expansion planning and dependency checks as one control loop over economic routes.

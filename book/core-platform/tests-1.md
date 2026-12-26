@@ -69,6 +69,14 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - dry-run disabling requires a real JSON false boolean
 - live unattended outbound requires identity, allowlist, OAuth, encryption, and unsubscribe secrets
 
+## [`tests/leak-auditor.test.mjs`](../../tests/leak-auditor.test.mjs) (5)
+
+- only findings with two looks, far enough apart, are verified
+- one look is never a problem; the second look after the wait is
+- a problem that is gone, moved to another page, or unread the second time is not verified
+- a wrong clock or a damaged memory never makes a verified row
+- a list made by the old single look is kept aside and not trusted
+
 ## [`tests/personal-civilization-private-path-hostile.test.mjs`](../../tests/personal-civilization-private-path-hostile.test.mjs) (1)
 
 - a path outside the repo that resolves through a parent symlink back into the repo is refused before read

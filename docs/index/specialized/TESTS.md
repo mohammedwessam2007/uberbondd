@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1206 source modules; 1149 are imported directly by at least one test, 57 are not** (they may still be exercised indirectly). **1460 test files**; 129 import no repository module directly.
+**1207 source modules; 1150 are imported directly by at least one test, 57 are not** (they may still be exercised indirectly). **1463 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -60,7 +60,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | UberMail and UberDoso | 17 | 17 | 0 | 38 |
 | Inboxes, placement and reputation | 15 | 15 | 0 | 41 |
 | DNS, domains and fleet | 19 | 19 | 0 | 43 |
-| Outreach (umbrella) | 40 | 40 | 0 | 124 |
+| Outreach (umbrella) | 40 | 40 | 0 | 125 |
 | Prospecting and lead generation | 42 | 39 | 3 | 71 |
 | UberReach, UberOutbound and UberLaunch | 14 | 14 | 0 | 42 |
 | UberReply, replies and async closing | 13 | 13 | 0 | 32 |
@@ -69,7 +69,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Revenue Singularity, Constellation and G-SPOT | 9 | 9 | 0 | 14 |
 | First cash and first customer | 7 | 5 | 2 | 23 |
 | Offers, services and fulfilment | 13 | 13 | 0 | 30 |
-| Economic reliability and wealth engines | 30 | 29 | 1 | 44 |
+| Economic reliability and wealth engines | 31 | 30 | 1 | 46 |
 | Inquiry-path audits and verified defects | 15 | 12 | 3 | 35 |
 | Client engagements (first client, Contra project, supplier) | 2 | 2 | 0 | 4 |
 | Quant research lab | 5 | 5 | 0 | 4 |
@@ -83,7 +83,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |
 | Kilimanjaro and founder absence | 8 | 8 | 0 | 31 |
-| Global green lane and free routing | 13 | 13 | 0 | 28 |
+| Global green lane and free routing | 13 | 13 | 0 | 29 |
 | Sovereign self-host stack | 11 | 11 | 0 | 58 |
 | UberCel, UberCloud and UberOcean | 15 | 14 | 1 | 22 |
 | UBER/OS | 6 | 6 | 0 | 1 |
@@ -184,6 +184,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`src/infinite-opus-native-runtime.mjs`](../../../src/infinite-opus-native-runtime.mjs) | 9 |
 | [`src/founder-absence-readiness.mjs`](../../../src/founder-absence-readiness.mjs) | 8 |
 | [`src/agent-model-executor-factory.mjs`](../../../src/agent-model-executor-factory.mjs) | 8 |
+| [`src/global-policy-evidence.mjs`](../../../src/global-policy-evidence.mjs) | 8 |
 | [`src/frontier-cognitive-admission.mjs`](../../../src/frontier-cognitive-admission.mjs) | 8 |
 | [`server.mjs`](../../../server.mjs) | 8 |
 | [`src/pipeline.mjs`](../../../src/pipeline.mjs) | 8 |
@@ -193,4 +194,3 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | [`src/payments.mjs`](../../../src/payments.mjs) | 7 |
 | [`src/crypto.mjs`](../../../src/crypto.mjs) | 7 |
 | [`scripts/disposable-postgres.mjs`](../../../scripts/disposable-postgres.mjs) | 7 |
-| [`src/outreach-governance.mjs`](../../../src/outreach-governance.mjs) | 7 |

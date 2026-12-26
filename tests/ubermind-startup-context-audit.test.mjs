@@ -36,7 +36,8 @@ test('W28 refuses path escaping root and external import paths',async()=>{
  }finally{await rm(root,{recursive:true,force:true});}
 });
 
-// The original 18, and the seven cards that the founder added on 24 October 2026.
+// The budget: the original 18 startup imports, plus exactly the seven cards that the
+// founder ordered himself on 24 October 2026. Step r7 of repo-health names the same seven.
 const FOUNDER_CARDS=['library/ubermind/LIBRARY_BOOTSTRAP.md',...[50,51,52].map(number=>`docs/architecture/UBERMIND_OMEGA${number}_RESIDENT_CARD.md`),'docs/architecture/UBERMIND_V4_RESIDENT_PRINCIPLE_RECEIPT.md','docs/architecture/UBERMIND_V5_QUALITY_FIRST_FULL_52_ACTIVATION_CARD.md','library/ubermind/FOUNDER_52_SOURCE_STARTUP_CARD.md'];
 const withoutCards=imports=>{assert.deepEqual(FOUNDER_CARDS.filter(card=>!imports.includes(card)),[],'a founder card disappeared');return imports.filter(source=>!FOUNDER_CARDS.includes(source));};
 test('W28 main bootstrap preserves both original long missions as on-demand sources',async()=>{
@@ -75,4 +76,13 @@ test('W30 retains complete engineering canon and precise historical replay point
  assert.ok(imports.includes('AGENTS.md'),'founder constitution must remain hot');
  assert.ok(imports.includes('docs/FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md'),'890 canon must remain hot');
  assert.ok(imports.includes('NORTH_STAR.md'),'terminal north star must remain hot');
+});
+
+test('the finish line r7 names the same startup files as this test allows', async () => {
+ const health=JSON.parse(await readFile(join(process.cwd(),'config/finish-lines/repo-health.json'),'utf8'));
+ const step=health.steps.find(item=>item.id==='r7');
+ assert.deepEqual([...step.do.matchAll(/[\w/.-]+\.md/g)].map(match=>match[0]).sort(),[...FOUNDER_CARDS].sort());
+ assert.ok(step.do.includes(`original 18 imports plus ${FOUNDER_CARDS.length} cards`));
+ assert.ok(step.do.includes(`exactly these ${18+FOUNDER_CARDS.length}`));
+ assert.equal(step.who,'you','cutting the cards is the choice of the founder');
 });

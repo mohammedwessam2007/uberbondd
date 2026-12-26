@@ -19,7 +19,7 @@ test('W34 native project skill is discoverable with exact frontmatter',()=>{
  assert.match(skill,/\n---\n\n# UBERMIND/);
 });
 test('W34 root original W30 mandatory import count and founder law intact',()=>{
- assert.equal((main.match(/^@\S+/gm)||[]).filter(line=>!/UBERMIND_(OMEGA5[012]_RESIDENT_CARD|V4_RESIDENT_PRINCIPLE_RECEIPT|V5_QUALITY_FIRST_FULL_52_ACTIVATION_CARD)\.md$|^@library\/ubermind\/(LIBRARY_BOOTSTRAP|FOUNDER_52_SOURCE_STARTUP_CARD)\.md$/.test(line)).length,18,'the original 18, without the seven cards that the founder added on 24 October 2026');
+ assert.equal((main.match(/^@\S+/gm)||[]).filter(line=>!/UBERMIND_(OMEGA5[012]_RESIDENT_CARD|V4_RESIDENT_PRINCIPLE_RECEIPT|V5_QUALITY_FIRST_FULL_52_ACTIVATION_CARD)\.md$|^@library\/ubermind\/(LIBRARY_BOOTSTRAP|FOUNDER_52_SOURCE_STARTUP_CARD)\.md$/.test(line)).length,18,'the budget is the original 18 plus exactly the seven cards that the founder ordered on 24 October 2026 (see step r7 of repo-health)');
  assert.match(main,/@docs\/FOUNDER_890_UNIVERSAL_CROSS_CHAT_INTEGRATION.md/);
  assert.match(main,/@AGENTS.md/);
  assert.match(main,/@NORTH_STAR.md/);

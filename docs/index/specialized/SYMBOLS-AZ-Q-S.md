@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1080 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1088 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -102,6 +102,8 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `readPhoenixCapsule` | function | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
 | `readPlugin` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `readProgram` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
+| `readSitemapIndex` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
+| `readSitemapShard` | function | [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs) | Phone engine |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
 | `readTargets` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
@@ -215,6 +217,7 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `recordsEligibleFor` | function | [`src/personal-civilization-capture.mjs`](../../../src/personal-civilization-capture.mjs) | Personal Civilization Engine |
 | `recordSemanticOutcome` | function | [`src/semantic-shadow-ledger.mjs`](../../../src/semantic-shadow-ledger.mjs) | Jev and UberLit |
 | `recordSemanticShadowObservation` | function | [`src/semantic-shadow-ledger.mjs`](../../../src/semantic-shadow-ledger.mjs) | Jev and UberLit |
+| `recordSpend` | function | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `recordsWithheldFrom` | function | [`src/personal-civilization-capture.mjs`](../../../src/personal-civilization-capture.mjs) | Personal Civilization Engine |
 | `recordTransformation` | function | [`src/temporal-civilization.mjs`](../../../src/temporal-civilization.mjs) | Personal Civilization Engine |
 | `recordWealthOutcome` | function | [`src/universal-wealth-engine.mjs`](../../../src/universal-wealth-engine.mjs) | Economic reliability and wealth engines |
@@ -250,6 +253,7 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `refineNeuralGithubPartition` | function | [`src/neural-github-harvest.mjs`](../../../src/neural-github-harvest.mjs) | Neural Exocortex and Connectome |
 | `reflect` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `reflexivity` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
+| `refOf` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `refresh` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
 | `refresh` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `REFUSED_ECONOMIC_DECIDERS` | const | [`src/nullstar-omega-transfer-bindings.mjs`](../../../src/nullstar-omega-transfer-bindings.mjs) | NULLSTAR Omega |
@@ -319,7 +323,9 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `renderVault` | function | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
 | `renewalMessage` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `renewalQuery` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
+| `REPAIR_PRICE_USD` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `repairInstruction` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
+| `repairPrice` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `REPLACEMENT_KEY` | const | [`src/crown-replacement-authority.mjs`](../../../src/crown-replacement-authority.mjs) | Crown |
 | `replayHistoricalReality` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `replayTemporalCausality` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -366,6 +372,7 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `reserveCompute` | function | [`src/ai-compute-budget.mjs`](../../../src/ai-compute-budget.mjs) | Cognition ledger and economics |
 | `RESERVED_DOMAINS_VERSION` | const | [`src/reserved-domains.mjs`](../../../src/reserved-domains.mjs) | DNS, domains and fleet |
 | `reserveOutboundDailyGuard` | function | [`src/prospect-identity-repository.mjs`](../../../src/prospect-identity-repository.mjs) | Prospecting and lead generation |
+| `resetDevices` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `resetOverpassThrottleForTests` | function | [`src/overpass-throttle.mjs`](../../../src/overpass-throttle.mjs) | Prospecting and lead generation |
 | `resetRealCedarAuthorityCache` | function | [`src/omnia-v9/integrations/reality-shadow-cedar.mjs`](../../../src/omnia-v9/integrations/reality-shadow-cedar.mjs) | OMNIA |
 | `resetUberSocketRuntimeForTests` | function | [`src/uber-socket-runtime.mjs`](../../../src/uber-socket-runtime.mjs) | Uber Socket |
@@ -859,6 +866,7 @@ Alphabetical lookup: exported name → defining module (1080 entries). Use it to
 | `shopProblems` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `shopRoute` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `shortestConnectomePath` | function | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |
+| `shortlist` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `shouldConsultV9` | function | [`src/consequence-boundary.mjs`](../../../src/consequence-boundary.mjs) | OMNIA |
 | `shouldContinueReasoning` | function | [`src/meta-rational-boundary.mjs`](../../../src/meta-rational-boundary.mjs) | Sovereign Cognitive Continuum |
 | `shouldRunIndependentCritic` | function | [`open router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs`](../../../open%20router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs) | OpenRouter and Open Model Universe |

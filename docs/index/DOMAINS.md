@@ -271,7 +271,7 @@ Commands: `npm run outreach:drift-doctor` · `npm run outreach:eligibility` · `
 
 Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine.
 
-**384 files** — [src 99](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 2](OTHER.md)
+**386 files** — [src 100](SRC.md) · [tests 122](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 2](OTHER.md)
 
 Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (9), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (8), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-findings`](../../src/inquiry-findings.mjs) (5), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4)
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**674 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 90](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 188](OTHER.md)
+**675 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 91](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 188](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**690 files** — [root 9](ROOT.md) · [src 37](SRC.md) · [tests 53](TESTS.md) · [scripts 24](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 376](OTHER.md)
+**693 files** — [root 9](ROOT.md) · [src 37](SRC.md) · [tests 55](TESTS.md) · [scripts 25](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 376](OTHER.md)
 
-Most-imported modules: [`tender-engine`](../../src/tender-engine.mjs) (6), [`phone-engine`](../../src/phone-engine.mjs) (5), [`orphan-radar`](../../src/orphan-radar.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3), [`land-radar`](../../src/land-radar.mjs) (3), [`message-desk`](../../src/message-desk.mjs) (3), [`plugin-shop`](../../src/plugin-shop.mjs) (3)
+Most-imported modules: [`phone-engine`](../../src/phone-engine.mjs) (7), [`tender-engine`](../../src/tender-engine.mjs) (6), [`orphan-radar`](../../src/orphan-radar.mjs) (5), [`plugin-shop`](../../src/plugin-shop.mjs) (5), [`message-desk`](../../src/message-desk.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`chrome-radar`](../../src/chrome-radar.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3)
 
 Key documents (canon first, then newest):
 

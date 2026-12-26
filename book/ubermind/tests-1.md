@@ -289,13 +289,14 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - W22 without a configured GitHub credential makes anonymous official public GETs only
 - W22 token-supplied 403 refuses complete-source claim and never leaks credential
 
-## [`tests/ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) (5)
+## [`tests/ubermind-startup-context-audit.test.mjs`](../../tests/ubermind-startup-context-audit.test.mjs) (6)
 
 - W28 parses unique direct import paths without claiming recursively loaded context
 - W28 measures exact byte footprint and hashes without exposing document bodies
 - W28 refuses path escaping root and external import paths
 - W28 main bootstrap preserves both original long missions as on-demand sources
 - W30 retains complete engineering canon and precise historical replay pointers while avoiding unconditional source expansion
+- the finish line r7 names the same startup files as this test allows
 
 ## [`tests/ubermind-strategy-brief.test.mjs`](../../tests/ubermind-strategy-brief.test.mjs) (10)
 

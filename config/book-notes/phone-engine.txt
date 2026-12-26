@@ -29,6 +29,8 @@ decide: The stop rule: how many real problems in 40 websites are worth selling.
 builderMessage: Writes a message for a web agency. It gives nothing until you marked a problem real.
 renderPage: Makes the page for the phone.
 pageHandler: Answers the browser on this phone only, and refuses other senders.
+verifiedOnly: Keeps only problems seen twice, at least ten minutes apart.
+repairPrice: The fixed price of a repair, 250 to 497 dollars.
 # src/tender-engine.mjs
 > Finds open public contracts in Europe and the companies that won the same kind before. It prepares text and sends nothing.
 TED_SEARCH: The address of the official European tender service.
@@ -158,9 +160,18 @@ orphanScore: Puts the most promising first.
 scanPlugins: Reads one page of the official list.
 readAddon: The same for an entry of the Firefox list.
 scanAddons: Reads one page of the Firefox list.
-orphanMessage: The message to the owner: no money up front, 30% of what a paid version earns, in writing.
+orphanMessage: The letter to the owner. It names one checked fault, offers the first repair free, keeps the listing theirs and gives them 40% of a paid part.
 readComplaints: Recent one and two star comments from the official services, without the names of the writers.
 isLargeOwner: Says if a large company or a search changer is behind a plugin.
+ownerReason: Says why an owner counts as a company.
+badEmail: Refuses addresses of trackers, robots and Google.
+flags: Marks plugins that already sell, look dangerous or promised lifetime use.
+commodity: Recognises small switches that nobody pays for.
+niche: Names the paid work that a plugin belongs to.
+moneyScore: Puts paid work first, then trouble, age and users.
+shortlist: Keeps the good ones and gives a reason for every other.
+firstName: A real first name for the greeting, or nothing.
+messageProblems: Names every rule that a letter breaks.
 # src/dataset-export.mjs
 > Writes the contract data as files for a data buyer.
 COLUMNS: Every column and what it means.
@@ -195,6 +206,9 @@ isTarget: 15,000 to 300,000 users, a year without an update and no large company
 crawl: Walks from page to page, the most useful first, and stops when the shop says no.
 asPlugin: The same record as for the other two shops.
 scanChrome: A small part of the walk, with its place kept in a file.
+readSitemapIndex: The parts of Google's own list of all extensions.
+readSitemapShard: The number and the short name of every extension in one part.
+MONEY: Words in a short name that point to work people pay for.
 # src/plugin-shop.mjs
 > Sells software from the phone through Paddle, with Contra or PayPal as the spare way. A service is never offered through Paddle, because Paddle does not allow services.
 spareLink: Accepts only a real Contra or PayPal address.
@@ -203,12 +217,19 @@ shopProblems: Names every wrong setting.
 openShop: Reads the settings and the books.
 startShop: Writes the first settings file.
 verifyPaddle: Checks the signature and the age of a message from Paddle.
-applyPaddle: Opens a key after a payment, keeps it at a renewal and closes it after a refund. The same message twice changes nothing.
-checkKey: Says if a key is good now.
+applyPaddle: Opens a key after a payment and closes it after a cancel, a refund of half or more, or seven unpaid days. Order and repetition of the messages do not matter.
+checkKey: Says if a key is good now, for this product and this device. Anything unclear means no.
 askSpare: Gives a buyer who does not use Paddle an order number.
 confirmSpare: Opens the key after you saw the money.
 buyPage: The page with the two payment buttons.
 shopRoute: Answers the addresses of the shop.
+activateDevice: Ties a key to one more device, up to the limit.
+resetDevices: Forgets the devices of a key.
+lookupKeys: Finds a lost key by email, customer, transaction or order.
+refOf: The public mark of the buyer's secret cookie. Nobody can get a key with it.
+clearedSales: What was paid and stayed, without tests and refunds.
+visitorLimits: Counts the calls of each address.
+visitorIp: The address of a visitor. A name told by the tunnel counts only on this device.
 # src/phone-health.mjs
 > Says what this phone still needs to keep the engine alive, and how the last run ended.
 findTool: Finds a program on the phone.
@@ -217,11 +238,27 @@ lastRun: Says if you stopped the engine or Android did.
 runTool: Runs a Termux tool with a time limit.
 healthReport: All checks, with the repair for each.
 writeBoot: Writes the file that starts the engine again after a restart or a crash.
+EMAIL_RULES_READ: The days on which the email rules were last read. After 30 days the health check warns.
 # packages/orphan-sniper/index.mjs
-> Only the plugin radar for the three shops. It writes targets.json and targets.csv.
+> Only the plugin radar for the three shops. It writes the short list with letters, and a second list that says why each other plugin was left out.
 # packages/leak-auditor/index.mjs
-> Only the website check, for a list of addresses. Run it again to go on.
+> Only the website check, for a list of addresses. A problem counts after two looks at least ten minutes apart.
+audit: One run: first looks, and second looks for websites that waited long enough.
+waitingFile: The name of the list with everything seen only once.
 # packages/payments/index.mjs
-> Only the shop.
+> Only the shop, with commands to confirm a payment, find a lost key and forget old devices.
 # packages/outreach/index.mjs
 > Up to ten messages a day, ready in your email app. It sends nothing.
+# src/economic-kernel.mjs
+> One private ledger for every way to earn: what was found, sent, answered, paid and spent. It says when to stop one. It sends nothing.
+definePod: The contract of a worker: hunt, prove, produce, deliver and measure.
+orphanSniper: The worker for neglected plugins.
+leakAuditor: The worker for broken websites.
+recordSpend: Writes down money that was spent.
+noteWebsite: Writes down that you wrote to a website owner, or their answer.
+kernelReport: Counts everything and pauses a worker after 14 days without an answer or money.
+formatReport: The same as short text.
+# scripts/kernel-status.mjs
+> Prints the short daily money report.
+# scripts/flawless-gate.mjs
+> Checks the 18 conditions of the order of 26 December 2026 and ends well only when all pass.

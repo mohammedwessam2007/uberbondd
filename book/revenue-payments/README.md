@@ -33,7 +33,7 @@ Teach the books to accept a Contra payment (step m12 of the money line). Test on
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.7k |
-| [code-1.md](code-1.md) | every function explained: accounting-ledger-export-contract.mjs … payments.mjs | 8.9k |
+| [code-1.md](code-1.md) | every function explained: accounting-ledger-export-contract.mjs … payments.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: payments.mjs … 102_payment_reconciliation_leases.sql | 5.7k |
 | [tests-1.md](tests-1.md) | what the tests promise | 5.5k |
 | [papers-1.md](papers-1.md) | the documents | 700 |
@@ -78,7 +78,7 @@ Of 136 functions and constants, 136 are explained in words.
 - ● **payment-reconciliation-worker.mjs** (code-1): Worker driving reconciliation by leasing billing events, running the planner and verifying with providers, connecting previously uncalled pieces; cannot decide cleared alone.
 - ● **payment-renewal-truth.mjs** (code-1): Reconciles canonical payment and renewal facts from store rows including refunds with negative revenue sign, with a declared extended effect ledger.
 - ○ **payment-verify-cleared.mjs** (code-1): UberSkills atom wrapper that compiles and executes cleared-payment verification.
-- **payments.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8f2af55ff6ccbe1679b3a1abd579a289.
+- **payments.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8c1ec7a50673b6501b8dbbdee7445fe2.
 - ● **payments.mjs** (code-2): Lemon Squeezy event taxonomy and signature verification classifying which events represent cleared charges, excluding trials and metadata-only updates; defines the first-cash sprint product.
 - ● **paypal-capture.mjs** (code-2): GET handler capturing a PayPal order through paypal-payment-truth.
 - ● **paypal-order.mjs** (code-2): POST handler creating a PayPal order via paypal-payment-truth.

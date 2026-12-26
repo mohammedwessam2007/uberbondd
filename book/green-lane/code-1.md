@@ -74,7 +74,7 @@ Provenance and freshness registry for jurisdiction/provider rules (CAN-SPAM, CAS
 
 > GLOBAL POLICY EVIDENCE: provenance + freshness for every jurisdiction/provider rule the Global Green-Lane Router relies on. The router never hardcodes legal prose as a runtime decision. The *logic* of a rule lives in the reviewed eligibility compiler (src/uberoutbound-recipient-eligibility.mjs); this module holds the *evidence that the rule is currently supported by its source*. A permissive route needs fresh evidence for every rule it relies on. Without it the router returns POLICY_REFRESH_REQUIRED with the exact rules and source URLs a live researcher must refresh, instead of silently continuing on stale law. Evidence rows can only attest "source S supports rule R as of T". They cannot ad…
 
-_358 lines · runs in the server or worker · tested by global-green-lane.fixture.mjs, global-green-lane-router.test.mjs, global-policy-evidence.test.mjs +4_
+_358 lines · runs in the server or worker · tested by global-green-lane.fixture.mjs, global-green-lane-router.test.mjs, global-policy-evidence.test.mjs +5_
 
 - `POLICY_EVIDENCE_VERSION` (line 28) = "uberbond.global-policy-evidence.v1".
 - `POLICY_EVIDENCE_BUNDLE_SCHEMA` (line 29) = "uberbond.global-policy-evidence-bundle.v1".

@@ -8,7 +8,7 @@ import { plainProblem } from './phone-engine.mjs';
 import { addRequest, consentText } from './buyer-desk.mjs';
 import { badge, proofPage, reportNumbers, reportPage, requestPage } from './proof-pages.mjs';
 import { answerAgent } from './engine-mcp.mjs';
-import { shopRoute } from './plugin-shop.mjs';
+import { shopRoute, visitorIp, visitorLimits } from './plugin-shop.mjs';
 
 const SEEN = new Set(['open', 'play', 'try', 'ask']);
 export const filmFile = (engine, id) => path.join(engine.dir, 'films', `${id}.mp4`);
@@ -28,7 +28,7 @@ function sendFilm(request, response, file) {
 
 /** `alert` is told about the first time each thing happens on a proof page. */
 export function publicHandler(engine, { alert = () => {}, now = () => Date.now(), perMinute = 240 } = {}) {
-  let minute = 0; let count = 0;
+  let minute = 0; let count = 0; const limit = visitorLimits();
   return async (request, response) => {
     const nonce = crypto.randomBytes(16).toString('base64url');
     const send = (status, body, type = 'text/html; charset=utf-8', extra = {}) => { response.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'content-security-policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`, ...extra }); response.end(request.method === 'HEAD' ? undefined : body); };
@@ -69,7 +69,7 @@ export function publicHandler(engine, { alert = () => {}, now = () => Date.now()
         const body = await read(20_000); if (body === null) return text(413, 'Too long');
         const answer = await answerAgent(engine, body, { visitor: true, key: /^Bearer (ube_[\w-]{20,60})$/.exec(request.headers.authorization ?? '')?.[1] ?? null, now: now() }); return answer ? send(200, JSON.stringify(answer), 'application/json') : send(202, '');
       }
-      if (await shopRoute(engine.dir, { method: request.method, url, headers: request.headers, readRaw, send, nonce, senderName, alert, now: now() })) return undefined;
+      if (await shopRoute(engine.dir, { method: request.method, url, headers: request.headers, ip: visitorIp(request), limit, readRaw, send, nonce, senderName, alert, now: now() })) return undefined;
       return text(404, 'Not found');
     } catch { return response.headersSent ? response.destroy() : text(500, 'Something went wrong'); }
   };

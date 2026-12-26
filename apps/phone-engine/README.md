@@ -60,18 +60,30 @@ To get a newer version, stop with Ctrl+C, run the `curl` line again and start ag
 | `node engine.mjs boot` | Start again after a restart of the phone or a crash |
 | `node engine.mjs shop` | Set up the shop, and see what is wrong with it |
 | `node engine.mjs paid ORDER` | Open a key after you saw the money on Contra |
+| `node engine.mjs lookup EMAIL` | Find the lost key of a buyer, by email or payment number |
+| `node engine.mjs reset KEY` | Forget the devices of a key, when the buyer has new ones |
 
 ## Four small programs
 
 The same parts, each alone in one small file in the folder [`parts`](parts): `orphan-sniper.mjs` (plugins), `leak-auditor.mjs` (websites), `outreach.mjs` (messages), `payments.mjs` (shop). The top of each file says how to use it.
 
+`leak-auditor.mjs` needs two runs, at least 10 minutes apart. Only a problem seen both times gets on the list.
+
 ## Shop
 
-1. Make a **sandbox** account at Paddle, a product with a price, a client-side token and a notification address `YOUR ADDRESS/paddle/webhook` for `transaction.completed`, `subscription.*` and `adjustment.*`.
-2. `node engine.mjs shop` writes `shop.json`. Put the token, the webhook secret and the price in it. Never send them in a chat.
+1. Make a **sandbox** account at Paddle, a product with a price, a client-side token and a notification address `YOUR ADDRESS/paddle/webhook` for `transaction.completed`, `subscription.*`, `adjustment.*`, `customer.created` and `customer.updated` (the last two bring the buyer's email, so you can find a lost key).
+2. `node engine.mjs shop` writes `shop.json`. Put the token, the webhook secret and the price in it. Never send them in a chat. Every product needs `priceUsd`, the price as a number.
 3. `node engine.mjs share`, open `/buy/your-product` and pay with a Paddle test card. Then change `environment` to `live` with the live values.
 
-Paddle needs a fixed address for real sales. It does **not** allow services, so repairs of websites go through a Contra link: put it in `payLink`. PayPal links also work, but PayPal closed Mohamed's account for good.
+Paddle needs a fixed address for real sales. It does **not** allow services, so repairs of websites go through a Contra link: put it in `payLink` of that service. Contra takes $15 from a payment under $500 without its Pro plan, so the shop refuses Contra for anything under $50. PayPal links also work, but PayPal closed Mohamed's account for good.
+
+### How your plugin asks if it is paid
+
+1. The buyer types the key once. Your plugin sends `POST /license/activate` with `{"key": "...", "product": "your-product", "deviceId": "..."}`. Make the `deviceId` once with `crypto.randomUUID()` and keep it. The 4th device gets the answer 403. `maxDevices` changes that number.
+2. Once a day it asks `GET /license/KEY?product=your-product&deviceId=...`. `"active": true` means open.
+3. A key closes after a cancel, a refund of half or more, or 7 days without a renewal. When the shop does not answer, let the plugin work on for some days: your phone may be off.
+
+A key from Contra does not end by itself. Sell only one-time prices there.
 
 `share` makes proof pages, the report (`/report`), the badge and the request form (`/request`) public. The free address changes at every start, so send the film itself and not the link, until you have a fixed address. Your private page and your data are never public.
 

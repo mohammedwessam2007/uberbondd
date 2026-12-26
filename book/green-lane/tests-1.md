@@ -127,6 +127,18 @@ Hermetic fixtures for Global Green-Lane Router tests: fresh policy evidence rows
 - UberReach routes only public or authorized, terms-compatible endpoints
 - certificate hardening catches duplicate evidence and unknown usage before canonical certification
 
+## [`tests/phone-health.test.mjs`](../../tests/phone-health.test.mjs) (9)
+
+- health names what stops the phone, and what can wait
+- old email rules are said first and loudly, and never stop the engine
+- the dates of the rules are the dates in their sources
+- it knows if you stopped it or Android did
+- damaged data is replaced by the last good copy and kept for you
+- a hard stop in the middle of saving loses nothing
+- the start file runs again after a crash and stops when you stop it
+- your own lists replace the map, and a bad list breaks nothing
+- the outreach package stops at ten and never writes twice
+
 ## [`tests/prospect-preflight-global-route.test.mjs`](../../tests/prospect-preflight-global-route.test.mjs) (8)
 
 - US corporate Powerhouse fixture still reaches READY_FOR_AUTHORIZATION through the global route with a route digest bound in; zero authority, zero effects

@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (752 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (758 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -86,6 +86,7 @@ Alphabetical lookup: exported name → defining module (752 entries). Use it to 
 | `traverse` | function | [`src/life-knowledge-graph.mjs`](../../../src/life-knowledge-graph.mjs) | Personal Civilization Engine |
 | `TREND_CLASSES` | const | [`src/nullstar-omega-generation.mjs`](../../../src/nullstar-omega-generation.mjs) | NULLSTAR Omega |
 | `triageFounderMoonshot` | function | [`src/moonshot-realization-factory.mjs`](../../../src/moonshot-realization-factory.mjs) | Founder 890 moonshots |
+| `TRIAL_DAYS` | const | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `triangulateTruth` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `TRIGGER_TYPES` | const | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
 | `triggeredCommitments` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
@@ -544,6 +545,7 @@ Alphabetical lookup: exported name → defining module (752 entries). Use it to 
 | `VERIFIED_DEFECT_EVIDENCE_VERSION` | const | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
 | `VERIFIED_FINDING_EVENT` | const | [`src/apify-ppe-billing.mjs`](../../../src/apify-ppe-billing.mjs) | Revenue and payments (umbrella) |
 | `verifiedDefectAuditItems` | function | [`src/verified-defect-evidence.mjs`](../../../src/verified-defect-evidence.mjs) | Inquiry-path audits and verified defects |
+| `verifiedOnly` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `VERIFIER` | const | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `VERIFIER_VERSION` | const | [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `verifierMayCertify` | function | [`src/verifier-trust.mjs`](../../../src/verifier-trust.mjs) | Consent, authority, proof and effect ledgers |
@@ -673,6 +675,8 @@ Alphabetical lookup: exported name → defining module (752 entries). Use it to 
 | `VIDEO` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `visibleText` | function | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
 | `visitAsPhone` | function | [`src/phone-browser.mjs`](../../../src/phone-browser.mjs) | Prospecting and lead generation |
+| `visitorIp` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `visitorLimits` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `VOICE_DIRECTIONS` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
 | `VOICE_EVENT_ORIGINS` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
 | `VOICE_EVENT_TYPES` | const | [`src/voice-telephony-contract.mjs`](../../../src/voice-telephony-contract.mjs) | Distribution OS and channels |
@@ -684,6 +688,8 @@ Alphabetical lookup: exported name → defining module (752 entries). Use it to 
 | `W40_ROUTER_SCHEMA` | const | [`src/ubermind-w40-evidence-first-task-compiler.mjs`](../../../src/ubermind-w40-evidence-first-task-compiler.mjs) | UberMind |
 | `W41_SCHEMA` | const | [`src/ubermind-w41-proof-constrained-route-auction.mjs`](../../../src/ubermind-w41-proof-constrained-route-auction.mjs) | UberMind |
 | `waitForUberLitHealth` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
+| `waitingFile` | re-export | [`apps/phone-engine/parts/leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs) | Phone engine |
+| `waitingFile` | function | [`packages/leak-auditor/index.mjs`](../../../packages/leak-auditor/index.mjs) | Phone engine |
 | `walkForward` | function | [`src/quant-backtest.mjs`](../../../src/quant-backtest.mjs) | Quant research lab |
 | `WALLBREAKER_COGNITIVE_REFLEX_VERSION` | const | [`src/wallbreaker-cognitive-reflex.mjs`](../../../src/wallbreaker-cognitive-reflex.mjs) | Wallbreaker |
 | `WALLBREAKER_POLICY_VERSION` | const | [`src/wallbreaker.mjs`](../../../src/wallbreaker.mjs) | Wallbreaker |

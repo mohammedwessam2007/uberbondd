@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source aa4c76d07a5476e01ce19357e1e4f9ff
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7ff0d3116cc8482a87b5bcf1c2988219
 
 // packages/leak-auditor/index.mjs
 import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 // src/discovery.mjs
 var DISCOVERY_CATEGORIES = Object.freeze({
@@ -192,12 +194,12 @@ function normalizeTelHref(href) {
   return { ok: true, key: digits };
 }
 function phonesInText(text) {
-  const found2 = [];
+  const found = [];
   for (const match of String(text ?? "").matchAll(NANP_RX)) {
     const key = `${match[1]}${match[2]}${match[3]}`;
-    found2.push({ key, display: match[0].trim(), index: match.index, fictional: match[2] === "555" && /^01\d\d$/.test(match[3]) });
+    found.push({ key, display: match[0].trim(), index: match.index, fictional: match[2] === "555" && /^01\d\d$/.test(match[3]) });
   }
-  return found2;
+  return found;
 }
 var formatNanp = (key) => /^\d{10}$/.test(key) ? `(${key.slice(0, 3)}) ${key.slice(3, 6)}-${key.slice(6)}` : String(key);
 function diagnoseJsonLd(body, error) {
@@ -331,7 +333,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
     ...[...source.matchAll(/\b(?:src|href|action|class|data-[a-z-]+)\s*=\s*["']([^"']*)["']/gi)].map((match) => match[1]),
     ...[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((match) => match[1])
   ].join("\n");
-  const fingerprint = (list2) => list2.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
+  const fingerprint = (list) => list.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
   const title = clip(decodeEntities((source.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i) ?? [])[1] ?? ""), 160);
   const forms = extractForms(source, url);
   const empty = text.length < 200 && !telLinks.length && !forms.length && !blocks.length && !visiblePhones.length;
@@ -805,7 +807,7 @@ var INQUIRY_PATH_PROBE_VERSION = "uberbond.inquiry-path-probe-1.0.0";
 var PROBE_USER_AGENT = "Mozilla/5.0 (compatible; UberBondInquiryPathProbe/1.0; read-only; no form submission)";
 var INQUIRY_LINK_RX = /contact|book|schedul|appointment|quote|estimate|request|call|emergency|service-area|locations?\b|get-started|free-/i;
 var MAX_BYTES = 2e6;
-function robotsDisallows(robotsText, path) {
+function robotsDisallows(robotsText, path2) {
   const rules = [];
   let applies = false;
   let sawRule = false;
@@ -825,7 +827,7 @@ function robotsDisallows(robotsText, path) {
       if (applies && match[2].trim()) rules.push({ allow: field === "allow", prefix: match[2].trim() });
     }
   }
-  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path);
+  const matches = (prefix) => new RegExp(`^${prefix.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\?\$$/, "$")}`).test(path2);
   const matching = rules.filter((rule) => matches(rule.prefix));
   if (!matching.length) return false;
   const longest = matching.sort((a, b) => b.prefix.length - a.prefix.length || Number(b.allow) - Number(a.allow))[0];
@@ -842,8 +844,8 @@ async function readCapped(response, signal) {
   let bytes = 0;
   try {
     for (; ; ) {
-      const { done: done2, value } = await abortable(reader.read(), signal);
-      if (done2) break;
+      const { done, value } = await abortable(reader.read(), signal);
+      if (done) break;
       bytes += value.byteLength;
       if (bytes > MAX_BYTES) {
         void reader.cancel().catch(() => {
@@ -922,9 +924,9 @@ async function probeInquiryPath({ website, business = null, maxPages = 5, witnes
       if (!location2) return { status: response.status, finalUrl: current, body: await readCapped(response, requestSignal) };
       await response.body?.cancel?.();
       if (hop >= MAX_REDIRECTS) throw new ProbeRefusal("TOO_MANY_REDIRECTS", current);
-      const next2 = new URL(location2, current);
-      if (!sameSite(next2, start)) throw new ProbeRefusal("REDIRECTED_OFF_SITE", next2.href);
-      current = next2.href;
+      const next = new URL(location2, current);
+      if (!sameSite(next, start)) throw new ProbeRefusal("REDIRECTED_OFF_SITE", next.href);
+      current = next.href;
     }
   };
   try {
@@ -1110,7 +1112,7 @@ var DAY_MS = 24 * 60 * 60 * 1e3;
 
 // src/contact-paths.mjs
 var BOOKING = /(^|\.)(calendly\.com|cal\.com|acuityscheduling\.com|as\.me|setmore\.com|simplybook\.me|youcanbook\.me|appointlet\.com|zcal\.co|savvycal\.com)$/i;
-var unique = (list2) => [...new Set(list2)];
+var unique = (list) => [...new Set(list)];
 function contactPaths(html, pageUrl) {
   const code = String(html ?? "").replace(/<!--[\s\S]*?-->/g, "");
   const phones = [];
@@ -1188,9 +1190,13 @@ var PROBLEM_FIX = Object.freeze({
 
 // src/orphan-radar.mjs
 var DAY_MS3 = 24 * 60 * 60 * 1e3;
+var BRANDS = ["dnslytics", "yikes", "rtowebsites", "pontet", "gmbh", "inc", "llc", "ltd", "corp"];
+var TRADE = ["labs", "studio", "agency", "media", "digital", "solutions", "technologies", "systems", "software", "group", "ventures", "apps", "interactive"];
+var FIRST_NAMES = new Set(`aaron abdul abdullah abhishek abraham adam aditya adnan adrian adrien ahmad ahmed aidan aiden ajay akash akira alan albert alberto aldo alejandro aleksandar aleksandr aleksander alessandro alex alexander alexandre alexandra alexey alexis alfredo ali alice alicia alina alireza alisha allan allen alok alvaro amal amanda amar amir amit amy ana anand anas anastasia anders andre andrea andreas andrei andres andrew andrey andy angel angela angelo anil anita anja ankit ankur anna anne anthony anton antoine antonio anupam anurag arash arif arjun armando arnaud arnold aron arthur artur artem arun arvind asad ashish ashley ashok asif atsushi aurelien austin axel ayoub bala balazs barbara bart bartek bartosz bas beatriz ben benedikt benjamin bernard bernardo bert bharat bilal bill bjorn blake bo bob bogdan boris brad brandon brayan brent brett brian brice bruce bruno bryan burak byron caio caleb camila carl carlo carlos carmen carol carolina caroline casey catalin catherine cedric cesar chad chaitanya chandan charles charlie chen cheng chetan chiara chirag chloe chris christian christina christine christoph christophe christopher cindy claire claude clay damon dheeraj gojko mladen oswald vahid claudia claudio clement cody colin connor cory craig cristian cristina curtis cyril dae daisuke dale damian damien dan dana daniel daniela danielle danilo dante dariusz darko darren dave david davide dawid dean deepak deepika denis dennis derek dev devin dharmesh dhruv diana diego dima dimitri dinesh dirk divya dmitriy dmitry dominic dominik don donald dong doug douglas duc duy dylan ed eddie eddy edgar eduard eduardo edward edwin ehsan eitan elad elena eli elias elijah elisa elizabeth ella ellen emanuel emil emile emilia emilio emily emma emmanuel emre enrico enrique eric erik erika ernesto esteban ethan eugene eva evan evgeny ezequiel fabian fabien fabio fabrice fady faisal farhan fatih fatima faraz federico felipe felix feng fernando filip filipe fiona flavio florent florian francesco francis francisco franck francois frank franz fred frederic frederik fredrik gabor gabriel gabriele gael ganesh gareth garrett gary gaurav gautam gavin geoff george georgios gerald gerard german gianluca gilles giorgio giovanni giuseppe glen glenn gokhan gordon goran gourav graham grant greg gregor gregory grzegorz guilherme guillaume guillermo gunnar gustav gustavo guy hai hamid hamza hana hank hannah hans hao haris harish harold harry harsh haruki hasan hassan hayden heather hector heiko helen helena hemant henri henrik henry herbert hiroshi hitesh ho hoang holger howard hubert hugo hung hussain hussein huy ian ibrahim igor ilya ifeoma imran ines ingo ioan ion irfan irina isaac isabel isabella isaiah ismael ismail ivan ivana iwan jack jackson jacob jacopo jacques jaime jake jakob jakub jamal james jamie jan jana jane janet jared jarek jari jaroslav jason jasper javad javed javier jay jayesh jean jeff jeffrey jelle jennifer jens jeremy jeroen jerome jerry jesse jessica jesus ji jia jian jiang jiho jim jimmy jin jing jirka jiri joan joanna joao joaquin jochen joe joel joey johan johann johannes john johnny jon jonas jonathan jong joost jordan jordi jorge jose josef joseph josh joshua josip joy juan judith juho jules julia julian julie julien julio jun jung junior junaid jurgen justin jyoti kacper kai kaito kalle kamal kamil karan karel karen karim karl karol karthik kasper kate katherine katie katja kaveh kayla kazuki keith ken kenji kenneth kenny kenta kerem kevin khaled khalid kieran kim kiran kirill klaus koen kohei konrad konstantin koray kris kristian kristof krzysztof kuba kumar kunal kurt kyle kyu laith lamar lars lasse laszlo laura lauren laurent lawrence lazar leah leandro lee lei leif leila lena leo leon leonard leonardo leonid leticia levi li lia liam lidia lili lim lin linda ling lisa liu liviu liz lloyd logan loic lorenz lorenzo lorin lou louis louise lo\xEFc luc luca lucas lucia lucian luciano lucie lucy ludovic luigi luis lukas luke lukasz lutz lydia lynn maciej madison magdalena magnus mahdi mahesh mahmoud maja makoto maksim malik manish manoj manuel marc marcel marcelo marcin marco marcos marcus marek margaret maria mariam marian mariana marie mariia marina mario marius marjan mark marko markus marta martha martin martina marty marvin mary masato massimo mate mateo mateus mateusz matheus mathew mathias mathieu matias matt matteo matthew matthias matti mattia maurice mauricio mauro max maxim maxime maximilian maya mayank mazen md megan mehdi mehmet mei melanie melissa merlin mert meruem micael michael michaela michal michel michele michelle mickael miguel mihai mihail mika mikael mike mikhail miki milan milena miles milos min minh mira mirko miroslav mitchell mohamad mohamed mohammad mohammed mohit moises monica moritz morten mostafa moustafa muhammad murali murat mustafa nabil nadia nadine nam nancy naoki naomi narendra nasir natalia natalie nate nathan nathaniel naveen nazar neal neeraj neil nelson nemanja neo nick nicklas nickolas nico nicola nicolae nicolas nicole niels nihal nik nikhil nikita nikola nikolai nikolaj nikolas nikos nils nima nina nir nisha nitin niv noah noam noel nolan nora norbert norman nuno oana octavian oded ognjen olaf ole oleg oleksandr olga oliver olivia olivier omar omer ondrej onur orhan ori oriol orlando oscar osman oswaldo otto ovidiu owen pablo paco padraig pamela pankaj paola paolo parth pascal pasha pat patricia patrick patrik paul paula paulina paulo pavel pavlo pawel pedro pelle pengfei per peter petr petra petros phil philip philipp philippe phillip phong pierre pierrick pieter pietro ping pinto piotr pooja prakash pranav prasad prashant pratik praveen prem preston priya priyanka quang quentin quinn rachel radek radoslav radu rafael rafal raghav rahul rainer raj rajan rajat rajesh rakesh ralf ralph ram rami ramin ramiro ramon ran randall randy ranjan raphael rashid raul ravi ray raymond rayan reda reece reid reiner rekha remi remy renan renato rene reza ricardo riccardo richard rick ricky rico riku rishabh rishi rita ritesh ritu rob robbie robert roberto robin rocco rodolfo rodrigo roger rohan rohit roi roland rolf roman romain romeo ron ronald ronan ronen roni ronny rory rosa rosario rose ross roy ruben rudolf rui rune rupert rupesh russ russell rustam ruth ruud ryan ryo ryota saad sabrina sachin sacha saeed safwan sagar sahil said sajid sakshi sal salah saleem salim salman salvador sam samantha sameer sami samir samuel samy sandeep sander sandra sandro sanjay santiago santosh sara sarah sasha sascha satish satoshi saul saurabh savvas sayed scott sean seb sebastian sebastien seif selim sen seong serge sergei sergey sergio seth shahid shai shaked shan shane shankar shannon shaul shaun shawn shay sheng shi shin shiva shivam shlomo shoaib shubham shunsuke siddharth sidney siegfried sigurd silas silvia silvio simeon simon simone sina sinan siva sjoerd slava slawomir sneha soham sohail sol solomon sonia sonja sophia sophie soren sota spencer srinivas stacy stan stanislav stefan stefano stelian stella sten stepan stephan stephane stephanie stephen sterling steve steven stian stijn stuart subhash sudhir suhail sujit suman sumit sunil suraj surya susan sushil sven svetlana swapnil swati syed sylvain szymon tadas taha tahir takashi takumi takuya tal talha tamar tamas tamer tan tanguy tanmay tanya tao tariq tarun tatiana tayyab ted teemu tejas teo teodor teresa terry thabo thai thales thanh thang theo theodore theodoros thiago thibault thibaut thien thierry thijs thilo thomas thorsten tiago tianyu tiberiu tien tijmen tillman tim timo timon timothee timothy timur tina ting tino tobias toby todd tom tomas tomasz tommaso tommy tomoya tong toni tony torben torsten toshiki tracy travis tremaine trent trevor tristan tristram troy trung tuan tudor tuomas turgut tushar ty tyler tymon tymoteusz tyson udit ugo ujjwal ulf ulrich umar umberto umut upendra uri uriel usama utkarsh uwe vadim vaibhav valentin valentina valeria valeriy valery vamsi vanessa vani varun vasco vasile vasily vatsal vedant veli venkat vera vered veronica vic vicente victor victoria vidal vignesh vijay vikas vikram viktor vilius ville vimal vinay vince vincent vinicius vinit vinod vipin vipul viral virgil vishal vishnu vito vitor vitaliy vitaly vittorio viv vivek vivian vlad vladimir vladislav vojtech volkan volker wade wael wahid wail walid walter wang warren wassim wayne wei wen wendy wenjie werner wes wesley wessam wiktor wilbert wilfried will willem william willian willy wilson winston wisam wojciech wolfgang won woody wouter wu xavi xavier xi xia xiang xiao xiaoming xin xing xu xuan yaakov yacine yahya yair yakov yan yang yaniv yann yannick yannis yao yaron yaroslav yash yasir yasmin yasser yazan ye yehuda yen yi yifan yigal ying yiannis yitzhak yo yoann yoav yogesh yohan yohann yonatan yong yoni yoon yoram yorick yoshi yosuke yotam youcef youness young yousef youssef yu yuan yudi yue yuhang yuichi yuki yukio yun yung yunus yuri yuriy yury yusuf yuta yuto yuval yves yvonne zach zachary zack zafer zahid zain zak zaki zander zara zbigniew zdenek zeeshan zeynep zhang zhao zheng zhenya zhi zhong zhou zhu zi zia ziad zied zikri zoe zohar zoltan zoran zsolt zuzana zvi`.split(/\s+/));
+var NOT_NAMES = /* @__PURE__ */ new Set([...TRADE, ...BRANDS, ..."the a an and for of to by with my our your app apps dev devs developer developers team teams tool tools tech web chrome extension extensions plugin plugins official online free pro best easy quick smart super simple cool new open source code coder project projects club io ai soft ware world hub zone box lab net site shop store data cloud page tab tabs browser google mr mrs dr sir seo crm sales email mail market marketing design designs creative support help info hello contact admin service services company community foundation university school software studio one all go get just not only plus max mini auto fast sheet sheets notion gmail linkedin amazon shopify meet video audio screen link links note notes task tasks time day life work job jobs money".split(" ")]);
 
 // src/chrome-radar.mjs
-var SEEDS = Object.freeze(["/category/extensions", ...["2025_favorites", "ai_assistants", "deep_work_collection", "games_retro", "spring_cleaning", "tabs_control", "weather_extensions"].map((name) => `/collection/${name}`)]);
+var SEEDS = Object.freeze(["/category/extensions", ...["productivity/workflow", "productivity/developer", "productivity/communication", "productivity/tools", "productivity/education", "lifestyle/shopping"].map((name) => `/category/extensions/${name}`), ...["ai_assistants", "deep_work_collection", "spring_cleaning", "tabs_control"].map((name) => `/collection/${name}`)]);
 
 // src/phone-browser.mjs
 var SCREEN = Object.freeze({ width: 412, height: 832, scale: 1.75 });
@@ -1227,6 +1233,8 @@ var DAY_MS5 = 24 * 60 * 60 * 1e3;
 // src/phone-engine.mjs
 var COUNTED_CODES = Object.freeze(["FORM_SUBMITS_TO_NONEXISTENT_HOST", "STRUCTURED_DATA_UNPARSEABLE", "TEL_LINK_MALFORMED", "BOOKING_PAGE_GONE", "WHATSAPP_NUMBER_BROKEN"]);
 var RECHECK_AFTER_MS = 60 * 60 * 1e3;
+var MIN_LOOK_GAP_MS = 10 * 60 * 1e3;
+var REPAIR_PRICE_USD = 250;
 var MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1e3;
 var DAY_MS6 = 24 * 60 * 60 * 1e3;
 var AREAS = Object.freeze({
@@ -1264,6 +1272,7 @@ var DEFAULT_CONFIG = Object.freeze({
   publicAddress: "",
   shareTools: false,
   toolCallsPerDay: 200,
+  repairPriceUsd: REPAIR_PRICE_USD,
   ...TENDER_DEFAULTS
 });
 var PLAIN = {
@@ -1301,6 +1310,9 @@ function builderCredit(html, siteUrl) {
   }
   return null;
 }
+function verifiedOnly(findings, now = null) {
+  return (Array.isArray(findings) ? findings : []).filter((item) => Number.isFinite(item?.checks) && item.checks >= 2 && Number.isFinite(item.firstAt) && Number.isFinite(item.secondAt) && item.secondAt - item.firstAt >= MIN_LOOK_GAP_MS && (now === null || item.secondAt <= now));
+}
 var countedFindings = (receipt) => (receipt?.analysis?.findings ?? []).filter((finding2) => finding2.firstTouchUse === "MAY_STATE_AS_OBSERVED_FACT" && COUNTED_CODES.includes(finding2.code));
 async function look(site, probe, dead) {
   let credit = null;
@@ -1325,51 +1337,128 @@ async function checkOnce(website, { probe = probeInquiryPath, mail = mailFixes, 
   const site = { host: hostOf(url.href), url: `${url.origin}/` };
   const { receipt, findings, fixes, paths, readable } = await look(site, probe, dead);
   if (!readable) return { website: site.host, readable: false, reason: receipt.refusals?.[0]?.reason ?? "UNREADABLE" };
-  return { website: site.host, readable: true, problems: findings.map((item) => ({ problem: plainProblem(item.code), seen: item.title, page: item.page, evidence: item.excerpt })), small_problems: [...fixes, ...await mail(site.host)].map((item) => ({ problem: FIX_TITLES[item.code], times: item.count, fix: item.fix })), contact_paths: { phones: paths.phones.length, emails: paths.emails.length, booking_links: paths.booking.length, forms: paths.forms } };
+  return { website: site.host, readable: true, problems: findings.map((item) => ({ id: `${item.code}|${item.key}`, problem: plainProblem(item.code), seen: item.title, page: item.page, evidence: item.excerpt })), small_problems: [...fixes, ...await mail(site.host)].map((item) => ({ problem: FIX_TITLES[item.code], times: item.count, fix: item.fix })), contact_paths: { phones: paths.phones.length, emails: paths.emails.length, booking_links: paths.booking.length, forms: paths.forms } };
 }
 
 // packages/leak-auditor/index.mjs
-var args = process.argv.slice(2);
-var option = (name, fallback) => {
-  const at = args.indexOf(name);
-  return at >= 0 ? args[at + 1] : fallback;
-};
-var list = args[0];
-if (!list || !fs.existsSync(list)) {
-  console.error("Give me a list: node leak-auditor.mjs sites.csv");
-  process.exit(1);
-}
-var out = option("--out", "results.csv");
-var jobs = Math.max(1, Math.min(8, Number(option("--jobs", 4)) || 4));
 var cell = (value) => `"${String(value ?? "").replace(/^([=+@-])/, "'$1").replaceAll('"', '""').replace(/\s+/g, " ")}"`;
-var done = new Set(fs.existsSync(out) ? fs.readFileSync(out, "utf8").split("\n").slice(1).map((line) => line.split('","')[0].replace(/^"/, "")) : []);
-if (!fs.existsSync(out)) fs.writeFileSync(out, '"website","result","problem","page","evidence"\n');
-var hosts = [...new Set(fs.readFileSync(list, "utf8").split(/\r?\n/).map((line) => line.split(/[,;\t]/)[0].replace(/^\ufeff?"?|"$/g, "").trim()).filter((line) => /\.[a-z]{2,}/i.test(line)).flatMap((line) => {
+var stamp = (at) => Number.isFinite(at) ? new Date(at).toISOString() : "";
+var save = (file, text) => {
+  const temporary = `${file}.${process.pid}.tmp`;
+  const handle = fs.openSync(temporary, "w", 384);
+  try {
+    fs.writeFileSync(handle, text);
+    fs.fsyncSync(handle);
+  } finally {
+    fs.closeSync(handle);
+  }
+  fs.renameSync(temporary, file);
+};
+var table = (file, head, rows) => save(file, `${[head, ...rows].map((row) => row.map(cell).join(",")).join("\n")}
+`);
+var waitingFile = (out) => `${out.replace(/\.csv$/i, "")}-waiting.csv`;
+var hostsOf = (list) => [...new Set(fs.readFileSync(list, "utf8").split(/\r?\n/).map((line) => line.split(/[,;\t]/)[0].replace(/^\ufeff?"?|"$/g, "").trim()).filter((line) => /\.[a-z]{2,}/i.test(line)).flatMap((line) => {
   try {
     return [new URL(/^https?:/i.test(line) ? line : `https://${line}`).hostname.replace(/^www\./, "")];
   } catch {
     return [];
   }
-}))].filter((host) => !done.has(host));
-var next = 0;
-var found = 0;
-var read = 0;
-console.log(`${hosts.length} websites to check.`);
-await Promise.all(Array.from({ length: jobs }, async () => {
-  while (next < hosts.length) {
-    const host = hosts[next];
-    next += 1;
-    const result = await checkOnce(host).catch((error) => ({ readable: false, reason: String(error.message).slice(0, 80) }));
-    if (result.readable) read += 1;
-    const problems = result.problems ?? [];
-    if (problems.length) {
-      found += 1;
-      console.log(`${host}: ${problems[0].seen}`);
+}))];
+function openState(file, out, now, log) {
+  const aside = (path2) => {
+    if (fs.existsSync(path2)) fs.renameSync(path2, `${path2}.old-${now}`);
+  };
+  if (fs.existsSync(file)) {
+    try {
+      const state = JSON.parse(fs.readFileSync(file, "utf8"));
+      if (state?.hosts && typeof state.hosts === "object" && Object.values(state.hosts).every((entry) => Array.isArray(entry?.findings))) return state;
+    } catch {
     }
-    const rows = problems.length ? problems.map((item) => [host, "problem", item.seen, item.page, item.evidence]) : [[host, result.readable ? "fine" : `not read: ${result.reason}`, "", "", ""]];
-    fs.appendFileSync(out, `${rows.map((row) => row.map(cell).join(",")).join("\n")}
-`);
+    aside(file);
+    log(`The memory file was damaged. I kept it as ${file}.old-${now} and start again.`);
   }
-}));
-console.log(`Read ${read} of ${hosts.length}. ${found} have a problem. Open each one yourself before you write to anyone.
-${out}`);
+  aside(out);
+  return { version: 1, hosts: {} };
+}
+function write(out, state, now) {
+  const all = Object.entries(state.hosts).flatMap(([website, entry]) => entry.findings.map((item) => ({ ...item, website })));
+  const verified = verifiedOnly(all, now);
+  const sure = new Set(verified);
+  table(out, ["website", "problem", "page", "evidence", "checks", "first_look", "second_look"], verified.map((item) => [item.website, item.seen, item.page, item.evidence, item.checks, stamp(item.firstAt), stamp(item.secondAt)]));
+  const unread = Object.entries(state.hosts).filter(([, entry]) => entry.unreadable).map(([website, entry]) => [website, `not read: ${entry.unreadable}`, "", "", "", ""]);
+  table(waitingFile(out), ["website", "result", "problem", "page", "checks", "first_look"], [...all.filter((item) => !sure.has(item)).map((item) => [item.website, "seen once", item.seen, item.page, item.checks, stamp(item.firstAt)]), ...unread]);
+  return { verified: verified.length, waiting: all.length - verified.length, unreadable: unread.length };
+}
+async function audit({ list, out = "results.csv", jobs = 4, againMinutes = 60, check = checkOnce, now = () => Date.now(), log = () => {
+} }) {
+  const gap = Math.max(MIN_LOOK_GAP_MS, (Number(againMinutes) || 60) * 6e4);
+  const file = `${out}.state.json`;
+  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+  const state = openState(file, out, now(), log);
+  const count = { looked: 0, notYet: 0 };
+  const due = hostsOf(list).filter((host) => {
+    const entry = Object.hasOwn(state.hosts, host) ? state.hosts[host] : null;
+    if (!entry || entry.unreadable) return true;
+    const open2 = entry.findings.filter((item) => !(item.checks >= 2));
+    if (!open2.length) return false;
+    const ready = open2.some((item) => !(item.firstAt <= now()) || now() - item.firstAt >= gap);
+    if (!ready) count.notYet += 1;
+    return ready;
+  });
+  let next = 0;
+  log(`${due.length} websites to look at.`);
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(8, Number(jobs) || 4)) }, async () => {
+    while (next < due.length) {
+      const host = due[next];
+      next += 1;
+      const result = await check(host).catch((error) => ({ readable: false, reason: String(error?.message ?? error).slice(0, 80) }));
+      const at = now();
+      count.looked += 1;
+      const entry = Object.hasOwn(state.hosts, host) ? state.hosts[host] : { findings: [] };
+      state.hosts[host] = entry;
+      if (!result.readable) entry.unreadable = String(result.reason ?? "UNREADABLE");
+      else {
+        delete entry.unreadable;
+        const found = new Map((result.problems ?? []).map((item) => [`${item.id ?? `${item.problem}|${item.seen}`}|${item.page}`, item]));
+        entry.findings = entry.findings.flatMap((old) => {
+          const again = found.delete(old.key);
+          if (old.checks >= 2) return [old];
+          if (!(old.firstAt <= at)) return again ? [{ ...old, firstAt: at }] : [];
+          if (at - old.firstAt < gap) return [old];
+          return again ? [{ ...old, checks: 2, secondAt: at }] : [];
+        });
+        for (const [key, item] of found) {
+          entry.findings.push({ key, seen: item.seen, page: item.page, evidence: item.evidence, checks: 1, firstAt: at });
+          log(`${host}: ${item.seen} (seen once)`);
+        }
+      }
+      save(file, `${JSON.stringify(state)}
+`);
+    }
+  }));
+  save(file, `${JSON.stringify(state)}
+`);
+  return { ...count, ...write(out, state, now()), againMinutes: gap / 6e4 };
+}
+if (process.argv[1] && fs.existsSync(process.argv[1]) && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
+  const args = process.argv.slice(2);
+  const option = (name, fallback) => {
+    const at = args.indexOf(name);
+    return at >= 0 ? args[at + 1] : fallback;
+  };
+  const list = args[0];
+  if (!list || !fs.existsSync(list)) {
+    console.error("Give me a list: node leak-auditor.mjs sites.csv");
+    process.exit(1);
+  }
+  const out = option("--out", "results.csv");
+  const done = await audit({ list, out, jobs: option("--jobs", 4), againMinutes: option("--again", 60), log: (text) => console.log(text) });
+  console.log(`${done.verified} problems were seen twice: ${out}
+${done.waiting} were seen once: ${waitingFile(out)}`);
+  if (done.waiting) console.log(`Run me again in ${done.againMinutes} minutes or later for the second look.`);
+  console.log("Open each page yourself before you write to anyone.");
+}
+export {
+  audit,
+  waitingFile
+};

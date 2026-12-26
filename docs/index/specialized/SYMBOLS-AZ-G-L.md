@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (606 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (610 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -448,6 +448,7 @@ Alphabetical lookup: exported name → defining module (606 entries). Use it to 
 | `k4StructuralParse` | function | [`src/nullstar-ga5-candidates.mjs`](../../../src/nullstar-ga5-candidates.mjs) | NULLSTAR Omega |
 | `KEEP_DAYS` | const | [`src/buyer-desk.mjs`](../../../src/buyer-desk.mjs) | UberReply, replies and async closing |
 | `KERNEL_CLASSES` | const | [`src/uberos/kernel-adapter.mjs`](../../../src/uberos/kernel-adapter.mjs) | UBER/OS |
+| `kernelReport` | function | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `key` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
 | `KILIMANJARO_EVIDENCE_VERSION` | const | [`src/kilimanjaro-evidence.mjs`](../../../src/kilimanjaro-evidence.mjs) | Kilimanjaro and founder absence |
 | `KIND_AREA` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
@@ -485,12 +486,14 @@ Alphabetical lookup: exported name → defining module (606 entries). Use it to 
 | `LEAD_SIGNAL_TYPES` | const | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
 | `LEAD_SOURCE_TYPES` | const | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
 | `LEAD_TASK_TYPES` | const | [`src/lead-intelligence-v3.mjs`](../../../src/lead-intelligence-v3.mjs) | Prospecting and lead generation |
+| `leakAuditor` | const | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `leakCheck` | function | [`src/deal-vault.mjs`](../../../src/deal-vault.mjs) | Paper audit |
 | `learnedLenses` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `learnPolicyCrystal` | function | [`src/omega-private-lab-protocol.mjs`](../../../src/omega-private-lab-protocol.mjs) | Omega private-evidence lab and canaries |
 | `learnStructuralOrderingCrystal` | function | [`src/omega-structural-transfer-canary.mjs`](../../../src/omega-structural-transfer-canary.mjs) | Omega private-evidence lab and canaries |
 | `learnStructuralPolicy` | function | [`src/omega-structural-transfer-canary-v2.mjs`](../../../src/omega-structural-transfer-canary-v2.mjs) | Omega private-evidence lab and canaries |
 | `leaseReport` | function | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
+| `LEDGER_FILE` | const | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `ledgerScore` | function | [`src/single-audit-forecast-ledger.mjs`](../../../src/single-audit-forecast-ledger.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `LEGACY_DIRECT_TYPINGMIND_KEY_LIMIT_USD` | const | [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
 | `LEGACY_FIRST_CASH_PAYMENT_LINK` | const | [`src/first-cash-canary-packet.mjs`](../../../src/first-cash-canary-packet.mjs) | First cash and first customer |
@@ -614,5 +617,6 @@ Alphabetical lookup: exported name → defining module (606 entries). Use it to 
 | `logSendingMailboxEvent` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `logTaskUniverseReceipt` | function | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
 | `longRangeThemes` | function | [`src/temporal-civilization.mjs`](../../../src/temporal-civilization.mjs) | Personal Civilization Engine |
+| `lookupKeys` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `LOOP_STAGES` | const | [`src/free-will-amplification.mjs`](../../../src/free-will-amplification.mjs) | Sovereign Cognitive Continuum |
 | `LOW_SCORE_EXPLANATIONS` | const | [`src/human-capability-genome.mjs`](../../../src/human-capability-genome.mjs) | Personal Civilization Engine |

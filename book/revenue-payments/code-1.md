@@ -120,9 +120,9 @@ _40 lines · runs in the server or worker · tested by contra-payment-step.test.
 
 Only the shop: card payments through Paddle, Contra or PayPal as the spare way.
 
-_18 lines_
+_34 lines_
 
-- When run: accepts `--folder`, `--port`. _Uses:_ openShop, shopRoute, startShop. _Touches:_ files (writes).
+- When run: accepts `--folder`, `--port`. _Uses:_ confirmSpare, lookupKeys, openShop, resetDevices, shopRoute, startShop, visitorIp (+1 more). _Touches:_ files (writes).
 - Inner helpers: `option`.
 
 ## [`src/institutional-financial-sovereignty.mjs`](../../src/institutional-financial-sovereignty.mjs)
@@ -289,9 +289,9 @@ A thin wrapper that lets the skills system run the "is this payment cleared" che
 
 ## [`apps/phone-engine/parts/payments.mjs`](../../apps/phone-engine/parts/payments.mjs)
 
-Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8f2af55ff6ccbe1679b3a1abd579a289.
+Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 8c1ec7a50673b6501b8dbbdee7445fe2.
 
-_259 lines_
+_468 lines_
 
-- When run: accepts `--folder`, `--port`. _Gives back:_ active, product, until. _Touches:_ files (writes).
-- Inner helpers: `esc`, `write`, `same`, `secret`, `spareLink`, `spareName`, `shopProblems`, `openShop`, `startShop`, `viaPaddle`, `verifyPaddle`, `newKey`, `keyWhere`, `applyPaddle`, `checkKey`, `askSpare` (+4 more).
+- When run: accepts `--folder`, `--port`. _Gives back:_ devices, maxDevices. _Reason codes and errors:_ past_due, product_and_device_needed, device_limit_reached. _Touches:_ files (writes).
+- Inner helpers: `esc`, `write`, `same`, `secret`, `spareLink`, `spareName`, `linkOf`, `shopProblems`, `NEW_BOOKS`, `openShop`, `startShop`, `viaPaddle`, `viaSpare`, `verifyPaddle`, `newKey`, `keyWhere` (+22 more).

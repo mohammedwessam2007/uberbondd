@@ -61,22 +61,22 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 ## What is in this chapter
 
-30 files: 23 code, 4 tests, 1 papers, 2 settings and data. Of 16 modules, 0 run in the server or worker, 16 run from a command and 0 are not started by anything yet.
+31 files: 25 code, 3 tests, 1 papers, 2 settings and data. Of 16 modules, 0 run in the server or worker, 16 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
-| [code-1.md](code-1.md) | every function explained | 6.9k |
-| [tests-1.md](tests-1.md) | what the tests promise | 600 |
+| [code-1.md](code-1.md) | every function explained | 8.2k |
+| [tests-1.md](tests-1.md) | what the tests promise | 700 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 132 functions and constants, 131 are explained in words and 1 only by name, so open the source for those.
+Of 159 functions and constants, 157 are explained in words, 1 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
 
 ## Connections
 
-- **Builds on:** [Prospecting and lead generation](../prospecting-leadgen/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md).
-- **Used by:** [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Bug gym](../bug-gym/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
+- **Builds on:** [Prospecting and lead generation](../prospecting-leadgen/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Economic reliability and wealth engines](../economic-engines/README.md).
+- **Used by:** [Economic reliability and wealth engines](../economic-engines/README.md), [Claude, ChatGPT and assistant integrations](../assistant-integrations/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Bug gym](../bug-gym/README.md), [Client engagements (first client, Contra project, supplier)](../client-engagements/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
 
 ## Handles
 
@@ -91,17 +91,17 @@ Of 132 functions and constants, 131 are explained in words and 1 only by name, s
 
 - ○ **chrome-radar.mjs** (code-1): Finds Chrome extensions that many people use and nobody looks after.
 - ○ **dataset-export.mjs** (code-1): Turns the public contract data into files that a data buyer can test: who won.
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 2d602835ffe90ac29ded660d4f7802be.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 87b9365d310e7e649829b1dd100e18b5.
 - **index.mjs** (code-1): Checks a list of websites. It only reads, and only what robots.txt allows.
-- **index.mjs** (code-1): Finds plugins with many users and nobody who looks after them.
+- **index.mjs** (code-1): Finds plugins with many users, nobody who looks after them, and work that people pay for.
 - ○ **land-radar.mjs** (code-1): Watches decisions about land in cities that publish them as open data:
-- **leak-auditor.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source aa4c76d07a5476e01ce19357e1e4f9ff.
+- **leak-auditor.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7ff0d3116cc8482a87b5bcf1c2988219.
 - ○ **leak-video.mjs** (code-1): Turns one visit into a short film: a title, what happened, and the fix.
 - ○ **mail-rules.mjs** (code-1): May you write to a company that never asked for it? The answer depends on the.
 - ○ **market-gaps.mjs** (code-1): Measures whether "risk-free" gaps on a prediction market are real.
 - ○ **message-desk.mjs** (code-1): Keeps order in the messages a person sends: who was written to, who answered,.
 - ○ **orphan-radar.mjs** (code-1): Finds WordPress plugins and Firefox add-ons that many people use and nobody.
-- **orphan-sniper.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 61adb4301cb5a373712977821c9dc5ef.
+- **orphan-sniper.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 21ed73040db1e9ded047c40e994f70c5.
 - ○ **phone-engine.mjs** (code-1): The phone engine: a distribution engine small enough to live on a phone.
 - ○ **phone-health.mjs** (code-1): Says whether this phone can keep the engine alive, in words a person can act.
 - ○ **phone-page.mjs** (code-1): The private page of the engine. Only this phone can open it.
@@ -111,4 +111,6 @@ Of 132 functions and constants, 131 are explained in words and 1 only by name, s
 - ○ **site-watch.mjs** (code-1): Watches the websites of paying clients and says what changed.
 - ○ **tender-engine.mjs** (code-1): The tender engine: open public contracts, matched to companies that won the.
 - ○ **build-phone-engine.mjs** (code-1): Packs the phone engine into one file that needs only Node, and each of the.
+- ○ **flawless-gate.mjs** (code-1): Checks the 18 conditions of the 26 December 2026 order. It ends with 0 only when all 18 pass.
+- ○ **kernel-status.mjs** (code-1): One short daily report of what each money line did.
 - ○ **phone-engine.mjs** (code-1): Runs the phone engine. On the phone this is one file: `node engine.mjs start`.

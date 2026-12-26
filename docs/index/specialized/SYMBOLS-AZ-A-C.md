@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2157 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2163 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -35,6 +35,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `ACQUISITION_DECISIONS` | const | [`src/overnight/control/automation-acquisition-loop.mjs`](../../../src/overnight/control/automation-acquisition-loop.mjs) | Night Shift, Nightfall and overnight lanes |
 | `ACTION_INTENT_SPEC` | const | [`src/omnia-v9/schema.mjs`](../../../src/omnia-v9/schema.mjs) | OMNIA |
 | `actionCardFromActivationResult` | function | [`src/domain-mailbox-control-center.mjs`](../../../src/domain-mailbox-control-center.mjs) | DNS, domains and fleet |
+| `activateDevice` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `activateUberStaticDeployment` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
 | `ACTIVATION_MODES` | const | [`src/frontier-vm-activation-readiness.mjs`](../../../src/frontier-vm-activation-readiness.mjs) | Frontier intelligence runtime |
 | `ACTIVE_ACCOUNT_STATES` | const | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |
@@ -317,6 +318,8 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `attributeOutcome` | function | [`src/partner-multiplier.mjs`](../../../src/partner-multiplier.mjs) | Distribution OS and channels |
 | `ATTRIBUTION_CLASSES` | const | [`src/overnight/distribution/referral-ledger.mjs`](../../../src/overnight/distribution/referral-ledger.mjs) | Night Shift, Nightfall and overnight lanes |
 | `auctionUberMindW41` | function | [`src/ubermind-w41-proof-constrained-route-auction.mjs`](../../../src/ubermind-w41-proof-constrained-route-auction.mjs) | UberMind |
+| `audit` | re-export | [`apps/phone-engine/parts/leak-auditor.mjs`](../../../apps/phone-engine/parts/leak-auditor.mjs) | Phone engine |
+| `audit` | function | [`packages/leak-auditor/index.mjs`](../../../packages/leak-auditor/index.mjs) | Phone engine |
 | `AUDIT_REPORT_VERSION` | const | [`src/verified-inquiry-report.mjs`](../../../src/verified-inquiry-report.mjs) | Inquiry-path audits and verified defects |
 | `AUDIT_SCAN_PAGE_SIZE` | const | [`src/durable-audit-scan.mjs`](../../../src/durable-audit-scan.mjs) | Postgres, stores and migrations |
 | `audit33kEvidencePrerequisites` | function | [`src/ubermind-33k-reality-gate.mjs`](../../../src/ubermind-33k-reality-gate.mjs) | Infinite Opus and Frontier-Max |
@@ -372,6 +375,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `AVENGERS_READINESS_SCHEMA` | const | [`src/avengers-arsenal.mjs`](../../../src/avengers-arsenal.mjs) | AI employees and Avengers |
 | `AVENGERS_REGISTRY_SCHEMA` | const | [`src/avengers-arsenal.mjs`](../../../src/avengers-arsenal.mjs) | AI employees and Avengers |
 | `AVENGERS_SQUAD_PLANNER_VERSION` | const | [`src/avengers-squad-planner.mjs`](../../../src/avengers-squad-planner.mjs) | AI employees and Avengers |
+| `badEmail` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `badge` | function | [`src/proof-pages.mjs`](../../../src/proof-pages.mjs) | Consent, authority, proof and effect ledgers |
 | `bankruptAndRebirthCognition` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `BANNED_LANGUAGE` | const | [`src/prospect-message-tournament.mjs`](../../../src/prospect-message-tournament.mjs) | Outreach (umbrella) |
@@ -1007,6 +1011,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `CLAUDE_PROJECT_PACK_VERSION` | const | [`src/ubermind-claude-project-pack.mjs`](../../../src/ubermind-claude-project-pack.mjs) | UberMind |
 | `cleanText` | function | [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) | UberMind Living and Noetic |
 | `clearCookieHeader` | function | [`src/owner-session.mjs`](../../../src/owner-session.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `clearedSales` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `clearUberLitTypeSafeKey` | function | [`src/uberlit-typesafe-secret.mjs`](../../../src/uberlit-typesafe-secret.mjs) | Jev and UberLit |
 | `clearUberSocketOpenAIKey` | function | [`src/uber-socket-openai-secret.mjs`](../../../src/uber-socket-openai-secret.mjs) | Uber Socket |
 | `clientAddress` | function | [`lite/lib/http.mjs`](../../../lite/lib/http.mjs) | Cash Engine Lite |
@@ -1107,6 +1112,7 @@ Alphabetical lookup: exported name → defining module (2157 entries). Use it to
 | `commitHoldout` | function | [`src/omega-private-evidence-lab.mjs`](../../../src/omega-private-evidence-lab.mjs) | Omega private-evidence lab and canaries |
 | `commitHoldout` | function | [`src/omega-private-lab-protocol.mjs`](../../../src/omega-private-lab-protocol.mjs) | Omega private-evidence lab and canaries |
 | `COMMITMENT_REASONS` | const | [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) | Personal Civilization Engine |
+| `commodity` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `COMMUNICATION_CHANNELS` | const | [`src/omnichannel-communication-contract.mjs`](../../../src/omnichannel-communication-contract.mjs) | Distribution OS and channels |
 | `COMMUNICATION_EVENT_TYPES` | const | [`src/omnichannel-communication-contract.mjs`](../../../src/omnichannel-communication-contract.mjs) | Distribution OS and channels |
 | `COMMUNICATION_PROVIDER_CAPABILITIES` | const | [`src/omnichannel-communication-contract.mjs`](../../../src/omnichannel-communication-contract.mjs) | Distribution OS and channels |

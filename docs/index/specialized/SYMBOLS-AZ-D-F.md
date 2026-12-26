@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (916 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (921 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -106,6 +106,7 @@ Alphabetical lookup: exported name → defining module (916 entries). Use it to 
 | `deferralDrift` | function | [`src/present-free-will.mjs`](../../../src/present-free-will.mjs) | Sovereign Cognitive Continuum |
 | `DEFERRED_COMPUTE_MODES` | const | [`src/frontier-deferred-compute-planner.mjs`](../../../src/frontier-deferred-compute-planner.mjs) | Infinite Opus and Frontier-Max |
 | `defineIndependentTask` | function | [`src/nullstar-omega-independent-suite.mjs`](../../../src/nullstar-omega-independent-suite.mjs) | NULLSTAR Omega |
+| `definePod` | function | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `DEFINITE_REJECTION_HTTP_STATUSES` | const | [`src/omnia-v9/integrations/providers/email-effect-primitives.mjs`](../../../src/omnia-v9/integrations/providers/email-effect-primitives.mjs) | OMNIA |
 | `DEFINITION_OF_DONE_STATUSES` | const | [`src/founder-absence-blocker-doctor.mjs`](../../../src/founder-absence-blocker-doctor.mjs) | Kilimanjaro and founder absence |
 | `DEFINITIONS` | const | [`src/apify-store-observatory.mjs`](../../../src/apify-store-observatory.mjs) | Money hunts and hindcasts |
@@ -331,6 +332,7 @@ Alphabetical lookup: exported name → defining module (916 entries). Use it to 
 | `ELITE_CAPABILITY_RESERVE_VERSION` | const | [`src/elite-capability-reserve.mjs`](../../../src/elite-capability-reserve.mjs) | Capability Genome |
 | `eliteEligibility` | function | [`src/elite-capability-reserve.mjs`](../../../src/elite-capability-reserve.mjs) | Capability Genome |
 | `EMAIL_RE` | const | [`src/omnia-v9/integrations/providers/email-effect-primitives.mjs`](../../../src/omnia-v9/integrations/providers/email-effect-primitives.mjs) | OMNIA |
+| `EMAIL_RULES_READ` | const | [`src/phone-health.mjs`](../../../src/phone-health.mjs) | Phone engine |
 | `emailDomain` | function | [`src/send-safety.mjs`](../../../src/send-safety.mjs) | Outreach (umbrella) |
 | `emailRx` | const | [`src/utils.mjs`](../../../src/utils.mjs) | Server core, shared utilities and test harness |
 | `EMBODIED_FACTORS` | const | [`src/embodied-reality.mjs`](../../../src/embodied-reality.mjs) | Sovereign Cognitive Continuum |
@@ -775,10 +777,12 @@ Alphabetical lookup: exported name → defining module (916 entries). Use it to 
 | `FIRST_CASH_PROSPECT_COMPLETION_VERSION` | const | [`src/first-cash-prospect-completion.mjs`](../../../src/first-cash-prospect-completion.mjs) | First cash and first customer |
 | `FIRST_CASH_QUESTIONS` | const | [`src/first-cash-canary-packet-core.mjs`](../../../src/first-cash-canary-packet-core.mjs) | First cash and first customer |
 | `FIRST_CASH_SPRINT_PRODUCT` | const | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
+| `firstName` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `fitBackoff` | function | [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs) | Money hunts and hindcasts |
 | `FITNESS_PRIOR_LABEL` | const | [`src/global-route-tournament.mjs`](../../../src/global-route-tournament.mjs) | Global green lane and free routing |
 | `FIX_TITLES` | const | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `fixSheet` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
+| `flags` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `flattenConversation` | re-export | [`src/chatgpt-project-importer.mjs`](../../../src/chatgpt-project-importer.mjs) | Claude, ChatGPT and assistant integrations |
 | `flattenExactLeaves` | function | [`src/achieved-opus-equivalence-island.mjs`](../../../src/achieved-opus-equivalence-island.mjs) | Infinite Opus and Frontier-Max |
 | `FLEET_DNS_OBSERVATORY_VERSION` | const | [`src/outreach-fleet-dns-observatory.mjs`](../../../src/outreach-fleet-dns-observatory.mjs) | DNS, domains and fleet |
@@ -818,6 +822,7 @@ Alphabetical lookup: exported name → defining module (916 entries). Use it to 
 | `formatNanp` | function | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
 | `formatPendingLeadLog` | function | [`lite/lib/email.mjs`](../../../lite/lib/email.mjs) | Cash Engine Lite |
 | `formatQueueDiagnostic` | function | [`lite/lib/queue-diagnostics.mjs`](../../../lite/lib/queue-diagnostics.mjs) | Cash Engine Lite |
+| `formatReport` | function | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `formAutonomousField` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `formCoalitionMarket` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `formRealityTheories` | function | [`src/genesis-scientist-deepening.mjs`](../../../src/genesis-scientist-deepening.mjs) | GENESIS, GENESIS2 and Ontogenesis |

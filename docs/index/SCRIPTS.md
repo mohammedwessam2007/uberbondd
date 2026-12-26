@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**450 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**452 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -24,9 +24,9 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Outreach and distribution](#outreach-and-distribution) — 17
 - [Commerce, payments and economics](#commerce-payments-and-economics) — 18
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
-- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 90
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 91
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 24
+- [Core and uncategorised](#core-and-uncategorised) — 25
 
 ## North Star and life systems
 
@@ -416,6 +416,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`global-policy-evidence.mjs`](../../scripts/global-policy-evidence.mjs) — Doctor and recorder for Global Green-Lane Router policy evidence; hashes retrieved source text and validates authority before writing rows. · **Use:** record jurisdiction policy evidence for green-lane routing _(npm: `outreach:green-lane:doctor`, `outreach:green-lane:record`)_
 - [`hydrate-embedded-postgres-fixture.mjs`](../../scripts/hydrate-embedded-postgres-fixture.mjs) — Hydrates a pinned approved embedded Postgres version for test fixtures. · **Use:** provide embedded Postgres for tests
 - [`import-json.mjs`](../../scripts/import-json.mjs) — Imports a JSON file database into PostgresStore with dry-run and report output. · **Use:** migrate legacy JSON data into Postgres _(npm: `db:import-json`)_
+- [`kernel-status.mjs`](../../scripts/kernel-status.mjs) — One short daily report of what each money line did. _(matched by name only)_
 - [`migrate.mjs`](../../scripts/migrate.mjs) — Applies PostgreSQL migrations by initializing PostgresStore with DATABASE_URL. · **Use:** run database migrations at deploy _(npm: `db:migrate`)_
 - [`postgres-app-smoke.mjs`](../../scripts/postgres-app-smoke.mjs) — Smoke test booting app on embedded Postgres and checking summary backend and revenue event recording. · **Use:** verify app runs on PostgreSQL _(npm: `smoke:postgres-app`)_
 - [`postgres-backup-restore-rehearsal.mjs`](../../scripts/postgres-backup-restore-rehearsal.mjs) — Runs Postgres backup and restore rehearsal through pg adapter, tagged with git head. · **Use:** prove database backups restore
@@ -514,6 +515,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`bug-gym.mjs`](../../scripts/bug-gym.mjs) — Makes practice tasks for AI agents from the bug fixes in a git history. _(matched by name only; npm: `gym`)_
 - [`commercialization-release-gates.mjs`](../../scripts/commercialization-release-gates.mjs) — Local evidence and authorization RELEASE HOLD. Never promotes Store readiness _(matched by name only)_
 - [`compile-founder-outcome-mission.mjs`](../../scripts/compile-founder-outcome-mission.mjs) — CLI compiling the latest founder outcome mission. · **Use:** produce current founder outcome mission packet
+- [`flawless-gate.mjs`](../../scripts/flawless-gate.mjs) — Checks the 18 conditions of the 26 December 2026 order. It ends with 0 only when all 18 pass. _(matched by name only)_
 - [`independent-inquiry-html.py`](../../scripts/independent-inquiry-html.py) — Independent stdlib HTMLParser cross-check, separate from UberBond's JS extractor. _(matched by name only)_
 - [`independent-inquiry-quality.mjs`](../../scripts/independent-inquiry-quality.mjs) — JavaScript: independent inquiry quality (scripts) _(matched by name only)_
 - [`materialize-inevitability-v9.py`](../../scripts/materialize-inevitability-v9.py) — Python materializer reconstructing the Inevitability Engine V9 source from base64 carrier, verifying manifest hashes. · **Use:** rebuild hash-locked V9 source from carrier

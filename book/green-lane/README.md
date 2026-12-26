@@ -42,14 +42,14 @@ Check the Winnr provider rule again and record it. Then check the rules for the 
 
 ## What is in this chapter
 
-51 files: 19 code, 16 tests, 5 papers, 11 settings and data. Of 13 modules, 6 run in the server or worker, 4 run from a command and 3 are not started by anything yet.
+52 files: 19 code, 17 tests, 5 papers, 11 settings and data. Of 13 modules, 6 run in the server or worker, 4 run from a command and 3 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.1k |
 | [code-1.md](code-1.md) | every function explained: cloudflare-worker.mjs … free-runtime-witness.mjs | 8.7k |
 | [code-2.md](code-2.md) | every function explained: global-policy-evidence.mjs … free-runtime-burst.yml | 600 |
-| [tests-1.md](tests-1.md) | what the tests promise | 2.8k |
+| [tests-1.md](tests-1.md) | what the tests promise | 3.0k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 800 |
 

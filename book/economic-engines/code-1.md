@@ -92,6 +92,24 @@ _84 lines · runs in the server or worker · tested by economic-inevitability-en
 - `compileEconomicInevitabilityPlan({ paths, policyClearedDonorDigests, minimumIndependentPaths })` (line 68): Scores a set of paths from readiness, backup routes and observed sales, names rails that all paths share, and lists repair tasks. _Gives back:_ version, status, inevitabilityIndex, pathCount, executablePathCount, realizedPathCount, recurringPathCount, independentExecutionClassCount, executableMechanismFamilyCount (+13 more).
 - Inner helpers: `hash`, `clamp`, `uniq`, `status`, `normalizeStage`, `blockerClass`, `resolutionFor`, `sharedRail`, `donorMatches`.
 
+## [`src/economic-kernel.mjs`](../../src/economic-kernel.mjs)
+
+The economic kernel: it counts, for each money line (a "pod"), what was really.
+
+_157 lines · runs from a command · tested by economic-kernel.test.mjs_
+
+- `LEDGER_FILE` (line 10) = "kernel-ledger.json".
+- `TRIAL_DAYS` (line 11) = 14.
+- `definePod(pod)` (line 16): A pod hunts targets, proves them, produces work, prepares it for a person (deliver never sends) and measures. _Reason codes and errors:_ A pod needs a name of small letters, digits and -..
+- `orphanSniper` (line 38) is worked out when the module loads.
+- `leakAuditor` (line 49) is worked out when the module loads.
+- `PODS` (line 66) is a list of 2. The frozen tools are not here: they earn nothing until someone says so.
+- `recordSpend(folder, name, cents, note, { now })` (line 105): Write down money that was spent, in US cents. _Reason codes and errors:_ Unknown pod. Choose:, Cents must be a whole number above 0..
+- `noteWebsite(folder, website, answer, { now })` (line 113): Write down that you sent a website owner a message, or what they answered. The outreach tool does this for plugins. _Uses:_ markAnswer, markSent, whyNot, assertPrivateFolder. _Touches:_ files (writes).
+- `kernelReport(folder, { now })` (line 128): Count everything, keep it in the ledger and hand it back. _Gives back:_ day, pods, unassignedCents, warnings.
+- `formatReport(report)` (line 150): Formats report.
+- Inner helpers: `isObject`, `fileText` (The text of a file. Missing is null and counts as zero; unreadable is said aloud.), `fileJson`, `sentIn` (The messages a person marked as sent, in the form of the message desk.), `unsent`, `oneEach`, `pluginName`, `cells` (One row of the CSV that the leak auditor writes: every cell is in quotes.), `money` (Money that stayed, for each pod and apart for the rest. One sale counts once.), `goodLedger`, `openLedger` (A damaged ledger is kept aside and reported. It is never silently started again.), `saveLedger`, `open`, `nextStep`, `amounts`.
+
 ## [`src/economic-metabolism.mjs`](../../src/economic-metabolism.mjs)
 
 Allocates scarce cognition, research, mutation, experiment and attention capacity as a proposal only; provider spend stays separately authorized. **For:** Budget scarce capacity across kinds of work.

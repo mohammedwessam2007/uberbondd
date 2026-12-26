@@ -79,8 +79,8 @@
     },
     {
       "id": "r7",
-      "do": "Cut the startup imports to the 18 the tests expect; keep the rest one click away.",
-      "who": "agent",
+      "do": "Your choice, still open: the startup budget is the original 18 imports plus 7 cards that you ordered yourself on 24 October 2026 (your V4 to V7 directives): library/ubermind/LIBRARY_BOOTSTRAP.md, docs/architecture/UBERMIND_OMEGA50_RESIDENT_CARD.md, docs/architecture/UBERMIND_OMEGA51_RESIDENT_CARD.md, docs/architecture/UBERMIND_OMEGA52_RESIDENT_CARD.md, docs/architecture/UBERMIND_V4_RESIDENT_PRINCIPLE_RECEIPT.md, docs/architecture/UBERMIND_V5_QUALITY_FIRST_FULL_52_ACTIVATION_CARD.md, library/ubermind/FOUNDER_52_SOURCE_STARTUP_CARD.md. The tests allow exactly these 25. Cutting the 7 (keeping them one click away) would make every chat start with fewer tokens.",
+      "who": "you",
       "after": [
         "r3"
       ],

@@ -4,14 +4,17 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
-## [`tests/chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) (4)
+## [`tests/chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) (7)
 
 - it opens only the pages that the shop allows for programs
 - one page gives the facts, the owner and the related extensions
 - the walk stops when the shop says no, and goes on where it was
 - complaints are recent, low and without the name of the writer
+- the page tells if something is already sold, and the version
+- the sitemap gives only ids, and only money words are queued
+- a refusal from the sitemap stops the walk
 
-## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (22)
+## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (24)
 
 - contact paths are read from real links only, and personal addresses are left alone
 - a booking page counts as dead only when it says so
@@ -27,24 +30,22 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - every view of the private page works, escapes, and asks for the secret
 - one look at one website for an agent
 - sentences for the answers example come from the visible page
-- and 8 more
+- and 10 more
 
-## [`tests/phone-health.test.mjs`](../../tests/phone-health.test.mjs) (7)
-
-- health names what stops the phone, and what can wait
-- it knows if you stopped it or Android did
-- damaged data is replaced by the last good copy and kept for you
-- a hard stop in the middle of saving loses nothing
-- the start file runs again after a crash and stops when you stop it
-- your own lists replace the map, and a bad list breaks nothing
-- the outreach package stops at ten and never writes twice
-
-## [`tests/plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) (7)
+## [`tests/plugin-shop.test.mjs`](../../tests/plugin-shop.test.mjs) (28)
 
 - only the exact message with a fresh signature of Paddle counts
-- a payment opens one key, a renewal keeps it and a refund closes it
-- nothing opens for another product, an unpaid sale, a refund that came first or a test payment in the live shop
-- a service never goes through Paddle, and wrong settings are named
-- Contra or PayPal opens a key only after a person confirmed the money
-- the whole way over the internet: page, signed message, key, check
-- the payments package runs alone
+- a payment opens one key and a renewal keeps it
+- nothing opens for another product, an unpaid sale or a test payment in the live shop
+- [C1] a canceled subscription without paid time left is closed, with paid time it lasts until then
+- [C1] a subscription canceled after a failed renewal keeps no unpaid time, also when Paddle says it twice
+- [C2] an end date that cannot be read closes the key
+- [C3] half a second newer is newer, an older message changes nothing
+- [C3] a stale status after a cancel stays canceled
+- [C3] a message without a valid time is refused and may come again
+- [C4] a cancel that arrives before the payment closes the new key, or gives the paid time
+- [C5] a full refund, chargeback or credit closes the key for good; a waiting one does not
+- [C5] partial refunds count together: half closes the key, less keeps it, one report twice counts once
+- [C5] a refund that arrives before the sale closes the new key
+- [C5] a full refund of the software line closes the key, of another line it does not
+- and 14 more

@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (1012 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1020 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -105,6 +105,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `mergeNeuralCapabilityRecords` | function | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
 | `MESSAGE_CLASSES` | const | [`src/sender-infrastructure-mesh.mjs`](../../../src/sender-infrastructure-mesh.mjs) | Distribution OS and channels |
 | `MESSAGE_PURPOSES` | const | [`src/free-first-outreach-router.mjs`](../../../src/free-first-outreach-router.mjs) | Outreach (umbrella) |
+| `messageProblems` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `MESSAGING_SEND_AUTHORIZED_EMAIL_ATOM_ID` | const | [`src/messaging-send-authorized-email.mjs`](../../../src/messaging-send-authorized-email.mjs) | Skills, plugins and Task Observer |
 | `META_RATIONAL_BOUNDARY_VERSION` | const | [`src/meta-rational-boundary.mjs`](../../../src/meta-rational-boundary.mjs) | Sovereign Cognitive Continuum |
 | `metaImprovementVerdict` | function | [`src/nullstar-omega-meta-improvement.mjs`](../../../src/nullstar-omega-meta-improvement.mjs) | NULLSTAR Omega |
@@ -130,6 +131,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `MIN_INDEPENDENT_SOURCES` | const | [`src/forecast-parent-organ.mjs`](../../../src/forecast-parent-organ.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `MIN_INTERVAL_MS` | const | [`deploy/cloudflare-free-runtime/src/policy.js`](../../../deploy/cloudflare-free-runtime/src/policy.js) | Global green lane and free routing |
 | `MIN_INTERVAL_MS` | const | [`src/free-mission-clock-policy.mjs`](../../../src/free-mission-clock-policy.mjs) | Global green lane and free routing |
+| `MIN_LOOK_GAP_MS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `MIN_REFERENCE_CASES` | const | [`src/forecast-parent-organ.mjs`](../../../src/forecast-parent-organ.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `mine` | function | [`src/unknown-unknown-mining.mjs`](../../../src/unknown-unknown-mining.mjs) | Sovereign Cognitive Continuum |
 | `mineEconomicInvariants` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -179,6 +181,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `MONEY_QUEUE_VERSION` | const | [`src/money-queue.mjs`](../../../src/money-queue.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `MONEY_ROUTE_AXES` | const | [`src/eight-hour-overdetermination-engine.mjs`](../../../src/eight-hour-overdetermination-engine.mjs) | Economic reliability and wealth engines |
 | `moneyQueueFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `moneyScore` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `monthlyFolds` | function | [`src/quant-backtest.mjs`](../../../src/quant-backtest.mjs) | Quant research lab |
 | `monthsBetween` | function | [`src/quant-data-vault.mjs`](../../../src/quant-data-vault.mjs) | Quant research lab |
 | `MOONSHOT_ANCESTOR_VERIFICATION_VERSION` | const | [`src/moonshot-ancestor-verification.mjs`](../../../src/moonshot-ancestor-verification.mjs) | Founder 890 moonshots |
@@ -257,6 +260,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `nextPromotionStage` | function | [`src/opportunity-registry.mjs`](../../../src/opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `nextSendWindowAt` | function | [`src/outreach-workbench.mjs`](../../../src/outreach-workbench.mjs) | Outreach (umbrella) |
 | `nextSourceAction` | function | [`src/adaptive-source-ceiling-governor.mjs`](../../../src/adaptive-source-ceiling-governor.mjs) | Gamechanger mesh and frontier sensing |
+| `niche` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `NO_RECOMMENDATION_VALUE_BOUNDARY` | const | [`src/personal-civilization-decision-loop.mjs`](../../../src/personal-civilization-decision-loop.mjs) | Personal Civilization Engine |
 | `NO_SOLICITATION_RESULTS` | const | [`src/contact-source-verifier.mjs`](../../../src/contact-source-verifier.mjs) | Prospecting and lead generation |
 | `NOETIC_AUTOCOMPILER_VERSION` | const | [`src/noetic-autocompiler.mjs`](../../../src/noetic-autocompiler.mjs) | Jev and UberLit |
@@ -398,6 +402,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `NOT_AUTHORITY` | const | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
 | `NOTE_KINDS` | const | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `noteLand` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
+| `noteWebsite` | function | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `notObservedEffectLedger` | function | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
 | `noUberBondView` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `noul` | function | [`src/system-one-decision-adapter.mjs`](../../../src/system-one-decision-adapter.mjs) | Cognition ledger and economics |
@@ -580,6 +585,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `originalBlock` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `orphanMessage` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `orphanScore` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
+| `orphanSniper` | const | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `osteogenesisForPossibility` | function | [`src/personal-civilization-possibility.mjs`](../../../src/personal-civilization-possibility.mjs) | Personal Civilization Engine |
 | `OTHER_MIND_BASIS` | const | [`src/inter-sovereign.mjs`](../../../src/inter-sovereign.mjs) | Sovereign Cognitive Continuum |
 | `OUTBOUND_AUTHORIZATION_PACKAGE_MISSING` | const | [`src/outbound-send-authorization.mjs`](../../../src/outbound-send-authorization.mjs) | Outreach (umbrella) |
@@ -636,6 +642,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `OWNER_SESSION_IDLE_MS` | const | [`src/owner-session.mjs`](../../../src/owner-session.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `OWNER_USE_CASE_JOBS` | const | [`src/outreach-operator.mjs`](../../../src/outreach-operator.mjs) | Outreach (umbrella) |
 | `ownerActionQueueFor` | function | [`src/model-provider-doctor.mjs`](../../../src/model-provider-doctor.mjs) | OpenRouter and Open Model Universe |
+| `ownerReason` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `OwnerReviewError` | class | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `OWNERSHIP_STATUSES` | const | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
 | `ownWords` | function | [`src/inbound-classify.mjs`](../../../src/inbound-classify.mjs) | UberReply, replies and async closing |
@@ -817,6 +824,7 @@ Alphabetical lookup: exported name → defining module (1012 entries). Use it to
 | `planSemanticExecution` | function | [`src/noetic-autocompiler.mjs`](../../../src/noetic-autocompiler.mjs) | Jev and UberLit |
 | `planWallbreakerCycle` | function | [`src/wallbreaker.mjs`](../../../src/wallbreaker.mjs) | Wallbreaker |
 | `planWorkerLanes` | function | [`src/frontier-operator.mjs`](../../../src/frontier-operator.mjs) | Frontier intelligence runtime |
+| `PODS` | const | [`src/economic-kernel.mjs`](../../../src/economic-kernel.mjs) | Economic reliability and wealth engines |
 | `POLICIES` | const | [`src/omega-private-lab-core.mjs`](../../../src/omega-private-lab-core.mjs) | Omega private-evidence lab and canaries |
 | `POLICY_AUTHORITY_TYPES` | const | [`src/global-policy-evidence.mjs`](../../../src/global-policy-evidence.mjs) | Global green lane and free routing |
 | `POLICY_DECISIONS` | const | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |

@@ -273,7 +273,7 @@ Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic
 
 **382 files** — [src 98](SRC.md) · [tests 121](TESTS.md) · [scripts 18](SCRIPTS.md) · [docs 31](DOCS.md) · [artifacts 40](ARTIFACTS.md) · [config 12](CONFIG.md) · [api 4](API.md) · [lite 35](LITE.md) · [.github 21](GITHUB.md) · [migrations 1](MIGRATIONS.md) · [other 1](OTHER.md)
 
-Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (8), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (6), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4), [`inquiry-findings`](../../src/inquiry-findings.mjs) (4)
+Most-imported modules: [`inquiry-path-probe`](../../src/inquiry-path-probe.mjs) (9), [`inquiry-path-coherence`](../../src/inquiry-path-coherence.mjs) (7), [`payment-renewal-truth`](../../src/payment-renewal-truth.mjs) (7), [`payments`](../../src/payments.mjs) (7), [`commercial-opportunity-catalog`](../../src/commercial-opportunity-catalog.mjs) (6), [`inquiry-findings`](../../src/inquiry-findings.mjs) (5), [`commercial-outcome`](../../src/commercial-outcome.mjs) (4), [`first-cash-canary-packet`](../../src/first-cash-canary-packet.mjs) (4)
 
 Key documents (canon first, then newest):
 
@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**665 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 89](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 180](OTHER.md)
+**668 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 90](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 182](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -328,7 +328,7 @@ Key documents (canon first, then newest):
 - [`docs/handoffs/SOVEREIGN_FORGE_OMEGA_890_WAVE6_CONTRA_COUNTRY_2026-10-08.md`](../handoffs/SOVEREIGN_FORGE_OMEGA_890_WAVE6_CONTRA_COUNTRY_2026-10-08.md) — 2026-10-08 · Wave 6 fix that the owner Contra collection observation endpoint defaulted payout country to EG instead of requiring observed evidence. · **Use:** Record of Forge wave 6 Contra fix.
 - [`docs/VERCEL_IMMUTABLE_INSTALL_REPAIR_2026-09-29.md`](../VERCEL_IMMUTABLE_INSTALL_REPAIR_2026-09-29.md) — 2026-09-29 · Diagnosis that Vercel install dirtied package-lock causing exit 60 in current-truth probe; repair overrides install command with immutable install script. · **Use:** fix Vercel build reproducibility
 
-Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:apply` · `npm run compute:doctor` · `npm run db:import-json` · `npm run db:migrate` · `npm run jev:uberlit:canary` · `npm run jev:uberlit:secret` · `npm run outreach:green-lane:doctor` · `npm run outreach:green-lane:record` · `npm run seed` · `npm run smoke:postgres` · `npm run smoke:postgres-app` · `npm run sovereign:coverage` · `npm run sovereignty:doctor`
+Commands: `npm run capabilities:bootstrap` · `npm run capabilities:bootstrap:apply` · `npm run compute:doctor` · `npm run db:import-json` · `npm run db:migrate` · `npm run jev:uberlit:canary` · `npm run jev:uberlit:secret` · `npm run outreach:green-lane:doctor` · `npm run outreach:green-lane:record` · `npm run phone:build` · `npm run seed` · `npm run smoke:postgres` · `npm run smoke:postgres-app` · `npm run sovereign:coverage`
 
 ## Founder operations and command center
 
@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**644 files** — [root 9](ROOT.md) · [src 13](SRC.md) · [tests 44](TESTS.md) · [scripts 21](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 28](CONFIG.md) · [other 372](OTHER.md)
+**649 files** — [root 9](ROOT.md) · [src 14](SRC.md) · [tests 45](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
 
@@ -370,5 +370,5 @@ Key documents (canon first, then newest):
 - [`docs/commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md`](../commercialization/VERIFIED_INQUIRY_AUDIT_WORK_PACKET_2026-10-22.md) — 2026-10-22 · Work packet CP-01: Verified Website Inquiry Audit _(matched by name only)_
 - [`docs/audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md`](../audits/2026-12-02-full-history-audit/day-reports/2026-10-19.md) — 2026-10-19 · Audit of 2026-10-19: to 2026-10-22 — UberWarm webhook/suppression hardening and PHOENIX readiness churn, then a Machiavelli research pivot (74 commits) · **Use:** What changed on main that day, with commit hashes and a verdict.
 
-Commands: `npm run alter-ego` · `npm run oracle:record-free-evidence` · `npm run shared-brain` · `npm run test:alter-ego`
+Commands: `npm run alter-ego` · `npm run oracle:record-free-evidence` · `npm run phone:engine` · `npm run shared-brain` · `npm run test:alter-ego`
 

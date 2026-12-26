@@ -6,7 +6,7 @@ Checked-in configuration and registries read by src and scripts.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**161 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**163 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Checked-in configuration and registries read by src and scripts.
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 4
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 7
 - [Founder operations and command center](#founder-operations-and-command-center) — 3
-- [Core and uncategorised](#core-and-uncategorised) — 28
+- [Core and uncategorised](#core-and-uncategorised) — 30
 
 ## North Star and life systems
 
@@ -222,6 +222,7 @@ Checked-in configuration and registries read by src and scripts.
 - [`config/book-notes/medsnap.txt`](../../config/book-notes/medsnap.txt) — Hand-written sentences for the book chapter medsnap: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/muse-android.txt`](../../config/book-notes/muse-android.txt) — Hand-written sentences for the book chapter muse-android: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/neu205.txt`](../../config/book-notes/neu205.txt) — Hand-written sentences for the book chapter neu205: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/phone-engine.txt`](../../config/book-notes/phone-engine.txt) — Hand-written sentences for the book chapter phone-engine: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/pocket-ergo.txt`](../../config/book-notes/pocket-ergo.txt) — Hand-written sentences for the book chapter pocket-ergo: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/shared-brain.txt`](../../config/book-notes/shared-brain.txt) — Hand-written sentences for the book chapter shared-brain: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/skills-plugins.txt`](../../config/book-notes/skills-plugins.txt) — Hand-written sentences for the book chapter skills-plugins: what each file and function does. The code pages are built from it. _(matched by name only)_
@@ -232,6 +233,7 @@ Checked-in configuration and registries read by src and scripts.
 - [`config/finish-lines/muse.json`](../../config/finish-lines/muse.json) — Muse: the AI agent on your phone _(matched by name only)_
 - [`config/finish-lines/neu205.json`](../../config/finish-lines/neu205.json) — NEU205 One: offline neurology tutor _(matched by name only)_
 - [`config/finish-lines/october-stack.json`](../../config/finish-lines/october-stack.json) — October PHOENIX and UberWarm stack _(matched by name only)_
+- [`config/finish-lines/phone-engine.json`](../../config/finish-lines/phone-engine.json) — Phone engine: finds buyers while the phone is in your pocket _(matched by name only)_
 - [`config/finish-lines/pocket-ergo.json`](../../config/finish-lines/pocket-ergo.json) — Pocket-Ergo _(matched by name only)_
 - [`config/finish-lines/repo-health.json`](../../config/finish-lines/repo-health.json) — A repository that stays organised _(matched by name only)_
 - [`config/finish-lines/shared-brain.json`](../../config/finish-lines/shared-brain.json) — Shared brain: one memory for all assistants _(matched by name only)_

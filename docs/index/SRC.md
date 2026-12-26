@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1176 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1177 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 13
+- [Core and uncategorised](#core-and-uncategorised) — 14
 
 ## North Star and life systems
 
@@ -883,7 +883,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`contacts.mjs`](../../src/contacts.mjs) — Discovers contacts and verifies email using trusted verification and prospect evidence reconciliation · **Use:** find prospect contacts _(tested; imported by 1)_
 - [`copy.mjs`](../../src/copy.mjs) — Routes inbox and builds outreach subjects and messages including UberReply V5 formats · **Use:** render cold email copy _(imported by 1)_
 - [`discovery-runner.mjs`](../../src/discovery-runner.mjs) — Runs business discovery queries and imports resulting prospects using the discovery, input and prospect-import modules. · **Use:** Drive discovery of local business prospects into the pipeline _(imported by 2)_
-- [`discovery.mjs`](../../src/discovery.mjs) — Builds Overpass (OpenStreetMap) queries from a bounding box and categories, parses elements into business records. · **Use:** Find businesses in an area from public map data _(tested; imported by 4)_
+- [`discovery.mjs`](../../src/discovery.mjs) — Builds Overpass (OpenStreetMap) queries from a bounding box and categories, parses elements into business records. · **Use:** Find businesses in an area from public map data _(tested; imported by 5)_
 - [`distribution-channel.mjs`](../../src/distribution-channel.mjs) — Local channel registry and fail-closed allocator that ranks only channels backed by cleared-payment outcomes and returns a preparation plan, never sending. · **Use:** Decide which distribution channel deserves effort from payment evidence _(tested; imported by 1)_
 - [`distribution-concentration.mjs`](../../src/distribution-concentration.mjs) — Exports the single constant capping any one motion or channel at half of a portfolio. · **Use:** Shared concentration cap for distribution planning _(imported by 2)_
 - [`distribution-control-plane.mjs`](../../src/distribution-control-plane.mjs) — Compiles a distribution portfolio from motions, folds commercial-learning evidence into motions and evaluates referral commissions; left unwired until outbound is authorized. · **Use:** Portfolio allocation across distribution motions _(tested; imported by 1)_
@@ -1024,9 +1024,9 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`first-cash-prospect-completion.mjs`](../../src/first-cash-prospect-completion.mjs) — Routes completed prospects through generic audit delivery or the paid-sprint path ending at DELIVERY_READY, keeping delivered and accepted separate. · **Use:** Prevent paid sprint prospects entering generic report delivery _(tested; imported by 1)_
 - [`future-capital-reserve.mjs`](../../src/future-capital-reserve.mjs) — Thin wrapper exporting compileFutureCapitalReserve via uber-genesis-foundry. · **Use:** Compile a future capital reserve candidate in GENESIS foundry _(tested; imported by 1)_
 - [`gspot.mjs`](../../src/gspot.mjs) — G-SPOT one-button durable idempotent pipeline sequencing with stage evidence, human-reply halts, single-use batch-digest authorization and reserved effects. · **Use:** Orchestrate commercial pipeline over existing gates _(imported by 1)_
-- [`inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 4)_
-- [`inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 6)_
-- [`inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 8)_
+- [`inquiry-findings.mjs`](../../src/inquiry-findings.mjs) — Bridges inquiry coherence findings to self-verifying sellable findings with claim keys and independent re-probe at sale time. · **Use:** Sell only re-verified website lead-path defects _(imported by 5)_
+- [`inquiry-path-coherence.mjs`](../../src/inquiry-path-coherence.mjs) — Analyzes fetched HTML for contradictions between header phones, tel links, JSON-LD, hours and forms; findings carry excerpts and hashes. · **Use:** Core defect detector for lead-path audit product _(tested; imported by 7)_
+- [`inquiry-path-probe.mjs`](../../src/inquiry-path-probe.mjs) — Read-only public fetcher: GET only, robots.txt honored, public-address guard, same-origin inquiry pages, byte and delay limits, counted requests. · **Use:** Fetch prospect sites safely for inquiry audits _(imported by 9)_
 - [`inquiry-path-runtime-witness.mjs`](../../src/inquiry-path-runtime-witness.mjs) — Headless Chromium witness reading tel links after scripts run, confirming static mismatches without clicking or submitting. · **Use:** Second witness for call-tracking phone mismatches _(imported by 3)_
 - [`inquiry-probe-budget.mjs`](../../src/inquiry-probe-budget.mjs) — Bounded, abortable operations used by both the static and browser witnesses. _(matched by name only; imported by 3)_
 - [`inquiry-public-http.mjs`](../../src/inquiry-public-http.mjs) — GET-only pinned-IP HTTP client: DNS rebinding cannot redirect an established _(matched by name only; imported by 3)_
@@ -1250,6 +1250,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`src/commercialization/swarm-admission-gate.mjs`](../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(matched by name only; tested; no static importers)_
 - [`declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(matched by name only; tested; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
+- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 1)_
 - [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
 - [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(matched by name only; tested; imported by 2)_
 - [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_

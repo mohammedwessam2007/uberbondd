@@ -475,7 +475,7 @@ Builds Overpass (OpenStreetMap) queries from a bounding box and categories, pars
 - **Functions (5):** `parseBbox(input, maxSpan = 5)` · `normalizeCategories(input)` · `buildOverpassQuery({bbox, categories, timeoutSeconds = 25, maxSpan…)` · `parseOverpassElements(elements, options = {})` · `discoverBusinesses(config, options = {}, fetcher = fetch)`
 - **Constants and re-exports (1):** `DISCOVERY_CATEGORIES`
 - **Imports (2):** [`utils`](../../../src/utils.mjs), [`overpass-throttle`](../../../src/overpass-throttle.mjs)
-- **Imported by (4):** [`review-probes`](../../../scripts/review-probes.mjs), [`server-core`](../../../server-core.mjs), [`discovery-runner`](../../../src/discovery-runner.mjs), [`uberlaunch-one-button`](../../../src/uberlaunch-one-button.mjs)
+- **Imported by (5):** [`review-probes`](../../../scripts/review-probes.mjs), [`server-core`](../../../server-core.mjs), [`discovery-runner`](../../../src/discovery-runner.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`uberlaunch-one-button`](../../../src/uberlaunch-one-button.mjs)
 - **Tests (1):** [`discovery`](../../../tests/discovery.test.mjs)
 
 ### [`src/dossier.mjs`](../../../src/dossier.mjs)

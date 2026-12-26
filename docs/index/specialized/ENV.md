@@ -8,7 +8,7 @@ Every environment variable the code reads, whether it is documented, and where i
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**291 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
+**292 variables** are read through `process.env`. 31 appear in `.env.example`; 111 names in `.env.example` are not read by any code. Values are never shown here.
 
 ## AGENT_*
 
@@ -180,6 +180,7 @@ Every environment variable the code reads, whether it is documented, and where i
 | `UBERBOND_CONTINUITY_MANIFEST_DIGEST` |  | 1 | 0 | [`postgres-backup-restore-rehearsal.mjs`](../../../scripts/postgres-backup-restore-rehearsal.mjs) | Postgres, stores and migrations |
 | `UBERBOND_CONTROL_DIR` |  | 11 | 0 | [`compile-founder-outcome-mission.mjs`](../../../scripts/compile-founder-outcome-mission.mjs), [`founder-economic-mission-pulse.mjs`](../../../scripts/founder-economic-mission-pulse.mjs), [`sovereign-context-journal-compact.mjs`](../../../scripts/sovereign-context-journal-compact.mjs), [`sovereign-context-journal-migrate.mjs`](../../../scripts/sovereign-context-journal-migrate.mjs), … | Kilimanjaro and founder absence, Economic reliability and wealth engines, Brain, Total Brain and Master Memory |
 | `UBERBOND_CONTROL_PLANE_RECEIPT_PATH` |  | 1 | 0 | [`founder-ops-runtime-probe.mjs`](../../../scripts/founder-ops-runtime-probe.mjs) | Command center and founder console |
+| `UBERBOND_ENGINE_DIR` |  | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`phone-engine.mjs`](../../../scripts/phone-engine.mjs) | Phone engine |
 | `UBERBOND_EXPECTED_SOURCE_COMMIT` |  | 1 | 0 | [`sovereign-context-replication-bundle.mjs`](../../../scripts/sovereign-context-replication-bundle.mjs) | Brain, Total Brain and Master Memory |
 | `UBERBOND_FOUNDER_AUTHORIZATION_ROOT` |  | 2 | 0 | [`sovereign-context-authorize-suppression.mjs`](../../../scripts/sovereign-context-authorize-suppression.mjs), [`sovereign-context-suppress.mjs`](../../../scripts/sovereign-context-suppress.mjs) | Sovereign Cognitive Continuum, Brain, Total Brain and Master Memory |
 | `UBERBOND_FOUNDER_CONSOLE_HOST` |  | 1 | 0 | [`sovereign-founder-console-server.mjs`](../../../scripts/sovereign-founder-console-server.mjs) | Command center and founder console |

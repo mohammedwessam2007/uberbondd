@@ -87,7 +87,7 @@ const MAX_REDIRECTS = 5;
 const sameSite = (a, b) => a.hostname.replace(/^www\./, '') === b.hostname.replace(/^www\./, '');
 class ProbeRefusal extends Error { constructor(reason, detail) { super(reason); this.reason = reason; this.detail = detail; } }
 
-export async function probeInquiryPath({ website, business = null, maxPages = 5, witnessImpl = null, delayMs = 1200, fetchImpl = fetchPublicPinned, lookupImpl = dns.lookup, urlGuard = assertPublicUrl, now = () => new Date(), sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), signal = null, maxSiteMs = 90_000, maxRssBytes = 750_000_000 } = {}) {
+export async function probeInquiryPath({ website, business = null, maxPages = 5, witnessImpl = null, delayMs = 1200, fetchImpl = fetchPublicPinned, lookupImpl = dns.lookup, urlGuard = assertPublicUrl, now = () => new Date(), sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), signal = null, onPage = null, maxSiteMs = 90_000, maxRssBytes = 750_000_000 } = {}) {
   const startTime = Date.now();
   const siteSignal = boundedSignal(signal, maxSiteMs);
   const start = new URL(website);
@@ -148,6 +148,7 @@ export async function probeInquiryPath({ website, business = null, maxPages = 5,
       if (fetched.status === 429 || fetched.status === 503) { refusals.push({ url, reason: 'SITE_RATE_LIMITED_OR_UNAVAILABLE', detail: String(fetched.status) }); break; }
       const surface = extractInquirySurface({ url: fetched.finalUrl, html: fetched.body, fetchedAt: now().toISOString(), status: fetched.status });
       pages.push(surface);
+      onPage?.({ url: fetched.finalUrl, html: fetched.body });
       if (pages.length === 1) for (const link of inquiryLinks(fetched.body, fetched.finalUrl, maxPages)) if (!visited.has(link)) queue.push(link);
     } catch (error) {
       if (error instanceof ProbeRefusal) refusals.push({ url, reason: error.reason, detail: error.detail });

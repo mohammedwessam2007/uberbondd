@@ -133,16 +133,16 @@ Runs one discovery job and records it in the store, including failures.
 
 Builds Overpass (OpenStreetMap) queries from a bounding box and categories, parses elements into business records. **For:** Find businesses in an area from public map data.
 
-_176 lines · runs in the server or worker · tested by discovery.test.mjs_
+_177 lines · runs in the server or worker · tested by discovery.test.mjs_
 
 Finds businesses that have a website in OpenStreetMap, inside a small map box and a list of 13 business types. It returns company, website, city and the source record, and nothing about contacts.
 
-- `DISCOVERY_CATEGORIES` (line 4) is a table: clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real_estate.
-- `parseBbox(input, maxSpan)` (line 41): Parses bbox. _Reason codes and errors:_ Bounding box must contain south,west,north,east, Bounding box coordinates are outside valid latitude/longitude limits, Bounding box south/west values must be smaller than north/east values, Bounding box is too large. Maximum span is.
-- `normalizeCategories(input)` (line 51): Checks the list of business types against the 13 allowed ones (clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real estate). It throws on an unknown type or an empty list. _Reason codes and errors:_ Choose at least one discovery category, Unsupported discovery categories:. _Uses:_ uniq.
-- `buildOverpassQuery({ bbox, categories, timeoutSeconds, maxSpan })` (line 64): Writes the map query text. The box is limited to 5 degrees per side and the time limit is held between 5 and 60 seconds. _Uses:_ uniq.
-- `parseOverpassElements(elements, options)` (line 105): Turns map records into prospects. It drops records with no name or no web address, ignores non-web links such as tel:, and keeps one record for each domain. _Uses:_ normalizeDomain.
-- `discoverBusinesses(config, options, fetcher)` (line 143): Sends the query to the map service through the throttle, parses the answer, and cuts the list to the daily cap. It does not import anything. _Gives back:_ provider, attribution, query, bbox, categories, rawCount, prospects. _Uses:_ fetchOverpassWithPolicy.
+- `DISCOVERY_CATEGORIES` (line 4) is a table: clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real_estate, trades.
+- `parseBbox(input, maxSpan)` (line 42): Parses bbox. _Reason codes and errors:_ Bounding box must contain south,west,north,east, Bounding box coordinates are outside valid latitude/longitude limits, Bounding box south/west values must be smaller than north/east values, Bounding box is too large. Maximum span is.
+- `normalizeCategories(input)` (line 52): Checks the list of business types against the 13 allowed ones (clinic, dentist, medical, pharmacy, veterinary, hospital, hotel, restaurant, gym, beauty, lawyer, accountant, real estate). It throws on an unknown type or an empty list. _Reason codes and errors:_ Choose at least one discovery category, Unsupported discovery categories:. _Uses:_ uniq.
+- `buildOverpassQuery({ bbox, categories, timeoutSeconds, maxSpan })` (line 65): Writes the map query text. The box is limited to 5 degrees per side and the time limit is held between 5 and 60 seconds. _Uses:_ uniq.
+- `parseOverpassElements(elements, options)` (line 106): Turns map records into prospects. It drops records with no name or no web address, ignores non-web links such as tel:, and keeps one record for each domain. _Uses:_ normalizeDomain.
+- `discoverBusinesses(config, options, fetcher)` (line 144): Sends the query to the map service through the throttle, parses the answer, and cuts the list to the daily cap. It does not import anything. _Gives back:_ provider, attribution, query, bbox, categories, rawCount, prospects. _Uses:_ fetchOverpassWithPolicy.
 - Inner helpers: `number`, `escapeRegex`, `normalizeWebsite`, `firstTag`, `categoryFor`.
 
 ## [`src/dossier.mjs`](../../src/dossier.mjs)

@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**446 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**448 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -24,9 +24,9 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Outreach and distribution](#outreach-and-distribution) — 17
 - [Commerce, payments and economics](#commerce-payments-and-economics) — 18
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
-- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 89
+- [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 90
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 21
+- [Core and uncategorised](#core-and-uncategorised) — 22
 
 ## North Star and life systems
 
@@ -404,6 +404,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 ## Sovereign infrastructure and runtime
 
 - [`bootstrap-external-capabilities.mjs`](../../scripts/bootstrap-external-capabilities.mjs) — Host package bootstrap for external capabilities; refuses plans that grow credential-configuring or service-starting steps before spawning, using effect ledgers. · **Use:** capabilities:bootstrap installing approved host runtimes _(npm: `capabilities:bootstrap`, `capabilities:bootstrap:apply`)_
+- [`build-phone-engine.mjs`](../../scripts/build-phone-engine.mjs) — Packs the phone engine into one file that needs only Node. _(matched by name only; npm: `phone:build`)_
 - [`build-ubermind-knowledge-archives.py`](../../scripts/build-ubermind-knowledge-archives.py) — Python script building UberMind knowledge ZIP archives from tracked scoped source and canon assets, excluding env, credentials and logs. · **Use:** produce Grand Library ZIPs for ChatGPT Project upload
 - [`build-ubermind-library-index.py`](../../scripts/build-ubermind-library-index.py) — Python script generating a searchable index of the UberMind Grand Library archives with truth notes about 890 ideas and archive names. · **Use:** searchable companion index for ChatGPT Project sources
 - [`compute-sovereignty-doctor.mjs`](../../scripts/compute-sovereignty-doctor.mjs) — CLI normalizing compute offers and allocating sovereign compute from args. · **Use:** choose compute providers under sovereignty constraints _(npm: `compute:doctor`)_
@@ -516,6 +517,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`independent-inquiry-quality.mjs`](../../scripts/independent-inquiry-quality.mjs) — JavaScript: independent inquiry quality (scripts) _(matched by name only)_
 - [`materialize-inevitability-v9.py`](../../scripts/materialize-inevitability-v9.py) — Python materializer reconstructing the Inevitability Engine V9 source from base64 carrier, verifying manifest hashes. · **Use:** rebuild hash-locked V9 source from carrier
 - [`measure-inquiry-cohort.mjs`](../../scripts/measure-inquiry-cohort.mjs) — JavaScript: measure inquiry cohort (scripts) _(matched by name only)_
+- [`phone-engine.mjs`](../../scripts/phone-engine.mjs) — Runs the phone engine. On the phone this is one file: `node engine.mjs start`. _(matched by name only; npm: `phone:engine`)_
 - [`record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs) — Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. · **Use:** evidence of zero-spend Oracle host activation _(npm: `oracle:record-free-evidence`)_
 - [`sensorium-plan.mjs`](../../scripts/sensorium-plan.mjs) — CLI printing an always-on sensorium plan with per-source lane mode, concurrency and next action from the adaptive source ceiling governor. · **Use:** Shows how world-sensing lanes would be scheduled.
 - [`shared-brain.mjs`](../../scripts/shared-brain.mjs) — Commands for the shared brain. Run without words to see them. _(matched by name only; npm: `shared-brain`)_

@@ -6,6 +6,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 | Product | When | Next step for an assistant | Waiting on Mohamed |
 |---|---|---|---|
+| [Phone engine: finds buyers while the phone is in your pocket](#phone-engine-finds-buyers-while-the-phone-is-in-your-pocket) | now | `n4` Fix every wrong finding, and add a rule for each problem type that people marked real most often. | `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 publi… |
 | [Proof-first website defect reports](#proof-first-website-defect-reports) | now | `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep t… | `m4` Say yes to a read-only check of 40 public business sites, robots rules respected. |
 | [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a0` Decide one privacy rule. A test says that only one command, which needs you present, may… |
 | [NEU205 One: offline neurology tutor](#neu205-one-offline-neurology-tutor) | next | `n3` Run the Python and Java checks in one place and record what passes without private files. | `n2` Tell me your next neuro exam date. Under 8 weeks moves this to NOW. |
@@ -21,6 +22,27 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 | [Pocket-Ergo](#pocket-ergo) | later | nothing until his step | `p1` Run the 10-minute storage test in Termux and paste the numbers. |
 | [ToothLink](#toothlink) | later | nothing until his step | `t1` Print the full-size plan, place the real parts on it, and measure the charger column. |
 | ["Am I in Wave 25?" Arabic checker](#am-i-in-wave-25-arabic-checker) | idea, by 2027-02-01 | `w1` Re-read the official ZATCA Wave 25 page and store the rule, date and quote as a dated evidence file. | nothing |
+
+## Phone engine: finds buyers while the phone is in your pocket
+
+**Finished means:** One web agency pays for the weekly check of the websites it built.
+
+**Today:** The engine works with made-up websites and as one file on a computer. It has not run on your phone and has not read a real business website.
+
+- [x] `n1` Join the map search, the website checker and the builder's name in one engine that runs on a phone. Done 2026-12-26: tests/phone-engine.test.mjs.
+- [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
+- [ ] `n3` Leave it on for two days. Mark each problem Real or Not real, then say what the top line of the page says. **Mohamed, about 20 min.**
+- [ ] `n4` Fix every wrong finding, and add a rule for each problem type that people marked real most often.
+- [ ] `n5` Log in to Contra and confirm that a payout reaches your bank. **Mohamed, about 10 min.**
+- [ ] `n6` Check the email rules for a sender in Egypt and the country of each agency on the list.
+- [ ] `n7` Read and send the first message to each of the best 5 agencies yourself. **Mohamed, about 20 min.** Needs a yes for: your yes for each message.
+- [ ] `n8` After the first paid check, add the weekly check and the report with your name on it.
+
+**Stop rule:** Stop if fewer than 2 in 40 websites have a problem that you marked real.
+
+**Where the code is:** [`src/phone-engine.mjs`](../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../scripts/phone-engine.mjs), [`apps/phone-engine`](../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../tests/phone-engine.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
+
+Chapters: [phone-engine](phone-engine/README.md), [agency-leak](agency-leak/README.md), [inquiry-audit-product](inquiry-audit-product/README.md).
 
 ## Proof-first website defect reports
 

@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**153 hosts** in 1249 runtime files.
+**154 hosts** in 1251 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -50,9 +50,11 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `developers.openai.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | Opportunity factory, Event Horizon and World Brain, APEX campaigns |
 | `oauth2.googleapis.com` | 2 | 0 | [`gmail-inbound.mjs`](../../../src/gmail-inbound.mjs), [`gmail.mjs`](../../../src/gmail.mjs) | Inboxes, placement and reputation, Outreach (umbrella) |
 | `openai.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | Opportunity factory, Event Horizon and World Brain, Frontier intelligence runtime |
+| `overpass.private.coffee` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `platform.claude.com` | 2 | 0 | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | APEX campaigns, Frontier intelligence runtime |
 | `www.anthropic.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | Opportunity factory, Event Horizon and World Brain, APEX campaigns |
 | `www.googleapis.com` | 2 | 0 | [`gmail-inbound.mjs`](../../../src/gmail-inbound.mjs), [`gmail.mjs`](../../../src/gmail.mjs) | Inboxes, placement and reputation, Outreach (umbrella) |
+| `www.openstreetmap.org` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`discovery.mjs`](../../../src/discovery.mjs) | Phone engine, Prospecting and lead generation |
 | `6sense.com` | 1 | 0 | [`lead-generation-benchmark.mjs`](../../../src/lead-generation-benchmark.mjs) | Prospecting and lead generation |
 | `aclanthology.org` | 1 | 0 | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | APEX campaigns |
 | `ads.tiktok.com` | 1 | 0 | [`commercial-opportunity-catalog.mjs`](../../../src/commercial-opportunity-catalog.mjs) | Opportunity factory, Event Horizon and World Brain |
@@ -160,7 +162,6 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `www.npmjs.com` | 1 | 0 | [`public-research-adapter-mesh.mjs`](../../../src/public-research-adapter-mesh.mjs) | Gamechanger mesh and frontier sensing |
 | `www.nvidia.com` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `www.ocean.io` | 1 | 0 | [`lead-generation-benchmark.mjs`](../../../src/lead-generation-benchmark.mjs) | Prospecting and lead generation |
-| `www.openstreetmap.org` | 1 | 0 | [`discovery.mjs`](../../../src/discovery.mjs) | Prospecting and lead generation |
 | `www.oracle.com` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `www.payoneer.com` | 1 | 0 | [`money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |
 | `www.paypal.com` | 1 | 0 | [`money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |

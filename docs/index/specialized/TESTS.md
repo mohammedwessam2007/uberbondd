@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1176 source modules; 1121 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1451 test files**; 129 import no repository module directly.
+**1177 source modules; 1122 are imported directly by at least one test, 55 are not** (they may still be exercised indirectly). **1452 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -61,7 +61,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Inboxes, placement and reputation | 15 | 15 | 0 | 41 |
 | DNS, domains and fleet | 19 | 19 | 0 | 43 |
 | Outreach (umbrella) | 40 | 40 | 0 | 124 |
-| Prospecting and lead generation | 40 | 37 | 3 | 70 |
+| Prospecting and lead generation | 40 | 37 | 3 | 71 |
 | UberReach, UberOutbound and UberLaunch | 14 | 14 | 0 | 42 |
 | UberReply, replies and async closing | 12 | 12 | 0 | 32 |
 | Distribution OS and channels | 15 | 14 | 1 | 17 |
@@ -70,10 +70,11 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | First cash and first customer | 7 | 5 | 2 | 23 |
 | Offers, services and fulfilment | 13 | 13 | 0 | 30 |
 | Economic reliability and wealth engines | 30 | 29 | 1 | 44 |
-| Inquiry-path audits and verified defects | 15 | 12 | 3 | 34 |
+| Inquiry-path audits and verified defects | 15 | 12 | 3 | 35 |
 | Client engagements (first client, Contra project, supplier) | 1 | 1 | 0 | 4 |
 | Quant research lab | 5 | 5 | 0 | 4 |
 | Money hunts and hindcasts | 4 | 4 | 0 | 6 |
+| Phone engine | 1 | 1 | 0 | 0 |
 | Prometheus | 10 | 10 | 0 | 25 |
 | Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |

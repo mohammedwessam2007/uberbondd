@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1019 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1023 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -120,6 +120,7 @@ Alphabetical lookup: exported name → defining module (1019 entries). Use it to
 | `RECEIVABLE_OPERATIONS` | const | [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) | Revenue and payments (umbrella) |
 | `RECEIVABLE_PROVIDER_CAPABILITIES` | const | [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) | Revenue and payments (umbrella) |
 | `RECEIVABLES_POLICY_VERSION` | const | [`src/receivables-contract.mjs`](../../../src/receivables-contract.mjs) | Revenue and payments (umbrella) |
+| `RECHECK_AFTER_MS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `RECIPIENT_ADDRESS_CLASSIFIER_VERSION` | const | [`src/recipient-address-classifier.mjs`](../../../src/recipient-address-classifier.mjs) | Prospecting and lead generation |
 | `RECIPIENT_ELIGIBILITY_POLICY_VERSION` | const | [`src/uberoutbound-recipient-eligibility.mjs`](../../../src/uberoutbound-recipient-eligibility.mjs) | UberReach, UberOutbound and UberLaunch |
 | `RECIPIENT_ELIGIBILITY_SOURCES` | const | [`src/uberoutbound-recipient-eligibility.mjs`](../../../src/uberoutbound-recipient-eligibility.mjs) | UberReach, UberOutbound and UberLaunch |
@@ -290,6 +291,7 @@ Alphabetical lookup: exported name → defining module (1019 entries). Use it to
 | `renderMillionWormholeCandidate` | function | [`src/million-wormhole-universe.mjs`](../../../src/million-wormhole-universe.mjs) | Million-branch ideation and Wormhole |
 | `renderMorning` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `renderOmega42AgentTreeHtml` | function | [`src/ubermind-omega42-agent-tree-console.mjs`](../../../src/ubermind-omega42-agent-tree-console.mjs) | UberMind |
+| `renderPage` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `renderVault` | function | [`src/thought-ocean.mjs`](../../../src/thought-ocean.mjs) | UberMind Living and Noetic |
 | `repairInstruction` | function | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
 | `REPLACEMENT_KEY` | const | [`src/crown-replacement-authority.mjs`](../../../src/crown-replacement-authority.mjs) | Crown |
@@ -520,6 +522,7 @@ Alphabetical lookup: exported name → defining module (1019 entries). Use it to
 | `runReplay` | function | [`src/omnia-v9/integrations/replay.mjs`](../../../src/omnia-v9/integrations/replay.mjs) | OMNIA |
 | `runRevenueDecisionDesk` | function | [`src/revenue-decision-desk.mjs`](../../../src/revenue-decision-desk.mjs) | Economic reliability and wealth engines |
 | `runRevenueRealProspectCanary` | function | [`src/revenue-real-prospect-canary.mjs`](../../../src/revenue-real-prospect-canary.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `runRound` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `runSafeDatabaseHygiene` | function | [`src/database-hygiene-repository.mjs`](../../../src/database-hygiene-repository.mjs) | Postgres, stores and migrations |
 | `runSandboxVerification` | function | [`src/agent-sandbox-verifier.mjs`](../../../src/agent-sandbox-verifier.mjs) | Agent mesh and autonomy loop |
 | `runSandboxWorkerOperation` | function | [`.github/workflows/runtime/vercel-sandbox-worker.mjs`](../../../.github/workflows/runtime/vercel-sandbox-worker.mjs) | Self-maintainer, constitution and recursive governance |
@@ -793,6 +796,7 @@ Alphabetical lookup: exported name → defining module (1019 entries). Use it to
 | `SETTLED_STATES` | const | [`src/charge-reservations.mjs`](../../../src/charge-reservations.mjs) | Consent, authority, proof and effect ledgers |
 | `settleFindingsSale` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
 | `settleFrontierResidualCut` | function | [`src/frontier-residual-cut.mjs`](../../../src/frontier-residual-cut.mjs) | Semantic closure and execution-leaf kernel |
+| `setVerdict` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `SEVERITIES` | const | [`src/nullstar-failure-debt.mjs`](../../../src/nullstar-failure-debt.mjs) | NULLSTAR Omega |
 | `sha256` | function | [`src/omnia-v9/canonical.mjs`](../../../src/omnia-v9/canonical.mjs) | OMNIA |
 | `sha256` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |

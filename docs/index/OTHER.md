@@ -6,7 +6,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**680 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**682 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -16,7 +16,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [.nous](#-nous) — 16
 - [actors](#actors) — 24
 - [alter-ego](#alter-ego) — 6
-- [apps](#apps) — 119
+- [apps](#apps) — 121
 - [chess](#chess) — 97
 - [data](#data) — 9
 - [deploy](#deploy) — 6
@@ -257,6 +257,8 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`apps/phoenix-mcp/server.mjs`](../../apps/phoenix-mcp/server.mjs) — Standalone MCP server (stdio and bearer HTTP) wrapping phoenix-cos-operator with no shell forwarding or writes. · **Use:** serve PHOENIX tools to MCP clients
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
+- [`apps/phone-engine/README.md`](../../apps/phone-engine/README.md) — Phone engine _(matched by name only)_
+- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 37db3e4a345ad99752e5ec19e3bb4ce3 _(matched by name only)_
 
 ## chess
 

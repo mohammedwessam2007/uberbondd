@@ -26,7 +26,8 @@ export const DISCOVERY_CATEGORIES = Object.freeze({
   beauty: [{key: 'shop', values: ['beauty', 'hairdresser', 'cosmetics']}],
   lawyer: [{key: 'office', values: ['lawyer']}],
   accountant: [{key: 'office', values: ['accountant', 'tax_advisor']}],
-  real_estate: [{key: 'office', values: ['estate_agent']}]
+  real_estate: [{key: 'office', values: ['estate_agent']}],
+  trades: [{key: 'craft', values: ['plumber', 'hvac', 'roofer', 'electrician']}]
 });
 
 const WEBSITE_KEYS = ['contact:website', 'website', 'url', 'contact:url'];

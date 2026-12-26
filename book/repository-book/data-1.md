@@ -52,6 +52,7 @@ Everything that is not code, a test or a paper. [Back to the chapter](README.md)
 - [`config/finish-lines/money-line.json`](../../config/finish-lines/money-line.json): Proof-first website defect reports.
 - [`config/finish-lines/muse.json`](../../config/finish-lines/muse.json): Muse: the AI agent on your phone.
 - [`config/finish-lines/october-stack.json`](../../config/finish-lines/october-stack.json): October PHOENIX and UberWarm stack.
+- [`config/finish-lines/phone-engine.json`](../../config/finish-lines/phone-engine.json): Phone engine: finds buyers while the phone is in your pocket.
 - [`config/finish-lines/pocket-ergo.json`](../../config/finish-lines/pocket-ergo.json): Pocket-Ergo.
 - [`config/finish-lines/repo-health.json`](../../config/finish-lines/repo-health.json): A repository that stays organised.
 - [`config/finish-lines/shared-brain.json`](../../config/finish-lines/shared-brain.json): Shared brain: one memory for all assistants.

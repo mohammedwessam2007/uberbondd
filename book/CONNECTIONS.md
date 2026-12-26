@@ -4,13 +4,13 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-How the 88 programs depend on each other, how much of each is started by something, and when each was active. Measured from the import graph and dated filenames. [Contents](../BOOK.md).
+How the 89 programs depend on each other, how much of each is started by something, and when each was active. Measured from the import graph and dated filenames. [Contents](../BOOK.md).
 
 ## 1. The shape of the whole
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1176 source modules: 403 reachable from the server/worker, 224 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1177 source modules: 403 reachable from the server/worker, 225 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -45,7 +45,7 @@ flowchart LR
   F7 -->|34| F8
   F4 -->|33| F8
   F11 -->|28| F14
-  F11 -->|24| F10
+  F11 -->|25| F10
   F10 -->|24| F9
   F10 -->|23| F14
   F6 -->|21| F14
@@ -93,7 +93,7 @@ flowchart LR
 | [Cognition ledger and economics](cognition-ledger/README.md) | 11 | 38 |
 | [Agent mesh and autonomy loop](agent-mesh/README.md) | 11 | 32 |
 | [Brain, Total Brain and Master Memory](brain-memory/README.md) | 11 | 25 |
-| [DNS, domains and fleet](dns-domains/README.md) | 10 | 45 |
+| [Prospecting and lead generation](prospecting-leadgen/README.md) | 10 | 54 |
 
 ## 4. Wiring: built versus connected
 
@@ -109,10 +109,10 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Winnr](winnr/README.md) | 14 | 13 | 0 | 1 | 31 |
 | [Crown](crown/README.md) | 13 | 12 | 0 | 1 | 36 |
 | [Server core, shared utilities and test harness](core-platform/README.md) | 10 | 9 | 0 | 1 | 97 |
-| [Inquiry-path audits and verified defects](inquiry-audit-product/README.md) | 15 | 13 | 1 | 1 | 34 |
+| [Inquiry-path audits and verified defects](inquiry-audit-product/README.md) | 15 | 13 | 1 | 1 | 35 |
 | [First cash and first customer](first-cash/README.md) | 7 | 6 | 1 | 0 | 23 |
 | [Outreach (umbrella)](outreach/README.md) | 40 | 30 | 4 | 6 | 124 |
-| [Prospecting and lead generation](prospecting-leadgen/README.md) | 40 | 27 | 0 | 13 | 70 |
+| [Prospecting and lead generation](prospecting-leadgen/README.md) | 40 | 27 | 0 | 13 | 71 |
 | [UberReply, replies and async closing](reply-closing/README.md) | 12 | 8 | 1 | 3 | 32 |
 | [Revenue and payments (umbrella)](revenue-payments/README.md) | 26 | 17 | 0 | 9 | 65 |
 | [Infinite Opus and Frontier-Max](infinite-opus/README.md) | 31 | 20 | 2 | 9 | 85 |
@@ -174,6 +174,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [UberMind Living and Noetic](noetic-living/README.md) | 2 | 0 | 0 | 2 | 12 |
 | [Wessam Singularity](wessam-singularity/README.md) | 1 | 0 | 1 | 0 | 1 |
 | [Shared brain](shared-brain/README.md) | 1 | 0 | 1 | 0 | 0 |
+| [Phone engine](phone-engine/README.md) | 1 | 0 | 1 | 0 | 0 |
 | [UberWatt and energy-compute mesh](uberwatt/README.md) | 1 | 0 | 0 | 1 | 3 |
 
 ## 5. Timeline: when each project was active

@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (893 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (895 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -22,6 +22,7 @@ Alphabetical lookup: exported name → defining module (893 entries). Use it to 
 | `datasetAsset` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
 | `DEAL_STAGES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |
 | `dealFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `decide` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `decideAdaptiveExpansion` | function | [`src/frontier-quality-market-compiler.mjs`](../../../src/frontier-quality-market-compiler.mjs) | Infinite Opus and Frontier-Max |
 | `decideAuditRateLimit` | function | [`lite/lib/rate-limit.mjs`](../../../lite/lib/rate-limit.mjs) | Cash Engine Lite |
 | `decideLeadRateLimit` | function | [`lite/lib/rate-limit.mjs`](../../../lite/lib/rate-limit.mjs) | Cash Engine Lite |
@@ -61,6 +62,7 @@ Alphabetical lookup: exported name → defining module (893 entries). Use it to 
 | `deduplicateLeadCorpus` | function | [`src/uberbond-native-lead-ops.mjs`](../../../src/uberbond-native-lead-ops.mjs) | Prospecting and lead generation |
 | `DEFAULT_AREA` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
 | `DEFAULT_CONDITIONAL_AGENTS` | re-export | [`src/ubermind-conditional-agent-optimizer.mjs`](../../../src/ubermind-conditional-agent-optimizer.mjs) | UberMind |
+| `DEFAULT_CONFIG` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `DEFAULT_ECONOMICS` | const | [`src/global-route-tournament.mjs`](../../../src/global-route-tournament.mjs) | Global green lane and free routing |
 | `DEFAULT_EQUIVALENCE_SOURCES` | const | [`src/achieved-opus-equivalence-island.mjs`](../../../src/achieved-opus-equivalence-island.mjs) | Infinite Opus and Frontier-Max |
 | `DEFAULT_FIRST_CASH_PAYMENT_LINK` | const | [`src/first-cash-canary-packet-core.mjs`](../../../src/first-cash-canary-packet-core.mjs) | First cash and first customer |

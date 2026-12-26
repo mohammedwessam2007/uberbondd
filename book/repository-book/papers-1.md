@@ -53,6 +53,7 @@ Standing documents first, then dated ones, newest first. A dated paper describes
 - [`config/book-notes/outreach.txt`](../../config/book-notes/outreach.txt): Hand-written sentences for the book chapter outreach: what each file and function does. The code pages are built from it.
 - [`config/book-notes/personal-civilization.txt`](../../config/book-notes/personal-civilization.txt): Hand-written sentences for the book chapter personal-civilization: what each file and function does. The code pages are built from it.
 - [`config/book-notes/phoenix.txt`](../../config/book-notes/phoenix.txt): Hand-written sentences for the book chapter phoenix: what each file and function does. The code pages are built from it.
+- [`config/book-notes/phone-engine.txt`](../../config/book-notes/phone-engine.txt): Hand-written sentences for the book chapter phone-engine: what each file and function does. The code pages are built from it.
 - [`config/book-notes/platform-deploy.txt`](../../config/book-notes/platform-deploy.txt): Hand-written sentences for the book chapter platform-deploy: what each file and function does. The code pages are built from it.
 - [`config/book-notes/pocket-ergo.txt`](../../config/book-notes/pocket-ergo.txt): Hand-written sentences for the book chapter pocket-ergo: what each file and function does. The code pages are built from it.
 - [`config/book-notes/prometheus.txt`](../../config/book-notes/prometheus.txt): Hand-written sentences for the book chapter prometheus: what each file and function does. The code pages are built from it.

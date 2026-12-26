@@ -57,16 +57,20 @@ Make the findings right before anything else. The steps are below.
 
 **Where the code is:** [`src/pipeline.mjs`](../../src/pipeline.mjs), [`src/verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs), [`src/contra-payment-step.mjs`](../../src/contra-payment-step.mjs), [`actors/verified-inquiry-defects`](../../actors/verified-inquiry-defects), [`scripts/agency-leak-scan.mjs`](../../scripts/agency-leak-scan.mjs). **Evidence:** [`BUILD_PLAN.md`](../../docs/audits/2026-12-02-full-history-audit/money-sweep/BUILD_PLAN.md), [`MONETIZATION_SINGULARITY_2026-11-15.md`](../../docs/monetization/MONETIZATION_SINGULARITY_2026-11-15.md), [`pipeline-verified-defect-e2e.test.mjs`](../../tests/pipeline-verified-defect-e2e.test.mjs), [`deep.md`](../outreach/deep.md), [`deep.md`](../revenue-payments/deep.md), [`deep.md`](../reply-closing/deep.md), [`HOW-IT-RUNS.md`](../HOW-IT-RUNS.md), [`deep.md`](../dns-domains/deep.md), [`deep.md`](../ubermail-uberdoso/deep.md). **Check:** `node --test tests/pipeline-verified-defect-e2e.test.mjs`.
 
+## Part of what is left to ship
+
+- **Phone engine: finds buyers while the phone is in your pocket** needs this chapter. Steps: [phone-engine](../phone-engine/README.md).
+
 ## What is in this chapter
 
-58 files: 27 code, 14 tests, 4 papers, 12 settings and data, 1 frozen history. Of 15 modules, 13 run in the server or worker, 2 run from a command and 0 are not started by anything yet.
+59 files: 27 code, 15 tests, 4 papers, 12 settings and data, 1 frozen history. Of 15 modules, 13 run in the server or worker, 2 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.9k |
 | [code-1.md](code-1.md) | every function explained: artifacts.mjs … verified-inquiry-report.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: independent-inquiry-html.py … verified-inquiry-unit-economics.mjs | 1.4k |
-| [tests-1.md](tests-1.md) | what the tests promise | 2.3k |
+| [tests-1.md](tests-1.md) | what the tests promise | 2.5k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
@@ -76,7 +80,7 @@ Of 99 functions and constants, 99 are explained in words.
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Money hunts and hindcasts](../money-hunts/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Postgres, stores and migrations](../data-stores/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue and payments (umbrella)](../revenue-payments/README.md).
-- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md), [Distribution OS and channels](../distribution-os/README.md), [Cash Engine Lite](../lite-cash-engine/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Capability Genome](../capability-genome/README.md), [Command center and founder console](../command-center/README.md).
+- **Used by:** [Outreach (umbrella)](../outreach/README.md), [Server core, shared utilities and test harness](../core-platform/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md), [Phone engine](../phone-engine/README.md), [Distribution OS and channels](../distribution-os/README.md), [Cash Engine Lite](../lite-cash-engine/README.md), [Offers, services and fulfilment](../offers-fulfilment/README.md), [Capability Genome](../capability-genome/README.md).
 
 ## Handles
 

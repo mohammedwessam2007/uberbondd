@@ -525,6 +525,14 @@
   },
   {
    "family": "11. Revenue and commerce",
+   "id": "phone-engine",
+   "title": "Phone engine",
+   "description": "A distribution engine for the phone: finds businesses on a free map, checks their websites twice, groups problems by the company that built the site, and waits for the owner's tap. Sends nothing.",
+   "path": "phone-engine",
+   "mentions": "phone[- ]engine"
+  },
+  {
+   "family": "11. Revenue and commerce",
    "id": "agency-leak",
    "title": "Agency Revenue Leak scanner",
    "description": "Scans marketing agencies' clients for broken contact paths, proves each defect twice, and drafts one message per agency for approval.",

@@ -8,7 +8,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**257 commands** in 51 groups.
+**259 commands** in 52 groups.
 
 ## (single-word commands)
 
@@ -363,6 +363,13 @@ Each `npm run` command, the file it executes, what that file does and the projec
 |---|---|---|---|
 | `npm run phoenix:mcp:test` | `npm --prefix apps/phoenix-mcp test` | npm --prefix apps/phoenix-mcp test |  |
 | `npm run phoenix:mcp:stdio` | `node apps/phoenix-mcp/server.mjs --stdio` | node apps/phoenix-mcp/server.mjs --stdio |  |
+
+## phone
+
+| Command | Runs | What it does | Project |
+|---|---|---|---|
+| `npm run phone:engine` | [`scripts/phone-engine.mjs`](../../../scripts/phone-engine.mjs) | Runs the phone engine. On the phone this is one file: `node engine.mjs start`. | Phone engine |
+| `npm run phone:build` | [`scripts/build-phone-engine.mjs`](../../../scripts/build-phone-engine.mjs) | Packs the phone engine into one file that needs only Node. | Phone engine |
 
 ## probes
 

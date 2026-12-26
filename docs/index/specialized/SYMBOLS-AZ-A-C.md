@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2111 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2118 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -253,15 +253,18 @@ Alphabetical lookup: exported name → defining module (2111 entries). Use it to
 | `ARCHITECTURE_MUTATION_AXES` | const | [`src/reasoning-architecture-lab.mjs`](../../../src/reasoning-architecture-lab.mjs) | Reasoning architecture and evaluation |
 | `archiveSyntheticWorldDiversity` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `areaOfWork` | function | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
+| `AREAS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `AREAS` | const | [`src/ubermind-cortex-atlas.mjs`](../../../src/ubermind-cortex-atlas.mjs) | UberMind |
 | `ARTICLE_DISCIPLINES` | const | [`src/sovereign-institutional-harness.mjs`](../../../src/sovereign-institutional-harness.mjs) | Sovereign self-host stack |
 | `ARTIFACT_STORAGE_POLICY_VERSION` | const | [`src/artifact-storage-contract.mjs`](../../../src/artifact-storage-contract.mjs) | Postgres, stores and migrations |
+| `askFreeMap` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `asLoader` | function | [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
 | `assertCedarModule` | function | [`src/omnia-v9/cedar-adapter.mjs`](../../../src/omnia-v9/cedar-adapter.mjs) | OMNIA |
 | `assertCognitionPerimeterAdmission` | function | [`src/cognition-transport-guard.mjs`](../../../src/cognition-transport-guard.mjs) | Cognition ledger and economics |
 | `assertNoAccountFarming` | function | [`src/ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `assertNotReservedOutsideSimulation` | function | [`src/reserved-domains.mjs`](../../../src/reserved-domains.mjs) | DNS, domains and fleet |
 | `assertObservedProof` | function | [`src/content-addressed-proof-dag.mjs`](../../../src/content-addressed-proof-dag.mjs) | Consent, authority, proof and effect ledgers |
+| `assertPrivateFolder` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `assertProspectNotHalted` | function | [`src/reply-radar.mjs`](../../../src/reply-radar.mjs) | UberReply, replies and async closing |
 | `assertProvenancedEdge` | function | [`src/personal-civilization-model-graph.mjs`](../../../src/personal-civilization-model-graph.mjs) | Personal Civilization Engine |
 | `assertPublicUrl` | function | [`lite/lib/security.mjs`](../../../lite/lib/security.mjs) | Cash Engine Lite |
@@ -506,6 +509,8 @@ Alphabetical lookup: exported name → defining module (2111 entries). Use it to
 | `buildEncryptedSmtpAccount` | function | [`src/uberfleet.mjs`](../../../src/uberfleet.mjs) | DNS, domains and fleet |
 | `buildEnrichmentPlan` | function | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
 | `buildEpistemicTopography` | function | [`src/genesis-sensing-cognition.mjs`](../../../src/genesis-sensing-cognition.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `builderCredit` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
+| `builderMessage` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `buildEvidenceLeadSearch` | function | [`src/outreach-operator.mjs`](../../../src/outreach-operator.mjs) | Outreach (umbrella) |
 | `buildEvidenceSupplyPlan` | function | [`src/outreach-operator.mjs`](../../../src/outreach-operator.mjs) | Outreach (umbrella) |
 | `buildExactAnchors` | function | [`src/certified-frontier-residual.mjs`](../../../src/certified-frontier-residual.mjs) | Crown |
@@ -1868,6 +1873,8 @@ Alphabetical lookup: exported name → defining module (2111 entries). Use it to
 | `COUNT_CLASSES` | const | [`src/memory-truth-boundary.mjs`](../../../src/memory-truth-boundary.mjs) | Brain, Total Brain and Master Memory |
 | `countActiveOutboundReservations` | function | [`src/send-safety.mjs`](../../../src/send-safety.mjs) | Outreach (umbrella) |
 | `countActiveRequests` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
+| `COUNTED_CODES` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
+| `countedFindings` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `COUNTEREXAMPLE_VERDICTS` | const | [`src/life-compression-engine.mjs`](../../../src/life-compression-engine.mjs) | Personal Civilization Engine |
 | `counterfactualAutopsy` | function | [`src/revenue-reliability.mjs`](../../../src/revenue-reliability.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `countRecentLeadsByRequester` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |

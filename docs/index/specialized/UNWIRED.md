@@ -8,7 +8,7 @@ Source modules that no running entry point statically imports, grouped by projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**549 modules** are not statically imported by the server, worker, any API route or any npm command; **224** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**549 modules** are not statically imported by the server, worker, any API route or any npm command; **225** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 

@@ -1,0 +1,74 @@
+{
+ "id": "phone-engine",
+ "title": "Phone engine: finds buyers while the phone is in your pocket",
+ "rank": 1,
+ "state": "now",
+ "finish": "One web agency pays for the weekly check of the websites it built.",
+ "today": "The engine works with made-up websites and as one file on a computer. It has not run on your phone and has not read a real business website.",
+ "evidence": [
+  "tests/phone-engine.test.mjs"
+ ],
+ "kill": "Stop if fewer than 2 in 40 websites have a problem that you marked real.",
+ "programs": [
+  "phone-engine",
+  "agency-leak",
+  "inquiry-audit-product"
+ ],
+ "home": [
+  "src/phone-engine.mjs",
+  "scripts/phone-engine.mjs",
+  "apps/phone-engine"
+ ],
+ "check": "tests/phone-engine.test.mjs",
+ "steps": [
+  {
+   "id": "n1",
+   "do": "Join the map search, the website checker and the builder's name in one engine that runs on a phone.",
+   "who": "agent",
+   "done": {
+    "on": "2026-12-26",
+    "proof": "tests/phone-engine.test.mjs"
+   }
+  },
+  {
+   "id": "n2",
+   "do": "Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day. The guide is apps/phone-engine/README.md.",
+   "who": "you",
+   "min": 15
+  },
+  {
+   "id": "n3",
+   "do": "Leave it on for two days. Mark each problem Real or Not real, then say what the top line of the page says.",
+   "who": "you",
+   "min": 20
+  },
+  {
+   "id": "n4",
+   "do": "Fix every wrong finding, and add a rule for each problem type that people marked real most often.",
+   "who": "agent"
+  },
+  {
+   "id": "n5",
+   "do": "Log in to Contra and confirm that a payout reaches your bank.",
+   "who": "you",
+   "min": 10
+  },
+  {
+   "id": "n6",
+   "do": "Check the email rules for a sender in Egypt and the country of each agency on the list.",
+   "who": "agent"
+  },
+  {
+   "id": "n7",
+   "do": "Read and send the first message to each of the best 5 agencies yourself.",
+   "who": "you",
+   "min": 20,
+   "needs": "your yes for each message"
+  },
+  {
+   "id": "n8",
+   "do": "After the first paid check, add the weekly check and the report with your name on it.",
+   "who": "agent"
+  }
+ ]
+}

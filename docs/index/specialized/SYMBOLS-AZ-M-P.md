@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (978 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (983 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -523,6 +523,7 @@ Alphabetical lookup: exported name → defining module (978 entries). Use it to 
 | `openAICompatibleDirectCrownCompletion` | function | [`open router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs`](../../../open%20router/44_TYPINGMIND_GATEWAY_KERNEL_2026-09-30.mjs) | Infinite Opus and Frontier-Max |
 | `openAICompatibleDirectCrownCompletion` | function | [`src/infinite-opus-typingmind-gateway.mjs`](../../../src/infinite-opus-typingmind-gateway.mjs) | Infinite Opus and Frontier-Max |
 | `openCrownCheckpoint` | function | [`src/crown-sealed-checkpoint.mjs`](../../../src/crown-sealed-checkpoint.mjs) | Crown |
+| `openEngine` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `openImapCredential` | function | [`src/uberimap.mjs`](../../../src/uberimap.mjs) | Inboxes, placement and reputation |
 | `openInboundTokens` | function | [`src/gmail-inbound.mjs`](../../../src/gmail-inbound.mjs) | Inboxes, placement and reputation |
 | `OPENROUTER_AGENT_EXECUTOR_VERSION` | const | [`src/openrouter-agent-executor.mjs`](../../../src/openrouter-agent-executor.mjs) | OpenRouter and Open Model Universe |
@@ -608,6 +609,7 @@ Alphabetical lookup: exported name → defining module (978 entries). Use it to 
 | `OVERNIGHT_UPGRADE_RECEIPT_VERSION` | const | [`src/overnight/control/overnight-upgrade-manifest.mjs`](../../../src/overnight/control/overnight-upgrade-manifest.mjs) | Night Shift, Nightfall and overnight lanes |
 | `OVERNIGHT_UPGRADE_TASK_COMPILER_POLICY_VERSION` | const | [`src/overnight/control/upgrade-task-compiler.mjs`](../../../src/overnight/control/upgrade-task-compiler.mjs) | Night Shift, Nightfall and overnight lanes |
 | `OVERPASS_THROTTLE_POLICY_VERSION` | const | [`src/overpass-throttle.mjs`](../../../src/overpass-throttle.mjs) | Prospecting and lead generation |
+| `overview` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `OWNED_OUTREACH_DOMAINS` | const | [`src/outreach-domain-fleet.mjs`](../../../src/outreach-domain-fleet.mjs) | DNS, domains and fleet |
 | `OWNED_ROOT_DOMAINS` | const | [`src/domain-purpose-plan.mjs`](../../../src/domain-purpose-plan.mjs) | DNS, domains and fleet |
 | `OWNED_TARGET_SECURITY_VERIFIER_VERSION` | const | [`src/owned-target-security-verifier.mjs`](../../../src/owned-target-security-verifier.mjs) | Skills, plugins and Task Observer |
@@ -623,6 +625,7 @@ Alphabetical lookup: exported name → defining module (978 entries). Use it to 
 | `PACKET_SCHEMA_VERSION` | const | [`src/opportunity-factory.mjs`](../../../src/opportunity-factory.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `PACKET_STATUSES` | const | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `PAGE_AUDIT_TYPE` | const | [`src/operator-escalation-transport.mjs`](../../../src/operator-escalation-transport.mjs) | Kilimanjaro and founder absence |
+| `pageHandler` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `PAID_REVENUE_OFFER_IDS` | const | [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs) | Inquiry-path audits and verified defects |
 | `paperSummary` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
 | `PARAMETERIZED_MULTIPLICITY_DEPTH_V10_VERSION` | const | [`src/parameterized-multiplicity-depth-v10.mjs`](../../../src/parameterized-multiplicity-depth-v10.mjs) | Omega private-evidence lab and canaries |
@@ -754,6 +757,7 @@ Alphabetical lookup: exported name → defining module (978 entries). Use it to 
 | `PHOENIX_RUNTIME_DOCTOR_VERSION` | const | [`src/phoenix-runtime-doctor.mjs`](../../../src/phoenix-runtime-doctor.mjs) | PHOENIX |
 | `PHOENIX_SNAPSHOT_CANONICAL_SHA256` | const | [`src/phoenix-ten-wave-intake.mjs`](../../../src/phoenix-ten-wave-intake.mjs) | PHOENIX |
 | `PHOENIX_VAULT_VERSION` | const | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
+| `PHONE_ENGINE_VERSION` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `phonesInText` | function | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
 | `pickModel` | function | [`src/alter-ego/model.mjs`](../../../src/alter-ego/model.mjs) | Alter Ego (your Jarvis) |
 | `Pipeline` | class | [`src/pipeline.mjs`](../../../src/pipeline.mjs) | Outreach (umbrella) |
@@ -761,6 +765,7 @@ Alphabetical lookup: exported name → defining module (978 entries). Use it to 
 | `placedItems` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `PLACEHOLDER_UEIS` | const | [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs) | Money hunts and hindcasts |
 | `PLACEMENT_STATES` | const | [`src/uberplacement.mjs`](../../../src/uberplacement.mjs) | Inboxes, placement and reputation |
+| `plainProblem` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `planBookingRetry` | function | [`src/booking-calendar-contract.mjs`](../../../src/booking-calendar-contract.mjs) | Offers, services and fulfilment |
 | `planBrowserRetry` | function | [`src/browser-action-contract.mjs`](../../../src/browser-action-contract.mjs) | Distribution OS and channels |
 | `planBudgetedEnrichmentWaterfall` | function | [`src/overnight/intent/budgeted-enrichment-waterfall.mjs`](../../../src/overnight/intent/budgeted-enrichment-waterfall.mjs) | Night Shift, Nightfall and overnight lanes |

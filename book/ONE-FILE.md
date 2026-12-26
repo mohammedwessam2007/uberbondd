@@ -1721,6 +1721,35 @@ Both predictions failed on old data and were stopped. The email verifier code wo
 
 Nothing here. The surviving idea is the proven defect report.
 
+## Phone engine
+
+A distribution engine that runs on the phone. It finds web agencies whose clients have broken contact forms or call buttons, and gives you the proof.
+
+**State:** finish it. The code works on made-up websites. It has never run on the phone.
+
+### The idea
+
+Cold email is not an advantage any more, because everyone has the same robots. A checked fact about somebody's own work is. One web agency stands behind many websites, so the engine looks for problems and groups them by the company that built the sites. You bring one company something that matters to many of its clients.
+
+### How it works
+
+Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself.
+
+It reuses the map search, the website checker and the rules of the agency scan. It needs no server, no account, no paid model and no money.
+
+    npm run phone:engine -- start
+    npm run phone:build
+
+The guide for the phone is `apps/phone-engine/README.md`.
+
+### What is true today
+
+Tested with made-up websites, and as one file started alone on a computer, where it used about 60 MB of memory. Not tested: a real phone, a real business website, and whether agencies care.
+
+### What is left
+
+Install it, let it run for two days and judge what it finds. The steps are in What is left to ship.
+
 ## Agency Revenue Leak scanner
 
 Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.

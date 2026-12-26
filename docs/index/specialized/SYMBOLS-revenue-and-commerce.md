@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (648 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (666 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -921,7 +921,7 @@ Bridges inquiry coherence findings to self-verifying sellable findings with clai
 - **Functions (5):** `claimKeyOf(finding)` · `canonicalSiteKey(website)` · `sellableFindingsFromProbe(receipt)` · `inquiryReprobeVerifier({ probe })` · `runVerifiedDefectsSale({ buyerId, websites, probe, verifyProbe = probe…)`
 - **Constants and re-exports (1):** `INQUIRY_FINDINGS_VERSION`
 - **Imports (1):** [`self-verifying-findings`](../../../src/self-verifying-findings.mjs)
-- **Imported by (4):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`verified-defect-evidence`](../../../src/verified-defect-evidence.mjs)
+- **Imported by (5):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`verified-defect-evidence`](../../../src/verified-defect-evidence.mjs)
 - **Tests (2):** [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs)
@@ -931,7 +931,7 @@ Analyzes fetched HTML for contradictions between header phones, tel links, JSON-
 - **Functions (11):** `decodeEntities(value)` · `visibleText(html)` · `normalizeTelHref(href)` · `phonesInText(text)` · `diagnoseJsonLd(body, error)` · `schemaDeclaresAlwaysOpen(entities)` · `extractInquirySurface({ url, html, fetchedAt = null, status = null } …)` · `nearMissTypo(a, b)` · `analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne…)` · `compileCoherenceSnapshot({ analysis, observedAt, preparedFor = null } = …)` · `formatNanp(key)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_COHERENCE_VERSION` · `FINDING_CLASSES`
 - **Imports (1):** [`effect-ledgers`](../../../src/effect-ledgers.mjs)
-- **Imported by (6):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`declared-number-reconciliation`](../../../src/declared-number-reconciliation.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs)
+- **Imported by (7):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`inquiry-path-check-sample`](../../../scripts/inquiry-path-check-sample.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`declared-number-reconciliation`](../../../src/declared-number-reconciliation.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`phone-engine`](../../../src/phone-engine.mjs)
 - **Tests (4):** [`declared-number-reconciliation`](../../../tests/declared-number-reconciliation.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs), [`self-verifying-findings`](../../../tests/self-verifying-findings.test.mjs), [`verified-defects-billing`](../../../tests/verified-defects-billing.test.mjs)
 
 ### [`src/inquiry-path-probe.mjs`](../../../src/inquiry-path-probe.mjs)
@@ -941,8 +941,8 @@ Read-only public fetcher: GET only, robots.txt honored, public-address guard, sa
 - **Functions (3):** `robotsDisallows(robotsText, path)` · `inquiryLinks(html, baseUrl, limit)` · `probeInquiryPath({ website, business = null, maxPages = 5, witne…)`
 - **Constants and re-exports (2):** `INQUIRY_PATH_PROBE_VERSION` · `PROBE_USER_AGENT`
 - **Imports (4):** [`security`](../../../src/security.mjs), [`inquiry-probe-budget`](../../../src/inquiry-probe-budget.mjs), [`inquiry-public-http`](../../../src/inquiry-public-http.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs)
-- **Imported by (8):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`measure-inquiry-cohort`](../../../scripts/measure-inquiry-cohort.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`pipeline`](../../../src/pipeline.mjs)
-- **Tests (2):** [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs)
+- **Imported by (9):** [`agency-leak-scan`](../../../scripts/agency-leak-scan.mjs), [`benchmark-verified-inquiry-delivery`](../../../scripts/benchmark-verified-inquiry-delivery.mjs), [`inquiry-path-check`](../../../scripts/inquiry-path-check.mjs), [`inquiry-path-probe`](../../../scripts/inquiry-path-probe.mjs), [`measure-inquiry-cohort`](../../../scripts/measure-inquiry-cohort.mjs), [`verified-defects-rehearsal`](../../../scripts/verified-defects-rehearsal.mjs), [`inquiry-path-runtime-witness`](../../../src/inquiry-path-runtime-witness.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`pipeline`](../../../src/pipeline.mjs)
+- **Tests (3):** [`commercialization-runtime-report`](../../../tests/commercialization-runtime-report.test.mjs), [`inquiry-path-coherence`](../../../tests/inquiry-path-coherence.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
 ### [`src/inquiry-path-runtime-witness.mjs`](../../../src/inquiry-path-runtime-witness.mjs)
 
@@ -1274,4 +1274,14 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Constants and re-exports (2):** `PRE_2024_THRESHOLD_USD` · `PLACEHOLDER_UEIS`
 - **Imported by (3):** [`auditor-change-hindcast`](../../../scripts/auditor-change-hindcast.mjs), [`single-audit-hindcast`](../../../scripts/single-audit-hindcast.mjs), [`auditor-change-hindcast`](../../../src/auditor-change-hindcast.mjs)
 - **Tests (1):** [`single-audit-hindcast`](../../../tests/single-audit-hindcast.test.mjs)
+
+## Phone engine
+
+### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
+
+- **Functions (13):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `renderPage(engine, token, now = Date.now()` · `pageHandler(engine, { token, port })` · `plainProblem(code)` · `countedFindings(receipt)`
+- **Constants and re-exports (5):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
+- **Imports (4):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs)
+- **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
+- **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
 

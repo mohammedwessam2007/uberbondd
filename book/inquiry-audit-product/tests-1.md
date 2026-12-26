@@ -109,6 +109,20 @@ Fixtures for overnight journey tests: authorization, zero-effect receipts, step 
 - the journey module contains no browser or provider invocation surface
 - the public status vocabulary remains finite and explicit
 
+## [`tests/phone-engine.test.mjs`](../../tests/phone-engine.test.mjs) (11)
+
+- the whole path: map, check, second check, tap, message
+- a problem that is gone at the second check is dropped
+- a button that dials another number than it shows is never counted
+- the map gets one question a day, also after a failure or a restart
+- the limits per round and per day hold
+- no internet changes nothing, also when it stops in the middle
+- the builder is read only from a real credit
+- the stop rule
+- results cannot be saved inside a git repository
+- the page escapes website text and refuses other senders
+- the single file for the phone is built from the current code and starts alone
+
 ## [`tests/revenue-offers.test.mjs`](../../tests/revenue-offers.test.mjs) (2)
 
 - the revenue catalog preserves one lead generator and four paid offers

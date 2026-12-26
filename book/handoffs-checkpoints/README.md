@@ -28,7 +28,7 @@ Make the current handoff short and refresh it whenever a finish step is marked d
 
 ## What is in this chapter
 
-34 files: 1 code, 26 papers, 5 settings and data, 2 frozen history.
+35 files: 1 code, 27 papers, 5 settings and data, 2 frozen history.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|

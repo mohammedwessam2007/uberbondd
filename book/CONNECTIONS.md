@@ -197,7 +197,7 @@ Count of dated files per month (dates come from filenames). Blank means no dated
 | [Prospecting and lead generation](prospecting-leadgen/README.md) |  | 10 | 4 | 19 |  |  |
 | [Agent mesh and autonomy loop](agent-mesh/README.md) |  | 6 | 2 | 3 | 1 |  |
 | [Consent, authority, proof and effect ledgers](authority-evidence/README.md) |  | 1 | 1 | 16 |  |  |
-| [Handoffs and checkpoints](handoffs-checkpoints/README.md) |  | 8 | 40 | 19 | 1 |  |
+| [Handoffs and checkpoints](handoffs-checkpoints/README.md) |  | 8 | 40 | 19 | 1 | 1 |
 | [OMNIA](omnia/README.md) |  | 1 |  |  |  |  |
 | [Opportunity factory, Event Horizon and World Brain](opportunity-factory/README.md) |  | 10 |  |  |  |  |
 | [Relays (ChatGPT, Claude, cloud, GitHub)](relay/README.md) |  | 5 |  | 1 |  |  |
@@ -211,7 +211,7 @@ Count of dated files per month (dates come from filenames). Blank means no dated
 | [Revenue and payments (umbrella)](revenue-payments/README.md) |  | 4 | 16 | 12 |  |  |
 | [Skills, plugins and Task Observer](skills-plugins/README.md) |  | 4 | 2 | 1 |  |  |
 | [AI employees and Avengers](ai-employees/README.md) |  | 1 | 4 |  |  |  |
-| [Claude, ChatGPT and assistant integrations](assistant-integrations/README.md) |  | 4 | 5 | 10 | 2 |  |
+| [Claude, ChatGPT and assistant integrations](assistant-integrations/README.md) |  | 4 | 5 | 10 | 2 | 1 |
 | [Brain, Total Brain and Master Memory](brain-memory/README.md) |  | 2 | 8 | 4 |  |  |
 | [Cash Engine Lite](lite-cash-engine/README.md) |  | 1 |  |  |  |  |
 | [Platform deployment and providers](platform-deploy/README.md) |  | 1 | 11 | 14 |  |  |

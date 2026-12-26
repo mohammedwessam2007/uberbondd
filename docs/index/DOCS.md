@@ -6,7 +6,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**834 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**835 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -21,7 +21,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [evidence](#evidence) — 2
 - [experiments](#experiments) — 1
 - [forensics](#forensics) — 75
-- [handoffs](#handoffs) — 56
+- [handoffs](#handoffs) — 57
 - [history](#history) — 38
 - [lead-generation](#lead-generation) — 4
 - [machiavelli](#machiavelli) — 3
@@ -360,6 +360,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 **Frontier cognition and model routing**
 
+- [`CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt`](../handoffs/CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt) — 2026-12-26 · UBERBOND HANDOFF, written 26 December 2026 (UTC), for a new Claude account _(matched by name only)_
 - [`CLAUDE_OMEGA_CLOSURE_2026-09-03.md`](../handoffs/CLAUDE_OMEGA_CLOSURE_2026-09-03.md) — 2026-09-03 · Handoff of the Claude Omega closure session on the Ragnarok closure branch, with main SHA at reconciliation. · **Use:** Resume or audit the Omega closure work.
 - [`CLAUDE_RAGNAROK_NIGHTFALL_2026-09-02.md`](../handoffs/CLAUDE_RAGNAROK_NIGHTFALL_2026-09-02.md) — 2026-09-02 · Dawn handoff of the Claude Ragnarok Nightfall session on 2026-09-02 with base commit and branch. · **Use:** Resume or audit Ragnarok Nightfall work.
 - [`UBERMIND_33333X_REALITY_GATE_2026-10-08.md`](../handoffs/UBERMIND_33333X_REALITY_GATE_2026-10-08.md) — 2026-10-08 · Reality gate for the 33,333x cost target noting an arithmetic fixture was never the empirical milestone. · **Use:** Honest status of the 33,333x cost-quality goal.

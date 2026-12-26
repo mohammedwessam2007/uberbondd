@@ -1,0 +1,58 @@
+UBERBOND HANDOFF, written 26 December 2026 (UTC), for a new Claude account
+Repository: mohammedwessam2007/uberbondd (PUBLIC). Branch: ccr-f573ab66-v7c374. No pull request (not asked for). Do not push to main.
+
+FIRST MESSAGE TO TYPE IN THE NEW ACCOUNT
+"Open docs/handoffs/CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt on branch ccr-f573ab66-v7c374 and continue from it."
+Then attach the file private-target-data-2026-12-26.zip that you saved from the old chat.
+
+WHO AND HOW
+- Mohamed, solo founder. Writes Arabic and English; wants replies and all repo text in English.
+- Wants: answer first, short, plain English, no flattery, no big reports, a one-line honest receipt at the end of each reply.
+- Watch the usage limit. He asked for Opus to lead and Sonnet helpers to build (that worked: 2 to 3 helpers, separate files, no commits by helpers).
+- Never without his clear yes: spending money, sending messages, publishing, deploying, changing DNS or passwords, making accounts.
+
+WHAT THE LAST ORDER WAS
+A list of 18 conditions (written by Gemini, accepted as the work list). The check is scripts/flawless-gate.mjs.
+
+WHAT IS BUILT AND PUSHED
+1. Shop (src/plugin-shop.mjs, packages/payments): Paddle for software, Contra only for $50 and up, strict cancel and refund rules, key tied to one product and 3 devices, secret cookie, limits, "lookup" and "reset" commands.
+2. Plugin radar (src/chrome-radar.mjs, src/orphan-radar.mjs, packages/orphan-sniper): reads Google's sitemap, finds neglected extensions with paid uses, writes honest letters. 49 targets (48 Chrome, 1 Firefox).
+3. Website check (packages/leak-auditor): a fault counts only after two looks at least 10 minutes apart. 24 sites seen twice; 7 good letters about broken call buttons, fixed $250, nothing free.
+4. Money ledger (src/economic-kernel.mjs, scripts/kernel-status.mjs): targets, sent, replies, sales, spend; pauses a line after 14 days with nothing.
+5. Phone engine rebuilt: apps/phone-engine/engine.mjs and parts/. Health check warns that the email provider rules (read 3 October 2026) are too old.
+6. Five battle cards from the published code of five extensions (names only in the private file). The code was read, never run.
+
+CHECKS
+- Gate on commit dfec6063b: 17/18; the only failure was two generated status files that were out of date. They were refreshed in a8654f75a.
+- Full run then: 1,436 files, 11,176 passed, 1 failed (that one), 6 not run (they need private UberMind files).
+- Result of the gate on a8654f75a: 18/18 (see the end of this file).
+
+RUN THE GATE AGAIN (after unzipping the private file into a folder outside the repo, say /tmp/od)
+  NODE_USE_ENV_PROXY=1 UBERBOND_BROWSER=<chrome path> node scripts/flawless-gate.mjs --data /tmp/od --full --postgres <url of an empty test postgres>
+C17 needs everything committed. After changing source: npm run phone:build, npm run readiness, npm run constitution:doctor, git add -A, node scripts/repository-index.mjs (3 times), git add -A, commit.
+After a source commit run npm run readiness again and commit the two status files.
+
+PRIVATE FILE (not in git, contains developers' emails): private-target-data-2026-12-26.zip
+  targets-monetizable.csv/json (49), top15-letters.md, top5-battle-cards.md/json, website-letters.md (7), sites.csv, results.csv, sitemap-proof.json, chrome.json (crawl state), details.json, dropped.json
+
+NOT DONE, AND KNOWN DOUBTS
+- No message was sent. Cleared revenue $0, customers 0.
+- Shop: a plan change keeps the old product's key; after one refunded month later renewals stay locked; Contra keys never expire, so sell only one-time prices there.
+- Targets: some owners are only handles; the radar added two niches nobody asked for (developer tools, documents/forms). Open each plugin page before writing to anyone.
+- Kernel: website sends are recorded with "node scripts/kernel-status.mjs --sent example.com".
+- Startup files: cutting the 7 founder cards (finish line r7) is Mohamed's own choice; not done.
+
+WHAT ONLY MOHAMED CAN DO
+1. Send the first letters himself, at most 10 a day. Read top5-battle-cards.md first: one card has a security warning that goes privately to that developer before anything else.
+2. Before writing to a US business add a postal address; tap the broken button once yourself (do not call).
+3. Set up Paddle (your own account, client token, webhook secret, price) and Contra payout before selling.
+4. Winnr ($69/month, past due): decide by about 5 January 2027. Recommendation: do not pay.
+5. Rotate the Apify token.
+
+ALSO OPEN FROM EARLIER
+- Render main server down since October; a rescue database exists on Neon (uberbond-render-rescue-20261013).
+- PayPal account is closed for good.
+
+GATE RESULT on commit a8654f75a (the commit before this file was added)
+C1 to C18 PASS. 18/18 PASS, 0 FAIL, 0 SKIPPED. Full run: 1,436 files, 11,177 passed, 0 failed, 6 not run (they need private UberMind files).
+Whole change since the start of the order: git diff --stat 6b340c943..HEAD

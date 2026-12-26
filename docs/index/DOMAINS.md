@@ -134,7 +134,7 @@ Commands: `npm run moonshots:ontological-canary` · `npm run nullstar:attributio
 
 UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors.
 
-**820 files** — [root 3](ROOT.md) · [src 192](SRC.md) · [tests 229](TESTS.md) · [scripts 87](SCRIPTS.md) · [docs 144](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 33](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 6](OTHER.md)
+**821 files** — [root 3](ROOT.md) · [src 192](SRC.md) · [tests 229](TESTS.md) · [scripts 87](SCRIPTS.md) · [docs 145](DOCS.md) · [artifacts 16](ARTIFACTS.md) · [config 33](CONFIG.md) · [public 1](PUBLIC.md) · [ops 1](OPS.md) · [open router 108](OPEN-ROUTER.md) · [other 6](OTHER.md)
 
 Most-imported modules: [`absolute-frontier-quality-invariant`](../../src/absolute-frontier-quality-invariant.mjs) (17), [`semantic-closure-kernel`](../../src/semantic-closure-kernel.mjs) (17), [`infinite-opus-native-runtime`](../../src/infinite-opus-native-runtime.mjs) (12), [`ubermind-executor`](../../src/ubermind-executor.mjs) (10), [`cognition-transport-guard`](../../src/cognition-transport-guard.mjs) (9), [`cognitive-event-journal`](../../src/cognitive-event-journal.mjs) (8), [`crown-model-identity`](../../src/crown-model-identity.mjs) (7), [`infinite-opus-market`](../../src/infinite-opus-market.mjs) (7)
 

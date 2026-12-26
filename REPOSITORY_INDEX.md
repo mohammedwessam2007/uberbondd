@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**6096 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**6097 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -21,7 +21,7 @@
 | [src/ — source modules](docs/index/SRC.md) | 1207 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
 | [tests/ — test suite](docs/index/TESTS.md) | 1466 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
 | [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 452 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
-| [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 834 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
+| [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 835 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
 | [config/](docs/index/CONFIG.md) | 167 | Checked-in configuration and registries read by src and scripts. |
 | [api/](docs/index/API.md) | 18 | Serverless route handlers (Vercel-style). |
@@ -56,7 +56,7 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [History and forensics](docs/index/DOMAINS.md#history-and-forensics) | 280 | Frozen historical record: day-by-day forensics, recovered PR/issue/commit lineage, archived ZIPs and legacy root documents. |
 | [GENESIS, moonshots and Perpetual Frontier](docs/index/DOMAINS.md#genesis-moonshots-and-perpetual-frontier) | 304 | Founder 890 moonshot corpus and its compilers, GENESIS/GENESIS2/Ontogenesis, Gamechanger sensing, million-branch ideation. |
 | [ASI research and evidence programs](docs/index/DOMAINS.md#asi-research-and-evidence-programs) | 384 | NULLSTAR, Omega private-evidence lab, C21 evidence factory and the mathematical canary families used as held-out capability probes. |
-| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 820 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
+| [Frontier cognition and model routing](docs/index/DOMAINS.md#frontier-cognition-and-model-routing) | 821 | UberMind economics, Infinite Opus, Crown, Jev, OpenRouter market, frontier VM/runtime, semantic closure and model/provider executors. |
 | [Capability Genome, skills and Wallbreaker](docs/index/DOMAINS.md#capability-genome-skills-and-wallbreaker) | 236 | World capability discovery, admission and retrieval, the neural exocortex, Avengers arsenal, project skills and the Wallbreaker planner. |
 | [Agent mesh, relay and autonomy](docs/index/DOMAINS.md#agent-mesh-relay-and-autonomy) | 381 | Agent autonomy loop, mesh control plane, relays, Uber Socket, durable scheduling, job handlers, overnight and Nightfall lanes. |
 | [Self-maintenance and verification](docs/index/DOMAINS.md#self-maintenance-and-verification) | 188 | Self-maintainer, recursive governance, constitution compiler, mutation testing, sandboxes, coverage and reachability audits, secret sweeps. |

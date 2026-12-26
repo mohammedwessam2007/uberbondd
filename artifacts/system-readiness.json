@@ -1,12 +1,12 @@
 {
   "schema": "uberbond.system-readiness.v1",
-  "generatedAt": "2026-10-24T12:23:35.211Z",
+  "generatedAt": "2026-12-26T19:15:03.237Z",
   "generatedBy": "scripts/system-readiness.mjs",
   "repository": {
-    "head": "b3a962587b088a241b95d7a84e6d9c423cb49923",
-    "branch": "fix/omega42-postmerge-canon-20261024",
-    "sourceModules": 1141,
-    "testSuites": 1377,
+    "head": "2219d6a66e2cf127b79e0ad09f728fbd619af187",
+    "branch": "ccr-f573ab66-v7c374",
+    "sourceModules": 1206,
+    "testSuites": 1433,
     "workingTreeClean": true
   },
   "measurements": {
@@ -70,12 +70,12 @@
     "reachability": {
       "command": "node --test tests/reachability-ratchet.test.mjs",
       "measurementMode": "LIVE_COMPUTED_FROM_IMPORT_GRAPH",
-      "srcModules": 1141,
-      "reachableFromProduction": 421,
-      "reachableFromUnattendedOperatorScriptsOnly": 476,
-      "reachableFromFounderInteractiveOnly": 7,
-      "reachableFromOperatorScriptsOnly": 476,
-      "noEntryPointAtAll": 237,
+      "srcModules": 1206,
+      "reachableFromProduction": 431,
+      "reachableFromUnattendedOperatorScriptsOnly": 521,
+      "reachableFromFounderInteractiveOnly": 12,
+      "reachableFromOperatorScriptsOnly": 521,
+      "noEntryPointAtAll": 242,
       "partitionExact": true,
       "allClassified": true,
       "unclassified": [],

@@ -28,13 +28,13 @@ Make the current handoff short and refresh it whenever a finish step is marked d
 
 ## What is in this chapter
 
-35 files: 1 code, 27 papers, 5 settings and data, 2 frozen history.
+36 files: 1 code, 28 papers, 5 settings and data, 2 frozen history.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
 | [code-1.md](code-1.md) | every function explained | 500 |
-| [papers-1.md](papers-1.md) | the documents | 1.6k |
+| [papers-1.md](papers-1.md) | the documents | 1.7k |
 | [data-1.md](data-1.md) | settings, data, assets | 300 |
 | [history-1.md](history-1.md) | frozen old records | 100 |
 

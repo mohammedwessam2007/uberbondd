@@ -2,7 +2,7 @@
 
 # Chronology — every dated file
 
-All 780 dated live files, one page per month.
+All 781 dated live files, one page per month.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -10,7 +10,7 @@ All 780 dated live files, one page per month.
 
 | Month | Files | Active days | Mostly |
 |---|---:|---:|---|
-| [2026-12](CHRONOLOGY-2026-12.md) | 4 | 4 | other 4 |
+| [2026-12](CHRONOLOGY-2026-12.md) | 5 | 4 | other 5 |
 | [2026-11](CHRONOLOGY-2026-11.md) | 19 | 4 | other 19 |
 | [2026-10](CHRONOLOGY-2026-10.md) | 288 | 21 | receipt 119, handoff 44, research 40, plan 26, other 25 |
 | [2026-09](CHRONOLOGY-2026-09.md) | 398 | 28 | receipt 169, research 85, handoff 37, canon 30, runtime-code 18 |

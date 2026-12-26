@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-93 chapters, 6104 files. In brackets: the size of the chapter page in tokens, and its state.
+93 chapters, 6105 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life

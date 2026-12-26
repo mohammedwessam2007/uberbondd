@@ -197,7 +197,7 @@ Count of dated files per month (dates come from filenames). Blank means no dated
 | [Prospecting and lead generation](prospecting-leadgen/README.md) |  | 10 | 4 | 19 |  |  |
 | [Agent mesh and autonomy loop](agent-mesh/README.md) |  | 6 | 2 | 3 | 1 |  |
 | [Consent, authority, proof and effect ledgers](authority-evidence/README.md) |  | 1 | 1 | 16 |  |  |
-| [Handoffs and checkpoints](handoffs-checkpoints/README.md) |  | 8 | 40 | 19 | 1 | 1 |
+| [Handoffs and checkpoints](handoffs-checkpoints/README.md) |  | 8 | 40 | 19 | 1 | 2 |
 | [OMNIA](omnia/README.md) |  | 1 |  |  |  |  |
 | [Opportunity factory, Event Horizon and World Brain](opportunity-factory/README.md) |  | 10 |  |  |  |  |
 | [Relays (ChatGPT, Claude, cloud, GitHub)](relay/README.md) |  | 5 |  | 1 |  |  |

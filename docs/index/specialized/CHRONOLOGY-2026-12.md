@@ -2,7 +2,7 @@
 
 # Chronology — 2026-12
 
-Every dated live file from 2026-12, newest day first (4 files). Dates come from filenames.
+Every dated live file from 2026-12, newest day first (5 files). Dates come from filenames.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -11,6 +11,7 @@ Every dated live file from 2026-12, newest day first (4 files). Dates come from 
 ## 2026-12-26
 
 - [`docs/handoffs/CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt`](../../handoffs/CLAUDE_ACCOUNT_HANDOFF_2026-12-26.txt) — UBERBOND HANDOFF, written 26 December 2026 (UTC), for a new Claude account · Handoffs and checkpoints, Claude, ChatGPT and assistant integrations
+- [`docs/handoffs/ORPHAN_SNIPER_2026-12-26.md`](../../handoffs/ORPHAN_SNIPER_2026-12-26.md) — Orphan sniper, state on 26 December 2026 (UTC) · Handoffs and checkpoints
 
 ## 2026-12-22
 

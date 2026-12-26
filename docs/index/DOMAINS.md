@@ -54,20 +54,20 @@ Commands: `npm run test:nullstar`
 
 Brain packet, Total Brain, Master Memory, PHOENIX checkpoints, context journals, handoffs and cross-chat recovery.
 
-**418 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 156](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 9](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
+**419 files** — [root 6](ROOT.md) · [src 47](SRC.md) · [tests 69](TESTS.md) · [scripts 38](SCRIPTS.md) · [docs 157](DOCS.md) · [artifacts 36](ARTIFACTS.md) · [config 9](CONFIG.md) · [public 10](PUBLIC.md) · [ops 37](OPS.md) · [.github 5](GITHUB.md) · [other 5](OTHER.md)
 
 Most-imported modules: [`uberbond-cognitive-bus`](../../src/uberbond-cognitive-bus.mjs) (10), [`uberbond-cognitive-graph`](../../src/uberbond-cognitive-graph.mjs) (9), [`context-projection`](../../src/context-projection.mjs) (8), [`context-journal-runtime`](../../src/context-journal-runtime.mjs) (7), [`chat-export-parsers`](../../src/chat-export-parsers.mjs) (3), [`context-privacy`](../../src/context-privacy.mjs) (3), [`context-task-binding`](../../src/context-task-binding.mjs) (3), [`current-truth-regeneration`](../../src/current-truth-regeneration.mjs) (3)
 
 Key documents (canon first, then newest):
 
 - [`UBERBOND_CANON.md`](../../UBERBOND_CANON.md) — Cross-chat canon: terminal North Star, 890 inheritance, no-drop superset, constitutional/life/economic loops, product dream, named-program lineage, effect and sovereignty charters. · **Use:** durable bootstrap before narrowing to any mission
+- [`docs/handoffs/ORPHAN_SNIPER_2026-12-26.md`](../handoffs/ORPHAN_SNIPER_2026-12-26.md) — 2026-12-26 · Orphan sniper, state on 26 December 2026 (UTC) _(matched by name only)_
 - [`docs/commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_LIVE_EXECUTION_20261024.md) — 2026-10-24 · PHOENIX: 20-lane Wealth Swarm live Codespace restoration (October 24, 2026) _(matched by name only)_
 - [`docs/commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_MAIN_DRIFT_20261024.md) — 2026-10-24 · PHOENIX main-drift reconciliation, 2026-10-24 10:04 UTC _(matched by name only)_
 - [`docs/commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md`](../commercialization/swarm/COORDINATOR/PHOENIX_RECOVERY_PREFLIGHT_20261024.md) — 2026-10-24 · PHOENIX Wealth Swarm Ω: remote-only recovery and independent preflight (2026-10-24) — Status: INCOMPLETE, HOLD_ADMISSION. Evidence grade: repository API reads and a failed live Codespace co… _(matched by name only)_
 - [`docs/commercialization/PHOENIX_OMEGA_CONTINUATION_2026-10-23.md`](../commercialization/PHOENIX_OMEGA_CONTINUATION_2026-10-23.md) — 2026-10-23 · PHOENIX Commercial Omega continuation, 2026-10-23 _(matched by name only)_
 - [`docs/commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md`](../commercialization/swarm/COORDINATOR/PHOENIX_SWARM_START_20261023.md) — 2026-10-23 · PHOENIX: Wealth Swarm Ω launch checkpoint (2026-10-23) _(matched by name only)_
 - [`docs/commercialization/PHOENIX_OMEGA_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_2026-10-22.md) — 2026-10-22 · PHOENIX checkpoint: Commercial Omega, 22 October 2026 _(matched by name only)_
-- [`docs/commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md`](../commercialization/PHOENIX_OMEGA_CONTAINER_ADDENDUM_2026-10-22.md) — 2026-10-22 · PHOENIX: verified Docker and Chromium addendum (2026-10-22) _(matched by name only)_
 
 Commands: `npm run brain` · `npm run brain:feature-atlas` · `npm run brain:features` · `npm run brain:metacognitive` · `npm run capabilities:cos` · `npm run capabilities:phoenix:import` · `npm run capabilities:phoenix:query` · `npm run memory:doctor` · `npm run repo:depth` · `npm run repo:find` · `npm run repo:index` · `npm run repo:index:branches` · `npm run repo:index:check`
 

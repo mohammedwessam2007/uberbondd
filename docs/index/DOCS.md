@@ -6,7 +6,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**835 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**836 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -21,7 +21,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 - [evidence](#evidence) — 2
 - [experiments](#experiments) — 1
 - [forensics](#forensics) — 75
-- [handoffs](#handoffs) — 57
+- [handoffs](#handoffs) — 58
 - [history](#history) — 38
 - [lead-generation](#lead-generation) — 4
 - [machiavelli](#machiavelli) — 3
@@ -349,6 +349,7 @@ Human-readable canon, architecture, handoffs, receipts, prompts and forensics.
 
 **Continuity, memory and handoffs**
 
+- [`ORPHAN_SNIPER_2026-12-26.md`](../handoffs/ORPHAN_SNIPER_2026-12-26.md) — 2026-12-26 · Orphan sniper, state on 26 December 2026 (UTC) _(matched by name only)_
 - [`UBERBOND_890_FIRST_CASH_FINAL_ACTION_PLAN_2026-10-08.md`](../handoffs/UBERBOND_890_FIRST_CASH_FINAL_ACTION_PLAN_2026-10-08.md) — 2026-10-08 · Decisive action sequence combining the 890 ideas with revenue toward first cleared client cash and permissioned B2B distribution; not send authority. · **Use:** First-cash blueprint as of 2026-10-08.
 - [`UBERBOND_WORMHOLE_CURRENT.md`](../handoffs/UBERBOND_WORMHOLE_CURRENT.md) — Fast-moving shared execution context for every repo-aware chat (Wormhole), observed 2026-09-12, with execution law. · **Use:** Continue the organism in a fresh chat.
 - [`WORK_CONTRA_CURRENT_2026-10-06.md`](../handoffs/WORK_CONTRA_CURRENT_2026-10-06.md) — 2026-10-06 · Work handoff, 2026-10-06, for Contra first-cash: provider-confirmed Egyptian bank payout route, account setup pending, no duplicate account, XPay PR preserved. · **Use:** Current-state recovery for the Contra collection rail decision.

@@ -8,12 +8,12 @@ What every function takes, gives back, refuses, uses and touches, read from the 
 
 Makes the letters, the send page and the small private zip.
 
-_34 lines_
+_36 lines_
 
 Joins the checked facts with the proofs and makes the cards, the send page and the small private zip. It stops when one proof is missing.
 
 - When run: accepts `--folder`, `--sender`. _Uses:_ cardProblems, cardsMarkdown, handoff, patchLetter, sendPack, shopFor, assertPrivateFolder. _Touches:_ files (writes); another program.
-- Inner helpers: `option`, `read`, `write`.
+- Inner helpers: `option`, `read`, `write`, `live` (What the live servers answered, and long runs, where a card has them.).
 
 ## [`src/battle-cards.mjs`](../../src/battle-cards.mjs)
 
@@ -438,7 +438,7 @@ Packs the engine into one file, or says if that file is older than the code.
 
 Checks the 24 conditions of the second order of 26 December 2026. It ends with 0 only when all 24 pass.
 
-_103 lines · runs from a command_
+_105 lines · runs from a command_
 
 Checks the 24 conditions of the second order of 26 December 2026 and ends well only when all pass.
 

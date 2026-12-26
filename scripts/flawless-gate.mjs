@@ -40,7 +40,9 @@ const said = row => (row.complaints ?? []).map(item => typeof item === 'string' 
 
 /* ---------- running tests ---------- */
 
-const testRun = (files, env = {}) => new Promise(done => { const child = spawn(process.execPath, ['--test', '--test-reporter=tap', ...files], { cwd: ROOT, env: { ...process.env, ...env } }); let text = ''; const timer = setTimeout(() => child.kill('SIGKILL'), 300_000); child.stdout.on('data', part => { text += part; }); child.stderr.on('data', part => { text += part; }); child.on('close', code => { clearTimeout(timer); const count = name => Number(text.match(new RegExp(`^# ${name} (\\d+)`, 'm'))?.[1] ?? 0); done({ files, code, pass: count('pass'), fail: count('fail'), skipped: count('skipped'), text }); }); });
+// NODE_USE_ENV_PROXY is for the live checks of this gate. In a test it only adds a warning of Node to the error output.
+const { NODE_USE_ENV_PROXY: _proxy, ...PLAIN_ENV } = process.env;
+const testRun = (files, env = {}) => new Promise(done => { const child = spawn(process.execPath, ['--test', '--test-reporter=tap', ...files], { cwd: ROOT, env: { ...PLAIN_ENV, ...env } }); let text = ''; const timer = setTimeout(() => child.kill('SIGKILL'), 300_000); child.stdout.on('data', part => { text += part; }); child.stderr.on('data', part => { text += part; }); child.on('close', code => { clearTimeout(timer); const count = name => Number(text.match(new RegExp(`^# ${name} (\\d+)`, 'm'))?.[1] ?? 0); done({ files, code, pass: count('pass'), fail: count('fail'), skipped: count('skipped'), text }); }); });
 const pool = async (list, size, work) => { const left = [...list]; await Promise.all(Array.from({ length: size }, async () => { while (left.length) await work(left.shift()); })); };
 /** Runs every test file, then the ones with skipped tests once more on the database. */
 async function fullRun() {

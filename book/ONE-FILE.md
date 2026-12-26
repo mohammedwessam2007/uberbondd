@@ -202,12 +202,9 @@ It checks the settings, opens the store, deletes expired files and runs one smal
 
 ### Running it yourself
 
-- `npm test` runs all tests. On 22 December 2026, 8 of 1,432 test files failed. The same 8 failed before the December merges, so nothing new is broken:
-  - `capability-genome`, `neural-exocortex-admission` and `frozen-prospect-effect-route` fail because dates written in them have expired. With the clock set to 15 October they pass.
-  - `ubermind-startup-context-audit` and `ubermind-ultralean-skill` say that `CLAUDE.md` loads too many files into every chat: 25 instead of 18.
-  - `canon-freshness` says that `docs/CURRENT_SYSTEM_STATE.md` describes an older version. `npm run readiness` rewrites it.
-  - `crown-financial-replacement` expects one reason for refusing a paid call and gets another. The call is still refused.
-  - `reachability-ratchet` reports the open privacy decision about Alter Ego.
+- `npm test` runs all tests. On 26 December 2026 none of the 1,433 test files failed. 62 tests are skipped unless `OMNIA_V9_TEST_DATABASE_URL` and similar settings name an empty PostgreSQL database; with one they pass. 6 more need private UberMind files.
+  - Four tests run on a fixed day, because the evidence in them has a date. Real cold sending stays blocked until a person reads the provider's rules again.
+  - After a change to the code, `npm run readiness` and `npm run constitution:doctor` renew two status files. Without that, `canon-freshness` or `constitution-artifact-freshness` fails.
 - `node --test tests/<name>.test.mjs` runs one file.
 - `npm run brain` prints a starting packet. `npm run repo:find -- <words>` searches.
 - `npm run repo:index` rebuilds this book. `npm run repo:index:check` says whether it is current.

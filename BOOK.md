@@ -177,7 +177,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 ### Part 16. Personal products
 
 - [NEU205 ONE](book/neu205/README.md) (4.4k, finish it, [deep](book/neu205/deep.md) 2.0k): A study tutor for your neuroscience course that works offline on your phone and answers from your own book, with the page.
-- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.4k, finish it, [deep](book/alter-ego/deep.md) 2.2k): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
+- [Alter Ego (your Jarvis)](book/alter-ego/README.md) (1.4k, finish it, [deep](book/alter-ego/deep.md) 1.9k): Your own Jarvis: it remembers what you said, reminds you of promises you made when calm, and writes you a morning message in your own voice.
 - [UberMind Living and Noetic](book/noetic-living/README.md) (1.9k, finish it, [deep](book/noetic-living/deep.md) 1.6k): A notebook for decisions: what you chose, what you expected, and what really happened. Beside it, an archive of your own words.
 - [MedSnap for OnePlus 15](book/medsnap/README.md) (800, finish it, [deep](book/medsnap/deep.md) 1.7k): A phone app that reads a medical question through the camera or hears it spoken, and answers aloud for study.
 - [Adleya mango orchard agent](book/farm-agent/README.md) (700, finish it, [deep](book/farm-agent/deep.md) 1.2k): A helper for the family mango orchard that listens to voice notes in Egyptian Arabic and tells the owner what matters each evening.

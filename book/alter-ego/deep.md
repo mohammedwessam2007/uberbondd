@@ -14,7 +14,7 @@ Three things are worth knowing first:
 
 ## What happens, step by step (command line)
 
-1. `scripts/alter-ego.mjs` picks the file: `ALTER_EGO_STATE_FILE`, or `alter-ego-state.json` in the private folder of your home directory. The key is the 64-character hex text in `UBERBOND_PRIVATE_LIFE_KEY`.
+1. `src/alter-ego/cli.mjs` picks the file: `ALTER_EGO_STATE_FILE`, or `alter-ego-state.json` in the private folder of your home directory. The key is the 64-character hex text in `UBERBOND_PRIVATE_LIFE_KEY`.
 2. Every command calls `load()`, which calls `loadPrivateState`. The file is refused if the path is inside the repository (tested: it said `private-state-may-not-enter-repository`), if the file is a link, if its permissions allow anyone else to read it, or if the key is wrong (tested: `private-state-authentication-failed`). With no key it says the key is required.
 3. `capture "text"` (`heartbeat.mjs`) makes a short id from a hash of the text, so the same sentence is not stored twice. It also returns any calm-self rule whose trigger words appear in the new text, and up to three older thoughts that match well (a score above 0.8).
 4. `commit "rule" --when "a,b"` stores a rule with trigger words. It is refused without trigger words. Tested: committing a "never buy a new tool" rule, then capturing "thinking to buy another tool", printed the rule back with its date.
@@ -32,14 +32,11 @@ Limits: only digits are checked. A claim in words ("you skipped many times") or 
 
 Guesses behave as promised: a rejected guess is kept as "rejected", the same claim is refused later (`OWNER_REJECTED_BEFORE`), and your correction becomes a stated memory. Forgetting a thought also removes every guess that cited it, and every correction that referred to it. You cannot forget a guess by its own id (`NOT_FOUND`); you reject it instead.
 
-## How the two paths open the private life store (the open owner decision)
+## How the private life store is opened (decided on 26 December 2026)
 
-Both programs call the same two functions in `personal-civilization-private-operator.mjs`: `loadPrivateState` and `savePrivateState`. Both check `founderAuthorized(authorization)`. That check only looks at three fields of an object: subject `FOUNDER`, grant `PRIVATE_LIFE_STATE`, and a valid date. Anyone who can call `founderAuthorization()` gets such an object. It checks nothing about a person.
+There is one door: `scripts/personal-civilization-private.mjs`. It needs a real terminal on input and output, and a person must type exactly `OPEN MY PRIVATE LIFE STATE`. Only then it creates the authorization, which lasts for that process. The life state, Alter Ego (`npm run alter-ego`) and Thought Ocean (`npm run thought-ocean`) all start there.
 
-- **The founder command** (`scripts/personal-civilization-private.mjs`, `runFounderInteractiveSession`) is where the presence test lives. It needs a real terminal on input and output, then you must type exactly `OPEN MY PRIVATE LIFE STATE`. Only then it creates the authorization, and it lasts for that process. Its default file is `life-state.json`.
-- **Alter Ego** (`scripts/alter-ego.mjs`, lines 34 and 39) calls `founderAuthorization()` itself on every load and save. There is no terminal test and no confirmation phrase. Anything that can run the script with the key set can open the store, including a scheduled job. Its default file is a different one, `alter-ego-state.json`, but it uses the same encryption and the same key variable.
-
-The test `tests/reachability-ratchet.test.mjs` lists exactly one allowed entry, `scripts/personal-civilization-private.mjs` (also in `scripts/system-readiness.mjs:32`). I ran it: 11 pass, 2 fail. Test 3 lists five modules that it says became reachable from an unattended path: the private operator, capture, core, decision loop and model graph. Test 2 fails with the same cause. I did not change anything. Note that the test judges by imports, so it cannot tell whether a person is present at run time. That is why the decision is still yours. The README is right that nobody should switch this off without your decision.
+Before that day Alter Ego and Thought Ocean had their own scripts, which created the authorization themselves without a person. `tests/reachability-ratchet.test.mjs` had reported this. The scripts were removed and the rule stayed as it was. The test judges by imports, so it cannot see at run time whether a person is there; the door itself checks that.
 
 ## Numbers and rules worth knowing
 
@@ -59,4 +56,4 @@ The test `tests/reachability-ratchet.test.mjs` lists exactly one allowed entry, 
 
 - Rules for what a line may say: `verifyLines` in `heartbeat.mjs`.
 - Which model and how to call it: `model.mjs`; the question text is `buildReflectionRequest` and `VOICE_RULES` in `heartbeat.mjs`.
-- The privacy decision: `founderAuthorization` use in `scripts/alter-ego.mjs` and the allowlist in `scripts/system-readiness.mjs`.
+- The one door: `runAlterEgoSession` in `scripts/personal-civilization-private.mjs` and the allowlist in `scripts/system-readiness.mjs`.

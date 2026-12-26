@@ -4,7 +4,7 @@
 
 Last reconciled: **2026-12-26**
 Branch: `ccr-f573ab66-v7c374`
-Reconciled from current head: `2219d6a66e2cf127b79e0ad09f728fbd619af187`
+Reconciled from current head: `5f6172a8f39b64ba1b0c12f1f33ee306a5acc1d9`
 
 This document is a compact checkpoint over that verified source ancestor. The commit that stores this checkpoint is necessarily a descendant, so every new session must refresh live `main` before making exact-source claims. Do not hand-edit this file merely to chase HEAD; `scripts/system-readiness.mjs` owns the source-identity markers during executable truth regeneration.
 

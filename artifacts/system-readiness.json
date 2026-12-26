@@ -1,9 +1,9 @@
 {
   "schema": "uberbond.system-readiness.v1",
-  "generatedAt": "2026-12-26T20:34:56.216Z",
+  "generatedAt": "2026-12-26T20:36:18.794Z",
   "generatedBy": "scripts/system-readiness.mjs",
   "repository": {
-    "head": "a8654f75ad2a32e5b2699e9b8764b6308a94e6f8",
+    "head": "089e178c92ef476ab554dce27d7915e2a353435d",
     "branch": "ccr-f573ab66-v7c374",
     "sourceModules": 1207,
     "testSuites": 1436,

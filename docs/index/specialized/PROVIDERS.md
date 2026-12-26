@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**161 hosts** in 1268 runtime files.
+**164 hosts** in 1270 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -37,6 +37,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `vercel.com` | 3 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`frontier-model-team.mjs`](../../../src/frontier-model-team.mjs), [`model-provider-doctor.mjs`](../../../src/model-provider-doctor.mjs) | Opportunity factory, Event Horizon and World Brain, Frontier intelligence runtime, OpenRouter and Open Model Universe |
 | `x.com` | 3 | 0 | [`capability-genome-admission.mjs`](../../../src/capability-genome-admission.mjs), [`frontier-source-coverage.mjs`](../../../src/frontier-source-coverage.mjs), [`public-signal-harvester.mjs`](../../../src/public-signal-harvester.mjs) | Capability Genome, Frontier intelligence runtime, Gamechanger mesh and frontier sensing |
 | `accounts.google.com` | 2 | 0 | [`gmail-inbound.mjs`](../../../src/gmail-inbound.mjs), [`gmail.mjs`](../../../src/gmail.mjs) | Inboxes, placement and reputation, Outreach (umbrella) |
+| `addons.mozilla.org` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `ai-gateway.vercel.sh` | 2 | 0 | [`founder-center.mjs`](../../../api/founder-center.mjs), [`vercel-ai-gateway-executor.mjs`](../../../src/vercel-ai-gateway-executor.mjs) | Command center and founder console, OpenRouter and Open Model Universe |
 | `api-m.sandbox.paypal.com` | 2 | 0 | [`paypal-payment-truth-core.mjs`](../../../src/paypal-payment-truth-core.mjs), [`paypal-sandbox-adapter.mjs`](../../../src/paypal-sandbox-adapter.mjs) | Revenue and payments (umbrella) |
 | `api.agentmail.to` | 2 | 0 | [`agentmail-adapter.mjs`](../../../src/agentmail-adapter.mjs), [`config.mjs`](../../../src/config.mjs) | Inboxes, placement and reputation, Server core, shared utilities and test harness |
@@ -96,6 +97,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `docs.apify.com` | 1 | 0 | [`money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |
 | `docs.cohere.com` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `docs.icemail.ai` | 1 | 0 | [`provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Inboxes, placement and reputation |
+| `dotsland.com` | 1 | 0 | [`mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
 | `education.github.com` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `eg.andersen.com` | 1 | 0 | [`money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |
 | `elevenlabs.io` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
@@ -111,6 +113,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `hunter.io` | 1 | 0 | [`lead-generation-benchmark.mjs`](../../../src/lead-generation-benchmark.mjs) | Prospecting and lead generation |
 | `icemail.ai` | 1 | 0 | [`uberinboxes-scale-profiles.mjs`](../../../src/uberinboxes-scale-profiles.mjs) | Inboxes, placement and reputation |
 | `ico.org.uk` | 1 | 0 | [`uberoutbound-recipient-eligibility.mjs`](../../../src/uberoutbound-recipient-eligibility.mjs) | UberReach, UberOutbound and UberLaunch |
+| `immunefi.com` | 1 | 0 | [`bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `join.elevenlabs.io` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `jsoncanvas.org` | 1 | 0 | [`ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `kiro.dev` | 1 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |

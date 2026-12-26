@@ -38,14 +38,15 @@ Not known: how hard they are for a strong agent, because measuring it costs mode
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 400 |
-| [code-1.md](code-1.md) | every function explained | 600 |
+| [code-1.md](code-1.md) | every function explained | 700 |
 | [tests-1.md](tests-1.md) | what the tests promise | 100 |
 
-Of 10 functions and constants, 10 are explained in words.
+Of 11 functions and constants, 11 are explained in words.
 
 ## Connections
 
 - **Builds on:** [Phone engine](../phone-engine/README.md).
+- **Used by:** [Bounty desk](../bounty-desk/README.md).
 
 ## Handles
 

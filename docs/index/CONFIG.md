@@ -6,7 +6,7 @@ Checked-in configuration and registries read by src and scripts.
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**164 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**165 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Checked-in configuration and registries read by src and scripts.
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 4
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 7
 - [Founder operations and command center](#founder-operations-and-command-center) — 3
-- [Core and uncategorised](#core-and-uncategorised) — 31
+- [Core and uncategorised](#core-and-uncategorised) — 32
 
 ## North Star and life systems
 
@@ -215,6 +215,7 @@ Checked-in configuration and registries read by src and scripts.
 - [`config/book-notes/agency-leak.txt`](../../config/book-notes/agency-leak.txt) — Hand-written sentences for the book chapter agency-leak: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/alter-ego.txt`](../../config/book-notes/alter-ego.txt) — Hand-written sentences for the book chapter alter-ego: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/assistant-integrations.txt`](../../config/book-notes/assistant-integrations.txt) — Hand-written sentences for the book chapter assistant-integrations: what each file and function does. The code pages are built from it. _(matched by name only)_
+- [`config/book-notes/bounty-desk.txt`](../../config/book-notes/bounty-desk.txt) — Hand-written sentences for the book chapter bounty-desk: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/bug-gym.txt`](../../config/book-notes/bug-gym.txt) — Hand-written sentences for the book chapter bug-gym: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/chimera-final-boss.txt`](../../config/book-notes/chimera-final-boss.txt) — Hand-written sentences for the book chapter chimera-final-boss: what each file and function does. The code pages are built from it. _(matched by name only)_
 - [`config/book-notes/client-engagements.txt`](../../config/book-notes/client-engagements.txt) — Hand-written sentences for the book chapter client-engagements: what each file and function does. The code pages are built from it. _(matched by name only)_

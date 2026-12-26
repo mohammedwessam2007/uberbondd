@@ -14,7 +14,9 @@ import { CONFIRM_AFTER_MS, recordLook, snapshot, watchDue, watchReport } from '.
 import { badge, proofPage, reportNumbers, reportPage } from '../src/proof-pages.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
 import { baskets, buyerFee, dateOf, fillBasket, gapVerdict, studyGaps } from '../src/market-gaps.mjs';
-import { isOrphan, orphanMessage, readPlugin, scanPlugins } from '../src/orphan-radar.mjs';
+import { WRITABLE, mailRule, politeEnd } from '../src/mail-rules.mjs';
+import { openTenderQuery } from '../src/tender-engine.mjs';
+import { isOrphan, orphanMessage, readAddon, readPlugin, scanAddons, scanPlugins } from '../src/orphan-radar.mjs';
 import { cell, checkRows, exportDataset } from '../src/dataset-export.mjs';
 import { answerAgent, makeKey, serveAgent } from '../src/engine-mcp.mjs';
 import { addAwards, GRAPH_LIMIT, profile, searchNames } from '../src/contract-graph.mjs';
@@ -210,7 +212,10 @@ test('a plugin is an orphan only when many use it, nobody updates it and no comp
   assert.deepEqual([orphan(), orphan({ active_installs: 4000 }), orphan({ last_updated: '2026-06-01' }), orphan({ author: 'Automattic' }), orphan({ active_installs: 300, tags: { 'adopt-me': 'x' } })], [true, false, false, false, true]);
   const plugin = readPlugin(item(), START); assert.deepEqual([plugin.name, plugin.author, plugin.unanswered, plugin.bad, plugin.profile], ['Old – One', 'Jane', 3, 2, null]); assert.equal(readPlugin(item({ slug: '../x' }), START), null); assert.match(orphanMessage(plugin, 'M'), /Users would be told about the new owner/);
   const engine = engineWith({ plugins: true, markets: true, websites: false }); const pages = []; const plugins = options => { pages.push(options.page); return scanPlugins({ ...options, fetchImpl: async () => new Response(JSON.stringify({ plugins: [item({ active_installs: options.page === 2 ? 4000 : 6000 })] })) }); }; const study = async () => ({ at: 1, events: 1, baskets: 1, real: [], total: 0 });
-  for (let step = 0; step < 5; step += 1) await runRound(engine, { plugins, study, now: () => START + step * HOUR }); assert.deepEqual(pages, [1, 2], 'stops where plugins get small'); assert.equal(engine.state.studies.length, 1); assert.equal(overview(engine).plugins[0].slug, 'old-one');
+  const addon = extra => ({ slug: 'old-addon', name: { 'en-US': 'Old add-on' }, authors: [{ name: 'Kim', url: 'https://addons.mozilla.org/x' }], average_daily_users: 7000, last_updated: '2023-01-01T00:00:00Z', ratings: { count: 9, average: 2.9 }, promoted: [], ...extra }); const good = extra => isOrphan(readAddon(addon(extra), START));
+  assert.deepEqual([good(), good({ authors: [{ name: 'Cisco WebEx' }] }), good({ authors: [{ name: 'Small Ltd.' }] }), good({ name: 'Maps & Custom Web Search' }), readAddon(addon({ slug: '../x' }), START)], [true, false, false, false, null]); assert.match(orphanMessage(readAddon(addon(), START), 'M'), /7,000 daily users[\s\S]*today’s Firefox/);
+  const firefox = []; const addons = options => { firefox.push(options.page); return scanAddons({ ...options, fetchImpl: async () => Response.json({ results: [addon(), addon({ slug: 'p', promoted: [{ category: 'recommended' }], average_daily_users: options.page === 2 ? 900 : 9000 })] }) }); };
+  for (let step = 0; step < 7; step += 1) await runRound(engine, { plugins, addons, study, now: () => START + step * HOUR }); assert.deepEqual([pages, firefox], [[1, 2], [1, 2]], 'both shops, and each stops where it gets small'); assert.deepEqual(Object.keys(engine.state.plugins ?? {}).filter(slug => slug.startsWith('firefox')), ['firefox/old-addon']); assert.equal(engine.state.studies.length, 1); assert.ok(overview(engine).plugins.some(item => item.slug === 'old-one'));
   const { html } = renderPage(engine, 's', START, 'more'); assert.match(html, /Old – One/); assert.match(html, /Too early: 1 of 7 studies/);
 });
 
@@ -226,4 +231,11 @@ test('a paid key counts down, is saved only as a fingerprint, and works over the
   const engine = engineWith({ shareTools: true }); const key = makeKey(engine, 'Acme', 1); assert.doesNotMatch(fs.readFileSync(path.join(engine.dir, 'state.json'), 'utf8'), new RegExp(key)); assert.throws(() => makeKey(engine, 'x', 0)); assert.throws(() => makeKey(engine, '', 5));
   const { base, close } = await listen(publicHandler(engine)); const call = async (authorization, name = 'open_contracts', input = {}) => { const { result } = await (await fetch(`${base}/mcp`, { method: 'POST', headers: { authorization }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: input } }) })).json(); return [result.isError, result.content[0].text]; };
   try { assert.equal((await call(`Bearer ${key}`, 'bid_checklist', { number: '9-2026' }))[0], true, 'a failed call is not charged'); assert.equal((await call(`Bearer ${key}`))[0], false); assert.match((await call(`Bearer ${key}`))[1], /no calls left/); assert.match((await call(`Bearer ube_${'x'.repeat(30)}`))[1], /not known/); assert.equal((await call(''))[0], false, 'the free calls still work'); assert.equal((await fetch(`${base}/mcp`)).status, 405); } finally { close(); }
+});
+
+test('the country decides if a first email may be shown', () => {
+  assert.deepEqual(['IRL', 'PRT', 'DEU', 'ITA', 'XXX', 'constructor', null].map(code => mailRule(code).state), ['open', 'check', 'closed', 'closed', 'unknown', 'unknown', 'unknown']);
+  assert.equal(mailRule('USA').state, 'closed'); assert.equal(mailRule('USA', { postalAddress: 'Box 1, Cairo' }).state, 'address'); assert.match(politeEnd('Hi', { postalAddress: 'Box 1, Cairo' }), /^Hi\nBox 1, Cairo\n\nIf you do not want/);
+  assert.ok(WRITABLE.includes('IRL')); assert.ok(!WRITABLE.includes('DEU') && !WRITABLE.includes('USA'));
+  const query = config => openTenderQuery({ tenderCpv: ['72000000'], tenderTypes: ['cn-standard'], tenderCountries: [], openCountriesOnly: true, ...engineWith().config, ...config }); assert.match(query({}), /IRL/); assert.doesNotMatch(query({}), /DEU/); assert.match(query({ tenderCountries: ['DEU'] }), /DEU/); assert.doesNotMatch(query({ openCountriesOnly: false }), /IRL/);
 });

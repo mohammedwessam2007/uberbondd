@@ -56,6 +56,10 @@ On 26 December Mohamed brought four sets of ideas from Gemini and asked for them
 | Neglected plugins | the radar for WordPress, and a message to the owner | WordPress has an official list; other shops have none |
 | Prediction markets | the study | reads prices only; measured no gap; it has no way to trade |
 
+## Who may get an email
+
+`mail-rules.mjs` knows 30 countries. The page hides a message where companies must agree first, such as Germany and Italy, and the contract search looks only at countries where a first message can be allowed. Change that with `openCountriesOnly` or `tenderCountries`. American messages need `postalAddress`. The table follows one dated comparison and was not checked against the laws, so it can only say no with some trust, never yes.
+
 ## The film
 
 `phone-browser.mjs` speaks to Chromium directly. Each visit uses an empty profile that is deleted. It blocks the calls that count visitors and addresses inside the home network. It marks the form or link in red, and `leak-video.mjs` puts the words on a strip above the picture, so nothing of the page is hidden. The time to load is measured but never used as a problem, because it depends on your own connection.
@@ -83,4 +87,5 @@ After 40 websites, and when nothing waits for your tap: 4 or more real problems 
 - Only some websites name their builder. The others still count for the stop rule.
 - Some builders use a platform's credit. Known platforms are left out by a list in `PLATFORM`; add new ones there.
 - The page answers on `127.0.0.1` only. Other apps on the phone could open it; they cannot change an answer without its secret value unless they read the page first.
+- Large companies and add-ons that change your search page are left out of the plugin list by name. New names will slip through, so check the owner.
 - `engine.mjs` is a built file. A test fails when it is older than the code.

@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2142 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2143 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1904,6 +1904,7 @@ Alphabetical lookup: exported name → defining module (2142 entries). Use it to
 | `countRecentLeadsByRequester` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `countRecentRequestsByEmail` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `countRecentRequestsByRequester` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
+| `countryOfArea` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `countTerminalAgentMeshCycles` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `COVERAGE_MATRIX_VERSION` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
 | `COVERAGE_STATE_EVIDENCE_INTEGRITY_VERSION` | const | [`src/coverage-state-evidence-integrity.mjs`](../../../src/coverage-state-evidence-integrity.mjs) | Readiness, reachability and coverage audits |

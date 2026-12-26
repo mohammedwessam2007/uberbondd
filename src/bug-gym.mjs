@@ -50,16 +50,22 @@ let offline = null;
 /** `unshare` gives a process without any network. Without it the result says so. */
 const canGoOffline = () => { if (offline === null) { try { execFileSync('unshare', ['-rn', 'true'], { stdio: 'ignore' }); offline = true; } catch { offline = false; } } return offline; };
 
-/** Run the test files. Returns each test name with true or false. */
-export function runTests(dir, tests, { timeoutMs = LIMITS.testMs } = {}) {
+/** Run a command in a folder with no keys, no home and, where the computer allows it, no internet. */
+export function runAlone(dir, command, { timeoutMs = LIMITS.testMs } = {}) {
   return new Promise(resolve => {
-    const command = ['node', '--test', '--test-reporter=tap', ...tests]; const args = canGoOffline() ? ['unshare', '-rn', ...command] : command; const home = path.join(dir, '.home'); fs.mkdirSync(home, { recursive: true });
+    const cut = canGoOffline(); const args = cut ? ['unshare', '-rn', ...command] : command; const home = path.join(dir, '.home'); fs.mkdirSync(home, { recursive: true });
     const child = spawn(args[0], args.slice(1), { cwd: dir, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { PATH: process.env.PATH, HOME: home, TMPDIR: home, TZ: 'UTC', LANG: 'C.UTF-8' } }); let text = ''; let late = false;
     const timer = setTimeout(() => { late = true; try { process.kill(-child.pid, 'SIGKILL'); } catch { /* already gone */ } }, timeoutMs);
     const add = chunk => { if (text.length < 4_000_000) text += chunk; }; child.stdout.on('data', add); child.stderr.on('data', add);
-    child.once('error', () => { clearTimeout(timer); resolve({ ok: false, results: new Map(), text: 'could not start', late }); });
-    child.once('close', code => { clearTimeout(timer); const results = new Map(); for (const line of text.split('\n')) { const match = line.match(/^\s*(not )?ok \d+ - (.+?)(?: # (SKIP|TODO).*)?$/); if (match && !match[3] && !tests.some(file => match[2].endsWith(file))) results.set(match[2], !match[1] && results.get(match[2]) !== false); } resolve({ ok: code === 0 && !late, results, text, late }); });
+    child.once('error', () => { clearTimeout(timer); resolve({ code: 127, text: 'could not start', late, offline: cut }); });
+    child.once('close', code => { clearTimeout(timer); resolve({ code: code ?? 1, text, late, offline: cut }); });
   });
+}
+/** Run the test files. Returns each test name with true or false. */
+export async function runTests(dir, tests, options) {
+  const { code, text, late } = await runAlone(dir, ['node', '--test', '--test-reporter=tap', ...tests], options); const results = new Map();
+  for (const line of text.split('\n')) { const match = line.match(/^\s*(not )?ok \d+ - (.+?)(?: # (SKIP|TODO).*)?$/); if (match && !match[3] && !tests.some(file => match[2].endsWith(file))) results.set(match[2], !match[1] && results.get(match[2]) !== false); }
+  return { ok: code === 0 && !late, results, text, late };
 }
 const names = (run, value) => [...run.results].filter(([, good]) => good === value).map(([name]) => name).sort();
 

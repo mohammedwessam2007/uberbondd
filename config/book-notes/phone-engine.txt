@@ -7,6 +7,7 @@ DEFAULT_CONFIG: The settings of a new folder: cities, business types and daily l
 plainProblem: Says a problem in one plain sentence.
 assertPrivateFolder: Refuses a folder inside a git repository, because the results name real businesses.
 openEngine: Opens the private folder with its settings and saved state, and keeps the limits within bounds.
+countryOfArea: The country of a map area, which decides about email.
 PHONE_ENGINE_VERSION: The version of the saved data.
 howToCheck: How a person can check one kind of problem.
 checkOnce: One look at one website, without saving.
@@ -149,11 +150,13 @@ fillBasket: Counts how much the order book really offers after fees.
 studyGaps: One study of the busiest events.
 gapVerdict: The answer after seven studies.
 # src/orphan-radar.mjs
-> Finds WordPress plugins with many users and nobody who looks after them.
+> Finds WordPress plugins and Firefox add-ons with many users and nobody who looks after them.
 readPlugin: Turns an entry of the official list into a small record.
 isOrphan: Many users, no update for a year and no company behind it, or an owner who looks for someone.
 orphanScore: Puts the most promising first.
 scanPlugins: Reads one page of the official list.
+readAddon: The same for an entry of the Firefox list.
+scanAddons: Reads one page of the Firefox list.
 orphanMessage: The message to the owner.
 # src/dataset-export.mjs
 > Writes the contract data as files for a data buyer.
@@ -164,3 +167,9 @@ checkRows: Looks for mistakes that a buyer would find.
 exportDataset: Writes the files and the facts about them, and refuses bad data.
 # tests/phone-engine-desk.test.mjs
 > Attacks everything that other people meet: messages, proof pages, requests, reports, keys and the film.
+# src/mail-rules.mjs
+> Says for each country if a first email to a company can be allowed. A reading guide, no legal advice.
+MAIL_RULES: The rule for each country.
+WRITABLE: European countries where it can be allowed.
+mailRule: The rule for one country, or "unknown".
+politeEnd: Adds your address and the sentence about stopping.

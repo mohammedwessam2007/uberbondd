@@ -4,6 +4,7 @@ LIMITS: The largest task and the longest test run.
 readHistory: Picks commits with one or two code files and a test out of the git log.
 closure: Follows the imports, so that a task holds every file it needs and no other.
 privateParts: Finds keys and email addresses that must not be sold.
+runAlone: Runs one command in a folder without keys and, where possible, without internet.
 runTests: Runs the tests alone, without internet when the computer allows it, and returns each result.
 judge: Puts one fix through every check and gives the task or the reason for a no.
 VERIFIER: The small program inside a task that gives the reward.

@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1047 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1053 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -53,6 +53,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `rankNegativeResultArbitrage` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `rankOpportunities` | function | [`src/opportunity-registry.mjs`](../../../src/opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `rankPartners` | function | [`src/partner-multiplier.mjs`](../../../src/partner-multiplier.mjs) | Distribution OS and channels |
+| `rankPrograms` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `rankReadySenderRoutes` | function | [`src/mailhub-control-plane.mjs`](../../../src/mailhub-control-plane.mjs) | DNS, domains and fleet |
 | `rankReliabilityActions` | function | [`src/economic-reliability-engine.mjs`](../../../src/economic-reliability-engine.mjs) | Economic reliability and wealth engines |
 | `rankRoutes` | function | [`src/global-route-tournament.mjs`](../../../src/global-route-tournament.mjs) | Global green lane and free routing |
@@ -65,6 +66,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `REACHABLE_FUTURES_VERSION` | const | [`src/reachable-futures.mjs`](../../../src/reachable-futures.mjs) | Personal Civilization Engine |
 | `reachableGeometry` | function | [`src/reachable-futures.mjs`](../../../src/reachable-futures.mjs) | Personal Civilization Engine |
 | `reachableNodes` | function | [`src/uberbond-cognitive-graph.mjs`](../../../src/uberbond-cognitive-graph.mjs) | Brain, Total Brain and Master Memory |
+| `readAddon` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `readAuditRequestCounts` | function | [`lite/lib/queue-diagnostics.mjs`](../../../lite/lib/queue-diagnostics.mjs) | Cash Engine Lite |
 | `readAvengersArtifact` | function | [`src/avengers-artifact-input.mjs`](../../../src/avengers-artifact-input.mjs) | AI employees and Avengers |
 | `readAward` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
@@ -92,6 +94,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
 | `readPhoenixCapsule` | function | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
 | `readPlugin` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
+| `readProgram` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
 | `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `readTender` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
@@ -312,6 +315,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `REPLICATION_COMPARATORS` | const | [`src/moonshot-replication-network.mjs`](../../../src/moonshot-replication-network.mjs) | Founder 890 moonshots |
 | `REPLY_RADAR_VERSION` | const | [`src/reply-radar.mjs`](../../../src/reply-radar.mjs) | UberReply, replies and async closing |
 | `REPORT_EMAIL_POLICY_VERSION` | const | [`src/revenue.mjs`](../../../src/revenue.mjs) | Inquiry-path audits and verified defects |
+| `reportDraft` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `REPORTING_PROBES` | const | [`src/nullstar-out-of-pattern-probes.mjs`](../../../src/nullstar-out-of-pattern-probes.mjs) | NULLSTAR Omega |
 | `reportNumbers` | function | [`src/proof-pages.mjs`](../../../src/proof-pages.mjs) | Consent, authority, proof and effect ledgers |
 | `reportPage` | function | [`src/proof-pages.mjs`](../../../src/proof-pages.mjs) | Consent, authority, proof and effect ledgers |
@@ -477,6 +481,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `runAgentMeshCycle` | function | [`src/agent-mesh-control-plane.mjs`](../../../src/agent-mesh-control-plane.mjs) | Agent mesh and autonomy loop |
 | `runAgentWorkerOnce` | function | [`src/agent-worker-runtime.mjs`](../../../src/agent-worker-runtime.mjs) | Agent mesh and autonomy loop |
 | `runAgentWorkerTick` | function | [`src/agent-worker-job.mjs`](../../../src/agent-worker-job.mjs) | Agent mesh and autonomy loop |
+| `runAlone` | function | [`src/bug-gym.mjs`](../../../src/bug-gym.mjs) | Bug gym |
 | `runApotheosisWorkerMission` | function | [`src/apotheosis-agent-mesh-runtime.mjs`](../../../src/apotheosis-agent-mesh-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `runAutomationAcquisitionLoop` | function | [`src/overnight/control/automation-acquisition-loop.mjs`](../../../src/overnight/control/automation-acquisition-loop.mjs) | Night Shift, Nightfall and overnight lanes |
 | `runAutonomyLoop` | function | [`src/agent-autonomy-loop.mjs`](../../../src/agent-autonomy-loop.mjs) | Agent mesh and autonomy loop |
@@ -615,6 +620,7 @@ Alphabetical lookup: exported name → defining module (1047 entries). Use it to
 | `savePrivateState` | function | [`src/personal-civilization-private-operator.mjs`](../../../src/personal-civilization-private-operator.mjs) | Personal Civilization Engine |
 | `saveReceiverBinding` | function | [`src/uberwarm2-receiver-binding.mjs`](../../../src/uberwarm2-receiver-binding.mjs) | UberWarm and UberWarm2 |
 | `scaleBridge` | function | [`src/world-intelligence.mjs`](../../../src/world-intelligence.mjs) | Sovereign Cognitive Continuum |
+| `scanAddons` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `scanCapabilityInstructions` | function | [`src/capability-genome-admission.mjs`](../../../src/capability-genome-admission.mjs) | Capability Genome |
 | `scanPlugins` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `scanReceiptForSecrets` | function | [`src/provider-activation-receipt.mjs`](../../../src/provider-activation-receipt.mjs) | Global green lane and free routing |

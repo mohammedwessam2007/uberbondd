@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source e9637009fb9f271283c7b9d3fa2a8370
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source fe8bbef1b2a714272144b06438579b80
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
@@ -1771,11 +1771,36 @@ async function mailFixes(host, dns5 = publicDns) {
   }
 }
 
+// src/mail-rules.mjs
+var OPEN = "You may write once to a general address such as info@. Say who you are and where you found them, and stop when they ask.";
+var CLOSED = "Companies there must agree before you email them. Do not send this by email.";
+var MAIL_RULES = Object.freeze({
+  ...Object.fromEntries(["FRA", "IRL", "GBR", "FIN", "EST", "HRV", "SVN", "HUN", "SWE"].map((code) => [code, { state: "open", text: OPEN }])),
+  BEL: { state: "check", text: "Only to a general address such as info@, never to a person. Confirm when someone asks you to stop." },
+  NOR: { state: "check", text: "Only to a general address such as post@, never to a person." },
+  PRT: { state: "check", text: "First look if the company is on the national list of companies that want no advertising. The consumer office (Dire\xE7\xE3o-Geral do Consumidor) keeps it." },
+  ...Object.fromEntries(["AUT", "CZE", "DNK", "DEU", "GRC", "ITA", "LVA", "LIE", "MLT", "NLD", "POL", "ROU", "SVK", "ESP", "CHE"].map((code) => [code, { state: "closed", text: CLOSED }])),
+  USA: { state: "address", text: "Allowed when the message is honest, shows your postal address and lets them say stop." },
+  CAN: { state: "closed", text: "Canada asks for consent. Some published addresses are an exception, which nobody has checked here." }
+});
+var UNKNOWN = Object.freeze({ state: "unknown", text: "I do not know the rule of this country. Look it up before you write." });
+var WRITABLE = Object.freeze(Object.entries(MAIL_RULES).filter(([code, rule]) => ["open", "check"].includes(rule.state) && code !== "GBR").map(([code]) => code));
+var mailRule = (country, config = {}) => {
+  const rule = Object.hasOwn(MAIL_RULES, country ?? "") ? MAIL_RULES[country] : UNKNOWN;
+  if (rule.state === "address" && !config.postalAddress) return { state: "closed", text: "American rules want your postal address in the message. Write it as postalAddress in config.json first." };
+  return rule;
+};
+var politeEnd = (body, config) => `${body}${config.postalAddress ? `
+${config.postalAddress}` : ""}
+
+If you do not want to hear from me again, tell me and I will stop.`;
+
 // src/tender-engine.mjs
 var TED_SEARCH = "https://api.ted.europa.eu/v3/notices/search";
 var TENDER_DEFAULTS = Object.freeze({
   tenderTypes: ["72413000", "72415000", "72212000", "72230000", "79530000", "79822500", "79340000", "79341000", "80420000", "92111000", "79416000", "72212200"],
   tenderCountries: [],
+  openCountriesOnly: true,
   tenderLanguage: "ENG",
   tenderMinDays: 14,
   tendersPerDay: 5,
@@ -1795,9 +1820,13 @@ async function askTed({ query, fields, limit = 50, scope = "ACTIVE" }, fetchImpl
   if (!response.ok) throw new Error(`TED answered ${response.status}`);
   return (await response.json()).notices ?? [];
 }
+var countriesOf = (config) => {
+  const own = config.tenderCountries.filter((code) => COUNTRY.test(code));
+  return own.length || !config.openCountriesOnly ? own : WRITABLE;
+};
 function openTenderQuery(config) {
   const types = config.tenderTypes.filter((type) => TYPE.test(type));
-  const countries = config.tenderCountries.filter((code) => COUNTRY.test(code));
+  const countries = countriesOf(config);
   if (!types.length) throw new Error("No contract type in config.json");
   const parts = [`classification-cpv IN (${types.join(" ")})`, "notice-type IN (cn-standard)", `deadline-receipt-tender-date-lot>today(${Math.max(1, Math.floor(config.tenderMinDays))})`];
   if (countries.length) parts.push(`buyer-country IN (${countries.join(" ")})`);
@@ -1946,7 +1975,7 @@ async function findTenders({ config, known: known2 = {}, knownRenewals = {}, ask
 }
 function renewalQuery(config) {
   const types = config.tenderTypes.filter((type) => TYPE.test(type));
-  const countries = config.tenderCountries.filter((code) => COUNTRY.test(code));
+  const countries = countriesOf(config);
   return [`classification-cpv IN (${types.join(" ")})`, "notice-type IN (can-standard)", `contract-duration-end-date-lot>=today(${Math.floor(config.renewalFromDays)})`, `contract-duration-end-date-lot<=today(${Math.floor(config.renewalToDays)})`, ...countries.length ? [`buyer-country IN (${countries.join(" ")})`] : []].join(" AND ") + " SORT BY publication-date DESC";
 }
 var companyKey = (name) => String(name).toLowerCase().normalize("NFKD").replace(new RegExp("\\p{M}+", "gu"), "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -2311,16 +2340,17 @@ function requestPage({ consent, senderName, nonce, message = "", done = false, v
 // src/orphan-radar.mjs
 var API = "https://api.wordpress.org/plugins/info/1.2/";
 var DAY_MS3 = 24 * 60 * 60 * 1e3;
-var COMPANIES = /\b(automattic|wordpress\.org|woocommerce|woothemes|wordpress contributors|sakurainternet|yoast|google|facebook|meta|microsoft|paypal|stripe|mailchimp|godaddy|hubspot|elementor|syed balkhi|awesome motive|wpdeveloper|themeisle|jetpack|godaddy|cloudflare|bluehost|siteground|hostinger)\b/i;
+var COMPANIES = /\b(automattic|wordpress\.org|woocommerce|woothemes|wordpress contributors|sakurainternet|yoast|google|facebook|meta|microsoft|paypal|stripe|mailchimp|godaddy|hubspot|elementor|syed balkhi|awesome motive|wpdeveloper|themeisle|jetpack|godaddy|cloudflare|bluehost|siteground|hostinger|firefox|mozilla|capital one|cisco|norton\w*|honey|apple|bosa|qwant|mendeley|logitech|avira|avast|avg|mcafee|kaspersky|bitdefender|adobe|amazon|ebay|yahoo|duckduckgo|dropbox|evernote|vue\.js|phantom|metamask|opera|samsung|ibm|oracle|zoom|slack|ghostery|grammarly)\b|\b(inc|ltd|llc|gmbh|corp|corporation|limited)\b\.?$/i;
+var SEARCH_CHANGER = /custom web search|(&|and) (web )?search$/i;
 var plain = (value) => String(value ?? "").replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 function readPlugin(item, now) {
   const updated = Date.parse(String(item.last_updated ?? "").slice(0, 10));
   if (!/^[a-z0-9-]{1,200}$/.test(item.slug ?? "") || !Number.isFinite(updated)) return null;
   const votes = Number(item.num_ratings) || 0;
   const bad = Object.entries(item.ratings ?? {}).filter(([stars]) => Number(stars) <= 2).reduce((sum, [, count2]) => sum + Number(count2), 0);
-  return { slug: item.slug, name: plain(item.name).slice(0, 120), author: plain(item.author).slice(0, 80), profile: /^https:\/\/profiles\.wordpress\.org\//.test(item.author_profile ?? "") ? item.author_profile : null, installs: Number(item.active_installs) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: String(item.last_updated).slice(0, 10), tested: String(item.tested ?? "").slice(0, 12), votes, bad, unanswered: Math.max(0, (Number(item.support_threads) || 0) - (Number(item.support_threads_resolved) || 0)), wanted: Object.hasOwn(item.tags ?? {}, "adopt-me"), page: `https://wordpress.org/plugins/${item.slug}/` };
+  return { slug: item.slug, name: plain(item.name).slice(0, 120), author: plain(item.author).slice(0, 80), profile: /^https:\/\/profiles\.wordpress\.org\//.test(item.author_profile ?? "") ? item.author_profile : null, unit: "websites", shop: "WordPress", installs: Number(item.active_installs) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: String(item.last_updated).slice(0, 10), tested: String(item.tested ?? "").slice(0, 12), votes, bad, unanswered: Math.max(0, (Number(item.support_threads) || 0) - (Number(item.support_threads_resolved) || 0)), wanted: Object.hasOwn(item.tags ?? {}, "adopt-me"), page: `https://wordpress.org/plugins/${item.slug}/` };
 }
-var isOrphan = (plugin) => plugin.wanted ? plugin.installs >= 200 : plugin.installs >= 5e3 && plugin.days >= 365 && !COMPANIES.test(plugin.author);
+var isOrphan = (plugin) => plugin.wanted ? plugin.installs >= 200 : plugin.installs >= 5e3 && plugin.days >= 365 && !COMPANIES.test(plugin.author) && !SEARCH_CHANGER.test(plugin.name);
 var orphanScore = (plugin) => Math.log10(plugin.installs + 1) * 20 + Math.min(plugin.days / 365, 4) * 8 + Math.min(plugin.unanswered, 10) * 2 + (plugin.wanted ? 40 : 0);
 async function scanPlugins({ page, fetchImpl = fetch, now = Date.now() }) {
   const ask = async (fields) => {
@@ -2334,8 +2364,23 @@ async function scanPlugins({ page, fetchImpl = fetch, now = Date.now() }) {
   const read = [...wanted.map((item) => ({ ...item, tags: { ...item.tags, "adopt-me": "adopt-me" } })), ...found].map((item) => readPlugin(item, now)).filter(Boolean);
   return { orphans: read.filter(isOrphan), read: read.length, smallest: found.length ? Math.min(...found.map((item) => Number(item.active_installs) || 0)) : 0 };
 }
+function readAddon(item, now) {
+  const updated = Date.parse(item.last_updated ?? "");
+  if (!/^[\p{L}\p{N}._~%-]{1,200}$/u.test(item.slug ?? "") || !Number.isFinite(updated) || item.is_disabled) return null;
+  const word = (value) => typeof value === "string" ? value : value?.["en-US"] ?? Object.values(value ?? {})[0] ?? "";
+  const promoted = Array.isArray(item.promoted) ? item.promoted.length > 0 : Boolean(item.promoted);
+  const author = item.authors?.[0];
+  return { slug: `firefox/${item.slug}`, name: plain(word(item.name)).slice(0, 120), author: plain(author?.name).slice(0, 80), profile: /^https:\/\/addons\.mozilla\.org\//.test(author?.url ?? "") ? author.url : null, unit: "daily users", shop: "Firefox", installs: Number(item.average_daily_users) || 0, days: Math.floor((now - updated) / DAY_MS3), updated: item.last_updated.slice(0, 10), tested: null, votes: Number(item.ratings?.count) || 0, bad: 0, rating: Number(item.ratings?.average) || null, unanswered: 0, wanted: false, promoted, page: `https://addons.mozilla.org/en-US/firefox/addon/${encodeURIComponent(item.slug)}/` };
+}
+async function scanAddons({ page, fetchImpl = fetch, now = Date.now() }) {
+  const response = await fetchImpl(`https://addons.mozilla.org/api/v5/addons/search/?type=extension&app=firefox&sort=users&page_size=50&page=${page}`, { headers: { accept: "application/json", "user-agent": "UberBondPluginRadar/1.0" }, signal: AbortSignal.timeout(3e4) });
+  if (!response.ok) throw new Error(`Firefox answered ${response.status}`);
+  const found = (await response.json()).results ?? [];
+  const read = found.map((item) => readAddon(item, now)).filter(Boolean);
+  return { orphans: read.filter((item) => !item.promoted && isOrphan(item)), read: read.length, smallest: found.length ? Math.min(...found.map((item) => Number(item.average_daily_users) || 0)) : 0 };
+}
 function orphanMessage(plugin, senderName) {
-  return ["Hi,", "", `Your plugin ${plugin.name} still runs on more than ${plugin.installs.toLocaleString("en-US")} websites. The last update was on ${plugin.updated}.`, "", plugin.wanted ? "I saw that you look for someone to take it over. I would like to." : "If you no longer have time for it, I would like to look after it: first a version that works with the current WordPress, then the open support questions.", "", "You keep the credit as the first author. If a paid version ever earns money, we can agree on a share for you in writing. Users would be told about the new owner.", "", "Would you like to talk about it?", "", senderName].join("\n");
+  return ["Hi,", "", `Your plugin ${plugin.name} still has more than ${plugin.installs.toLocaleString("en-US")} ${plugin.unit ?? "websites"}. The last update was on ${plugin.updated}.`, "", plugin.wanted ? "I saw that you look for someone to take it over. I would like to." : `If you no longer have time for it, I would like to look after it: first a version that works with today\u2019s ${plugin.shop ?? "WordPress"}, then the open questions of its users.`, "", "You keep the credit as the first author. If a paid version ever earns money, we can agree on a share for you in writing. Users would be told about the new owner.", "", "Would you like to talk about it?", "", senderName].join("\n");
 }
 
 // src/market-gaps.mjs
@@ -2519,6 +2564,7 @@ var AREAS = Object.freeze({
   "san-diego": [32.5, -117.3, 33.1, -116.8],
   minneapolis: [44.7, -93.6, 45.2, -92.9]
 });
+var countryOfArea = (area) => area === "toronto" ? "CAN" : Object.hasOwn(AREAS, area) ? "USA" : null;
 var DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS),
   categories: ["trades", "dentist", "lawyer", "veterinary", "real_estate"],
@@ -2532,6 +2578,7 @@ var DEFAULT_CONFIG = Object.freeze({
   plugins: true,
   markets: true,
   messagesPerDay: 10,
+  postalAddress: "",
   contact: "",
   payLink: "",
   publicAddress: "",
@@ -2565,7 +2612,7 @@ function saveJson(file, value) {
 `, { mode: 384 });
   fs3.renameSync(temporary, file);
 }
-var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
+var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: "wordpress", pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
 function openEngine(dir2) {
   assertPrivateFolder(dir2);
   const read = (name) => {
@@ -2736,7 +2783,7 @@ function readWatchList(engine) {
   for (const { host, url } of listed) if (!Object.hasOwn(watch, host)) watch[host] = { host, url };
   return Object.values(watch);
 }
-async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: "" };
   const tools = { probe, mail, dead, film, now };
@@ -2808,12 +2855,15 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS5 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
     state.pluginsAskedAt = now();
     try {
-      const found = await plugins({ page: state.pluginPage, now: now() });
+      const found = await (state.pluginShop === "firefox" ? addons : plugins)({ page: state.pluginPage, now: now() });
       for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? "open" };
       state.pluginPage += 1;
       if (found.smallest < 5e3 || state.pluginPage > 40) {
         state.pluginPage = 1;
-        state.pluginsDoneAt = now();
+        if (state.pluginShop === "firefox") {
+          state.pluginShop = "wordpress";
+          state.pluginsDoneAt = now();
+        } else state.pluginShop = "firefox";
       }
     } catch (error) {
       result.pluginError = String(error?.message ?? error).slice(0, 120);
@@ -3045,13 +3095,17 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const link = (href, label) => `<a class="open" rel="noreferrer noopener" target="_blank" href="${esc3(href)}">${esc3(label)}</a>`;
   const fold = (title, inside) => `<details><summary>${esc3(title)}</summary>${inside}</details>`;
   const none = (text2) => `<p class="dim">${esc3(text2)}</p>`;
-  const write = ({ name, about, subject, body, to = "" }) => {
+  const write = ({ name, about, subject, body, to = "", country = null }) => {
     const wait4 = whyNot(engine, name, now);
-    return wait4 ? none(wait4) : `${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
+    if (wait4) return none(wait4);
+    const rule = mailRule(country, config);
+    if (rule.state === "closed") return `<p class="bad">${esc3(country ?? "")} ${esc3(rule.text)}</p>`;
+    body = politeEnd(body, config);
+    return `${none(`${country ?? ""} ${rule.text}`.trim())}${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
   };
   const person = (company) => `${company.name} \xB7 won ${company.wins}${company.small ? " \xB7 small" : ""}`;
-  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender) })}${company.website ? link(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
-  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender) }))).join("")) : ""}${link(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender), country: item.country })}${company.website ? link(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender), country: item.country }))).join("")) : ""}${link(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
   const judge = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 ${esc3(site.kind)} \xB7 ${esc3(site.area)}${site.builder ? ` \xB7 built by ${esc3(site.builder.name)}` : ""}${site.adTags?.length ? ` \xB7 has a tag for ${esc3(site.adTags.join(" and "))}` : ""}</p>${site.found.map((item) => `<p>${esc3(plainProblem(item.code))}</p><p class="dim">How to check: ${esc3(howToCheck(item.code))}</p>${fold("What I saw", `<p>${esc3(item.title)}</p><code>${esc3(item.excerpt)}</code>`)}${link(item.page, "Open the page")}`).join("")}<div class="row">${button({ action: "verdict", host: site.host, verdict: "real" }, "Real", "real")}${button({ action: "verdict", host: site.host, verdict: "not_real" }, "Not real")}</div></article>`;
   const proofLink = (site) => site.proof?.state === "ready" && engine.address ? `${engine.address}/p/${site.proof.id}/` : null;
   const proof = (site) => {
@@ -3066,15 +3120,15 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const builder = (item) => {
     const text2 = builderMessage(item, sender);
     const sheet = fixSheet(item);
-    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "" }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link(item.url, "Open their website")}</article>`;
+    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "", country: countryOfArea(item.real[0].area) }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link(item.url, "Open their website")}</article>`;
   };
-  const alone = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 its website names no builder</p>${write({ name: site.host, about: "website", subject: `A problem on ${site.host}`, body: businessMessage(site, sender, fixedLink(site)), to: site.email ?? "" })}${fold("Proof", proof(site))}</article>`;
+  const alone = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 its website names no builder</p>${write({ name: site.host, about: "website", subject: `A problem on ${site.host}`, body: businessMessage(site, sender, fixedLink(site)), to: site.email ?? "", country: countryOfArea(site.area) })}${fold("Proof", proof(site))}</article>`;
   const watched = (item) => {
     const report = watchReport(item, { senderName: sender, now, words: plainProblem });
     return `<article><h3>${esc3(item.host)}</h3>${report ? `<p>${item.last.seen.up ? "Opens" : "Does not open"} \xB7 ${(item.log ?? []).length} changes so far</p>${fold("Report for the client", copyBox(report, "Copy report"))}` : none("The first look comes soon.")}</article>`;
   };
   const request = (item) => `<article><h3>${esc3(item.need)}</h3><p class="dim">${esc3(item.area)}${item.when ? ` \xB7 ${esc3(item.when)}` : ""}${item.budget ? ` \xB7 ${esc3(item.budget)}` : ""} \xB7 given to ${item.given.length} of 3</p>${fold("Offer for a business, without the name", copyBox(offerText(item, sender), "Copy offer"))}${fold("Person", `<p>${esc3(item.name)}<br>${esc3(item.contact)}</p>${none(`Agreed on ${new Date(item.consent.at).toISOString().slice(0, 10)}: \u201C${item.consent.text}\u201D`)}`)}${item.given.length < 3 ? `<form method="post" action="/do"><input type="hidden" name="token" value="${esc3(token)}"><input type="hidden" name="view" value="more"><input type="hidden" name="action" value="introduce"><input type="hidden" name="id" value="${esc3(item.id)}"><label>Business that said yes<input name="business" required maxlength="120"></label><button>Make the introduction</button></form>` : ""}${item.given.map((given) => none(`Given to ${given.name}`)).join("")}${button({ action: "delete-request", id: item.id }, "Delete this request")}</article>`;
-  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} websites \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""} \xB7 tested up to WordPress ${esc3(item.tested)}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link(item.page, "Open the plugin")}${item.profile ? link(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
+  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} ${esc3(item.unit ?? "websites")} \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""}${item.tested ? ` \xB7 tested up to WordPress ${esc3(item.tested)}` : ""}${item.rating ? ` \xB7 ${item.rating.toFixed(1)} stars` : ""}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link(item.page, "Open the plugin")}${item.profile ? link(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
   const sentCard = (item) => `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.about)} \xB7 ${new Date(item.at).toISOString().slice(0, 10)}${ANSWERS[item.status] ? ` \xB7 ${ANSWERS[item.status]}` : " \xB7 no answer yet"}</p><div class="row wrap">${Object.entries(ANSWERS).filter(([key]) => key !== item.status).map(([key, label]) => button({ action: "answer", name: item.name, status: key }, label)).join("")}</div></article>`;
   const parts = {
     "": () => {

@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**449 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**450 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 90
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 23
+- [Core and uncategorised](#core-and-uncategorised) — 24
 
 ## North Star and life systems
 
@@ -511,6 +511,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`apify-store-observatory.mjs`](../../scripts/apify-store-observatory.mjs) — Apify Store demand observatory. Reads the public, keyless Store listing and _(matched by name only)_
 - [`auditor-change-hindcast.mjs`](../../scripts/auditor-change-hindcast.mjs) — Successor S1: auditor-change early-warning hindcast on keyless FAC bulk data. _(matched by name only)_
 - [`benchmark-verified-inquiry-delivery.mjs`](../../scripts/benchmark-verified-inquiry-delivery.mjs) — JavaScript: benchmark verified inquiry delivery (scripts) _(matched by name only)_
+- [`bounty-desk.mjs`](../../scripts/bounty-desk.mjs) — Security programs that pay, and the proof before a report. _(matched by name only; npm: `bounty`)_
 - [`bug-gym.mjs`](../../scripts/bug-gym.mjs) — Makes practice tasks for AI agents from the bug fixes in a git history. _(matched by name only; npm: `gym`)_
 - [`commercialization-release-gates.mjs`](../../scripts/commercialization-release-gates.mjs) — Local evidence and authorization RELEASE HOLD. Never promotes Store readiness _(matched by name only)_
 - [`compile-founder-outcome-mission.mjs`](../../scripts/compile-founder-outcome-mission.mjs) — CLI compiling the latest founder outcome mission. · **Use:** produce current founder outcome mission packet

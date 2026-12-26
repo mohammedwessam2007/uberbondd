@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (745 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (746 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -734,6 +734,7 @@ Alphabetical lookup: exported name → defining module (745 entries). Use it to 
 | `worldDiscoveryCompanyPipeline` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `WORMHOLE_EVIDENCE_CLASSES` | const | [`src/timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
 | `WORMHOLE_MECHANISM_CLASSES` | const | [`src/timeline-topology-engine.mjs`](../../../src/timeline-topology-engine.mjs) | Temporal Foundry and timeline topology |
+| `WRITABLE` | const | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
 | `writeMeasuredCorpusBatch` | function | [`src/capability-genome-harvest.mjs`](../../../src/capability-genome-harvest.mjs) | Capability Genome |
 | `writeNeuralHarvestBatch` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `writeNeuralHarvestState` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |

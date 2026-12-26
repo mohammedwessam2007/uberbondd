@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (595 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (596 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -232,6 +232,7 @@ Alphabetical lookup: exported name → defining module (595 entries). Use it to 
 | `ideaName` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `IDENTITY_DISTANCE` | const | [`src/genesis-for-life.mjs`](../../../src/genesis-for-life.mjs) | Personal Civilization Engine |
 | `identityBranches` | function | [`src/life-knowledge-graph.mjs`](../../../src/life-knowledge-graph.mjs) | Personal Civilization Engine |
+| `IMMUNEFI` | const | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `impactedSemanticNodes` | function | [`open router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs`](../../../open%20router/63_SEMANTIC_CLOSURE_KERNEL_2026-09-30.mjs) | Semantic closure and execution-leaf kernel |
 | `impactedSemanticNodes` | function | [`src/semantic-closure-kernel.mjs`](../../../src/semantic-closure-kernel.mjs) | Semantic closure and execution-leaf kernel |
 | `IMPLEMENTED_PAYMENT_RAILS` | const | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |

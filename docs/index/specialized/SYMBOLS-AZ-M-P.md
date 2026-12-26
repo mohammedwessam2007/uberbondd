@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (1003 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1007 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -10,11 +10,13 @@ Alphabetical lookup: exported name → defining module (1003 entries). Use it to
 
 | Symbol | Kind | Module | Project |
 |---|---|---|---|
+| `MAIL_RULES` | const | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
 | `MAIL_STATUS` | const | [`actors/definitive-email-verifier/src/dns.mjs`](../../../actors/definitive-email-verifier/src/dns.mjs) | DNS, domains and fleet |
 | `MAILBOX_AUTHENTICATION_STATUSES` | const | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `mailFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `MAILHUB_CONTROL_PLANE_POLICY_VERSION` | const | [`src/mailhub-control-plane.mjs`](../../../src/mailhub-control-plane.mjs) | DNS, domains and fleet |
 | `mailLink` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
+| `mailRule` | function | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
 | `maintainEpistemicImmuneMemory` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `maintainMoonshotSeedVault` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `makeFinding` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
@@ -825,6 +827,7 @@ Alphabetical lookup: exported name → defining module (1003 entries). Use it to
 | `PolicyBundleError` | class | [`src/omnia-v9/policy-bundle.mjs`](../../../src/omnia-v9/policy-bundle.mjs) | OMNIA |
 | `policyRuleIds` | function | [`src/global-policy-evidence.mjs`](../../../src/global-policy-evidence.mjs) | Global green lane and free routing |
 | `policyRuleParameters` | function | [`src/global-policy-evidence.mjs`](../../../src/global-policy-evidence.mjs) | Global green lane and free routing |
+| `politeEnd` | function | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
 | `pollGithubRelayTasks` | function | [`src/github-relay.mjs`](../../../src/github-relay.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `pollImapForwardingAccount` | function | [`src/uberimap.mjs`](../../../src/uberimap.mjs) | Inboxes, placement and reputation |
 | `position` | function | [`src/present-free-will.mjs`](../../../src/present-free-will.mjs) | Sovereign Cognitive Continuum |
@@ -977,6 +980,7 @@ Alphabetical lookup: exported name → defining module (1003 entries). Use it to
 | `PROVABLE_EXECUTION_LEDGER_SCHEMA` | const | [`open router/58_PROVABLE_EXECUTION_LEDGER_2026-09-30.mjs`](../../../open%20router/58_PROVABLE_EXECUTION_LEDGER_2026-09-30.mjs) | Infinite Opus and Frontier-Max |
 | `PROVABLE_EXECUTION_LEDGER_SCHEMA` | const | [`src/provable-execution-ledger.mjs`](../../../src/provable-execution-ledger.mjs) | Infinite Opus and Frontier-Max |
 | `proveEconomicChain` | function | [`src/genesis-venture-organism.mjs`](../../../src/genesis-venture-organism.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `proveFinding` | function | [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs) | Bounty desk |
 | `proveFreshFrontierReplacement` | function | [`src/frontier-replacement-tournament-proof.mjs`](../../../src/frontier-replacement-tournament-proof.mjs) | Frontier intelligence runtime |
 | `PROVENANCE_KEYS` | const | [`src/constitution-artifact-freshness.mjs`](../../../src/constitution-artifact-freshness.mjs) | Self-maintainer, constitution and recursive governance |
 | `proveReferenceEconomics` | function | [`open router/57_PROVABLE_REFERENCE_ECONOMICS_2026-09-30.mjs`](../../../open%20router/57_PROVABLE_REFERENCE_ECONOMICS_2026-09-30.mjs) | Infinite Opus and Frontier-Max |

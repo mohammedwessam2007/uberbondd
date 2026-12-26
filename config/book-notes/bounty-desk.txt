@@ -1,0 +1,11 @@
+# src/bounty-desk.mjs
+> Lists open security programs and proves a finding on a local copy.
+IMMUNEFI: The address of the public list.
+readProgram: Turns one program into plain facts, or nothing when it is closed.
+rankPrograms: Keeps those with readable code and puts the freshest code first.
+proveFinding: Runs a proof three times on the original and once on the repaired code.
+reportDraft: Writes a draft, but only with a proof.
+# scripts/bounty-desk.mjs
+> The command with `list` and `prove`.
+# tests/bounty-desk.test.mjs
+> Proves that a wrong, slow or lucky proof never becomes a report.

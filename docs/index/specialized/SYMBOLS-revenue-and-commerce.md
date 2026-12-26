@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (747 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (760 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1283,13 +1283,23 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Imported by (3):** [`auditor-change-hindcast`](../../../scripts/auditor-change-hindcast.mjs), [`single-audit-hindcast`](../../../scripts/single-audit-hindcast.mjs), [`auditor-change-hindcast`](../../../src/auditor-change-hindcast.mjs)
 - **Tests (1):** [`single-audit-hindcast`](../../../tests/single-audit-hindcast.test.mjs)
 
+## Bounty desk
+
+### [`src/bounty-desk.mjs`](../../../src/bounty-desk.mjs)
+
+- **Functions (4):** `readProgram(item, now)` · `rankPrograms(items, { now = Date.now()` · `proveFinding({ original, repaired, proof, as, command, timeo…)` · `reportDraft({ program, title, receipt })`
+- **Constants and re-exports (1):** `IMMUNEFI`
+- **Imports (1):** [`bug-gym`](../../../src/bug-gym.mjs)
+- **Imported by (1):** [`bounty-desk`](../../../scripts/bounty-desk.mjs)
+- **Tests (1):** [`bounty-desk`](../../../tests/bounty-desk.test.mjs)
+
 ## Bug gym
 
 ### [`src/bug-gym.mjs`](../../../src/bug-gym.mjs)
 
-- **Functions (8):** `readHistory(log)` · `closure(starts, read)` · `privateParts(files)` · `runTests(dir, tests, { timeoutMs = LIMITS.testMs } = {})` · `judge(fix, { show, work })` · `instruction(task)` · `writeTask(task, folder)` · `auditTask(dir)`
+- **Functions (9):** `readHistory(log)` · `closure(starts, read)` · `privateParts(files)` · `runAlone(dir, command, { timeoutMs = LIMITS.testMs } = {})` · `runTests(dir, tests, options)` · `judge(fix, { show, work })` · `instruction(task)` · `writeTask(task, folder)` · `auditTask(dir)`
 - **Constants and re-exports (2):** `LIMITS` · `VERIFIER`
-- **Imported by (1):** [`bug-gym`](../../../scripts/bug-gym.mjs)
+- **Imported by (2):** [`bug-gym`](../../../scripts/bug-gym.mjs), [`bounty-desk`](../../../src/bounty-desk.mjs)
 - **Tests (1):** [`bug-gym`](../../../tests/bug-gym.test.mjs)
 
 ## Phone engine
@@ -1309,6 +1319,13 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
+### [`src/mail-rules.mjs`](../../../src/mail-rules.mjs)
+
+- **Functions (2):** `mailRule(country, config = {})` · `politeEnd(body, config)`
+- **Constants and re-exports (2):** `MAIL_RULES` · `WRITABLE`
+- **Imported by (2):** [`phone-page`](../../../src/phone-page.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
+- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+
 ### [`src/market-gaps.mjs`](../../../src/market-gaps.mjs)
 
 - **Functions (6):** `dateOf(text, endDate)` · `baskets(event)` · `fillBasket(basket, books)` · `studyGaps({ fetchImpl = fetch, pages = 3, pause = wait, n…)` · `gapVerdict(studies)` · `buyerFee(price, rate)`
@@ -1325,13 +1342,13 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs)
 
-- **Functions (5):** `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `orphanMessage(plugin, senderName)` · `isOrphan(plugin)` · `orphanScore(plugin)`
+- **Functions (7):** `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `orphanMessage(plugin, senderName)` · `isOrphan(plugin)` · `orphanScore(plugin)`
 - **Imported by (2):** [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
 - **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
 
-- **Functions (20):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
+- **Functions (21):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)`
 - **Constants and re-exports (6):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
 - **Imports (14):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`market-gaps`](../../../src/market-gaps.mjs), …
 - **Imported by (4):** [`bug-gym`](../../../scripts/bug-gym.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
@@ -1340,7 +1357,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 ### [`src/phone-page.mjs`](../../../src/phone-page.mjs)
 
 - **Functions (2):** `renderPage(engine, token, now = Date.now()` · `pageHandler(engine, { token, port, wake = ()`
-- **Imports (9):** [`phone-engine`](../../../src/phone-engine.mjs), [`message-desk`](../../../src/message-desk.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`market-gaps`](../../../src/market-gaps.mjs), [`site-watch`](../../../src/site-watch.mjs)
+- **Imports (10):** [`mail-rules`](../../../src/mail-rules.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`message-desk`](../../../src/message-desk.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`market-gaps`](../../../src/market-gaps.mjs), [`site-watch`](../../../src/site-watch.mjs)
 - **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
 - **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 
@@ -1369,6 +1386,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 - **Functions (15):** `askTed({ query, fields, limit = 50, scope = 'ACTIVE' }…)` · `openTenderQuery(config)` · `readTender(notice)` · `readDetails(notice)` · `readAward(notice)` · `usualBids(awards)` · `readWinners(notices)` · `findTenders({ config, known = {}, knownRenewals = {}, ask =…)` · `renewalQuery(config)` · `tenderMessage(tender, company, senderName)` · `renewalMessage(renewal, company, senderName)` · `bidChecklist(tender)` · `bidTask(tender, company = null)` · `companyKey(name)` · `money(tender)`
 - **Constants and re-exports (3):** `TED_SEARCH` · `TENDER_DEFAULTS` · `daysLeft`
+- **Imports (1):** [`mail-rules`](../../../src/mail-rules.mjs)
 - **Imported by (6):** [`contract-graph`](../../../src/contract-graph.mjs), [`dataset-export`](../../../src/dataset-export.mjs), [`engine-mcp`](../../../src/engine-mcp.mjs), [`message-desk`](../../../src/message-desk.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
-- **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
+- **Tests (2):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs)
 

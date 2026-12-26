@@ -45,14 +45,14 @@ Run `npm run repo:index` after changing files. When a step ships, mark it done i
 
 ## What is in this chapter
 
-208 files: 7 code, 1 tests, 145 papers, 55 settings and data.
+209 files: 7 code, 1 tests, 146 papers, 55 settings and data.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 500 |
 | [code-1.md](code-1.md) | every function explained | 2.8k |
 | [tests-1.md](tests-1.md) | what the tests promise | 300 |
-| [papers-1.md](papers-1.md) | the documents | 8.9k |
+| [papers-1.md](papers-1.md) | the documents | 9.0k |
 | [data-1.md](data-1.md) | settings, data, assets | 2.7k |
 
 Of 48 functions and constants, 48 are explained in words.

@@ -7,10 +7,12 @@
 //
 // It sends nothing and it writes no bid. It prepares the facts, a message for a
 // person to send, and a task that an assistant can continue with the documents.
+import { WRITABLE } from './mail-rules.mjs';
+
 export const TED_SEARCH = 'https://api.ted.europa.eu/v3/notices/search';
 export const TENDER_DEFAULTS = Object.freeze({
   tenderTypes: ['72413000', '72415000', '72212000', '72230000', '79530000', '79822500', '79340000', '79341000', '80420000', '92111000', '79416000', '72212200'],
-  tenderCountries: [], tenderLanguage: 'ENG', tenderMinDays: 14, tendersPerDay: 5, renewalFromDays: 45, renewalToDays: 270
+  tenderCountries: [], openCountriesOnly: true, tenderLanguage: 'ENG', tenderMinDays: 14, tendersPerDay: 5, renewalFromDays: 45, renewalToDays: 270
 });
 const COUNTRY = /^[A-Z]{3}$/; const TYPE = /^\d{8}$/;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -26,8 +28,10 @@ export async function askTed({ query, fields, limit = 50, scope = 'ACTIVE' }, fe
   return (await response.json()).notices ?? [];
 }
 
+/** Your countries, or those where you may write to a company first. */
+const countriesOf = config => { const own = config.tenderCountries.filter(code => COUNTRY.test(code)); return own.length || !config.openCountriesOnly ? own : WRITABLE; };
 export function openTenderQuery(config) {
-  const types = config.tenderTypes.filter(type => TYPE.test(type)); const countries = config.tenderCountries.filter(code => COUNTRY.test(code));
+  const types = config.tenderTypes.filter(type => TYPE.test(type)); const countries = countriesOf(config);
   if (!types.length) throw new Error('No contract type in config.json');
   const parts = [`classification-cpv IN (${types.join(' ')})`, 'notice-type IN (cn-standard)', `deadline-receipt-tender-date-lot>today(${Math.max(1, Math.floor(config.tenderMinDays))})`];
   if (countries.length) parts.push(`buyer-country IN (${countries.join(' ')})`);
@@ -146,7 +150,7 @@ export async function findTenders({ config, known = {}, knownRenewals = {}, ask 
 
 /** Contracts that end soon. Many public contracts are offered again when they end, but not all. */
 export function renewalQuery(config) {
-  const types = config.tenderTypes.filter(type => TYPE.test(type)); const countries = config.tenderCountries.filter(code => COUNTRY.test(code));
+  const types = config.tenderTypes.filter(type => TYPE.test(type)); const countries = countriesOf(config);
   return [`classification-cpv IN (${types.join(' ')})`, 'notice-type IN (can-standard)', `contract-duration-end-date-lot>=today(${Math.floor(config.renewalFromDays)})`, `contract-duration-end-date-lot<=today(${Math.floor(config.renewalToDays)})`, ...(countries.length ? [`buyer-country IN (${countries.join(' ')})`] : [])].join(' AND ') + ' SORT BY publication-date DESC';
 }
 

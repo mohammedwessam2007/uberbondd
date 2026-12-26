@@ -4,13 +4,13 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-How the 90 programs depend on each other, how much of each is started by something, and when each was active. Measured from the import graph and dated filenames. [Contents](../BOOK.md).
+How the 91 programs depend on each other, how much of each is started by something, and when each was active. Measured from the import graph and dated filenames. [Contents](../BOOK.md).
 
 ## 1. The shape of the whole
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1194 source modules: 403 reachable from the server/worker, 242 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1196 source modules: 403 reachable from the server/worker, 244 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -159,7 +159,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Founder 890 moonshots](moonshot-890/README.md) | 19 | 0 | 6 | 13 | 30 |
 | [Night Shift, Nightfall and overnight lanes](night/README.md) | 17 | 0 | 4 | 13 | 16 |
 | [UberCel, UberCloud and UberOcean](ubercel-cloud/README.md) | 15 | 0 | 4 | 11 | 22 |
-| [Phone engine](phone-engine/README.md) | 11 | 0 | 11 | 0 | 1 |
+| [Phone engine](phone-engine/README.md) | 12 | 0 | 12 | 0 | 1 |
 | [Sovereign self-host stack](sovereign-selfhost/README.md) | 11 | 0 | 3 | 8 | 58 |
 | [Million-branch ideation and Wormhole](million-wormhole/README.md) | 8 | 0 | 3 | 5 | 13 |
 | [Kilimanjaro and founder absence](kilimanjaro/README.md) | 8 | 0 | 5 | 3 | 31 |
@@ -175,6 +175,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [UberMind Living and Noetic](noetic-living/README.md) | 2 | 0 | 0 | 2 | 12 |
 | [Wessam Singularity](wessam-singularity/README.md) | 1 | 0 | 1 | 0 | 1 |
 | [Shared brain](shared-brain/README.md) | 1 | 0 | 1 | 0 | 0 |
+| [Bounty desk](bounty-desk/README.md) | 1 | 0 | 1 | 0 | 1 |
 | [Bug gym](bug-gym/README.md) | 1 | 0 | 1 | 0 | 1 |
 | [UberWatt and energy-compute mesh](uberwatt/README.md) | 1 | 0 | 0 | 1 | 3 |
 

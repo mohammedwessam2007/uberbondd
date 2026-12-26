@@ -29,7 +29,7 @@ import { addAwards } from './contract-graph.mjs';
 import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from './contact-paths.mjs';
 import { forgetOldRequests } from './buyer-desk.mjs';
 import { PROBLEM_FIX } from './proof-pages.mjs';
-import { orphanScore, scanPlugins } from './orphan-radar.mjs';
+import { orphanScore, scanAddons, scanPlugins } from './orphan-radar.mjs';
 import { studyGaps } from './market-gaps.mjs';
 import { recordLook, snapshot, watchDue } from './site-watch.mjs';
 
@@ -47,10 +47,12 @@ export const AREAS = Object.freeze({
   atlanta: [33.5, -84.7, 34.1, -84.0], tampa: [27.6, -82.9, 28.2, -82.2], toronto: [43.5, -79.7, 43.9, -79.1],
   portland: [45.3, -122.9, 45.7, -122.4], 'san-diego': [32.5, -117.3, 33.1, -116.8], minneapolis: [44.7, -93.6, 45.2, -92.9]
 });
+/** The country of a website from the map. Null for your own list. */
+export const countryOfArea = area => area === 'toronto' ? 'CAN' : Object.hasOwn(AREAS, area) ? 'USA' : null;
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
   sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true, plugins: true, markets: true,
-  messagesPerDay: 10, contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
+  messagesPerDay: 10, postalAddress: '', contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
 });
 
 const PLAIN = {
@@ -83,7 +85,7 @@ function saveJson(file, value) {
   fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
   fs.renameSync(temporary, file);
 }
-const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
+const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: 'wordpress', pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
 
 export function openEngine(dir) {
   assertPrivateFolder(dir);
@@ -232,7 +234,7 @@ export function readWatchList(engine) {
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: '' };
   const tools = { probe, mail, dead, film, now };
@@ -284,9 +286,9 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
   if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1000) {
     state.pluginsAskedAt = now();
     try {
-      const found = await plugins({ page: state.pluginPage, now: now() });
+      const found = await (state.pluginShop === 'firefox' ? addons : plugins)({ page: state.pluginPage, now: now() });
       for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? 'open' };
-      state.pluginPage += 1; if (found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; state.pluginsDoneAt = now(); }
+      state.pluginPage += 1; if (found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; if (state.pluginShop === 'firefox') { state.pluginShop = 'wordpress'; state.pluginsDoneAt = now(); } else state.pluginShop = 'firefox'; }
     } catch (error) { result.pluginError = String(error?.message ?? error).slice(0, 120); }
     engine.save();
   }

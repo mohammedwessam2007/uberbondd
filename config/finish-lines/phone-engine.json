@@ -3,12 +3,12 @@
  "title": "Phone engine: finds buyers while the phone is in your pocket",
  "rank": 1,
  "state": "now",
- "finish": "One web agency pays for the weekly check of the websites it built.",
- "today": "The engine works with made-up websites and as one file on a computer. It has not run on your phone and has not read a real business website.",
+ "finish": "One company pays for something the engine found: a bid draft, or the check of the websites it built.",
+ "today": "The engine found five real open contracts and their earlier winners. The website half works on made-up pages; the free map was busy when it was tried. It has not run on your phone.",
  "evidence": [
   "tests/phone-engine.test.mjs"
  ],
- "kill": "Stop if fewer than 2 in 40 websites have a problem that you marked real.",
+ "kill": "Websites: stop if fewer than 2 in 40 have a problem you marked real. Contracts: stop if none of the first 20 companies you write to wants to see the checklist.",
  "programs": [
   "phone-engine",
   "agency-leak",
@@ -23,7 +23,7 @@
  "steps": [
   {
    "id": "n1",
-   "do": "Join the map search, the website checker and the builder's name in one engine that runs on a phone.",
+   "do": "Build one engine for the phone that finds open contracts with their earlier winners, and broken websites with their builders.",
    "who": "agent",
    "done": {
     "on": "2026-12-26",
@@ -32,19 +32,19 @@
   },
   {
    "id": "n2",
-   "do": "Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day. The guide is apps/phone-engine/README.md.",
+   "do": "Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md.",
    "who": "you",
    "min": 15
   },
   {
    "id": "n3",
-   "do": "Leave it on for two days. Mark each problem Real or Not real, then say what the top line of the page says.",
+   "do": "Leave it on for two days. Tap Real, Not real or Not for me, and pick the one contract that looks easiest.",
    "who": "you",
    "min": 20
   },
   {
    "id": "n4",
-   "do": "Fix every wrong finding, and add a rule for each problem type that people marked real most often.",
+   "do": "Prepare the full checklist and a sample draft for that contract from its real documents.",
    "who": "agent"
   },
   {
@@ -55,19 +55,19 @@
   },
   {
    "id": "n6",
-   "do": "Check the email rules for a sender in Egypt and the country of each agency on the list.",
+   "do": "Check the email rules for a sender in Egypt and the country of each company on the list.",
    "who": "agent"
   },
   {
    "id": "n7",
-   "do": "Read and send the first message to each of the best 5 agencies yourself.",
+   "do": "Read and send the first message to 5 earlier winners of that contract yourself.",
    "who": "you",
    "min": 20,
    "needs": "your yes for each message"
   },
   {
    "id": "n8",
-   "do": "After the first paid check, add the weekly check and the report with your name on it.",
+   "do": "After the first sale, add what the buyer asked for and nothing else.",
    "who": "agent"
   }
  ]

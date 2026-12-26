@@ -1,6 +1,6 @@
 # Phone engine, read from the source
 
-Date: 2026-12-26. Written by the session that built it. Tested with made-up websites only.
+Date: 2026-12-26. Written by the session that built it. The contracts were tested with the real service, the websites with made-up pages.
 
 ## One website, step by step
 
@@ -25,8 +25,31 @@ It does not count a button that shows one number and dials another. In October t
 ## Limits
 
 - 40 websites a day and 4 in each half hour. The settings cannot go above 200 and 10. A second check counts as one more.
-- One map question a day, saved before it is asked. A restart does not give another one.
+- One map question a day, or one in three hours after a busy answer. The time is saved before it asks, so a restart does not give another one.
 - When the internet stops in the middle, the website goes back to its old state.
+
+## Contracts
+
+- Source: the search service of TED, without a key. Its notices may be reused, also commercially.
+- "Won 13" counts notices among the newest 100 of that type and country in three years. The real number can be higher.
+- The closing day is the earliest day of all lots.
+- A company is called small only when TED gives exactly one size for each name.
+- It does not read the tender documents. `bidTask` hands them to an assistant, because a bid needs the company's own facts.
+
+## The ideas behind it, and what became of them
+
+On 26 December Mohamed brought eight ideas from Gemini and asked for them to be made real.
+
+| Idea | Here now | Next, or changed |
+|---|---|---|
+| Tender sniper | yes, for Europe | add other countries when a first bid is sold |
+| Compliance scanner | mail records and four page checks, with fixes | it states what is missing, never a threat of a lawsuit or "your mail goes to spam" |
+| Live upgraded copy | the ready fix | no copy of a brand on another address: it looks like a fake site |
+| Public score list | private results for each builder | a public report without names after 40 websites |
+| Industry data graph | who built which website | grows by itself; publish only after a check of the map licence |
+| Tool for AI agents | no | wrap the checker when people already use it |
+| Mystery shopper | only passive reading | no fake customers, forms or calls: it wastes the time of real staff and breaks platform rules |
+| Selling ready buyers | no | needs real consent of each buyer; the last to try |
 
 ## The stop rule
 

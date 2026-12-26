@@ -1723,9 +1723,9 @@ Nothing here. The surviving idea is the proven defect report.
 
 ## Phone engine
 
-A distribution engine that runs on the phone. It finds web agencies whose clients have broken contact forms or call buttons, and gives you the proof.
+A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 
-**State:** finish it. The code works on made-up websites. It has never run on the phone.
+**State:** finish it. The contract half works on real data. The website half was tested on made-up websites only. It has never run on the phone.
 
 ### The idea
 
@@ -1733,7 +1733,9 @@ Cold email is not an advantage any more, because everyone has the same robots. A
 
 ### How it works
 
-Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself.
+**Contracts.** Once a day it asks the official European tender service for open public contracts with bids in English. For each new one it asks who won the same kind of contract in that country in the last three years. Those companies know how to bid. It writes a message for each, and a task that Claude can continue with the real documents.
+
+**Websites.** Once a day it asks a free map for businesses with a website. Every half hour it reads a few of them, slowly. A problem counts only when a second check, at least an hour later, sees it again. The bottom of the page often says "Website by ...", and that name becomes the group. You open the page on the phone and tap Real or Not real. Only then does it write a message, and you copy and send it yourself. Next to that it keeps a sheet of small problems, such as a missing mail record, each with the exact fix.
 
 It reuses the map search, the website checker and the rules of the agency scan. It needs no server, no account, no paid model and no money.
 
@@ -1744,7 +1746,7 @@ The guide for the phone is `apps/phone-engine/README.md`.
 
 ### What is true today
 
-Tested with made-up websites, and as one file started alone on a computer, where it used about 60 MB of memory. Not tested: a real phone, a real business website, and whether agencies care.
+On 26 December 2026 it found five real open contracts worth about 0.8 to 3 million euros, each with 12 earlier winners. The free map was busy each time it was asked, so no real business website was read. It used about 60 MB of memory on a computer. Not tested: a real phone, and whether anybody pays.
 
 ### What is left
 

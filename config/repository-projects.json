@@ -527,8 +527,8 @@
    "family": "11. Revenue and commerce",
    "id": "phone-engine",
    "title": "Phone engine",
-   "description": "A distribution engine for the phone: finds businesses on a free map, checks their websites twice, groups problems by the company that built the site, and waits for the owner's tap. Sends nothing.",
-   "path": "phone-engine",
+   "description": "A distribution engine for the phone: finds open public contracts with the companies that won before, and websites with problems grouped by who built them. Waits for the owner's tap. Sends nothing.",
+   "path": "phone-engine|tender-engine|site-fixes",
    "mentions": "phone[- ]engine"
   },
   {

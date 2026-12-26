@@ -258,7 +258,7 @@ Small standalone packages and data: actors, apps, data, deploy, integrations, mi
 - [`apps/phoenix-mcp/test/all-native.test.mjs`](../../apps/phoenix-mcp/test/all-native.test.mjs) — Test invoking all fifteen native atoms through a real subprocess MCP client, plus denial and restart. · **Use:** verify every PHOENIX native atom end to end
 - [`apps/phoenix-mcp/test/server.test.mjs`](../../apps/phoenix-mcp/test/server.test.mjs) — Tests for in-memory, stdio and HTTP MCP transports including bearer enforcement and malformed/oversized request rejection. · **Use:** verify PHOENIX MCP server security and protocol
 - [`apps/phone-engine/README.md`](../../apps/phone-engine/README.md) — Phone engine _(matched by name only)_
-- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 37db3e4a345ad99752e5ec19e3bb4ce3 _(matched by name only)_
+- [`apps/phone-engine/engine.mjs`](../../apps/phone-engine/engine.mjs) — Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 9c835ce6c61ccc983b41e34f9df43ba1 _(matched by name only)_
 
 ## chess
 

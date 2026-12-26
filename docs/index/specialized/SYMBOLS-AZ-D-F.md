@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (895 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (899 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -20,6 +20,7 @@ Alphabetical lookup: exported name → defining module (895 entries). Use it to 
 | `databaseIdentity` | function | [`src/postgres-backup-restore-runner.mjs`](../../../src/postgres-backup-restore-runner.mjs) | Postgres, stores and migrations |
 | `DATASET_LABELS` | const | [`src/omnia-v9/integrations/reality-shadow-dataset.mjs`](../../../src/omnia-v9/integrations/reality-shadow-dataset.mjs) | OMNIA |
 | `datasetAsset` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
+| `daysLeft` | const | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `DEAL_STAGES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |
 | `dealFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `decide` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
@@ -738,6 +739,7 @@ Alphabetical lookup: exported name → defining module (895 entries). Use it to 
 | `findExperimentFrontier` | function | [`src/moonshot-portfolio-compiler.mjs`](../../../src/moonshot-portfolio-compiler.mjs) | Founder 890 moonshots |
 | `FINDING_CLASSES` | const | [`src/inquiry-path-coherence.mjs`](../../../src/inquiry-path-coherence.mjs) | Inquiry-path audits and verified defects |
 | `findReinforcingLoops` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
+| `findTenders` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `fingerprintGamechangerObservation` | function | [`src/gamechanger-mesh.mjs`](../../../src/gamechanger-mesh.mjs) | Gamechanger mesh and frontier sensing |
 | `finishAgentMeshCycleReceipt` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
 | `finishBillingEvent` | function | [`src/billing-webhook-repository.mjs`](../../../src/billing-webhook-repository.mjs) | Revenue and payments (umbrella) |
@@ -760,6 +762,8 @@ Alphabetical lookup: exported name → defining module (895 entries). Use it to 
 | `FIRST_CASH_SPRINT_PRODUCT` | const | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
 | `fitBackoff` | function | [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs) | Money hunts and hindcasts |
 | `FITNESS_PRIOR_LABEL` | const | [`src/global-route-tournament.mjs`](../../../src/global-route-tournament.mjs) | Global green lane and free routing |
+| `FIX_TITLES` | const | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
+| `fixSheet` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `flattenConversation` | re-export | [`src/chatgpt-project-importer.mjs`](../../../src/chatgpt-project-importer.mjs) | Claude, ChatGPT and assistant integrations |
 | `flattenExactLeaves` | function | [`src/achieved-opus-equivalence-island.mjs`](../../../src/achieved-opus-equivalence-island.mjs) | Infinite Opus and Frontier-Max |
 | `FLEET_DNS_OBSERVATORY_VERSION` | const | [`src/outreach-fleet-dns-observatory.mjs`](../../../src/outreach-fleet-dns-observatory.mjs) | DNS, domains and fleet |

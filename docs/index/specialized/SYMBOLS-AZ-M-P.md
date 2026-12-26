@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (983 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (989 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -12,11 +12,13 @@ Alphabetical lookup: exported name → defining module (983 entries). Use it to 
 |---|---|---|---|
 | `MAIL_STATUS` | const | [`actors/definitive-email-verifier/src/dns.mjs`](../../../actors/definitive-email-verifier/src/dns.mjs) | DNS, domains and fleet |
 | `MAILBOX_AUTHENTICATION_STATUSES` | const | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
+| `mailFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `MAILHUB_CONTROL_PLANE_POLICY_VERSION` | const | [`src/mailhub-control-plane.mjs`](../../../src/mailhub-control-plane.mjs) | DNS, domains and fleet |
 | `maintainEpistemicImmuneMemory` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `maintainMoonshotSeedVault` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `makeFinding` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
 | `makePeerMessage` | function | [`src/chat-peer-envelope.mjs`](../../../src/chat-peer-envelope.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
+| `MAP_AGAIN_AFTER_MS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `mapClaim` | function | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
 | `mapConstraintGenome` | function | [`src/moonshot-reality-compiler.mjs`](../../../src/moonshot-reality-compiler.mjs) | Founder 890 moonshots |
 | `mapCoordinationEntropy` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -163,6 +165,7 @@ Alphabetical lookup: exported name → defining module (983 entries). Use it to 
 | `modelProviderRuntimeReceiptPreimage` | function | [`src/model-provider-runtime-evidence.mjs`](../../../src/model-provider-runtime-evidence.mjs) | OpenRouter and Open Model Universe |
 | `modelSocialProofCausality` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `modelThoughtBondFanout` | function | [`src/frontier-thought-bond.mjs`](../../../src/frontier-thought-bond.mjs) | Infinite Opus and Frontier-Max |
+| `money` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `MONEY_CAPABILITY_QUERY_FAMILIES` | const | [`src/capability-genome-money-atlas.mjs`](../../../src/capability-genome-money-atlas.mjs) | Capability Genome |
 | `MONEY_CAPABILITY_TARGETS` | const | [`src/capability-genome-money-atlas.mjs`](../../../src/capability-genome-money-atlas.mjs) | Capability Genome |
 | `MONEY_ENTRY_RAILS_VERSION` | const | [`src/money-entry-rails.mjs`](../../../src/money-entry-rails.mjs) | Revenue and payments (umbrella) |
@@ -534,6 +537,7 @@ Alphabetical lookup: exported name → defining module (983 entries). Use it to 
 | `OPENROUTER_MODELS_ENDPOINT` | const | [`src/openrouter-market-catalog.mjs`](../../../src/openrouter-market-catalog.mjs) | Infinite Opus and Frontier-Max |
 | `openRouterModel` | function | [`src/alter-ego/model.mjs`](../../../src/alter-ego/model.mjs) | Alter Ego (your Jarvis) |
 | `openSmtpAccountCredential` | function | [`src/uberfleet.mjs`](../../../src/uberfleet.mjs) | DNS, domains and fleet |
+| `openTenderQuery` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `openTokens` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
 | `OPERATIONAL_WORLD_RESOURCE_ADMISSION_VERSION` | const | [`src/operational-world-resource-admission.mjs`](../../../src/operational-world-resource-admission.mjs) | Consent, authority, proof and effect ledgers |
 | `OPERATOR_ESCALATION_EXTERNAL_EFFECTS` | re-export | [`src/operator-escalation.mjs`](../../../src/operator-escalation.mjs) | Kilimanjaro and founder absence |
@@ -625,6 +629,7 @@ Alphabetical lookup: exported name → defining module (983 entries). Use it to 
 | `PACKET_SCHEMA_VERSION` | const | [`src/opportunity-factory.mjs`](../../../src/opportunity-factory.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `PACKET_STATUSES` | const | [`src/omnia-v9/integrations/owner-review.mjs`](../../../src/omnia-v9/integrations/owner-review.mjs) | OMNIA |
 | `PAGE_AUDIT_TYPE` | const | [`src/operator-escalation-transport.mjs`](../../../src/operator-escalation-transport.mjs) | Kilimanjaro and founder absence |
+| `pageFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `pageHandler` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `PAID_REVENUE_OFFER_IDS` | const | [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs) | Inquiry-path audits and verified defects |
 | `paperSummary` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
@@ -988,6 +993,7 @@ Alphabetical lookup: exported name → defining module (983 entries). Use it to 
 | `PUBLICATION_TYPES` | const | [`src/recipient-address-classifier.mjs`](../../../src/recipient-address-classifier.mjs) | Prospecting and lead generation |
 | `publicationIsOfficial` | function | [`src/recipient-address-classifier.mjs`](../../../src/recipient-address-classifier.mjs) | Prospecting and lead generation |
 | `publicCronResult` | function | [`src/agent-mesh-cron-boundary.mjs`](../../../src/agent-mesh-cron-boundary.mjs) | Agent mesh and autonomy loop |
+| `publicDns` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `publicEvidenceCacheSchemaSql` | function | [`src/cost-aware-public-evidence-tier.mjs`](../../../src/cost-aware-public-evidence-tier.mjs) | Prospecting and lead generation |
 | `publicHttpsUrl` | function | [`src/overnight/distribution/policy.mjs`](../../../src/overnight/distribution/policy.mjs) | Night Shift, Nightfall and overnight lanes |
 | `PURPOSE_RULES` | const | [`src/free-first-outreach-router.mjs`](../../../src/free-first-outreach-router.mjs) | Outreach (umbrella) |

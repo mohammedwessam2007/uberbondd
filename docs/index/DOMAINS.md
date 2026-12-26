@@ -355,7 +355,7 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**649 files** — [root 9](ROOT.md) · [src 14](SRC.md) · [tests 45](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
+**651 files** — [root 9](ROOT.md) · [src 16](SRC.md) · [tests 45](TESTS.md) · [scripts 22](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 30](CONFIG.md) · [other 372](OTHER.md)
 
 Most-imported modules: [`adaptive-source-ceiling-governor`](../../src/adaptive-source-ceiling-governor.mjs) (2), [`heartbeat`](../../src/alter-ego/heartbeat.mjs) (2), [`charge-reservations`](../../src/charge-reservations.mjs) (2), [`declared-number-reconciliation`](../../src/declared-number-reconciliation.mjs) (2), [`operational-world-resource-admission`](../../src/operational-world-resource-admission.mjs) (2), [`thought-ocean`](../../src/thought-ocean.mjs) (2), [`apify-store-observatory`](../../src/apify-store-observatory.mjs) (1), [`auditor-change-hindcast`](../../src/auditor-change-hindcast.mjs) (1)
 

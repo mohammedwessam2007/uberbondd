@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1023 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1026 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -84,17 +84,20 @@ Alphabetical lookup: exported name → defining module (1023 entries). Use it to
 | `readMedia` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `readNeuralFinalManifest` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
 | `readNeuralHarvestState` | function | [`src/neural-exocortex-store.mjs`](../../../src/neural-exocortex-store.mjs) | Neural Exocortex and Connectome |
+| `readOwnList` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor-core.mjs`](../../../src/payment-rail-doctor-core.mjs) | Revenue and payments (umbrella) |
 | `readPaymentRailEnvPresence` | function | [`src/payment-rail-doctor.mjs`](../../../src/payment-rail-doctor.mjs) | Revenue and payments (umbrella) |
 | `readPhoenixCapsule` | function | [`src/phoenix-owner-vault.mjs`](../../../src/phoenix-owner-vault.mjs) | PHOENIX |
 | `readSystemHealthInputs` | function | [`src/system-health-repository.mjs`](../../../src/system-health-repository.mjs) | Readiness, reachability and coverage audits |
 | `readTask` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
+| `readTender` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `readUberLitPointer` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `readUberLitProcess` | function | [`src/uberlit-runtime.mjs`](../../../src/uberlit-runtime.mjs) | Jev and UberLit |
 | `readUberLitTypeSafeKey` | function | [`src/uberlit-typesafe-secret.mjs`](../../../src/uberlit-typesafe-secret.mjs) | Jev and UberLit |
 | `readUberSocketOpenAIKey` | function | [`src/uber-socket-openai-secret.mjs`](../../../src/uber-socket-openai-secret.mjs) | Uber Socket |
 | `readUberStaticAsset` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
 | `readUberStaticPointer` | function | [`src/uberstatic.mjs`](../../../src/uberstatic.mjs) | UberCel, UberCloud and UberOcean |
+| `readWinners` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `readyOrchestrationNodes` | function | [`src/orchestration-frontier.mjs`](../../../src/orchestration-frontier.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `REAL_ISSUE_JEV_SHADOW_SCHEMA` | const | [`src/ubermind-real-issue-jev-shadow.mjs`](../../../src/ubermind-real-issue-jev-shadow.mjs) | Jev and UberLit |
 | `REAL_OPERATIONAL_SAMPLE_COUNT` | const | [`src/omnia-v9/integrations/reality-shadow-dataset.mjs`](../../../src/omnia-v9/integrations/reality-shadow-dataset.mjs) | OMNIA |

@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (581 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (582 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -198,6 +198,7 @@ Alphabetical lookup: exported name → defining module (581 entries). Use it to 
 | `helpMarkdown` | function | [`src/autonomy-command-center-control.mjs`](../../../src/autonomy-command-center-control.mjs) | Command center and founder console |
 | `HERO` | const | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
 | `heroNote` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `hideTender` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `HIGH_PRIORITY_DOMAINS` | const | [`src/capability-source-atlas.mjs`](../../../src/capability-source-atlas.mjs) | Capability Genome |
 | `HIGH_SIGNAL_SURFACES` | const | [`src/frontier-learning-runtime.mjs`](../../../src/frontier-learning-runtime.mjs) | Frontier intelligence runtime |
 | `hindcastRecord` | function | [`src/forecast-parent-organ.mjs`](../../../src/forecast-parent-organ.mjs) | Sovereign Option and Outcome Forecast Engine |

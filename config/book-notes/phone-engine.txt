@@ -7,16 +7,39 @@ DEFAULT_CONFIG: The settings of a new folder: cities, business types and daily l
 plainProblem: Says a problem in one plain sentence.
 assertPrivateFolder: Refuses a folder inside a git repository, because the results name real businesses.
 openEngine: Opens the private folder with its settings and saved state, and keeps the limits within bounds.
+MAP_AGAIN_AFTER_MS: How long it leaves the map alone after a busy answer: three hours.
+readOwnList: Adds the websites that you wrote in `sites.txt`.
+hideTender: Hides a contract that you do not want.
+fixSheet: Lists the small problems on the websites of one builder, each with its ready fix.
 builderCredit: Reads "Website by ..." from the bottom of a page. Gives nothing if the page does not say it.
 countedFindings: Keeps only findings that may be stated as fact and that the engine counts.
-runRound: Does one small piece of work: second checks first, then the map once a day, then a few new websites.
-askFreeMap: Asks the free map server once, without retry.
+runRound: Does one small piece of work: second checks first, then the map, then a few new websites. Contracts are looked for once a day.
+askFreeMap: Asks the free map server one time.
 setVerdict: Saves your answer, real or not real.
 overview: Gives the counts, the problems that wait for you and the builders, best first.
 decide: The stop rule: how many real problems in 40 websites are worth selling.
 builderMessage: Writes a message for a web agency. It gives nothing until you marked a problem real.
 renderPage: Makes the page for the phone.
 pageHandler: Answers the browser on this phone only, and refuses other senders.
+# src/tender-engine.mjs
+> Finds open public contracts in Europe and the companies that won the same kind before. It prepares text and sends nothing.
+TED_SEARCH: The address of the official European tender service.
+TENDER_DEFAULTS: The contract types, language and limits of a new folder.
+askTed: Asks the tender service one question, without retry.
+openTenderQuery: Writes the question for open contracts. Settings with a wrong form are left out.
+readTender: Turns a notice into a small record, or nothing if a needed fact is missing.
+readWinners: Counts the wins of each company. It keeps size and website only when they surely belong to that name.
+findTenders: Finds new contracts and then the earlier winners of each one.
+daysLeft: Days until bids close.
+money: The value in words, or that it was not published.
+tenderMessage: The message for one earlier winner.
+bidTask: A task for Claude to draft the bid from the real documents, with a rule against invented facts.
+# src/site-fixes.mjs
+> Notes small problems that anyone can see in the page code or in public DNS, each with a ready fix.
+FIX_TITLES: Each small problem in plain words.
+pageFixes: Finds missing image texts, unnamed form fields, a missing language and blocked zoom in the page code.
+publicDns: Asks a public DNS service over https.
+mailFixes: Finds missing or double mail records of a domain. It says nothing when DNS does not answer clearly.
 # scripts/phone-engine.mjs
 > The command on the phone: start, once or status.
 online: Says if the internet works.

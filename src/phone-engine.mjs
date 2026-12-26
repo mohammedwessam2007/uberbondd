@@ -2,13 +2,18 @@
 //
 // It joins parts that were built apart: the map search, the read-only site
 // checker and the agency scan. Nobody has to give it a list:
-//   1. once a day at most, it asks a free map for businesses with a website;
+//   1. it asks a free map for businesses with a website, once a day (after a
+//      busy answer it waits three hours), or reads your own `sites.txt`;
 //   2. it reads a few of those websites every half hour, slowly;
 //   3. a problem counts only when a second check, at least an hour later, sees it again;
 //   4. it reads "Website by ..." at the bottom of the page, so problems group
 //      under the company that built the sites;
 //   5. a person marks each problem real or not real on the phone;
 //   6. only then does it write a message, for the person to copy.
+//
+// While it reads a page it also notes smaller problems, each with a ready fix.
+// Once a day it looks for open public contracts and for the companies that won
+// the same kind before (tender-engine.mjs).
 //
 // It sends nothing. It fills in no form, uses no account, no key and no model.
 import crypto from 'node:crypto';
@@ -18,11 +23,14 @@ import { discoverBusinesses } from './discovery.mjs';
 import { decodeEntities, visibleText } from './inquiry-path-coherence.mjs';
 import { claimKeyOf } from './inquiry-findings.mjs';
 import { probeInquiryPath } from './inquiry-path-probe.mjs';
+import { FIX_TITLES, mailFixes, pageFixes } from './site-fixes.mjs';
+import { TENDER_DEFAULTS, bidTask, daysLeft, findTenders, money, tenderMessage } from './tender-engine.mjs';
 
 export const PHONE_ENGINE_VERSION = 'uberbond.phone-engine.v1';
 // Wrong-number labels are left out on purpose: call tracking causes them.
 export const COUNTED_CODES = Object.freeze(['FORM_SUBMITS_TO_NONEXISTENT_HOST', 'STRUCTURED_DATA_UNPARSEABLE', 'TEL_LINK_MALFORMED']);
 export const RECHECK_AFTER_MS = 60 * 60 * 1000;
+export const MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // south, west, north, east
@@ -34,7 +42,7 @@ export const AREAS = Object.freeze({
 });
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
-  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter'
+  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, ...TENDER_DEFAULTS
 });
 
 const PLAIN = {
@@ -64,7 +72,7 @@ function saveJson(file, value) {
   fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
   fs.renameSync(temporary, file);
 }
-const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {} });
+const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {} });
 
 export function openEngine(dir) {
   assertPrivateFolder(dir);
@@ -77,7 +85,9 @@ export function openEngine(dir) {
   config.sitesPerRound = bounded(config.sitesPerRound, 4, 10);
   config.areas = config.areas.filter(name => AREAS[name]);
   if (!config.areas.length) throw new Error(`No known area in config.json. Choose from: ${Object.keys(AREAS).join(', ')}`);
-  const state = read('state.json') ?? newState();
+  config.tendersPerDay = bounded(config.tendersPerDay, 5, 10);
+  config.tenderMinDays = bounded(config.tenderMinDays, 14, 60);
+  const state = { ...newState(), ...read('state.json') };
   return { dir, config, state, save: () => saveJson(path.join(dir, 'state.json'), state) };
 }
 
@@ -114,16 +124,17 @@ export const countedFindings = receipt => (receipt?.analysis?.findings ?? [])
   .filter(finding => finding.firstTouchUse === 'MAY_STATE_AS_OBSERVED_FACT' && COUNTED_CODES.includes(finding.code));
 
 async function look(site, probe) {
-  let credit = null;
-  const receipt = await probe({ website: site.url, maxPages: 4, onPage: page => { credit ??= builderCredit(page.html, page.url); } });
-  return { receipt, credit, readable: receipt.ok === true && receipt.pages.some(page => page.status >= 200 && page.status < 300) };
+  let credit = null; let fixes = null;
+  const receipt = await probe({ website: site.url, maxPages: 4, onPage: page => { credit ??= builderCredit(page.html, page.url); fixes ??= pageFixes(page.html); } });
+  return { receipt, credit, fixes: fixes ?? [], readable: receipt.ok === true && receipt.pages.some(page => page.status >= 200 && page.status < 300) };
 }
 
-async function firstCheck(site, probe, now) {
-  const { receipt, credit, readable } = await look(site, probe);
+async function firstCheck(site, probe, now, mail) {
+  const { receipt, credit, fixes, readable } = await look(site, probe);
   site.checkedAt = now;
   if (!readable) { site.status = 'unreadable'; site.reason = receipt.refusals?.[0]?.reason ?? 'UNREADABLE'; return; }
   site.builder = credit;
+  site.fixes = [...fixes, ...await mail(site.host)];
   const findings = countedFindings(receipt);
   site.status = findings.length ? 'recheck' : 'fine';
   site.found = findings.map(finding => ({ code: finding.code, key: claimKeyOf(finding), title: finding.title, page: finding.evidence?.[0]?.url ?? site.url, excerpt: String(finding.evidence?.[0]?.excerpt ?? '').slice(0, 300) }));
@@ -143,13 +154,26 @@ async function secondCheck(site, probe, now) {
 
 /* ---------- one round ---------- */
 
+/** Your own websites, one address on each line of `sites.txt`. New ones are added. */
+export function readOwnList(engine) {
+  const file = path.join(engine.dir, 'sites.txt'); let added = 0;
+  if (!fs.existsSync(file)) return 0;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/).map(text => text.trim()).filter(text => text && !text.startsWith('#')).slice(0, 5000)) {
+    let url; try { url = new URL(/^https?:\/\//i.test(line) ? line : `https://${line}`); } catch { continue; }
+    const host = hostOf(url.href);
+    if (!host.includes('.') || Object.hasOwn(engine.state.sites, host)) continue;
+    engine.state.sites[host] = { host, url: `${url.origin}/`, name: host, kind: 'your list', area: 'your list', status: 'new' }; added += 1;
+  }
+  return added;
+}
+
 /**
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, tenders = findTenders, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
-  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], note: '' };
+  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, note: '' };
   const finish = note => { result.note = note; state.lastNote = note; state.lastRoundAt = now(); engine.save(); return result; };
   if (!await online()) return finish('No internet. I will try again later.');
   if (state.day !== dayOf(now())) { state.day = dayOf(now()); state.checkedToday = 0; }
@@ -159,12 +183,22 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
   // A network that drops in the middle must not mark good websites as unreadable.
   const attempt = async (site, check) => {
     const before = structuredClone(site);
-    const outcome = await check(site, probe, now()).catch(error => { site.status = 'unreadable'; site.reason = String(error?.message ?? error).slice(0, 80); return false; });
+    const outcome = await check(site, probe, now(), mail).catch(error => { site.status = 'unreadable'; site.reason = String(error?.message ?? error).slice(0, 80); return false; });
     if (site.status === 'unreadable' && !await online()) { for (const key of Object.keys(site)) delete site[key]; Object.assign(site, before); return 'offline'; }
     state.checkedToday += 1;
     engine.save();
     return outcome;
   };
+
+  for (const [number, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number];
+  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS) {
+    state.tendersAskedAt = now(); engine.save();
+    try {
+      for (const tender of await tenders({ config, known: state.tenders, now: now() })) { state.tenders[tender.number] = tender; result.newTenders += 1; }
+    } catch (error) { result.tenderError = String(error?.message ?? error).slice(0, 120); }
+    engine.save();
+  }
+  if (!config.websites) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : 'Nothing new right now.');
 
   for (const site of sites().filter(item => item.status === 'recheck' && now() - item.checkedAt >= RECHECK_AFTER_MS)) {
     if (left() <= 0 || stopped()) break;
@@ -174,14 +208,15 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     if (outcome) result.newProblems.push(site);
   }
 
-  if (!sites().some(site => site.status === 'new') && now() - state.mapAskedAt >= DAY_MS) {
-    // Mark first: a busy map server gets one question a day, never a retry.
-    state.mapAskedAt = now(); result.asked = true;
+  result.added += readOwnList(engine);
+  if (!sites().some(site => site.status === 'new') && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS)) {
+    // Save the time first, so that a restart never asks again sooner.
+    state.mapAskedAt = now(); state.mapWasBusy = true; result.asked = true;
     const area = config.areas[state.areaIndex % config.areas.length];
     engine.save();
     try {
       const found = await (askMap ?? askFreeMap)({ area, bbox: AREAS[area], config });
-      state.areaIndex += 1;
+      state.areaIndex += 1; state.mapWasBusy = false;
       for (const item of found) {
         const host = hostOf(item.website);
         if (state.sites[host]) continue;
@@ -200,10 +235,10 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
     result.checked += 1;
   }
 
-  if (result.mapError) return finish('The free map was busy. I will ask again tomorrow.');
+  if (result.mapError) return finish(`The free map was busy. I will ask again in three hours.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ''}`);
   if (left() <= 0) return finish(`Today's ${config.sitesPerDay} checks are done. I continue tomorrow.`);
-  if (!result.checked && !result.rechecked) return finish('Nothing to check right now.');
-  return finish(`Checked ${result.checked + result.rechecked} websites in this round.`);
+  if (!result.checked && !result.rechecked) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : 'Nothing to check right now.');
+  return finish(`Checked ${result.checked + result.rechecked} websites in this round.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ''}`);
 }
 
 export async function askFreeMap({ area, bbox, config }) {
@@ -223,6 +258,12 @@ export function setVerdict(engine, host, verdict) {
   return true;
 }
 
+export function hideTender(engine, number) {
+  if (!Object.hasOwn(engine.state.tenders, number)) return false;
+  engine.state.tenders[number].status = 'hidden'; engine.save();
+  return true;
+}
+
 /** Counts, the problems waiting for a tap, and the builders, best first. */
 export function overview(engine) {
   const sites = Object.values(engine.state.sites);
@@ -232,17 +273,19 @@ export function overview(engine) {
   const builders = new Map();
   for (const site of seen) {
     if (!site.builder) continue;
-    const entry = builders.get(site.builder.host) ?? { ...site.builder, sites: 0, waiting: 0, real: [] };
+    const entry = builders.get(site.builder.host) ?? { ...site.builder, sites: 0, waiting: 0, real: [], fixable: [] };
     entry.sites += 1;
     if (site.status === 'problem' && site.verdict === null) entry.waiting += 1;
     if (site.verdict === 'real') entry.real.push(site);
+    if (site.fixes?.length) entry.fixable.push(site);
     builders.set(site.builder.host, entry);
   }
   return {
     waitingToCheck: sites.filter(site => site.status === 'new').length, read: seen.length, unreadable: sites.filter(site => site.status === 'unreadable').length,
     secondCheckDue: sites.filter(site => site.status === 'recheck').length, credited: seen.filter(site => site.builder).length,
     toJudge: problems.filter(site => site.verdict === null), real, notReal: problems.length - real.length - problems.filter(site => site.verdict === null).length,
-    builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.sites - a.sites || a.host.localeCompare(b.host)),
+    builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.fixable.length - a.fixable.length || b.sites - a.sites || a.host.localeCompare(b.host)),
+    tenders: Object.values(engine.state.tenders).filter(tender => tender.status === 'open').sort((a, b) => a.deadline.localeCompare(b.deadline)),
     decision: decide(seen.length, real.length, problems.some(site => site.verdict === null))
   };
 }
@@ -266,13 +309,23 @@ export function builderMessage(builder, senderName) {
     `I saw ${many ? 'each one' : 'it'} twice, at least an hour apart, and I have the proof for each page. Do you want me to send it?`, '', senderName].join('\n');
 }
 
+/** Every small problem on the websites of one builder, with the fix to paste. */
+export function fixSheet(builder) {
+  if (!builder.fixable.length) return null;
+  return [`Small fixes for ${builder.fixable.length} website${builder.fixable.length > 1 ? 's' : ''} that name${builder.fixable.length > 1 ? '' : 's'} ${builder.name} as the builder`, '',
+    ...builder.fixable.flatMap(site => [site.host, ...site.fixes.map(item => `- ${item.count > 1 ? `(${item.count}) ` : ''}${FIX_TITLES[item.code]}. Fix: ${item.fix}`), '']),
+    'Seen in the public page code and public DNS records. Check each one before you change anything.'].join('\n');
+}
+
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 export function renderPage(engine, token, now = Date.now()) {
   const view = overview(engine); const { state, config } = engine;
   const form = (host, verdict, label) => `<form method="post" action="/verdict"><input type="hidden" name="token" value="${esc(token)}"><input type="hidden" name="host" value="${esc(host)}"><button class="${verdict}" name="verdict" value="${verdict}">${label}</button></form>`;
   const card = site => `<article><h3>${esc(site.name)}</h3><p class="dim">${esc(site.host)} · ${esc(site.kind)} · ${esc(site.area)}${site.builder ? ` · built by ${esc(site.builder.name)}` : ''}</p>${site.found.map(item => `<p>${esc(plainProblem(item.code))}</p><p class="dim">How to check: ${esc(PLAIN[item.code]?.[1])}</p><details><summary>What I saw</summary><p>${esc(item.title)}</p><code>${esc(item.excerpt)}</code></details><a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the page</a>`).join('')}<div class="row">${form(site.host, 'real', 'Real')}${form(site.host, 'not_real', 'Not real')}</div></article>`;
-  const builder = item => { const text = builderMessage(item, config.senderName); return `<article><h3>${esc(item.name)}</h3><p class="dim">${esc(item.host)} · ${item.sites} read · ${item.real.length} real · ${item.waiting} to judge</p>${text ? `<textarea readonly rows="9">${esc(text)}</textarea><button type="button" class="copy">Copy message</button>` : ''}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.url)}">Open their website</a></article>`; };
+  const builder = item => { const text = builderMessage(item, config.senderName); const sheet = fixSheet(item); return `<article><h3>${esc(item.name)}</h3><p class="dim">${esc(item.host)} · ${item.sites} read · ${item.real.length} real · ${item.waiting} to judge · ${item.fixable.length} with small fixes</p>${text ? copyBox(text, 'Copy message') : ''}${sheet ? `<details><summary>Ready fixes</summary>${copyBox(sheet, 'Copy fix sheet')}</details>` : ''}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.url)}">Open their website</a></article>`; };
+  const copyBox = (text, label) => `<textarea readonly rows="9">${esc(text)}</textarea><button type="button" class="copy">${label}</button>`;
+  const contract = item => `<article><h3>${esc(item.title)}</h3><p>${esc(money(item))} · ${daysLeft(item, now)} days left</p><p class="dim">${esc(item.buyer)} · ${esc(item.country)} · closes ${esc(item.deadline)}</p>${item.winners.length ? `<details><summary>Companies that won this kind before: ${item.winners.length}</summary>${item.winners.map(company => `<details><summary>${esc(company.name)} · won ${company.wins}${company.small ? ' · small' : ''}</summary>${copyBox(tenderMessage(item, company, config.senderName), 'Copy message')}${copyBox(bidTask(item, company), 'Copy task for Claude')}</details>`).join('')}</details>` : '<p class="dim">No earlier winner found in this country.</p>'}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the contract</a><form method="post" action="/tender"><input type="hidden" name="token" value="${esc(token)}"><input type="hidden" name="number" value="${esc(item.number)}"><button>Not for me</button></form></article>`;
   const minutes = state.lastRoundAt ? Math.max(0, Math.round((now - state.lastRoundAt) / 60000)) : null;
   const nonce = crypto.createHash('sha256').update(`style:${token}`).digest('base64url').slice(0, 22);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phone engine</title><style nonce="${nonce}">
@@ -282,12 +335,13 @@ export function renderPage(engine, token, now = Date.now()) {
 h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:17px;margin:0}p{margin:6px 0}.dim{color:var(--dim);font-size:14px}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}.row{display:flex;gap:10px;margin-top:12px}.row form{flex:1}
 button,.open{display:block;width:100%;min-height:48px;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:center;text-decoration:none;margin-top:8px}
-.real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea{width:100%;font:15px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}summary{min-height:32px;color:var(--dim)}
+.real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea{width:100%;font:15px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}summary{min-height:32px;color:var(--dim)}
 </style></head><body><h1>Phone engine</h1><p>${esc(state.lastNote)}${minutes === null ? '' : ` <span class="dim">${minutes} min ago</span>`}</p><p><strong>${esc(view.decision)}</strong></p>
 <p class="dim">Read ${view.read} · waiting ${view.waitingToCheck} · second check due ${view.secondCheckDue} · could not read ${view.unreadable} · today ${state.checkedToday} of ${config.sitesPerDay}</p>
+<h2>Open contracts (${view.tenders.length})</h2>${view.tenders.slice(0, 20).map(contract).join('') || '<p class="dim">No open contract yet.</p>'}
 <h2>Your turn (${view.toJudge.length})</h2>${view.toJudge.slice(0, 20).map(card).join('') || '<p class="dim">No problem is waiting for you.</p>'}
 <h2>Who built these websites (${view.builders.length})</h2>${view.builders.slice(0, 20).map(builder).join('') || '<p class="dim">No builder found yet. Only some websites name theirs.</p>'}
-<p class="dim">This engine sends nothing. Before you send a message, check the rules for the country you write to. Map data © OpenStreetMap contributors.</p>
+<p class="dim">This engine sends nothing. Before you send a message, check the rules for the country you write to. Map data © OpenStreetMap contributors. Contracts from TED, © European Union.</p>
 <script nonce="${nonce}">for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{const t=b.previousElementSibling;try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Copied'}</script></body></html>`;
   return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` };
 }
@@ -299,11 +353,12 @@ export function pageHandler(engine, { token, port }) {
   return async (request, response) => {
     if (!allowedHosts.has(request.headers.host)) return send(response, 403, 'Refused');
     if (request.method === 'GET' && request.url === '/') { const page = renderPage(engine, token); return send(response, 200, page.html, { 'content-security-policy': page.csp }); }
-    if (request.method !== 'POST' || request.url !== '/verdict') return send(response, 404, 'Not found');
+    if (request.method !== 'POST' || !['/verdict', '/tender'].includes(request.url)) return send(response, 404, 'Not found');
     let body = '';
     for await (const chunk of request) { body += chunk; if (body.length > 4000) return send(response, 413, 'Too large', { connection: 'close' }); }
     const fields = new URLSearchParams(body);
     if (fields.get('token') !== token) return send(response, 403, 'Refused');
+    if (request.url === '/tender') return hideTender(engine, fields.get('number') ?? '') ? send(response, 303, '', { location: '/' }) : send(response, 409, 'That contract is gone');
     if (!setVerdict(engine, fields.get('host') ?? '', fields.get('verdict'))) return send(response, 409, 'That problem is no longer waiting');
     return send(response, 303, '', { location: '/' });
   };

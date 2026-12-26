@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (666 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (685 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1279,9 +1279,23 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/phone-engine.mjs`](../../../src/phone-engine.mjs)
 
-- **Functions (13):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `renderPage(engine, token, now = Date.now()` · `pageHandler(engine, { token, port })` · `plainProblem(code)` · `countedFindings(receipt)`
-- **Constants and re-exports (5):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
-- **Imports (4):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs)
+- **Functions (16):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `readOwnList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `fixSheet(builder)` · `renderPage(engine, token, now = Date.now()` · `pageHandler(engine, { token, port })` · `plainProblem(code)` · `countedFindings(receipt)`
+- **Constants and re-exports (6):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
+- **Imports (6):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs)
 - **Imported by (1):** [`phone-engine`](../../../scripts/phone-engine.mjs)
+- **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
+
+### [`src/site-fixes.mjs`](../../../src/site-fixes.mjs)
+
+- **Functions (3):** `pageFixes(html)` · `publicDns(name, type, fetchImpl = fetch)` · `mailFixes(host, dns = publicDns)`
+- **Constants and re-exports (1):** `FIX_TITLES`
+- **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
+- **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
+
+### [`src/tender-engine.mjs`](../../../src/tender-engine.mjs)
+
+- **Functions (8):** `askTed({ query, fields, limit = 50, scope = 'ACTIVE' }…)` · `openTenderQuery(config)` · `readTender(notice)` · `readWinners(notices)` · `findTenders({ config, known = {}, ask = askTed, pause = ms …)` · `tenderMessage(tender, company, senderName)` · `bidTask(tender, company = null)` · `money(tender)`
+- **Constants and re-exports (3):** `TED_SEARCH` · `TENDER_DEFAULTS` · `daysLeft`
+- **Imported by (1):** [`phone-engine`](../../../src/phone-engine.mjs)
 - **Tests (1):** [`phone-engine`](../../../tests/phone-engine.test.mjs)
 

@@ -70,7 +70,7 @@ Make the findings right before anything else. The steps are below.
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.9k |
 | [code-1.md](code-1.md) | every function explained: artifacts.mjs … verified-inquiry-report.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: independent-inquiry-html.py … verified-inquiry-unit-economics.mjs | 1.4k |
-| [tests-1.md](tests-1.md) | what the tests promise | 2.5k |
+| [tests-1.md](tests-1.md) | what the tests promise | 2.6k |
 | [papers-1.md](papers-1.md) | the documents | 300 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 | [history-1.md](history-1.md) | frozen old records | 100 |

@@ -10,7 +10,7 @@ How the 89 programs depend on each other, how much of each is started by somethi
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1177 source modules: 403 reachable from the server/worker, 225 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1179 source modules: 403 reachable from the server/worker, 227 only from CLI commands, and 549 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -170,11 +170,11 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Temporal Foundry and timeline topology](temporal-foundry/README.md) | 4 | 0 | 0 | 4 | 4 |
 | [APEX campaigns](apex/README.md) | 4 | 0 | 4 | 0 | 15 |
 | [Money hunts and hindcasts](money-hunts/README.md) | 4 | 0 | 0 | 4 | 6 |
+| [Phone engine](phone-engine/README.md) | 3 | 0 | 3 | 0 | 0 |
 | [Alter Ego (your Jarvis)](alter-ego/README.md) | 2 | 0 | 2 | 0 | 1 |
 | [UberMind Living and Noetic](noetic-living/README.md) | 2 | 0 | 0 | 2 | 12 |
 | [Wessam Singularity](wessam-singularity/README.md) | 1 | 0 | 1 | 0 | 1 |
 | [Shared brain](shared-brain/README.md) | 1 | 0 | 1 | 0 | 0 |
-| [Phone engine](phone-engine/README.md) | 1 | 0 | 1 | 0 | 0 |
 | [UberWatt and energy-compute mesh](uberwatt/README.md) | 1 | 0 | 0 | 1 | 3 |
 
 ## 5. Timeline: when each project was active

@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**154 hosts** in 1251 runtime files.
+**157 hosts** in 1253 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -41,17 +41,20 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `api.agentmail.to` | 2 | 0 | [`agentmail-adapter.mjs`](../../../src/agentmail-adapter.mjs), [`config.mjs`](../../../src/config.mjs) | Inboxes, placement and reputation, Server core, shared utilities and test harness |
 | `api.contabo.com` | 2 | 0 | [`ubercloud-contabo-cell-actuator.mjs`](../../../src/ubercloud-contabo-cell-actuator.mjs), [`ubercloud-contabo-cell-preflight.mjs`](../../../src/ubercloud-contabo-cell-preflight.mjs) | UberCel, UberCloud and UberOcean |
 | `api.mailforge.ai` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Server core, shared utilities and test harness, Inboxes, placement and reputation |
+| `api.ted.europa.eu` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `api.vercel.com` | 2 | 0 | [`relay-vercel-api-executor.mjs`](../../../src/relay-vercel-api-executor.mjs), [`relay-vercel-api-request.mjs`](../../../src/relay-vercel-api-request.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `api.winnr.app` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`uberwinnr-adapter.mjs`](../../../src/uberwinnr-adapter.mjs) | Server core, shared utilities and test harness, Winnr |
 | `app.clayinbox.ai` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`uberclayinbox.mjs`](../../../src/uberclayinbox.mjs) | Server core, shared utilities and test harness, Inboxes, placement and reputation |
 | `app.icemail.ai` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Server core, shared utilities and test harness, Inboxes, placement and reputation |
 | `arxiv.org` | 2 | 0 | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | APEX campaigns, Frontier intelligence runtime |
 | `auth.contabo.com` | 2 | 0 | [`ubercloud-contabo-cell-actuator.mjs`](../../../src/ubercloud-contabo-cell-actuator.mjs), [`ubercloud-contabo-cell-preflight.mjs`](../../../src/ubercloud-contabo-cell-preflight.mjs) | UberCel, UberCloud and UberOcean |
+| `cloudflare-dns.com` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `developers.openai.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | Opportunity factory, Event Horizon and World Brain, APEX campaigns |
 | `oauth2.googleapis.com` | 2 | 0 | [`gmail-inbound.mjs`](../../../src/gmail-inbound.mjs), [`gmail.mjs`](../../../src/gmail.mjs) | Inboxes, placement and reputation, Outreach (umbrella) |
 | `openai.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | Opportunity factory, Event Horizon and World Brain, Frontier intelligence runtime |
 | `overpass.private.coffee` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `platform.claude.com` | 2 | 0 | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | APEX campaigns, Frontier intelligence runtime |
+| `ted.europa.eu` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `www.anthropic.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | Opportunity factory, Event Horizon and World Brain, APEX campaigns |
 | `www.googleapis.com` | 2 | 0 | [`gmail-inbound.mjs`](../../../src/gmail-inbound.mjs), [`gmail.mjs`](../../../src/gmail.mjs) | Inboxes, placement and reputation, Outreach (umbrella) |
 | `www.openstreetmap.org` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`discovery.mjs`](../../../src/discovery.mjs) | Phone engine, Prospecting and lead generation |

@@ -6,7 +6,7 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 | Product | When | Next step for an assistant | Waiting on Mohamed |
 |---|---|---|---|
-| [Phone engine: finds buyers while the phone is in your pocket](#phone-engine-finds-buyers-while-the-phone-is-in-your-pocket) | now | `n4` Fix every wrong finding, and add a rule for each problem type that people marked real most often. | `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 publi… |
+| [Phone engine: finds buyers while the phone is in your pocket](#phone-engine-finds-buyers-while-the-phone-is-in-your-pocket) | now | `n4` Prepare the full checklist and a sample draft for that contract from its real documents. | `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 publi… |
 | [Proof-first website defect reports](#proof-first-website-defect-reports) | now | `m7` Compare the three versions of the defect check (pipeline, agency scan, Apify actor) on the same sites, keep t… | `m4` Say yes to a read-only check of 40 public business sites, robots rules respected. |
 | [Alter Ego: your Jarvis](#alter-ego-your-jarvis) | now | `a1` Let the morning brief read config/finish-lines/ so it can say what moved, what is stuck and what needs you. | `a0` Decide one privacy rule. A test says that only one command, which needs you present, may… |
 | [NEU205 One: offline neurology tutor](#neu205-one-offline-neurology-tutor) | next | `n3` Run the Python and Java checks in one place and record what passes without private files. | `n2` Tell me your next neuro exam date. Under 8 weeks moves this to NOW. |
@@ -25,20 +25,20 @@ One entry per real product, in the order worth doing. When Mohamed says "ship X"
 
 ## Phone engine: finds buyers while the phone is in your pocket
 
-**Finished means:** One web agency pays for the weekly check of the websites it built.
+**Finished means:** One company pays for something the engine found: a bid draft, or the check of the websites it built.
 
-**Today:** The engine works with made-up websites and as one file on a computer. It has not run on your phone and has not read a real business website.
+**Today:** The engine found five real open contracts and their earlier winners. The website half works on made-up pages; the free map was busy when it was tried. It has not run on your phone.
 
-- [x] `n1` Join the map search, the website checker and the builder's name in one engine that runs on a phone. Done 2026-12-26: tests/phone-engine.test.mjs.
-- [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
-- [ ] `n3` Leave it on for two days. Mark each problem Real or Not real, then say what the top line of the page says. **Mohamed, about 20 min.**
-- [ ] `n4` Fix every wrong finding, and add a rule for each problem type that people marked real most often.
+- [x] `n1` Build one engine for the phone that finds open contracts with their earlier winners, and broken websites with their builders. Done 2026-12-26: tests/phone-engine.test.mjs.
+- [ ] `n2` Install it on the OnePlus and start it. Starting it is your yes to reading about 40 public websites a day; set `websites` to false if you want only contracts. The guide is apps/phone-engine/README.md. **Mohamed, about 15 min.**
+- [ ] `n3` Leave it on for two days. Tap Real, Not real or Not for me, and pick the one contract that looks easiest. **Mohamed, about 20 min.**
+- [ ] `n4` Prepare the full checklist and a sample draft for that contract from its real documents.
 - [ ] `n5` Log in to Contra and confirm that a payout reaches your bank. **Mohamed, about 10 min.**
-- [ ] `n6` Check the email rules for a sender in Egypt and the country of each agency on the list.
-- [ ] `n7` Read and send the first message to each of the best 5 agencies yourself. **Mohamed, about 20 min.** Needs a yes for: your yes for each message.
-- [ ] `n8` After the first paid check, add the weekly check and the report with your name on it.
+- [ ] `n6` Check the email rules for a sender in Egypt and the country of each company on the list.
+- [ ] `n7` Read and send the first message to 5 earlier winners of that contract yourself. **Mohamed, about 20 min.** Needs a yes for: your yes for each message.
+- [ ] `n8` After the first sale, add what the buyer asked for and nothing else.
 
-**Stop rule:** Stop if fewer than 2 in 40 websites have a problem that you marked real.
+**Stop rule:** Websites: stop if fewer than 2 in 40 have a problem you marked real. Contracts: stop if none of the first 20 companies you write to wants to see the checklist.
 
 **Where the code is:** [`src/phone-engine.mjs`](../src/phone-engine.mjs), [`scripts/phone-engine.mjs`](../scripts/phone-engine.mjs), [`apps/phone-engine`](../apps/phone-engine). **Evidence:** [`phone-engine.test.mjs`](../tests/phone-engine.test.mjs). **Check:** `node --test tests/phone-engine.test.mjs`.
 

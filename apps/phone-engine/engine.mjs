@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 37db3e4a345ad99752e5ec19e3bb4ce3
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 9c835ce6c61ccc983b41e34f9df43ba1
 
 // scripts/phone-engine.mjs
 import crypto4 from "node:crypto";
@@ -565,7 +565,7 @@ function extractInquirySurface({ url, html, fetchedAt = null, status = null } = 
     ...[...source.matchAll(/\b(?:src|href|action|class|data-[a-z-]+)\s*=\s*["']([^"']*)["']/gi)].map((match) => match[1]),
     ...[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map((match) => match[1])
   ].join("\n");
-  const fingerprint = (list) => list.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
+  const fingerprint = (list2) => list2.filter(([, rx]) => rx.test(technical)).map(([name]) => name);
   const title = clip(decodeEntities((source.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i) ?? [])[1] ?? ""), 160);
   const forms = extractForms(source, url);
   const empty = text.length < 200 && !telLinks.length && !forms.length && !blocks.length && !visiblePhones.length;
@@ -1247,11 +1247,220 @@ async function probeInquiryPath({ website, business = null, maxPages = 5, witnes
   };
 }
 
+// src/site-fixes.mjs
+var attribute = (tag, name) => {
+  const match = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
+  return match ? match[1] ?? match[2] ?? match[3] : null;
+};
+var has = (tag, name) => new RegExp(`\\s${name}(?=[\\s=>/])`, "i").test(tag);
+var escapeRx = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+var FIX_TITLES = Object.freeze({
+  NO_DMARC: "no DMARC record, so other people can send email in this name more easily",
+  NO_SPF: "no SPF record, so mail services cannot see which servers may send its email",
+  TWO_SPF: "more than one SPF record, which mail services treat as an error",
+  FIELD_WITHOUT_NAME: "a form field without a name for screen readers",
+  IMAGE_WITHOUT_TEXT: "images without a text for screen readers",
+  PAGE_WITHOUT_LANGUAGE: "a page that does not say its language",
+  ZOOM_BLOCKED: "a page that stops visitors from zooming in"
+});
+function pageFixes(html) {
+  const code = String(html ?? "").replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|template|noscript)\b[\s\S]*?<\/\1\s*>/gi, "");
+  const fixes = [];
+  const page = code.match(/<html\b[^>]*>/i)?.[0];
+  if (page && !attribute(page, "lang")?.trim() && !attribute(page, "xml:lang")?.trim()) fixes.push({ code: "PAGE_WITHOUT_LANGUAGE", count: 1, fix: 'Write the language in the first tag, for example: <html lang="en">' });
+  const images = [...code.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]).filter((tag) => !has(tag, "alt") && !has(tag, "aria-label") && !has(tag, "aria-labelledby") && !has(tag, "title") && !/\s(?:role\s*=\s*["']?(?:presentation|none)|aria-hidden\s*=\s*["']?true)/i.test(tag) && !/\s(?:width|height)\s*=\s*["']?[01]["'\s>]/i.test(tag));
+  if (images.length) fixes.push({ code: "IMAGE_WITHOUT_TEXT", count: images.length, fix: 'Add alt="what the picture shows" to each image. For decoration use alt="".' });
+  const wrapped = [...code.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label\s*>/gi)].map((match) => match[1]).join("\n");
+  const fields = [...code.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map((match) => match[0]).filter((tag) => {
+    if (/^<input/i.test(tag) && /^(hidden|submit|button|reset|image)$/i.test(attribute(tag, "type") ?? "")) return false;
+    if (["aria-label", "aria-labelledby", "title", "placeholder"].some((name) => attribute(tag, name)?.trim())) return false;
+    if (/\s(?:aria-hidden\s*=\s*["']?true|hidden(?=[\s>])|tabindex\s*=\s*["']?-1)|display\s*:\s*none/i.test(tag)) return false;
+    const id = attribute(tag, "id");
+    return !(id && new RegExp(`<label\\b[^>]*\\sfor\\s*=\\s*["']?${escapeRx(id)}["'\\s>]`, "i").test(code)) && !wrapped.includes(tag);
+  });
+  if (fields.length) fixes.push({ code: "FIELD_WITHOUT_NAME", count: fields.length, fix: 'Give each field a label, for example: <label for="email">Email</label> <input id="email" type="email">' });
+  const view = [...code.matchAll(/<meta\b[^>]*>/gi)].map((match) => match[0]).find((tag) => /^viewport$/i.test(attribute(tag, "name") ?? ""));
+  const content = view ? attribute(view, "content") ?? "" : "";
+  const largest = Number(content.match(/maximum-scale\s*=\s*([\d.]+)/i)?.[1] ?? 10);
+  if (/user-scalable\s*=\s*(no|0)\b/i.test(content) || largest < 2) fixes.push({ code: "ZOOM_BLOCKED", count: 1, fix: '<meta name="viewport" content="width=device-width, initial-scale=1">' });
+  return fixes;
+}
+async function publicDns(name, type, fetchImpl = fetch) {
+  const response = await fetchImpl(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(1e4) });
+  if (!response.ok) throw new Error(`DNS answered ${response.status}`);
+  const answer = await response.json();
+  if (![0, 3].includes(answer.Status)) throw new Error(`DNS status ${answer.Status}`);
+  const number2 = { TXT: 16, MX: 15 }[type];
+  return (answer.Answer ?? []).filter((item) => item.type === number2).map((item) => type === "TXT" ? String(item.data).replace(/^"|"$/g, "").replace(/"\s+"/g, "") : String(item.data));
+}
+var MAIL_SERVICE = [[/google(mail)?\.com\.?$/i, "Google", "include:_spf.google.com"], [/protection\.outlook\.com\.?$/i, "Microsoft", "include:spf.protection.outlook.com"], [/zoho\.(com|eu)\.?$/i, "Zoho", "include:zoho.com"]];
+async function mailFixes(host, dns5 = publicDns) {
+  try {
+    const servers = (await dns5(host, "MX")).filter((item) => !/^\d+\s+\.$/.test(item));
+    if (!servers.length) return [];
+    const parent = host.split(".").slice(1).join(".");
+    const [texts, own, above] = await Promise.all([dns5(host, "TXT"), dns5(`_dmarc.${host}`, "TXT"), parent.includes(".") ? dns5(`_dmarc.${parent}`, "TXT") : []]);
+    const fixes = [];
+    const spf = texts.filter((text) => /^v=spf1(\s|$)/i.test(text));
+    if (![...own, ...above].some((text) => /^v=DMARC1\s*;/i.test(text))) fixes.push({ code: "NO_DMARC", count: 1, fix: `Add a TXT record. Name: _dmarc.${host}  Value: v=DMARC1; p=none  (this only watches; make it stricter later)` });
+    if (spf.length > 1) fixes.push({ code: "TWO_SPF", count: spf.length, fix: `Join the ${spf.length} SPF records into one and delete the others.` });
+    if (!spf.length) {
+      const service = MAIL_SERVICE.find(([pattern]) => servers.some((server) => pattern.test(server)));
+      fixes.push({ code: "NO_SPF", count: 1, fix: service ? `Its mail runs on ${service[1]}. Starting value for a TXT record on ${host}: v=spf1 ${service[2]} ~all  Add every other service that sends mail for it before you save.` : `Add a TXT record on ${host} that starts with v=spf1 and names every service that sends its mail.` });
+    }
+    return fixes;
+  } catch {
+    return [];
+  }
+}
+
+// src/tender-engine.mjs
+var TED_SEARCH = "https://api.ted.europa.eu/v3/notices/search";
+var TENDER_DEFAULTS = Object.freeze({
+  tenderTypes: ["72413000", "72415000", "72212000", "72230000", "79530000", "79822500", "79340000", "79341000", "80420000", "92111000", "79416000", "72212200"],
+  tenderCountries: [],
+  tenderLanguage: "ENG",
+  tenderMinDays: 14,
+  tendersPerDay: 5
+});
+var COUNTRY = /^[A-Z]{3}$/;
+var TYPE = /^\d{8}$/;
+var DAY_MS = 24 * 60 * 60 * 1e3;
+var inWords = (value) => {
+  const found = value?.eng ?? Object.values(value ?? {})[0];
+  return String(Array.isArray(found) ? found[0] : found ?? "").replace(/\s+/g, " ").trim();
+};
+var list = (value) => Array.isArray(value) ? value : value ? [value] : [];
+async function askTed({ query, fields, limit = 50, scope = "ACTIVE" }, fetchImpl = fetch) {
+  const response = await fetchImpl(TED_SEARCH, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ query, fields, limit, scope, page: 1, paginationMode: "PAGE_NUMBER" }), signal: AbortSignal.timeout(4e4) });
+  if (!response.ok) throw new Error(`TED answered ${response.status}`);
+  return (await response.json()).notices ?? [];
+}
+function openTenderQuery(config) {
+  const types = config.tenderTypes.filter((type) => TYPE.test(type));
+  const countries = config.tenderCountries.filter((code) => COUNTRY.test(code));
+  if (!types.length) throw new Error("No contract type in config.json");
+  const parts = [`classification-cpv IN (${types.join(" ")})`, "notice-type IN (cn-standard)", `deadline-receipt-tender-date-lot>today(${Math.max(1, Math.floor(config.tenderMinDays))})`];
+  if (countries.length) parts.push(`buyer-country IN (${countries.join(" ")})`);
+  if (COUNTRY.test(config.tenderLanguage)) parts.push(`submission-language=${config.tenderLanguage}`);
+  return `${parts.join(" AND ")} SORT BY publication-number DESC`;
+}
+var TENDER_FIELDS = ["publication-number", "notice-title", "buyer-name", "buyer-country", "deadline-receipt-tender-date-lot", "estimated-value-proc", "estimated-value-cur-proc", "main-classification-proc", "submission-language", "document-url-lot"];
+function readTender(notice) {
+  const number2 = String(notice["publication-number"] ?? "");
+  const type = list(notice["main-classification-proc"])[0];
+  const country = list(notice["buyer-country"])[0];
+  const deadline = list(notice["deadline-receipt-tender-date-lot"]).map((day) => String(day).slice(0, 10)).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)).sort()[0];
+  if (!/^\d+-\d{4}$/.test(number2) || !TYPE.test(type ?? "") || !COUNTRY.test(country ?? "") || !deadline) return null;
+  const value = Number(notice["estimated-value-proc"]);
+  const documents = list(notice["document-url-lot"]).find((url) => /^https?:\/\//i.test(url)) ?? null;
+  return {
+    number: number2,
+    title: inWords(notice["notice-title"]).slice(0, 300),
+    buyer: inWords(notice["buyer-name"]).slice(0, 160),
+    country,
+    type,
+    deadline,
+    value: value > 0 ? value : null,
+    currency: value > 0 ? String(notice["estimated-value-cur-proc"] ?? "") : null,
+    documents,
+    page: `https://ted.europa.eu/en/notice/-/detail/${number2}`
+  };
+}
+function readWinners(notices) {
+  const companies = /* @__PURE__ */ new Map();
+  for (const notice of notices) {
+    const names = list(notice["winner-name"]?.eng ?? Object.values(notice["winner-name"] ?? {})[0]);
+    const matching = (field) => {
+      const values = list(notice[field]);
+      return values.length === names.length ? values : [];
+    };
+    const sizes = matching("winner-size");
+    const websites = matching("winner-internet-address");
+    const inThisNotice = /* @__PURE__ */ new Set();
+    names.forEach((raw, index) => {
+      const name = String(raw).replace(/\s+/g, " ").trim().slice(0, 120);
+      const key = name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      if (!key || inThisNotice.has(key)) return;
+      inThisNotice.add(key);
+      const entry = companies.get(key) ?? { name, wins: 0, small: null, website: null, last: null, proof: [] };
+      entry.wins += 1;
+      const day = String(notice["publication-date"] ?? "").slice(0, 10);
+      if (day > (entry.last ?? "")) entry.last = day;
+      if (sizes[index]) entry.small = /^(micro|small|medium|sme)$/i.test(sizes[index]);
+      if (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}/i.test(websites[index] ?? "")) entry.website = /^https?:/i.test(websites[index]) ? websites[index] : `https://${websites[index]}`;
+      if (entry.proof.length < 3) entry.proof.push(String(notice["publication-number"]));
+      companies.set(key, entry);
+    });
+  }
+  const rank = (company) => company.small === true ? 0 : company.small === null ? 1 : 2;
+  return [...companies.values()].sort((a, b) => rank(a) - rank(b) || b.wins - a.wins || String(b.last).localeCompare(String(a.last)) || a.name.localeCompare(b.name));
+}
+async function findTenders({ config, known = {}, ask = askTed, pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), now = Date.now() }) {
+  const notices = await ask({ query: openTenderQuery(config), fields: TENDER_FIELDS, limit: 60 });
+  const fresh = notices.map(readTender).filter((tender) => tender && !Object.hasOwn(known, tender.number) && daysLeft(tender, now) >= config.tenderMinDays);
+  const found = [];
+  for (const tender of fresh.slice(0, config.tendersPerDay)) {
+    await pause(2e3);
+    let winners;
+    try {
+      winners = readWinners(await ask({ query: `classification-cpv=${tender.type} AND buyer-country=${tender.country} AND notice-type IN (can-standard) AND publication-date>=today(-1095) SORT BY publication-date DESC`, fields: ["publication-number", "publication-date", "winner-name", "winner-size", "winner-internet-address"], limit: 100, scope: "ALL" }));
+    } catch {
+      break;
+    }
+    found.push({ ...tender, winners: winners.slice(0, 12), status: "open" });
+  }
+  return found;
+}
+var daysLeft = (tender, now = Date.now()) => Math.floor((Date.parse(`${tender.deadline}T00:00:00Z`) - now) / DAY_MS);
+var money = (tender) => tender.value ? `${tender.currency} ${Math.round(tender.value).toLocaleString("en-US")}` : "value not published";
+function tenderMessage(tender, company, senderName) {
+  const won = company.wins === 1 ? "a public contract of this kind" : `${company.wins} public contracts of this kind`;
+  return [
+    `Hi ${company.name} team,`,
+    "",
+    `The public record shows that you won ${won} in the last three years. A new one is open:`,
+    "",
+    tender.title,
+    `Buyer: ${tender.buyer}`,
+    `Size: ${money(tender)}`,
+    `Bids close: ${tender.deadline}`,
+    tender.page,
+    "",
+    "I can prepare the requirement checklist and a first draft of the bid from your public work, for you to correct and submit. Do you want to see the checklist first?",
+    "",
+    senderName
+  ].join("\n");
+}
+function bidTask(tender, company = null) {
+  return [
+    `Prepare a bid draft for this public contract.`,
+    "",
+    `Contract: ${tender.title}`,
+    `Buyer: ${tender.buyer} (${tender.country})`,
+    `Size: ${money(tender)}`,
+    `Bids close: ${tender.deadline}`,
+    `Notice: ${tender.page}`,
+    `Documents: ${tender.documents ?? "see the notice"}`,
+    ...company ? [`Company: ${company.name}${company.website ? `, ${company.website}` : ""}. Earlier contracts it won: ${company.proof.map((number2) => `https://ted.europa.eu/en/notice/-/detail/${number2}`).join(" ")}`] : [],
+    "",
+    "Work in this order:",
+    "1. Read the notice and every document that I attach. If one is missing, say which.",
+    "2. List every requirement with its page: must-have, scored, and forms to sign.",
+    "3. Say honestly if a company of this kind can meet the must-haves. If not, stop.",
+    "4. Write the draft answer to each scored question, using only facts from the company's own website or from me.",
+    "5. Mark every gap as [COMPANY MUST ANSWER]. Never invent a certificate, a reference, a price or a person.",
+    "",
+    "The company itself checks, signs and submits the bid."
+  ].join("\n");
+}
+
 // src/phone-engine.mjs
 var PHONE_ENGINE_VERSION = "uberbond.phone-engine.v1";
 var COUNTED_CODES = Object.freeze(["FORM_SUBMITS_TO_NONEXISTENT_HOST", "STRUCTURED_DATA_UNPARSEABLE", "TEL_LINK_MALFORMED"]);
 var RECHECK_AFTER_MS = 60 * 60 * 1e3;
-var DAY_MS = 24 * 60 * 60 * 1e3;
+var MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1e3;
+var DAY_MS2 = 24 * 60 * 60 * 1e3;
 var AREAS = Object.freeze({
   austin: [30, -98.1, 30.6, -97.4],
   houston: [29.5, -95.9, 30.1, -95],
@@ -1272,7 +1481,10 @@ var DEFAULT_CONFIG = Object.freeze({
   sitesPerDay: 40,
   sitesPerRound: 4,
   senderName: "Mohamed",
-  mapServer: "https://overpass.private.coffee/api/interpreter"
+  mapServer: "https://overpass.private.coffee/api/interpreter",
+  websites: true,
+  tenders: true,
+  ...TENDER_DEFAULTS
 });
 var PLAIN = {
   FORM_SUBMITS_TO_NONEXISTENT_HOST: ["The contact form points to a web address that does not exist.", "Do not fill in the form. A script on the page can still send it another way, so only the owner can be fully sure: ask when the last message from this form arrived."],
@@ -1297,7 +1509,7 @@ function saveJson(file, value) {
 `, { mode: 384 });
   fs.renameSync(temporary, file);
 }
-var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {} });
+var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {} });
 function openEngine(dir2) {
   assertPrivateFolder(dir2);
   const read = (name) => {
@@ -1312,7 +1524,9 @@ function openEngine(dir2) {
   config.sitesPerRound = bounded(config.sitesPerRound, 4, 10);
   config.areas = config.areas.filter((name) => AREAS[name]);
   if (!config.areas.length) throw new Error(`No known area in config.json. Choose from: ${Object.keys(AREAS).join(", ")}`);
-  const state = read("state.json") ?? newState();
+  config.tendersPerDay = bounded(config.tendersPerDay, 5, 10);
+  config.tenderMinDays = bounded(config.tenderMinDays, 14, 60);
+  const state = { ...newState(), ...read("state.json") };
   return { dir: dir2, config, state, save: () => saveJson(path.join(dir2, "state.json"), state) };
 }
 var PLATFORM = /(^|\.)(wordpress|wix|squarespace|shopify|godaddy|weebly|webflow|google|facebook|instagram|twitter|x|linkedin|youtube|tiktok|yelp|elementor|cloudflare|automattic|duda|hibu|yext|bbb|w3|schema|jotform|calendly|housecallpro|servicetitan|recaptcha|gstatic|apple|bing|microsoft)\.[a-z.]+$/i;
@@ -1344,13 +1558,15 @@ function builderCredit(html, siteUrl) {
 var countedFindings = (receipt) => (receipt?.analysis?.findings ?? []).filter((finding2) => finding2.firstTouchUse === "MAY_STATE_AS_OBSERVED_FACT" && COUNTED_CODES.includes(finding2.code));
 async function look(site, probe) {
   let credit = null;
+  let fixes = null;
   const receipt = await probe({ website: site.url, maxPages: 4, onPage: (page) => {
     credit ??= builderCredit(page.html, page.url);
+    fixes ??= pageFixes(page.html);
   } });
-  return { receipt, credit, readable: receipt.ok === true && receipt.pages.some((page) => page.status >= 200 && page.status < 300) };
+  return { receipt, credit, fixes: fixes ?? [], readable: receipt.ok === true && receipt.pages.some((page) => page.status >= 200 && page.status < 300) };
 }
-async function firstCheck(site, probe, now) {
-  const { receipt, credit, readable } = await look(site, probe);
+async function firstCheck(site, probe, now, mail) {
+  const { receipt, credit, fixes, readable } = await look(site, probe);
   site.checkedAt = now;
   if (!readable) {
     site.status = "unreadable";
@@ -1358,6 +1574,7 @@ async function firstCheck(site, probe, now) {
     return;
   }
   site.builder = credit;
+  site.fixes = [...fixes, ...await mail(site.host)];
   const findings = countedFindings(receipt);
   site.status = findings.length ? "recheck" : "fine";
   site.found = findings.map((finding2) => ({ code: finding2.code, key: claimKeyOf(finding2), title: finding2.title, page: finding2.evidence?.[0]?.url ?? site.url, excerpt: String(finding2.evidence?.[0]?.excerpt ?? "").slice(0, 300) }));
@@ -1377,9 +1594,27 @@ async function secondCheck(site, probe, now) {
   if (site.status === "problem") site.verdict = null;
   return site.status === "problem";
 }
-async function runRound(engine, { probe = probeInquiryPath, askMap = null, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+function readOwnList(engine) {
+  const file = path.join(engine.dir, "sites.txt");
+  let added = 0;
+  if (!fs.existsSync(file)) return 0;
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/).map((text) => text.trim()).filter((text) => text && !text.startsWith("#")).slice(0, 5e3)) {
+    let url;
+    try {
+      url = new URL(/^https?:\/\//i.test(line) ? line : `https://${line}`);
+    } catch {
+      continue;
+    }
+    const host = hostOf(url.href);
+    if (!host.includes(".") || Object.hasOwn(engine.state.sites, host)) continue;
+    engine.state.sites[host] = { host, url: `${url.origin}/`, name: host, kind: "your list", area: "your list", status: "new" };
+    added += 1;
+  }
+  return added;
+}
+async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, tenders = findTenders, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
-  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], note: "" };
+  const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, note: "" };
   const finish = (note) => {
     result.note = note;
     state.lastNote = note;
@@ -1396,7 +1631,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, onlin
   const left = () => config.sitesPerDay - state.checkedToday;
   const attempt = async (site, check) => {
     const before = structuredClone(site);
-    const outcome = await check(site, probe, now()).catch((error) => {
+    const outcome = await check(site, probe, now(), mail).catch((error) => {
       site.status = "unreadable";
       site.reason = String(error?.message ?? error).slice(0, 80);
       return false;
@@ -1410,6 +1645,21 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, onlin
     engine.save();
     return outcome;
   };
+  for (const [number2, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number2];
+  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS2) {
+    state.tendersAskedAt = now();
+    engine.save();
+    try {
+      for (const tender of await tenders({ config, known: state.tenders, now: now() })) {
+        state.tenders[tender.number] = tender;
+        result.newTenders += 1;
+      }
+    } catch (error) {
+      result.tenderError = String(error?.message ?? error).slice(0, 120);
+    }
+    engine.save();
+  }
+  if (!config.websites) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : "Nothing new right now.");
   for (const site of sites().filter((item) => item.status === "recheck" && now() - item.checkedAt >= RECHECK_AFTER_MS)) {
     if (left() <= 0 || stopped()) break;
     const outcome = await attempt(site, secondCheck);
@@ -1417,14 +1667,17 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, onlin
     result.rechecked += 1;
     if (outcome) result.newProblems.push(site);
   }
-  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= DAY_MS) {
+  result.added += readOwnList(engine);
+  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS2)) {
     state.mapAskedAt = now();
+    state.mapWasBusy = true;
     result.asked = true;
     const area = config.areas[state.areaIndex % config.areas.length];
     engine.save();
     try {
       const found = await (askMap ?? askFreeMap)({ area, bbox: AREAS[area], config });
       state.areaIndex += 1;
+      state.mapWasBusy = false;
       for (const item of found) {
         const host = hostOf(item.website);
         if (state.sites[host]) continue;
@@ -1441,10 +1694,10 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, onlin
     if (await attempt(site, firstCheck) === "offline") return finish("The internet stopped. I will try again later.");
     result.checked += 1;
   }
-  if (result.mapError) return finish("The free map was busy. I will ask again tomorrow.");
+  if (result.mapError) return finish(`The free map was busy. I will ask again in three hours.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ""}`);
   if (left() <= 0) return finish(`Today's ${config.sitesPerDay} checks are done. I continue tomorrow.`);
-  if (!result.checked && !result.rechecked) return finish("Nothing to check right now.");
-  return finish(`Checked ${result.checked + result.rechecked} websites in this round.`);
+  if (!result.checked && !result.rechecked) return finish(result.newTenders ? `Found ${result.newTenders} new contracts.` : "Nothing to check right now.");
+  return finish(`Checked ${result.checked + result.rechecked} websites in this round.${result.newTenders ? ` Found ${result.newTenders} new contracts.` : ""}`);
 }
 async function askFreeMap({ area, bbox, config }) {
   const answer = await discoverBusinesses({
@@ -1468,6 +1721,12 @@ function setVerdict(engine, host, verdict) {
   engine.save();
   return true;
 }
+function hideTender(engine, number2) {
+  if (!Object.hasOwn(engine.state.tenders, number2)) return false;
+  engine.state.tenders[number2].status = "hidden";
+  engine.save();
+  return true;
+}
 function overview(engine) {
   const sites = Object.values(engine.state.sites);
   const seen = sites.filter((site) => ["fine", "recheck", "problem"].includes(site.status));
@@ -1476,10 +1735,11 @@ function overview(engine) {
   const builders = /* @__PURE__ */ new Map();
   for (const site of seen) {
     if (!site.builder) continue;
-    const entry = builders.get(site.builder.host) ?? { ...site.builder, sites: 0, waiting: 0, real: [] };
+    const entry = builders.get(site.builder.host) ?? { ...site.builder, sites: 0, waiting: 0, real: [], fixable: [] };
     entry.sites += 1;
     if (site.status === "problem" && site.verdict === null) entry.waiting += 1;
     if (site.verdict === "real") entry.real.push(site);
+    if (site.fixes?.length) entry.fixable.push(site);
     builders.set(site.builder.host, entry);
   }
   return {
@@ -1491,7 +1751,8 @@ function overview(engine) {
     toJudge: problems.filter((site) => site.verdict === null),
     real,
     notReal: problems.length - real.length - problems.filter((site) => site.verdict === null).length,
-    builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.sites - a.sites || a.host.localeCompare(b.host)),
+    builders: [...builders.values()].sort((a, b) => b.real.length - a.real.length || b.waiting - a.waiting || b.fixable.length - a.fixable.length || b.sites - a.sites || a.host.localeCompare(b.host)),
+    tenders: Object.values(engine.state.tenders).filter((tender) => tender.status === "open").sort((a, b) => a.deadline.localeCompare(b.deadline)),
     decision: decide(seen.length, real.length, problems.some((site) => site.verdict === null))
   };
 }
@@ -1519,6 +1780,15 @@ function builderMessage(builder, senderName) {
     senderName
   ].join("\n");
 }
+function fixSheet(builder) {
+  if (!builder.fixable.length) return null;
+  return [
+    `Small fixes for ${builder.fixable.length} website${builder.fixable.length > 1 ? "s" : ""} that name${builder.fixable.length > 1 ? "" : "s"} ${builder.name} as the builder`,
+    "",
+    ...builder.fixable.flatMap((site) => [site.host, ...site.fixes.map((item) => `- ${item.count > 1 ? `(${item.count}) ` : ""}${FIX_TITLES[item.code]}. Fix: ${item.fix}`), ""]),
+    "Seen in the public page code and public DNS records. Check each one before you change anything."
+  ].join("\n");
+}
 var esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 function renderPage(engine, token, now = Date.now()) {
   const view = overview(engine);
@@ -1527,8 +1797,11 @@ function renderPage(engine, token, now = Date.now()) {
   const card = (site) => `<article><h3>${esc(site.name)}</h3><p class="dim">${esc(site.host)} \xB7 ${esc(site.kind)} \xB7 ${esc(site.area)}${site.builder ? ` \xB7 built by ${esc(site.builder.name)}` : ""}</p>${site.found.map((item) => `<p>${esc(plainProblem(item.code))}</p><p class="dim">How to check: ${esc(PLAIN[item.code]?.[1])}</p><details><summary>What I saw</summary><p>${esc(item.title)}</p><code>${esc(item.excerpt)}</code></details><a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the page</a>`).join("")}<div class="row">${form(site.host, "real", "Real")}${form(site.host, "not_real", "Not real")}</div></article>`;
   const builder = (item) => {
     const text = builderMessage(item, config.senderName);
-    return `<article><h3>${esc(item.name)}</h3><p class="dim">${esc(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge</p>${text ? `<textarea readonly rows="9">${esc(text)}</textarea><button type="button" class="copy">Copy message</button>` : ""}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.url)}">Open their website</a></article>`;
+    const sheet = fixSheet(item);
+    return `<article><h3>${esc(item.name)}</h3><p class="dim">${esc(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text ? copyBox(text, "Copy message") : ""}${sheet ? `<details><summary>Ready fixes</summary>${copyBox(sheet, "Copy fix sheet")}</details>` : ""}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.url)}">Open their website</a></article>`;
   };
+  const copyBox = (text, label) => `<textarea readonly rows="9">${esc(text)}</textarea><button type="button" class="copy">${label}</button>`;
+  const contract = (item) => `<article><h3>${esc(item.title)}</h3><p>${esc(money(item))} \xB7 ${daysLeft(item, now)} days left</p><p class="dim">${esc(item.buyer)} \xB7 ${esc(item.country)} \xB7 closes ${esc(item.deadline)}</p>${item.winners.length ? `<details><summary>Companies that won this kind before: ${item.winners.length}</summary>${item.winners.map((company) => `<details><summary>${esc(company.name)} \xB7 won ${company.wins}${company.small ? " \xB7 small" : ""}</summary>${copyBox(tenderMessage(item, company, config.senderName), "Copy message")}${copyBox(bidTask(item, company), "Copy task for Claude")}</details>`).join("")}</details>` : '<p class="dim">No earlier winner found in this country.</p>'}<a class="open" rel="noreferrer noopener" target="_blank" href="${esc(item.page)}">Open the contract</a><form method="post" action="/tender"><input type="hidden" name="token" value="${esc(token)}"><input type="hidden" name="number" value="${esc(item.number)}"><button>Not for me</button></form></article>`;
   const minutes = state.lastRoundAt ? Math.max(0, Math.round((now - state.lastRoundAt) / 6e4)) : null;
   const nonce = crypto3.createHash("sha256").update(`style:${token}`).digest("base64url").slice(0, 22);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phone engine</title><style nonce="${nonce}">
@@ -1538,12 +1811,13 @@ function renderPage(engine, token, now = Date.now()) {
 h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 10px}h3{font-size:17px;margin:0}p{margin:6px 0}.dim{color:var(--dim);font-size:14px}
 article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}.row{display:flex;gap:10px;margin-top:12px}.row form{flex:1}
 button,.open{display:block;width:100%;min-height:48px;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:center;text-decoration:none;margin-top:8px}
-.real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea{width:100%;font:15px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}summary{min-height:32px;color:var(--dim)}
+.real,.copy{background:var(--go);color:var(--on);border-color:var(--go)}code{display:block;font-size:13px;white-space:pre-wrap}textarea{width:100%;font:15px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}summary{min-height:32px;color:var(--dim)}
 </style></head><body><h1>Phone engine</h1><p>${esc(state.lastNote)}${minutes === null ? "" : ` <span class="dim">${minutes} min ago</span>`}</p><p><strong>${esc(view.decision)}</strong></p>
 <p class="dim">Read ${view.read} \xB7 waiting ${view.waitingToCheck} \xB7 second check due ${view.secondCheckDue} \xB7 could not read ${view.unreadable} \xB7 today ${state.checkedToday} of ${config.sitesPerDay}</p>
+<h2>Open contracts (${view.tenders.length})</h2>${view.tenders.slice(0, 20).map(contract).join("") || '<p class="dim">No open contract yet.</p>'}
 <h2>Your turn (${view.toJudge.length})</h2>${view.toJudge.slice(0, 20).map(card).join("") || '<p class="dim">No problem is waiting for you.</p>'}
 <h2>Who built these websites (${view.builders.length})</h2>${view.builders.slice(0, 20).map(builder).join("") || '<p class="dim">No builder found yet. Only some websites name theirs.</p>'}
-<p class="dim">This engine sends nothing. Before you send a message, check the rules for the country you write to. Map data \xA9 OpenStreetMap contributors.</p>
+<p class="dim">This engine sends nothing. Before you send a message, check the rules for the country you write to. Map data \xA9 OpenStreetMap contributors. Contracts from TED, \xA9 European Union.</p>
 <script nonce="${nonce}">for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{const t=b.previousElementSibling;try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}b.textContent='Copied'}</script></body></html>`;
   return { html, csp: `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'` };
 }
@@ -1559,7 +1833,7 @@ function pageHandler(engine, { token, port }) {
       const page = renderPage(engine, token);
       return send(response, 200, page.html, { "content-security-policy": page.csp });
     }
-    if (request.method !== "POST" || request.url !== "/verdict") return send(response, 404, "Not found");
+    if (request.method !== "POST" || !["/verdict", "/tender"].includes(request.url)) return send(response, 404, "Not found");
     let body = "";
     for await (const chunk of request) {
       body += chunk;
@@ -1567,6 +1841,7 @@ function pageHandler(engine, { token, port }) {
     }
     const fields = new URLSearchParams(body);
     if (fields.get("token") !== token) return send(response, 403, "Refused");
+    if (request.url === "/tender") return hideTender(engine, fields.get("number") ?? "") ? send(response, 303, "", { location: "/" }) : send(response, 409, "That contract is gone");
     if (!setVerdict(engine, fields.get("host") ?? "", fields.get("verdict"))) return send(response, 409, "That problem is no longer waiting");
     return send(response, 303, "", { location: "/" });
   };
@@ -1611,7 +1886,7 @@ function lock() {
 }
 async function main() {
   if (!["start", "once", "status"].includes(command)) {
-    console.log(`Phone engine. It reads public websites and sends nothing.
+    console.log(`Phone engine. It reads public websites and contracts, and sends nothing.
 
   start    keep working and show the page
   once     one round
@@ -1626,7 +1901,7 @@ Areas: ${Object.keys(AREAS).join(", ")}`);
     const view = overview(engine);
     console.log(`${engine.state.lastNote}
 ${view.decision}
-Read ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}.`);
+Read ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}, open contracts ${view.tenders.length}.`);
     return;
   }
   lock();
@@ -1634,7 +1909,8 @@ Read ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.lengt
   const round = async () => {
     const result = await runRound(engine, { online, stopped: () => stopping });
     say(result.note);
-    if (result.newProblems.length) await phone("termux-notification", "--id", "uberbond-engine", "--title", `${result.newProblems.length} new website problem${result.newProblems.length > 1 ? "s" : ""}`, "--content", "Tap to check it", "--action", `termux-open-url http://127.0.0.1:${PORT}/`);
+    const news = [result.newTenders && `${result.newTenders} new contract${result.newTenders > 1 ? "s" : ""}`, result.newProblems.length && `${result.newProblems.length} website problem${result.newProblems.length > 1 ? "s" : ""}`].filter(Boolean);
+    if (news.length) await phone("termux-notification", "--id", "uberbond-engine", "--title", news.join(", "), "--content", "Tap to open", "--action", `termux-open-url http://127.0.0.1:${PORT}/`);
   };
   if (command === "once") {
     await round();

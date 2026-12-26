@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (735 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (738 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -20,10 +20,13 @@ Alphabetical lookup: exported name → defining module (735 entries). Use it to 
 | `TASK_STATES` | const | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
 | `TASK_UNIVERSE_EXTERNAL_EFFECTS` | const | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
 | `TASK_UNIVERSE_POLICY_VERSION` | const | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
+| `TED_SEARCH` | const | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `telescopeDeadweightLoss` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `telescopeNonConsumption` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `TEMPORAL_CIVILIZATION_VERSION` | const | [`src/temporal-civilization.mjs`](../../../src/temporal-civilization.mjs) | Personal Civilization Engine |
 | `TEMPORAL_FOUNDRY_VERSION` | const | [`src/temporal-foundry.mjs`](../../../src/temporal-foundry.mjs) | Temporal Foundry and timeline topology |
+| `TENDER_DEFAULTS` | const | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
+| `tenderMessage` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `TENSIONS` | const | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `TERMINAL_CONVERGENCE_ENGINE_VERSION` | const | [`src/terminal-convergence-engine.mjs`](../../../src/terminal-convergence-engine.mjs) | Semantic closure and execution-leaf kernel |
 | `TERMINAL_EPISTEMIC_STATES` | const | [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) | Sovereign Option and Outcome Forecast Engine |

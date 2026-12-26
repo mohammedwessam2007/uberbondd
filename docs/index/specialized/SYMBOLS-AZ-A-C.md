@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2118 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2120 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -258,6 +258,7 @@ Alphabetical lookup: exported name → defining module (2118 entries). Use it to
 | `ARTICLE_DISCIPLINES` | const | [`src/sovereign-institutional-harness.mjs`](../../../src/sovereign-institutional-harness.mjs) | Sovereign self-host stack |
 | `ARTIFACT_STORAGE_POLICY_VERSION` | const | [`src/artifact-storage-contract.mjs`](../../../src/artifact-storage-contract.mjs) | Postgres, stores and migrations |
 | `askFreeMap` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
+| `askTed` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `asLoader` | function | [`src/ubermind-noetic-build.mjs`](../../../src/ubermind-noetic-build.mjs) | UberMind |
 | `assertCedarModule` | function | [`src/omnia-v9/cedar-adapter.mjs`](../../../src/omnia-v9/cedar-adapter.mjs) | OMNIA |
 | `assertCognitionPerimeterAdmission` | function | [`src/cognition-transport-guard.mjs`](../../../src/cognition-transport-guard.mjs) | Cognition ledger and economics |
@@ -377,6 +378,7 @@ Alphabetical lookup: exported name → defining module (2118 entries). Use it to
 | `BENCHMARK_EVIDENCE_LEDGER_VERSION` | const | [`src/benchmark-evidence-ledger.mjs`](../../../src/benchmark-evidence-ledger.mjs) | C21 and ASI evidence tribunals |
 | `benchmarkStructuralCrystallization` | function | [`src/omega-lawspace-canary.mjs`](../../../src/omega-lawspace-canary.mjs) | Omega private-evidence lab and canaries |
 | `BIAS_ATTACKS` | const | [`src/epistemic-immune-system.mjs`](../../../src/epistemic-immune-system.mjs) | Sovereign Cognitive Continuum |
+| `bidTask` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `BILLABLE` | const | [`actors/definitive-email-verifier/src/verify.mjs`](../../../actors/definitive-email-verifier/src/verify.mjs) | Money hunts and hindcasts |
 | `BILLING_WEBHOOK_POLICY_VERSION` | const | [`src/billing-webhook-boundary.mjs`](../../../src/billing-webhook-boundary.mjs) | Revenue and payments (umbrella) |
 | `BILLING_WEBHOOK_REPOSITORY_VERSION` | const | [`src/billing-webhook-repository.mjs`](../../../src/billing-webhook-repository.mjs) | Revenue and payments (umbrella) |

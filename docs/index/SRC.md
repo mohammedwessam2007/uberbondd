@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1177 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1179 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 40
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 14
+- [Core and uncategorised](#core-and-uncategorised) — 16
 
 ## North Star and life systems
 
@@ -1252,6 +1252,8 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
 - [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 1)_
 - [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
+- [`site-fixes.mjs`](../../src/site-fixes.mjs) — Small facts about a website that anyone can see, each with a ready fix. _(matched by name only; imported by 1)_
+- [`tender-engine.mjs`](../../src/tender-engine.mjs) — The tender engine: open public contracts, matched to companies that won the _(matched by name only; imported by 1)_
 - [`thought-ocean.mjs`](../../src/thought-ocean.mjs) — Thought Ocean: the founder's own words from AI chats and notes, held _(matched by name only; tested; imported by 2)_
 - [`verified-defect-evidence.mjs`](../../src/verified-defect-evidence.mjs) — Bridge that lets a defect reach the outreach pipeline only if a second independent probe reproduces it. · **Use:** Evidence source for outreach, off by default. _(tested; imported by 1)_
 - [`verified-inquiry-report.mjs`](../../src/verified-inquiry-report.mjs) — Deterministic buyer-facing renderer. Source evidence is data, not instructions. _(matched by name only; imported by 1)_

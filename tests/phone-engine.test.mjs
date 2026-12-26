@@ -7,7 +7,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { probeInquiryPath } from '../src/inquiry-path-probe.mjs';
-import { builderCredit, builderMessage, decide, openEngine, overview, pageHandler, renderPage, runRound, setVerdict, RECHECK_AFTER_MS } from '../src/phone-engine.mjs';
+import { mailFixes, pageFixes, publicDns } from '../src/site-fixes.mjs';
+import { bidTask, findTenders, openTenderQuery, readTender, readWinners, tenderMessage, TENDER_DEFAULTS } from '../src/tender-engine.mjs';
+import { builderCredit, builderMessage, decide, fixSheet, hideTender, openEngine, overview, pageHandler, renderPage, runRound as realRound, setVerdict, RECHECK_AFTER_MS } from '../src/phone-engine.mjs';
+
+const runRound = (engine, options) => realRound(engine, { mail: async () => [], tenders: async () => { throw new Error('not in this test'); }, ...options });
 
 const HOUR = 60 * 60 * 1000; const START = Date.parse('2026-12-26T08:00:00Z');
 const page = (body, credit = '') => `<html><head><title>Pipes</title></head><body><p>Plumbing</p>${body}<footer>${credit}</footer></body></html>`;
@@ -33,7 +37,7 @@ function world(pages, options = {}) {
 const businesses = hosts => hosts.map(host => ({ website: `https://${host}/`, company: `Shop ${host}`, niche: 'trades' }));
 function engineWith(config = {}) {
   const dir = temporary();
-  fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ areas: ['austin'], ...config }));
+  fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ areas: ['austin'], tenders: false, ...config }));
   return openEngine(dir);
 }
 
@@ -73,14 +77,24 @@ test('a button that dials another number than it shows is never counted', async 
   assert.equal(engine.state.sites['a.example'].status, 'fine');
 });
 
-test('the map gets one question a day, also after a failure or a restart', async () => {
+test('after a busy answer the map gets one question in three hours, also after a restart', async () => {
   const engine = engineWith(); let questions = 0; const askMap = async () => { questions += 1; throw new Error('busy'); };
   const first = await runRound(engine, { askMap, now: () => START });
   assert.match(first.note, /busy/);
-  for (const hours of [0.5, 1, 12, 23]) await runRound(openEngine(engine.dir), { askMap, now: () => START + hours * HOUR });
+  for (const hours of [0.5, 1, 2, 2.9]) await runRound(openEngine(engine.dir), { askMap, now: () => START + hours * HOUR });
   assert.equal(questions, 1);
-  await runRound(openEngine(engine.dir), { askMap, now: () => START + 24 * HOUR });
+  await runRound(openEngine(engine.dir), { askMap, now: () => START + 3 * HOUR });
   assert.equal(questions, 2);
+});
+
+test('after a good answer the map waits a day, and your own list needs no map', async () => {
+  const engine = engineWith(); let questions = 0; const askMap = async () => { questions += 1; return []; };
+  for (const hours of [0, 5, 23]) await runRound(openEngine(engine.dir), { askMap, now: () => START + hours * HOUR });
+  assert.equal(questions, 1);
+  fs.writeFileSync(path.join(engine.dir, 'sites.txt'), '# mine\nwww.a.example/contact\nhttps://a.example\nnot a site\nlocalhost\n');
+  const { probe } = world({ 'www.a.example': page('') }); const again = openEngine(engine.dir);
+  const result = await runRound(again, { probe, askMap, now: () => START + 23 * HOUR });
+  assert.deepEqual([result.added, result.checked, Object.keys(again.state.sites)], [1, 1, ['a.example']]);
 });
 
 test('the limits per round and per day hold', async () => {
@@ -148,4 +162,69 @@ test('the single file for the phone is built from the current code and starts al
   const dir = temporary(); const alone = path.join(dir, 'engine.mjs'); fs.copyFileSync(file, alone);
   const output = execFileSync(process.execPath, [alone, 'status', '--folder', path.join(dir, 'data')], { cwd: dir, encoding: 'utf8' });
   assert.match(output, /Not started yet/);
+});
+
+const notice = (extra = {}) => ({ 'publication-number': '100-2026', 'notice-title': { eng: 'Ireland – Translation' }, 'buyer-name': { eng: ['City Council'] }, 'buyer-country': ['IRL'], 'main-classification-proc': ['79530000'], 'deadline-receipt-tender-date-lot': ['2027-03-01+01:00', '2027-02-01+01:00'], 'estimated-value-proc': '250000', 'estimated-value-cur-proc': 'EUR', 'document-url-lot': ['javascript:alert(1)', 'https://docs.example/1'], ...extra });
+const won = (number, names, extra = {}) => ({ 'publication-number': number, 'publication-date': '2026-05-01+02:00', 'winner-name': { eng: names }, ...extra });
+
+test('contracts: the earliest closing day, only safe links, incomplete notices left out', () => {
+  const tender = readTender(notice());
+  assert.deepEqual([tender.deadline, tender.value, tender.documents], ['2027-02-01', 250000, 'https://docs.example/1']);
+  assert.equal(readTender(notice({ 'deadline-receipt-tender-date-lot': [] })), null); assert.equal(readTender(notice({ 'publication-number': '../x' })), null);
+  assert.match(openTenderQuery(TENDER_DEFAULTS), /submission-language=ENG/);
+  assert.doesNotMatch(openTenderQuery({ ...TENDER_DEFAULTS, tenderCountries: ['IRL', 'X) OR (a=b'] }), /\bOR\b/, 'settings cannot change the question');
+});
+
+test('past winners: counted once per notice, joined by name, size only when it is certain', () => {
+  const winners = readWinners([won('1-2025', ['Sample Words Ltd', 'Sample Words Ltd']), won('2-2026', ['SAMPLE WORDS LTD.'], { 'winner-size': ['sme'], 'winner-internet-address': ['www.words.example'] }), won('3-2026', ['Big Corp'], { 'winner-size': ['large'] }), won('4-2026', ['A', 'B'], { 'winner-size': ['sme'] })]);
+  assert.deepEqual(winners.map(company => [company.name, company.wins, company.small]), [['Sample Words Ltd', 2, true], ['A', 1, null], ['B', 1, null], ['Big Corp', 1, false]]);
+  assert.equal(winners[0].website, 'https://www.words.example');
+});
+
+test('contracts are looked for once a day, saved, shown, and hidden with a tap', async () => {
+  const engine = engineWith({ websites: false, tenders: true }); const questions = [];
+  const ask = async question => { questions.push(question); return question.query.includes('can-standard') ? [won('1-2025', ['Sample Words Ltd'], { 'winner-size': ['sme'] })] : [notice(), notice({ 'publication-number': '101-2026', 'deadline-receipt-tender-date-lot': ['2026-12-30Z'] })]; };
+  const tenders = options => findTenders({ ...options, ask, pause: async () => {} });
+  assert.equal((await runRound(engine, { tenders, now: () => START })).newTenders, 1, 'a contract that closes in 4 days is too late');
+  await runRound(openEngine(engine.dir), { tenders, now: () => START + 23 * HOUR }); assert.equal(questions.length, 2);
+  const [tender] = overview(engine).tenders; const message = tenderMessage(tender, tender.winners[0], 'Mohamed');
+  assert.match(message, /you won a public contract of this kind in the last three years/); assert.match(message, /EUR 250,000/);
+  assert.match(bidTask(tender, tender.winners[0]), /Never invent a certificate/);
+  assert.match(renderPage(engine, 'secret', START).html, /36 days left[\s\S]*Companies that won this kind before: 1/);
+  assert.equal(hideTender(engine, 'constructor'), false); assert.equal(hideTender(engine, tender.number), true);
+  assert.equal(overview(engine).tenders.length, 0); assert.equal((await runRound(engine, { tenders, now: () => START + 25 * HOUR })).newTenders, 0, 'a hidden contract does not come back');
+  await runRound(engine, { tenders, now: () => Date.parse('2027-02-03T00:00:00Z') }); assert.equal(engine.state.tenders['100-2026']?.deadline ?? null, null, 'a closed contract is removed');
+});
+
+test('a tender service that fails does not stop the websites', async () => {
+  const engine = engineWith({ tenders: true }); const { probe } = world({ 'a.example': page('') });
+  const result = await runRound(engine, { probe, tenders: async () => { throw new Error('TED answered 429'); }, askMap: async () => businesses(['a.example']), now: () => START });
+  assert.equal(result.checked, 1); assert.match(result.tenderError, /429/);
+});
+
+test('small fixes: only what the code really lacks', () => {
+  const codes = html => pageFixes(html).map(item => `${item.code}:${item.count}`);
+  assert.deepEqual(codes('<html><meta name=viewport content="width=device-width, user-scalable=no"><img src=a><img src=b alt=""><img src=p width="1"><input name=q></html>'), ['PAGE_WITHOUT_LANGUAGE:1', 'IMAGE_WITHOUT_TEXT:1', 'FIELD_WITHOUT_NAME:1', 'ZOOM_BLOCKED:1']);
+  assert.deepEqual(codes('<html lang=en><meta name="viewport" content="width=device-width, maximum-scale=5"><label for="e">Email</label><input id="e"><label>Name <input name="n"></label><input type="hidden"><input type="submit"><input placeholder="Phone"><input aria-label="Zip"><img alt src=x><script>"<img src=y>"</script><!-- <input> --></html>'), []);
+});
+
+test('mail records: missing, double, inherited, and silent when DNS fails', async () => {
+  const dns = records => async (name, type) => { const value = records[`${type} ${name}`]; if (value instanceof Error) throw value; return value ?? []; };
+  const codes = async (host, records) => (await mailFixes(host, dns(records))).map(item => item.code);
+  assert.deepEqual(await codes('a.example', { 'MX a.example': ['1 smtp.google.com.'] }), ['NO_DMARC', 'NO_SPF']);
+  assert.deepEqual(await codes('a.example', { 'MX a.example': ['1 m.'], 'TXT a.example': ['v=spf1 -all', 'v=spf1 ~all'], 'TXT _dmarc.a.example': ['v=DMARC1; p=none'] }), ['TWO_SPF']);
+  assert.deepEqual(await codes('shop.a.example', { 'MX shop.a.example': ['1 m.'], 'TXT shop.a.example': ['v=spf1 -all'], 'TXT _dmarc.a.example': ['v=DMARC1; p=reject'] }), []);
+  assert.deepEqual(await codes('a.example', {}), [], 'a domain without mail needs nothing'); assert.deepEqual(await codes('a.example', { 'MX a.example': ['0 .'] }), []);
+  assert.deepEqual(await codes('a.example', { 'MX a.example': ['1 m.'], 'TXT _dmarc.a.example': new Error('timeout') }), [], 'no answer is not a missing record');
+  const reply = body => async () => new Response(JSON.stringify(body));
+  assert.deepEqual(await publicDns('a.example', 'TXT', reply({ Status: 0, Answer: [{ type: 5, data: 'x.' }, { type: 16, data: '"v=spf1 include:a" " ~all"' }] })), ['v=spf1 include:a ~all']);
+  await assert.rejects(publicDns('a.example', 'TXT', reply({ Status: 2 })), /status 2/);
+});
+
+test('the fix sheet of a builder', async () => {
+  const engine = engineWith(); const { probe } = world({ 'a.example': page('', CREDIT) });
+  await runRound(engine, { probe, mail: async () => [{ code: 'NO_DMARC', count: 1, fix: 'Add a TXT record.' }], askMap: async () => businesses(['a.example']), now: () => START });
+  const [builder] = overview(engine).builders; const sheet = fixSheet(builder);
+  assert.match(sheet, /a\.example\n- a page that does not say its language/); assert.match(sheet, /no DMARC record/);
+  assert.equal(builderMessage(builder, 'M'), null, 'small fixes alone do not count as a real problem');
 });

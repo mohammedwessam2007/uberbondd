@@ -38,13 +38,13 @@ function lock() {
 
 async function main() {
   if (!['start', 'once', 'status'].includes(command)) {
-    console.log(`Phone engine. It reads public websites and sends nothing.\n\n  start    keep working and show the page\n  once     one round\n  status   the numbers\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
+    console.log(`Phone engine. It reads public websites and contracts, and sends nothing.\n\n  start    keep working and show the page\n  once     one round\n  status   the numbers\n\nPrivate folder: ${dir}\nAreas: ${Object.keys(AREAS).join(', ')}`);
     return;
   }
   const engine = openEngine(dir);
   if (command === 'status') {
     const view = overview(engine);
-    console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}.`);
+    console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}, open contracts ${view.tenders.length}.`);
     return;
   }
   lock();
@@ -52,7 +52,8 @@ async function main() {
   const round = async () => {
     const result = await runRound(engine, { online, stopped: () => stopping });
     say(result.note);
-    if (result.newProblems.length) await phone('termux-notification', '--id', 'uberbond-engine', '--title', `${result.newProblems.length} new website problem${result.newProblems.length > 1 ? 's' : ''}`, '--content', 'Tap to check it', '--action', `termux-open-url http://127.0.0.1:${PORT}/`);
+    const news = [result.newTenders && `${result.newTenders} new contract${result.newTenders > 1 ? 's' : ''}`, result.newProblems.length && `${result.newProblems.length} website problem${result.newProblems.length > 1 ? 's' : ''}`].filter(Boolean);
+    if (news.length) await phone('termux-notification', '--id', 'uberbond-engine', '--title', news.join(', '), '--content', 'Tap to open', '--action', `termux-open-url http://127.0.0.1:${PORT}/`);
   };
   if (command === 'once') { await round(); return; }
 

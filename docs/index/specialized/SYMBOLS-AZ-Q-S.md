@@ -2,7 +2,7 @@
 
 # Symbol lookup Q-S
 
-Alphabetical lookup: exported name → defining module (1088 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1090 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -836,6 +836,7 @@ Alphabetical lookup: exported name → defining module (1088 entries). Use it to
 | `sendJson` | function | [`lite/lib/http.mjs`](../../../lite/lib/http.mjs) | Cash Engine Lite |
 | `sendJson` | function | [`relay/lib/contract.mjs`](../../../relay/lib/contract.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `sendOwnerEmail` | function | [`lite/lib/email.mjs`](../../../lite/lib/email.mjs) | Cash Engine Lite |
+| `sendPack` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `sentences` | function | [`src/clause-finder.mjs`](../../../src/clause-finder.mjs) | Paper audit |
 | `sentToday` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `separability` | function | [`src/nullstar-tie-resolution.mjs`](../../../src/nullstar-tie-resolution.mjs) | NULLSTAR Omega |
@@ -863,6 +864,7 @@ Alphabetical lookup: exported name → defining module (1088 entries). Use it to
 | `shapeShiftOrganization` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `shardDataSovereignty` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `SHOP_FILE` | const | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
+| `shopFor` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `shopProblems` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `shopRoute` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
 | `shortestConnectomePath` | function | [`src/connectome-autopoiesis.mjs`](../../../src/connectome-autopoiesis.mjs) | Neural Exocortex and Connectome |

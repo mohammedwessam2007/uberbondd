@@ -36,9 +36,12 @@ const checked = item => { const note = item.shop === 'Chrome' && Object.hasOwn(d
 const { kept, dropped } = shortlist([...Object.values(state.seen).filter(item => item !== 1).map(asPlugin).map(checked), ...rest]);
 // One owner gets one letter, about the best of their plugins.
 const owners = new Set(); const rows = [];
-for (const item of kept) { const key = item.email.toLowerCase(); if (owners.has(key)) { dropped.push({ ...item, reasons: ['the owner is already on the list'] }); continue; } owners.add(key); const message = orphanMessage(item, sender || '[YOUR NAME]'); const problems = messageProblems(message, item).filter(text => sender || !text.startsWith('placeholder')); if (problems.length) dropped.push({ ...item, reasons: problems }); else rows.push({ ...item, message }); }
-const cell = value => `"${String(value ?? '').replace(/^([=+@\t\r-])/, "'$1").replaceAll('"', '""')}"`; const columns = ['score', 'inspected', 'manifest', 'category', 'shop', 'name', 'author', 'email', 'website', 'page', 'installs', 'updated', 'rating', 'votes', 'offersInAppPurchases', 'why', 'message'];
+for (const item of kept) { const key = item.email.toLowerCase(); if (owners.has(key)) { dropped.push({ ...item, reasons: ['the owner is already on the list'] }); continue; } owners.add(key);
+  // Without a fault that somebody saw there is no letter yet. The target stays on the list and waits.
+  if (!item.detail && !item.complaints?.some(complaint => complaint.broken)) { rows.push({ ...item, message: null, waitsFor: 'a proven fault' }); continue; }
+  const message = orphanMessage(item, sender || '[YOUR NAME]'); const problems = messageProblems(message, item).filter(text => sender || !text.startsWith('placeholder')); if (problems.length) dropped.push({ ...item, reasons: problems }); else rows.push({ ...item, message }); }
+const cell = value => `"${String(value ?? '').replace(/^([=+@\t\r-])/, "'$1").replaceAll('"', '""')}"`; const columns = ['score', 'inspected', 'waitsFor', 'manifest', 'category', 'shop', 'name', 'author', 'email', 'website', 'page', 'installs', 'updated', 'rating', 'votes', 'offersInAppPurchases', 'why', 'message'];
 json('targets-monetizable.json', rows); json('targets.json', rows); json('dropped.json', dropped);
 write('targets-monetizable.csv', `\ufeff${[columns.join(','), ...rows.map(row => columns.map(name => cell(name === 'why' ? row.why.join('; ') : row[name])).join(','))].join('\r\n')}`);
-console.log(`${state.pages} Chrome pages read, ${Object.keys(state.queue).length} waiting. ${rows.length} on the shortlist, ${dropped.length} left out.\n${folder}`);
+console.log(`${state.pages} Chrome pages read, ${Object.keys(state.queue).length} waiting. ${rows.length} on the shortlist, ${rows.filter(row => row.message).length} with a letter, ${dropped.length} left out.\n${folder}`);
 if (!sender) console.log('The messages end with [YOUR NAME]. Run again with --sender "Your Name" before you send one.');

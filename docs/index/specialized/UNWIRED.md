@@ -8,7 +8,7 @@ Source modules that no running entry point statically imports, grouped by projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**544 modules** are not statically imported by the server, worker, any API route or any npm command; **260** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
+**545 modules** are not statically imported by the server, worker, any API route or any npm command; **260** more are reachable only from CLI commands. Dynamic loading is not detected, so this is a list to verify before treating anything as unused. "Tests" counts test files that import the module directly.
 
 ## 1. North Star and life
 
@@ -672,6 +672,10 @@ Source modules that no running entry point statically imports, grouped by projec
 - [`src/auditor-change-hindcast.mjs`](../../../src/auditor-change-hindcast.mjs) — Successor S1: can public FAC fields predict an auditor change a year ahead? _(tests: 1; imported by 1 other module)_
 - [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(tests: 1; imported by 2 other modules)_
 - [`src/single-audit-hindcast.mjs`](../../../src/single-audit-hindcast.mjs) — Single Audit radar hindcast (experiment X1, pre-registered in _(tests: 1; imported by 3 other modules)_
+
+### Phone engine (1)
+
+- [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) — The letters and the send page for owners of neglected extensions. _(tests: 1; imported by 2 other modules)_
 
 ## 12. Opportunity and world intelligence
 

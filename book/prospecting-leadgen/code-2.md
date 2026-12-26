@@ -55,7 +55,7 @@ Politeness rules for the OpenStreetMap service: one request at a time per endpoi
 
 Opens a website the way a customer's phone does, and films it.
 
-_177 lines · runs from a command · tested by phone-engine-desk.test.mjs_
+_177 lines · runs from a command · tested by mv3-license-kit.test.mjs, phone-engine-desk.test.mjs_
 
 - `SCREEN` (line 13) is a table: width, height, scale.
 - `findBrowser()` (line 19): Finds browser. _Touches:_ settings (UBERBOND_BROWSER, PATH).

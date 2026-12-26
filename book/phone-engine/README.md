@@ -61,17 +61,18 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 ## What is in this chapter
 
-31 files: 25 code, 3 tests, 1 papers, 2 settings and data. Of 16 modules, 0 run in the server or worker, 16 run from a command and 0 are not started by anything yet.
+38 files: 29 code, 5 tests, 1 papers, 3 settings and data. Of 17 modules, 0 run in the server or worker, 17 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
-| [code-1.md](code-1.md) | every function explained | 8.2k |
-| [tests-1.md](tests-1.md) | what the tests promise | 700 |
+| [code-1.md](code-1.md) | every function explained: battle-cards.mjs … kernel-status.mjs | 8.9k |
+| [code-2.md](code-2.md) | every function explained: phone-engine.mjs … phone-engine.mjs | 300 |
+| [tests-1.md](tests-1.md) | what the tests promise | 900 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 
-Of 159 functions and constants, 157 are explained in words, 1 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
+Of 176 functions and constants, 174 are explained in words, 1 only by facts read from the code (what they answer, refuse and touch) and 1 only by name, so open the source for those.
 
 ## Connections
 
@@ -89,28 +90,32 @@ Of 159 functions and constants, 157 are explained in words, 1 only by facts read
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
+- **battle-cards.mjs** (code-1): Makes the letters, the send page and the small private zip.
+- ○ **battle-cards.mjs** (code-1): The letters and the send page for owners of neglected extensions.
 - ○ **chrome-radar.mjs** (code-1): Finds Chrome extensions that many people use and nobody looks after.
 - ○ **dataset-export.mjs** (code-1): Turns the public contract data into files that a data buyer can test: who won.
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 87b9365d310e7e649829b1dd100e18b5.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 4457595f821992992bdc453f8843d515.
 - **index.mjs** (code-1): Checks a list of websites. It only reads, and only what robots.txt allows.
 - **index.mjs** (code-1): Finds plugins with many users, nobody who looks after them, and work that people pay for.
 - ○ **land-radar.mjs** (code-1): Watches decisions about land in cities that publish them as open data:
-- **leak-auditor.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 7ff0d3116cc8482a87b5bcf1c2988219.
+- **leak-auditor.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source f4c473fb7a176d2379befc2e9f74eb93.
 - ○ **leak-video.mjs** (code-1): Turns one visit into a short film: a title, what happened, and the fix.
+- **license-client.mjs** (code-1): Pro keys for a Chrome extension (Manifest V3). No dependency and no tracker.
 - ○ **mail-rules.mjs** (code-1): May you write to a company that never asked for it? The answer depends on the.
 - ○ **market-gaps.mjs** (code-1): Measures whether "risk-free" gaps on a prediction market are real.
 - ○ **message-desk.mjs** (code-1): Keeps order in the messages a person sends: who was written to, who answered,.
 - ○ **orphan-radar.mjs** (code-1): Finds WordPress plugins and Firefox add-ons that many people use and nobody.
-- **orphan-sniper.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 21ed73040db1e9ded047c40e994f70c5.
+- **orphan-sniper.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source cfd45405e86974963d3be64e9d4fec2b.
 - ○ **phone-engine.mjs** (code-1): The phone engine: a distribution engine small enough to live on a phone.
 - ○ **phone-health.mjs** (code-1): Says whether this phone can keep the engine alive, in words a person can act.
 - ○ **phone-page.mjs** (code-1): The private page of the engine. Only this phone can open it.
 - ○ **plugin-shop.mjs** (code-1): Sells software from the phone. Paddle takes the card, tells us with a signed.
+- **pro-banner.mjs** (code-1): One quiet line about Pro inside your own popup or options page.
 - ○ **public-desk.mjs** (code-1): The small public website on the phone. It knows only the pages meant for.
 - ○ **site-fixes.mjs** (code-1): Small facts about a website that anyone can see, each with a ready fix.
 - ○ **site-watch.mjs** (code-1): Watches the websites of paying clients and says what changed.
 - ○ **tender-engine.mjs** (code-1): The tender engine: open public contracts, matched to companies that won the.
 - ○ **build-phone-engine.mjs** (code-1): Packs the phone engine into one file that needs only Node, and each of the.
-- ○ **flawless-gate.mjs** (code-1): Checks the 18 conditions of the 26 December 2026 order. It ends with 0 only when all 18 pass.
+- ○ **flawless-gate.mjs** (code-1): Checks the 24 conditions of the second order of 26 December 2026. It ends with 0 only when all 24 pass.
 - ○ **kernel-status.mjs** (code-1): One short daily report of what each money line did.
-- ○ **phone-engine.mjs** (code-1): Runs the phone engine. On the phone this is one file: `node engine.mjs start`.
+- ○ **phone-engine.mjs** (code-2): Runs the phone engine. On the phone this is one file: `node engine.mjs start`.

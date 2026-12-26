@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (921 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (922 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -21,6 +21,7 @@ Alphabetical lookup: exported name → defining module (921 entries). Use it to 
 | `DATASET_LABELS` | const | [`src/omnia-v9/integrations/reality-shadow-dataset.mjs`](../../../src/omnia-v9/integrations/reality-shadow-dataset.mjs) | OMNIA |
 | `datasetAsset` | function | [`src/model-foundry-control-plane.mjs`](../../../src/model-foundry-control-plane.mjs) | OpenRouter and Open Model Universe |
 | `dateOf` | function | [`src/market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
+| `DAY` | const | [`packages/mv3-license-kit/license-client.mjs`](../../../packages/mv3-license-kit/license-client.mjs) | Phone engine |
 | `daysLeft` | const | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
 | `deadPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `DEAL_STAGES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |

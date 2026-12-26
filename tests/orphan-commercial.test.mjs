@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badEmail, commodity, firstName, flags, isLargeOwner, messageProblems, moneyScore, niche, orphanMessage, ownerReason, shortlist } from '../src/orphan-radar.mjs';
+import { badEmail, commodity, firstName, flags, isLargeOwner, messageProblems, moneyScore, niche, orphanMessage, ownerReason, payoutBlocked, shortlist } from '../src/orphan-radar.mjs';
 
 const plugin = extra => ({ slug: `chrome/${'a'.repeat(32)}`, shop: 'Chrome', name: 'Lead Exporter for LinkedIn', summary: 'Export leads to CSV', category: 'productivity/workflow', author: 'Kim Example', email: 'kim.example@example.org', website: 'https://example.org/', installs: 40_000, unit: 'users', days: 500, updated: '2025-03-02', rating: 3.2, votes: 124, offersInAppPurchases: false, ...extra });
 
@@ -51,21 +51,37 @@ test('a first name is used only when it is surely one', () => {
 
 test('the letter is short, honest and offers the Item Manager role', () => {
   const text = orphanMessage(plugin({ complaints: [{ date: '2026-01-01', broken: true, text: 'The export button does not work since the last change to the site and nothing is saved at all when I press it twice' }] }), 'Mohamed');
-  assert.match(text, /^Hi Kim,\n\nI saw that the last update of Lead Exporter for LinkedIn was in March 2025\. A recent user wrote: “The export button/); assert.match(text, /first, free[\s\S]*Item Manager[\s\S]*listing stays yours[\s\S]*40% of net Pro revenue, in writing[\s\S]*stays free, with no ads and no trackers[\s\S]*will not write again\.\n\nMohamed$/);
+  assert.match(text, /^Hi Kim,\n\nA recent user of Lead Exporter for LinkedIn wrote: “The export button[\s\S]*The last version is from March 2025\./); assert.match(text, /first, free[\s\S]*Item Manager[\s\S]*listing stays yours[\s\S]*40% of net Pro revenue, in writing[\s\S]*stays free, with no ads and no trackers[\s\S]*will not write again\.\n\nMohamed$/);
   assert.ok(text.split(/\s+/).length < 130, String(text.split(/\s+/).length)); assert.deepEqual(messageProblems(text, plugin()), []); assert.doesNotMatch(text, /runs well|\d years? of experience|I have (done|built)/);
-  const sells = plugin({ offersInAppPurchases: true, author: 'zorbikwocky' }); const other = orphanMessage(sells, 'Mohamed'); assert.match(other, /^Hi there,[\s\S]*Only new Pro revenue is shared, 40% of the net to you[\s\S]*stays yours/); assert.doesNotMatch(other, /a paid version/); assert.deepEqual(messageProblems(other, sells), []);
+  const sells = plugin({ offersInAppPurchases: true, author: 'zorbikwocky', email: 'zorbikwocky@example.org', detail: 'The export of version 1.2 stops after ten rows.' }); const other = orphanMessage(sells, 'Mohamed'); assert.match(other, /^Hi there,[\s\S]*Only new Pro revenue is shared, 40% of the net to you[\s\S]*stays yours/); assert.doesNotMatch(other, /a paid version/); assert.deepEqual(messageProblems(other, sells), []);
   assert.match(orphanMessage(plugin({ detail: 'Your export breaks on the new search page.' }), 'M'), /Your export breaks on the new search page\./);
   const found = orphanMessage(plugin({ detail: 'The button sends code to a server that no longer answers, so the check cannot work. '.repeat(3).trim() }), 'Mohamed'); assert.ok(found.split(/\s+/).length < 130, String(found.split(/\s+/).length)); assert.deepEqual(messageProblems(found, plugin()), []); assert.match(found, /Item Manager[\s\S]*40% of net Pro revenue/);
   const firefox = orphanMessage(plugin({ shop: 'Firefox' }), 'M'); assert.doesNotMatch(firefox, /Item Manager/); assert.match(firefox, /developer on the add-on page, and you stay the owner/);
+  // Without a fault that somebody saw, the letter is refused. It never falls back to the date or the stars.
+  const unseen = orphanMessage(plugin(), 'Mohamed'); assert.doesNotMatch(unseen, /last update|stars from/); assert.deepEqual(messageProblems(unseen, plugin()), ['placeholder in square brackets']);
   const long = plugin({ name: 'Extremely Long Name '.repeat(6), offersInAppPurchases: true, wanted: true }); assert.ok(orphanMessage(long, 'Mohamed').split(/\s+/).length < 130);
 });
 
 test('every broken rule of a letter is named', () => {
   assert.deepEqual(messageProblems('Hi,\n\n[YOUR NAME] a paid version runs well in today’s Chrome', plugin({ offersInAppPurchases: true })), ['bare greeting', 'placeholder in square brackets', 'no Item Manager offer', 'no 40% share', 'no free fix', 'offers a paid version to one that already sells', 'says "runs well in today"']);
+  const good = orphanMessage(plugin({ detail: 'The export of version 1.2 stops after ten rows.' }), 'M'); assert.deepEqual(messageProblems(`${good} I saw that the last update of it was in May. As I read it, it fails.`, plugin()), ['talks about the last update instead of a fault', 'sounds unsure']);
   assert.ok(messageProblems('word '.repeat(151), {}).includes('over 150 words'));
 });
 
 test('a tool that a person saw selling already gets no offer of a first paid version', () => {
   const plugin = { shop: 'Chrome', name: 'Sheet Helper', author: 'Anna Schmidt', email: 'anna@example.com', installs: 20_000, updated: '2025-01-02', rating: 3.4, votes: 50, offersInAppPurchases: false };
   assert.equal(flags(plugin).alreadyMonetized, false); assert.equal(flags({ ...plugin, alreadySells: true }).alreadyMonetized, true); assert.match(orphanMessage({ ...plugin, alreadySells: true }, 'Sam'), /what you earn now stays yours/);
+});
+
+test('owners that Paddle cannot pay, looks and one-decimal ratings stay off the list', () => {
+  for (const email of ['kim@mail.ru', 'kim@yandex.ru', 'kim@yandex.com', 'kim@madeup.ru', 'kim@madeup.by', 'KIM@MADEUP.RU']) assert.equal(payoutBlocked(email), true, email);
+  for (const email of ['kim@gmail.com', 'kim@ruby.example', 'kim.ru@example.org', 'kim@mail.ru.example.org', 'yandex@example.org', '', null]) assert.equal(payoutBlocked(email), false, String(email));
+  for (const name of ['Salesforce Colored Favicons', 'More Colors for Calendar!', 'AI Social Media Post Generator', 'AliDownloader | Download AliExpress Images']) assert.equal(commodity(plugin({ name })), true, name); assert.equal(commodity(plugin({ name: 'Color Palette Exporter' })), false);
+  const reasons = extra => shortlist([plugin(extra)]).dropped[0]?.reasons.join('; ') ?? ''; assert.match(reasons({ email: 'kim@yandex.ru' }), /payments probably do not reach/);
+  // The store shows 4.46 as 4.5. Only a user who says that it is broken outweighs a good rating.
+  assert.equal(reasons({ rating: 4.44 }), ''); assert.notEqual(reasons({ rating: 4.46 }), ''); assert.equal(reasons({ rating: 4.46, complaints: [{ date: '2026-01-01', broken: true, text: 'It stopped working' }] }), '');
+});
+
+test('a first name also comes from an address with a dot, and only when it is a common one', () => {
+  for (const [author, email, name] of [['', 'kim.sample@gmail.com', 'Kim'], ['balvin.sample', '', 'Balvin'], ['zorbikwocky', 'abel.sample@gmail.com', 'Abel'], ['Robin Testwell', 'kim.sample@gmail.com', 'Robin'], ['', 'extensions.sample@gmail.com', 'there'], ['', 'zorbik.sample@gmail.com', 'there'], ['', 'kimsample@gmail.com', 'there'], ['', '', 'there']]) assert.equal(firstName(author, email), name, `${author} ${email}`);
 });

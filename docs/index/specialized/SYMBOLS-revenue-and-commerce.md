@@ -2,7 +2,7 @@
 
 # Symbols — Revenue and commerce
 
-Every exported function, class and constant of each module in this family (857 symbols), with what the module imports, what imports it, and which tests load it.
+Every exported function, class and constant of each module in this family (873 symbols), with what the module imports, what imports it, and which tests load it.
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -1358,6 +1358,27 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Imported by (0):** no non-test file
 - **Tests (1):** [`leak-auditor`](../../../tests/leak-auditor.test.mjs)
 
+### [`packages/mv3-license-kit/license-client.mjs`](../../../packages/mv3-license-kit/license-client.mjs)
+
+- **Functions (3):** `createLicense({ shop, product, storage = globalThis.chrome?.s…)` · `messageFor(reason)` · `cleanKey(value)`
+- **Constants and re-exports (1):** `DAY`
+- **Imported by (0):** no non-test file
+- **Tests (1):** [`mv3-license-kit`](../../../tests/mv3-license-kit.test.mjs)
+
+### [`packages/mv3-license-kit/pro-banner.mjs`](../../../packages/mv3-license-kit/pro-banner.mjs)
+
+- **Functions (1):** `mountProBanner(place, license, { text = 'Pro adds more. Everyt…)`
+- **Imported by (0):** no non-test file
+- **Tests (0):** none import it directly
+
+### [`src/battle-cards.mjs`](../../../src/battle-cards.mjs)
+
+- **Functions (8):** `patchLetter(card, sender)` · `cardProblems(card)` · `cardsMarkdown(cards)` · `sendPack(cards)` · `countWords(text)` · `shopFor(card)` · `mailto({ email, letter }, address = '')` · `handoff(card)`
+- **Constants and re-exports (2):** `PATCH_LINE` · `MOST_WORDS`
+- **Imports (1):** [`plugin-shop`](../../../src/plugin-shop.mjs)
+- **Imported by (2):** [`battle-cards`](../../../packages/orphan-sniper/battle-cards.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs)
+- **Tests (1):** [`battle-cards`](../../../tests/battle-cards.test.mjs)
+
 ### [`src/chrome-radar.mjs`](../../../src/chrome-radar.mjs)
 
 - **Functions (9):** `readCards(html)` · `readDetail(html, id, now = Date.now()` · `crawl({ state = { seen: {}, queue: {}, pages: 0 }, bu…)` · `scanChrome({ file, budget = 40, wholeWalk = 1600, shards =…)` · `readSitemapIndex(xml)` · `readSitemapShard(xml)` · `allowed(path)` · `isTarget(item, { least = 15_000, most = 300_000, days = …)` · `asPlugin(item)`
@@ -1411,7 +1432,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 ### [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs)
 
-- **Functions (18):** `ownerReason(owner, name, { company = null, website = null, …)` · `badEmail(email)` · `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `flags(plugin)` · `niche(plugin)` · `moneyScore(plugin)` · `shortlist(list, { least = 15_000, most = 300_000, days = …)` · `firstName(author)` · `orphanMessage(plugin, senderName)` · `messageProblems(text, plugin = {})` · `readComplaints(plugin, { fetchImpl = fetch, now = Date.now()` · `isLargeOwner(owner, name, extra)` · `isOrphan(plugin)` · `orphanScore(plugin)` · `commodity(plugin)`
+- **Functions (19):** `ownerReason(owner, name, { company = null, website = null, …)` · `badEmail(email)` · `readPlugin(item, now)` · `scanPlugins({ page, fetchImpl = fetch, now = Date.now()` · `readAddon(item, now)` · `scanAddons({ page, fetchImpl = fetch, now = Date.now()` · `flags(plugin)` · `niche(plugin)` · `moneyScore(plugin)` · `shortlist(list, { least = 15_000, most = 300_000, days = …)` · `firstName(author, email = '')` · `orphanMessage(plugin, senderName)` · `messageProblems(text, plugin = {})` · `readComplaints(plugin, { fetchImpl = fetch, now = Date.now()` · `isLargeOwner(owner, name, extra)` · `isOrphan(plugin)` · `orphanScore(plugin)` · `commodity(plugin)` · `payoutBlocked(email)`
 - **Imported by (5):** [`index`](../../../packages/orphan-sniper/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), [`phone-engine`](../../../src/phone-engine.mjs), [`phone-page`](../../../src/phone-page.mjs)
 - **Tests (3):** [`chrome-radar`](../../../tests/chrome-radar.test.mjs), [`orphan-commercial`](../../../tests/orphan-commercial.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
@@ -1420,7 +1441,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 - **Functions (24):** `assertPrivateFolder(dir)` · `openEngine(dir)` · `builderCredit(html, siteUrl)` · `verifiedOnly(findings, now = null)` · `checkOnce(website, { probe = probeInquiryPath, mail = mai…)` · `filmTarget(item)` · `readOwnList(engine)` · `readTargets(engine)` · `readWatchList(engine)` · `runRound(engine, { probe = probeInquiryPath, askMap = nu…)` · `askFreeMap({ area, bbox, config })` · `setVerdict(engine, host, verdict)` · `removeProof(engine, host)` · `hideTender(engine, number)` · `overview(engine)` · `decide(read, real, unjudged)` · `builderMessage(builder, senderName)` · `businessMessage(site, senderName, link = null, config = null)` · `fixSheet(builder)` · `countryOfArea(area)` · `howToCheck(code)` · `plainProblem(code)` · `countedFindings(receipt)` · `repairPrice(config)`
 - **Constants and re-exports (8):** `PHONE_ENGINE_VERSION` · `COUNTED_CODES` · `RECHECK_AFTER_MS` · `MIN_LOOK_GAP_MS` · `REPAIR_PRICE_USD` · `MAP_AGAIN_AFTER_MS` · `AREAS` · `DEFAULT_CONFIG`
 - **Imports (17):** [`discovery`](../../../src/discovery.mjs), [`inquiry-path-coherence`](../../../src/inquiry-path-coherence.mjs), [`inquiry-findings`](../../../src/inquiry-findings.mjs), [`inquiry-path-probe`](../../../src/inquiry-path-probe.mjs), [`site-fixes`](../../../src/site-fixes.mjs), [`tender-engine`](../../../src/tender-engine.mjs), [`contract-graph`](../../../src/contract-graph.mjs), [`contact-paths`](../../../src/contact-paths.mjs), [`buyer-desk`](../../../src/buyer-desk.mjs), [`proof-pages`](../../../src/proof-pages.mjs), [`orphan-radar`](../../../src/orphan-radar.mjs), [`chrome-radar`](../../../src/chrome-radar.mjs), …
-- **Imported by (7):** [`index`](../../../packages/leak-auditor/index.mjs), [`bug-gym`](../../../scripts/bug-gym.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Imported by (8):** [`index`](../../../packages/leak-auditor/index.mjs), [`battle-cards`](../../../packages/orphan-sniper/battle-cards.mjs), [`bug-gym`](../../../scripts/bug-gym.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`phone-page`](../../../src/phone-page.mjs), [`public-desk`](../../../src/public-desk.mjs)
 - **Tests (5):** [`leak-auditor`](../../../tests/leak-auditor.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs), [`phone-engine`](../../../tests/phone-engine.test.mjs), [`phone-health`](../../../tests/phone-health.test.mjs), [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
 
 ### [`src/phone-health.mjs`](../../../src/phone-health.mjs)
@@ -1442,7 +1463,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 - **Functions (19):** `shopProblems(shop)` · `openShop(dir)` · `startShop(dir)` · `verifyPaddle(raw, header, webhookSecret, { now = Date.now()` · `applyPaddle(desk, event, now = Date.now()` · `checkKey(desk, key, now = Date.now()` · `activateDevice(desk, key, { product, deviceId } = {}, now = Da…)` · `resetDevices(desk, key)` · `lookupKeys(desk, query, now = Date.now()` · `askSpare(desk, product, ticket, now = Date.now()` · `confirmSpare(desk, id, now = Date.now()` · `clearedSales(books)` · `visitorLimits(limits = LIMITS)` · `visitorIp(request)` · `buyPage(desk, id, { nonce, ref, senderName = '' })` · `shopRoute(dir, { method, url, headers, ip, limit, readRaw…)` · `spareLink(value)` · `spareName(value)` · `refOf(ticket)`
 - **Constants and re-exports (1):** `SHOP_FILE`
-- **Imported by (5):** [`index`](../../../packages/payments/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`public-desk`](../../../src/public-desk.mjs)
+- **Imported by (6):** [`index`](../../../packages/payments/index.mjs), [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`phone-engine`](../../../scripts/phone-engine.mjs), [`battle-cards`](../../../src/battle-cards.mjs), [`economic-kernel`](../../../src/economic-kernel.mjs), [`public-desk`](../../../src/public-desk.mjs)
 - **Tests (1):** [`plugin-shop`](../../../tests/plugin-shop.test.mjs)
 
 ### [`src/public-desk.mjs`](../../../src/public-desk.mjs)

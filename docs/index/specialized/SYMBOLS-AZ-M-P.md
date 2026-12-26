@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (1020 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1027 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -17,6 +17,7 @@ Alphabetical lookup: exported name → defining module (1020 entries). Use it to
 | `MAILHUB_CONTROL_PLANE_POLICY_VERSION` | const | [`src/mailhub-control-plane.mjs`](../../../src/mailhub-control-plane.mjs) | DNS, domains and fleet |
 | `mailLink` | function | [`src/message-desk.mjs`](../../../src/message-desk.mjs) | Phone engine |
 | `mailRule` | function | [`src/mail-rules.mjs`](../../../src/mail-rules.mjs) | Phone engine |
+| `mailto` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `maintainEpistemicImmuneMemory` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `maintainMoonshotSeedVault` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `makeFinding` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
@@ -105,6 +106,7 @@ Alphabetical lookup: exported name → defining module (1020 entries). Use it to
 | `mergeNeuralCapabilityRecords` | function | [`src/neural-exocortex-genome.mjs`](../../../src/neural-exocortex-genome.mjs) | Neural Exocortex and Connectome |
 | `MESSAGE_CLASSES` | const | [`src/sender-infrastructure-mesh.mjs`](../../../src/sender-infrastructure-mesh.mjs) | Distribution OS and channels |
 | `MESSAGE_PURPOSES` | const | [`src/free-first-outreach-router.mjs`](../../../src/free-first-outreach-router.mjs) | Outreach (umbrella) |
+| `messageFor` | function | [`packages/mv3-license-kit/license-client.mjs`](../../../packages/mv3-license-kit/license-client.mjs) | Phone engine |
 | `messageProblems` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `MESSAGING_SEND_AUTHORIZED_EMAIL_ATOM_ID` | const | [`src/messaging-send-authorized-email.mjs`](../../../src/messaging-send-authorized-email.mjs) | Skills, plugins and Task Observer |
 | `META_RATIONAL_BOUNDARY_VERSION` | const | [`src/meta-rational-boundary.mjs`](../../../src/meta-rational-boundary.mjs) | Sovereign Cognitive Continuum |
@@ -205,7 +207,9 @@ Alphabetical lookup: exported name → defining module (1020 entries). Use it to
 | `morphDecentralizedOrg` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `morphJurisdiction` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `mortalHorizon` | function | [`src/life-autopoiesis.mjs`](../../../src/life-autopoiesis.mjs) | Personal Civilization Engine |
+| `MOST_WORDS` | const | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `motionEvidenceFromCommercialLearning` | function | [`src/distribution-control-plane.mjs`](../../../src/distribution-control-plane.mjs) | Distribution OS and channels |
+| `mountProBanner` | function | [`packages/mv3-license-kit/pro-banner.mjs`](../../../packages/mv3-license-kit/pro-banner.mjs) | Phone engine |
 | `MULTIPLICITY_DEPTH_MEMORY_V8_VERSION` | const | [`src/multiplicity-depth-memory-v8.mjs`](../../../src/multiplicity-depth-memory-v8.mjs) | Omega private-evidence lab and canaries |
 | `MULTIPLICITY_SENSITIVE_MEMORY_CANARY_V6_VERSION` | const | [`src/multiplicity-sensitive-memory-canary-v6.mjs`](../../../src/multiplicity-sensitive-memory-canary-v6.mjs) | Omega private-evidence lab and canaries |
 | `multiplicityDepthProgramsV8` | function | [`src/multiplicity-depth-memory-v8.mjs`](../../../src/multiplicity-depth-memory-v8.mjs) | Omega private-evidence lab and canaries |
@@ -709,6 +713,8 @@ Alphabetical lookup: exported name → defining module (1020 entries). Use it to
 | `PARTNER_TYPES` | const | [`src/overnight/distribution/partner-fit.mjs`](../../../src/overnight/distribution/partner-fit.mjs) | Night Shift, Nightfall and overnight lanes |
 | `partnersFromStore` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `PARTY_FIELDS` | const | [`src/ubermind-executor.mjs`](../../../src/ubermind-executor.mjs) | UberMind |
+| `PATCH_LINE` | const | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
+| `patchLetter` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `PATH_DEFECT_CODES` | const | [`src/declared-number-reconciliation.mjs`](../../../src/declared-number-reconciliation.mjs) | Money hunts and hindcasts |
 | `PATH_EVIDENCE_STATUS` | const | [`src/genesis-for-life.mjs`](../../../src/genesis-for-life.mjs) | Personal Civilization Engine |
 | `pathway` | function | [`src/geographic-sovereignty-engine.mjs`](../../../src/geographic-sovereignty-engine.mjs) | Personal Civilization Engine |
@@ -734,6 +740,7 @@ Alphabetical lookup: exported name → defining module (1020 entries). Use it to
 | `PAYMENT_TRUTH_POLICY_VERSION` | const | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
 | `PAYMENT_VERIFY_CLEARED_ATOM_ID` | const | [`src/payment-verify-cleared.mjs`](../../../src/payment-verify-cleared.mjs) | Revenue and payments (umbrella) |
 | `paymentRailsFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `payoutBlocked` | function | [`src/orphan-radar.mjs`](../../../src/orphan-radar.mjs) | Phone engine |
 | `PAYPAL_LIVE_API` | const | [`src/paypal-payment-truth-core.mjs`](../../../src/paypal-payment-truth-core.mjs) | Revenue and payments (umbrella) |
 | `PAYPAL_PAYMENT_TRUTH_VERSION` | const | [`src/paypal-payment-truth-core.mjs`](../../../src/paypal-payment-truth-core.mjs) | Revenue and payments (umbrella) |
 | `PAYPAL_SANDBOX_ADAPTER_VERSION` | const | [`src/paypal-sandbox-adapter.mjs`](../../../src/paypal-sandbox-adapter.mjs) | Revenue and payments (umbrella) |

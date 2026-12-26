@@ -515,7 +515,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`bug-gym.mjs`](../../scripts/bug-gym.mjs) — Makes practice tasks for AI agents from the bug fixes in a git history. _(matched by name only; npm: `gym`)_
 - [`commercialization-release-gates.mjs`](../../scripts/commercialization-release-gates.mjs) — Local evidence and authorization RELEASE HOLD. Never promotes Store readiness _(matched by name only)_
 - [`compile-founder-outcome-mission.mjs`](../../scripts/compile-founder-outcome-mission.mjs) — CLI compiling the latest founder outcome mission. · **Use:** produce current founder outcome mission packet
-- [`flawless-gate.mjs`](../../scripts/flawless-gate.mjs) — Checks the 18 conditions of the 26 December 2026 order. It ends with 0 only when all 18 pass. _(matched by name only)_
+- [`flawless-gate.mjs`](../../scripts/flawless-gate.mjs) — Checks the 24 conditions of the second order of 26 December 2026. It ends with 0 only when all 24 pass. _(matched by name only)_
 - [`independent-inquiry-html.py`](../../scripts/independent-inquiry-html.py) — Independent stdlib HTMLParser cross-check, separate from UberBond's JS extractor. _(matched by name only)_
 - [`independent-inquiry-quality.mjs`](../../scripts/independent-inquiry-quality.mjs) — JavaScript: independent inquiry quality (scripts) _(matched by name only)_
 - [`materialize-inevitability-v9.py`](../../scripts/materialize-inevitability-v9.py) — Python materializer reconstructing the Inevitability Engine V9 source from base64 carrier, verifying manifest hashes. · **Use:** rebuild hash-locked V9 source from carrier

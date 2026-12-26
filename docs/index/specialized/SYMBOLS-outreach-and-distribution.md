@@ -585,8 +585,8 @@ Throttled fetch policy for the Overpass API with test reset. **Use:** Rate-limit
 - **Functions (4):** `findBrowser()` · `openBrowser({ file = findBrowser()` · `visitAsPhone(browser, url, { film = null, target = null, gua…)` · `cardPicture(browser, html, file)`
 - **Constants and re-exports (1):** `SCREEN`
 - **Imports (1):** [`security`](../../../src/security.mjs)
-- **Imported by (2):** [`leak-video`](../../../src/leak-video.mjs), [`phone-health`](../../../src/phone-health.mjs)
-- **Tests (1):** [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
+- **Imported by (3):** [`flawless-gate`](../../../scripts/flawless-gate.mjs), [`leak-video`](../../../src/leak-video.mjs), [`phone-health`](../../../src/phone-health.mjs)
+- **Tests (2):** [`mv3-license-kit`](../../../tests/mv3-license-kit.test.mjs), [`phone-engine-desk`](../../../tests/phone-engine-desk.test.mjs)
 
 ### [`src/profile-discovery-provenance.mjs`](../../../src/profile-discovery-provenance.mjs)
 

@@ -313,7 +313,7 @@ Commands: `npm run check:approved-source-rehearsal` · `npm run event-horizon:do
 
 Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration.
 
-**675 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 91](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 188](OTHER.md)
+**676 files** — [root 17](ROOT.md) · [src 94](SRC.md) · [tests 145](TESTS.md) · [scripts 91](SCRIPTS.md) · [docs 32](DOCS.md) · [artifacts 29](ARTIFACTS.md) · [config 7](CONFIG.md) · [api 5](API.md) · [ops 38](OPS.md) · [.github 8](GITHUB.md) · [migrations 21](MIGRATIONS.md) · [other 189](OTHER.md)
 
 Most-imported modules: [`store`](../../src/store.mjs) (37), [`utils`](../../src/utils.mjs) (23), [`config`](../../src/config.mjs) (13), [`host-family`](../../src/host-family.mjs) (9), [`crypto`](../../src/crypto.mjs) (8), [`global-policy-evidence`](../../src/global-policy-evidence.mjs) (7), [`provider-receipt-redaction`](../../src/provider-receipt-redaction.mjs) (6), [`uberlit-runtime`](../../src/uberlit-runtime.mjs) (6)
 
@@ -355,9 +355,9 @@ Commands: `npm run absence:doctor` · `npm run manifest:kilimanjaro` · `npm run
 
 Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule.
 
-**693 files** — [root 9](ROOT.md) · [src 37](SRC.md) · [tests 55](TESTS.md) · [scripts 25](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 376](OTHER.md)
+**699 files** — [root 9](ROOT.md) · [src 38](SRC.md) · [tests 57](TESTS.md) · [scripts 25](SCRIPTS.md) · [docs 95](DOCS.md) · [artifacts 62](ARTIFACTS.md) · [config 34](CONFIG.md) · [other 379](OTHER.md)
 
-Most-imported modules: [`phone-engine`](../../src/phone-engine.mjs) (7), [`tender-engine`](../../src/tender-engine.mjs) (6), [`orphan-radar`](../../src/orphan-radar.mjs) (5), [`plugin-shop`](../../src/plugin-shop.mjs) (5), [`message-desk`](../../src/message-desk.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`chrome-radar`](../../src/chrome-radar.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3)
+Most-imported modules: [`phone-engine`](../../src/phone-engine.mjs) (8), [`plugin-shop`](../../src/plugin-shop.mjs) (6), [`tender-engine`](../../src/tender-engine.mjs) (6), [`orphan-radar`](../../src/orphan-radar.mjs) (5), [`message-desk`](../../src/message-desk.mjs) (4), [`bug-gym`](../../src/bug-gym.mjs) (3), [`chrome-radar`](../../src/chrome-radar.mjs) (3), [`clause-finder`](../../src/clause-finder.mjs) (3)
 
 Key documents (canon first, then newest):
 

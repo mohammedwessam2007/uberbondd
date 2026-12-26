@@ -4,7 +4,7 @@
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**6097 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
+**6104 tracked files**, catalogued by folder and by subject. This page is the map; the linked pages list every file with a one-line description.
 
 ## 1. Read first
 
@@ -18,8 +18,8 @@
 | Folder | Files | What it holds |
 |---|---:|---|
 | [Repository root](docs/index/ROOT.md) | 43 | Entry points, constitutions, server/worker processes and platform manifests. |
-| [src/ — source modules](docs/index/SRC.md) | 1207 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
-| [tests/ — test suite](docs/index/TESTS.md) | 1466 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
+| [src/ — source modules](docs/index/SRC.md) | 1208 | Flat ES-module library; one mechanism per file, grouped here by domain. Imported by server, worker, scripts and tests. |
+| [tests/ — test suite](docs/index/TESTS.md) | 1468 | node:test files, almost all named after the src module or seam they cover. Run with `npm run test:deterministic`. |
 | [scripts/ — CLIs and doctors](docs/index/SCRIPTS.md) | 452 | Command-line entry points; most are wired to an `npm run` name shown beside them. |
 | [docs/ — canon, handoffs, receipts](docs/index/DOCS.md) | 835 | Human-readable canon, architecture, handoffs, receipts, prompts and forensics. |
 | [artifacts/ — machine-readable state and evidence](docs/index/ARTIFACTS.md) | 764 | JSON registries, receipts, research corpora and recovered history. |
@@ -34,7 +34,7 @@
 | [.claude/](docs/index/CLAUDE.md) | 65 | Claude Code project instructions, skills, agents and settings. |
 | [services/](docs/index/SERVICES.md) | 23 | Separately deployed small services (UberWarm callbacks, Neon functions). |
 | [migrations/](docs/index/MIGRATIONS.md) | 23 | SQL schema migrations. |
-| [Other top-level directories](docs/index/OTHER.md) | 694 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
+| [Other top-level directories](docs/index/OTHER.md) | 698 | Small standalone packages and data: actors, apps, data, deploy, integrations, mind activation, operator-tools, plugins, policy, relay, runtime, schemas, skill-observations, tools, uberos, winnr, historical-archive. |
 
 ## 3. Understand, then look up
 
@@ -65,9 +65,9 @@ Full detail with key documents, hub modules and commands: [`docs/index/DOMAINS.m
 | [Outreach and distribution](docs/index/DOMAINS.md#outreach-and-distribution) | 342 | Prospecting, qualification, message tournaments, outbound sending gates, reply handling, suppression and the Distribution OS. |
 | [Commerce, payments and economics](docs/index/DOMAINS.md#commerce-payments-and-economics) | 386 | Offers, revenue runtime, PayPal/payment truth, fulfilment and delivery, economic reliability and wealth engines, the lite cash engine. |
 | [Opportunity and world intelligence](docs/index/DOMAINS.md#opportunity-and-world-intelligence) | 150 | Prometheus, Event Horizon, World Brain, opportunity factory, market signals, public-web research adapters and quant research. |
-| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 675 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
+| [Sovereign infrastructure and runtime](docs/index/DOMAINS.md#sovereign-infrastructure-and-runtime) | 676 | Self-host stack, UberCel/UberLit/UberCloud/UberOS, Postgres and stores, provider adapters, deployment and platform configuration. |
 | [Founder operations and command center](docs/index/DOMAINS.md#founder-operations-and-command-center) | 124 | Command center UI and status, founder-absence readiness, Kilimanjaro evidence, operator escalation and health. |
-| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 693 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
+| [Core and uncategorised](docs/index/DOMAINS.md#core-and-uncategorised) | 699 | Server core, shared utilities and files whose name did not match a domain rule. Candidates for a future rule. |
 
 ## 4. Conventions that make the flat folders navigable
 

@@ -8,7 +8,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**1207 source modules; 1150 are imported directly by at least one test, 57 are not** (they may still be exercised indirectly). **1463 test files**; 129 import no repository module directly.
+**1208 source modules; 1151 are imported directly by at least one test, 57 are not** (they may still be exercised indirectly). **1465 test files**; 129 import no repository module directly.
 
 ## By project
 
@@ -78,7 +78,7 @@ Which modules are loaded by which tests, and which are not loaded by any.
 | Parity harness | 1 | 1 | 0 | 1 |
 | Bounty desk | 1 | 1 | 0 | 1 |
 | Bug gym | 1 | 1 | 0 | 1 |
-| Phone engine | 16 | 16 | 0 | 4 |
+| Phone engine | 17 | 17 | 0 | 6 |
 | Prometheus | 10 | 10 | 0 | 25 |
 | Opportunity factory, Event Horizon and World Brain | 11 | 11 | 0 | 27 |
 | Command center and founder console | 13 | 13 | 0 | 37 |

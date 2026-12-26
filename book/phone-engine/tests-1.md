@@ -4,6 +4,13 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
+## [`tests/battle-cards.test.mjs`](../../tests/battle-cards.test.mjs) (4)
+
+- a finished card has nothing wrong, for new and for paid extensions
+- each broken rule stops the letter
+- the send page is safe, complete and opens the right email
+- the tool refuses a card without both proofs and makes a small zip
+
 ## [`tests/chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) (7)
 
 - it opens only the pages that the shop allows for programs
@@ -13,6 +20,15 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - the page tells if something is already sold, and the version
 - the sitemap gives only ids, and only money words are queued
 - a refusal from the sitemap stops the walk
+
+## [`tests/mv3-license-kit.test.mjs`](../../tests/mv3-license-kit.test.mjs) (6)
+
+- bought, on three devices, refused on the fourth, refunded: only Pro goes off
+- no internet keeps a paid key for seven days, then waits; a clear no counts at once
+- a clock that was set back and an ended month are asked again
+- it sends the key, the product and a random number, and asks once for everybody
+- nothing throws and wrong settings are refused
+- inside a real extension: no host permission, a typed key turns Pro on, a refund turns it off
 
 ## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (24)
 

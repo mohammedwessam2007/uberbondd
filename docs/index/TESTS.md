@@ -6,7 +6,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1466 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1468 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 34
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 145
 - [Founder operations and command center](#founder-operations-and-command-center) — 30
-- [Core and uncategorised](#core-and-uncategorised) — 55
+- [Core and uncategorised](#core-and-uncategorised) — 57
 
 ## North Star and life systems
 
@@ -1497,6 +1497,7 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`apify-breakage-observatory.test.mjs`](../../tests/apify-breakage-observatory.test.mjs) — 6 tests — e.g. "fail share counts FAILED and TIMED-OUT but not user ABORTED runs" _(matched by name only)_
 - [`apify-store-observatory.test.mjs`](../../tests/apify-store-observatory.test.mjs) — Apify Store observatory: the analysis is pure; the harvest is read-only and stops on rate limits. _(matched by name only)_
 - [`auditor-change-hindcast.test.mjs`](../../tests/auditor-change-hindcast.test.mjs) — 3 tests — e.g. "rows need four years of valid EINs; tenure and outcome come from EIN sequences" _(matched by name only)_
+- [`battle-cards.test.mjs`](../../tests/battle-cards.test.mjs) — 4 tests — e.g. "a finished card has nothing wrong, for new and for paid extensions" _(matched by name only)_
 - [`bounty-desk.test.mjs`](../../tests/bounty-desk.test.mjs) — The bounty desk: no proof, no report. All programs here are made up. _(matched by name only)_
 - [`bug-gym.test.mjs`](../../tests/bug-gym.test.mjs) — The task factory: only fixes that prove themselves become tasks. _(matched by name only)_
 - [`c03-transfer-voi.test.mjs`](../../tests/c03-transfer-voi.test.mjs) — Tests cross-domain-transfer-evaluator, value-of-information-governor (14 tests — e.g. "matched-budget multi-domain gains support transfer feasibility but not generality")
@@ -1517,9 +1518,10 @@ node:test files, almost all named after the src module or seam they cover. Run w
 - [`hostile-worker-and-provider-sweep.test.mjs`](../../tests/hostile-worker-and-provider-sweep.test.mjs) — Tests agent-autonomy-loop, agent-autonomy-pump, agent-worker-result-truth (Sections 57 and 58 as one suite: a worker that is malicious or incompetent,)
 - [`independent-sweep-regressions.test.mjs`](../../tests/independent-sweep-regressions.test.mjs) — Tests cloud-agent-relay, agent-worker-result-truth, prospect-evidence-reconciliation (The two independent hostile sweeps, kept as tests.)
 - [`leak-auditor.test.mjs`](../../tests/leak-auditor.test.mjs) — 5 tests — e.g. "only findings with two looks, far enough apart, are verified"
+- [`mv3-license-kit.test.mjs`](../../tests/mv3-license-kit.test.mjs) — 9 tests — e.g. "bought, on three devices, refused on the fourth, refunded: only Pro goes off" _(matched by name only)_
 - [`nervous-system-integration.test.mjs`](../../tests/nervous-system-integration.test.mjs) — Tests inbound-classify, gmail-inbound, inbound-feedback-kernel (29 tests — e.g. "MIME parser extracts simple plain text deterministically")
 - [`operational-world-resource-admission.test.mjs`](../../tests/operational-world-resource-admission.test.mjs) — Tests operational-world-resource-admission (18 tests — e.g. "discovered API is not operational without current availability evidence")
-- [`orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) — 9 tests — e.g. "addresses that no person reads are refused" _(matched by name only)_
+- [`orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) — 11 tests — e.g. "addresses that no person reads are refused" _(matched by name only)_
 - [`paid-amount-buys-what-it-paid-for.test.mjs`](../../tests/paid-amount-buys-what-it-paid-for.test.mjs) — Tests store, revenue, payments (8 tests — e.g. "the product claim travels in a link the buyer holds")
 - [`paper-audit.test.mjs`](../../tests/paper-audit.test.mjs) — Lease checks and deal papers. Every company, person and amount here is made up. _(matched by name only)_
 - [`parity-harness.test.mjs`](../../tests/parity-harness.test.mjs) — Old program and new program on the same inputs. _(matched by name only)_

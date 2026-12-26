@@ -5,4 +5,5 @@
 Everything that is not code, a test or a paper. [Back to the chapter](README.md).
 
 - [`packages/leak-auditor/package.json`](../../packages/leak-auditor/package.json): @uberbond/leak-auditor.
+- [`packages/mv3-license-kit/package.json`](../../packages/mv3-license-kit/package.json): @uberbond/mv3-license-kit.
 - [`packages/orphan-sniper/package.json`](../../packages/orphan-sniper/package.json): @uberbond/orphan-sniper.

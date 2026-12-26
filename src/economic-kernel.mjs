@@ -40,7 +40,7 @@ export const orphanSniper = definePod({
   hunt(context) { return fileJson(context, 'targets-monetizable.json', Array.isArray) ?? []; },
   prove(context) { return oneEach(this.hunt(context).filter(item => item?.name && /^https:\/\//.test(item.page ?? '')), item => contactKey(pluginName(item))); },
   produce(context) { return unsent(this.prove(context).filter(item => item.email && item.message), this.measure(context).sent, pluginName); },
-  deliver(context) { return context.paused ? [] : this.produce(context).slice(0, 10).map(item => ({ to: item.email, subject: `Your plugin ${String(item.name).slice(0, 60)}`, text: item.message })); },
+  deliver(context) { return context.paused ? [] : this.produce(context).slice(0, 10).map(item => ({ to: item.email, subject: item.subject ?? `Your plugin ${String(item.name).slice(0, 60)}`, text: item.message })); },
   measure(context) { return { sent: sentIn(context, 'sent.json').filter(item => item.about !== 'website') }; }
 });
 

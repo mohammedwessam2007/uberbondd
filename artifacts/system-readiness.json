@@ -1,13 +1,13 @@
 {
   "schema": "uberbond.system-readiness.v1",
-  "generatedAt": "2026-12-26T20:36:18.794Z",
+  "generatedAt": "2026-12-26T21:39:10.320Z",
   "generatedBy": "scripts/system-readiness.mjs",
   "repository": {
-    "head": "089e178c92ef476ab554dce27d7915e2a353435d",
-    "branch": "ccr-f573ab66-v7c374",
-    "sourceModules": 1207,
-    "testSuites": 1436,
-    "workingTreeClean": true
+    "head": "c66cf15828c72fe26e659703cd7c1384f541774a",
+    "branch": "claude/elegant-mccarthy-uhw9r4",
+    "sourceModules": 1208,
+    "testSuites": 1438,
+    "workingTreeClean": false
   },
   "measurements": {
     "check:syntax": {
@@ -70,11 +70,11 @@
     "reachability": {
       "command": "node --test tests/reachability-ratchet.test.mjs",
       "measurementMode": "LIVE_COMPUTED_FROM_IMPORT_GRAPH",
-      "srcModules": 1207,
+      "srcModules": 1208,
       "reachableFromProduction": 431,
-      "reachableFromUnattendedOperatorScriptsOnly": 522,
+      "reachableFromUnattendedOperatorScriptsOnly": 523,
       "reachableFromFounderInteractiveOnly": 12,
-      "reachableFromOperatorScriptsOnly": 522,
+      "reachableFromOperatorScriptsOnly": 523,
       "noEntryPointAtAll": 242,
       "partitionExact": true,
       "allClassified": true,

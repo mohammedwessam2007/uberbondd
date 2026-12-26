@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2163 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2168 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -880,7 +880,9 @@ Alphabetical lookup: exported name → defining module (2163 entries). Use it to
 | `CARD_TRIGGERS` | const | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `cardName` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `cardPicture` | function | [`src/phone-browser.mjs`](../../../src/phone-browser.mjs) | Prospecting and lead generation |
+| `cardProblems` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `cards` | re-export | [`tools/ubermind-vault-tool.mjs`](../../../tools/ubermind-vault-tool.mjs) | UberMind |
+| `cardsMarkdown` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `CAUSAL_ATTRIBUTION_EXTERNAL_EFFECTS` | const | [`src/causal-attribution-spine.mjs`](../../../src/causal-attribution-spine.mjs) | Revenue and payments (umbrella) |
 | `CAUSAL_ATTRIBUTION_POLICY_VERSION` | const | [`src/causal-attribution-spine.mjs`](../../../src/causal-attribution-spine.mjs) | Revenue and payments (umbrella) |
 | `CAUSAL_COMPILER_CANARY_V1_VERSION` | const | [`src/causal-compiler-canary-v1.mjs`](../../../src/causal-compiler-canary-v1.mjs) | Omega private-evidence lab and canaries |
@@ -1009,6 +1011,7 @@ Alphabetical lookup: exported name → defining module (2163 entries). Use it to
 | `CLAUDE_CODE_SANDBOX_PROVISIONER_POLICY_VERSION` | const | [`src/claude-code-sandbox-provisioner.mjs`](../../../src/claude-code-sandbox-provisioner.mjs) | Agent mesh and autonomy loop |
 | `CLAUDE_ENGINEERING_ORCHESTRATOR_POLICY_VERSION` | const | [`src/claude-engineering-orchestrator.mjs`](../../../src/claude-engineering-orchestrator.mjs) | Agent mesh and autonomy loop |
 | `CLAUDE_PROJECT_PACK_VERSION` | const | [`src/ubermind-claude-project-pack.mjs`](../../../src/ubermind-claude-project-pack.mjs) | UberMind |
+| `cleanKey` | function | [`packages/mv3-license-kit/license-client.mjs`](../../../packages/mv3-license-kit/license-client.mjs) | Phone engine |
 | `cleanText` | function | [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) | UberMind Living and Noetic |
 | `clearCookieHeader` | function | [`src/owner-session.mjs`](../../../src/owner-session.mjs) | Revenue Singularity, Constellation and G-SPOT |
 | `clearedSales` | function | [`src/plugin-shop.mjs`](../../../src/plugin-shop.mjs) | Phone engine |
@@ -1925,6 +1928,7 @@ Alphabetical lookup: exported name → defining module (2163 entries). Use it to
 | `countRecentRequestsByRequester` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `countryOfArea` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `countTerminalAgentMeshCycles` | function | [`src/agent-mesh-cycle-receipts.mjs`](../../../src/agent-mesh-cycle-receipts.mjs) | Agent mesh and autonomy loop |
+| `countWords` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `COVERAGE_MATRIX_VERSION` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
 | `COVERAGE_STATE_EVIDENCE_INTEGRITY_VERSION` | const | [`src/coverage-state-evidence-integrity.mjs`](../../../src/coverage-state-evidence-integrity.mjs) | Readiness, reachability and coverage audits |
 | `COVERAGE_STATES` | const | [`src/sovereign-coverage-matrix.mjs`](../../../src/sovereign-coverage-matrix.mjs) | Readiness, reachability and coverage audits |
@@ -2012,6 +2016,7 @@ Alphabetical lookup: exported name → defining module (2163 entries). Use it to
 | `createLead` | function | [`lite/lib/db.mjs`](../../../lite/lib/db.mjs) | Cash Engine Lite |
 | `createLeadPathSprint` | function | [`src/lead-path-sprint-fulfillment.mjs`](../../../src/lead-path-sprint-fulfillment.mjs) | Offers, services and fulfilment |
 | `createLearningEvent` | function | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
+| `createLicense` | function | [`packages/mv3-license-kit/license-client.mjs`](../../../packages/mv3-license-kit/license-client.mjs) | Phone engine |
 | `createLinuxSelfMaintainerSandboxHost` | function | [`src/linux-self-maintainer-sandbox.mjs`](../../../src/linux-self-maintainer-sandbox.mjs) | Self-maintainer, constitution and recursive governance |
 | `createLivingEvidenceGraph` | function | [`src/living-evidence-graph.mjs`](../../../src/living-evidence-graph.mjs) | Semantic closure and execution-leaf kernel |
 | `createMaildosoInfrastructureAdapter` | function | [`src/provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Inboxes, placement and reputation |

@@ -10,7 +10,7 @@ How the 93 programs depend on each other, how much of each is started by somethi
 
 UberBond is one organism in five bands. **Direction**: the North Star family says what the system is for and who decides. **Memory**: doctrine, handoffs and PHOENIX carry context between sessions. **Cognition**: invention, evaluation and model-routing projects produce and test ideas and decide how much model spend a task gets. **Action**: agents, capabilities, outreach, email infrastructure and revenue projects act in the world. **Ground**: governance, stores and deployment make every action counted, permitted and durable. Authority flows down from the founder; evidence flows up from reality.
 
-Across all projects there are **1207 source modules: 403 reachable from the server/worker, 260 only from CLI commands, and 544 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
+Across all projects there are **1208 source modules: 403 reachable from the server/worker, 260 only from CLI commands, and 545 from no entry point.** The last group is real code, usually with tests, that no server, worker, API route or npm command statically imports. Some may still be loaded dynamically, so treat it as a list to verify, not a verdict.
 
 ## 2. How the families depend on each other
 
@@ -44,7 +44,7 @@ flowchart LR
   F14 -->|34| F10
   F7 -->|34| F8
   F4 -->|33| F8
-  F11 -->|31| F10
+  F11 -->|32| F10
   F11 -->|28| F14
   F10 -->|24| F14
   F10 -->|24| F9
@@ -158,7 +158,7 @@ Projects with source modules, ordered by the share reachable from the server/wor
 | [Skills, plugins and Task Observer](skills-plugins/README.md) | 28 | 0 | 2 | 26 | 36 |
 | [Founder 890 moonshots](moonshot-890/README.md) | 19 | 0 | 6 | 13 | 30 |
 | [Night Shift, Nightfall and overnight lanes](night/README.md) | 17 | 0 | 4 | 13 | 16 |
-| [Phone engine](phone-engine/README.md) | 16 | 0 | 16 | 0 | 4 |
+| [Phone engine](phone-engine/README.md) | 17 | 0 | 16 | 1 | 6 |
 | [UberCel, UberCloud and UberOcean](ubercel-cloud/README.md) | 15 | 0 | 4 | 11 | 22 |
 | [Sovereign self-host stack](sovereign-selfhost/README.md) | 11 | 0 | 3 | 8 | 58 |
 | [Million-branch ideation and Wormhole](million-wormhole/README.md) | 8 | 0 | 3 | 5 | 13 |

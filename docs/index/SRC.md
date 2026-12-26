@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1207 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1208 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 42
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 37
+- [Core and uncategorised](#core-and-uncategorised) — 38
 
 ## North Star and life systems
 
@@ -1254,6 +1254,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`apify-ppe-billing.mjs`](../../src/apify-ppe-billing.mjs) — Adapter from Apify pay-per-event charging to the sale's charge contract _(matched by name only; no static importers)_
 - [`apify-store-observatory.mjs`](../../src/apify-store-observatory.mjs) — Apify Store breakage observatory (experiment X2, pre-registered in _(matched by name only; tested; imported by 1)_
 - [`auditor-change-hindcast.mjs`](../../src/auditor-change-hindcast.mjs) — Successor S1: can public FAC fields predict an auditor change a year ahead? _(matched by name only; tested; imported by 1)_
+- [`battle-cards.mjs`](../../src/battle-cards.mjs) — The letters and the send page for owners of neglected extensions. _(matched by name only; tested; imported by 2)_
 - [`bounty-desk.mjs`](../../src/bounty-desk.mjs) — Finds programs that pay for security mistakes, and proves a finding before _(matched by name only; tested; imported by 1)_
 - [`bug-gym.mjs`](../../src/bug-gym.mjs) — Turns real bug fixes from a git history into practice tasks for AI agents. _(matched by name only; tested; imported by 3)_
 - [`charge-reservations.mjs`](../../src/charge-reservations.mjs) — Charge reservations: the guard behind "never charge the same buyer, finding _(matched by name only; imported by 2)_
@@ -1272,11 +1273,11 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
 - [`orphan-radar.mjs`](../../src/orphan-radar.mjs) — Finds WordPress plugins and Firefox add-ons that many people use and nobody _(matched by name only; imported by 5)_
 - [`parity-harness.mjs`](../../src/parity-harness.mjs) — Compares an old program with its rewritten version on thousands of inputs. _(matched by name only; tested; imported by 1)_
-- [`phone-browser.mjs`](../../src/phone-browser.mjs) — Opens a website the way a customer's phone does, and films it. _(matched by name only; imported by 2)_
-- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 7)_
+- [`phone-browser.mjs`](../../src/phone-browser.mjs) — Opens a website the way a customer's phone does, and films it. _(matched by name only; imported by 3)_
+- [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 8)_
 - [`phone-health.mjs`](../../src/phone-health.mjs) — Says whether this phone can keep the engine alive, in words a person can act _(matched by name only; tested; imported by 2)_
 - [`phone-page.mjs`](../../src/phone-page.mjs) — The private page of the engine. Only this phone can open it. _(matched by name only; imported by 1)_
-- [`plugin-shop.mjs`](../../src/plugin-shop.mjs) — Sells software from the phone. Paddle takes the card, tells us with a signed _(matched by name only; tested; imported by 5)_
+- [`plugin-shop.mjs`](../../src/plugin-shop.mjs) — Sells software from the phone. Paddle takes the card, tells us with a signed _(matched by name only; tested; imported by 6)_
 - [`shared-brain.mjs`](../../src/shared-brain.mjs) — The shared brain: one private folder that every assistant can open. _(matched by name only; tested; imported by 1)_
 - [`site-fixes.mjs`](../../src/site-fixes.mjs) — Small facts about a website that anyone can see, each with a ready fix. _(matched by name only; imported by 2)_
 - [`site-watch.mjs`](../../src/site-watch.mjs) — Watches the websites of paying clients and says what changed. _(matched by name only; imported by 2)_

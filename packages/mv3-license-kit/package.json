@@ -1,0 +1,12 @@
+{
+  "name": "@uberbond/mv3-license-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pro keys for a Chrome extension: checks a key with your own shop, and never breaks a free feature.",
+  "main": "license-client.mjs",
+  "exports": {
+    ".": "./license-client.mjs",
+    "./pro-banner.mjs": "./pro-banner.mjs"
+  }
+}

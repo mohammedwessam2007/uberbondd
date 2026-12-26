@@ -532,7 +532,7 @@
    "id": "phone-engine",
    "title": "Phone engine",
    "description": "A distribution engine for the phone: public contracts with earlier winners, broken websites with a film as proof, neglected plugins, client watch, requests with consent, and a paid tool for AI agents. It sends no message by itself.",
-   "path": "phone-engine|phone-page|phone-browser|phone-health|tender-engine|site-fixes|contact-paths|contract-graph|message-desk|buyer-desk|site-watch|proof-pages|public-desk|engine-mcp|leak-video|market-gaps|orphan-radar|chrome-radar|plugin-shop|dataset-export|mail-rules|land-radar|economic-kernel|kernel-status|flawless-gate|^packages/",
+   "path": "phone-engine|phone-page|phone-browser|phone-health|tender-engine|site-fixes|contact-paths|contract-graph|message-desk|buyer-desk|site-watch|proof-pages|public-desk|engine-mcp|leak-video|market-gaps|orphan-radar|chrome-radar|battle-cards|mv3-license-kit|plugin-shop|dataset-export|mail-rules|land-radar|economic-kernel|kernel-status|flawless-gate|^packages/",
    "mentions": "phone[- ]engine"
   },
   {

@@ -35,7 +35,7 @@ Leave autopilot off. The shared-weak-point question is worth asking by hand: tod
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.3k |
 | [code-1.md](code-1.md) | every function explained: ai-creator-revenue-cell.mjs … founder-outcome-mission.mjs | 9.0k |
 | [code-2.md](code-2.md) | every function explained: organism-metabolism.mjs … revenue-method-exchange.mjs | 4.9k |
-| [tests-1.md](tests-1.md) | what the tests promise | 4.3k |
+| [tests-1.md](tests-1.md) | what the tests promise | 4.4k |
 | [papers-1.md](papers-1.md) | the documents | 400 |
 | [data-1.md](data-1.md) | settings, data, assets | 700 |
 

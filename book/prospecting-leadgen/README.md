@@ -46,7 +46,7 @@ Of 218 functions and constants, 216 are explained in words, 2 only by facts read
 ## Connections
 
 - **Builds on:** [Server core, shared utilities and test harness](../core-platform/README.md), [OMNIA](../omnia/README.md), [Consent, authority, proof and effect ledgers](../authority-evidence/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Inquiry-path audits and verified defects](../inquiry-audit-product/README.md), [UberReply, replies and async closing](../reply-closing/README.md), [Postgres, stores and migrations](../data-stores/README.md).
-- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Global green lane and free routing](../green-lane/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Phone engine](../phone-engine/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md).
+- **Used by:** [Server core, shared utilities and test harness](../core-platform/README.md), [Outreach (umbrella)](../outreach/README.md), [Revenue Singularity, Constellation and G-SPOT](../revenue-constellation/README.md), [Global green lane and free routing](../green-lane/README.md), [Phone engine](../phone-engine/README.md), [UberReach, UberOutbound and UberLaunch](../uberreach-uberoutbound/README.md), [Night Shift, Nightfall and overnight lanes](../night/README.md), [Agency Revenue Leak scanner](../agency-leak/README.md).
 
 ## Handles
 

@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (610 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (611 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -179,6 +179,7 @@ Alphabetical lookup: exported name → defining module (610 entries). Use it to 
 | `handler` | function | [`relay/api/agent-relay/tasks.mjs`](../../../relay/api/agent-relay/tasks.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `handler` | function | [`relay/api/agent-relay/tasks/[...path].mjs`](../../../relay/api/agent-relay/tasks/%5B...path%5D.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `handler` | function | [`services/uberwarm-callback/api/health.mjs`](../../../services/uberwarm-callback/api/health.mjs) | UberWarm and UberWarm2 |
+| `handoff` | function | [`src/battle-cards.mjs`](../../../src/battle-cards.mjs) | Phone engine |
 | `HARD_ALL_IN_USD` | const | [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
 | `HARD_CONSTRAINTS` | const | [`src/genesis-for-life.mjs`](../../../src/genesis-for-life.mjs) | Personal Civilization Engine |
 | `hardenCertificateInput` | re-export | [`src/outreach-zero-barrier-fabric.mjs`](../../../src/outreach-zero-barrier-fabric.mjs) | Outreach (umbrella) |

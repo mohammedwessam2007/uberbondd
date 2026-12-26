@@ -160,6 +160,7 @@ orphanScore: Puts the most promising first.
 scanPlugins: Reads one page of the official list.
 readAddon: The same for an entry of the Firefox list.
 scanAddons: Reads one page of the Firefox list.
+payoutBlocked: Says if an address points to a country where Paddle cannot pay.
 orphanMessage: The letter to the owner. It names one checked fault, offers the first repair free, keeps the listing theirs and gives them 40% of a paid part.
 readComplaints: Recent one and two star comments from the official services, without the names of the writers.
 isLargeOwner: Says if a large company or a search changer is behind a plugin.
@@ -261,4 +262,24 @@ formatReport: The same as short text.
 # scripts/kernel-status.mjs
 > Prints the short daily money report.
 # scripts/flawless-gate.mjs
-> Checks the 18 conditions of the order of 26 December 2026 and ends well only when all pass.
+> Checks the 24 conditions of the second order of 26 December 2026 and ends well only when all pass.
+# src/battle-cards.mjs
+> The letters, the send page and the notes for owners of neglected extensions. A letter exists only for a fault that was seen while the published package ran, and only with a tested patch.
+patchLetter: The subject and the text for one owner.
+cardProblems: Everything wrong with a finished card. An empty list means a person may send it.
+shopFor: The Paddle product for the Pro version, without the secret values.
+mailto: The link that opens your email app with the letter in it.
+cardsMarkdown: All cards as one text to read.
+handoff: Five lines for the owner and the numbers behind them.
+sendPack: One page for the phone with all letters. It keeps your notes on this device and sends nothing.
+countWords: Counts words.
+# packages/orphan-sniper/battle-cards.mjs
+> Joins the checked facts with the proofs and makes the cards, the send page and the small private zip. It stops when one proof is missing.
+# packages/mv3-license-kit/license-client.mjs
+> Pro keys inside a Chrome extension. It asks your shop once a day, stays on for seven days without internet and never breaks a free feature.
+createLicense: Gives activate, status and remove for one product.
+messageFor: The words that the person reads for each answer of the shop.
+cleanKey: Accepts only text that can be a key.
+# packages/mv3-license-kit/pro-banner.mjs
+> One quiet line about Pro inside the extension's own page, with a field for the key.
+mountProBanner: Shows the line, or nothing when Pro is on or the person hid it.

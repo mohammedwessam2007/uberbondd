@@ -233,7 +233,7 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - successful outcome cannot be laundered from another candidate id or signature
 - learning refuses unbound outcome even when evidence refs exist
 
-## [`tests/orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) (9)
+## [`tests/orphan-commercial.test.mjs`](../../tests/orphan-commercial.test.mjs) (11)
 
 - addresses that no person reads are refused
 - a company is found by whole words and clear domain parts only
@@ -244,6 +244,8 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - the letter is short, honest and offers the Item Manager role
 - every broken rule of a letter is named
 - a tool that a person saw selling already gets no offer of a first paid version
+- owners that Paddle cannot pay, looks and one-decimal ratings stay off the list
+- a first name also comes from an address with a dot, and only when it is a common one
 
 ## [`tests/revenue-method-exchange-operator.test.mjs`](../../tests/revenue-method-exchange-operator.test.mjs) (2)
 

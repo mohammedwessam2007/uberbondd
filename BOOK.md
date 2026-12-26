@@ -45,7 +45,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 
 ## Contents
 
-93 chapters, 6097 files. In brackets: the size of the chapter page in tokens, and its state.
+93 chapters, 6104 files. In brackets: the size of the chapter page in tokens, and its state.
 
 
 ### Part 1. North Star and life
@@ -150,7 +150,7 @@ This is the whole repository, explained. It is written for any assistant (Claude
 - [Parity harness](book/parity-harness/README.md) (700, finish it): Shows whether a rewritten program answers like the old one.
 - [Bounty desk](book/bounty-desk/README.md) (800, finish it): Finds programs that pay for security mistakes, and proves a finding before anyone reports it.
 - [Bug gym](book/bug-gym/README.md) (800, finish it, [deep](book/bug-gym/deep.md) 400): Turns the bug fixes in this repository's history into practice tasks that AI labs use to train and test coding agents.
-- [Phone engine](book/phone-engine/README.md) (2.7k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
+- [Phone engine](book/phone-engine/README.md) (2.8k, finish it, [deep](book/phone-engine/deep.md) 1.6k): A distribution engine that runs on the phone. It finds companies that have a reason to buy today, and prepares the proof and the message.
 - [Agency Revenue Leak scanner](book/agency-leak/README.md) (700, finish it, [deep](book/agency-leak/deep.md) 1.5k): Scans the clients of a marketing agency for broken contact paths, then drafts one message to the agency.
 
 ### Part 12. Opportunity and world intelligence

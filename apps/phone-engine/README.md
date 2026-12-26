@@ -9,7 +9,8 @@ One file for an Android phone. It looks for people who have a reason to pay you 
 | Messages | Remembers who you wrote to, stops at 10 a day, and never lets you write to someone who said no |
 | Clients | Looks at the websites of your clients every day and writes a report |
 | Requests | Collects people who want an offer and agreed to be contacted |
-| Plugins | Finds WordPress plugins with many users and nobody who looks after them |
+| Plugins | Finds WordPress plugins and Firefox add-ons with many users and nobody who looks after them |
+| Land | Finds large building plans and zoning decisions in five cities, once a day |
 | Agents | Is a tool that other AI agents can use, free or with a paid key |
 | Markets | Measures if prediction markets have free gaps. It cannot trade |
 
@@ -61,7 +62,7 @@ To get a newer version, stop with Ctrl+C, run the `curl` line again and start ag
 Everything is in the folder `~/uberbond-engine`. Edit `config.json` and start again.
 
 - `senderName`, `contact` and `payLink` (an https address where someone can pay you).
-- `tenders`, `websites`, `films`, `plugins`, `markets`: `false` switches one off.
+- `tenders`, `websites`, `films`, `plugins`, `markets`, `land`: `false` switches one off.
 - Contracts: `tenderTypes` (8-digit numbers of the EU list), `tenderCountries` (such as `["IRL"]`; empty means all), `tenderLanguage`, `tenderMinDays`, `tendersPerDay`.
 - Websites: `areas`, `categories`, `sitesPerDay` (40, never above 200).
 - `messagesPerDay`: 10, never above 25.

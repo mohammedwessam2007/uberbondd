@@ -1,0 +1,11 @@
+# src/parity-harness.mjs
+> Compares two programs on the same inputs.
+dice: Random numbers that can be repeated.
+vary: Changes one example a little.
+makeInputs: Makes many different inputs from real examples.
+compare: Runs both programs and collects the differences.
+parityReport: The report with the limit of what it shows.
+# scripts/parity-harness.mjs
+> The command that reads `job.json`.
+# tests/parity-harness.test.mjs
+> Proves that a rare difference is found and that chance or crashes never pass as success.

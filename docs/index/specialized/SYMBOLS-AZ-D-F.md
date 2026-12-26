@@ -2,7 +2,7 @@
 
 # Symbol lookup D-F
 
-Alphabetical lookup: exported name → defining module (911 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (915 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -25,6 +25,7 @@ Alphabetical lookup: exported name → defining module (911 entries). Use it to 
 | `deadPaths` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `DEAL_STAGES` | const | [`src/decision-twin.mjs`](../../../src/decision-twin.mjs) | UberReply, replies and async closing |
 | `dealFromSnapshot` | function | [`src/revenue-singularity-service.mjs`](../../../src/revenue-singularity-service.mjs) | Revenue Singularity, Constellation and G-SPOT |
+| `dealReport` | function | [`src/deal-vault.mjs`](../../../src/deal-vault.mjs) | Paper audit |
 | `decide` | function | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
 | `decideAdaptiveExpansion` | function | [`src/frontier-quality-market-compiler.mjs`](../../../src/frontier-quality-market-compiler.mjs) | Infinite Opus and Frontier-Max |
 | `decideAuditRateLimit` | function | [`lite/lib/rate-limit.mjs`](../../../lite/lib/rate-limit.mjs) | Cash Engine Lite |
@@ -202,6 +203,7 @@ Alphabetical lookup: exported name → defining module (911 entries). Use it to 
 | `diagnoseUberLitRuntime` | function | [`src/uberlit-runtime-doctor.mjs`](../../../src/uberlit-runtime-doctor.mjs) | Jev and UberLit |
 | `diagnoseWinnrImapStages` | function | [`src/winnr-imap-stage-diagnostic.mjs`](../../../src/winnr-imap-stage-diagnostic.mjs) | Winnr |
 | `diagnosticYield` | function | [`src/partner-multiplier.mjs`](../../../src/partner-multiplier.mjs) | Distribution OS and channels |
+| `dice` | function | [`src/parity-harness.mjs`](../../../src/parity-harness.mjs) | Parity harness |
 | `differentialObservation` | function | [`src/nullstar-omega-observer-contract.mjs`](../../../src/nullstar-omega-observer-contract.mjs) | NULLSTAR Omega |
 | `diffTechnologyTree` | function | [`src/moonshot-technology-tree-compiler.mjs`](../../../src/moonshot-technology-tree-compiler.mjs) | Founder 890 moonshots |
 | `digest` | function | [`src/omega-private-lab-core.mjs`](../../../src/omega-private-lab-core.mjs) | Omega private-evidence lab and canaries |
@@ -580,6 +582,7 @@ Alphabetical lookup: exported name → defining module (911 entries). Use it to 
 | `exaptCapabilities` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `exchangeCode` | function | [`src/gmail.mjs`](../../../src/gmail.mjs) | Outreach (umbrella) |
 | `exchangeScientificBottlenecks` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `EXCLUDABLE` | const | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
 | `executeAdmittedFrontierAvenger` | function | [`src/avengers-execution-guard.mjs`](../../../src/avengers-execution-guard.mjs) | AI employees and Avengers |
 | `executeAgentCommand` | function | [`src/agent-native-commerce.mjs`](../../../src/agent-native-commerce.mjs) | Distribution OS and channels |
 | `executeAvengersPlan` | function | [`src/avengers-arsenal.mjs`](../../../src/avengers-arsenal.mjs) | AI employees and Avengers |
@@ -743,6 +746,7 @@ Alphabetical lookup: exported name → defining module (911 entries). Use it to 
 | `findBrain` | function | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
 | `findBrowser` | function | [`src/phone-browser.mjs`](../../../src/phone-browser.mjs) | Prospecting and lead generation |
 | `findCivilizationLeverage` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
+| `findClauses` | function | [`src/clause-finder.mjs`](../../../src/clause-finder.mjs) | Paper audit |
 | `findCommonSemanticSubexpressions` | function | [`src/frontier-intelligence-vm.mjs`](../../../src/frontier-intelligence-vm.mjs) | Frontier intelligence runtime |
 | `findDecision` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `findEcosystemKeystones` | function | [`src/genesis-economic-physics.mjs`](../../../src/genesis-economic-physics.mjs) | GENESIS, GENESIS2 and Ontogenesis |

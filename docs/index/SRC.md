@@ -6,7 +6,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**1196 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**1201 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 42
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 94
 - [Founder operations and command center](#founder-operations-and-command-center) — 17
-- [Core and uncategorised](#core-and-uncategorised) — 27
+- [Core and uncategorised](#core-and-uncategorised) — 32
 
 ## North Star and life systems
 
@@ -1253,17 +1253,22 @@ Flat ES-module library; one mechanism per file, grouped here by domain. Imported
 - [`apify-store-observatory.mjs`](../../src/apify-store-observatory.mjs) — Apify Store breakage observatory (experiment X2, pre-registered in _(matched by name only; tested; imported by 1)_
 - [`auditor-change-hindcast.mjs`](../../src/auditor-change-hindcast.mjs) — Successor S1: can public FAC fields predict an auditor change a year ahead? _(matched by name only; tested; imported by 1)_
 - [`bounty-desk.mjs`](../../src/bounty-desk.mjs) — Finds programs that pay for security mistakes, and proves a finding before _(matched by name only; tested; imported by 1)_
-- [`bug-gym.mjs`](../../src/bug-gym.mjs) — Turns real bug fixes from a git history into practice tasks for AI agents. _(matched by name only; tested; imported by 2)_
+- [`bug-gym.mjs`](../../src/bug-gym.mjs) — Turns real bug fixes from a git history into practice tasks for AI agents. _(matched by name only; tested; imported by 3)_
 - [`charge-reservations.mjs`](../../src/charge-reservations.mjs) — Charge reservations: the guard behind "never charge the same buyer, finding _(matched by name only; imported by 2)_
+- [`clause-finder.mjs`](../../src/clause-finder.mjs) — Finds sentences in long contracts and always says on which page. _(matched by name only; imported by 3)_
 - [`src/commercialization/swarm-admission-gate.mjs`](../../src/commercialization/swarm-admission-gate.mjs) — PHOENIX: source-backed Wealth Swarm admission, not a worker, business, or money receipt. _(matched by name only; tested; no static importers)_
 - [`dataset-export.mjs`](../../src/dataset-export.mjs) — Turns the public contract data into files that a data buyer can test: who won _(matched by name only; imported by 1)_
+- [`deal-vault.mjs`](../../src/deal-vault.mjs) — Reads the papers of a company that is for sale, on the client's own computer. _(matched by name only; imported by 1)_
 - [`declared-number-reconciliation.mjs`](../../src/declared-number-reconciliation.mjs) — Buyer-declared phone truth for a buyer-nominated inquiry-path check. _(matched by name only; tested; imported by 2)_
 - [`engine-mcp.mjs`](../../src/engine-mcp.mjs) — Lets another AI agent use the engine as a tool, over the Model Context _(matched by name only; imported by 2)_
+- [`land-radar.mjs`](../../src/land-radar.mjs) — Watches decisions about land in cities that publish them as open data: _(matched by name only; imported by 3)_
 - [`leak-video.mjs`](../../src/leak-video.mjs) — Turns one visit into a short film: a title, what happened, and the fix. _(matched by name only; imported by 1)_
+- [`lease-audit.mjs`](../../src/lease-audit.mjs) — Checks a yearly cost bill of a shop, clinic or office against its lease. _(matched by name only; imported by 1)_
 - [`mail-rules.mjs`](../../src/mail-rules.mjs) — May you write to a company that never asked for it? The answer depends on the _(matched by name only; imported by 2)_
 - [`message-desk.mjs`](../../src/message-desk.mjs) — Keeps order in the messages a person sends: who was written to, who answered, _(matched by name only; imported by 2)_
 - [`operational-world-resource-admission.mjs`](../../src/operational-world-resource-admission.mjs) — Admits hardware, sensor, institution, lab or facility resources, failing closed when permission collections are missing rather than treating absence as authorization. · **Use:** Gate on real-world resource use _(tested; imported by 2)_
 - [`orphan-radar.mjs`](../../src/orphan-radar.mjs) — Finds WordPress plugins and Firefox add-ons that many people use and nobody _(matched by name only; imported by 2)_
+- [`parity-harness.mjs`](../../src/parity-harness.mjs) — Compares an old program with its rewritten version on thousands of inputs. _(matched by name only; tested; imported by 1)_
 - [`phone-browser.mjs`](../../src/phone-browser.mjs) — Opens a website the way a customer's phone does, and films it. _(matched by name only; imported by 1)_
 - [`phone-engine.mjs`](../../src/phone-engine.mjs) — The phone engine: a distribution engine small enough to live on a phone. _(matched by name only; tested; imported by 4)_
 - [`phone-page.mjs`](../../src/phone-page.mjs) — The private page of the engine. Only this phone can open it. _(matched by name only; imported by 1)_

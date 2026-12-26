@@ -81,6 +81,8 @@
     "repo:depth": "node scripts/repository-depth.mjs",
     "shared-brain": "node scripts/shared-brain.mjs",
     "phone:engine": "node scripts/phone-engine.mjs",
+    "paper": "node scripts/paper-audit.mjs",
+    "parity": "node scripts/parity-harness.mjs",
     "bounty": "node scripts/bounty-desk.mjs",
     "gym": "node scripts/bug-gym.mjs",
     "phone:build": "node scripts/build-phone-engine.mjs",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source fe8bbef1b2a714272144b06438579b80
+// Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 67048c23da7cd02b5c1b3b1d5be2c72d
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
@@ -248,19 +248,19 @@ function measure() {
     }
     return false;
   };
-  const links = [...document.querySelectorAll("a[href]")].filter((link) => /^(tel:|mailto:|sms:)|wa\.me\/|whatsapp\.com\/send|calendly\.com|cal\.com\/|acuityscheduling|squareup\.com\/appointments/i.test(link.getAttribute("href")) && visible(link)).slice(0, 12);
+  const links = [...document.querySelectorAll("a[href]")].filter((link2) => /^(tel:|mailto:|sms:)|wa\.me\/|whatsapp\.com\/send|calendly\.com|cal\.com\/|acuityscheduling|squareup\.com\/appointments/i.test(link2.getAttribute("href")) && visible(link2)).slice(0, 12);
   const home = scrollY;
   const covered = [];
   const small = [];
-  for (const link of links) {
-    link.scrollIntoView({ block: "center", behavior: "instant" });
-    const box = link.getBoundingClientRect();
+  for (const link2 of links) {
+    link2.scrollIntoView({ block: "center", behavior: "instant" });
+    const box = link2.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
     if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
     const top = document.elementFromPoint(x, y);
-    const label = (link.innerText || link.getAttribute("aria-label") || link.getAttribute("href")).trim().slice(0, 60);
-    if (top && top !== link && !link.contains(top) && !top.contains(link) && !floating(top)) covered.push({ label, href: link.getAttribute("href").slice(0, 200), y: Math.round(box.top + scrollY) });
+    const label = (link2.innerText || link2.getAttribute("aria-label") || link2.getAttribute("href")).trim().slice(0, 60);
+    if (top && top !== link2 && !link2.contains(top) && !top.contains(link2) && !floating(top)) covered.push({ label, href: link2.getAttribute("href").slice(0, 200), y: Math.round(box.top + scrollY) });
     if (box.height < 24 && box.width < 24) small.push(label);
   }
   scrollTo({ top: home, behavior: "instant" });
@@ -277,7 +277,7 @@ function pointAt(target) {
     } catch {
       return false;
     }
-  }) : target.link ? links.find((link) => link.getAttribute("href") === target.link || link.href === target.link) : links.find((link) => link.getAttribute("href").startsWith(target.linkStart) && target.text.includes(link.getAttribute("href")));
+  }) : target.link ? links.find((link2) => link2.getAttribute("href") === target.link || link2.href === target.link) : links.find((link2) => link2.getAttribute("href").startsWith(target.linkStart) && target.text.includes(link2.getAttribute("href")));
   if (!element) return false;
   element.scrollIntoView({ block: "center", behavior: "instant" });
   const box = element.getBoundingClientRect();
@@ -435,9 +435,9 @@ function ffmpeg(args2, timeoutMs = 18e4) {
 function frameList(frames, endMs = 3500) {
   return frames.map((frame, index) => ({ file: frame.file, seconds: Math.max(0.04, Math.min(4, ((frames[index + 1]?.at ?? frame.at + endMs) - frame.at) / 1e3)) }));
 }
-async function filmProblem({ url, target, say: say2, output, day, guard, open: open2 = openBrowser, settleMs }) {
+async function filmProblem({ url, target, say: say2, output, day: day2, guard, open: open3 = openBrowser, settleMs }) {
   const work = fs2.mkdtempSync(path2.join(os2.tmpdir(), "uberbond-film-"));
-  const browser = await open2();
+  const browser = await open3();
   try {
     const visit = await visitAsPhone(browser, url, { film: work, target, ...guard ? { guard } : {}, ...settleMs ? { settleMs } : {} });
     if (!visit.ok || visit.frames.length < 3) return { ...visit, frames: void 0, film: null };
@@ -450,7 +450,7 @@ async function filmProblem({ url, target, say: say2, output, day, guard, open: o
       return file;
     };
     const first = await picture("first.png", card({ small: "Website check on a phone-size screen", big: say2.name, text: say2.problem }));
-    const top = await picture("strip.png", strip(say2.problem, day));
+    const top = await picture("strip.png", strip(say2.problem, day2));
     const end = await picture("end.png", card({ small: "How to fix it", big: "The fix", text: say2.fix }));
     const list3 = path2.join(work, "frames.txt");
     const items = frameList(visit.frames);
@@ -514,7 +514,7 @@ var init_leak_video = __esm({
     even = (value) => Math.round(value / 2) * 2;
     STRIP = 104;
     card = ({ small, big, text: text2 }) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${SCREEN.height + STRIP}px;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#17171a;color:#fff;font:21px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}small{color:#b9b9c2;font-size:16px}h1{font-size:32px;line-height:1.2;margin:14px 0}</style><small>${esc2(small)}</small><h1>${esc2(big)}</h1><p>${esc2(text2)}</p>`;
-    strip = (problem, day) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${STRIP}px;padding:0 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#b3131d;color:#fff;font:600 18px/1.25 system-ui,sans-serif;overflow:hidden}small{font-weight:400;font-size:14px}</style><div>${esc2(problem)}</div><small>Seen ${esc2(day)}. Nothing was sent or changed.</small>`;
+    strip = (problem, day2) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;height:${STRIP}px;padding:0 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;background:#b3131d;color:#fff;font:600 18px/1.25 system-ui,sans-serif;overflow:hidden}small{font-weight:400;font-size:14px}</style><div>${esc2(problem)}</div><small>Seen ${esc2(day2)}. Nothing was sent or changed.</small>`;
   }
 });
 
@@ -1006,8 +1006,8 @@ function schemaDeclaresAlwaysOpen(entities) {
       if (!spec || typeof spec !== "object") continue;
       declared = true;
       if (!coversWholeDay(spec.opens, spec.closes)) continue;
-      for (const day of [].concat(spec.dayOfWeek ?? [])) {
-        const code = fullDayCode(day);
+      for (const day2 of [].concat(spec.dayOfWeek ?? [])) {
+        const code = fullDayCode(day2);
         if (code) days.add(code);
       }
     }
@@ -1021,12 +1021,12 @@ function schemaDeclaresAlwaysOpen(entities) {
       if (range) {
         const from = DAY_CODES.indexOf(range[1]);
         const to = DAY_CODES.indexOf(range[2]);
-        if (from >= 0 && to >= from) DAY_CODES.slice(from, to + 1).forEach((day) => days.add(day));
-      } else dayPart.split(",").map((day) => day.trim()).filter((day) => DAY_CODES.includes(day)).forEach((day) => days.add(day));
+        if (from >= 0 && to >= from) DAY_CODES.slice(from, to + 1).forEach((day2) => days.add(day2));
+      } else dayPart.split(",").map((day2) => day2.trim()).filter((day2) => DAY_CODES.includes(day2)).forEach((day2) => days.add(day2));
     }
   }
   if (!declared) return null;
-  return DAY_CODES.every((day) => days.has(day));
+  return DAY_CODES.every((day2) => days.has(day2));
 }
 function extractForms(html, pageUrl) {
   const forms = [];
@@ -1135,7 +1135,7 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
   const callTracking = [...new Set(usable.flatMap((page) => page.callTracking))];
   const swapCaveat = callTracking.length ? `CLIENT_SIDE_NUMBER_SWAP_POSSIBLE: ${callTracking.join(", ")} script detected; numbers may be rewritten in the browser after load.` : null;
   const ev = (page, excerpt) => ({ url: page.url, excerpt: clip(excerpt, 220), sourceSha256: page.sourceSha256 });
-  const mismatches = usable.flatMap((page) => page.telLinks.filter((link) => link.normalized.ok && link.textPhones.length && !link.textPhones.includes(link.normalized.key)).map((link) => ({ page, link })));
+  const mismatches = usable.flatMap((page) => page.telLinks.filter((link2) => link2.normalized.ok && link2.textPhones.length && !link2.textPhones.includes(link2.normalized.key)).map((link2) => ({ page, link: link2 })));
   const mismatchKeys = /* @__PURE__ */ new Map();
   for (const item of mismatches) {
     const key = `${item.link.textPhones[0]}>${item.link.normalized.key}`;
@@ -1146,12 +1146,12 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
   const ownListed = /* @__PURE__ */ new Set([
     ...usable.flatMap((page) => page.visiblePhones.filter((phone2) => !phone2.fictional && phone2.role !== "REGULATORY_OR_FAX").map((phone2) => phone2.key)),
     ...usable.flatMap((page) => page.schema.phones.filter((phone2) => phone2.normalized.ok).map((phone2) => phone2.normalized.key)),
-    ...usable.flatMap((page) => page.telLinks.filter((link) => link.normalized.ok && link.textPhones.includes(link.normalized.key)).map((link) => link.normalized.key))
+    ...usable.flatMap((page) => page.telLinks.filter((link2) => link2.normalized.ok && link2.textPhones.includes(link2.normalized.key)).map((link2) => link2.normalized.key))
   ]);
   for (const items of mismatchKeys.values()) {
-    const { link } = items[0];
-    const label = link.textPhones[0];
-    const target = link.normalized.key;
+    const { link: link2 } = items[0];
+    const label = link2.textPhones[0];
+    const target = link2.normalized.key;
     const witnessed = items.map(({ page }) => runtimeWitness[page.url]).filter((entry) => Array.isArray(entry?.telLinks));
     const persists = witnessed.some((entry) => entry.telLinks.some((item) => item.normalized?.ok && item.normalized.key === target && item.textPhones?.includes(label)));
     if (witnessed.length && !persists) {
@@ -1182,13 +1182,13 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
       confidence: caveat ? 0.6 : persists ? 0.98 : typo ? 0.92 : 0.97,
       title: `A call button labelled ${formatNanp(label)} dials ${formatNanp(target)}${typo ? ` (${typo})` : ""}`,
       why: `A visitor who taps the button reaches a different line than the one printed on it.${typo ? " The two numbers differ by a single keystroke, the signature of a typing error rather than call tracking, which assigns unrelated numbers." : ""} If either line is unmonitored, forwarded late, or belongs to a retired tracking pool, the call is lost before anyone can book it.${persists ? " Confirmed twice: in the HTML the server sent, and again in a phone-sized browser after the page's own scripts ran, as a direct visitor would see it." : ""}`,
-      disproof: `On a phone, open ${items[0].page.url} and tap the "${clip(link.anchorText, 60)}" control. If the dialer shows ${formatNanp(label)}, this finding is wrong.`,
+      disproof: `On a phone, open ${items[0].page.url} and tap the "${clip(link2.anchorText, 60)}" control. If the dialer shows ${formatNanp(label)}, this finding is wrong.`,
       evidence: items.map(({ page, link: item }) => ev(page, `<a href="${item.href}"> ${item.anchorText}`)),
       runtimeCaveat: caveat
     }));
     findings.at(-1).witnesses = persists ? ["STATIC_HTML", "RUNTIME_MOBILE_BROWSER"] : ["STATIC_HTML"];
   }
-  const malformed = usable.flatMap((page) => page.telLinks.filter((link) => !link.normalized.ok && link.normalized.reason !== "NON_NANP_NOT_ANALYZED").map((link) => ({ page, link })));
+  const malformed = usable.flatMap((page) => page.telLinks.filter((link2) => !link2.normalized.ok && link2.normalized.reason !== "NON_NANP_NOT_ANALYZED").map((link2) => ({ page, link: link2 })));
   if (malformed.length) {
     findings.push(finding({
       code: "TEL_LINK_MALFORMED",
@@ -1198,7 +1198,7 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
       title: `${malformed.length} call link${malformed.length === 1 ? "" : "s"} cannot dial a complete North American number`,
       why: "Phones either refuse the link or dial an incomplete number; the visitor sees an error at the moment they decided to call.",
       disproof: `Tap the link on ${malformed[0].page.url} ("${clip(malformed[0].link.anchorText, 50)}"). If a complete 10-digit number appears in the dialer, this finding is wrong.`,
-      evidence: malformed.map(({ page, link }) => ev(page, `${link.href} [${link.normalized.reason}] ${link.anchorText}`))
+      evidence: malformed.map(({ page, link: link2 }) => ev(page, `${link2.href} [${link2.normalized.reason}] ${link2.anchorText}`))
     }));
   }
   const visibleKeys = /* @__PURE__ */ new Map();
@@ -1222,7 +1222,7 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
       runtimeCaveat: swapCaveat
     }));
   }
-  const telKeys = new Set(usable.flatMap((page) => page.telLinks.filter((link) => link.normalized.ok).map((link) => link.normalized.key)));
+  const telKeys = new Set(usable.flatMap((page) => page.telLinks.filter((link2) => link2.normalized.ok).map((link2) => link2.normalized.key)));
   const humanKeys = /* @__PURE__ */ new Set([...visibleKeys.keys(), ...telKeys]);
   const schemaOnly = usable.flatMap((page) => page.schema.phones.filter((phone2) => phone2.normalized.ok && !humanKeys.has(phone2.normalized.key)).map((phone2) => ({ page, phone: phone2 })));
   if (schemaOnly.length && humanKeys.size) {
@@ -1321,7 +1321,7 @@ function analyzeInquiryCoherence({ pages = [], hostResolution = {}, runtimeWitne
       formCount: usable.reduce((sum, page) => sum + page.forms.filter((form) => !form.looksLikeSearch).length, 0),
       callTracking,
       leadStack: [...new Set(usable.flatMap((page) => page.leadStack))],
-      nonNanpTelLinks: usable.reduce((sum, page) => sum + page.telLinks.filter((link) => link.normalized.reason === "NON_NANP_NOT_ANALYZED").length, 0)
+      nonNanpTelLinks: usable.reduce((sum, page) => sum + page.telLinks.filter((link2) => link2.normalized.reason === "NON_NANP_NOT_ANALYZED").length, 0)
     },
     findings,
     verdict: assertable.length ? "ASSERTABLE_DEFECT_OBSERVED" : findings.some((item) => item.class !== "OBSERVATION") ? "QUESTION_WORTH_ASKING" : findings.length ? "OBSERVATIONS_ONLY" : usable.length ? "NO_INCOHERENCE_OBSERVED" : "NOT_OBSERVABLE_FROM_STATIC_HTML",
@@ -1655,7 +1655,7 @@ async function probeInquiryPath({ website, business = null, maxPages = 5, witnes
       pages.push(surface);
       onPage?.({ url: fetched.finalUrl, html: fetched.body });
       if (pages.length === 1) {
-        for (const link of inquiryLinks(fetched.body, fetched.finalUrl, maxPages)) if (!visited.has(link)) queue.push(link);
+        for (const link2 of inquiryLinks(fetched.body, fetched.finalUrl, maxPages)) if (!visited.has(link2)) queue.push(link2);
       }
     } catch (error) {
       if (error instanceof ProbeRefusal) refusals.push({ url, reason: error.reason, detail: error.detail });
@@ -1838,7 +1838,7 @@ function readTender(notice) {
   const number2 = String(notice["publication-number"] ?? "");
   const type = list(notice["main-classification-proc"])[0];
   const country = list(notice["buyer-country"])[0];
-  const deadline = list(notice["deadline-receipt-tender-date-lot"]).map((day) => String(day).slice(0, 10)).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)).sort()[0];
+  const deadline = list(notice["deadline-receipt-tender-date-lot"]).map((day2) => String(day2).slice(0, 10)).filter((day2) => /^\d{4}-\d{2}-\d{2}$/.test(day2)).sort()[0];
   if (!/^\d+-\d{4}$/.test(number2) || !TYPE.test(type ?? "") || !COUNTRY.test(country ?? "") || !deadline) return null;
   const value = Number(notice["estimated-value-proc"]);
   const documents = list(notice["document-url-lot"]).find((url) => /^https?:\/\//i.test(url)) ?? null;
@@ -1885,7 +1885,7 @@ function readAward(notice) {
   const bids = codes.length === counts.length ? counts.filter((_, index) => codes[index] === "tenders").map(Number).filter((count2) => count2 > 0) : [];
   const values = list(notice["tender-value"]).map(Number);
   const currencies = new Set(list(notice["tender-value-cur"]));
-  const ends = list(notice["contract-duration-end-date-lot"]).map((day) => String(day).slice(0, 10)).sort();
+  const ends = list(notice["contract-duration-end-date-lot"]).map((day2) => String(day2).slice(0, 10)).sort();
   const value = values.length === 1 && values[0] > 0 && currencies.size === 1 ? values[0] : null;
   return {
     number: number2,
@@ -1924,8 +1924,8 @@ function readWinners(notices) {
       inThisNotice.add(key);
       const entry = companies.get(key) ?? { name, wins: 0, small: null, website: null, last: null, proof: [] };
       entry.wins += 1;
-      const day = String(notice["publication-date"] ?? "").slice(0, 10);
-      if (day > (entry.last ?? "")) entry.last = day;
+      const day2 = String(notice["publication-date"] ?? "").slice(0, 10);
+      if (day2 > (entry.last ?? "")) entry.last = day2;
       if (sizes[index]) entry.small = /^(micro|small|medium|sme)$/i.test(sizes[index]);
       if (/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}/i.test(websites[index] ?? "")) entry.website = /^https?:/i.test(websites[index]) ? websites[index] : `https://${websites[index]}`;
       if (entry.proof.length < 3) entry.proof.push(String(notice["publication-number"]));
@@ -2383,6 +2383,72 @@ function orphanMessage(plugin, senderName) {
   return ["Hi,", "", `Your plugin ${plugin.name} still has more than ${plugin.installs.toLocaleString("en-US")} ${plugin.unit ?? "websites"}. The last update was on ${plugin.updated}.`, "", plugin.wanted ? "I saw that you look for someone to take it over. I would like to." : `If you no longer have time for it, I would like to look after it: first a version that works with today\u2019s ${plugin.shop ?? "WordPress"}, then the open questions of its users.`, "", "You keep the credit as the first author. If a paid version ever earns money, we can agree on a share for you in writing. Users would be told about the new owner.", "", "Would you like to talk about it?", "", senderName].join("\n");
 }
 
+// src/land-radar.mjs
+var DAY_MS4 = 864e5;
+var day = (value) => {
+  const text2 = String(value ?? "").slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(text2) ? text2 : null;
+};
+var clean2 = (value, size = 300) => String(value ?? "").replace(/<[^>]*>/g, " ").replace(/[\w.+-]+@[\w.-]+\.\w+|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g, "").replace(/\s+/g, " ").trim().slice(0, size);
+var open = (host, id, date, days) => ({ url: (now) => `https://${host}/resource/${id}.json?$limit=300&$order=${date}%20DESC&$where=${encodeURIComponent(`${date} > '${new Date(now - days * DAY_MS4).toISOString().slice(0, 10)}'`)}`, rows: (data) => data });
+var stateOf = (text2) => /refus|denied|disapprov|failed|rejected/i.test(text2) ? "refused" : /withdraw|cancel|expired/i.test(text2) ? "stopped" : /hearing|agenda|notice sent/i.test(text2) ? "hearing" : /approv|passed|adopted|issued/i.test(text2) ? "approved" : /published|decision/i.test(text2) ? "decided" : "open";
+var link = (value) => {
+  const url = value?.url ?? value;
+  return /^https:\/\//.test(url ?? "") ? url : null;
+};
+var CITIES = Object.freeze({
+  chicago: { name: "Chicago", ...{ url: () => "https://api.chicityclerkelms.chicago.gov/matter?search=zoning%20reclassification&top=100&sort=lastPublicationDate%20desc", rows: (data) => data.data }, read: (row) => /ZONING RECLASS/i.test(row.matterCategory ?? "") ? { id: row.recordNumber, kind: "Rezoning", place: clean2((row.title ?? "").match(/ at (.+?)(?: - App\b|$)/)?.[1]), text: clean2(row.title), state: stateOf(`${row.subStatus} ${row.status}`), date: day(row.finalActionDate ?? row.introductionDate), link: `https://chicityclerkelms.chicago.gov/Matter/?matterId=${encodeURIComponent(row.matterId)}` } : null },
+  austin: { name: "Austin", ...open("data.austintexas.gov", "edir-dcnf", "status_date", 30), read: (row) => row.case_type === "Zoning" ? { id: row.case_number ?? row.permit_number, kind: row.sub_type === "Zoning/Rezoning" ? "Rezoning" : row.sub_type, place: clean2(row.site_address), text: clean2(row.description_of_work), change: row.existing_zoning && row.proposed_zoning ? `${clean2(row.existing_zoning, 40)} to ${clean2(row.proposed_zoning, 40)}` : null, state: stateOf(row.detailed_status ?? ""), date: day(row.status_date), link: link(row.link) } : null },
+  seattle: { name: "Seattle", ...open("data.seattle.gov", "ht3q-kdvx", "decisiondate", 30), read: (row) => ({ id: row.permitnum, kind: "Land use permit", place: clean2(row.originaladdress1), text: clean2(row.description), units: row.permitclassmapped === "Non-Residential" && !unitsIn(row.description ?? "") ? 0 : Number(row.housingunitsadded) || 0, cost: Number(row.estprojectcost) || 0, state: stateOf(`${row.statuscurrent}`), date: day(row.decisiondate), link: link(row.link) }) },
+  sanfrancisco: { name: "San Francisco", ...open("data.sfgov.org", "qvu5-m3a2", "close_date", 30), read: (row) => ({ id: row.record_id, kind: "Planning project", place: clean2(row.project_address), text: clean2(row.description), units: Number(row.number_of_units_net) || 0, state: stateOf(`${row.project_decision ?? ""} ${row.record_status}`), date: day(row.close_date), link: link(row.pim_link) }) },
+  calgary: { name: "Calgary", ...open("data.calgary.ca", "33vi-ew4s", "applieddate", 60), read: (row) => ({ id: row.permitnum, kind: "Land use change", place: clean2(row.address ?? row.locationaddresses), text: clean2(row.description), state: stateOf(row.statuscurrent ?? ""), date: day(row.completeddate ?? row.applieddate), link: null }) }
+});
+var acres = (text2) => Math.max(0, ...[...text2.matchAll(/(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(?:-\s*)?acres?/gi)].map((match) => Number(match[1].replaceAll(",", ""))));
+var unitsIn = (text2) => Math.max(0, ...[...text2.matchAll(/(\d[\d,]*)[- ]*(?:new )?(?:residential |dwelling |apartment |housing )*units?\b/gi)].map((match) => Number(match[1].replaceAll(",", ""))).filter((number2) => number2 < 2e4));
+var floors = (text2) => Math.max(0, ...[...text2.matchAll(/(\d{1,3})[- ]stor(?:y|ies)/gi)].map((match) => Number(match[1])));
+function landSize(item) {
+  const units = Math.max(item.units ?? 0, unitsIn(item.text));
+  const size = { units, acres: acres(item.text), floors: floors(item.text), cost: item.cost ?? 0 };
+  const score = Math.log10(units + 1) * 30 + Math.log10(size.acres + 1) * 30 + Math.min(size.floors, 40) + Math.log10(size.cost / 1e5 + 1) * 10 + (/rezon|land use change/i.test(item.kind) ? 15 : 0) + (item.state === "refused" ? 10 : 0);
+  return { ...size, score: Math.round(score) };
+}
+function readCity(key, data, now) {
+  const city = CITIES[key];
+  return city.rows(data).map(city.read).filter((item) => item?.id && item.date && item.text && Date.parse(item.date) <= now + 400 * DAY_MS4).map((item) => {
+    const row = { ...item, id: `${key}/${item.id}`, city: city.name };
+    return { ...row, ...landSize(row) };
+  });
+}
+async function scanCity({ key, fetchImpl = fetch, now = Date.now() }) {
+  if (!Object.hasOwn(CITIES, key)) throw new Error(`Unknown city ${key}`);
+  const response = await fetchImpl(CITIES[key].url(now), { headers: { accept: "application/json", "user-agent": "UberBondLandRadar/1.0" }, signal: AbortSignal.timeout(3e4) });
+  if (!response.ok) throw new Error(`${CITIES[key].name} answered ${response.status}`);
+  return readCity(key, await response.json(), now);
+}
+function noteLand(known2, items, now, { keep = 1500 } = {}) {
+  const cities = new Set(Object.keys(known2).map((id) => id.split("/")[0]));
+  const news = [];
+  for (const item of items) {
+    const old = known2[item.id];
+    const fresh = !old && cities.has(item.id.split("/")[0]);
+    if (old && old.state === item.state) {
+      known2[item.id] = { ...item, at: old.at, was: old.was ?? null };
+      continue;
+    }
+    known2[item.id] = { ...item, at: now, was: old?.state ?? null, news: Boolean(old) || fresh };
+    if (old || fresh) news.push(known2[item.id]);
+  }
+  const ids = Object.keys(known2);
+  if (ids.length > keep) for (const id of ids.sort((a, b) => known2[a].at - known2[b].at || known2[a].date.localeCompare(known2[b].date)).slice(0, ids.length - keep)) delete known2[id];
+  return news.sort((a, b) => b.score - a.score);
+}
+var WORDS = { approved: "approved", refused: "refused", stopped: "withdrawn", hearing: "hearing or notice", decided: "decision published", open: "in review" };
+var landLine = (item) => `${WORDS[item.state]}: ${item.place || item.text.slice(0, 80)}${item.change ? `, ${item.change}` : ""}${item.units ? `, ${item.units} homes` : ""}${item.acres ? `, ${item.acres} acres` : ""}`;
+function landReport(items, { city = null, days = 14, now = Date.now(), least = 20 } = {}) {
+  const list3 = items.filter((item) => (!city || item.city === city) && item.score >= least && Date.parse(item.date) >= now - days * DAY_MS4).sort((a, b) => b.score - a.score).slice(0, 40);
+  return [`# Land decisions${city ? ` in ${city}` : ""}, last ${days} days`, "", list3.length ? "" : "Nothing large in this time.", ...list3.flatMap((item) => [`## ${landLine(item)}`, "", `${item.city}, ${item.kind}, ${item.date}. ${item.text}`, ...item.link ? [`Official record: ${item.link}`] : [`Record number: ${item.id.split("/").slice(1).join("/")}`], ""]), "From official open data of the city. Check the record before you act on it."].join("\n");
+}
+
 // src/market-gaps.mjs
 var EVENTS = "https://gamma-api.polymarket.com/events";
 var BOOKS = "https://clob.polymarket.com/books";
@@ -2410,14 +2476,14 @@ function dateOf(text2, endDate) {
   return Math.abs(date - close) <= 3 * 864e5 ? date : null;
 }
 function baskets(event) {
-  const open2 = (event.markets ?? []).filter((market) => market.active && !market.closed && market.acceptingOrders !== false && market.enableOrderBook !== false).map((market) => ({ market, tokens: list2(market.clobTokenIds), names: list2(market.outcomes) })).filter((item) => item.tokens.length === 2 && item.names[0] === "Yes" && item.names[1] === "No");
+  const open3 = (event.markets ?? []).filter((market) => market.active && !market.closed && market.acceptingOrders !== false && market.enableOrderBook !== false).map((market) => ({ market, tokens: list2(market.clobTokenIds), names: list2(market.outcomes) })).filter((item) => item.tokens.length === 2 && item.names[0] === "Yes" && item.names[1] === "No");
   const leg = (item, side) => ({ token: item.tokens[side === "Yes" ? 0 : 1], side, name: item.market.question, rate: rateOf(item.market), guess: side === "Yes" ? known(item.market.bestAsk) ? Number(item.market.bestAsk) : null : known(item.market.bestBid) ? 1 - Number(item.market.bestBid) : null });
   const found = [];
-  if (event.negRisk && open2.length >= 2) {
-    found.push({ kind: "ONE_WINNER_BUY_ALL_NO", pays: open2.length - 1, legs: open2.map((item) => leg(item, "No")) });
-    if (!event.negRiskAugmented && open2.length === (event.markets ?? []).length) found.push({ kind: "ONE_WINNER_BUY_ALL_YES", pays: 1, legs: open2.map((item) => leg(item, "Yes")) });
+  if (event.negRisk && open3.length >= 2) {
+    found.push({ kind: "ONE_WINNER_BUY_ALL_NO", pays: open3.length - 1, legs: open3.map((item) => leg(item, "No")) });
+    if (!event.negRiskAugmented && open3.length === (event.markets ?? []).length) found.push({ kind: "ONE_WINNER_BUY_ALL_YES", pays: 1, legs: open3.map((item) => leg(item, "Yes")) });
   } else if (!event.negRisk) {
-    const dated = open2.filter((item) => /\bby\b|\bbefore\b/i.test(item.market.question)).map((item) => ({ ...item, date: dateOf(item.market.groupItemTitle, item.market.endDate) })).filter((item) => item.date).sort((a, b) => a.date - b.date);
+    const dated = open3.filter((item) => /\bby\b|\bbefore\b/i.test(item.market.question)).map((item) => ({ ...item, date: dateOf(item.market.groupItemTitle, item.market.endDate) })).filter((item) => item.date).sort((a, b) => a.date - b.date);
     for (let index = 1; index < dated.length; index += 1) if (dated[index].date > dated[index - 1].date) found.push({ kind: "EARLY_DATE_ABOVE_LATE_DATE", pays: 1, legs: [leg(dated[index - 1], "No"), leg(dated[index], "Yes")] });
   }
   return found.map((item) => ({ ...item, event: event.title, slug: event.slug, ends: event.endDate ?? null }));
@@ -2479,7 +2545,7 @@ function gapVerdict(studies) {
 
 // src/site-watch.mjs
 var CONFIRM_AFTER_MS = 60 * 60 * 1e3;
-var DAY_MS4 = 24 * 60 * 60 * 1e3;
+var DAY_MS5 = 24 * 60 * 60 * 1e3;
 var snapshot = ({ readable, paths, problems, fixes }) => readable ? { up: true, phones: paths.phones, emails: paths.emails, booking: paths.booking, forms: paths.forms > 0, problems: problems.map((item) => item.code).sort(), fixes: fixes.map((item) => item.code).sort() } : { up: false };
 function changes(before, after, words = (code) => code) {
   if (!after.up) return before.up ? [{ worse: true, text: "The website does not open." }] : [];
@@ -2497,7 +2563,7 @@ function changes(before, after, words = (code) => code) {
   for (const code of lost(before.fixes, after.fixes)) list3.push({ worse: false, text: `Solved: ${words(code)}` });
   return list3;
 }
-var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS4;
+var watchDue = (item, now) => item.maybe ? now - item.maybe.at >= CONFIRM_AFTER_MS : !item.last || now - item.last.at >= DAY_MS5;
 function recordLook(item, seen, now, words) {
   item.looks = (item.looks ?? 0) + 1;
   item.since ??= now;
@@ -2523,20 +2589,20 @@ function recordLook(item, seen, now, words) {
   return [];
 }
 function watchReport(item, { senderName, now, words = (code) => code, days = 30 }) {
-  const day = (at) => new Date(at).toISOString().slice(0, 10);
-  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS4);
+  const day2 = (at) => new Date(at).toISOString().slice(0, 10);
+  const recent = (item.log ?? []).filter((change) => now - change.at < days * DAY_MS5);
   const seen = item.last?.seen;
   if (!seen) return null;
   return [
     `Website report for ${item.host}`,
-    `${day(Math.max(item.since, now - days * DAY_MS4))} to ${day(now)}. Looked ${item.looks} times since ${day(item.since)}.`,
+    `${day2(Math.max(item.since, now - days * DAY_MS5))} to ${day2(now)}. Looked ${item.looks} times since ${day2(item.since)}.`,
     "",
     "NOW",
     seen.up ? `- The website opens. ${seen.phones.length} phone number${seen.phones.length === 1 ? "" : "s"}, ${seen.booking.length} booking link${seen.booking.length === 1 ? "" : "s"}, contact form: ${seen.forms ? "yes" : "none found"}.` : "- The website does not open.",
     ...seen.up ? [...seen.problems, ...seen.fixes].map((code) => `- Still open: ${words(code)}`) : [],
     "",
     "WHAT CHANGED",
-    ...recent.length ? recent.map((change) => `- ${day(change.at)}: ${change.text}`) : ["- Nothing."],
+    ...recent.length ? recent.map((change) => `- ${day2(change.at)}: ${change.text}`) : ["- Nothing."],
     "",
     "I look from outside, once a day. I cannot see if a form message arrives: please send yourself one test message each month.",
     "",
@@ -2549,7 +2615,7 @@ var PHONE_ENGINE_VERSION = "uberbond.phone-engine.v1";
 var COUNTED_CODES = Object.freeze(["FORM_SUBMITS_TO_NONEXISTENT_HOST", "STRUCTURED_DATA_UNPARSEABLE", "TEL_LINK_MALFORMED", "BOOKING_PAGE_GONE", "WHATSAPP_NUMBER_BROKEN"]);
 var RECHECK_AFTER_MS = 60 * 60 * 1e3;
 var MAP_AGAIN_AFTER_MS = 3 * 60 * 60 * 1e3;
-var DAY_MS5 = 24 * 60 * 60 * 1e3;
+var DAY_MS6 = 24 * 60 * 60 * 1e3;
 var AREAS = Object.freeze({
   austin: [30, -98.1, 30.6, -97.4],
   houston: [29.5, -95.9, 30.1, -95],
@@ -2577,6 +2643,8 @@ var DEFAULT_CONFIG = Object.freeze({
   films: true,
   plugins: true,
   markets: true,
+  land: true,
+  landCities: Object.keys(CITIES),
   messagesPerDay: 10,
   postalAddress: "",
   contact: "",
@@ -2612,7 +2680,7 @@ function saveJson(file, value) {
 `, { mode: 384 });
   fs3.renameSync(temporary, file);
 }
-var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: "wordpress", pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
+var newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: "Not started yet.", sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: "wordpress", pluginsDoneAt: 0, land: {}, landAt: 0, studies: [], studiedAt: 0, keys: {} });
 function openEngine(dir2) {
   assertPrivateFolder(dir2);
   const read = (name) => {
@@ -2644,19 +2712,19 @@ function builderCredit(html, siteUrl) {
   const site = hostOf(siteUrl);
   const text2 = String(html ?? "");
   const links = [...text2.matchAll(/<a\b[^>]*?href\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a\s*>/gi)];
-  for (const link of links.reverse()) {
+  for (const link2 of links.reverse()) {
     let url;
     try {
-      url = new URL(decodeEntities(link[2]).trim(), siteUrl);
+      url = new URL(decodeEntities(link2[2]).trim(), siteUrl);
     } catch {
       continue;
     }
     if (!/^https?:$/.test(url.protocol)) continue;
     const host = hostOf(url.href);
     if (host === site || host.endsWith(`.${site}`) || PLATFORM.test(host)) continue;
-    const image = (link[3].match(/<img\b[^>]*?\balt\s*=\s*(["'])(.*?)\1/i) ?? [])[2] ?? "";
-    const label = (visibleText(link[3]) || decodeEntities(image)).replace(/\s+/g, " ").trim();
-    const before = visibleText(text2.slice(Math.max(0, link.index - 400), link.index)).replace(/\s+/g, " ").slice(-90);
+    const image = (link2[3].match(/<img\b[^>]*?\balt\s*=\s*(["'])(.*?)\1/i) ?? [])[2] ?? "";
+    const label = (visibleText(link2[3]) || decodeEntities(image)).replace(/\s+/g, " ").trim();
+    const before = visibleText(text2.slice(Math.max(0, link2.index - 400), link2.index)).replace(/\s+/g, " ").slice(-90);
     const inside = label.match(CREDIT_INSIDE);
     if (!inside && !CREDIT.test(before)) continue;
     return { host, url: `${url.protocol}//${url.hostname}/`, name: (inside ? inside[1] : label).trim().slice(0, 60) || host };
@@ -2748,7 +2816,7 @@ async function makeProof(engine, site, { probe, dead, film, now }) {
     const done = await film({ url: item.page, target: filmTarget(item), day: new Date(now()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), say: { name: site.name, problem: plainProblem(item.code), fix: PROBLEM_FIX[item.code] }, output: path3.join(engine.dir, "films", `${site.proof.id}.mp4`) });
     if (done.film) site.proof.film = { bytes: done.bytes, at: now(), marked: done.filmedTarget };
     else site.proof.noFilm = `The browser could not open the page (${done.reason ?? "no picture"}).`;
-    if (done.ok) site.phone = { covered: done.covered.map((link) => link.label), sideways: done.sideways, missing: done.missing.length, errors: done.errors.length, adTags: done.adTags };
+    if (done.ok) site.phone = { covered: done.covered.map((link2) => link2.label), sideways: done.sideways, missing: done.missing.length, errors: done.errors.length, adTags: done.adTags };
   } catch (error) {
     site.proof.noFilm = String(error?.message ?? error).slice(0, 160);
   }
@@ -2783,7 +2851,7 @@ function readWatchList(engine) {
   for (const { host, url } of listed) if (!Object.hasOwn(watch, host)) watch[host] = { host, url };
   return Object.values(watch);
 }
-async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, land = scanCity, study = studyGaps, online: online2 = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: "" };
   const tools = { probe, mail, dead, film, now };
@@ -2820,7 +2888,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
   };
   for (const [number2, tender] of Object.entries(state.tenders)) if (daysLeft(tender, now()) < 0) delete state.tenders[number2];
   for (const [number2, renewal] of Object.entries(state.renewals)) if (renewal.ends < dayOf(now())) delete state.renewals[number2];
-  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS5) {
+  if (config.tenders && now() - state.tendersAskedAt >= DAY_MS6) {
     state.tendersAskedAt = now();
     engine.save();
     try {
@@ -2852,7 +2920,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     if (changed.length) result.watched.push({ host: item.host, changes: changed });
     engine.save();
   }
-  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS5 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
+  if (config.plugins && now() - state.pluginsDoneAt >= 30 * DAY_MS6 && now() - (state.pluginsAskedAt ?? 0) >= 20 * 60 * 1e3) {
     state.pluginsAskedAt = now();
     try {
       const found = await (state.pluginShop === "firefox" ? addons : plugins)({ page: state.pluginPage, now: now() });
@@ -2870,7 +2938,18 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     }
     engine.save();
   }
-  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS5) {
+  if (config.land && now() - state.landAt >= DAY_MS6) {
+    state.landAt = now();
+    for (const key of config.landCities.filter((key2) => Object.hasOwn(CITIES, key2))) {
+      try {
+        noteLand(state.land, await land({ key, now: now() }), now());
+      } catch (error) {
+        result.landError = String(error?.message ?? error).slice(0, 120);
+      }
+    }
+    engine.save();
+  }
+  if (config.markets && now() - state.studiedAt >= (state.studies.length < 7 ? 1 : 7) * DAY_MS6) {
     state.studiedAt = now();
     try {
       state.studies = [...state.studies, await study({ now: now() })].slice(-60);
@@ -2897,7 +2976,7 @@ async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail 
     engine.save();
   }
   result.added += readOwnList(engine);
-  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS5)) {
+  if (!sites().some((site) => site.status === "new") && now() - state.mapAskedAt >= (state.mapWasBusy ? MAP_AGAIN_AFTER_MS : DAY_MS6)) {
     state.mapAskedAt = now();
     state.mapWasBusy = true;
     result.asked = true;
@@ -3025,9 +3104,9 @@ function builderMessage(builder, senderName) {
     senderName
   ].join("\n");
 }
-function businessMessage(site, senderName, link = null) {
+function businessMessage(site, senderName, link2 = null) {
   if (site.verdict !== "real") return null;
-  return ["Hi,", "", `I looked at ${site.host} and saw a problem that can cost you customers: ${site.found.map((item) => plainProblem(item.code)).join(" ")}`, "", "I saw it twice, at least an hour apart. I have a short film and the exact fix.", ...link ? ["", link] : [], "", link ? "If it is already solved, you can ignore this." : "Do you want me to send them?", "", senderName].join("\n");
+  return ["Hi,", "", `I looked at ${site.host} and saw a problem that can cost you customers: ${site.found.map((item) => plainProblem(item.code)).join(" ")}`, "", "I saw it twice, at least an hour apart. I have a short film and the exact fix.", ...link2 ? ["", link2] : [], "", link2 ? "If it is already solved, you can ignore this." : "Do you want me to send them?", "", senderName].join("\n");
 }
 function fixSheet(builder) {
   if (!builder.fixable.length) return null;
@@ -3045,10 +3124,10 @@ import fs4 from "node:fs";
 import path4 from "node:path";
 
 // src/message-desk.mjs
-var DAY_MS6 = 24 * 60 * 60 * 1e3;
+var DAY_MS7 = 24 * 60 * 60 * 1e3;
 var ANSWERS = Object.freeze({ yes: "Interested", no: "Said no", paid: "Paid", stop: "Never write again" });
 var contactKey = (name) => companyKey(name);
-var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS6).length;
+var sentToday = (engine, now) => Object.values(engine.state.sent).filter((item) => now - item.at < DAY_MS7).length;
 function whyNot(engine, name, now) {
   const key = contactKey(name);
   const before = Object.hasOwn(engine.state.sent, key) ? engine.state.sent[key] : null;
@@ -3092,7 +3171,7 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const sender = config.senderName;
   const button = (fields, label, kind = "") => `<form method="post" action="/do"><input type="hidden" name="token" value="${esc3(token)}"><input type="hidden" name="view" value="${esc3(view)}">${Object.entries(fields).map(([name, value]) => `<input type="hidden" name="${name}" value="${esc3(value)}">`).join("")}<button class="${kind}">${esc3(label)}</button></form>`;
   const copyBox = (text2, label) => `<textarea readonly rows="7" aria-label="${esc3(label)}">${esc3(text2)}</textarea><button type="button" class="copy">${esc3(label)}</button>`;
-  const link = (href, label) => `<a class="open" rel="noreferrer noopener" target="_blank" href="${esc3(href)}">${esc3(label)}</a>`;
+  const link2 = (href, label) => `<a class="open" rel="noreferrer noopener" target="_blank" href="${esc3(href)}">${esc3(label)}</a>`;
   const fold = (title, inside) => `<details><summary>${esc3(title)}</summary>${inside}</details>`;
   const none = (text2) => `<p class="dim">${esc3(text2)}</p>`;
   const write = ({ name, about, subject, body, to = "", country = null }) => {
@@ -3104,9 +3183,9 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
     return `${none(`${country ?? ""} ${rule.text}`.trim())}${copyBox(body, "Copy message")}<a class="open" href="${esc3(mailLink({ to, subject, body }))}">Open in my email app</a>${button({ action: "sent", name, about }, "I sent it")}`;
   };
   const person = (company) => `${company.name} \xB7 won ${company.wins}${company.small ? " \xB7 small" : ""}`;
-  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender), country: item.country })}${company.website ? link(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
-  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender), country: item.country }))).join("")) : ""}${link(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
-  const judge = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 ${esc3(site.kind)} \xB7 ${esc3(site.area)}${site.builder ? ` \xB7 built by ${esc3(site.builder.name)}` : ""}${site.adTags?.length ? ` \xB7 has a tag for ${esc3(site.adTags.join(" and "))}` : ""}</p>${site.found.map((item) => `<p>${esc3(plainProblem(item.code))}</p><p class="dim">How to check: ${esc3(howToCheck(item.code))}</p>${fold("What I saw", `<p>${esc3(item.title)}</p><code>${esc3(item.excerpt)}</code>`)}${link(item.page, "Open the page")}`).join("")}<div class="row">${button({ action: "verdict", host: site.host, verdict: "real" }, "Real", "real")}${button({ action: "verdict", host: site.host, verdict: "not_real" }, "Not real")}</div></article>`;
+  const contract = (item) => `<article><h3>${esc3(item.title)}</h3><p>${esc3(money(item))} \xB7 ${daysLeft(item, now)} days left${item.usualBids ? ` \xB7 usually ${item.usualBids} bid${item.usualBids === 1 ? "" : "s"}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 closes ${esc3(item.deadline)}</p>${fold("Checklist", copyBox(bidChecklist(item), "Copy checklist"))}${fold("Task for Claude", copyBox(bidTask(item), "Copy task"))}${item.winners.length ? fold(`Companies that won this kind before: ${item.winners.length}`, item.winners.map((company) => fold(person(company), `${write({ name: company.name, about: "contract", subject: `Open contract: ${item.title.split(" \u2013 ").pop().slice(0, 70)}`, body: tenderMessage(item, company, sender), country: item.country })}${company.website ? link2(company.website, "Open their website") : ""}`)).join("")) : none("No earlier winner found in this country.")}${link2(item.page, "Open the contract")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const renewal = (item) => `<article><h3>${esc3(item.title)}</h3><p>Ends ${esc3(item.ends)}${item.bids ? ` \xB7 ${item.bids} bid${item.bids === 1 ? "" : "s"} last time` : ""}${item.value ? ` \xB7 ${esc3(money(item))}` : ""}</p><p class="dim">${esc3(item.buyer)} \xB7 ${esc3(item.country)} \xB7 held by ${esc3(item.winners.slice(0, 3).join(", "))}</p>${item.rivals.length ? fold(`Others who win this kind: ${item.rivals.length}`, item.rivals.map((company) => fold(person(company), write({ name: company.name, about: "renewal", subject: `Contract ending ${item.ends}`, body: renewalMessage(item, company, sender), country: item.country }))).join("")) : ""}${link2(item.page, "Open the notice")}${button({ action: "hide", number: item.number }, "Not for me")}</article>`;
+  const judge = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 ${esc3(site.kind)} \xB7 ${esc3(site.area)}${site.builder ? ` \xB7 built by ${esc3(site.builder.name)}` : ""}${site.adTags?.length ? ` \xB7 has a tag for ${esc3(site.adTags.join(" and "))}` : ""}</p>${site.found.map((item) => `<p>${esc3(plainProblem(item.code))}</p><p class="dim">How to check: ${esc3(howToCheck(item.code))}</p>${fold("What I saw", `<p>${esc3(item.title)}</p><code>${esc3(item.excerpt)}</code>`)}${link2(item.page, "Open the page")}`).join("")}<div class="row">${button({ action: "verdict", host: site.host, verdict: "real" }, "Real", "real")}${button({ action: "verdict", host: site.host, verdict: "not_real" }, "Not real")}</div></article>`;
   const proofLink = (site) => site.proof?.state === "ready" && engine.address ? `${engine.address}/p/${site.proof.id}/` : null;
   const proof = (site) => {
     const { proof: made } = site;
@@ -3120,7 +3199,7 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
   const builder = (item) => {
     const text2 = builderMessage(item, sender);
     const sheet = fixSheet(item);
-    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "", country: countryOfArea(item.real[0].area) }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link(item.url, "Open their website")}</article>`;
+    return `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.host)} \xB7 ${item.sites} read \xB7 ${item.real.length} real \xB7 ${item.waiting} to judge \xB7 ${item.fixable.length} with small fixes</p>${text2 ? write({ name: item.host, about: "website", subject: `A problem on ${item.real[0].host}`, body: text2, to: state.builderMail[item.host] ?? "", country: countryOfArea(item.real[0].area) }) : ""}${item.real.length ? fold("Proof", item.real.map(proof).join("")) : ""}${sheet ? fold("Ready fixes", copyBox(sheet, "Copy fix sheet")) : ""}${link2(item.url, "Open their website")}</article>`;
   };
   const alone = (site) => `<article><h3>${esc3(site.name)}</h3><p class="dim">${esc3(site.host)} \xB7 its website names no builder</p>${write({ name: site.host, about: "website", subject: `A problem on ${site.host}`, body: businessMessage(site, sender, fixedLink(site)), to: site.email ?? "", country: countryOfArea(site.area) })}${fold("Proof", proof(site))}</article>`;
   const watched = (item) => {
@@ -3128,7 +3207,7 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
     return `<article><h3>${esc3(item.host)}</h3>${report ? `<p>${item.last.seen.up ? "Opens" : "Does not open"} \xB7 ${(item.log ?? []).length} changes so far</p>${fold("Report for the client", copyBox(report, "Copy report"))}` : none("The first look comes soon.")}</article>`;
   };
   const request = (item) => `<article><h3>${esc3(item.need)}</h3><p class="dim">${esc3(item.area)}${item.when ? ` \xB7 ${esc3(item.when)}` : ""}${item.budget ? ` \xB7 ${esc3(item.budget)}` : ""} \xB7 given to ${item.given.length} of 3</p>${fold("Offer for a business, without the name", copyBox(offerText(item, sender), "Copy offer"))}${fold("Person", `<p>${esc3(item.name)}<br>${esc3(item.contact)}</p>${none(`Agreed on ${new Date(item.consent.at).toISOString().slice(0, 10)}: \u201C${item.consent.text}\u201D`)}`)}${item.given.length < 3 ? `<form method="post" action="/do"><input type="hidden" name="token" value="${esc3(token)}"><input type="hidden" name="view" value="more"><input type="hidden" name="action" value="introduce"><input type="hidden" name="id" value="${esc3(item.id)}"><label>Business that said yes<input name="business" required maxlength="120"></label><button>Make the introduction</button></form>` : ""}${item.given.map((given) => none(`Given to ${given.name}`)).join("")}${button({ action: "delete-request", id: item.id }, "Delete this request")}</article>`;
-  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} ${esc3(item.unit ?? "websites")} \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""}${item.tested ? ` \xB7 tested up to WordPress ${esc3(item.tested)}` : ""}${item.rating ? ` \xB7 ${item.rating.toFixed(1)} stars` : ""}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link(item.page, "Open the plugin")}${item.profile ? link(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
+  const plugin = (item) => `<article><h3>${esc3(item.name)}</h3><p>${item.installs.toLocaleString("en-US")} ${esc3(item.unit ?? "websites")} \xB7 last update ${esc3(item.updated)}</p><p class="dim">by ${esc3(item.author)}${item.wanted ? " \xB7 the owner looks for someone to take over" : ""}${item.unanswered ? ` \xB7 ${item.unanswered} open question${item.unanswered === 1 ? "" : "s"}` : ""}${item.tested ? ` \xB7 tested up to WordPress ${esc3(item.tested)}` : ""}${item.rating ? ` \xB7 ${item.rating.toFixed(1)} stars` : ""}</p>${fold("Write to the owner", write({ name: `plugin ${item.slug}`, about: "plugin", subject: `Your plugin ${item.name.slice(0, 60)}`, body: orphanMessage(item, sender) }))}${link2(item.page, "Open the plugin")}${item.profile ? link2(item.profile, "Open the owner\u2019s profile") : ""}${button({ action: "hide", number: item.slug }, "Not for me")}</article>`;
   const sentCard = (item) => `<article><h3>${esc3(item.name)}</h3><p class="dim">${esc3(item.about)} \xB7 ${new Date(item.at).toISOString().slice(0, 10)}${ANSWERS[item.status] ? ` \xB7 ${ANSWERS[item.status]}` : " \xB7 no answer yet"}</p><div class="row wrap">${Object.entries(ANSWERS).filter(([key]) => key !== item.status).map(([key, label]) => button({ action: "answer", name: item.name, status: key }, label)).join("")}</div></article>`;
   const parts = {
     "": () => {
@@ -3144,7 +3223,11 @@ function renderPage(engine, token, now = Date.now(), view = "", { search = "", n
       const names = search && !found ? searchNames(engine.graph, search) : [];
       const ready = Object.values(state.sites).filter(badge);
       const rows = (title, list3) => list3.length ? `<p class="dim">${title}</p><p>${list3.map((item) => `${esc3(item.name)} (${item.times})`).join("<br>")}</p>` : "";
-      return `<h2>People who want an offer (${all.requests.length})</h2>${all.requests.slice(0, 30).map(request).join("") || none("Nobody yet. They write on your public address, under /request.")}<h2>Clients you watch (${all.watch.length})</h2>${all.watch.map(watched).join("") || none("Write client websites in watch.txt, one on each line.")}<h2>Look up a company</h2>${none(`${sum.awards} contracts, ${sum.companies} companies, ${sum.buyers} public buyers.${sum.oneBid === null ? "" : ` In ${sum.oneBid}% only one company bid.`}`)}<form method="get" action="/more"><label>Company or public buyer<input name="q" value="${esc3(search)}" maxlength="150"></label><button>Look up</button></form>${found ? `<article><h3>${esc3(found.name)}</h3><p>Won ${found.won}${found.alone ? `, ${found.alone} without a rival` : ""}. Bought ${found.bought}.</p>${rows("Works for", found.buyers)}${rows("Buys from", found.suppliers)}${rows("Others who win the same work", found.rivals)}${found.ending.length ? `<p class="dim">Contracts with an end date</p><p>${found.ending.map((item) => `${esc3(item.ends)}: ${esc3(item.title)}`).join("<br>")}</p>` : ""}</article>` : names.length ? `<p>${names.map((item) => `<a href="/more?q=${encodeURIComponent(item.name)}">${esc3(item.name)}</a> (${item.times})`).join("<br>")}</p>` : search ? none("Not on the map yet.") : ""}<h2>Plugins that nobody looks after (${all.plugins.length})</h2>${none("Many websites use them. Some are simply finished and need nothing, so read the open questions first.")}${all.plugins.length ? fold("Show the best 20", all.plugins.slice(0, 20).map(plugin).join("")) : ""}<h2>Are there free gaps on prediction markets?</h2><p>${esc3(gapVerdict(state.studies))}</p>${state.studies.length ? none(`Last study: ${state.studies.at(-1).baskets} baskets in ${state.studies.at(-1).events} events, $${state.studies.at(-1).total.toFixed(2)} after fees. This part only reads prices. It cannot trade.`) : ""}<h2>Websites that passed (${ready.length})</h2>${none(engine.address ? `Their badge is at ${engine.address}/badge/WEBSITE.svg` : "They can get a badge when you share your public address.")}`;
+      return `<h2>People who want an offer (${all.requests.length})</h2>${all.requests.slice(0, 30).map(request).join("") || none("Nobody yet. They write on your public address, under /request.")}<h2>Clients you watch (${all.watch.length})</h2>${all.watch.map(watched).join("") || none("Write client websites in watch.txt, one on each line.")}<h2>Look up a company</h2>${none(`${sum.awards} contracts, ${sum.companies} companies, ${sum.buyers} public buyers.${sum.oneBid === null ? "" : ` In ${sum.oneBid}% only one company bid.`}`)}<form method="get" action="/more"><label>Company or public buyer<input name="q" value="${esc3(search)}" maxlength="150"></label><button>Look up</button></form>${found ? `<article><h3>${esc3(found.name)}</h3><p>Won ${found.won}${found.alone ? `, ${found.alone} without a rival` : ""}. Bought ${found.bought}.</p>${rows("Works for", found.buyers)}${rows("Buys from", found.suppliers)}${rows("Others who win the same work", found.rivals)}${found.ending.length ? `<p class="dim">Contracts with an end date</p><p>${found.ending.map((item) => `${esc3(item.ends)}: ${esc3(item.title)}`).join("<br>")}</p>` : ""}</article>` : names.length ? `<p>${names.map((item) => `<a href="/more?q=${encodeURIComponent(item.name)}">${esc3(item.name)}</a> (${item.times})`).join("<br>")}</p>` : search ? none("Not on the map yet.") : ""}${(() => {
+        const land = Object.values(state.land).filter((item) => item.score >= 20).sort((a, b) => Number(Boolean(b.news)) - Number(Boolean(a.news)) || b.score - a.score);
+        const card2 = (item) => `<article><h3>${esc3(landLine(item))}</h3><p class="dim">${item.news ? `<b>New${item.was ? `, before: ${esc3(item.was)}` : ""}</b> \xB7 ` : ""}${esc3(item.city)} \xB7 ${esc3(item.kind)} \xB7 ${esc3(item.date)}</p><p>${esc3(item.text)}</p>${item.link ? `<p><a href="${esc3(item.link)}" rel="noreferrer">Official record</a></p>` : ""}</article>`;
+        return `<h2>Land decisions (${land.length})</h2>${none("Large plans in cities that publish them. Export writes one report for each city.")}${land.length ? fold("Show the largest 20", land.slice(0, 20).map(card2).join("")) : ""}`;
+      })()}<h2>Plugins that nobody looks after (${all.plugins.length})</h2>${none("Many websites use them. Some are simply finished and need nothing, so read the open questions first.")}${all.plugins.length ? fold("Show the best 20", all.plugins.slice(0, 20).map(plugin).join("")) : ""}<h2>Are there free gaps on prediction markets?</h2><p>${esc3(gapVerdict(state.studies))}</p>${state.studies.length ? none(`Last study: ${state.studies.at(-1).baskets} baskets in ${state.studies.at(-1).events} events, $${state.studies.at(-1).total.toFixed(2)} after fees. This part only reads prices. It cannot trade.`) : ""}<h2>Websites that passed (${ready.length})</h2>${none(engine.address ? `Their badge is at ${engine.address}/badge/WEBSITE.svg` : "They can get a badge when you share your public address.")}`;
     }
   };
   const minutes = state.lastRoundAt ? Math.max(0, Math.round((now - state.lastRoundAt) / 6e4)) : null;
@@ -3233,11 +3316,11 @@ import crypto6 from "node:crypto";
 var VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 var text = (description, extra = {}) => ({ type: "string", description, ...extra });
 var tool = (name, title, description, properties, required, run, own = false) => ({ name, title, description, own, run, inputSchema: { type: "object", properties, required, additionalProperties: false }, annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: own } });
-var open = (engine) => Object.values(engine.state.tenders).filter((item) => item.status !== "gone");
+var open2 = (engine) => Object.values(engine.state.tenders).filter((item) => item.status !== "gone");
 var TOOLS = [
-  tool("open_contracts", "Open public contracts", "List open European public contracts that accept bids in the chosen language, with value, closing day and earlier winners of the same kind. Source: TED.", { words: text("Optional words that the title or buyer must contain", { maxLength: 100 }) }, [], (engine, { words = "" }, now) => open(engine).filter((item) => words.toLowerCase().split(/\s+/).every((word) => `${item.title} ${item.buyer}`.toLowerCase().includes(word)) && daysLeft(item, now) >= 0).slice(0, 25).map((item) => ({ number: item.number, title: item.title, buyer: item.buyer, country: item.country, value: item.value, currency: item.currency, closes: item.deadline, usual_bids: item.usualBids ?? null, earlier_winners: item.winners.map((company) => ({ name: company.name, wins: company.wins })), notice: item.page }))),
+  tool("open_contracts", "Open public contracts", "List open European public contracts that accept bids in the chosen language, with value, closing day and earlier winners of the same kind. Source: TED.", { words: text("Optional words that the title or buyer must contain", { maxLength: 100 }) }, [], (engine, { words = "" }, now) => open2(engine).filter((item) => words.toLowerCase().split(/\s+/).every((word) => `${item.title} ${item.buyer}`.toLowerCase().includes(word)) && daysLeft(item, now) >= 0).slice(0, 25).map((item) => ({ number: item.number, title: item.title, buyer: item.buyer, country: item.country, value: item.value, currency: item.currency, closes: item.deadline, usual_bids: item.usualBids ?? null, earlier_winners: item.winners.map((company) => ({ name: company.name, wins: company.wins })), notice: item.page }))),
   tool("bid_checklist", "Bid checklist", "The requirements, scoring and next steps of one open contract, as text.", { number: text("Notice number from open_contracts, such as 901768-2026", { pattern: "^\\d+-\\d{4}$" }) }, ["number"], (engine, { number: number2 }) => {
-    const found = open(engine).find((item) => item.number === number2);
+    const found = open2(engine).find((item) => item.number === number2);
     if (!found) throw new Error("No open contract has this number. Call open_contracts first.");
     return { checklist: bidChecklist(found), drafting_task: bidTask(found) };
   }),
@@ -3296,9 +3379,9 @@ async function answerAgent(engine, body, { visitor = false, key = null, now = Da
     }
   }
   if (visitor) {
-    const day = new Date(now).toISOString().slice(0, 10);
+    const day2 = new Date(now).toISOString().slice(0, 10);
     const used = engine.state.toolUse ?? {};
-    engine.state.toolUse = { day, count: used.day === day ? used.count + 1 : 1 };
+    engine.state.toolUse = { day: day2, count: used.day === day2 ? used.count + 1 : 1 };
     if (engine.state.toolUse.count > engine.config.toolCallsPerDay) return result("The free calls of today are used. Try again tomorrow.", true);
     engine.save();
   }
@@ -3628,8 +3711,26 @@ Messages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
   }
   if (command === "export") {
     const folder = path7.join(dir, "export");
-    const facts = exportDataset(engine, folder);
-    console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.
+    fs7.mkdirSync(folder, { recursive: true });
+    let written = 0;
+    for (const { name } of Object.values(CITIES)) {
+      const items = Object.values(engine.state.land).filter((item) => item.city === name);
+      if (items.length) {
+        fs7.writeFileSync(path7.join(folder, `land-${name.toLowerCase().replace(/\W+/g, "-")}.md`), landReport(items, { city: name, days: 30 }));
+        written += 1;
+      }
+    }
+    try {
+      const facts = exportDataset(engine, folder);
+      console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.`);
+    } catch (error) {
+      console.log(error.message);
+      if (!written) {
+        process.exitCode = 1;
+        return;
+      }
+    }
+    console.log(`${written} land reports.
 Files: ${folder}`);
     return;
   }

@@ -30,6 +30,7 @@ import { contactPaths, deadPaths, generalEmail, joinPaths, pageFacts } from './c
 import { forgetOldRequests } from './buyer-desk.mjs';
 import { PROBLEM_FIX } from './proof-pages.mjs';
 import { orphanScore, scanAddons, scanPlugins } from './orphan-radar.mjs';
+import { CITIES, noteLand, scanCity } from './land-radar.mjs';
 import { studyGaps } from './market-gaps.mjs';
 import { recordLook, snapshot, watchDue } from './site-watch.mjs';
 
@@ -51,7 +52,7 @@ export const AREAS = Object.freeze({
 export const countryOfArea = area => area === 'toronto' ? 'CAN' : Object.hasOwn(AREAS, area) ? 'USA' : null;
 export const DEFAULT_CONFIG = Object.freeze({
   areas: Object.keys(AREAS), categories: ['trades', 'dentist', 'lawyer', 'veterinary', 'real_estate'],
-  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true, plugins: true, markets: true,
+  sitesPerDay: 40, sitesPerRound: 4, senderName: 'Mohamed', mapServer: 'https://overpass.private.coffee/api/interpreter', websites: true, tenders: true, films: true, plugins: true, markets: true, land: true, landCities: Object.keys(CITIES),
   messagesPerDay: 10, postalAddress: '', contact: '', payLink: '', publicAddress: '', shareTools: false, toolCallsPerDay: 200, ...TENDER_DEFAULTS
 });
 
@@ -85,7 +86,7 @@ function saveJson(file, value) {
   fs.writeFileSync(temporary, `${JSON.stringify(value, null, 1)}\n`, { mode: 0o600 });
   fs.renameSync(temporary, file);
 }
-const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: 'wordpress', pluginsDoneAt: 0, studies: [], studiedAt: 0, keys: {} });
+const newState = () => ({ version: PHONE_ENGINE_VERSION, day: null, checkedToday: 0, mapAskedAt: 0, areaIndex: 0, lastNote: 'Not started yet.', sites: {}, tendersAskedAt: 0, tenders: {}, renewals: {}, sent: {}, requests: {}, watch: {}, builderMail: {}, plugins: {}, pluginPage: 1, pluginShop: 'wordpress', pluginsDoneAt: 0, land: {}, landAt: 0, studies: [], studiedAt: 0, keys: {} });
 
 export function openEngine(dir) {
   assertPrivateFolder(dir);
@@ -234,7 +235,7 @@ export function readWatchList(engine) {
  * One small piece of work. Returns what happened; it never throws for a
  * website or map that fails, and it does nothing without internet.
  */
-export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
+export async function runRound(engine, { probe = probeInquiryPath, askMap = null, mail = mailFixes, dead = deadPaths, tenders = findTenders, film = filmLater, plugins = scanPlugins, addons = scanAddons, land = scanCity, study = studyGaps, online = async () => true, now = () => Date.now(), stopped = () => false } = {}) {
   const { config, state } = engine;
   const result = { asked: false, added: 0, checked: 0, rechecked: 0, newProblems: [], newTenders: 0, newRenewals: 0, watched: [], proofs: 0, note: '' };
   const tools = { probe, mail, dead, film, now };
@@ -290,6 +291,12 @@ export async function runRound(engine, { probe = probeInquiryPath, askMap = null
       for (const plugin of found.orphans) state.plugins[plugin.slug] = { ...plugin, status: state.plugins[plugin.slug]?.status ?? 'open' };
       state.pluginPage += 1; if (found.smallest < 5000 || state.pluginPage > 40) { state.pluginPage = 1; if (state.pluginShop === 'firefox') { state.pluginShop = 'wordpress'; state.pluginsDoneAt = now(); } else state.pluginShop = 'firefox'; }
     } catch (error) { result.pluginError = String(error?.message ?? error).slice(0, 120); }
+    engine.save();
+  }
+  // Every city once a day. One city that does not answer does not stop the others.
+  if (config.land && now() - state.landAt >= DAY_MS) {
+    state.landAt = now();
+    for (const key of config.landCities.filter(key => Object.hasOwn(CITIES, key))) { try { noteLand(state.land, await land({ key, now: now() }), now()); } catch (error) { result.landError = String(error?.message ?? error).slice(0, 120); } }
     engine.save();
   }
   // Seven daily studies answer the question. After that once a week is enough.

@@ -1721,6 +1721,75 @@ Both predictions failed on old data and were stopped. The email verifier code wo
 
 Nothing here. The surviving idea is the proven defect report.
 
+## Paper audit
+
+Finds money and danger in long contracts, on the client's own computer.
+
+**State:** finish it. Both tools work on made-up papers. No real client paper was checked yet.
+
+### The idea
+
+Shops and clinics pay a yearly bill for shared costs of a building, and the lease limits it on some page that nobody reads. Buyers of small companies pay a lot to read the papers before they know if the deal is dead. In both cases the work is to find a sentence and do arithmetic.
+
+### How it works
+
+**The lease check** suggests terms with page and quote. A person corrects them and sets `confirmed`. Then it recalculates the bill in cents, step by step: excluded costs, limit on increases, fee, share. No dollar counts twice, and no AI model decides an amount.
+
+**The first look** searches the papers of a company for thirteen kinds of dangerous clauses and gives paper, page, quote and the question to ask. It measures how much income hangs on a few customers.
+
+**The copy without names** replaces names by marks and keeps the key in a private file. It is refused while a known name is left, and until a person has read every other name-like word in this exact copy. Then a strong AI model can read it, and the names go back into the answer on this computer.
+
+    npm run paper -- lease-read lease.pdf
+    npm run paper -- lease-check terms.json bill.json
+    npm run paper -- deal papers --customers customers.csv
+    npm run paper -- seal papers
+
+### What is true today
+
+The tests cover exact amounts, a fair bill, late claims, scans, names over line ends and a real PDF file. The first version of the copy let a phone number and a short company name through; a test caught both.
+
+Four long texts that lawyers wrote about real leases (60 pages in all) were read too. They showed four kinds of wrong suggestions, for example a refund deadline taken as the audit deadline. Those are repaired and tested. One weak suggestion was left, so a person must read every quote.
+
+### What is left
+
+- **Read the lease for one sentence first.** Many leases forbid a checker who is paid by a share of the refund. The tool warns, and then only a fixed price is possible.
+- **The last day to object** is often 60 to 180 days after the bill. The tool shows the date.
+- Refunds of customs duties are left out on purpose. In the United States only the importer or a licensed customs broker may file them.
+- Scanned pages are listed and not read. A tool for reading pictures must run first.
+- Word patterns miss clauses in unusual words. "Not found" never means "not there".
+- Try it on one real lease with its owner's yes before you sell it.
+
+## Parity harness
+
+Shows whether a rewritten program answers like the old one.
+
+**State:** finish it. It works and found real differences in a test. No client program was compared yet.
+
+### The idea
+
+Rewriting old software is cheap now. Trust is not. A client wants to see that the new program does what the old one did, also in the strange cases that nobody remembers.
+
+### How it works
+
+Both programs get a small driver that reads one JSON value on each line and prints one answer. The harness takes real examples, changes them in thousands of ways and compares every answer. It asks the old program twice, so chance and clocks are noticed. A line that breaks a program is found by halving.
+
+    npm run parity -- job.json --count 10000
+
+`job.json` holds `old` and `fresh`, each with `dir` and `command`, and `examples`.
+
+### What is true today
+
+On 26 December 2026 a small PHP bill program and a rewrite in JavaScript, which looked right, were compared on 10,000 inputs in 2.3 seconds. They differed on 4,237: letters outside English, amounts written as text and empty fields.
+
+**It can never prove that two programs are the same.** After 10,000 equal answers it says: they differ on fewer than about 1 in 3,300 inputs of this kind, with 95% certainty. Do not promise "100%".
+
+### What is left
+
+- Databases, files, speed and things that happen at the same time are not compared.
+- Good examples decide the value. When few different answers come back, the report says so.
+- The rewriting itself is work for an AI model in a session with the client's yes. This part only judges it.
+- Start with one small service of one client, at a fixed price.
+
 ## Bounty desk
 
 Finds programs that pay for security mistakes, and proves a finding before anyone reports it.

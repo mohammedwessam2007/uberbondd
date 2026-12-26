@@ -8,7 +8,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**164 hosts** in 1270 runtime files.
+**166 hosts** in 1275 runtime files.
 
 ## Hosts in files that make network calls
 
@@ -41,6 +41,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `ai-gateway.vercel.sh` | 2 | 0 | [`founder-center.mjs`](../../../api/founder-center.mjs), [`vercel-ai-gateway-executor.mjs`](../../../src/vercel-ai-gateway-executor.mjs) | Command center and founder console, OpenRouter and Open Model Universe |
 | `api-m.sandbox.paypal.com` | 2 | 0 | [`paypal-payment-truth-core.mjs`](../../../src/paypal-payment-truth-core.mjs), [`paypal-sandbox-adapter.mjs`](../../../src/paypal-sandbox-adapter.mjs) | Revenue and payments (umbrella) |
 | `api.agentmail.to` | 2 | 0 | [`agentmail-adapter.mjs`](../../../src/agentmail-adapter.mjs), [`config.mjs`](../../../src/config.mjs) | Inboxes, placement and reputation, Server core, shared utilities and test harness |
+| `api.chicityclerkelms.chicago.gov` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `api.contabo.com` | 2 | 0 | [`ubercloud-contabo-cell-actuator.mjs`](../../../src/ubercloud-contabo-cell-actuator.mjs), [`ubercloud-contabo-cell-preflight.mjs`](../../../src/ubercloud-contabo-cell-preflight.mjs) | UberCel, UberCloud and UberOcean |
 | `api.mailforge.ai` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Server core, shared utilities and test harness, Inboxes, placement and reputation |
 | `api.ted.europa.eu` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
@@ -51,6 +52,7 @@ Every external hostname that appears in runtime code. A mention is not a call: t
 | `app.icemail.ai` | 2 | 0 | [`config.mjs`](../../../src/config.mjs), [`provider-http-adapters.mjs`](../../../src/provider-http-adapters.mjs) | Server core, shared utilities and test harness, Inboxes, placement and reputation |
 | `arxiv.org` | 2 | 0 | [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs), [`frontier-mechanism-catalog.mjs`](../../../src/frontier-mechanism-catalog.mjs) | APEX campaigns, Frontier intelligence runtime |
 | `auth.contabo.com` | 2 | 0 | [`ubercloud-contabo-cell-actuator.mjs`](../../../src/ubercloud-contabo-cell-actuator.mjs), [`ubercloud-contabo-cell-preflight.mjs`](../../../src/ubercloud-contabo-cell-preflight.mjs) | UberCel, UberCloud and UberOcean |
+| `chicityclerkelms.chicago.gov` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `clob.polymarket.com` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`market-gaps.mjs`](../../../src/market-gaps.mjs) | Phone engine |
 | `cloudflare-dns.com` | 2 | 0 | [`engine.mjs`](../../../apps/phone-engine/engine.mjs), [`site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `developers.openai.com` | 2 | 0 | [`ai-access-opportunity-registry.mjs`](../../../src/ai-access-opportunity-registry.mjs), [`apex-reasoning-hypercompiler.mjs`](../../../src/apex-reasoning-hypercompiler.mjs) | Opportunity factory, Event Horizon and World Brain, APEX campaigns |

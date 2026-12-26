@@ -14,6 +14,7 @@ import { CONFIRM_AFTER_MS, recordLook, snapshot, watchDue, watchReport } from '.
 import { badge, proofPage, reportNumbers, reportPage } from '../src/proof-pages.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
 import { baskets, buyerFee, dateOf, fillBasket, gapVerdict, studyGaps } from '../src/market-gaps.mjs';
+import { landLine, landReport, noteLand, readCity } from '../src/land-radar.mjs';
 import { WRITABLE, mailRule, politeEnd } from '../src/mail-rules.mjs';
 import { openTenderQuery } from '../src/tender-engine.mjs';
 import { isOrphan, orphanMessage, readAddon, readPlugin, scanAddons, scanPlugins } from '../src/orphan-radar.mjs';
@@ -28,7 +29,7 @@ import { filmProblem, frameList } from '../src/leak-video.mjs';
 const HOUR = 3_600_000; const DAY = 24 * HOUR; const START = Date.parse('2026-12-26T08:00:00Z');
 function engineWith(config = {}, files = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phone-desk-'));
-  for (const [name, text] of Object.entries({ 'config.json': JSON.stringify({ areas: ['austin'], tenders: false, plugins: false, markets: false, senderName: 'Mohamed', ...config }), ...files })) fs.writeFileSync(path.join(dir, name), text);
+  for (const [name, text] of Object.entries({ 'config.json': JSON.stringify({ areas: ['austin'], tenders: false, plugins: false, markets: false, land: false, senderName: 'Mohamed', ...config }), ...files })) fs.writeFileSync(path.join(dir, name), text);
   return openEngine(dir);
 }
 const problemSite = (host = 'a.example', extra = {}) => ({ host, url: `https://${host}/`, name: 'Blue <Pipe>', kind: 'trades', area: 'austin', status: 'problem', verdict: null, checkedAt: START, confirmedAt: START + HOUR, builder: null, fixes: [], found: [{ code: 'BOOKING_PAGE_GONE', key: 'https://calendly.com/gone', title: 'The booking page answers 404', page: `https://${host}/`, excerpt: '</script><b>x' }], ...extra });
@@ -238,4 +239,16 @@ test('the country decides if a first email may be shown', () => {
   assert.equal(mailRule('USA').state, 'closed'); assert.equal(mailRule('USA', { postalAddress: 'Box 1, Cairo' }).state, 'address'); assert.match(politeEnd('Hi', { postalAddress: 'Box 1, Cairo' }), /^Hi\nBox 1, Cairo\n\nIf you do not want/);
   assert.ok(WRITABLE.includes('IRL')); assert.ok(!WRITABLE.includes('DEU') && !WRITABLE.includes('USA'));
   const query = config => openTenderQuery({ tenderCpv: ['72000000'], tenderTypes: ['cn-standard'], tenderCountries: [], openCountriesOnly: true, ...engineWith().config, ...config }); assert.match(query({}), /IRL/); assert.doesNotMatch(query({}), /DEU/); assert.match(query({ tenderCountries: ['DEU'] }), /DEU/); assert.doesNotMatch(query({ openCountriesOnly: false }), /IRL/);
+});
+
+test('land decisions: no person, no wrong size, and only changes are news', async () => {
+  const austin = extra => ({ case_type: 'Zoning', sub_type: 'Zoning/Rezoning', case_number: 'C14-1', site_address: '1 MAIN', description_of_work: 'Rezone 66.27 acres. Call Jo at 512-555-0100 or jo@sample.example', existing_zoning: 'SF-3', proposed_zoning: 'LI', detailed_status: 'In Review', status_date: '2026-12-20T00:00:00', owner_fullname: 'Jane Private', applicant_phone: '5125550100', link: 'javascript:x', ...extra });
+  const [item] = readCity('austin', [austin()], START); assert.deepEqual([item.state, item.acres, item.change, item.link], ['open', 66.27, 'SF-3 to LI', null]); assert.doesNotMatch(JSON.stringify(item), /Jane|555-0100|5125550100|jo@/);
+  const seattle = extra => ({ permitnum: '1-LU', permitclassmapped: 'Non-Residential', description: 'An 18-story office tower. Parking for 774 vehicles.', housingunitsadded: '774.0', statuscurrent: 'Published', decisiondate: '2026-12-17', originaladdress1: '1 LAKE', ...extra }); assert.equal(readCity('seattle', [seattle()], START)[0].units, 0, 'an office has no homes, whatever the city wrote'); assert.equal(readCity('seattle', [seattle({ permitclassmapped: 'Residential' })], START)[0].units, 774);
+  assert.deepEqual(['Denied', 'Withdrawn', 'Approved', 'Scheduled for Hearing'].map(status => readCity('austin', [austin({ detailed_status: status })], START)[0].state), ['refused', 'stopped', 'approved', 'hearing']);
+  const engine = engineWith({ land: true, landCities: ['austin', 'nowhere', 'seattle'], websites: false }); let rows = [austin()]; const land = async ({ key, now }) => { if (key === 'seattle') throw new Error('down'); return readCity(key, rows, now); };
+  const first = await runRound(engine, { land, now: () => START }); assert.match(first.landError, /down/); assert.equal(engine.state.land['austin/C14-1'].news, false, 'the first look is no news');
+  rows = [austin({ detailed_status: 'Denied' }), austin({ case_number: 'C14-2' })]; await runRound(engine, { land, now: () => START + HOUR }); assert.equal(engine.state.land['austin/C14-2'], undefined, 'once a day'); await runRound(engine, { land, now: () => START + DAY + HOUR });
+  assert.deepEqual([engine.state.land['austin/C14-1'].was, engine.state.land['austin/C14-1'].news, engine.state.land['austin/C14-2'].news], ['open', true, true]); const { html } = renderPage(engine, 's', START + 2 * DAY, 'more'); assert.match(html, /refused: 1 MAIN, SF-3 to LI, 66.27 acres/); assert.match(html, /New, before: open/); assert.doesNotMatch(html, /javascript:x/);
+  assert.match(landReport(Object.values(engine.state.land), { city: 'Austin', now: START + DAY }), /Record number: C14-1/); assert.match(landReport([], {}), /Nothing large/); assert.match(landLine(item), /^in review/); const many = {}; noteLand(many, readCity('austin', Array.from({ length: 30 }, (_, index) => austin({ case_number: `C-${index}` })), START), START, { keep: 10 }); assert.equal(Object.keys(many).length, 10);
 });

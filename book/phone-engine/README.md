@@ -61,16 +61,16 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 
 ## What is in this chapter
 
-17 files: 15 code, 1 tests, 1 papers. Of 12 modules, 0 run in the server or worker, 12 run from a command and 0 are not started by anything yet.
+18 files: 16 code, 1 tests, 1 papers. Of 13 modules, 0 run in the server or worker, 13 run from a command and 0 are not started by anything yet.
 
 | Open this | To see | Size in tokens |
 |---|---|---:|
-| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.5k |
-| [code-1.md](code-1.md) | every function explained | 4.7k |
+| [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
+| [code-1.md](code-1.md) | every function explained | 5.0k |
 | [tests-1.md](tests-1.md) | what the tests promise | 300 |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 
-Of 93 functions and constants, 93 are explained in words.
+Of 100 functions and constants, 100 are explained in words.
 
 ## Connections
 
@@ -82,14 +82,15 @@ Of 93 functions and constants, 93 are explained in words.
 - **Commands:** `npm run phone:build`, `npm run phone:engine`.
 - **Settings it reads:** `HTTPS_PROXY`, `PATH`, `UBERBOND_BROWSER`, `UBERBOND_ENGINE_DIR`.
 - **Tables it touches:** `messages`.
-- **Outside services in its code:** `addons.mozilla.org`, `api.ted.europa.eu`, `api.wordpress.org`, `clob.polymarket.com`, `cloudflare-dns.com`, `dotsland.com`, `gamma-api.polymarket.com`, `overpass.private.coffee`, `ted.europa.eu`, `wordpress.org` and 2 more.
+- **Outside services in its code:** `addons.mozilla.org`, `api.chicityclerkelms.chicago.gov`, `api.ted.europa.eu`, `api.wordpress.org`, `chicityclerkelms.chicago.gov`, `clob.polymarket.com`, `cloudflare-dns.com`, `dotsland.com`, `gamma-api.polymarket.com`, `overpass.private.coffee` and 4 more.
 
 ## Every code file in one line
 
 `●` runs in the server or worker, `○` runs from a command, no mark means nothing starts it yet. The name in brackets is the page that explains it.
 
 - ○ **dataset-export.mjs** (code-1): Turns the public contract data into files that a data buyer can test: who won.
-- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source fe8bbef1b2a714272144b06438579b80.
+- **engine.mjs** (code-1): Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 67048c23da7cd02b5c1b3b1d5be2c72d.
+- ○ **land-radar.mjs** (code-1): Watches decisions about land in cities that publish them as open data:
 - ○ **leak-video.mjs** (code-1): Turns one visit into a short film: a title, what happened, and the fix.
 - ○ **mail-rules.mjs** (code-1): May you write to a company that never asked for it? The answer depends on the.
 - ○ **market-gaps.mjs** (code-1): Measures whether "risk-free" gaps on a prediction market are real.

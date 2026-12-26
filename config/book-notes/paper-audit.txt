@@ -1,0 +1,28 @@
+# src/clause-finder.mjs
+> Finds sentences in long papers and says on which page.
+pagesOf: Cuts a text into pages.
+readPaper: Reads a PDF or text file and lists pages that are pictures.
+sentences: Cuts pages into sentences and keeps the page.
+quote: Shortens a long sentence.
+findClauses: Every sentence that fits a pattern.
+# src/lease-audit.mjs
+> Reads the terms of a lease and recalculates a cost bill in cents.
+EXCLUDABLE: Costs that leases often leave out.
+readLease: Suggests the terms with page and quote.
+checkBill: Recalculates one year and gives every step.
+show: Writes cents as dollars.
+leaseReport: The report for the tenant.
+# src/deal-vault.mjs
+> Finds dangerous clauses and makes a copy without names.
+RED_FLAGS: Thirteen kinds of clauses with the question to ask.
+redFlags: Searches all papers for them.
+concentration: How much income hangs on a few customers.
+seal: Replaces names by marks.
+leakCheck: Looks for anything that could give a name away.
+release: Gives the copy only when it is clean and a person read it.
+unseal: Puts the names back.
+dealReport: The first look as a report.
+# scripts/paper-audit.mjs
+> The command for leases, papers and the copy. It never writes over a file.
+# tests/paper-audit.test.mjs
+> Checks amounts to the cent and tries to find names in the copy.

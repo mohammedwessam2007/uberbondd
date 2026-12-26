@@ -2,7 +2,7 @@
 
 # Symbol lookup G-L
 
-Alphabetical lookup: exported name → defining module (596 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (601 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -455,6 +455,9 @@ Alphabetical lookup: exported name → defining module (596 entries). Use it to 
 | `KNOWN_PRODUCTS` | const | [`src/payments.mjs`](../../../src/payments.mjs) | Revenue and payments (umbrella) |
 | `KNOWN_PROVIDERS` | const | [`src/provider-adapter-contract.mjs`](../../../src/provider-adapter-contract.mjs) | Platform deployment and providers |
 | `labelRows` | function | [`src/ubermind-brain-visuals.mjs`](../../../src/ubermind-brain-visuals.mjs) | UberMind |
+| `landLine` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
+| `landReport` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
+| `landSize` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `latestReflection` | function | [`src/alter-ego/heartbeat.mjs`](../../../src/alter-ego/heartbeat.mjs) | Alter Ego (your Jarvis) |
 | `LAUNCH_FACTS_TEMPLATE` | const | [`src/outreach-launch-facts.mjs`](../../../src/outreach-launch-facts.mjs) | Outreach (umbrella) |
 | `launchAntiLocalMaximum` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
@@ -477,10 +480,12 @@ Alphabetical lookup: exported name → defining module (596 entries). Use it to 
 | `LEAD_SIGNAL_TYPES` | const | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
 | `LEAD_SOURCE_TYPES` | const | [`src/lead-generation.mjs`](../../../src/lead-generation.mjs) | Prospecting and lead generation |
 | `LEAD_TASK_TYPES` | const | [`src/lead-intelligence-v3.mjs`](../../../src/lead-intelligence-v3.mjs) | Prospecting and lead generation |
+| `leakCheck` | function | [`src/deal-vault.mjs`](../../../src/deal-vault.mjs) | Paper audit |
 | `learnedLenses` | function | [`src/ubermind-living.mjs`](../../../src/ubermind-living.mjs) | UberMind |
 | `learnPolicyCrystal` | function | [`src/omega-private-lab-protocol.mjs`](../../../src/omega-private-lab-protocol.mjs) | Omega private-evidence lab and canaries |
 | `learnStructuralOrderingCrystal` | function | [`src/omega-structural-transfer-canary.mjs`](../../../src/omega-structural-transfer-canary.mjs) | Omega private-evidence lab and canaries |
 | `learnStructuralPolicy` | function | [`src/omega-structural-transfer-canary-v2.mjs`](../../../src/omega-structural-transfer-canary-v2.mjs) | Omega private-evidence lab and canaries |
+| `leaseReport` | function | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
 | `ledgerScore` | function | [`src/single-audit-forecast-ledger.mjs`](../../../src/single-audit-forecast-ledger.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `LEGACY_DIRECT_TYPINGMIND_KEY_LIMIT_USD` | const | [`src/cognition-economic-perimeter.mjs`](../../../src/cognition-economic-perimeter.mjs) | Cognition ledger and economics |
 | `LEGACY_FIRST_CASH_PAYMENT_LINK` | const | [`src/first-cash-canary-packet.mjs`](../../../src/first-cash-canary-packet.mjs) | First cash and first customer |

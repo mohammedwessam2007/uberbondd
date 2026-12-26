@@ -523,14 +523,16 @@
    "path": "project-cash-now|absolute-money-hunt|docs/machiavelli/|wealth-frontier|monetization|auditor-change|single-audit|apify-(store|breakage)|definitive-email-verifier|jarvis-publish|declared-number|swarm-(restore|sync)|wealth-swarm|commercialization/swarm|swarm-admission",
    "mentions": "Machiavelli|Cash Now|Wealth Frontier"
   },
-  {"family": "11. Revenue and commerce", "id": "bounty-desk", "title": "Bounty desk", "description": "Lists programs that pay for security mistakes and lets a finding become a report only after a proof on your own copy of the code.", "path": "bounty-desk", "mentions": "bounty[- ]desk"},
+  {"family": "11. Revenue and commerce", "id": "paper-audit", "title": "Paper audit", "description": "Checks yearly cost bills against a lease with exact arithmetic, finds dangerous clauses in the papers of a company for sale, and makes a copy without names. Everything stays on the client's computer.", "path": "paper-audit|lease-audit|deal-vault|clause-finder", "mentions": "paper[- ]audit"},
+    {"family": "11. Revenue and commerce", "id": "parity-harness", "title": "Parity harness", "description": "Compares an old program with its rewritten version on thousands of inputs and says honestly how much that shows.", "path": "parity-harness", "mentions": "parity[- ]harness"},
+    {"family": "11. Revenue and commerce", "id": "bounty-desk", "title": "Bounty desk", "description": "Lists programs that pay for security mistakes and lets a finding become a report only after a proof on your own copy of the code.", "path": "bounty-desk", "mentions": "bounty[- ]desk"},
     {"family": "11. Revenue and commerce", "id": "bug-gym", "title": "Bug gym", "description": "Turns the bug fixes in this repository's history into graded practice tasks for AI coding agents. 55 proven tasks from 309 fixes.", "path": "bug-gym", "mentions": "bug[- ]gym"},
   {
    "family": "11. Revenue and commerce",
    "id": "phone-engine",
    "title": "Phone engine",
    "description": "A distribution engine for the phone: public contracts with earlier winners, broken websites with a film as proof, neglected plugins, client watch, requests with consent, and a paid tool for AI agents. It sends no message by itself.",
-   "path": "phone-engine|phone-page|phone-browser|tender-engine|site-fixes|contact-paths|contract-graph|message-desk|buyer-desk|site-watch|proof-pages|public-desk|engine-mcp|leak-video|market-gaps|orphan-radar|dataset-export|mail-rules",
+   "path": "phone-engine|phone-page|phone-browser|tender-engine|site-fixes|contact-paths|contract-graph|message-desk|buyer-desk|site-watch|proof-pages|public-desk|engine-mcp|leak-video|market-gaps|orphan-radar|dataset-export|mail-rules|land-radar",
    "mentions": "phone[- ]engine"
   },
   {

@@ -173,3 +173,12 @@ MAIL_RULES: The rule for each country.
 WRITABLE: European countries where it can be allowed.
 mailRule: The rule for one country, or "unknown".
 politeEnd: Adds your address and the sentence about stopping.
+# src/land-radar.mjs
+> Watches land decisions in five cities that publish them.
+CITIES: Each city with its official address and how to read it.
+landSize: Measures how large a plan is.
+readCity: Turns the answer of a city into plain facts without persons.
+scanCity: Asks one city.
+noteLand: Remembers decisions and marks what is new.
+landLine: One decision in one line.
+landReport: A report for a client.

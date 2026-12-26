@@ -2,7 +2,7 @@
 
 # Symbol lookup T-Z
 
-Alphabetical lookup: exported name → defining module (746 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (748 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -401,6 +401,7 @@ Alphabetical lookup: exported name → defining module (746 entries). Use it to 
 | `unknownSelfProbes` | function | [`src/genesis-for-life.mjs`](../../../src/genesis-for-life.mjs) | Personal Civilization Engine |
 | `unknownSelfProbes` | function | [`src/living-self-model.mjs`](../../../src/living-self-model.mjs) | Sovereign Cognitive Continuum |
 | `unobservableProbe` | function | [`src/inquiry-probe-budget.mjs`](../../../src/inquiry-probe-budget.mjs) | Inquiry-path audits and verified defects |
+| `unseal` | function | [`src/deal-vault.mjs`](../../../src/deal-vault.mjs) | Paper audit |
 | `unsubscribeUrl` | function | [`src/unsubscribe.mjs`](../../../src/unsubscribe.mjs) | Outreach (umbrella) |
 | `untranslatable` | function | [`src/embodied-reality.mjs`](../../../src/embodied-reality.mjs) | Sovereign Cognitive Continuum |
 | `unzipSingle` | function | [`src/quant-data-vault.mjs`](../../../src/quant-data-vault.mjs) | Quant research lab |
@@ -525,6 +526,7 @@ Alphabetical lookup: exported name → defining module (746 entries). Use it to 
 | `valueIncomparability` | function | [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `valueOfInformation` | re-export | [`src/forecast-decision-boundary.mjs`](../../../src/forecast-decision-boundary.mjs) | Sovereign Option and Outcome Forecast Engine |
 | `valueOfInformation` | function | [`src/forecast-stack.mjs`](../../../src/forecast-stack.mjs) | Sovereign Option and Outcome Forecast Engine |
+| `vary` | function | [`src/parity-harness.mjs`](../../../src/parity-harness.mjs) | Parity harness |
 | `VAULT_INTELLIGENCE_VERSION` | const | [`src/ubermind-vault-intelligence.mjs`](../../../src/ubermind-vault-intelligence.mjs) | UberMind |
 | `vaultToolSource` | function | [`src/ubermind-vault-intelligence.mjs`](../../../src/ubermind-vault-intelligence.mjs) | UberMind |
 | `vectorizeJevQuestions` | function | [`open router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs`](../../../open%20router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs) | OpenRouter and Open Model Universe |

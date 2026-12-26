@@ -2,7 +2,7 @@
 
 # Symbol lookup A-C
 
-Alphabetical lookup: exported name → defining module (2143 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (2147 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -899,6 +899,7 @@ Alphabetical lookup: exported name → defining module (2143 entries). Use it to
 | `CHATGPT_RELAY_CLIENT_POLICY_VERSION` | const | [`src/chatgpt-relay-client.mjs`](../../../src/chatgpt-relay-client.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `cheapestPossibleWriterLowerBound` | function | [`open router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs`](../../../open%20router/32_PROCESSOR_AUCTION_V5_2026-09-30.mjs) | OpenRouter and Open Model Universe |
 | `cheapestPossibleWriterLowerBound` | function | [`src/openrouter-processor-auction-v5.mjs`](../../../src/openrouter-processor-auction-v5.mjs) | Infinite Opus and Frontier-Max |
+| `checkBill` | function | [`src/lease-audit.mjs`](../../../src/lease-audit.mjs) | Paper audit |
 | `checkContactHistory` | function | [`src/prospect-contact-history.mjs`](../../../src/prospect-contact-history.mjs) | Prospecting and lead generation |
 | `checkCrownClosure` | function | [`src/crown-closure.mjs`](../../../src/crown-closure.mjs) | Crown |
 | `checkMoneyClaim` | function | [`src/revenue-reality-ledger.mjs`](../../../src/revenue-reality-ledger.mjs) | Revenue and payments (umbrella) |
@@ -923,6 +924,7 @@ Alphabetical lookup: exported name → defining module (2143 entries). Use it to
 | `chooseSolEffort` | function | [`src/openrouter-processor-auction-v5.mjs`](../../../src/openrouter-processor-auction-v5.mjs) | Infinite Opus and Frontier-Max |
 | `chunkPassages` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |
 | `CIRCUIT_BREAKER_POLICY_VERSION` | const | [`src/domain-mailbox-circuit-breaker.mjs`](../../../src/domain-mailbox-circuit-breaker.mjs) | DNS, domains and fleet |
+| `CITIES` | const | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `CLAIM_CLASSIFICATIONS` | const | [`src/opportunity-registry.mjs`](../../../src/opportunity-registry.mjs) | Opportunity factory, Event Horizon and World Brain |
 | `CLAIM_TENSES` | const | [`src/temporal-civilization.mjs`](../../../src/temporal-civilization.mjs) | Personal Civilization Engine |
 | `CLAIM_TYPES` | const | [`src/moonshot-reality-compiler.mjs`](../../../src/moonshot-reality-compiler.mjs) | Founder 890 moonshots |
@@ -1109,6 +1111,7 @@ Alphabetical lookup: exported name → defining module (2143 entries). Use it to
 | `COMPANIES_HOUSE_RATE_LIMIT` | const | [`src/companies-house-adapter.mjs`](../../../src/companies-house-adapter.mjs) | Prospecting and lead generation |
 | `COMPANIES_HOUSE_REGISTRY_ID` | const | [`src/companies-house-adapter.mjs`](../../../src/companies-house-adapter.mjs) | Prospecting and lead generation |
 | `companyKey` | function | [`src/tender-engine.mjs`](../../../src/tender-engine.mjs) | Phone engine |
+| `compare` | function | [`src/parity-harness.mjs`](../../../src/parity-harness.mjs) | Parity harness |
 | `compareApotheosisArmsAssured` | function | [`src/apotheosis-final-orchestrator.mjs`](../../../src/apotheosis-final-orchestrator.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `compareApotheosisOrchestrationArms` | function | [`src/apotheosis-orchestration-runtime.mjs`](../../../src/apotheosis-orchestration-runtime.mjs) | APOTHEOSIS and orchestration checkpoints |
 | `compareAutonomyCompressionReplay` | function | [`src/autonomy-compression-ratio.mjs`](../../../src/autonomy-compression-ratio.mjs) | Kilimanjaro and founder absence |
@@ -1789,6 +1792,7 @@ Alphabetical lookup: exported name → defining module (2143 entries). Use it to
 | `computeSendingDomainState` | function | [`src/sending-domain-registry.mjs`](../../../src/sending-domain-registry.mjs) | DNS, domains and fleet |
 | `computeSendingMailboxState` | function | [`src/sending-mailbox-registry.mjs`](../../../src/sending-mailbox-registry.mjs) | DNS, domains and fleet |
 | `computeTaskPriority` | function | [`src/task-universe.mjs`](../../../src/task-universe.mjs) | Agent mesh and autonomy loop |
+| `concentration` | function | [`src/deal-vault.mjs`](../../../src/deal-vault.mjs) | Paper audit |
 | `CONCEPT_EXPANSIONS` | const | [`src/ubermind-meaning.mjs`](../../../src/ubermind-meaning.mjs) | UberMind |
 | `conceptPressure` | function | [`src/unknown-unknown-mining.mjs`](../../../src/unknown-unknown-mining.mjs) | Sovereign Cognitive Continuum |
 | `conditionContractLattice` | function | [`src/omega-contract-lattice-core.mjs`](../../../src/omega-contract-lattice-core.mjs) | Omega private-evidence lab and canaries |

@@ -51,14 +51,14 @@ let offline = null;
 const canGoOffline = () => { if (offline === null) { try { execFileSync('unshare', ['-rn', 'true'], { stdio: 'ignore' }); offline = true; } catch { offline = false; } } return offline; };
 
 /** Run a command in a folder with no keys, no home and, where the computer allows it, no internet. */
-export function runAlone(dir, command, { timeoutMs = LIMITS.testMs } = {}) {
+export function runAlone(dir, command, { timeoutMs = LIMITS.testMs, input = null, maxText = 4_000_000 } = {}) {
   return new Promise(resolve => {
     const cut = canGoOffline(); const args = cut ? ['unshare', '-rn', ...command] : command; const home = path.join(dir, '.home'); fs.mkdirSync(home, { recursive: true });
-    const child = spawn(args[0], args.slice(1), { cwd: dir, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { PATH: process.env.PATH, HOME: home, TMPDIR: home, TZ: 'UTC', LANG: 'C.UTF-8' } }); let text = ''; let late = false;
+    const child = spawn(args[0], args.slice(1), { cwd: dir, detached: true, stdio: [input === null ? 'ignore' : 'pipe', 'pipe', 'pipe'], env: { PATH: process.env.PATH, HOME: home, TMPDIR: home, TZ: 'UTC', LANG: 'C.UTF-8' } }); let text = ''; let out = ''; let late = false; if (input !== null) { child.stdin.on('error', () => {}); child.stdin.end(input); }
     const timer = setTimeout(() => { late = true; try { process.kill(-child.pid, 'SIGKILL'); } catch { /* already gone */ } }, timeoutMs);
-    const add = chunk => { if (text.length < 4_000_000) text += chunk; }; child.stdout.on('data', add); child.stderr.on('data', add);
-    child.once('error', () => { clearTimeout(timer); resolve({ code: 127, text: 'could not start', late, offline: cut }); });
-    child.once('close', code => { clearTimeout(timer); resolve({ code: code ?? 1, text, late, offline: cut }); });
+    child.stdout.setEncoding('utf8'); child.stderr.setEncoding('utf8'); const add = chunk => { if (text.length < maxText) text += chunk; }; child.stdout.on('data', chunk => { if (out.length < maxText) out += chunk; add(chunk); }); child.stderr.on('data', add);
+    child.once('error', () => { clearTimeout(timer); resolve({ code: 127, text: 'could not start', out: '', late, offline: cut }); });
+    child.once('close', code => { clearTimeout(timer); resolve({ code: code ?? 1, text, out, late, offline: cut }); });
   });
 }
 /** Run the test files. Returns each test name with true or false. */

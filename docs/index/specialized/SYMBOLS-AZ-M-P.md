@@ -2,7 +2,7 @@
 
 # Symbol lookup M-P
 
-Alphabetical lookup: exported name → defining module (1007 entries). Use it to answer "where is X defined".
+Alphabetical lookup: exported name → defining module (1011 entries). Use it to answer "where is X defined".
 
 > Static extraction from source. It shows what files declare, not what runs, is deployed, or has produced any result.
 
@@ -20,6 +20,7 @@ Alphabetical lookup: exported name → defining module (1007 entries). Use it to
 | `maintainEpistemicImmuneMemory` | function | [`src/genesis-final-frontier.mjs`](../../../src/genesis-final-frontier.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `maintainMoonshotSeedVault` | function | [`src/genesis-world-resilience.mjs`](../../../src/genesis-world-resilience.mjs) | GENESIS, GENESIS2 and Ontogenesis |
 | `makeFinding` | function | [`src/self-verifying-findings.mjs`](../../../src/self-verifying-findings.mjs) | Offers, services and fulfilment |
+| `makeInputs` | function | [`src/parity-harness.mjs`](../../../src/parity-harness.mjs) | Parity harness |
 | `makeKey` | function | [`src/engine-mcp.mjs`](../../../src/engine-mcp.mjs) | Claude, ChatGPT and assistant integrations |
 | `makePeerMessage` | function | [`src/chat-peer-envelope.mjs`](../../../src/chat-peer-envelope.mjs) | Relays (ChatGPT, Claude, cloud, GitHub) |
 | `MAP_AGAIN_AFTER_MS` | const | [`src/phone-engine.mjs`](../../../src/phone-engine.mjs) | Phone engine |
@@ -396,6 +397,7 @@ Alphabetical lookup: exported name → defining module (1007 entries). Use it to
 | `NORTH_STAR_INITIATIVE_RUNTIME_VERSION` | const | [`src/north-star-initiative-runtime.mjs`](../../../src/north-star-initiative-runtime.mjs) | Agent mesh and autonomy loop |
 | `NOT_AUTHORITY` | const | [`src/sovereignty-type-system.mjs`](../../../src/sovereignty-type-system.mjs) | Sovereign Cognitive Continuum |
 | `NOTE_KINDS` | const | [`src/shared-brain.mjs`](../../../src/shared-brain.mjs) | Shared brain |
+| `noteLand` | function | [`src/land-radar.mjs`](../../../src/land-radar.mjs) | Phone engine |
 | `notObservedEffectLedger` | function | [`src/effect-ledgers.mjs`](../../../src/effect-ledgers.mjs) | Consent, authority, proof and effect ledgers |
 | `noUberBondView` | function | [`src/memory-sovereignty.mjs`](../../../src/memory-sovereignty.mjs) | Sovereign Cognitive Continuum |
 | `noul` | function | [`src/system-one-decision-adapter.mjs`](../../../src/system-one-decision-adapter.mjs) | Cognition ledger and economics |
@@ -642,10 +644,12 @@ Alphabetical lookup: exported name → defining module (1007 entries). Use it to
 | `pageFacts` | function | [`src/contact-paths.mjs`](../../../src/contact-paths.mjs) | Prospecting and lead generation |
 | `pageFixes` | function | [`src/site-fixes.mjs`](../../../src/site-fixes.mjs) | Phone engine |
 | `pageHandler` | function | [`src/phone-page.mjs`](../../../src/phone-page.mjs) | Phone engine |
+| `pagesOf` | function | [`src/clause-finder.mjs`](../../../src/clause-finder.mjs) | Paper audit |
 | `PAID_REVENUE_OFFER_IDS` | const | [`src/revenue-offers.mjs`](../../../src/revenue-offers.mjs) | Inquiry-path audits and verified defects |
 | `paperSummary` | function | [`src/quant-paper-ledger.mjs`](../../../src/quant-paper-ledger.mjs) | Quant research lab |
 | `PARAMETERIZED_MULTIPLICITY_DEPTH_V10_VERSION` | const | [`src/parameterized-multiplicity-depth-v10.mjs`](../../../src/parameterized-multiplicity-depth-v10.mjs) | Omega private-evidence lab and canaries |
 | `parameterizedMultiplicityProgramsV10` | function | [`src/parameterized-multiplicity-depth-v10.mjs`](../../../src/parameterized-multiplicity-depth-v10.mjs) | Omega private-evidence lab and canaries |
+| `parityReport` | function | [`src/parity-harness.mjs`](../../../src/parity-harness.mjs) | Parity harness |
 | `parseAddress` | function | [`actors/definitive-email-verifier/src/address.mjs`](../../../actors/definitive-email-verifier/src/address.mjs) | Money hunts and hindcasts |
 | `parseAnyExport` | function | [`src/chat-export-parsers.mjs`](../../../src/chat-export-parsers.mjs) | UberMind Living and Noetic |
 | `parseAtlas` | function | [`src/ubermind-vault.mjs`](../../../src/ubermind-vault.mjs) | UberMind |

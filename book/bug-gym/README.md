@@ -46,7 +46,7 @@ Of 11 functions and constants, 11 are explained in words.
 ## Connections
 
 - **Builds on:** [Phone engine](../phone-engine/README.md).
-- **Used by:** [Bounty desk](../bounty-desk/README.md).
+- **Used by:** [Bounty desk](../bounty-desk/README.md), [Parity harness](../parity-harness/README.md).
 
 ## Handles
 

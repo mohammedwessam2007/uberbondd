@@ -19,6 +19,7 @@ import { AREAS, checkOnce, openEngine, overview, runRound } from '../src/phone-e
 import { pageHandler } from '../src/phone-page.mjs';
 import { publicHandler } from '../src/public-desk.mjs';
 import { makeKey, serveAgent } from '../src/engine-mcp.mjs';
+import { CITIES, landReport } from '../src/land-radar.mjs';
 import { exportDataset } from '../src/dataset-export.mjs';
 import { deskSummary } from '../src/message-desk.mjs';
 
@@ -76,7 +77,12 @@ async function main() {
     console.log(`${engine.state.lastNote}\n${view.decision}\nRead ${view.read}, waiting ${view.waitingToCheck}, to judge ${view.toJudge.length}, real ${view.real.length}, builders ${view.builders.length}.\nOpen contracts ${view.tenders.length}, ending soon ${view.renewals.length}.\nMessages sent ${desk.sent}, interested ${desk.yes}, paid ${desk.paid}.`);
     return;
   }
-  if (command === 'export') { const folder = path.join(dir, 'export'); const facts = exportDataset(engine, folder); console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.\nFiles: ${folder}`); return; }
+  if (command === 'export') {
+    const folder = path.join(dir, 'export'); fs.mkdirSync(folder, { recursive: true }); let written = 0;
+    for (const { name } of Object.values(CITIES)) { const items = Object.values(engine.state.land).filter(item => item.city === name); if (items.length) { fs.writeFileSync(path.join(folder, `land-${name.toLowerCase().replace(/\W+/g, '-')}.md`), landReport(items, { city: name, days: 30 })); written += 1; } }
+    try { const facts = exportDataset(engine, folder); console.log(`${facts.rows} rows from ${facts.notices} notices, ${facts.from} to ${facts.to}.`); } catch (error) { console.log(error.message); if (!written) { process.exitCode = 1; return; } }
+    console.log(`${written} land reports.\nFiles: ${folder}`); return;
+  }
   lock();
   if (command === 'key') { const [, name, calls] = args.filter(arg => !arg.startsWith('--')); console.log(`Give this key to ${name}. I show it only now:\n${makeKey(engine, name, Number(calls))}`); return; }
   let stopping = false;

@@ -54,6 +54,7 @@ On 26 December Mohamed brought four sets of ideas from Gemini and asked for them
 | Selling ready buyers | request page with a clear yes, three businesses at most, deleted after 30 days | nobody is collected without knowing |
 | Leak factory | all five parts, on the phone | Chromium and FFmpeg from Termux instead of six paid or online services; a person presses send |
 | Neglected plugins | the radar for WordPress, and a message to the owner | WordPress has an official list; other shops have none |
+| Council and zoning news | the land radar | Chicago, Austin, Seattle, San Francisco and Calgary publish decisions as open data, so no video is needed. Names of persons are dropped. Others sell this for many cities, so a client must want these cities |
 | Prediction markets | the study | reads prices only; measured no gap; it has no way to trade |
 
 ## Who may get an email

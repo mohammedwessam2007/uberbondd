@@ -16,7 +16,7 @@ Judges old bug fixes and writes the good ones as practice tasks for AI agents.
 - `readHistory(log)` (line 24): Picks commits with one or two code files and a test out of the git log.
 - `closure(starts, read)` (line 34): Follows the imports, so that a task holds every file it needs and no other. _Gives back:_ files, outside.
 - `privateParts(files)` (line 44): Finds keys and email addresses that must not be sold.
-- `runAlone(dir, command, { timeoutMs })` (line 54): Runs one command in a folder without keys and, where possible, without internet. _Touches:_ files (writes); another program; settings (PATH).
+- `runAlone(dir, command, { timeoutMs, input, maxText })` (line 54): Runs one command in a folder without keys and, where possible, without internet. _Touches:_ files (writes); another program; settings (PATH).
 - `runTests(dir, tests, options)` (line 65): Runs the tests alone, without internet when the computer allows it, and returns each result. _Gives back:_ ok, results, text, late.
 - `judge(fix, { show, work })` (line 76): Puts one fix through every check and gives the task or the reason for a no. _Answers:_ NEW_FILE, NEEDS_OTHER_PACKAGES, TOO_LARGE, PRIVATE_DATA, TOO_SLOW, DOES_NOT_LOAD_BEFORE, TEST_DOES_NOT_SEE_THE_BUG (+3 more). _Touches:_ files (writes).
 - `VERIFIER` (line 102) The small program inside a task that gives the reward.

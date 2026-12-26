@@ -8,7 +8,7 @@ Each `npm run` command, the file it executes, what that file does and the projec
 
 [All specialized indexes](README.md) · [The book](../../../BOOK.md) · [Master index](../../../REPOSITORY_INDEX.md)
 
-**261 commands** in 52 groups.
+**263 commands** in 52 groups.
 
 ## (single-word commands)
 
@@ -25,6 +25,8 @@ Each `npm run` command, the file it executes, what that file does and the projec
 | `npm run probes` | [`scripts/review-probes.mjs`](../../../scripts/review-probes.mjs) | Independent review probes attacking discovery claims: Overpass QL injection, dry runs, website gating, dedup, attribution, auth errors. | Prospecting and lead generation |
 | `npm run brain` | [`scripts/uberbond-brain-safe.mjs`](../../../scripts/uberbond-brain-safe.mjs) | Safe brain CLI resolving source identity and capability total state before printing brain packet. | Brain, Total Brain and Master Memory |
 | `npm run shared-brain` | [`scripts/shared-brain.mjs`](../../../scripts/shared-brain.mjs) | Commands for the shared brain. Run without words to see them. | Shared brain |
+| `npm run paper` | [`scripts/paper-audit.mjs`](../../../scripts/paper-audit.mjs) | Checks cost bills against leases, and reads the papers of a company for sale. | Paper audit |
+| `npm run parity` | [`scripts/parity-harness.mjs`](../../../scripts/parity-harness.mjs) | Compares an old program with its new version: job.json holds | Parity harness |
 | `npm run bounty` | [`scripts/bounty-desk.mjs`](../../../scripts/bounty-desk.mjs) | Security programs that pay, and the proof before a report. | Bounty desk |
 | `npm run gym` | [`scripts/bug-gym.mjs`](../../../scripts/bug-gym.mjs) | Makes practice tasks for AI agents from the bug fixes in a git history. | Bug gym |
 | `npm run readiness` | [`scripts/system-readiness.mjs`](../../../scripts/system-readiness.mjs) | Script producing artifacts/system-readiness.json from measured facts with proof levels 0-7. | Readiness, reachability and coverage audits |

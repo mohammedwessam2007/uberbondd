@@ -4,7 +4,7 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
-## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (21)
+## [`tests/phone-engine-desk.test.mjs`](../../tests/phone-engine-desk.test.mjs) (22)
 
 - contact paths are read from real links only, and personal addresses are left alone
 - a booking page counts as dead only when it says so
@@ -20,4 +20,4 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - every view of the private page works, escapes, and asks for the secret
 - one look at one website for an agent
 - sentences for the answers example come from the visible page
-- and 7 more
+- and 8 more

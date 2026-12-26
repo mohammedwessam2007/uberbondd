@@ -6,7 +6,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 
 > Navigation aid, not evidence. A listed file exists; that says nothing about whether it runs, is deployed, or has produced any external result.
 
-**450 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
+**452 files.** [Back to the master index](../../REPOSITORY_INDEX.md)
 
 ## Sections
 
@@ -26,7 +26,7 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [Opportunity and world intelligence](#opportunity-and-world-intelligence) — 6
 - [Sovereign infrastructure and runtime](#sovereign-infrastructure-and-runtime) — 90
 - [Founder operations and command center](#founder-operations-and-command-center) — 5
-- [Core and uncategorised](#core-and-uncategorised) — 24
+- [Core and uncategorised](#core-and-uncategorised) — 26
 
 ## North Star and life systems
 
@@ -519,6 +519,8 @@ Command-line entry points; most are wired to an `npm run` name shown beside them
 - [`independent-inquiry-quality.mjs`](../../scripts/independent-inquiry-quality.mjs) — JavaScript: independent inquiry quality (scripts) _(matched by name only)_
 - [`materialize-inevitability-v9.py`](../../scripts/materialize-inevitability-v9.py) — Python materializer reconstructing the Inevitability Engine V9 source from base64 carrier, verifying manifest hashes. · **Use:** rebuild hash-locked V9 source from carrier
 - [`measure-inquiry-cohort.mjs`](../../scripts/measure-inquiry-cohort.mjs) — JavaScript: measure inquiry cohort (scripts) _(matched by name only)_
+- [`paper-audit.mjs`](../../scripts/paper-audit.mjs) — Checks cost bills against leases, and reads the papers of a company for sale. _(matched by name only; npm: `paper`)_
+- [`parity-harness.mjs`](../../scripts/parity-harness.mjs) — Compares an old program with its new version: job.json holds _(matched by name only; npm: `parity`)_
 - [`phone-engine.mjs`](../../scripts/phone-engine.mjs) — Runs the phone engine. On the phone this is one file: `node engine.mjs start`. _(matched by name only; npm: `phone:engine`)_
 - [`record-oracle-free-owner-evidence.mjs`](../../scripts/record-oracle-free-owner-evidence.mjs) — Records owner evidence for Oracle Always Free setup with source ref and incremental cost into UberLit runtime artifacts. · **Use:** evidence of zero-spend Oracle host activation _(npm: `oracle:record-free-evidence`)_
 - [`sensorium-plan.mjs`](../../scripts/sensorium-plan.mjs) — CLI printing an always-on sensorium plan with per-source lane mode, concurrency and next action from the adaptive source ceiling governor. · **Use:** Shows how world-sensing lanes would be scheduled.

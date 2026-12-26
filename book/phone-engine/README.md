@@ -55,10 +55,10 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 | Open this | To see | Size in tokens |
 |---|---|---:|
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 500 |
-| [code-1.md](code-1.md) | every function explained | 1.3k |
+| [code-1.md](code-1.md) | every function explained | 1.4k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 
-Of 20 functions and constants, 19 are explained in words and 1 only by name, so open the source for those.
+Of 20 functions and constants, 20 are explained in words.
 
 ## Connections
 

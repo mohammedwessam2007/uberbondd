@@ -10,8 +10,10 @@ Built from UberBond by scripts/build-phone-engine.mjs. Do not edit. Source 37db3
 
 _1679 lines_
 
+The whole engine packed into one file for the phone. Built from the files above; do not edit it.
+
 - When run: accepts `--folder`, `--id`, `--title`, `--content`, `--action`. _Answers:_ ASSERTABLE_DEFECT_OBSERVED, NOT_OBSERVABLE_FROM_STATIC_HTML, ROBOTS_UNAVAILABLE, COMPLETED, NOT_OBSERVED, ZERO_EFFECT, EFFECT_OCCURRED (+29 more). _Reason codes and errors:_ overpass-fetcher-required, overpass-retries-exhausted, aria-required, verified_finding_charge_reservations, node:http, termux-wake-lock, Bounding box must contain south,west,north,east (+17 more). _Touches:_ the network; files (writes); another program; settings (UBERBOND_ENGINE_DIR).
-- `class extends` (line 1121): 1 methods.
+- `class extends` (line 1121): Not a function. It is the error class for a refused website read, as the packing tool writes it.
 - Inner helpers: `normalizeDomain` (src/utils.mjs), `uniq`, `wait`, `boundedInt`, `retryAfterMs`, `gateFor`, `serialized`, `fetchOverpassWithPolicy`, `number`, `parseBbox`, `normalizeCategories`, `escapeRegex`, `buildOverpassQuery`, `normalizeWebsite`, `firstTag`, `categoryFor` (+64 more).
 
 ## [`src/phone-engine.mjs`](../../src/phone-engine.mjs)

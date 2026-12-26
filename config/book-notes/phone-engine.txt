@@ -26,3 +26,6 @@ main: Runs the command.
 # scripts/build-phone-engine.mjs
 > Packs the engine into one file, or says if that file is older than the code.
 sourcesOf: Lists every file that the engine imports.
+# apps/phone-engine/engine.mjs
+> The whole engine packed into one file for the phone. Built from the files above; do not edit it.
+extends: Not a function. It is the error class for a refused website read, as the packing tool writes it.

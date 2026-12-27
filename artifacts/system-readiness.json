@@ -1,13 +1,13 @@
 {
   "schema": "uberbond.system-readiness.v1",
-  "generatedAt": "2026-12-27T15:31:59.278Z",
+  "generatedAt": "2026-12-27T15:33:00.915Z",
   "generatedBy": "scripts/system-readiness.mjs",
   "repository": {
-    "head": "42a5636c1bf127134af81a07b41309a40e78d52c",
+    "head": "6c2170abb72c2e9da9770e94edeb32e07926e827",
     "branch": "ccr-f573ab66-v7c374",
     "sourceModules": 1208,
     "testSuites": 1438,
-    "workingTreeClean": false
+    "workingTreeClean": true
   },
   "measurements": {
     "check:syntax": {

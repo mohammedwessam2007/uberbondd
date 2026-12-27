@@ -8,7 +8,7 @@ What every function takes, gives back, refuses, uses and touches, read from the 
 
 Makes the letters, the send page and the small private zip.
 
-_36 lines_
+_37 lines_
 
 Joins the checked facts with the proofs and makes the cards, the send page and the small private zip. It stops when one proof is missing.
 
@@ -149,14 +149,14 @@ Puts one visit together as a short film with a title, the problem and the fix.
 
 Pro keys for a Chrome extension (Manifest V3). No dependency and no tracker.
 
-_81 lines · tested by mv3-license-kit.test.mjs_
+_83 lines · tested by mv3-license-kit.test.mjs_
 
 Pro keys inside a Chrome extension. It asks your shop once a day, stays on for seven days without internet and never breaks a free feature.
 
-- `DAY` (line 13) = 86_400_000.
-- `messageFor(reason)` (line 23): The words that the person reads for each answer of the shop.
-- `cleanKey(value)` (line 24): Accepts only text that can be a key.
-- `createLicense({ shop, product, storage, fetchImpl, now, freshFor, grace, timeoutMs })` (line 31): Gives activate, status and remove for one product. _Gives back:_ active, reason. _Reason codes and errors:_ device_not_activated, The shop needs https., Give the product id of the shop., Add. _Touches:_ the network.
+- `DAY` (line 14) = 86_400_000.
+- `messageFor(reason)` (line 24): The words that the person reads for each answer of the shop.
+- `cleanKey(value)` (line 25): Accepts only text that can be a key.
+- `createLicense({ shop, product, storage, fetchImpl, now, freshFor, grace, timeoutMs })` (line 32): Gives activate, status and remove for one product. _Gives back:_ active, reason. _Reason codes and errors:_ device_not_activated, The shop needs https., Give the product id of the shop., Add. _Touches:_ the network.
 
 ## [`src/mail-rules.mjs`](../../src/mail-rules.mjs)
 
@@ -348,11 +348,11 @@ Sells software from the phone through Paddle, with Contra or PayPal as the spare
 
 One quiet line about Pro inside your own popup or options page.
 
-_24 lines_
+_25 lines · tested by mv3-license-kit.test.mjs_
 
 One quiet line about Pro inside the extension's own page, with a field for the key.
 
-- `mountProBanner(place, license, { text, price, storage, onChange })` (line 11): Shows the line, or nothing when Pro is on or the person hid it. _Reason codes and errors:_ pro-banner, aria-label, aria-live.
+- `mountProBanner(place, license, { text, price, storage, onChange })` (line 12): Shows the line, or nothing when Pro is on or the person hid it. _Reason codes and errors:_ pro-banner, aria-label, aria-live.
 
 ## [`src/public-desk.mjs`](../../src/public-desk.mjs)
 

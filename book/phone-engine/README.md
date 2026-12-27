@@ -68,7 +68,7 @@ Install it, let it run for two days and judge what it finds. The steps are in [W
 | [**deep.md**](deep.md) | **how it really works, step by step, written after reading the code** | 1.6k |
 | [code-1.md](code-1.md) | every function explained: battle-cards.mjs … kernel-status.mjs | 8.9k |
 | [code-2.md](code-2.md) | every function explained: phone-engine.mjs … phone-engine.mjs | 300 |
-| [tests-1.md](tests-1.md) | what the tests promise | 900 |
+| [tests-1.md](tests-1.md) | what the tests promise | 1.0k |
 | [papers-1.md](papers-1.md) | the documents | 100 |
 | [data-1.md](data-1.md) | settings, data, assets | 100 |
 

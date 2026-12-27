@@ -4,11 +4,12 @@
 
 Each line is the name of a test: a promise the code has to keep. [Back to the chapter](README.md).
 
-## [`tests/battle-cards.test.mjs`](../../tests/battle-cards.test.mjs) (4)
+## [`tests/battle-cards.test.mjs`](../../tests/battle-cards.test.mjs) (5)
 
 - a finished card has nothing wrong, for new and for paid extensions
 - each broken rule stops the letter
 - the send page is safe, complete and opens the right email
+- a mark stays with its owner when the order of the cards changes
 - the tool refuses a card without both proofs and makes a small zip
 
 ## [`tests/chrome-radar.test.mjs`](../../tests/chrome-radar.test.mjs) (7)
@@ -21,11 +22,16 @@ Each line is the name of a test: a promise the code has to keep. [Back to the ch
 - the sitemap gives only ids, and only money words are queued
 - a refusal from the sitemap stops the walk
 
-## [`tests/mv3-license-kit.test.mjs`](../../tests/mv3-license-kit.test.mjs) (6)
+## [`tests/mv3-license-kit.test.mjs`](../../tests/mv3-license-kit.test.mjs) (11)
 
 - bought, on three devices, refused on the fourth, refunded: only Pro goes off
 - no internet keeps a paid key for seven days, then waits; a clear no counts at once
 - a clock that was set back and an ended month are asked again
+- no answer gives no time past the end that was paid
+- the answer about an old key never lands on a new one
+- a full storage does not take Pro from a kept key
+- a key that cannot be removed gives no error, and says what is still true
+- the banner does not break the page when storage fails or the place is missing
 - it sends the key, the product and a random number, and asks once for everybody
 - nothing throws and wrong settings are refused
 - inside a real extension: no host permission, a typed key turns Pro on, a refund turns it off

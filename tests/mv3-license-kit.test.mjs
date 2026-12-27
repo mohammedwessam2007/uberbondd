@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { DAY, cleanKey, createLicense, messageFor } from '../packages/mv3-license-kit/license-client.mjs';
+import { mountProBanner } from '../packages/mv3-license-kit/pro-banner.mjs';
 import { findBrowser } from '../src/phone-browser.mjs';
 
 const root = path.join(import.meta.dirname, '..'); const SECRET = 'pdl_ntfset_fixture'; const PRICE = 'pri_01fixtureprice'; const KEY = 'key_fixture-0123456789';
@@ -65,6 +66,28 @@ test('no internet keeps a paid key for seven days, then waits; a clear no counts
 test('a clock that was set back and an ended month are asked again', async () => {
   const back = fake(YES); await back.license.activate(KEY); back.wait(-30 * DAY); back.state.answer = [0]; assert.equal((await back.license.status()).pro, false); back.state.answer = YES; assert.equal((await back.license.status()).pro, true);
   const month = fake([200, { active: true, until: new Date(1_800_000_000_000 + 3_600_000).toISOString() }]); await month.license.activate(KEY); await month.license.status(); assert.equal(month.sent.length, 1); month.wait(3_600_001); await month.license.status(); assert.equal(month.sent.length, 2);
+});
+
+test('no answer gives no time past the end that was paid', async () => {
+  const it = fake([200, { active: true, until: new Date(1_800_000_000_000 + 2 * DAY).toISOString() }]); await it.license.activate(KEY); it.state.answer = [0]; it.wait(DAY); assert.equal((await it.license.status()).pro, true); it.wait(DAY + 1); const state = await it.license.status(); assert.deepEqual([state.pro, state.reason], [false, 'ended']);
+});
+
+test('the answer about an old key never lands on a new one', async () => {
+  const other = 'key_second-0123456789'; const it = fake(YES); await it.license.activate(KEY); it.wait(DAY); let late; it.state.answer = (url, init) => init.method === 'POST' || String(url).includes(other) ? YES : new Promise(resolve => { late = () => resolve([200, { active: false, reason: 'refunded' }]); });
+  const old = it.license.status(); await until(() => late, 'not asked'); await it.license.activate(other); const now = it.license.status({ force: true }); setTimeout(late, 20); assert.deepEqual([(await now).pro, (await old).pro, it.storage.box.proLicense.active], [true, true, true]);
+});
+
+test('a full storage does not take Pro from a kept key', async () => {
+  const it = fake(YES); await it.license.activate(KEY); it.wait(DAY); it.storage.set = async () => { throw new Error('QUOTA_BYTES quota exceeded'); }; assert.equal((await it.license.status()).pro, true); assert.equal((await it.license.activate('key_second-0123456789')).pro, false, 'a key that cannot be kept is not on');
+});
+
+test('a key that cannot be removed gives no error, and says what is still true', async () => {
+  const it = fake(YES); await it.license.activate(KEY); it.storage.remove = async () => { throw new Error('gone'); }; assert.equal((await it.license.remove()).pro, true);
+});
+
+test('the banner does not break the page when storage fails or the place is missing', async () => {
+  const gone = async () => { throw new Error('gone'); }; const license = { status: async () => ({ pro: true }) };
+  assert.equal((await mountProBanner({ ownerDocument: {}, replaceChildren() {} }, license, { storage: { get: gone } })).pro, true); assert.equal((await mountProBanner(null, license, { storage: { get: gone } })).pro, true);
 });
 
 test('it sends the key, the product and a random number, and asks once for everybody', async () => {

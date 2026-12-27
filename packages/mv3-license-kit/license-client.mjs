@@ -9,6 +9,7 @@
 // users until they agree again. Nothing here throws, whatever the shop says.
 // It sends only the key, the product and a random number that is made at the
 // first use. Before a key is typed it sends nothing at all.
+// In a service worker, call it inside a function: top-level await does not work there.
 
 export const DAY = 86_400_000;
 const PLACE = 'proLicense'; const DEVICE = 'proDevice';
@@ -45,7 +46,8 @@ export function createLicense({ shop, product, storage = globalThis.chrome?.stor
     } catch { /* offline, too slow or not JSON */ }
     return null;
   }
-  const keep = async (key, answer) => { await storage.set({ [PLACE]: { key, product, active: answer.active, reason: answer.reason ?? null, until: answer.until, checkedAt: now() } }); return answer.active ? say(true, 'active', { until: answer.until }) : say(false, answer.reason); };
+  /** A full storage must not take Pro from a key that is already kept. A new key that cannot be kept fails. */
+  const keep = async (key, answer) => { await storage.set({ [PLACE]: { key, product, active: answer.active, reason: answer.reason ?? null, until: answer.until, checkedAt: now() } }).catch(async error => { if ((await read(PLACE))?.key !== key) throw error; }); return answer.active ? say(true, 'active', { until: answer.until }) : say(false, answer.reason); };
   const ended = saved => Boolean(saved.until) && !(Date.parse(saved.until) > now());
 
   /** Turns Pro on for this device. It keeps the key only when the shop says yes. */
@@ -63,18 +65,18 @@ export function createLicense({ shop, product, storage = globalThis.chrome?.stor
       const saved = await read(PLACE); if (!saved?.key || saved.product !== product) return say(false, 'none');
       const age = now() - saved.checkedAt; const fresh = age >= 0 && age < freshFor && !(saved.active && ended(saved));
       if (fresh && !force) return saved.active ? say(true, 'active', { until: saved.until }) : say(false, saved.reason);
-      asking ??= (async () => ask(`/license/${encodeURIComponent(saved.key)}?product=${encodeURIComponent(product)}&deviceId=${encodeURIComponent(await deviceId())}`))().finally(() => { asking = null; });
-      const answer = await asking;
+      if (asking?.key !== saved.key) { const question = { key: saved.key }; question.answer = (async () => ask(`/license/${encodeURIComponent(saved.key)}?product=${encodeURIComponent(product)}&deviceId=${encodeURIComponent(await deviceId())}`))().finally(() => { if (asking === question) asking = null; }); asking = question; }
+      const answer = await asking.answer;
       // The person may have typed another key, or removed it, while the shop was thinking.
       const current = await read(PLACE); if (current?.key !== saved.key) return current?.key ? status() : say(false, 'none');
       // The shop forgot all devices of this buyer ("reset"). This one asks for a place again, once.
       if (answer?.reason === 'device_not_activated') { const again = await activate(saved.key); if (again.pro || again.reason !== 'offline') return again.pro ? again : await keep(saved.key, { active: false, reason: again.reason }); }
       else if (answer) return await keep(saved.key, answer);
-      // No answer: a paid key stays on for some days. A clock that was set back earns nothing.
-      return saved.active && age >= 0 && age < grace ? say(true, 'active', { until: saved.until, offline: true }) : say(false, saved.active ? 'offline' : saved.reason);
+      // No answer: a paid key stays on for some days, never past its paid time. A clock that was set back earns nothing.
+      return saved.active && !ended(saved) && age >= 0 && age < grace ? say(true, 'active', { until: saved.until, offline: true }) : say(false, saved.active ? ended(saved) ? 'ended' : 'offline' : saved.reason);
     } catch { return say(false, 'offline'); }
   }
   /** Forgets the key on this device. */
-  const remove = async () => { await storage.remove(PLACE); return say(false, 'none'); };
+  const remove = async () => { try { await storage.remove(PLACE); return say(false, 'none'); } catch { return status(); } };
   return Object.freeze({ product, buyUrl: new URL(`/buy/${product}`, base).href, activate, status, remove, deviceId });
 }

@@ -30,6 +30,11 @@ test('the send page is safe, complete and opens the right email', () => {
   assert.match(new URL(mailto(card(), 'Street 1')).searchParams.get('body'), /Mohamed\nStreet 1$/); assert.match(cardsMarkdown([card()]), /> Subject: Lead Exporter[\s\S]*"priceUsd": 9/); assert.equal(handoff(card()).match(/^\d\. /gm).length, 5); assert.equal(countWords(' a  b\nc '), 3);
 });
 
+test('a mark stays with its owner when the order of the cards changes', () => {
+  const html = sendPack([card({ slug: 'chrome/a' }), card({ rank: 2 })]);
+  assert.match(html, /data-who="chrome\/a"[\s\S]*data-who="kim\.example@example\.org"/); assert.doesNotMatch(html, /box\[card\.id\]/);
+});
+
 test('the tool refuses a card without both proofs and makes a small zip', () => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')); const put = (name, text) => { fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true }); fs.writeFileSync(path.join(folder, name), text); }; const run = () => spawnSync(process.execPath, ['packages/orphan-sniper/battle-cards.mjs', '--folder', folder, '--sender', 'Mohamed'], { cwd: root, encoding: 'utf8' });
   const sum = crypto.createHash('sha256').update('package').digest('hex'); const row = { slug: 'chrome/a', name: 'Lead Exporter - CSV', author: 'Kim', email: 'kim.example@example.org', page: 'https://example.org/', installs: 40_000, rating: 3.2, votes: 12, updated: '2025-03-02', days: 500, message: 'old text' };

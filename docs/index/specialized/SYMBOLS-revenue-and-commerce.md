@@ -1369,7 +1369,7 @@ Pre-registered strategy families (buy-and-hold, momentum, funding carry, rotatio
 
 - **Functions (1):** `mountProBanner(place, license, { text = 'Pro adds more. Everyt…)`
 - **Imported by (0):** no non-test file
-- **Tests (0):** none import it directly
+- **Tests (1):** [`mv3-license-kit`](../../../tests/mv3-license-kit.test.mjs)
 
 ### [`src/battle-cards.mjs`](../../../src/battle-cards.mjs)
 
